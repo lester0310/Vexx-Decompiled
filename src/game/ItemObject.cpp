@@ -5,7 +5,7 @@
 #include "game/audio_driver.hpp"
 
 // Copies the parameters word by word from the file data.
-inline DigitalParms::DigitalParms(const char* buffer) {
+inline SL_Parms::SL_Parms(const char* buffer) {
     const int* word = reinterpret_cast<const int*>(buffer);
     x_memcpy_pointer(&priority, word, 4);
     word++;
@@ -41,7 +41,7 @@ inline SL_3DParms* New3DParms(const char* buffer) {
     return parms;
 }
 
-inline StreamParms::StreamParms(const char* buffer, bool is3D, const char* buffer3D) : DigitalParms(buffer) {
+inline SL_StreamParms::SL_StreamParms(const char* buffer, bool is3D, const char* buffer3D) : SL_Parms(buffer) {
     x_memcpy_pointer(&parms64[0], buffer + 52, 4);
     x_memcpy_pointer(&parms64[1], buffer + 56, 4);
     if (is3D) parms3D = New3DParms(buffer3D);
@@ -49,7 +49,7 @@ inline StreamParms::StreamParms(const char* buffer, bool is3D, const char* buffe
     interleave = 0;
 }
 
-inline SampleParms::SampleParms(const char* buffer, bool is3D, const char* buffer3D) : DigitalParms(buffer) {
+inline SL_DigitalParms::SL_DigitalParms(const char* buffer, bool is3D, const char* buffer3D) : SL_Parms(buffer) {
     x_memcpy_pointer(&parms64[0], buffer + 52, 4);
     x_memcpy_pointer(&parms64[1], buffer + 56, 4);
     x_memcpy_pointer(&parms64[2], buffer + 60, 4);
@@ -61,13 +61,13 @@ inline SampleParms::SampleParms(const char* buffer, bool is3D, const char* buffe
     interleave = 0;
 }
 
-inline Type64Parms::Type64Parms(const char* buffer) : DigitalParms(buffer) {
+inline SL_SequenceParms::SL_SequenceParms(const char* buffer) : SL_Parms(buffer) {
     x_memcpy_pointer(&parms64[0], buffer + 52, 4);
     x_memcpy_pointer(&parms64[1], buffer + 56, 4);
     x_memcpy_pointer(&parms64[2], buffer + 60, 4);
 }
 
-inline ListParms::ListParms(const char* buffer) : DigitalParms(buffer) {
+inline SL_ListParms::SL_ListParms(const char* buffer) : SL_Parms(buffer) {
     x_memcpy_pointer(&numberOfItems, buffer + 52, 4);
     x_memcpy_pointer(&numberOfVariances, buffer + 56, 4);
     x_memcpy_pointer(&parms72[0], buffer + 60, 4);
@@ -75,7 +75,7 @@ inline ListParms::ListParms(const char* buffer) : DigitalParms(buffer) {
     x_memcpy_pointer(&parms72[2], buffer + 68, 4);
 }
 
-inline Type136Parms::Type136Parms(const char* buffer) {
+inline SL_ParmsMic::SL_ParmsMic(const char* buffer) {
     const int* word = reinterpret_cast<const int*>(buffer);
     x_memcpy_pointer(&parms[0], word, 4);
     word++;
@@ -191,18 +191,18 @@ int ItemObject::LoadDigitalParms(const char* buffer) {
     if (buffer && size > 0) {
         switch (Info()->type) {
         case ITEM_STREAM:
-            parms = new StreamParms(buffer, is3D, buffer + 60);
+            parms = new SL_StreamParms(buffer, is3D, buffer + 60);
             state = ITEM_FIND_DATA;
             break;
         case ITEM_SAMPLE:
-            parms = new SampleParms(buffer, is3D, buffer + 76);
+            parms = new SL_DigitalParms(buffer, is3D, buffer + 76);
             if (Info()->flags & ITEM_FLAG_1)
                 state = ITEM_NOT_LOADED;
             else
                 state = ITEM_FIND_DATA;
             break;
         case ITEM_TYPE_64:
-            parms = new Type64Parms(buffer);
+            parms = new SL_SequenceParms(buffer);
             state = ITEM_FIND_DATA;
             break;
         case ITEM_LIST_128:
@@ -212,12 +212,12 @@ int ItemObject::LoadDigitalParms(const char* buffer) {
         case ITEM_TYPE_135:
         case ITEM_LIST_137:
         case ITEM_LIST_138:
-            parms = new ListParms(buffer);
+            parms = new SL_ListParms(buffer);
             state = ITEM_FIND_DATA;
             break;
         case ITEM_TYPE_136:
         case ITEM_INVALID:
-            parms = reinterpret_cast<DigitalParms*>(new Type136Parms(buffer));
+            parms = reinterpret_cast<SL_Parms*>(new SL_ParmsMic(buffer));
             state = ITEM_LOADED;
             break;
         }
@@ -295,10 +295,10 @@ void ItemObject::UnloadChildObjects(bool dereference, bool destroy) {
     case ITEM_LIST_131:
     case ITEM_LIST_137:
     case ITEM_LIST_138: {
-        DigitalParms* list = parms;
+        SL_Parms* list = parms;
         const char* child = data;
-        int count = list->NumberOfItems();
-        int variances = list->NumberOfVariances();
+        int count = list->NumItems();
+        int variances = list->NumVars();
         int offset = variances * sizeof(ItemModulation);
         int stride = variances + 1;
         if (Info()->type == ITEM_LIST_129 || Info()->type == ITEM_LIST_130) stride++;
@@ -335,10 +335,10 @@ void ItemObject::QueueChildrenForObjectLoad(bool reference) {
     case ITEM_LIST_131:
     case ITEM_LIST_137:
     case ITEM_LIST_138: {
-        DigitalParms* list = parms;
+        SL_Parms* list = parms;
         const char* child = data;
-        int count = list->NumberOfItems();
-        int variances = list->NumberOfVariances();
+        int count = list->NumItems();
+        int variances = list->NumVars();
         int offset = variances * sizeof(ItemModulation);
         int stride = variances + 1;
         if (Info()->type == ITEM_LIST_129 || Info()->type == ITEM_LIST_130) stride++;

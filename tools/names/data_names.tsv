@@ -775,6 +775,13 @@ address	name	evidence	confidence	date	note
 0x802B16E8	__vt__13CScreenSprite	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
 0x802B1730	__vt__14CAnimLinkToken	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x802B1758	__vt__17CBoxCollisionPart	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 9 here, 9 there
+0x802B17B0	__vt__11SL_ParmsMic	PS2	high	2026-12-26	the slots that the class replaces in the table of SL_Parms are the same as in the PS2 build; ItemObject::LoadDigitalParms makes the objects
+0x802B17D0	__vt__12SL_ListParms	PS2	high	2026-12-26	the slots that the class replaces in the table of SL_Parms are the same as in the PS2 build; ItemObject::LoadDigitalParms makes the objects
+0x802B1930	__vt__16SL_SequenceParms	PS2	high	2026-12-26	the slots that the class replaces in the table of SL_Parms are the same as in the PS2 build; ItemObject::LoadDigitalParms makes the objects
+0x802B1A90	__vt__14SL_StreamParms	PS2	high	2026-12-26	the slots that the class replaces in the table of SL_Parms are the same as in the PS2 build; ItemObject::LoadDigitalParms makes the objects
+0x802B1BF0	__vt__15SL_DigitalParms	PS2	high	2026-12-26	the slots that the class replaces in the table of SL_Parms are the same as in the PS2 build; ItemObject::LoadDigitalParms makes the objects
+0x802B1D50	__vt__8SL_Parms	PS2	high	2026-12-26	the slots that the class replaces in the table of SL_Parms are the same as in the PS2 build; ItemObject::LoadDigitalParms makes the objects
+0x802B1EB0	__vt__10SL_3DParms	PS2	high	2026-12-26	the slots that the class replaces in the table of SL_Parms are the same as in the PS2 build; ItemObject::LoadDigitalParms makes the objects
 0x802B1EF0	__vt__11CJinxedGame	PS2	medium	2026-12-25	read: table with methods of its own class; 39 texts and functions the same, 10 missing, 52 here, 50 there
 0x802B20A0	__vt__12CGameNavData	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802B20E0	__vt__9CGamePath	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table

@@ -440,25 +440,25 @@ void SL_3DParms::Load3DParmsFromBuffer(const char* buffer) {
 }
 
 extern "C" {
-// 0x8024CE78 (52 bytes): fn_8024CE78
-extern void* lbl_802B1EB0[];
-void fn_8024CE78(Object52* self, int flags) {
-    self->table = lbl_802B1EB0;
+// 0x8024CE78 (52 bytes): __dt__10SL_3DParmsFv
+extern void* __vt__10SL_3DParms[];
+void __dt__10SL_3DParmsFv(Object52* self, int flags) {
+    self->table = __vt__10SL_3DParms;
     if (flags & 1)
         __builtin_delete(self);
 }
 }
 
 extern "C" {
-// 0x8024CEAC (8 bytes): fn_8024CEAC
-int fn_8024CEAC() { return 52; }
+// 0x8024CEAC (8 bytes): ParmSize__10SL_3DParmsFv
+int ParmSize__10SL_3DParmsFv() { return 52; }
 }
 
 extern "C" {
-// 0x8024CEB4 (120 bytes): fn_8024CEB4
-extern void* lbl_802B1D50[];
-void fn_8024CEB4(Owner60* self, int flags) {
-    self->table = lbl_802B1D50;
+// 0x8024CEB4 (120 bytes): __dt__8SL_ParmsFv
+extern void* __vt__8SL_Parms[];
+void __dt__8SL_ParmsFv(Owner60* self, int flags) {
+    self->table = __vt__8SL_Parms;
     if (self->child) {
         delete self->child;
         self->child = 0;
@@ -469,39 +469,39 @@ void fn_8024CEB4(Owner60* self, int flags) {
 }
 
 extern "C" {
-// 0x8024CF2C (8 bytes): fn_8024CF2C
-int fn_8024CF2C() { return 52; }
+// 0x8024CF2C (8 bytes): ParmSize__8SL_ParmsFv
+int ParmSize__8SL_ParmsFv() { return 52; }
 }
 
 extern "C" {
-// 0x8024CF34 (8 bytes): fn_8024CF34
-int fn_8024CF34(const Object1* self) { return self->field52; }
+// 0x8024CF34 (8 bytes): LoopCount__8SL_ParmsFv
+int LoopCount__8SL_ParmsFv(const Object1* self) { return self->field52; }
 }
 
 extern "C" {
-// 0x8024CF3C (8 bytes): fn_8024CF3C
-void fn_8024CF3C(Object1* self, int value) { self->field52 = value; }
+// 0x8024CF3C (8 bytes): LoopCount__8SL_ParmsFi
+void LoopCount__8SL_ParmsFi(Object1* self, int value) { self->field52 = value; }
 }
 
 extern "C" {
-// 0x8024CF44 (8 bytes): fn_8024CF44
-int fn_8024CF44() { return 0; }
+// 0x8024CF44 (8 bytes): LoopStart__8SL_ParmsFv
+int LoopStart__8SL_ParmsFv() { return 0; }
 }
 
 extern "C" {
-// 0x8024CF4C (4 bytes): fn_8024CF4C
-void fn_8024CF4C() {
+// 0x8024CF4C (4 bytes): LoopStart__8SL_ParmsFUi
+void LoopStart__8SL_ParmsFUi() {
 }
 }
 
 extern "C" {
-// 0x8024CF50 (8 bytes): fn_8024CF50
-int fn_8024CF50() { return 0; }
+// 0x8024CF50 (8 bytes): LoopEnd__8SL_ParmsFv
+int LoopEnd__8SL_ParmsFv() { return 0; }
 }
 
 extern "C" {
-// 0x8024CF58 (4 bytes): fn_8024CF58
-void fn_8024CF58() {
+// 0x8024CF58 (4 bytes): LoopEnd__8SL_ParmsFUi
+void LoopEnd__8SL_ParmsFUi() {
 }
 }
 
@@ -517,195 +517,195 @@ extern const float lbl_802727EC;
 extern const float lbl_802727F0;
 extern const float lbl_802727F4;
 
-// 0x8024CF5C (8 bytes): fn_8024CF5C
-int fn_8024CF5C() { return 0; }
+// 0x8024CF5C (8 bytes): Frequency__8SL_ParmsFv
+int Frequency__8SL_ParmsFv() { return 0; }
 }
 
 extern "C" {
-// 0x8024CF64 (4 bytes): fn_8024CF64
-void fn_8024CF64() {
-}
-}
-
-extern "C" {
-// 0x8024CF68 (12 bytes): fn_8024CF68
-float fn_8024CF68() { return lbl_802727D4; }
-}
-
-extern "C" {
-// 0x8024CF74 (4 bytes): fn_8024CF74
-void fn_8024CF74() {
+// 0x8024CF64 (4 bytes): Frequency__8SL_ParmsFUi
+void Frequency__8SL_ParmsFUi() {
 }
 }
 
 extern "C" {
-// 0x8024CF78 (12 bytes): fn_8024CF78
-float fn_8024CF78() { return lbl_802727D8; }
+// 0x8024CF68 (12 bytes): MinDistance__8SL_ParmsFv
+float MinDistance__8SL_ParmsFv() { return lbl_802727D4; }
 }
 
 extern "C" {
-// 0x8024CF84 (4 bytes): fn_8024CF84
-void fn_8024CF84() {
-}
-}
-
-extern "C" {
-// 0x8024CF88 (12 bytes): fn_8024CF88
-float fn_8024CF88() { return lbl_802727DC; }
-}
-
-extern "C" {
-// 0x8024CF94 (4 bytes): fn_8024CF94
-void fn_8024CF94() {
+// 0x8024CF74 (4 bytes): MinDistance__8SL_ParmsFf
+void MinDistance__8SL_ParmsFf() {
 }
 }
 
 extern "C" {
-// 0x8024CF98 (12 bytes): fn_8024CF98
-float fn_8024CF98() { return lbl_802727E0; }
+// 0x8024CF78 (12 bytes): MaxDistance__8SL_ParmsFv
+float MaxDistance__8SL_ParmsFv() { return lbl_802727D8; }
 }
 
 extern "C" {
-// 0x8024CFA4 (4 bytes): fn_8024CFA4
-void fn_8024CFA4() {
-}
-}
-
-extern "C" {
-// 0x8024CFA8 (8 bytes): fn_8024CFA8
-int fn_8024CFA8() { return 1; }
-}
-
-extern "C" {
-// 0x8024CFB0 (4 bytes): fn_8024CFB0
-void fn_8024CFB0() {
+// 0x8024CF84 (4 bytes): MaxDistance__8SL_ParmsFf
+void MaxDistance__8SL_ParmsFf() {
 }
 }
 
 extern "C" {
-// 0x8024CFB4 (12 bytes): fn_8024CFB4
-float fn_8024CFB4() { return lbl_802727E4; }
+// 0x8024CF88 (12 bytes): InnerAngle__8SL_ParmsFv
+float InnerAngle__8SL_ParmsFv() { return lbl_802727DC; }
 }
 
 extern "C" {
-// 0x8024CFC0 (4 bytes): fn_8024CFC0
-void fn_8024CFC0() {
-}
-}
-
-extern "C" {
-// 0x8024CFC4 (12 bytes): fn_8024CFC4
-float fn_8024CFC4() { return lbl_802727E8; }
-}
-
-extern "C" {
-// 0x8024CFD0 (4 bytes): fn_8024CFD0
-void fn_8024CFD0() {
+// 0x8024CF94 (4 bytes): InnerAngle__8SL_ParmsFf
+void InnerAngle__8SL_ParmsFf() {
 }
 }
 
 extern "C" {
-// 0x8024CFD4 (12 bytes): fn_8024CFD4
-float fn_8024CFD4() { return lbl_802727EC; }
+// 0x8024CF98 (12 bytes): OuterAngle__8SL_ParmsFv
+float OuterAngle__8SL_ParmsFv() { return lbl_802727E0; }
 }
 
 extern "C" {
-// 0x8024CFE0 (4 bytes): fn_8024CFE0
-void fn_8024CFE0() {
-}
-}
-
-extern "C" {
-// 0x8024CFE4 (12 bytes): fn_8024CFE4
-float fn_8024CFE4() { return lbl_802727F0; }
-}
-
-extern "C" {
-// 0x8024CFF0 (4 bytes): fn_8024CFF0
-void fn_8024CFF0() {
+// 0x8024CFA4 (4 bytes): OuterAngle__8SL_ParmsFf
+void OuterAngle__8SL_ParmsFf() {
 }
 }
 
 extern "C" {
-// 0x8024CFF4 (12 bytes): fn_8024CFF4
-float fn_8024CFF4() { return lbl_802727F4; }
+// 0x8024CFA8 (8 bytes): OuterVolume__8SL_ParmsFv
+int OuterVolume__8SL_ParmsFv() { return 1; }
 }
 
 extern "C" {
-// 0x8024D000 (4 bytes): fn_8024D000
-void fn_8024D000() {
-}
-}
-
-extern "C" {
-// 0x8024D004 (8 bytes): fn_8024D004
-int fn_8024D004() { return 0; }
-}
-
-extern "C" {
-// 0x8024D00C (4 bytes): fn_8024D00C
-void fn_8024D00C() {
+// 0x8024CFB0 (4 bytes): OuterVolume__8SL_ParmsFi
+void OuterVolume__8SL_ParmsFi() {
 }
 }
 
 extern "C" {
-// 0x8024D010 (8 bytes): fn_8024D010
-int fn_8024D010() { return 0; }
+// 0x8024CFB4 (12 bytes): Occlusion__8SL_ParmsFv
+float Occlusion__8SL_ParmsFv() { return lbl_802727E4; }
 }
 
 extern "C" {
-// 0x8024D018 (8 bytes): fn_8024D018
-int fn_8024D018() { return 0; }
-}
-
-extern "C" {
-// 0x8024D020 (4 bytes): fn_8024D020
-void fn_8024D020() {
+// 0x8024CFC0 (4 bytes): Occlusion__8SL_ParmsFf
+void Occlusion__8SL_ParmsFf() {
 }
 }
 
 extern "C" {
-// 0x8024D024 (8 bytes): fn_8024D024
-int fn_8024D024() { return 0; }
+// 0x8024CFC4 (12 bytes): Obstruction__8SL_ParmsFv
+float Obstruction__8SL_ParmsFv() { return lbl_802727E8; }
 }
 
 extern "C" {
-// 0x8024D02C (4 bytes): fn_8024D02C
-void fn_8024D02C() {
-}
-}
-
-extern "C" {
-// 0x8024D030 (8 bytes): fn_8024D030
-int fn_8024D030() { return 0; }
-}
-
-extern "C" {
-// 0x8024D038 (4 bytes): fn_8024D038
-void fn_8024D038() {
+// 0x8024CFD0 (4 bytes): Obstruction__8SL_ParmsFf
+void Obstruction__8SL_ParmsFf() {
 }
 }
 
 extern "C" {
-// 0x8024D03C (8 bytes): fn_8024D03C
-int fn_8024D03C() { return 0; }
+// 0x8024CFD4 (12 bytes): PlayChance__8SL_ParmsFv
+float PlayChance__8SL_ParmsFv() { return lbl_802727EC; }
 }
 
 extern "C" {
-// 0x8024D044 (4 bytes): fn_8024D044
-void fn_8024D044() {
+// 0x8024CFE0 (4 bytes): PlayChance__8SL_ParmsFf
+void PlayChance__8SL_ParmsFf() {
 }
 }
 
 extern "C" {
-// 0x8024D048 (8 bytes): fn_8024D048
-int fn_8024D048() { return 0; }
+// 0x8024CFE4 (12 bytes): TimeValue__8SL_ParmsFv
+float TimeValue__8SL_ParmsFv() { return lbl_802727F0; }
 }
 
 extern "C" {
-// 0x8024D050 (120 bytes): fn_8024D050
-void fn_8024D050(Owner60* self, int flags) {
-    self->table = lbl_802B1D50;
+// 0x8024CFF0 (4 bytes): TimeValue__8SL_ParmsFf
+void TimeValue__8SL_ParmsFf() {
+}
+}
+
+extern "C" {
+// 0x8024CFF4 (12 bytes): TimeVariance__8SL_ParmsFv
+float TimeVariance__8SL_ParmsFv() { return lbl_802727F4; }
+}
+
+extern "C" {
+// 0x8024D000 (4 bytes): TimeVariance__8SL_ParmsFf
+void TimeVariance__8SL_ParmsFf() {
+}
+}
+
+extern "C" {
+// 0x8024D004 (8 bytes): Polyphony__8SL_ParmsFv
+int Polyphony__8SL_ParmsFv() { return 0; }
+}
+
+extern "C" {
+// 0x8024D00C (4 bytes): Polyphony__8SL_ParmsFUi
+void Polyphony__8SL_ParmsFUi() {
+}
+}
+
+extern "C" {
+// 0x8024D010 (8 bytes): PolyValue__8SL_ParmsFv
+int PolyValue__8SL_ParmsFv() { return 0; }
+}
+
+extern "C" {
+// 0x8024D018 (8 bytes): MaxPlayCount__8SL_ParmsFv
+int MaxPlayCount__8SL_ParmsFv() { return 0; }
+}
+
+extern "C" {
+// 0x8024D020 (4 bytes): MaxPlayCount__8SL_ParmsFUi
+void MaxPlayCount__8SL_ParmsFUi() {
+}
+}
+
+extern "C" {
+// 0x8024D024 (8 bytes): NumItems__8SL_ParmsFv
+int NumItems__8SL_ParmsFv() { return 0; }
+}
+
+extern "C" {
+// 0x8024D02C (4 bytes): NumItems__8SL_ParmsFUi
+void NumItems__8SL_ParmsFUi() {
+}
+}
+
+extern "C" {
+// 0x8024D030 (8 bytes): NumVars__8SL_ParmsFv
+int NumVars__8SL_ParmsFv() { return 0; }
+}
+
+extern "C" {
+// 0x8024D038 (4 bytes): NumVars__8SL_ParmsFUi
+void NumVars__8SL_ParmsFUi() {
+}
+}
+
+extern "C" {
+// 0x8024D03C (8 bytes): BlockAlign__8SL_ParmsFv
+int BlockAlign__8SL_ParmsFv() { return 0; }
+}
+
+extern "C" {
+// 0x8024D044 (4 bytes): BlockAlign__8SL_ParmsFUs
+void BlockAlign__8SL_ParmsFUs() {
+}
+}
+
+extern "C" {
+// 0x8024D048 (8 bytes): SampleFmt__8SL_ParmsFv
+int SampleFmt__8SL_ParmsFv() { return 0; }
+}
+
+extern "C" {
+// 0x8024D050 (120 bytes): __dt__15SL_DigitalParmsFv
+void __dt__15SL_DigitalParmsFv(Owner60* self, int flags) {
+    self->table = __vt__8SL_Parms;
     if (self->child) {
         delete self->child;
         self->child = 0;
@@ -716,8 +716,8 @@ void fn_8024D050(Owner60* self, int flags) {
 }
 
 extern "C" {
-// 0x8024D0C8 (76 bytes): fn_8024D0C8
-int fn_8024D0C8(const Owner60* self) {
+// 0x8024D0C8 (76 bytes): ParmSize__15SL_DigitalParmsFv
+int ParmSize__15SL_DigitalParmsFv(const Owner60* self) {
     int size;
     if (!self->child)
         size = 76;
@@ -728,94 +728,94 @@ int fn_8024D0C8(const Owner60* self) {
 }
 
 extern "C" {
-// 0x8024D114 (8 bytes): fn_8024D114
-int fn_8024D114(const Object1* self) { return self->field64; }
+// 0x8024D114 (8 bytes): LoopStart__15SL_DigitalParmsFv
+int LoopStart__15SL_DigitalParmsFv(const Object1* self) { return self->field64; }
 }
 
 extern "C" {
-// 0x8024D11C (8 bytes): fn_8024D11C
-void fn_8024D11C(Object1* self, int value) { self->field64 = value; }
+// 0x8024D11C (8 bytes): LoopStart__15SL_DigitalParmsFUi
+void LoopStart__15SL_DigitalParmsFUi(Object1* self, int value) { self->field64 = value; }
 }
 
 extern "C" {
-// 0x8024D124 (8 bytes): fn_8024D124
-int fn_8024D124(const Object1* self) { return self->field68; }
+// 0x8024D124 (8 bytes): LoopEnd__15SL_DigitalParmsFv
+int LoopEnd__15SL_DigitalParmsFv(const Object1* self) { return self->field68; }
 }
 
 extern "C" {
-// 0x8024D12C (8 bytes): fn_8024D12C
-void fn_8024D12C(Object1* self, int value) { self->field68 = value; }
+// 0x8024D12C (8 bytes): LoopEnd__15SL_DigitalParmsFUi
+void LoopEnd__15SL_DigitalParmsFUi(Object1* self, int value) { self->field68 = value; }
 }
 
 extern "C" {
-// 0x8024D134 (8 bytes): fn_8024D134
-float fn_8024D134(const Object1* self) { return self->field72; }
+// 0x8024D134 (8 bytes): PlayChance__15SL_DigitalParmsFv
+float PlayChance__15SL_DigitalParmsFv(const Object1* self) { return self->field72; }
 }
 
 extern "C" {
-// 0x8024D13C (8 bytes): fn_8024D13C
-void fn_8024D13C(Object1* self, float value) { self->field72 = value; }
+// 0x8024D13C (8 bytes): PlayChance__15SL_DigitalParmsFf
+void PlayChance__15SL_DigitalParmsFf(Object1* self, float value) { self->field72 = value; }
 }
 
 extern "C" {
-// 0x8024D144 (8 bytes): fn_8024D144
-float fn_8024D144(const Object1* self) { return self->field76; }
+// 0x8024D144 (8 bytes): TimeValue__15SL_DigitalParmsFv
+float TimeValue__15SL_DigitalParmsFv(const Object1* self) { return self->field76; }
 }
 
 extern "C" {
-// 0x8024D14C (8 bytes): fn_8024D14C
-float fn_8024D14C(const Object1* self) { return self->field80; }
+// 0x8024D14C (8 bytes): TimeVariance__15SL_DigitalParmsFv
+float TimeVariance__15SL_DigitalParmsFv(const Object1* self) { return self->field80; }
 }
 
 extern "C" {
-// 0x8024D154 (8 bytes): fn_8024D154
-unsigned int fn_8024D154(const Object1* self) { return self->field84 & 0xFF; }
+// 0x8024D154 (8 bytes): Polyphony__15SL_DigitalParmsFv
+unsigned int Polyphony__15SL_DigitalParmsFv(const Object1* self) { return self->field84 & 0xFF; }
 }
 
 extern "C" {
-// 0x8024D15C (8 bytes): fn_8024D15C
-unsigned int fn_8024D15C(const Object1* self) { return self->field84; }
+// 0x8024D15C (8 bytes): PolyValue__15SL_DigitalParmsFv
+unsigned int PolyValue__15SL_DigitalParmsFv(const Object1* self) { return self->field84; }
 }
 
 extern "C" {
-// 0x8024D164 (24 bytes): fn_8024D164
-void fn_8024D164(Object1* self, unsigned int value) { self->field84 = (self->field84 & ~0xFF) | (value & 0xFF); }
+// 0x8024D164 (24 bytes): Polyphony__15SL_DigitalParmsFUi
+void Polyphony__15SL_DigitalParmsFUi(Object1* self, unsigned int value) { self->field84 = (self->field84 & ~0xFF) | (value & 0xFF); }
 }
 
 extern "C" {
-// 0x8024D17C (8 bytes): fn_8024D17C
-unsigned int fn_8024D17C(const Object1* self) { return (self->field84 >> 8) & 0xFF; }
+// 0x8024D17C (8 bytes): MaxPlayCount__15SL_DigitalParmsFv
+unsigned int MaxPlayCount__15SL_DigitalParmsFv(const Object1* self) { return (self->field84 >> 8) & 0xFF; }
 }
 
 extern "C" {
-// 0x8024D184 (24 bytes): fn_8024D184
-void fn_8024D184(Object1* self, unsigned int value) { self->field84 = (self->field84 & ~0xFF00) | ((value & 0xFF) << 8); }
+// 0x8024D184 (24 bytes): MaxPlayCount__15SL_DigitalParmsFUi
+void MaxPlayCount__15SL_DigitalParmsFUi(Object1* self, unsigned int value) { self->field84 = (self->field84 & ~0xFF00) | ((value & 0xFF) << 8); }
 }
 
 extern "C" {
-// 0x8024D19C (8 bytes): fn_8024D19C
-int fn_8024D19C(const Object1* self) { return self->field88; }
+// 0x8024D19C (8 bytes): Frequency__15SL_DigitalParmsFv
+int Frequency__15SL_DigitalParmsFv(const Object1* self) { return self->field88; }
 }
 
 extern "C" {
-// 0x8024D1A4 (8 bytes): fn_8024D1A4
-void fn_8024D1A4(Object1* self, int value) { self->field88 = value; }
+// 0x8024D1A4 (8 bytes): Frequency__15SL_DigitalParmsFUi
+void Frequency__15SL_DigitalParmsFUi(Object1* self, int value) { self->field88 = value; }
 }
 
 extern "C" {
-// 0x8024D1AC (8 bytes): fn_8024D1AC
-unsigned short fn_8024D1AC(const Object1* self) { return self->field92; }
+// 0x8024D1AC (8 bytes): BlockAlign__15SL_DigitalParmsFv
+unsigned short BlockAlign__15SL_DigitalParmsFv(const Object1* self) { return self->field92; }
 }
 
 extern "C" {
-// 0x8024D1B4 (8 bytes): fn_8024D1B4
-void fn_8024D1B4(Object1* self, unsigned short value) { self->field92 = value; }
+// 0x8024D1B4 (8 bytes): BlockAlign__15SL_DigitalParmsFUs
+void BlockAlign__15SL_DigitalParmsFUs(Object1* self, unsigned short value) { self->field92 = value; }
 }
 
 extern "C" {
-// 0x8024D1BC (120 bytes): fn_8024D1BC
-void fn_8024D1BC(Owner60* self, int flags) {
-    self->table = lbl_802B1D50;
+// 0x8024D1BC (120 bytes): __dt__14SL_StreamParmsFv
+void __dt__14SL_StreamParmsFv(Owner60* self, int flags) {
+    self->table = __vt__8SL_Parms;
     if (self->child) {
         delete self->child;
         self->child = 0;
@@ -826,8 +826,8 @@ void fn_8024D1BC(Owner60* self, int flags) {
 }
 
 extern "C" {
-// 0x8024D234 (76 bytes): fn_8024D234
-int fn_8024D234(const Owner60* self) {
+// 0x8024D234 (76 bytes): ParmSize__14SL_StreamParmsFv
+int ParmSize__14SL_StreamParmsFv(const Owner60* self) {
     int size;
     if (!self->child)
         size = 60;
@@ -838,39 +838,39 @@ int fn_8024D234(const Owner60* self) {
 }
 
 extern "C" {
-// 0x8024D280 (8 bytes): fn_8024D280
-float fn_8024D280(const Object2* self) { return self->field64; }
+// 0x8024D280 (8 bytes): TimeValue__14SL_StreamParmsFv
+float TimeValue__14SL_StreamParmsFv(const Object2* self) { return self->field64; }
 }
 
 extern "C" {
-// 0x8024D288 (8 bytes): fn_8024D288
-float fn_8024D288(const Object2* self) { return self->field68; }
+// 0x8024D288 (8 bytes): TimeVariance__14SL_StreamParmsFv
+float TimeVariance__14SL_StreamParmsFv(const Object2* self) { return self->field68; }
 }
 
 extern "C" {
-// 0x8024D290 (8 bytes): fn_8024D290
-int fn_8024D290(const Object2* self) { return self->field72; }
+// 0x8024D290 (8 bytes): Frequency__14SL_StreamParmsFv
+int Frequency__14SL_StreamParmsFv(const Object2* self) { return self->field72; }
 }
 
 extern "C" {
-// 0x8024D298 (8 bytes): fn_8024D298
-void fn_8024D298(Object2* self, int value) { self->field72 = value; }
+// 0x8024D298 (8 bytes): Frequency__14SL_StreamParmsFUi
+void Frequency__14SL_StreamParmsFUi(Object2* self, int value) { self->field72 = value; }
 }
 
 extern "C" {
-// 0x8024D2A0 (8 bytes): fn_8024D2A0
-unsigned short fn_8024D2A0(const Object2* self) { return self->field76; }
+// 0x8024D2A0 (8 bytes): BlockAlign__14SL_StreamParmsFv
+unsigned short BlockAlign__14SL_StreamParmsFv(const Object2* self) { return self->field76; }
 }
 
 extern "C" {
-// 0x8024D2A8 (8 bytes): fn_8024D2A8
-void fn_8024D2A8(Object2* self, unsigned short value) { self->field76 = value; }
+// 0x8024D2A8 (8 bytes): BlockAlign__14SL_StreamParmsFUs
+void BlockAlign__14SL_StreamParmsFUs(Object2* self, unsigned short value) { self->field76 = value; }
 }
 
 extern "C" {
-// 0x8024D2B0 (120 bytes): fn_8024D2B0
-void fn_8024D2B0(Owner60* self, int flags) {
-    self->table = lbl_802B1D50;
+// 0x8024D2B0 (120 bytes): __dt__16SL_SequenceParmsFv
+void __dt__16SL_SequenceParmsFv(Owner60* self, int flags) {
+    self->table = __vt__8SL_Parms;
     if (self->child) {
         delete self->child;
         self->child = 0;
@@ -881,14 +881,14 @@ void fn_8024D2B0(Owner60* self, int flags) {
 }
 
 extern "C" {
-// 0x8024D328 (8 bytes): fn_8024D328
-int fn_8024D328() { return 64; }
+// 0x8024D328 (8 bytes): ParmSize__16SL_SequenceParmsFv
+int ParmSize__16SL_SequenceParmsFv() { return 64; }
 }
 
 extern "C" {
-// 0x8024D330 (120 bytes): fn_8024D330
-void fn_8024D330(Owner60* self, int flags) {
-    self->table = lbl_802B1D50;
+// 0x8024D330 (120 bytes): __dt__12SL_ListParmsFv
+void __dt__12SL_ListParmsFv(Owner60* self, int flags) {
+    self->table = __vt__8SL_Parms;
     if (self->child) {
         delete self->child;
         self->child = 0;
@@ -899,88 +899,88 @@ void fn_8024D330(Owner60* self, int flags) {
 }
 
 extern "C" {
-// 0x8024D3A8 (8 bytes): fn_8024D3A8
-int fn_8024D3A8() { return 72; }
+// 0x8024D3A8 (8 bytes): ParmSize__12SL_ListParmsFv
+int ParmSize__12SL_ListParmsFv() { return 72; }
 }
 
 extern "C" {
-// 0x8024D3B0 (8 bytes): fn_8024D3B0
-int fn_8024D3B0(const Object3* self) { return self->field64; }
+// 0x8024D3B0 (8 bytes): NumItems__12SL_ListParmsFv
+int NumItems__12SL_ListParmsFv(const Object3* self) { return self->field64; }
 }
 
 extern "C" {
-// 0x8024D3B8 (8 bytes): fn_8024D3B8
-int fn_8024D3B8(const Object3* self) { return self->field68; }
+// 0x8024D3B8 (8 bytes): NumVars__12SL_ListParmsFv
+int NumVars__12SL_ListParmsFv(const Object3* self) { return self->field68; }
 }
 
 extern "C" {
-// 0x8024D3C0 (8 bytes): fn_8024D3C0
-float fn_8024D3C0(const Object3* self) { return self->field72; }
+// 0x8024D3C0 (8 bytes): TimeValue__12SL_ListParmsFv
+float TimeValue__12SL_ListParmsFv(const Object3* self) { return self->field72; }
 }
 
 extern "C" {
-// 0x8024D3C8 (8 bytes): fn_8024D3C8
-float fn_8024D3C8(const Object3* self) { return self->field76; }
+// 0x8024D3C8 (8 bytes): TimeVariance__12SL_ListParmsFv
+float TimeVariance__12SL_ListParmsFv(const Object3* self) { return self->field76; }
 }
 
 extern "C" {
-// 0x8024D3D0 (8 bytes): fn_8024D3D0
-void fn_8024D3D0(Object3* self, int value) { self->field64 = value; }
+// 0x8024D3D0 (8 bytes): NumItems__12SL_ListParmsFUi
+void NumItems__12SL_ListParmsFUi(Object3* self, int value) { self->field64 = value; }
 }
 
 extern "C" {
-// 0x8024D3D8 (8 bytes): fn_8024D3D8
-void fn_8024D3D8(Object3* self, int value) { self->field68 = value; }
+// 0x8024D3D8 (8 bytes): NumVars__12SL_ListParmsFUi
+void NumVars__12SL_ListParmsFUi(Object3* self, int value) { self->field68 = value; }
 }
 
 extern "C" {
-// 0x8024D3E0 (8 bytes): fn_8024D3E0
-void fn_8024D3E0(Object3* self, float value) { self->field72 = value; }
+// 0x8024D3E0 (8 bytes): TimeValue__12SL_ListParmsFf
+void TimeValue__12SL_ListParmsFf(Object3* self, float value) { self->field72 = value; }
 }
 
 extern "C" {
-// 0x8024D3E8 (8 bytes): fn_8024D3E8
-void fn_8024D3E8(Object3* self, float value) { self->field76 = value; }
+// 0x8024D3E8 (8 bytes): TimeVariance__12SL_ListParmsFf
+void TimeVariance__12SL_ListParmsFf(Object3* self, float value) { self->field76 = value; }
 }
 
 extern "C" {
-// 0x8024D3F0 (8 bytes): fn_8024D3F0
-unsigned int fn_8024D3F0(const Object3* self) { return self->field80 & 0xFF; }
+// 0x8024D3F0 (8 bytes): Polyphony__12SL_ListParmsFv
+unsigned int Polyphony__12SL_ListParmsFv(const Object3* self) { return self->field80 & 0xFF; }
 }
 
 extern "C" {
-// 0x8024D3F8 (8 bytes): fn_8024D3F8
-unsigned int fn_8024D3F8(const Object3* self) { return self->field80; }
+// 0x8024D3F8 (8 bytes): PolyValue__12SL_ListParmsFv
+unsigned int PolyValue__12SL_ListParmsFv(const Object3* self) { return self->field80; }
 }
 
 extern "C" {
-// 0x8024D400 (24 bytes): fn_8024D400
-void fn_8024D400(Object3* self, unsigned int value) { self->field80 = (self->field80 & ~0xFF) | (value & 0xFF); }
+// 0x8024D400 (24 bytes): Polyphony__12SL_ListParmsFUi
+void Polyphony__12SL_ListParmsFUi(Object3* self, unsigned int value) { self->field80 = (self->field80 & ~0xFF) | (value & 0xFF); }
 }
 
 extern "C" {
-// 0x8024D418 (8 bytes): fn_8024D418
-unsigned int fn_8024D418(const Object3* self) { return (self->field80 >> 8) & 0xFF; }
+// 0x8024D418 (8 bytes): MaxPlayCount__12SL_ListParmsFv
+unsigned int MaxPlayCount__12SL_ListParmsFv(const Object3* self) { return (self->field80 >> 8) & 0xFF; }
 }
 
 extern "C" {
-// 0x8024D420 (24 bytes): fn_8024D420
-void fn_8024D420(Object3* self, unsigned int value) { self->field80 = (self->field80 & ~0xFF00) | ((value & 0xFF) << 8); }
+// 0x8024D420 (24 bytes): MaxPlayCount__12SL_ListParmsFUi
+void MaxPlayCount__12SL_ListParmsFUi(Object3* self, unsigned int value) { self->field80 = (self->field80 & ~0xFF00) | ((value & 0xFF) << 8); }
 }
 
 extern "C" {
-// 0x8024D438 (52 bytes): fn_8024D438
-extern void* lbl_802B17B0[];
-void fn_8024D438(Object60* self, int flags) {
-    self->table = lbl_802B17B0;
+// 0x8024D438 (52 bytes): __dt__11SL_ParmsMicFv
+extern void* __vt__11SL_ParmsMic[];
+void __dt__11SL_ParmsMicFv(Object60* self, int flags) {
+    self->table = __vt__11SL_ParmsMic;
     if (flags & 1)
         __builtin_delete(self);
 }
 }
 
 extern "C" {
-// 0x8024D46C (8 bytes): fn_8024D46C
-int fn_8024D46C() { return 60; }
+// 0x8024D46C (8 bytes): ParmSize__11SL_ParmsMicFv
+int ParmSize__11SL_ParmsMicFv() { return 60; }
 }
 
 extern "C" {

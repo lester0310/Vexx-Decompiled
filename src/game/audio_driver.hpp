@@ -220,11 +220,11 @@ public:
     // 52: virtual table
     void Load3DParmsFromBuffer(const char* buffer);
     virtual ~SL_3DParms();
-    virtual int BufferSize();
+    virtual int ParmSize();
 };
 
 // The parameters of an object as they are in the file. Each type of object has its own class.
-class DigitalParms : public CGameClassAllocator {
+class SL_Parms : public CGameClassAllocator {
 public:
     int priority;  // 4
     float volume;  // 8, a factor
@@ -241,86 +241,86 @@ public:
     int field52;
     SL_3DParms* parms3D;  // 56
     // 60: virtual table
-    inline DigitalParms(const char* buffer);
-    virtual ~DigitalParms();
-    virtual int BufferSize();
-    virtual int Loops();
-    virtual void SetLoops(int);
-    virtual int slot5();
-    virtual void slot6(int);
-    virtual int slot7();
-    virtual void slot8(int);
-    virtual int SampleRate();
-    virtual void SetSampleRate(int);
-    virtual float slot11();
-    virtual void slot12(float);
-    virtual float slot13();
-    virtual void slot14(float);
-    virtual float slot15();
-    virtual void slot16(float);
-    virtual float slot17();
-    virtual void slot18(float);
-    virtual int slot19();
-    virtual void slot20(int);
-    virtual float slot21();
-    virtual void slot22(float);
-    virtual float slot23();
-    virtual void slot24(float);
-    virtual float Parm7();
-    virtual void slot26(float);
-    virtual float Parm8();
-    virtual void slot28(float);
-    virtual float Parm9();
-    virtual void slot30(float);
-    virtual int slot31();
-    virtual void slot32(int);
-    virtual int MaximumInstances();
-    virtual int slot34();
-    virtual void slot35(int);
-    virtual int NumberOfItems();
-    virtual void SetNumberOfItems(int);
-    virtual int NumberOfVariances();
-    virtual void SetNumberOfVariances(int);
-    virtual int InterleaveSize();
-    virtual void SetInterleaveSize(int);
-    virtual int slot42();
+    inline SL_Parms(const char* buffer);
+    virtual ~SL_Parms();
+    virtual int ParmSize();
+    virtual int LoopCount();
+    virtual void LoopCount(int);
+    virtual int LoopStart();
+    virtual void LoopStart(int);
+    virtual int LoopEnd();
+    virtual void LoopEnd(int);
+    virtual int Frequency();
+    virtual void Frequency(int);
+    virtual float MinDistance();
+    virtual void MinDistance(float);
+    virtual float MaxDistance();
+    virtual void MaxDistance(float);
+    virtual float InnerAngle();
+    virtual void InnerAngle(float);
+    virtual float OuterAngle();
+    virtual void OuterAngle(float);
+    virtual int OuterVolume();
+    virtual void OuterVolume(int);
+    virtual float Occlusion();
+    virtual void Occlusion(float);
+    virtual float Obstruction();
+    virtual void Obstruction(float);
+    virtual float PlayChance();
+    virtual void PlayChance(float);
+    virtual float TimeValue();
+    virtual void TimeValue(float);
+    virtual float TimeVariance();
+    virtual void TimeVariance(float);
+    virtual int Polyphony();
+    virtual void Polyphony(int);
+    virtual int PolyValue();
+    virtual int MaxPlayCount();
+    virtual void MaxPlayCount(int);
+    virtual int NumItems();
+    virtual void NumItems(int);
+    virtual int NumVars();
+    virtual void NumVars(int);
+    virtual int BlockAlign();
+    virtual void BlockAlign(int);
+    virtual int SampleFmt();
 };
-class StreamParms : public DigitalParms {
+class SL_StreamParms : public SL_Parms {
 public:
     int parms64[2];
     int sampleRate;             // 72
     unsigned short interleave;  // 76
-    inline StreamParms(const char* buffer, bool is3D, const char* buffer3D);
-    virtual ~StreamParms();
+    inline SL_StreamParms(const char* buffer, bool is3D, const char* buffer3D);
+    virtual ~SL_StreamParms();
 };
-class SampleParms : public DigitalParms {
+class SL_DigitalParms : public SL_Parms {
 public:
     int parms64[6];
     int sampleRate;             // 88
     unsigned short interleave;  // 92
-    inline SampleParms(const char* buffer, bool is3D, const char* buffer3D);
-    virtual ~SampleParms();
+    inline SL_DigitalParms(const char* buffer, bool is3D, const char* buffer3D);
+    virtual ~SL_DigitalParms();
 };
-class Type64Parms : public DigitalParms {
+class SL_SequenceParms : public SL_Parms {
 public:
     int parms64[3];
-    inline Type64Parms(const char* buffer);
-    virtual ~Type64Parms();
+    inline SL_SequenceParms(const char* buffer);
+    virtual ~SL_SequenceParms();
 };
-class ListParms : public DigitalParms {
+class SL_ListParms : public SL_Parms {
 public:
     int numberOfItems;
     int numberOfVariances;
     int parms72[3];
-    inline ListParms(const char* buffer);
-    virtual ~ListParms();
+    inline SL_ListParms(const char* buffer);
+    virtual ~SL_ListParms();
 };
-class Type136Parms {
+class SL_ParmsMic {
 public:
     int parms[15];
     // 60: virtual table
-    inline Type136Parms(const char* buffer);
-    virtual ~Type136Parms();
+    inline SL_ParmsMic(const char* buffer);
+    virtual ~SL_ParmsMic();
 };
 
 // One controller value that can change the playback, with its limit.
@@ -396,7 +396,7 @@ public:
     int field16;
     ChannelData* channels;  // 20
     ItemHeader header;      // 24
-    DigitalParms* parms;    // 48
+    SL_Parms* parms;    // 48
     int references;
     int users;
     int fileOffset;  // 60

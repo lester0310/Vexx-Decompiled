@@ -47,7 +47,7 @@ enum {
 
 // Kind of transfer to sound memory: 5 for an object whose parameter 52 is set, else 3.
 inline char SoundMemoryTransferKind(ItemObject* object) {
-    if (!object->parms->Loops()) return 3;
+    if (!object->parms->LoopCount()) return 3;
     return 5;
 }
 

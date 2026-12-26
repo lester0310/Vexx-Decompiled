@@ -126,10 +126,10 @@ int AudioInstance::Destroy(bool deleteThis) {
             case ITEM_LIST_130:
             case ITEM_TYPE_135:
             case ITEM_LIST_138: {
-                DigitalParms* parms = object->parms;
+                SL_Parms* parms = object->parms;
                 char* numbers = reinterpret_cast<char*>(table);
-                int items = parms->NumberOfItems();
-                int variances = parms->NumberOfVariances();
+                int items = parms->NumItems();
+                int variances = parms->NumVars();
                 int offset = variances * sizeof(VARIANCE_IDVAL);
                 int stride = variances + 1;
                 if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
@@ -187,7 +187,7 @@ int AudioInstance::Play(int newChannel, bool force) {
         channel = newChannel;
         return AUDIO_LOADING;
     }
-    if (header->type != ITEM_TYPE_136 && object->parms->slot34() && object->Users() >= object->parms->slot34()) return AUDIO_TOO_MANY_USERS;
+    if (header->type != ITEM_TYPE_136 && object->parms->MaxPlayCount() && object->Users() >= object->parms->MaxPlayCount()) return AUDIO_TOO_MANY_USERS;
     switch (object->header.type) {
     case ITEM_SAMPLE:
     case ITEM_TYPE_16:
@@ -198,14 +198,14 @@ int AudioInstance::Play(int newChannel, bool force) {
     if (playState != PLAY_STOPPED) {
         switch (object->header.type) {
         case ITEM_SAMPLE:
-            if (!object->parms->slot31()) return AUDIO_STILL_PLAYING;
+            if (!object->parms->Polyphony()) return AUDIO_STILL_PLAYING;
             StartPlayback(false);
             return channel;
         case ITEM_LIST_128:
         case ITEM_LIST_129:
         case ITEM_LIST_130:
         case ITEM_LIST_131:
-            if (!object->parms->slot31()) return AUDIO_STILL_PLAYING;
+            if (!object->parms->Polyphony()) return AUDIO_STILL_PLAYING;
             QueueInstance(channel, false, 0);
             StartPlayback(true);
             return channel;
@@ -275,7 +275,7 @@ int AudioInstance::StartPlayback(bool force) {
     int result = 0;
     if (object->state != ITEM_LOADED || object->header.type == ITEM_INVALID) return 0;
     if (object->header.type != ITEM_TYPE_136) {
-        DigitalParms* volumeParms = object->parms;
+        SL_Parms* volumeParms = object->parms;
         if (volumeParms->volumeVariance != 0.0f) {
             float value = volumeParms->volume;
             if (volumeParms->volumeVariance >= 0.02f) {
@@ -288,7 +288,7 @@ int AudioInstance::StartPlayback(bool force) {
             }
             SetModulatorValue(PARM_VOLUME, value, true);
         }
-        DigitalParms* pitchParms = object->parms;
+        SL_Parms* pitchParms = object->parms;
         if (pitchParms->pitchVariance != 0.0f) {
             float value = pitchParms->pitch;
             if (pitchParms->pitchVariance >= 2.0f && pitchParms->pitchStep > 1.0f) {
@@ -298,11 +298,11 @@ int AudioInstance::StartPlayback(bool force) {
             }
             SetModulatorValue(PARM_PITCH, value, true);
         }
-        DigitalParms* panParms = object->parms;
+        SL_Parms* panParms = object->parms;
         if (panParms->panVariance != 0.0f) {
             SetModulatorValue(PARM_PAN, RandomValue(panParms->pan, panParms->panVariance, 100.0f, -100.0f), true);
         }
-        DigitalParms* positionParms = object->parms;
+        SL_Parms* positionParms = object->parms;
         if (positionParms->panPositionVariance != 0.0f) {
             SetModulatorValue(PARM_2, RandomValue(positionParms->panPosition, positionParms->panPositionVariance, 100.0f, -100.0f), true);
         }
@@ -616,10 +616,10 @@ void AudioInstance::PlayInstancesAtStop() {
     case ITEM_LIST_129:
     case ITEM_LIST_130:
     case ITEM_LIST_131: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
-        int items = parms->NumberOfItems();
-        int variances = parms->NumberOfVariances();
+        int items = parms->NumItems();
+        int variances = parms->NumVars();
         int offset = variances * sizeof(VARIANCE_IDVAL);
         int stride = variances + 1;
         if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130) stride++;
@@ -711,11 +711,11 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
             playState = PLAY_QUEUED_AGAIN;
         break;
     case ITEM_TYPE_135: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         SequencePosition* current = 0;
         char* numbers = reinterpret_cast<char*>(table);
-        int items = parms->NumberOfItems();
-        int variances = parms->NumberOfVariances();
+        int items = parms->NumItems();
+        int variances = parms->NumVars();
         VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
         int stride = (variances + 2) * sizeof(int);
         int offset = variances * sizeof(VARIANCE_IDVAL);
@@ -758,10 +758,10 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
     case ITEM_LIST_138: {
         InstanceList* list = new InstanceList;
         children = list;
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
-        int items = parms->NumberOfItems();
-        int variances = parms->NumberOfVariances();
+        int items = parms->NumItems();
+        int variances = parms->NumVars();
         int stride = (variances + 1) * sizeof(int);
         if (items > 0) {
             int offset = variances * sizeof(VARIANCE_IDVAL);
@@ -813,11 +813,11 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
             playState = PLAY_QUEUED;
         break;
     case ITEM_LIST_128: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
         if (parms) {
-            int items = parms->NumberOfItems();
-            int variances = parms->NumberOfVariances();
+            int items = parms->NumItems();
+            int variances = parms->NumVars();
             int stride = (variances + 1) * sizeof(int);
             if (items > 0) {
                 VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(numbers);
@@ -872,12 +872,12 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
         break;
     }
     case ITEM_LIST_130: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
         if (parms) {
             bool weighted = false;
-            int items = parms->NumberOfItems();
-            int variances = parms->NumberOfVariances();
+            int items = parms->NumItems();
+            int variances = parms->NumVars();
             VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
             int offset = variances * sizeof(VARIANCE_IDVAL);
             int stride = (variances + 2) * sizeof(int);
@@ -992,12 +992,12 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
         break;
     }
     case ITEM_LIST_129: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
         if (parms) {
             bool weighted = false;
-            int items = parms->NumberOfItems();
-            int variances = parms->NumberOfVariances();
+            int items = parms->NumItems();
+            int variances = parms->NumVars();
             VARIANCE_IDVAL* wanted = reinterpret_cast<VARIANCE_IDVAL*>(table);
             int stride = (variances + 2) * sizeof(int);
             int offset = variances * sizeof(VARIANCE_IDVAL);
@@ -1089,14 +1089,14 @@ void AudioInstance::QueueInstance(int newChannel, bool again, void* started) {
 
 // 0x8013EDE0 (1564 bytes): the object is loaded: makes the table of a list and loads its items, or prepares the playback of a sound
 void AudioInstance::PostLoadOperations(bool reloaded) {
-    if (object->Info()->type != ITEM_TYPE_136) copies = object->parms->slot31();
+    if (object->Info()->type != ITEM_TYPE_136) copies = object->parms->Polyphony();
     switch (object->Info()->type) {
     case ITEM_LIST_138:
         if (!reloaded) {
-            DigitalParms* parms = object->parms;
+            SL_Parms* parms = object->parms;
             char* numbers = object->data;
-            int items = parms->NumberOfItems();
-            int variances = parms->NumberOfVariances();
+            int items = parms->NumItems();
+            int variances = parms->NumVars();
             int stride = variances + 1;
             int offset = variances * sizeof(VARIANCE_IDVAL);
             stride *= sizeof(int);
@@ -1119,11 +1119,11 @@ void AudioInstance::PostLoadOperations(bool reloaded) {
         }
         break;
     case ITEM_TYPE_135: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         AudioInstance* first = 0;
         char* numbers = object->data;
-        int items = parms->NumberOfItems();
-        int variances = parms->NumberOfVariances();
+        int items = parms->NumItems();
+        int variances = parms->NumVars();
         int stride = variances + 2;
         int offset = variances * sizeof(VARIANCE_IDVAL);
         stride *= sizeof(int);
@@ -1156,10 +1156,10 @@ void AudioInstance::PostLoadOperations(bool reloaded) {
     case ITEM_LIST_130:
     case ITEM_LIST_131:
         if (!reloaded) {
-            DigitalParms* parms = object->parms;
+            SL_Parms* parms = object->parms;
             char* numbers = object->data;
-            int items = parms->NumberOfItems();
-            int variances = parms->NumberOfVariances();
+            int items = parms->NumItems();
+            int variances = parms->NumVars();
             int offset = variances * sizeof(VARIANCE_IDVAL);
             int stride = variances + 1;
             if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130) stride++;
@@ -1728,11 +1728,11 @@ int AudioInstance::SetModulatorValue(AAA_PARM_NAME parm, float value, bool now) 
         case ITEM_TYPE_135:
         case ITEM_LIST_138: {
             if (parm == PARM_8 || parm == PARM_9) break;
-            DigitalParms* parms = object->parms;
+            SL_Parms* parms = object->parms;
             char* numbers = reinterpret_cast<char*>(table);
-            int variances = parms->NumberOfVariances();
+            int variances = parms->NumVars();
             int stride = variances + 1;
-            int items = parms->NumberOfItems();
+            int items = parms->NumItems();
             if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
             numbers += variances * sizeof(VARIANCE_IDVAL);
             stride *= sizeof(int);
@@ -1768,12 +1768,12 @@ int AudioInstance::SetVariance(int id, int value, int* occurrence, bool) {
     case ITEM_LIST_131:
     case ITEM_TYPE_135:
     case ITEM_LIST_138: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         bool changed = false;
         char* numbers = reinterpret_cast<char*>(table);
-        int variances = parms->NumberOfVariances();
+        int variances = parms->NumVars();
         int stride = variances + 1;
-        int items = parms->NumberOfItems();
+        int items = parms->NumItems();
         bool found = false;
         if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
         stride *= sizeof(int);
@@ -1967,10 +1967,10 @@ int AudioInstance::Restore3DDefaultModulatorValue(AAA_3DPARM_NAME parm) {
     case ITEM_LIST_130:
     case ITEM_LIST_131:
     case ITEM_TYPE_135: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
-        int items = parms->NumberOfItems();
-        int variances = parms->NumberOfVariances();
+        int items = parms->NumItems();
+        int variances = parms->NumVars();
         int offset = variances * sizeof(VARIANCE_IDVAL);
         int stride = variances + 1;
         if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
@@ -2009,11 +2009,11 @@ int AudioInstance::RestoreDefaultModulatorValue(AAA_PARM_NAME parm) {
         case ITEM_LIST_129:
         case ITEM_LIST_130:
         case ITEM_LIST_131: {
-            DigitalParms* parms = object->parms;
+            SL_Parms* parms = object->parms;
             char* numbers = reinterpret_cast<char*>(table);
-            int variances = parms->NumberOfVariances();
+            int variances = parms->NumVars();
             int stride = variances + 1;
-            int items = parms->NumberOfItems();
+            int items = parms->NumItems();
             if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130) stride++;
             numbers += variances * sizeof(VARIANCE_IDVAL);
             stride *= sizeof(int);
@@ -2031,23 +2031,23 @@ int AudioInstance::RestoreDefaultModulatorValue(AAA_PARM_NAME parm) {
             if (object->header.flags & ITEM_HAS_PAN) SetModulatorValue(PARM_2, 0.0f, true);
             break;
         case PARM_PITCH: SetModulatorValue(PARM_PITCH, 0.0f, true); break;
-        case PARM_LOOPS: SetLoops(object->parms->Loops()); break;
+        case PARM_LOOPS: SetLoops(object->parms->LoopCount()); break;
         case PARM_6: SetItemFlag2(object, object->Info()->flags & ITEM_FLAG_2); break;
-        case PARM_7: SetModulatorValue(PARM_7, object->parms->Parm7(), false); break;
-        case PARM_8: SetModulatorValue(PARM_8, object->parms->Parm8(), false); break;
+        case PARM_7: SetModulatorValue(PARM_7, object->parms->PlayChance(), false); break;
+        case PARM_8: SetModulatorValue(PARM_8, object->parms->TimeValue(), false); break;
         // The original sets parameter 8 here, not 9.
-        case PARM_9: SetModulatorValue(PARM_8, object->parms->Parm9(), false); break;
+        case PARM_9: SetModulatorValue(PARM_8, object->parms->TimeVariance(), false); break;
         case PARM_11: SetModulatorValue(PARM_11, object->parms->parm11, false); break;
         case PARM_ALL:
             SetModulatorValue(PARM_VOLUME, 1.0f, true);
             SetModulatorValue(PARM_PAN, 0.0f, true);
             if (object->header.flags & ITEM_HAS_PAN) SetModulatorValue(PARM_2, 0.0f, true);
             SetModulatorValue(PARM_PITCH, 0.0f, true);
-            SetLoops(object->parms->Loops());
+            SetLoops(object->parms->LoopCount());
             SetItemFlag2(object, object->Info()->flags & ITEM_FLAG_2);
-            SetModulatorValue(PARM_7, object->parms->Parm7(), false);
-            SetModulatorValue(PARM_8, object->parms->Parm8(), false);
-            SetModulatorValue(PARM_9, object->parms->Parm9(), false);
+            SetModulatorValue(PARM_7, object->parms->PlayChance(), false);
+            SetModulatorValue(PARM_8, object->parms->TimeValue(), false);
+            SetModulatorValue(PARM_9, object->parms->TimeVariance(), false);
             SetModulatorValue(PARM_11, object->parms->parm11, false);
             SetModulatorValue(PARM_12, object->parms->parm12, false);
             break;
@@ -2115,11 +2115,11 @@ int AudioInstance::Set3DParameterModulatorValue(AAA_3DPARM_NAME parm, void* valu
         case ITEM_LIST_129:
         case ITEM_LIST_130:
         case ITEM_LIST_131: {
-            DigitalParms* parms = object->parms;
+            SL_Parms* parms = object->parms;
             char* numbers = reinterpret_cast<char*>(table);
-            int variances = parms->NumberOfVariances();
+            int variances = parms->NumVars();
             int stride = variances + 1;
-            int items = parms->NumberOfItems();
+            int items = parms->NumItems();
             if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130) stride++;
             numbers += variances * sizeof(VARIANCE_IDVAL);
             stride *= sizeof(int);
@@ -2172,10 +2172,10 @@ int AudioInstance::FillEligibleList() {
     }
     InstanceList* eligible = lists->eligible;
     if (object->Info()->type == ITEM_LIST_131) {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
-        int items = parms->NumberOfItems();
-        int variances = parms->NumberOfVariances();
+        int items = parms->NumItems();
+        int variances = parms->NumVars();
         int offset = variances * sizeof(VARIANCE_IDVAL);
         int stride = (variances + 1) * sizeof(int);
         eligible->clear();
@@ -2273,10 +2273,10 @@ int AudioInstance::FillPlayingList(int channel, void* started) {
 // 0x80142BA0 (584 bytes): unloads the items that do not fit the variances and loads those that do
 void AudioInstance::ResetListContentsBasedOnVariance() {
     char* numbers = reinterpret_cast<char*>(table);
-    DigitalParms* parms = object->parms;
-    int variances = parms->NumberOfVariances();
+    SL_Parms* parms = object->parms;
+    int variances = parms->NumVars();
     int stride = variances + 1;
-    int items = parms->NumberOfItems();
+    int items = parms->NumItems();
     if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
     stride *= sizeof(int);
     int offset = variances * sizeof(VARIANCE_IDVAL);
@@ -2334,10 +2334,10 @@ bool AudioInstance::AllPartsLoaded() {
     case ITEM_TYPE_135:
     case ITEM_LIST_138: {
         char* numbers = reinterpret_cast<char*>(table);
-        DigitalParms* parms = object->parms;
-        int variances = parms->NumberOfVariances();
+        SL_Parms* parms = object->parms;
+        int variances = parms->NumVars();
         int stride = variances + 1;
-        int items = parms->NumberOfItems();
+        int items = parms->NumItems();
         if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
         int offset = variances * sizeof(VARIANCE_IDVAL);
         stride *= sizeof(int);
@@ -2360,11 +2360,11 @@ bool AudioInstance::InstanceWillLoopForever() {
     case ITEM_LIST_130:
     case ITEM_LIST_131:
     case ITEM_TYPE_135: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
-        int variances = parms->NumberOfVariances();
+        int variances = parms->NumVars();
         int stride = variances + 1;
-        int items = parms->NumberOfItems();
+        int items = parms->NumItems();
         if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
         int offset = variances * sizeof(VARIANCE_IDVAL);
         stride *= sizeof(int);
@@ -2386,11 +2386,11 @@ int AudioInstance::IsNOTPrecacheCandidate() {
     case ITEM_LIST_129:
     case ITEM_LIST_130:
     case ITEM_LIST_131: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
-        int variances = parms->NumberOfVariances();
+        int variances = parms->NumVars();
         int stride = variances + 1;
-        int items = parms->NumberOfItems();
+        int items = parms->NumItems();
         if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130 || object->Info()->type == ITEM_TYPE_135) stride++;
         int offset = variances * sizeof(VARIANCE_IDVAL);
         stride *= sizeof(int);
@@ -2409,8 +2409,8 @@ AudioInstance* AudioInstance::GetProxyInstance() {
     AudioInstance* base = BaseParentInstance();
     if (base->object->header.type != ITEM_LIST_138 && base->object->header.type != ITEM_TYPE_135) return 0;
     int* numbers = base->table;
-    DigitalParms* parms = base->object->parms;
-    int variances = parms->NumberOfVariances();
+    SL_Parms* parms = base->object->parms;
+    int variances = parms->NumVars();
     int stride = variances + 1;
     switch (base->object->header.type) {
     case ITEM_LIST_129:
@@ -2435,11 +2435,11 @@ int AudioInstance::fn_80143180(void* status) {
     case ITEM_LIST_131:
     case ITEM_TYPE_135:
     case ITEM_LIST_138: {
-        DigitalParms* parms = object->parms;
+        SL_Parms* parms = object->parms;
         char* numbers = reinterpret_cast<char*>(table);
-        int variances = parms->NumberOfVariances();
+        int variances = parms->NumVars();
         int stride = variances + 1;
-        int items = parms->NumberOfItems();
+        int items = parms->NumItems();
         if (object->Info()->type == ITEM_LIST_129 || object->Info()->type == ITEM_LIST_130) stride++;
         int offset = variances * sizeof(VARIANCE_IDVAL);
         stride *= sizeof(int);
@@ -2493,7 +2493,7 @@ int AudioInstance::GetObjectStauts(AAA_OBJECTSTATUS* status) {
 
 // 0x80143488 (108 bytes): after this, all items of the list fit
 void AudioInstance::ResetListVariance() {
-    int variances = object->parms->NumberOfVariances();
+    int variances = object->parms->NumVars();
     VARIANCE_IDVAL* variance = reinterpret_cast<VARIANCE_IDVAL*>(table);
     for (int i = 0; i < variances; i++) variance[i].value = 0;
 }

@@ -9073,31 +9073,31 @@
   ],
   [
    "_vt.10SL_3DParms",
-   "lbl_802B1EB0"
+   "__vt__10SL_3DParms"
   ],
   [
-   "_vt.11SampleParms",
-   "lbl_802B1BF0"
+   "_vt.15SL_DigitalParms",
+   "__vt__15SL_DigitalParms"
   ],
   [
-   "_vt.11StreamParms",
-   "lbl_802B1A90"
+   "_vt.14SL_StreamParms",
+   "__vt__14SL_StreamParms"
   ],
   [
-   "_vt.11Type64Parms",
-   "lbl_802B1930"
+   "_vt.16SL_SequenceParms",
+   "__vt__16SL_SequenceParms"
   ],
   [
-   "_vt.12DigitalParms",
-   "lbl_802B1D50"
+   "_vt.8SL_Parms",
+   "__vt__8SL_Parms"
   ],
   [
-   "_vt.12Type136Parms",
-   "lbl_802B17B0"
+   "_vt.11SL_ParmsMic",
+   "__vt__11SL_ParmsMic"
   ],
   [
-   "_vt.9ListParms",
-   "lbl_802B17D0"
+   "_vt.12SL_ListParms",
+   "__vt__12SL_ListParms"
   ],
   [
    "push_back__t11AudioVector1Z11DiskRequestRC11DiskRequest",

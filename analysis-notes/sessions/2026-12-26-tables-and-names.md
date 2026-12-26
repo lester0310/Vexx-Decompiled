@@ -73,7 +73,9 @@ Among the lost names are all small templates (`max<i>__5x_stdFRCiRCi`, `find<...
 
 - Tables without a name were identified by the constructor or destructor that stores them (`tabs.py`); then their slots gave the names of the functions (`vt2.py`, which also aligns tables of different length by the slots that are known).
 - The states of `CMiniGameReferee` are `CStatePlayRound`, `CStateEndRound` and `CStateEndGame`; `CInitialPositionBackDrop` is the spelling of the PS2 build. The sources use these names now.
-- Tables that still have no name: 0x802A9F88, 0x802AA758 and 0x802AA7F0 (memory of the resources), 0x802B1688 (a part of `CDefraggingMemoryManager`?), 0x802B17B0-0x802B1EB0 (`SL_...Parms`, seven classes of the audio library: `ParmSize` tells
-  them apart), 0x802B1ED0, 0x802B4860 and 0x802B4B80 (cinema AIs of Vexx), 0x802B5830.
+- Tables that still have no name: 0x802A9F88, 0x802AA758 and 0x802AA7F0 (memory of the resources), 0x802B1688 (a part of `CDefraggingMemoryManager`?), 0x802B1ED0, 0x802B4860 and 0x802B4B80 (cinema AIs of Vexx), 0x802B5830.
 
-Next: the `SL_...Parms` tables, whose five large tables have 42 slots each, then the container copies whose callers have no name in the PS2 build.
+- **The parameters of sounds** (90 functions, 7 tables): `SL_Parms` and its classes `SL_DigitalParms` (a sample), `SL_StreamParms`, `SL_ListParms`, `SL_SequenceParms`, `SL_ParmsMic`, and `SL_3DParms`. Which of the 42 slots a class replaces is the same as in the
+  PS2 build, so each table has only one fit. `audio_driver.hpp` uses the names (`LoopCount`, `Frequency`, `Polyphony`, `MaxPlayCount` and so on).
+
+Next: the container copies whose callers have no name in the PS2 build, and the tables above.

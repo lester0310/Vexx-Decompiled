@@ -585,7 +585,7 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
                     stream->segment = segment;
                     stream->mode = STREAM_PLAYING;
                 } else {
-                    unsigned int interleave = stream->instance->object->parms->InterleaveSize();
+                    unsigned int interleave = stream->instance->object->parms->BlockAlign();
                     unsigned int stride = interleave * count;
                     int blocks = stream->buffered / count / interleave;
                     char* source = stream->buffer + interleave * i;
@@ -659,7 +659,7 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
                     OSRestoreInterrupts(enabled);
                 }
             } else {
-                unsigned int interleave = stream->instance->object->parms->InterleaveSize();
+                unsigned int interleave = stream->instance->object->parms->BlockAlign();
                 unsigned int stride = interleave * count;
                 int blocks = stream->buffered / count / interleave;
                 char* source = stream->buffer + interleave * i;
@@ -773,9 +773,9 @@ int PlatformPlaySound__FP13AudioInstancei(AudioInstance* instance, int copy) {
     int index = copy;
     int i;
     if (!instance->voices) return AUDIO_FAILED;
-    if (instance->object->parms->slot34()) {
+    if (instance->object->parms->MaxPlayCount()) {
         int users = instance->object->users;
-        if (users >= instance->object->parms->slot34() + 1) return AUDIO_TOO_MANY_USERS;
+        if (users >= instance->object->parms->MaxPlayCount() + 1) return AUDIO_TOO_MANY_USERS;
     }
     SelectCopy(instance, &index);
     ItemHeader* header = &instance->object->header;
@@ -1059,7 +1059,7 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
                 AudioDriver::DriverPointer->CategoryGetModulatorValue(header->category, PARM_PITCH, &categoryPitch);
                 rate += categoryPitch;
                 rate = x_pow__Fff(2.0f, rate / 1200.0f);
-                rate *= static_cast<unsigned int>(instance->object->parms->SampleRate());
+                rate *= static_cast<unsigned int>(instance->object->parms->Frequency());
                 VoiceRate source;
                 source.ratioHigh = static_cast<int>(rate / 32000.0f);
                 source.ratioLow = static_cast<int>((rate / 32000.0f - static_cast<unsigned int>(source.ratioHigh)) * 65535.0f);
@@ -1212,8 +1212,8 @@ int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance* instance, const
     }
     int halfSize;
     if (count > 1) {
-        instance->object->parms->SetInterleaveSize(file->interleave);
-        unsigned int interleave = instance->object->parms->InterleaveSize();
+        instance->object->parms->BlockAlign(file->interleave);
+        unsigned int interleave = instance->object->parms->BlockAlign();
         unsigned int limit = LARGEST_STREAM_HALF;
         if (interleave > limit) {
             halfSize = LARGEST_STREAM_HALF;
@@ -1266,7 +1266,7 @@ int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance* instance, const
         }
         channels[i].nibbleAddress = channels[i].address << 1;
     }
-    instance->object->parms->SetSampleRate(channels->header.sampleRate);
+    instance->object->parms->Frequency(channels->header.sampleRate);
     instance->object->channels = channels;
     return 1;
 }
@@ -1450,7 +1450,7 @@ void PlatformEndStream__FP13AudioInstance(AudioInstance* instance) {
     if (list) {
         SequencePosition* position = list->sequence;
         char* base = reinterpret_cast<char*>(list->list);
-        int variances = list->object->parms->NumberOfVariances();
+        int variances = list->object->parms->NumVars();
         int stride = (variances + 2) * sizeof(int);
         SequenceEntry* entry = reinterpret_cast<SequenceEntry*>(base + (variances * sizeof(ItemModulation) + stride * position->next));
         AudioInstance* next = entry->instance;
@@ -1762,7 +1762,7 @@ int PlatformGetSoundMemHeader__FP10ItemObjectPvi(ItemObject* object) {
             if (AudioDriver::DriverPointer->samples.PreInsertTest())
                 AudioDriver::DriverPointer->samples.InsertSample(object->header.linkedID, channels);
         }
-        object->parms->SetSampleRate(channels->header.sampleRate);
+        object->parms->Frequency(channels->header.sampleRate);
     }
 done:
     return result;
@@ -2216,7 +2216,7 @@ inline int PlatformResolveHWInterface__FP10ItemObject(ItemObject* object) {
     int result;
     if (channels) {
         object->channels = channels;
-        object->parms->SetSampleRate(channels->header.sampleRate);
+        object->parms->Frequency(channels->header.sampleRate);
         samples.LockSample(object->header.linkedID);
         result = 1;
     } else {
@@ -2392,7 +2392,7 @@ int fn_8014D05C(AudioInstance* instance, StreamPosition* result) {
     AudioDriver::DriverPointer->CategoryGetModulatorValue(instance->object->header.category, PARM_PITCH, &category);
     pitch += category;
     pitch = x_pow__Fff(2.0f, pitch / 1200.0f);
-    pitch *= static_cast<unsigned int>(instance->object->parms->SampleRate());
+    pitch *= static_cast<unsigned int>(instance->object->parms->Frequency());
     result->sampleRate = pitch;
     if (!(stream->position &&
           (instance->State() == PLAY_STATE_5 || instance->State() == PLAY_PLAYING || instance->State() == PLAY_FADING)))
