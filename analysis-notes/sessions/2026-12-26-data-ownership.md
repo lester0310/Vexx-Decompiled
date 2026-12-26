@@ -41,3 +41,12 @@ Both builds keep the variables of a file in the order of the source. Between two
 three of the first names were wrong or unproven and were corrected before landing (`fPLAYER_COLL_SPHERE_KNOCKEDBACK_RADIUS`, `MemoryResourceLock`, `NDonations`).
 
 `fPLAYER_SKID_TO_LONGJUMP_VELOCITY_THRESHOLD` at 0x8027BEC0 (a constant 0) is probably wrong: the PS2 order puts it at 0x802A7A4C (1.0, unread). Not changed yet.
+
+## Third round: the large blocks of working memory
+
+- `audio_platform` (0x8030B400-0x8031B760), `platform_gc_dvd_subsystem_suite` (0x802D647C-0x802E6508), `scene_level_management_suite` (0x80303A04-0x803078D0), `GC_Input`, `GC_Video`
+  and the pointer of `GC_MemoryCard` own their `.bss`. `complete_data` is 526,984 bytes.
+- **Order in `.bss`:** ordinary global variables come first and `static` ones after them. In `audio_platform`, `fName` stands first in retail, so the variables behind it are `static` too,
+  and `fName` stands at file scope before them (as a static of `BuildFileName` it came last).
+- Guesses, marked INFERRED in the sources: the size of `s_ReadProxyBuffer` (0x10044; its last 4 bytes may be another variable) and the 32 bytes behind each of the two stream buffers.
+- 48 bytes at 0x8031B760 stay unowned: no code refers to them.

@@ -40,20 +40,24 @@ game/GC_Input.cpp:
 	.text       start:0x80006DD4 end:0x800084BC
 	.rodata     start:0x80257FD8 end:0x80258108
 	.data       start:0x8029CA20 end:0x8029CA30
+	.bss        start:0x802D6168 end:0x802D6478
 
 game/GC_MemoryCard.cpp:
 	.text       start:0x800084BC end:0x8000B318
 	.rodata     start:0x80258108 end:0x80258448
 	.data       start:0x8029CA30 end:0x8029CA4C
+	.bss        start:0x802D6478 end:0x802D647C
 
 game/platform_gc_dvd_subsystem_suite.cpp:
 	.text       start:0x8000B318 end:0x8000C14C
 	.data       start:0x8029CA50 end:0x8029CA70
+	.bss        start:0x802D647C end:0x802E6508
 
 game/GC_Video.cpp:
 	.text       start:0x8000C14C end:0x8000CAA4
 	.rodata     start:0x80258668 end:0x802586F8
 	.data       start:0x8029CA70 end:0x8029CAE8
+	.bss        start:0x802E6508 end:0x802E6518
 
 game/GC_VRAM.cpp:
 	.text       start:0x8000CAA4 end:0x8000D390
@@ -586,6 +590,7 @@ game/History.cpp:
 game/scene_level_management_suite.cpp:
 	.text       start:0x80046F80 end:0x80050620
 	.data       start:0x802A4A60 end:0x802A4A6C
+	.bss        start:0x80303A04 end:0x803078D0
 
 game/level_tail.cpp:
 	.text       start:0x80050620 end:0x80052340
@@ -1484,7 +1489,7 @@ game/audio_platform.cpp:
 	.text       start:0x80147D84 end:0x8014E178
 	.rodata     start:0x802728A0 end:0x80272CE0
 	.data       start:0x802A68A0 end:0x802A68C8
-	.bss        start:0x8030B400 end:0x8030B500
+	.bss        start:0x8030B400 end:0x8031B760
 
 game/audio_sample_manager.cpp:
 	.text       start:0x8014E178 end:0x8014E46C

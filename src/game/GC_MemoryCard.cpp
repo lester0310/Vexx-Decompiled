@@ -1,6 +1,8 @@
 // GameCube memory card manager: initialization and the command state machines (0x800084BC - 0x8000B318)
 #include "game/GC_MemoryUnit.hpp"
 
+GCMemoryUnitManager* _gpGCNMemoryUnitManager;
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

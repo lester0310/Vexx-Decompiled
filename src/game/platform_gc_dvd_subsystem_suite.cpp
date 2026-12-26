@@ -43,13 +43,13 @@ void *s_pAsyncBuffer __asm__("lbl_8029CA60") = 0;
 void *s_pAsyncAlignedBuf __asm__("lbl_8029CA64") = 0;
 CAsyncRequest *s_pActiveRequest __asm__("lbl_8029CA68") = 0;
 
-// 64 KB bounce buffer; retail labels its 32-byte alignment base (+0x1F).
-extern u8 s_ReadProxyBufferAlign[] __asm__("lbl_802D649B");
+// 64 KB bounce buffer, used from its first multiple of 32. INFERRED: its size; the last 4 bytes may be another variable.
+u8 s_ReadProxyBuffer[0x10000 + 68];
 
 // Tracked active file and async request collections
-extern x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > >* s_pFileList __asm__("lbl_802E64C0");
-extern x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> >* s_pAsyncRequestList __asm__("lbl_802E64C4");
-extern DVDFileInfo s_AsyncFileInfo __asm__("lbl_802E64C8");
+x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > >* s_pFileList __asm__("lbl_802E64C0");
+x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> >* s_pAsyncRequestList __asm__("lbl_802E64C4");
+DVDFileInfo s_AsyncFileInfo __asm__("lbl_802E64C8");
 
 // Drive-status prompt strings (retail .rodata labels)
 extern "C" {
@@ -104,9 +104,9 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
     if (bytesToRead <= 0x10000)
     {
         u32 pad = (fileOffset & 0x03) + 0x1F;
-        fn_80220E60(DVDReadAsyncPrio(pFileInfo, (void *)((uintptr_t)s_ReadProxyBufferAlign & ~0x1F), (bytesToRead + pad) & ~0x1F, fileOffset & ~0x03, 0, 2));
+        fn_80220E60(DVDReadAsyncPrio(pFileInfo, (void *)((uintptr_t)(s_ReadProxyBuffer + 0x1F) & ~0x1F), (bytesToRead + pad) & ~0x1F, fileOffset & ~0x03, 0, 2));
         WaitForDrive();
-        x_memcpy_pointer(pDest, (void *)(((uintptr_t)s_ReadProxyBufferAlign & ~0x1F) | (fileOffset & 0x03)), bytesToRead);
+        x_memcpy_pointer(pDest, (void *)(((uintptr_t)(s_ReadProxyBuffer + 0x1F) & ~0x1F) | (fileOffset & 0x03)), bytesToRead);
         return;
     }
 
@@ -115,7 +115,7 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
     u32 remaining = bytesToRead;
     while ((s32)remaining > 0)
     {
-        u8 *bounce = (u8 *)((uintptr_t)s_ReadProxyBufferAlign & ~0x1F);
+        u8 *bounce = (u8 *)((uintptr_t)(s_ReadProxyBuffer + 0x1F) & ~0x1F);
         u32 lead = pos & 0x03;
         u32 n = remaining;
         u32 readOffset = pos - lead;
@@ -126,7 +126,7 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
             chunk = remaining;
         fn_80220E60(DVDReadAsyncPrio(pFileInfo, bounce, (chunk + lead + 0x1F) & ~0x1F, readOffset, 0, 2));
         WaitForDrive();
-        x_memcpy_pointer(dst, (void *)(((uintptr_t)s_ReadProxyBufferAlign & ~0x1F) | lead), chunk);
+        x_memcpy_pointer(dst, (void *)(((uintptr_t)(s_ReadProxyBuffer + 0x1F) & ~0x1F) | lead), chunk);
         remaining -= chunk;
         pos += chunk;
         dst += chunk;

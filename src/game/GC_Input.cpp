@@ -108,8 +108,8 @@ xbool _Initialized = 0;
 s32 s_EventSequence __asm__("lbl_8029CA24") = 0;
 f32 s_DeadZone __asm__("lbl_8029CA28") = 0.2f;
 f32 s_Saturation __asm__("lbl_8029CA2C") = 0.9f;
-extern PADStatus s_PadStatus[MAX_PADS] __asm__("lbl_802D6168");
-extern pad_state s_PadState[MAX_PADS] __asm__("lbl_802D6198");
+PADStatus s_PadStatus[MAX_PADS] __asm__("lbl_802D6168");
+pad_state s_PadState[MAX_PADS] __asm__("lbl_802D6198");
 
 int PADReset(u32 mask) __asm__("PADReset");
 int PADRecalibrate(u32 mask) __asm__("PADRecalibrate");

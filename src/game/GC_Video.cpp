@@ -24,6 +24,8 @@ xbool s_bTextureCopyFiltering = 1;
 xbool s_bClearEFB = 0;
 }
 
+extern "C" { VideoFrameTiming s_FrameTiming; }
+
 struct GXColor {
     u8 r, g, b, a;
 };

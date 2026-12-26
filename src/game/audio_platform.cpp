@@ -64,11 +64,6 @@ int lbl_802A68B8 = 0;           // is the sound hardware started?
 int gbListenerChanged = 0;
 int lbl_802A68C0 = 125;           // largest pan value of the hardware
 int lbl_802A68C4 = 2;           // smallest pan value
-extern int lbl_8030B500[5];        // the objects that own the stream buffers
-extern int lbl_8030B5A4;  // a silent block of sound memory
-extern Reverb lbl_8030B5C0;
-extern char lbl_8030B720[0x8000];  // the data of the even channels of a stream
-extern char lbl_80313740[0x8000];  // the data of the odd channels
 
 void LogWarning__5CGameFPCce(void* game, const char* text, ...);
 float x_log10__Ff(float);
@@ -243,9 +238,17 @@ extern int (*_STDIO_Synchronize)();                                             
 extern int lbl_802A6890;             // the number of the last asynchronous read
 extern int lbl_802A68C8;             // the reverb is running
 extern int lbl_8030AA00;             // shows the streams on the screen
-extern MicMatrix gLXFMatrix;
+// The memory of the platform's part of the sound system
+static char fName[256];                   // the last name that BuildFileName made
+static int lbl_8030B500[5];               // the objects that own the stream buffers
+static AAA_THREE_D_LISTENER _g3DListener;
+static MicMatrix gLXFMatrix;
+static int lbl_8030B5A4;                  // a silent block of sound memory
+static Reverb lbl_8030B5C0 __attribute__((aligned(32)));
+// INFERRED: the 32 bytes behind each buffer; retail leaves them free
+static char lbl_8030B720[0x8000 + 32] __attribute__((aligned(32)));  // the data of the even channels of a stream
+static char lbl_80313740[0x8000 + 32] __attribute__((aligned(32)));  // the data of the odd channels
 extern volatile int lbl_8031FF80;           // the heap of the operating system
-extern AAA_THREE_D_LISTENER _g3DListener;
 extern StreamPool* _gStreamPool;
 
 unsigned int PlatformReturnFreeAudioMem__Fv(int region);
@@ -2198,7 +2201,6 @@ inline void PlatformReleaseFileHandleAsNeeded__FPv(void* file) {
     if (file) _STDIO_Close(file);
 }
 
-static char fName[256];  // the last name that BuildFileName made
 
 // 0x8014DE4C
 inline char* BuildFileName__FiPc(int id, const char* name) {
