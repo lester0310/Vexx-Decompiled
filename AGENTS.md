@@ -155,8 +155,12 @@ apply the same bar here.
     A port must replace all four with C++ loops; the comments give the formulas. Evidence: `docs/asm-exceptions.md`. Another function needs the same evidence and approval.
   - Exception, by delegated decision on 2026-12-24: `fn_800F5454` of `skeleton` (the matrices of all bones) contains **assembly**: one inline matrix product of 50 paired-single instructions, used three times (150 of 1749).
     Built-ins leave 367 instructions different. It writes GQR7, which has no built-in. Nothing in it is a guess, and a port replaces it with a C++ loop. Evidence: `docs/asm-exceptions.md`. Another function needs the same evidence and approval.
-  - Exception, by decision on 2026-12-25: `scene_level_management_suite` alone has a **block that never runs** at the end of `fn_8004F94C`: `return;` and then the loop of the same function in the PS2 game.
+  - Exception, by decision on 2026-12-25: `Level` alone (before its join `scene_level_management_suite`) has a **block that never runs** at the end of `fn_8004F94C`: `return;` and then the loop of the same function in the PS2 game.
     Retail reserves the stack of its iterator. Only the `return` is a guess, and a port can drop the block. Another unit needs the same evidence and the project owner's approval.
+  - Exception, by decision of the project owner on 2026-12-26, **to be checked again by Fable: are they necessary?** `Level` alone has an **unused array** (`unused[880]` in `CLevel_Render`) and an **inferred value**
+    (`actor = 0;` in `UpdateRegularActors`) that nothing reads. Retail reserves 880 bytes of the stack for something that left no instructions (without it 19 of 194 instructions differ), and a statement without instructions stood
+    in the other function (without it 1 of 251 differs). The type of the array and the statement are guesses, and a port can drop both. If a form without them matches, use it and delete this entry.
+    Evidence: `analysis-notes/units/scene_level_management_suite/index.md`. Another function needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-25: `PreCacheManager` alone has an **inferred sum** (`memoryUsed[type] += MemoryNow();`, where `MemoryNow` returns 0) in `fn_80054B40`, `fn_80054BF4` and `fn_80054CA8`. The game prints
     "Memory Used in PreCache", but nothing adds to it. The name and the expression are guesses, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-25: `game_controllers_front` alone has an **unused array** (`unused[32]` in `fn_800445E0`). Retail reserves 32 bytes of the stack there and does nothing else (24 bytes give 2 different).

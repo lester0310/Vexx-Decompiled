@@ -20,6 +20,12 @@ add_relocations:
   - source: .text:0x8004ACC8
     type: ha
     target: lbl_8025A348
+  - source: .text:0x8004AEF4
+    type: ha
+    target: lbl_8025A350
+  - source: .text:0x8004AF04
+    type: ha
+    target: lbl_8025A350
   - source: .text:0x8004B2F4
     type: ha
     target: lbl_8025A358
