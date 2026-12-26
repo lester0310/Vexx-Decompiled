@@ -14,25 +14,28 @@ enum { READ = 1, SEEK = 2, CHANGE_DISK = 3, BOOT_READ = 4, READ_ID = 5, START_ST
 
 extern "C" {
 typedef void (*DvdState)(DvdCommand* command);
-extern ThreadQueue lbl_803203A8;
-extern DvdCommand* lbl_803203B0;        // the running command
-extern DvdDiskId* lbl_803203B8;         // the disc the game expects
-extern DvdBootInfo* lbl_803203BC;
-extern volatile int lbl_803203C0;       // pause was asked for
-extern volatile int lbl_803203C4;       // paused
-extern volatile int lbl_803203C8;       // the stream stops at its end
-extern volatile int lbl_803203CC;       // a fatal error occurred
-extern volatile u32 lbl_803203D0;       // code of the running command
-extern volatile u32 lbl_803203D4;       // a cancel was asked for
-extern DvdCommandCallback lbl_803203D8; // for the cancel
-extern volatile u32 lbl_803203DC;       // where to resume after a cancel
-extern volatile u32 lbl_803203E0;       // error at the time of the cancel
-extern volatile u32 lbl_803203E4;       // last error
-extern volatile s32 lbl_803203E8;       // retries
-extern volatile int lbl_803203EC;       // a reset is needed
-extern volatile int lbl_803203F8;       // started by the boot ROM
-extern int lbl_803203FC;                // the library is set up
-extern DvdState lbl_80320400;           // last state
+ThreadQueue lbl_803203A8;
+DvdCommand* lbl_803203B0;        // the running command
+int lbl_803203B4; // INFERRED: nothing reads it; retail leaves room for it here
+DvdDiskId* lbl_803203B8;         // the disc the game expects
+DvdBootInfo* lbl_803203BC;
+volatile int lbl_803203C0;       // pause was asked for
+volatile int lbl_803203C4;       // paused
+volatile int lbl_803203C8;       // the stream stops at its end
+volatile int lbl_803203CC;       // a fatal error occurred
+volatile u32 lbl_803203D0;       // code of the running command
+volatile u32 lbl_803203D4;       // a cancel was asked for
+DvdCommandCallback lbl_803203D8; // for the cancel
+volatile u32 lbl_803203DC;       // where to resume after a cancel
+volatile u32 lbl_803203E0;       // error at the time of the cancel
+volatile u32 lbl_803203E4;       // last error
+volatile s32 lbl_803203E8;       // retries
+volatile int lbl_803203EC;       // a reset is needed
+int lbl_803203F0; // INFERRED: nothing reads it; retail leaves room for it here
+int lbl_803203F4; // INFERRED: nothing reads it; retail leaves room for it here
+volatile int lbl_803203F8;       // started by the boot ROM
+int lbl_803203FC;                // the library is set up
+DvdState lbl_80320400;           // last state
 int lbl_8031FE80 = 1;                   // invalidate the cache before a read
 
 static u8 discBuffer[128] __attribute__((aligned(32))); // disc id, then boot block 2

@@ -7,10 +7,10 @@
 extern "C" {
 typedef void (*TokenCallback)(u16 token);
 typedef void (*FinishCallback)();
-extern TokenCallback lbl_803204A0;
-extern FinishCallback lbl_803204A4;
-extern volatile u8 lbl_803204A8;        // the chip finished drawing
-extern ThreadQueue lbl_803204AC;
+TokenCallback lbl_803204A0;
+FinishCallback lbl_803204A4;
+volatile u8 lbl_803204A8;        // the chip finished drawing
+ThreadQueue lbl_803204AC;
 
 // 0x8002A5B4
 void GXSetMisc(int token, u32 value) {

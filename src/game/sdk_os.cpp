@@ -60,16 +60,18 @@ extern char _stack_addr[];
 extern char __ArenaLo[];
 extern char __ArenaHi[];
 
-extern BootInfo* lbl_803204B8;
-extern u32* lbl_803204BC;
-extern u32 lbl_803204C0;
-extern int lbl_803204C4;
-extern int lbl_803204D0;
-extern ExceptionHandler* lbl_803204D4;
-extern void* lbl_803204D8;
-extern void* lbl_803204DC;
-extern int lbl_803204E0;
-extern s64 lbl_803204E8;
+BootInfo* lbl_803204B8;
+u32* lbl_803204BC;
+u32 lbl_803204C0;
+int lbl_803204C4;
+int lbl_803204C8; // INFERRED: nothing reads it; retail leaves room for it here
+int lbl_803204CC; // INFERRED: nothing reads it; retail leaves room for it here
+int lbl_803204D0;
+ExceptionHandler* lbl_803204D4;
+void* lbl_803204D8;
+void* lbl_803204DC;
+int lbl_803204E0;
+s64 lbl_803204E8;
 extern int lbl_803203A4;
 extern u32 lbl_803205A8;
 

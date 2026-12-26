@@ -81,6 +81,7 @@ game/text_console.cpp:
 	.text       start:0x8000DC6C end:0x8000E384
 	.rodata     start:0x802588E8 end:0x80258938
 	.data       start:0x8029CB28 end:0x8029CB2C
+	.bss        start:0x802E797C end:0x802E79C0
 
 game/view.cpp:
 	.text       start:0x8000E384 end:0x80011A48
@@ -110,6 +111,7 @@ game/x_std_string.cpp:
 game/x_strings.cpp:
 	.text       start:0x80016A84 end:0x80017560
 	.sdata      start:0x8031FE48 end:0x8031FE50
+	.sbss       start:0x80320280 end:0x80320298
 
 game/sdk_ax.cpp:
 	.text       start:0x80017560 end:0x80017594
@@ -208,10 +210,12 @@ game/sdk_card_rdwr.cpp:
 game/sdk_db.cpp:
 	.text       start:0x8002092C end:0x80020A18
 	.data       start:0x802A0780 end:0x802A0798
+	.sbss       start:0x80320358 end:0x80320360
 
 game/sdk_dsp.cpp:
 	.text       start:0x80020A18 end:0x80020CF4
 	.data       start:0x802A0798 end:0x802A07D0
+	.sbss       start:0x80320360 end:0x80320364
 
 game/sdk_dsp_debug.cpp:
 	.text       start:0x80020CF4 end:0x80020D44
@@ -224,12 +228,14 @@ game/sdk_dvd_fs.cpp:
 	.text       start:0x800215C8 end:0x80021CF4
 	.data       start:0x802A0910 end:0x802A0D00
 	.sdata      start:0x8031FE78 end:0x8031FE80
+	.sbss       start:0x80320390 end:0x803203A8
 
 game/sdk_dvd.cpp:
 	.text       start:0x80021CF4 end:0x8002412C
 	.data       start:0x802A0D00 end:0x802A0E18
 	.bss        start:0x80302140 end:0x80302218
 	.sdata      start:0x8031FE80 end:0x8031FE88
+	.sbss       start:0x803203A8 end:0x80320404
 
 game/sdk_dvd_queue.cpp:
 	.text       start:0x8002412C end:0x80024324
@@ -246,11 +252,13 @@ game/sdk_dvd_fst_load.cpp:
 	.data       start:0x802A0FC8 end:0x802A1038
 	.bss        start:0x80302238 end:0x803022A8
 	.sdata      start:0x8031FEC0 end:0x8031FED0
+	.sbss       start:0x80320408 end:0x80320414
 
 game/sdk_dvd_low.cpp:
 	.text       start:0x800246FC end:0x80025550
 	.bss        start:0x803022A8 end:0x80302378
 	.sdata      start:0x8031FED0 end:0x8031FED8
+	.sbss       start:0x80320418 end:0x80320460
 
 game/sdk_exi.cpp:
 	.text       start:0x80025550 end:0x80026E1C
@@ -259,6 +267,7 @@ game/sdk_exi.cpp:
 
 game/sdk_uart.cpp:
 	.text       start:0x80026E1C end:0x8002708C
+	.sbss       start:0x80320460 end:0x80320470
 
 game/sdk_gx_init.cpp:
 	.text       start:0x8002708C end:0x8002817C
@@ -268,6 +277,7 @@ game/sdk_gx_init.cpp:
 
 game/sdk_gx_fifo.cpp:
 	.text       start:0x8002817C end:0x80028C90
+	.sbss       start:0x80320480 end:0x803204A0
 
 game/sdk_gx_attr.cpp:
 	.text       start:0x80028C90 end:0x8002A5B4
@@ -277,6 +287,7 @@ game/sdk_gx_attr.cpp:
 game/sdk_gx_misc.cpp:
 	.text       start:0x8002A5B4 end:0x8002ABAC
 	.data       start:0x802A1338 end:0x802A1390
+	.sbss       start:0x803204A0 end:0x803204B4
 
 game/sdk_gx_geometry.cpp:
 	.text       start:0x8002ABAC end:0x8002AF8C
@@ -330,10 +341,12 @@ game/sdk_os.cpp:
 	.text       start:0x80030204 end:0x80030B14
 	.data       start:0x802A1FB0 end:0x802A2170
 	.bss        start:0x803029C0 end:0x80302A10
+	.sbss       start:0x803204B8 end:0x803204F0
 
 game/sdk_os_alarm.cpp:
 	.text       start:0x80030B14 end:0x8003120C
 	.data       start:0x802A2170 end:0x802A2358
+	.sbss       start:0x803204F0 end:0x803204F8
 
 game/sdk_os_alloc.cpp:
 	.text       start:0x8003120C end:0x8003151C
@@ -1497,12 +1510,15 @@ game/audio_sample_manager.cpp:
 
 game/sdk_ai.cpp:
 	.text       start:0x8014E46C end:0x8014ED48
+	.sbss       start:0x80320620 end:0x80320660
 
 game/sdk_ar.cpp:
 	.text       start:0x8014ED48 end:0x8014F8D4
+	.sbss       start:0x80320670 end:0x80320690
 
 game/sdk_arq.cpp:
 	.text       start:0x8014F8D4 end:0x8014FC68
+	.sbss       start:0x80320690 end:0x803206C0
 
 game/sdk_axfx_reverb.cpp:
 	.text       start:0x8014FC68 end:0x80150864
@@ -1516,6 +1532,7 @@ game/sdk_mix.cpp:
 	.text       start:0x801508C0 end:0x80152B44
 	.data       start:0x802A68E8 end:0x802A74A8
 	.bss        start:0x8031B790 end:0x8031CF90
+	.sbss       start:0x803206C0 end:0x803206CC
 
 game/crt_malloc.cpp:
 	.text       start:0x80152B44 end:0x80153704

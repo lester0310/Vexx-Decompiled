@@ -6,14 +6,14 @@
 
 extern "C" {
 typedef void (*BreakpointCallback)();
-extern GxFifo* lbl_80320480;            // the CPU writes here
-extern GxFifo* lbl_80320484;            // the graphics chip reads here
-extern Thread* lbl_80320488;            // the thread that draws
-extern u8 lbl_8032048C;                 // both are the same fifo
-extern int lbl_80320490;                // the drawing thread sleeps
-extern BreakpointCallback lbl_80320494;
-extern u32 lbl_80320498;                // times the fifo filled up
-extern void* lbl_8032049C;              // breakpoint
+GxFifo* lbl_80320480;            // the CPU writes here
+GxFifo* lbl_80320484;            // the graphics chip reads here
+Thread* lbl_80320488;            // the thread that draws
+u8 lbl_8032048C;                 // both are the same fifo
+int lbl_80320490;                // the drawing thread sleeps
+BreakpointCallback lbl_80320494;
+u32 lbl_80320498;                // times the fifo filled up
+void* lbl_8032049C;              // breakpoint
 
 static void __GXFifoReadEnable();
 static void __GXFifoReadDisable();

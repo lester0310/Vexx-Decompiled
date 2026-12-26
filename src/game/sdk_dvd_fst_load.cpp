@@ -5,9 +5,9 @@
 #include "game/platform_dvd_types.hpp"
 
 extern "C" {
-extern u32 lbl_80320408;                // step
-extern DvdBootBlock* lbl_8032040C;
-extern DvdDiskId* lbl_80320410;
+u32 lbl_80320408;                // step
+DvdBootBlock* lbl_8032040C;
+DvdDiskId* lbl_80320410;
 u8 lbl_80302238[64];                    // holds an aligned boot block
 DvdCommand lbl_80302278;
 

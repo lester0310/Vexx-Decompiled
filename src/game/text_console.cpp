@@ -12,21 +12,21 @@ typedef void (*RenderStringFunction)(int x, int y, const char* text, int large);
 enum { SCROLL_LINES = 8 };
 
 int lbl_8029CB28 = 0;                    // times initialised
-extern char* s_SmallText[2];
-extern char* s_LargeText[2];
-extern char* s_ScrollText;                  // scrolling text
-extern int lbl_802E7990;                    // cursor
-extern char* s_ScrollTextLine;                  // last scrolling line
-extern int _s_Width;
-extern int _s_Height;
-extern int s_FontSizeX;                    // character width
-extern int s_FontSizeY;                    // character height
-extern int s_XPixelsIndented;                    // left margin
-extern int s_YPixelsIndented;                    // top margin
-extern int _s_InputBuf;
-extern int s_OutputBuf;                    // output buffer
-extern int _s_LargeTextMode;
-extern RenderStringFunction s_RenderString;
+char* s_SmallText[2];
+char* s_LargeText[2];
+char* s_ScrollText;                  // scrolling text
+int lbl_802E7990;                    // cursor
+char* s_ScrollTextLine;                  // last scrolling line
+int _s_Width;
+int _s_Height;
+int s_FontSizeX;                    // character width
+int s_FontSizeY;                    // character height
+int s_XPixelsIndented;                    // left margin
+int s_YPixelsIndented;                    // top margin
+int _s_InputBuf;
+int s_OutputBuf;                    // output buffer
+int _s_LargeTextMode;
+RenderStringFunction s_RenderString;
 
 extern "C" void* fn_801386E4(unsigned int size, const char* file, int line);  // operator new[]
 void* x_memset(void* destination, int value, int count);

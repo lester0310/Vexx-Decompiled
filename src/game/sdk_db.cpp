@@ -12,8 +12,8 @@ struct DebugInterface {
 };
 
 extern "C" {
-extern DebugInterface* lbl_80320358;
-extern int lbl_8032035C;
+DebugInterface* lbl_80320358;
+int lbl_8032035C;
 void __DBExceptionDestination();
 
 // 0x8002092C

@@ -17,16 +17,18 @@ struct Request {
 typedef void (*RequestCallback)(u32 request);
 
 extern "C" {
-extern Request* lbl_80320690;           // first urgent request
-extern Request* lbl_80320694;           // last urgent request
-extern Request* lbl_80320698;           // first normal request
-extern Request* lbl_8032069C;           // last normal request
-extern Request* lbl_803206A8;           // urgent request in progress
-extern Request* lbl_803206AC;           // normal request in progress
-extern RequestCallback lbl_803206B0;    // callback of the urgent request
-extern RequestCallback lbl_803206B4;    // callback of the normal request
-extern u32 lbl_803206B8;                // bytes sent at a time for a normal request
-extern int lbl_803206BC;                // initialized
+Request* lbl_80320690;           // first urgent request
+Request* lbl_80320694;           // last urgent request
+Request* lbl_80320698;           // first normal request
+Request* lbl_8032069C;           // last normal request
+int lbl_803206A0; // INFERRED: nothing reads it; retail leaves room for it here
+int lbl_803206A4; // INFERRED: nothing reads it; retail leaves room for it here
+Request* lbl_803206A8;           // urgent request in progress
+Request* lbl_803206AC;           // normal request in progress
+RequestCallback lbl_803206B0;    // callback of the urgent request
+RequestCallback lbl_803206B4;    // callback of the normal request
+u32 lbl_803206B8;                // bytes sent at a time for a normal request
+int lbl_803206BC;                // initialized
 
 void* fn_8014ED48(void (*callback)());
 void fn_8014ED8C(u32 type, u32 mainAddress, u32 audioAddress, u32 length);

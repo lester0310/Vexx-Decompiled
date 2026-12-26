@@ -13,10 +13,10 @@ int EXIDeselect(s32 channel);
 int EXILock(s32 channel, u32 device, ExiCallback unlocked);
 int EXIUnlock(s32 channel);
 
-extern s32 lbl_80320460;                // channel
-extern u32 lbl_80320464;                // device
-extern u32 lbl_80320468;                // ENABLED after a good setup
-extern u32 lbl_8032046C;                // ENABLED when another output is in use
+s32 lbl_80320460;                // channel
+u32 lbl_80320464;                // device
+u32 lbl_80320468;                // ENABLED after a good setup
+u32 lbl_8032046C;                // ENABLED when another output is in use
 #define ENABLED 0xA5FF005A
 
 // 0x80026E1C

@@ -71,7 +71,7 @@ struct AlarmQueue {
     SystemAlarm* head;
     SystemAlarm* tail;
 };
-extern AlarmQueue lbl_803204F0;
+AlarmQueue lbl_803204F0;
 typedef void (*ExternalExceptionHandler)(unsigned char, SchedulerContext*);
 ExternalExceptionHandler __OSSetExceptionHandler(unsigned char, ExternalExceptionHandler);
 ExternalExceptionHandler __OSGetExceptionHandler(unsigned char);

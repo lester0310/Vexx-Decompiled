@@ -16,12 +16,12 @@ extern volatile u32 EXI_REGS[16] : 0xCC006800;
 enum { EXI2_STATUS = 10, EXI2_CONTROL = 13, EXI2_DATA = 14 };
 
 u8 lbl_8031FE48 = 0x80;               // packet counter
-extern DebuggerCallback lbl_80320280;   // called when a packet arrives
-extern InterruptHandler lbl_80320284;   // called by the interrupt handler
-extern u32 lbl_80320288;                // last mail received
-extern int lbl_8032028C;                // bytes waiting
-extern volatile u8* lbl_80320290;       // -> lbl_80320294
-extern volatile u8 lbl_80320294;        // packet pending
+DebuggerCallback lbl_80320280;   // called when a packet arrives
+InterruptHandler lbl_80320284;   // called by the interrupt handler
+u32 lbl_80320288;                // last mail received
+int lbl_8032028C;                // bytes waiting
+volatile u8* lbl_80320290;       // -> lbl_80320294
+volatile u8 lbl_80320294;        // packet pending
 
 BOOL OSDisableInterrupts(void);                         // disable interrupts
 BOOL OSRestoreInterrupts(BOOL enabled);                 // restore interrupts

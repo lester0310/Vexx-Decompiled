@@ -5,7 +5,7 @@
 #include "game/platform_dsp_types.hpp"
 
 extern "C" {
-extern int lbl_80320360; // the library is set up
+int lbl_80320360; // the library is set up
 
 // 0x80020A18: tells if the DSP has not read the last mail
 // Name from the official library, identified by use; not in the PS2 symbols.

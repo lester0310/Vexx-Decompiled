@@ -8,16 +8,16 @@ typedef void (*AudioCallback)();
 typedef void (*StreamCallback)(u32 samples);
 
 extern "C" {
-extern StreamCallback lbl_80320620;     // called when the stream reaches the trigger
-extern AudioCallback lbl_80320624;      // called when the audio DMA ends
-extern u8* lbl_80320628;                // stack of the DMA callback
-extern u8* lbl_8032062C;                // stack pointer saved during the callback
-extern int lbl_80320630;                // initialized
-extern s64 lbl_80320638;                // length of a 32 kHz sample
-extern s64 lbl_80320640;                // length of a 48 kHz sample
-extern s64 lbl_80320648;                // shortest wait
-extern s64 lbl_80320650;                // longest wait
-extern s64 lbl_80320658;                // tolerance
+StreamCallback lbl_80320620;     // called when the stream reaches the trigger
+AudioCallback lbl_80320624;      // called when the audio DMA ends
+u8* lbl_80320628;                // stack of the DMA callback
+u8* lbl_8032062C;                // stack pointer saved during the callback
+int lbl_80320630;                // initialized
+s64 lbl_80320638;                // length of a 32 kHz sample
+s64 lbl_80320640;                // length of a 48 kHz sample
+s64 lbl_80320648;                // shortest wait
+s64 lbl_80320650;                // longest wait
+s64 lbl_80320658;                // tolerance
 extern u32 busClock : 0x800000F8;
 
 void fn_8014E584(u32 state);

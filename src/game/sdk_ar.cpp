@@ -7,14 +7,14 @@
 typedef void (*TransferCallback)();
 
 extern "C" {
-extern TransferCallback lbl_80320670;   // called when a transfer ends
-extern u32 lbl_80320674;                // size
-extern u32 lbl_80320678;                // size of the internal memory
-extern u32 lbl_8032067C;                // size of the expansion
-extern u32 lbl_80320680;                // next free address
-extern u32 lbl_80320684;                // free blocks
-extern u32* lbl_80320688;               // block lengths
-extern int lbl_8032068C;                // initialized
+TransferCallback lbl_80320670;   // called when a transfer ends
+u32 lbl_80320674;                // size
+u32 lbl_80320678;                // size of the internal memory
+u32 lbl_8032067C;                // size of the expansion
+u32 lbl_80320680;                // next free address
+u32 lbl_80320684;                // free blocks
+u32* lbl_80320688;               // block lengths
+int lbl_8032068C;                // initialized
 
 void PPCSync();
 void* memset(void* destination, int value, u32 length);

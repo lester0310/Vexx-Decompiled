@@ -17,20 +17,20 @@ struct ReadRequest {
     u32 offset;
 };
 extern "C" {
-extern volatile int lbl_80320418;       // stop at the next interrupt
-extern u32 lbl_8032041C;                // length of the last read
-extern DvdCallback lbl_80320420;
-extern DvdCallback lbl_80320424;        // for the cover after a reset
-extern volatile s64 lbl_80320428;       // end of the last reset
-extern volatile u32 lbl_80320430;       // a reset occurred
-extern volatile int lbl_80320434;       // waiting for the cover to close
-extern int lbl_80320438;                // breaking a command
-extern volatile u32 lbl_8032043C;       // read workaround
-extern u32 lbl_80320440;                // seek position of the workaround
-extern volatile s64 lbl_80320448;       // end of the last read
-extern volatile s64 lbl_80320450;       // start of the last read
-extern volatile int lbl_80320458;       // the last command was a read
-extern volatile u32 lbl_8032045C;       // next command in the list
+volatile int lbl_80320418;       // stop at the next interrupt
+u32 lbl_8032041C;                // length of the last read
+DvdCallback lbl_80320420;
+DvdCallback lbl_80320424;        // for the cover after a reset
+volatile s64 lbl_80320428;       // end of the last reset
+volatile u32 lbl_80320430;       // a reset occurred
+volatile int lbl_80320434;       // waiting for the cover to close
+int lbl_80320438;                // breaking a command
+volatile u32 lbl_8032043C;       // read workaround
+u32 lbl_80320440;                // seek position of the workaround
+volatile s64 lbl_80320448;       // end of the last read
+volatile s64 lbl_80320450;       // start of the last read
+volatile int lbl_80320458;       // the last command was a read
+volatile u32 lbl_8032045C;       // next command in the list
 int lbl_8031FED0 = 1;                   // no read was done yet
 
 static LowCommand commandList[3];

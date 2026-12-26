@@ -30,12 +30,12 @@ typedef void (*DvdFileCallback)(s32 result, DvdFile* file);
 typedef void (*DvdCommandCallback)(s32 result, DvdCommand* command);
 
 extern "C" {
-extern BootInfo* lbl_80320390;
-extern DiskEntry* lbl_80320394;
-extern char* lbl_80320398;              // names
-extern u32 lbl_8032039C;                // entry count
-extern u32 lbl_803203A0;                // current directory
-extern u32 lbl_803203A4;                // long file names are allowed
+BootInfo* lbl_80320390;
+DiskEntry* lbl_80320394;
+char* lbl_80320398;              // names
+u32 lbl_8032039C;                // entry count
+u32 lbl_803203A0;                // current directory
+u32 lbl_803203A4;                // long file names are allowed
 
 int tolower(int character);
 void OSPanic(const char* file, int line, const char* message, ...);
