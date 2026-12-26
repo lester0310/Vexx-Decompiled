@@ -1,8 +1,8 @@
 #ifndef GAME_CREATURE_BOSSES_HPP
 #define GAME_CREATURE_BOSSES_HPP
 
-// The forms of the boss Yabu. Class names: the symbols of the PS2 build. Fields: the constructor of CMonsterYabu and the functions
-// that use them; the names are INFERRED. Each class declares its destructor first, as in creature_species.hpp.
+// The boss Mummy and the forms of the boss Yabu. Class names: the symbols of the PS2 build. Fields: the constructors, the property
+// tables and the functions that use them; the names are INFERRED. Each class declares its destructor first, as in creature_species.hpp.
 #include "game/creature_species.hpp"
 
 namespace x_std {
@@ -71,6 +71,15 @@ struct CHealthTable {
     float m_values[N];
 };
 
+// The same, filled when it is made
+extern "C" void fn_80226014(float* first, float* last, const float& value);  // x_std::fill
+template <int N>
+struct CFilledTable {
+    CFilledTable(float value) { fn_80226014(m_values, m_values + N, value); }
+
+    float m_values[N];
+};
+
 // Counts the fireballs of a boss.
 struct CFireballCounter {
     bool HasRoom() const { return m_count <= m_limit; }
@@ -81,6 +90,153 @@ struct CFireballCounter {
 };
 
 namespace Bosses {
+
+class CMummyBall;
+
+// What the mummy and its ball share
+class CBaseMummy : public CBossCreature {
+public:
+    CBaseMummy(const char* name, const char* className, const char* geometryFileName)
+        : CBossCreature(name, className, geometryFileName), m_playerIsInArena(0), m_arena(0) {
+        m_reportsFailedSteps = 0;
+        m_hasFixedNudges = 1;
+    }
+    virtual ~CBaseMummy();
+    virtual void Update(float time);
+    virtual void HandleHey(CActor& caller, CActor* other, const char* message, float range);
+    virtual void Setup();
+    virtual void HandleBeingHurt();
+    virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual void DetectAndTargetPlayer();
+
+    // The bodies of Update, HandleHey and Setup. The compiler expanded them in the functions of the derived classes too.
+    void UpdateInArena(float time);
+    void NoticePlayer(CActor* other, const char* message);
+    void SetupBase();
+
+    int m_playerIsInArena;  // 1408: the region says "Entered" and "Exited"
+    CRegion* m_arena;       // 1412: the region "ArenaBounds"
+};
+
+// Jumps on the player, and rolls up into a ball.
+class CMummy : public CBaseMummy {
+public:
+    CMummy(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CMummy();
+    virtual void Update(float time);
+    virtual void HandleHey(CActor& caller, CActor* other, const char* message, float range);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void Setup();
+    virtual void HandleDamage(CDamageInfo& damage, int option);
+    virtual void HandleDeath();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual void AdvanceIdleMode(float time);
+    virtual void EnterStunnedMode();
+    virtual void AdvanceStunnedMode(float time);
+    void ExitStunnedMode();  // slot 179, fn_801CEBB8 in CCreature
+    virtual void EnterRecoverMode();
+    virtual void AdvanceRecoverMode(float time);
+    virtual void EnterTauntMode();
+    virtual void AdvanceTauntMode(float time);
+    virtual void ExitTauntMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterRollUp(CActor& actor);
+    static void AdvanceRollUp(CActor& actor, float time);
+    static void ExitRollUp(CActor& actor);
+    static void EnterUnroll(CActor& actor);
+    static void AdvanceUnroll(CActor& actor, float time);
+    static void ExitUnroll(CActor& actor);
+    static void EnterSlamAttackJump(CActor& actor);
+    static void AdvanceSlamAttackJump(CActor& actor, float time);
+    static void ExitSlamAttackJump(CActor& actor);
+    static void EnterSlamAttackLand(CActor& actor);
+    static void AdvanceSlamAttackLand(CActor& actor, float time);
+    static void ExitSlamAttackLand(CActor& actor);
+
+    void EnterRollUpMode();
+    void AdvanceRollUpMode(float time);
+    void ExitRollUpMode();
+    void EnterUnrollMode();
+    void AdvanceUnrollMode(float time);
+    void ExitUnrollMode();
+    void EnterSlamAttackJumpMode();
+    void AdvanceSlamAttackJumpMode(float time);
+    void ExitSlamAttackJumpMode();
+    void EnterSlamAttackLandMode();
+    void AdvanceSlamAttackLandMode(float time);
+    void ExitSlamAttackLandMode();
+
+    CMummyBall* SpawnBall();  // INFERRED
+
+    CMummyBall* m_ball;       // 1416
+    int m_stunCountInRow;     // 1420
+    float m_timeOverTarget;   // 1424: since it moved over the place where it lands; negative before that
+    int m_startsFadeIn;       // 1428: the ball must appear now
+    int m_ignoresNextHit;     // 1432: changes with each hit while it is stunned or recovers
+};
+
+// The mummy as a ball: rolls at the player and bounces.
+class CMummyBall : public CBaseMummy {
+public:
+    CMummyBall(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CMummyBall();
+    virtual void Update(float time);
+    virtual const matrix4& RenderMatrix(matrix4& matrix) const;
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void Begin();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual void TurnOnCollisionWithPlayer();
+    virtual void TurnOffCollisionWithPlayer(float time);
+    virtual float MovingSpeed() const;
+    virtual float TurningSpeed() const;
+    virtual void EnterAttackMode();
+    virtual void AdvanceAttackMode(float time);
+    virtual void ExitAttackMode();
+    virtual void AdvanceDieMode(float time);
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterBounce(CActor& actor);
+    static void AdvanceBounce(CActor& actor, float time);
+    static void ExitBounce(CActor& actor);
+    static void EnterLockedOn(CActor& actor);
+    static void AdvanceLockedOn(CActor& actor, float time);
+    static void ExitLockedOn(CActor& actor);
+
+    void TransformBackIntoMummy();
+    void EnterBounceMode();
+    void AdvanceBounceMode(float time);
+    void ExitBounceMode();
+    void EnterLockedOnMode();
+    void AdvanceLockedOnMode(float time);
+    void ExitLockedOnMode();
+
+    // The number of the last health point of the mummy, as an index of the values below
+    int HealthLevel() const;
+
+    CMummy* m_mummy;              // 1416
+    CActor* m_shadow;             // 1420: shows where the ball lands
+    float m_ballTime;             // 1424: how long it stays a ball; negative until it is picked
+    float m_ballElapsed;          // 1428
+    mutable float m_rollAngle;    // 1432
+    int m_hasHitPlayer;           // 1436
+    int m_keepsDirection;         // 1440: the next target is straight ahead
+    int m_bounces;                // 1444
+    CFilledTable<3> m_movingSpeeds;         // 1448: properties "is", "sah1", "sah2"
+    CFilledTable<3> m_turningSpeeds;        // 1460: properties "its", "tsah1", "tsah2"
+    CFilledTable<3> m_ballTimes;            // 1472: properties "ibat", "batfh", "batsh"
+    CFilledTable<3> m_ballTimeVariations;   // 1484: properties "irat", "ratfh", "ratsh"
+};
 
 class CBaseYabu : public CBossCreature {
 public:
@@ -213,6 +369,8 @@ public:
 #ifdef TARGET_GC
 #define BOSS_OFFSET(type, member, offset) \
     typedef char type##_##member##_is_at_##offset[(unsigned int)&reinterpret_cast<Bosses::type*>(0)->member == offset ? 1 : -1]
+BOSS_OFFSET(CMummy, m_ignoresNextHit, 1432);
+BOSS_OFFSET(CMummyBall, m_ballTimeVariations, 1484);
 BOSS_OFFSET(CBaseYabu, m_point, 1480);
 BOSS_OFFSET(CBaseNormalYabu, m_fireballs, 1552);
 BOSS_OFFSET(CMonsterYabu, m_playerAngle, 1664);
