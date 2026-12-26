@@ -98,6 +98,7 @@ game/x_std_string.cpp:
 
 game/x_strings.cpp:
 	.text       start:0x80016A84 end:0x80017560
+	.sdata      start:0x8031FE48 end:0x8031FE50
 
 game/sdk_ax.cpp:
 	.text       start:0x80017560 end:0x80017594
@@ -120,6 +121,7 @@ game/sdk_ax_command.cpp:
 game/sdk_ax_output.cpp:
 	.text       start:0x80018620 end:0x80018CE0
 	.bss        start:0x802EB2A0 end:0x802EFAA8
+	.sdata      start:0x8031FE50 end:0x8031FE58
 	.sbss       start:0x803202F0 end:0x80320310
 
 game/sdk_ax_studio.cpp:
@@ -742,6 +744,7 @@ game/EffectSys.cpp:
 game/Emit.cpp:
 	.text       start:0x800870E8 end:0x8008E0C0
 	.rodata     start:0x802630D0 end:0x802633B8
+	.bss        start:0x803081FC end:0x80308220
 
 game/LoadParticle.cpp:
 	.text       start:0x8008E0C0 end:0x800946F4
@@ -1407,6 +1410,7 @@ game/ItemObject.cpp:
 
 game/Layer2.cpp:
 	.text       start:0x80145330 end:0x80147D84
+	.bss        start:0x8030B3CC end:0x8030B3DC
 
 game/audio_platform.cpp:
 	.text       start:0x80147D84 end:0x8014E178
@@ -1621,6 +1625,7 @@ game/ShardPickup.cpp:
 game/PlayerAttack.cpp:
 	.text       start:0x80164168 end:0x80167640
 	.rodata     start:0x80276DC8 end:0x80277078
+	.bss        start:0x8031D0C8 end:0x8031D0D8
 
 game/PlayerObject.cpp:
 	.text       start:0x80167640 end:0x80199674
@@ -1722,13 +1727,13 @@ game/Sumo.cpp:
 	.text       start:0x801B0C6C end:0x801B5D88
 	.rodata     start:0x8028164C end:0x80281F48
 	.data       start:0x802A7BD8 end:0x802A7C38
-	.bss        start:0x8031EADC end:0x8031EAF4
+	.bss        start:0x8031EADC end:0x8031EAFC
 
 game/Yabu.cpp:
 	.text       start:0x801B5D88 end:0x801C11B0
 	.rodata     start:0x80281F48 end:0x80282E28
 	.data       start:0x802A7C38 end:0x802A7CF0
-	.bss        start:0x8031EB08 end:0x8031EB40
+	.bss        start:0x8031EB08 end:0x8031EB48
 
 game/BlastBug.cpp:
 	.text       start:0x801C11B0 end:0x801C27F4

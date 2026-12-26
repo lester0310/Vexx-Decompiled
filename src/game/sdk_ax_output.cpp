@@ -6,7 +6,7 @@
 
 extern "C" {
 extern u16 lbl_8029E6A0[];              // DSP program
-extern u16 lbl_8031FE50;                // its length
+u16 lbl_8031FE50 = 0x1F20;              // its length
 
 int DSPCheckInit();
 void DSPInit();
