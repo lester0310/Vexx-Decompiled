@@ -2,8 +2,7 @@
 // Range: 0x801AAB50 - 0x801AB340 (2032 bytes, 8 functions). The file name is from the class.
 // Built with -mps-float. Owns .rodata 0x80280BE8-0x80280D80, so the constants must stay literals.
 // Class and function names are from the PS2 build. Member names are descriptive.
-#include "game/actor.hpp"
-#include "game/level.hpp"
+#include "game/backdrop_class.hpp"
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -61,17 +60,6 @@ public:
     float m_time;  // 472
 };
 extern "C" CJinxedGame* _g_JinxedGame;
-
-// An actor that stays around the camera, such as the sky
-class CBackdrop : public CActor {
-public:
-    CBackdrop(const char* name, const char* className, const char* geometryFileName);
-    virtual void Render();
-    virtual ~CBackdrop();
-    virtual void UpdatePosition();  // 98
-
-    void GetCurrentCameraPosition(vector3& position);
-};
 
 class CSun : public CBackdrop {
 public:

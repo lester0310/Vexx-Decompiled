@@ -1559,39 +1559,18 @@ game/GameEvents.cpp:
 	.data       start:0x802A79F8 end:0x802A7A00
 	.bss        start:0x8031D094 end:0x8031D0BC
 
-game/fn_80163ed4.cpp:
-	.text       start:0x80163ED4 end:0x80163EFC
-
 game/GameMaterial.cpp:
-	.text       start:0x80163EFC end:0x80163FAC
+	.text       start:0x80163ED4 end:0x80164050
 	.rodata     start:0x80276BB0 end:0x80276C80
+	.bss        start:0x8031D0C0 end:0x8031D0C8
 
-game/cgamematerial_apply2.cpp:
-	.text       start:0x80163FAC end:0x80164024
+game/JinxedNavLink.cpp:
+	.text       start:0x80164050 end:0x80164074
+	.rodata     start:0x80276C80 end:0x80276D28
 
-game/fn_80164024.cpp:
-	.text       start:0x80164024 end:0x80164050
-
-game/fn_80164050.cpp:
-	.text       start:0x80164050 end:0x80164058
-
-game/fn_80164058.cpp:
-	.text       start:0x80164058 end:0x80164074
-
-game/fn_80164074.cpp:
-	.text       start:0x80164074 end:0x801640BC
-
-game/fn_801640bc.cpp:
-	.text       start:0x801640BC end:0x801640F8
-
-game/fn_801640f8.cpp:
-	.text       start:0x801640F8 end:0x80164128
-
-game/fn_80164128.cpp:
-	.text       start:0x80164128 end:0x80164148
-
-game/fn_80164148.cpp:
-	.text       start:0x80164148 end:0x80164168
+game/ShardPickup.cpp:
+	.text       start:0x80164074 end:0x80164168
+	.rodata     start:0x80276D28 end:0x80276DC8
 
 game/PlayerAttack.cpp:
 	.text       start:0x80164168 end:0x80167640
@@ -1722,44 +1701,8 @@ game/particle_formula_table.cpp:
 	.text       start:0x801A330C end:0x801AA3C0
 	.rodata     start:0x8027DFA0 end:0x802806A8
 
-game/fn_801aa3c0.cpp:
-	.text       start:0x801AA3C0 end:0x801AA404
-
-game/fn_801aa404.cpp:
-	.text       start:0x801AA404 end:0x801AA428
-
-game/fn_801aa428.cpp:
-	.text       start:0x801AA428 end:0x801AA46C
-
-game/fn_801aa46c.cpp:
-	.text       start:0x801AA46C end:0x801AA490
-
-game/fn_801aa490.cpp:
-	.text       start:0x801AA490 end:0x801AA4D4
-
-game/fn_801aa4d4.cpp:
-	.text       start:0x801AA4D4 end:0x801AA4F8
-
-game/fn_801aa4f8.cpp:
-	.text       start:0x801AA4F8 end:0x801AA534
-
-game/fn_801aa534.cpp:
-	.text       start:0x801AA534 end:0x801AA578
-
-game/cinitialpositionbackdrop_updateposition.cpp:
-	.text       start:0x801AA578 end:0x801AA608
-
-game/fn_801aa608.cpp:
-	.text       start:0x801AA608 end:0x801AA64C
-
-game/fn_801aa64c.cpp:
-	.text       start:0x801AA64C end:0x801AA670
-
-game/fn_801aa670.cpp:
-	.text       start:0x801AA670 end:0x801AA6B4
-
-game/fn_801aa6b4.cpp:
-	.text       start:0x801AA6B4 end:0x801AA6D8
+game/SkyBackdrops.cpp:
+	.text       start:0x801AA3C0 end:0x801AA6D8
 
 game/SkyColorSphere.cpp:
 	.text       start:0x801AA6D8 end:0x801AAA58

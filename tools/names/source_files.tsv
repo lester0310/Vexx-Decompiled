@@ -224,7 +224,9 @@ AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	1	6	done	1 needs	AccentLigh
 GameCauses.cpp	PS2	0x14df40	0x8015f474	0x8015fcbc	1	17	done	1 needs	GameCauses.cpp
 GameConditionals.cpp	read	0x14ec30	0x8015fd14	0x801600e0	1	3	done	1 needs	GameConditionals.cpp
 GameEvents.cpp	PS2	0x14f210	0x8016043c	0x80163ed4	1	61	done	1 needs	GameEvents.cpp
-GameMaterial.cpp	PS2	0x153b90	0x80163efc	0x80163fac	1	2	done	1 either	GameMaterial.cpp
+GameMaterial.cpp	PS2	0x153b90	0x80163ed4	0x80164050	1	5	done	1 either	GameMaterial.cpp
+JinxedNavLink.cpp	class		0x80164050	0x80164074	1	2	done	1 either	JinxedNavLink.cpp
+ShardPickup.cpp	class		0x80164074	0x80164168	1	5	done	1 either	ShardPickup.cpp
 PlayerAttack.cpp	PS2	0x157700	0x80164168	0x80167640	1	28	done	1 needs	PlayerAttack.cpp
 PlayerObject.cpp	PS2	0x15f560	0x80167640	0x80199674	1	568	done	1 needs	PlayerObject.cpp
 PlayerProxy.cpp	PS2	0x1902b0	0x8019a1c0	0x8019a480	1	10	done	1 needs	PlayerProxy.cpp
@@ -236,6 +238,7 @@ Referee.cpp	PS2	0x1950a0	0x8019cdcc	0x8019ef88	1	45	done	1 needs	Referee.cpp
 RingsGameReferee.cpp	PS2	0x197ee0	0x8019ef88	0x801a0618	1	27	done	1 needs	RingsGameReferee.cpp
 TextIterator.cpp	read	0x19c420	0x801a0618	0x801a0c3c	1	7	done	1 needs	TextIterator.cpp
 formulas (name not known)	none		0x801a330c	0x801aa3c0	1	294	done	1 needs	particle_formula_table.cpp
+sky objects (name not known)	none		0x801aa3c0	0x801aa6d8	1	13	done	1 either	SkyBackdrops.cpp
 SkyColorSphere.cpp	class	0x100620	0x801aa6d8	0x801aaa58	1	5	done	1 needs	SkyColorSphere.cpp
 StarField.cpp	class	0x100950	0x801aaa58	0x801aab50	1	4	done	1 either	StarField.cpp
 Sun.cpp	class	0x100a10	0x801aab50	0x801ab340	1	8	done	1 needs	Sun.cpp

@@ -1,6 +1,8 @@
 // Vexx (GJXP51) - CGameMaterial: a material with a noise value
-// Range: 0x80163EFC - 0x80163FAC (176 bytes, 2 functions). The file name is from the PS2 build.
+// Range: 0x80163ED4 - 0x80164050 (380 bytes, 5 functions). The file name is from the PS2 build.
 // Owns .rodata 0x80276BB0-0x80276C80, so the constants must stay literals.
+
+#include "game/game_material.hpp"
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,12 +12,6 @@ extern const char lbl_80276BF8[] = "";
 extern const char lbl_80276BFC[] = "Filename not saved in release builds.";
 }
 
-struct CProperty {
-    const char* m_name;
-    int m_type;
-    int m_offset;
-    const float* m_scale;
-};
 extern "C" {
 extern const CProperty MemberProperties__13CGameMaterial[] = {
     {"Noise", 13, 48, 0},
@@ -27,47 +23,42 @@ extern const char lbl_80276C4C[] = "Blocking on an async load for CRC=%x.\n";
 extern const float lbl_80276C74 = 0.0f;  // of the separate copy of Initialize, which the original linker removed
 }
 
-class CMaterial {
+class CPlayerObject : public CActor {
 public:
-    CMaterial(const char* name);
-    virtual ~CMaterial();
-
-protected:
-    char unknown0[44];
-    // 44: the method table
-};
-// The method table is linked from the retail data section: the destructor is declared first and no file defines it.
-class CGameMaterial : public CMaterial {
-public:
-    CGameMaterial(const char* name);
-    virtual ~CGameMaterial();
-
-    // INFERRED: retail loads the constant as it does for an expanded function
-    void Initialize() { m_noise = 0.0f; }
-
-    float m_noise;  // 48
+    void AddNoise(float noise);
 };
 
-extern "C" {
-int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* object, const CProperty* properties);
-int ParseProperty__9CMaterialFR15CTextFileParser(void*, void*);
-}
+// INFERRED: the type and the purpose. Retail sets this word to 0 at the start of the program, as the constructor of a small object does; nothing
+// else in the game uses it.
+struct CEmptyOwner {
+    CEmptyOwner() : m_object(0) {}
+    void* m_object;
+    int unknown4;
+} __attribute__((aligned(8)));
+CEmptyOwner lbl_8031D0C0;
+
+// The functions of the class are inline functions that retail emits after the static initializer. The pragmas make this file their home.
+#pragma implementation
+#pragma interface
 
 // 0x80163EFC (72 bytes)
-CGameMaterial::CGameMaterial(const char* name) : CMaterial(name) {
-    Initialize();
-}
-
-extern "C" {
-extern const float lbl_80276C7C = 0.0f;  // no code reads it
+inline CGameMaterial::CGameMaterial(const char* name) : CMaterial(name) { Initialize(); }
 
 // 0x80163F44 (104 bytes)
-int ParseProperty__13CGameMaterialFR15CTextFileParser(CGameMaterial* self, void* parser) {
-    int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__13CGameMaterial))
-        parsed = 1;
-    else if (ParseProperty__9CMaterialFR15CTextFileParser(self, parser))
-        parsed = 1;
-    return parsed;
+inline int CGameMaterial::ParseProperty(CTextFileParser& parser) {
+    int isKnown = 0;
+    if (parser.GetProperty(this, MemberProperties__13CGameMaterial))
+        isKnown = 1;
+    else if (CMaterial::ParseProperty(parser))
+        isKnown = 1;
+    return isKnown;
 }
+
+// 0x80163FAC (120 bytes)
+// The player makes a noise on this material.
+inline void CGameMaterial::Apply2(const CActor& self, CActor& other) {
+    if (m_noise != 0.0f) {
+        if (self.IsType(8)) static_cast<CPlayerObject&>(const_cast<CActor&>(self)).AddNoise(m_noise);
+    }
+    CMaterial::Apply2(self, other);
 }
