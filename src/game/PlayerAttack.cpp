@@ -906,7 +906,7 @@ CPlayerAttack::CPlayerAttack() {
     m_playerPush = 0.0f;
     m_playerDeceleration = 0.0f;
     m_type = kDefaultAttack;
-    unknown36 = 0;
+    m_creatureType = 0;
     m_direction = 0;
     m_usesPoint = 0;
     vector3& point = m_point;

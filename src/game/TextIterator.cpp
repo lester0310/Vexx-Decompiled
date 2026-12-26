@@ -2,7 +2,6 @@
 // Range: 0x801A0618 - 0x801A0C3C (1572 bytes, 7 functions). INFERRED: the file name, from the class.
 // Owns .rodata 0x8027DC10-0x8027DDC8. Class and function names are from the PS2 build. Member names are descriptive.
 #include "game/widget_class.hpp"
-#include "game/text_id.hpp"
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -162,7 +161,7 @@ static inline void Next(CTextIterator* self, CActor* widget) {
 static inline void SetText(const CTextIterator* self, CActor* actor, int offset) {
     CWidget* widget = WidgetCast(actor);
     if (widget)
-        reinterpret_cast<CTextId&>(widget->m_textId).SetTextId(self->m_textId + offset);
+        widget->m_textId.SetTextId(self->m_textId + offset);
     else
         LogWarning__5CGameFPCce(_g_Game, "Text iterator 'Set' cause was not triggered from a widget.");
 }

@@ -77,7 +77,8 @@ public:
     void* actorValues;  // 160
     char unknown164[12];
     CHistories* histories;  // 176
-    char unknown180[20];
+    char unknown180[16];
+    class CTextGroups* textGroups;  // 196
     CTreeFileManager* treeFiles;  // 200
     void* unknown204;
     CSoundManager* sounds;  // 208
@@ -230,6 +231,15 @@ public:
 
     CJinxedGame();
     virtual ~CJinxedGame();
+
+    static int HeartsInWorld(int world);  // the worlds and hearts count from 1
+    static int AbsoluteHeartNumber(int world, int heart);
+    int HeartWasPickedUp(int world, int heart) const;
+    CActor* Player() const;
+    CHistory* InventoryHistory() const;
+    CHistory* HeartHistory() const;
+    CLevelEntryTasks* SetLevelEntryTasks();
+    int SetSaveGamesHeartsChecked();
 };
 
 extern CJinxedGame* _g_JinxedGame;

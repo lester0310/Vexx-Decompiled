@@ -7,6 +7,7 @@
 #pragma interface
 
 #include "game/actor.hpp"
+#include "game/text_id.hpp"
 
 class CWidget : public CActor {
 public:
@@ -38,8 +39,8 @@ public:
 
     char unknown616[64];
     const char* m_text;       // 680: an x_std::string
-    unsigned int m_textId;    // 684
-    char unknown688[72];
+    CTextId m_textId;         // 684
+    char unknown692[68];
     int m_font;               // 760
     char unknown764[68];
 };

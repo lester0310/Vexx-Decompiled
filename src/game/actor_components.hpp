@@ -238,6 +238,7 @@ public:
 class CBasicPhysics : public CGameClassAllocator {
 public:
     CBasicPhysics();
+    void AddForce(const vector3& force) { m_force += force; }
 
     float m_mass;          // 4
     float m_inverseMass;   // 8
@@ -340,8 +341,16 @@ public:
 };
 class CCounters {
 public:
+    struct CCounter {
+        int unknown0;
+        int m_value;  // 4
+    };
+
     void Hold(int counter);
     void Release(int counter);
+
+    int unknown0;
+    VectorOf<CCounter> m_counters;  // 4
 };
 class CBehaviours {
 public:
