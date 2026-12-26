@@ -106,8 +106,8 @@ void Push__13CAlphaManagerFv(void*);
 void Pop__13CAlphaManagerFv(void*);
 void Render__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);        // CPortalManager::Render
 void CParticleContainer_Render(CParticleContainer*, int);
-void TurnOnAllEffects__12CPostEffectsFv(CLevelPostEffects*);             // CPostEffects::TurnOnAllEffects
-void TurnOffAllEffects__12CPostEffectsFv(CLevelPostEffects*);             // CPostEffects::TurnOffAllEffects
+void TurnOnAllEffects__12CPostEffectsFv(CPostEffects*);             // CPostEffects::TurnOnAllEffects
+void TurnOffAllEffects__12CPostEffectsFv(CPostEffects*);             // CPostEffects::TurnOffAllEffects
 void StartRender__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::StartRender
 void StopRender__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::StopRender
 void StopRenderAfterOverlays__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::StopRenderAfterOverlays

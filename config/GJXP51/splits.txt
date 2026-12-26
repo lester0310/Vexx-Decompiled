@@ -1998,6 +1998,9 @@ game/Whisper.cpp:
 game/LinkEvent_table.cpp:
 	.data       start:0x802A84C8 end:0x802A84F8
 
+game/PostEffectLinkEvents_table.cpp:
+	.data       start:0x802A84F8 end:0x802A8798
+
 game/PredefinedLinkCauses_table.cpp:
 	.data       start:0x802A8798 end:0x802A8CD8
 

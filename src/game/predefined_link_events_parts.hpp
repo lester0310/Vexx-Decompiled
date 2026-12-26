@@ -170,6 +170,8 @@ public:
 
     void NarrateLink(CActor* actor, const char* format, ...);
     void LogWarning(const char* format, ...);
+    int ScreenWidth();
+    int ScreenHeight();
     const char* FingeredLevelFileName() const;
     void SetFingeredLevelFileName(const char* name);
     CLevel* FindLevelByFileName(const char* name) const;

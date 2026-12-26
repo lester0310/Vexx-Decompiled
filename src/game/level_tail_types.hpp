@@ -544,7 +544,7 @@ struct CExpensiveTask {
         hasOwner = newOwner != 0;
     }
 };
-struct CLevelPostEffects;
+struct CPostEffects;
 struct CPerformanceGroups;
 struct CPortalManager;
 struct CPropTree;

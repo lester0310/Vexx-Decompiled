@@ -23,7 +23,7 @@ class CDeity;
 class CGeneralClock;
 class CLevel;
 class CLevelFragments;
-struct CLevelPostEffects;
+class CPostEffects;
 class CLightManager;
 class CMicrophone;
 class CNavData;
@@ -143,7 +143,7 @@ public:
     CLevelFragments* m_fragments;                           // 484
     CPreCacheManager* m_preCache;                           // 488
     CParticleContainer* m_particles;                        // 492
-    CLevelPostEffects* m_postEffects;                       // 496
+    CPostEffects* m_postEffects;                            // 496
     int m_fragmentNumber;                                   // 500
     CActor* m_fragment;                                     // 504
     CLevelActorPointer m_focus[9];                          // 508: the widget with the focus, for all and for each controller

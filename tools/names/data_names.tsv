@@ -571,6 +571,7 @@ address	name	evidence	confidence	date	note
 0x802A8618	__vt__30CMotionBlurPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 10 here, 10 there
 0x802A8678	__vt__34CPrismEdgedBlurPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 10 here, 10 there
 0x802A86D8	__vt__30CRadialBlurPostEffectLinkEvent	PS2	medium	2026-12-25	read: table with methods of its own class; class from the slots only; slots hold 2 methods of the class
+0x802A8738	__vt__30CFullScreenPostEffectLinkEvent	PS2	high	2026-12-26	second half of the 192 bytes at 0x802A86D8: the slots hold the methods of the class; the PS2 build has a symbol of this name
 0x802A8798	__vt__18CTestPathLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A87C8	__vt__22CStatusChangeLinkCause	PS2	high	2026-12-26	the only partner between named neighbours in both builds; exactly twice the size, as every table of functions
 0x802A87F8	__vt__16CMemoryUnitCause	PS2	high	2026-12-26	the only partner between named neighbours in both builds; exactly twice the size, as every table of functions

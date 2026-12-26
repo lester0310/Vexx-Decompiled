@@ -34,6 +34,11 @@ public:
         virtual void DisplayAfterOverlays();       // 7
         virtual void Clear();                      // 8
     };
+
+    CEffect* GetEffect(const char* name, int number);
+    CFullscreenEffect* GetFullscreenEffect(const char* name, int number);
+    void AddFullscreenEffect(CFullscreenEffect* effect);
+    static CPostProcessing* _s_pPostProcessing;
 };
 
 class CMotionBlurFullscreenEffect : public CPostProcessing::CFullscreenEffect {
@@ -46,6 +51,7 @@ public:
     virtual void Display();
     virtual void Clear();
     static CMotionBlurFullscreenEffect* Alloc();
+    static const char* s_pClassname;
 
     int m_users;                 // 36: PreRender without PostRender
     EffectBitmap* m_target;      // 40
@@ -60,6 +66,12 @@ public:
     virtual void Display();
     virtual void Clear();
     static CPrismEdgedBlurFullscreenEffect* Alloc();
+    static const char* s_pClassname;
+    void SetTint(float red, float green, float blue) {
+        m_red = red;
+        m_green = green;
+        m_blue = blue;
+    }
 
     int m_users;                 // 36
     EffectBitmap* m_target;      // 40
@@ -74,6 +86,12 @@ public:
     virtual void Display();
     virtual void Clear();
     static CRadialBlurFullscreenEffect* Alloc();
+    static const char* s_pClassname;
+    void SetTint(float red, float green, float blue) {
+        m_red = red;
+        m_green = green;
+        m_blue = blue;
+    }
 
     int m_users;                 // 36
     EffectBitmap* m_target;      // 40
