@@ -1,0 +1,118 @@
+0x80003200	InitArgumentsFromBI2	INFERRED	medium	2026-12-26	our name, describes what the code does; reads the arguments of the program from the address at 0x800000F4, makes their addresses absolute and puts the end of the arena below them
+0x8000326C	__init_hardware	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80006328	ENG_SetClearBufferAtBeginRenderMode__Fiii	PS2	high	2026-12-26	its only caller, CMotionBlurFullscreenEffect::Set, calls exactly this in the PS2 build; empty in both
+0x8000ABDC	MC_IsCardMounted__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does; the word that the mount command sets, and that reset, release and removal of the card clear; the save, load and delete commands read it first
+0x800137F8	DRAW_ClearScreen__Fiiiffiiiiii	INFERRED	medium	2026-12-26	our name, describes what the code does; draws a black square over the screen without blending; the arguments switch the writing of colour, alpha and depth
+0x80013D28	__sinit_GC_Draw_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: empty, as in the PS2 build
+0x80013E6C	_GLOBAL__I_GC_Draw_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80013D28
+0x8003FD80	__sinit_Game_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8003FE04	_GLOBAL__I_Game_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8003FD80 to construct the global objects of the file
+0x8003FE30	_GLOBAL__D_Game_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8003FD80 to destroy the global objects of the file
+0x80044488	__sinit_GameAllocator_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: empty, as in the PS2 build
+0x800445DC	ShowStatistics__14CGameAllocatorFv	PS2	high	2026-12-26	slot 4 of the table of CGameAllocator, slot 5 in the PS2 build; empty in both
+0x800445E0	InstallFirstChanceAllocator__14CGameAllocatorFv	PS2	high	2026-12-26	same place in HandleFirstChanceGameInitialization in both builds; does nothing in both
+0x800445EC	_GLOBAL__I_GameAllocator_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80044488
+0x80044B58	Value__13CGameSettingsCFiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 2 of the table; the value with this number
+0x800525D8	AddStandbyChild__6CLevelFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; adds the number of a level to the list at 0x324 if it is not there; CJinxedLevel::Setup calls it on the parent level
+0x8005263C	SetAllocatedBlocksBefore__6CLevelFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; stores the number of allocated blocks that PushLevel and CreateLevel read before they make the level
+0x8008459C	__ct__9CLightingFv	PS2	high	2026-12-26	between CStreamingVideoManager::PreGameRender and CLighting::Apply in both builds, with the same callers
+0x80084628	__dt__9CLightingFv	PS2	high	2026-12-26	between the constructor and CLighting::Apply in both builds; the destructor of CLevel calls it
+0x8008D96C	ShapeData__5CEmitFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; returns the data of the shape, which ~CEmit frees
+0x8008D974	GetActor__5CEmitCFv	PS2	high	2026-12-26	slot 18 of the method table, slot 17 in the PS2 build, next to the same methods
+0x8008DC94	__tcf_0_Emit_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: destroys a static object of CEmit::EmitOne at the end of the program
+0x8009DB8C	__sinit_Particle_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs the global objects of the file
+0x800ABACC	SetFrame__16CMemoryHierarchyFUi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; stores the number of the picture, which the main loop passes; the age of a block is measured from it
+0x800AD304	MoveBlocksToAuxMemory__Fv	INFERRED	medium	2026-12-26	our name, describes what the code does; calls FillAuxMemory of the memory hierarchy; x_fn_hmalloc does this when it finds no memory
+0x800AD684	__ct__14CMemoryMonitorFiiii	INFERRED	medium	2026-12-26	class and method names are ours; the first global object of Game.cpp; its other methods get the free blocks of the heap, and nothing of it is left in this build
+0x800AD688	__dt__14CMemoryMonitorFv	INFERRED	medium	2026-12-26	class and method names are ours; destructor of the first global object of Game.cpp
+0x800D3AE0	__tcf_0_Actor_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: destroys a static object of CActor::ParseProperty at the end of the program
+0x800E3998	ShouldRenderFrom__7CPortalCFRC7CCamera	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; 1 when the portal is active and the camera is not behind its splitting plane
+0x800E72B8	SetAutomaticPortalsEnabled__7CPortalFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; sets the switch that UpdateAutomaticPortal reads
+0x800E73A4	PrePreProcess__7CPortalFP7matrix4Uc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the empty slot before PreProcess, called as PreProcess is; PostPostProcess is the pattern
+0x800F9300	CacheMissCallback__4AnimFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo	PS2	high	2026-12-26	passes its first argument on as the object to UncompressedCacheMiss of CSkeletonStream; the function of Morph at 0x800FCBC4 is the same
+0x800FD0AC	SetName__Q216CSplittingPlanes5PlaneFPCc	PS2	high	2026-12-26	between Load and GetPlaneByName in both builds; Load calls it
+0x800FECCC	DeleteReserves__17CActorSpecialtiesFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; frees the six reserve lists; called by CGame::FlushMemory
+0x80123B10	__ct__23CGameCubeRenderSettingsFv	INFERRED	medium	2026-12-26	class and method names are ours; the settings object that only the GameCube has; the material, shadow and water code read it
+0x80123F84	Reset__Q213DebugSettings25CActorCostProfileSettingsFv	PS2	high	2026-12-26	clears the 5 words of the 16th debug settings object, as in the PS2 build; called from its constructor
+0x80123FA0	Reset__Q213DebugSettings28CMaterialCostProfileSettingsFv	PS2	high	2026-12-26	clears the 6 words of the 17th debug settings object, as in the PS2 build; called from its constructor
+0x80123FC0	Update__14LanguageOptionFv	INFERRED	medium	2026-12-26	class and method names are ours; takes a new language from 0 to 7 and its name; 1 when it changed
+0x8012CD28	SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci	INFERRED	medium	2026-12-26	class and method names are ours; the same instructions as SplitNode of CDefraggingMemoryManager
+0x8012D2A4	__ct__27CAuxDefraggingMemoryManagerFiPFR14CMemoryManagerPvUi_vPvi	INFERRED	medium	2026-12-26	class and method names are ours; sets the table lbl_802B1688 and the fields that the other methods read
+0x8012D338	AllocatePool__27CAuxDefraggingMemoryManagerFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 10 of the table; gets the whole pool from the sound memory and makes one free block of it
+0x8012D4FC	TryAllocate__27CAuxDefraggingMemoryManagerFUiPCci	INFERRED	medium	2026-12-26	class and method names are ours; slot 7 of the table; allocates, or returns 0 without freeing anything
+0x8012E2C8	Get__17CCompiledTextPartCFRdi	PS2	high	2026-12-26	the overloads of Get stand in the same order in both builds; the callers use this type
+0x8012E310	Get__17CCompiledTextPartCFRfi	PS2	high	2026-12-26	the overloads of Get stand in the same order in both builds; the callers use this type
+0x8012E358	Get__17CCompiledTextPartCFR7vector2i	PS2	high	2026-12-26	the overloads of Get stand in the same order in both builds; the callers use this type
+0x8012E3B4	Get__17CCompiledTextPartCFR7vector3i	PS2	high	2026-12-26	the overloads of Get stand in the same order in both builds; the callers use this type
+0x8012E46C	Get__17CCompiledTextPartCFR10quaternioni	PS2	high	2026-12-26	the overloads of Get stand in the same order in both builds; the callers use this type
+0x8013875C	x_fn_malloc_align_top__FiiPCci	INFERRED	medium	2026-12-26	our name, describes what the code does; x_fn_hmalloc_top with an alignment; x_fn_malloc_top calls it
+0x801387C8	x_GetFirstFreeBlock__FPPvPiPi	INFERRED	medium	2026-12-26	our name, describes what the code does; the address and size of the first free block of the heap
+0x8013882C	x_GetNextFreeBlock__FPvPPvPiPi	INFERRED	medium	2026-12-26	our name, describes what the code does; the address and size of the free block after the given one
+0x80159BB4	_GLOBAL__I_VexxAllocator_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80159718
+0x801968D4	HandleActionButtonPress__13CPlayerObjectFff	PS2	high	2026-12-26	entry of the action table of the player; does the same as the PS2 function: action 1, or 2 when 7 is active
+0x80196948	HandleCrouchButtonPress__13CPlayerObjectFff	PS2	high	2026-12-26	entry of the action table of the player; adds the press of action 7, as in the PS2 build
+0x8019696C	HandleMightyGauntletsButtonPress__13CPlayerObjectFff	PS2	high	2026-12-26	entry of the action table of the player; adds the press of action 13, as in the PS2 build
+0x80199FBC	__ct__27CPlayerSlopeSlideParametersFv	PS2	high	2026-12-26	between the constructors of the power-up and air control parameters in both builds; sets the same 11 floats, two pairs of them equal in both
+0x8019BD78	__dt__20CVexxJumpingCinemaAIFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 91 of the table lbl_802B4B80
+0x8019BE10	MakeAI__20CVexxJumpingCinemaAIFP13CPlayerObjectP6CActor	INFERRED	medium	2026-12-26	class and method names are ours; makes the object; MakeAI of CVexxCinemaAI is the pattern
+0x8019BEB8	__dt__17CVexxYabuCinemaAIFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 91 of the table lbl_802B4860
+0x8019BF50	MakeAI__17CVexxYabuCinemaAIFP13CPlayerObjectP6CActor	INFERRED	medium	2026-12-26	class and method names are ours; makes the object; MakeAI of CVexxCinemaAI is the pattern
+0x801ACC84	SetFollowUserRadius__13CJinxedCameraFf	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; sets the radius that UpdateUserRadius of the follow behaviour moves to; called by the battle camera
+0x801FC4FC	SetupTevStage__Fiiiiiiifii	INFERRED	medium	2026-12-26	our name, describes what the code does; sets the colour and alpha inputs of one texture stage for a blend mode; CPS2RenderStage::Activate calls it
+0x802013F8	SetupShadowLight__17CPS2ShadowManagerFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; loads the spot light that makes the shadow, from the position and direction of the manager
+0x80204090	SkinVertices__12CDynamicMeshFPv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; writes the vertices for one, two and three bones to the given memory; Render calls it
+0x802191EC	set_print_function__16x_std_statisticsFPFPCc_v	PS2	high	2026-12-26	same place in HandleFirstChanceGameInitialization in both builds
+0x8021920C	print_function__16x_std_statisticsFv	PS2	high	2026-12-26	next to set_print_function in both builds; returns the same pointer
+0x80219344	printf	PS2	high	2026-12-26	library function of newlib; writes to the standard output of _impure_ptr; the PS2 build has it too
+0x80221370	SetColumns__7matrix4FRC7vector3RC7vector3RC7vector3	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; sets the three axes of a matrix
+0x80224BCC	reserve__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUi	PS2	high	2026-12-26	the vector at offset 0xC0 of CLevel, whose constructor, destructor and clear have this type; same operation
+0x80224CF0	insert__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUiUiRCQ26CLevel10CActorInfo	PS2	high	2026-12-26	the vector at offset 0xC0 of CLevel, whose constructor, destructor and clear have this type; same operation
+0x80225038	resize__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUiQ26CLevel10CActorInfo	PS2	high	2026-12-26	the vector at offset 0xC0 of CLevel, whose constructor, destructor and clear have this type; same operation
+0x802256C0	__pp__Q210CActorTree14CConstIteratorFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; goes to the next actor of the tree; 26 callers walk over the actors of a level with it
+0x8022696C	clear__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>Fv	INFERRED	medium	2026-12-26	class is in the PS2 build; the vector of points of CRenderSwooshTable, 392 bytes for each
+0x80226A14	__ct__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FRCQ25x_std31allocator<18CRenderSwooshPoint>	INFERRED	medium	2026-12-26	class is in the PS2 build; the vector of points of CRenderSwooshTable, 392 bytes for each
+0x80226A3C	__dt__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>Fv	INFERRED	medium	2026-12-26	class is in the PS2 build; the vector of points of CRenderSwooshTable, 392 bytes for each
+0x8022897C	LoadFile__27TResourceManager<8x_bitmap>FUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; the part of Preload of the PS2 build that reads at once
+0x80228FD0	LoadFile__42TResourceManager<Q24Anim15CSkeletonStream>FUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; the part of Preload of the PS2 build that reads at once
+0x802294E4	LoadFile__40TResourceManager<Q25Morph12CMorphStream>FUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; the part of Preload of the PS2 build that reads at once
+0x8022F07C	copy<P17CBaseTextureStage,P17CBaseTextureStage>__5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage	PS2	high	2026-12-26	copies items of 60 bytes, the size of CBaseTextureStage, when the number of stages of a render stage grows; there it is in SetNTextureStages, which is inline here
+0x802315B8	__as__15CMemoryUnitDataFRC15CMemoryUnitData	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; copies the data of a command; SaveData, LoadData and others copy their argument with it
+0x80231700	Reset__Q218CMemoryUnitManager11CommandInfoFv	INFERRED	medium	2026-12-26	class and method names are ours; clears the state of the running command; the constructor of CMemoryUnitManager calls it
+0x80233EA8	__dt__Q213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>Fv	PS2	high	2026-12-26	destroys the list of CEffectItem and frees the node; the caller works on the tree of CEffect
+0x80237B50	insert__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FUiUiRC18CRenderSwooshPoint	INFERRED	medium	2026-12-26	class is in the PS2 build; the vector of points of CRenderSwooshTable, 392 bytes for each
+0x802381BC	resize__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FUi18CRenderSwooshPoint	INFERRED	medium	2026-12-26	class is in the PS2 build; the vector of points of CRenderSwooshTable, 392 bytes for each
+0x802392B4	front__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x8023A888	LoadFile__38TResourceManager<18CGeometryResources>FUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; the part of Preload of the PS2 build that reads at once
+0x8023B374	CopyIn__17CAuxMemoryManagerFPvPCvi	INFERRED	medium	2026-12-26	class and method names are ours; slot 8 of both tables; copies into the memory; CAuxDefraggingMemoryManager has its own
+0x8023B3A0	CopyOut__17CAuxMemoryManagerFPvPCvi	INFERRED	medium	2026-12-26	class and method names are ours; slot 9 of both tables; copies out of the memory; CAuxDefraggingMemoryManager has its own
+0x8023B3CC	__dt__25CMainHeapAuxMemoryManagerFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 1 of the table lbl_802AA7F0; sets that table and destroys its CMainHeapMemMgr
+0x8023B54C	TryAllocate__25CMainHeapAuxMemoryManagerFUiPCci	INFERRED	medium	2026-12-26	class and method names are ours; slot 7 of the table lbl_802AA7F0; calls AllocateMemory
+0x8023B7A4	__ct__15MemoryBlockListFv	INFERRED	medium	2026-12-26	class and method names are ours; the list of blocks in CMemoryHierarchy: empty list
+0x8023B7BC	push_front__15MemoryBlockListFP11MemoryBlock	INFERRED	medium	2026-12-26	class and method names are ours; CMemoryHierarchy::AllocateMemory puts the new block at the front
+0x8023B7F0	erase__15MemoryBlockListFP11MemoryBlock	INFERRED	medium	2026-12-26	class and method names are ours; CMemoryHierarchy::FreeMemory takes the block out
+0x8023DA3C	ToBigEndian__FUi	INFERRED	medium	2026-12-26	our name, describes what the code does; returns its argument: the files are big-endian like the processor
+0x8023E158	reserve__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FUi	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x8023EDA0	clear__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>Fv	PS2	high	2026-12-26	CActor::Reset calls exactly this in the PS2 build; the member at 0x1E0, which ~CActor destroys with this type
+0x8023EEE4	Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>8iterator	PS2	high	2026-12-26	CActor::CheckRegions calls exactly this in the PS2 build; next to the form for const_iterator
+0x8023F010	find<P17safe_ptr<6CActor>,P6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCP6CActor	PS2	high	2026-12-26	CActor::AddChannelConnection calls exactly this in the PS2 build
+0x8023F1C8	resize__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FUi25CAnimationStreamFileNames	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x8023F73C	CellIndex__10CActorGridCFii	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; row times the width plus the column
+0x8023F9C4	pop_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>Fv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x80241964	__dt__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>Fv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x802442F8	pop_back__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x80244E74	CellIndex__17CSquareRenderGridCFii	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; row times the width plus the column
+0x80244F94	end__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x80244FF0	__dt__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x802454E8	DefaultFont__6CFontsCFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; returns the font with the number 1; CWidget and CVexxTextMessage use it when no font is set
+0x80247F00	reserve__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FUi	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x8024ADB8	end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x8024AEFC	end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>CFv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x8024E544	SetSeconds__9AudioTimeFi	INFERRED	medium	2026-12-26	class and method names are ours; the seconds of the time that PlatformUpdateTime stores
+0x8024E54C	SetMilliseconds__9AudioTimeFi	INFERRED	medium	2026-12-26	class and method names are ours; the milliseconds of the time that PlatformUpdateTime stores
+0x8024EDFC	__dt__17CVexxGameSettingsFv	PS2	high	2026-12-26	slot 1 of the table lbl_802B1ED0; calls the destructor of CGameSettings; next to the two fill functions of CJinxedGame in both builds
+0x8024EE1C	Value__17CVexxGameSettingsCFiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 2 of the table lbl_802B1ED0; no value for the attract and opening levels
+0x8024EF04	fill<PP9CGeometry,P9CGeometry>__5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry	PS2	high	2026-12-26	the constructor of CJinxedGame calls exactly this in the PS2 build
+0x8024EF24	fill<PP8CHistory,P8CHistory>__5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory	PS2	high	2026-12-26	CJinxedGame::Begin calls exactly this in the PS2 build
+0x80250748	find<PCP6CActor,PC6CActor>__5x_stdFPCP6CActorPCP6CActorRCPC6CActor	PS2	high	2026-12-26	CRecentPlayerAttacks::HasRecentVictim calls exactly this in the PS2 build
+0x80252178	clear__Q25x_std92vector<Q214CRecentVictims11CVictimInfo,Q25x_std42allocator<Q214CRecentVictims11CVictimInfo>>Fv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
+0x80255DF0	fill<Pc,i>__5x_stdFPcPcRCi	INFERRED	medium	2026-12-26	library function; fills characters with an int; the PS2 build has only the form with a char
