@@ -12,7 +12,7 @@ extern const char lbl_80276CF0[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 // 0x80164050 (8 bytes)
-int CJinxedNavLink::Slot6() { return 1; }
+int CJinxedNavLink::LastType() { return 1; }
 
 // One line for each type of a link. INFERRED: the names; only the second value is read
 struct CLinkTypeInfo {
@@ -22,4 +22,4 @@ struct CLinkTypeInfo {
 extern "C" const CLinkTypeInfo lbl_80276D18[2] = {{0, 1}, {1, 0}};
 
 // 0x80164058 (28 bytes)
-int CJinxedNavLink::Slot2() { return lbl_80276D18[static_cast<unsigned int>(m_Type)].m_value; }
+int CJinxedNavLink::IsTwoWay() { return lbl_80276D18[static_cast<unsigned int>(m_Type)].m_value; }

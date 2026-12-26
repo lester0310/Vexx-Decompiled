@@ -118,7 +118,7 @@ struct GridResults {
 };
 extern "C" {
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
-const int& fn_80225DFC(const int&, const int&);  // x_max
+const int& max_i___5x_stdFRCiRCi(const int&, const int&);  // x_max
 void x_printf__FPCce(const char*, ...);
 }
 struct GridSquare { GridActor* first; GridSquare() : first(0) {} };
@@ -136,10 +136,10 @@ struct ActorGrid {
         x.low = low.x;
         x.high = high.x;
         float margin = 0.999f * size;
-        x.count = fn_80225DFC((int)((high.x - low.x + margin) / size), 1);
+        x.count = max_i___5x_stdFRCiRCi((int)((high.x - low.x + margin) / size), 1);
         z.low = low.z;
         z.high = high.z;
-        z.count = fn_80225DFC((int)((high.z - low.z + margin) / size), 1);
+        z.count = max_i___5x_stdFRCiRCi((int)((high.z - low.z + margin) / size), 1);
         cells = new GridSquare[x.count * z.count];
         id = number;
     }
@@ -188,7 +188,7 @@ extern const float lbl_80267DA0 = 0.5f;
 
 void __builtin_delete(void*);
 void __builtin_vec_delete(void*);
-void fn_8023F99C(GridSet*, const GridAllocator&);
+void __ct__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCQ25x_std24allocator_P10CActorGrid_(GridSet*, const GridAllocator&);
 void __dt__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(GridSet*, int);
 void fn_8023F9C4(GridSet*);
 void push_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCP10CActorGrid(GridSet*, ActorGrid* const&);  // push_back
@@ -453,7 +453,7 @@ void AddActor__17CActorRenderGridsFR6CActorRPCv(GridSet* grids, GridActor* actor
 }
 
 GridSet* __ct__13CActorGridSetFv(GridSet* grids) {
-    fn_8023F99C(grids, GridAllocator());
+    __ct__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCQ25x_std24allocator_P10CActorGrid_(grids, GridAllocator());
     grids->level = 0;
     return grids;
 }
@@ -552,7 +552,7 @@ void ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector
 }
 
 GridSet* __ct__17CActorRenderGridsFP6CLevel(GridSet* grids, Level* context) {
-    fn_8023F99C(grids, GridAllocator());
+    __ct__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCQ25x_std24allocator_P10CActorGrid_(grids, GridAllocator());
     grids->level = context;
     grids->overflow = 0;
     return grids;

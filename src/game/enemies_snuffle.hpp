@@ -326,7 +326,7 @@ void __dt__26CCreatureAnimationOverlaysFv(CreatureAnimations*, int);
 ActorTarget* __ct__Q210CGeneralAi7CTargetFv(ActorTarget*);
 void __dt__16CSimpleAnimationFv(SimpleAnimation*, int);
 void Set__18CCollisionTestTaskFP6CLevelP6CActorRC7vector3P6CActorRC7vector3fi(BlockingTask*, Level*, ActorBase* from, const Vec3&, ActorBase* to, const Vec3&, float radius, int flags);
-void fn_80226014(float* first, float* last, const float& value);
+void fill_Pf_f___5x_stdFPfPfRCf(float* first, float* last, const float& value);
 void fn_802553F0(int* first, int* last, const int& value);
 ModeTimeRanges* __ct__Q29CCreature8CTimingsFv(ModeTimeRanges*);
 void Initialize__9CCreatureFv(BaseCreature*);

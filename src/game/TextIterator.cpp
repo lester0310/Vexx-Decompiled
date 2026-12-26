@@ -73,8 +73,8 @@ extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__7CWidget;
 struct RandomNumber {
     RandomNumber() {}
 };
-void Reverse(unsigned int* first, unsigned int* last) __asm__("fn_802532B8");
-void Shuffle(unsigned int* first, unsigned int* last, const RandomNumber& random) __asm__("fn_802532F8");
+void Reverse(unsigned int* first, unsigned int* last) __asm__("reverse_PUi___5x_stdFPUiPUi");
+void Shuffle(unsigned int* first, unsigned int* last, const RandomNumber& random) __asm__("random_shuffle_PUi_22CRandomNumberGenerator___5x_stdFPUiPUiR22CRandomNumberGenerator");
 }
 
 class CTextIterator : public CActor {

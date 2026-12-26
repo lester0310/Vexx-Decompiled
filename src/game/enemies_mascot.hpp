@@ -72,7 +72,7 @@ struct Matrix44 {
 };
 extern "C" {
 Matrix44 multiply(const Matrix44& a, const Matrix44& b) __asm__("fn_802213BC");
-void multiplyBy(Matrix44* a, const Matrix44& b) __asm__("fn_80244798");
+void multiplyBy(Matrix44* a, const Matrix44& b) __asm__("__ml__FRC7matrix4RC7matrix4");
 }
 inline void Matrix44::Rotate(const Vec3& angles) {
     Matrix44 turn;

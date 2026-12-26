@@ -70,7 +70,7 @@ void fn_80242C60(Items48* self, unsigned int index, unsigned int count, const It
 extern "C" {
 // 0x80243278 (228 bytes)
 void clear__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__Fv(Items48* self);
-ItemGroup* fn_80243278(ItemGroup* self, const ItemGroup* other) {
+ItemGroup* __ct__Q210CLightning7CBranchFRCQ210CLightning7CBranch(ItemGroup* self, const ItemGroup* other) {
     *reinterpret_cast<int*>(&self->items) = *reinterpret_cast<const int*>(&other->items);  // the allocator, as one word
     self->items.first = 0;
     self->items.last = 0;
@@ -144,7 +144,7 @@ extern "C" {
 // 0x80243674 (144 bytes)
 void push_back__Q25x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__FRCQ210CLightning7CBranch(x_std::inline_list<ItemGroup>* self, const ItemGroup& value) {
     x_std::inline_list<ItemGroup>::node* node = x_std::inline_list<ItemGroup>::newNode();
-    fn_80243278(static_cast<ItemGroup*>(operator new(sizeof(ItemGroup), reinterpret_cast<x_std_PlacementNewDummy*>(&node->value))), &value);
+    __ct__Q210CLightning7CBranchFRCQ210CLightning7CBranch(static_cast<ItemGroup*>(operator new(sizeof(ItemGroup), reinterpret_cast<x_std_PlacementNewDummy*>(&node->value))), &value);
     ListNode* entry = reinterpret_cast<ListNode*>(node);
     reinterpret_cast<NodeList*>(self)->pushBack(entry);
 }

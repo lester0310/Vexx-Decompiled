@@ -934,6 +934,7 @@ address	name	evidence	confidence	date	note
 0x80042604	RemovePathLead__5CGameFPc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 1 of 1 callers, 100% of 11 constants
 0x800427FC	UsePendingLevel__5CGameFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 5 of 6 callees, 1 of 1 callers, 25% of 8 constants
 0x800429B0	HandleChangeInConnectedControllers__5CGameFUiUi	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 2 callees, 1 of 1 callers, size 2.5
+0x80042A48	AdjustMaterialType__5CGameCFUi	PS2	high	2026-12-26	slot 28 of the method table CGame, the same place as in the PS2 build (35 other slots agree); the code fits
 0x80042B34	LevelSelectFontName__5CGameCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80042B3C	DefaultSoundUpdateDistance__5CGameCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80042B44	FindStandbyLevelByFileName__5CGameCFPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 16% of 6 constants
@@ -1081,6 +1082,7 @@ address	name	evidence	confidence	date	note
 0x8004B290	UpdateFirstActors__6CLevelFPf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 32% of 31 constants
 0x8004B7E8	Render__6CLevelFP7CCamera	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 11 of 11 callees, 0% of 12 constants
 0x8004B92C	RenderActorsAndProps__6CLevelFP7CCamera	PS2	medium	2026-12-26	stands at the place of this call in Render__6CLevelFP7CCamera; the code does what the name says
+0x8004BD08	RenderFirstActors__6CLevelFRPP6CActorR22CQuickVector<P6CActor>	PS2	medium	2026-12-26	matcher (callee): 1 of 1 callees, 1 of 1 callers, 25% of 20 constants; the code does what the name says
 0x8004C7D0	BeginRender__6CLevelFP7CCamera	PS2	high	2026-12-26	stands at the place of this call in Render__7CPortalFR7CCamera; the code does what the name says
 0x8004CE00	FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector<P6CActor>	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 2 of 2 callers, 50% of 42 constants
 0x8004D238	FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector<P6CActor>	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers, 54% of 62 constants
@@ -1120,6 +1122,11 @@ address	name	evidence	confidence	date	note
 0x800510C0	UpdateClock__6CLevelFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees, 1 of 1 callers, 0% of 8 constants
 0x80051134	CleanUp__6CLevelFv	PS2	high	2026-12-26	stands at the place of this call in RemoveEmptyLevels__5CGameFv and 1 more; the code does what the name says
 0x800511E8	RenderProps__6CLevelFP7CCamera	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 33% of 3 constants
+0x80051290	RenderInPortalFirstActors__6CLevelFRPP6CActorR22CQuickVector<P6CActor>	PS2	medium	2026-12-26	matcher (callee): 1 of 1 callers, 62% of 8 constants; the code does what the name says
+0x80051328	RenderInPortalActors__6CLevelFR22CQuickVector<P6CActor>	PS2	medium	2026-12-26	matcher (callee): 1 of 1 callers, 60% of 5 constants; the code does what the name says
+0x80051390	RenderInPortalLastActors__6CLevelFRPP6CActorR22CQuickVector<P6CActor>	PS2	medium	2026-12-26	stands at the place of this call in RenderActorsAndProps__6CLevelFP7CCamera; the code does what the name says
+0x80051430	StartNewDeferredRenderPhase__6CLevelFRi	PS2	medium	2026-12-26	stands at the place of this call in RenderActorsAndProps__6CLevelFP7CCamera; the code does what the name says
+0x8005149C	EndDeferredRender__6CLevelFv	PS2	high	2026-12-26	stands at the place of this call in Render__6CLevelFP7CCamera; the code does what the name says
 0x800514E0	TurnOnFog__6CLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80051524	TurnOffFog__6CLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80051568	RenderFogPostEffect__6CLevelFP7CCamera	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 0% of 4 constants
@@ -1225,6 +1232,12 @@ address	name	evidence	confidence	date	note
 0x8005A4A0	Start__34CPrismEdgedBlurPostEffectLinkEventCFR6CLevel	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 3 of 4 callees, 37% of 8 constants
 0x8005A584	Start__29CWaterWarpPostEffectLinkEventCFR6CLevel	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 3 of 4 callees, 30% of 13 constants
 0x8005A6B4	Start__28CSuckHolePostEffectLinkEventCFR6CLevel	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 7 of 7 callees, 23% of 13 constants
+0x8005A81C	Make__30CRadialBlurPostEffectLinkEventFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005A844	Make__34CPrismEdgedBlurPostEffectLinkEventFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005A86C	Make__30CMotionBlurPostEffectLinkEventFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005A894	Make__34CGaussianFilterPostEffectLinkEventFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005A8BC	Make__29CWaterWarpPostEffectLinkEventFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005A8E4	Make__28CSuckHolePostEffectLinkEventFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
 0x8005A90C	Apply__30CFullScreenPostEffectLinkEventCFP6CActorP6CActorP6CActor	PS2	medium	2026-12-25	matcher (table), fair; code: 0% of 3 constants, size 2.8
 0x8005A944	Apply__30CFullScreenPostEffectLinkEventCFP9CParticle	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x8005A990	ParseProperty__30CFullScreenPostEffectLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees
@@ -1265,9 +1278,11 @@ address	name	evidence	confidence	date	note
 0x8005BD80	ParseProperty__26CControllerButtonLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 50% of 18 constants
 0x8005C0FC	ConditionIsTrue__26CControllerButtonLinkCauseCFRC9CJoystick	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 68% of 16 constants
 0x8005C248	ConditionIsTrue__26CControllerButtonLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 6 of 6 callees, 50% of 10 constants
+0x8005C448	ConditionIsTrue__20CControllerLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x8005C944	ParseProperty__19CCollisionLinkCauseFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller), fair; code: 5 of 5 callees, 33% of 3 constants
 0x8005CA28	ConditionIsTrue__19CCollisionLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-26	slot 3 of the method table
 0x8005CBA4	ConditionIsTrue__19CCollisionLinkCauseCFPC9CParticlePCv	PS2	high	2026-12-26	slot 4 of the method table
+0x8005CD28	ConditionIsTrue__17CDamagedLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-26	slot 3 of the method table CDamagedLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
 0x8005CEBC	ParseProperty__27CRegionEntryOrExitLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 33% of 3 constants
 0x8005CFA0	ConditionIsTrue__27CRegionEntryOrExitLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 66% of 9 constants
 0x8005D07C	ParseProperty__21CEmbarkationLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 33% of 3 constants
@@ -1276,7 +1291,38 @@ address	name	evidence	confidence	date	note
 0x8005D320	ConditionIsTrue__22CActorSpawnedLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 70% of 10 constants
 0x8005D410	ParseProperty__14CDropLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 33% of 3 constants
 0x8005D4F4	ConditionIsTrue__14CDropLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 55% of 9 constants
+0x8005D5C8	Make__22CCounterValueLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D5F0	Make__14CTimeLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D618	Make__19CTimeOfDayLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D640	Make__24CTimeOfDayRangeLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D668	Make__26CHistoryItemValueLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D690	MakeWithArrival__18CPathNodeLinkCauseFv	PS2	high	2026-12-26	calls the constructor of this class with 1, as in the PS2 build
+0x8005D6BC	MakeWithDeparture__18CPathNodeLinkCauseFv	PS2	high	2026-12-26	calls the constructor of this class with 0, as in the PS2 build
+0x8005D6E8	Make__26CPerformanceEndedLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D710	Make__26CControllerButtonLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D738	Make__20CControllerLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D760	Make__19CCollisionLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D788	Make__15CLevelLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D7B0	Make__20CModeChangeLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D7D8	Make__26CParentModeChangeLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D800	Make__14CNameLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D828	Make__17CDamagedLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D850	Make__27CRegionEntryOrExitLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D878	Make__21CEmbarkationLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D8A0	Make__15CFocusLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D8C8	Make__22CActorSpawnedLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D8F0	MakeForBeingDropped__14CDropLinkCauseFv	PS2	high	2026-12-26	calls the constructor of this class with 1, as in the PS2 build
+0x8005D91C	MakeForDropping__14CDropLinkCauseFv	PS2	high	2026-12-26	calls the constructor of this class with 0, as in the PS2 build
+0x8005D948	Make__21CKeySequenceLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D970	Make__18CPlatformLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D998	Make__15CSoundLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D9C0	Make__21CVideoStreamLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005D9E8	Make__16CMemoryUnitCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005DA10	Make__22CStatusChangeLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005DA38	Make__18CTestPathLinkCauseFv	PS2	high	2026-12-26	allocates an object and calls the constructor of this class
+0x8005DA60	__ct__22CCounterValueLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
 0x8005DAB0	ParseProperty__22CCounterValueLinkCauseFR15CTextFileParser	PS2	medium	2026-12-25	matcher, strong; matcher (table): 2 of 2 callees
+0x8005DBC0	__ct__14CTimeLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
 0x8005DC08	ParseProperty__14CTimeLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x8005DC70	ConditionIsTrue__14CTimeLinkCauseCFPC6CActorPC6CActorPCv	PS2	medium	2026-12-25	matcher (caller), fair; code: 5 of 5 callees
 0x8005DD2C	__ct__19CTimeOfDayLinkCauseFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 75% of 4 constants
@@ -1309,6 +1355,24 @@ address	name	evidence	confidence	date	note
 0x8005E774	__ct__14CNameLinkCauseFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
 0x8005E7BC	ParseProperty__14CNameLinkCauseFR15CTextFileParser	PS2	medium	2026-12-25	matcher, fair; matcher (order): 2 of 2 callees
 0x8005E824	ConditionIsTrue__14CNameLinkCauseCFPC6CActorPC6CActorPCv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
+0x8005E8B0	ParseProperty__17CDamagedLinkCauseFR15CTextFileParser	PS2	high	2026-12-26	slot 2 of the method table CDamagedLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8005E918	__ct__27CRegionEntryOrExitLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
+0x8005E96C	__ct__21CEmbarkationLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
+0x8005E9C0	__ct__15CFocusLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
+0x8005EA04	ParseProperty__15CFocusLinkCauseFR15CTextFileParser	PS2	high	2026-12-26	slot 2 of the method table CFocusLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8005EA6C	ConditionIsTrue__15CFocusLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-26	slot 3 of the method table CFocusLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8005EAC4	__ct__22CActorSpawnedLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
+0x8005EB18	__ct__14CDropLinkCauseFi	PS2	high	2026-12-26	stores the method table of this class
+0x8005EB74	__ct__21CKeySequenceLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
+0x8005EBB8	ParseProperty__21CKeySequenceLinkCauseFR15CTextFileParser	PS2	high	2026-12-26	slot 2 of the method table CKeySequenceLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8005EC38	ConditionIsTrue__21CKeySequenceLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-26	slot 3 of the method table CKeySequenceLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8005EC40	__ct__18CPlatformLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
+0x8005EC84	ParseProperty__18CPlatformLinkCauseFR15CTextFileParser	PS2	high	2026-12-26	slot 2 of the method table CPlatformLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8005ECEC	ConditionIsTrue__18CPlatformLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-26	slot 3 of the method table CPlatformLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8005ED0C	__ct__15CSoundLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
+0x8005ED5C	ParseProperty__15CSoundLinkCauseFR15CTextFileParser	PS2	high	2026-12-26	slot 2 of the method table CSoundLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8005EE00	ConditionIsTrue__15CSoundLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-26	slot 3 of the method table CSoundLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8005EE48	__ct__21CVideoStreamLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
 0x8005EE90	ParseProperty__21CVideoStreamLinkCauseFR15CTextFileParser	PS2	medium	2026-12-25	matcher (global), fair; code: 5 of 5 callees, 33% of 3 constants
 0x8005EF5C	ConditionIsTrue__21CVideoStreamLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x8005EFBC	__ct__16CMemoryUnitCauseFv	PS2	high	2026-12-26	the only function(s) between two named neighbours in both builds; compared: the code does the same
@@ -1691,6 +1755,11 @@ address	name	evidence	confidence	date	note
 0x80076790	AnyNodesInOpen__8CNavDataFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
 0x800767E4	GetClosestNode__8CNavDataCFRC7vector3	PS2	medium	2026-12-25	source name, read; the matcher suggested GetClosest2DNode__8CNavDataCFRC7vector3
 0x800768B0	GetClosest2DNode__8CNavDataCFRC7vector3	PS2	medium	2026-12-25	source name, read; the matcher suggested Navigate__4CRexFv
+0x80076B18	IsTwoWay__8CNavLinkCFv	PS2	high	2026-12-26	slot 2 of the method table CNavLink, the same place as in the PS2 build (2 other slots agree); the code fits
+0x80076B20	IsNavigable__8CNavLinkCFv	PS2	high	2026-12-26	slot 3 of the method table CNavLink, the same place as in the PS2 build (2 other slots agree); the code fits
+0x80076B28	IsObstructedType__8CNavLinkCFv	PS2	high	2026-12-26	slot 4 of the method table CNavLink, the same place as in the PS2 build (2 other slots agree); the code fits
+0x80076B30	IsNegotiated__8CNavLinkCFv	PS2	high	2026-12-26	slot 5 of the method table CNavLink, the same place as in the PS2 build (2 other slots agree); the code fits
+0x80076B38	LastType__8CNavLinkCFv	PS2	high	2026-12-26	slot 6 of the method table CNavLink, the same place as in the PS2 build (2 other slots agree); the code fits
 0x80076B88	__dt__8CNavLinkFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x80076C30	ParseProperty__8CNavLinkFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
 0x80076E98	__ct__8CNavNodeFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
@@ -1706,6 +1775,7 @@ address	name	evidence	confidence	date	note
 0x800791A8	GetCount__9CBasePathCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
 0x800791D8	ClosestNodeIndex__9CBasePathCFRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 1 of 1 callers, 63% of 11 constants
 0x8007934C	__ct__5CPathFv	PS2	medium	2026-12-25	corrected: 2 of 2 callers agree, the caller allocates 72 bytes (CPathNode has 172) and it stores the table 0x802A9E70
+0x800793BC	__dt__5CPathFv	PS2	high	2026-12-26	slot 1 of the method table CPath, the same place as in the PS2 build (1 other slots agree); the code fits
 0x80079484	ParseProperty__5CPathFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 1 of 1 callees, 46% of 13 constants
 0x800796C4	Initialize__9CPathNodeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 6 of 6 callees, 14% of 28 constants
 0x800797D4	SetRotation__9CPathNodeFfff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 21% of 33 constants
@@ -1896,6 +1966,8 @@ address	name	evidence	confidence	date	note
 0x80083E38	__dt__Q211CVisibility11COctreeNodeFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 3 callees, 2 of 2 callers
 0x80083EE8	__dt__11CVisibilityFv	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers; the source calls it __dt__10VisibilityFv
 0x8008417C	Make__12CScreenProxyFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Widget: Screen proxy", place 1)
+0x800841C4	__ct__12CScreenProxyFPCcPCcPCc	PS2	high	2026-12-26	stands at the place of this call in Make__12CScreenProxyFPCcPCcPCc; the code does what the name says
+0x80084294	Setup__12CScreenProxyFv	PS2	high	2026-12-26	matcher (table): 1 of 1 callees; the code does what the name says
 0x800842C8	__ct__22CStreamingVideoManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 90% of 10 constants
 0x80084310	__dt__22CStreamingVideoManagerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
 0x80084344	Play__22CStreamingVideoManagerFPCcf	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 3 of 3 callers, 50% of 4 constants
@@ -1958,6 +2030,10 @@ address	name	evidence	confidence	date	note
 0x8008C458	ShapeSphere__5CEmitFR7matrix4	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers, 64% of 68 constants
 0x8008CBE8	ShapeSphereEdge__5CEmitFR7matrix4	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers, 57% of 97 constants
 0x8008D428	ShapeTriEdge__5CEmitFR7matrix4	PS2	high	2026-12-25	matcher (callee), strong; code: 5 of 5 callees, 1 of 1 callers, 48% of 70 constants
+0x8008D904	__dt__5CEmitFv	PS2	high	2026-12-26	matcher (table): 3 of 3 callees; the code does what the name says
+0x8008D95C	GetChildCount__5CEmitCFv	PS2	high	2026-12-26	matcher (table): nothing to compare; the code does what the name says
+0x8008D964	GetEmittedCount__5CEmitCFv	PS2	high	2026-12-26	matcher (table): nothing to compare; the code does what the name says
+0x8008D998	IsFollowingActor__5CEmitCFv	PS2	high	2026-12-26	matcher (table): nothing to compare; the code does what the name says
 0x8008DA34	Delete__5CEmitFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x8008DB00	AddVelocity__5CEmitFRC7vector3	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 2 of 2 callers
 0x8008DB54	Place__5CEmitFRC7vector3RC7radian3f	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 2 of 2 callers
@@ -2018,7 +2094,10 @@ address	name	evidence	confidence	date	note
 0x8009DBC4	SetGameSpecificData__9CParticleFUi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x8009DBCC	SetRenderDisabled__9CParticleFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x8009DBF4	TellActorWeDied__9CParticleFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
-0x8009DBF8	ChildCount__9CParticleFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8009DBF8	GetChildCount__9CParticleCFv	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
+0x8009DC00	GetEmittedCount__9CParticleCFv	PS2	high	2026-12-26	matcher (table): nothing to compare; the code does what the name says
+0x8009DC08	GetActor__9CParticleCFv	PS2	high	2026-12-26	matcher (table): nothing to compare; the code does what the name says
+0x8009DC10	IsFollowingActor__9CParticleCFv	PS2	high	2026-12-26	matcher (table): nothing to compare; the code does what the name says
 0x8009DC18	__dt__9CParticleFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callees, 0% of 7 constants
 0x8009DD84	DePro_UpdateDebugAndProfileInfo__9CParticleFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x8009DD88	DePro_GetTypeOfParticle__9CParticleFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
@@ -2114,6 +2193,8 @@ address	name	evidence	confidence	date	note
 0x800A9CEC	GetSegUV__7CSwooshFiRfRfffUi	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 1 of 1 callers, 71% of 28 constants
 0x800A9EDC	AsyncCallback__25CAnimationResourceManagerFPCvUiPv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 9 of 9 callees, 37% of 8 constants
 0x800AA02C	LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 7 of 9 callees, 73% of 15 constants
+0x800AA388	__ct__25CAnimationResourceManagerFR14CMemoryManager	PS2	high	2026-12-26	stores the method table of this class; takes the memory manager
+0x800AA3E0	__dt__25CAnimationResourceManagerFv	PS2	high	2026-12-26	slot 1 of the method table CAnimationResourceManager, the same place as in the PS2 build (1 other slots agree); the code fits
 0x800AA5E8	AllocateAnimations__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi	PS2	high	2026-12-26	stands at the place of this call in LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi; the code does what the name says
 0x800AA8C0	Install__24CGeometryResourceManagerFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 0% of 3 constants
 0x800AA9AC	__ct__24CGeometryResourceManagerFR14CMemoryManager	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees, 1 of 1 callers
@@ -2142,12 +2223,15 @@ address	name	evidence	confidence	date	note
 0x800ACC94	FreeUnreferencedAnimationResourcesUntilDone__21CResourceCacheManagerFUiUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 12% of 8 constants
 0x800ACD74	ResourceSystem_CleanFileName__FPCcPc	PS2	high	2026-12-26	stands at the place of this call in LoadResourcePakFile__27TResourceManager<8x_bitmap>FPcUi and 1 more; the code does what the name says
 0x800ACD94	ResourceSystem_FindFilename__FPCcRCQ25x_std84vector<25CReferenceCountedResource,Q25x_std38allocator<25CReferenceCountedResource>>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callees, 6 of 6 callers
+0x800ACE48	ResourceSystem_FindEmptySlot__FRCQ25x_std84vector<25CReferenceCountedResource,Q25x_std38allocator<25CReferenceCountedResource>>	PS2	medium	2026-12-26	matcher (callee): 4 of 4 callers; the code does what the name says
 0x800AD0B0	LoadAndParsePAKFile__23CTextureResourceManagerFPcUiUi	PS2	medium	2026-12-25	matcher (caller), fair; code: 4 of 5 callees, 83% of 18 constants
 0x800AD340	Install__23CTextureResourceManagerFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees
 0x800AD3D0	AsyncCallback__23CTextureResourceManagerFPCvUiPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 4 of 5 callees, 33% of 9 constants
 0x800AD4DC	__ct__23CTextureResourceManagerFR14CMemoryManager	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callers
 0x800AD524	__dt__23CTextureResourceManagerFv	PS2	high	2026-12-25	matcher (global), strong; code: nothing to compare
 0x800AD554	HandleObjectDeletion__23CTextureResourceManagerFUi	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 40% of 5 constants
+0x800AD5A0	AllocateMemory__Q223CTextureResourceManager19CTexturePAKFileDataFUi	PS2	medium	2026-12-26	matcher (vtable): 1 of 1 callees, 33% of 3 constants; the code does what the name says
+0x800AD640	LookUp__23CTextureResourceManagerFUi	PS2	high	2026-12-26	slot 4 of the method table CTextureResourceManager, the same place as in the PS2 build (4 other slots agree); the code fits
 0x800AD76C	__as__13CHashedStringFPCc	PS2	high	2026-12-26	stands at the place of this call in AddTypeInfo__14CActorTypeListFR15CTextFileParser; the code does what the name says
 0x800AD8E8	__ct__19CIndexedStringGroupFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 2 of 2 callers
 0x800AD92C	__dt__19CIndexedStringGroupFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callers
@@ -2236,7 +2320,7 @@ address	name	evidence	confidence	date	note
 0x800B5E50	MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 1 of 1 callers, 70% of 57 constants
 0x800B630C	Enclose__Q212Intersection4CBoxFRC11CSphereCast	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 100% of 43 constants
 0x800B65C4	Reset__Q212Intersection8CContactFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 0% of 6 constants
-0x800B7130	LineNumber__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B7130	IsCompiled__20CPlainTextFileParserCFv	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x800B7180	IsReady__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x800B7198	IsDone__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x800B71D0	Indentation__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
@@ -2263,7 +2347,7 @@ address	name	evidence	confidence	date	note
 0x800B77DC	GetBoolean__20CPlainTextFileParserFPCcPi	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
 0x800B7858	GetBoolean__20CPlainTextFileParserFPCcPUc	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
 0x800B78D4	GetInteger__20CPlainTextFileParserFPCcPi	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
-0x800B7950	LineNumber__23CCompiledTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B7950	IsCompiled__23CCompiledTextFileParserCFv	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x800B7958	FileName__23CCompiledTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x800B79D0	Get__15CTextFileParserFPCcP7vector2	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
 0x800B7A4C	Get__15CTextFileParserFPCcP7vector3	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
@@ -2293,6 +2377,7 @@ address	name	evidence	confidence	date	note
 0x800B8B18	Get__20CPlainTextFileParserCFPQ25x_std6string	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 50% of 4 constants
 0x800B8B94	GetBoolean__20CPlainTextFileParserCFPi	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 texts, 58% of 12 constants
 0x800B8C78	GetBoolean__20CPlainTextFileParserCFPUc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 texts, 58% of 12 constants
+0x800B8D5C	GetNext__20CPlainTextFileParserFP7vector2	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x800B8DC8	GetNext__20CPlainTextFileParserFP7vector3	PS2	high	2026-12-25	source and matcher agree; code unclear: 33% of 3 constants
 0x800B8E34	GetNext__20CPlainTextFileParserFP7vector4	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 3 constants
 0x800B8EA0	GetNext__20CPlainTextFileParserFP10quaternion	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 3 constants
@@ -2321,6 +2406,7 @@ address	name	evidence	confidence	date	note
 0x800B9B90	SectionDataLength__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
 0x800B9B98	Get__23CCompiledTextFileParserCFPd	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
 0x800B9BC0	Get__23CCompiledTextFileParserCFPf	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
+0x800B9BE8	Get__23CCompiledTextFileParserCFPi	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x800B9C10	Get__23CCompiledTextFileParserCFPs	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
 0x800B9C38	Get__23CCompiledTextFileParserCFPSc	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
 0x800B9C60	Get__23CCompiledTextFileParserCFPUs	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
@@ -2328,15 +2414,19 @@ address	name	evidence	confidence	date	note
 0x800B9CB0	Get__23CCompiledTextFileParserCFPQ25x_std6string	PS2	low	2026-12-25	source name, not read again; code differs: size 4.5
 0x800B9CD4	GetBoolean__23CCompiledTextFileParserCFPi	PS2	low	2026-12-25	source name, not read again; code differs: size 4.5
 0x800B9CF8	GetBoolean__23CCompiledTextFileParserCFPUc	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9D40	GetInteger__23CCompiledTextFileParserCFPi	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x800B9D68	GetNext__23CCompiledTextFileParserFP7vector2	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
 0x800B9DA0	GetNext__23CCompiledTextFileParserFP7vector3	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9DD8	GetNext__23CCompiledTextFileParserFP7vector4	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x800B9E10	GetNext__23CCompiledTextFileParserFP10quaternion	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
 0x800B9E48	GetNext__23CCompiledTextFileParserFPd	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
 0x800B9E50	GetNext__23CCompiledTextFileParserFPf	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9E88	GetNext__23CCompiledTextFileParserFPi	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x800B9EC0	GetNext__23CCompiledTextFileParserFPs	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
 0x800B9EF8	GetNext__23CCompiledTextFileParserFPSc	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
 0x800B9F30	GetNext__23CCompiledTextFileParserFPUs	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
 0x800B9F68	GetNext__23CCompiledTextFileParserFPUc	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9FA0	GetNext__23CCompiledTextFileParserFPQ25x_std6string	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x800B9FC8	FloatIsNext__23CCompiledTextFileParserFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
 0x800B9FD0	IntegerIsNext__23CCompiledTextFileParserFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
 0x800B9FD8	SavePosition__23CCompiledTextFileParserFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
@@ -2693,13 +2783,18 @@ address	name	evidence	confidence	date	note
 0x800E29F4	UpdateAutomaticPortal__7CPortalFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): other texts, 14 of 14 callees, 1 of 1 callers, 49% of 61 constants
 0x800E3290	Initialize__7CPortalFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 8% of 37 constants
 0x800E337C	Setup__7CPortalFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 texts, 4 of 4 callees, 53% of 15 constants
+0x800E3768	Render__7CPortalFR7CCameraUc	PS2	medium	2026-12-26	slot of the method table: the GameCube class has one more function before it; takes the camera and the number of the pass
 0x800E3870	BuildMirrorMatrix__FR7matrix4RC7vector3RC7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 88% of 42 constants
 0x800E56F4	BuildThroughMatrices__7CPortalFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers, 27% of 151 constants
 0x800E6308	AddActorToMonitor__7CPortalFP6CActorf	PS2	high	2026-12-26	stands at the place of this call in Apply__16CPortalLinkEventCFP6CActorP6CActorP6CActor and 1 more; the code does what the name says
+0x800E6AD8	Render__20CPortalManagerHelperFR7CCamera	PS2	high	2026-12-26	slot of the method table: the GameCube class has one more function before it; 3 of 3 callees agree
+0x800E6FFC	RadixSort__20CPortalManagerHelperFRQ25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>	PS2	medium	2026-12-26	matcher (order-aligned): 1 of 1 callees, 1 of 1 callers, 52% of 19 constants; the code does what the name says
 0x800E718C	dynamic_cast_info__7CPortalCFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class, which is dynamic_cast_info of CActor
 0x800E7198	__ct__7CPortalFPCcPCcPCcP14CPortalManager	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 30% of 10 constants
 0x800E72C4	TurnOff__7CPortalFv	INFERRED	high	2026-12-26	slot 67 of the method table of the class, which is TurnOff of CActor
 0x800E7308	HandleFingeredActor__7CPortalFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 7 callees
+0x800E73A8	PreProcess__7CPortalFP7matrix4Uc	PS2	medium	2026-12-26	slot of the method table: the GameCube class has one more function before it; takes a matrix and the number of the pass
+0x800E73B0	PostProcess__7CPortalFUc	PS2	medium	2026-12-26	slot of the method table: the GameCube class has one more function before it; takes the number of the pass
 0x800E766C	RigForCrossPortalActors__7CPortalFv	PS2	high	2026-12-26	slot 105 of the method table: the portal helper calls slot 105, draws the actors that cross the portal, and calls slot 106
 0x800E7670	UnRigForCrossPortalActors__7CPortalFv	PS2	high	2026-12-26	slot 106: the portal helper calls slot 105, draws the actors that cross the portal, and calls slot 106
 0x800E771C	CalculateRotationThroughPortal__7CPortalFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 10% of 10 constants
@@ -2723,7 +2818,9 @@ address	name	evidence	confidence	date	note
 0x800E8090	__ct__Q27CPortal21CAutomaticPortalStateFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x800E81E8	RenderProp__5CPropCFf	INFERRED	medium	2026-12-26	class and method are in the PS2 build, which gives it the camera; here it takes the distance
 0x800E82EC	ParseProperty__5CPropFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 2 of 2 callees, 63% of 46 constants
+0x800E8784	dynamic_cast_info__5CPropCFv	PS2	high	2026-12-26	slot 4 of the method table CProp, the same place as in the PS2 build (3 other slots agree); the code fits
 0x800E8790	__dt__5CPropFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x800E87EC	Setup__5CPropFv	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x800E88FC	LoadGeometry__5CPropFv	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 1 of 1 callers
 0x800E892C	RemoveActorTypeInfo__5CPropFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
 0x800E896C	SetActorTypeInfo__5CPropFPC14CActorTypeInfo	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees
@@ -2745,7 +2842,11 @@ address	name	evidence	confidence	date	note
 0x800EB584	Merge__7CRegionFR6CActori	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
 0x800EB5F4	SignedDistanceToBoundary__7CRegionCFRC7vector3	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 8 of 8 callers
 0x800EB638	FirstFluidRegion__7CRegionFRC23CQuickVector<P7CRegion>	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 57% of 7 constants
+0x800EB6A0	__ct__13CSphereRegionFPCcPCc	PS2	high	2026-12-26	called by the Make function of this class; the arguments agree
+0x800EB760	__ct__10CBoxRegionFPCcPCc	PS2	high	2026-12-26	called by the Make function of this class; the arguments agree
+0x800EB8F4	__ct__12CSplitRegionFPCcPCc	PS2	high	2026-12-26	called by the Make function of this class; the arguments agree
 0x800EBB44	Setup__15CCylinderRegionFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 5 callees, 33% of 6 constants
+0x800EBC18	__ct__14CComplexRegionFPCcPCcPCc	PS2	high	2026-12-26	called by the Make function of this class; the arguments agree
 0x800EBD7C	RenderProps__17CSquareRenderGridCFR7CCamera	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 83% of 12 constants
 0x800EBF8C	__ct__18CSquareRenderGridsFRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (string); code agrees: 1 texts, 2 of 2 callees, 100% of 10 constants; the source calls it __ct__17SquareRenderGridsFRC7Vector3RC7Vector3f
 0x800EC2D4	__dt__16CRenderOptimizerFv	PS2	high	2026-12-26	stands at the place of this call in Reset__6CLevelFv and 1 more; the code does what the name says
@@ -2793,6 +2894,7 @@ address	name	evidence	confidence	date	note
 0x800EF12C	__dt__11CVideoActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees
 0x800EF1E4	Begin__11CVideoActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 texts, 2 of 2 callees, 50% of 6 constants
 0x800EF274	HandleEndOfVideoStream__11CVideoActorFPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
+0x800EF2A0	IsMyMoviePlaying__11CVideoActorCFv	PS2	high	2026-12-26	stands at the place of this call in HandleEndOfVideoStream__11CVideoActorFi; the code does what the name says
 0x800EF35C	Setup__11CWaterActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 17% of 17 constants
 0x800EF4FC	HandleCollisionFromActor__11CWaterActorFR6CActorRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 64% of 28 constants
 0x800EF664	dynamic_cast_info__11CWaterActorCFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class, which is dynamic_cast_info of CActor
@@ -2830,6 +2932,7 @@ address	name	evidence	confidence	date	note
 0x800F3160	dynamic_cast_info__7CWidgetCFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class, which is dynamic_cast_info of CActor
 0x800F316C	Make__7CWidgetFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Widget", place 1)
 0x800F31B4	__dt__7CWidgetFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 5 callees, 2 of 2 callers, 0% of 8 constants
+0x800F3278	HandleAccept__7CWidgetFv	PS2	high	2026-12-26	slot 102 of the method table CWidget, the same place as in the PS2 build (61 other slots agree); the code fits
 0x800F330C	HandleSelect__17CCommonSelectMenuFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800F3350	HandleStart__7CWidgetFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
 0x800F3394	HandleCancel__17CCommonSelectMenuFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.1
@@ -2924,8 +3027,10 @@ address	name	evidence	confidence	date	note
 0x800FB4DC	__dt__5CMeshFv	PS2	high	2026-12-25	matcher (caller); code agrees: 2 of 2 callees, 37% of 8 constants; the source calls it __dt__10MeshObjectFv
 0x800FB5E4	Initialize__5CMeshFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers, 35% of 17 constants
 0x800FB650	LoadedMeshAnimation__5CMeshFPv	PS2	high	2026-12-26	called when the file of an animation has arrived; 2 of 3 callees agree
+0x800FB6C4	LoadedAnAnimation__5CMeshF41TResourceHandle<Q24Anim15CSkeletonStream>	PS2	high	2026-12-26	stands at the place of this call in LoadedMeshAnimation__5CMeshFPv; the code does what the name says
 0x800FB89C	Update__5CMeshFfPfPf	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
 0x800FB8A0	HasGeometry__5CMeshCFv	PS2	medium	2026-12-26	slot 4 of the method table; gives 0; before GetFace and the materials, as in the PS2 list
+0x800FB8A8	GetFace__5CMeshCFiRQ25CMesh9CMeshFace	PS2	medium	2026-12-26	slot of the method table; gives three corners
 0x800FB8E4	GetMaterialCount__5CMeshCFv	PS2	high	2026-12-26	slot 6 of the method table; GetMaterialCount in CStaticMesh and CWaterMeshBase
 0x800FB8EC	GetMaterial__5CMeshCFi	PS2	high	2026-12-26	slot 7 of the method table; GetMaterial in CStaticMesh and CWaterMeshBase
 0x800FB970	SetAnimation__5CMeshFRCQ25x_std50vector<9CAnimData,Q25x_std21allocator<9CAnimData>>	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -3119,7 +3224,12 @@ address	name	evidence	confidence	date	note
 0x8010FCFC	CheckAdvanceTime__13CPathFollowerFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 40% of 10 constants
 0x8010FE1C	FindToAndFromNodes__FRiRiRC5CPathif	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 97% of 40 constants
 0x80110108	Advance__20CPrecisePathFollowerFf	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 12 constants
+0x80110200	Start__20CPrecisePathFollowerFR6CActor	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
+0x80110ED8	ResetSoon__13CPathFollowerCFv	PS2	high	2026-12-26	slot 13 of the method table CPathFollower, the same place as in the PS2 build (18 other slots agree); the code fits
+0x80110EE0	SetResetSoon__13CPathFollowerFi	PS2	high	2026-12-26	slot 18 of the method table CPathFollower, the same place as in the PS2 build (18 other slots agree); the code fits
 0x80110EE4	SetTime__13CPathFollowerFf	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80110EF4	ResetSoon__20CPrecisePathFollowerCFv	PS2	high	2026-12-26	slot 13 of the method table CPrecisePathFollower, the same place as in the PS2 build (20 other slots agree); the code fits
+0x80110EFC	SetResetSoon__20CPrecisePathFollowerFi	PS2	high	2026-12-26	slot 18 of the method table CPrecisePathFollower, the same place as in the PS2 build (20 other slots agree); the code fits
 0x80110F04	__dt__13CPathFollowerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x80110F38	ParseProperty__13CPathFollowerFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
 0x80110F88	SetPath__13CPathFollowerFPCcRC6CLevel	PS2	high	2026-12-25	matcher (string); code agrees: 1 texts, 1 of 1 callees, 0% of 3 constants; the source calls it SetPathByName__13CPathFollowerFPCcRC6CLevel
@@ -3310,10 +3420,12 @@ address	name	evidence	confidence	date	note
 0x8012015C	ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree<20CCollisionOctreeNode>	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 69% of 23 constants
 0x80120284	FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7vector3	PS2	medium	2026-12-25	matcher (global), fair; code: 1 of 1 callees, 59% of 124 constants
 0x801213C0	FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSphereCast	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 50% of 92 constants
+0x80122640	SetRadius__14CCollisionPartFf	PS2	high	2026-12-26	slot 2 of the method table CCollisionPart, the same place as in the PS2 build (3 other slots agree); the code fits
 0x80122740	__dt__14CCollisionPartFv	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 1 of 1 callers
 0x801227C0	ContainsPoint__14CCollisionPartCFRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 33% of 3 constants
 0x8012280C	TestIntersectionWithSphere__14CCollisionPartCFRC7vector3f	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x80122884	SignedDistanceToBoundary__22CCylinderCollisionPartCFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 72% of 11 constants
+0x801229DC	SetRadius__22CCylinderCollisionPartFf	PS2	high	2026-12-26	slot 2 of the method table CCylinderCollisionPart, the same place as in the PS2 build (8 other slots agree); the code fits
 0x80122A24	SetRadius__22CCylinderCollisionPartFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 40% of 5 constants
 0x80122A90	FindCollision__22CCylinderCollisionPartCFR10CCollisionRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80122A98	ContainsPoint__22CCylinderCollisionPartCFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 80% of 10 constants
@@ -3323,6 +3435,7 @@ address	name	evidence	confidence	date	note
 0x80122DA0	ContainsPoint__20COctreeCollisionPartCFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 75% of 16 constants
 0x80122F88	__dt__20COctreeCollisionPartFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x80122FD8	FindCollision__20COctreeCollisionPartCFR10CCollisionRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 18% of 11 constants
+0x80123094	SetRadius__20COctreeCollisionPartFv	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x801230C8	SignedDistanceToBoundary__20COctreeCollisionPartCFRC7vector3	PS2	medium	2026-12-25	slot 5 of the method table of the class; the size differs from the PS2 build
 0x801230EC	Render__20COctreeCollisionPartCF5color	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
 0x8012311C	TestIntersectionWithSphere__20COctreeCollisionPartCFRC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
@@ -3347,7 +3460,9 @@ address	name	evidence	confidence	date	note
 0x80124704	RenderSphereWireFrame__9RenderingFRC7vector3f5colorf	PS2	high	2026-12-25	the camera calls it at the same place in the PS2 build
 0x80124E74	RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 4 callees, 1 of 1 callers, 92% of 26 constants
 0x80125598	RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 5 callees, 1 of 1 callers, 87% of 8 constants
+0x8012595C	__ct__Q29Rendering28CBufferedLineSegmentVertexesFv	PS2	medium	2026-12-26	stands at the place of this call in RenderBoxWireFrame__FRC7vector3RC7vector35color; the code does what the name says
 0x80125990	__dt__Q29Rendering28CBufferedLineSegmentVertexesFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 2 callees
+0x80125A1C	Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color	PS2	high	2026-12-26	stands at the place of this call in RenderBoxWireFrame__FRC7vector3RC7vector35color; the code does what the name says
 0x80125B3C	ColorFromRGB__4CFogCFv	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callers, 78% of 14 constants
 0x80125C18	ParseProperty__4CFogFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 36% of 19 constants
 0x80125E54	Update__4CFogFf	PS2	high	2026-12-25	source name; code agrees: 67% of 40 constants
@@ -3481,9 +3596,33 @@ address	name	evidence	confidence	date	note
 0x80131448	ContainsPoint__17CBoxCollisionPartCFRC7vector3	PS2	high	2026-12-25	slot 6 of the method table of the class; read
 0x801314F4	Render__17CBoxCollisionPartCF5color	PS2	high	2026-12-25	slot 9 of the method table of the class; read: draws the box
 0x8013156C	TestIntersectionWithSphere__17CBoxCollisionPartCFRC7vector3f	PS2	high	2026-12-25	slot 7 of the method table of the class; read
+0x80131610	CR_DXT1__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x801319D8	CR_DXT3__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x80131D00	CR_DXT5__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
 0x80132284	SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc	PS2	medium	2026-12-26	stands at the place of this call in BuildMips__8x_bitmapFiiiPUi; the code does what the name says
+0x80132900	GetClutColor__8x_bitmapFi	PS2	high	2026-12-26	the arguments and the order of the functions agree with the PS2 build; the code does what the name says
+0x80132AD8	GetPixelColor__8x_bitmapFiii	PS2	high	2026-12-26	the arguments and the order of the functions agree with the PS2 build; the code does what the name says
+0x80132CCC	SetPixelColor__8x_bitmapFii5colori	PS2	high	2026-12-26	the arguments and the order of the functions agree with the PS2 build; the code does what the name says
+0x80132E74	FindBestColorInClut__F5colorP5colorP7vector3i	PS2	high	2026-12-26	the arguments and the order of the functions agree with the PS2 build; the code does what the name says
 0x80133140	BuildMips__8x_bitmapFiiiPUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 7 callees, 1 of 1 callers, 52% of 101 constants
+0x80133EB8	Build32BitMipData__8x_bitmapFPUiiiPUiii	PS2	high	2026-12-26	the arguments and the order of the functions agree with the PS2 build; the code does what the name says
 0x80134084	__dt__8x_bitmapFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 3 of 3 callers, 100% of 5 constants
+0x80134234	CR_8__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x80134254	CR_16__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x80134278	CR_32__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x8013429C	CR_24__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x801342E0	CR_I4__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x8013433C	CR_I8__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x8013436C	CW_16__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x80134390	CW_32__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x801343B4	CW_24__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x80134420	IR_8__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x80134448	IR_4__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x801344A4	IR_16__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x801344C0	IR_24__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x801344DC	IR_32__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x801344F8	IW_8__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
+0x80134518	IW_4__Fv	PS2	high	2026-12-26	order of the functions agrees with the PS2 build without a gap; the code does what the name says
 0x801345E0	KillBitmap__8x_bitmapFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 100% of 6 constants
 0x8013468C	Load__8x_bitmapFPv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callers, 100% of 7 constants
 0x80136078	PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 59% of 27 constants
@@ -3493,6 +3632,7 @@ address	name	evidence	confidence	date	note
 0x801380B8	x_fn_hmalloc_top__FiPCci	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees, 14% of 7 constants
 0x8013829C	x_free__FPv	PS2	high	2026-12-26	MemoryHandlers holds its address in both builds, at the same place of the table
 0x8013838C	DefaultDebugAllocateFunction__FUiPCci	PS2	high	2026-12-26	MemoryHandlers holds its address in both builds, at the same place of the table
+0x801385F0	MergeNeighboringFrees__FP11s_mem_block	PS2	medium	2026-12-26	joins a free block with its free neighbours; called by x_DonateBlock
 0x801386E4	x_fn_malloc__FiPCci	PS2	high	2026-12-26	stands at the place of this call in SMEM_InitModule__Fi and 4 more; the code does what the name says
 0x80138710	x_fn_malloc_top__FiPCci	PS2	high	2026-12-26	stands at the place of this call in LoadParticlePakFile__16CPreCacheManagerFRQ25x_std6stringRQ25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>; the code does what the name says
 0x801388B4	__nwa__FUi	PS2	high	2026-12-26	calls the handler of operator new with a size only; fourth of the five operators after x_free, as in the PS2 build
@@ -3549,6 +3689,8 @@ address	name	evidence	confidence	date	note
 0x80147BA4	SetSpeakers__11AudioDriverFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80147C84	GetFlagsFromCache__11AudioDriverFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80147CBC	CheckStream__11AudioDriverFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x801484A0	Stream_GetWriteBuffer__FP15STREAMINTERFACE	PS2	medium	2026-12-26	matcher (callee): 1 of 1 callees, 1 of 1 callers, 54% of 31 constants; the code does what the name says
+0x801486CC	WriteStreamBuffer__FPv	PS2	medium	2026-12-26	matcher (callee): 3 of 5 callees, 1 of 2 callers, 60% of 71 constants; the code does what the name says
 0x80148EC0	PlatformInitializeSound__FiPv	PS2	medium	2026-12-26	stands at the place of this call in __ct__11AudioDriverFPCcifUiP14VECTORBehavior; the code does what the name says
 0x80149028	PlatformPlaySound__FP13AudioInstancei	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 5 of 6 callees, 3 of 3 callers, 35% of 120 constants
 0x8014A250	PlatformIsSamplePlaying__FP13AudioInstance	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 42% of 49 constants
@@ -3589,6 +3731,8 @@ address	name	evidence	confidence	date	note
 0x80153320	_sbrk_r	PS2	high	2026-12-26	newlib: 2 of 2 callers; the code is that function
 0x80153370	_free_r	PS2	high	2026-12-26	newlib: 82% of 45 constants; the code is that function
 0x80153600	_malloc_trim_r	PS2	high	2026-12-26	newlib: 1 of 1 callers, 80% of 10 constants; the code is that function
+0x801536FC	__malloc_lock	PS2	high	2026-12-26	stands at the place of this call in _malloc_r and 2 more; the code does what the name says
+0x80153700	__malloc_unlock	PS2	high	2026-12-26	stands at the place of this call in _malloc_r and 1 more; the code does what the name says
 0x8015402C	__ct__11CJinxedGameFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 2 of 2 callees, 58% of 36 constants
 0x801541E0	__dt__11CJinxedGameFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callees, 22% of 9 constants
 0x80154338	InitializeFileSystem__11CJinxedGameFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 0% of 4 constants
@@ -3631,6 +3775,7 @@ address	name	evidence	confidence	date	note
 0x801567AC	GetTotalHeartsCollected__11CJinxedGameFv	PS2	high	2026-12-26	the only function(s) between two named neighbours in both builds; compared: the code does the same
 0x8015682C	SetTotalHeartsCollected__11CJinxedGameFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 40% of 5 constants
 0x80156978	OnHistoryChanged__11CJinxedGameFv	PS2	high	2026-12-25	slot of the method table: the same slot is OnHistoryChanged in related classes; class from the tables that hold the function; this PS2 function exists
+0x801569DC	HandleDeleteDataComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-26	slot 44 of the method table CJinxedGame, the same place as in the PS2 build (33 other slots agree); the code fits
 0x80156A6C	HandleSaveDataComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 33% of 3 constants
 0x80156AE8	HandleCheckFileExistComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80156AEC	SetSaveGamesHeartsChecked__11CJinxedGameFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 2 of 2 callees, 1 of 1 callers
@@ -3670,6 +3815,11 @@ address	name	evidence	confidence	date	note
 0x80158FB4	ClearSavedGameStream__16CMascotSavedGameFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
 0x801590EC	SetSaveGamesHeartsCollected__16CMascotSavedGameFii	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 2 of 2 callees, 6 of 6 callers
 0x80159658	BuildGameAllocator__Fv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees, 1 of 1 callers, 66% of 6 constants
+0x80159910	New__18CVexxGameAllocatorFUi	PS2	high	2026-12-26	slot of the method table of the allocator; the code does what the name says; same order as in the PS2 build
+0x80159970	New__18CVexxGameAllocatorFUiPCci	PS2	high	2026-12-26	slot of the method table of the allocator; the code does what the name says; same order as in the PS2 build
+0x801599E0	Delete__18CVexxGameAllocatorFPv	PS2	high	2026-12-26	slot of the method table of the allocator; the code does what the name says; same order as in the PS2 build
+0x80159A3C	Flush__18CVexxGameAllocatorFv	PS2	high	2026-12-26	slot of the method table of the allocator; the code does what the name says; same order as in the PS2 build
+0x80159A70	ShowStatistics__18CVexxGameAllocatorFv	PS2	high	2026-12-26	slot of the method table of the allocator; the code does what the name says; same order as in the PS2 build
 0x80159AB4	BeginGameAllocators__Fv	PS2	medium	2026-12-26	stands at the place of this call in QuagMain__FiPPc; the code does what the name says
 0x80159BE0	HandleCause__10CVexxDeityFsP6CActorPCv	INFERRED	high	2026-12-26	slot 13 of the method table of the class, which is HandleCause of CActor
 0x80159CFC	dynamic_cast_info__10CVexxDeityCFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class, which is dynamic_cast_info of CActor
@@ -3817,6 +3967,9 @@ address	name	evidence	confidence	date	note
 0x80163E4C	ParseProperty__15CVexxLevelEventFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
 0x80163EFC	__ct__13CGameMaterialFPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
 0x80163F44	ParseProperty__13CGameMaterialFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
+0x80163FAC	Apply2__13CGameMaterialCFR6CActorR6CActor	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
+0x80164050	LastType__12CGameNavLinkCFv	PS2	high	2026-12-26	slot 6 of the method table CGameNavLink, the same place as in the PS2 build (1 other slots agree); the code fits
+0x80164058	IsTwoWay__12CGameNavLinkCFv	PS2	high	2026-12-26	slot 2 of the method table CGameNavLink, the same place as in the PS2 build (1 other slots agree); the code fits
 0x80164074	Make__12CShardPickupFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "ShardPickup", place 1)
 0x80164168	ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti	PS2	high	2026-12-25	matcher (caller), strong; code: 14 of 14 callees, 2 of 2 callers, 45% of 161 constants
 0x8016527C	ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject	PS2	high	2026-12-25	matcher (caller), strong; code: 9 of 9 callees, 3 of 3 callers, 43% of 41 constants
@@ -3839,6 +3992,7 @@ address	name	evidence	confidence	date	note
 0x80167468	Activate__17CVexxFireBallModeFi	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 2 of 2 callers, 33% of 6 constants
 0x80167504	SetPlayer__17CVexxFireBallModeFP13CPlayerObject	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80167510	EvaluateTarget__Q217CVexxFireBallMode27CFireballTargetSearchPolicyFPC6CActorRC11CTargetDataRC11CTargetData	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 52% of 21 constants
+0x80167640	__ct__13CPlayerObjectFPCcPCcPCc	PS2	high	2026-12-26	stands at the place of this call in Make__13CPlayerObjectFPCcPCcPCc; the code does what the name says
 0x80167840	__dt__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (table), strong; code: 13 of 14 callees, 0% of 7 constants
 0x80167990	InitializeCollisionSpheres__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 1 of 1 callers, 40% of 87 constants
 0x80168304	InitializePoleActorList__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 2 of 2 callees, 2 of 2 callers, 0% of 3 constants
@@ -4399,6 +4553,8 @@ address	name	evidence	confidence	date	note
 0x8019C9F8	HasActorFallenOutOfArena__Q28MiniGame20CFallAwayGameRefereeCFP6CActor	PS2	high	2026-12-26	slot 99 of the method table; the same test in CMiniGameReferee
 0x8019CA1C	SpawnAI__Q28MiniGame20CFallAwayGameRefereeCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees
 0x8019CA44	ResetPlatforms__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 1 of 1 callers, 100% of 3 constants
+0x8019CA94	__ct__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatformFPCcPCcPCc	PS2	high	2026-12-26	stands at the place of this call in Make__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatformFPCcPCcPCc; the code does what the name says
+0x8019CAE0	__dt__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatformFv	PS2	high	2026-12-26	matcher (global): 1 of 1 callees; the code does what the name says
 0x8019CDCC	__ct__Q28MiniGame16CMiniGameRefereeFUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 2 of 2 callers, 28% of 25 constants
 0x8019CEC0	Setup__Q28MiniGame16CMiniGameRefereeFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 texts, 11 of 13 callees, 1 of 1 callers, 11% of 61 constants
 0x8019D450	Begin__Q28MiniGame16CMiniGameRefereeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): other texts, 6 of 7 callees, 1 of 1 callers, 31% of 16 constants
@@ -4749,6 +4905,7 @@ address	name	evidence	confidence	date	note
 0x801AA3B4	Formula_1o0__Fv	PS2	high	2026-12-25	table of names and functions: same text in both builds (formula "1.0")
 0x801AA780	Update__15CSkyColorSphereFf	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 4 callees, 48% of 27 constants
 0x801AA9A8	Make__15CSkyColorSphereFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "SkyColorSphere", place 1)
+0x801AA9F0	__ct__15CSkyColorSphereFPCcPCcPCc	PS2	high	2026-12-26	stands at the place of this call in Make__15CSkyColorSphereFPCcPCcPCc; the code does what the name says
 0x801AAA58	Make__10CStarFieldFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "StarField", place 1)
 0x801AAAA0	__ct__10CStarFieldFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
 0x801AAAE4	__dt__10CStarFieldFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
@@ -5585,6 +5742,7 @@ address	name	evidence	confidence	date	note
 0x801CD598	HandleAllResourcesLoaded__9CCreatureFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 6 of 6 callers, 20% of 5 constants
 0x801CD650	CliffCheckSphereCast__9CCreatureCFRC7vector3ffff	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 3 of 3 callers, 21% of 23 constants
 0x801CD790	HandleChangeInUpdateStatus__9CCreatureFi	PS2	medium	2026-12-25	matcher, strong; matcher (table): 1 of 1 callers
+0x801CD88C	HandleEndOfAnimationOverlayPlayList__9CCreatureFv	PS2	high	2026-12-26	slot 150 of the method table Q26Bosses10CMummyBall, the same place as in the PS2 build (135 other slots agree); the code fits
 0x801CD8E0	PlayAnyModeAnimation__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 80% of 5 constants
 0x801CD944	BounceAndDamagePlayerOnCollision__9CCreatureCFv	PS2	high	2026-12-25	slot 98 of the method table is BounceAndDamagePlayerOnCollision, class from the table; this PS2 function exists
 0x801CD968	HandleBeingRemovedFromLevel__9CCreatureFv	INFERRED	high	2026-12-26	slot 48 of the method table of the class, which is HandleBeingRemovedFromLevel of CActor
@@ -5641,6 +5799,7 @@ address	name	evidence	confidence	date	note
 0x801CEA34	ExitAttackMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers
 0x801CEA48	EnterStunnedMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 0% of 10 constants
 0x801CEAF0	AdvanceStunnedMode__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers, 40% of 10 constants
+0x801CEBB8	ExitStunnedMode__9CCreatureFv	PS2	high	2026-12-26	slot 179 of the method table Q26Bosses10CMummyBall, the same place as in the PS2 build (135 other slots agree); the code fits
 0x801CEC20	EnterStunFarMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 0% of 15 constants
 0x801CECE0	ExitStunFarMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 1 of 1 callers, 0% of 9 constants
 0x801CED88	ExitStunHighMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers, 0% of 12 constants
@@ -6487,17 +6646,21 @@ address	name	evidence	confidence	date	note
 0x801F58E4	PreRender__29CWaterWarpFullscreenEffectPS2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x801F5904	PostRender__29CWaterWarpFullscreenEffectPS2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x801F592C	Clear__29CWaterWarpFullscreenEffectPS2Fv	PS2	high	2026-12-26	slot 8 of the method table of the class; empty in both builds
+0x801F6E0C	PostProcess__10CPS2PortalFUc	PS2	high	2026-12-26	slot of the method table: the GameCube class has one more function before it; the name was in our source
 0x801F75A4	__dt__10CPS2PortalFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x801F75D4	PreProcess__10CPS2PortalFP7matrix4Uc	PS2	medium	2026-12-26	slot of the method table: the GameCube class has one more function before it; takes a matrix and the number of the pass
 0x801F7650	RigForCrossPortalActors__10CPS2PortalFv	PS2	high	2026-12-26	slot 105: the portal helper calls slot 105, draws the actors that cross the portal, and calls slot 106
 0x801F7654	UnRigForCrossPortalActors__10CPS2PortalFv	PS2	high	2026-12-26	slot 106: the portal helper calls slot 105, draws the actors that cross the portal, and calls slot 106
 0x801F7660	__ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 1 of 1 callers
 0x801F76AC	__dt__23CPS2PortalManagerHelperFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees
+0x801F7760	Render__23CPS2PortalManagerHelperFR7CCamera	PS2	medium	2026-12-26	slot of the method table: the GameCube class has one more function before it; the name was in our source
 0x801F780C	CreatePortalActor__23CPS2PortalManagerHelperFPCcPCcPCc	PS2	high	2026-12-26	slot 6 of the table of the class; makes a CPS2Portal
 0x801F787C	LoadResource__11CMeshLoaderFP3IffiScPUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 texts, 5 of 7 callees, 1 of 1 callers, 23% of 38 constants
 0x801F7AA8	CreateWater__11CMeshLoaderFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers, 66% of 3 constants
 0x801F7AD8	Unload__11CMeshLoaderFP5CMesh	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers
 0x801F7B18	CreateFromResource__11CMeshLoaderFP13CMeshResource	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 40% of 5 constants
 0x801F7DBC	RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): other callees, 1 of 1 callers, 24% of 25 constants
+0x801F8364	RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2	PS2	medium	2026-12-26	matcher (callee): 1 of 1 callees, 1 of 1 callers, 50% of 24 constants; the code does what the name says
 0x801F84D4	RenderSetSimpleVars__FQ28CPartDef18PART_TEXBLEND_TYPEi	PS2	medium	2026-12-26	stands at the place of this call in RenderSimples__11CEmitSimpleFv; the code does what the name says
 0x801F84D8	RenderResetSimpleVars__Fv	PS2	medium	2026-12-26	stands at the place of this call in RenderSimples__11CEmitSimpleFv; the code does what the name says
 0x801F86B4	Destroy__19CStaticMeshResourceFv	PS2	high	2026-12-26	the destructor calls it before Initialize; frees the levels of detail and the tree
@@ -6506,6 +6669,7 @@ address	name	evidence	confidence	date	note
 0x801F9FFC	RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7matrix4fPCQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>	PS2	medium	2026-12-26	draws one box of the tree and goes on to its eight children
 0x801FA1DC	Render__19CStaticMeshResourceFPC7matrix4fPCQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>	PS2	high	2026-12-26	slot 3 of the method table; draws the nodes; Render of CStaticMesh calls it
 0x801FA388	AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeiiPCi	PS2	high	2026-12-26	goes through the tree and counts how often each part is hidden
+0x801FA53C	Initialize__Q219CStaticMeshResource11OctTreeNodeFv	PS2	medium	2026-12-26	matcher (fingerprint): 1 of 1 callees, other callers, 85% of 7 constants; the code does what the name says
 0x801FA5A4	__ct__19CStaticMeshResourceFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x801FA5E8	__dt__19CStaticMeshResourceFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x801FA638	Initialize__19CStaticMeshResourceFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 40% of 5 constants
@@ -6588,12 +6752,12 @@ address	name	evidence	confidence	date	note
 0x802042F8	SetColor__14CPS2FogManagerF5color	PS2	medium	2026-12-25	source name, read; code differs: 0% of 9 constants, size 3.2
 0x80204468	__dt__14CPS2FogManagerFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callees
 0x80204498	Activate__14CPS2FogManagerFv	PS2	medium	2026-12-25	matcher (table), fair; code: 0% of 3 constants, size 3.1; replaces our own name Enable__14CPS2FogManagerFv
-0x80204508	Disable__14CPS2FogManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80204508	Deactivate__14CPS2FogManagerFv	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x80204540	SetRange__14CPS2FogManagerFfff	PS2	high	2026-12-25	source name; code agrees: 69% of 13 constants
 0x80204658	SetSphere__14CPS2FogManagerFUiffff	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x8020465C	SetPlane__14CPS2FogManagerFUiffff	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.5; replaces our own name SetVector__14CPS2FogManagerFiffff
 0x80204678	SetSphere__14CPS2FogManagerFUiRC7vector4	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
-0x8020467C	SetVector__14CPS2FogManagerFiRC7vector4	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8020467C	SetPlane__14CPS2FogManagerFUiRC7vector4	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x802046AC	LoadTargetData__13CMorphTargetsFR3Iff	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 2 of 2 callees, 58% of 17 constants
 0x802048A8	__dt__13CMorphTargetsFv	PS2	medium	2026-12-25	source name; code unclear: 85% of 7 constants
 0x8020492C	SystemDraw__16CPS2AlphaManagerFRC7matrix4	PS2	high	2026-12-26	slot 1 of the method table; draws the sorted triangles
@@ -6638,11 +6802,13 @@ address	name	evidence	confidence	date	note
 0x80207100	THPDrawEnd__Fv	INFERRED	medium	2026-12-25	name from our source
 0x802072B0	THPDrawBegin__FPC15GXRenderModeObj	INFERRED	medium	2026-12-25	name from our source
 0x8020779C	THPDrawFrame__FPvPvPvssssss	INFERRED	medium	2026-12-25	name from our source
+0x80207978	Construct__12CMemoryChunkFUiUi	PS2	medium	2026-12-26	matcher (caller): 2 of 3 callees, 1 of 1 callers, 71% of 14 constants; the code does what the name says
 0x80207A90	__dt__13CMemoryBucketFv	PS2	medium	2026-12-25	source name, read; code differs: size 3.0
 0x80207BE0	New__13CMemoryBucketFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 44% of 59 constants
 0x80207DF8	Delete__13CMemoryBucketFPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 52% of 42 constants
 0x80207F7C	Print__FPCce	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
 0x802082D0	__ct__13CMemoryBucketFUiUiiUiP20CSmallBlockAllocator	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x8020838C	NewChunk__13CMemoryBucketCFv	PS2	medium	2026-12-26	matcher (caller): 1 of 1 callees, 1 of 1 callers, 75% of 4 constants; the code does what the name says
 0x80208410	ShowIntro__13CMemoryBucketFiPFPCc_v	PS2	high	2026-12-25	matcher (string), strong; code: 15 texts, 1 of 1 callees, 1 of 1 callers
 0x8020858C	Flush__13CMemoryBucketFv	PS2	high	2026-12-26	stands at the place of this call in Flush__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>Fv; the code does what the name says
 0x80208828	ConstantBlend__8BlendingFR7vector3RC7vector3ff	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 100% of 9 constants
@@ -6822,6 +6988,7 @@ address	name	evidence	confidence	date	note
 0x80218690	IsCollectingShadows__14CShadowManagerFv	PS2	high	2026-12-26	the only function(s) between two named neighbours in both builds; compared: the code does the same
 0x80218698	InitShadowRenderTarget__14CShadowManagerFv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 20% of 5 constants
 0x802186F8	ReleaseShadowRenderTarget__14CShadowManagerFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 3 constants
+0x80218744	SetShadowRenderTarget__14CShadowManagerFv	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x8021877C	ResetShadowRenderTarget__14CShadowManagerFv	PS2	high	2026-12-26	the only function(s) between two named neighbours in both builds; compared: the code does the same
 0x802187A0	WasVisible__14CShadowManagerFP5CMeshP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x802187A8	GarnerZBounds__14CShadowManagerFP6CActor	PS2	high	2026-12-25	matcher (vtable), strong; code: nothing to compare
@@ -6838,10 +7005,12 @@ address	name	evidence	confidence	date	note
 0x80218C64	PreRender__15CSnapshotEffectFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare; replaces our own name Update__15CSnapshotEffectFv
 0x80218C68	PreSnap__15CSnapshotEffectFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80218C6C	PostSnap__15CSnapshotEffectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x80218C70	Snap__15CSnapshotEffectFv	PS2	high	2026-12-26	the same slot of the method table in both builds; the slots before and after it have equal names
 0x80218D24	PostRender__15CSnapshotEffectFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare; replaces our own name Begin__15CSnapshotEffectFv
 0x80218D2C	__ct__18CCollisionTestTaskFv	PS2	high	2026-12-25	read: constructor in front of Set and Update of this class
 0x80218DE8	Update__18CCollisionTestTaskFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 4 callees, 42% of 33 constants
 0x80219054	Set__18CCollisionTestTaskFP6CLevelP6CActorRC7vector3P6CActorRC7vector3fi	PS2	high	2026-12-25	read: takes exactly these parameters
+0x80219124	Restart__18CCollisionTestTaskFv	PS2	high	2026-12-26	slot 3 of the method table CCollisionTestTask, the same place as in the PS2 build (4 other slots agree); the code fits
 0x8021914C	__ct__11CSimpleTaskFPCv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 60% of 5 constants
 0x8021917C	__dt__11CSimpleTaskFv	PS2	medium	2026-12-25	matcher, strong; matcher (vtable): nothing to compare
 0x802191B0	Begin__11CSimpleTaskFv	PS2	medium	2026-12-25	matcher, strong; matcher (vtable): nothing to compare
@@ -6851,6 +7020,7 @@ address	name	evidence	confidence	date	note
 0x8022151C	__dt__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x802215B8	reserve__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 71% of 7 constants
 0x802216DC	reserve__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 71% of 7 constants
+0x80221900	LookUp__42TResourceManager<Q24Anim15CSkeletonStream>FUi	PS2	high	2026-12-26	slot 4 of the method table CAnimationResourceManager, the same place as in the PS2 build (1 other slots agree); the code fits
 0x80221BA0	WaitForCompletion__38TResourceManager<18CGeometryResources>FUi	PS2	high	2026-12-26	stands at the place of this call in LookUp__38TResourceManager<18CGeometryResources>FUi and 1 more; the code does what the name says
 0x80221CA0	LookUp__38TResourceManager<18CGeometryResources>FUi	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 10 constants
 0x80221D78	reserve__Q25x_std56vector<P10CLinkEvent,Q25x_std24allocator<P10CLinkEvent>>FUi	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callers, 71% of 7 constants
@@ -6871,6 +7041,7 @@ address	name	evidence	confidence	date	note
 0x802229A8	pop_back__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (order-aligned): 2 of 2 callers
 0x802229B8	push_back__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>FRCP6CLevel	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 5 of 5 callers, 55% of 9 constants
 0x80222A28	erase__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>FPP6CLevel	PS2	high	2026-12-26	stands at the place of this call in MovePendingLevelsToStandby__5CGameFv and 3 more; the code does this operation
+0x80222B18	erase__Q25x_std96vector<Q25CGame23CActorAwaitingLevelLoad,Q25x_std44allocator<Q25CGame23CActorAwaitingLevelLoad>>FPQ25CGame23CActorAwaitingLevelLoad	PS2	medium	2026-12-26	matcher (caller): 1 of 1 callees; the code does what the name says
 0x80222B58	pop_back__Q25x_std76vector<Q25CGame13CPendingLevel,Q25x_std34allocator<Q25CGame13CPendingLevel>>Fv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
 0x80222B9C	push_back__Q25x_std76vector<Q25CGame13CPendingLevel,Q25x_std34allocator<Q25CGame13CPendingLevel>>FRCQ25CGame13CPendingLevel	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 63% of 11 constants
 0x80222C40	clear__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>Fv	PS2	medium	2026-12-26	stands at the place of this call in __dt__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>Fv; the code does this operation
@@ -6887,6 +7058,7 @@ address	name	evidence	confidence	date	note
 0x8022315C	begin__Q25x_std48list<9CTreeFile,Q25x_std21allocator<9CTreeFile>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 4 of 4 callers
 0x8022316C	erase__Q25x_std48list<9CTreeFile,Q25x_std21allocator<9CTreeFile>>FQ35x_std48list<9CTreeFile,Q25x_std21allocator<9CTreeFile>>8iterator	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 62% of 8 constants
 0x802231F8	end__Q25x_std48list<9CTreeFile,Q25x_std21allocator<9CTreeFile>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers
+0x802233B0	UNREF<b>__FRCb	PS2	high	2026-12-26	stands at the place of this call in MountTree__16CTreeFileManagerFPCcbUi; the code does what the name says
 0x802233B4	push_back__Q25x_std66vector<16CLookAheadBuffer,Q25x_std29allocator<16CLookAheadBuffer>>FRC16CLookAheadBuffer	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 66% of 15 constants
 0x80223450	insert__Q25x_std48list<9CTreeFile,Q25x_std21allocator<9CTreeFile>>FQ35x_std48list<9CTreeFile,Q25x_std21allocator<9CTreeFile>>8iteratorRC9CTreeFile	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 60% of 10 constants
 0x802234EC	end__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
@@ -6907,9 +7079,11 @@ address	name	evidence	confidence	date	note
 0x802244F8	erase__Q25x_std68vector<Q26CLevel9CTaskInfo,Q25x_std30allocator<Q26CLevel9CTaskInfo>>FUiUi	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 83% of 12 constants
 0x80224618	reserve__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callers, 71% of 7 constants
 0x8022473C	reserve__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callers, 71% of 7 constants
+0x80224860	reserve__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>FUi	PS2	medium	2026-12-26	matcher (callee): 1 of 1 callers, 71% of 7 constants; the code does what the name says
 0x80224AA8	reserve__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>FUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 71% of 7 constants
 0x80225428	Add__20CActorList<7CRegion>FP7CRegion	PS2	high	2026-12-26	stands at the place of this call in FindRegions__6CLevelCFR20CActorList<7CRegion>RC7vector3PC18CCollisionSubspacePC6CActor; the code does what the name says
 0x80225534	reserve__Q25x_std68vector<Q26CLevel9CTaskInfo,Q25x_std30allocator<Q26CLevel9CTaskInfo>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 88% of 9 constants
+0x802256D4	CleanUp__Q26CLevel9CTaskInfoFv	PS2	high	2026-12-26	stands at the place of this call in Reset__6CLevelFv; the code does what the name says
 0x80225738	push_back__Q25x_std44vector<P5CPath,Q25x_std18allocator<P5CPath>>FRCP5CPath	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
 0x80225804	__ct__Q25x_std68vector<Q26CLevel9CMenuInfo,Q25x_std30allocator<Q26CLevel9CMenuInfo>>FRCQ25x_std30allocator<Q26CLevel9CMenuInfo>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__18List<PFv_P6CActor>FRC9Allocator
 0x8022582C	__ct__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>FRCQ25x_std18allocator<P5CProp>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__12List<P4Prop>FRC9Allocator
@@ -6922,9 +7096,13 @@ address	name	evidence	confidence	date	note
 0x8022599C	clear__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 5 of 6 callers
 0x802259D4	clear__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv	PS2	medium	2026-12-26	stands at the place of this call in Reset__6CLevelFv; the code does this operation
 0x80225AE8	pop_back__Q25x_std68vector<Q26CLevel9CTaskInfo,Q25x_std30allocator<Q26CLevel9CTaskInfo>>Fv	PS2	medium	2026-12-26	stands at the place of this call in Reset__6CLevelFv; the code does this operation
+0x80225DFC	max<i>__5x_stdFRCiRCi	PS2	high	2026-12-26	stands at the place of this call in DeferredEnd__16CMaterialManagerFv and 4 more; the code does what the name says
 0x80225EB8	erase__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FPP6CActor	PS2	medium	2026-12-26	stands at the place of this call in RemoveActor__6CLevelFP6CActor; the code does this operation
+0x80226014	fill<Pf,f>__5x_stdFPfPfRCf	PS2	high	2026-12-26	stands at the place of this call in __ct__11CCalculatorFv and 1 more; the code does what the name says
 0x80226034	Has__20CActorList<7CRegion>FPC7CRegion	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x8022609C	erase__Q25x_std68vector<Q26CLevel9CTaskInfo,Q25x_std30allocator<Q26CLevel9CTaskInfo>>FPQ26CLevel9CTaskInfo	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x8022617C	find<PP7CCamera,P7CCamera>__5x_stdFPP7CCameraPP7CCameraRCP7CCamera	PS2	medium	2026-12-26	matcher (callee): 2 of 2 callers; the code does what the name says
+0x802261B0	push_back__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>FRCP7CCamera	PS2	high	2026-12-26	matcher (callee): 2 of 2 callees, 1 of 1 callers, 55% of 9 constants; the code does what the name says
 0x80226220	push_back__Q25x_std68vector<Q26CLevel9CTaskInfo,Q25x_std30allocator<Q26CLevel9CTaskInfo>>FRCQ26CLevel9CTaskInfo	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 92% of 14 constants
 0x80226318	push_back__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FRCUi	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 3 of 3 callers, 55% of 9 constants
 0x80226424	reserve__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 71% of 7 constants
@@ -6935,6 +7113,7 @@ address	name	evidence	confidence	date	note
 0x80226DE0	erase__Q25x_std86vector<26TResourceHandle<8x_bitmap>,Q25x_std39allocator<26TResourceHandle<8x_bitmap>>>FUiUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 84% of 13 constants
 0x80226F2C	Unload__38TResourceManager<18CGeometryResources>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (caller): 1 of 1 callees, 41% of 24 constants
 0x8022711C	erase__Q25x_std108vector<37TResourceHandle<18CGeometryResources>,Q25x_std50allocator<37TResourceHandle<18CGeometryResources>>>FUiUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 84% of 13 constants
+0x80227268	Unload__42TResourceManager<Q24Anim15CSkeletonStream>FUi	PS2	high	2026-12-26	slot 5 of the method table CAnimationResourceManager, the same place as in the PS2 build (1 other slots agree); the code fits
 0x80227458	erase__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FUiUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 84% of 13 constants
 0x802275A4	__dt__Q25x_std34vector<Pv,Q25x_std13allocator<Pv>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers
 0x802279AC	assign__Q25x_std32vector<i,Q25x_std12allocator<i>>FPCiPCi	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
@@ -7019,6 +7198,14 @@ address	name	evidence	confidence	date	note
 0x8022B7CC	erase__Q25x_std66vector<P15CLinkEventState,Q25x_std29allocator<P15CLinkEventState>>FPP15CLinkEventState	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
 0x8022B860	pop_back__Q25x_std66vector<P15CLinkEventState,Q25x_std29allocator<P15CLinkEventState>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x8022B870	push_back__Q25x_std56vector<P10CLinkEvent,Q25x_std24allocator<P10CLinkEvent>>FRCP10CLinkEvent	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
+0x8022BDF8	__dt__20CControllerLinkCauseFv	PS2	high	2026-12-26	slot 1 of the method table CControllerLinkCause, the same place as in the PS2 build (2 other slots agree); the code fits
+0x8022C058	__dt__17CDamagedLinkCauseFv	PS2	high	2026-12-26	slot 1 of the method table CDamagedLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8022C194	__dt__15CFocusLinkCauseFv	PS2	high	2026-12-26	slot 1 of the method table CFocusLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8022C2D0	__dt__21CKeySequenceLinkCauseFv	PS2	high	2026-12-26	slot 1 of the method table CKeySequenceLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8022C314	__dt__18CPlatformLinkCauseFv	PS2	high	2026-12-26	slot 1 of the method table CPlatformLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8022C358	__dt__15CSoundLinkCauseFv	PS2	high	2026-12-26	slot 1 of the method table CSoundLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
+0x8022C400	__dt__16CMemoryUnitCauseFv	PS2	high	2026-12-26	slot 1 of the method table CMemoryUnitCause, the same place as in the PS2 build (3 other slots agree); the code fits
+0x8022C444	__dt__22CStatusChangeLinkCauseFv	PS2	high	2026-12-26	slot 1 of the method table CStatusChangeLinkCause, the same place as in the PS2 build (3 other slots agree); the code fits
 0x8022C85C	reserve__Q25x_std64vector<15CMaterialChange,Q25x_std28allocator<15CMaterialChange>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 85% of 7 constants
 0x8022DBA8	front__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 3 of 3 callers
 0x8022DBD4	begin__Q25x_std54list<P10CLightning,Q25x_std24allocator<P10CLightning>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: nothing to compare
@@ -7026,6 +7213,7 @@ address	name	evidence	confidence	date	note
 0x8022DBF4	__dt__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x8022DC90	__ct__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FRCQ25x_std22allocator<P9CMaterial>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__Q25x_std14materials_baseFRCQ25x_std9allocator
 0x8022DCB8	pop_back__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
+0x8022DCC8	LookUp__27TResourceManager<8x_bitmap>FUi	PS2	high	2026-12-26	slot 4 of the method table TResourceManager<8x_bitmap>, the same place as in the PS2 build (1 other slots agree); the code fits
 0x8022DD98	SetResourceCallback__27TResourceManager<8x_bitmap>F26TResourceHandle<8x_bitmap>PFPv_vPv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers, 75% of 4 constants
 0x8022DE9C	__dt__Q25x_std58vector<P11CBaseShader,Q25x_std25allocator<P11CBaseShader>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): other callees, 1 of 1 callers
 0x8022DF38	clear__Q25x_std46vector<7matrix4,Q25x_std19allocator<7matrix4>>Fv	PS2	medium	2026-12-26	stands at the place of this call in __dt__Q25x_std46vector<7matrix4,Q25x_std19allocator<7matrix4>>Fv; the code does this operation
@@ -7038,6 +7226,8 @@ address	name	evidence	confidence	date	note
 0x8022EFDC	IsLoaded__27TResourceManager<8x_bitmap>CFUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x8022F040	FindResource__27TResourceManager<8x_bitmap>CFPCc	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callees, 1 of 1 callers
 0x8022F188	push_back__Q25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>FRCP10CAnimTimer	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers, 55% of 9 constants
+0x8022F1F8	min<i>__5x_stdFRCiRCi	PS2	high	2026-12-26	stands at the place of this call in DeferredEnd__16CMaterialManagerFv and 1 more; the code does what the name says
+0x8022F210	fill<PP16CBaseRenderStage,P16CBaseRenderStage>__5x_stdFPP16CBaseRenderStagePP16CBaseRenderStageRCP16CBaseRenderStage	PS2	high	2026-12-26	stands at the place of this call in __ct__13CBaseMaterialFi; the code does what the name says
 0x8022F230	__dt__Q25x_std46vector<7matrix4,Q25x_std19allocator<7matrix4>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x8022F29C	__dt__Q25x_std64vector<15CDeferredClient,Q25x_std28allocator<15CDeferredClient>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 3 callees, 1 of 1 callers
 0x8022F308	__dt__Q25x_std50vector<P8CNavNode,Q25x_std21allocator<P8CNavNode>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
@@ -7052,10 +7242,12 @@ address	name	evidence	confidence	date	note
 0x8022FE20	__ct__Q25x_std32vector<f,Q25x_std12allocator<f>>FRCQ25x_std12allocator<f>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 4 of 4 callers, 66% of 3 constants
 0x8022FE80	__ct__Q25x_std44vector<P5CPath,Q25x_std18allocator<P5CPath>>FRCQ25x_std18allocator<P5CPath>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x8022FEA8	pop_back__Q25x_std44vector<P5CPath,Q25x_std18allocator<P5CPath>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
+0x8022FEF8	__ml__FRC10quaternionRC10quaternion	PS2	high	2026-12-26	stands at the place of this call in SetRotation__9CPathNodeFfff and 2 more; the code does what the name says
 0x80230170	__dt__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): other callees, 1 of 1 callers
 0x8023020C	insert__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>FUiUiRCP17CPerformanceGroup	PS2	high	2026-12-26	called by resize__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>FUiP17CPerformanceGroup; type from there, operation from the code; the code does this operation
 0x80230554	resize__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>FUiP17CPerformanceGroup	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x80230620	pop_back__Q25x_std60vector<P12CPerformance,Q25x_std26allocator<P12CPerformance>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
+0x802306B0	find<Pi,i>__5x_stdFPiPiRCi	PS2	high	2026-12-26	stands at the place of this call in PlayGroup__18CPerformanceGroupsFiR6CLevel; the code does what the name says
 0x802306E4	__ct__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>FRCQ25x_std31allocator<P17CPerformanceGroup>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x8023070C	erase__Q25x_std32vector<i,Q25x_std12allocator<i>>FPi	PS2	medium	2026-12-26	stands at the place of this call in Update__18CPerformanceGroupsFf; the code does this operation
 0x802307A0	__dt__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): other callees, 2 of 2 callers
@@ -7065,9 +7257,11 @@ address	name	evidence	confidence	date	note
 0x802309F8	pop_back__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x80230A08	allocate_new__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (order-aligned): 83% of 6 constants
 0x80230A9C	destroy_up_n__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FPPQ215CPostProcessing17CFullscreenEffectUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (order-aligned): nothing to compare
+0x80230AD0	find<PPQ215CPostProcessing17CFullscreenEffect,PQ215CPostProcessing17CFullscreenEffect>__5x_stdFPPQ215CPostProcessing17CFullscreenEffectPPQ215CPostProcessing17CFullscreenEffectRCPQ215CPostProcessing17CFullscreenEffect	PS2	medium	2026-12-26	stands at the place of this call in DeleteEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect; the code does what the name says
 0x80230B04	__dt__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): other callees, 1 of 1 callers
 0x80230BA0	reserve__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 71% of 7 constants
 0x80230CC4	clear__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers
+0x80230CFC	__ct__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>FRCQ25x_std39allocator<PQ215CPostProcessing7CEffect>	PS2	high	2026-12-26	stands at the place of this call in __ct__15CPostProcessingFv; the code does this operation
 0x80230D24	clear__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers
 0x80230D5C	push_back__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>FRCPQ215CPostProcessing7CEffect	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers, 55% of 9 constants
 0x80230E60	clear__Q25x_std74vector<Q27CSounds10CSoundList,Q25x_std33allocator<Q27CSounds10CSoundList>>Fv	PS2	high	2026-12-26	called by __dt__Q25x_std74vector<Q27CSounds10CSoundList,Q25x_std33allocator<Q27CSounds10CSoundList>>Fv; type from there, operation from the code; the code does this operation
@@ -7078,11 +7272,14 @@ address	name	evidence	confidence	date	note
 0x80231328	reserve__Q25x_std56vector<P10CTextGroup,Q25x_std24allocator<P10CTextGroup>>FUi	PS2	medium	2026-12-26	stands at the place of this call in __ct__11CTextGroupsFv; the code does this operation
 0x8023144C	push_back__Q25x_std56vector<P10CTextGroup,Q25x_std24allocator<P10CTextGroup>>FRCP10CTextGroup	PS2	medium	2026-12-26	stands at the place of this call in __ct__11CTextGroupsFv; the code does this operation
 0x802314DC	__ct__Q25x_std56vector<P10CTextGroup,Q25x_std24allocator<P10CTextGroup>>FRCQ25x_std24allocator<P10CTextGroup>	PS2	medium	2026-12-26	stands at the place of this call in __ct__11CTextGroupsFv; the code does this operation
+0x80231514	__dt__12CScreenProxyFv	PS2	high	2026-12-26	matcher (global): 1 of 1 callees; the code does what the name says
 0x80231EA4	clear__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 16% of 6 constants
 0x80231F60	__dt__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 2 callees, 1 of 1 callers
 0x802326E4	clear__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 0% of 6 constants
 0x802327A0	__dt__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 2 callees, 1 of 1 callers
 0x80233008	__dt__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
+0x80233F8C	begin__Q25x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>Fv	PS2	high	2026-12-26	stands at the place of this call in EmptyAllLists__10CEffectSysFv; the code does this operation
+0x80233FBC	end__Q25x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>Fv	PS2	high	2026-12-26	stands at the place of this call in FindEmitDef__10CEffectSysF11CStringHash; the code does this operation
 0x80234F70	clear__Q213x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 16% of 6 constants
 0x8023502C	__dt__Q213x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 2 callees, 1 of 1 callers
 0x802357B0	clear__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 16% of 6 constants
@@ -7121,11 +7318,15 @@ address	name	evidence	confidence	date	note
 0x80239810	GetCallback__42TResourceManager<Q24Anim15CSkeletonStream>FUiPPFPv_vPPv	PS2	medium	2026-12-26	stands at the place of this call in SetLoadedStatus__42TResourceManager<Q24Anim15CSkeletonStream>FUiUiUi; the code does what the name says
 0x80239EFC	top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 10 of 10 callers
 0x80239F08	SetLoadedStatus__42TResourceManager<Q24Anim15CSkeletonStream>FUiUiUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 75% of 4 constants
+0x80239FC0	HandleObjectDeletion__42TResourceManager<Q24Anim15CSkeletonStream>FUi	PS2	high	2026-12-26	slot 2 of the method table CAnimationResourceManager, the same place as in the PS2 build (1 other slots agree); the code fits
 0x80239FC4	_RegisterPAKResource__42TResourceManager<Q24Anim15CSkeletonStream>FUiPQ24Anim15CSkeletonStreamP12CPAKFileData	PS2	high	2026-12-26	stands at the place of this call in LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi; the code does what the name says
 0x8023A110	GetCallback__38TResourceManager<18CGeometryResources>FUiPPFPv_vPPv	PS2	medium	2026-12-26	stands at the place of this call in SetLoadedStatus__38TResourceManager<18CGeometryResources>FUiUiUi; the code does what the name says
 0x8023A1E4	__ct__38TResourceManager<18CGeometryResources>FR14CMemoryManagerUiPFPCvUiPv_v	PS2	high	2026-12-26	stands at the place of this call in __ct__24CGeometryResourceManagerFR14CMemoryManager; the code does what the name says
+0x8023A378	__dt__38TResourceManager<18CGeometryResources>Fv	PS2	high	2026-12-26	slot 1 of the method table TResourceManager<18CGeometryResources>, the same place as in the PS2 build (2 other slots agree); the code fits
 0x8023A6A4	ReserveResource__38TResourceManager<18CGeometryResources>FPCc	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 4 of 5 callees, 1 of 1 callers, 60% of 30 constants
 0x8023A9A4	SetLoadedStatus__38TResourceManager<18CGeometryResources>FUiUiUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 75% of 4 constants
+0x8023AA5C	HandleObjectDeletion__38TResourceManager<18CGeometryResources>FUi	PS2	high	2026-12-26	slot 2 of the method table CGeometryResourceManager, the same place as in the PS2 build (3 other slots agree); the code fits
+0x8023AA60	LoadAndParsePAKFile__38TResourceManager<18CGeometryResources>FPcUiUi	PS2	high	2026-12-26	slot 3 of the method table CGeometryResourceManager, the same place as in the PS2 build (3 other slots agree); the code fits
 0x8023AA68	__ct__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>FRCQ25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 40% of 5 constants
 0x8023AAA0	clear__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>Fv	PS2	medium	2026-12-26	stands at the place of this call in __ct__24CGeometryResourceManagerFR14CMemoryManager; the code does this operation
 0x8023AB34	__dt__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
@@ -7135,6 +7336,7 @@ address	name	evidence	confidence	date	note
 0x8023AD50	Preload__38TResourceManager<18CGeometryResources>FUiPCcb	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 50% of 6 constants
 0x8023AE1C	begin__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>Fv	PS2	high	2026-12-26	stands at the place of this call in _PreserveArgs__24CGeometryResourceManagerFUiiSc and 1 more; the code does this operation
 0x8023AE2C	end__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>Fv	PS2	high	2026-12-26	stands at the place of this call in _PreserveArgs__24CGeometryResourceManagerFUiiSc and 1 more; the code does this operation
+0x8023AE38	find_if<Q35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iterator,10SearchArgs>__5x_stdFQ35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iteratorQ35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iterator10SearchArgs	PS2	medium	2026-12-26	matcher (callee): 2 of 2 callers, 75% of 4 constants; the code does what the name says
 0x8023AE88	push_back__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>FRCQ224CGeometryResourceManager9CArgsLink	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 100% of 9 constants
 0x8023AF28	erase__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>FQ35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iterator	PS2	medium	2026-12-26	stands at the place of this call in _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink; the code does this operation
 0x8023B580	__dt__Q25x_std32list<Ui,Q25x_std13allocator<Ui>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
@@ -7143,9 +7345,13 @@ address	name	evidence	confidence	date	note
 0x8023BEF4	SetLoadedStatus__40TResourceManager<Q25Morph12CMorphStream>FUiUiUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 75% of 4 constants
 0x8023C054	erase__Q25x_std86vector<26TResourceHandle<8x_bitmap>,Q25x_std39allocator<26TResourceHandle<8x_bitmap>>>FP26TResourceHandle<8x_bitmap>	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 3 of 3 callers
 0x8023C094	erase__Q25x_std108vector<37TResourceHandle<18CGeometryResources>,Q25x_std50allocator<37TResourceHandle<18CGeometryResources>>>FP37TResourceHandle<18CGeometryResources>	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 3 of 3 callers
+0x8023C114	GetCallback__27TResourceManager<8x_bitmap>FUiPPFPv_vPPv	PS2	medium	2026-12-26	stands at the place of this call in SetLoadedStatus__27TResourceManager<8x_bitmap>FUiUiUi; the code does what the name says
 0x8023C1E8	__ct__27TResourceManager<8x_bitmap>FR14CMemoryManagerUiPFPCvUiPv_v	PS2	high	2026-12-26	stands at the place of this call in __ct__23CTextureResourceManagerFR14CMemoryManager; the code does what the name says
+0x8023C37C	__dt__27TResourceManager<8x_bitmap>Fv	PS2	high	2026-12-26	slot 1 of the method table TResourceManager<8x_bitmap>, the same place as in the PS2 build (1 other slots agree); the code fits
 0x8023C6A8	SetLoadedStatus__27TResourceManager<8x_bitmap>FUiUiUi	PS2	medium	2026-12-26	stands at the place of this call in AsyncCallback__23CTextureResourceManagerFPCvUiPv; the code does what the name says
+0x8023C760	HandleObjectDeletion__27TResourceManager<8x_bitmap>FUi	PS2	high	2026-12-26	slot 2 of the method table TResourceManager<8x_bitmap>, the same place as in the PS2 build (1 other slots agree); the code fits
 0x8023C764	_RegisterPAKResource__27TResourceManager<8x_bitmap>FUiP8x_bitmapP12CPAKFileData	PS2	medium	2026-12-26	stands at the place of this call in LoadAndParsePAKFile__23CTextureResourceManagerFPcUiUi; the code does what the name says
+0x8023C874	LoadAndParsePAKFile__27TResourceManager<8x_bitmap>FPcUiUi	PS2	high	2026-12-26	slot 3 of the method table TResourceManager<8x_bitmap>, the same place as in the PS2 build (1 other slots agree); the code fits
 0x8023CC68	insert__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FUiUiRCUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (order-aligned): 100% of 19 constants
 0x8023D040	clear__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers
 0x8023D118	clear__Q25x_std60vector<Q25CFont6CEntry,Q25x_std26allocator<Q25CFont6CEntry>>Fv	PS2	medium	2026-12-26	stands at the place of this call in __dt__Q25x_std60vector<Q25CFont6CEntry,Q25x_std26allocator<Q25CFont6CEntry>>Fv; the code does this operation
@@ -7169,6 +7375,7 @@ address	name	evidence	confidence	date	note
 0x8023F74C	push_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FRCP10CActorGrid	PS2	medium	2026-12-25	matcher, strong; matcher (callee): 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
 0x8023F85C	erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 66% of 6 constants
 0x8023F8B8	push_front__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers, 66% of 6 constants
+0x8023F99C	__ct__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FRCQ25x_std24allocator<P10CActorGrid>	PS2	high	2026-12-26	stands at the place of this call in __ct__13CActorGridSetFv; the code does this operation
 0x8023F9D4	__dt__Q25x_std104vector<PQ214CActorTypeInfo16CModeInformation,Q25x_std48allocator<PQ214CActorTypeInfo16CModeInformation>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
 0x8023FA70	__dt__Q25x_std94vector<PQ214CActorTypeInfo11CTransition,Q25x_std43allocator<PQ214CActorTypeInfo11CTransition>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
 0x8023FB0C	__dt__Q25x_std82vector<PQ214CActorTypeInfo6CMorph,Q25x_std37allocator<PQ214CActorTypeInfo6CMorph>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
@@ -7196,6 +7403,7 @@ address	name	evidence	confidence	date	note
 0x8024290C	__ct__Q25x_std32vector<b,Q25x_std12allocator<b>>FRCQ25x_std12allocator<b>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x80242934	clear__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x80242AA4	clear__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>Fv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 33% of 3 constants
+0x80243278	__ct__Q210CLightning7CBranchFRCQ210CLightning7CBranch	PS2	high	2026-12-26	stands at the place of this call in push_back__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>FRCQ210CLightning7CBranch; the code does what the name says
 0x8024335C	remove__Q25x_std54list<P10CLightning,Q25x_std24allocator<P10CLightning>>FRCP10CLightning	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 100% of 3 constants
 0x8024359C	__ct__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator<Q310CLightning7CBranch11CBranchNode>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (order-aligned): 66% of 3 constants
 0x802435E4	push_back__Q25x_std54list<P10CLightning,Q25x_std24allocator<P10CLightning>>FRCP10CLightning	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 72% of 11 constants
@@ -7203,12 +7411,14 @@ address	name	evidence	confidence	date	note
 0x802437B4	__dt__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>Fv	PS2	medium	2026-12-26	stands at the place of this call in __dt__10CLightningFv; the code does this operation
 0x8024397C	__dt__7CPickupFv	INFERRED	high	2026-12-26	slot 91 of the method table of the class, which is the destructor of CActor
 0x802439AC	clear__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callers, 66% of 3 constants, size 2.6
+0x80243AEC	Add__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>FP6CActor	PS2	high	2026-12-26	stands at the place of this call in AddActorToMonitor__7CPortalFP6CActorf; the code does what the name says
 0x80244230	__dt__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv	PS2	medium	2026-12-26	stands at the place of this call in __dt__7CPortalFv; the code does this operation
 0x80244524	__ct__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FRCQ25x_std30allocator<17safe_ptr<6CActor>>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers, 66% of 3 constants
 0x8024454C	__ct__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FRCQ25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 40% of 5 constants
 0x80244584	clear__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv	PS2	medium	2026-12-26	stands at the place of this call in HandleFingeredActor__7CPortalFP6CActor; the code does this operation
 0x80244638	__ct__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FRCQ25x_std20allocator<P7CPortal>	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 1 of 1 callers, 66% of 3 constants
 0x80244704	erase__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FPP7CPortal	PS2	medium	2026-12-26	stands at the place of this call in Remove__20CPortalManagerHelperFP7CPortal; the code does this operation
+0x80244798	__ml__FRC7matrix4RC7matrix4	PS2	high	2026-12-26	stands at the place of this call in ParseProperty__5CPropFR15CTextFileParser and 7 more; the code does what the name says
 0x80244840	__dt__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x802448DC	reserve__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FUi	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 71% of 7 constants; the source calls it a stand-in
 0x80244A00	__dt__13CSphereRegionFv	INFERRED	high	2026-12-26	slot 91 of the method table of the class, which is the destructor of CActor
@@ -7273,6 +7483,7 @@ address	name	evidence	confidence	date	note
 0x80247758	push_back__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FRCP9CMaterial	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
 0x8024783C	__dt__37COneWayOctree<20CCollisionOctreeNode>Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
 0x802478B8	ChangeChild__37COneWayOctree<20CCollisionOctreeNode>F7COctantP37COneWayOctree<20CCollisionOctreeNode>	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 66% of 3 constants
+0x80247A4C	find<PP7CWidget,P18CTimedDebugMessage>__5x_stdFPP7CWidgetPP7CWidgetRCP18CTimedDebugMessage	PS2	high	2026-12-26	stands at the place of this call in __dt__18CTimedDebugMessageFv; the code does what the name says
 0x80247A80	__dt__Q25x_std44vector<P5CFont,Q25x_std18allocator<P5CFont>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x80247B1C	reserve__Q25x_std44vector<P5CFont,Q25x_std18allocator<P5CFont>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 71% of 7 constants
 0x80247C40	push_back__Q25x_std44vector<P5CFont,Q25x_std18allocator<P5CFont>>FRCP5CFont	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers, 55% of 9 constants
@@ -7286,9 +7497,12 @@ address	name	evidence	confidence	date	note
 0x80248448	__ct__Q25x_std106vector<Q220CActorInstanceValues12CLevelLookup,Q25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>>FRCQ25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x80248470	__dt__Q25x_std106vector<Q220CActorInstanceValues12CLevelLookup,Q25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 2 callees, 1 of 1 callers
 0x802484DC	__ct__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FRCQ25x_std13allocator<Uc>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 66% of 3 constants
+0x80248534	find<PCQ220CActorInstanceValues12CLevelLookup,Ui>__5x_stdFPCQ220CActorInstanceValues12CLevelLookupPCQ220CActorInstanceValues12CLevelLookupRCUi	PS2	high	2026-12-26	stands at the place of this call in FindValue__20CActorInstanceValuesCFRC6CActor; the code does what the name says
+0x80248568	find<PQ220CActorInstanceValues12CLevelLookup,Ui>__5x_stdFPQ220CActorInstanceValues12CLevelLookupPQ220CActorInstanceValues12CLevelLookupRCUi	PS2	high	2026-12-26	stands at the place of this call in SetValue__20CActorInstanceValuesFUiRC6CLevelUc; the code does what the name says
 0x8024859C	insert__Q25x_std54vector<10CFileEntry,Q25x_std23allocator<10CFileEntry>>FUiUiRC10CFileEntry	PS2	high	2026-12-26	called by resize__Q25x_std54vector<10CFileEntry,Q25x_std23allocator<10CFileEntry>>FUi10CFileEntry; type from there, operation from the code; the code does this operation
 0x802489BC	resize__Q25x_std54vector<10CFileEntry,Q25x_std23allocator<10CFileEntry>>FUi10CFileEntry	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers, 25% of 4 constants
 0x80248A38	__ct__Q25x_std54vector<10CFileEntry,Q25x_std23allocator<10CFileEntry>>FRCQ25x_std23allocator<10CFileEntry>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers, 66% of 3 constants
+0x80248A60	lower_bound<PC10CFileEntry,10CFileEntry,17CFileEntryCompare>__5x_stdFPC10CFileEntryPC10CFileEntryRC10CFileEntry17CFileEntryCompare	PS2	high	2026-12-26	stands at the place of this call in FindFileByName__9CTreeFileCFPCc; the code does what the name says
 0x80248AA8	Find__34CNamedTypedItemSearchTree<6CActor>FPCc	PS2	high	2026-12-26	stands at the place of this call in RemoveActorNames__10CActorTreeFP6CActor and 1 more; the code does what the name says
 0x80248AC8	Remove__34CNamedTypedItemSearchTree<6CActor>FPCc	PS2	high	2026-12-26	stands at the place of this call in RemoveActorNames__10CActorTreeFP6CActor; the code does what the name says
 0x80248AE8	erase__41CInlineList<6CActor,18CActorSiblingLinks>FQ241CInlineList<6CActor,18CActorSiblingLinks>8iteratorb	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 80% of 10 constants
@@ -7307,6 +7521,9 @@ address	name	evidence	confidence	date	note
 0x80249198	__ct__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>FRCQ25x_std24allocator<11CEffectItem>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 40% of 5 constants
 0x802491D0	clear__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>Fv	PS2	medium	2026-12-26	stands at the place of this call in Clear__7CEffectFv; the code does this operation
 0x80249264	push_back__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>FRC11CEffectItem	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 88% of 9 constants
+0x80249F18	UpdateSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDeff	PS2	high	2026-12-26	matcher (string): 2 texts, 3 of 3 callees, 1 of 1 callers, 61% of 105 constants; the code does what the name says
+0x8024A4C4	RenderSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDef	PS2	high	2026-12-26	stands at the place of this call in RenderSimples__11CEmitSimpleFv; the code does what the name says
+0x8024ACFC	UNREF<10CAllocNode>__FRC10CAllocNode	PS2	high	2026-12-26	stands at the place of this call in SplitNode__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci and 2 more; the code does what the name says
 0x8024AD00	__dt__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x8024ADA8	begin__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 6 of 6 callers
 0x8024ADC4	insert__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>FQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorRCP10CAllocNode	PS2	medium	2026-12-26	stands at the place of this call in SplitNode__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci; the code does this operation
@@ -7330,6 +7547,7 @@ address	name	evidence	confidence	date	note
 0x8024BAB4	__dt__Q25x_std54vector<10_AsyncRead,Q25x_std23allocator<10_AsyncRead>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x8024BB20	__ct__Q25x_std54vector<10_AsyncRead,Q25x_std23allocator<10_AsyncRead>>FRCQ25x_std23allocator<10_AsyncRead>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x8024BB48	pop_back__Q25x_std54vector<10_AsyncRead,Q25x_std23allocator<10_AsyncRead>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
+0x8024BB58	UNREF<PPCc>__FRCPPCc	PS2	medium	2026-12-26	stands at the place of this call in DUMMY_ResolveFile__FPPCcPiPi; the code does what the name says
 0x8024BB5C	insert__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FUiUiRCPQ25x_std6string	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 100% of 19 constants
 0x8024BEA4	pop_back__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x8024BEB4	insert__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FPPQ25x_std6stringRCPQ25x_std6string	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
@@ -7384,6 +7602,9 @@ address	name	evidence	confidence	date	note
 0x8024F08C	Make__7CMeteorFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Meteor", place 1)
 0x8024F0D4	Make__12COuterIslandFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "OuterIsland", place 1)
 0x8024F11C	Make__7CPlanetFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Planet", place 1)
+0x8024F164	__dt__13CGamePathNodeFv	PS2	medium	2026-12-26	matcher (caller): 2 of 2 callees; the code does what the name says
+0x8024F1EC	__dt__12CGameNavNodeFv	PS2	medium	2026-12-26	matcher (caller): 2 of 2 callees; the code does what the name says
+0x8024F230	__dt__12CGameNavDataFv	PS2	medium	2026-12-26	matcher (vtable): 1 of 1 callees, size 0.3; the code does what the name says
 0x8024F250	swap__Q25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>FRQ25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>	PS2	high	2026-12-25	matcher (callee); code agrees: 66% of 12 constants; the source calls it swap__14PreUpdateTasksFR14PreUpdateTasks
 0x8024F284	clear__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers, 33% of 3 constants
 0x8024F2C8	__ct__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>FRCQ25x_std19allocator<7vector3>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__14LocalPointListFRCQ25x_std9allocator
@@ -7403,6 +7624,7 @@ address	name	evidence	confidence	date	note
 0x8024FAE8	pop_front__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator<P13CScreenSprite>>Fv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callers, 71% of 7 constants
 0x8024FCE8	__dt__19CVexxKilledCreatureFv	INFERRED	high	2026-12-26	slot 1 of the method table; the destructor
 0x802503BC	__dt__13CGameMaterialFv	INFERRED	high	2026-12-26	slot 1 of the method table; the destructor
+0x80250400	__dt__12CGameNavLinkFv	PS2	high	2026-12-26	slot 1 of the method table CGameNavLink, the same place as in the PS2 build (1 other slots agree); the code fits
 0x80250444	clear__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers, 33% of 3 constants
 0x80250488	erase__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FP23CPlayerAttackDamageInfo	PS2	medium	2026-12-26	stands at the place of this call in Update__20CRecentPlayerAttacksFfR6CLevel; the code does this operation
 0x8025077C	__ct__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FRCQ25x_std36allocator<23CPlayerAttackDamageInfo>	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 66% of 3 constants
@@ -7457,7 +7679,10 @@ address	name	evidence	confidence	date	note
 0x80253114	Update__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFfP13CStateMachine	PS2	high	2026-12-26	read: the state keeps the opponent of the player and gives it back, step by step as in the PS2 build; its state, slot 3
 0x80253244	Exit__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFP13CStateMachine	PS2	high	2026-12-26	read: the state keeps the opponent of the player and gives it back, step by step as in the PS2 build; its state, slot 4
 0x80253268	__dt__13CTextIteratorFv	INFERRED	high	2026-12-26	slot 91 of the method table of the class, which is the destructor of CActor
+0x802532B8	reverse<PUi>__5x_stdFPUiPUi	PS2	medium	2026-12-26	stands at the place of this call in BuildTextIdList__13CTextIteratorFv; the code does what the name says
+0x802532F8	random_shuffle<PUi,22CRandomNumberGenerator>__5x_stdFPUiPUiR22CRandomNumberGenerator	PS2	medium	2026-12-26	stands at the place of this call in BuildTextIdList__13CTextIteratorFv; the code does what the name says
 0x80253484	erase__Q25x_std68vector<P16CVexxTextMessage,Q25x_std30allocator<P16CVexxTextMessage>>FPP16CVexxTextMessage	PS2	high	2026-12-26	stands at the place of this call in Update__19CTextMessageHandlerFf and 1 more; the code does this operation
+0x80253518	find<PP16CVexxTextMessage,P16CVexxTextMessage>__5x_stdFPP16CVexxTextMessagePP16CVexxTextMessageRCP16CVexxTextMessage	PS2	high	2026-12-26	stands at the place of this call in Update__19CTextMessageHandlerFf and 1 more; the code does what the name says
 0x802535F4	__dt__13CAsteroidBeltFv	INFERRED	high	2026-12-26	slot 91 of the method table of the class, which is the destructor of CActor
 0x80253624	__dt__14CCentralIslandFv	INFERRED	high	2026-12-26	slot 91 of the method table of the class, which is the destructor of CActor
 0x80253654	__dt__7CCloudsFv	INFERRED	high	2026-12-26	slot 91 of the method table of the class, which is the destructor of CActor
@@ -7480,6 +7705,7 @@ address	name	evidence	confidence	date	note
 0x802547E0	Has__70CActorInfoList<6CActor,Q223CMiniGameCameraBehavior17ActorToFollowInfo>FPC6CActor	PS2	high	2026-12-25	AddActorToKeepInView and RemoveActorToKeepInView call it first in both builds
 0x80254BBC	__dt__Q25x_std96vector<Q25x_std23pair<P6CActor,P6CActor>,Q25x_std44allocator<Q25x_std23pair<P6CActor,P6CActor>>>Fv	PS2	medium	2026-12-26	stands at the place of this call in __dt__Q26Bosses12CNormalYabu2Fv; the code does this operation
 0x80254D28	erase__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>FQ35x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>8iterator	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 87% of 8 constants
+0x80254DE8	make_pair<f,f>__5x_stdFRCfRCf	PS2	medium	2026-12-26	matcher (callee): 1 of 1 callers, 100% of 4 constants; the code does what the name says
 0x80254E8C	empty__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>CFv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers
 0x80254F64	erase__Q25x_std96vector<Q25x_std23pair<P6CActor,P6CActor>,Q25x_std44allocator<Q25x_std23pair<P6CActor,P6CActor>>>FPQ25x_std23pair<P6CActor,P6CActor>	PS2	medium	2026-12-26	stands at the place of this call in EnterDisappearMode__Q26Bosses12CNormalYabu2Fv; the code does this operation
 0x80255000	Erase__22CActorList<9CBlastBug>FPC9CBlastBug	PS2	high	2026-12-26	only functions of CBlastBug call it, as in the PS2 build
@@ -7497,6 +7723,7 @@ address	name	evidence	confidence	date	note
 0x80255888	reserve__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 71% of 7 constants
 0x802559AC	__dt__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>Fv	PS2	medium	2026-12-26	stands at the place of this call in RemoveFromGlobalList__17CCountdownDisplayFP17CCountdownDisplay; the code does this operation
 0x80255A48	erase__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>FPP17CCountdownDisplay	PS2	medium	2026-12-26	stands at the place of this call in RemoveFromGlobalList__17CCountdownDisplayFP17CCountdownDisplay; the code does this operation
+0x80255ADC	find<PP17CCountdownDisplay,P17CCountdownDisplay>__5x_stdFPP17CCountdownDisplayPP17CCountdownDisplayRCP17CCountdownDisplay	PS2	high	2026-12-26	stands at the place of this call in RemoveFromGlobalList__17CCountdownDisplayFP17CCountdownDisplay; the code does what the name says
 0x80255B10	__ct__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>FRCQ25x_std31allocator<P17CCountdownDisplay>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x80255B38	push_back__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>FRCP17CCountdownDisplay	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
 0x80255D44	__dt__24CDynamicMeshResourceBaseFv	INFERRED	high	2026-12-26	slot 1 of the method table; the destructor
@@ -7512,6 +7739,7 @@ address	name	evidence	confidence	date	note
 0x8025640C	resize__Q25x_std106vector<PQ217CSimpleAnimations14CAnimationInfo,Q25x_std49allocator<PQ217CSimpleAnimations14CAnimationInfo>>FUiPQ217CSimpleAnimations14CAnimationInfo	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x802565FC	pop_back__Q25x_std106vector<PQ217CSimpleAnimations14CAnimationInfo,Q25x_std49allocator<PQ217CSimpleAnimations14CAnimationInfo>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x8025660C	__dt__15CStaticMeshBaseFv	INFERRED	high	2026-12-26	slot 1 of the method table; the destructor
+0x8025662C	max<Uc>__5x_stdFRCUcRCUc	PS2	high	2026-12-26	stands at the place of this call in UpdateWaterPosition__22CWaterMeshBaseResourceFf; the code does what the name says
 0x80256644	reserve__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers, 77% of 9 constants
 0x80256784	reserve__Q25x_std32vector<f,Q25x_std12allocator<f>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers, 42% of 7 constants
 0x802569C0	Add__72CActorInfoList<6CActor,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>FP6CActor	PS2	medium	2026-12-26	stands at the place of this call in AddActorToKeepInView__25CFreeFollowCameraBehaviorFP6CActoriii; the code does what the name says
@@ -7882,6 +8110,7 @@ address	name	evidence	confidence	date	note
 0x801F040C	ShouldUpdate__Q28MiniGame15CFallAwayGameAICFv	PS2	high	2026-12-26	method of the class in the source, exact; the same arguments, place and callers as in the PS2 build
 0x801F070C	ShouldUpdate__Q28MiniGame17CJinxedMiniGameAICFv	PS2	high	2026-12-26	method of the class in the source, exact; the same arguments, place and callers as in the PS2 build
 
+0x80256D48	__dt__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>Fv	PS2	high	2026-12-26	stands at the place of this call in __dt__25CFreeFollowCameraBehaviorFv; the code does this operation
 0x80256E10	Info__72CActorInfoList<6CActor,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>FPC6CActor	PS2	high	2026-12-26	stands at the place of this call in AddActorToKeepInView__25CFreeFollowCameraBehaviorFP6CActoriii and 1 more; the code does what the name says
 0x80256E74	Has__72CActorInfoList<6CActor,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>FPC6CActor	PS2	medium	2026-12-26	stands at the place of this call in RemoveActorToKeepInView__25CFreeFollowCameraBehaviorFP6CActor; the code does what the name says
 0x80256EDC	__dt__18CCollisionTestTaskFv	INFERRED	high	2026-12-26	slot 1 of the method table; the destructor

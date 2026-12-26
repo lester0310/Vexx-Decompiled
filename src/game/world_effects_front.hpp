@@ -1286,7 +1286,7 @@ void GetViewport__C4viewRiN31(const void*, int&, int&, int&, int&);
 void fn_80243FC8(struct SortObjects*, int);
 void fn_80244464(struct SortObjects*, const struct SortObject&);
 void fn_80244404(struct SortObjects*);
-void fn_800E6FFC(void*, struct SortObjects&);
+void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(void*, struct SortObjects&);
 void IncrementWorldDepth__14CPortalManagerFv(int);
 void DecrementWorldDepth__14CPortalManagerFv(int);
 int fn_800E75C4(SceneActor*);
@@ -1385,7 +1385,7 @@ void fn_801FA9A0();
 void* __ct__20CDynamicMeshResourceFv(void*);
 int __ct__19CStaticMeshResourceFv(Argument0_fn_801FA5A4*);
 int __ct__11CStaticMeshFP13CMeshResource(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
-void fn_801F8364(const WorldMatrix&, const unsigned int&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&);
+void RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2(const WorldMatrix&, const unsigned int&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&);
 int fn_801FAC5C(RibbonBatch*);
 void fn_801FAE14(RibbonBatch*);
 void fn_801FAFF0(RibbonBatch*);
@@ -1399,7 +1399,7 @@ void fn_801F6DA4(FrameStore*);
 void fn_801F856C(MeshNode*, int);
 void fn_801FA4E4(MeshBucket*);
 void fn_801FA51C(MeshSubset*);
-void fn_801FA53C(MeshNode*);
+void Initialize__Q219CStaticMeshResource11OctTreeNodeFv(MeshNode*);
 int vsprintf(char*, const char*, struct PlatformVaState*);
 void OSReport(const char*, ...);
 void OSPanic(const char*, int, const char*, ...);
@@ -1408,7 +1408,7 @@ void fn_80219344(const char*, ...);
 
 inline MeshNode::MeshNode() {
     fn_80216ABC(&sphere);
-    fn_801FA53C(this);
+    Initialize__Q219CStaticMeshResource11OctTreeNodeFv(this);
 }
 
 inline MeshBucket::~MeshBucket() {

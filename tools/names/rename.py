@@ -200,6 +200,8 @@ def plan(rows, symbols, sources, fixups, limit=None, correct=False, reviewed=(),
             errors.append(where + "used for more than one %s" % kind)
         elif old == name:
             continue
+        elif len(re.findall("^" + re.escape(old) + " = ", symbols, re.M)) > 1:  # the replacement goes by name
+            errors.append(where + "more than one %s has the old name %s: change symbols.txt by address first" % (kind, old))
         elif not placeholder.fullmatch(old) and not (
                 correct and (IDENTIFIER.fullmatch(old) and (address in reviewed or mangled(old) and not paired[old])
                              or SCOPED.fullmatch(old) and address in reviewed)):

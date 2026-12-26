@@ -27,7 +27,7 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
     UseDefault();
     DRAW_SetMode__FUi(0x05555333);
     if (_g_pFogManager)
-        _g_pFogManager->Disable();
+        _g_pFogManager->Deactivate();
     ENG_SetFogLocked__Fi(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
     int steps = 16;
     const float one = 1.0f;

@@ -55,10 +55,10 @@ struct MemoryBucketPool {
 };
 
 extern "C" {
-BucketPage *fn_80207978(unsigned int payload, unsigned int capacity, CSmallBlockAllocator *arena);
+BucketPage *Construct__12CMemoryChunkFUiUi(unsigned int payload, unsigned int capacity, CSmallBlockAllocator *arena);
 void *New__13CMemoryBucketFv(MemoryBucket *bucket);
 void Delete__13CMemoryBucketFPv(MemoryBucket *bucket, void *pointer);
-BucketPage *fn_8020838C(MemoryBucket *bucket);
+BucketPage *NewChunk__13CMemoryBucketCFv(MemoryBucket *bucket);
 int fn_802083C8(MemoryBucket *bucket);
 void Flush__13CMemoryBucketFv(MemoryBucket *bucket);
 void *fn_8024F6EC(void *pool, unsigned int size);

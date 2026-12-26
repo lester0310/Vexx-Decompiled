@@ -101,8 +101,8 @@ void CEmit::Spawn(const CSpawnParticle& spawn) {
     m_EmittedCount = 0;
     m_ParticleCount = 0;
     m_SpawnVars = spawn.m_Vars;
-    if (Virtual144() != 0 && spawn.m_pParent == 0)
-        ParticleAddToActor(this, Virtual144());
+    if (GetActor() != 0 && spawn.m_pParent == 0)
+        ParticleAddToActor(this, GetActor());
     CParticle::Spawn(spawn);
 }
 
@@ -179,7 +179,7 @@ void CEmit::CheckEmit(float time) {
         return;
     }
     if (m_pEmitDef->Count() != 0) {
-        if ((unsigned int)Virtual128() >= m_pEmitDef->Count()) {
+        if ((unsigned int)GetEmittedCount() >= m_pEmitDef->Count()) {
             m_EmitFlags |= IsFinished;
             return;
         }
@@ -194,7 +194,7 @@ void CEmit::CheckEmit(float time) {
 
     int numToEmit = 0;
     float elapsed = time - m_LastEmitTime;
-    if ((unsigned int)Virtual128() == 0) {
+    if ((unsigned int)GetEmittedCount() == 0) {
         if (elapsed < m_Interval) {
             return;
         }
@@ -207,7 +207,7 @@ void CEmit::CheckEmit(float time) {
     float interval = m_Interval;
     if (interval < 0.00001f) {
         int maxByTotal = (m_pEmitDef->Total() != 0) ? (int)(m_pEmitDef->Total() - m_ParticleCount) : 0x7fffffff;
-        int maxByActive = (m_pEmitDef->Count() != 0) ? (int)(m_pEmitDef->Count() - (unsigned int)Virtual128()) : 0x7fffffff;
+        int maxByActive = (m_pEmitDef->Count() != 0) ? (int)(m_pEmitDef->Count() - (unsigned int)GetEmittedCount()) : 0x7fffffff;
         numToEmit = EMIT_MIN(maxByTotal, maxByActive);
         if (numToEmit == 0x7fffffff) {
             numToEmit = 0;
@@ -218,7 +218,7 @@ void CEmit::CheckEmit(float time) {
     } else {
         numToEmit += (int)(elapsed / interval);
         if (m_pEmitDef->Count() != 0) {
-            numToEmit = EMIT_MIN(numToEmit, (int)(m_pEmitDef->Count() - (unsigned int)Virtual128()));
+            numToEmit = EMIT_MIN(numToEmit, (int)(m_pEmitDef->Count() - (unsigned int)GetEmittedCount()));
         }
         if (m_pEmitDef->Total() != 0) {
             numToEmit = EMIT_MIN(numToEmit, (int)(m_pEmitDef->Total() - m_ParticleCount));
@@ -354,7 +354,7 @@ int CEmit::EmitOne(float time, int hasMatrix, const matrix4& matrix) {
 
     EmitVars().m_GameSpecificData = m_GameSpecificData;
     CParticle* particle = Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars(
-        m_pEmitDef->m_pEffect, m_pSystem, time, hasPlace, place, this, Virtual128(), &EmitVars());
+        m_pEmitDef->m_pEffect, m_pSystem, time, hasPlace, place, this, GetEmittedCount(), &EmitVars());
     if (particle == 0)
         return 0;
 
@@ -367,7 +367,7 @@ int CEmit::EmitOne(float time, int hasMatrix, const matrix4& matrix) {
     }
 
     m_ParticleCount++;
-    m_EmittedCount = Virtual128() + 1;
+    m_EmittedCount = GetEmittedCount() + 1;
     return 1;
 }
 
@@ -391,7 +391,7 @@ int CEmit::CameraDistanceAcceptable() {
 void CEmit::ShapeLine(matrix4& matrix) {
     float x;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     int isRandom = m_pEmitDef->IsSet(CEmitDef::RandomPoint);
     CEmitDef* def = m_pEmitDef;
@@ -426,7 +426,7 @@ void CEmit::ShapeLine(matrix4& matrix) {
 void CEmit::ShapeRect(matrix4& matrix) {
     float x, z;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     int isRandom = m_pEmitDef->IsSet(CEmitDef::RandomPoint);
     CEmitDef* def = m_pEmitDef;
@@ -491,7 +491,7 @@ void CEmit::ShapeRectEdge(matrix4& matrix) {
     float x, z;
     vector3 pos;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     int isRandom = m_pEmitDef->IsSet(CEmitDef::RandomPoint);
     CEmitDef* def = m_pEmitDef;
@@ -560,7 +560,7 @@ void CEmit::ShapeRectEdge(matrix4& matrix) {
 void CEmit::ShapeCircle(matrix4& matrix) {
     float theta, r;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     int isRandom = m_pEmitDef->IsSet(CEmitDef::RandomPoint);
     CEmitDef* def = m_pEmitDef;
@@ -631,7 +631,7 @@ void CEmit::ShapeCircle(matrix4& matrix) {
 void CEmit::ShapeCylinder(matrix4& matrix) {
     float r, theta, y;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     m_pEmitDef->IsSet(CEmitDef::RandomPoint);
     CEmitDef* def = m_pEmitDef;
@@ -716,7 +716,7 @@ void CEmit::ShapeCylinder(matrix4& matrix) {
 void CEmit::ShapeCone(matrix4& matrix) {
     float theta, r, y;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     m_pEmitDef->IsSet(CEmitDef::RandomPoint);
     CEmitDef* def = m_pEmitDef;
@@ -954,7 +954,7 @@ void CEmit::ShapeEnagon(matrix4& matrix) {
 void CEmit::ShapeBox(matrix4& matrix) {
     float x, y, z;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     int isRandom = m_pEmitDef->IsSet(CEmitDef::RandomPoint);
     CEmitDef* def = m_pEmitDef;
@@ -1023,7 +1023,7 @@ void CEmit::ShapeBox(matrix4& matrix) {
 // 0x8008BBE0
 void CEmit::ShapeBoxEdge(matrix4& matrix) {
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     m_pEmitDef->IsSet(CEmitDef::RandomPoint);
     CEmitDef* def = m_pEmitDef;
@@ -1147,7 +1147,7 @@ void CEmit::ShapeBoxEdge(matrix4& matrix) {
 int CEmit::ShapeSphere(matrix4& matrix) {
     float phi, theta, r;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     int flag8 = m_pEmitDef->IsSet(CEmitDef::RandomPoint);
     CEmitDef* def = m_pEmitDef;
@@ -1228,7 +1228,7 @@ static inline unsigned int RingCount(unsigned int points, float arc) {
 int CEmit::ShapeSphereEdge(matrix4& matrix) {
     float phi, theta, r;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     unsigned int pts = m_pEmitDef->m_Points;
     int flag8 = m_pEmitDef->IsSet(CEmitDef::RandomPoint);
@@ -1305,7 +1305,7 @@ void CEmit::ShapeTriEdge(matrix4& matrix) {
     vector3 pos;
     float t;
     CEmitShapeData* data = m_pShape;
-    unsigned int count = Virtual128();
+    unsigned int count = GetEmittedCount();
     unsigned int numPts = m_pEmitDef->m_Points;
     unsigned int pts = m_pEmitDef->m_Points;
     int isRandom = m_pEmitDef->IsSet(CEmitDef::RandomPoint);
@@ -1458,7 +1458,7 @@ inline void CEmit::CheckRemove() {
 }
 
 inline void CEmit::AddChild(CParticle* child) {
-    m_ChildCount = ChildCount() + 1;
+    m_ChildCount = GetChildCount() + 1;
     if (m_pChildren) {
         m_pChildren->m_pPrevRoot = child;
         child->m_pNextRoot = m_pChildren;
@@ -1488,7 +1488,7 @@ inline void CEmit::ShapeTriCenter(matrix4& matrix) {
 inline CActor* CEmit::GetActorFromRoot() const {
     if (m_pParent)
         return m_pParent->GetActorFromRoot();
-    return const_cast<CEmit*>(this)->Virtual144();
+    return const_cast<CEmit*>(this)->GetActor();
 }
 
 inline void CEmit::SetRenderDisabled(int disabled) {
@@ -1505,7 +1505,7 @@ inline void CEmit::SetRenderDisabled(int disabled) {
 }
 
 inline void CEmit::TellActorWeDied() {
-    CActor* actor = Virtual144();
+    CActor* actor = GetActor();
     if (actor) {
         ParticleTellActorWeDied(this, actor);
         m_SpawnVars.m_Actor.link(0);

@@ -157,13 +157,13 @@ float CNavData::GoalDistEstimate(CNavNode* node) {
 
 int CNavData::CanPathfindThruLink(int index, int from, int to) {
     CNavLink* link = LinkAt(index);
-    if (!link->Slot3())
+    if (!link->IsNavigable())
         return 0;
-    if (!link->Slot2() && link->m_FromNode != from)
+    if (!link->IsTwoWay() && link->m_FromNode != from)
         return 0;
-    if (link->Slot4() && link->m_Blocked)
+    if (link->IsObstructedType() && link->m_Blocked)
         return 0;
-    if (link->Slot5() && link->m_Actor)
+    if (link->IsNegotiated() && link->m_Actor)
         return static_cast<CActor*>(link->m_Actor)->CanFacilitateNavigationLink(m_Actor, link, from);
     return m_Actor->CanCrossNavigationLink(link, from);
 }
@@ -290,9 +290,9 @@ inline void CNavData::Init() {
 inline void CNavData::Setup(CLevel* level) {
     for (int i = 0; i < GetLinkCount(); ++i) {
         CNavLink* link = GetLink(i);
-        if (link->Slot4())
+        if (link->IsObstructedType())
             m_TestLinks.push_back(link);
-        if (link->Slot5())
+        if (link->IsNegotiated())
             SetupNegotiatedLink(link, level);
     }
 }

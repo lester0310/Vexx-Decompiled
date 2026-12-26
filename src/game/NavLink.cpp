@@ -32,11 +32,11 @@ CNavLink* CNavLink::CreateByParsing(CTextFileParser& parser) {
     return link;
 }
 
-int CNavLink::Slot2() { return 0; }
-int CNavLink::Slot3() { return 1; }
-int CNavLink::Slot4() { return 0; }
-int CNavLink::Slot5() { return 0; }
-int CNavLink::Slot6() { return 0; }
+int CNavLink::IsTwoWay() { return 0; }
+int CNavLink::IsNavigable() { return 1; }
+int CNavLink::IsObstructedType() { return 0; }
+int CNavLink::IsNegotiated() { return 0; }
+int CNavLink::LastType() { return 0; }
 
 CNavLink::CNavLink() { Initialize(); }
 

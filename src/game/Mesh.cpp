@@ -218,7 +218,7 @@ struct MorphRequest {
 
 extern "C" {
 void LoadedMeshAnimation__5CMeshFPv(AnimationRequest* request);
-void fn_800FB6C4(CMesh* mesh, SkeletonHandle handle);
+void LoadedAnAnimation__5CMeshF41TResourceHandle_Q24Anim15CSkeletonStream_(CMesh* mesh, SkeletonHandle handle);
 void fn_800FB78C(MorphRequest* request);
 void fn_800FB7C8(CMesh* mesh, int index);
 SkeletonHandle LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(CSkeletonStreamManager* manager, const char* name);
@@ -365,12 +365,12 @@ extern "C" {
 // 0x800FB650 (116 bytes): called when the file of an animation has arrived
 void LoadedMeshAnimation__5CMeshFPv(AnimationRequest* request) {
     CMesh* mesh = request->mesh;
-    fn_800FB6C4(mesh, request->handle);
+    LoadedAnAnimation__5CMeshF41TResourceHandle_Q24Anim15CSkeletonStream_(mesh, request->handle);
     delete request;
 }
 
 // 0x800FB6C4 (200 bytes): the mesh is ready after its last animation.
-void fn_800FB6C4(CMesh* mesh, SkeletonHandle) {
+void LoadedAnAnimation__5CMeshF41TResourceHandle_Q24Anim15CSkeletonStream_(CMesh* mesh, SkeletonHandle) {
     if (mesh->m_animations && mesh->m_animations->AreLoaded()) {
         mesh->m_isReady = 1;
         if (mesh->m_geometry) fn_800FA840(mesh->m_geometry);
@@ -396,7 +396,7 @@ void fn_800FB7F0(CMesh* mesh, CGeometry* geometry) {
 // 0x800FB89C - 0x800FBB04: the virtual functions of a mesh that has no such feature
 void CMesh::Update(float, float*, float*) {}
 int CMesh::HasGeometry() const { return 0; }
-int CMesh::fn_800FB8A8(int, vector3* bounds) {
+int CMesh::GetFace(int, vector3* bounds) {
     bounds[0].x = bounds[0].y = bounds[0].z = 0.0f;
     bounds[1].x = bounds[1].y = bounds[1].z = 0.0f;
     bounds[2].x = bounds[2].y = bounds[2].z = 0.0f;

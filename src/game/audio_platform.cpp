@@ -122,7 +122,7 @@ void fn_8014E0F0(AudioInstance*);
 int fn_8014E0F4(AudioInstance*);  // the first auxiliary channel
 void fn_8014E174(AudioInstance*);
 
-int fn_801486CC(void*);
+int WriteStreamBuffer__FPv(void*);
 int PlatformPlaySound__FP13AudioInstancei(AudioInstance*, int);
 void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioInstance*, AAA_PARM_NAME, float, bool);
 int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance*);
@@ -477,7 +477,7 @@ void fn_8014831C(AudioInstance* instance, Voice* voice, VoiceInterface* voices, 
 }
 
 // 0x801484A0 (556 bytes): finds the half of the buffer of a stream that needs new data, or -1
-int fn_801484A0(StreamInterface* stream) {
+int Stream_GetWriteBuffer__FP15STREAMINTERFACE(StreamInterface* stream) {
     bool inside = false;
     int result = -1;
     int segment = stream->segment;
@@ -548,7 +548,7 @@ static inline void RestartDecoder(StreamInterface* stream, int channel, unsigned
 }
 
 // 0x801486CC (2036 bytes): copies the data of a stream to a half of its buffer in sound memory
-int fn_801486CC(void* streamInterface) {
+int WriteStreamBuffer__FPv(void* streamInterface) {
     int result = 1;
     StreamInterface* stream = static_cast<StreamInterface*>(streamInterface);
     int i;
@@ -1409,7 +1409,7 @@ int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance* instance) {
     int result = 1;
     StreamInterface* stream = instance->stream;
     if (!stream) return 1;
-    int segment = fn_801484A0(stream);
+    int segment = Stream_GetWriteBuffer__FP15STREAMINTERFACE(stream);
     if (stream->mode == STREAM_ENDED) {
         SetToFrameTime(&stream->time);
         return 1;
@@ -1417,7 +1417,7 @@ int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance* instance) {
     if (segment != -1) {
         if (stream->chunkReady || stream->mode == STREAM_ENDING) {
             stream->segment = segment;
-            fn_801486CC(stream);
+            WriteStreamBuffer__FPv(stream);
         }
     } else if (instance->playState == PLAY_STATE_5) {
         AudioTime elapsed = AudioDriver::m_FrameTime - stream->time;
@@ -1497,7 +1497,7 @@ void PlatformEndStream__FP13AudioInstance(AudioInstance* instance) {
         stream->mode = STREAM_ENDING;
         if (buffered < halfSize / 4) {
             stream->segment = (stream->segment + 1) % 2;
-            fn_801486CC(stream);
+            WriteStreamBuffer__FPv(stream);
         }
     }
 }

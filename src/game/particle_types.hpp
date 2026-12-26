@@ -920,11 +920,11 @@ public:
     virtual void Delete();
     virtual void CheckRemove();
     virtual void Spawn(const CSpawnParticle& spawn);
-    virtual int ChildCount();
-    virtual int Virtual128();
+    virtual int GetChildCount();
+    virtual int GetEmittedCount();
     virtual CActor* GetActorFromRoot() const;
-    virtual CActor* Virtual144();
-    virtual int Virtual152();
+    virtual CActor* GetActor();
+    virtual int IsFollowingActor();
     virtual void LoadSound(const void* info, int id);
     virtual void SetSounds(CSounds* sounds);
 

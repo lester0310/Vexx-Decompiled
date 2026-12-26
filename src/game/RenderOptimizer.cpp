@@ -35,7 +35,7 @@ extern "C" {
 void RenderProp__5CPropCFf(CProp*, float distance);
 int fn_80244E74(const struct CSquareRenderGrid*, int column, int row);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
-const int& fn_80225DFC(const int&, const int&);  // x_max
+const int& max_i___5x_stdFRCiRCi(const int&, const int&);  // x_max
 float x_sqrt__Ff(float);
 void x_printf__FPCce(const char*, ...);
 void erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(CProp**, CProp*);  // erase
@@ -61,10 +61,10 @@ struct CSquareRenderGrid {
         x.low = low.x;
         x.high = high.x;
         float margin = 0.999f * size;
-        x.count = fn_80225DFC((int)((high.x - low.x + margin) / size), 1);
+        x.count = max_i___5x_stdFRCiRCi((int)((high.x - low.x + margin) / size), 1);
         z.low = low.z;
         z.high = high.z;
-        z.count = fn_80225DFC((int)((high.z - low.z + margin) / size), 1);
+        z.count = max_i___5x_stdFRCiRCi((int)((high.z - low.z + margin) / size), 1);
         cells = new GridSquare[x.count * z.count];
         id = number;
     }

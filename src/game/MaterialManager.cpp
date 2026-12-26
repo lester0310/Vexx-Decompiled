@@ -884,7 +884,7 @@ inline bool CBaseRenderStage::operator==(const CBaseRenderStage& other) const {
 }
 
 // 0x800749A0 (128 bytes)
-extern "C" void fn_8022F210(CBaseRenderStage** first, CBaseRenderStage** last, CBaseRenderStage* const& value);   // x_std::fill
+extern "C" void fill_PP16CBaseRenderStage_P16CBaseRenderStage___5x_stdFPP16CBaseRenderStagePP16CBaseRenderStageRCP16CBaseRenderStage(CBaseRenderStage** first, CBaseRenderStage** last, CBaseRenderStage* const& value);   // x_std::fill
 inline CBaseMaterial::CBaseMaterial(int id_) {
     sortKey = 0;
     killTime = -1;
@@ -894,7 +894,7 @@ inline CBaseMaterial::CBaseMaterial(int id_) {
     opaqueClients = 0;
     nextTransparent = 0;
     transparentClients = 0;
-    fn_8022F210(stages, stages + 4, 0);
+    fill_PP16CBaseRenderStage_P16CBaseRenderStage___5x_stdFPP16CBaseRenderStagePP16CBaseRenderStageRCP16CBaseRenderStage(stages, stages + 4, 0);
     Initialize();
 }
 

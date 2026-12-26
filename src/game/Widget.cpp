@@ -1294,7 +1294,7 @@ inline void __dt__7CWidgetFv(Widget* self, int flags) {
 }
 
 // 0x800F3278 CWidget::Activate
-inline int fn_800F3278(Widget* self) {
+inline int HandleAccept__7CWidgetFv(Widget* self) {
     int handled = 0;
     if (self->callback) self->callback(self);
     else if (self->focus) handled = self->focus->call()->activate();

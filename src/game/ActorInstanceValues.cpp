@@ -52,9 +52,9 @@ void resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(CActorInstanceVal
 void fn_80247F00(CActorInstanceValues::CValues*, unsigned int count);  // reserve
 void fn_80248504(CActorInstanceValues::CValues*);                      // clear
 // x_std::find: the first lookup of the level, or `last`
-const CActorInstanceValues::CLevelLookup* fn_80248534(const CActorInstanceValues::CLevelLookup* first, const CActorInstanceValues::CLevelLookup* last,
+const CActorInstanceValues::CLevelLookup* find_PCQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPCQ220CActorInstanceValues12CLevelLookupPCQ220CActorInstanceValues12CLevelLookupRCUi(const CActorInstanceValues::CLevelLookup* first, const CActorInstanceValues::CLevelLookup* last,
                                                       const int& level);
-CActorInstanceValues::CLevelLookup* fn_80248568(CActorInstanceValues::CLevelLookup* first, CActorInstanceValues::CLevelLookup* last, const int& level);
+CActorInstanceValues::CLevelLookup* find_PQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPQ220CActorInstanceValues12CLevelLookupPQ220CActorInstanceValues12CLevelLookupRCUi(CActorInstanceValues::CLevelLookup* first, CActorInstanceValues::CLevelLookup* last, const int& level);
 }
 
 // 0x8012658C (292 bytes)
@@ -94,7 +94,7 @@ unsigned char CActorInstanceValues::FindValue(const CActor& actor) const {
     if (level != 0 && actor.m_id != 0) {
         const CLevelLookup* end = m_levels.end();
         int id = level->m_id;
-        const CLevelLookup* lookup = fn_80248534(m_levels.begin(), end, id);
+        const CLevelLookup* lookup = find_PCQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPCQ220CActorInstanceValues12CLevelLookupPCQ220CActorInstanceValues12CLevelLookupRCUi(m_levels.begin(), end, id);
         if (lookup != end) {
             int index = lookup->m_first + actor.m_id;
             if (index < lookup->m_last) value = m_values[index];
@@ -109,7 +109,7 @@ void CActorInstanceValues::SetValue(const CActor& actor, unsigned char value) {
     if (level != 0 && actor.m_id != 0) {
         CLevelLookup* end = m_levels.end();
         int id = level->m_id;
-        CLevelLookup* lookup = fn_80248568(m_levels.begin(), end, id);
+        CLevelLookup* lookup = find_PQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPQ220CActorInstanceValues12CLevelLookupPQ220CActorInstanceValues12CLevelLookupRCUi(m_levels.begin(), end, id);
         if (lookup == end) lookup = AddLevel(*level);
         int index = lookup->m_first + actor.m_id;
         if (index < lookup->m_last) m_values[index] = value;
@@ -121,7 +121,7 @@ void CActorInstanceValues::SetValue(unsigned int id, const CLevel& level, unsign
     if (id != 0) {
         CLevelLookup* end = m_levels.end();
         int levelId = level.m_id;
-        CLevelLookup* lookup = fn_80248568(m_levels.begin(), end, levelId);
+        CLevelLookup* lookup = find_PQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPQ220CActorInstanceValues12CLevelLookupPQ220CActorInstanceValues12CLevelLookupRCUi(m_levels.begin(), end, levelId);
         if (lookup == end) lookup = AddLevel(level);
         int index = lookup->m_first + id;
         if (index < lookup->m_last) m_values[index] = value;

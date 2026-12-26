@@ -78,7 +78,7 @@ public:
     virtual void Update(float time, float* from, float* to);               // 2
     virtual void Render(const matrix4& matrix, float alpha) = 0;           // 3
     virtual int HasGeometry() const;                                             // 4
-    virtual int fn_800FB8A8(int part, vector3* bounds);                    // 5: the bounds of a part
+    virtual int GetFace(int part, vector3* bounds);                    // 5: the bounds of a part
     virtual int GetMaterialCount() const;                                             // 6
     virtual int GetMaterial(int part) const;                                     // 7: a material
     virtual int fn_800FB8F4(int part);                                     // 8: the index of a material, -1 for none

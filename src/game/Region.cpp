@@ -38,11 +38,11 @@ extern const char lbl_802693BC[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_802693D8[] = "Filename not saved in release builds.";
 extern const char lbl_80269400[] = "";
 
-CRegion* fn_800EB6A0(CRegion*, const char*, const char*);
-CRegion* fn_800EB760(CRegion*, const char*, const char*);
-CRegion* fn_800EB8F4(CRegion*, const char*, const char*);
+CRegion* __ct__13CSphereRegionFPCcPCc(CRegion*, const char*, const char*);
+CRegion* __ct__10CBoxRegionFPCcPCc(CRegion*, const char*, const char*);
+CRegion* __ct__12CSplitRegionFPCcPCc(CRegion*, const char*, const char*);
 CRegion* CRegion_ctCylinder(CRegion*, const char*, const char*);
-CRegion* fn_800EBC18(CRegion*, const char*, const char*, const char*);
+CRegion* __ct__14CComplexRegionFPCcPCcPCc(CRegion*, const char*, const char*, const char*);
 void Initialize__7CRegionFv(CRegion*);
 CRegionScalarEffect* __ct__Q27CRegion19CRegionScalarEffectFv(CRegionScalarEffect*);
 CRegionSpatialEffect* __ct__Q27CRegion20CRegionSpatialEffectFv(CRegionSpatialEffect*);
@@ -69,15 +69,15 @@ static inline void ConstructRegion(CRegion* self, const char* name, const char* 
 
 extern "C" {
 // CSphereRegion::Make
-inline CRegion* Make__13CSphereRegionFPCcPCcPCc(const char* name, const char* a) { return fn_800EB6A0((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
+inline CRegion* Make__13CSphereRegionFPCcPCcPCc(const char* name, const char* a) { return __ct__13CSphereRegionFPCcPCc((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
 // CBoxRegion::Make
-inline CRegion* Make__10CBoxRegionFPCcPCcPCc(const char* name, const char* a) { return fn_800EB760((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
+inline CRegion* Make__10CBoxRegionFPCcPCcPCc(const char* name, const char* a) { return __ct__10CBoxRegionFPCcPCc((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
 // CCylinderRegion::Make
 inline CRegion* Make__15CCylinderRegionFPCcPCcPCc(const char* name, const char* a) { return CRegion_ctCylinder((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
 // CComplexRegion::Make
-inline CRegion* Make__14CComplexRegionFPCcPCcPCc(const char* name, const char* a, const char* b) { return fn_800EBC18((CRegion*)__nw__FUi(sizeof(CRegion)), name, a, b); }
+inline CRegion* Make__14CComplexRegionFPCcPCcPCc(const char* name, const char* a, const char* b) { return __ct__14CComplexRegionFPCcPCcPCc((CRegion*)__nw__FUi(sizeof(CRegion)), name, a, b); }
 // CSplitRegion::Make
-inline CRegion* Make__12CSplitRegionFPCcPCcPCc(const char* name, const char* a) { return fn_800EB8F4((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
+inline CRegion* Make__12CSplitRegionFPCcPCcPCc(const char* name, const char* a) { return __ct__12CSplitRegionFPCcPCc((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
 
 // CRegion::~CRegion
 inline void __dt__7CRegionFv(CRegion* self, int flags) {
@@ -624,14 +624,14 @@ void Setup__13CSphereRegionFv(CRegion* self) {
 extern const char lbl_80269A58[] = "Blocking on an async load for CRC=%x.\n";
 
 // CSphereRegion::CSphereRegion
-inline CRegion* fn_800EB6A0(CRegion* self, const char* name, const char* a) {
+inline CRegion* __ct__13CSphereRegionFPCcPCc(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
     SetMethodTable(self, __vt__13CSphereRegion);
     return self;
 }
 
 // CBoxRegion::CBoxRegion
-inline CRegion* fn_800EB760(CRegion* self, const char* name, const char* a) {
+inline CRegion* __ct__10CBoxRegionFPCcPCc(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
     SetMethodTable(self, lbl_802AD388);
     return self;
@@ -648,7 +648,7 @@ inline void fn_800EB820(CRegion* self) {
 }
 
 // CSplitRegion::CSplitRegion
-inline CRegion* fn_800EB8F4(CRegion* self, const char* name, const char* a) {
+inline CRegion* __ct__12CSplitRegionFPCcPCc(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
     SetMethodTable(self, lbl_802ACA28);
     return self;
@@ -677,7 +677,7 @@ inline void Setup__15CCylinderRegionFv(CRegion* self) {
 }
 
 // CComplexRegion::CComplexRegion
-inline CRegion* fn_800EBC18(CRegion* self, const char* name, const char* a, const char* b) {
+inline CRegion* __ct__14CComplexRegionFPCcPCcPCc(CRegion* self, const char* name, const char* a, const char* b) {
     ConstructRegion(self, name, a, b);
     SetMethodTable(self, lbl_802ACD48);
     return self;

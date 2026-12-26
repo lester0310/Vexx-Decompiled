@@ -1020,7 +1020,7 @@ static inline void Activate(CActor* actor, int isActive) {
 
 void CActor::Reset() {
     if (m_rechargingLinkCauses) fn_8023EDA0(m_rechargingLinkCauses);
-    if (FollowerOf(this)) EditFollower(this)->SetValue60(1);
+    if (FollowerOf(this)) EditFollower(this)->SetResetSoon(1);
     if (PlatformIn(this)) {
         MoveTo(this, PlatformIn(this)->m_start);
         if (PlatformIn(this)->m_isHeld) Hold(-1.0f);

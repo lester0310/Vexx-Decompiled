@@ -26,7 +26,7 @@ int x_strcmp__FPCcT0(const char*, const char*);
 int x_tolower__Fi(int);
 void* x_memcpy_pointer(void*, const void*, int);
 void UNREF__FRCi(const int&);
-void fn_802233B0(const int&);               // UNREF
+void UNREF_b___FRCb(const int&);               // UNREF
 void sym_CTreeFileManager_Close(void* file);
 void sym_CTreeFileManager_Flush(void* file);
 int Tell__16CTreeFileManagerFPUi(void* file);
@@ -204,7 +204,7 @@ int sym_CTreeFileManager_Read(void* handle, void* buffer, int size) {
 
 // CTreeFileManager::MountTree
 void MountTree__16CTreeFileManagerFPCcbUi(CTreeFileManager* self, const char* name, int unused, unsigned int bufferSize, char* buffer) {
-    fn_802233B0(unused);
+    UNREF_b___FRCb(unused);
     x_printf__FPCce("MOUNT: Using Treefile %s.\n", name);
     MountTreeInternal__16CTreeFileManagerFPCcUi(self, name, bufferSize, buffer);
 }

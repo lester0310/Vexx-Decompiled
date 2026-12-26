@@ -126,7 +126,7 @@ extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
 extern int m_bPlayerIsInvincible__13CPlayerObject;
 
 int PauseScreenActive__11CJinxedGameFv(CGame* game);
-void fn_80226014(float* first, float* last, const float& value);  // x_std::fill
+void fill_Pf_f___5x_stdFPfPfRCf(float* first, float* last, const float& value);  // x_std::fill
 void fn_802553F0(int* first, int* last, const int& value);        // x_std::fill
 void Erase__22CActorList_9CCreature_FPC9CCreature(ActorList*, CCreature*);                         // takes the creature out of the list
 void Add__22CActorList_9CCreature_FP9CCreature(ActorList*, CCreature*);                         // puts it in
@@ -619,9 +619,9 @@ void CCreature::Initialize() {
     m_ignorePlayerTimeLeft = 0.0f;
     m_lastAttack = 0;
     unknown924 = 0.0f;
-    fn_80226014(m_damageMultipliers, m_damageMultipliers + 11, 0.0f);
-    fn_80226014(m_nudgeBackMultipliers, m_nudgeBackMultipliers + 11, 0.0f);
-    fn_80226014(m_nudgeUpMultipliers, m_nudgeUpMultipliers + 11, 0.0f);
+    fill_Pf_f___5x_stdFPfPfRCf(m_damageMultipliers, m_damageMultipliers + 11, 0.0f);
+    fill_Pf_f___5x_stdFPfPfRCf(m_nudgeBackMultipliers, m_nudgeBackMultipliers + 11, 0.0f);
+    fill_Pf_f___5x_stdFPfPfRCf(m_nudgeUpMultipliers, m_nudgeUpMultipliers + 11, 0.0f);
     m_creatureSettings = 0;
     unknown920 = 0.0f;
     m_obstacleDistance = 0.0f;
@@ -823,7 +823,7 @@ void CCreature::HandleEndOfAnimationOverlay() {
         if (Mode(this) == 6 || Mode(this) == 7)
             EnterApproachOrNextBestMode();
     } else if (!m_nextOverlay->m_animation)
-        fn_801CD88C();
+        HandleEndOfAnimationOverlayPlayList();
     else {
         PlayAnimationOverlay(static_cast<CCreatureAnimationOverlays::IdType>(m_nextOverlay->m_animation), m_nextOverlay->m_speed,
                              static_cast<Anim::ePlayMode>(m_nextOverlay->m_flags));
@@ -2490,7 +2490,7 @@ inline void CCreature::AdvanceEvade(CActor& actor, float time) { static_cast<CCr
 inline void CCreature::ExitEvade(CActor& actor) { static_cast<CCreature&>(actor).ExitEvadeMode(); }
 inline void CCreature::EnterStunned(CActor& actor) { static_cast<CCreature&>(actor).EnterStunnedMode(); }
 inline void CCreature::AdvanceStunned(CActor& actor, float time) { static_cast<CCreature&>(actor).AdvanceStunnedMode(time); }
-inline void CCreature::ExitStunned(CActor& actor) { static_cast<CCreature&>(actor).fn_801CEBB8(); }
+inline void CCreature::ExitStunned(CActor& actor) { static_cast<CCreature&>(actor).ExitStunnedMode(); }
 inline void CCreature::EnterStunFar(CActor& actor) { static_cast<CCreature&>(actor).EnterStunFarMode(); }
 inline void CCreature::AdvanceStunFar(CActor& actor, float time) { static_cast<CCreature&>(actor).AdvanceStunFarMode(time); }
 inline void CCreature::ExitStunFar(CActor& actor) { static_cast<CCreature&>(actor).ExitStunFarMode(); }
@@ -2553,7 +2553,7 @@ inline void CCreature::HandleChangeInUpdateStatus(int isUpdated) {
         Add__22CActorList_9CCreature_FP9CCreature(&ChasersOf(level), this);
 }
 inline int CCreature::fn_801CD7E8() { return HasReachablePlayer(this); }
-inline void CCreature::fn_801CD88C() { SetAnimationOverlayPlayListNext(0); }
+inline void CCreature::HandleEndOfAnimationOverlayPlayList() { SetAnimationOverlayPlayListNext(0); }
 inline void CCreature::UpdateMode(float time) {
     if (!m_AllCreaturesAreBrainDead) CActor::UpdateMode(time);
 }
@@ -2858,7 +2858,7 @@ inline void CCreature::AdvanceStunnedMode(float) {
     }
 }
 
-inline void CCreature::fn_801CEBB8() { LeaveStun(this); }
+inline void CCreature::ExitStunnedMode() { LeaveStun(this); }
 inline void CCreature::EnterStunFarMode() {
     CommonStunSetup();
     m_savedElasticity = m_physics->m_elasticity;

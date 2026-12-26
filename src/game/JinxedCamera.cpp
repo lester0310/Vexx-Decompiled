@@ -315,7 +315,7 @@ struct LineSegments {
     int words[202];
 };
 extern "C" {
-void* fn_8012595C(LineSegments* self);                  // constructor
+void* __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(LineSegments* self);                  // constructor
 void __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(LineSegments* self, int flags);
 void* fn_8020860C(BlockPool* self, int size, int count); // constructor
 void fn_80208640(BlockPool* self, int flags);           // destructor
@@ -330,7 +330,7 @@ void fn_801AC044(int isStart, unsigned int priority) {
     if (priority == 0xFFFF) {
         if (isStart) {
             lbl_8031E784 = 0;
-            fn_8012595C(&lbl_8031E788);
+            __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(&lbl_8031E788);
             fn_8020860C(&lbl_8031EAB0, sizeof(CJinxedCamera), 3);
         } else {
             fn_80208640(&lbl_8031EAB0, 2);

@@ -100,7 +100,7 @@ void AddActorToMonitor__7CPortalFP6CActorf(CPortal*, CActor*, float);
 void CLevel_SetPendingReload(CLevel*, int);
 void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const CLevelCreationInfo&);
 int IsLevelPushScheduled__5CGameFv(CGame*);                                        // INFERRED: the number of levels that still have to load
-CNearbyActorInfo* fn_80243AEC(CNearbyActors*, CActor*);         // INFERRED: Add
+CNearbyActorInfo* Add__52CActorInfoList_6CActor_Q27CPortal16CNearbyActorInfo_FP6CActor(CNearbyActors*, CActor*);         // INFERRED: Add
 CActor* infoListActor(const CNearbyActorList::iterator&);
 CNearbyActorInfo* infoListInfo(const CNearbyActorList::iterator&);
 void MoveActorThroughPortal__7CPortalFP6CActor(CPortal*, CActor*);
@@ -573,7 +573,7 @@ extern "C" void fn_800E35E8(CPortal* self, CActor* camera, unsigned char pass) {
     }
 }
 
-extern "C" void fn_800E3768(CPortal* self, CCamera& camera, unsigned char pass) {
+extern "C" void Render__7CPortalFR7CCameraUc(CPortal* self, CCamera& camera, unsigned char pass) {
     const vector3& scale = self->m_scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
@@ -1034,7 +1034,7 @@ int InFrontOfPortal__7CPortalFRC7vector3f(const CPortal* self, const vector3& po
 
 void AddActorToMonitor__7CPortalFP6CActorf(CPortal* self, CActor* actor, float distance) {
     if (self->targets.size()) {
-        CNearbyActorInfo* info = fn_80243AEC(&self->nearbyActors, actor);
+        CNearbyActorInfo* info = Add__52CActorInfoList_6CActor_Q27CPortal16CNearbyActorInfo_FP6CActor(&self->nearbyActors, actor);
         info->distance = distance;
         info->isInFront = InFrontOfPortal__7CPortalFRC7vector3f(self, actor->m_position, distance);
         BuildThroughMatrices__7CPortalFv(self);
@@ -1170,10 +1170,10 @@ struct SortObject {
 };
 
 extern "C" { void sortReserve(Vector<SortObject>*, int); void sortPushBack(Vector<SortObject>*, const SortObject&); void sortClear(Vector<SortObject>*); }
-extern "C" void fn_800E6FFC(CPortalManagerHelper*, Vector<SortObject>& objects);
+extern "C" void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(CPortalManagerHelper*, Vector<SortObject>& objects);
 
 // CPortalManagerHelper::Render: draws the portals from the farthest to the nearest.
-extern "C" int fn_800E6AD8(CPortalManagerHelper* self, CCamera& camera) {
+extern "C" int Render__20CPortalManagerHelperFR7CCamera(CPortalManagerHelper* self, CCamera& camera) {
     if (self->portals->size() == 0)
         return 1;
     ObjectToWorldOf(&camera);
@@ -1191,7 +1191,7 @@ extern "C" int fn_800E6AD8(CPortalManagerHelper* self, CCamera& camera) {
         object.key = (int)(position.z * 10000.0f + 10000000.0f);
         sortPushBack(&objects, object);
     }
-    fn_800E6FFC(self, objects);
+    RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(self, objects);
     m_WorldDepth__14CPortalManager++;
     for (i = 0; i < objects.size(); i++)
         (*self->portals)[objects[i].portal]->RenderPass(camera, m_WorldDepth__14CPortalManager);
@@ -1201,7 +1201,7 @@ extern "C" int fn_800E6AD8(CPortalManagerHelper* self, CCamera& camera) {
 }
 
 // Sorts by the low 24 bits of the key, two bits at a time.
-extern "C" void fn_800E6FFC(CPortalManagerHelper*, Vector<SortObject>& objects) {
+extern "C" void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(CPortalManagerHelper*, Vector<SortObject>& objects) {
     int shift = 0;
     SortObject empty = {0, 0};
     Vector<SortObject> buckets(64, empty, Allocator());
@@ -1287,9 +1287,9 @@ inline void HandleFingeredActor__7CPortalFP6CActor(CPortal* self, CActor* actor)
 }
 
 inline void fn_800E73A4(CPortal*) {}
-inline void fn_800E73A8(CPortal*) {}
+inline void PreProcess__7CPortalFP7matrix4Uc(CPortal*) {}
 inline void fn_800E73AC(CPortal*, CCamera&, unsigned char) {}
-inline void fn_800E73B0(CPortal*, unsigned char) {}
+inline void PostProcess__7CPortalFUc(CPortal*, unsigned char) {}
 inline void fn_800E73B4(CPortal*, unsigned char) {}
 
 inline void fn_800E73B8(CPortal* self, CCamera& camera, unsigned char pass) {

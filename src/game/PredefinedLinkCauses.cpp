@@ -398,7 +398,7 @@ int ConditionIsTrue__26CControllerButtonLinkCauseCFPC6CActorPC6CActorPCv(const C
 }
 
 extern "C" {
-// 0x8005C448 (1276 bytes): CControllerLinkCause::ConditionIsTrue
+// 0x8005C448 (1276 bytes): ConditionIsTrue__20CControllerLinkCauseCFPC6CActorPC6CActorPCv
 struct CControllerLinkCauseData {
     char unknown00[0x14];
     unsigned int changes;           // 0x14
@@ -508,7 +508,7 @@ bool ConditionIsTrue__19CCollisionLinkCauseCFPC9CParticlePCv(const CActorContact
 }
 
 extern "C" {
-// 0x8005CD28 (404 bytes): fn_8005CD28
+// 0x8005CD28 (404 bytes): ConditionIsTrue__17CDamagedLinkCauseCFPC6CActorPC6CActorPCv
 struct CHealthLinkCause {
     char unknown00[0x14];
     int condition;                  // 0x14
@@ -523,7 +523,7 @@ struct CauseDamage {
     int kind;
 };
 
-int fn_8005CD28(const CHealthLinkCause* self, const CauseTarget* source, const CauseTarget* actor, const CauseDamage* damage) {
+int ConditionIsTrue__17CDamagedLinkCauseCFPC6CActorPC6CActorPCv(const CHealthLinkCause* self, const CauseTarget* source, const CauseTarget* actor, const CauseDamage* damage) {
     int result = 0;
     bool accepted = self->flags == 0 || (source && HasAny(source->flags, self->flags));
     if (accepted && self->kinds)
@@ -634,211 +634,211 @@ bool ConditionIsTrue__14CDropLinkCauseCFPC6CActorPC6CActorPCv(const CTriggerLink
 }
 
 extern "C" {
-// 0x8005D5C8 (40 bytes): fn_8005D5C8
-void* fn_8005D5C8() {
-    return fn_8005DA60(__nw__19CGameClassAllocatorUi(0x28));
+// 0x8005D5C8 (40 bytes): Make__22CCounterValueLinkCauseFv
+void* Make__22CCounterValueLinkCauseFv() {
+    return __ct__22CCounterValueLinkCauseFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
-// 0x8005D5F0 (40 bytes): fn_8005D5F0
-void* fn_8005D5F0() {
-    return fn_8005DBC0(__nw__19CGameClassAllocatorUi(0x18));
+// 0x8005D5F0 (40 bytes): Make__14CTimeLinkCauseFv
+void* Make__14CTimeLinkCauseFv() {
+    return __ct__14CTimeLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
-// 0x8005D618 (40 bytes): fn_8005D618
-void* fn_8005D618() {
+// 0x8005D618 (40 bytes): Make__19CTimeOfDayLinkCauseFv
+void* Make__19CTimeOfDayLinkCauseFv() {
     return __ct__19CTimeOfDayLinkCauseFv(__nw__19CGameClassAllocatorUi(0x20));
 }
 }
 
 extern "C" {
-// 0x8005D640 (40 bytes): fn_8005D640
-void* fn_8005D640() {
+// 0x8005D640 (40 bytes): Make__24CTimeOfDayRangeLinkCauseFv
+void* Make__24CTimeOfDayRangeLinkCauseFv() {
     return __ct__24CTimeOfDayRangeLinkCauseFv(__nw__19CGameClassAllocatorUi(0x30));
 }
 }
 
 extern "C" {
-// 0x8005D668 (40 bytes): fn_8005D668
-void* fn_8005D668() {
+// 0x8005D668 (40 bytes): Make__26CHistoryItemValueLinkCauseFv
+void* Make__26CHistoryItemValueLinkCauseFv() {
     return __ct__26CHistoryItemValueLinkCauseFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
-// 0x8005D690 (44 bytes): fn_8005D690
-void* fn_8005D690() {
+// 0x8005D690 (44 bytes): MakeWithArrival__18CPathNodeLinkCauseFv
+void* MakeWithArrival__18CPathNodeLinkCauseFv() {
     return __ct__18CPathNodeLinkCauseFi(__nw__19CGameClassAllocatorUi(0x20), 1);
 }
 }
 
 extern "C" {
-// 0x8005D6BC (44 bytes): fn_8005D6BC
-void* fn_8005D6BC() {
+// 0x8005D6BC (44 bytes): MakeWithDeparture__18CPathNodeLinkCauseFv
+void* MakeWithDeparture__18CPathNodeLinkCauseFv() {
     return __ct__18CPathNodeLinkCauseFi(__nw__19CGameClassAllocatorUi(0x20), 0);
 }
 }
 
 extern "C" {
-// 0x8005D6E8 (40 bytes): fn_8005D6E8
-void* fn_8005D6E8() {
+// 0x8005D6E8 (40 bytes): Make__26CPerformanceEndedLinkCauseFv
+void* Make__26CPerformanceEndedLinkCauseFv() {
     return __ct__26CPerformanceEndedLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
-// 0x8005D710 (40 bytes): fn_8005D710
-void* fn_8005D710() {
+// 0x8005D710 (40 bytes): Make__26CControllerButtonLinkCauseFv
+void* Make__26CControllerButtonLinkCauseFv() {
     return __ct__26CControllerButtonLinkCauseFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
-// 0x8005D738 (40 bytes): fn_8005D738
-void* fn_8005D738() {
+// 0x8005D738 (40 bytes): Make__20CControllerLinkCauseFv
+void* Make__20CControllerLinkCauseFv() {
     return __ct__20CControllerLinkCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
 extern "C" {
-// 0x8005D760 (40 bytes): fn_8005D760
-void* fn_8005D760() {
+// 0x8005D760 (40 bytes): Make__19CCollisionLinkCauseFv
+void* Make__19CCollisionLinkCauseFv() {
     return __ct__19CCollisionLinkCauseFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
-// 0x8005D788 (40 bytes): fn_8005D788
-void* fn_8005D788() {
+// 0x8005D788 (40 bytes): Make__15CLevelLinkCauseFv
+void* Make__15CLevelLinkCauseFv() {
     return __ct__15CLevelLinkCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
 extern "C" {
-// 0x8005D7B0 (40 bytes): fn_8005D7B0
-void* fn_8005D7B0() {
+// 0x8005D7B0 (40 bytes): Make__20CModeChangeLinkCauseFv
+void* Make__20CModeChangeLinkCauseFv() {
     return __ct__20CModeChangeLinkCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
 extern "C" {
-// 0x8005D7D8 (40 bytes): fn_8005D7D8
-void* fn_8005D7D8() {
+// 0x8005D7D8 (40 bytes): Make__26CParentModeChangeLinkCauseFv
+void* Make__26CParentModeChangeLinkCauseFv() {
     return __ct__26CParentModeChangeLinkCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
 extern "C" {
-// 0x8005D800 (40 bytes): fn_8005D800
-void* fn_8005D800() {
+// 0x8005D800 (40 bytes): Make__14CNameLinkCauseFv
+void* Make__14CNameLinkCauseFv() {
     return __ct__14CNameLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
-// 0x8005D828 (40 bytes): fn_8005D828
-void* fn_8005D828() {
+// 0x8005D828 (40 bytes): Make__17CDamagedLinkCauseFv
+void* Make__17CDamagedLinkCauseFv() {
     return fn_8005E854(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
-// 0x8005D850 (40 bytes): fn_8005D850
-void* fn_8005D850() {
-    return fn_8005E918(__nw__19CGameClassAllocatorUi(0x20));
+// 0x8005D850 (40 bytes): Make__27CRegionEntryOrExitLinkCauseFv
+void* Make__27CRegionEntryOrExitLinkCauseFv() {
+    return __ct__27CRegionEntryOrExitLinkCauseFv(__nw__19CGameClassAllocatorUi(0x20));
 }
 }
 
 extern "C" {
-// 0x8005D878 (40 bytes): fn_8005D878
-void* fn_8005D878() {
-    return fn_8005E96C(__nw__19CGameClassAllocatorUi(0x20));
+// 0x8005D878 (40 bytes): Make__21CEmbarkationLinkCauseFv
+void* Make__21CEmbarkationLinkCauseFv() {
+    return __ct__21CEmbarkationLinkCauseFv(__nw__19CGameClassAllocatorUi(0x20));
 }
 }
 
 extern "C" {
-// 0x8005D8A0 (40 bytes): fn_8005D8A0
-void* fn_8005D8A0() {
-    return fn_8005E9C0(__nw__19CGameClassAllocatorUi(0x18));
+// 0x8005D8A0 (40 bytes): Make__15CFocusLinkCauseFv
+void* Make__15CFocusLinkCauseFv() {
+    return __ct__15CFocusLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
-// 0x8005D8C8 (40 bytes): fn_8005D8C8
-void* fn_8005D8C8() {
-    return fn_8005EAC4(__nw__19CGameClassAllocatorUi(0x20));
+// 0x8005D8C8 (40 bytes): Make__22CActorSpawnedLinkCauseFv
+void* Make__22CActorSpawnedLinkCauseFv() {
+    return __ct__22CActorSpawnedLinkCauseFv(__nw__19CGameClassAllocatorUi(0x20));
 }
 }
 
 extern "C" {
-// 0x8005D8F0 (44 bytes): fn_8005D8F0
-void* fn_8005D8F0() {
-    return fn_8005EB18(__nw__19CGameClassAllocatorUi(0x24), 1);
+// 0x8005D8F0 (44 bytes): MakeForBeingDropped__14CDropLinkCauseFv
+void* MakeForBeingDropped__14CDropLinkCauseFv() {
+    return __ct__14CDropLinkCauseFi(__nw__19CGameClassAllocatorUi(0x24), 1);
 }
 }
 
 extern "C" {
-// 0x8005D91C (44 bytes): fn_8005D91C
-void* fn_8005D91C() {
-    return fn_8005EB18(__nw__19CGameClassAllocatorUi(0x24), 0);
+// 0x8005D91C (44 bytes): MakeForDropping__14CDropLinkCauseFv
+void* MakeForDropping__14CDropLinkCauseFv() {
+    return __ct__14CDropLinkCauseFi(__nw__19CGameClassAllocatorUi(0x24), 0);
 }
 }
 
 extern "C" {
-// 0x8005D948 (40 bytes): fn_8005D948
-void* fn_8005D948() {
-    return fn_8005EB74(__nw__19CGameClassAllocatorUi(0x18));
+// 0x8005D948 (40 bytes): Make__21CKeySequenceLinkCauseFv
+void* Make__21CKeySequenceLinkCauseFv() {
+    return __ct__21CKeySequenceLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
-// 0x8005D970 (40 bytes): fn_8005D970
-void* fn_8005D970() {
-    return fn_8005EC40(__nw__19CGameClassAllocatorUi(0x18));
+// 0x8005D970 (40 bytes): Make__18CPlatformLinkCauseFv
+void* Make__18CPlatformLinkCauseFv() {
+    return __ct__18CPlatformLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
-// 0x8005D998 (40 bytes): fn_8005D998
-void* fn_8005D998() {
-    return fn_8005ED0C(__nw__19CGameClassAllocatorUi(0x20));
+// 0x8005D998 (40 bytes): Make__15CSoundLinkCauseFv
+void* Make__15CSoundLinkCauseFv() {
+    return __ct__15CSoundLinkCauseFv(__nw__19CGameClassAllocatorUi(0x20));
 }
 }
 
 extern "C" {
-// 0x8005D9C0 (40 bytes): fn_8005D9C0
-void* fn_8005D9C0() {
-    return fn_8005EE48(__nw__19CGameClassAllocatorUi(0x18));
+// 0x8005D9C0 (40 bytes): Make__21CVideoStreamLinkCauseFv
+void* Make__21CVideoStreamLinkCauseFv() {
+    return __ct__21CVideoStreamLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
-// 0x8005D9E8 (40 bytes): fn_8005D9E8
-void* fn_8005D9E8() {
+// 0x8005D9E8 (40 bytes): Make__16CMemoryUnitCauseFv
+void* Make__16CMemoryUnitCauseFv() {
     return __ct__16CMemoryUnitCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
 extern "C" {
-// 0x8005DA10 (40 bytes): fn_8005DA10
-void* fn_8005DA10() {
+// 0x8005DA10 (40 bytes): Make__22CStatusChangeLinkCauseFv
+void* Make__22CStatusChangeLinkCauseFv() {
     return __ct__22CStatusChangeLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
-// 0x8005DA38 (40 bytes): fn_8005DA38
-void* fn_8005DA38() {
+// 0x8005DA38 (40 bytes): Make__18CTestPathLinkCauseFv
+void* Make__18CTestPathLinkCauseFv() {
     return __ct__18CTestPathLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
-// 0x8005DA60 (80 bytes): fn_8005DA60
-void* fn_8005DA60(void* memory) {
+// 0x8005DA60 (80 bytes): __ct__22CCounterValueLinkCauseFv
+void* __ct__22CCounterValueLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = __vt__22CCounterValueLinkCause;
@@ -894,8 +894,8 @@ int fn_8005DB80(const char* self, const char* object) {
 }
 
 extern "C" {
-// 0x8005DBC0 (72 bytes): fn_8005DBC0
-void* fn_8005DBC0(void* memory) {
+// 0x8005DBC0 (72 bytes): __ct__14CTimeLinkCauseFv
+void* __ct__14CTimeLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     float defaultValue1 = lbl_8025CE80;
@@ -1438,8 +1438,8 @@ void* fn_8005E854(void* memory) {
 }
 
 extern "C" {
-// 0x8005E8B0 (104 bytes): fn_8005E8B0
-int fn_8005E8B0(void* self, void* parser) {
+// 0x8005E8B0 (104 bytes): ParseProperty__17CDamagedLinkCauseFR15CTextFileParser
+int ParseProperty__17CDamagedLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__17CDamagedLinkCause) != 0) {
         result = 1;
@@ -1451,8 +1451,8 @@ int fn_8005E8B0(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005E918 (84 bytes): fn_8005E918
-void* fn_8005E918(void* memory) {
+// 0x8005E918 (84 bytes): __ct__27CRegionEntryOrExitLinkCauseFv
+void* __ct__27CRegionEntryOrExitLinkCauseFv(void* memory) {
     char* self = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(self);
     char* empty = m_EmptyData__Q25x_std6string;
@@ -1465,8 +1465,8 @@ void* fn_8005E918(void* memory) {
 }
 
 extern "C" {
-// 0x8005E96C (84 bytes): fn_8005E96C
-void* fn_8005E96C(void* memory) {
+// 0x8005E96C (84 bytes): __ct__21CEmbarkationLinkCauseFv
+void* __ct__21CEmbarkationLinkCauseFv(void* memory) {
     char* self = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(self);
     char* empty = m_EmptyData__Q25x_std6string;
@@ -1479,8 +1479,8 @@ void* fn_8005E96C(void* memory) {
 }
 
 extern "C" {
-// 0x8005E9C0 (68 bytes): fn_8005E9C0
-void* fn_8005E9C0(void* memory) {
+// 0x8005E9C0 (68 bytes): __ct__15CFocusLinkCauseFv
+void* __ct__15CFocusLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
@@ -1490,8 +1490,8 @@ void* fn_8005E9C0(void* memory) {
 }
 
 extern "C" {
-// 0x8005EA04 (104 bytes): fn_8005EA04
-int fn_8005EA04(void* self, void* parser) {
+// 0x8005EA04 (104 bytes): ParseProperty__15CFocusLinkCauseFR15CTextFileParser
+int ParseProperty__15CFocusLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CC90) != 0) {
         result = 1;
@@ -1503,8 +1503,8 @@ int fn_8005EA04(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005EA6C (88 bytes): fn_8005EA6C
-int fn_8005EA6C(const char* self, void*, void*, const int* valuePtr) {
+// 0x8005EA6C (88 bytes): ConditionIsTrue__15CFocusLinkCauseCFPC6CActorPC6CActorPCv
+int ConditionIsTrue__15CFocusLinkCauseCFPC6CActorPC6CActorPCv(const char* self, void*, void*, const int* valuePtr) {
     int result = 1;
     if (*reinterpret_cast<const int*>(self + 0x14) != 0) {
         int value = *valuePtr;
@@ -1521,8 +1521,8 @@ int fn_8005EA6C(const char* self, void*, void*, const int* valuePtr) {
 }
 
 extern "C" {
-// 0x8005EAC4 (84 bytes): fn_8005EAC4
-void* fn_8005EAC4(void* memory) {
+// 0x8005EAC4 (84 bytes): __ct__22CActorSpawnedLinkCauseFv
+void* __ct__22CActorSpawnedLinkCauseFv(void* memory) {
     char* self = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(self);
     char* empty = m_EmptyData__Q25x_std6string;
@@ -1535,10 +1535,10 @@ void* fn_8005EAC4(void* memory) {
 }
 
 extern "C" {
-// 0x8005EB18 (92 bytes): fn_8005EB18
+// 0x8005EB18 (92 bytes): __ct__14CDropLinkCauseFi
 extern const char __vt__14CDropLinkCause[];
 
-void* fn_8005EB18(void* memory, int option) {
+void* __ct__14CDropLinkCauseFi(void* memory, int option) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     char* emptyName = m_EmptyData__Q25x_std6string;
@@ -1552,8 +1552,8 @@ void* fn_8005EB18(void* memory, int option) {
 }
 
 extern "C" {
-// 0x8005EB74 (68 bytes): fn_8005EB74
-void* fn_8005EB74(void* memory) {
+// 0x8005EB74 (68 bytes): __ct__21CKeySequenceLinkCauseFv
+void* __ct__21CKeySequenceLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
@@ -1563,8 +1563,8 @@ void* fn_8005EB74(void* memory) {
 }
 
 extern "C" {
-// 0x8005EBB8 (128 bytes): fn_8005EBB8
-int fn_8005EBB8(char* self, char* parser) {
+// 0x8005EBB8 (128 bytes): ParseProperty__21CKeySequenceLinkCauseFR15CTextFileParser
+int ParseProperty__21CKeySequenceLinkCauseFR15CTextFileParser(char* self, char* parser) {
     int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CD34);
     int result = 0;
     if (found != 0) {
@@ -1581,15 +1581,15 @@ int fn_8005EBB8(char* self, char* parser) {
 }
 
 extern "C" {
-// 0x8005EC38 (8 bytes): fn_8005EC38
-int fn_8005EC38() {
+// 0x8005EC38 (8 bytes): ConditionIsTrue__21CKeySequenceLinkCauseCFPC6CActorPC6CActorPCv
+int ConditionIsTrue__21CKeySequenceLinkCauseCFPC6CActorPC6CActorPCv() {
     return 1;
 }
 }
 
 extern "C" {
-// 0x8005EC40 (68 bytes): fn_8005EC40
-void* fn_8005EC40(void* memory) {
+// 0x8005EC40 (68 bytes): __ct__18CPlatformLinkCauseFv
+void* __ct__18CPlatformLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
@@ -1599,8 +1599,8 @@ void* fn_8005EC40(void* memory) {
 }
 
 extern "C" {
-// 0x8005EC84 (104 bytes): fn_8005EC84
-int fn_8005EC84(void* self, void* parser) {
+// 0x8005EC84 (104 bytes): ParseProperty__18CPlatformLinkCauseFR15CTextFileParser
+int ParseProperty__18CPlatformLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CD54) != 0) {
         result = 1;
@@ -1612,8 +1612,8 @@ int fn_8005EC84(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005ECEC (32 bytes): fn_8005ECEC
-int fn_8005ECEC(const char* self, void*, void*, const unsigned int* input) {
+// 0x8005ECEC (32 bytes): ConditionIsTrue__18CPlatformLinkCauseCFPC6CActorPC6CActorPCv
+int ConditionIsTrue__18CPlatformLinkCauseCFPC6CActorPC6CActorPCv(const char* self, void*, void*, const unsigned int* input) {
     unsigned int mask = *input;
     int result = 1;
     unsigned int storedMask = *reinterpret_cast<const unsigned int*>(self + 0x14);
@@ -1625,8 +1625,8 @@ int fn_8005ECEC(const char* self, void*, void*, const unsigned int* input) {
 }
 
 extern "C" {
-// 0x8005ED0C (80 bytes): fn_8005ED0C
-void* fn_8005ED0C(void* memory) {
+// 0x8005ED0C (80 bytes): __ct__15CSoundLinkCauseFv
+void* __ct__15CSoundLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = __vt__15CSoundLinkCause;
@@ -1638,8 +1638,8 @@ void* fn_8005ED0C(void* memory) {
 }
 
 extern "C" {
-// 0x8005ED5C (164 bytes): fn_8005ED5C
-int fn_8005ED5C(char* self, char* parser) {
+// 0x8005ED5C (164 bytes): ParseProperty__15CSoundLinkCauseFR15CTextFileParser
+int ParseProperty__15CSoundLinkCauseFR15CTextFileParser(char* self, char* parser) {
     int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__15CSoundLinkCause);
     int result = 0;
     if (found != 0) {
@@ -1656,8 +1656,8 @@ int fn_8005ED5C(char* self, char* parser) {
 }
 
 extern "C" {
-// 0x8005EE00 (72 bytes): fn_8005EE00
-bool fn_8005EE00(const int* self, void*, void*, const int* values) {
+// 0x8005EE00 (72 bytes): ConditionIsTrue__15CSoundLinkCauseCFPC6CActorPC6CActorPCv
+bool ConditionIsTrue__15CSoundLinkCauseCFPC6CActorPC6CActorPCv(const int* self, void*, void*, const int* values) {
     bool matches = false;
     if (values != 0 && values[1] == self[6] && values[0] == self[5]) {
         matches = values[2] == self[7];
@@ -1667,8 +1667,8 @@ bool fn_8005EE00(const int* self, void*, void*, const int* values) {
 }
 
 extern "C" {
-// 0x8005EE48 (72 bytes): fn_8005EE48
-void* fn_8005EE48(void* memory) {
+// 0x8005EE48 (72 bytes): __ct__21CVideoStreamLinkCauseFv
+void* __ct__21CVideoStreamLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;

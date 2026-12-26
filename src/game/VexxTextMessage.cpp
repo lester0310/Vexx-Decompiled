@@ -109,7 +109,7 @@ void DRAW_SetMode__FUi(unsigned int mode);
 char fn_80082E80(char c);               // CTextId::NormalCharacter
 void TranslateEscapeSequences__7CTextIdFRQ25x_std6string(MessageText& text);
 unsigned int x_strlen__FPCc(const char* text);
-CVexxTextMessage** fn_80253518(CVexxTextMessage** first, CVexxTextMessage** last, CVexxTextMessage* const& value);  // find
+CVexxTextMessage** find_PP16CVexxTextMessage_P16CVexxTextMessage___5x_stdFPP16CVexxTextMessagePP16CVexxTextMessageRCP16CVexxTextMessage(CVexxTextMessage** first, CVexxTextMessage** last, CVexxTextMessage* const& value);  // find
 }
 float x_cos(float angle);
 
@@ -294,7 +294,7 @@ void CTextMessageHandler::Update(float elapsed) {
                 DetachChild(m_message);
                 RemoveChild(m_message);
                 delete m_message;
-                CVexxTextMessage** found = fn_80253518(m_Messages->begin(), m_Messages->end(), m_message);
+                CVexxTextMessage** found = find_PP16CVexxTextMessage_P16CVexxTextMessage___5x_stdFPP16CVexxTextMessagePP16CVexxTextMessageRCP16CVexxTextMessage(m_Messages->begin(), m_Messages->end(), m_message);
                 if (found != m_Messages->end()) {
                     m_Messages->erase(found);
                 }
@@ -871,7 +871,7 @@ inline void CVexxTextMessage::Setup() {
 inline CVexxTextMessage::~CVexxTextMessage() {
     if (m_parent != 0) {
         if (CTextMessageHandler::m_Messages != 0) {
-            CVexxTextMessage** found = fn_80253518(CTextMessageHandler::m_Messages->begin(), CTextMessageHandler::m_Messages->end(), this);
+            CVexxTextMessage** found = find_PP16CVexxTextMessage_P16CVexxTextMessage___5x_stdFPP16CVexxTextMessagePP16CVexxTextMessageRCP16CVexxTextMessage(CTextMessageHandler::m_Messages->begin(), CTextMessageHandler::m_Messages->end(), this);
             if (found != CTextMessageHandler::m_Messages->end()) {
                 CTextMessageHandler::m_Messages->erase(found);
             }

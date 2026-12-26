@@ -41,11 +41,11 @@ extern void __builtin_delete(void*);
  extern int fn_80125ACC(int, void*, void*, int);
 extern float x_sqrt__Ff(float);
 
-void* fn_8012595C(void* self);
+void* __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(void* self);
 
 void __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(void* self, unsigned int flags);
 
-void fn_80125A1C(void* self, float x, float y, float z, const int* color);
+void Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(void* self, float x, float y, float z, const int* color);
 extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
 extern const float* fn_0x8022DBB4(const float*, const float*);
 
@@ -55,7 +55,7 @@ void RenderBoxWireFrame__FRC7vector3RC7vector35color(void* centerArg, void* size
     const float* size = (const float*)sizeArg;
     int c = *(const int*)color;
     char buffer[808];
-    fn_8012595C(buffer);
+    __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(buffer);
     float corner[3];
     corner[0] = center[0] - size[0] * 0.5f;
     corner[1] = center[1] - size[1] * 0.5f;
@@ -65,38 +65,38 @@ void RenderBoxWireFrame__FRC7vector3RC7vector35color(void* centerArg, void* size
     for (int i = 0; i < 2; i++) {
         float px = i * size[0] + x;
         tmp = c;
-        fn_80125A1C(buffer, px, y, z, &tmp);
+        Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, px, y, z, &tmp);
         tmp = c;
-        fn_80125A1C(buffer, px, y + size[1], z, &tmp);
+        Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, px, y + size[1], z, &tmp);
         tmp = c;
-        fn_80125A1C(buffer, px, y + size[1], z, &tmp);
+        Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, px, y + size[1], z, &tmp);
         tmp = c;
-        fn_80125A1C(buffer, px, y + size[1], z + size[2], &tmp);
+        Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, px, y + size[1], z + size[2], &tmp);
         tmp = c;
-        fn_80125A1C(buffer, px, y + size[1], z + size[2], &tmp);
+        Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, px, y + size[1], z + size[2], &tmp);
         tmp = c;
-        fn_80125A1C(buffer, px, y, z + size[2], &tmp);
+        Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, px, y, z + size[2], &tmp);
         tmp = c;
-        fn_80125A1C(buffer, px, y, z + size[2], &tmp);
+        Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, px, y, z + size[2], &tmp);
         tmp = c;
-        fn_80125A1C(buffer, px, y, z, &tmp);
+        Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, px, y, z, &tmp);
     }
     tmp = c;
-    fn_80125A1C(buffer, x, y, z, &tmp);
+    Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, x, y, z, &tmp);
     tmp = c;
-    fn_80125A1C(buffer, x + size[0], y, z, &tmp);
+    Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, x + size[0], y, z, &tmp);
     tmp = c;
-    fn_80125A1C(buffer, x, y + size[1], z, &tmp);
+    Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, x, y + size[1], z, &tmp);
     tmp = c;
-    fn_80125A1C(buffer, x + size[0], y + size[1], z, &tmp);
+    Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, x + size[0], y + size[1], z, &tmp);
     tmp = c;
-    fn_80125A1C(buffer, x, y + size[1], z + size[2], &tmp);
+    Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, x, y + size[1], z + size[2], &tmp);
     tmp = c;
-    fn_80125A1C(buffer, x + size[0], y + size[1], z + size[2], &tmp);
+    Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, x + size[0], y + size[1], z + size[2], &tmp);
     tmp = c;
-    fn_80125A1C(buffer, x, y, z + size[2], &tmp);
+    Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, x, y, z + size[2], &tmp);
     tmp = c;
-    fn_80125A1C(buffer, x + size[0], y, z + size[2], &tmp);
+    Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(buffer, x + size[0], y, z + size[2], &tmp);
     __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(buffer, 2);
 }
 int MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(Intersection::CContact&, const vector3& start, const vector3& movement, const vector3& size, float radius);

@@ -3,7 +3,7 @@
 extern "C" {
 extern const char lbl_8025B0AC[];
 
-int* fn_8022617C(int* first, int* last, const int& value) {
+int* find_PP7CCamera_P7CCamera___5x_stdFPP7CCameraPP7CCameraRCP7CCamera(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
         if (*first == value)
             break;
@@ -11,9 +11,9 @@ int* fn_8022617C(int* first, int* last, const int& value) {
     return first;
 }
 
-void fn_802261B0(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FRCP7CCamera(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_80224860(self, self->size() + 1);
+        reserve__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -100,7 +100,7 @@ DEFINE_RESOURCE_UNLOAD(Unload__38TResourceManager_18CGeometryResources_FUi, Wait
 
 void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<HandleB>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-DEFINE_RESOURCE_UNLOAD(fn_80227268, fn_80221800, __dt__Q24Anim15CSkeletonStreamFv)
+DEFINE_RESOURCE_UNLOAD(Unload__42TResourceManager_Q24Anim15CSkeletonStream_FUi, fn_80221800, __dt__Q24Anim15CSkeletonStreamFv)
 
 void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<HandleC>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 

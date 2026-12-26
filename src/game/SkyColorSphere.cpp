@@ -151,7 +151,7 @@ extern "C" {
 extern const Curve lbl_80280AAC = {{1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.5f, 0.2f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.2f, 0.5f, 1.0f, 1.0f}};
 
 extern const char __vt__15CSkyColorSphere[];
-CSkyColorSphere* fn_801AA9F0(CSkyColorSphere* self, const char* name, const char* geometry, const char* parent);
+CSkyColorSphere* __ct__15CSkyColorSphereFPCcPCcPCc(CSkyColorSphere* self, const char* name, const char* geometry, const char* parent);
 void fn_801AAA34(CSkyColorSphere* self);
 
 // 0x801AA780 (552 bytes): moves the picture of the sky, and blends the night in, with the time of the day.
@@ -199,11 +199,11 @@ void Update__15CSkyColorSphereFf(CSkyColorSphere* self) {
 
 // 0x801AA9A8 (72 bytes)
 CSkyColorSphere* Make__15CSkyColorSphereFPCcPCcPCc(const char* name, const char* geometry, const char* parent) {
-    return fn_801AA9F0(static_cast<CSkyColorSphere*>(__nw__FUi(sizeof(CSkyColorSphere))), name, geometry, parent);
+    return __ct__15CSkyColorSphereFPCcPCcPCc(static_cast<CSkyColorSphere*>(__nw__FUi(sizeof(CSkyColorSphere))), name, geometry, parent);
 }
 
 // 0x801AA9F0 (68 bytes)
-CSkyColorSphere* fn_801AA9F0(CSkyColorSphere* self, const char* name, const char* geometry, const char* parent) {
+CSkyColorSphere* __ct__15CSkyColorSphereFPCcPCcPCc(CSkyColorSphere* self, const char* name, const char* geometry, const char* parent) {
     __ct__9CBackdropFPCcPCcPCc(self, name, geometry, parent);
     self->m_table = __vt__15CSkyColorSphere;
     fn_801AAA34(self);

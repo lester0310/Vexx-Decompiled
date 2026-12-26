@@ -1339,7 +1339,7 @@ struct GameListeners {
 };
 int WasJustLoaded__6CLevelFv(char*);
 char* __rf__17safe_ptrCFv(void*);
-LevelListener* fn_80222B18(LevelListeners*, LevelListener*);
+LevelListener* erase__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FPQ25CGame23CActorAwaitingLevelLoad(LevelListeners*, LevelListener*);
 inline void notifyListeners(GameListeners* self, char* level) {
     if (WasJustLoaded__6CLevelFv(level)) {
         LevelListener* it = self->list()->begin;
@@ -1356,7 +1356,7 @@ inline void notifyListeners(GameListeners* self, char* level) {
                     remove = 1;
                 } else remove = 0;
             }
-            if (remove) it = fn_80222B18(self->list(), it);
+            if (remove) it = erase__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FPQ25CGame23CActorAwaitingLevelLoad(self->list(), it);
             else ++it;
         }
     }
@@ -1558,8 +1558,8 @@ void HandleChangeInConnectedControllers__5CGameFUiUi(RecoveryGameLevels* self) {
 }
 
 extern "C" {
-// 0x80042A48 (8 bytes): fn_80042A48
-void* fn_80042A48(void*, void* value) {
+// 0x80042A48 (8 bytes): AdjustMaterialType__5CGameCFUi
+void* AdjustMaterialType__5CGameCFUi(void*, void* value) {
     return value;
 }
 }

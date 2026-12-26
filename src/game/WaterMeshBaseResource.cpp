@@ -38,7 +38,7 @@ int DeferredAllocMatrices__16CMaterialManagerFi(CMaterialManager*, int count);
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CMaterialManager*, const void* renderer, int material);
 void DeferredEnd__16CMaterialManagerFv(CMaterialManager*);
 int FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(const CCollisionOctree*, CCollision&, const vector3&, const vector3&);
-const int& fn_80225DFC(const int&, const int&);  // the larger one
+const int& max_i___5x_stdFRCiRCi(const int&, const int&);  // the larger one
 int SMEM_StackPushMarker__Fv();
 void* SMEM_StackAlloc__Fi(int);
 void SMEM_StackPopToMarker__Fv();
@@ -88,7 +88,7 @@ extern const float s_SineTable__22CWaterMeshBaseResource[256] = {
     0.980787f, 0.985279f, 0.989178f, 0.992481f, 0.995186f, 0.997291f, 0.998796f, 0.999699f};
 
 extern "C" {
-const unsigned char& fn_8025662C(const unsigned char&, const unsigned char&);
+const unsigned char& max_Uc___5x_stdFRCUcRCUc(const unsigned char&, const unsigned char&);
 void* x_memcpy_pointer(void*, const void*, int);
 float x_1oversqrt__Ff(float);
 }
@@ -126,7 +126,7 @@ inline bool HasFlag(const CMaterial* material, unsigned int flag) {
 
 // 0x8020D48C: UpdateWaterPosition. The grid is 17 by 17; its last row and column repeat the first ones.
 void CWaterMeshBaseResource::UpdateWaterPosition(float time) {
-    unsigned char step = fn_8025662C(1, static_cast<unsigned char>(time * m_viscosity * 256.0f));
+    unsigned char step = max_Uc___5x_stdFRCUcRCUc(1, static_cast<unsigned char>(time * m_viscosity * 256.0f));
     CWaterPoint grid[17 * 17];
     int row, column;
     unsigned char* phase = m_phases;
@@ -487,8 +487,8 @@ void CWaterMeshBaseResource::SetProperties(float viscosity, float dampening, flo
     m_viscosity = viscosity;
     m_dampening = dampening;
     m_perturbation = perturbation;
-    m_width = fn_80225DFC(4, width / 16);
-    m_height = fn_80225DFC(4, height / 16);
+    m_width = max_i___5x_stdFRCiRCi(4, width / 16);
+    m_height = max_i___5x_stdFRCiRCi(4, height / 16);
 }
 
 // 0x8020E984

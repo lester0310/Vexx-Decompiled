@@ -1,6 +1,6 @@
 #include "allocator_callbacks.hpp"
 
-extern "C" void fn_801599E0(void *, void *pointer)
+extern "C" void Delete__18CVexxGameAllocatorFPv(void *, void *pointer)
 {
     char *block = static_cast<char *>(pointer);
     if (block) {

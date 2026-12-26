@@ -321,43 +321,43 @@ extern const char lbl_8025C680[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 extern "C" {
-// 0x8005A81C (40 bytes): fn_8005A81C
-void* fn_8005A81C() {
+// 0x8005A81C (40 bytes): Make__30CRadialBlurPostEffectLinkEventFv
+void* Make__30CRadialBlurPostEffectLinkEventFv() {
     return __ct__30CRadialBlurPostEffectLinkEventFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
-// 0x8005A844 (40 bytes): fn_8005A844
-void* fn_8005A844() {
+// 0x8005A844 (40 bytes): Make__34CPrismEdgedBlurPostEffectLinkEventFv
+void* Make__34CPrismEdgedBlurPostEffectLinkEventFv() {
     return __ct__34CPrismEdgedBlurPostEffectLinkEventFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
-// 0x8005A86C (40 bytes): fn_8005A86C
-void* fn_8005A86C() {
+// 0x8005A86C (40 bytes): Make__30CMotionBlurPostEffectLinkEventFv
+void* Make__30CMotionBlurPostEffectLinkEventFv() {
     return __ct__30CMotionBlurPostEffectLinkEventFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
-// 0x8005A894 (40 bytes): fn_8005A894
-void* fn_8005A894() {
+// 0x8005A894 (40 bytes): Make__34CGaussianFilterPostEffectLinkEventFv
+void* Make__34CGaussianFilterPostEffectLinkEventFv() {
     return __ct__34CGaussianFilterPostEffectLinkEventFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 }
 
 extern "C" {
-// 0x8005A8BC (40 bytes): fn_8005A8BC
-void* fn_8005A8BC() {
+// 0x8005A8BC (40 bytes): Make__29CWaterWarpPostEffectLinkEventFv
+void* Make__29CWaterWarpPostEffectLinkEventFv() {
     return __ct__29CWaterWarpPostEffectLinkEventFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 }
 
 extern "C" {
-// 0x8005A8E4 (40 bytes): fn_8005A8E4
-void* fn_8005A8E4() {
+// 0x8005A8E4 (40 bytes): Make__28CSuckHolePostEffectLinkEventFv
+void* Make__28CSuckHolePostEffectLinkEventFv() {
     return __ct__28CSuckHolePostEffectLinkEventFv(__nw__19CGameClassAllocatorUi(0x44));
 }
 }

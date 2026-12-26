@@ -422,9 +422,9 @@ void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager* self
                     fn_801FF44C(self, client->lightCount, client->lights, client->unknown80, *mesh);
                 }
                 if (client->fog && !_g_pFogManager->IsEnabled() && !Shadows(self)->IsDrawing())
-                    _g_pFogManager->Enable();
+                    _g_pFogManager->Activate();
                 if (!client->fog && _g_pFogManager->IsEnabled() && !Shadows(self)->IsDrawing())
-                    _g_pFogManager->Disable();
+                    _g_pFogManager->Deactivate();
                 switch (*mesh) {
                 case 2:
                     ((const DynamicMeshClient*)mesh)->Render(client->chunk);

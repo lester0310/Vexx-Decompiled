@@ -374,3 +374,21 @@
 0x801388B4	corrected: the name __nwa__FUiPCci belongs to 0x8013890C, which takes a text and a number; this one only takes a size
 0x80255000	corrected: only CBlastBug uses it; the Erase of CCreature is 0x802551F8
 0x800A589C	Particle.cpp already calls this function by this name; it is the only one in the PS2 build with it
+0x8005C448	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x800B7130	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x800B7950	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x800B8D5C	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x800B9BE8	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x800B9D40	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x800B9DD8	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x800B9E88	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x800B9FA0	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x800E87EC	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x80110200	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x80123094	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x80163FAC	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x80204508	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x8020467C	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x80218744	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x80218C70	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x8009DBF8	corrected: the PS2 build has another name, or another spelling, in this slot of the method table

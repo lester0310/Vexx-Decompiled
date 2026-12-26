@@ -14,81 +14,81 @@ extern const char lbl_8025B2DC[] = "Filename not saved in release builds.";
 
 extern "C" {
 typedef CPredefined<CLinkCause, short> PredefinedCause;
-CLinkCause* fn_8005D710();
-CLinkCause* fn_8005D760();
-CLinkCause* fn_8005D738();
-CLinkCause* fn_8005D5C8();
-CLinkCause* fn_8005D828();
-CLinkCause* fn_8005D878();
-CLinkCause* fn_8005D91C();
-CLinkCause* fn_8005D8F0();
-CLinkCause* fn_8005D850();
-CLinkCause* fn_8005D8A0();
-CLinkCause* fn_8005D668();
-CLinkCause* fn_8005D948();
-CLinkCause* fn_8005D788();
-CLinkCause* fn_8005D9E8();
-CLinkCause* fn_8005D7B0();
-CLinkCause* fn_8005D800();
-CLinkCause* fn_8005D7D8();
-CLinkCause* fn_8005D690();
-CLinkCause* fn_8005D6BC();
-CLinkCause* fn_8005D6E8();
-CLinkCause* fn_8005D970();
-CLinkCause* fn_8005D998();
-CLinkCause* fn_8005D8C8();
-CLinkCause* fn_8005DA38();
-CLinkCause* fn_8005D5F0();
-CLinkCause* fn_8005D618();
-CLinkCause* fn_8005D640();
-CLinkCause* fn_8005DA10();
-CLinkCause* fn_8005D9C0();
+CLinkCause* Make__26CControllerButtonLinkCauseFv();
+CLinkCause* Make__19CCollisionLinkCauseFv();
+CLinkCause* Make__20CControllerLinkCauseFv();
+CLinkCause* Make__22CCounterValueLinkCauseFv();
+CLinkCause* Make__17CDamagedLinkCauseFv();
+CLinkCause* Make__21CEmbarkationLinkCauseFv();
+CLinkCause* MakeForDropping__14CDropLinkCauseFv();
+CLinkCause* MakeForBeingDropped__14CDropLinkCauseFv();
+CLinkCause* Make__27CRegionEntryOrExitLinkCauseFv();
+CLinkCause* Make__15CFocusLinkCauseFv();
+CLinkCause* Make__26CHistoryItemValueLinkCauseFv();
+CLinkCause* Make__21CKeySequenceLinkCauseFv();
+CLinkCause* Make__15CLevelLinkCauseFv();
+CLinkCause* Make__16CMemoryUnitCauseFv();
+CLinkCause* Make__20CModeChangeLinkCauseFv();
+CLinkCause* Make__14CNameLinkCauseFv();
+CLinkCause* Make__26CParentModeChangeLinkCauseFv();
+CLinkCause* MakeWithArrival__18CPathNodeLinkCauseFv();
+CLinkCause* MakeWithDeparture__18CPathNodeLinkCauseFv();
+CLinkCause* Make__26CPerformanceEndedLinkCauseFv();
+CLinkCause* Make__18CPlatformLinkCauseFv();
+CLinkCause* Make__15CSoundLinkCauseFv();
+CLinkCause* Make__22CActorSpawnedLinkCauseFv();
+CLinkCause* Make__18CTestPathLinkCauseFv();
+CLinkCause* Make__14CTimeLinkCauseFv();
+CLinkCause* Make__19CTimeOfDayLinkCauseFv();
+CLinkCause* Make__24CTimeOfDayRangeLinkCauseFv();
+CLinkCause* Make__22CStatusChangeLinkCauseFv();
+CLinkCause* Make__21CVideoStreamLinkCauseFv();
 // The causes by name, in alphabetical order. A value without a function makes a CSimpleLinkCause.
 static const PredefinedCause PredefinedCauses[45] = {
     {"AnimEnd", 16, 0},
-    {"CoBu", 2, fn_8005D710},
-    {"Collided", 1, fn_8005D760},
-    {"Contr", 19, fn_8005D738},
-    {"Counter", 18, fn_8005D5C8},
-    {"Damaged", 20, fn_8005D828},
+    {"CoBu", 2, Make__26CControllerButtonLinkCauseFv},
+    {"Collided", 1, Make__19CCollisionLinkCauseFv},
+    {"Contr", 19, Make__20CControllerLinkCauseFv},
+    {"Counter", 18, Make__22CCounterValueLinkCauseFv},
+    {"Damaged", 20, Make__17CDamagedLinkCauseFv},
     {"Died", 22, 0},
-    {"Disembarked by", 9, fn_8005D878},
-    {"Drop", 23, fn_8005D91C},
-    {"Dropped", 24, fn_8005D8F0},
-    {"Embarked by", 10, fn_8005D878},
-    {"Entered", 11, fn_8005D850},
+    {"Disembarked by", 9, Make__21CEmbarkationLinkCauseFv},
+    {"Drop", 23, MakeForDropping__14CDropLinkCauseFv},
+    {"Dropped", 24, MakeForBeingDropped__14CDropLinkCauseFv},
+    {"Embarked by", 10, Make__21CEmbarkationLinkCauseFv},
+    {"Entered", 11, Make__27CRegionEntryOrExitLinkCauseFv},
     {"Entered by player with", 12, 0},
-    {"Exited", 13, fn_8005D850},
-    {"Focus", 25, fn_8005D8A0},
+    {"Exited", 13, Make__27CRegionEntryOrExitLinkCauseFv},
+    {"Focus", 25, Make__15CFocusLinkCauseFv},
     {"Held", 26, 0},
-    {"History", 7, fn_8005D668},
-    {"KeySeq", 27, fn_8005D948},
-    {"Level.", 28, fn_8005D788},
-    {"MemU", 29, fn_8005D9E8},
-    {"ModeChange", 5, fn_8005D7B0},
-    {"Name", 6, fn_8005D800},
+    {"History", 7, Make__26CHistoryItemValueLinkCauseFv},
+    {"KeySeq", 27, Make__21CKeySequenceLinkCauseFv},
+    {"Level.", 28, Make__15CLevelLinkCauseFv},
+    {"MemU", 29, Make__16CMemoryUnitCauseFv},
+    {"ModeChange", 5, Make__20CModeChangeLinkCauseFv},
+    {"Name", 6, Make__14CNameLinkCauseFv},
     {"NotTaken", 30, 0},
-    {"ParentModeChange", 31, fn_8005D7D8},
-    {"PathArrive", 17, fn_8005D690},
-    {"PathDepart", 21, fn_8005D6BC},
-    {"PerfFin", 32, fn_8005D6E8},
-    {"Platform", 35, fn_8005D970},
+    {"ParentModeChange", 31, Make__26CParentModeChangeLinkCauseFv},
+    {"PathArrive", 17, MakeWithArrival__18CPathNodeLinkCauseFv},
+    {"PathDepart", 21, MakeWithDeparture__18CPathNodeLinkCauseFv},
+    {"PerfFin", 32, Make__26CPerformanceEndedLinkCauseFv},
+    {"Platform", 35, Make__18CPlatformLinkCauseFv},
     {"PlUse", 36, 0},
     {"Released", 37, 0},
     {"Setup", 39, 0},
-    {"Sound", 40, fn_8005D998},
-    {"Spawned", 41, fn_8005D8C8},
+    {"Sound", 40, Make__15CSoundLinkCauseFv},
+    {"Spawned", 41, Make__22CActorSpawnedLinkCauseFv},
     {"Taken", 33, 0},
-    {"TestPath", 42, fn_8005DA38},
-    {"Time", 43, fn_8005D5F0},
+    {"TestPath", 42, Make__18CTestPathLinkCauseFv},
+    {"Time", 43, Make__14CTimeLinkCauseFv},
     {"Timer Expired", 14, 0},
-    {"Tod", 3, fn_8005D618},
-    {"Todr", 4, fn_8005D640},
+    {"Tod", 3, Make__19CTimeOfDayLinkCauseFv},
+    {"Todr", 4, Make__24CTimeOfDayRangeLinkCauseFv},
     {"Took actor", 34, 0},
     {"Turned off", 45, 0},
     {"Turned on", 44, 0},
-    {"UpSt", 8, fn_8005DA10},
-    {"VidStr", 46, fn_8005D9C0},
+    {"UpSt", 8, Make__22CStatusChangeLinkCauseFv},
+    {"VidStr", 46, Make__21CVideoStreamLinkCauseFv},
     {"Was reset", 38, 0},
 };
 const char* ModeName__6CActorCFv(const CActor* actor);

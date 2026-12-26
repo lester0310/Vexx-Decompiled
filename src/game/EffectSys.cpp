@@ -274,7 +274,7 @@ static inline void ConstructEffectNodeDirect(EffectNode* mem, const EffectPair& 
 extern "C" {
 
 void __dt__8CPartDefFv(CPartDef*, int);
-PartDefIter fn_80233F8C(PartDefTree*);
+PartDefIter begin__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(PartDefTree*);
 PartDefIter fn_0x80233FA4(PartDefTree*);
 void fn_80233F00(EffectTree*);
 void fn_80233D68(PartDefTree*);
@@ -311,14 +311,14 @@ int Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticl
 
 PartDefIter xtree_CPartDef_find(PartDefTree*, const CStringHash*);
 EmitDefIter fn_80234780(EmitDefTree*, const CStringHash*);
-EmitDefIter fn_80233FBC(EmitDefTree*);
+EmitDefIter end__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv(EmitDefTree*);
 EffectIter xtree_CEffect_find(EffectTree*, const CStringHash*);
 EffectIter xtree_CEffect_end(EffectTree*);
 
 int AddEffect__10CEffectSysFRC7CEffect(CEffectSysData*, const CEffect*);
 CEffect* FindEffect__10CEffectSysF11CStringHash(CEffectSysData*, CStringHash);
 
-static inline PartDefIter MapBegin(PartDefTree* tree) { return fn_80233F8C(tree); }
+static inline PartDefIter MapBegin(PartDefTree* tree) { return begin__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(tree); }
 static inline PartDefIter MapEnd(PartDefTree* tree) { return fn_0x80233FA4(tree); }
 static inline int IterNotEq(PartDefNode* endNode, PartDefNode* curNode) { return (endNode != curNode) ? 1 : 0; }
 void EmptyAllLists__10CEffectSysFv(CEffectSysData* self) {
@@ -480,7 +480,7 @@ CPartDef* FindPartDef__10CEffectSysF11CStringHash(CEffectSysData* self, CStringH
 
 CEmitDef* FindEmitDef__10CEffectSysF11CStringHash(CEffectSysData* self, CStringHash key) {
     EmitDefIter it = fn_80234780(&self->emitDefs, &key);
-    if (it != fn_80233FBC(&self->emitDefs))
+    if (it != end__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv(&self->emitDefs))
         return &it.node->value.second;
     return 0;
 }

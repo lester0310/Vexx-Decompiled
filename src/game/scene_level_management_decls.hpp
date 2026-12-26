@@ -830,8 +830,8 @@ void Update__4CFogFf(void*);
 void __dt__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__Fv(int, int);
 void clear__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv(Argument0_CLevelAddMicrophone_In212*);
 void erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FPQ26CLevel9CTaskInfo(EnemyIn828*, EnemyIn828_4*);
-int fn_8022617C(int, int, void*);
-void fn_802261B0(void*, void*);
+int find_PP7CCamera_P7CCamera___5x_stdFPP7CCameraPP7CCameraRCP7CCamera(int, int, void*);
+void push_back__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FRCP7CCamera(void*, void*);
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(int, Local8_EndActor__6CLevelFP6CActor*);
 }
 

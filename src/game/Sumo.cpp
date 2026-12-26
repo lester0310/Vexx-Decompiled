@@ -46,7 +46,7 @@ int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(const CActor* player);  // is it
 void GrabbedBySumo__13CPlayerObjectFP6CActori(CActor* player, CActor* holder, int);
 void HandleKnocked__13CPlayerObjectFv(CActor* player);
 void fn_802256C0(CActor**);  // the next actor of the level
-const int& maxInt(const int& a, const int& b) __asm__("fn_80225DFC");
+const int& maxInt(const int& a, const int& b) __asm__("max_i___5x_stdFRCiRCi");
 void destroyPointer(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void __dt__13CBossCreatureFv(CBossCreature* self, int flags);  // the destructor of CBossCreature
 }

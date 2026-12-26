@@ -29,8 +29,8 @@ void malloc_extend_top(_reent*, INTERNAL_SIZE_T);
 char* _sbrk_r(_reent*, int);
 void _free_r(_reent*, void*);
 int _malloc_trim_r(_reent*, unsigned int);
-void fn_801536FC(_reent*);
-void fn_80153700(_reent*);
+void __malloc_lock(_reent*);
+void __malloc_unlock(_reent*);
 char* sbrk(int);  // _sbrk
 
 #define av_ lbl_802A74A8
@@ -97,8 +97,8 @@ struct mallinfo lbl_802A78B0 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};  // __malloc_curr
 #define link_last_remainder(P) { last_remainder->fd = last_remainder->bk = P; P->fd = P->bk = last_remainder; }
 #define clear_last_remainder (last_remainder->fd = last_remainder->bk = last_remainder)
 #define sbrked_mem (lbl_802A78B0.arena)
-#define MALLOC_LOCK fn_801536FC(reent_ptr)
-#define MALLOC_UNLOCK fn_80153700(reent_ptr)
+#define MALLOC_LOCK __malloc_lock(reent_ptr)
+#define MALLOC_UNLOCK __malloc_unlock(reent_ptr)
 #define trim_threshold lbl_803201C0
 #define top_pad lbl_803201C4
 #define sbrk_base lbl_803201C8
@@ -414,8 +414,8 @@ int _malloc_trim_r(_reent* reent_ptr, unsigned int pad) {
 }
 
 // 0x801536FC (4 bytes): __malloc_lock
-void fn_801536FC(_reent*) {}
+void __malloc_lock(_reent*) {}
 
 // 0x80153700 (4 bytes): __malloc_unlock
-void fn_80153700(_reent*) {}
+void __malloc_unlock(_reent*) {}
 }

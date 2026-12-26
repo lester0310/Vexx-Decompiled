@@ -9,15 +9,15 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
 int ParseProperty__6CActorFR15CTextFileParser(void*, void*);
 void Setup__6CActorFv(void*);
 
-void* fn_800841C4(void*, const char*, const char*, const char*);
+void* __ct__12CScreenProxyFPCcPCcPCc(void*, const char*, const char*, const char*);
 void fn_80084208(void*);
 
 void* Make__12CScreenProxyFPCcPCcPCc(const char* a, const char* b, const char* c) {
     void* p = __nw__FUi(616);
-    return fn_800841C4(p, a, b, c);
+    return __ct__12CScreenProxyFPCcPCcPCc(p, a, b, c);
 }
 
-void* fn_800841C4(void* self, const char* a, const char* b, const char* c) {
+void* __ct__12CScreenProxyFPCcPCcPCc(void* self, const char* a, const char* b, const char* c) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
     *reinterpret_cast<const void**>(static_cast<char*>(self) + 0x260) = lbl_802AA0F0;
     fn_80084208(self);
@@ -43,7 +43,7 @@ int fn_8008422C(void* self, void* parser) {
     return ret;
 }
 
-void fn_80084294(void* self) {
+void Setup__12CScreenProxyFv(void* self) {
     Setup__6CActorFv(self);
     char* level = *reinterpret_cast<char**>(static_cast<char*>(self) + 0x58);
     *reinterpret_cast<void**>(level + 0x1BC) = self;

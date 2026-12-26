@@ -119,7 +119,7 @@ int AddProp__16CRenderOptimizerFR5CPropRPCv(struct RenderOptimizer*, CProp*, int
 void RemoveProp__16CRenderOptimizerFR5CPropRPCv(struct RenderOptimizer*, CProp*, int*);
 void __dl__19CGameClassAllocatorPv(void*);
 void ENG_SetGlobalAlpha__Ff(float);
-void fn_80244798(Matrix*, const Matrix*);
+void __ml__FRC7matrix4RC7matrix4(Matrix*, const Matrix*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
 extern Game* _g_Game;
 extern PropCount m_TotalCount__5CProp;
@@ -200,7 +200,7 @@ int ParseProperty__5CPropFR15CTextFileParser(CProp* self, Parser* parser) {
         Vector3 radians(rotation.x * 0.017453292f, rotation.y * 0.017453292f, rotation.z * 0.017453292f);
         Matrix matrix;
         matrix.setEulerRotation(radians);
-        fn_80244798(&world, &matrix);
+        __ml__FRC7matrix4RC7matrix4(&world, &matrix);
     } else if (parser->is("Scale")) {
         Vector3 scale;
         found = 1;
@@ -216,7 +216,7 @@ static void fn_800E8754(int initialize, int priority) {
     if (priority == 65535 && initialize) m_TotalCount__5CProp.clear();
 }
 
-const void* fn_800E8784() { return &lbl_802A6318; }
+const void* dynamic_cast_info__5CPropCFv() { return &lbl_802A6318; }
 
 void RemoveActorTypeInfo__5CPropFv(CProp* self);
 void __dt__5CPropFv(CProp* self, int flags) {

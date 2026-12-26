@@ -146,7 +146,7 @@ struct DefragBlockInfo {
 };
 static inline DefragBlockInfo* block_at(void* it) { return *(DefragBlockInfo**)((char*)it + 8); }
 extern DefragIter fn_8024ADC4_sret(void*, DefragIter, void*, ...) __asm__("insert__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorRCP10CAllocNode");
-extern void fn_8024ACFC(void*);
+extern void UNREF_10CAllocNode___FRC10CAllocNode(void*);
 
 // 0x8012C0B4 (364 bytes): SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci — allocate/split free block in defragging
 // memory manager list at self+24.
@@ -163,7 +163,7 @@ void* SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_st
         insertPos.node = nextNode;
         DefragIter inserted = fn_8024ADC4_sret((char*)self + 24, insertPos, (newBlk->size = size, &newBlk));
         *blk = DefragBlockInfo(blk->size - size, blk->ptr, 0, 0, 0, 0);
-        fn_8024ACFC(blk);
+        UNREF_10CAllocNode___FRC10CAllocNode(blk);
         *(void**)out = inserted.node;
     }
     return out;
@@ -172,7 +172,7 @@ extern void begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNod
 extern void fn_8024AEFC(void*, void*, ...);
 
 // 0x8012C220 (168 bytes): CheckHeap__24CDefraggingMemoryManagerCFv — iterate list at self+24; for each
-// item whose +20 word is 0, call fn_8024ACFC(item).
+// item whose +20 word is 0, call UNREF_10CAllocNode___FRC10CAllocNode(item).
 void CheckHeap__24CDefraggingMemoryManagerCFv(void* self) {
     char* list = (char*)self + 24;
     void* tmp;
@@ -183,7 +183,7 @@ void CheckHeap__24CDefraggingMemoryManagerCFv(void* self) {
     while (fn_8024AEFC(&end, (char*)self + 24), list_iter_neq(it, end)) {
         char* item = *(char**)((char*)it + 8);
         if (*(int*)(item + 20) == 0) {
-            fn_8024ACFC(item);
+            UNREF_10CAllocNode___FRC10CAllocNode(item);
         }
         it = *(void**)it;
     }
@@ -296,7 +296,7 @@ extern "C" {
     extern DefragListIter defrag_end(void*, ...) __asm__("fn_8024ADB8");
     extern DefragListIter defrag_erase(void*, DefragListIter, ...) __asm__("CombineNodes__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
     extern void defrag_push(void*, DefragBlock* const&) __asm__("push_back__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCP10CAllocNode");
-    extern void defrag_check(void*) __asm__("fn_8024ACFC");
+    extern void defrag_check(void*) __asm__("UNREF_10CAllocNode___FRC10CAllocNode");
     extern DefragListIter defrag_merge_a(void*, DefragListIter, ...) __asm__("MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
     extern void defrag_list_ctor(void*, DefragTag*) __asm__("__ct__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCQ25x_std24allocator_P10CAllocNode_");
     extern void defrag_base_ctor(void*, DefragTag*) __asm__("__ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_");
@@ -457,7 +457,7 @@ void* safe_find_best_fit(void* out, void* self, unsigned int reqSize) {
     while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
         char* blk = *(char**)((char*)it + 8);
         if (*(int*)(blk + 20) == 0) {
-            fn_8024ACFC(blk);
+            UNREF_10CAllocNode___FRC10CAllocNode(blk);
             unsigned int sz = **(unsigned int**)((char*)it + 8);
             if (sz >= reqSize && bestSize > sz) {
                 best = it;

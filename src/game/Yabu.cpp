@@ -102,7 +102,7 @@ void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // stops the function
 void DeactivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts it. INFERRED
 void fn_802256C0(CActor**);           // the next actor of the level
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
-matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("fn_80244798");
+matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
 void destroyPointer(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void destroyPillars(void*, int) __asm__("__dt__Q25x_std96vector_Q25x_std23pair_P6CActor_P6CActor__Q25x_std44allocator_Q25x_std23pair_P6CActor_P6CActor___Fv");
 void destroyWraiths(void*, int) __asm__("fn_80254E9C");
@@ -113,7 +113,7 @@ void __dt__6CActorFv(CActor* self, int flags);
 }
 
 // x_std::make_pair
-Bosses::CMonsterYabu::Range MakeRange(const float& first, const float& second) __asm__("fn_80254DE8");
+Bosses::CMonsterYabu::Range MakeRange(const float& first, const float& second) __asm__("make_pair_f_f___5x_stdFRCfRCf");
 
 // x_std::find
 Bosses::CNormalYabu2::Pillar* FindPillar(Bosses::CNormalYabu2::Pillar* first, Bosses::CNormalYabu2::Pillar* last,

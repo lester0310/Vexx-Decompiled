@@ -28,7 +28,7 @@ public:
     virtual int HandleDown();                                                        // 99
     virtual int HandleLeft();                                                        // 100
     virtual int HandleRight();                                                       // 101
-    virtual int fn_800F3278();                                                       // 102
+    virtual int HandleAccept();                                                                      // 102
     virtual int HandleSelect();                                                      // 103
     virtual int HandleStart();                                                       // 104
     virtual int HandleCancel();                                                      // 105

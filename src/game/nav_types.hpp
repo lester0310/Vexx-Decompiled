@@ -60,11 +60,11 @@ public:
     static CNavLink* CreateByParsing(CTextFileParser& parser);
     CNavLink();
     virtual ~CNavLink();
-    virtual int Slot2();
-    virtual int Slot3();
-    virtual int Slot4();
-    virtual int Slot5();
-    virtual int Slot6();
+    virtual int IsTwoWay();
+    virtual int IsNavigable();
+    virtual int IsObstructedType();
+    virtual int IsNegotiated();
+    virtual int LastType();
     virtual int ParseProperty(CTextFileParser& parser);
     void Initialize();
     void SetType(int type);

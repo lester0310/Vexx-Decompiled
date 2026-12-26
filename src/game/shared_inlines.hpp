@@ -847,7 +847,7 @@ struct ActorLink {
 };
 extern "C" {
 // The functions of this unit are shared copies; their constants stand with the files that first used them.
-extern const float lbl_80269234[];   // 0.0f; as a single float its load moves up in fn_80243AEC
+extern const float lbl_80269234[];   // 0.0f; as a single float its load moves up in Add__52CActorInfoList_6CActor_Q27CPortal16CNearbyActorInfo_FP6CActor
 extern const float lbl_8026A9C4;   // 1.0f
 extern const float lbl_8026A9C8;   // 0.25f
 extern const float lbl_8026A9CC;   // 0.5f

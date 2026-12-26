@@ -254,7 +254,7 @@ extern "C" {
 const char* ClassName__6CActorCFv(const void*);
 void GetDataFileName__5CGameCFPCcPc(void*, const char*, char*);
 Actor* __ct__11CVideoActorFPCcPCcPCc(VideoActor* self, const char* name, const char* a, const char* b);
-bool fn_800EF2A0(const VideoActor* self);
+bool IsMyMoviePlaying__11CVideoActorCFv(const VideoActor* self);
 }
 
 extern const char lbl_8026A0B0[] = "";
@@ -307,7 +307,7 @@ extern const char lbl_8026A16C[] = "Could not play video: %s";
 // 0x800EEF94 CVideoActor::Begin
 void HandleEndOfVideoStream__11CVideoActorFPv(Actor*);
 void HandleEndOfVideoStream__11CVideoActorFi(VideoActor* self, int stop) {
-    if (fn_800EF2A0(self) && g_pStreamingVideoManager) {
+    if (IsMyMoviePlaying__11CVideoActorCFv(self) && g_pStreamingVideoManager) {
         if (!stop && (self->field270 == -1 || --self->field270 >= 0)) {
             Play__22CStreamingVideoManagerFPCcf(g_pStreamingVideoManager, self->fileName.data, 1.0f);
             g_pStreamingVideoManager->notify(self, HandleEndOfVideoStream__11CVideoActorFPv);
@@ -374,8 +374,8 @@ void HandleEndOfVideoStream__11CVideoActorFPv(Actor* self) {
     if (self) HandleEndOfVideoStream__11CVideoActorFi((VideoActor*)self, 0);
 }
 
-// 0x800EF2A0 fn_800EF2A0
-bool fn_800EF2A0(const VideoActor* self) {
+// 0x800EF2A0 IsMyMoviePlaying__11CVideoActorCFv
+bool IsMyMoviePlaying__11CVideoActorCFv(const VideoActor* self) {
     bool playing = false;
     VideoPlayer* player = g_pStreamingVideoManager;
     if (player && (Actor*)self == player->owner) {

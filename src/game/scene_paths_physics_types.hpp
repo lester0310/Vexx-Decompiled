@@ -476,7 +476,7 @@ CPathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser*);
 float x_sqrt__Ff(float);
 void x_sincos__FfRfRf(float, float&, float&);
 float Length__10quaternionCFv(const quaternion*);
-quaternion fn_8022FEF8(const quaternion&, const quaternion&);
+quaternion __ml__FRC10quaternionRC10quaternion(const quaternion&, const quaternion&);
 int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path*, float, vector3*, quaternion*, vector3*);
 void SetTime__9CPathNodeFf(CPathNode*, float);
 void SetStopTime__9CPathNodeFf(CPathNode*, float);
@@ -514,7 +514,7 @@ int Update__12CPerformanceFf(Performance*, float);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 void Trigger__26CPerformanceEndedLinkCauseFR17CPerformanceGroupR6CActor(PerformanceGroup*, void* actor);
 int* erase__Q25x_std32vector_i_Q25x_std12allocator_i__FPi(Items<int>*, int*);
-int* fn_802306B0(int*, int*, const int&);
+int* find_Pi_i___5x_stdFPiPiRCi(int*, int*, const int&);
 void push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(Items<int>*, const int&);
 void fn_802305F8(Items<Performance*>*, const Empty&);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
@@ -540,7 +540,7 @@ inline int PerformanceGroup::Start(void* argument) {
     return isStarted;
 }
 inline vector3 Path::NodePosition(int index) const { return *Position__9CPathNodeCFv(nodes[index]); }
-inline int* Find(const Items<int>& items, const int& value) { return fn_802306B0(items.Begin(), items.End(), value); }
+inline int* Find(const Items<int>& items, const int& value) { return find_Pi_i___5x_stdFPiPiRCi(items.Begin(), items.End(), value); }
 inline void Path::AddNode(CPathNode* node) { push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(&nodes, node); }
 inline vector3 Path::NodeScale(int index) const { return *GetPhyVelocity__15CSimpleParticle(nodes[index]); }
 inline float Distance(const vector3& a, const vector3& b) {
@@ -621,7 +621,7 @@ inline void quaternion::RotateX(float angle) {
     turn.w = cosine;
     turn.y = 0.0f;
     turn.z = 0.0f;
-    *this = fn_8022FEF8(turn, *this);
+    *this = __ml__FRC10quaternionRC10quaternion(turn, *this);
 }
 inline void quaternion::RotateY(float angle) {
     float sine, cosine;
@@ -631,7 +631,7 @@ inline void quaternion::RotateY(float angle) {
     turn.w = cosine;
     turn.x = 0.0f;
     turn.z = 0.0f;
-    *this = fn_8022FEF8(turn, *this);
+    *this = __ml__FRC10quaternionRC10quaternion(turn, *this);
 }
 inline void quaternion::RotateZ(float angle) {
     float sine, cosine;
@@ -641,7 +641,7 @@ inline void quaternion::RotateZ(float angle) {
     turn.w = cosine;
     turn.x = 0.0f;
     turn.y = 0.0f;
-    *this = fn_8022FEF8(turn, *this);
+    *this = __ml__FRC10quaternionRC10quaternion(turn, *this);
 }
 inline void quaternion::SetAngles(const vector3& angles) {
     SetIdentity();

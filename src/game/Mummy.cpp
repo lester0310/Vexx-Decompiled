@@ -38,7 +38,7 @@ float SignedDistanceToBoundary__7CRegionCFRC7vector3(const CRegion*, const vecto
 void UseGroundInfo__6CActorFi(CActor*, int);
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3* velocity, const vector3& way, float, float, float gravity);  // did it find one?
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
-void fn_80244798(matrix4*, const matrix4*);  // operator*=
+void __ml__FRC7matrix4RC7matrix4(matrix4*, const matrix4*);  // operator*=
 void __dt__13CBossCreatureFv(CBossCreature* self);       // the destructor of CBossCreature
 }
 
@@ -302,7 +302,7 @@ inline void RotateX(matrix4& matrix, float angle) {
         turn.M[1][2] = sine;
         turn.M[1][1] = cosine;
         turn.M[2][2] = cosine;
-        fn_80244798(&matrix, &turn);
+        __ml__FRC7matrix4RC7matrix4(&matrix, &turn);
     }
 }
 

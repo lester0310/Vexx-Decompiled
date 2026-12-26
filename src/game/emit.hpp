@@ -27,11 +27,11 @@ public:
     virtual ~CEmit() {
         delete ShapeData();
     }
-    virtual int ChildCount() { return m_ChildCount; }
-    virtual int Virtual128() { return m_EmittedCount; }
+    virtual int GetChildCount() { return m_ChildCount; }
+    virtual int GetEmittedCount() { return m_EmittedCount; }
     CEmitShapeData* ShapeData() { return m_pShape; }
-    virtual CActor* Virtual144() { return m_SpawnVars.m_Actor; }
-    virtual int Virtual152() { return m_SpawnVars.m_Word4; }
+    virtual CActor* GetActor() { return m_SpawnVars.m_Actor; }
+    virtual int IsFollowingActor() { return m_SpawnVars.m_Word4; }
 
     virtual void Delete();
     virtual void DePro_UpdateDebugAndProfileInfo();

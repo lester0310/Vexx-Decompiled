@@ -17,7 +17,7 @@ public:
     ~CMemoryBucket();
     void* New();
     void Delete(void* pointer);
-    BucketPage* fn_8020838C();  // makes a page
+    BucketPage* NewChunk();  // makes a page
     int fn_802083C8();          // is there a free block, without a new page from the game's memory?
     void Flush();         // frees the empty pages
     void ShowStats(int isDetailed, PrintFunction print) const;

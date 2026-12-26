@@ -300,7 +300,7 @@ void __dt__13CGameMaterialFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80250400(char* self, int flags) {
+void __dt__12CGameNavLinkFv(char* self, int flags) {
     __dt__8CNavLinkFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

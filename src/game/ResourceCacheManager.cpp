@@ -391,7 +391,7 @@ int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResou
 }
 
 // Index of an entry that is free, or -1.
-int fn_800ACE48(ResourceTable* table) {
+int ResourceSystem_FindEmptySlot__FRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(ResourceTable* table) {
     for (int i = 0; i < static_cast<int>(table->entries.size()); i++)
         if (table->entries.first[i].state == kResourceFailed)
             return i;

@@ -43,7 +43,7 @@ static inline const unsigned int &maximum_unsigned(const unsigned int &a, const 
 #endif
 
 // 0x80207978 (280 bytes): makes a page with its list of free blocks. A capacity of 0 fills about 4 KB.
-extern "C" BucketPage *fn_80207978(unsigned int payload, unsigned int capacity, CSmallBlockAllocator *arena)
+extern "C" BucketPage *Construct__12CMemoryChunkFUiUi(unsigned int payload, unsigned int capacity, CSmallBlockAllocator *arena)
 {
     unsigned int stride = ((payload + bucket_alignment - 1) & ~(bucket_alignment - 1)) + bucket_slot_prefix;
     if (!capacity) {
@@ -135,7 +135,7 @@ void *CMemoryBucket::New()
         m_empty.Remove(empty_page);
         m_partial.Add(empty_page);
     } else {
-        BucketPage *new_page = fn_80207978(m_payloadBytes, m_blocksPerPage, m_arena);
+        BucketPage *new_page = Construct__12CMemoryChunkFUiUi(m_payloadBytes, m_blocksPerPage, m_arena);
         new_page->next = new_page;
         new_page->previous = new_page;
         result = pop_slot(new_page);
@@ -192,8 +192,8 @@ void Print(const char* format, ...) {
 }
 
 // 0x8020838C - 0x8020860C: small functions, inline in the original. They stand here because the texts of ShowIntro come before those of ShowStats.
-inline BucketPage* CMemoryBucket::fn_8020838C() {
-    BucketPage* page = fn_80207978(m_payloadBytes, m_blocksPerPage, m_arena);
+inline BucketPage* CMemoryBucket::NewChunk() {
+    BucketPage* page = Construct__12CMemoryChunkFUiUi(m_payloadBytes, m_blocksPerPage, m_arena);
     page->next = page;
     page->previous = page;
     return page;
@@ -308,8 +308,8 @@ void CMemoryBucket::ShowStats(int isDetailed, PrintFunction print) const {
     print_function = 0;
 }
 
-// fn_8020838C, for the constructor: GCC would expand it there.
-BucketPage* MakePage(CMemoryBucket*) __asm__("fn_8020838C");
+// NewChunk, for the constructor: GCC would expand it there.
+BucketPage* MakePage(CMemoryBucket*) __asm__("NewChunk__13CMemoryBucketCFv");
 
 // 0x802082D0 (188 bytes): the new bucket gets `reserved` empty pages.
 // Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.

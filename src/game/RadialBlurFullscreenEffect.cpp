@@ -27,7 +27,7 @@ void CRadialBlurFullscreenEffect::Display() {
     _g_pMaterialManager->ActivateMaterial(_g_pMaterialManager->defaultMaterial, 0, 0.0f, 0);
     DRAW_SetMode__FUi(0x05555335);
     if (_g_pFogManager)
-        _g_pFogManager->Disable();
+        _g_pFogManager->Deactivate();
     ConstrainXY__15CSnapshotEffectFRiRi(1);
     ENG_SetAlphaBlendFunc__F10qblendfunc(3);
     ENG_SetFogLocked__Fi(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);

@@ -67,7 +67,7 @@ void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(CFont*, const char*, c
 void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char* format, ...);
 int SetSoundDistance__7CSoundsFRC10CSoundInfoii(void* sounds, const CSoundInfo&, int, int);
 int PlayASound__7CSoundsFRC10CSoundInfoP6CLevel(void* sounds, const CSoundInfo&, CLevel*);
-CCountdownDisplay** FindDisplay(CCountdownDisplay** first, CCountdownDisplay** last, CCountdownDisplay* const& display) __asm__("fn_80255ADC");
+CCountdownDisplay** FindDisplay(CCountdownDisplay** first, CCountdownDisplay** last, CCountdownDisplay* const& display) __asm__("find_PP17CCountdownDisplay_P17CCountdownDisplay___5x_stdFPP17CCountdownDisplayPP17CCountdownDisplayRCP17CCountdownDisplay");
 }
 
 // 0x801E6E58 (216 bytes)

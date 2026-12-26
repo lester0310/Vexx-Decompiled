@@ -73,8 +73,8 @@ void CProp_SetRenderPlacement(CProp*, CLevel*);
 void CProp_RemoveRenderPlacement(CProp*, CLevel*);
 void popProp(CLevelList<CProp*>*);
 void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(CLevelList<CLevel*>*, CLevel* const&);
-CCamera** fn_8022617C(CCamera**, CCamera**, CCamera* const&);
-void fn_802261B0(CLevelList<CCamera*>*, CCamera* const&);
+CCamera** find_PP7CCamera_P7CCamera___5x_stdFPP7CCameraPP7CCameraRCP7CCamera(CCamera**, CCamera**, CCamera* const&);
+void push_back__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FRCP7CCamera(CLevelList<CCamera*>*, CCamera* const&);
 void eraseCamera(CLevelList<CCamera*>*, CCamera**);
 void clear__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv(CLevelList<CCamera*>*);
 CMicrophone** fn_80225C54(CMicrophone**, CMicrophone**, CMicrophone* const&);
@@ -149,8 +149,8 @@ inline void SpawnNow(CLevel* level, CActor* actor, CActor* parent) {
 inline void AddOneCamera(CLevel* level, CCamera* camera) {
     if (camera) {
         CLevelList<CCamera*>& cameras = level->m_cameras;
-        if (fn_8022617C(cameras.first, cameras.last, camera) == cameras.last)
-            fn_802261B0(&cameras, camera);
+        if (find_PP7CCamera_P7CCamera___5x_stdFPP7CCameraPP7CCameraRCP7CCamera(cameras.first, cameras.last, camera) == cameras.last)
+            push_back__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FRCP7CCamera(&cameras, camera);
     }
 }
 inline void AddOneMicrophone(CLevel* level, CMicrophone* microphone) {
@@ -281,7 +281,7 @@ int RemoveCamera__6CLevelPv(CLevel* level, CCamera* camera) {
     int removed = 0;
     if (camera) {
         CLevelList<CCamera*>& cameras = level->m_cameras;
-        CCamera** found = fn_8022617C(cameras.first, cameras.last, camera);
+        CCamera** found = find_PP7CCamera_P7CCamera___5x_stdFPP7CCameraPP7CCameraRCP7CCamera(cameras.first, cameras.last, camera);
         if (found != cameras.last) {
             removed = 1;
             eraseCamera(&cameras, found);
@@ -438,7 +438,7 @@ void fn_8005124C(CLevel*, CActor* actor) {
 }
 
 // CLevel::RenderInPortalFirstActors
-int fn_80051290(CLevel*, CActor**& it, QuickVector<CActor*>& actors) {
+int RenderInPortalFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, QuickVector<CActor*>& actors) {
     int rendered = 0;
     CActor** end = actors.last;
     while (it != end) {
@@ -452,7 +452,7 @@ int fn_80051290(CLevel*, CActor**& it, QuickVector<CActor*>& actors) {
 }
 
 // CLevel::RenderInPortalActors
-int fn_80051328(CLevel*, QuickVector<CActor*>& actors) {
+int RenderInPortalActors__6CLevelFR22CQuickVector_P6CActor_(CLevel*, QuickVector<CActor*>& actors) {
     int rendered = 0;
     CActor** end = actors.last;
     for (CActor** it = actors.first; it != end;) {
@@ -464,7 +464,7 @@ int fn_80051328(CLevel*, QuickVector<CActor*>& actors) {
 }
 
 // CLevel::RenderInPortalLastActors
-int fn_80051390(CLevel*, CActor**& it, QuickVector<CActor*>& actors) {
+int RenderInPortalLastActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, QuickVector<CActor*>& actors) {
     int rendered = 0;
     CActor** end = actors.last;
     while (it != end) {
@@ -477,7 +477,7 @@ int fn_80051390(CLevel*, CActor**& it, QuickVector<CActor*>& actors) {
 
 void CLevel_BeginDeferredRender() { CMaterialManager_DeferredPreRender(_g_pMaterialManager); }
 
-void fn_80051430(CLevel*, int& pending) {
+void StartNewDeferredRenderPhase__6CLevelFRi(CLevel*, int& pending) {
     if (pending) {
         _g_pMaterialManager->DeferredRender(1, 1);
         CMaterialManager_DeferredPreRender(_g_pMaterialManager);
@@ -485,7 +485,7 @@ void fn_80051430(CLevel*, int& pending) {
     pending = 0;
 }
 
-void fn_8005149C() { _g_pMaterialManager->DeferredRender(1, 1); }
+void EndDeferredRender__6CLevelFv() { _g_pMaterialManager->DeferredRender(1, 1); }
 
 // CLevel::TurnOnFog
 void TurnOnFog__6CLevelFv() {

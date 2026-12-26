@@ -21,7 +21,7 @@ void sym_ReduceNearbyActors(x_std::inline_list<NearbyItem>* self) {
 
 extern "C" {
 // 0x80243AEC (404 bytes)
-ActorTime* fn_80243AEC(x_std::inline_list<ActorTimeItem>* self, ActorLink* actor) {
+ActorTime* Add__52CActorInfoList_6CActor_Q27CPortal16CNearbyActorInfo_FP6CActor(x_std::inline_list<ActorTimeItem>* self, ActorLink* actor) {
     ActorTime* info = 0;
     if (actor) {
         AppendTime(self, ActorTimeItem(ActorLink(actor), ActorTime()));

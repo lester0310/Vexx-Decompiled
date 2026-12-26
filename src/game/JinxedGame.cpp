@@ -222,7 +222,7 @@ extern int (*_STDIO_FileExists)(const char*);
 int x_sprintf__FPcPCce(char*, const char*, ...);
 int x_atoi__FPCc(const char*);
 double x_GetTime__Fv();
-const int& fn_8022F1F8(const int&, const int&);        // x_min
+const int& min_i___5x_stdFRCiRCi(const int&, const int&);        // x_min
 void fn_8024EF04(CGeometry** first, CGeometry** last, CGeometry* const& value);  // x_std::fill
 void fn_8024EF24(int* first, int* last, const int& value);                      // x_std::fill
 void Print__7CDebugIFiPCce(CDebug*, int, const char*, ...);
@@ -1114,7 +1114,7 @@ void SetVexxPowerOn__11CJinxedGameFi(CJinxedGame* self, int on) {
 void SetVexxPowerLevel__11CJinxedGameFi(CJinxedGame* self, int level) {
     if (self->gameHistory) {
         int limit = self->gameHistory->Item(97).value;
-        self->gameHistory->Item(96).Set(fn_8022F1F8(level, limit));
+        self->gameHistory->Item(96).Set(min_i___5x_stdFRCiRCi(level, limit));
     }
 }
 
@@ -1153,7 +1153,7 @@ void CJinxedGame__ResetHistories(CJinxedGame* self, int all) {
 }
 
 // 0x801569DC
-void fn_801569DC(CJinxedGame* self, CMemoryUnitData& data) {
+void HandleDeleteDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
     if (data.file.compare(0, x_strlen(lbl_802A78FC), lbl_802A78FC) && CurrentMode() == 2 && self->savedGame->checking) {
         SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, self->savedGame->checkedSlot, 0);
         CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(self->savedGame);

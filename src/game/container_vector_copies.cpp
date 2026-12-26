@@ -105,7 +105,7 @@ void PushBackProp(Vector* self, const int& value) {
     self->append(value);
 }
 
-const int& fn_80225DFC(const int& a, const int& b) { return a < b ? b : a; }
+const int& max_i___5x_stdFRCiRCi(const int& a, const int& b) { return a < b ? b : a; }
 
 void PushBackActor(Vector* self, const int& value) {
     if (self->capacity <= self->last)
@@ -129,7 +129,7 @@ int* fn_80225FB4(Vector* self, int* position, const int& value) {
 
 void PopBackMenu(Vector* self) { self->pop_back(); }
 
-void fn_80226014(float* first, float* last, const float& value) {
+void fill_Pf_f___5x_stdFPfPfRCf(float* first, float* last, const float& value) {
     for (; first != last; ++first)
         *first = value;
 }

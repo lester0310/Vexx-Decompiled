@@ -21,12 +21,12 @@ CLinkEvent* MakeEventToTurnOn__Fv();
 CLinkEvent* MakeEventToTurnVisible__Fv();
 CLinkEvent* MakeEventToUnhide__Fv();
 CLinkEvent* MakeEventToChangeHistory__Fv();
-CLinkEvent* fn_8005A81C();
-CLinkEvent* fn_8005A844();
-CLinkEvent* fn_8005A86C();
-CLinkEvent* fn_8005A894();
-CLinkEvent* fn_8005A8BC();
-CLinkEvent* fn_8005A8E4();
+CLinkEvent* Make__30CRadialBlurPostEffectLinkEventFv();
+CLinkEvent* Make__34CPrismEdgedBlurPostEffectLinkEventFv();
+CLinkEvent* Make__30CMotionBlurPostEffectLinkEventFv();
+CLinkEvent* Make__34CGaussianFilterPostEffectLinkEventFv();
+CLinkEvent* Make__29CWaterWarpPostEffectLinkEventFv();
+CLinkEvent* Make__28CSuckHolePostEffectLinkEventFv();
 CLinkEvent* Make__19CLinkEventToDestroyFv();
 CLinkEvent* Make__21CLinkEventToIntroduceFv();
 CLinkEvent* Make__14CTextLinkEventFv();
@@ -140,12 +140,12 @@ extern const PredefinedEvent PredefinedEvents[84] = {
     {"PlayAnim", 43, Make__25CLinkEventToPlayAnimationFv},
     {"PlayPG", 44, Make__26CPerformanceGroupLinkEventFv},
     {"Portal", 46, Make__16CPortalLinkEventFv},
-    {"PostGF", 53, fn_8005A894},
-    {"PostMB", 52, fn_8005A86C},
-    {"PostPEB", 51, fn_8005A844},
-    {"PostRB", 47, fn_8005A81C},
-    {"PostSH", 54, fn_8005A8E4},
-    {"PostWW", 50, fn_8005A8BC},
+    {"PostGF", 53, Make__34CGaussianFilterPostEffectLinkEventFv},
+    {"PostMB", 52, Make__30CMotionBlurPostEffectLinkEventFv},
+    {"PostPEB", 51, Make__34CPrismEdgedBlurPostEffectLinkEventFv},
+    {"PostRB", 47, Make__30CRadialBlurPostEffectLinkEventFv},
+    {"PostSH", 54, Make__28CSuckHolePostEffectLinkEventFv},
+    {"PostWW", 50, Make__29CWaterWarpPostEffectLinkEventFv},
     {"RegSrng", 68, Make__33CLinkEventRegisterToSpringManagerFv},
     {"Release", 56, MakeEventToRelease__Fv},
     {"Remove", 11, Make__19CLinkEventToDestroyFv},

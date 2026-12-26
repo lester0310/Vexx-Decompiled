@@ -42,7 +42,7 @@ void __dt__Q24Anim15CSkeletonStreamFv(void*, int);
 void ResourceSystem_CleanFileName__FPCcPc(const char*, char*);
 void fn_80221800(ResourceTable*, unsigned int);
 void WaitForCompletion__38TResourceManager_18CGeometryResources_FUi(ResourceTable*, unsigned int);
-void fn_80224860(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FUi(x_std::vector<int>*, unsigned int);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>*, unsigned int);
 void __builtin_delete(void*);
 void remove__Q25x_std58list_P12CPAKFileData_Q25x_std26allocator_P12CPAKFileData__FRCP12CPAKFileData(x_std::list<ResourcePak*>* self, ResourcePak* const& value);

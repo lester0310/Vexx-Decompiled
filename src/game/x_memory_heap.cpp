@@ -82,11 +82,11 @@ void x_MemoryInit() {
 }
 extern int MinUsefulBlockSize;
 extern void* _GlobalHead;
-extern void* fn_801385F0(void*);
+extern void* MergeNeighboringFrees__FP11s_mem_block(void*);
 extern void* FreeHead[];
 
 // 0x80136A80 (332 bytes): x_DonateBlock__FPUci — x_AddArena: align arena [base, base+sz)
-// to 32B, insert into sorted _GlobalHead list, coalesce via fn_801385F0, and
+// to 32B, insert into sorted _GlobalHead list, coalesce via MergeNeighboringFrees__FP11s_mem_block, and
 // insert into size-bucket free list FreeHead.
 void x_DonateBlock__FPUci(unsigned int base, int size) {
     unsigned int end = (base + size) & ~31u;
@@ -132,7 +132,7 @@ void x_DonateBlock__FPUci(unsigned int base, int size) {
             cur = *(char**)(cur + 8);
         }
     }
-    blk = (char*)fn_801385F0(blk);
+    blk = (char*)MergeNeighboringFrees__FP11s_mem_block(blk);
     int bsz = *(int*)(blk + 20) >> 1;
     int bucket = 0;
     while (bsz > 0 && bucket < 20) {
@@ -891,9 +891,9 @@ void x_DumpHeapInfo2() {
     x_DumpHeapInfo__FPCci(lbl_80271AB0, 0);
 }
 
-// 0x801385F0 (244 bytes): fn_801385F0 — coalesce adjacent free heap blocks
+// 0x801385F0 (244 bytes): MergeNeighboringFrees__FP11s_mem_block — coalesce adjacent free heap blocks
 // (prev at +12, next at +8) when contiguous and marked free (+28 != 0).
-void* fn_801385F0(void* blk) {
+void* MergeNeighboringFrees__FP11s_mem_block(void* blk) {
     char* cur = (char*)blk;
     char* prev = *(char**)(cur + 12);
     char* next = *(char**)(cur + 8);

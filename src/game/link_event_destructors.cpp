@@ -119,7 +119,7 @@ void __dt__26CControllerButtonLinkCauseFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022BDF8(char* self, int flags) {
+void __dt__20CControllerLinkCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -167,7 +167,7 @@ void __dt__14CNameLinkCauseFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022C058(char* self, int flags) {
+void __dt__17CDamagedLinkCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -191,7 +191,7 @@ void __dt__21CEmbarkationLinkCauseFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022C194(char* self, int flags) {
+void __dt__15CFocusLinkCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -215,19 +215,19 @@ void __dt__14CDropLinkCauseFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022C2D0(char* self, int flags) {
+void __dt__21CKeySequenceLinkCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022C314(char* self, int flags) {
+void __dt__18CPlatformLinkCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022C358(char* self, int flags) {
+void __dt__15CSoundLinkCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

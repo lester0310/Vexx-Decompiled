@@ -10,8 +10,8 @@ void __dt__8CNavDataFv(void* self, int flags);  // CNavData::~CNavData, name fro
 }
 
 extern "C" {
-// 0x8024ACFC (4 bytes): fn_8024ACFC
-void fn_8024ACFC() {
+// 0x8024ACFC (4 bytes): UNREF_10CAllocNode___FRC10CAllocNode
+void UNREF_10CAllocNode___FRC10CAllocNode() {
 }
 }
 
@@ -233,8 +233,8 @@ void pop_back__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__F
 }
 
 extern "C" {
-// 0x8024BB58 (4 bytes): fn_8024BB58
-void fn_8024BB58() {
+// 0x8024BB58 (4 bytes): UNREF_PPCc___FRCPPCc
+void UNREF_PPCc___FRCPPCc() {
 }
 }
 
@@ -1308,9 +1308,9 @@ void Make__7CPlanetFPCcPCcPCc(int argument0, int argument1, int argument2) {
 }
 
 extern "C" {
-// 0x8024F164 (68 bytes): fn_8024F164
+// 0x8024F164 (68 bytes): __dt__13CGamePathNodeFv
 void __dt__9CPathNodeFv(void* self, int argument);
-void fn_8024F164(void* self, int flags) {
+void __dt__13CGamePathNodeFv(void* self, int flags) {
     __dt__9CPathNodeFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
@@ -1319,18 +1319,18 @@ void fn_8024F164(void* self, int flags) {
 
 extern "C" {
 // 0x8024F1A8 (68 bytes): fn_8024F1A8
-void fn_800793BC(void* self, int argument);
+void __dt__5CPathFv(void* self, int argument);
 void fn_8024F1A8(void* self, int flags) {
-    fn_800793BC(self, 0);
+    __dt__5CPathFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
 }
 }
 
 extern "C" {
-// 0x8024F1EC (68 bytes): fn_8024F1EC
+// 0x8024F1EC (68 bytes): __dt__12CGameNavNodeFv
 void __dt__8CNavNodeFv(void* self, int argument);
-void fn_8024F1EC(void* self, int flags) {
+void __dt__12CGameNavNodeFv(void* self, int flags) {
     __dt__8CNavNodeFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
@@ -1338,8 +1338,8 @@ void fn_8024F1EC(void* self, int flags) {
 }
 
 extern "C" {
-// 0x8024F230 (32 bytes): fn_8024F230, destructor of a class that adds nothing to CNavData
-void fn_8024F230(void* self, int flags) { __dt__8CNavDataFv(self, flags); }
+// 0x8024F230 (32 bytes): __dt__12CGameNavDataFv, destructor of a class that adds nothing to CNavData
+void __dt__12CGameNavDataFv(void* self, int flags) { __dt__8CNavDataFv(self, flags); }
 }
 
 extern "C" {

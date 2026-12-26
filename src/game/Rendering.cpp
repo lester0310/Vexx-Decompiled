@@ -260,10 +260,10 @@ void RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf(const float
     }
 }
 
-// 0x8012595C (52 bytes): fn_8012595C — two empty 50-iteration counter loops
+// 0x8012595C (52 bytes): __ct__Q29Rendering28CBufferedLineSegmentVertexesFv — two empty 50-iteration counter loops
 // (li 50; mtctr; bdnz), then self[0] = 0 and self[804] = 1; returns self
 // (mr r3,r11 between the stores).
-void* fn_8012595C(void* self) {
+void* __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(void* self) {
     int i;
     for (i = 0; i < 50; i++) {
     }
@@ -296,9 +296,9 @@ void Rendering::CBufferedLineSegmentVertexes::Render() {
 }
 
 extern "C" {
-// 0x80125A1C (176 bytes): fn_80125A1C — CBufferedLineSegmentVertexes::Add:
+// 0x80125A1C (176 bytes): Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color — CBufferedLineSegmentVertexes::Add:
 // flush batch if count > 49, append (x, y, z) and *color, increment count.
-void fn_80125A1C(LineBuffer* self, float x, float y, float z, const int* color) { self->Add(x, y, z, *color); }
+void Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(LineBuffer* self, float x, float y, float z, const int* color) { self->Add(x, y, z, *color); }
  extern unsigned int DRAW_SetMode__FUi(unsigned int);
  extern int fn_80013D48(int, void*, void*);
 }

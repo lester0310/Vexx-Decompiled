@@ -19,13 +19,13 @@ void __dt__21CVideoStreamLinkCauseFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022C400(char* self, int flags) {
+void __dt__16CMemoryUnitCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022C444(char* self, int flags) {
+void __dt__22CStatusChangeLinkCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

@@ -5,7 +5,7 @@
 #endif
 extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUi");
 
-extern "C" void *fn_80159910(void *, unsigned int size)
+extern "C" void *New__18CVexxGameAllocatorFUi(void *, unsigned int size)
 {
 #ifndef TARGET_GC
     if (size > std::numeric_limits<unsigned int>::max() - allocator_header_size) throw std::bad_alloc();

@@ -118,7 +118,7 @@ class CFogManager : public CFogManagerFields {
 public:
     virtual void Virtual8();
     virtual void Virtual16();
-    virtual void Disable();  // INFERRED name
+    virtual void Deactivate();  // INFERRED name
 };
 
 class CMaterialManagerFields {
@@ -348,7 +348,7 @@ void CFont::Render(const CLevel* level, int clear) {
     int material = -1;
     if (m_entryListOffset > 0) {
         if (_g_pFogManager)
-            _g_pFogManager->Disable();
+            _g_pFogManager->Deactivate();
         s_view.Apply();
         DRAW_SetMode__FUi(0x05353333);
         for (int i = 0; i < m_entryListOffset; i++) {

@@ -34,7 +34,7 @@ struct CPostEffects {
 
 extern "C" {
 CFullscreenEffect** destroy_up_n__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FPPQ215CPostProcessing17CFullscreenEffectUi(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
-CFullscreenEffect** fn_80230AD0(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
+CFullscreenEffect** find_PPQ215CPostProcessing17CFullscreenEffect_PQ215CPostProcessing17CFullscreenEffect___5x_stdFPPQ215CPostProcessing17CFullscreenEffectPPQ215CPostProcessing17CFullscreenEffectRCPQ215CPostProcessing17CFullscreenEffect(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
 int fn_8007B628(CPostEffects* self, CFullscreenEffect* effect);
 int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect);
 
@@ -99,7 +99,7 @@ int fn_8007B628(CPostEffects* self, CFullscreenEffect* effect) {
 
 // 0x8007B67C: takes an effect from the list without deleting it
 int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect) {
-    CFullscreenEffect** item = fn_80230AD0(self->effects.begin(), self->effects.end(), effect);
+    CFullscreenEffect** item = find_PPQ215CPostProcessing17CFullscreenEffect_PQ215CPostProcessing17CFullscreenEffect___5x_stdFPPQ215CPostProcessing17CFullscreenEffectPPQ215CPostProcessing17CFullscreenEffectRCPQ215CPostProcessing17CFullscreenEffect(self->effects.begin(), self->effects.end(), effect);
     int found = item != self->effects.end();
     if (found)
         self->effects.erase(item);
@@ -108,7 +108,7 @@ int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect) {
 
 // 0x8007B6E4: DeleteEffect
 int DeleteEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(CPostEffects* self, CFullscreenEffect* effect) {
-    CFullscreenEffect** item = fn_80230AD0(self->effects.begin(), self->effects.end(), effect);
+    CFullscreenEffect** item = find_PPQ215CPostProcessing17CFullscreenEffect_PQ215CPostProcessing17CFullscreenEffect___5x_stdFPPQ215CPostProcessing17CFullscreenEffectPPQ215CPostProcessing17CFullscreenEffectRCPQ215CPostProcessing17CFullscreenEffect(self->effects.begin(), self->effects.end(), effect);
     int found = item != self->effects.end();
     if (found) {
         self->effects.erase(item);

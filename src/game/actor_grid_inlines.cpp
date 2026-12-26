@@ -52,7 +52,7 @@ template <> void CSimpleInlineFrontList<CActor, CActorsInSameRenderGridLinks>::p
 
 extern "C" {
 // 0x8023F99C (40 bytes)
-PointerVector* fn_8023F99C(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCQ25x_std24allocator_P10CActorGrid_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {

@@ -10,12 +10,12 @@ public:
 
     CPS2FogManager();
     virtual ~CPS2FogManager();
-    virtual void Enable();
-    virtual void Disable();
-    virtual void unused4();
-    virtual void SetVector(int i, float x, float y, float z, float w);
-    virtual void unused6();
-    virtual void SetVector(int i, const vector4& value);
+    virtual void Activate();
+    virtual void Deactivate();
+    virtual void SetSphere(int i, float x, float y, float z, float w);
+    virtual void SetPlane(int i, float x, float y, float z, float w);
+    virtual void SetSphere(int i, const vector4& value);
+    virtual void SetPlane(int i, const vector4& value);
     virtual void SetRange(float start, float end, float density);
     virtual void SetColor(color c);
 };

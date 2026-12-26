@@ -61,10 +61,10 @@ struct CHealthTable {
 };
 
 // The same, filled when it is made
-extern "C" void fn_80226014(float* first, float* last, const float& value);  // x_std::fill
+extern "C" void fill_Pf_f___5x_stdFPfPfRCf(float* first, float* last, const float& value);  // x_std::fill
 template <int N>
 struct CFilledTable {
-    CFilledTable(float value) { fn_80226014(m_values, m_values + N, value); }
+    CFilledTable(float value) { fill_Pf_f___5x_stdFPfPfRCf(m_values, m_values + N, value); }
 
     float m_values[N];
 };
@@ -141,7 +141,7 @@ public:
     virtual void AdvanceIdleMode(float time);
     virtual void EnterStunnedMode();
     virtual void AdvanceStunnedMode(float time);
-    void ExitStunnedMode();  // slot 179, fn_801CEBB8 in CCreature
+    void ExitStunnedMode();  // slot 179, ExitStunnedMode in CCreature
     virtual void EnterRecoverMode();
     virtual void AdvanceRecoverMode(float time);
     virtual void EnterTauntMode();
@@ -280,7 +280,7 @@ public:
     virtual void ExitAttackMode();
     virtual void EnterStunnedMode();
     virtual void AdvanceStunnedMode(float time);
-    void ExitStunnedMode();  // slot 179, fn_801CEBB8 in CCreature
+    void ExitStunnedMode();  // slot 179, ExitStunnedMode in CCreature
     virtual void EnterTauntMode();
     virtual void AdvanceTauntMode(float time);
     virtual void ExitTauntMode();
@@ -999,7 +999,7 @@ public:
     virtual void ExitFlankMode();
     virtual void EnterStunnedMode();
     virtual void AdvanceStunnedMode(float time);
-    void ExitStunnedMode();  // slot 179, fn_801CEBB8 in CCreature
+    void ExitStunnedMode();  // slot 179, ExitStunnedMode in CCreature
     virtual void EnterRecoverMode();
     virtual void AdvanceRecoverMode(float time);
     virtual void ExitRecoverMode();

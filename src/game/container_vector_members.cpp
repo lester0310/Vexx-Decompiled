@@ -45,7 +45,7 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b) { ret
 
 ActorLink* __rf__17safe_ptrCFv(const ActorLink* self) { return self->target; }
 
-LinkRecord* fn_80222B18(x_std::vector<LinkRecord>* self, LinkRecord* position) {
+LinkRecord* erase__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FPQ25CGame23CActorAwaitingLevelLoad(x_std::vector<LinkRecord>* self, LinkRecord* position) {
     erase__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FUiUi(self, position - self->first, 1);
     return position;
 }

@@ -348,8 +348,8 @@ void __dt__20CSphereCollisionPartFv(void* self, int flags) {
 }
 
 extern "C" {
-// 0x80247A4C (52 bytes): fn_80247A4C
-int* fn_80247A4C(int* first, int* last, const int& value) {
+// 0x80247A4C (52 bytes): find_PP7CWidget_P18CTimedDebugMessage___5x_stdFPP7CWidgetPP7CWidgetRCP18CTimedDebugMessage
+int* find_PP7CWidget_P18CTimedDebugMessage___5x_stdFPP7CWidgetPP7CWidgetRCP18CTimedDebugMessage(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
         if (*first == value)
             break;
@@ -559,8 +559,8 @@ void fn_80248504(x_std::vector<char>* self) { self->clear(); }
 }
 
 extern "C" {
-// 0x80248534 (52 bytes): fn_80248534
-Item12* fn_80248534(Item12* first, Item12* last, const int& value) {
+// 0x80248534 (52 bytes): find_PCQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPCQ220CActorInstanceValues12CLevelLookupPCQ220CActorInstanceValues12CLevelLookupRCUi
+Item12* find_PCQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPCQ220CActorInstanceValues12CLevelLookupPCQ220CActorInstanceValues12CLevelLookupRCUi(Item12* first, Item12* last, const int& value) {
     for (; first != last; ++first) {
         if (first->a[0] == value)
             break;
@@ -570,8 +570,8 @@ Item12* fn_80248534(Item12* first, Item12* last, const int& value) {
 }
 
 extern "C" {
-// 0x80248568 (52 bytes): fn_80248568
-Item12* fn_80248568(Item12* first, Item12* last, const int& value) {
+// 0x80248568 (52 bytes): find_PQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPQ220CActorInstanceValues12CLevelLookupPQ220CActorInstanceValues12CLevelLookupRCUi
+Item12* find_PQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPQ220CActorInstanceValues12CLevelLookupPQ220CActorInstanceValues12CLevelLookupRCUi(Item12* first, Item12* last, const int& value) {
     for (; first != last; ++first) {
         if (first->a[0] == value)
             break;
@@ -608,13 +608,13 @@ IntVector* __ct__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry_
 }
 
 extern "C" {
-// 0x80248A60 (72 bytes): fn_80248A60
+// 0x80248A60 (72 bytes): lower_bound_PC10CFileEntry_10CFileEntry_17CFileEntryCompare___5x_stdFPC10CFileEntryPC10CFileEntryRC10CFileEntry17CFileEntryCompare
 struct Range16 {
     int word0, word4;
     unsigned int key;  // 8
     int word12;
 };
-Range16* fn_80248A60(Range16* first, Range16* last, const Range16& value) {
+Range16* lower_bound_PC10CFileEntry_10CFileEntry_17CFileEntryCompare___5x_stdFPC10CFileEntryPC10CFileEntryRC10CFileEntry17CFileEntryCompare(Range16* first, Range16* last, const Range16& value) {
     int count = last - first;
     while (count != 0) {
         int half = static_cast<unsigned int>(count) >> 1;

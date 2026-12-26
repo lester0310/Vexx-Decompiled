@@ -159,7 +159,7 @@ struct FogManagerData { char unknown0[68]; };
 struct CFogManager : FogManagerData {
     virtual void unused1();
     virtual void unused2();
-    virtual void Disable();     // 3, INFERRED
+    virtual void Deactivate();     // 3, INFERRED
 };
 
 extern "C" {

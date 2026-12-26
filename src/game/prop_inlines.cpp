@@ -6,7 +6,7 @@
 extern "C" {
 // 0x80244798 (168 bytes)
 Matrix fn_802213BC(const Matrix* a, const Matrix* b);
-Matrix* fn_80244798(Matrix* self, const Matrix* other) {
+Matrix* __ml__FRC7matrix4RC7matrix4(Matrix* self, const Matrix* other) {
     *self = fn_802213BC(self, other);
     return self;
 }

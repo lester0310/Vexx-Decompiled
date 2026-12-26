@@ -296,7 +296,7 @@ public:
     virtual void PickNewPatrolTarget(const vector3* point);                          // 147
     virtual void PickNewRetreatTarget(const vector3* point);                         // 148
     virtual void HandleEndOfAnimationOverlay();                                      // 149
-    virtual void fn_801CD88C();                                                      // 150: ends the list of overlays
+    virtual void HandleEndOfAnimationOverlayPlayList();                                                      // 150: ends the list of overlays
     virtual int ChooseEvadeAnimationOverlay();                                       // 151
     virtual int ChooseFlankAnimationOverlay();                                       // 152
     virtual int ChooseApproachAnimationOverlay();                                    // 153
@@ -325,7 +325,7 @@ public:
     virtual void ExitFlankMode();                                                    // 176
     virtual void EnterStunnedMode();                                                 // 177
     virtual void AdvanceStunnedMode(float time);                                     // 178
-    virtual void fn_801CEBB8();                                                      // 179: leaves the mode Stunned
+    virtual void ExitStunnedMode();                                                      // 179: leaves the mode Stunned
     virtual void EnterStunFarMode();                                                 // 180
     virtual void AdvanceStunFarMode(float time);                                     // 181
     virtual void ExitStunFarMode();                                                  // 182

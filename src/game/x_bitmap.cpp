@@ -136,8 +136,8 @@ extern void (*CW)();
 extern void (*IR)();
 extern void (*IW)();
 
-// 0x80131610 (968 bytes): fn_80131610
-void fn_80131610() {
+// 0x80131610 (968 bytes): CR_DXT1__Fv
+void CR_DXT1__Fv() {
     // S3TC colour block (8 bytes): two RGB565 end points, then 2-bit indices.
     unsigned int stride = 0;
     if (CR_Y != 0) {
@@ -173,8 +173,8 @@ void fn_80131610() {
     }
 }
 
-// 0x801319D8 (808 bytes): fn_801319D8
-void fn_801319D8() {
+// 0x801319D8 (808 bytes): CR_DXT3__Fv
+void CR_DXT3__Fv() {
     // S3TC block with explicit 4-bit alpha (16 bytes): alpha rows, then colour.
     unsigned int stride = 0;
     if (CR_Y != 0) {
@@ -204,8 +204,8 @@ void fn_801319D8() {
     CR_C |= alpha << 28;
 }
 
-// 0x80131D00 (1412 bytes): fn_80131D00
-void fn_80131D00() {
+// 0x80131D00 (1412 bytes): CR_DXT5__Fv
+void CR_DXT5__Fv() {
     // S3TC block with interpolated 8-bit alpha (16 bytes): two end points and
     // sixteen 3-bit codes, then the colour block.
     unsigned int stride = 0;
@@ -303,22 +303,22 @@ extern PixelFormatInfo SrcFormat;
 extern PixelFormatInfo DstFormat;
 extern char* SrcBitmap;
 extern char* DstBitmap;
-extern void fn_80134234();
-extern void fn_80134254();
-extern void fn_80134278();
-extern void fn_8013429C();
-extern void fn_801342E0();
-extern void fn_8013433C();
-extern void fn_8013436C();
-extern void fn_80134390();
-extern void fn_801343B4();
-extern void fn_80134420();
-extern void fn_80134448();
-extern void fn_801344A4();
-extern void fn_801344C0();
-extern void fn_801344DC();
-extern void fn_801344F8();
-extern void fn_80134518();
+extern void CR_8__Fv();
+extern void CR_16__Fv();
+extern void CR_32__Fv();
+extern void CR_24__Fv();
+extern void CR_I4__Fv();
+extern void CR_I8__Fv();
+extern void CW_16__Fv();
+extern void CW_32__Fv();
+extern void CW_24__Fv();
+extern void IR_8__Fv();
+extern void IR_4__Fv();
+extern void IR_16__Fv();
+extern void IR_24__Fv();
+extern void IR_32__Fv();
+extern void IW_8__Fv();
+extern void IW_4__Fv();
 // Second name for CR_Data: the order of the address loads depends on the
 // symbol, and this one gives retail's order.
 extern int texel_base __asm__("CR_Data");
@@ -348,16 +348,16 @@ void SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc(PixelBitmap* dst, Pixe
         IW_Data = (int)pixels;
     }
     if (dstFormat.entryBits == 16) {
-        CW = fn_8013436C;
+        CW = CW_16__Fv;
     } else if (dstFormat.entryBits == 24) {
-        CW = fn_801343B4;
+        CW = CW_24__Fv;
     } else if (dstFormat.entryBits == 32) {
-        CW = fn_80134390;
+        CW = CW_32__Fv;
     }
     if (dstFormat.indexBits == 4) {
-        IW = fn_80134518;
+        IW = IW_4__Fv;
     } else if (dstFormat.indexBits == 8) {
-        IW = fn_801344F8;
+        IW = IW_8__Fv;
     }
     CR2CW_RDstMask = dstFormat.mask[0];
     CR2CW_GDstMask = dstFormat.mask[1];
@@ -384,42 +384,42 @@ void SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc(PixelBitmap* dst, Pixe
         IR_Data = 0;
     }
     if (srcFormat.entryBits == 8) {
-        CR = fn_80134234;
+        CR = CR_8__Fv;
     } else if (srcFormat.entryBits == 16) {
-        CR = fn_80134254;
+        CR = CR_16__Fv;
     } else if (srcFormat.entryBits == 24) {
-        CR = fn_8013429C;
+        CR = CR_24__Fv;
     } else if (srcFormat.entryBits == 32) {
-        CR = fn_80134278;
+        CR = CR_32__Fv;
     }
     if (srcFormat.indexBits == 4) {
-        IR = fn_80134448;
+        IR = IR_4__Fv;
     } else if (srcFormat.indexBits == 8) {
-        IR = fn_80134420;
+        IR = IR_8__Fv;
     } else if (srcFormat.indexBits == 16) {
-        IR = fn_801344A4;
+        IR = IR_16__Fv;
     } else if (srcFormat.indexBits == 24) {
-        IR = fn_801344C0;
+        IR = IR_24__Fv;
     } else if (srcFormat.indexBits == 32) {
-        IR = fn_801344DC;
+        IR = IR_32__Fv;
     }
     if (srcFormat.id == 46) {
-        IR = fn_801344DC;
-        CR = fn_801342E0;
+        IR = IR_32__Fv;
+        CR = CR_I4__Fv;
     } else if (srcFormat.id == 47) {
-        IR = fn_801344DC;
-        CR = fn_8013433C;
+        IR = IR_32__Fv;
+        CR = CR_I8__Fv;
     }
     // Formats 48 to 52 are S3TC: no alpha or 1-bit, 4-bit alpha, 8-bit alpha.
     if (srcFormat.id == 48) {
-        IR = fn_801344DC;
-        CR = fn_80131610;
+        IR = IR_32__Fv;
+        CR = CR_DXT1__Fv;
     } else if (srcFormat.id == 49 || srcFormat.id == 50) {
-        IR = fn_801344DC;
-        CR = fn_801319D8;
+        IR = IR_32__Fv;
+        CR = CR_DXT3__Fv;
     } else if (srcFormat.id == 51 || srcFormat.id == 52) {
-        IR = fn_801344DC;
-        CR = fn_80131D00;
+        IR = IR_32__Fv;
+        CR = CR_DXT5__Fv;
     }
     CR2CW_RSrcMask = srcFormat.mask[0];
     CR2CW_GSrcMask = srcFormat.mask[1];
@@ -438,8 +438,8 @@ struct x_color_ret {
     unsigned char a;
 };
 
-// 0x80132900 (472 bytes): fn_80132900 — read CLUT color at index.
-x_color_ret fn_80132900(int index) {
+// 0x80132900 (472 bytes): GetClutColor__8x_bitmapFi — read CLUT color at index.
+x_color_ret GetClutColor__8x_bitmapFi(int index) {
     if ((*(unsigned short*)(SrcBitmap + 0x1A) & 4) != 0) {
         int low = index & 31;
         if (low >= 8 && low <= 15) {
@@ -462,8 +462,8 @@ x_color_ret fn_80132900(int index) {
     return c;
 }
 
-// 0x80132AD8 (500 bytes): fn_80132AD8 — read pixel color at (x, y, mip).
-x_color_ret fn_80132AD8(int x, int y, int mip) {
+// 0x80132AD8 (500 bytes): GetPixelColor__8x_bitmapFiii — read pixel color at (x, y, mip).
+x_color_ret GetPixelColor__8x_bitmapFiii(int x, int y, int mip) {
     CR_X = x;
     CR_Y = y;
     char* bmp = SrcBitmap;
@@ -496,9 +496,9 @@ static inline int bitmap_stride(char* bmp, int mip) {
     return *(short*)(bmp + 0x14);
 }
 
-// 0x80132CCC (424 bytes): fn_80132CCC — pack RGBA color into target pixel
+// 0x80132CCC (424 bytes): SetPixelColor__8x_bitmapFii5colori — pack RGBA color into target pixel
 // format using global shift/mask tables and invoke pixel-writer CW.
-void fn_80132CCC(int x, int y, const unsigned int* col, int mip) {
+void SetPixelColor__8x_bitmapFii5colori(int x, int y, const unsigned int* col, int mip) {
     unsigned int c = *col;
     unsigned int r = (c >> 24) & 0xff;
     unsigned int g = (c >> 16) & 0xff;
@@ -549,8 +549,8 @@ static inline void color_to_hue_sat(unsigned int c, float* hue, float* sat) {
     rgb_to_hue_sat((c >> 24) / 255.0f, ((c >> 16) & 0xff) / 255.0f, ((c >> 8) & 0xff) / 255.0f, hue, sat);
 }
 
-// 0x80132E74 (716 bytes): fn_80132E74
-int fn_80132E74(const unsigned int* color, const void* clutArg, void*, int count) {
+// 0x80132E74 (716 bytes): FindBestColorInClut__F5colorP5colorP7vector3i
+int FindBestColorInClut__F5colorP5colorP7vector3i(const unsigned int* color, const void* clutArg, void*, int count) {
     const ClutColor* clut = (const ClutColor*)clutArg;
     unsigned int c = *color;
     float hue, sat;
@@ -619,11 +619,11 @@ extern "C" {
 extern void* mip_alloc(int, const char*, int) __asm__("x_fn_malloc__FiPCci");
 extern void mip_free(void*) __asm__("x_free__FPv");
 extern void fn_8024B818(void*, int, int, int, int, void*, int, int, int);
-extern void mip_resample(void*, const void*, int, int, void*, int, int) __asm__("fn_80133EB8");
-extern int mip_find_color(const void*, const void*, const void*, int) __asm__("fn_80132E74");
-extern MipColor mip_clut_color(int) __asm__("fn_80132900");
-extern void mip_read_pixel(MipPixel*, int, int, int, ...) __asm__("fn_80132AD8");
-extern void mip_put_pixel(int, int, const void*, int) __asm__("fn_80132CCC");
+extern void mip_resample(void*, const void*, int, int, void*, int, int) __asm__("Build32BitMipData__8x_bitmapFPUiiiPUiii");
+extern int mip_find_color(const void*, const void*, const void*, int) __asm__("FindBestColorInClut__F5colorP5colorP7vector3i");
+extern MipColor mip_clut_color(int) __asm__("GetClutColor__8x_bitmapFi");
+extern void mip_read_pixel(MipPixel*, int, int, int, ...) __asm__("GetPixelColor__8x_bitmapFiii");
+extern void mip_put_pixel(int, int, const void*, int) __asm__("SetPixelColor__8x_bitmapFii5colori");
 extern void build_mips(PixelBitmap*, int, int, int, unsigned int*) __asm__("BuildMips__8x_bitmapFiiiPUi");
 unsigned int mipTints[] = {0xff000000, 0x22ff0000, 0xcc770000, 0x999900, 0xffff0000, 0xff00, 0xffffff00, 0x7700aa00};
 }
@@ -867,8 +867,8 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
     }
 }
 
-// 0x80133EB8 (460 bytes): fn_80133EB8 — box-filter RGBA mipmap downsampler.
-void fn_80133EB8(void* self, const unsigned int* src, int srcW, int srcH, unsigned int* dst, int dstW, int dstH) {
+// 0x80133EB8 (460 bytes): Build32BitMipData__8x_bitmapFPUiiiPUiii — box-filter RGBA mipmap downsampler.
+void Build32BitMipData__8x_bitmapFPUiiiPUiii(void* self, const unsigned int* src, int srcW, int srcH, unsigned int* dst, int dstW, int dstH) {
     (void)self;
     int scaleY = srcH / dstH;
     int scaleX = srcW / dstW;
@@ -1013,30 +1013,30 @@ void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(
     p[0x1f] = 0;
 }
 
-// 0x80134234 (32 bytes): fn_80134234
-void fn_80134234() {
+// 0x80134234 (32 bytes): CR_8__Fv
+void CR_8__Fv() {
     unsigned int base = CR_Data;
     CR_C = *(unsigned char*)(base + CR_T);
 }
 
-// 0x80134254 (36 bytes): fn_80134254
-void fn_80134254() {
+// 0x80134254 (36 bytes): CR_16__Fv
+void CR_16__Fv() {
     unsigned int base = CR_Data;
     CR_C = *(unsigned short*)(base + CR_T * 2);
 }
 
-// 0x80134278 (36 bytes): fn_80134278
-void fn_80134278() {
+// 0x80134278 (36 bytes): CR_32__Fv
+void CR_32__Fv() {
     unsigned int base = CR_Data;
     CR_C = *(int*)(base + CR_T * 4);
 }
 
-// 0x8013429C (68 bytes): fn_8013429C — pack the three bytes at
+// 0x8013429C (68 bytes): CR_24__Fv — pack the three bytes at
 // CR_Data + 3 * CR_T into the word CR_C (big-endian byte
 // order: b0 << 16 | b1 << 8 | b2). CR_T/38/3C are declared int in the
-// fn_80134234 block above. The offset-plus-base address form makes ProDG emit
+// CR_8__Fv block above. The offset-plus-base address form makes ProDG emit
 // retail's add r10,r9,r8 (off+base) and the lbzx/lbz pair.
-void fn_8013429C() {
+void CR_24__Fv() {
     unsigned int idx = (unsigned int)CR_T;
     unsigned int off = idx * 3u;
     unsigned char* base = (unsigned char*)CR_Data;
@@ -1046,8 +1046,8 @@ void fn_8013429C() {
         | (unsigned int)p[2]);
 }
 
-// 0x801342E0 (92 bytes): fn_801342E0
-void fn_801342E0() {
+// 0x801342E0 (92 bytes): CR_I4__Fv
+void CR_I4__Fv() {
     int state = CR_T;
     int v;
     if ((state & 1) != 0) {
@@ -1061,50 +1061,50 @@ void fn_801342E0() {
     CR_C = (v << 16) | (v << 8) | v;
 }
 
-// 0x8013433C (48 bytes): fn_8013433C — read byte b at [CR_Data +
+// 0x8013433C (48 bytes): CR_I8__Fv — read byte b at [CR_Data +
 // CR_T], store (b<<16)|(b<<8)|b to CR_C (byte-replicate).
-// CR_T/38/3C are declared int in the fn_80134234 block above.
-void fn_8013433C() {
+// CR_T/38/3C are declared int in the CR_8__Fv block above.
+void CR_I8__Fv() {
     unsigned int base = CR_Data;
     unsigned char b = *(unsigned char*)(base + CR_T);
     CR_C = (b << 16) | (b << 8) | b;
 }
 
-// 0x8013436C (36 bytes): fn_8013436C — array[CW_T] = the low half of CW_C
+// 0x8013436C (36 bytes): CW_16__Fv — array[CW_T] = the low half of CW_C
 // (halfword store at base+index*2; retail add r9,r9,r9; sthx).
-void fn_8013436C() {
+void CW_16__Fv() {
     unsigned int base = CW_Data;
     *(unsigned short*)(base + CW_T * 2) = (unsigned short)CW_C;
 }
 
-// 0x80134390 (36 bytes): fn_80134390 — array[CW_T] = CW_C
+// 0x80134390 (36 bytes): CW_32__Fv — array[CW_T] = CW_C
 // (word store at base+index*4; retail slwi r9,r9,2; stwx).
-void fn_80134390() {
+void CW_32__Fv() {
     unsigned int base = CW_Data;
     *(int*)(base + CW_T * 4) = CW_C;
 }
 
-// 0x801343B4 (108 bytes): fn_801343B4
-void fn_801343B4() {
+// 0x801343B4 (108 bytes): CW_24__Fv
+void CW_24__Fv() {
     ((unsigned char*)(3u * CW_T + CW_Data))[0] = (CW_C & 0xFF0000) >> 16;
     ((unsigned char*)(3u * CW_T + CW_Data))[1] = (CW_C & 0xFF00) >> 8;
     ((unsigned char*)(3u * CW_T + CW_Data))[2] = *(unsigned char*)((char*)&CW_C + 3);
 }
 
-// 0x80134420 (40 bytes): fn_80134420 — read byte b at [IR_Data +
+// 0x80134420 (40 bytes): IR_8__Fv — read byte b at [IR_Data +
 // IR_T], store to IR_I then CR_T. Referencing AC54
 // first makes GCC materialize AC54->r7 / AC34->r11 (retail's assignment); the
 // store scheduler then emits retail's AC34-first order. CR_T/4C/54
-// are declared int in the fn_80134234 block.
-void fn_80134420() {
+// are declared int in the CR_8__Fv block.
+void IR_8__Fv() {
     unsigned int base = IR_Data;
     unsigned char b = *(unsigned char*)(base + IR_T);
     IR_I = b;
     CR_T = b;
 }
 
-// 0x80134448 (92 bytes): fn_80134448
-void fn_80134448() {
+// 0x80134448 (92 bytes): IR_4__Fv
+void IR_4__Fv() {
     int state = IR_T;
     int* out = &IR_I;
     int v;
@@ -1119,32 +1119,32 @@ void fn_80134448() {
     CR_T = IR_I;
 }
 
-// 0x801344A4 (28 bytes): fn_801344A4
-void fn_801344A4() {
+// 0x801344A4 (28 bytes): IR_16__Fv
+void IR_16__Fv() {
     IR_I = IR_T;
     CR_T = IR_T;
 }
 
-// 0x801344C0 (28 bytes): fn_801344C0
-void fn_801344C0() {
+// 0x801344C0 (28 bytes): IR_24__Fv
+void IR_24__Fv() {
     IR_I = IR_T;
     CR_T = IR_T;
 }
 
-// 0x801344DC (28 bytes): fn_801344DC
-void fn_801344DC() {
+// 0x801344DC (28 bytes): IR_32__Fv
+void IR_32__Fv() {
     IR_I = IR_T;
     CR_T = IR_T;
 }
 
-// 0x801344F8 (32 bytes): fn_801344F8
-void fn_801344F8() {
+// 0x801344F8 (32 bytes): IW_8__Fv
+void IW_8__Fv() {
     const char* base = (const char*)(unsigned int)IW_Data;
     *(unsigned char*)(base + IW_T) = (unsigned char)IW_I;
 }
 
-// 0x80134518 (96 bytes): fn_80134518
-void fn_80134518() {
+// 0x80134518 (96 bytes): IW_4__Fv
+void IW_4__Fv() {
     int state = IW_T;
     if ((state & 1) != 0) {
         unsigned char* p = (unsigned char*)IW_Data + (state >> 1);

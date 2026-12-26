@@ -372,7 +372,7 @@ void CPrecisePathFollower::Start(CActor& actor) {
         if (path->m_isAbsolute)
             actor.SetPosition(position);
         actor.SetRotation(rotation);
-        SetValue60(0);
+        SetResetSoon(0);
         if (!m_isSliding)
             actor.m_viewFlags &= ~8;
     }
@@ -503,7 +503,7 @@ void CPrecisePathFollower::AdvanceMovementAlongSlidingPath(CActor& actor, float 
             actor.EditVelocity() *= -m_bounce;
         }
         if (hasHitEnd && !isReleased && m_doesWarpBack) {
-            SetValue60(1);
+            SetResetSoon(1);
             m_useCenter = 1;
         }
     
@@ -538,9 +538,9 @@ void CPrecisePathFollower::AdvanceMovementAlongLiteralPath(CActor& actor, float 
     }
 }
 
-int CPathFollower::Value60() const { return 0; }
+int CPathFollower::ResetSoon() const { return 0; }
 
-void CPathFollower::SetValue60(int) {}
+void CPathFollower::SetResetSoon(int) {}
 
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPathFollower::SetTime(float time) {
@@ -548,9 +548,9 @@ void CPathFollower::SetTime(float time) {
     m_time = time;
 }
 
-int CPrecisePathFollower::Value60() const { return m_value60; }
+int CPrecisePathFollower::ResetSoon() const { return m_resetSoon; }
 
-void CPrecisePathFollower::SetValue60(int value) { m_value60 = value; }
+void CPrecisePathFollower::SetResetSoon(int value) { m_resetSoon = value; }
 
 CPathFollower::~CPathFollower() {}
 
@@ -632,7 +632,7 @@ void CPathFollower::GoToNode(int node) {
 CPrecisePathFollower::CPrecisePathFollower() { SetDefaults(); }
 
 void CPrecisePathFollower::SetDefaults() {
-    m_value60 = 0;
+    m_resetSoon = 0;
     m_useCenter = 0;
     m_isHeightFree = 0;
     m_isSliding = 0;

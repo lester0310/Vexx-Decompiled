@@ -540,7 +540,7 @@ Path* __ct__5CPathFv(Path* self) {
     return self;
 }
 
-void fn_800793BC(PathFields* self, int flags) {
+void __dt__5CPathFv(PathFields* self, int flags) {
     self->table = __vt__5CPath;
     self->name.~String();
     fn_80079128(reinterpret_cast<Path*>(self));

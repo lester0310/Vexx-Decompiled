@@ -68,7 +68,7 @@ struct quaternion;
 extern "C" {
 float x_ModAngle__Ff(float);
 float Length__10quaternionCFv(const quaternion*);
-quaternion fn_8022FEF8(const quaternion&, const quaternion&);  // the product
+quaternion __ml__FRC10quaternionRC10quaternion(const quaternion&, const quaternion&);  // the product
 void __ct__10quaternionFRC7radian3(quaternion*, const radian3&);
 radian3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 }
@@ -97,7 +97,7 @@ struct quaternion {
     }
     void Before(float x_, float y_, float z_, float w_) {
         quaternion q(x_, y_, z_, w_);
-        *this = fn_8022FEF8(q, *this);
+        *this = __ml__FRC10quaternionRC10quaternion(q, *this);
     }
     // The same as __ct__10quaternionFRC7radian3, written out.
     void Turn(const radian3& angles) {

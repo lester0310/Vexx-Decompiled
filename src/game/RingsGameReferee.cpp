@@ -58,7 +58,7 @@ void* __ct__Q28MiniGame12CRingsGameAIFv(void*);
 int x_strcmp__FPCcT0(const char*, const char*);
 float x_frand__Fff(float low, float high);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
-void fn_80226014(float* first, float* last, const float& value);             // x_std::fill
+void fill_Pf_f___5x_stdFPfPfRCf(float* first, float* last, const float& value);             // x_std::fill
 void fn_80253248(CActor** first, CActor** last, CActor* const& value);       // x_std::fill
 void clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(VectorOf<CBaseVexxAI::CStep>*);                             // clear
 void fn_8019FF84(int construct, int priority);
@@ -119,7 +119,7 @@ CRingsGameReferee::CRingsGameReferee() : CMiniGameReferee(3) {
     m_ringCount = 0;
     m_ringsAreGone = 0;
     m_wraithHeart = 0;
-    fn_80226014(m_timeOut, m_timeOut + 4, -1.0f);
+    fill_Pf_f___5x_stdFPfPfRCf(m_timeOut, m_timeOut + 4, -1.0f);
     fn_80253248(m_points, m_points + 6, 0);
     fn_80253248(m_goals, m_goals + 4, 0);
 }

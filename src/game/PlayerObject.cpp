@@ -755,7 +755,7 @@ extern "C" void* __nw__FUi(unsigned int);
 extern "C" void* __ct__8CGameHUDFPC7CCamera(void*, int);
 extern "C" CActor* __ct__19CTextMessageHandlerFv(void*);
 extern "C" void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(CActor*, const char*, color, CActor*, int, int, int, float, const color*, int);
-extern "C" const int& fn_80225DFC(const int&, const int&);
+extern "C" const int& max_i___5x_stdFRCiRCi(const int&, const int&);
 extern "C" void SetHealth__6CActorFfii(CActor*, int, int, float);
 extern "C" void UseGroundInfo__6CActorFi(CActor*, int);
 extern "C" int SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
@@ -847,7 +847,7 @@ void CPlayerObject::Setup() {
     if (Flags__6CLevelCFv(m_level) & 16) {
         GetJinxedCamera()->AddActorToKeepInView(this, 1, 0, 1);
     } else {
-        int health = fn_80225DFC(HealthInHistory(), 1);
+        int health = max_i___5x_stdFRCiRCi(HealthInHistory(), 1);
         SetHealth__6CActorFfii(this, 1, 1, static_cast<float>(health));
         SetHealthInHistory(health);
     }
@@ -941,7 +941,7 @@ struct CFlashTexture {
 };
 extern "C" { extern CFlashTexture lbl_8031CFD8[3]; }
 extern "C" { extern ActorRef m_pSumo__Q26Bosses6CSumo1; }
-extern "C" matrix4& fn_80244798(matrix4* self, const matrix4& other);
+extern "C" matrix4& __ml__FRC7matrix4RC7matrix4(matrix4* self, const matrix4& other);
 extern "C" int PauseScreenActive__11CJinxedGameFv(void*);
 extern "C" void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
 extern "C" void DRAW_SetL2W__FPC7matrix4PC7matrix4(const matrix4*, const matrix4*);
@@ -1002,7 +1002,7 @@ void CPlayerObject::Render() {
                 const float drop = -0.6f;
                 const float angle = -1.5707964f;
                 Translate(world, vector3(side, -(m_height * CActor::GetScale()->y) + drop, 0.0f));
-                fn_80244798(&world, CTurnZ(angle));
+                __ml__FRC7matrix4RC7matrix4(&world, CTurnZ(angle));
             } else {
                 vector3 offset(0.0f, -(m_height * CActor::GetScale()->y), 0.0f);
                 Translate(world, offset);
@@ -7697,7 +7697,7 @@ static inline void SetRotationX(matrix4& m, float angle) {
 static inline void RotateX(matrix4& m, float angle) {
     matrix4 rotation;
     SetRotationX(rotation, angle);
-    fn_80244798(&m, rotation);
+    __ml__FRC7matrix4RC7matrix4(&m, rotation);
 }
 
 // 0x8017E384 (392 bytes)

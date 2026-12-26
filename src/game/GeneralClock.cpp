@@ -2,7 +2,7 @@
 // INFERRED: the file name, from the class.
 // Method names and argument types are from the PS2 release; field names are guesses.
 
-extern "C" const int& fn_80225DFC(const int& a, const int& b);  // the larger one
+extern "C" const int& max_i___5x_stdFRCiRCi(const int& a, const int& b);  // the larger one
 
 class CGeneralClock {
 public:
@@ -69,7 +69,7 @@ int CGeneralClock::AddSeconds(float seconds) {
         float total = time.Seconds() + seconds;
         result = kSeconds;
         if (total < 0.0f) {
-            int whole = fn_80225DFC(static_cast<int>(-total), 1);
+            int whole = max_i___5x_stdFRCiRCi(static_cast<int>(-total), 1);
             int minutes = whole / secondsPerMinute;
             minutes += whole != minutes * secondsPerMinute ? 1 : 0;
             total += minutes * secondsPerMinute;
@@ -182,7 +182,7 @@ int CGeneralClock::AddDays(int days) {
         time.SetDays(time.Days() + days);
     } else if (days < 0) {
         result = kDays;
-        time.SetDays(fn_80225DFC(time.Days() + days, 0));
+        time.SetDays(max_i___5x_stdFRCiRCi(time.Days() + days, 0));
     }
     return result;
 }

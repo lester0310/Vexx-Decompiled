@@ -370,9 +370,9 @@ void erase__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActor(C
 void fn_80225FB4(CLevelList<CActor*>*, CActor**, CActor* const&);           // insert
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(CLevelList<CActor*>*, CActor* const&);
 void swapActors(CLevelList<CActor*>&, CLevelList<CActor*>&);
-const unsigned int& fn_80225DFC(const unsigned int&, const unsigned int&);      // max
+const unsigned int& max_i___5x_stdFRCiRCi(const unsigned int&, const unsigned int&);      // max
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
-void fn_80226014(float* first, float* last, const float& value);        // fill
+void fill_Pf_f___5x_stdFPfPfRCf(float* first, float* last, const float& value);        // fill
 void popActorMaker(CLevelList<ActorMaker>*);
 void eraseCamera(CLevelList<CCamera*>*, CCamera**);
 void eraseMicrophone(CLevelList<CMicrophone*>*, CMicrophone**);
@@ -433,7 +433,7 @@ void UpdatePerformanceGroups__6CLevelFf(CLevel*, float);            // CLevel::U
 void UpdateClock__6CLevelFf(CLevel*, float);            // CLevel::UpdateClock
 void CleanUp__6CLevelFv(CLevel*);                   // CLevel::CleanUp
 void CLevel_BeginDeferredRender(CLevel*);
-void fn_8005149C(CLevel*);                   // CLevel::EndDeferredRender
+void EndDeferredRender__6CLevelFv(CLevel*);                   // CLevel::EndDeferredRender
 void TurnOnFog__6CLevelFv(CLevel*);                   // CLevel::TurnOnFog
 void TurnOffFog__6CLevelFv(CLevel*);                   // CLevel::TurnOffFog
 void RenderFogPostEffect__6CLevelFP7CCamera(CLevel*, CCamera*);          // CLevel::RenderFogPostEffect
@@ -446,10 +446,10 @@ void CLevel_FinishPostRenderSpecialEffectsAfterOverlays(CLevel*);
 void EndRender__6CLevelFP7CCamera(CLevel*, CCamera*);          // CLevel::EndRender
 int RenderProps__6CLevelFP7CCamera(CLevel*, CCamera*);           // CLevel::RenderProps
 void fn_8005124C(CLevel*, CActor*);
-int fn_80051290(CLevel*, CActor**& it, const QuickVector<CActor*>&);
-int fn_80051328(CLevel*, const QuickVector<CActor*>&);
-int fn_80051390(CLevel*, CActor**& it, const QuickVector<CActor*>&);
-void fn_80051430(CLevel*, int& pending);
+int RenderInPortalFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, const QuickVector<CActor*>&);
+int RenderInPortalActors__6CLevelFR22CQuickVector_P6CActor_(CLevel*, const QuickVector<CActor*>&);
+int RenderInPortalLastActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, const QuickVector<CActor*>&);
+void StartNewDeferredRenderPhase__6CLevelFRi(CLevel*, int& pending);
 void CLevel_GetCurrentCameraMatrix(CLevel*, Matrix4&);
 void CAlphaManager_SetBlinkingStatus(AlphaManager*, int);
 void Render__13CAlphaManagerFRC7matrix4(AlphaManager*, const Matrix4&);
@@ -529,7 +529,7 @@ CCamera* AddMenuCamera__6CLevelFv(CLevel*);
 CMicrophone* AddMenuMicrophone__6CLevelFv(CLevel*);
 int FindRenderReferencePoint__6CLevelCFR7vector3P7CCamera(const CLevel*, vector3&, const CCamera*);
 void ListAllRenderingActors__6CLevelCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_(const CLevel*, QuickVector<CActor*>& normal, QuickVector<CActor*>& special);
-int fn_8004BD08(CLevel*, CActor**& it, const QuickVector<CActor*>&);
+int RenderFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, const QuickVector<CActor*>&);
 int fn_8004BE60(CLevel*, const QuickVector<CActor*>&);
 int fn_8004BF88(CLevel*, CActor**& it, const QuickVector<CActor*>&);
 int fn_8004C264(CLevel*, CActor**& it, const QuickVector<CActor*>&);
@@ -678,7 +678,7 @@ inline void SetActorId(CLevel* level, CActor* actor) {
     if (id) {
         CLevelList<CActor*>& actors = level->m_actorsByNumber;
         if (id >= actors.Reserved())
-            fn_80224BCC(&actors, fn_80225DFC(id + 1, 1000));
+            fn_80224BCC(&actors, max_i___5x_stdFRCiRCi(id + 1, 1000));
         if (id >= actors.Count())
             fn_80225038(&actors, id + 1, ActorSlot());
         actors[id] = actor;
@@ -875,7 +875,7 @@ void fn_80225B54(ActorPtr* first, ActorPtr* last, CActor* const& value);    // x
 }
 template <int N> inline void Fill(ActorPtr (&links)[N], CActor* value) { fn_80225B54(links, links + N, value); }
 extern "C" {
-void fn_802256D4(CExpensiveTask*);                                           // CExpensiveTask::Delete
+void CleanUp__Q26CLevel9CTaskInfoFv(CExpensiveTask*);                                           // CExpensiveTask::Delete
 void Initialize__6CLevelFv(CLevel*);
 void DeleteProps__6CLevelFv(CLevel*);
 void RemoveMemoryUnitCallbacks__20CMemoryUnitLinkEventFP6CLevel(CLevel*);
@@ -935,7 +935,7 @@ void Reset__6CLevelFv(LevelObject* level) {
     level->m_wasJustLoaded = 0;
     level->unknown824 = 0;
     while (!level->m_expensiveTasks.IsEmpty()) {
-        fn_802256D4(&level->m_expensiveTasks.Back());
+        CleanUp__Q26CLevel9CTaskInfoFv(&level->m_expensiveTasks.Back());
         level->m_expensiveTasks.pop_back();
     }
     level->m_id = 0;
@@ -1583,7 +1583,7 @@ void Update__6CLevelFf(CLevel* level, float seconds) {
         times[1] = realSeconds * level->m_timeWarpDuration;
         times[2] = realSeconds;
     } else {
-        fn_80226014(times, times + 3, realSeconds);
+        fill_Pf_f___5x_stdFPfPfRCf(times, times + 3, realSeconds);
     }
     level->m_updateTime = levelSeconds;
     level->m_time += levelSeconds;
@@ -1814,7 +1814,7 @@ void Render__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
         TurnOnFog__6CLevelFv(level);
         CLevel_BeginDeferredRender(level);
         RenderActorsAndProps__6CLevelFP7CCamera(level, camera);
-        fn_8005149C(level);
+        EndDeferredRender__6CLevelFv(level);
         RenderPortals__6CLevelFP7CCamera(level, camera);
         Apply__4CFogCFv(&fog);
         _g_pFogManager->TurnOn();
@@ -1839,19 +1839,19 @@ void RenderActorsAndProps__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
         push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&level->m_renderingActors, 0);
         CActor** next = lists.special->first;
         int pending = 0;
-        pending = fn_8004BD08(level, next, *lists.special);
-        fn_80051430(level, pending);
+        pending = RenderFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(level, next, *lists.special);
+        StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
         fn_800E7A60(level->m_portalManager, camera);
         pending = 0;
-        fn_80051430(level, pending);
-        fn_80051430(level, pending);
+        StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
+        StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
         if (fn_8004BE60(level, *lists.normal))
             pending = 1;
         if (RenderProps__6CLevelFP7CCamera(level, camera))
             pending = 1;
         _g_pMaterialManager->DeferredRender(1, 0);
         pending = fn_8004BF88(level, next, *lists.special);
-        fn_80051430(level, pending);
+        StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
         pending = fn_8004C264(level, next, *lists.special);
         CActor** end = level->m_renderedActors.End();
         for (CActor** it = level->m_renderedActors.Begin(); it != end; ++it) {
@@ -1863,23 +1863,23 @@ void RenderActorsAndProps__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
         RenderLists lists = Collect(level, camera, 1);
         CActor** next = lists.special->first;
         int pending = 0;
-        pending = fn_80051290(level, next, *lists.special);
-        fn_80051430(level, pending);
+        pending = RenderInPortalFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(level, next, *lists.special);
+        StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
         fn_800E7A60(level->m_portalManager, camera);
         pending = 0;
-        fn_80051430(level, pending);
-        fn_80051430(level, pending);
-        if (fn_80051328(level, *lists.normal))
+        StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
+        StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
+        if (RenderInPortalActors__6CLevelFR22CQuickVector_P6CActor_(level, *lists.normal))
             pending = 1;
         if (RenderProps__6CLevelFP7CCamera(level, camera))
             pending = 1;
-        fn_80051430(level, pending);
-        pending = fn_80051390(level, next, *lists.special);
+        StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
+        pending = RenderInPortalLastActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(level, next, *lists.special);
     }
 }
 
 // CLevel::RenderInPortalActors by the PS2 list: the actors with an order below 0
-int fn_8004BD08(CLevel* level, CActor**& it, const QuickVector<CActor*>& actors) {
+int RenderFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel* level, CActor**& it, const QuickVector<CActor*>& actors) {
     CActor** end = actors.last;
     int rendered = 0;
     while (it != end) {
@@ -1924,7 +1924,7 @@ int fn_8004BF88(CLevel* level, CActor**& it, const QuickVector<CActor*>& actors)
         ++it;
         rendered = 1;
     }
-    fn_80051430(level, rendered);
+    StartNewDeferredRenderPhase__6CLevelFRi(level, rendered);
     _g_pMaterialManager->word12568 = 0;
     return rendered;
 }

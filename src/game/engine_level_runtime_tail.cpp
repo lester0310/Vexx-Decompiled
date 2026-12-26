@@ -117,7 +117,7 @@ void __dt__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdo
 
 int* erase__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__FPP17CCountdownDisplay(IntVector* self, int* position) { return self->erase(position); }
 
-int* fn_80255ADC(int* first, int* last, const int& value) { return Find(first, last, value); }
+int* find_PP17CCountdownDisplay_P17CCountdownDisplay___5x_stdFPP17CCountdownDisplayPP17CCountdownDisplayRCP17CCountdownDisplay(int* first, int* last, const int& value) { return Find(first, last, value); }
 
 x_std::vector<int>* __ct__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__FRCQ25x_std31allocator_P17CCountdownDisplay_(IntVector* self) { return self->init(); }
 
@@ -207,7 +207,7 @@ void pop_back__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std
 // Name INFERRED (not recovered): describes what the code does.
 void __dt__15CStaticMeshBaseFv(void* self) { __dt__5CMeshFv(self); }
 
-const unsigned char& fn_8025662C(const unsigned char& a, const unsigned char& b) { return a < b ? b : a; }
+const unsigned char& max_Uc___5x_stdFRCUcRCUc(const unsigned char& a, const unsigned char& b) { return a < b ? b : a; }
 
 void reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(VectorVector* self, unsigned int count) { self->reserve(count); }
 
@@ -250,7 +250,7 @@ void push_back__Q25x_std32vector_f_Q25x_std12allocator_f__FRCf(FloatVector* self
     self->append(value);
 }
 
-void fn_80256D48(LinkList* self, int flags) {
+void __dt__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___Fv(LinkList* self, int flags) {
     self->clear();
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

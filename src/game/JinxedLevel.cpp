@@ -145,7 +145,7 @@ struct ControllerMessage {
 
 extern "C" {
 int x_printf__FPCce(const char*, ...);
-const int& fn_80225DFC(const int&, const int&);  // x_min
+const int& max_i___5x_stdFRCiRCi(const int&, const int&);  // x_min
 void EnableParticleSystem__6CLevelFv(CLevel*);                       // CLevel::EnableParticleSystem
 void SetMemory__15CParticleSystemFP21CParticleSystemMemory(void*, int);
 void Setup__6CLevelFv(CLevel*);         // CLevel::Setup
@@ -327,8 +327,8 @@ void EnableParticleSystem__12CJinxedLevelFv(CJinxedLevel* self) {
     if (properties.m_particleLimit <= 0) properties.m_particleLimit = limits.particles;
     if (properties.m_swooshLimit <= 0) properties.m_swooshLimit = limits.swooshPoints;
     if (world) {
-        properties.m_particleLimit = fn_80225DFC(properties.m_particleLimit, limits.particles);
-        properties.m_swooshLimit = fn_80225DFC(properties.m_swooshLimit, limits.swooshPoints);
+        properties.m_particleLimit = max_i___5x_stdFRCiRCi(properties.m_particleLimit, limits.particles);
+        properties.m_swooshLimit = max_i___5x_stdFRCiRCi(properties.m_swooshLimit, limits.swooshPoints);
     }
     x_printf__FPCce("Particle limits: %i particles, %i swoosh points\n", properties.m_particleLimit, properties.m_swooshLimit);
     EnableParticleSystem__6CLevelFv(self);

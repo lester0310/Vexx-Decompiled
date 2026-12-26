@@ -201,8 +201,7 @@ int CCompiledTextFileParser::GetNext() {
     return result;
 }
 
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-int CPlainTextFileParser::LineNumber() const { return 0; }
+int CPlainTextFileParser::IsCompiled() const { return 0; }
 
 const char* CPlainTextFileParser::FileName() const {
     const char* name;
@@ -291,8 +290,7 @@ int CPlainTextFileParser::GetBoolean(const char* name, unsigned char* value) { r
 // Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::GetInteger(const char* name, int* value) { return *this == name && GetInteger(value); }
 
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-int CCompiledTextFileParser::LineNumber() const { return 1; }
+int CCompiledTextFileParser::IsCompiled() const { return 1; }
 
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 const char* CCompiledTextFileParser::FileName() const {

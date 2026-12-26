@@ -55,4 +55,18 @@ Corrected: 0x80255000 is `CActorList<CBlastBug>::Erase`, and 0x802551F8 the one 
 
 The scripts are `loop.py` (with `vote.py`, `callers.py`, `body.py`) in `analysis-notes/runs/joins-tools`. Each round of names gives new anchors: run it again after more names.
 
-Next: a second round of this, the static initializers (20 small functions that call `fn(1, 0xFFFF)`), and the functions of `PredefinedLinkCauses`.
+### 881 lost PS2 names, and 216 more names here
+
+The table of the PS2 functions (`analysis-notes/runs/root-data/vexx_ps2_funcs.tsv`) had 881 functions called "DEFAULT". The table came from the text of `readelf`, which writes the binding of these functions as
+`<processor specific>`, and the space moved the columns. `tools/names/read_ps2_symbols.py` reads the symbol table itself. **Run it with `--write` once in every work tree:** the table is in a folder that Git does not keep.
+Among the lost names are all small templates (`max<i>__5x_stdFRCiRCi`, `find<...>`, `fill<...>`, `UNREF<...>`) and many `Make` functions and destructors.
+
+- **Method tables, slot by slot** (`vt.py`): many PS2 tables have one more word at the start. The shift is taken from the slots that are known on both sides. `verify_names.py --suggest` does not do this for tables with few known slots: it crossed
+  `CSoundLinkCause` with `CDamagedLinkCause` and `CPlatformLinkCause` with `CFocusLinkCause`. Do not take its "table" rows for such classes without reading them.
+- **Constructors:** the table that a function stores names its class; the function that allocates and calls it is `Make`. Where two makers differ in one number, the PS2 code tells which is which (`MakeForDropping` passes 0).
+- **`x_bitmap`:** all readers and writers of pixels stand in the PS2 order without a gap (`CR_8` to `IW_4`).
+- Method names in the sources follow: `CNavLink::IsTwoWay`, `IsNavigable`, `IsObstructedType`, `IsNegotiated`, `LastType`, `CParticle::GetEmittedCount`, `GetActor`, `IsFollowingActor`, `CPathFollower::ResetSoon`.
+- For a second look: 0x8005E854 stores the table of `CDamagedLinkCause` and must be its constructor, but the name is in `rejected.tsv` from 2026-12-25.
+- Names of the PS2 build with `@` or `$` (types without a name) are left out.
+
+Next: the method tables without a name (0x802AD388 is `CBoxRegion`, 0x802ACA28 `CSplitRegion`, 0x802ACD48 `CComplexRegion`, by their constructors), and another round of `loop.py`.

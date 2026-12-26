@@ -17,7 +17,7 @@ extern const CActorModeInfo m_ModeTable__6CShark[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern const float lbl_802831A4;  // 0.5
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
-matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("fn_80244798");
+matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
 void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
 void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts the function of the bone. INFERRED

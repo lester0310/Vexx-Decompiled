@@ -21,7 +21,7 @@ void reserve__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FUi(
 
 DEFINE_RESOURCE_WAIT(fn_80221800, lbl_802592AC)
 
-DEFINE_RESOURCE_DATA(fn_80221900, fn_80221800)
+DEFINE_RESOURCE_DATA(LookUp__42TResourceManager_Q24Anim15CSkeletonStream_FUi, fn_80221800)
 
 DEFINE_RESOURCE_WAIT(fn_802219D0, lbl_802592AC)
 

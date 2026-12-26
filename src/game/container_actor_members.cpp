@@ -5,7 +5,7 @@ x_std::list<int>::iterator fn_8022339C(x_std::list<int>* self) { return x_std::l
 
 void UNREF__FRCPCc() {}
 
-void fn_802233B0() {}
+void UNREF_b___FRCb() {}
 
 void push_back__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FRC16CLookAheadBuffer(x_std::vector<ResourceEntry>* self, const ResourceEntry& value) {
     if (self->capacity <= self->last)
@@ -129,7 +129,7 @@ void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(x_std:
 
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80224860(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_80224984(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
@@ -172,7 +172,7 @@ State** fn_802256C0(State** self) {
     return self;
 }
 
-void fn_802256D4(VirtualHolder* self) {
+void CleanUp__Q26CLevel9CTaskInfoFv(VirtualHolder* self) {
     if (self->owned) {
         delete self->object;
         self->object = 0;

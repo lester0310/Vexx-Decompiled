@@ -106,7 +106,7 @@ public:
     int Load(CTextFile* source);
     int IsReady() const;
     virtual const char* FileName() const;
-    virtual int LineNumber() const;
+    virtual int IsCompiled() const;
     virtual int IsDone() const;
     virtual int GetNext();
     virtual int Indentation() const;
@@ -192,7 +192,7 @@ public:
     virtual ~CCompiledTextFileParser();
     void Close();
     virtual const char* FileName() const;
-    virtual int LineNumber() const;
+    virtual int IsCompiled() const;
     virtual int GetNext();
     int OpenFile(const char* name, int offset);
     int OpenStream(const void* stream, int length);

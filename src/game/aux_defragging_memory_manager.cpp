@@ -51,7 +51,7 @@ struct DefragBlockInfo {
 };
 static inline DefragBlockInfo* block_at(void* it) { return *(DefragBlockInfo**)((char*)it + 8); }
 extern DefragIter fn_8024ADC4_sret(void*, DefragIter, void*, ...) __asm__("insert__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorRCP10CAllocNode");
-extern void fn_8024ACFC(void*);
+extern void UNREF_10CAllocNode___FRC10CAllocNode(void*);
 extern void begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(void*, void*, ...);
 extern void fn_8024AEFC(void*, void*, ...);
 extern void x_printf__FPCce(const char*, ...);
@@ -127,7 +127,7 @@ extern "C" {
     extern DefragListIter defrag_end(void*, ...) __asm__("fn_8024ADB8");
     extern DefragListIter defrag_erase(void*, DefragListIter, ...) __asm__("CombineNodes__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
     extern void defrag_push(void*, DefragBlock* const&) __asm__("push_back__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCP10CAllocNode");
-    extern void defrag_check(void*) __asm__("fn_8024ACFC");
+    extern void defrag_check(void*) __asm__("UNREF_10CAllocNode___FRC10CAllocNode");
     extern DefragListIter defrag_merge_b(void*, DefragListIter, ...) __asm__("fn_8012D0B0");
     extern void* defrag_alloc_pool(int, int, const char*, int) __asm__("fn_80143708");
 }
@@ -186,7 +186,7 @@ void* fn_8012CD28(void* out, void* self, void** iterPtr, unsigned int size, void
         insertPos.node = nextNode;
         DefragIter inserted = fn_8024ADC4_sret((char*)self + 24, insertPos, (newBlk->size = size, &newBlk));
         *blk = DefragBlockInfo(blk->size - size, blk->ptr, 0, 0, 0, 0);
-        fn_8024ACFC(blk);
+        UNREF_10CAllocNode___FRC10CAllocNode(blk);
         *(void**)out = inserted.node;
     }
     return out;
@@ -203,7 +203,7 @@ void fn_8012CE94(void* self) {
     while (fn_8024AEFC(&end, (char*)self + 24), list_iter_neq(it, end)) {
         char* item = *(char**)((char*)it + 8);
         if (*(int*)(item + 20) == 0) {
-            fn_8024ACFC(item);
+            UNREF_10CAllocNode___FRC10CAllocNode(item);
         }
         it = *(void**)it;
     }
@@ -389,7 +389,7 @@ void* fn_8012D754(void* out, void* self, unsigned int reqSize) {
     while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
         char* blk = *(char**)((char*)it + 8);
         if (*(int*)(blk + 20) == 0) {
-            fn_8024ACFC(blk);
+            UNREF_10CAllocNode___FRC10CAllocNode(blk);
             unsigned int sz = **(unsigned int**)((char*)it + 8);
             if (sz >= reqSize && bestSize > sz) {
                 best = it;

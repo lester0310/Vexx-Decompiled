@@ -21,7 +21,7 @@ public:
     virtual int GetDynamicMaterialIndex();                 // 10
     virtual void SetupToUseMaterial();                     // 11
     virtual void FinishUsingMaterial();                    // 12
-    virtual void fn_80218D28();                            // 13: empty
+    virtual void Unknown13();                              // 13: empty
     virtual void SetTextureForRender(EffectBitmap* bitmap) = 0;  // 14
     static CSnapshotEffect* Alloc(EffectBitmap* bitmap);
     static void CSnapshotEffect::fn_801F467C(int* width, int* height);

@@ -37,11 +37,11 @@ void Load__8x_bitmapFPv(x_bitmap*, x_bitmap*);
 void fn_80134578(x_bitmap*, char* pixels);
 void VRAM_Register__FR8x_bitmap(x_bitmap*);  // makes the texture known to the graphics chip
 void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);
-x_bitmap* fn_8022DCC8();
+x_bitmap* LookUp__27TResourceManager_8x_bitmap_FUi();
 void* fn_8012D2A4(void*, int size, int, int, int);
 CMemoryManager* fn_800AB3D4(void*, CMemoryManager*, void*, int size);
 void __ct__27TResourceManager_8x_bitmap_FR14CMemoryManagerUiPFPCvUiPv_v(void*, CMemoryManager*, int, void (*)(const void*, int, int));
-void fn_8023C37C(void*, int);
+void __dt__27TResourceManager_8x_bitmap_Fv(void*, int);
 void RegisterTextureResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* gResourceMemoryHeap;
 extern char lbl_802AAA20[];  // virtual table of CTexturePAKFileData
@@ -218,7 +218,7 @@ CResourceManager* __ct__23CTextureResourceManagerFR14CMemoryManager(void* storag
 // Destructor
 void __dt__23CTextureResourceManagerFv(ManagerWords* self, int flags) {
     self->table = __vt__23CTextureResourceManager;
-    fn_8023C37C(self, flags);
+    __dt__27TResourceManager_8x_bitmap_Fv(self, flags);
 }
 
 // Takes one texture away from the graphics chip.
@@ -227,7 +227,7 @@ void HandleObjectDeletion__23CTextureResourceManagerFUi(CResourceManager* self, 
 }
 
 // AllocateMemory of CTexturePAKFileData
-int fn_800AD5A0(CPAKFileData* self, int size) {
+int AllocateMemory__Q223CTextureResourceManager19CTexturePAKFileDataFUi(CPAKFileData* self, int size) {
     if (self->data == 0) {
         self->data = static_cast<char*>(__nwa__FUi(size));
         self->size = size;
@@ -245,8 +245,8 @@ void fn_800AD5FC(CPAKFileData* self) {
 }
 
 // The next functions are the methods of a small class that x_files calls for textures. INFERRED
-x_bitmap* fn_800AD640() {
-    x_bitmap* bitmap = fn_8022DCC8();
+x_bitmap* LookUp__23CTextureResourceManagerFUi() {
+    x_bitmap* bitmap = LookUp__27TResourceManager_8x_bitmap_FUi();
     if (!(bitmap->flags & kInPak))
         Load__8x_bitmapFPv(bitmap, bitmap);
     return bitmap;

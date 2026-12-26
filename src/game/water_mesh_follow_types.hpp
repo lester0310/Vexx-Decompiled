@@ -294,7 +294,7 @@ void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CMaterialManager
 void DeferredEnd__16CMaterialManagerFv(CMaterialManager*);                        // DeferredEnd
 void __ct__5CMeshFv(void*);                                    // __ct__5CMeshFv
 void __dt__5CMeshFv(void*, int);                               // __dt__5CMeshFv
-const int& fn_80225DFC(const int&, const int&);             // x_max
+const int& max_i___5x_stdFRCiRCi(const int&, const int&);             // x_max
 extern const char __vt__14CWaterMeshBase[];                           // table of virtual functions of CWaterMeshBase
 }
 

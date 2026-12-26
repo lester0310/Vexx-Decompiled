@@ -218,7 +218,7 @@ void CEmitSimple::Advance(float time) {
                     if (def->IsSet(4) && time - particle->m_SpawnTime > def->m_Lifetime) {
                         KillSimpleParticle(this, particle, def, chunk);
                     } else {
-                        fn_80249F18(this, particle, def, time, chunk);
+                        UpdateSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDeff(this, particle, def, time, chunk);
                     }
                 }
                 particle++;
@@ -308,7 +308,7 @@ void CEmitSimple::RenderSimples() {
         for (SimpleParticleChunk* chunk = m_pChunks; chunk != 0; chunk = chunk->m_pNext) {
             CSimpleParticle* particle = chunk->begin();
             CSimpleParticle* end = chunk->end();
-            for (; particle != end; particle++) fn_8024A4C4(this, particle, def);
+            for (; particle != end; particle++) RenderSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDef(this, particle, def);
         }
         RenderResetSimpleVars__Fv();
     }

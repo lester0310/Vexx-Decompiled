@@ -28,14 +28,13 @@ inline void CParticle::SetRenderDisabled(int disabled) {
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::TellActorWeDied() {}
 
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-inline int CParticle::ChildCount() { return 0; }
+inline int CParticle::GetChildCount() { return 0; }
 
-inline int CParticle::Virtual128() { return 0; }
+inline int CParticle::GetEmittedCount() { return 0; }
 
-inline CActor* CParticle::Virtual144() { return 0; }
+inline CActor* CParticle::GetActor() { return 0; }
 
-inline int CParticle::Virtual152() { return 0; }
+inline int CParticle::IsFollowingActor() { return 0; }
 
 CParticle::CParticle() {
     m_Flags.bits = Bounces;
@@ -70,7 +69,7 @@ inline void CParticle::RemoveParticleReferences() {
     if (parent) {
         if (Is(HasParent))
             --parent->m_ParticleCount;
-        parent->m_ChildCount = parent->ChildCount() - 1;
+        parent->m_ChildCount = parent->GetChildCount() - 1;
         if (parent->m_pChildren == this)
             parent->m_pChildren = m_pNextRoot;
     }
@@ -424,8 +423,8 @@ void CParticle::AdvancePhysics(float time, const matrix4* parent, const vector3*
                 if (m_pParent) {
                     if (m_pParent->m_pDef->IsSet(0x1000))
                         SetVelocity(Velocity() + m_pParent->Velocity());
-                } else if (Virtual144()) {
-                    vector3 velocity = ParticleGetActorVelocity(Virtual144());
+                } else if (GetActor()) {
+                    vector3 velocity = ParticleGetActorVelocity(GetActor());
                     SetVelocity(Velocity() + velocity);
                 }
             }
@@ -1014,7 +1013,7 @@ void CParticle::Spawn(const CSpawnParticle& spawn) {
         m_pPrevList->m_Current = 0;
     }
     m_Flags.Set(0x1000, m_pParent && Is(Bounces));
-    m_Flags.Set(0x800, Virtual144() && Virtual152());
+    m_Flags.Set(0x800, GetActor() && IsFollowingActor());
     m_Flags.Set(IsHeld, m_Flags.IsSet(0x800) || m_Flags.IsSet(0x1000));
     m_Float64 = 0.0f;
     m_Texture = -1;
@@ -1028,9 +1027,9 @@ unsigned int CParticle::CountSiblings() const {
         return 0;
     if (m_pParent->m_pEmitDef && m_pParent->m_pEmitDef->m_Count)
         return m_pParent->m_pEmitDef->m_Count;
-    if (!m_pParent->Virtual128())
-        return m_pParent->ChildCount();
-    return m_pParent->Virtual128();
+    if (!m_pParent->GetEmittedCount())
+        return m_pParent->GetChildCount();
+    return m_pParent->GetEmittedCount();
 }
 
 void CParticle::Place(const vector3& position, const radian3f& angles, float scale) {
@@ -1175,7 +1174,7 @@ void CParticle::AlignDirection() {
 // Ends the particle when its time is over. Returns 1 if it did.
 static inline int CheckLifetime(CParticle* particle, const CPartDef* def) {
     if (particle->Is(CParticle::WaitForChildren) ||
-        (!(particle->Is(CParticle::IsParticle) && static_cast<CEmit*>(particle)->m_pEmitDef && def->IsSet(32) && !particle->Virtual128()) &&
+        (!(particle->Is(CParticle::IsParticle) && static_cast<CEmit*>(particle)->m_pEmitDef && def->IsSet(32) && !particle->GetEmittedCount()) &&
          def->IsSet(4) &&
          ((!def->IsSet(2) && particle->m_Age > particle->m_Lifetime) ||
           (def->IsSet(2) && particle->EffectiveTime() > particle->m_Lifetime)))) {
@@ -1483,7 +1482,7 @@ int CParticle::CollideNonBounce() {
 void CParticle::KillButWaitForChildren() {
     if (Is(IsParticle) && m_pDef->IsSet(8)) {
         CEmit* emit = static_cast<CEmit*>(this);
-        if (ChildCount() || emit->m_ParticleCount) {
+        if (GetChildCount() || emit->m_ParticleCount) {
             for (CParticle* child = emit->m_pChildren; child; child = child->m_pNextRoot) {
                 if (child->Is(IsParticle))
                     child->KillButWaitForChildren();

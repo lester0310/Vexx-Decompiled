@@ -48,7 +48,7 @@ struct CCompareCrc {
     CCompareCrc() { m_values[0] = 0; }
     char m_values[3];  // INFERRED: three objects of one byte. Retail reserves their place first, as for an array
 };
-extern "C" CFileEntry* fn_80248A60(CFileEntry* first, CFileEntry* last, const CFileEntry& value, const CCompareCrc& compare);
+extern "C" CFileEntry* lower_bound_PC10CFileEntry_10CFileEntry_17CFileEntryCompare___5x_stdFPC10CFileEntryPC10CFileEntryRC10CFileEntry17CFileEntryCompare(CFileEntry* first, CFileEntry* last, const CFileEntry& value, const CCompareCrc& compare);
 
 // 0x80126B40 (172 bytes)
 // Gives the index of the entry, or -1.
@@ -58,7 +58,7 @@ int CTreeFile::FindFileByName(const char* name) const {
     CFileEntry* first = m_entries.begin();
     CFileEntry* last = m_entries.end();
     CFileEntry wanted(crc);
-    CFileEntry* entry = fn_80248A60(first, last, wanted, compare);
+    CFileEntry* entry = lower_bound_PC10CFileEntry_10CFileEntry_17CFileEntryCompare___5x_stdFPC10CFileEntryPC10CFileEntryRC10CFileEntry17CFileEntryCompare(first, last, wanted, compare);
     if (entry != m_entries.end() && entry->m_nameCrc == crc) return entry - m_entries.begin();
     return -1;
 }

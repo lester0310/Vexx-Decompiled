@@ -4,7 +4,7 @@
 #include <new>
 #endif
 
-extern "C" void *fn_80159970(void *, unsigned int size, const char *tag, int detail)
+extern "C" void *New__18CVexxGameAllocatorFUiPCci(void *, unsigned int size, const char *tag, int detail)
 {
 #ifndef TARGET_GC
     if (size > std::numeric_limits<unsigned int>::max() - allocator_header_size) throw std::bad_alloc();

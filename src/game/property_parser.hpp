@@ -32,7 +32,7 @@ public:
     CTextFileParser() {}
     virtual ~CTextFileParser() {}
     virtual const char* FileName() const = 0;
-    virtual int LineNumber() const = 0;  // INFERRED name
+    virtual int IsCompiled() const = 0;
     virtual int IsDone() const = 0;
     virtual int GetNext() = 0;
     virtual int Indentation() const = 0;

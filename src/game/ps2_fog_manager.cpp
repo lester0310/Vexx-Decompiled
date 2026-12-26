@@ -60,18 +60,17 @@ void CPS2FogManager::SetColor(color c) {
 CPS2FogManager::~CPS2FogManager() {}
 
 // 0x80204498 (112 bytes)
-void CPS2FogManager::Enable() {
+void CPS2FogManager::Activate() {
     if (IsActive()) {
         fn_80014604(1);
         enabled = 1;
     } else {
-        Disable();
+        Deactivate();
     }
 }
 
 // 0x80204508 (56 bytes)
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-void CPS2FogManager::Disable() {
+void CPS2FogManager::Deactivate() {
     fn_80014604(0);
     enabled = 0;
 }
@@ -104,14 +103,13 @@ void CPS2FogManager::SetRange(float start_, float end_, float density_) {
 }
 
 // 0x80204658 (4 bytes)
-void CPS2FogManager::unused4() {}
+void CPS2FogManager::SetSphere(int, float, float, float, float) {}
 
 // 0x8020465C (28 bytes)
-void CPS2FogManager::SetVector(int i, float x, float y, float z, float w) { vectors[i].Set(x, y, z, w); }
+void CPS2FogManager::SetPlane(int i, float x, float y, float z, float w) { vectors[i].Set(x, y, z, w); }
 
 // 0x80204678 (4 bytes)
-void CPS2FogManager::unused6() {}
+void CPS2FogManager::SetSphere(int, const vector4&) {}
 
 // 0x8020467C (48 bytes)
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-void CPS2FogManager::SetVector(int i, const vector4& value) { vectors[i] = value; }
+void CPS2FogManager::SetPlane(int i, const vector4& value) { vectors[i] = value; }

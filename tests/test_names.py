@@ -89,6 +89,12 @@ class Plan(unittest.TestCase):
         plain = SYMBOLS.replace("Known__6CActorFv", "memset")
         self.refused("already names it", rows, symbols=plain, correct=True)
 
+    def test_two_functions_with_the_same_old_name(self):
+        symbols = "".join("CParser::Get = .text:0x8000000%d; // type:function size:0x4 scope:local\n" % i for i in (0, 4))
+        rows = [{"address": "0x80000000", "name": "Get__7CParserFPi"}]
+        with self.assertRaisesRegex(rename.NameErrors, "more than one function has the old name"):
+            rename.plan(rows, symbols, [], {}, correct=True, reviewed={"0x80000000": "x"})
+
     def test_a_reviewed_function(self):
         plain = SYMBOLS.replace("Known__6CActorFv", "Exit")
         rows = [row("0x80000010", "Taken"), row("0x80000030", "exit")]

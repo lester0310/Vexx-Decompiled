@@ -80,8 +80,8 @@ CLevel* TopmostLevel__5CGameCFUiii(CJinxedGame*, unsigned int, int, int);
 unsigned int ActorCount(const ActorList*) __asm__("size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
 
 // Functions of the standard templates
-void Fill(float* first, float* last, const float& value) __asm__("fn_80226014");
-const int& Smallest(const int& a, const int& b) __asm__("fn_8022F1F8");
+void Fill(float* first, float* last, const float& value) __asm__("fill_Pf_f___5x_stdFPfPfRCf");
+const int& Smallest(const int& a, const int& b) __asm__("min_i___5x_stdFRCiRCi");
 const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
 CPowerBar::CGain* CopyGains(const CPowerBar::CGain* first, const CPowerBar::CGain* last, CPowerBar::CGain* to) __asm__("fn_8024FB5C");
 CPowerBar::CGain* CopyGainsBackward(const CPowerBar::CGain* first, const CPowerBar::CGain* last, CPowerBar::CGain* end) __asm__("fn_8024FB8C");

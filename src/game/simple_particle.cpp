@@ -72,7 +72,7 @@ inline x_color WithAlpha(x_color color, unsigned char alpha) {
 
 extern "C" {
 // Draw one quad, the first with a part of the texture and the second with all of it.
-void fn_801F8364(const matrix4& matrix, const x_color& color, const vector2& leftBottom, const vector2& rightBottom,
+void RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2(const matrix4& matrix, const x_color& color, const vector2& leftBottom, const vector2& rightBottom,
                  const vector2& rightTop, const vector2& leftTop, const vector2& first, const vector2& last);
 void fn_801F84DC(const matrix4& matrix, const x_color& color, const vector2& leftBottom, const vector2& rightBottom,
                  const vector2& rightTop, const vector2& leftTop);
@@ -119,7 +119,7 @@ void fn_80249334(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, fl
     particle->m_RollSpeed = def->RotationSpeed().z + Random(def->RotationSpeedRandom().z);
     ++def->m_ParticleCount;
     ++self->m_pSystem->m_SimpleParticles;
-    self->m_EmittedCount = self->Virtual128() + 1;
+    self->m_EmittedCount = self->GetEmittedCount() + 1;
     ++self->m_ParticleCount;
     particle->m_Color = WithAlpha(def->m_Colors[0], static_cast<unsigned char>(self->m_Alpha));
     if (def->m_TextureCount > 1) {
@@ -174,7 +174,7 @@ void KillSimpleParticle(CEmitSimple* self, CSimpleParticle* particle, CPartDef* 
 }
 
 // Moves one particle, and changes its size, alpha and texture.
-void fn_80249F18(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, float time, SimpleParticleChunk* chunk) {
+void UpdateSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDeff(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, float time, SimpleParticleChunk* chunk) {
     float step = time - particle->m_Float64;
     if (step < 0.0f)
         step = 0.0f;
@@ -293,7 +293,7 @@ void fn_80249F18(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, fl
 }
 
 // Draws one particle.
-void fn_8024A4C4(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def) {
+void RenderSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDef(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def) {
     if (!particle->m_Flags.IsSet(CParticle::IsAlive))
         return;
     if (self->System()->IsOutside(particle->CopyOfPosition(), particle->Scale().z * 1.4142f))
@@ -414,7 +414,7 @@ void fn_8024A4C4(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def) {
     int frames = def->m_FrameShift * def->m_FrameShift;
     if (frames > 1) {
         const TextureRect& rect = def->m_pFrameRects[particle->m_LastTexture & (frames - 1)];
-        fn_801F8364(matrix, particle->m_Color, leftBottom, rightBottom, rightTop, leftTop, vector2(rect.left, rect.top),
+        RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2(matrix, particle->m_Color, leftBottom, rightBottom, rightTop, leftTop, vector2(rect.left, rect.top),
                     vector2(rect.right, rect.bottom));
     } else {
         fn_801F84DC(matrix, particle->m_Color, leftBottom, rightBottom, rightTop, leftTop);

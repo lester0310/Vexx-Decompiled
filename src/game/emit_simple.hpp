@@ -51,8 +51,8 @@ extern "C" {
 // simple_particle.cpp
 void fn_80249334(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, float time, int hasMatrix, const matrix4* spawnMatrix);
 void KillSimpleParticle(CEmitSimple* emitter, CSimpleParticle* particle, CPartDef* def, SimpleParticleChunk* chunk);
-void fn_80249F18(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, float time, SimpleParticleChunk* chunk);
-void fn_8024A4C4(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def);
+void UpdateSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDeff(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, float time, SimpleParticleChunk* chunk);
+void RenderSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDef(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def);
 }
 
 #endif

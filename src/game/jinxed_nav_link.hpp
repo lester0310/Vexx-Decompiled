@@ -6,8 +6,8 @@
 // CJinxedNavLink: a connection between two places of the navigation graph, with the rules of this game
 class CJinxedNavLink : public CNavLink {
 public:
-    virtual int Slot2();
-    virtual int Slot6();
+    virtual int IsTwoWay();
+    virtual int LastType();
 };
 
 #endif

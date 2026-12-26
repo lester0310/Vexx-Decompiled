@@ -69,7 +69,7 @@ void fn_801F856C(MeshNode* self, int flags) {
     if (self->subsets) delete[] self->subsets;
     self->buckets = 0;
     self->subsets = 0;
-    fn_801FA53C(self);
+    Initialize__Q219CStaticMeshResource11OctTreeNodeFv(self);
     if (flags & 1) __builtin_delete(self);
 }
 
@@ -532,7 +532,7 @@ void fn_801FA51C(MeshSubset* self) {
     self->hidden = 0;
 }
 
-void fn_801FA53C(MeshNode* self) {
+void Initialize__Q219CStaticMeshResource11OctTreeNodeFv(MeshNode* self) {
     x_memset__FPvii(self->children, 0, sizeof(self->children));
     x_memset__FPvii(&self->low, 0, sizeof(self->low) + sizeof(self->high));
     x_memset__FPvii(&self->sphere, 0, sizeof(self->sphere));

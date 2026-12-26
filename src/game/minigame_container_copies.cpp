@@ -311,9 +311,9 @@ void __dt__13CTextIteratorFv(RouteActor* self, int flags) {
     __dt__6CActorFv(self, flags);
 }
 
-void fn_802532B8(int* first, int* last) { Reverse(first, last); }
+void reverse_PUi___5x_stdFPUiPUi(int* first, int* last) { Reverse(first, last); }
 
-void fn_802532F8(int* first, int* last) {
+void random_shuffle_PUi_22CRandomNumberGenerator___5x_stdFPUiPUiR22CRandomNumberGenerator(int* first, int* last) {
     for (unsigned int count = last - first; count > 1; ++first) {
         --count;
         int* other = first + x_rand2(0, count);
@@ -325,7 +325,7 @@ void ReserveMessages(IntVector* self, unsigned int count) { self->reserve(count)
 
 int* erase__Q25x_std68vector_P16CVexxTextMessage_Q25x_std30allocator_P16CVexxTextMessage__FPP16CVexxTextMessage(IntVector* self, int* position) { return self->erase(position); }
 
-int* fn_80253518(int* first, int* last, const int& value) { return Find(first, last, value); }
+int* find_PP16CVexxTextMessage_P16CVexxTextMessage___5x_stdFPP16CVexxTextMessagePP16CVexxTextMessageRCP16CVexxTextMessage(int* first, int* last, const int& value) { return Find(first, last, value); }
 
 void PopBackMessage(IntVector* self) { self->pop_back(); }
 

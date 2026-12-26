@@ -87,12 +87,12 @@ public:
     virtual void GoToNode(int node);                                           // 10
     virtual void SetDirectionTowardsNode(int node);                            // 11
     virtual int ParseProperty(CTextFileParser& parser);                        // 12
-    virtual int Value60() const;                                               // 13
+    virtual int ResetSoon() const;                                               // 13
     virtual void SetPath(CBasePath* path);                                     // 14
     virtual int SetPathByName(const char* name, const CLevel& level);          // 15
     virtual void SetTime(float time);                                          // 16
     virtual void SetStopNode(int node);                                        // 17
-    virtual void SetValue60(int value);                                        // 18
+    virtual void SetResetSoon(int value);                                        // 18
     virtual void Reset();                                                      // 19
     virtual void Start(CActor& actor) = 0;                                     // 20
     virtual void Advance(float dt) = 0;                                        // 21
@@ -153,10 +153,10 @@ public:
     CPrecisePathFollower();
     virtual ~CPrecisePathFollower();
     virtual int ParseProperty(CTextFileParser& parser);
-    virtual int Value60() const;
+    virtual int ResetSoon() const;
     virtual void SetPath(CBasePath* path);
     virtual void SetTime(float time);
-    virtual void SetValue60(int value);
+    virtual void SetResetSoon(int value);
     virtual void Start(CActor& actor);
     virtual void Advance(float dt);
     virtual void AdvanceActor(CActor& actor, float dt, const vector3* offset);
@@ -167,7 +167,7 @@ public:
     void AdvanceMovementAlongLiteralPath(CActor& actor, float dt, const vector3* offset);
 
     int m_word56;
-    int m_value60;          // 60
+    int m_resetSoon;          // 60
     int m_useCenter;        // 64: the closest node is the one next to the center of the actor
     int m_isHeightFree;     // 68
     int m_isSliding;        // 72

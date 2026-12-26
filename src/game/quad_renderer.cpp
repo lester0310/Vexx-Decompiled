@@ -113,7 +113,7 @@ void fn_801F8138(PortalQuad* first) {
     }
 }
 
-void fn_801F8364(const WorldMatrix& matrix, const unsigned int& color, const Vector2& a, const Vector2& b, const Vector2& c, const Vector2& d, const Vector2& uvMin, const Vector2& uvMax) {
+void RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2(const WorldMatrix& matrix, const unsigned int& color, const Vector2& a, const Vector2& b, const Vector2& c, const Vector2& d, const Vector2& uvMin, const Vector2& uvMax) {
     Vector3 positions[4];
     Vector2 uvs[4];
     positions[0].x = a.x;
@@ -157,7 +157,7 @@ extern const char lbl_802887D0[] = "Blocking on an async load for CRC=%x.\n";
 void fn_801F84DC(int argument0, int argument1, int argument2, int argument3, int argument4, int argument5) {
     static TexturePoint uvMin(0.0f, 0.0f);
     static TexturePoint uvMax(1.0f, 1.0f);
-    fn_801F8364(*reinterpret_cast<const WorldMatrix*>(argument0), *reinterpret_cast<const unsigned int*>(argument1), *reinterpret_cast<const Vector2*>(argument2),
+    RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2(*reinterpret_cast<const WorldMatrix*>(argument0), *reinterpret_cast<const unsigned int*>(argument1), *reinterpret_cast<const Vector2*>(argument2),
                 *reinterpret_cast<const Vector2*>(argument3), *reinterpret_cast<const Vector2*>(argument4), *reinterpret_cast<const Vector2*>(argument5),
                 reinterpret_cast<const Vector2&>(uvMin), reinterpret_cast<const Vector2&>(uvMax));
 }

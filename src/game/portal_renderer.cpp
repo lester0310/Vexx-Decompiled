@@ -79,7 +79,7 @@ public:
     char unknown0[68];
     virtual void V1();
     virtual void V2();
-    virtual void Disable();  // 3. INFERRED
+    virtual void Deactivate();  // 3. INFERRED
 };
 // Copies of the picture that effects read
 struct FrameStore {
@@ -104,7 +104,7 @@ unsigned char GetWorldDepth__14CPortalManagerFv(CPortalManager*);
 void IncrementWorldDepth__14CPortalManagerFv(CPortalManager*);
 void DecrementWorldDepth__14CPortalManagerFv(CPortalManager*);
 void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager*);
-void fn_800E6FFC(CPortalManagerHelper*, CSortObjects&);  // sorts them
+void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(CPortalManagerHelper*, CSortObjects&);  // sorts them
 void fn_800E3468(CPortal*, CCamera&, unsigned char pass);
 void fn_800E35E8(CPortal*, CCamera&, unsigned char pass);
 int fn_800E3998(const CPortal*, const CCamera&);
@@ -123,7 +123,7 @@ inline FrameStore* GetFrameStore() {
 
 // 0x801F6E0C
 void CPS2Portal::PostProcess(unsigned char) {
-    if (_g_pFogManager) _g_pFogManager->Disable();
+    if (_g_pFogManager) _g_pFogManager->Deactivate();
     fn_800137F8(0, 1, 0, 1.0f, 1.0f, 0, 0, 0, 0, 0, 1);
     GXSetColorUpdate(0);
     if (_g_pMaterialManager) _g_pMaterialManager->DeferredRender(1, 1);
@@ -154,7 +154,7 @@ int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
         object.m_key = static_cast<int>(position.z * 10000.0f + 10000000.0f);
         fn_80244464(&objects, object);
     }
-    fn_800E6FFC(this, objects);
+    RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(this, objects);
     int numOpen = 0;
     IncrementWorldDepth__14CPortalManagerFv(manager);
     for (i = objects.size(); i != 0; i--) {
@@ -202,7 +202,7 @@ extern const char lbl_80288644[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x801F75D4
 void CPS2Portal::V99(const matrix4&, unsigned char) {
-    if (_g_pFogManager) _g_pFogManager->Disable();
+    if (_g_pFogManager) _g_pFogManager->Deactivate();
     fn_800137F8(1, 1, 0, 1.0f, 1.0f, 0, 1, 0, 0, 0, 1);
 }
 

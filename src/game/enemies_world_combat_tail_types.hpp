@@ -570,12 +570,12 @@ public:
 
     CFogManager();
     virtual ~CFogManager();                                                         // 1
-    virtual void Enable() = 0;                                                      // 2
-    virtual void Disable() = 0;                                                     // 3
-    virtual void unused4() = 0;
-    virtual void SetVector(int i, float x, float y, float z, float w) = 0;          // 5
-    virtual void unused6() = 0;
-    virtual void SetVector(int i, const vector4& value) = 0;                        // 7
+    virtual void Activate() = 0;                                                      // 2
+    virtual void Deactivate() = 0;                                                     // 3
+    virtual void SetSphere(int i, float x, float y, float z, float w) = 0;
+    virtual void SetPlane(int i, float x, float y, float z, float w) = 0;          // 5
+    virtual void SetSphere(int i, const vector4& value) = 0;
+    virtual void SetPlane(int i, const vector4& value) = 0;                        // 7
     virtual void SetRange(float start, float end, float density);                   // 8
     virtual void SetColor(color c);                                                 // 9
     virtual void unused10();

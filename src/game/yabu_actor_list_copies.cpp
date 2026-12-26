@@ -58,7 +58,7 @@ float* GetActorFloat(const ActorFloatList::iterator& position) { return &(*posit
 
 unsigned int CountActorFloats(const ActorFloatList* self) { return self->count; }
 
-FloatPair* fn_80254DE8(FloatPair* self, const float& a, const float& b) { return new (reinterpret_cast<InPlace*>(self)) FloatPair(a, b); }
+FloatPair* make_pair_f_f___5x_stdFRCfRCf(FloatPair* self, const float& a, const float& b) { return new (reinterpret_cast<InPlace*>(self)) FloatPair(a, b); }
 
 PairVector* fn_80254E00(PairVector* self, unsigned int count, const PairVector::Item& value) {
     self->init();

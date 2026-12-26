@@ -72,7 +72,7 @@ extern "C" int vsprintf(char* buffer, const char* format, PlatformVaList argumen
 // Marks a value as not used.
 void UNREF(const int&);
 void ignore_arena_count(const unsigned int&);
-extern "C" void fn_8024BB58(const char** const&);
+extern "C" void UNREF_PPCc___FRCPPCc(const char** const&);
 extern "C" void fn_0x8022DBF0(int* const&);
 
 typedef void (*PrintFunc)(const char* text);
@@ -284,7 +284,7 @@ extern "C" inline void x_KillSTDIO() {
 }
 
 inline int DUMMY_ResolveFile(const char** name, int* offset, int* size) {
-    fn_8024BB58(name);
+    UNREF_PPCc___FRCPPCc(name);
     fn_0x8022DBF0(offset);
     fn_0x8022DBF0(size);
     return 0;

@@ -29,7 +29,7 @@ public:
 };
 const float& min(const float& a, const float& b) __asm__("fn_0x8022DBB4");
 const float& max(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
-void fill(float* first, float* last, const float& value) __asm__("fn_80226014");
+void fill(float* first, float* last, const float& value) __asm__("fill_Pf_f___5x_stdFPfPfRCf");
 }
 
 // The steps of a compiled calculation. Values are kept on a stack.

@@ -145,12 +145,12 @@ void fn_800AA28C(CAnimationPAKFileData* self, int flags) {
         __builtin_delete(self);
 }
 
-CAnimationResourceManager* fn_800AA388(void* self, CMemoryManager* memory);
+CAnimationResourceManager* __ct__25CAnimationResourceManagerFR14CMemoryManager(void* self, CMemoryManager* memory);
 
 // 0x800AA2E4 (76 bytes): Install__25CAnimationResourceManagerFv
 void fn_800AA2E4() {
     CAnimationResourceManager** slot = &_gAnimResourceManager;
-    CAnimationResourceManager* manager = fn_800AA388(__nw__FUi(80), gResourceMemoryHeap);
+    CAnimationResourceManager* manager = __ct__25CAnimationResourceManagerFR14CMemoryManager(__nw__FUi(80), gResourceMemoryHeap);
     *slot = manager;
     manager->release = RegisterAnimationResource__21CResourceCacheManagerFUi;
 }
@@ -168,7 +168,7 @@ struct AnimationManagerWords {
 };
 
 // 0x800AA388 (88 bytes): __ct__25CAnimationResourceManagerFR14CMemoryManager
-CAnimationResourceManager* fn_800AA388(void* storage, CMemoryManager* memory) {
+CAnimationResourceManager* __ct__25CAnimationResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory) {
     AnimationManagerWords* self = static_cast<AnimationManagerWords*>(storage);
     fn_80239928(self, memory, 1000, AsyncCallback__25CAnimationResourceManagerFPCvUiPv);
     self->table = __vt__25CAnimationResourceManager;
@@ -177,7 +177,7 @@ CAnimationResourceManager* fn_800AA388(void* storage, CMemoryManager* memory) {
 }
 
 // 0x800AA3E0 (84 bytes): __dt__25CAnimationResourceManagerFv
-void fn_800AA3E0(AnimationManagerWords* self, int flags) {
+void __dt__25CAnimationResourceManagerFv(AnimationManagerWords* self, int flags) {
     self->table = __vt__25CAnimationResourceManager;
     if (self->buffer)
         __builtin_vec_delete(self->buffer);

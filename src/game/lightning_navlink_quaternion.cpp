@@ -101,7 +101,7 @@ x_std::vector<int>* __ct__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMa
 void pop_back__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 // 0x8022DCC8: resource of an entry, loading it on first use
-void* fn_8022DCC8(ResourceTable* self, unsigned int index) {
+void* LookUp__27TResourceManager_8x_bitmap_FUi(ResourceTable* self, unsigned int index) {
     ResourceEntry& entry = self->Entry(index);
     if (entry.Is(kResourceFailed))
         return 0;
@@ -194,9 +194,9 @@ void push_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer
     self->append(value);
 }
 
-const int& fn_8022F1F8(const int& a, const int& b) { return b < a ? b : a; }
+const int& min_i___5x_stdFRCiRCi(const int& a, const int& b) { return b < a ? b : a; }
 
-void fn_8022F210(int* from, int* end, const int& value) {
+void fill_PP16CBaseRenderStage_P16CBaseRenderStage___5x_stdFPP16CBaseRenderStagePP16CBaseRenderStageRCP16CBaseRenderStage(int* from, int* end, const int& value) {
     for (; from != end; ++from)
         *from = value;
 }
@@ -301,7 +301,7 @@ float Length__10quaternionCFv(const Quat* self) {
     return x_sqrt__Ff(self->x * self->x + self->y * self->y + self->z * self->z + self->w * self->w);
 }
 
-Quat fn_8022FEF8(const Quat& a, const Quat& b) {
+Quat __ml__FRC10quaternionRC10quaternion(const Quat& a, const Quat& b) {
     Quat product;
     product.w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z;
     product.x = a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y;
