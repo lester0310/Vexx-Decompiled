@@ -125,3 +125,13 @@ Left, with the reason: the constants of `CLevel` (0x80259DFC, 0x8025A408), `CAct
 - `aligned(8)` pads `.data` to a multiple of 8, so the range in `splits.txt` must end there too.
 
 Left: 0x802A80F0 (16 bytes, `FreeFollowCameraBehavior`), `lbl_802A8110` (0x80, nothing names it), `lbl_802A8340` (0x38, an abstract table of an unknown class). Most bodies of `CGame` and `CLevel` are still `extern "C"` functions.
+
+## The last tables (same day, second round)
+
+Every method table in `.data` is written by the compiler now: the templates `CTakeAwayUserControlAI<...>` with their `CStateHold` (a real template, `take_away_control_ai.hpp`), `CActor`, `CActorModeDetails`, `CShimmerEffectPS2`,
+`CDynamicMeshResourceBase` and `CGameAllocator` (it was the unknown table 0x802A8340). 3,552 bytes, no exception.
+
+- An explicit specialization of a template member (`template <> void T<A>::F()`) stays in `.text`, so a file of template copies can hold real classes, and it writes the tables too. `extern template class T<A>;` in the file that makes the objects keeps a second table from appearing there.
+- A named `#pragma interface` around one class also works when the class has an inline virtual destructor whose separate copy stands elsewhere (`CDynamicMeshResourceBase`).
+
+Left: 0x802D34A8 (24) is padding at the end of `.data`, not an object. 0x802A4A88 (40 bytes of 0) and `lbl_802A8110` (128 bytes: 10000, then zeros) have no proven owner; nothing in the image refers to them.
