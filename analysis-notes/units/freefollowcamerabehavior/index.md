@@ -42,3 +42,4 @@ Built with `-mps-float`. The unit owns `.rodata` 0x8028A8F8-0x8028AD20 (1,064 by
 ## Sources
 
 - `analysis-notes/runs/ps2-gc-function-matches.tsv` (names).
+- 2026-12-26: `camera_behavior_follow` was split into its original files: `FreeFollowCameraBehavior`, `TerrainAvoidanceCone`, `SpaceProbe`, `ShadowLight` and `ShadowManager`. Each function's constants lie behind the string block of its own file, which gives the borders. All functions stay exact.

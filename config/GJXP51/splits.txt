@@ -570,7 +570,7 @@ game/PreCacheManager.cpp:
 	.text       start:0x80053C28 end:0x80056184
 	.rodata     start:0x8025A918 end:0x8025B0DC
 
-game/link.cpp:
+game/Link.cpp:
 	.text       start:0x80056184 end:0x80057438
 	.rodata     start:0x8025B124 end:0x8025B290
 
@@ -2024,7 +2024,7 @@ game/SwooshRender.cpp:
 	.text       start:0x801FA9A0 end:0x801FB080
 	.rodata     start:0x80288A88 end:0x80288A9C
 
-game/water_resource.cpp:
+game/WaterMeshResource.cpp:
 	.text       start:0x801FB080 end:0x801FC040
 	.rodata     start:0x80288B10 end:0x80288BA0
 
@@ -2104,13 +2104,9 @@ game/StaticMeshBase.cpp:
 	.text       start:0x8020D2E4 end:0x8020D48C
 	.rodata     start:0x80289FF4 end:0x8028A090
 
-game/WaterMeshBaseResourceA.cpp:
-	.text       start:0x8020D48C end:0x8020D7F0
-	.rodata     start:0x8028A090 end:0x8028A518
-
-game/WaterMeshBaseResourceB.cpp:
-	.text       start:0x8020D7F0 end:0x8020EA20
-	.rodata     start:0x8028A518 end:0x8028A578
+game/WaterMeshBaseResource.cpp:
+	.text       start:0x8020D48C end:0x8020EA20
+	.rodata     start:0x8028A090 end:0x8028A578
 	.bss        start:0x8031F494 end:0x8031F4A4
 
 game/InterestManager.cpp:
@@ -2138,11 +2134,16 @@ game/ShadowLight.cpp:
 	.rodata     start:0x8028AB84 end:0x8028ABF8
 
 game/ShadowManager.cpp:
-	.text       start:0x80216AD0 end:0x80218608
-	.rodata     start:0x8028ABF8 end:0x8028AD20
+	.text       start:0x80216AD0 end:0x802187F4
+	.rodata     start:0x8028ABF8 end:0x8028AD58
 
-game/post_processing_effects.cpp:
-	.text       start:0x80218608 end:0x80218D2C
+game/ShimmerEffect.cpp:
+	.text       start:0x802187F4 end:0x80218AA0
+	.rodata     start:0x8028AD58 end:0x8028AE04
+
+game/SnapshotEffect.cpp:
+	.text       start:0x80218AA0 end:0x80218D2C
+	.rodata     start:0x8028AE04 end:0x8028AEAC
 
 game/CollisionTestTask.cpp:
 	.text       start:0x80218D2C end:0x8021914C

@@ -28,7 +28,7 @@ actor tree (name not known)	none	0x2828b0	0x80126bec	0x80127114	1	11	rename	?	ac
 LevelFragments.cpp	read	0x2918c0	0x80052670	0x80052fe8	1	19	done	1 needs	LevelFragments.cpp
 ParticleContainer.cpp	class	0x292a10	0x80052fe8	0x80053c28	1	9	done	1 other compiler	ParticleContainer.cpp
 PreCacheManager.cpp	class	0x293770	0x80053c28	0x80056184	1	22	done	1 needs	PreCacheManager.cpp
-Link.cpp	PS2	0x298940	0x80056184	0x80057438	1	13	split first	1 needs	link.cpp
+Link.cpp	PS2	0x298940	0x80056184	0x80057438	1	13	done	1 needs	Link.cpp
 LinkCause.cpp	PS2	0x299bd0	0x80057438	0x800578e8	1	11	done	1 needs	LinkCause.cpp
 LinkConditional.cpp	PS2	0x29b5b0	0x800578e8	0x80058134	1	13	done	1 needs	LinkConditional.cpp
 LinkEvent.cpp	PS2	0x29c470	0x80058134	0x8005a3bc	1	36	done	1 needs	LinkEvent.cpp
@@ -273,12 +273,12 @@ RadialBlurFullscreenEffectPS2.cpp	platform	0x319380	0x801f259c	0x801f3208	1	8	do
 SnapshotEffectPS2.cpp	platform	0x31ad30	0x801f43f8	0x801f47a8	1	11	done	1 needs	SnapshotEffectPS2.cpp
 SuckHoleFullscreenEffectPS2.cpp	platform	0x31b7e0	0x801f47a8	0x801f4860	1	4	rename	1 needs	suck_hole_effect.cpp
 WaterWarpFullscreenEffectPS2.cpp	platform	0x31b8c0	0x801f4860	0x801f5930	1	8	rename	1 needs	water_warp.cpp
-PS2Portal.cpp	platform	0x325b40	0x801f6e0c	0x801f787c	1	14	split first	1 needs	portal_renderer.cpp
+PS2Portal.cpp	platform	0x325b40	0x801f6e0c	0x801f787c	1	14	done	1 needs	portal_renderer.cpp
 MeshLoader.cpp	PS2	0x321250	0x801f787c	0x801f7dbc	1	5	done	1 needs	MeshLoader.cpp
 ParticleRenderHelper.cpp	class	0x321630	0x801f7dbc	0x801f856c	1	6	rename	1 needs	quad_renderer.cpp
 static mesh resource (name not known)	none		0x801f856c	0x801fa9a0	1	31	rename	1 needs	static_mesh_resource.cpp
 SwooshRender.cpp	PS2	0x326a80	0x801fa9a0	0x801fb080	1	7	done	1 needs	SwooshRender.cpp
-WaterMeshResource.cpp	class	0x3294f0	0x801fb080	0x801fc1fc	2	19	split first	2 needs	water_resource.cpp platform_messages.cpp
+WaterMeshResource.cpp	class	0x3294f0	0x801fb080	0x801fc040	1	19	done	2 needs	WaterMeshResource.cpp
 PS2MaterialManager.cpp	PS2	0x32b4b0	0x801fef00	0x80201ee8	1	36	split first	1 needs	ps2_material_and_shadow_managers.cpp
 System.cpp	class	0x330560	0x80201ee8	0x802020cc	1	7	done	1 needs	System.cpp
 DynamicMesh.cpp	class	0x31f300	0x802020cc	0x80204170	1	18	done	1 needs	DynamicMesh.cpp
@@ -286,8 +286,20 @@ PS2FogManager.cpp	platform	0x3241a0	0x80204170	0x802046ac	1	10	rename	1 needs	ps
 MorphTargets.cpp	class	0x325880	0x802046ac	0x8020492c	1	2	done	1 needs	MorphTargets.cpp
 PS2StreamingVideoManager.cpp	platform	0x32f300	0x80204df8	0x802059c8	1	21	rename	1 needs	ps2_streaming_video.cpp
 MemoryBucket.cpp	class	0x1c9c40	0x80207978	0x8020860c	1	11	done	1 either	MemoryBucket.cpp
-DynamicMeshBase.cpp	class	0x22f330	0x8020860c	0x8020d7f0	2	83	split first	2 needs	hud_ui_overlay_suite.cpp engine_actors_animations.cpp
-FreeFollowCameraBehavior.cpp	class	0x2595f0	0x8020d7f0	0x80218608	2	110	split first	2 needs	water_mesh_simulation.cpp camera_behavior_follow.cpp
-SnapshotEffect.cpp	class	0x2d1200	0x80218608	0x80218d2c	1	26	split first	1 either	post_processing_effects.cpp
+Blending.cpp	class	0x1cb8d0	0x8020860c	0x80208a08	1	7	done	1 needs	Blending.cpp
+Backdrop.cpp	class	0x2066f0	0x80208a08	0x80208c54	1	6	done	1 needs	Backdrop.cpp
+HUD.cpp	class	0x207700	0x80208c54	0x80209018	1	7	done	1 needs	HUD.cpp
+DynamicMeshBase.cpp	class	0x22f330	0x80209018	0x8020c94c	2	46	join	1 needs	DynamicMeshBaseA.cpp DynamicMeshBaseB.cpp
+SimpleAnimations.cpp	class	0x237910	0x8020c94c	0x8020d2e4	1	11	done	1 needs	SimpleAnimations.cpp
+StaticMeshBase.cpp	class	0x238f90	0x8020d2e4	0x8020d48c	1	3	done	1 needs	StaticMeshBase.cpp
+WaterMeshBaseResource.cpp	class	0x239d30	0x8020d48c	0x8020ea20	1	23	done	1 needs	WaterMeshBaseResource.cpp
+InterestManager.cpp	class	0x240220	0x8020ea20	0x8020f0ec	1	6	done	1 needs	InterestManager.cpp
+FreeFollowCameraBehavior.cpp	class	0x2595f0	0x8020f0ec	0x80215604	2	69	join	1 needs	FreeFollowCameraBehaviorA.cpp FreeFollowCameraBehaviorB.cpp
+TerrainAvoidanceCone.cpp	class	0x260780	0x80215604	0x8021657c	1	8	done	1 needs	TerrainAvoidanceCone.cpp
+SpaceProbe.cpp	class	0x26d8c0	0x8021657c	0x80216abc	1	4	done	1 needs	SpaceProbe.cpp
+ShadowLight.cpp	class		0x80216abc	0x80216ad0	1	1	done	1 needs	ShadowLight.cpp
+ShadowManager.cpp	class	0x2c1730	0x80216ad0	0x802187f4	1	16	done	1 needs	ShadowManager.cpp
+ShimmerEffect.cpp	class	0x2d0f40	0x802187f4	0x80218aa0	1	3	done	1 needs	ShimmerEffect.cpp
+SnapshotEffect.cpp	class	0x2d1200	0x80218aa0	0x80218d2c	1	12	done	1 needs	SnapshotEffect.cpp
 CollisionTestTask.cpp	class	0x2d8150	0x80218d2c	0x8021914c	1	4	done	1 needs	CollisionTestTask.cpp
 SimpleTask.cpp	class	0x2d8500	0x8021914c	0x8021922c	1	8	done	1 either	SimpleTask.cpp

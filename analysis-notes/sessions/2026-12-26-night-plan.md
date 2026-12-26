@@ -22,4 +22,17 @@ The owner sleeps. The naming session (work tree `.claude/worktrees/joins`, branc
 
 ## Report
 
-(open)
+Written as the night goes on.
+
+**Done, all on `main`, `main.dol` identical after each step, 10,699 exact as before**
+- Joins: VexxTextMessage (25 units), x_std_string (18), Creature (13, on the real `CCreature`).
+- Names: ten more units have the name of their original file.
+- Splits: swoosh unit (4 files), collision unit (3), LevelFragments, and five units of the engine into 14 original files.
+
+**Not done**
+- PredefinedLinkEvents (308 functions): its four pieces have four forms of the same classes. It belongs to step 5a.
+- Two classes are still in two halves: `DynamicMeshBase` (A, B) and `FreeFollowCameraBehavior` (A, B).
+
+**For the review of the owner**
+- `Creature`: `DensityOf`, `LeaveStun` and the stand-in `UnreadProperties` behind `MATCHING_BUILD`, approved by the coordinating session. See `units/creature/index.md`.
+- `VexxTextMessage`: `m_width` is set twice in two functions. See `units/vexxtextmessage/index.md`.

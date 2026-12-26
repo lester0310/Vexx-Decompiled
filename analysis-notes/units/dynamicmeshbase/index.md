@@ -34,3 +34,4 @@ The unit joins several original source files. `CHUD` and `CDynamicMeshBase` each
 
 - `analysis-notes/runs/ps2-gc-function-matches.tsv` (names).
 - `tools/names/ps2_disasm.py` with `Initialize__16CDynamicMeshBaseFv`, `RemoveSprite__4CHUDF` and `GetBoneMatrixAtGivenTime__16CDynamicMeshBase`.
+- 2026-12-26: `hud_ui_overlay_suite` was split into its original files: `Blending`, `Backdrop`, `HUD` and `DynamicMeshBase`. Each function's constants lie behind the string block of its own file, which gives the borders. All functions stay exact.

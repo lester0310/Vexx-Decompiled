@@ -1,6 +1,14 @@
-// Vexx (GJXP51) - ShadowManager
-// Range: 0x80216AD0 - 0x80218608.
+// Vexx (GJXP51) - CShadowManager: the camera and the bitmap for the shadow of an actor
+// Range: 0x80216AD0 - 0x802187F4 (7460 bytes). INFERRED: the file name, from the class.
+// Built with -mps-float. Owns .rodata 0x8028ABF8-0x8028AD58.
 #include "game/follow_cone_probe_types.hpp"
+struct x_bitmap;
+extern "C" void Reset__8x_bitmapFv(x_bitmap*);
+struct x_bitmap {
+    int unknown0[8];
+    x_bitmap() { Reset__8x_bitmapFv(this); }
+    ~x_bitmap();
+};
 struct ActorBounds {
     int unknown0[3];
     vector3 size;                           // 12
@@ -10,6 +18,7 @@ extern "C" {
 const ActorBounds* Bounds__6CActorCFv(const CActor*);
 }
 
+class CMesh;
 class CShadowManager {
 public:
     int empty;
@@ -17,7 +26,7 @@ public:
     int lightCount;                         // 8
     float unknown12;
     view light;                             // 16
-    int unknown456;
+    x_bitmap* bitmap;                       // 456
     int unknown460;
     matrix4 toLight;                        // 464
     vector3 lightPosition;                  // 528
@@ -32,9 +41,9 @@ public:
     unsigned char camera;                   // 1032
     unsigned char lastCamera;               // 1033
     CLevel* level;                          // 1036
-    int unknown1040;
+    int isActive;                           // 1040: a shadow is drawn now
     int unknown1044;
-    int unknown1048;
+    x_bitmap* lastTarget;                   // 1048
     int width;                              // 1052
     int height;                             // 1056
     float lowestAngle;                      // 1060
@@ -46,17 +55,20 @@ public:
     CShadowManager();
     // 1092: table of virtual functions
     virtual ~CShadowManager();
-    virtual void BeginRender();
+    virtual void InitRenderToTexture();
     virtual void ResetRenderToTexture();
     virtual void SetupShadowCamera(CLightManager* lights, const CActor* actor, CCamera* camera, int fromCamera);
     virtual void SetupFrustumShadowCamera(CLightManager* lights, CCamera* camera);
-    virtual void Slot6();
+    virtual int WasVisible(CMesh* mesh, CActor* actor);
     virtual void InitShadowRenderTarget();
-    virtual void Slot8();
+    virtual void ReleaseShadowRenderTarget();
     virtual void SetShadowRenderTarget();
-    virtual void Slot10();
-    virtual void Slot11(CActor* actor);
-    virtual void Slot12();
+    virtual void fn_8021877C();  // the render target from before
+    virtual void GarnerZBounds(CActor* actor);
+    virtual void fn_802187AC();
+
+    int IsActive() const;  // fn_80218690. INFERRED: the name
+    void SetShadowLightSourcePosition(vector3 light);
 };
 extern const char lbl_8028ABF8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_8028AC24[] = "OS HALTED in DebugHalt()\n";
@@ -67,7 +79,7 @@ CShadowManager::CShadowManager() {
     width = 512;
     height = 512;
     useFixedLight = 0;
-    unknown1040 = 0;
+    isActive = 0;
     unknown4 = 0;
     unknown1068 = 4.0f;
     unknown1072 = -8.0f;
@@ -76,8 +88,8 @@ CShadowManager::CShadowManager() {
     lightPosition.Set(0.0f, 0.0f, 0.0f);
     unknown1044 = 4;
     radius = 12.0f;
-    unknown1048 = 0;
-    unknown456 = 0;
+    lastTarget = 0;
+    bitmap = 0;
     lowestAngle = 75.0f;
     empty = 0;
 }
@@ -398,18 +410,18 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
             self->SetShadowRenderTarget();
             camera->world = self->light;
             ENG_SetActiveView__FRC4view(&camera->View());
-            self->BeginRender();
+            self->InitRenderToTexture();
             CMaterialManager__DeferredPreRender(_g_pMaterialManager);
             player->PreRender();
-            self->Slot11(player);
+            self->GarnerZBounds(player);
             _g_pMaterialManager->Render(1, 1);
             self->ResetRenderToTexture();
-            self->Slot10();
+            self->fn_8021877C();
             ENG_SetActiveView__FRC4view(&saved);
             SetPosition__6CActorFRC7vector3(camera, self->cameraPosition);
             camera->world = self->cameraView;
             ENG_SetActiveView__FRC4view(&camera->View());
-            self->Slot12();
+            self->fn_802187AC();
         } else {
             self->empty = 1;
         }
@@ -426,4 +438,68 @@ void __dt__14CShadowManagerFv(CShadowManager* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }
+}
+
+// A string of the inline functions that wait for a resource, and numbers of removed functions; nothing here reads them.
+extern const char lbl_8028AD20[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_8028AD48[] = {100000000.0f, -100000000.0f};
+
+extern "C" {
+int VRAM_GetRenderTargetBitmapFormat__Fv();
+void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(x_bitmap*, int format, int width, int height);
+void VRAM_RegisterRenderTarget__FR8x_bitmapi(x_bitmap*, int);
+void VRAM_UnRegisterRenderTarget(x_bitmap*) __asm__("UNREF__FRCQ25x_std84vector_");
+x_bitmap* ENG_GetRenderTarget__Fv();
+void ENG_BeginRenderMode__Fv();
+void ENG_SetRenderTarget__FP8x_bitmap(x_bitmap*);
+}
+
+// 0x80218608
+void CShadowManager::InitRenderToTexture() { isActive = 1; }
+
+// 0x80218614: keeps the far plane in front of the near plane
+void CShadowManager::ResetRenderToTexture() {
+    float nearest, farthest;
+    isActive = 0;
+    view* camera = &light;
+    GetZLimits__C4viewRfT1(camera, nearest, farthest);
+    farthest -= 390.0f;
+    if (farthest < nearest) farthest = nearest + 1.0f;
+    SetZLimits__4viewff(camera, nearest, farthest);
+}
+
+int CShadowManager::IsActive() const { return isActive; }
+
+// 0x80218698
+void CShadowManager::InitShadowRenderTarget() {
+    bitmap = new x_bitmap;
+    SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(bitmap, VRAM_GetRenderTargetBitmapFormat__Fv(), width, height);
+    VRAM_RegisterRenderTarget__FR8x_bitmapi(bitmap, 1);
+}
+
+// 0x802186F8
+void CShadowManager::ReleaseShadowRenderTarget() {
+    VRAM_UnRegisterRenderTarget(bitmap);
+    delete bitmap;
+    bitmap = 0;
+}
+
+// 0x80218744
+void CShadowManager::SetShadowRenderTarget() {
+    lastTarget = ENG_GetRenderTarget__Fv();
+    ENG_SetRenderTarget__FP8x_bitmap(bitmap);
+}
+
+void CShadowManager::fn_8021877C() { ENG_SetRenderTarget__FP8x_bitmap(lastTarget); }
+
+int CShadowManager::WasVisible(CMesh*, CActor*) { return 1; }
+
+void CShadowManager::GarnerZBounds(CActor*) {}
+
+void CShadowManager::fn_802187AC() { ENG_BeginRenderMode__Fv(); }
+
+// 0x802187CC
+void CShadowManager::SetShadowLightSourcePosition(vector3 light) {
+    fixedLight = light;
+    useFixedLight = 1;
 }

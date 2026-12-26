@@ -1,4 +1,5 @@
 // Vexx (GJXP51) - Water surface: loading, tests and drawing
+// INFERRED: the file name, from the class.
 // Range: 0x801FB080 - 0x801FC040 (4032 bytes, 17 functions). Owns .rodata 0x80288B10-0x80288BA0.
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"

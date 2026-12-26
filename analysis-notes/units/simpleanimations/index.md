@@ -38,3 +38,4 @@ The water file goes on in `water_mesh_simulation`, which owns the constants from
 ## Sources
 
 - `analysis-notes/runs/ps2-gc-function-matches.tsv` (names), `tools/names/ps2_disasm.py UpdateWaterPosition__22CWaterMeshBaseResourceFf`.
+- 2026-12-26: `engine_actors_animations` was split into its original files: `DynamicMeshBase`, `SimpleAnimations`, `StaticMeshBase` and `WaterMeshBaseResource`. Each function's constants lie behind the string block of its own file, which gives the borders. All functions stay exact.
