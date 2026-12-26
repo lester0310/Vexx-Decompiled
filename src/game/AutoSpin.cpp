@@ -6,7 +6,12 @@
 #include "game/game_allocator.hpp"
 #include "game/actor_motion_math.hpp"
 
-struct CProperty;
+struct CProperty {
+    const char* m_name;
+    int m_kind;
+    int m_offset;
+    const float* m_scale;
+};
 class CTextFileParser {
 public:
     int GetProperty(void* object, const CProperty* properties) __asm__("GetProperty__15CTextFileParserFPvPC9CProperty");
@@ -20,7 +25,6 @@ public:
 
 extern "C" {
 extern const CProperty m_MemberProperties__9CAutoSpin[]; // SpinAY, SpinAYL, SpinAX, SpinAXT, SpinAXL, SpinAZ, SpinAZT, SpinAZL, SpinAZF
-extern const char lbl_8026B90C[];      // "SpinAY"
 extern vector3 m_Rightward__6CActor;           // the x axis
 }
 
@@ -145,6 +149,31 @@ inline float SlowNear(float difference, float speed, float distance) {
 inline float Limit(float value, float maximum) { return maximum != 0.0f ? Clamp(value, -maximum, maximum) : value; }
 inline float SlowWithin(float difference, float speed) { return Absolute(difference) <= 0.17453292f ? speed * 0.3f : speed; }
 
+extern "C" {
+extern const char lbl_8026B898[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026B8C4[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026B8E0 = 0.0f;
+extern const char lbl_8026B8E4[] = "Filename not saved in release builds.";
+extern const float lbl_8026BA5C;
+extern const float lbl_8026BA5C;
+extern const float lbl_8026BA5C;
+extern const float lbl_8026BA5C;
+extern const float lbl_8026BA5C;
+extern const float lbl_8026BA5C;
+extern const CProperty m_MemberProperties__9CAutoSpin[] = {
+    {"SpinAY", 13, 24, &lbl_8026BA5C},
+    {"SpinAYL", 13, 32, &lbl_8026BA5C},
+    {"SpinAX", 13, 8, &lbl_8026BA5C},
+    {"SpinAXT", 14, 4, 0},
+    {"SpinAXL", 13, 16, &lbl_8026BA5C},
+    {"SpinAZ", 13, 40, &lbl_8026BA5C},
+    {"SpinAZT", 14, 36, 0},
+    {"SpinAZL", 13, 48, &lbl_8026BA5C},
+    {"SpinAZF", 13, 44, 0},
+    {0, 0, 0, 0},
+};
+}
+
 void CAutoSpin::Update(CActor& actor, float dt, const vector3& movement) {
     if (IsOn(m_yaw.m_kind)) {
         const float kSmall = 0.001f;
@@ -258,7 +287,7 @@ int CAutoSpin::ParseProperty(CTextFileParser& parser) {
     int found = 0;
     if (parser.GetProperty(this, m_MemberProperties__9CAutoSpin)) {
         found = 1;
-        if (parser.IsName(lbl_8026B90C) && m_yaw.m_speed != 0.0f)
+        if (parser.IsName("SpinAY") && m_yaw.m_speed != 0.0f)
             m_yaw.m_kind = 1;
     }
     return found;

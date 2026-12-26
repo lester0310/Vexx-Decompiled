@@ -5,12 +5,16 @@
 // Owns .rodata 0x8026BE8C-0x8026BE9C, so the constants of Apply must stay literals.
 #include "game/actor_motion_math.hpp"
 
-struct CProperty;
+struct CProperty {
+    const char* m_name;
+    int m_kind;
+    int m_offset;
+    const float* m_scale;
+};
 class CTextFileParser;
 
 extern "C" {
 extern const CProperty m_MemberProperties__16CBounceBehaviour[];
-extern const float lbl_8026BB20; // 0.0
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 int FindProperty__15CTextFileParserFPC9CProperty(const CTextFileParser*, const CProperty*);
 }
@@ -95,10 +99,10 @@ public:
     enum Space { kLevel, kActor, kSurface, kAway, kAwayLevel };
     struct CDetails {
         CDetails() : m_kind(0), m_space(0) {
-            m_maximumSpeed = lbl_8026BB20;
-            m_scale.Set(lbl_8026BB20, lbl_8026BB20, lbl_8026BB20);
-            m_amount.SetAll(lbl_8026BB20);
-            m_maximum.SetAll(lbl_8026BB20);
+            m_maximumSpeed = 0.0f;
+            m_scale.Set(0.0f, 0.0f, 0.0f);
+            m_amount.SetAll(0.0f);
+            m_maximum.SetAll(0.0f);
         }
         int m_kind;           // 0
         int m_space;          // 4
@@ -124,11 +128,19 @@ private:
     float m_timeLeft;    // 112
 };
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026BAAC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026BAD8[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026BAF4 = 0.0f;
+extern const char lbl_8026BAF8[] = "Filename not saved in release builds.";
+}
+
 CBounceBehaviour::CBounceBehaviour() {
     m_state = 0;
-    m_repeatTime = lbl_8026BB20;
-    m_stateTime = lbl_8026BB20;
-    m_timeLeft = lbl_8026BB20;
+    m_repeatTime = 0.0f;
+    m_stateTime = 0.0f;
+    m_timeLeft = 0.0f;
     m_targetKinds.Set(8);
 }
 
@@ -151,6 +163,40 @@ inline void Limit(float& value, float maximum) {
         if (size > maximum)
             value = value > 0.0f ? maximum : -maximum;
     }
+}
+
+extern "C" {
+extern const CProperty m_MemberProperties__16CBounceBehaviour[] = {
+    {"BounceKind", 14, 0, 0},
+    {"BounceRelativeTo", 14, 4, 0},
+    {"BounceAdjustX", 13, 8, 0},
+    {"BounceAdjustY", 13, 12, 0},
+    {"BounceAdjustZ", 13, 16, 0},
+    {"BounceX", 13, 20, 0},
+    {"BounceY", 13, 24, 0},
+    {"BounceZ", 13, 28, 0},
+    {"BounceMaxSpeed", 13, 44, 0},
+    {"BounceMaxSpeedX", 13, 32, 0},
+    {"BounceMaxSpeedY", 13, 36, 0},
+    {"BounceMaxSpeedZ", 13, 40, 0},
+    {"BounceKind2", 14, 48, 0},
+    {"BounceRelativeTo2", 14, 52, 0},
+    {"BounceAdjustX2", 13, 56, 0},
+    {"BounceAdjustY2", 13, 60, 0},
+    {"BounceAdjustZ2", 13, 64, 0},
+    {"BounceX2", 13, 68, 0},
+    {"BounceY2", 13, 72, 0},
+    {"BounceZ2", 13, 76, 0},
+    {"BounceMaxSpeed2", 13, 92, 0},
+    {"BounceMaxSpeedX2", 13, 80, 0},
+    {"BounceMaxSpeedY2", 13, 84, 0},
+    {"BounceMaxSpeedZ2", 13, 88, 0},
+    {"Recharge", 13, 108, 0},
+    {"BounceNK", 4, 100, 0},
+    {"BounceNP", 13, 104, 0},
+    {"Bouncees", 4, 96, 0},
+    {0, 0, 0, 0},
+};
 }
 
 void CBounceBehaviour::Apply(const CActor& actor, CActor& target, const CCollision& collision, const CDetails& details) const {

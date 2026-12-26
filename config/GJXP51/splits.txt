@@ -1076,7 +1076,7 @@ game/ActorUpdateInfo.cpp:
 
 game/AutoSpin.cpp:
 	.text       start:0x800FFA00 end:0x80100604
-	.rodata     start:0x8026B9F4 end:0x8026BA60
+	.rodata     start:0x8026B898 end:0x8026BA60
 
 game/Behaviour.cpp:
 	.text       start:0x80100604 end:0x801008C4
@@ -1084,7 +1084,7 @@ game/Behaviour.cpp:
 
 game/BounceBehaviour.cpp:
 	.text       start:0x801008C4 end:0x8010163C
-	.rodata     start:0x8026BE8C end:0x8026BF44
+	.rodata     start:0x8026BAAC end:0x8026BF44
 
 game/ChannelChangeBehaviour.cpp:
 	.text       start:0x8010163C end:0x80101EA0
