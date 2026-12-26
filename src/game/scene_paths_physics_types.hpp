@@ -286,39 +286,14 @@ struct CPathNode : public CGameClassAllocator {
     virtual int ParseProperty(CTextFileParser& parser);  // 2
 };
 static inline quaternion Orientation(const CPathNode* node) { return node->orientation; }
-typedef Items<CPathNode*> PathNodes;
-struct Path {
-    int word0;
-    int type;         // 4: 1 once, 2 loop, 3 there and back
-    PathNodes nodes;  // 8
-    float length;     // 24
-    int hasScales, hasTurns, word36;
-    char unknown40[12];
-    String name;      // 52
-    int id;           // 56
-    int isAbsolute;   // 60
-    int word64;
-    void AddNode(CPathNode* node);
-    int NodeCount() const { return nodes.size(); }
-    vector3 NodePosition(int index) const;
-    vector3 NodeScale(int index) const;
-    quaternion NodeOrientation(int index) const { return ::Orientation(nodes[index]); }
-    virtual ~Path();  // the virtual table pointer is at 68
-    virtual int ParseProperty(struct Parser* parser);
+// The nodes of a path. The constructor and the destructor are in engine_quaternion_spline_trees.cpp.
+struct PathNodes : Items<CPathNode*> {
+    PathNodes(const Empty& allocator = Empty()) __asm__("fn_8022FE48");
+    ~PathNodes();
 };
-// The fields of a path that its constructor and destructor write.
-struct PathFields {
-    int word0, word4;
-    PathNodes nodes;   // 8
-    float length;
-    int hasScales, hasTurns, word36;
-    char unknown40[12];
-    String name;       // 52
-    int id;
-    int isAbsolute;
-    int word64;
-    const char* table;  // 68
-};
+#include "game/base_path.hpp"
+#pragma interface
+typedef CPath Path;
 struct Performance {
     char unknown0[28];
     int actor[4];   // 28: a weak pointer
@@ -463,7 +438,6 @@ struct CProperty {
     int offset;
     const float* scale;
 };
-extern const char __vt__5CPath[];
 extern char lbl_80309C00[];
 extern Game* _g_Game;
 extern char lbl_80309C16[];
@@ -490,9 +464,6 @@ int x_stricmp__FPCcT0(const char*, const char*);
 void fn_8022FE70(PathNodes*);
 void pop_back__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv(Items<Path*>*);
 void __dt__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv(Items<Path*>*, int);
-void fn_8022FE48(PathNodes*, const Empty&);
-void fn_80079110(Path*);
-void fn_8022F7F0(PathNodes*, int);
 const vector3* Position__9CPathNodeCFv(const CPathNode*);
 const vector3* GetPhyVelocity__15CSimpleParticle(const CPathNode*) __asm__("sym_CSimpleParticle_GetPhyVelocity");
 float x_atan2__Fff(float, float);
@@ -539,10 +510,10 @@ inline int PerformanceGroup::Start(void* argument) {
     isPlaying = 1;
     return isStarted;
 }
-inline vector3 Path::NodePosition(int index) const { return *Position__9CPathNodeCFv(nodes[index]); }
+inline vector3 CBasePath::NodePosition(int index) const { return *Position__9CPathNodeCFv(nodes[index]); }
 inline int* Find(const Items<int>& items, const int& value) { return find_Pi_i___5x_stdFPiPiRCi(items.Begin(), items.End(), value); }
-inline void Path::AddNode(CPathNode* node) { push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(&nodes, node); }
-inline vector3 Path::NodeScale(int index) const { return *GetPhyVelocity__15CSimpleParticle(nodes[index]); }
+inline void CBasePath::AddNode(CPathNode* node) { push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(&nodes, node); }
+inline vector3 CBasePath::NodeScale(int index) const { return *GetPhyVelocity__15CSimpleParticle(nodes[index]); }
 inline float Distance(const vector3& a, const vector3& b) {
     float x = a.x - b.x;
     float y = a.y - b.y;

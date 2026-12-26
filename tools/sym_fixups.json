@@ -2063,10 +2063,6 @@
    "CSimpleParticle::GetPhyVelocity"
   ],
   [
-   "sym_Limiter",
-   "_Limiter$1107"
-  ],
-  [
    "reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi",
    "reserve__Q25x_std52vector<P9CPathNode,Q25x_std22allocator<P9CPathNode>>FUi"
   ],
@@ -2089,6 +2085,36 @@
   [
    "pop_back__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv",
    "pop_back__Q25x_std44vector<P5CPath,Q25x_std18allocator<P5CPath>>Fv"
+  ],
+  [
+   "Reset__9CBasePath",
+   "fn_80079110"
+  ],
+  [
+   "ClearNodes__9CBasePath",
+   "fn_80079128"
+  ],
+  [
+   "_._9PathNodes",
+   "fn_8022F7F0"
+  ],
+  [
+   "ParseProperty__5CPathR15CTextFileParser",
+   "ParseProperty__5CPathFR15CTextFileParser"
+  ],
+  [
+   "_._5CPath",
+   "__dt__5CPathFv"
+  ],
+  [
+   "__5CPath",
+   "__ct__5CPathFv"
+  ],
+  [
+   "_vt.5CPath",
+   "__vt__5CPath",
+   "unit_vtable",
+   "BasePath_table.o"
   ]
  ],
  "PathNode.o": [

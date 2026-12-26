@@ -2040,6 +2040,9 @@ game/NavLink_table.cpp:
 game/NavNode_table.cpp:
 	.data       start:0x802A9E58 end:0x802A9E70
 
+game/BasePath_table.cpp:
+	.data       start:0x802A9E70 end:0x802A9E90
+
 game/PathNode_table.cpp:
 	.data       start:0x802A9E90 end:0x802A9EB0
 

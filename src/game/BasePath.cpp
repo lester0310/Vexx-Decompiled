@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - the paths of a level
 // INFERRED: the file name, from the class.
 // Range: 0x8007709C - 0x800796C4. Owns .rodata 0x80260FF8 - 0x80261220.
+#pragma implementation "base_path.hpp"
 #include "game/scene_paths_physics_types.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -413,7 +414,7 @@ Path* CreateByParsing__5CPathFR15CTextFileParser(Parser* parser) {
             CPathNode* node = CreateByParsing__9CPathNodeFR15CTextFileParser(parser);
             if (node)
                 path->AddNode(node);
-        } else if (path->ParseProperty(parser)) {
+        } else if (path->ParseProperty(*reinterpret_cast<CTextFileParser*>(parser))) {
             PropertyFound(parser);
             parser->Next();
         } else {
@@ -472,17 +473,21 @@ inline int ParsePathProperty(Path* self, Parser* parser) {
 // Constants of functions that the original linker removed; nothing here reads them.
 extern const char lbl_802611EC[] = "More than one path has name: %s";
 
-void fn_80079110(Path* self) {
-    self->type = 2;
-    self->length = 0.0f;
 }
 
-void fn_80079128(Path* self) {
-    while (self->nodes.End() > self->nodes.Begin()) {
-        delete self->nodes.Back();
-        fn_8022FE70(&self->nodes);
+void CBasePath::Reset() {
+    type = 2;
+    length = 0.0f;
+}
+
+void CBasePath::ClearNodes() {
+    while (nodes.End() > nodes.Begin()) {
+        delete nodes.Back();
+        fn_8022FE70(&nodes);
     }
 }
+
+extern "C" {
 
 int GetCount__9CBasePathCFv(int argument0) {
     return reinterpret_cast<Argument0_fn_800791A8*>(argument0)->field8.DoArgument0_fn_800791A8_In80();
@@ -525,37 +530,28 @@ int IsReturning__9CBasePathCFf(const Path* self, float time) {
     return isReturning;
 }
 
-Path* __ct__5CPathFv(Path* self) {
-    Empty empty;
-    fn_8022FE48(&self->nodes, empty);
-    fn_80079110(self);
-    PathFields* fields = reinterpret_cast<PathFields*>(self);
-    fields->table = __vt__5CPath;
-    fields->name.data = static_cast<char*>(m_EmptyData__Q25x_std6string);
-    fields->id = 0;
-    fields->hasScales = 0;
-    fields->hasTurns = 0;
-    fields->isAbsolute = 0;
-    fields->word36 = 0;
-    return self;
 }
 
-void __dt__5CPathFv(PathFields* self, int flags) {
-    self->table = __vt__5CPath;
-    self->name.~String();
-    fn_80079128(reinterpret_cast<Path*>(self));
-    fn_8022F7F0(&self->nodes, 2);
-    if (flags & 1)
-        CGameClassAllocator::operator delete(self);
+CPath::CPath() {
+    id = 0;
+    hasScales = 0;
+    hasTurns = 0;
+    isAbsolute = 0;
+    word36 = 0;
 }
 
+CPath::~CPath() {}
+
+extern "C" {
 int GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3(const Path* self, float time, vector3* position, quaternion* rotation, vector3* scale) {
     return GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, time, position, self->hasTurns ? rotation : 0, self->hasScales ? scale : 0);
 }
 
-int ParseProperty__5CPathFR15CTextFileParser(Path* self, Parser* parser) {
-    return ParsePathProperty(self, parser);
 }
+
+int CPath::ParseProperty(CTextFileParser& parser) { return ParsePathProperty(this, reinterpret_cast<Parser*>(&parser)); }
+
+extern "C" {
 
 int sym_ct__6CPathsFv(int argument0) {
     Local8___ct__6CPathsFv local8;
