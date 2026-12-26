@@ -676,8 +676,34 @@ game/PostEffects.cpp:
 game/PostProcessing.cpp:
 	.text       start:0x8007B84C end:0x8007C52C
 
-game/scene_post_processing_sounds_suite.cpp:
-	.text       start:0x8007C52C end:0x80080610
+game/PrismEdgedBlurFullscreenEffect.cpp:
+	.text       start:0x8007C52C end:0x8007CC5C
+	.rodata     start:0x80261978 end:0x80261A70
+	.bss        start:0x80307900 end:0x80307920
+
+game/RadialBlurFullscreenEffect.cpp:
+	.text       start:0x8007CC5C end:0x8007D2EC
+	.rodata     start:0x80261A70 end:0x80261B50
+
+game/SuckHoleFullscreenEffect.cpp:
+	.text       start:0x8007D2EC end:0x8007DE70
+	.rodata     start:0x80261B50 end:0x80261C48
+
+game/WaterWarpFullscreenEffect.cpp:
+	.text       start:0x8007DE70 end:0x8007E83C
+	.rodata     start:0x80261C48 end:0x80261D30
+
+game/SoundInfo.cpp:
+	.text       start:0x8007E83C end:0x8007EABC
+	.rodata     start:0x80261D30 end:0x80261D90
+
+game/SoundManager.cpp:
+	.text       start:0x8007EABC end:0x8007F0F4
+	.rodata     start:0x80261D90 end:0x80261DE0
+
+game/SoundsA.cpp:
+	.text       start:0x8007F0F4 end:0x80080610
+	.rodata     start:0x80261DE0 end:0x80262020
 
 game/sounds_tail.cpp:
 	.text       start:0x80080610 end:0x80082434

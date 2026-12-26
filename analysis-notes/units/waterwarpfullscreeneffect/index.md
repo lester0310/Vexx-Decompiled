@@ -89,3 +89,6 @@ Further full-screen effects and the sound manager. Range 0x8007C52C-0x80080610. 
 ## Sources
 
 - Range split out of `scene_materials_navigation_suite` on 2026-12-23: [its history](../scene_materials_navigation_suite/index.md).
+- 2026-12-26: `scene_post_processing_sounds_suite` was split into its original files. The constructor of `CWaterWarpFullscreenEffect` is still open, so only this file (6 functions) stays
+  `NonMatching`. `PrismEdgedBlurFullscreenEffect`, `RadialBlurFullscreenEffect`, `SuckHoleFullscreenEffect`, `SoundInfo`, `SoundManager` and `SoundsA` (52 functions) are `Matching` and own their constants now.
+  - `Display` of the prism effect: a named constant `one = 1.0f` before the conversions of `width` and `height` gives retail's order of the constants (344 to 346 of 346).
