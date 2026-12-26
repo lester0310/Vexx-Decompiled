@@ -1002,7 +1002,7 @@ const char* lbl_802A4A64 = "\001ati";       // what a compiled text file begins 
 int lbl_802A4A68 = 0;                       // set while the actors update
 
 // INFERRED: an inline function. Its string comes before those of CLevel_GetPreCacheFileName in .rodata.
-inline CActor* CreateLevelActor(const CLevel* level, const ActorInfo* type) { return CreateActor__6CLevelCFPCcPCc(level, "[CLevel]", type->name); }
+inline CActor* CreateLevelActor(const CLevel* level, const ActorInfo* type) { return CreateActor__6CLevelCFPCcPCc(level, "[Level]", type->name); }
 
 // CLevel::GetPreCacheFileName: true if the file exists
 int CLevel_GetPreCacheFileName(const CLevel* level, char* preCacheName) {
@@ -1737,18 +1737,18 @@ void UpdateRegularActors__6CLevelFPfRC22CQuickVector_P6CActor_(CLevel* level, co
 void UpdateFirstActors__6CLevelFPf(CLevel* level, const float* times) { UpdateSortedActors(level, level->m_firstActors, times); }
 
 void CLevel_Render(CLevel* level) {
-    CCamera* camera = 0;
-    level->m_renderCamera = camera;
+    level->m_renderCamera = 0;
     if (g_pStreamingVideoManager)
         g_pStreamingVideoManager->Render();
+    CLevelList<CCamera*>* cameras = 0;
     if (level->m_loadState == 0 || level->m_loadState == 11) {
         if (HasCamera(level)) {
-            CLevelList<CCamera*>& cameras = level->m_cameras;
+            cameras = &level->m_cameras;
             if (!(Flags__6CLevelCFv(level) & 2))
-                CLevel_SetupPostRenderSpecialEffects(level, cameras[0]);
+                CLevel_SetupPostRenderSpecialEffects(level, (*cameras)[0]);
             CameraReverseIterator it;
-            for (it.position = cameras.last; it != cameras.first; ++it) {
-                camera = *it;
+            for (it.position = cameras->last; it != cameras->first; ++it) {
+                CCamera* camera = *it;
                 if (camera->active) {
                     level->m_renderCamera = camera;
                     BeginRender__6CLevelFP7CCamera(level, camera);
@@ -1758,12 +1758,12 @@ void CLevel_Render(CLevel* level) {
                 }
             }
             if (!(Flags__6CLevelCFv(level) & 2)) {
-                BeginRender__6CLevelFP7CCamera(level, cameras[0]);
+                BeginRender__6CLevelFP7CCamera(level, (*cameras)[0]);
                 CLevel_FinishPostRenderSpecialEffects(level);
-                EndRender__6CLevelFP7CCamera(level, cameras[0]);
+                EndRender__6CLevelFP7CCamera(level, (*cameras)[0]);
             }
-            for (it.position = cameras.last; it != cameras.first; ++it) {
-                camera = *it;
+            for (it.position = cameras->last; it != cameras->first; ++it) {
+                CCamera* camera = *it;
                 if (camera->active) {
                     level->m_renderCamera = camera;
                     BeginRender__6CLevelFP7CCamera(level, camera);
@@ -1772,8 +1772,8 @@ void CLevel_Render(CLevel* level) {
                     level->m_renderCamera = 0;
                 }
             }
-            for (it.position = cameras.last; it != cameras.first; ++it) {
-                camera = *it;
+            for (it.position = cameras->last; it != cameras->first; ++it) {
+                CCamera* camera = *it;
                 if (camera->active) {
                     level->m_renderCamera = camera;
                     BeginRender__6CLevelFP7CCamera(level, camera);
@@ -1783,9 +1783,9 @@ void CLevel_Render(CLevel* level) {
                 }
             }
             if (!(Flags__6CLevelCFv(level) & 2)) {
-                BeginRender__6CLevelFP7CCamera(level, cameras[0]);
+                BeginRender__6CLevelFP7CCamera(level, (*cameras)[0]);
                 CLevel_FinishPostRenderSpecialEffectsAfterOverlays(level);
-                EndRender__6CLevelFP7CCamera(level, cameras[0]);
+                EndRender__6CLevelFP7CCamera(level, (*cameras)[0]);
             }
         } else {
             BeginRender__6CLevelFP7CCamera(level, 0);
