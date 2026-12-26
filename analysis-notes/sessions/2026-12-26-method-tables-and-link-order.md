@@ -43,7 +43,7 @@ copies that the linker removed. There is a better form, which leaves nothing by 
 Creature and boss files with the trace of a removed constructor: `BlastBug`, `Flemblossom`, `Flopper`, `GooBeast`, `HobbleTrod`, `Mummy`, `ShadowCreep`, `ShadowMinion`, `Shark`, `Sliph`, `Snuffle`, `Sumo`, `TikTok`, `Yabu`, `YabuGuard`.
 Without a trace (their constructors may have no constants): `BoulderDasher`, `Flymbee`, `Hulk`, `Krunk`, `Moddax`, `Podling`, `Puggle`, `Rex`, `Whisper`.
 
-## Trial of way 1: a unit for the table (2026-12-26, branch `trial/table-units`, not on `main`)
+## Trial of way 1: a unit for the table (2026-12-26, tried on the branch `trial/table-units`, merged after approval by the project owner)
 
 **It works.** `TikTok_table` owns 0x802CC160-0x802CC808 in `splits.txt`, and dtk accepts the order. The compiler still writes the table with `TikTok.cpp`. `symfix.py` compares it with retail as before, and then writes it to a second
 object, `TikTok_table.o`, instead of dropping it. Both objects come from the same compile step. main.dol is identical, 10,699 functions match, `TikTok` 23/23, `complete_data` 534,292 -> 535,996 (+1,704, the size of the table).
