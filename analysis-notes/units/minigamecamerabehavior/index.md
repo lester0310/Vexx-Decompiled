@@ -14,3 +14,4 @@
 - 2026-12-25, the constructor (open): about 250 forms compiled as a class member, none exact. The plain initializer list gives 19/28: we load 0.65 before the stores, retail after the store of 0.7.
   Constant from an inline function or a mutable object: 21/28 (the load is late, but its `lis` too). A second base class with both floats: 23/28, but PS2 sets the method table before the floats, which speaks against it.
   The old form in `fn_801ade40.cpp` (extern "C", nested `do { } while (0)`) stays until a real form is found. Then join the three files.
+- 2026-12-25, idea for the constructor from `GameMaterial`: a constant of an inlined function loads late. The spare pair 0.7 and 0.65 at 0x80281160 would be the separate copy of such a function. Not tried in all forms.

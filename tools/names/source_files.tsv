@@ -156,7 +156,8 @@ ScreenSprite.cpp	class	0x21c740	0x8012f758	0x8013031c	1	15	rename	1 needs	screen
 AnimLink.cpp	class	0x22d470	0x8013031c	0x80130958	1	14	split first	1 needs	random_pick_anim_link.cpp
 BoxCollisionPart.cpp	class	0x262c60	0x80130958	0x80131610	1	9	rename	1 needs	box_collision_part.cpp
 x_math.cpp	PS2	0x1be440	0x80131610	0x80139f10	23	128	split first	18 either, 5 needs	x_bitmap.cpp x_init.cpp x_math.cpp x_memory_heap.cpp allocator_debug_dispatch.cpp x_qsort.cpp ...
-x_stdio.cpp	PS2	0x1c7120	0x8013a098	0x8013ad14	2	31	join	1 needs, 1 either	x_stdio.cpp x_time.cpp
+x_stdio.cpp	PS2	0x1c7120	0x8013a098	0x8013ac50	1	27	done	1 needs	x_stdio.cpp
+x_time.cpp	class		0x8013ac50	0x8013ad14	1	4	done	1 either	x_time.cpp
 AudioInstance.cpp	class	0x3538e0	0x8013b9a8	0x8014358c	1	35	rename	1 needs	AudioInstance.cpp
 FrameTime.cpp	class	0x363180	0x8014358c	0x8014e178	2	89	join	1 either, 1 needs	audio_spu_memory.cpp audio_platform.cpp
 ItemInstancePairManager.cpp	class	0x35bae0	0x80143c74	0x80144098	1	8	rename	1 either	audio_item_instance_pairs.cpp
@@ -178,9 +179,9 @@ PowerBar.cpp	PS2	0x14d0d0	0x8015ddf8	0x8015ecd8	6	6	join	3 needs, 2 either, 1 re
 ScreenSlash.cpp	class	0x14d9c0	0x8015ee80	0x8015efa4	6	6	join	6 either	fn_8015ee80.cpp fn_8015eeb8.cpp fn_8015eed8.cpp fn_8015eef8.cpp fn_8015ef18.cpp fn_8015ef48.cpp
 AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	6	6	join	4 either, 1 refuses, 1 needs	fn_8015efa4.cpp fn_8015f0bc.cpp fn_8015f238.cpp fn_8015f254.cpp fn_8015f284.cpp fn_8015f2f0.cpp
 GameCauses.cpp	PS2	0x14df40	0x8015f474	0x8015fbb0	14	14	join	14 either	fn_8015f474.cpp conditionistrue_19chitbycreaturecausecfpc6cactorpc6cactorpcv.cpp fn_8015f858.cpp fn_8015f880.cpp fn_8015f8cc.cpp fn_8015f928.cpp ...
-GameConditionals.cpp	read	0x14ec30	0x8015fd14	0x801600e0	3	3	join	2 either, 1 needs	fn_8015fd14.cpp fn_80160020.cpp fn_80160078.cpp
+GameConditionals.cpp	read	0x14ec30	0x8015fd14	0x801600e0	1	3	done	1 needs	GameConditionals.cpp
 GameEvents.cpp	PS2	0x14f210	0x8016043c	0x80163dcc	58	58	join	52 either, 4 needs, 2 refuses	fn_8016043c.cpp fn_8016062c.cpp fn_801607fc.cpp apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp fn_801609dc.cpp fn_80160b68.cpp ...
-GameMaterial.cpp	PS2	0x153b90	0x80163efc	0x80163fac	2	2	join	2 either	fn_80163efc.cpp fn_80163f44.cpp
+GameMaterial.cpp	PS2	0x153b90	0x80163efc	0x80163fac	1	2	done	1 either	GameMaterial.cpp
 PlayerAttack.cpp	PS2	0x157700	0x80164168	0x80167614	27	27	join	20 either, 7 needs	fn_80164168.cpp fn_8016527c.cpp fn_80165618.cpp fn_80165884.cpp fn_80165fb0.cpp fn_80166104.cpp ...
 PlayerObject.cpp	PS2	0x15f560	0x80167840	0x8019961c	555	568	join	389 either, 129 needs, 36 refuses, 1 other compiler	fn_80167840.cpp fn_80167990.cpp setup_13cplayerobjectfv.cpp player_actor_query.cpp player_target_search.cpp player_vtable_dispatch.cpp ...
 PlayerProxy.cpp	PS2	0x1902b0	0x8019a1c0	0x8019a454	9	9	join	9 either	fn_8019a1c0.cpp fn_8019a2a0.cpp fn_8019a2c8.cpp fn_8019a310.cpp fn_8019a358.cpp fn_8019a388.cpp ...

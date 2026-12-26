@@ -4,7 +4,8 @@ Every source file that includes `x_debug.hpp` starts its constants with the same
 The game has **365** such blocks in `.rodata`. Two units belong to one original file only when their own constants lie behind the same block. Constants of another block that a unit reads are shared inline copies or
 common constants (0x8025D470, 0x8027DFA0, 0x8026FFE0 are read by many units).
 
-Files without the strings exist too: units that read no constants at all prove nothing.
+Files without the strings exist too: units that read no constants at all prove nothing. Such a file can also stand behind another one and look like its end. `x_stdio` and `x_time` lie behind the same block, but
+`x_stdio` ends with its static initializers (`_GLOBAL_.I` and `_GLOBAL_.D`, 0x8013ABF8), so they are two files. A static initializer always ends a file: check that too.
 
 ## Rows that were wrong (corrected in `source_files.tsv`)
 
@@ -17,11 +18,13 @@ Files without the strings exist too: units that read no constants at all prove n
 
 ## Rows of up to four units that are confirmed
 
-`GameConditionals`, `GameMaterial`, `ActorGrid`, `x_stdio` (with `x_time`), `CollisionPart`, `Mesh`, `PlainTextFileParser`, `PredefinedLinkCauses`, `SnapshotEffectPS2`, `FallAwayGameAI`, `MotionBlurFullscreenEffectPS2`,
+`GameConditionals`, `GameMaterial`, `ActorGrid`, `CollisionPart`, `Mesh`, `PlainTextFileParser`, `PredefinedLinkCauses`, `SnapshotEffectPS2`, `FallAwayGameAI`, `MotionBlurFullscreenEffectPS2`,
 `PrismEdgedBlurFullscreenEffectPS2`, `RadialBlurFullscreenEffectPS2`. In `ShimmerEffectPS2`, `snapshot_effect` (0x800144D8) belongs to another file.
 
 Not decided by this test: `VexxDeity`, `RingPickup`, `StarField`, `RenderOptimizer`, `UncompressedAnimation`, `Materials`, `LoadingScreen`, `E_SMem`.
 
 ## Joined with it
+
+`GameConditionals` (three units) and `GameMaterial` (two): all exact, no exception.
 
 The three blur effects, six units with 25 functions: all exact, no exception.

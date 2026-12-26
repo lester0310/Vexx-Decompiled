@@ -2175,15 +2175,9 @@ game/fn_8015fc90.cpp:
 game/cgameconditional_createlinkconditional.cpp:
 	.text       start:0x8015FCBC end:0x8015FD14
 
-game/fn_8015fd14.cpp:
-	.text       start:0x8015FD14 end:0x80160020
-	.rodata     start:0x80275DD0 end:0x80275E08
-
-game/fn_80160020.cpp:
-	.text       start:0x80160020 end:0x80160078
-
-game/fn_80160078.cpp:
-	.text       start:0x80160078 end:0x801600E0
+game/GameConditionals.cpp:
+	.text       start:0x8015FD14 end:0x801600E0
+	.rodata     start:0x80275CC8 end:0x80275E08
 
 game/cgameevent_createlinkevent.cpp:
 	.text       start:0x801600E0 end:0x8016043C
@@ -2379,11 +2373,9 @@ game/fn_80163ea8.cpp:
 game/fn_80163ed4.cpp:
 	.text       start:0x80163ED4 end:0x80163EFC
 
-game/fn_80163efc.cpp:
-	.text       start:0x80163EFC end:0x80163F44
-
-game/fn_80163f44.cpp:
-	.text       start:0x80163F44 end:0x80163FAC
+game/GameMaterial.cpp:
+	.text       start:0x80163EFC end:0x80163FAC
+	.rodata     start:0x80276BB0 end:0x80276C80
 
 game/cgamematerial_apply2.cpp:
 	.text       start:0x80163FAC end:0x80164024

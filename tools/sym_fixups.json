@@ -7723,12 +7723,6 @@
    "CNavNode::Position"
   ]
  ],
- "fn_8015fd14.o": [
-  [
-   "CLinkConditional_IsTrue",
-   "CLinkConditional::IsTrue"
-  ]
- ],
  "fn_80162088.o": [
   [
    "CVexxCountdownLinkEvent_StartTimer",
@@ -37009,6 +37003,26 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ]
+ ],
+ "GameMaterial.o": [
+  [
+   "__9CMaterialPCc",
+   "__ct__9CMaterialFPCc"
+  ],
+  [
+   "_vt.13CGameMaterial",
+   "lbl_802B3E90"
+  ],
+  [
+   "__13CGameMaterialPCc",
+   "__ct__13CGameMaterialFPCc"
+  ]
+ ],
+ "GameConditionals.o": [
+  [
+   "CLinkConditional_IsTrue",
+   "CLinkConditional::IsTrue"
   ]
  ]
 }
