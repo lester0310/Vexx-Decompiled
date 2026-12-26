@@ -58,6 +58,9 @@ void RemoveProp__16CRenderOptimizerFR5CPropRPCv(CPropTree*, CProp*, int*);
 }
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 CActor::dynamic_cast_info_type CProp::m_dynamic_cast_info __attribute__((aligned(8))) = {0};  // it names no base class
+// CProp::m_TotalCount. As a static member without a constructor it would become a common symbol, and retail has no constructor for it.
+extern "C" CProp::CTotalCount m_TotalCount__5CProp;
+CProp::CTotalCount m_TotalCount__5CProp;
 
 inline const float& largest(const float& a, const float& b, const float& c) { return max__H1Zf_5x_stdRCX01T1_RCX01(max__H1Zf_5x_stdRCX01T1_RCX01(a, b), c); }
 
@@ -73,7 +76,7 @@ CProp::CProp(const CActorTypeInfo* typeInfo) {
     float size = largest(scale.x, scale.y, scale.z);
     m_radius = m_typeInfo->m_radius * size;
     if (m_typeInfo) m_typeInfo->AddReference();
-    Increment(m_TotalCount);
+    Increment(m_TotalCount__5CProp);
 }
 
 // Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
@@ -143,14 +146,14 @@ int CProp::ParseProperty(CTextFileParser& parser) {
 }
 
 static void fn_800E8754(int initialize, int priority) {
-    if (priority == 65535 && initialize) Clear(CProp::m_TotalCount);
+    if (priority == 65535 && initialize) Clear(m_TotalCount__5CProp);
 }
 
 const CActor::dynamic_cast_info_type* CProp::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
 CProp::~CProp() {
     RemoveActorTypeInfo();
-    Decrement(m_TotalCount);
+    Decrement(m_TotalCount__5CProp);
 }
 
 void CProp::Setup() {

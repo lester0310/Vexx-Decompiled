@@ -1,6 +1,13 @@
 // Vexx (GJXP51) - link_conditional
-// Range: 0x800578E8 - 0x80058134. Owns .rodata 0x8025B79C-0x8025B964.
+// Range: 0x800578E8 - 0x80058134. Owns .rodata 0x8025B728-0x8025B964.
 #include "game/link_types.hpp"
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8025B728[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025B754[] = "OS HALTED in DebugHalt()\n";
+// Has a name of its own here (the symbol is the same): where the compiler sees the text, it writes a second copy.
+extern const char s_emptyText[] __asm__("lbl_8025B770") = "";
+extern const char lbl_8025B774[] = "Filename not saved in release builds.";
 
 CTotalCount m_TotalCount__16CLinkConditional;  // CLinkConditional::m_TotalCount
 

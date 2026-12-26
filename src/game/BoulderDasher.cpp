@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Boulder Dasher: rolls to the player and jumps
 // Range: 0x801C27F4 - 0x801C3410 (3100 bytes, 42 functions). INFERRED: the file name, from the class.
-// Built with -mps-float. Owns .rodata 0x80282F7C-0x80283104 and .bss 0x8031EB9C-0x8031EBA4, so the constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x80282F7C-0x80283108 and .bss 0x8031EB9C-0x8031EBA4, so the constants must stay literals.
 // The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 

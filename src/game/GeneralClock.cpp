@@ -4,6 +4,10 @@
 
 // The constants of this file. The types of those that nothing reads are INFERRED.
 extern "C" {
+// The last two constants of Font.cpp: they convert whole numbers, and nothing reads them. They are here because the compiler puts them in
+// front of others in that file.
+extern const double lbl_80266F58 = 4503601774854144.0;
+extern const double lbl_80266F60 = 4503601774854144.0;
 extern const float lbl_80266F68 = 0.0f;
 extern const float lbl_80266F6C = 0.0f;
 extern const float lbl_80266F70 = 0.0f;

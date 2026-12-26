@@ -31,7 +31,6 @@ public:
 
     static CActor::dynamic_cast_info_type m_dynamic_cast_info;
     static const CProperty m_MemberProperties[];
-    static CTotalCount m_TotalCount;
 
     char unknown4[8];                  // the base class takes the first 4 bytes
     float m_nearDistance;              // 12: the square; property "p_nd"

@@ -69,6 +69,12 @@ struct CActorTree {
 
 #include "game/level.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80260C90[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80260CBC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80260CD8[] = "Filename not saved in release builds.";
+extern const char lbl_80260D00[] = "";
+
 extern "C" {
 void* x_memset__FPvii(void* block, int value, int size);
 void fn_8022F7B8(void* list);

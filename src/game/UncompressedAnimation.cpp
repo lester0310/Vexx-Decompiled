@@ -134,6 +134,11 @@ void fn_800FDB70(AnimationCache* cache) {
     cache->count = 0;
 }
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+extern "C" {
+AnimationCache* lbl_802A6348 __attribute__((aligned(8))) = 0;  // the cache in use
+}
+
 void Install__21UncompressedAnimationFUiUi(unsigned capacity, unsigned bytes) {
     AnimationCache*& installed = lbl_802A6348;
     installed = __ct__Q221UncompressedAnimation6CCacheFUiUi(

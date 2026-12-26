@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - x_math
-// Range: 0x80134800 - 0x801368EC, 31 functions. Owns .rodata 0x80271028-0x802715A8.
+// Range: 0x80134800 - 0x801368EC, 31 functions. Owns .rodata 0x80271028-0x802715C8.
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
@@ -1034,4 +1034,17 @@ void fn_801368C0() {
 extern "C" {
 double s_PosInf64;
 float s_PosInf32;
+}
+
+// Constants of functions that the original linker removed; nothing reads them.
+extern "C" {
+extern const float lbl_802715A4 = 0.0f;
+extern const float lbl_802715A8 = 0.001f;
+extern const float lbl_802715AC = -0.001f;
+extern const float lbl_802715B0 = 0.5f;
+extern const float lbl_802715B4 = 0.001f;
+extern const float lbl_802715B8 = -0.001f;
+extern const float lbl_802715BC = 0.0f;
+extern const float lbl_802715C0 = 0.0001f;
+extern const float lbl_802715C4 = 0.0f;
 }

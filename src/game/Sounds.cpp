@@ -150,7 +150,8 @@ struct SoundMessage : Message {
 
 extern "C" {
 extern CGame* _g_Game;
-extern int lbl_802A4B28;                     // how many more failed sounds are reported
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+int lbl_802A4B28 __attribute__((aligned(8))) = 3;  // how many more failed sounds are reported
 extern int SubsystemControl__13DebugSettings[];
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 int AAA_CategorySetModulatorValue(int category, int name, float value);

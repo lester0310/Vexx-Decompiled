@@ -51,3 +51,4 @@ GameCube engine: start and shutdown, disc error screens, views, clip areas, page
     `libm_sinf` (data only) and `fn_8018d5ec` (one reference that dtk left as a number) also fail with the old version.
   - dtk left four references in `fn_80005B7C` as plain numbers; they are now in `add_relocations` in `config.yml`.
 - 2026-12-22: recheck: without `-finline-functions` `.text` is 0x1854 instead of 0x19B0 bytes. Both exceptions stay.
+- 2026-12-26: the file owns more of its data: .rodata 0x80257110-0x80257F00 (was 0x80257158-0x80257F00). `verify_unit.py` -> 30/30 functions, `main.dol` identical.

@@ -77,7 +77,6 @@ struct RecoveryLevelArray { void* spare; char** begin; char** end; int size() co
 struct RecoveryGameLevels { char pad[8]; RecoveryLevelArray active; inline RecoveryLevelArray* levels() { return &active; } };
 struct RecoveryGamePending { char pad[24]; RecoveryLevelArray pending; inline RecoveryLevelArray* levels() { return &pending; } };
 extern "C" {
-extern char lbl_803038D8[];
 int fn_800AD684(void*, int, int, int, int);
 int fn_800AD688(void*, int);
 }
@@ -92,10 +91,10 @@ int x_strlen__FPCc(const char*);
 int compare__Q25x_std6stringCFPCc(void*, const char*);
 void x_to_lower__Q25x_std6stringFv(void*);
 extern const char text_80259668[] __asm__("lbl_80259668");
-extern char  lbl_80259344[];
+extern const char lbl_80259344[];
 }
 extern "C" {
-extern char lbl_80259618[];
+extern const char lbl_80259618[];
 char* platform_initial_game_filename(void*, void*);
 int x_printf__FPCce(const char*, ...);
 }
@@ -112,8 +111,11 @@ extern "C" {
 void platform_level_standby(void*, int);
 void TriggerLinks__6CLevelFsP6CActorPCv(void*, int, int, void*);
 }
+class CRenderer {};  // has no fields
 extern "C" {
-extern char platform_full_name[];
+CRenderer lbl_803038D8;  // the renderer of the game. INFERRED: the type, from the functions that get its address
+// The full path that DataFileName returned last. In the original it is a static variable of that function (FullName).
+char platform_full_name[288];
 }
 extern "C" {
 void* platform_navlink_ctor(void*);
@@ -307,8 +309,6 @@ extern void* _g_pMaterialManager;
 extern char* lbl_802A629C;
 extern char* lbl_802A62A0;
 extern int lbl_802A4A10;
-extern char lbl_803038D8[];
-extern const float lbl_802592A4, lbl_802592A8;
 void __ct__4viewFv(void*);
 void SetZLimits__4viewff(void*, float, float);
 void SetViewport__4viewiiii(void*, int, int, int, int);
@@ -361,7 +361,7 @@ int QuagMain__FiPPc(int, char**) {
     __ct__4viewFv(view);
     int width, height;
     ENG_GetResolution__FRiRi(width, height);
-    SetZLimits__4viewff(view, lbl_802592A4, lbl_802592A8);
+    SetZLimits__4viewff(view, 0.25f, 10000.0f);
     SetViewport__4viewiiii(view, 0, 0, width, height);
     BeginGameAllocators__Fv();
     platform_system_install();
@@ -382,20 +382,20 @@ int QuagMain__FiPPc(int, char**) {
     Install__21UncompressedAnimationFUiUi(32, 65536);
     int first, second;
     fn_8013877C(&first, &second);
-    fn_800AD6B8(lbl_803038D8, fn_801387C8, fn_8013882C);
-    fn_800AD6B4(lbl_803038D8, 1, 0);
+    fn_800AD6B8(&lbl_803038D8, fn_801387C8, fn_8013882C);
+    fn_800AD6B4(&lbl_803038D8, 1, 0);
     while (!lbl_802A4A10) {
         Update__13CInputManagerFv();
         Update__7CSystemFv();
         DoUpdate__5CGameFv(_g_Game);
-        fn_800AD6B4(lbl_803038D8, 1, 0);
+        fn_800AD6B4(&lbl_803038D8, 1, 0);
         ENG_BeginRenderMode__Fv();
         Slot* game = (Slot*)((GameLayout*)_g_Game)->vtable;
         game[4].call(_g_Game + game[4].offset);
         char* materials = (char*)_g_pMaterialManager;
         Slot* material = (Slot*)((MaterialLayout*)materials)->vtable;
         material[16].call(materials + material[16].offset);
-        fn_800AD6B0(lbl_803038D8, 1, 99999, 99999, 99999, 99999);
+        fn_800AD6B0(&lbl_803038D8, 1, 99999, 99999, 99999, 99999);
         Render__5CFontFPC6CLeveli(0, 1);
         ENG_EndRenderMode__Fv();
         ENG_SetActiveView__FRC4view(view);
@@ -427,7 +427,7 @@ int QuagMain__FiPPc(int, char**) {
 
 extern "C" {
 // 0x8003FD80 (100 bytes): fn_8003FD80
-int fn_8003FD80(int mode, unsigned int kind) { if (kind == 65535) { if (mode) return fn_800AD684(lbl_803038D8, 600, 3, -1, -1); else return fn_800AD688(lbl_803038D8, 2); } return mode; }
+int fn_8003FD80(int mode, unsigned int kind) { if (kind == 65535) { if (mode) return fn_800AD684(&lbl_803038D8, 600, 3, -1, -1); else return fn_800AD688(&lbl_803038D8, 2); } return mode; }
 }
 
 extern "C" {
@@ -446,6 +446,17 @@ int fn_8003FE04() { return fn_8003FD80(1, 65535); }
 extern "C" {
 // 0x8003FE30 (44 bytes): fn_8003FE30
 int fn_8003FE30() { return fn_8003FD80(0, 65535); }
+}
+
+extern "C" {
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_802592AC[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_802592D4[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80259300[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8025931C[] = "Filename not saved in release builds.";
+extern const char lbl_80259344[] = "";
+// Debug text of a memory manager header; the release build does not use it.
+extern const char lbl_80259348[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
 }
 
 extern "C" {
@@ -488,13 +499,14 @@ void reserve__Q25x_std6stringFUi(void*, unsigned);
 void reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(void*, int);
 void reserve__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FUi(void*, int);
 void reserve__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FUi(void*, int);
-extern const unsigned lbl_802593A0;
-extern const float lbl_802593A4, lbl_802593A8;
 // Frees the current resource and takes ownership of the new one.
 inline void resetResource(GameLayout* game, void* resource) {
     if (game->resource) __dt__10CHistoriesFv(game->resource, 3);
     game->resource = resource;
 }
+// The zero of the constructor. The compiler must not see its value: retail reads it from memory.
+extern const unsigned s_zeroSeconds __asm__("lbl_802593A0") = 0;  // 0.0f
+extern const unsigned lbl_802593A0;
 // Layout inferred from the constructor and cleanup accesses.
 GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     char allocators[4];
@@ -533,12 +545,12 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     resetResource(self, 0);
     self->rate = lbl_802593A0;
     self->headless = 0;
-    self->farPlane = lbl_802593A4;
+    self->farPlane = 1.0f;
     self->color[0] = 255;
     self->color[1] = 255;
     self->color[2] = 255;
     self->color[3] = 255;
-    self->nearPlane = lbl_802593A8;
+    self->nearPlane = 75.0f;
     self->flags = 0x05035000;
     void* host = __ct__9CHostInfoFv(__nw__FUi(20));
     if (self->host) __dt__9CHostInfoFv(self->host, 3);
@@ -750,12 +762,11 @@ int MoveLevelToStandby__5CGameFPCc(RecoveryGameLevels* object, const char* name)
 extern "C" {
 // 0x80040738 (312 bytes): PushLevelSoon__5CGameFPCcii
 int IsLevelPushScheduled__5CGameFv(char*);
-extern const char lbl_802593AC[];
 void LogWarning__5CGameFPCce(void*, ...);
 inline void queueLevel(char* self, const LevelCreationInfo& info) {
     GameLayout* game = (GameLayout*)self;
     if (IsLevelPushScheduled__5CGameFv(self))
-        LogWarning__5CGameFPCce(self, lbl_802593AC, info.file.name, game->creation.file.name);
+        LogWarning__5CGameFPCce(self, "Request to load level %s will override pending request %s", info.file.name, game->creation.file.name);
     game->creation = info;
 }
 void ChangeToDataFileName__5CGameCFRQ25x_std6string(void*, char**);
@@ -934,9 +945,6 @@ void SetDataPath__5CGameFPCc(char*, const char*);
 char* DataFileName__5CGameCFPCc(void*, const char*);
 void ReportSeriousError__5CGameFPCce(void*, ...);
 extern char lbl_80309C16[], lbl_80309C00[];
-extern const char lbl_802593E8[], lbl_80259400[], lbl_80259408[], lbl_8025940C[], lbl_80259444[];
-extern const char lbl_80259470[], lbl_8025947C[], lbl_80259480[], lbl_8025949C[], lbl_802594A4[];
-extern const char lbl_802594B8[], lbl_80259500[], lbl_80259534[];
 inline int driveLetter(int c) {
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
@@ -961,10 +969,10 @@ int Load__5CGameFPCc(void* object, const char* filename) {
             queueLevel(self, info);
         }
         if (parser.open()) {
-            Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_802593E8, current.name);
+            Print__7CDebugIFiPCce(lbl_80309C16, 0, "Loading game file '%s'\n", current.name);
             GetNext__20CPlainTextFileParserFv(&parser);
             while (!parser.finished() && !error) {
-                if (parser.isKey(lbl_80259400 /* GoTo */)) {
+                if (parser.isKey("GoTo")) {
                     x_std::string directory;
                     const char* path = parser.value;
                     if (*path == '\\' || (driveLetter(*path) && path[1] == ':'))
@@ -974,46 +982,46 @@ int Load__5CGameFPCc(void* object, const char* filename) {
                     x_std::string redirected;
                     redirected = directory;
                     if (((StringHeader*)redirected.name)[-1].length)
-                        __apl__Q25x_std6stringFPCc(&redirected, lbl_80259408);
+                        __apl__Q25x_std6stringFPCc(&redirected, "\\");
                     redirected += current;
                     SetDataPath__5CGameFPCc(self, directory.name);
                     if (!Load__20CPlainTextFileParserFPCc(&parser, redirected.name, 0))
-                        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025940C, redirected.name);
+                        Print__7CDebugIFiPCce(lbl_80309C16, 0, "Unable to redirect game - cannot find game file '%s'\n", redirected.name);
                     else {
-                        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_80259444, directory.name);
+                        Print__7CDebugIFiPCce(lbl_80309C16, 0, "Game loading redirected to directory '%s'\n", directory.name);
                         current = redirected;
                     }
                     GetNext__20CPlainTextFileParserFv(&parser);
-                } else if (parser.isKey(lbl_80259470 /* DataPath */)) {
+                } else if (parser.isKey("DataPath")) {
                     x_std::string path(parser.value);
                     if (!driveLetter(*path.name) || path.name[1] != ':') {
-                        unsigned split = find_last_of__Q25x_std6stringCFPCcUi(&current, lbl_8025947C, npos__Q25x_std6string);
+                        unsigned split = find_last_of__Q25x_std6stringCFPCcUi(&current, "/\\", npos__Q25x_std6string);
                         if (split != npos__Q25x_std6string)
                             insert__Q25x_std6stringFUiRCQ25x_std6stringUiUi(&path, 0, &current, 0, split + 1);
                     }
                     SetDataPath__5CGameFPCc(self, path.name);
-                    Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_80259480, game->root);
+                    Print__7CDebugIFiPCce(lbl_80309C16, 0, "Changed data path to '%s'\n", game->root);
                     GetNext__20CPlainTextFileParserFv(&parser);
-                } else if (parser.isKey(lbl_8025949C /* Level */) && parser.sameLine()) {
+                } else if (parser.isKey("Level") && parser.sameLine()) {
                     if (useFile) {
-                        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_802594A4, parser.value);
+                        Print__7CDebugIFiPCce(lbl_80309C16, 0, "----- Level '%s'\n", parser.value);
                         void* levels = game->system;
                         x_std::string name = ((CGame*)game)->MakeDataFileName(parser.value);
                         Add__19CIndexedStringGroupFPCcUi(levels, name.name, 0);
                     }
                     GetNext__20CPlainTextFileParserFv(&parser);
-                } else if (parser.isKey(lbl_8025949C /* Level */)) {
-                    ReportSeriousError__5CGameFPCce(self, lbl_802594B8);
+                } else if (parser.isKey("Level")) {
+                    ReportSeriousError__5CGameFPCce(self, "Game.txt has wrong format - are you running in the correct directory?");
                     error = 1;
                 } else {
-                    Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_80259500, parser.key,
+                    Print__7CDebugIFiPCce(lbl_80309C00, 0, "** ERROR **: Unrecognized '%s' in game file '%s'\n", parser.key,
                         IsReady__20CPlainTextFileParserCFv(&parser) ? platform_text_filename(parser.source()) : lbl_80259344);
                     error = 1;
                     GetNext__20CPlainTextFileParserFv(&parser);
                 }
             }
         } else {
-            ReportSeriousError__5CGameFPCce(self, lbl_80259534, current.name);
+            ReportSeriousError__5CGameFPCce(self, "Game.txt not found: '%s' - are you running in the correct directory?", current.name);
             error = 1;
         }
         success = !error;
@@ -1039,8 +1047,6 @@ void InitializePS2TreeFile__13CSoundManagerFPCc(void*, const char*);
 void platform_memory_unit_initialize(void*, const char*);
 char* DataFileName__5CGameCFPCc(void*, const char*);
 extern int SubsystemControl__13DebugSettings[];  // options object, 2 fields
-extern const char lbl_8025957C[], lbl_80259598[], lbl_802595B4[];
-extern const char lbl_802595CC[], lbl_802595E4[], lbl_802595FC[];
 void Begin__5CGameFP13CGameSettings(char* self, char* config) {
     if (!config) config = __ct__13CGameSettingsFv(__nw__FUi(112));
     char* old = ((GameLayout*)self)->config;
@@ -1059,22 +1065,24 @@ void Begin__5CGameFP13CGameSettings(char* self, char* config) {
     table[13].call(self + table[13].offset);
     if (!self[226]) {
         FinishInitialization__16CMaterialManagerFv(_g_pMaterialManager);
-        AddListedFonts__6CFontsFPCc(((GameLayout*)self)->fonts, lbl_8025957C);
+        AddListedFonts__6CFontsFPCc(((GameLayout*)self)->fonts, "$/Data/Fonts/FontIndex.txt");
     }
     InitializeHistory__5CGameFv(self);
-    AddListedGroups__11CTextGroupsFPCc(((GameLayout*)self)->language, lbl_80259598);
+    AddListedGroups__11CTextGroupsFPCc(((GameLayout*)self)->language, "$/Data/Text/TextIndex.txt");
     LoadAllGroups__11CTextGroupsFv(((GameLayout*)self)->language);
     if (!self[226]) {
         if (!SubsystemControl__13DebugSettings[1]) {
-            MountTree__16CTreeFileManagerFPCcbUi(((GameLayout*)self)->files, DataFileName__5CGameCFPCc(self, lbl_802595B4), 0, 0, 0);
-            InitializeHelperAppPath__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595CC));
-            Initialize__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595E4));
-            InitializePS2TreeFile__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595B4));
+            MountTree__16CTreeFileManagerFPCcbUi(((GameLayout*)self)->files, DataFileName__5CGameCFPCc(self, "$/data\\sound\\sound0.tre"), 0, 0, 0);
+            InitializeHelperAppPath__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, "$/data\\sound\\sound.ad6"));
+            Initialize__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, "data\\sound\\sound.ad6"));
+            InitializePS2TreeFile__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, "$/data\\sound\\sound0.tre"));
         }
-        platform_memory_unit_initialize(((GameLayout*)self)->memory, DataFileName__5CGameCFPCc(self, lbl_802595FC));
+        platform_memory_unit_initialize(((GameLayout*)self)->memory, DataFileName__5CGameCFPCc(self, "$/Data\\memcard\\memcard.mcf"));
     }
     if (((GameConfigLayout*)((GameLayout*)self)->config)->mode) ((CPortalManager*)self)->Initialize();
 }
+// The message of CGame::InitializeFileSystem. Retail has it here, in front of those of the next functions.
+extern const char lbl_80259618[] = "Failed to load game.txt.\n";
 }
 
 extern "C" {
@@ -1185,7 +1193,7 @@ void RemoveEmptyLevels__5CGameFv(RecoveryGameLevels* self) {
 extern "C" {
 // 0x800417F8 (952 bytes): Update__5CGameFf
 extern int lbl_8030A9B4;
-extern char m_joystick__13CInputManager[], lbl_803038D8[];
+extern char m_joystick__13CInputManager[];
 char* Player__6CLevelCFi(char*, int);
 int JoystickIsActive__6CActorCFv(void*);
 int* Joystick__6CActorFv(void*);
@@ -1241,7 +1249,7 @@ void Update__5CGameFf(char* self, float delta) {
             Tick__13CSoundManagerFv(((GameLayout*)self)->sound);
             fn_80044618(((GameLayout*)self)->input, delta);
         if (IsLevelPushScheduled__5CGameFv(self)) {
-            fn_800AD6BC(lbl_803038D8, fn_801387C0());
+            fn_800AD6BC(&lbl_803038D8, fn_801387C0());
             LevelCreationInfo info(((GameLayout*)self)->creation);
             __as__Q25x_std6stringFPCc(&((GameLayout*)self)->creation.file, lbl_80259344);
             PushLevel__5CGameFRCQ25CGame18CLevelCreationInfo(self, &info);

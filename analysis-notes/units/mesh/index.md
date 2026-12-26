@@ -14,3 +14,4 @@
     inline functions that clear a vector and set the unit rotation (five other forms of the rotation gave 4 or 5 of 9).
   - `ClearAnimations` is a plain inline function. As a member, GCC keeps a copy next to the method table (playbook), and retail has none.
   - Retail bug, kept: `GetAnimationDuration` reads through a null pointer for a wrong number. A port should check it.
+- 2026-12-26: the file owns more of its data: .rodata 0x8026AC24-0x8026AD88 (was 0x8026AC24-0x8026AD14). `verify_unit.py` -> 66/66 functions, `main.dol` identical.

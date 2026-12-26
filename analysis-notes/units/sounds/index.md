@@ -11,3 +11,4 @@
   - The searches are inline members: retail holds the list in one register and reads the end again through `this`.
   - The structures of the audio driver need plain vectors. A `vector3` has a constructor, and then the address of the structure stays in a register (`SetOffset` 43 instead of 42 instructions).
   - `SetModulatorValues` has one argument here, two in the PS2 build.
+- 2026-12-26: the file owns more of its data: .data 0x802A4B28-0x802A4B30. `verify_unit.py` -> 65/65 functions, `main.dol` identical.

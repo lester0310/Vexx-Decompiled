@@ -385,3 +385,10 @@ inline const char* Iff::u32ToString(unsigned int id) {
     str_428[4] = 0;
     return str_428;
 }
+
+// The messages of two inline functions of the class. The original linker kept the copies of a later file (engine_quaternion_spline_trees.cpp),
+// which read them here.
+extern "C" {
+extern const char lbl_80267218[] = "Iff stack overflow (%d/%d) (%s)";
+extern const char lbl_80267238[] = "Iff stack underflow (0/%d/%d)  (%s)";
+}

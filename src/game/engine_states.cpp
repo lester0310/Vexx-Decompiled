@@ -5,8 +5,6 @@ extern int _s_bEND_FogLocked;
 extern unsigned int s_DrawMode;
 extern Param lbl_802E7D84,lbl_802E7DDC,lbl_802E7DB0,lbl_802E7E08,lbl_802E7E34;
 extern const int lbl_80258D0C[];
-extern float lbl_80258C40,lbl_80258C44,lbl_80258C90,lbl_80258C94,lbl_80258C98;
-extern float lbl_80258C9C,lbl_80258CA0,lbl_80258CA4;
 void fn_80012200(int,int,int,int);
 void fn_80012624(int,int,int,int,int,int);
 void DRAW_SpriteUV__Ffffffffff5color(Color,float,float,float,float,float,float,float,float,float);
@@ -68,23 +66,23 @@ unsigned char lbl_8029CB51 = 255;
 unsigned char lbl_8029CB52 = 255;
 unsigned char lbl_8029CB53 = 255;
 
-void fn_80013FC4(int index,float value) { if(value<lbl_80258C9C)value=lbl_80258C9C;if(value>lbl_80258CA0)value=lbl_80258CA0;switch(index){
-case 0:lbl_8029CB34=(int)(value*lbl_80258CA4);break;
-case 1:lbl_8029CB35=(int)(value*lbl_80258CA4);break;
-case 2:lbl_8029CB36=(int)(value*lbl_80258CA4);break;
-case 3:lbl_8029CB37=(int)(value*lbl_80258CA4);break;
-case 4:lbl_8029CB38=(int)(value*lbl_80258CA4);break;
-case 5:lbl_8029CB39=(int)(value*lbl_80258CA4);break;
-case 6:lbl_8029CB3A=(int)(value*lbl_80258CA4);break;
-case 7:lbl_8029CB3B=(int)(value*lbl_80258CA4);break;
-case 8:lbl_8029CB3C=(int)(value*lbl_80258CA4);break;
-case 9:lbl_8029CB3D=(int)(value*lbl_80258CA4);break;
-case 10:lbl_8029CB3E=(int)(value*lbl_80258CA4);break;
-case 11:lbl_8029CB3F=(int)(value*lbl_80258CA4);break;
-case 12:lbl_8029CB40=(int)(value*lbl_80258CA4);break;
-case 13:lbl_8029CB41=(int)(value*lbl_80258CA4);break;
-case 14:lbl_8029CB42=(int)(value*lbl_80258CA4);break;
-case 16:break;case 15:lbl_8029CB43=(int)(value*lbl_80258CA4);break;
+void fn_80013FC4(int index,float value) { if(value<0.0f)value=0.0f;if(value>1.0f)value=1.0f;switch(index){
+case 0:lbl_8029CB34=(int)(value*255.0f);break;
+case 1:lbl_8029CB35=(int)(value*255.0f);break;
+case 2:lbl_8029CB36=(int)(value*255.0f);break;
+case 3:lbl_8029CB37=(int)(value*255.0f);break;
+case 4:lbl_8029CB38=(int)(value*255.0f);break;
+case 5:lbl_8029CB39=(int)(value*255.0f);break;
+case 6:lbl_8029CB3A=(int)(value*255.0f);break;
+case 7:lbl_8029CB3B=(int)(value*255.0f);break;
+case 8:lbl_8029CB3C=(int)(value*255.0f);break;
+case 9:lbl_8029CB3D=(int)(value*255.0f);break;
+case 10:lbl_8029CB3E=(int)(value*255.0f);break;
+case 11:lbl_8029CB3F=(int)(value*255.0f);break;
+case 12:lbl_8029CB40=(int)(value*255.0f);break;
+case 13:lbl_8029CB41=(int)(value*255.0f);break;
+case 14:lbl_8029CB42=(int)(value*255.0f);break;
+case 16:break;case 15:lbl_8029CB43=(int)(value*255.0f);break;
 }}
 inline static bool different(const Color4&a,const Color4&b){return a.c[0]!=b.c[0] || a.c[1]!=b.c[1] || a.c[2]!=b.c[2] || a.c[3]!=b.c[3];}
 void fn_800142B8(int force){

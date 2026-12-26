@@ -19,3 +19,4 @@ levers: []
   Details and levers: [note](../scene_effects_swoosh_runtime_suite/2026-12-23-particle_system.md).
 
 The source file was `particle_system_memory.cpp` until 2026-12-26; it is `ParticleSystemMemory.cpp` now.
+- 2026-12-26: the file owns more of its data: .rodata 0x80265908-0x80265A28 (was 0x80265918-0x80265A28). `verify_unit.py` -> 18/18 functions, `main.dol` identical.

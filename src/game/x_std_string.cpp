@@ -3,6 +3,12 @@
 #include "game/x_std_string.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build. The first two come from another source file, which has no code
+extern const char lbl_80258D64[] = "../x_files/x_debug.hpp";
+extern const char lbl_80258D7C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80258D98[] = "../x_files/x_debug.hpp";
+extern const char lbl_80258DB0[] = "OS HALTED in DebugHalt()\n";
+
 extern "C" {
 const int& fn_802214D4(const int& a, const int& b);      // x_std::max<int>
 const uint& fn_80221504(const uint& a, const uint& b);   // x_std::min<unsigned>
@@ -20,6 +26,15 @@ PrintFunction the_print_function;
 
 void set_print_function(PrintFunction function) { the_print_function = function; }
 PrintFunction print_function() { return the_print_function; }
+}
+
+extern "C" {
+static int s_emptyText __asm__("lbl_8029CB68") = 0;  // the text of every string without characters
+}
+char* x_std::string::m_EmptyData = reinterpret_cast<char*>(&s_emptyText);
+extern "C" {
+void* (*lbl_8029CB70)(uint) = 0;
+void (*_deallocator_function)(void*) = 0;
 }
 
 // The compiler writes inline functions behind the others, in the order of the source. These four stand here, because functions below expand them.

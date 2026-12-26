@@ -66,3 +66,14 @@ void CMotionBlurFullscreenEffect::Display() {}
 
 // 0x8007B33C
 void CMotionBlurFullscreenEffect::Clear() {}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build. No code reads them: they are of two source files
+// between this one and PrismEdgedBlurFullscreenEffect.cpp that left no code
+extern const char lbl_80261844[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80261870[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026188C[] = "Filename not saved in release builds.";
+extern const char lbl_802618B4[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_802618DC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80261908[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80261924[] = "Filename not saved in release builds.";
+extern const char lbl_8026194C[] = "Blocking on an async load for CRC=%x.\n";

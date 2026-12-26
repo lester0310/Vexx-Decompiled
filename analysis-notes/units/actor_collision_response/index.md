@@ -83,6 +83,7 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
   - Without effect in other open functions: `insert` (`fn_80225FB4`) returning its iterator in `UpdateRegularActors` (1; `it = insert(...)` 34 to 37), `AddSimpleEffect` returning `int` in `SpawnParticle` (4).
 - 2026-12-25: promoted. `.rodata` is 0x80267598-0x80267734 (412 bytes). Only 0.5 and 1e30 of `Update` were in the wrong order. Retail has 0.5 (half the angle of the rotor) before 1e30 (the mass test in the passenger loop), so the source
   now names `const float half = 0.5f;` before the loop, and the axis constructor of `quaternion` takes half the angle. The code does not change. `verify_unit.py` 40/40, `main.dol` identical.
+- 2026-12-26: the file owns more of its data: .bss 0x80309DE4-0x80309E20. `verify_unit.py` -> 40/40 functions, `main.dol` identical.
 
 ## Blockers
 

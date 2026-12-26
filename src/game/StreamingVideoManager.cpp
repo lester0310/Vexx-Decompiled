@@ -15,6 +15,11 @@ public:
 };
 extern CGame* _g_Game;
 
+extern "C" {
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CStreamingVideoManager* g_pStreamingVideoManager __attribute__((aligned(8))) = 0;  // the only one; 0 while no movie plays
+}
+
 // 0x800842C8
 CStreamingVideoManager::CStreamingVideoManager() {
     m_volume = 1.0f;

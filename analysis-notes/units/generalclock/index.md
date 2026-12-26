@@ -16,3 +16,4 @@ Compiled with `-mps-float` (the frame of `AddSeconds` is 8 bytes larger per save
   The pool has two zeros that no instruction reads (0x80266FD8, 0x80266FF0); they are written as `extern const float`, the known form for constants of functions that the original linker removed.
 
 The source file was `general_clock.cpp` until 2026-12-26; it is `GeneralClock.cpp` now.
+- 2026-12-26: the file owns more of its data: .rodata 0x80266F58-0x80266FF8 (was 0x80266F68-0x80266FF8). `verify_unit.py` -> 12/12 functions, `main.dol` identical.

@@ -16,6 +16,7 @@ levers: []
 ## Attempts
 
 - 2026-12-23: split after the constant at 0x80261840 was given to the unit. `verify_unit.py --all` → 7/7 OK, `asmcheck.py` 0, DOL SHA-1 OK.
+- 2026-12-26: the file owns more of its data: .rodata 0x8026178C-0x80261978 (was 0x8026178C-0x80261844). `verify_unit.py` -> 7/7 functions, `main.dol` identical.
 
 ## Blockers
 

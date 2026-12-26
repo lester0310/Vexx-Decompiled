@@ -7,6 +7,11 @@
 #pragma implementation
 #pragma interface
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_802650A8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802650D4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802650F0[] = "Filename not saved in release builds.";
+
 extern const float lbl_802653C0[13];
 static const vector3 g_ZeroVector(lbl_802653C0[0], lbl_802653C0[0], lbl_802653C0[0]);
 CParticle* g_pLastBounced;

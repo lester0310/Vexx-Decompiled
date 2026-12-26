@@ -3,6 +3,12 @@
 // Range: 0x801E610C - 0x801E65D8.
 #include "game/creature_helper_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80287028[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80287054[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80287070[] = "Filename not saved in release builds.";
+extern const char lbl_80287098[] = "";
+
 extern "C" {
 // The method table that the compiler makes in this file. The maker has the constructor written out: a constructor in the class leaves a copy of
 // itself here, which the original linker removed.

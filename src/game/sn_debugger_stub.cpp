@@ -295,8 +295,8 @@ asm(
     "    mflr r0\n"
     "    stw r0, 0x4(r1)\n"
     "    stwu r1, -0x8(r1)\n"
-    "    lis r3, lbl_8028B281@h\n"
-    "    ori r3, r3, lbl_8028B281@l\n"
+    "    lis r3, (lbl_8028B268+0x19)@h\n"
+    "    ori r3, r3, (lbl_8028B268+0x19)@l\n"
     "    bl OSReport\n"
     "    li r3, -0x1\n"
     "    addi r1, r1, 0x8\n"
@@ -615,8 +615,8 @@ asm(
     "    lbz r3, PACKET(r31)\n"
     "    cmplwi r3, 0xd\n"
     "    blt .L_800038D0\n"
-    "    lis r3, lbl_8028B391@h\n"
-    "    ori r3, r3, lbl_8028B391@l\n"
+    "    lis r3, (lbl_8028B378+0x19)@h\n"
+    "    ori r3, r3, (lbl_8028B378+0x19)@l\n"
     "    bl OSReport\n"
     "    b SNCommandLoop\n"
     ".L_800038D0:\n"
@@ -1633,8 +1633,8 @@ asm(
     "    stw r5, 0x580(r3)\n"
     "    addi r4, r4, 0x4\n"
     "    stw r4, 0x370(r3)\n"
-    "    lis r3, (lbl_8028B391+0x20)@h\n"
-    "    ori r3, r3, (lbl_8028B391+0x20)@l\n"
+    "    lis r3, (lbl_8028B378+0x39)@h\n"
+    "    ori r3, r3, (lbl_8028B378+0x39)@l\n"
     "    bl OSReport\n"
     "    mr r3, r31\n"
     "    b .L_8000466C\n"
@@ -1793,3 +1793,101 @@ asm(
     "    mfsprg r8, 2\n"
     "    b SNHandleException\n"
 );
+
+// Data of the stub. The names of the types and fields are INFERRED from the code that uses them.
+// It stands at the end of the file, because the assembly above goes into the section that is open.
+extern "C" {
+void cmdNop();
+void cmdRecvMem();
+void cmdSendMem();
+void cmdFS_STOP();
+void cmdFS_ACK();
+int EXI2_Init();
+void EXI2_EnableInterrupts();
+int EXI2_Poll();
+int EXI2_ReadN();
+int EXI2_WriteN();
+void EXI2_Reserve();
+void EXI2_Unreserve();
+int DBInitComm();
+void DBInitInterrupts();
+int DBQueryData();
+int DBRead();
+int DBWrite();
+void DBOpen();
+void DBClose();
+
+typedef void (*Command)();
+
+// The driver of the connection to the host. SNDebugInit copies one of the two into the state.
+struct HostDriver {
+    int (*init)();
+    void (*enableInterrupts)();
+    int (*poll)();
+    int (*read)();
+    int (*write)();
+    void (*reserve)();
+    void (*unreserve)();
+};
+
+// The texts of one part of the assembly file follow each other without alignment.
+struct FileserverTexts {
+    char badCommand[25];
+    char notAvailable[54];
+};
+struct CommandTexts {
+    char readError[25];
+    char badCommand[22];
+    char wait[10];
+    char stopped[23];
+};
+
+// The packet of 24 bytes that asks the host for a file operation: the number of the command, then its values
+struct FileserverPacket {
+    unsigned char command;
+    unsigned char values[23];
+};
+
+int lbl_8028B1E0[7] = {1, 2, 3, 4, 5, 6, 7};
+// The commands that the host may send while a file operation runs
+Command lbl_8028B1FC[13] = {cmdNop, cmdNop, cmdNop, cmdRecvMem, cmdSendMem, cmdNop, cmdFS_STOP, cmdNop, cmdNop, cmdNop, cmdFS_ACK, cmdNop, cmdNop};
+FileserverPacket lbl_8028B230 = {9};
+int lbl_8028B248 = 0;  // 1 while a file operation runs
+char lbl_8028B24C[28] = "*** FS CMD READ ERROR ***\n";
+FileserverTexts lbl_8028B268 = {"*** FS BAD COMMAND ***\n", "File server function not available in non debug mode\n"};
+
+// The data of the debugger itself starts here. The attribute gives the retail address, a multiple of 32: the original had it in an assembly
+// file of its own. A port can drop the attribute.
+int lbl_8028B2C0[2] __attribute__((aligned(32))) = {1, 0};
+// Nothing reads the next three.
+char lbl_8028B2C8[16] = "\nException\n";
+char lbl_8028B2D8[8] = "\n*CB*\n";
+char lbl_8028B2E0[16] = "\n*QD = %x*\n";
+char lbl_8028B2F0[] = "\nInt mode enabled\n";
+char lbl_8028B304[] = "Unable to put snPause in PPCHalt\n";
+HostDriver lbl_8028B328 = {EXI2_Init, EXI2_EnableInterrupts, EXI2_Poll, EXI2_ReadN, EXI2_WriteN, EXI2_Reserve, EXI2_Unreserve};
+HostDriver lbl_8028B344 = {DBInitComm, DBInitInterrupts, DBQueryData, DBRead, DBWrite, DBOpen, DBClose};
+// The instructions of PPCHalt, which SNDebugInit looks for: sync, nop, li r3, 0, nop, and a branch back to the first nop; -1 ends the list
+unsigned int lbl_8028B360[6] = {0x7C0004AC, 0x60000000, 0x38600000, 0x60000000, 0x4BFFFFF4, 0xFFFFFFFF};
+CommandTexts lbl_8028B378 = {"*** CMD READ ERROR ***\n", "*** BAD COMMAND ***\n", "WAIT...\n", "snPause() : Stopped.\n"};
+char lbl_8028B3C8[] = "Comms Error\n";
+// The packet that tells the host that the program stopped
+unsigned char lbl_8028B3D8[8] = {7};
+
+// The state of the debugger. The .set names above are the offsets of its fields.
+struct DebuggerState {
+    unsigned int context[0x694 / 4];  // the saved registers of the program, one each 8 bytes, and what belongs to them
+    HostDriver driver;                // 0x694
+    int unknown6B0;
+    int bytesWaiting;                 // 0x6B4
+    int packetSize;                   // 0x6B8
+    int stopState;                    // 0x6BC
+    int unknown6C0[3];
+    unsigned char packet[0x1008];     // 0x6CC: the command, its length and address, then its data
+    int unknown16D4;
+};
+
+char lbl_802D34C0[0x1000];  // the stack of the debugger, which grows down from lbl_802D44C0
+char lbl_802D44C0[32];      // above the first stack frame
+DebuggerState lbl_802D44E0;
+}

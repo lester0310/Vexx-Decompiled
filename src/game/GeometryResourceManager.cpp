@@ -256,3 +256,9 @@ CMesh* LoadMesh__24CGeometryResourceManagerFP3IffiSc(Iff* iff, int argument, sig
     return static_cast<CMesh*>(gGeometryResourceManager->memory->LookUp(handle));
 }
 }
+
+// Texts of inline functions of the resource managers: a debug message, and the mode for fopen that engine_quaternion_spline_trees.cpp reads here.
+extern "C" {
+extern const char lbl_802663D8[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_80266400 = 4.4763912e+30f;
+}

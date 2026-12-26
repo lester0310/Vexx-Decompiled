@@ -107,5 +107,13 @@ Many files were on real classes already, but `#pragma interface` kept the compil
 - **A destructor that the compiler makes** and that retail keeps elsewhere (`CStaticMeshBase`): only the file with the table declares it (`STATIC_MESH_BASE_SOURCE`). It adds no code. An empty inline destructor is not the same: the derived
   class then sets the table of the base (tried: `static_mesh_resource` refers to the table). A named `#pragma interface` around the class does not stop the copy either.
 
+## Constants and zero memory without an owner (same day, in parallel)
+
+51 files own about 16,000 more bytes: header texts, literals, small tables, the data of the SN debugger stub (its texts, driver tables, stack and state), the buffers of `Game`. Two new files without code, names INFERRED:
+`anim_file_ids.cpp` (names of the chunks in animation files) and `input_manager_tables.cpp` (tables of `CInputManager`; retail starts them 4 bytes off the alignment of `InputManager.cpp`).
+
+Left, with the reason: the constants of `CLevel` (0x80259DFC, 0x8025A408), `CActor` (0x80267734) and shimmer (0x80287EA8) belong to files with open functions; no proven owner for 0x80289AF8, 0x80259020, 0x80258FE4, 0x8026AAA0,
+`.bss` 0x80301140 (4,096 bytes that nothing reads by name) and 0x80309374; 0x8026D6F4 and the `.sdata2` of `sdk_mtx` were tried and put back; 0x8031F4A4 (1,372) and 0x8031ECF4 not tried again.
+
 Still to do. The file writes its table by hand (`__vt__...` stored in a constructor): `Game`. Missing methods in the class: `CAnimLinkToken` (`Init`, `AddLink`).
 Extra copies: `ItemObject`, `PostProcessing`, `Material`, `NavLink`, `DynamicMesh`.

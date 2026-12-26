@@ -19,3 +19,4 @@ levers: []
   Details and levers: [note](../scene_effects_swoosh_runtime_suite/2026-12-23-swoosh.md).
 
 The source file was `geometry_resource_manager.cpp` until 2026-12-26; it is `GeometryResourceManager.cpp` now.
+- 2026-12-26: the file owns more of its data: .rodata 0x802662E4-0x80266404 (was 0x802662E4-0x802663D8). `verify_unit.py` -> 12/12 functions, `main.dol` identical.

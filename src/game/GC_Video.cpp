@@ -2,6 +2,10 @@
 
 #include "game/GC_Video.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80258620[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025864C[] = "OS HALTED in DebugHalt()\n";
+
 extern "C" {
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 f32 s_GlobalAlpha __attribute__((aligned(8))) = 1.3f;

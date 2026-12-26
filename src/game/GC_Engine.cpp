@@ -1,5 +1,9 @@
 // GameCube engine layer: start and stop of the modules, page flip, view, viewport and program entry (0x800049F8 - 0x800063A8)
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80257110[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025713C[] = "OS HALTED in DebugHalt()\n";
+
 typedef int s32;
 typedef unsigned int u32;
 typedef long long s64;

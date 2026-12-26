@@ -1,6 +1,18 @@
 // Vexx (GJXP51) - the grids of the actors: for collisions, updates and drawing
 // Range: 0x800D7084 - 0x800D90D4 (8272 bytes, 25 functions). INFERRED: the file name, from the class CActorGrid.
-// Built with -mps-float. Owns .rodata 0x80267D28-0x80267F18, so the constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x80267CD0-0x80267F18, so the constants must stay literals.
+// The last constants of Actor.cpp. They are here because the first needs a multiple of 8, and actor_constants.cpp starts between two.
+// Read by the copy of an inline function that the linker kept (fn_8023F274 in actor_inlines.cpp).
+extern "C" {
+extern const double lbl_80267CD0 = 4503599627370496.0;  // converts a whole number
+extern const float lbl_80267CD8 = 255.0f;
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build. They come from another source file, which has no code
+// The constants of this file begin here. The attribute gives the retail address, a multiple of 8; a port can drop it.
+extern const char lbl_80267CE0[] __attribute__((aligned(8))) = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80267D0C[] = "OS HALTED in DebugHalt()\n";
+
 struct Vector3 { float x, y, z; };
 // Centre and radius.
 struct Sphere { float x, y, z, radius; };

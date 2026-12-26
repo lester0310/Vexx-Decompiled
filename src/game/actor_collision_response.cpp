@@ -538,8 +538,11 @@ struct DefaultMotion {
     int m_word4;
     int m_words8[12];
 };
-extern "C" DefaultMotion lbl_80309DE4;
-extern "C" int lbl_80309E1C;
+extern "C" {
+// In the original both are a static variable of ReduceMemory: a CActorMotion with the default values, and the flag that it is constructed.
+DefaultMotion lbl_80309DE4;
+int lbl_80309E1C;
+}
 extern "C" {
 const void* m_dynamic_cast_info__6CActor = 0;  // the type information of CActor: it has no base class
 int lbl_802A62D4 = 1;

@@ -22,3 +22,4 @@ Timed test for a blocking collision between two points, each on an actor or fixe
   `verify_unit` does not see this; only the `main.dol` checksum does.
 
 The source file was `blocking_collision_timer.cpp` until 2026-12-26; it is `CollisionTestTask.cpp` now.
+- 2026-12-26: the file owns more of its data: .rodata 0x8028AEAC-0x8028AF48. `verify_unit.py` -> 4/4 functions, `main.dol` identical.

@@ -1,8 +1,13 @@
 // Vexx (GJXP51) - CCollisionPart: the base class of the collision shapes, and the description that makes them
 // Range: 0x8012223C - 0x80122848 (1548 bytes, 9 functions). INFERRED: the file name, from the class.
-// Owns .rodata 0x8026E144-0x8026E224, so the constants must stay literals.
+// Owns .rodata 0x8026E140-0x8026E2BC, so the constants must stay literals.
 #include "game/Q_Collision.hpp"
 #include "game/game_allocator.hpp"
+
+// The zero of an inline constructor. The original linker kept the copy of a later file (engine_audio_render_context_suite.cpp), which reads it here.
+extern "C" {
+extern const float lbl_8026E140 = 0.0f;
+}
 
 inline void* operator new(game_size_t, void* p) { return p; }
 

@@ -23,3 +23,4 @@ levers: [inline accessor returns a copy, by-value setter]
 - The behavior at bit 4 of the camera flags (1476) and the meaning of virtual functions 61 and 100 are inferred, not known.
 
 The source file was `camera_behavior_vector.cpp` until 2026-12-26; it is `CameraVectorBehavior.cpp` now.
+- 2026-12-26: the file owns more of its data: .rodata 0x8026DCB0-0x8026DD80 (was 0x8026DCC0-0x8026DD80). `verify_unit.py` -> 10/10 functions, `main.dol` identical.

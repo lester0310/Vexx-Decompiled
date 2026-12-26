@@ -8,3 +8,4 @@
 
 - 2026-12-25: joined from `animation_cache_lookup` and `uncompressed_animation_cache`. No exception.
   - No function has constants. Between `TimeEvents` and `ActorDrawInfo` are three unused blocks of header strings for three files: this one, `CActorAssociates` and `ActorChannelConnections`.
+- 2026-12-26: the file owns more of its data: .data 0x802A6348-0x802A6350. `verify_unit.py` -> 11/11 functions, `main.dol` identical.

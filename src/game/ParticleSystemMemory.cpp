@@ -30,7 +30,11 @@ inline void setMemoryMap(SlotBits* map, char* memory, int count) {
 
 // Constants that no function here reads: they belong to the inline functions in x_debug.hpp and to debug functions
 // that the original linker removed (they printed the memory map). The same holds for the ones after fn_800A35FC.
-extern const char lbl_80265918[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+// The last two constants of ParticleSystem.cpp. They are here because the compiler puts them in front of others in that file.
+extern const double lbl_80265908 = 4503599627370496.0;  // converts a whole number; nothing reads it
+extern const float lbl_80265910 = 0.0f;                 // read by CParticleSystem::DetermineFrameRateCullDistance
+// The constants of this file begin here. The attribute gives the retail address, a multiple of 8; a port can drop it.
+extern const char lbl_80265918[] __attribute__((aligned(8))) = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80265944[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80265960[] = "Filename not saved in release builds.";
 extern const char lbl_80265988[] = "%d:%s\n";

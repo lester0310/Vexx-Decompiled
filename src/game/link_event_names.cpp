@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - link_event_names: the table of predefined link events.
-// Owns .rodata 0x8025BCBC-0x8025C3E4, no code. In the original it stands in the same file as link_event. It is a separate unit because
+// Owns .rodata 0x8025BCBC-0x8025C3E8, no code. In the original it stands in the same file as link_event. It is a separate unit because
 // retail has a constant before it that no code reads, and the compiler cannot put a named one at that place in link_event.
 #include "game/link_types.hpp"
 
