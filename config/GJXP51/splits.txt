@@ -2872,31 +2872,12 @@ game/dialog_background_slide.cpp:
 	.text       start:0x801E6E30 end:0x801E6E58
 	.rodata     start:0x80287290 end:0x80287298
 
-game/countdown_slide_update.cpp:
-	.text       start:0x801E6E58 end:0x801E6F30
-	.rodata     start:0x80287308 end:0x80287310
-
-game/countdown_display_create.cpp:
-	.text       start:0x801E6F30 end:0x801E7350
-	.rodata     start:0x80287310 end:0x80287368
-
-game/countdown_display.cpp:
-	.text       start:0x801E7350 end:0x801E7E7C
-	.rodata     start:0x80287368 end:0x80287428
-
-game/countdown_display_end.cpp:
-	.text       start:0x801E7E7C end:0x801E8140
-	.rodata     start:0x80287428 end:0x8028745C
-
-game/countdown_display_render.cpp:
-	.text       start:0x801E8140 end:0x801E8308
-	.rodata     start:0x802874A8 end:0x802874B4
-
-game/wall_climber_collision.cpp:
-	.text       start:0x801E8308 end:0x801E87E0
+game/CountdownDisplay.cpp:
+	.text       start:0x801E6E58 end:0x801E86D4
+	.rodata     start:0x80287298 end:0x802874B8
 
 game/wall_climber.cpp:
-	.text       start:0x801E87E0 end:0x801E9718
+	.text       start:0x801E86D4 end:0x801E9718
 	.rodata     start:0x80287528 end:0x802875B0
 
 game/enemies_wallclimber.cpp:
@@ -2907,25 +2888,9 @@ game/mascot_inventory.cpp:
 	.text       start:0x801EB928 end:0x801EB9D8
 	.data       start:0x802D0B28 end:0x802D0B50
 
-game/player_climb_drift.cpp:
-	.text       start:0x801EB9D8 end:0x801EC214
-	.rodata     start:0x8028776C end:0x802877C8
-
-game/player_climb_hands.cpp:
-	.text       start:0x801EC214 end:0x801EE1A0
-	.rodata     start:0x802877D0 end:0x80287868
-
-game/player_climb_bar_input.cpp:
-	.text       start:0x801EE1A0 end:0x801EE2D0
-	.rodata     start:0x80287868 end:0x80287870
-
-game/player_climb_update.cpp:
-	.text       start:0x801EE2D0 end:0x801EF414
-	.rodata     start:0x80287870 end:0x802878E4
-
-game/player_climb.cpp:
-	.text       start:0x801EF414 end:0x801EF838
-	.rodata     start:0x8028790C end:0x80287928
+game/PlayerClimb.cpp:
+	.text       start:0x801EB9D8 end:0x801EF838
+	.rodata     start:0x802876FC end:0x80287928
 
 game/FallAwayGameAI.cpp:
 	.text       start:0x801EF838 end:0x801F0538

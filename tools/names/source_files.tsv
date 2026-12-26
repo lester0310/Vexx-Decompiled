@@ -229,11 +229,11 @@ YabuGuard.cpp	PS2	0x13a140	0x801e3218	0x801e41a0	1	41	done	1 needs	YabuGuard.cpp
 Attachment.cpp	class	0x13cee0	0x801e41a0	0x801e4414	1	3	rename	1 needs	enemies_respawner_update.cpp
 PlayerProximityMonitor.cpp	PS2	0x13e7b0	0x801e4414	0x801e6e30	1	73	split first	1 needs	enemies_respawner_tracker_proxy.cpp
 DialogBackground.cpp	class	0x13f380	0x801e6e30	0x801e6e58	1	2	rename	1 needs	dialog_background_slide.cpp
-CountdownDisplay.cpp	class	0x147600	0x801e6e58	0x801e87e0	6	20	join	6 needs	countdown_slide_update.cpp countdown_display_create.cpp countdown_display.cpp countdown_display_end.cpp countdown_display_render.cpp wall_climber_collision.cpp
-WallClimber.cpp	PS2	0x154960	0x801e87e0	0x801e9718	1	10	rename	1 needs	wall_climber.cpp
+CountdownDisplay.cpp	class	0x147600	0x801e6e58	0x801e86d4	1	19	done	1 needs	CountdownDisplay.cpp
+WallClimber.cpp	PS2	0x154960	0x801e86d4	0x801e9718	1	11	rename	1 needs	wall_climber.cpp
 ClimberProbe.cpp	PS2	0x155b00	0x801e9718	0x801eb928	1	10	rename	1 needs	enemies_wallclimber.cpp
 MascotInventory.cpp	class	0x157630	0x801eb928	0x801eb9d8	1	3	rename	1 needs	mascot_inventory.cpp
-PlayerClimb.cpp	PS2	0x15b390	0x801eb9d8	0x801ef838	5	28	join	5 needs	player_climb_drift.cpp player_climb_hands.cpp player_climb_bar_input.cpp player_climb_update.cpp player_climb.cpp
+PlayerClimb.cpp	PS2	0x15b390	0x801eb9d8	0x801ef838	1	28	done	1 needs	PlayerClimb.cpp
 FallAwayGameAI.cpp	PS2	0x191af0	0x801ef838	0x801f0538	1	15	done	1 needs	FallAwayGameAI.cpp
 RingsGameAI.cpp	PS2	0x1977e0	0x801f08d8	0x801f10d4	1	17	done	1 needs	RingsGameAI.cpp
 MotionBlurFullscreenEffectPS2.cpp	platform	0x317380	0x801f10d4	0x801f1a6c	1	9	done	1 needs	MotionBlurFullscreenEffectPS2.cpp

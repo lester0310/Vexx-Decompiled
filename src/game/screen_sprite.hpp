@@ -15,6 +15,7 @@ struct vector2 {
         x = newX;
         y = newY;
     }
+    void SetBoth(float value) { y = x = value; }
 };
 
 class CScreenSprite {
@@ -50,6 +51,23 @@ public:
         }
     }
 
+    // The same, for the texture that is shown
+    const CTexture& Current() const { return m_textures[m_index]; }
+    bool IsLoaded() const {
+        bool isLoaded = false;
+        if (m_index >= 0 && Current().m_material != -1) isLoaded = true;
+        return isLoaded;
+    }
+    void GetCurrentSize(int& width, int& height) const {
+        bool isLoaded = IsLoaded();
+        width = 1;
+        height = 1;
+        if (isLoaded) {
+            width = Current().m_width;
+            height = Current().m_height;
+        }
+    }
+
     int m_allocator;
     CTexture* m_textures;     // 4
     CTexture* m_lastTexture;  // 8
@@ -57,8 +75,10 @@ public:
     int m_index;              // 16: of the texture
     int m_alignment;          // 20. INFERRED
     char unknown24[16];
-    int m_isInCamera;         // 40. INFERRED
-    char unknown44[32];
+    int m_isVisible;          // 40: Render draws only when it is set
+    char unknown44[20];
+    int unknown64;
+    char unknown68[8];
     // 76: the method table
 };
 

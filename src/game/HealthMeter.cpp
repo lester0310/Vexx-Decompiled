@@ -178,7 +178,7 @@ static inline void SetFlashStep(CHealthMeter& meter, int step) {
 // 0x8015AF68 (1740 bytes)
 void CHealthMeter::Update(float time) {
     CPlayerObject* player = _g_JinxedGame->Player();
-    m_isInCamera = 0;
+    m_isVisible = 0;
     float health = player ? Clamp(player->Health(), 0.0f, player->MaximumHealth()) : 0.0f;
     int lives = player ? player->LivesLeft() : 0;
     int markerIsActive = 0;
@@ -237,15 +237,15 @@ void CHealthMeter::Update(float time) {
             m_health = health;
             m_lives = lives;
             m_changeTime = 3.0f;
-            m_isInCamera = 1;
+            m_isVisible = 1;
         } else if (m_changeTime > 0.0f) {
-            m_isInCamera = 1;
+            m_isVisible = 1;
             m_changeTime -= time;
             if (m_changeTime < 0.0f) m_changeTime = 0.0f;
         }
-        m_isInCamera = m_isInCamera || m_health == 1.0f;
+        m_isVisible = m_isVisible || m_health == 1.0f;
     } else {
-        m_isInCamera = 1;
+        m_isVisible = 1;
         m_health = 0.0f;
         SetFlashStep(*this, 0);
     }

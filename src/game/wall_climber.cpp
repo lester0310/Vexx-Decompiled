@@ -1,10 +1,20 @@
 // Vexx (GJXP51) - Wall climber: the hold of the player on a wall (class CWallClimber)
-// Range: 0x801E87E0 - 0x801E9718 (3896 bytes, 10 functions)
+// Range: 0x801E86D4 - 0x801E9718 (4164 bytes, 11 functions)
 // Built with -mps-float. Owns .rodata 0x80287528-0x802875B0, so the constants must stay literals. The unit was three files
 // (wall_climber_move, _vectors and _attach): the double at 0x802875A0 needs the 8-byte alignment of the start of the first one.
-#include "game/countdown_display.hpp"
+#include "game/dialog_background_slide.hpp"
 
 extern "C" {
+// 0x801E86D4 (268 bytes)
+void sym_CWallClimber_SetCollision(CWallClimber* self, const CCollision& hit) {
+    self->actor.Link(hit.m_target);
+    if (self->actor.IsSet()) {
+        self->position = self->actor->LocalPosition(hit.m_contact.m_touchPoint);
+        self->normal = self->actor->UnscaledLocalDirection(hit.m_contact.m_normal);
+        self->faceNormal = self->actor->UnscaledLocalDirection(hit.FaceNormal());
+    }
+}
+
 // 0x801E87E0 (364 bytes)
 int CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(const CWallClimber* self, const CCollision& hit, const vector3* normal, const vector3* direction) {
     vector3 hitNormal = hit.m_contact.m_normal;
