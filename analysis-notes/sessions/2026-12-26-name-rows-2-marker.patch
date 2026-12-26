@@ -1,0 +1,60 @@
+--- a/tools/names/mark_inferred.py	2026-12-26 16:27:22
++++ b/tools/names/mark_inferred.py	2026-12-26 16:27:51
+@@ -27,7 +27,7 @@
+ 
+ LIBRARY = "// Name from the official library, identified by use; not in the PS2 symbols."
+ INFERRED = "// Name INFERRED (not recovered): "
+-STARTUP = re.compile(r"__sinit_\w+_cpp$|_GLOBAL__[ID]_\w+_cpp$")  # made by the compiler, no function in the source
++STARTUP = re.compile(r"__sinit_\w+_cpp$|_GLOBAL__[ID]_\w+_cpp$|__tcf_\d+_\w+_cpp$")  # made by the compiler, no function in the source
+ MARK = re.compile(r"[ \t]*(?:%s[^\n]*|%s)\n" % (re.escape(INFERRED), re.escape(LIBRARY)))
+ # The head of a function definition: its name, parameters, and what may stand before the body.
+ HEAD = re.compile(
+@@ -36,6 +36,9 @@
+     r"[ ]*\((?P<params>[^;{}]*?)\)[ \t\n]*(?:const\b[ \t\n]*)?(?::[^;{}]*)?\{", re.M)
+ 
+ ASSEMBLY = re.compile(r'^(?:__asm__|asm)\([ \t]*\n(?:[^\n]*\n){0,2}?[ \t]*"\.globl (?P<name>\w+)', re.M)
++NO_SOURCE = {"0x80003200", "0x8000326C"}  # start code in .init: no unit has a source for it
++# A line that is only the call of a macro, such as DESTRUCTOR(CVexxYabuCinemaAI) or DEFINE_RESOURCE_READ(name, mode)
++MACRO = re.compile(r"^(?P<macro>[A-Z][A-Z0-9_]+)\((?P<args>[^;{}()\n]*)\)$", re.M)
+ ADDRESS = re.compile(r"0x8[0-9A-Fa-f]{7}")
+ 
+ 
+@@ -75,6 +78,11 @@
+     """Map a written name -> [(path, offset of the line, number of parameters)]."""
+     found = {}
+     for path, text in texts.items():
++        for m in MACRO.finditer(text):  # a macro can define the functions that it gets as arguments
++            for word in re.findall(r"\w+", m["args"]):
++                name = "%s::~%s" % (word, word) if m["macro"] == "DESTRUCTOR" else word
++                found.setdefault(name, []).append((path, m.start(), None))
++        text = MACRO.sub(lambda m: " " * len(m[0]), text)  # else the next head starts here
+         for m in HEAD.finditer(text):
+             name = re.sub(r"operator +(?=\W)", "operator", re.sub(r" +", " ", m["name"]))
+             params = re.sub(r"<[^<>]*>|\([^()]*\)", "", m["params"]).strip()
+@@ -101,6 +109,8 @@
+         except mangle.Unsupported:
+             written.add(own)
+     hits = [h for n in sorted(written) for h in found.get(n, ())]
++    if not hits:  # a method with its body in the class
++        hits = [h for n in sorted(written) if "::" in n for h in found.get(n.split("::")[-1], ())]
+     if len(hits) > 1:  # the address in the comment above it, then the file with the pair, then the parameters
+         near = [h for h in hits if (ADDRESS.findall(texts[h[0]][max(0, h[1] - 600):h[1]]) or [""])[-1].lower() == address.lower()]
+         hits = near or hits
+@@ -110,6 +120,8 @@
+         klass, _ = mangle.split(name)
+         count = mangle.parameters(name)
+         hits = [h for h in hits if count is not None and h[2] in (count, count - bool(klass))] or hits
++    if len(hits) > 1:  # the symbol itself, not a second definition for other platforms
++        hits = [h for h in hits if h in found.get(rename.safe(name), ())] or hits
+     return sorted({h[:2] for h in hits})
+ 
+ 
+@@ -124,7 +136,7 @@
+     found = definitions(clean)
+     lines, lost, groups = {}, [], {}
+     for row in sorted(rows, key=lambda r: r["address"]):
+-        if row["evidence"] == "INFERRED" and not STARTUP.match(row["name"]):
++        if row["evidence"] == "INFERRED" and not STARTUP.match(row["name"]) and row["address"] not in NO_SOURCE:
+             groups.setdefault(tuple(place(row, found, clean, objects, spelled)), []).append(row)
+     for spots, group in groups.items():
+         if len(spots) == len(group):  # as many overloads as definitions: they stand in the order of the addresses
