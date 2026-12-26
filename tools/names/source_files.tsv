@@ -3,7 +3,9 @@ VexxTextMessage.cpp	class	0x19d140	0x800032a0	0x801a330c	24	72	join	18 either, 5
 PS2_Engine.cpp	PS2	0x340c20	0x800049f8	0x800144d8	6	102	join	5 needs, 1 either	GC_Engine.cpp GC_Font.cpp GC_Input.cpp GC_MemoryCard.cpp GC_Video.cpp engine_states.cpp
 PS2MemoryUnitManager.cpp	platform	0x346780	0x80009f5c	0x8000acd4	1	47	rename	1 either	GC_MemoryUnit.cpp
 PS2_VRAM.cpp	PS2	0x34be20	0x8000caa4	0x8013b9a8	24	103	join	24 either	GC_VRAM.cpp VRAM_GetRenderTargetSuggestedHeight.cpp VRAM_GetRenderTargetSuggestedWidth.cpp VRAM_UnRegisterRenderTarget.cpp fn_80014ad0.cpp x_string_assign.cpp ...
-E_SMem.cpp	PS2	0x331230	0x8000d390	0x8000dc6c	3	17	join	3 either	accum_timer.cpp INPUTQ.cpp smem.cpp
+accum_timer.cpp	class	0x331230	0x8000d390	0x8000d4dc	1	5	rename	1 either	accum_timer.cpp
+INPUTQ.cpp	class	0x331470	0x8000d4dc	0x8000d6e4	1	5	rename	1 either	INPUTQ.cpp
+E_SMem.cpp	PS2	0x331730	0x8000d6e4	0x8000dc6c	1	7	rename	1 either	smem.cpp
 _ThreadSMEMAllocations.cpp	platform	0x332260	0x8000dc6c	0x8000e384	1	4	rename	1 either	text_console.cpp
 PS2_Draw.cpp	PS2	0x332d10	0x8000e384	0x80013d28	13	40	join	13 needs	view_core.cpp view_convert_point.cpp view_math_suite.cpp view_orientation_matrices.cpp view_planes_and_rays.cpp view_screen_ray_and_edges.cpp ...
 ShimmerEffectPS2.cpp	platform	0x31a530	0x800144d8	0x801f43f8	4	21	join	2 needs, 1 either, 1 other compiler	snapshot_effect.cpp shimmer_effect_draw.cpp shimmer_effect.cpp snapshot_filter_reset.cpp
@@ -115,7 +117,19 @@ ActorSpecialties.cpp	PS2	0x23c470	0x800feccc	0x800ff850	1	10	rename	1 either	act
 ActorTimers.cpp	class	0x23ca60	0x800ff850	0x800ff974	1	4	rename	1 either	actor_timers.cpp
 ActorUpdateInfo.cpp	class	0x23cbb0	0x800ff974	0x800ffa00	1	2	rename	1 either	actor_update_info.cpp
 AutoSpin.cpp	class	0x23cc30	0x800ffa00	0x80100604	1	5	rename	1 needs	auto_spin.cpp
-PathFollower.cpp	class	0x23da00	0x80100604	0x80113518	14	145	join	8 needs, 6 either	behaviour.cpp behaviours.cpp bounce_behaviour.cpp channel_change_behaviour.cpp counters.cpp damage_behaviour.cpp ...
+Behaviour.cpp	class	0x23da00	0x80100604	0x801008c4	1	12	done	1 needs	Behaviour.cpp
+BounceBehaviour.cpp	class	0x23e210	0x801008c4	0x8010163c	1	6	rename	1 needs	bounce_behaviour.cpp
+ChannelChangeBehaviour.cpp	class	0x23ef90	0x8010163c	0x80101ea0	1	8	rename	1 needs	channel_change_behaviour.cpp
+Counters.cpp	class	0x23f6a0	0x80101ea0	0x80102078	1	4	rename	1 either	counters.cpp
+DamageBehaviour.cpp	class	0x23fde0	0x80102078	0x80102330	1	7	rename	1 either	damage_behaviour.cpp
+GroundStepper.cpp	class	0x2400f0	0x80102330	0x801023bc	1	2	rename	1 either	ground_stepper.cpp
+Interest.cpp	class	0x240160	0x801023bc	0x80102474	1	4	rename	1 either	interest.cpp
+Inventory.cpp	class	0x2408e0	0x80102474	0x80102664	1	5	rename	1 either	inventory.cpp
+MachineConnection.cpp	class	0x241220	0x80102664	0x8010e164	1	21	rename	1 needs	machine_connection.cpp
+MoveBehaviour.cpp	class	0x24dc90	0x8010e164	0x8010f3c0	1	10	rename	1 needs	move_behaviour.cpp
+PathFollower.cpp	class	0x24eae0	0x8010f3c0	0x8011157c	1	40	rename	1 needs	path_followers.cpp
+PlatformBehaviour.cpp	class	0x251640	0x8011157c	0x80112a78	1	15	rename	1 needs	platform_behaviour.cpp
+TurnBehaviour.cpp	class	0x252720	0x80112a78	0x80113518	1	11	rename	1 needs	turn_behaviour.cpp
 BlendedCamera.cpp	class	0x252d70	0x80113518	0x80115cac	1	36	rename	1 needs	blended_camera.cpp
 CameraBehavior.cpp	class	0x256f40	0x80115cac	0x80117064	1	29	rename	1 needs	camera_behavior.cpp
 CameraParms.cpp	PS2	0x2581d0	0x801171c0	0x801175ec	1	7	done	1 needs	CameraParms.cpp
@@ -199,7 +213,7 @@ StarField.cpp	class	0x100950	0x801aaa58	0x801aab50	1	4	done	1 either	StarField.c
 Sun.cpp	class	0x100a10	0x801aab50	0x801ab340	1	8	done	1 needs	Sun.cpp
 JinxedCamera.cpp	PS2	0x101060	0x801ab340	0x801acd80	1	50	done	1 needs	JinxedCamera.cpp
 JinxedCameraParameters.cpp	class	0x103790	0x801acd80	0x801acdbc	1	1	rename	1 either	fn_801acd80.cpp
-MiniGameCameraBehavior.cpp	class	0x1037c0	0x801acdbc	0x801ae064	3	18	join	12 either, 5 needs, 1 refuses	MiniGameCameraBehavior.cpp fn_801ade40.cpp mini_game_camera_setup.cpp
+MiniGameCameraBehavior.cpp	class	0x1037c0	0x801acdbc	0x801ae064	1	18	done	1 needs	MiniGameCameraBehavior.cpp
 Mummy.cpp	class	0x1050a0	0x801ae064	0x801b0c6c	1	84	done	1 needs	Mummy.cpp
 Sumo.cpp	PS2	0x107c80	0x801b0c6c	0x801b5d88	1	181	done	1 needs	Sumo.cpp
 Yabu.cpp	PS2	0x10c330	0x801b5d88	0x801c11b0	1	365	done	1 needs	Yabu.cpp

@@ -159,62 +159,72 @@ void fn_8024FD70(x_std::list<ActorLink>* self) {
     }
 }
 
-void fn_8024FE48(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__33CLinkEventToApplyJinxAttackDamageFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FE8C(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__28CLinkEventToApplyJinxImpulseFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FED0(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__30CLinkEventToDisplayJinxMessageFv(char* self, int flags) {
     textAt(self, 44).Free();
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FF34(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__33CLinkEventToLockoutJinxAirControlFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FF78(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__26CJinxNotificationLinkEventFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FFBC(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__21CSpecialCaseLinkEventFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80250000(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__19CVexxTimerLinkEventFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80250044(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__24CVexxConstraintLinkEventFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80250088(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__22CVexxFeaturesLinkEventFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_802500CC(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__23CVexxCountdownLinkEventFv(char* self, int flags) {
     textAt(self, 80).Free();
     textAt(self, 60).Free();
     __dt__10CLinkEventFv(self, 0);
@@ -222,7 +232,8 @@ void fn_802500CC(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80250148(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__21CRespawnGameLinkEventFv(char* self, int flags) {
     textAt(self, 52).Free();
     textAt(self, 48).Free();
     __dt__10CLinkEventFv(self, 0);
@@ -230,40 +241,46 @@ void fn_80250148(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_802501C4(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__13CHudLinkEventFv(char* self, int flags) {
     textAt(self, 48).Free();
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80250228(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__23CLinkEventXBOXDashboardFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8025026C(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__28CSpawnOnLevelReloadLinkEventFv(char* self, int flags) {
     textAt(self, 44).Free();
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_802502D0(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__28CLinkEventToCheckSavedHeartsFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80250314(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__17CCommandLinkEventFv(char* self, int flags) {
     textAt(self, 48).Free();
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80250378(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__15CVexxLevelEventFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

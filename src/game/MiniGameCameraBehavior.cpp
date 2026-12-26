@@ -1,9 +1,7 @@
 // Vexx (GJXP51) - CMiniGameCameraBehavior: keeps all players of a mini game in view
-// Range: 0x801ACDBC - 0x801ADE40 (4228 bytes, 11 functions). Built with -mps-float.
-// The rest of the original file: the constructor in fn_801ade40 (no form of it as a class member is exact yet) and
-// mini_game_camera_setup. Move both here when the constructor matches.
+// Range: 0x801ACDBC - 0x801AE064 (4776 bytes, 18 functions). Built with -mps-float.
 //
-// INFERRED: the file name, from the class. Owns .rodata 0x80281028-0x80281168, so all constants must stay literals.
+// INFERRED: the file name, from the class. Owns .rodata 0x80281028-0x80281180, so all constants must stay literals.
 #include "game/camera_math.hpp"
 #include "game/mini_game_camera.hpp"
 
@@ -243,3 +241,98 @@ const CActor::dynamic_cast_info_type* CMiniGameCameraBehavior::dynamic_cast_info
 
 // 0x801ADDE4 (92 bytes)
 CMiniGameCameraBehavior::~CMiniGameCameraBehavior() {}
+
+// 0x801ADE40 (112 bytes): the constructor
+//
+// APPROVED EXCEPTION (project owner, 2026-12-26; AGENTS.md): this function has two INFERRED blocks that run once, do { } while (0), and three more
+// things that only steer the compiler. The original is an ordinary constructor:
+//
+//     : CCameraBehavior(name, className, geometryFileName), m_maxScreenCoord(0.7f), m_minScreenCoord(0.65f), m_hasLineOfSight(0) { Initialize(); }
+//
+// That form gives 19 of 28 instructions, and about 370 other forms give at most 23. A port must use the ordinary constructor and drop all of this.
+// What steers the compiler, with the number of exact instructions without it:
+// - the outer block (24) and the inner block (20): they keep the first instructions in retail's order
+// - `minimum`, which nothing reads (18): the address of the second limit is computed early
+// - `Minimum`, a name of lbl_8028116C without const (21): the value is loaded after the first store
+// - `no`, a variable for the 0 (24)
+extern "C" {
+extern char __vt__23CMiniGameCameraBehavior[];
+extern float Minimum __asm__("lbl_8028116C");
+void* __ct__15CCameraBehaviorFPCcPCcPCc(void* self);    // passes on the names, which stay in their registers
+void* ConstructActors(CActorsToFollowList* list, const CActorsToFollowList::Allocator* allocator)
+    __asm__("__ct__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___FRCQ25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__");
+
+struct MethodTableOwner {
+    char unknown0[608];
+    const void* m_methodTable;
+};
+
+void* __ct__23CMiniGameCameraBehaviorFPCcPCcPCc(CMiniGameCameraBehavior* self) {
+    CActorsToFollowList::Allocator allocator;
+    __ct__15CCameraBehaviorFPCcPCcPCc(self);
+    float first = 0.7f;
+    float* maximum = &self->m_maxScreenCoord;
+    float* minimum = &Minimum;
+    do {
+        const void* methodTable = __vt__23CMiniGameCameraBehavior;
+        do {
+            int no = 0;
+            reinterpret_cast<MethodTableOwner*>(self)->m_methodTable = methodTable;
+            *maximum = first;
+            self->m_minScreenCoord = Minimum;
+            self->m_hasLineOfSight = no;
+            ConstructActors(&self->m_actors, &allocator);
+            self->Initialize();
+        } while (0);
+    } while (0);
+    (void)minimum;
+    return self;
+}
+
+// The second limit. It stands behind the constant that the compiler writes for the constructor.
+extern const float lbl_8028116C = 0.65f;
+}
+
+// 0x801ADEB0 (108 bytes)
+void CMiniGameCameraBehavior::Initialize() {
+    m_lineOfSightMode = LINE_OF_SIGHT_OF_START;
+    m_lineOfSight.Set(0.0f, 0.0f, -1.0f);
+    unknown740.Set(0.0f, 0.0f, -1.0f);
+    SetAll(m_averagePosition, 0.0f);
+    AddPhysics();
+}
+
+// 0x801ADF1C (96 bytes)
+int CMiniGameCameraBehavior::AddActorToKeepInView(CActor* actor) {
+    int isAdded = 0;
+    if (!m_actors.Has(actor) && !actor->m_hasEnded) {
+        m_actors.Add(actor);
+        isAdded = 1;
+    }
+    return isAdded;
+}
+
+// 0x801ADF7C (84 bytes)
+int CMiniGameCameraBehavior::RemoveActorToKeepInView(CActor* actor) {
+    int isRemoved = 0;
+    if (m_actors.Has(actor)) {
+        m_actors.Erase(actor);
+        isRemoved = 1;
+    }
+    return isRemoved;
+}
+
+// 0x801ADFD0 (36 bytes)
+void CMiniGameCameraBehavior::RemoveAllActorsToKeepInView() { m_actors.clear(); }
+
+// 0x801ADFF4 (52 bytes)
+void CMiniGameCameraBehavior::TurnOn() {
+    CCameraBehavior::TurnOn();
+    m_hasLineOfSight = 0;
+}
+
+// 0x801AE028 (60 bytes)
+void CMiniGameCameraBehavior::Setup() {
+    CCameraBehavior::Setup();
+    SetMass__13CBasicPhysicsFf(m_physics, 1.0f);
+}

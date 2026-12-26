@@ -63,3 +63,17 @@ Why the original has both kinds in one file is not known. Before any of these is
 4. **Look at the flag** with one refusing function of `HealthMeter` or `Mummy`. Join the 18 only if that is solved. Otherwise the pieces get names by their file: `PlayerObject_<topic>`.
 
 Start after the camera, level and collision classes of step 5a are done: they change the same files. A port gains little from the joins themselves. The file names help it more, because they show which code belongs together.
+
+## Audit of the rows with "join" (2026-12-26)
+
+Each original file has at most one block of x_debug strings in `.rodata`. A row whose units read several blocks is therefore several files. The table took them together, because it had only
+class names from the PS2 build. Checked with that test:
+
+| Row | Result |
+|---|---|
+| `PathFollower` (14 units) | 13 files. `Behaviour` is joined (2 units); the other 12 units are whole files already. Corrected in the table |
+| `E_SMem` (3 units) | 3 files by their names (`accum_timer`, `INPUTQ`, `smem`). Corrected in the table. Less certain: the first two have no strings |
+| `Creature` (13), `Actor` (41), `PredefinedLinkEvents` (4), `MiniGameCameraBehavior` (3) | One block: real joins |
+| `PS2_Draw` (13) | 12 `view_*` units with one block are one file; `fullscreen_effects` has another block and is a different file |
+| `FrameTime` (2) | Two units with different blocks and three other units between them: not one file. The row is still to be corrected |
+| `PS2_Engine`, `PS2_VRAM`, `VexxTextMessage`, `ShimmerEffectPS2`, `Game`, `Level`, `JinxedGame` | The units are far apart, with other files between them. The rows need a new reading before any join |
