@@ -16,7 +16,6 @@ void __ct__9CCreatureFPCcPCcPCc(CCreature* self, const char* name, const char* c
 extern const void* const kTable[] __asm__("_vt.10CYabuGuard");
 extern const CActorModeInfo m_ModeTable__10CYabuGuard[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern int lbl_8031ECD8;
 }
 
 // At the end of the constants, behind those of the functions
@@ -30,6 +29,13 @@ extern "C" const CActorModeInfo m_ModeTable__10CYabuGuard[] = {
     {20, "PullAxe", CYabuGuard::EnterPullAxe, CYabuGuard::AdvancePullAxe, CYabuGuard::ExitPullAxe, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0},
 };
+
+// An object with a constructor that every file of the creatures and the mini games has. INFERRED: everything but the 0 in its second word (lbl_8031ECD8).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 // 0x801E3218 (312 bytes)
 void CYabuGuard::Update(float time) {
@@ -98,7 +104,7 @@ extern const float lbl_802867B4 = 0.0f;  // of the constructor, whose separate c
 // 0x801E3794 (40 bytes): the compiler made it in the original, for a static variable of a header
 extern "C" void fn_801E3794(int initialize, unsigned short priority) {
     if (priority == 0xFFFF && initialize != 0)
-        lbl_8031ECD8 = 0;
+        staticObject.m_value = 0;
 }
 
 // 0x801E37BC (12 bytes)

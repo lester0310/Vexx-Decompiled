@@ -1701,7 +1701,7 @@ game/Mummy.cpp:
 	.text       start:0x801AE064 end:0x801B0C6C
 	.rodata     start:0x80281198 end:0x8028164C
 	.data       start:0x802A7BB0 end:0x802A7BD4
-	.bss        start:0x8031EAC4 end:0x8031EAD4
+	.bss        start:0x8031EAC4 end:0x8031EADC
 
 game/Sumo.cpp:
 	.text       start:0x801B0C6C end:0x801B5D88
@@ -1742,7 +1742,7 @@ game/Flopper.cpp:
 	.text       start:0x801D0618 end:0x801D1B88
 	.rodata     start:0x80284630 end:0x80284884
 	.data       start:0x802A7DC0 end:0x802A7DC4
-	.bss        start:0x8031EBB4 end:0x8031EBD4
+	.bss        start:0x8031EBB4 end:0x8031EBDC
 
 game/Flymbee.cpp:
 	.text       start:0x801D1B88 end:0x801D3288
@@ -1772,7 +1772,7 @@ game/Hulk.cpp:
 game/Krunk.cpp:
 	.text       start:0x801D603C end:0x801D6DD8
 	.rodata     start:0x80284F80 end:0x802850A8
-	.bss        start:0x8031EC1C end:0x8031EC24
+	.bss        start:0x8031EC1C end:0x8031EC2C
 
 game/Moddax.cpp:
 	.text       start:0x801D6DD8 end:0x801D7064
@@ -1781,6 +1781,7 @@ game/Moddax.cpp:
 game/Podling.cpp:
 	.text       start:0x801D7064 end:0x801D774C
 	.rodata     start:0x80285184 end:0x802852A4
+	.bss        start:0x8031EC2C end:0x8031EC34
 
 game/Puggle.cpp:
 	.text       start:0x801D774C end:0x801D80F0
@@ -1791,7 +1792,7 @@ game/Rex.cpp:
 	.text       start:0x801D80F0 end:0x801DA3E4
 	.rodata     start:0x802853F8 end:0x802856B4
 	.data       start:0x802A7DD8 end:0x802A7E00
-	.bss        start:0x8031EC4C end:0x8031EC54
+	.bss        start:0x8031EC4C end:0x8031EC5C
 
 game/ShadowCreep.cpp:
 	.text       start:0x801DA3E4 end:0x801DC484
@@ -1811,7 +1812,7 @@ game/Sliph.cpp:
 	.text       start:0x801DE720 end:0x801E0944
 	.rodata     start:0x80285CF8 end:0x802860F8
 	.data       start:0x802A7E00 end:0x802A7E0C
-	.bss        start:0x8031EC9C end:0x8031ECA4
+	.bss        start:0x8031EC9C end:0x8031ECAC
 
 game/Snuffle.cpp:
 	.text       start:0x801E0944 end:0x801E10D0
@@ -1821,17 +1822,19 @@ game/Snuffle.cpp:
 game/TikTok.cpp:
 	.text       start:0x801E10D0 end:0x801E17C4
 	.rodata     start:0x802862D4 end:0x802863F4
+	.bss        start:0x8031ECBC end:0x8031ECC4
 
 game/Whisper.cpp:
 	.text       start:0x801E17C4 end:0x801E3218
 	.rodata     start:0x802863F4 end:0x80286638
 	.data       start:0x802A7E10 end:0x802A7E20
+	.bss        start:0x8031ECC4 end:0x8031ECCC
 
 game/YabuGuard.cpp:
 	.text       start:0x801E3218 end:0x801E41A0
 	.rodata     start:0x80286638 end:0x8028689C
 	.data       start:0x802CDC48 end:0x802CE2F0
-	.bss        start:0x8031ECCC end:0x8031ECD4
+	.bss        start:0x8031ECCC end:0x8031ECDC
 
 game/Attachment.cpp:
 	.text       start:0x801E41A0 end:0x801E4518

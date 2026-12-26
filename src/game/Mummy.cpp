@@ -30,7 +30,6 @@ extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CC
 extern const float lbl_80281648;
 extern const float lbl_802831A4;  // 0.5
 extern const char MummyBallAtr__13ResourceNames[];  // ""
-extern int lbl_8031EAD8;
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern CGame* _g_JinxedGame;
 int fn_801555B4(CGame*);  // is the game paused?
@@ -42,6 +41,13 @@ void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, co
 void fn_80244798(matrix4*, const matrix4*);  // operator*=
 void __dt__13CBossCreatureFv(CBossCreature* self);       // the destructor of CBossCreature
 }
+
+// An object with a constructor that every file of the creatures and the mini games has. INFERRED: everything but the 0 in its second word (lbl_8031EAD8).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 namespace Bosses {
 
@@ -472,7 +478,7 @@ extern "C" void fn_801AFC18(int initialize, int priority) {
         return;
     if (initialize == 0)
         return;
-    lbl_8031EAD8 = 0;
+    staticObject.m_value = 0;
 }
 
 // 0x801AFC40 (88 bytes)

@@ -13,7 +13,6 @@ extern "C" {
 extern const void* const __vt__7CTikTok[];  // the method table of CTikTok
 extern const CActorModeInfo m_ModeTable__7CTikTok[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern int lbl_8031ECC0;
 void __dt__9CCreatureFv(CCreature* self);
 }
 
@@ -23,6 +22,13 @@ extern "C" const CActorModeInfo m_ModeTable__7CTikTok[] = {
     {19, "Ignite", CTikTok::EnterIgnite, CTikTok::AdvanceIgnite, CTikTok::ExitIgnite, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0},
 };
+
+// An object with a constructor that every file of the creatures and the mini games has. INFERRED: everything but the 0 in its second word (lbl_8031ECC0).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 // 0x801E10D0 (256 bytes)
 void CTikTok::Update(float time) {
@@ -76,7 +82,7 @@ extern "C" void fn_801E13B0(int initialize, int priority) {
         return;
     if (initialize == 0)
         return;
-    lbl_8031ECC0 = 0;
+    staticObject.m_value = 0;
 }
 
 // 0x801E13D8 (12 bytes)

@@ -13,7 +13,6 @@ extern "C" {
 extern const void* const __vt__6CKrunk[];  // the method table of CKrunk
 extern const CActorModeInfo m_ModeTable__6CKrunk[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern int lbl_8031EC28;
 extern const float lbl_802831A4;  // 0.5
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
 void __dt__9CCreatureFv(CCreature* self);
@@ -24,6 +23,13 @@ extern "C" const CActorModeInfoList m_ModeHierarchy__6CKrunk = {m_ModeTable__6CK
 extern "C" const CActorModeInfo m_ModeTable__6CKrunk[] = {
     {0, 0, 0, 0, 0, 0, 0, 0},
 };
+
+// An object with a constructor that every file of the creatures and the mini games has. INFERRED: everything but the 0 in its second word (lbl_8031EC28).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 // 0x801D603C (236 bytes)
 void CKrunk::Update(float time) {
@@ -119,7 +125,7 @@ extern "C" void fn_801D68E8(int initialize, int priority) {
         return;
     if (initialize == 0)
         return;
-    lbl_8031EC28 = 0;
+    staticObject.m_value = 0;
 }
 
 // 0x801D6910 (12 bytes)

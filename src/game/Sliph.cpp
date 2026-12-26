@@ -150,7 +150,6 @@ extern "C" {
 extern const void* const __vt__6CSliph[];  // the method table of CSliph
 extern const CActorModeInfo m_ModeTable__6CSliph[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern int lbl_8031ECA8;
 
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
 
@@ -208,6 +207,13 @@ inline int PreviousMode(const CActor* actor) { return LacksMode(actor) ? 0 : act
 #define IS_ATTACKING(actor) \
     (ModeNumber(actor) == 5 || ModeNumber(actor) == 23 || ModeNumber(actor) == 24 || ModeNumber(actor) == 25 \
      || ModeNumber(actor) == 26 || ModeNumber(actor) == 27 || ModeNumber(actor) == 28 || ModeNumber(actor) == 29)
+
+// An object with a constructor that every file of the creatures and the mini games has. INFERRED: everything but the 0 in its second word (lbl_8031ECA8).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 // 0x801DE720 (644 bytes)
 void CSliph::Update(float time) {
@@ -391,7 +397,7 @@ extern "C" void fn_801DF92C(int initialize, int priority) {
         return;
     if (initialize == 0)
         return;
-    lbl_8031ECA8 = 0;
+    staticObject.m_value = 0;
 }
 
 // 0x801DF954 (12 bytes)

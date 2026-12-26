@@ -17,7 +17,6 @@ extern const void* const __vt__8CWhisper[];  // the method table of CWhisper
 extern const void* const __vt__8CSnicker[];  // the method table of CSnicker
 extern const CActorModeInfo m_ModeTable__8CWhisper[];
 extern const CActorModeInfo m_ModeTable__8CSnicker[];
-extern int lbl_8031ECC8;
 extern const float lbl_802831A4;  // 0.5
 void __dt__9CCreatureFv(CCreature* self);
 }
@@ -43,6 +42,13 @@ static inline void turnAround(vector3& v, float angle) {
     v.z = cosine * v.z - sine * v.x;
     v.x = turned;
 }
+
+// An object with a constructor that every file of the creatures and the mini games has. INFERRED: everything but the 0 in its second word (lbl_8031ECC8).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 // 0x801E17C4 (980 bytes)
 void CGhost::AdvancePatrolMode(float) {
@@ -207,7 +213,7 @@ extern const char lbl_802865DC[] = "Blocking on an async load for CRC=%x.\n";
 // 0x801E25F4 (40 bytes): the compiler made it in the original, for a static variable of a header
 extern "C" void fn_801E25F4(int initialize, unsigned short priority) {
     if (priority == 0xFFFF && initialize != 0)
-        lbl_8031ECC8 = 0;
+        staticObject.m_value = 0;
 }
 
 // 0x801E261C (12 bytes)
