@@ -5604,7 +5604,7 @@ void CPlayerObject::HandleJoystickMovementAxes(float, float) {
 }
 static inline int CurrentModeOf(const CActor* actor) { return actor->m_mode.IsNull() ? 0 : actor->m_mode->m_current; }
 static inline float TimeOfMode(const CActor* actor) { return actor->m_mode.IsNull() ? 0.0f : actor->m_mode->m_time; }
-extern "C" int ClearanceForGroundBlast__13CPlayerObjectCFv(CPlayerObject* self);
+extern "C" int CanGroundBlast__13CPlayerObjectCFv(CPlayerObject* self);
 static inline bool CanDo(const CPlayerObject* self, int action) {
     bool result = true;
     if (!(self->m_allowedActions & action)) {
@@ -5627,7 +5627,7 @@ int CPlayerObject::AttemptToHandleCrouchButtonPress() {
             SetMode(25);
             break;
         case 37:
-            if (TimeOfMode(this) >= 0.3f && ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
+            if (TimeOfMode(this) >= 0.3f && CanGroundBlast__13CPlayerObjectCFv(this)) {
                 SetMode(56);
             }
             break;
@@ -5643,23 +5643,23 @@ int CPlayerObject::AttemptToHandleCrouchButtonPress() {
                     mode = 37;
                 }
                 SetMode(mode);
-            } else if (ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
+            } else if (CanGroundBlast__13CPlayerObjectCFv(this)) {
                 SetMode(56);
             }
             break;
         case 48: case 30: case 33: case 34: case 35: case 56: case 70: case 92:
-            if (ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
+            if (CanGroundBlast__13CPlayerObjectCFv(this)) {
                 ZeroPitchAndRoll();
                 SetMode(56);
             }
             break;
         case 91:
-            if (TimeOfMode(this) > m_parameters.m_attack.unknown884 && ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
+            if (TimeOfMode(this) > m_parameters.m_attack.unknown884 && CanGroundBlast__13CPlayerObjectCFv(this)) {
                 SetMode(56);
             }
             break;
         case 79: case 81: case 83: case 84:
-            if (ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
+            if (CanGroundBlast__13CPlayerObjectCFv(this)) {
                 SetMode(56);
             }
             break;
@@ -9561,7 +9561,7 @@ static inline bool MayTouch(const CActor* a, const CActor* b) {
 }
 
 // 0x80183BD8 (516 bytes)
-extern "C" bool fn_80183BD8(const CPlayerObject* self) {
+extern "C" bool ClearanceForGroundBlast__13CPlayerObjectCFv(const CPlayerObject* self) {
     bool isClear = false;
     vector3 start = PositionOf(self);
     start.y -= BottomOffset();
@@ -14727,12 +14727,13 @@ inline int CPlayerObject::TestForJoystickDirectionSnap() const {
     }
     return res;
 }
-extern "C" bool fn_80183BD8(const CPlayerObject* self);
+extern "C" bool ClearanceForGroundBlast__13CPlayerObjectCFv(const CPlayerObject* self);
 
 // 0x801982B8 (92 bytes)
-extern "C" inline int ClearanceForGroundBlast__13CPlayerObjectCFv(CPlayerObject* self) {
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" inline int CanGroundBlast__13CPlayerObjectCFv(CPlayerObject* self) {
     int isFree = 0;
-    if (self->unknown2832 && fn_80183BD8(self)) {
+    if (self->unknown2832 && ClearanceForGroundBlast__13CPlayerObjectCFv(self)) {
         bool isStone = self->m_powerup == 2;
         isFree = !isStone;
     }

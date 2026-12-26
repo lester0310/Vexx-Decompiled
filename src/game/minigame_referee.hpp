@@ -102,7 +102,7 @@ public:
     virtual void KnockPlayerBack(CPlayerObject* player, const CActor* source, int option) const;  // 108
     virtual void* SpawnAI() const = 0;                    // 109
 
-    int fn_8019E9F4();                                    // is the round over?
+    int RoundOver();                                    // is the round over?
     int fn_8019EA50();                                    // is it over, with two players or fewer?
     void fn_8019D8D8();                                   // finds m_best and m_worst
     void RenderTextOverActor(CActor* actor, const char* text);

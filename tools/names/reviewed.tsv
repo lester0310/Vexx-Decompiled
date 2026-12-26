@@ -394,3 +394,4 @@
 0x8009DBF8	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
 0x801AA4F8	corrected: the PS2 build spells the class CInitialPositionBackDrop
 0x801AA534	corrected: the PS2 build spells the class CInitialPositionBackDrop
+0x801982B8	corrected: ClearanceForGroundBlast is 0x80183BD8, which this function calls

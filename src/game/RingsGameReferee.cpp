@@ -184,7 +184,7 @@ static inline int IsDead(const CActor* actor) {
 // 0x8019F37C (936 bytes)
 void CRingsGameReferee::Update(float time) {
     CMiniGameReferee::Update(time);
-    int isOver = fn_8019E9F4();
+    int isOver = RoundOver();
     int count = m_lastPlayer + 1;
     for (int i = 0; i < count; i++) {
         CPlayerObject* player = static_cast<CPlayerObject*>(m_level->Player(i));
@@ -296,7 +296,7 @@ void CRingsGameReferee::SpawnRing(CActor* from) {
 // 0x8019FA60 (352 bytes): a player who is hit loses rings. The result says whether the damage counts.
 int CRingsGameReferee::NotifyOfPlayerDamage(CPlayerObject* player, float damage, int kind, CActor* source) {
     int counts = 0;
-    if (!fn_8019E9F4()) {
+    if (!RoundOver()) {
         int attack = 0;
         CPlayerObject* attacker = static_cast<CPlayerObject*>(source);
         if (source)
@@ -482,7 +482,7 @@ int CRingsGameReferee::HasActorFallenOutOfArena(CActor* actor) const {
 // 0x801A01B0 (112 bytes)
 void CRingsGameReferee::NotifyOfPlayerCollision(CPlayerObject* player, CActor* other) {
     CMiniGameReferee::NotifyOfPlayerCollision(player, other);
-    if (IsRing(other) && !fn_8019E9F4())
+    if (IsRing(other) && !RoundOver())
         HandleRingCollision(player, other);
 }
 

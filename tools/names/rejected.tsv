@@ -63,7 +63,6 @@ address	name	date	reason
 0x8005605C	PermuteText__FRQ25x_std7stringsPCc	2026-12-25	same name for two functions
 0x80058108	destroy_up__Q25x_std68vector<P16CLinkConditional,Q25x_std30allocator<P16CLinkConditional>>FPP16CLinkConditionalPP16CLinkConditional	2026-12-25	start-up code of a file
 0x80058134	PermuteText__FRQ25x_std7stringsPCc	2026-12-25	same name for two functions
-0x8005E854	__ct__17CDamagedLinkCauseFv	2026-12-25	read: not supported by the code
 0x8006B450	clear__Q25x_std64vector<15CDeferredClient,Q25x_std28allocator<15CDeferredClient>>Fv	2026-12-25	small container function: element type or operation not proved
 0x80070C20	__dt__15CDXT1VolumeNodeFv	2026-12-25	not proved: neighbours, class or siblings do not fit
 0x80079B30	CollisionIsWithNonBlockingSourcePart__FRC10CCollision	2026-12-25	read: not supported by the code
@@ -151,8 +150,6 @@ address	name	date	reason
 0x80143AA4	GetUncompressedFrame__Q24Anim15CSkeletonStreamCFiRQ221UncompressedAnimation18CUncompressedFrame	2026-12-25	read: not supported by the code
 0x80143B34	PS2_SendEEtoSPU__FPvPvUi	2026-12-25	the code does something else
 0x801474B0	ShutDown__11AudioDriverFv	2026-12-25	not proved: neighbours, class or siblings do not fit
-0x8014A50C	PlatformSetVoiceInterface__FP13AudioInstance	2026-12-25	not proved: neighbours, class or siblings do not fit
-0x8014C984	PlatformStreamReserve__Fi	2026-12-25	not proved: neighbours, class or siblings do not fit
 0x8014D598	PlatformCloseFile__FPv	2026-12-25	read: not supported by the code
 0x8014DB48	PS2InitSPUMemory__Fv	2026-12-25	read: not supported by the code
 0x8014DF40	PlatformStreamAllocateVoice__FPUi	2026-12-25	read: not supported by the code
@@ -346,3 +343,4 @@ address	name	date	reason
 0x80253268	Compact__19CIndexedStringGroupFUiUi	2026-12-25	read: not supported by the code
 0x80254C58	__ct__Q26Bosses9CBaseYabuFPCcPCcPCc	2026-12-25	not proved: neighbours, class or siblings do not fit
 0x80255D44	__dt__Q25CMesh11CAnimationsFv	2026-12-25	read: not supported by the code
+0x801982B8	ClearanceForGroundBlast__13CPlayerObjectCFv	2026-12-26	read: it calls that function (0x80183BD8), and tests nothing itself

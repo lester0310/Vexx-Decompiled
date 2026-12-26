@@ -741,7 +741,7 @@ void* Make__14CNameLinkCauseFv() {
 extern "C" {
 // 0x8005D828 (40 bytes): Make__17CDamagedLinkCauseFv
 void* Make__17CDamagedLinkCauseFv() {
-    return fn_8005E854(__nw__19CGameClassAllocatorUi(0x28));
+    return __ct__17CDamagedLinkCauseFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
@@ -1422,8 +1422,8 @@ int ConditionIsTrue__14CNameLinkCauseCFPC6CActorPC6CActorPCv(const char* self, v
 }
 
 extern "C" {
-// 0x8005E854 (92 bytes): fn_8005E854
-void* fn_8005E854(void* memory) {
+// 0x8005E854 (92 bytes): __ct__17CDamagedLinkCauseFv
+void* __ct__17CDamagedLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     float defaultValue1 = lbl_8025CE84;

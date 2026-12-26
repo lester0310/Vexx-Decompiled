@@ -720,7 +720,7 @@ void CMiniGameReferee::HandleHey(CActor& caller, CActor* other, const char* mess
 }
 
 // 0x8019E9F4 (92 bytes)
-int CMiniGameReferee::fn_8019E9F4() { return IsRoundOver(this); }
+int CMiniGameReferee::RoundOver() { return IsRoundOver(this); }
 
 // 0x8019EA50 (120 bytes)
 int CMiniGameReferee::fn_8019EA50() {

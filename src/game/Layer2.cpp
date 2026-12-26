@@ -189,7 +189,7 @@ AudioDriver::AudioDriver(const char* name, int mode, float rate, unsigned int me
 AudioDriver::~AudioDriver() {
     if (DriverPointer) {
         PurgeAudioDriver(false);
-        fn_8014C984(0);
+        PlatformStreamReserve__Fi(0);
         PlatformAbortSound__FPv(0);
         if (fileName) GameRelease(fileName);
         if (cache) GameRelease(cache);

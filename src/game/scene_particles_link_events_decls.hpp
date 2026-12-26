@@ -397,7 +397,7 @@ void* __ct__15CLevelLinkCauseFv(void* memory);
 void* __ct__20CModeChangeLinkCauseFv(void* memory);
 void* __ct__26CParentModeChangeLinkCauseFv(void* memory);
 void* __ct__14CNameLinkCauseFv(void* memory);
-void* fn_8005E854(void* memory);
+void* __ct__17CDamagedLinkCauseFv(void* memory);
 void* __ct__27CRegionEntryOrExitLinkCauseFv(void* memory);
 void* __ct__21CEmbarkationLinkCauseFv(void* memory);
 void* __ct__15CFocusLinkCauseFv(void* memory);

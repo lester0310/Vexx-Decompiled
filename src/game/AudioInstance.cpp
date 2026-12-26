@@ -33,7 +33,7 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
 void PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(AudioInstance*, int, void*);
 void PlatformGetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEPf(AudioInstance*, AAA_PARM_NAME, float*);  // PlatformGetSampleModulatorValue
 int fn_8014D05C(AudioInstance*, void*);
-int fn_8014A50C(AudioInstance*);
+int PlatformSetVoiceInterface__FP13AudioInstance(AudioInstance*);
 void PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
 }
 
@@ -1201,7 +1201,7 @@ void AudioInstance::PostLoadOperations(bool reloaded) {
         flags &= ~INSTANCE_LOADED;
         break;
     case ITEM_SAMPLE:
-        fn_8014A50C(this);
+        PlatformSetVoiceInterface__FP13AudioInstance(this);
         volume = object->parms->volume;
         flags |= INSTANCE_LOADED;
         break;

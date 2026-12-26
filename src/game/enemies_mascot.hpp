@@ -493,7 +493,7 @@ void __ct__Q28MiniGame17CJinxedMiniGameAIFUi(PadOpponent*, int);
 void AddState__13CStateMachineFUiPQ213CStateMachine6CState(PadOpponent*, int, PadWait*);
 void SetState__13CStateMachineFPQ213CStateMachine6CState(PadOpponent*, PadWait*);
 void __dt__11CBaseVexxAIFv(PadOpponent*, int);
-int fn_8019E9F4(PadGame*);
+int RoundOver(PadGame*);
 void Setup__6CActorFv(PadOpponent*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(PadOpponent*, int);
 

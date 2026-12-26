@@ -1355,6 +1355,7 @@ address	name	evidence	confidence	date	note
 0x8005E774	__ct__14CNameLinkCauseFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
 0x8005E7BC	ParseProperty__14CNameLinkCauseFR15CTextFileParser	PS2	medium	2026-12-25	matcher, fair; matcher (order): 2 of 2 callees
 0x8005E824	ConditionIsTrue__14CNameLinkCauseCFPC6CActorPC6CActorPCv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
+0x8005E854	__ct__17CDamagedLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class and clears the same five fields as in the PS2 build
 0x8005E8B0	ParseProperty__17CDamagedLinkCauseFR15CTextFileParser	PS2	high	2026-12-26	slot 2 of the method table CDamagedLinkCause, the same place as in the PS2 build (1 other slots agree); the code fits
 0x8005E918	__ct__27CRegionEntryOrExitLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
 0x8005E96C	__ct__21CEmbarkationLinkCauseFv	PS2	high	2026-12-26	stores the method table of this class
@@ -3710,12 +3711,14 @@ address	name	evidence	confidence	date	note
 0x80148EC0	PlatformInitializeSound__FiPv	PS2	medium	2026-12-26	stands at the place of this call in __ct__11AudioDriverFPCcifUiP14VECTORBehavior; the code does what the name says
 0x80149028	PlatformPlaySound__FP13AudioInstancei	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 5 of 6 callees, 3 of 3 callers, 35% of 120 constants
 0x8014A250	PlatformIsSamplePlaying__FP13AudioInstance	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 42% of 49 constants
+0x8014A50C	PlatformSetVoiceInterface__FP13AudioInstance	PS2	high	2026-12-26	makes and clears the voices of a sample, at least one; called by AudioInstance::PostLoadOperations as in the PS2 build
 0x8014A6A0	PlatformGetStreamHeader__FP13AudioInstancePvi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 38% of 71 constants
 0x8014B1B0	PlatformPauseSound__FP13AudioInstance	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 41% of 17 constants
 0x8014B2F4	PlatformResumeSound__FP13AudioInstance	PS2	high	2026-12-26	stands at the place of this call in ResumePlayback__13AudioInstanceFv; the code does what the name says
 0x8014BAC0	PlatformGetSoundMemHeader__FP10ItemObjectPvi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 7 callees, 1 of 1 callers, 22% of 31 constants
 0x8014BDCC	PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 3 callees, 1 of 1 callers, 66% of 27 constants
 0x8014C6D0	PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 5 callees, 1 of 1 callers, 37% of 16 constants
+0x8014C984	PlatformStreamReserve__Fi	PS2	high	2026-12-26	frees the pool of stream buffers and makes one for twice the argument, as in the PS2 build
 0x8014CDFC	PlatformReadFile__FPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x8014CF08	PlatformDupSIForSharedStream__FP13AudioInstanceP13AudioInstance	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 4 callees, 2 of 2 callers, 36% of 19 constants
 0x8014D410	PlatformAbortSound__FPv	PS2	medium	2026-12-26	stands at the place of this call in __dt__11AudioDriverFv; the code does what the name says
@@ -4184,6 +4187,7 @@ address	name	evidence	confidence	date	note
 0x8018338C	SetDrowningTimer__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 22% of 9 constants
 0x80183A28	RunningDownhill__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers, 44% of 9 constants
 0x80183AE4	GetRandomIdleTwitchAnimMode__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 3 of 3 callees, 1 of 1 callers, 64% of 14 constants
+0x80183BD8	ClearanceForGroundBlast__13CPlayerObjectCFv	PS2	high	2026-12-26	code compared: a sphere from the feet 0.4 down, clear also for a target with flag 32; the same calls and constants as in the PS2 build
 0x80183DDC	GetInformationAboutSoundToBePlayed__13CPlayerObjectCFRUiR7vector3RC10CSoundInfo	PS2	high	2026-12-25	matcher (table), strong; code: 53% of 77 constants
 0x8018409C	PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3	PS2	high	2026-12-25	matcher (caller), strong; code: 4 of 4 callees, 1 of 1 callers, 60% of 5 constants
 0x80184194	ApproximateNearbyWaterSurface__13CPlayerObjectCFRfRCf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callers, 16% of 30 constants
@@ -4485,7 +4489,7 @@ address	name	evidence	confidence	date	note
 0x801981A4	SetTwitchAnimTimer__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
 0x801981DC	BeginIdleTwitchAnim__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 12% of 8 constants
 0x8019826C	TestForJoystickDirectionSnap__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 28% of 7 constants
-0x801982B8	ClearanceForGroundBlast__13CPlayerObjectCFv	PS2	high	2026-12-26	stands at the place of this call in AttemptToHandleCrouchButtonPress__13CPlayerObjectFv; the code does what the name says
+0x801982B8	CanGroundBlast__13CPlayerObjectCFv	INFERRED	medium	2026-12-26	true when the player has the move, is not stone, and ClearanceForGroundBlast agrees; the PS2 build has no such function
 0x80198314	GetMiniGameAI__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers
 0x80198354	IsPlayerInLedgeGrabMode__13CPlayerObjectCFv	PS2	high	2026-12-26	the only function(s) between two named neighbours in both builds; compared: the code does the same
 0x8019837C	IsPlayerInSneakMode__13CPlayerObjectCFv	PS2	high	2026-12-26	the only function(s) between two named neighbours in both builds; compared: the code does the same
@@ -4592,6 +4596,7 @@ address	name	evidence	confidence	date	note
 0x8019E930	End__Q28MiniGame16CMiniGameRefereeFv	PS2	high	2026-12-26	slot 55 of the method table of the class, which is End of CActor
 0x8019E950	HasActorFallenOutOfArena__Q28MiniGame16CMiniGameRefereeCFP6CActor	PS2	high	2026-12-26	slot 99 of the method table; compares the height of the actor with the lowest place
 0x8019E974	HandleHey__Q28MiniGame16CMiniGameRefereeFR6CActorP6CActorPCcf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts
+0x8019E9F4	RoundOver__Q28MiniGame16CMiniGameRefereeCFv	PS2	medium	2026-12-26	its callers ask whether the round is over; between the same neighbours as in the PS2 build. The rule differs: here 30 seconds or a dead Vexx, there the number of active players
 0x8019EB48	NotifyOfPlayerCollision__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 1 of 1 callers
 0x8019EB9C	NotifyOfActionButtonPress__Q28MiniGame16CMiniGameRefereeFP13CPlayerObject	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x8019EBA4	NoCollisionWith__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObjectPC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 4 constants

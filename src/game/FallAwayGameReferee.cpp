@@ -77,7 +77,7 @@ void CFallAwayGameReferee::Update(float time) {
     CMiniGameReferee::Update(time);
     if (!m_isPlaying)
         return;
-    int isOver = fn_8019E9F4();
+    int isOver = RoundOver();
     if (isOver) {
         if (!m_isReset) {
             m_isReset = 1;
@@ -313,7 +313,7 @@ int CFallAwayPlatform::HandleCollisionFromActor(CActor& other, const CCollision&
 // Name INFERRED (not recovered): describes what the code does.
 void CFallAwayPlatform::HandlePassengerDisembarks(CActor* passenger) {
     CMiniGameReferee* referee = static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee);
-    if (referee->fn_8019E9F4()) {
+    if (referee->RoundOver()) {
         if (!m_givesPoint)
             CActor::HandlePassengerDisembarks(passenger);
         return;

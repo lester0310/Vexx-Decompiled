@@ -1168,7 +1168,7 @@ static inline unsigned int VoiceBytes(int count) {
 }
 
 // 0x8014A50C (404 bytes): makes the voices of a sample
-int fn_8014A50C(AudioInstance* instance) {
+int PlatformSetVoiceInterface__FP13AudioInstance(AudioInstance* instance) {
     ItemObject* object = instance->object;
     int copies = instance->NumberOfCopies();
     int count = object->Info()->NumberOfChannels();
@@ -2030,8 +2030,8 @@ void PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(AudioInstance
 
 enum { STREAM_BUFFER_SIZE = 65536 + 128 };
 
-// 0x8014C984: PlatformStreamAllocateMemory: two buffers for each stream
-int fn_8014C984(int streams) {
+// 0x8014C984: a new pool with two buffers for each stream
+int PlatformStreamReserve__Fi(int streams) {
     int count = streams * 2;
     int result = 0;
     int size = STREAM_BUFFER_SIZE;

@@ -35,7 +35,7 @@ int PlatformInitializeSound__FiPv(int, const char*);                            
 int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance*, const void*, int);                        // PlatformGetStreamHeader
 int PlatformGetSoundMemHeader__FP10ItemObjectPvi(ItemObject*);                                         // PlatformGetSoundMemHeader
 void PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER(unsigned int, AAA_THREE_D_LISTENER*);                    // PlatformSet3DListenerParms
-int fn_8014C984(int);                                                    // PlatformStreamAllocateMemory
+int PlatformStreamReserve__Fi(int);  // a new pool of stream buffers
 char* PlatformReadFile__FPCc(const char*);                                           // PlatformReadFile
 int PlatformAbortSound__FPv(int);
 void PlatformSyncReadFileBlock__FPvP16AAAIOP_ReadReplyUiUiUi(void*, AAAIOP_ReadReply*, unsigned int, unsigned int, int);  // a blocking read

@@ -81,7 +81,7 @@ CJinxedMiniGameAI::CJinxedMiniGameAI(unsigned int states) : CBaseVexxAI(states) 
 int CJinxedMiniGameAI::ShouldUpdate() const {
     int should = 0;
     CMiniGameReferee* referee = static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee);
-    if (referee->m_isPlaying && !referee->fn_8019E9F4() && !IsDead(m_body))
+    if (referee->m_isPlaying && !referee->RoundOver() && !IsDead(m_body))
         should = 1;
     return should;
 }

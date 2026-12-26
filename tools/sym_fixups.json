@@ -31035,8 +31035,8 @@
    "dynamic_cast_info__6CActorCFv"
   ],
   [
-   "fn_8019E9F4__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E9F4"
+   "RoundOver__Q28MiniGame16CMiniGameReferee",
+   "RoundOver__Q28MiniGame16CMiniGameRefereeCFv"
   ]
  ],
  "SnapshotEffectPS2.o": [
@@ -32114,8 +32114,8 @@
    "NotifyOfPlayerCollision__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectP6CActor"
   ],
   [
-   "fn_8019E9F4__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E9F4"
+   "RoundOver__Q28MiniGame16CMiniGameReferee",
+   "RoundOver__Q28MiniGame16CMiniGameRefereeCFv"
   ],
   [
    "fn_8019ED04__Q28MiniGame16CMiniGameRefereeP13CPlayerObjecti",
@@ -32660,8 +32660,8 @@
    "HandleHey__Q28MiniGame16CMiniGameRefereeFR6CActorP6CActorPCcf"
   ],
   [
-   "fn_8019E9F4__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E9F4"
+   "RoundOver__Q28MiniGame16CMiniGameReferee",
+   "RoundOver__Q28MiniGame16CMiniGameRefereeCFv"
   ],
   [
    "fn_8019EA50__Q28MiniGame16CMiniGameReferee",
@@ -33517,8 +33517,8 @@
    "SetActive__6CActorFi"
   ],
   [
-   "fn_8019E9F4__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E9F4"
+   "RoundOver__Q28MiniGame16CMiniGameReferee",
+   "RoundOver__Q28MiniGame16CMiniGameRefereeCFv"
   ],
   [
    "HandlePassengerDisembarks__6CActorP6CActor",
@@ -34986,8 +34986,8 @@
    "dynamic_cast_info__6CActorCFv"
   ],
   [
-   "fn_8019E9F4__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E9F4"
+   "RoundOver__Q28MiniGame16CMiniGameReferee",
+   "RoundOver__Q28MiniGame16CMiniGameRefereeCFv"
   ],
   [
    "fn_801F0538__Q28MiniGame17CJinxedMiniGameAI",

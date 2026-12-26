@@ -78,4 +78,15 @@ Among the lost names are all small templates (`max<i>__5x_stdFRCiRCi`, `find<...
 - **The parameters of sounds** (90 functions, 7 tables): `SL_Parms` and its classes `SL_DigitalParms` (a sample), `SL_StreamParms`, `SL_ListParms`, `SL_SequenceParms`, `SL_ParmsMic`, and `SL_3DParms`. Which of the 42 slots a class replaces is the same as in the
   PS2 build, so each table has only one fit. `audio_driver.hpp` uses the names (`LoopCount`, `Frequency`, `Polyphony`, `MaxPlayCount` and so on).
 
+### A second look at the names of this day
+
+One name from the order of the calls was wrong: 0x801982B8 is not `ClearanceForGroundBlast`. It calls that function, which is 0x80183BD8 (code compared with the PS2 build), and is `CanGroundBlast` now (INFERRED).
+**Why it happened:** the listing for the review showed the caller where it did not find the function itself, and the row still said "the code does what the name says". 22 rows had no plain definition in that listing. All were read again: the other 21 hold.
+The 77 names from call positions and from the matcher that `verify_names.py` does not grade as "agrees" were also compared by size and callees with the PS2 functions; no other one is wrong.
+
+Lessons: compare with `ps2_disasm.py` when a name rests on one call position, and expect a wrapper: retail can have one more function between the caller and the one with the PS2 name.
+
+The three names that were on the rejected list are applied after a comparison by the coordinating session: 0x8005E854, 0x8014A50C, 0x8014C984. `RoundOver` (0x8019E9F4) is new, with medium confidence: the rule differs from the PS2 build.
+Of the addresses that the coordinating session had ruled out, these stay without a name: 0x8003FD80, 0x800E7FB4, 0x800E7FBC, 0x800FA318, 0x80112290, 0x8016A95C, 0x80177D00, 0x8019EA50, 0x8019EAC8, and the static initializers 0x8009554C, 0x80095578, 0x8015EE54.
+
 Next: the container copies whose callers have no name in the PS2 build, and the tables above.
