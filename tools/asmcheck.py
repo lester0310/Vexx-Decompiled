@@ -31,7 +31,6 @@ LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
 # Units that are known to be whole-function asm bodies
 ASM_BODIED = {
-    "src/game/bucket_core.cpp",
     "src/game/x_memcpy.cpp",
 }
 

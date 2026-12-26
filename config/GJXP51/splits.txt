@@ -1140,17 +1140,13 @@ game/region.cpp:
 	.rodata     start:0x80269390 end:0x80269AB0
 	.bss        start:0x8030A0A0 end:0x8030A0A8
 
-game/render_grids.cpp:
-	.text       start:0x800EBD7C end:0x800EC8A8
+game/RenderOptimizer.cpp:
+	.text       start:0x800EBD7C end:0x800EC998
 	.rodata     start:0x80269AB0 end:0x80269BB8
-
-game/render_optimizer.cpp:
-	.text       start:0x800EC8A8 end:0x800EC998
-	.rodata     start:0x80269BB8 end:0x80269C28
 
 game/screen_flash.cpp:
 	.text       start:0x800EC998 end:0x800ECF78
-	.rodata     start:0x80269C28 end:0x80269C80
+	.rodata     start:0x80269BB8 end:0x80269C80
 
 game/screen_shake.cpp:
 	.text       start:0x800ECF78 end:0x800ED4F4
@@ -3012,29 +3008,9 @@ game/thp_draw.cpp:
 	.text       start:0x80207100 end:0x80207978
 	.rodata     start:0x802896B8 end:0x802896E0
 
-game/bucket_page.cpp:
-	.text       start:0x80207978 end:0x80207A90
-
-game/bucket_destroy.cpp:
-	.text       start:0x80207A90 end:0x80207BE0
-
-game/bucket_core.cpp:
-	.text       start:0x80207BE0 end:0x80207F7C
-
-game/bucket_stats.cpp:
-	.text       start:0x80207F7C end:0x8020838C
-
-game/bucket_create_page.cpp:
-	.text       start:0x8020838C end:0x802083C8
-
-game/bucket_available.cpp:
-	.text       start:0x802083C8 end:0x80208410
-
-game/bucket_report.cpp:
-	.text       start:0x80208410 end:0x8020858C
-
-game/bucket_reset.cpp:
-	.text       start:0x8020858C end:0x8020860C
+game/MemoryBucket.cpp:
+	.text       start:0x80207978 end:0x8020860C
+	.rodata     start:0x802896E0 end:0x80289AF8
 
 game/hud_ui_overlay_suite.cpp:
 	.text       start:0x8020860C end:0x8020C050

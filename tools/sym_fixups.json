@@ -3522,22 +3522,6 @@
    "Actor__72CActorInfoList<6CActor,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>FRCQ35x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>8iterator"
   ]
  ],
- "bucket_destroy.o": [
-  [
-   "_._13CMemoryBucket",
-   "__dt__13CMemoryBucketFv"
-  ]
- ],
- "bucket_stats.o": [
-  [
-   "ShowStats__C13CMemoryBucketiPFPCc_v",
-   "CMemoryBucket::ShowStats"
-  ],
-  [
-   "__13CMemoryBucketUiUiiUiP20CSmallBlockAllocator",
-   "__ct__13CMemoryBucketFUiUiiUiP20CSmallBlockAllocator"
-  ]
- ],
  "allocator_flush.o": [
   [
    "ShowPoolStats",
@@ -14273,56 +14257,6 @@
    "ENG_GetPageFlipCount__Fv"
   ]
  ],
- "render_grids.o": [
-  [
-   "getWorldLimits",
-   "CLevel::GetWorldLimits"
-  ],
-  [
-   "_._10GridVector",
-   "fn_80244CB4"
-  ],
-  [
-   "__10GridVectorRC13GridAllocator",
-   "__ct__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCQ25x_std31allocator<P17CSquareRenderGrid>"
-  ],
-  [
-   "__17SquareRenderGridsRC7Vector3T1f",
-   "__ct__18CSquareRenderGridsFRC7vector3RC7vector3f"
-  ],
-  [
-   "gridForRadius__C17SquareRenderGridsf",
-   "fn_800EC828"
-  ],
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
-   "pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv",
-   "pop_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv"
-  ],
-  [
-   "__ct__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FRCQ25x_std31allocator_P17CSquareRenderGrid_",
-   "__ct__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCQ25x_std31allocator<P17CSquareRenderGrid>"
-  ],
-  [
-   "push_back__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FRCP17CSquareRenderGrid",
-   "push_back__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCP17CSquareRenderGrid"
-  ],
-  [
-   "erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
-   "erase__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
-  ],
-  [
-   "push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
-   "push_front__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
-  ]
- ],
  "level_tail.o": [
   [
    "CParticleContainer_EnableParticleSystem",
@@ -22122,12 +22056,6 @@
   [
    "FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_",
    "FirstFluidRegion__7CRegionFRC23CQuickVector<P7CRegion>"
-  ]
- ],
- "render_optimizer.o": [
-  [
-   "erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
-   "erase__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
   ]
  ],
  "collision_octree_query.o": [
@@ -42015,6 +41943,118 @@
   [
    "sym_CDebugI_PrintToScreen_80255BA8",
    "CDebugI::PrintToScreen_80255BA8"
+  ]
+ ],
+ "MemoryBucket.o": [
+  [
+   "_._13CMemoryBucket",
+   "__dt__13CMemoryBucketFv"
+  ],
+  [
+   "New__13CMemoryBucket",
+   "New__13CMemoryBucketFv"
+  ],
+  [
+   "Delete__13CMemoryBucketPv",
+   "Delete__13CMemoryBucketFPv"
+  ],
+  [
+   "ShowStats__C13CMemoryBucketiPFPCc_v",
+   "CMemoryBucket::ShowStats"
+  ],
+  [
+   "__13CMemoryBucketUiUiiUiP20CSmallBlockAllocator",
+   "__ct__13CMemoryBucketFUiUiiUiP20CSmallBlockAllocator"
+  ],
+  [
+   "fn_8020838C__13CMemoryBucket",
+   "fn_8020838C"
+  ],
+  [
+   "fn_802083C8__13CMemoryBucket",
+   "fn_802083C8"
+  ],
+  [
+   "ShowIntro__13CMemoryBucketiPFPCc_v",
+   "ShowIntro__13CMemoryBucketFiPFPCc_v"
+  ],
+  [
+   "fn_8020858C__13CMemoryBucket",
+   "fn_8020858C"
+  ]
+ ],
+ "RenderOptimizer.o": [
+  [
+   "getWorldLimits",
+   "CLevel::GetWorldLimits"
+  ],
+  [
+   "_._10GridVector",
+   "fn_80244CB4"
+  ],
+  [
+   "__10GridVectorRC13GridAllocator",
+   "__ct__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCQ25x_std31allocator<P17CSquareRenderGrid>"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv",
+   "pop_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv"
+  ],
+  [
+   "push_back__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FRCP17CSquareRenderGrid",
+   "push_back__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCP17CSquareRenderGrid"
+  ],
+  [
+   "erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
+   "erase__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
+  ],
+  [
+   "push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
+   "push_front__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
+  ],
+  [
+   "RenderProps__C17CSquareRenderGridRC7CCamera",
+   "RenderProps__17CSquareRenderGridCFR7CCamera"
+  ],
+  [
+   "__18CSquareRenderGridsRC7vector3T1f",
+   "__ct__18CSquareRenderGridsFRC7vector3RC7vector3f"
+  ],
+  [
+   "_._16CRenderOptimizer",
+   "fn_800EC2D4"
+  ],
+  [
+   "fn_800EC3FC__16CRenderOptimizerP6CLevel",
+   "fn_800EC3FC"
+  ],
+  [
+   "AddProp__16CRenderOptimizerR5CPropRi",
+   "AddProp__16CRenderOptimizerFR5CPropRPCv"
+  ],
+  [
+   "gridForRadius__C18CSquareRenderGridsf",
+   "fn_800EC828"
+  ],
+  [
+   "__16CRenderOptimizer",
+   "__ct__16CRenderOptimizerFv"
+  ],
+  [
+   "RemoveProp__16CRenderOptimizerR5CPropRi",
+   "RemoveProp__16CRenderOptimizerFR5CPropRPCv"
+  ],
+  [
+   "RenderProps__C16CRenderOptimizerRC7CCamera",
+   "RenderProps__16CRenderOptimizerCFR7CCamera"
   ]
  ]
 }

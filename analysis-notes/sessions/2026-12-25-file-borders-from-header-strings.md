@@ -25,7 +25,7 @@ Not decided by this test: `VexxDeity`, `RingPickup`, `StarField`, `RenderOptimiz
 
 ## Joined with it
 
-`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) `PlainTextFileParser` (two), `StarField` (four), `SkyColorSphere` (five), `VexxDeity` (four), `Materials` (two), `UncompressedAnimation` (two) `LoadingScreen` (four) `PredefinedLinkCauses` (two) `RingsGameReferee` (27) `Referee` (45), `FallAwayGameReferee` (24) `RingsGameAI` (two) `JinxedMiniGameAI` (two) `VexxAI` (31), `Sun` (8), `PowerBar` (10), `LetterBoxBars` (9), `ScreenSlash` (6), `AccentLight` (6), `HealthMeter` (15), `InventoryCounters` (20), `PlayerProxy` (10) `AstaniTranslatingText` (6) `GameHUD` (19), `GameCauses` (17) `TextIterator` (7) `PlayerAttack` (28), `CountdownDisplay` (19) and `PlayerClimb` (28): all exact, no exception.
+`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) `PlainTextFileParser` (two), `StarField` (four), `SkyColorSphere` (five), `VexxDeity` (four), `Materials` (two), `UncompressedAnimation` (two) `LoadingScreen` (four) `PredefinedLinkCauses` (two) `RingsGameReferee` (27) `Referee` (45), `FallAwayGameReferee` (24) `RingsGameAI` (two) `JinxedMiniGameAI` (two) `VexxAI` (31), `Sun` (8), `PowerBar` (10), `LetterBoxBars` (9), `ScreenSlash` (6), `AccentLight` (6), `HealthMeter` (15), `InventoryCounters` (20), `PlayerProxy` (10) `AstaniTranslatingText` (6) `GameHUD` (19), `GameCauses` (17) `TextIterator` (7) `PlayerAttack` (28), `CountdownDisplay` (19) `PlayerClimb` (28), `MemoryBucket` (11) and `RenderOptimizer` (9): all exact, no exception.
 
 The three blur effects, six units with 25 functions: all exact, no exception.
 
@@ -38,7 +38,7 @@ The three blur effects, six units with 25 functions: all exact, no exception.
 
 ## Rows of the list that the blocks correct
 
-- `RenderOptimizer`: `render_grids` (0x80269AB0) and `render_optimizer` (0x80269BB8) have a block each, so they are two files.
+- `RenderOptimizer`: **one** file (corrected on 2026-12-25). `render_optimizer` reads no constants, and the block at 0x80269BB8 belongs to `screen_flash`. A block counts only for the functions that read it.
 - `E_SMem`: two blocks without a reader (0x802587C0, 0x80258810) lie before the block of `smem`, so `accum_timer`, `INPUTQ` and `smem` are most likely three files.
 - `RingPickup`: its functions have no block of their own. They lie between functions of `CRingsGameReferee`, and the static initializer `fn_801A05EC` calls `fn_8019FF84` of that
   class, so the file goes up to 0x801A0618 and has about 25 of our units. Done: `RingsGameReferee.cpp`; the row `RingPickup` is gone from the list.

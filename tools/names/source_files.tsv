@@ -85,7 +85,7 @@ particle glue (name not known)	none		0x800e2220	0x800e24d8	1	4	rename	1 needs	pa
 Portal.cpp	class	0x20e9d0	0x800e25e4	0x800e80a4	1	71	rename	1 other compiler	portal.cpp
 Prop.cpp	PS2	0x216b30	0x800e80a4	0x800e8a5c	1	13	rename	1 needs	prop.cpp
 Region.cpp	PS2	0x217710	0x800e8a5c	0x800ebd7c	1	33	split first	1 needs	region.cpp
-RenderOptimizer.cpp	class	0x21a9b0	0x800ebd7c	0x800ec998	2	9	join	2 needs	render_grids.cpp render_optimizer.cpp
+RenderOptimizer.cpp	class	0x21a9b0	0x800ebd7c	0x800ec998	1	9	done	1 needs	RenderOptimizer.cpp
 ScreenFlash.cpp	class	0x21ba10	0x800ec998	0x800ecf78	1	5	rename	1 needs	screen_flash.cpp
 ScreenShake.cpp	class	0x21c0f0	0x800ecf78	0x800ed4f4	1	4	rename	1 needs	screen_shake.cpp
 SpringManager.cpp	class	0x21eb30	0x800ed4f4	0x800ee2f4	1	11	rename	1 needs	spring_manager.cpp
@@ -254,7 +254,7 @@ DynamicMesh.cpp	class	0x31f300	0x802020cc	0x80204170	1	18	rename	1 needs	enemies
 PS2FogManager.cpp	platform	0x3241a0	0x80204170	0x802046ac	1	10	rename	1 needs	ps2_fog_manager.cpp
 MorphTargets.cpp	class	0x325880	0x802046ac	0x8020492c	1	2	rename	1 needs	dynamic_mesh_morph_targets.cpp
 PS2StreamingVideoManager.cpp	platform	0x32f300	0x80204df8	0x802059c8	1	21	rename	1 needs	ps2_streaming_video.cpp
-MemoryBucket.cpp	class	0x1c9c40	0x80207a90	0x8020858c	6	9	join	6 either	bucket_destroy.cpp bucket_core.cpp bucket_stats.cpp bucket_create_page.cpp bucket_available.cpp bucket_report.cpp
+MemoryBucket.cpp	class	0x1c9c40	0x80207978	0x8020860c	1	11	done	1 either	MemoryBucket.cpp
 DynamicMeshBase.cpp	class	0x22f330	0x8020860c	0x8020d7f0	2	83	split first	2 needs	hud_ui_overlay_suite.cpp engine_actors_animations.cpp
 FreeFollowCameraBehavior.cpp	class	0x2595f0	0x8020d7f0	0x80218608	2	110	split first	2 needs	water_mesh_simulation.cpp camera_behavior_follow.cpp
 SnapshotEffect.cpp	class	0x2d1200	0x80218608	0x80218d2c	1	26	split first	1 either	post_processing_effects.cpp
