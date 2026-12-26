@@ -208,7 +208,7 @@ Game code (`src/game/`) figures, matching the
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units configured `Matching` | 670 | 676 | 99.1% |
+| Units configured `Matching` | 667 | 712 | 93.7% |
 | Functions | 10,699 | 10,713 | 99.9% |
 | Code bytes (ObjDiff matched) | 2,413,272 | 2,440,332 | 98.9% |
 | `main.dol` SHA-1 | — | — | OK |
@@ -216,7 +216,7 @@ Game code (`src/game/`) figures, matching the
 Naming phase: 8,601 of 10,715 functions of the whole DOL have a name instead of an address (80.3%).
 
 These cover the game code only. Counting the whole DOL, including the SDK and runtime
-libraries, the report has 944 units, 10,717 functions and 2,440,732 code bytes.
+libraries, the report has 981 units, 10,717 functions and 2,440,732 code bytes.
 <!-- progress:end -->
 
 The matched code is almost complete, so the names are now the figure to watch. The
