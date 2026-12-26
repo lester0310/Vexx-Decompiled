@@ -43,3 +43,9 @@ Built with `-mps-float`. The unit owns `.rodata` 0x8028A8F8-0x8028AD20 (1,064 by
 
 - `analysis-notes/runs/ps2-gc-function-matches.tsv` (names).
 - 2026-12-26: `camera_behavior_follow` was split into its original files: `FreeFollowCameraBehavior`, `TerrainAvoidanceCone`, `SpaceProbe`, `ShadowLight` and `ShadowManager`. Each function's constants lie behind the string block of its own file, which gives the borders. All functions stay exact.
+- 2026-12-26: both halves are one file, on the real class in `free_follow_camera.hpp` (from `CCameraBehavior`, 1824 bytes). `verify_unit.py` -> 63/63; `.rodata` identical (976 bytes).
+  - `ActorToFollowInfo` and its list are nested in the class, as the PS2 names say. The mini game camera has its own.
+  - The list needs its own `operator delete`: then the destructor of the behavior passes 0 to it (playbook, "A base destructor call passes 2").
+  - `lbl_8028A8F4` was the seam of the halves: it is the 0.0 of `MaintainVectorRelativeToFocusActor`. The text "FFollow(Ave)" belongs to the inline function `AddCameraLookAtPosition`.
+  - 0x80215544 is `HandlePortalCrossed` (slot 93 of the method table 0x802D2FD0).
+  - Open: the method table and the static objects (0x8031F4A4) are still external. With the table in the file, the compiler would write out all inline members of the class.

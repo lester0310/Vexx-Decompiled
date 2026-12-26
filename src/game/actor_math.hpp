@@ -62,6 +62,7 @@ struct quaternion {
     float x, y, z, w;
 
     quaternion() {}
+    quaternion(float newX, float newY, float newZ, float newW) : x(newX), y(newY), z(newZ), w(newW) {}
     quaternion(const radian3& angles) : x(0.0f), y(0.0f), z(0.0f), w(1.0f) { SetAngles(angles); }
     void SetAngles(const radian3& angles) __asm__("__ct__10quaternionFRC7radian3");  // the constructor of the PS2 build
 };

@@ -2622,3 +2622,11 @@ Found with `PredefinedLinkEvents` (308 functions) and the small actors. Use it t
 
 - A text whose value the compiler knows is copied when a function uses its label. Write the text itself, in the right place, or give the label a second name with `__asm__`.
 - `#pragma interface` counts for one header file. A class gets its table in its own `.cpp` when it stands in a header without the pragma, and its first virtual function that is not inline is defined there.
+
+### Structures and helpers when two halves become one class (2026-12-26)
+
+| Symptom | Lever | Verified on |
+|---|---|---|
+| One saved register too many: it holds the address of a local structure that is passed twice; retail computes the address again | A member of the structure has a constructor (`vector3`). Give C structures plain members | `CSounds::SetOffset` 42/42 |
+| The class makes its method table, and extra copies of its inline helpers appear | The compiler writes out inline members of such a class. Put the helpers in the base class (another file makes its table) or make them free functions | `CDynamicMeshBase` 47/47 |
+| Floats are copied one by one where a plain copy uses word registers | The function gives another vector type (`Anim::CVector3`) that converts to `vector3`; see the PS2 name | `CDynamicMeshBase::Update` |

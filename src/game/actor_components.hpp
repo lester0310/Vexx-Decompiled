@@ -156,7 +156,7 @@ public:
     virtual void GetBindMatrix(int bone, matrix4& matrix) const;           // 7
     virtual void GetBoneMatrixAtGivenTime(matrix4& matrix, int bone, float time, int flags) const;  // 8
     virtual void InitializeBoneOverrideTable() const;                      // 9
-    virtual void InitializeBoneOverride(int bone, BoneOverride function, const matrix4& matrix, void* context, int flags) const;  // 10
+    virtual void InitializeBoneOverride(int bone, BoneOverride function, void* context, int isActive) const;  // 10
     virtual void DeactivateOverrideBone(int bone) const;                   // 11
     virtual void ActivateOverrideBone(int bone) const;                     // 12
     virtual int IsOverrideBoneActive(int bone) const;                      // 13
@@ -398,49 +398,7 @@ public:
 
 class CSoundInfo;
 class CLevel;
-class CSounds : public CGameClassAllocator {
-public:
-    enum eSoundSuppressState { kSuppressedByEvent = 1, kSuppressedByUpdate = 2 };  // INFERRED: the names of the values
-    enum eCategoryIndex { kFirstCategory };
-
-    CSounds();
-    ~CSounds();
-    void SuppressSound(eSoundSuppressState state);
-    void UnSuppressSound();
-    // A sound is chosen by its slot, by its description or by its handle (which LoadSound returns).
-    unsigned int* LoadSound(const CSoundInfo& sound, int slot, int);
-    int PlayASound(const CSoundInfo& sound, CLevel* level);
-    int PlayASound(int slot, CLevel* level);
-    int StopSound(const CSoundInfo& sound, float fadeOut);
-    int StopSound(int slot, float fadeOut);
-    int PauseSound(const CSoundInfo& sound);
-    int PauseSound(int slot);
-    int ResumeSound(const CSoundInfo& sound);
-    int ResumeSound(int slot);
-    int RemoveSound(const CSoundInfo& sound, float fadeOut);
-    int RemoveSound(int slot, float fadeOut);
-    int ChangeVolume(const CSoundInfo& sound, float volume, float seconds, int isAbsolute);
-    int ChangeVolume(int slot, float volume, float seconds, int isAbsolute);
-    int ChangePan(const CSoundInfo& sound, float pan, float seconds, int isAbsolute);
-    int ChangePan(int slot, float pan, float seconds, int isAbsolute);
-    int ChangePitch(const CSoundInfo& sound, int isAbsolute, float pitch, float seconds);
-    int ChangePitch(int slot, int isAbsolute, float pitch, float seconds);
-    int SetMaterialType(unsigned int* handle, unsigned int type);
-    int SetMaterialType(const CSoundInfo& sound, unsigned int type);
-    int SetMaterialType(int slot, unsigned int type);
-    int SetHotPoint(const CSoundInfo& sound, int hotPoint);
-    int SetHotPoint(int slot, int hotPoint);
-    int SetOffset(unsigned int* handle, const vector3& offset);
-    int SetOffset(const CSoundInfo& sound, const vector3& offset);
-    int SetOffset(int slot, const vector3& offset);
-    int SetPosition(unsigned int* handle, const vector3& position);
-    int SetPosition(const CSoundInfo& sound, const vector3& position);
-    int SetPosition(int slot, const vector3& position);
-    int SetSoundDistance(const CSoundInfo& sound, int distance, int isSpecial);
-    int SetSoundDistance(int slot, int distance, int isSpecial);
-    void SetCategoryValue(eCategoryIndex category, const struct AAA_PARM_NAME& parameter, float value);
-    int unknown4[5];
-};
+#include "game/sounds.hpp"
 
 class CAnimationLinksList;
 class CTimeEvents : public CGameClassAllocator {

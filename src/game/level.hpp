@@ -203,6 +203,7 @@ public:
     CActor* Player(int number) const;
     CActor* Camera(int number) const;
     CMicrophone* Microphone(int number) const;
+    int MicrophoneCount() const;
     void SetAllowsOthersToUpdate(int allows);
     void SetUpdated(int isUpdated);
     void EndRender(CCamera* camera);

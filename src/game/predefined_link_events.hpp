@@ -11,6 +11,7 @@
 #include "game/color.hpp"
 #include "game/general_clock.hpp"
 #include "game/history_item.hpp"
+#include "game/morph_expression_data.hpp"
 #include "game/property_parser.hpp"
 #include "game/sound_info.hpp"
 #include "game/text_id.hpp"
@@ -173,24 +174,6 @@ public:
     x_std::string m_from;  // 4
     x_std::string m_to;    // 8
     int m_value;           // 12
-};
-
-// How a face changes. INFERRED: the names of the members
-class CMorphExpressionData {
-public:
-    void Clear() {
-        m_morph = -1;
-        m_mode = 0;
-        m_strength = 0.0f;
-        m_times[0] = 0.0f;
-        m_times[1] = 0.0f;
-        m_times[2] = 0.0f;
-    }
-
-    int m_morph;         // 0
-    int m_mode;          // 4
-    float m_strength;    // 8
-    float m_times[3];    // 12: in frames, later in seconds
 };
 
 #ifdef TARGET_GC

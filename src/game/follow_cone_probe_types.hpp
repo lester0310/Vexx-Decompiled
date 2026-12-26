@@ -1,8 +1,8 @@
 #ifndef GAME_FOLLOW_CONE_PROBE_TYPES_HPP
 #define GAME_FOLLOW_CONE_PROBE_TYPES_HPP
-// Declarations that FreeFollowCameraBehaviorB.cpp, TerrainAvoidanceCone.cpp, SpaceProbe.cpp, ShadowLight.cpp, ShadowManager.cpp share.
-// Vexx (GJXP51) - follow camera behavior, terrain avoidance cone, space probe and shadow camera
-// Range: 0x80213BB0 - 0x80218608
+// Declarations that TerrainAvoidanceCone.cpp, SpaceProbe.cpp, ShadowLight.cpp, ShadowManager.cpp share.
+// Vexx (GJXP51) - terrain avoidance cone, space probe and shadow camera
+// Range: 0x80215604 - 0x80218608
 #include "game/x_vector.hpp"
 #include "game/follow_camera_parameters.hpp"
 
@@ -248,22 +248,7 @@ public:
     }
 };
 
-// Rays from a camera to a ring of points around what it looks at.
-class CTerrainAvoidanceCone {
-public:
-    const CLevel* level;
-    vector3 apex;                           // 4
-    vector3 base;                           // 16
-    float baseRadius;                       // 28
-    float apexRadius;                       // 32
-    int againstTerrain;                     // 36
-    int unshifted;                          // 40
-    int count;                              // 44
-    vector3 points[32];                     // 48
-    int debug;                              // 432
-    int mask;                               // 436
-    CTerrainAvoidanceCone();
-};
+#include "game/terrain_avoidance_cone.hpp"
 
 struct BlockPool {
     int words[5];
@@ -281,8 +266,6 @@ inline void SetFunctionTable(CActor* self, const char* table) { *reinterpret_cas
 inline void Place(CActor* actor, const vector3& position) { SetPosition__6CActorFRC7vector3(actor, position); }
 
 extern "C" {
-void fn_802153F8(CActor* self, const vector3& position);
-
 void fn_802164CC(CTerrainAvoidanceCone* self, float radius, int unshifted, int count, int againstTerrain);
 
 struct GameSettings {

@@ -16,3 +16,6 @@ The halves of a class stand next to each other in code, so each pair is one orig
 ## Attempts
 
 - 2026-12-26: started; `DynamicMeshBase` first.
+- 2026-12-26: **`DynamicMeshBase` done**: one file, 47/47, real class on the real `CMesh`, own method table. Data in the build 44.98% -> 45.03%.
+- 2026-12-26: **`FreeFollowCameraBehavior` done**: one file, 63/63, on the real camera classes. Its method table stays external.
+- 2026-12-26: **`Sounds` done**: one file, 65/65, on the real `CSounds`; 144 bytes of `.rodata` that no file had now belong to it.

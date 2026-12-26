@@ -58,7 +58,7 @@ SuckHoleFullscreenEffect.cpp	class	0x2d1540	0x8007d2ec	0x8007de70	1	9	done	1 nee
 WaterWarpFullscreenEffect.cpp	class	0x2d2d20	0x8007de70	0x8007e83c	1	6	done	1 needs	WaterWarpFullscreenEffect.cpp
 SoundInfo.cpp	class	0x2d4320	0x8007e83c	0x8007eabc	1	4	done	1 needs	SoundInfo.cpp
 SoundManager.cpp	class	0x2d4590	0x8007eabc	0x8007f0f4	1	17	done	1 needs	SoundManager.cpp
-Sounds.cpp	class	0x2d4c00	0x8007f0f4	0x80082434	2	65	join	1 needs	SoundsA.cpp sounds_tail.cpp
+Sounds.cpp	class	0x2d4c00	0x8007f0f4	0x80082434	1	65	done	1 needs	Sounds.cpp
 TextGroups.cpp	class	0x2d85c0	0x80082434	0x80083c48	1	30	done	1 either	TextGroups.cpp
 Visibility.cpp	class	0x2da540	0x80083c48	0x8008417c	1	7	done	1 either	Visibility.cpp
 StreamingVideoManager.cpp	class	0x2daf40	0x800842c8	0x8008459c	1	12	done	1 needs	StreamingVideoManager.cpp
@@ -311,12 +311,12 @@ MemoryBucket.cpp	class	0x1c9c40	0x80207978	0x8020860c	1	11	done	1 either	MemoryB
 Blending.cpp	class	0x1cb8d0	0x8020860c	0x80208a08	1	7	done	1 needs	Blending.cpp
 Backdrop.cpp	class	0x2066f0	0x80208a08	0x80208c54	1	6	done	1 needs	Backdrop.cpp
 HUD.cpp	class	0x207700	0x80208c54	0x80209018	1	7	done	1 needs	HUD.cpp
-DynamicMeshBase.cpp	class	0x22f330	0x80209018	0x8020c94c	2	46	join	1 needs	DynamicMeshBaseA.cpp DynamicMeshBaseB.cpp
+DynamicMeshBase.cpp	class	0x22f330	0x80209018	0x8020c94c	1	47	done	1 needs	DynamicMeshBase.cpp
 SimpleAnimations.cpp	class	0x237910	0x8020c94c	0x8020d2e4	1	11	done	1 needs	SimpleAnimations.cpp
 StaticMeshBase.cpp	class	0x238f90	0x8020d2e4	0x8020d48c	1	3	done	1 needs	StaticMeshBase.cpp
 WaterMeshBaseResource.cpp	class	0x239d30	0x8020d48c	0x8020ea20	1	23	done	1 needs	WaterMeshBaseResource.cpp
 InterestManager.cpp	class	0x240220	0x8020ea20	0x8020f0ec	1	6	done	1 needs	InterestManager.cpp
-FreeFollowCameraBehavior.cpp	class	0x2595f0	0x8020f0ec	0x80215604	2	69	join	1 needs	FreeFollowCameraBehaviorA.cpp FreeFollowCameraBehaviorB.cpp
+FreeFollowCameraBehavior.cpp	class	0x2595f0	0x8020f0ec	0x80215604	1	69	done	1 needs	FreeFollowCameraBehavior.cpp
 TerrainAvoidanceCone.cpp	class	0x260780	0x80215604	0x8021657c	1	8	done	1 needs	TerrainAvoidanceCone.cpp
 SpaceProbe.cpp	class	0x26d8c0	0x8021657c	0x80216abc	1	4	done	1 needs	SpaceProbe.cpp
 ShadowLight.cpp	class		0x80216abc	0x80216ad0	1	1	done	1 needs	ShadowLight.cpp

@@ -35,3 +35,8 @@ The unit joins several original source files. `CHUD` and `CDynamicMeshBase` each
 - `analysis-notes/runs/ps2-gc-function-matches.tsv` (names).
 - `tools/names/ps2_disasm.py` with `Initialize__16CDynamicMeshBaseFv`, `RemoveSprite__4CHUDF` and `GetBoneMatrixAtGivenTime__16CDynamicMeshBase`.
 - 2026-12-26: `hud_ui_overlay_suite` was split into its original files: `Blending`, `Backdrop`, `HUD` and `DynamicMeshBase`. Each function's constants lie behind the string block of its own file, which gives the borders. All functions stay exact.
+- 2026-12-26: both halves of `CDynamicMeshBase` are one file (`DynamicMeshBase.cpp`, 0x80209018-0x8020C94C), on the real class in `dynamic_mesh_base.hpp`, made from the real `CMesh`. `verify_unit.py` -> 47/47;
+  `.rodata` 0x80289D80-0x80289F38 is identical, and the file makes its own method table (0x802D2A80).
+  - `GetTranslateKey` gives an `Anim::CVector3`, as its PS2 name says; the conversion to `vector3` gives the copies through float registers.
+  - The inline helpers of the class stand outside it: the compiler writes out inline members of a class whose method table it makes. Three of them belong to `CMesh` (`AnimationCount`, `SkeletonStream`, `MorphStream`).
+  - `BoneOverride` returns a matrix (`const matrix4&`). `mesh.hpp` had a `void` function and an argument too many; the pair for `CMesh::InitializeBoneOverride` now has the same spelling as in retail.

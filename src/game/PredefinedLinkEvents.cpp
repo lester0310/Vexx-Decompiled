@@ -1070,21 +1070,21 @@ void CLinkEventToPlaySound::DoApply(CSounds* sounds, CLevel* level, CActor* acto
             sounds->RemoveSound(m_sound, m_fadeOut);
         if (m_actions & 0x20) {
             if (m_volumeMode == 0)
-                sounds->ChangeVolume(m_sound, m_volume, 0.0f, 1);
+                sounds->ChangeVolume(m_sound, m_volume, 1, 0.0f);
             else
-                sounds->ChangeVolume(m_sound, m_volume, 0.0f, 0);
+                sounds->ChangeVolume(m_sound, m_volume, 0, 0.0f);
         }
         if (m_actions & 0x80) {
             if (m_panMode == 0)
-                sounds->ChangePan(m_sound, m_pan, 0.0f, 1);
+                sounds->ChangePan(m_sound, m_pan, 1, 0.0f);
             else
-                sounds->ChangePan(m_sound, m_pan, 0.0f, 0);
+                sounds->ChangePan(m_sound, m_pan, 0, 0.0f);
         }
         if (m_actions & 0x40) {
             if (m_pitchMode == 0)
-                sounds->ChangePitch(m_sound, 1, m_pitch, 0.0f);
+                sounds->ChangePitch(m_sound, m_pitch, 1, 0.0f);
             else
-                sounds->ChangePitch(m_sound, 0, m_pitch, 0.0f);
+                sounds->ChangePitch(m_sound, m_pitch, 0, 0.0f);
         }
         if (m_actions & 0x2001) {
             sounds->PlayASound(m_sound, level);
@@ -1102,21 +1102,21 @@ void CLinkEventToPlaySound::DoApply(CSounds* sounds, CLevel* level, CActor* acto
             sounds->RemoveSound(m_slot, m_fadeOut);
         if (m_actions & 0x20) {
             if (m_volumeMode == 0)
-                sounds->ChangeVolume(m_slot, m_volume, 0.0f, 1);
+                sounds->ChangeVolume(m_slot, m_volume, 1, 0.0f);
             else
-                sounds->ChangeVolume(m_slot, m_volume, 0.0f, 0);
+                sounds->ChangeVolume(m_slot, m_volume, 0, 0.0f);
         }
         if (m_actions & 0x80) {
             if (m_panMode == 0)
-                sounds->ChangePan(m_slot, m_pan, 0.0f, 1);
+                sounds->ChangePan(m_slot, m_pan, 1, 0.0f);
             else
-                sounds->ChangePan(m_slot, m_pan, 0.0f, 0);
+                sounds->ChangePan(m_slot, m_pan, 0, 0.0f);
         }
         if (m_actions & 0x40) {
             if (m_pitchMode == 0)
-                sounds->ChangePitch(m_slot, 1, m_pitch, 0.0f);
+                sounds->ChangePitch(m_slot, m_pitch, 1, 0.0f);
             else
-                sounds->ChangePitch(m_slot, 0, m_pitch, 0.0f);
+                sounds->ChangePitch(m_slot, m_pitch, 0, 0.0f);
         }
         if (m_actions & 0x2001) {
             sounds->PlayASound(m_slot, level);

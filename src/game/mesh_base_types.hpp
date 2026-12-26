@@ -1,8 +1,8 @@
 #ifndef GAME_MESH_BASE_TYPES_HPP
 #define GAME_MESH_BASE_TYPES_HPP
-// Declarations that DynamicMeshBaseB.cpp, SimpleAnimations.cpp, StaticMeshBase.cpp, WaterMeshBaseResourceA.cpp share.
-// Vexx (GJXP51) - animated, simple and static meshes, and the water surface
-// Range: 0x8020C050 - 0x8020D7F0
+// Declarations that SimpleAnimations.cpp and StaticMeshBase.cpp share.
+// Vexx (GJXP51) - simple animations and static meshes
+// Range: 0x8020C94C - 0x8020D48C
 #include "game/resource_table.hpp"
 
 struct vector3 {
@@ -47,15 +47,6 @@ inline quaternion operator*(const quaternion& a, const quaternion& b) {
 }
 
 
-struct matrix4 {
-    float m[4][4];
-    matrix4() {}
-    void SetIdentity() {
-        m[0][1] = m[0][2] = m[0][3] = m[1][0] = m[1][2] = m[1][3] = m[2][0] = m[2][1] = m[2][3] = m[3][0] = m[3][1] = m[3][2] = 0.0f;
-        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
-    }
-};
-
 // Counted handle of an animation. The two counting calls are not inlined here.
 struct AnimationHandle {
     unsigned int index;
@@ -74,25 +65,9 @@ struct AnimationHandle {
     void* Get() const { return table->Data(index); }
 };
 
-// One animation to play.
-struct AnimationRequest {
-    int index;
-    int mode;                       // 4
-    int unknown8;
-    float speed;                    // 12
-    int unknown16;
-    float time;                     // 20
-    int unknown24;
-    AnimationRequest() : index(-1), mode(0), unknown8(0), speed(1.0f), unknown16(0), time(0.0f), unknown24(0) {}
-};
-struct MeshData {
-    int unknown0[12];
-    void* skeleton;                 // 48
-};
 inline const AnimationHandle& At(const x_std::vector<AnimationHandle>& list, unsigned int index) { return list.first[index]; }
 
 extern "C" {
-int GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4(void* skeleton, int bone, matrix4& out);
 int find__Q25x_std7stringsCFPCci(void* mesh, const char* name, int start);
 }
 
@@ -100,7 +75,7 @@ int find__Q25x_std7stringsCFPCci(void* mesh, const char* name, int start);
 class CMesh {
 public:
     int unknown0;
-    MeshData* data;                 // 4
+    int unknown4;
     char unknown8[80];
     // 88: table of virtual functions
     virtual ~CMesh();
@@ -112,8 +87,6 @@ public:
     SLOT(35) SLOT(36) SLOT(37) SLOT(38) SLOT(39) SLOT(40)
     virtual void AllocateOverrides();   // 41
 #undef SLOT
-    void SetAnimation(const AnimationRequest& request);
-    void* Skeleton() const { return data ? data->skeleton : 0; }
 };
 
 // An x_std::string.
@@ -170,26 +143,5 @@ struct SubMesh {
     int next;                       // 12, -1: last
 };
 inline const SubMesh& Part(const x_std::vector<SubMesh>& parts, unsigned int index) { return parts.first[index]; }
-
-struct WaterVertex {
-    vector3 normal;
-    float height;                   // 12
-    WaterVertex() {}
-};
-class CWaterMeshBaseResource {
-public:
-    char unknown0[28];
-    unsigned char phases[256];      // 28: 16 rows of 16
-    int unknown284;
-    float speed;                    // 288
-    int unknown292[5];
-    // 312: table of virtual functions
-#define SLOT(n) virtual void Slot##n();
-    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10) SLOT(11) SLOT(12) SLOT(13) SLOT(14)
-#undef SLOT
-    virtual void SetVertices(const WaterVertex* vertices);
-
-    void UpdateWaterPosition(float time);
-};
 
 #endif

@@ -355,7 +355,7 @@ public:
     int PlayMorph(const CMorphExpressionData& morph);
     int GetMorphIndex(const char* name) const;
     int AnimationLoopNumber() const;
-    void InitializeBoneOverride(int bone, BoneOverride function, const matrix4& matrix, void* context, int flags) const;
+    void InitializeBoneOverride(int bone, BoneOverride function, void* context, int isActive) const;
     void DeactivateOverrideBone(int bone) const;
     void ActivateOverrideBone(int bone) const;
     CMesh* Mesh();

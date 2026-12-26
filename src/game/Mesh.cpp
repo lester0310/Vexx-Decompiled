@@ -472,7 +472,7 @@ void CMesh::GetAbsoluteRootRotate(quaternion& rotation) const {
 void CMesh::SetShadowType(int type) { m_shadowType = type; }
 int CMesh::GetShadowType() { return m_shadowType; }
 void CMesh::InitializeBoneOverrideTable() const {}
-void CMesh::InitializeBoneOverride(int, BoneOverride, const matrix4&, void*, int) const {}
+void CMesh::InitializeBoneOverride(int, BoneOverride, void*, int) const {}
 void CMesh::DeactivateOverrideBone(int) const {}
 void CMesh::ActivateOverrideBone(int) const {}
 int CMesh::IsOverrideBoneActive(int) const { return 1; }
