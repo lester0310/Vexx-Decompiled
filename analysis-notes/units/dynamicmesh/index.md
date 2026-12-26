@@ -34,6 +34,7 @@ exact in `check.py`. Three more differ there only in the address of the write-ga
 
 - 2026-12-24: built-ins tried in `fn_80203244` in place of the asm blocks: 61 at best with one block replaced, 148 with all three. Asm kept.
 - 2026-12-26: The file owns its early variables (0x802A7F90-0x802A7FA0). Its tables (or those of its neighbours) sit in table units, because the link order has all early data before the tables. `verify_unit.py --all`: 18 of 18 functions exact.
+- 2026-12-26: writes the method table of `CDynamicMeshResourceBase` too (0x802D2320, 32 bytes), with a named `#pragma interface` around the class. Its destructor stands in `engine_level_runtime_tail`.
 
 ## Blockers
 

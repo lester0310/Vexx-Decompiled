@@ -1,43 +1,54 @@
-// Vexx (GJXP51) - Shimmer effect
+// Vexx (GJXP51) - CShimmerEffectPS2: the heat haze of the console; shimmer_effect_draw.cpp draws it
 // Range: 0x801F4284 - 0x801F43CC (328 bytes, 3 functions)
 // Built with -mps-float.
 #include "game/minigame_decls.hpp"
+typedef ScreenCamera EffectCamera;
+typedef CameraVector EffectCameras;
+typedef EffectUser EffectFilter;
+typedef ScreenBitmap EffectBitmap;
+#include "game/fullscreen_effect_classes.hpp"
 
-extern "C" {
+class CLevel;
+class CParticleSystem;
+
+// ShimmerEffect.cpp has its functions.
+class CShimmerEffect : public CPostProcessing::CEffect {
+public:
+    CShimmerEffect(CLevel* level, EffectBitmap* bitmap);
+    virtual ~CShimmerEffect();
+    virtual void PreRender();                    // 2
+    virtual void PostRender() = 0;               // 3
+    virtual void PostRenderAfterOverlays() = 0;  // 4
+    static CShimmerEffect* Alloc(CLevel* level, EffectBitmap* bitmap);
+
+    int m_ownsBitmap;              // 36
+    EffectBitmap* m_bitmap;        // 40
+    CLevel* m_level;               // 44
+    int unknown48;
+    CParticleSystem* m_particles;  // 52
+};
+class CShimmerEffectPS2 : public CShimmerEffect {
+public:
+    CShimmerEffectPS2(CLevel* level, EffectBitmap* bitmap);
+    virtual ~CShimmerEffectPS2();
+    virtual void PreRender();
+    virtual void PostRender();
+    virtual void PostRenderAfterOverlays();
+};
+
 // 0x801F4284 (64 bytes)
-int Alloc__14CShimmerEffectFP6CLevelP8x_bitmap(int argument0, int argument1) {
-    Result___nw__FUi* value1c = static_cast<Result___nw__FUi*>(operator new(56));
-    return sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(reinterpret_cast<Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*>(value1c), argument0, argument1);
-}
+CShimmerEffect* CShimmerEffect::Alloc(CLevel* level, EffectBitmap* bitmap) { return new CShimmerEffectPS2(level, bitmap); }
 
 // 0x801F42C4 (128 bytes)
-int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap* argument0, int argument1, int argument2) {
-    sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap(argument0, argument1, argument2);
-    argument0->field32 = reinterpret_cast<int>(&__vt__17CShimmerEffectPS2);
+CShimmerEffectPS2::CShimmerEffectPS2(CLevel* level, EffectBitmap* bitmap) : CShimmerEffect(level, bitmap) {
     x_printf__FPCce(lbl_80287F18);
-    if (lbl_802A7E40 == 0) {
-        FrameStore_Create__Fv();
-    }
-    FrameStore_AddUser__FPv(lbl_802A7E40);
-    if (lbl_802A7E40 == 0) {
-        FrameStore_Create__Fv();
-    }
-    FrameStore_AddAuxUser__FPv(lbl_802A7E40);
-    return reinterpret_cast<int>(argument0);
+    FrameStore_AddUser__FPv(ScreenCopies::Get());
+    FrameStore_AddAuxUser__FPv(ScreenCopies::Get());
 }
 
 // 0x801F4344 (136 bytes)
-void __dt__17CShimmerEffectPS2Fv(Argument0_fn_801F4344* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&__vt__17CShimmerEffectPS2);
-    if (lbl_802A7E40 == 0) {
-        FrameStore_Create__Fv();
-    }
-    FrameStore_Release__FPv(lbl_802A7E40);
-    if (lbl_802A7E40 == 0) {
-        FrameStore_Create__Fv();
-    }
-    FrameStore_ReleaseAux__FPv(lbl_802A7E40);
+CShimmerEffectPS2::~CShimmerEffectPS2() {
+    FrameStore_Release__FPv(ScreenCopies::Get());
+    FrameStore_ReleaseAux__FPv(ScreenCopies::Get());
     x_printf__FPCce(lbl_80287F30);
-    __dt__14CShimmerEffectFv(argument0, argument1);
-}
 }

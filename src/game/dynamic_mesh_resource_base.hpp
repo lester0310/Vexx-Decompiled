@@ -10,7 +10,10 @@ struct MorphHandles : public x_std::vector<MorphHandle> {
     ~MorphHandles();
 };
 
+// DynamicMesh.cpp writes the method table (0x802D2320). The second line keeps it from writing copies of the small functions too.
+#pragma interface "dynamic_mesh_resource_base_class"
 class CDynamicMeshResourceBase : public CMeshResource {
+#pragma interface
 public:
     CDynamicMeshResourceBase() : m_morphTargets(0) {}
     // Name INFERRED (not recovered): describes what the code does.

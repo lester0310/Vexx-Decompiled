@@ -31,6 +31,7 @@ Built with `-mps-float`. The unit owns `.rodata` 0x8028A8F8-0x8028AD20 (1,064 by
   - `fn_802176C8`: the negated direction is assigned in an inline function. The axis and colour vectors are at function scope.
   - `fn_80216BA4`: `Set(0, 0, 0)`, not `SetZero()`, for the sum of the edges.
   - `__14CShadowManager`: a hill climb over the statement order found the exact order.
+- 2026-12-26: owns its four variables 0x802A80F0-0x802A8100 (`.data`). 63/63.
 
 ## Intentional quirks
 

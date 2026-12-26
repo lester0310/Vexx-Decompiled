@@ -1,8 +1,9 @@
 // Vexx (GJXP51): dynamic meshes, whose vertices follow the bones of a skeleton
 // INFERRED: the file name, from the class.
-// Range: 0x802020CC - 0x80204170. Owns .rodata 0x80288FF0-0x802891E0, so the constants must stay literals, and the two method tables
-// 0x802D2178-0x802D2320, which the compiler makes.
+// Range: 0x802020CC - 0x80204170. Owns .rodata 0x80288FF0-0x802891E0, so the constants must stay literals, and the three method tables
+// 0x802D2178-0x802D2340, which the compiler makes.
 // A source file of its own in the original: its constants begin with the strings of the shared headers.
+#pragma implementation "dynamic_mesh_resource_base_class"
 #include "game/paired_matrix.hpp"
 #include "game/dynamic_mesh.hpp"
 

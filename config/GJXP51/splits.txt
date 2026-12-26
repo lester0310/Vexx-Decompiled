@@ -2255,6 +2255,7 @@ game/InterestManager.cpp:
 game/FreeFollowCameraBehavior.cpp:
 	.text       start:0x8020F0EC end:0x80215604
 	.rodata     start:0x8028A638 end:0x8028AA08
+	.data       start:0x802A80F0 end:0x802A8100
 
 game/TerrainAvoidanceCone.cpp:
 	.text       start:0x80215604 end:0x8021657C
@@ -2951,6 +2952,9 @@ game/PrismEdgedBlurFullscreenEffectPS2_table.cpp:
 game/RadialBlurFullscreenEffectPS2_table.cpp:
 	.data       start:0x802D1688 end:0x802D16D8
 
+game/shimmer_effect_table.cpp:
+	.data       start:0x802D16D8 end:0x802D1710
+
 game/SnapshotEffectPS2_table.cpp:
 	.data       start:0x802D1710 end:0x802D1790
 
@@ -2976,7 +2980,7 @@ game/GC_ShadowManager_table.cpp:
 	.data       start:0x802D2108 end:0x802D2178
 
 game/DynamicMesh_table.cpp:
-	.data       start:0x802D2178 end:0x802D2320
+	.data       start:0x802D2178 end:0x802D2340
 
 game/ps2_fog_manager_table.cpp:
 	.data       start:0x802D2340 end:0x802D23A0

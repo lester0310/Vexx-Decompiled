@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - CFreeFollowCameraBehavior: keeps the camera behind the focus actor
 // Range: 0x8020F0EC - 0x80215604 (25880 bytes, 60 functions). INFERRED: the file name, from the class.
-// Owns .rodata 0x8028A638-0x8028AA08, so the constants must stay literals.
+// Owns .rodata 0x8028A638-0x8028AA08, so the constants must stay literals, and .data 0x802A80F0-0x802A8100.
 #pragma implementation "free_follow_camera.hpp"
 #include "game/camera_math.hpp"
 #include "game/free_follow_camera.hpp"
@@ -45,10 +45,7 @@ extern CGame* _g_Game;
 extern PointList lbl_8031F4A4;      // directions of the dome
 extern DistanceList lbl_8031F4B4;   // distances of the dome points
 extern BlockPool lbl_8031F4C4;      // memory of the behaviors
-extern int kCollisionAvoidanceTypes;        // the kinds of actors that block the view
-extern int lbl_802A80FC;            // the dome is made
 extern float fCAMERA_VIRTUAL_COLL_RADIUS;          // radius of the camera in tests
-extern float fMAX_OCCLUSION_TIME_ALLOWED;  // time that the view may stay blocked
 extern float fCAMERA_INPUT_DRIVEN_SPIN_YAW_DELTA_PER_SECOND;          // degrees that the user can turn in a second
 extern const float lbl_8026D6B8;    // time of one frame
 extern CDebugI lbl_80309C0C;
@@ -82,6 +79,14 @@ PointList& GenerateGeodesicDomePoints__Fv();
 void __sinit_FreeFollowCameraBehavior_cpp(int initialize, int priority);
 void _GLOBAL__I_FreeFollowCameraBehavior_cpp();
 void _GLOBAL__D_FreeFollowCameraBehavior_cpp();
+}
+
+// The variables of the file, 0x802A80F0-0x802A8100
+CActor::dynamic_cast_info_type CFreeFollowCameraBehavior::m_dynamic_cast_info __attribute__((aligned(8))) = {&CCameraBehavior::m_dynamic_cast_info};
+extern "C" {
+float fMAX_OCCLUSION_TIME_ALLOWED = 0.05f;  // time that the view may stay blocked
+int kCollisionAvoidanceTypes = 0;           // the kinds of actors that block the view
+int lbl_802A80FC = 0;                       // the dome is made
 }
 
 // Inline functions of the math library. INFERRED: their names

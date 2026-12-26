@@ -1895,7 +1895,9 @@
   ],
   [
    "_vt.24CDynamicMeshResourceBase",
-   "__vt__24CDynamicMeshResourceBase"
+   "__vt__24CDynamicMeshResourceBase",
+   "unit_vtable",
+   "DynamicMesh_table.o"
   ],
   [
    "exitChunk__3Iff",
@@ -1940,6 +1942,10 @@
   [
    "readMisc__3IffPvi",
    "readMisc__3IffFPvi"
+  ],
+  [
+   "_._24CDynamicMeshResourceBase",
+   "__dt__24CDynamicMeshResourceBaseFv"
   ]
  ],
  "ps2_fog_manager.o": [
@@ -25927,16 +25933,50 @@
  ],
  "shimmer_effect.o": [
   [
-   "sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap",
-   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
+   "__builtin_new",
+   "__nw__FUi"
   ],
   [
-   "sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap",
+   "Alloc__14CShimmerEffectP6CLevelP12ScreenBitmap",
+   "Alloc__14CShimmerEffectFP6CLevelP8x_bitmap"
+  ],
+  [
+   "__14CShimmerEffectP6CLevelP12ScreenBitmap",
    "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
   ],
   [
-   "__builtin_new",
-   "__nw__FUi"
+   "__17CShimmerEffectPS2P6CLevelP12ScreenBitmap",
+   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
+  ],
+  [
+   "PostRenderAfterOverlays__17CShimmerEffectPS2",
+   "PostRenderAfterOverlays__17CShimmerEffectPS2Fv"
+  ],
+  [
+   "PostRender__17CShimmerEffectPS2",
+   "PostRender__17CShimmerEffectPS2Fv"
+  ],
+  [
+   "PreRender__17CShimmerEffectPS2",
+   "PreRender__17CShimmerEffectPS2Fv"
+  ],
+  [
+   "Set__Q215CPostProcessing7CEffectQ315CPostProcessing7CEffect11EffectState",
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
+  ],
+  [
+   "_._14CShimmerEffect",
+   "__dt__14CShimmerEffectFv"
+  ],
+  [
+   "_._17CShimmerEffectPS2",
+   "__dt__17CShimmerEffectPS2Fv"
+  ],
+  [
+   "_vt.17CShimmerEffectPS2",
+   "__vt__17CShimmerEffectPS2",
+   "unit_vtable",
+   "shimmer_effect_table.o"
   ]
  ],
  "shimmer_effect_draw.o": [
@@ -99455,26 +99495,6 @@
    "Has__72CActorInfoList<6CActor,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>FPC6CActor"
   ],
   [
-   "Add__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FP6CActor",
-   "Add__72CActorInfoList<6CActor,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>FP6CActor"
-  ],
-  [
-   "erase__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___FQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator",
-   "erase__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>FQ35x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>8iterator"
-  ],
-  [
-   "Info__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FPC6CActor",
-   "Info__72CActorInfoList<6CActor,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>FPC6CActor"
-  ],
-  [
-   "Has__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FPC6CActor",
-   "Has__72CActorInfoList<6CActor,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>FPC6CActor"
-  ],
-  [
-   "__dt__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___Fv",
-   "__dt__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>Fv"
-  ],
-  [
    "UpdateMode__6CActorf",
    "UpdateMode__6CActorFf"
   ],
@@ -99853,6 +99873,10 @@
   [
    "IsScriptedBehavior__15CCameraBehavior",
    "IsScriptedBehavior__15CCameraBehaviorFv"
+  ],
+  [
+   "_15CCameraBehavior.m_dynamic_cast_info",
+   "m_dynamic_cast_info__15CCameraBehavior"
   ]
  ],
  "Sounds.o": [
