@@ -15,21 +15,9 @@ extern const char* m_EmptyData__Q25x_std6string;
 extern const void* const __vt__10CGenerator[];  // CGenerator
 
 extern const CProperty m_MemberProperties__10CGenerator[];
-extern const float lbl_80286B34;
-extern float lbl_80286B2C;
-extern const float lbl_80286B30;
-extern const float lbl_80286B38;
-extern const float lbl_80286B3C;
-extern const float lbl_80286B40;
-extern const float lbl_80286B44;
+extern float value_80286B2C __asm__("lbl_80286B2C");
 extern const float lbl_80286ACC;
-extern const float lbl_80286AD0;
-extern const float lbl_80286B24;
-extern const float lbl_80286AD4;
-extern const float lbl_80286AD8;
-extern const float lbl_80286AF4;
-extern const float lbl_80286AF8;
-extern const char lbl_802869B0[];
+extern const char emptyText802869B0[] __asm__("lbl_802869B0");
 extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature;  // CCreature
 void __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*, const void*);
 }
@@ -37,8 +25,28 @@ void __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CAc
 static inline float RandomPlace(const float& range, const float& scale) {
     float limit = range;
     return limit < lbl_80286ACC ? lbl_80286ACC
-         : limit == lbl_80286ACC ? x_frand__Fff(-scale, scale) * lbl_80286AD0
-         : x_frand__Fff(-limit, limit) * lbl_80286AD0;
+         : limit == lbl_80286ACC ? x_frand__Fff(-scale, scale) * 0.5f
+         : x_frand__Fff(-limit, limit) * 0.5f;
+}
+
+extern "C" {
+extern const char lbl_802869B0[] = "";
+extern const CProperty m_MemberProperties__10CGenerator[] = {
+    {"g_A1", 15, 616, 0},
+    {"g_P1", 13, 620, 0},
+    {"g_N1", 4, 624, 0},
+    {"g_M1", 4, 628, 0},
+    {"g_T", 13, 656, 0},
+    {"g_TV", 13, 660, 0},
+    {"g_X", 13, 664, 0},
+    {"g_Y", 13, 668, 0},
+    {"g_Z", 13, 672, 0},
+    {"g_D", 13, 680, 0},
+    {"g_SD", 13, 684, 0},
+    {"g_F", 4, 688, 0},
+    {0, 0, 0, 0},
+};
+extern const float lbl_80286ACC = 0.0f;
 }
 
 // 0x801E4518
@@ -55,18 +63,23 @@ int CGenerator::fn_801E461C(void* view) const {
     vector3 first, second, low, high;
     // Two opposite corners. Each result goes straight to its place, so the variable of one corner is used again for the next result.
     float* corner = &second.x;
-    corner[0] = lbl_80286AD4;
-    corner[1] = lbl_80286AD4;
-    corner[2] = lbl_80286AD4;
+    corner[0] = -0.5f;
+    corner[1] = -0.5f;
+    corner[2] = -0.5f;
     WorldPosition__6CActorCFRC7vector3(&first, this, second);
     float* otherCorner = &low.x;
-    otherCorner[0] = lbl_80286AD8;
-    otherCorner[1] = lbl_80286AD8;
-    otherCorner[2] = lbl_80286AD8;
+    otherCorner[0] = 0.5f;
+    otherCorner[1] = 0.5f;
+    otherCorner[2] = 0.5f;
     WorldPosition__6CActorCFRC7vector3(&second, this, low);
     low.Set(minFloat(first.x, second.x), minFloat(first.y, second.y), minFloat(first.z, second.z));
     high.Set(maxFloat(first.x, second.x), maxFloat(first.y, second.y), maxFloat(first.z, second.z));
     return BBoxInView__4viewFRC7vector3RC7vector3(*static_cast<CameraView*>(view), low, high);
+}
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80286ADC[] = "Generator spawns actor";
 }
 
 // 0x801E4740
@@ -77,10 +90,10 @@ int CGenerator::Generate() {
         void* actors = m_set.m_actors;
         CSpawnedSet* set = &m_set;
         Reduce__19CActorList_6CActor_Fv(actors);
-        float zero = lbl_80286AF4;
+        float zero = 0.0f;
         int ok = 1;
         if (set->m_probability != zero)
-            ok = (x_frand__Fff(zero, lbl_80286AF8) <= set->m_probability);
+            ok = (x_frand__Fff(zero, 100.0f) <= set->m_probability);
         if (ok == 0)
             goto done;
         if (set->m_maximumMade > 0)
@@ -91,7 +104,7 @@ int CGenerator::Generate() {
             ok = ((unsigned int)set->m_maximumAlive > size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(actors));
         if (ok == 0)
             goto done;
-        if (camera != 0 && m_minimumCameraDistance > lbl_80286AF4) {
+        if (camera != 0 && m_minimumCameraDistance > 0.0f) {
             float radius = m_minimumCameraDistance;
             radius = radius * radius;
             const vector3* a = &m_position;
@@ -118,7 +131,7 @@ int CGenerator::Generate() {
         result = 1;
         vector3 place = fn_801E4518();
         vector3 direction = UnscaledWorldDirection(place);
-        CActor* spawned = SpawnActor(lbl_802869B0, set->m_className, 0, &direction);
+        CActor* spawned = SpawnActor(emptyText802869B0, set->m_className, 0, &direction);
         if (spawned != 0) {
             if (set->m_maximumAlive > 0) {
                 fn_80255538(set->m_actors, spawned);
@@ -139,9 +152,14 @@ done:
     return result;
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80286AFC[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 // 0x801E4A8C
 void CGenerator::fn_801E4A8C() {
-    float zero = lbl_80286B24;
+    float zero = 0.0f;
     vector3& range = m_range;
     m_time = zero;
     m_timeVariation = zero;
@@ -160,7 +178,7 @@ int CGenerator::fn_801E4AC4(CTextFileParser& parser) { return ParseOwnOrActorPro
 // 0x801E4B2C: the constructor of CGenerator::CSpawnedSet
 extern "C" CGenerator::CSpawnedSet* __ct__Q210CGenerator11CSpawnedSetFv(CGenerator::CSpawnedSet* self) {
     Assign(self->m_className, m_EmptyData__Q25x_std6string);
-    self->m_probability = lbl_80286B2C;
+    self->m_probability = value_80286B2C;
     self->m_maximumAlive = 0;
     self->m_maximumMade = 0;
     char allocator[4];
@@ -169,13 +187,18 @@ extern "C" CGenerator::CSpawnedSet* __ct__Q210CGenerator11CSpawnedSetFv(CGenerat
     return self;
 }
 
+extern "C" {
+extern const float lbl_80286B28 = 0.0f;
+extern const float lbl_80286B2C = 0.0f;
+}
+
 // 0x801E4B8C
 void CGenerator::Update(float time) {
     CActor::Update(time);
     if (m_isOn != 0) {
         float left = m_timeLeft - time;
         m_timeLeft = left;
-        if (left <= lbl_80286B30)
+        if (left <= 0.0f)
             StartCountdown(Generate());
     }
 }
@@ -183,8 +206,8 @@ void CGenerator::Update(float time) {
 // 0x801E4C04
 void CGenerator::Setup() {
     CActor::Setup();
-    if (m_time == lbl_80286B34)
-        m_time = lbl_80286B38;
+    if (m_time == 0.0f)
+        m_time = 10.0f;
     StartCountdown(0);
 }
 
@@ -193,12 +216,12 @@ void CGenerator::StartCountdown(int hasGenerated) {
     if (hasGenerated != 0) {
         m_timeLeft = m_time;
         float variation = m_timeVariation;
-        if (variation != lbl_80286B3C)
+        if (variation != 0.0f)
             m_timeLeft = m_timeLeft + x_frand__Fff(-variation, variation);
     } else {
-        m_timeLeft = lbl_80286B40;
+        m_timeLeft = 0.2f;
     }
-    float shortest = lbl_80286B44;
+    float shortest = 0.01f;
     m_timeLeft = maxFloat(m_timeLeft, shortest);
 }
 
@@ -224,4 +247,11 @@ void CGenerator::fn_801E4D70(CCreature* from, CCreature* to) {
         fn_80255644(actors, from);
         fn_80255538(actors, to);
     }
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80286B48[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80286B74[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80286B90[] = "Filename not saved in release builds.";
 }

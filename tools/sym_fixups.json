@@ -1793,52 +1793,8 @@
    "fn_80070C20"
   ],
   [
-   "CreateByParsing__9CMaterialR15CTextFileParser",
-   "CreateByParsing__9CMaterialFR15CTextFileParser"
-  ],
-  [
-   "_._9CMaterial",
-   "__dt__9CMaterialFv"
-  ],
-  [
-   "__9CMaterialPCc",
-   "__ct__9CMaterialFPCc"
-  ],
-  [
-   "ParseProperty__9CMaterialR15CTextFileParser",
-   "ParseProperty__9CMaterialFR15CTextFileParser"
-  ],
-  [
-   "Apply__9CMaterialR6CActorT1",
-   "Apply1__9CMaterialCFR6CActorR6CActor"
-  ],
-  [
-   "Apply2__9CMaterialRC6CActorR6CActor",
-   "Apply2__9CMaterialCFR6CActorR6CActor"
-  ],
-  [
-   "__10CMaterials",
-   "__ct__10CMaterialsFv"
-  ],
-  [
-   "_._10CMaterials",
-   "__dt__10CMaterialsFv"
-  ],
-  [
-   "__Q25x_std14materials_baseRCQ25x_std9allocator",
-   "__ct__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FRCQ25x_std22allocator<P9CMaterial>"
-  ],
-  [
-   "_._Q25x_std14materials_base",
-   "__dt__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>Fv"
-  ],
-  [
    "_vt.13CLightManager",
    "__vt__21CAmbientVolumeManager"
-  ],
-  [
-   "_vt.9CMaterial",
-   "__vt__9CMaterial"
   ]
  ],
  "Material.o": [
@@ -1847,46 +1803,6 @@
    "__nw__FUi"
   ],
   [
-   "__13CLightManager",
-   "__ct__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "Reset__13CLightManager",
-   "DefaultVolume__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "_._13CLightManager",
-   "__dt__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "SetPosition__13CLightManager",
-   "SetAmbientVolume__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "SetLights__13CLightManager",
-   "SetAmbientVolume__21CAmbientVolumeManagerFPCUiPC7vector4"
-  ],
-  [
-   "SetMeshType__13CLightManager",
-   "SetAmbientLight__21CAmbientVolumeManagerF9mesh_typePC7vector3"
-  ],
-  [
-   "Update__13CLightManager",
-   "UpdateAmbientVolume__21CAmbientVolumeManagerFP17AmbientVolumeInfoPC7vector3PC7vector3f"
-  ],
-  [
-   "GetLights__13CLightManager",
-   "InitVolume__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "DefaultVolume__13CLightManageri",
-   "CAmbientVolumeManager::DefaultVolume"
-  ],
-  [
-   "_._11CVolumeNode",
-   "fn_80070C20"
-  ],
-  [
    "CreateByParsing__9CMaterialR15CTextFileParser",
    "CreateByParsing__9CMaterialFR15CTextFileParser"
   ],
@@ -1925,10 +1841,6 @@
   [
    "_._Q25x_std14materials_base",
    "__dt__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>Fv"
-  ],
-  [
-   "_vt.13CLightManager",
-   "__vt__21CAmbientVolumeManager"
   ],
   [
    "_vt.9CMaterial",

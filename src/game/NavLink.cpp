@@ -5,7 +5,14 @@
 #include "game/nav_types.hpp"
 
 extern "C" {
-extern const char lbl_80260E28[];
+extern const char emptyText80260E28[] __asm__("lbl_80260E28");
+}
+
+extern "C" {
+extern const char lbl_80260DB8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80260DE4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80260E00[] = "Filename not saved in release builds.";
+extern const char lbl_80260E28[] = "";
 }
 
 CNavLink* CNavLink::CreateByParsing(CTextFileParser& parser) {
@@ -15,7 +22,7 @@ CNavLink* CNavLink::CreateByParsing(CTextFileParser& parser) {
     parser.GetNext();
     while (!parser.AtEnd() && parser.Depth() >= depth + 1) {
         if (link->ParseProperty(parser)) {
-            parser.PropertyUsed(lbl_80260E28);
+            parser.PropertyUsed(emptyText80260E28);
             parser.GetNext();
         } else {
             parser.UnknownProperty("NavLink property");

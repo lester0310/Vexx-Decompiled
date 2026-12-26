@@ -4,8 +4,6 @@
 
 #include "game/scene_materials_types.hpp"
 
-extern "C" const float lbl_80260830;  // 0.1f. Constants of removed functions stand between it and the range of this unit.
-
 // 0x800708D8 (264 bytes)
 CLightManager::CLightManager()
     : isEnabled(1), unknown4(0.0f), ambient(0.0f, 0.0f, 0.0f), direction(0.0f, 0.0f, 0.0f), lightCount(0), scale(1.0f, 1.0f, 1.0f),
@@ -66,11 +64,33 @@ void CLightManager::SetMeshType() {}
 void CLightManager::Update() {}
 int CLightManager::GetLights() { return 0; }
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802607D0[] = "FILE";
+extern const char lbl_802607D8[] = "HEAD";
+extern const char lbl_802607E0[] = "AMBI";
+extern const char lbl_802607E8[] = "LVNO";
+extern const char lbl_802607F0[] = "LHVO";
+extern const char lbl_802607F8[] = "BHVO";
+extern const float lbl_80260800 = 0.0f;
+extern const float lbl_80260804 = 1.0f;
+extern const float lbl_80260808 = 176.0f;
+extern const float lbl_8026080C = 0.0f;
+extern const float lbl_80260810 = 28.0f;
+extern const float lbl_80260814 = 0.0f;
+extern const float lbl_80260818 = 176.0f;
+extern const float lbl_8026081C = 0.0f;
+extern const float lbl_80260820 = 255.0f;
+extern const float lbl_80260824 = 0.0f;
+extern const float lbl_80260828 = 28.0f;
+extern const float lbl_8026082C = 0.0f;
+}
+
 // 0x80070B8C (108 bytes)
 void CLightManager::DefaultVolume(int volumeId) {
     if (volumeId == id)
         Reset();
-    ambient.Set(lbl_80260830, lbl_80260830, lbl_80260830);
+    ambient.Set(0.1f, 0.1f, 0.1f);
     lightCount = 0;
 }
 
@@ -84,4 +104,31 @@ CVolumeNode::~CVolumeNode() {
     for (uint i = 0; i < 8; ++i)
         delete children[i];
     delete[] data;
+}
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_80260834 = 0.0f;
+extern const char lbl_80260838[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80260864[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80260880[] = "LVNO";
+extern const char lbl_80260888[] = "LHVO";
+extern const float lbl_80260890 = 2.0f;
+extern const float lbl_80260894 = 1.0f;
+extern const unsigned int lbl_80260898 = 0x0000001E;
+extern const unsigned int lbl_8026089C = 0x0000001C;
+extern const unsigned int lbl_802608A0 = 0x00000016;
+extern const unsigned int lbl_802608A4 = 0x00000014;
+extern const unsigned int lbl_802608A8 = 0x0000001A;
+extern const unsigned int lbl_802608AC = 0x00000018;
+extern const unsigned int lbl_802608B0 = 0x00000012;
+extern const unsigned int lbl_802608B4 = 0x00000010;
+extern const unsigned int lbl_802608B8 = 0x0000000E;
+extern const unsigned int lbl_802608BC = 0x0000000C;
+extern const unsigned int lbl_802608C0 = 0x00000006;
+extern const unsigned int lbl_802608C4 = 0x00000004;
+extern const unsigned int lbl_802608C8 = 0x0000000A;
+extern const unsigned int lbl_802608CC = 0x00000008;
+extern const unsigned int lbl_802608D0 = 0x00000002;
+extern const float lbl_802608D4 = 0.0f;
 }

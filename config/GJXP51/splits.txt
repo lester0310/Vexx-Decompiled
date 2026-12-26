@@ -627,11 +627,11 @@ game/link_events_part2.cpp:
 
 game/AmbientVolumeManager.cpp:
 	.text       start:0x800708D8 end:0x80070C98
-	.rodata     start:0x802607C0 end:0x802607D0
+	.rodata     start:0x802607C0 end:0x802608D8
 
 game/Material.cpp:
 	.text       start:0x80070C98 end:0x800711DC
-	.rodata     start:0x8026094C end:0x80260A90
+	.rodata     start:0x802608D8 end:0x80260A90
 
 game/MaterialManager.cpp:
 	.text       start:0x800711DC end:0x800756FC
@@ -644,11 +644,11 @@ game/NavData.cpp:
 
 game/NavLink.cpp:
 	.text       start:0x800769AC end:0x80076C80
-	.rodata     start:0x80260E2C end:0x80260EB0
+	.rodata     start:0x80260DB8 end:0x80260EB0
 
 game/NavNode.cpp:
 	.text       start:0x80076C80 end:0x8007709C
-	.rodata     start:0x80260F24 end:0x80260FB0
+	.rodata     start:0x80260ED8 end:0x80260FB0
 
 game/BasePath.cpp:
 	.text       start:0x8007709C end:0x800796C4
@@ -656,7 +656,7 @@ game/BasePath.cpp:
 
 game/PathNode.cpp:
 	.text       start:0x800796C4 end:0x80079CE0
-	.rodata     start:0x80261274 end:0x802614EC
+	.rodata     start:0x80261220 end:0x802614EC
 
 game/PerformanceGroups.cpp:
 	.text       start:0x80079CE0 end:0x8007A734
@@ -707,7 +707,7 @@ game/SoundsA.cpp:
 
 game/sounds_tail.cpp:
 	.text       start:0x80080610 end:0x80082434
-	.rodata     start:0x802620B0 end:0x802620B8
+	.rodata     start:0x802620B0 end:0x80262148
 
 game/TextGroups.cpp:
 	.text       start:0x80082434 end:0x80083C48
@@ -733,7 +733,7 @@ game/MemoryUnitManager.cpp:
 
 game/InputManager.cpp:
 	.text       start:0x80085F78 end:0x800865E4
-	.rodata     start:0x80263020 end:0x80263028
+	.rodata     start:0x80263020 end:0x80263030
 
 game/EffectSys.cpp:
 	.text       start:0x800865E4 end:0x800870E8
@@ -808,6 +808,7 @@ game/GeometryResourceManager.cpp:
 
 game/memory_hierarchy.cpp:
 	.text       start:0x800AADB0 end:0x800ABACC
+	.rodata     start:0x80266404 end:0x80266664
 
 game/SetZLimits.cpp:
 	.text       start:0x800ABACC end:0x800ABAD4
@@ -1081,7 +1082,7 @@ game/Behaviour.cpp:
 
 game/BounceBehaviour.cpp:
 	.text       start:0x801008C4 end:0x8010163C
-	.rodata     start:0x8026BE8C end:0x8026BE9C
+	.rodata     start:0x8026BE8C end:0x8026BF44
 
 game/ChannelChangeBehaviour.cpp:
 	.text       start:0x8010163C end:0x80101EA0
@@ -1145,11 +1146,11 @@ game/CameraParms.cpp:
 
 game/CameraCircleBehavior.cpp:
 	.text       start:0x801175EC end:0x8011852C
-	.rodata     start:0x8026D910 end:0x8026D950
+	.rodata     start:0x8026D910 end:0x8026D9FC
 
 game/CameraPathBehavior.cpp:
 	.text       start:0x8011852C end:0x80118D9C
-	.rodata     start:0x8026DA1C end:0x8026DA48
+	.rodata     start:0x8026DA1C end:0x8026DAF0
 
 game/CameraPointAttractBehavior.cpp:
 	.text       start:0x80118D9C end:0x80119140
@@ -1161,7 +1162,7 @@ game/ThirdPersonCamera.cpp:
 
 game/CameraVectorBehavior.cpp:
 	.text       start:0x8011A498 end:0x8011A958
-	.rodata     start:0x8026DCC0 end:0x8026DCD0
+	.rodata     start:0x8026DCC0 end:0x8026DD80
 
 game/Collision.cpp:
 	.text       start:0x8011A958 end:0x8011B3A8
@@ -1395,6 +1396,7 @@ game/audio_spu_memory.cpp:
 
 game/ItemInstancePairManager.cpp:
 	.text       start:0x80143C74 end:0x80144098
+	.rodata     start:0x80272700 end:0x8027278C
 
 game/ItemObject.cpp:
 	.text       start:0x80144098 end:0x80145330
@@ -1409,6 +1411,7 @@ game/audio_platform.cpp:
 
 game/audio_sample_manager.cpp:
 	.text       start:0x8014E178 end:0x8014E46C
+	.rodata     start:0x80272CE0 end:0x80272D78
 
 game/sdk_ai.cpp:
 	.text       start:0x8014E46C end:0x8014ED48
@@ -1837,6 +1840,7 @@ game/creature_respawner_constructor.cpp:
 
 game/Generator.cpp:
 	.text       start:0x801E4518 end:0x801E4DC8
+	.rodata     start:0x802869B0 end:0x80286BB8
 
 game/PlayerLineMonitor.cpp:
 	.text       start:0x801E4DC8 end:0x801E5550
@@ -1847,6 +1851,7 @@ game/PlayerProximityMonitor.cpp:
 
 game/Tracker.cpp:
 	.text       start:0x801E5B20 end:0x801E610C
+	.rodata     start:0x80286F48 end:0x80287028
 
 game/WavingProjectile.cpp:
 	.text       start:0x801E610C end:0x801E65D8
@@ -1968,7 +1973,7 @@ game/GC_MaterialManager.cpp:
 
 game/GC_ShadowManager.cpp:
 	.text       start:0x80200C80 end:0x80201EE8
-	.rodata     start:0x80288E30 end:0x80288F50
+	.rodata     start:0x80288E30 end:0x80288F54
 
 game/System.cpp:
 	.text       start:0x80201EE8 end:0x802020CC

@@ -249,11 +249,10 @@ void CPS2ShadowManager::unused10() { ENG_EndRenderMode__Fv(); }
 extern "C" const char lbl_80288F28[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0.5. The last constant of the file is external: our constants section would be padded to 8 bytes and push the next file.
-extern "C" const float lbl_80288F50;
 // 0x80201E54 (148 bytes)
 int CPS2ShadowManager::WasVisible(void*, const ShadowActor* actor) {
     vector3 position = actor->position;
-    float half = Bounds__6CActorCFv(actor)->height * lbl_80288F50;
+    float half = Bounds__6CActorCFv(actor)->height * 0.5f;
     float y = position.y - *(float*)&unknown552[28];
     if (y - half < unknown1068 && y + half > unknown1072)
         return 1;

@@ -17,8 +17,7 @@ extern const void* const lbl_802CF268[];  // CPlayerProxy
 extern const CProperty lbl_80286FBC[];
 extern const CProperty m_MemberProperties__8CTracker[];
 extern const CProperty lbl_80286FDC[];
-extern const float lbl_80287024;
-extern const char lbl_80286FEC[];
+extern const char text_80286FEC[] __asm__("lbl_80286FEC");
 
 void __t8safe_ptr1Z6CActor(ActorRef*);
 void destroy_actor_ptr(ActorRef*, int);
@@ -53,8 +52,6 @@ extern "C" void fn_801E5BE8(CActor* self) {
 
 int CSoundFollower::fn_801E5C08(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_80286FBC); }
 
-extern "C" const float lbl_80287020;
-
 // INFERRED: the names
 class CSound {
 public:
@@ -66,6 +63,24 @@ static inline void* StreamOf(CSounds* sounds, int kind) {
     return sound ? sound->m_stream : 0;
 }
 static inline bool IsEmpty(const ActorRef& ref) { return reinterpret_cast<void* const*>(&ref)[2] == 0; }
+
+extern "C" {
+extern const char lbl_80286F48[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80286F74[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80286F90[] = "Filename not saved in release builds.";
+extern const float lbl_80286FB8 = 0.0f;
+extern const CProperty lbl_80286FBC[] = {
+    {0, 0, 0, 0},
+};
+extern const CProperty m_MemberProperties__8CTracker[] = {
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_80286FDC[] = {
+    {0, 0, 0, 0},
+};
+extern const char lbl_80286FEC[] = "DarbyHead";
+extern const char lbl_80286FF8[] = "Blocking on an async load for CRC=%x.\n";
+}
 
 // 0x801E5C70: the time stands still while the sound plays.
 void CSoundFollower::fn_801E5C70(float time) {
@@ -85,7 +100,7 @@ void CSoundFollower::fn_801E5C70(float time) {
             advances = 1;
         }
         if (!advances)
-            CActor::Update(lbl_80287020);
+            CActor::Update(0.001f);
     } else {
         advances = 1;
     }
@@ -131,7 +146,7 @@ void CTracker::Update(float time) {
             advances = 1;
         }
         if (!advances)
-            CActor::Update(lbl_80287024);
+            CActor::Update(0.001f);
     } else {
         advances = 1;
     }
@@ -176,7 +191,7 @@ void CPlayerProxy::fn_801E6074(const CSoundInfo& sound, int kind, int count, int
         CSoundFollower* follower;
         if (level) {
             CActor* found;
-            FirstActorByName__10CActorTreeCFPCc(&found, ActorTreeOf(level), lbl_80286FEC);
+            FirstActorByName__10CActorTreeCFPCc(&found, ActorTreeOf(level), text_80286FEC);
             follower = static_cast<CSoundFollower*>(found);
         } else {
             follower = 0;

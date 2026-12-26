@@ -4,8 +4,6 @@
 
 #include "game/audio_driver.hpp"
 
-extern "C" const char lbl_80272748[];  // "WARNING:  IIPM() Vector Growth.  Memory Fragmentation is probable!\n"
-
 // 0x80143C74 (192 bytes)
 ItemInstancePairManager::~ItemInstancePairManager() {
     ItemInstancePair pair;
@@ -86,11 +84,17 @@ int ItemInstancePairManager::FindItemOccurrenceIndex(int id) {
     return result;
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80272700[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8027272C[] = "OS HALTED in DebugHalt()\n";
+}
+
 // 0x8014401C (124 bytes): tells if there is room for one more pair
 bool ItemInstancePairManager::PreInsertTest() {
     bool room = true;
     if (pairs.size() >= pairs.capacity()) {
-        x_printf__FPCce(lbl_80272748);
+        x_printf__FPCce("WARNING:  IIPM() Vector Growth.  Memory Fragmentation is probable!\n");
         if (fixedSize) room = false;
     }
     return room;

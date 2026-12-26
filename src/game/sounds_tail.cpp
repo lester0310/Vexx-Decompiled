@@ -57,7 +57,6 @@ struct CGameSoundStub {
 extern "C" {
 extern CGameSoundStub* _g_Game;
 extern int SubsystemControl__13DebugSettings[];  // options object, 2 fields
-extern const float lbl_802620E8; // 0.25f
 extern const char lbl_80262090[];
 
 void fn_802311F8(CSoundVec*, void*);
@@ -102,8 +101,6 @@ static inline CSoundEntry* FindSoundBySlot(CSoundsData* self, int slot) {
     return self->sounds.m_end;
 }
 
-
-
 struct AAA_Source3DInfo {
     float x, y, z;
     char unknown12[0x5C]; // sizeof == 0x68 (104 bytes -> 120-byte frame in SetOffset/SetPosition)
@@ -115,9 +112,6 @@ struct AAA_ListenerInfo {
 };
 
 extern "C" {
-extern const float lbl_802620EC; // 0.0f
-extern const float lbl_802620F0; // 0.0f
-extern const float lbl_802620F8; // -1.0f
 extern const char lbl_80261F24[];
 extern const char lbl_80261F40[];
 
@@ -211,7 +205,6 @@ extern "C" {
 extern const float lbl_80262060; // 4800.0f
 extern const float lbl_80262064; // -4800.0f
 extern const float lbl_802620A8; // 1e9f
-extern const float lbl_802620B8; // -1.0f
 extern const char lbl_80262020[];
 extern const char lbl_80262040[];
 extern const char lbl_80262068[];
@@ -240,7 +233,6 @@ static inline void TransformVecInPlace(const Matrix4Stub& m, Vec3& v) {
         m.M[0][2] * v.x + m.M[1][2] * v.y + m.M[2][2] * v.z + m.M[3][2]);
     v = r;
 }
-
 
 static inline Vec3 Mat4MulVec3(const Matrix4Stub& m, const Vec3& v) {
     return Vec3(m.M[0][0]*v.x+m.M[1][0]*v.y+m.M[2][0]*v.z+m.M[3][0], m.M[0][1]*v.x+m.M[1][1]*v.y+m.M[2][1]*v.z+m.M[3][1], m.M[0][2]*v.x+m.M[1][2]*v.y+m.M[2][2]*v.z+m.M[3][2]);
@@ -378,7 +370,6 @@ static inline void ClampRange(float& v, const float& lo, const float& hi) {
         v = lo;
 }
 
-
 int Pitch__7CSoundsFPQ27CSounds10CSoundListfif(CSoundsData* self, CSoundEntry* it, int relative, float pitch, float time) {
     struct { float target; } frame;
     if (relative == 1) {
@@ -494,7 +485,6 @@ int IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(
     return ret;
 }
 
-
 }
 
 extern "C" {
@@ -518,9 +508,9 @@ void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(CSoundsData* self, 
             int status[4];
             AAA_GetAudioObjectStatus(it->audioObj, status);
             if (status[1] & 2) {
-                StopAndEraseIter(self, it, lbl_802620B8);
+                StopAndEraseIter(self, it, -1.0f);
             } else {
-                CSoundMgr_StopAudioObject(_g_Game->soundMgr, it->audioObj, lbl_802620B8);
+                CSoundMgr_StopAudioObject(_g_Game->soundMgr, it->audioObj, -1.0f);
                 if (it->flag12 == 1) it->state = 3; else it->state = 2;
                 ++it;
             }
@@ -553,11 +543,17 @@ void __dt__7CSoundsFv(CSoundsData* self, int flags) {
 }
 
 extern "C" {
+// No code of the game reads these
+extern "C" {
+extern const float lbl_802620BC = -1.0f;
+extern const char lbl_802620C0[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 // 0x80080DC0 (104 bytes): fn_80080DC0
 void fn_80080DC0(CSoundsData* self) {
     CSoundEntry* it = self->sounds.begin();
     while (it != self->sounds.end())
-        StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(self, &it, lbl_802620E8);
+        StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(self, &it, 0.25f);
 }
 }
 
@@ -899,13 +895,13 @@ int ChangePitch__7CSoundsFifif(CSoundsData* self, int slot, int mode, float val,
 extern "C" {
 // 0x80081A88 (188 bytes): GetVolume__7CSoundsCFi
 float GetVolume__7CSoundsCFi(CSoundsData* self, int slot) {
-    float val = lbl_802620EC;
+    float val = 0.0f;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
         int err = AAA_GetParameterModulatorValue(it->audioObj, 0, &val);
         if (err != 0) {
             LogWarning__5CGameFPCce(_g_Game, lbl_80261F24, err);
-            val = lbl_802620EC;
+            val = 0.0f;
         }
     }
     return val;
@@ -915,13 +911,13 @@ float GetVolume__7CSoundsCFi(CSoundsData* self, int slot) {
 extern "C" {
 // 0x80081B44 (188 bytes): GetPitch__7CSoundsCFi
 float GetPitch__7CSoundsCFi(CSoundsData* self, int slot) {
-    float val = lbl_802620F0;
+    float val = 0.0f;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
         int err = AAA_GetParameterModulatorValue(it->audioObj, 3, &val);
         if (err != 0) {
             LogWarning__5CGameFPCce(_g_Game, lbl_80261F40, err);
-            val = lbl_802620F0;
+            val = 0.0f;
         }
     }
     return val;
@@ -1109,12 +1105,17 @@ int SetSoundDistance__7CSoundsFPQ27CSounds10CSoundListii(CSoundsData* self, CSou
 }
 
 extern "C" {
+// No code of the game reads these
+extern "C" {
+extern const float lbl_802620F4 = 0.0f;
+}
+
 // 0x800822C8 (152 bytes): fn_800822C8
 void fn_800822C8(CSoundsData* self, CSoundEntry* it) {
     int status[4];
     AAA_GetAudioObjectStatus(it->audioObj, status);
     if (status[1] & 2) {
-        StopAndEraseEntry(self, it, lbl_802620F8);
+        StopAndEraseEntry(self, it, -1.0f);
     } else {
         it->state = 2;
     }
@@ -1153,4 +1154,11 @@ int IsSoundSuppressed__7CSoundsFv(CSoundsData* self) {
 // 0x80082428 (12 bytes): CSounds::UnSuppressSound
 void CSounds::UnSuppressSound() {
     *reinterpret_cast<int *>(reinterpret_cast<char *>(this) + 0x14) = 0;
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const float lbl_802620FC = 0.0f;
+extern const char lbl_80262100[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026212C[] = "OS HALTED in DebugHalt()\n";
 }

@@ -27,14 +27,10 @@ public:
 
 extern "C" {
 extern const char MemberProperties__21CCameraVectorBehavior[];         // properties
-extern const float lbl_8026DCF8;          // 0.0
-extern const float lbl_8026DCFC;          // -5.0
-extern const float lbl_8026DD08;          // 0.0
-extern const float lbl_8026DD0C;          // -1.0
 }
 
 static inline void SetOffset(CCameraVectorBehavior* self, vector3 offset) { self->m_offset = offset; }
-static inline vector3 Backward() { return vector3(lbl_8026DD08, lbl_8026DD08, lbl_8026DD0C); }
+static inline vector3 Backward() { return vector3(0.0f, 0.0f, -1.0f); }
 
 // The position of the focus actor, or else the point that the camera looks at, plus the offset.
 vector3 CCameraVectorBehavior::CalculateCurrentPosition(float) const {
@@ -82,9 +78,20 @@ CCameraVectorBehavior::CCameraVectorBehavior(const char* name, const char* class
     Initialize();
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026DCD0[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 void CCameraVectorBehavior::Initialize() {
-    m_offset.Set(lbl_8026DCF8, lbl_8026DCF8, lbl_8026DCFC);
+    m_offset.Set(0.0f, 0.0f, -5.0f);
     m_preventsUserControl = 1;
+}
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8026DD00 = 0.0f;
+extern const float lbl_8026DD04 = -1.0f;
 }
 
 void CCameraVectorBehavior::Setup() {
@@ -102,4 +109,11 @@ int CCameraVectorBehavior::ParseProperty(CTextFileParser& parser) {
     else if (CCameraBehavior::ParseProperty(parser))
         found = 1;
     return found;
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026DD10[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026DD3C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026DD58[] = "Filename not saved in release builds.";
 }

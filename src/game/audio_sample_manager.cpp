@@ -3,8 +3,6 @@
 
 #include "game/audio_driver.hpp"
 
-extern "C" const char lbl_80272D28[];  // "WARNING:  SampleManager() Vector Growth.  Memory Fragmentation is probable!\n"
-
 // 0x8014E178 (144 bytes)
 void SampleManager::InsertSample(int id, void* data) {
     Sample sample(id, data);
@@ -74,11 +72,17 @@ int SampleManager::FindSampleIndex(int id) {
     return result;
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80272CE0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80272D0C[] = "OS HALTED in DebugHalt()\n";
+}
+
 // 0x8014E3F0 (124 bytes): tells if there is room for one more sample
 bool SampleManager::PreInsertTest() {
     bool room = true;
     if (samples.size() >= samples.capacity()) {
-        x_printf__FPCce(lbl_80272D28);
+        x_printf__FPCce("WARNING:  SampleManager() Vector Growth.  Memory Fragmentation is probable!\n");
         if (fixedSize) room = false;
     }
     return room;

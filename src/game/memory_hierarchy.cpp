@@ -62,13 +62,9 @@ void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x
 void fn_8023B660(void* self);
 void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(void* self, int flags);
 int x_printf__FPCce(const char*, ...);
-extern const char lbl_802664A4[];   // file name
-extern const char lbl_802664EC[];   // ""
-extern const char lbl_802664F0[];   // "BEGIN MEMORY HIERARCHY DUMP \n"
-extern const char lbl_80266510[];   // "MemMgr(%d)-Key(%8X)-..."
-extern const char lbl_80266568[];   // "(null)"
-extern const char lbl_80266570[];   // "%3d: %6d , %8X\n"
-extern const char lbl_80266580[];   // "END MEMORY HIERARCHY DUMP\n"
+extern const char text_802664A4[] __asm__("lbl_802664A4");
+extern const char emptyText802664EC[] __asm__("lbl_802664EC");
+extern const char text_802664F0[] __asm__("lbl_802664F0");
 extern char lbl_802AA8E0[];         // virtual table of CMemoryManager
 extern char lbl_802AA758[];         // virtual table of this class
 
@@ -186,27 +182,36 @@ void fn_800AB08C(CMemoryHierarchy* self, MemoryBlock* block, void* handle) {
     self->auxUsed += block->size;
 }
 
+extern "C" {
+extern const char lbl_80266404[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266430[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026644C[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+extern const char lbl_802664A4[] = "C:/Projects/NewTech/Shared/Support/ResourceSystem/MemoryHierarchy.cpp";
+extern const char lbl_802664EC[] = "";
+extern const char lbl_802664F0[] = "BEGIN MEMORY HIERARCHY DUMP \n";
+}
+
 // 0x800AB1C4 (512 bytes): Report
 void fn_800AB1C4(CMemoryHierarchy* self) {
-    x_printf__FPCce(lbl_802664F0);
+    x_printf__FPCce(text_802664F0);
     MemoryBlock* block;
     for (block = self->blocks.head; block; block = block->next) {
         if (block->inMain) {
             unsigned char* data = static_cast<unsigned char*>(self->main->LookUp(block->handle));
-            x_printf__FPCce(lbl_80266510, block->inMain ? 1 : 2, block, block->handle, data, block->size, block->line,
-                            block->name ? block->name : lbl_80266568, *data);
+            x_printf__FPCce("MemMgr(%d)-Key(%8X)-KeyOther(%8x)-Addr(%8X)-Size(%10d)-Line(%4d)-File(%s)-Byte0(%02X)\n", block->inMain ? 1 : 2, block, block->handle, data, block->size, block->line,
+                            block->name ? block->name : "(null)", *data);
         }
     }
     for (block = self->blocks.head; block; block = block->next) {
         if (!block->inMain) {
             unsigned char* data = static_cast<unsigned char*>(self->aux->LookUp(block->handle));
-            x_printf__FPCce(lbl_80266510, block->inMain ? 1 : 2, block, block->handle, data, block->size, block->line,
-                            block->name ? block->name : lbl_80266568, *data);
+            x_printf__FPCce("MemMgr(%d)-Key(%8X)-KeyOther(%8x)-Addr(%8X)-Size(%10d)-Line(%4d)-File(%s)-Byte0(%02X)\n", block->inMain ? 1 : 2, block, block->handle, data, block->size, block->line,
+                            block->name ? block->name : "(null)", *data);
         }
     }
     for (unsigned int i = 0; i < self->heap->size(); ++i)
-        x_printf__FPCce(lbl_80266570, i, (*self->heap)[i].age, (*self->heap)[i].block);
-    x_printf__FPCce(lbl_80266580);
+        x_printf__FPCce("%3d: %6d , %8X\n", i, (*self->heap)[i].age, (*self->heap)[i].block);
+    x_printf__FPCce("END MEMORY HIERARCHY DUMP\n");
     self->aux->Report();
 }
 
@@ -256,7 +261,7 @@ int fn_800AB53C(CMemoryHierarchy* self) {
         done = 1;
         if (self->heap->size() != 0 && self->auxUsed < self->auxLimit) {
             MemoryBlock* block = self->heap->first->block;
-            void* handle = self->aux->TryAllocate(block->size, lbl_802664A4, 270);
+            void* handle = self->aux->TryAllocate(block->size, text_802664A4, 270);
             if (handle) {
                 done = 0;
                 fn_800AB08C(self, block, handle);
@@ -269,7 +274,7 @@ int fn_800AB53C(CMemoryHierarchy* self) {
 
 // 0x800AB5F0 (256 bytes): AllocateMemory
 void* fn_800AB5F0(CMemoryHierarchy* self, unsigned int size, const char* name, int line) {
-    void* handle = fn_80138710(size, lbl_802664EC, 0);
+    void* handle = fn_80138710(size, emptyText802664EC, 0);
     self->mainUsed += size;
     int index = self->heap->size();
     MemoryBlock* block = new MemoryBlock(MemoryBlockInfo(1, handle, size, index, name, line));
@@ -313,7 +318,7 @@ int fn_800AB820(CMemoryHierarchy* self, MemoryBlock* keep, int force) {
             AgePair* oldest = self->heap->first;
             MemoryBlock* block = oldest->block;
             if ((count == 0 || total + block->size <= 0xFFFF) && block != keep && (force || oldest->age + 1 < self->age)) {
-                void* handle = self->aux->TryAllocate(block->size, lbl_802664A4, 467);
+                void* handle = self->aux->TryAllocate(block->size, text_802664A4, 467);
                 if (handle) {
                     ++count;
                     fn_800AB08C(self, block, handle);
@@ -328,7 +333,7 @@ int fn_800AB820(CMemoryHierarchy* self, MemoryBlock* keep, int force) {
 
 // 0x800AB940 (260 bytes): bring a block back to main memory
 void fn_800AB940(CMemoryHierarchy* self, MemoryBlock* block) {
-    void* handle = fn_80138710(block->size, lbl_802664EC, 0);
+    void* handle = fn_80138710(block->size, emptyText802664EC, 0);
     void* to = self->main->LookUp(handle);
     void* from = self->aux->LookUp(block->handle);
     self->aux->CopyOut(to, from, block->size);
@@ -354,4 +359,12 @@ void fn_800ABA54(CMemoryHierarchy* self, MemoryBlock* block) { self->main->FreeM
 
 // 0x800ABA90 (60 bytes)
 void fn_800ABA90(CMemoryHierarchy* self, MemoryBlock* block) { self->aux->FreeMemory(block->handle); }
+}
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026659C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802665C8[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802665E4[] = "Filename not saved in release builds.";
+extern const char lbl_8026660C[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
 }

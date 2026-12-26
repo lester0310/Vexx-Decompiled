@@ -10,7 +10,6 @@ extern "C" {
 extern const char MemberProperties__21CCameraCircleBehavior[];        // properties
 extern const float lbl_8026D844;         // 0.0
 extern const float lbl_8026D848;         // 0.0
-extern const float lbl_8026D978;         // 0.0
 float x_ModAngle__Ff(float);
 float x_ModAngle2__Ff(float);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
@@ -246,14 +245,19 @@ CCameraCircleBehavior::CCameraCircleBehavior(const char* name, const char* class
     Initialize();
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026D950[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 void CCameraCircleBehavior::Initialize() {
     m_isYLocked = 0;
-    m_playerVerticalDifference = lbl_8026D978;
-    m_maxYawDifference = lbl_8026D978;
+    m_playerVerticalDifference = 0.0f;
+    m_maxYawDifference = 0.0f;
     m_preventsUserControl = 1;
-    SetAll(m_current, lbl_8026D978);
-    m_additionalRadius = lbl_8026D978;
-    m_minimumRadius = lbl_8026D978;
+    SetAll(m_current, 0.0f);
+    m_additionalRadius = 0.0f;
+    m_minimumRadius = 0.0f;
 }
 
 void CCameraCircleBehavior::Setup() {
@@ -277,4 +281,13 @@ int CCameraCircleBehavior::ParseProperty(CTextFileParser& parser) {
     else if (CCameraBehavior::ParseProperty(parser))
         found = 1;
     return found;
+}
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026D97C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026D9A8[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026D9C4 = 0.0f;
+extern const char lbl_8026D9C8[] = "Filename not saved in release builds.";
+extern const char lbl_8026D9F0[] = "Behavior";
 }

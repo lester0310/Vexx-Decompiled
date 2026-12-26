@@ -15,7 +15,6 @@ struct FollowSpeed {
 
 extern "C" {
 extern const char MemberProperties__19CCameraPathBehavior[];        // properties
-extern const float lbl_8026DA70;         // 0.0
 extern FollowSpeed lbl_8030A0DC;
 extern char lbl_80309C0C[];              // CDebugI
 void PrintToScreen(void* debug, const char* format, float x, float y, ...) __asm__("fn_print_to_screen");
@@ -151,8 +150,13 @@ CCameraPathBehavior::CCameraPathBehavior(const char* name, const char* className
     Initialize();
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026DA48[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 void CCameraPathBehavior::Initialize() {
-    m_time = lbl_8026DA70;
+    m_time = 0.0f;
     m_path = 0;
     m_behavior = 0;
     m_preventsUserControl = 1;
@@ -187,4 +191,14 @@ void CCameraPathBehavior::TurnOff() {
     if (CheckedPathFollower(this))
         NestedCheckedPathFollower(this)->Stop();
     CCameraBehavior::TurnOff();
+}
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8026DA74 = -7.5f;
+extern const float lbl_8026DA78 = 10.0f;
+extern const float lbl_8026DA7C = 0.0f;
+extern const char lbl_8026DA80[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026DAAC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026DAC8[] = "Filename not saved in release builds.";
 }

@@ -4,6 +4,17 @@
 
 #include "game/scene_materials_types.hpp"
 
+extern "C" {
+extern const char emptyText80260920[] __asm__("lbl_80260920");
+}
+
+extern "C" {
+extern const char lbl_802608D8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80260904[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80260920[] = "";
+extern const char lbl_80260924[] = "Filename not saved in release builds.";
+}
+
 // 0x80070C98 (596 bytes)
 CMaterial* CMaterial::CreateByParsing(CTextFileParser& parser) {
     CMaterial* material = _g_Game->CreateMaterial(parser.Value());
@@ -13,10 +24,10 @@ CMaterial* CMaterial::CreateByParsing(CTextFileParser& parser) {
     parser.GetNext();
     while (!parser.IsEnd() && parser.Level() >= level + 1) {
         if (material->ParseProperty(parser) || bounce.ParseProperty(parser)) {
-            parser.PropertyFound(lbl_80260920);
+            parser.PropertyFound(emptyText80260920);
             parser.GetNext();
         } else {
-            parser.PropertyUnknown(lbl_80260920);
+            parser.PropertyUnknown(emptyText80260920);
             parser.GetNext();
         }
     }

@@ -11,8 +11,6 @@ class CTextFileParser;
 extern "C" {
 extern const CProperty m_MemberProperties__16CBounceBehaviour[];
 extern const float lbl_8026BB20; // 0.0
-extern const float lbl_8026BE9C; // 0.0
-extern const float lbl_8026BEA0; // 0.0
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 int FindProperty__15CTextFileParserFPC9CProperty(const CTextFileParser*, const CProperty*);
 }
@@ -144,8 +142,8 @@ struct Axes {
     inline bool name##IsFixed(const CActor& actor) { return !actor.m_physics || actor.m_physics->m_inverse == zero; } \
     inline bool name(const CActor& actor) { return !name##IsHeld(actor) && !name##IsFixed(actor); }
 DEFINE_CAN_BE_PUSHED(CanBePushed, 0.0f)
-DEFINE_CAN_BE_PUSHED(CanBePushedConst, lbl_8026BE9C)
-DEFINE_CAN_BE_PUSHED(CanBePushedNow, lbl_8026BEA0)
+DEFINE_CAN_BE_PUSHED(CanBePushedConst, 0.0f)
+DEFINE_CAN_BE_PUSHED(CanBePushedNow, 0.0f)
 
 inline void Limit(float& value, float maximum) {
     if (maximum > 0.0f) {
@@ -274,3 +272,13 @@ int CBounceBehaviour::ParseProperty(CTextFileParser& parser) {
 }
 
 bool CBounceBehaviour::IsProperty(const CTextFileParser& parser) { return FindProperty__15CTextFileParserFPC9CProperty(&parser, m_MemberProperties__16CBounceBehaviour) != 0; }
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026BEA4[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_8026BECC = 0.0f;
+extern const char lbl_8026BED0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026BEFC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026BF18[] = "Filename not saved in release builds.";
+extern const float lbl_8026BF40 = 0.0f;
+}

@@ -6,7 +6,13 @@
 #include "game/nav_types.hpp"
 
 extern "C" {
-extern const char lbl_80260F20[];
+extern const char emptyText80260F20[] __asm__("lbl_80260F20");
+}
+
+extern "C" {
+extern const char lbl_80260ED8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80260F04[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80260F20[] = "";
 }
 
 CNavNode* CNavNode::CreateByParsing(CTextFileParser& parser) {
@@ -24,7 +30,7 @@ CNavNode* CNavNode::CreateByParsing(CTextFileParser& parser) {
             }
             parser.GetNext();
         } else if (node->ParseProperty(parser)) {
-            parser.PropertyUsed(lbl_80260F20);
+            parser.PropertyUsed(emptyText80260F20);
             parser.GetNext();
         } else {
             parser.UnknownProperty("NavNode property");

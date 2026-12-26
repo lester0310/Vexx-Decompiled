@@ -2,7 +2,6 @@
 // INFERRED: the file name, from the class.
 #include "game/input_event.h"
 
-
 struct ButtonMapEntry {
     short gadgetId;    // 0x00
     short pad02;       // 0x02
@@ -49,8 +48,6 @@ extern const float lbl_80262FC4;  // 0.6f
 extern const float lbl_80262FC8;  // -0.6f
 extern const float lbl_80263018;  // 0.0f
 extern const double lbl_80263020; // 4503601774854144.0 (0x4330000080000000)
-extern const float lbl_80263028;  // 0.0f
-extern const float lbl_8026302C;  // 1.0f
 
 extern InputDevice lbl_8031FB30[8];
 extern int m_numberOfJoysticks__13CInputManager;
@@ -106,7 +103,6 @@ void CInputManager_ProcessInputEvents(void) {
         }
     }
 }
-
 
 void Update__13CInputManagerFv(void) {
     CInputManager_ProcessInputEvents();
@@ -221,7 +217,7 @@ float fn_800863AC(int devIdx, unsigned int mask) {
 void fn_8008646C(int devIdx, int motor, float intensity, float duration) {
     if ((unsigned int)devIdx <= 3 && (unsigned int)motor <= 1) {
         // Retail checks >= 0.0f || <= 1.0f verbatim.
-        if (intensity >= lbl_80263028 || intensity <= lbl_8026302C) {
+        if (intensity >= 0.0f || intensity <= 1.0f) {
             short devNum = lbl_8031FB30[devIdx].deviceNum;
             if (intensity >= INPUT_GetRumbleIntensity__Fi(devNum))
                 INPUT_RumblePlay__Fiff(devNum, intensity, duration);

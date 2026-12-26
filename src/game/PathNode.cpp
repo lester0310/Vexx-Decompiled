@@ -4,7 +4,15 @@
 #include "game/scene_paths_physics_types.hpp"
 
 extern "C" {
-extern const char lbl_80261268[];  // "", an inline function of a header owns it
+extern const char emptyText80261268[] __asm__("lbl_80261268");
+
+extern "C" {
+extern const char lbl_80261220[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026124C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80261268[] = "";
+extern const float lbl_8026126C = 2.0f;
+extern const float lbl_80261270 = 0.25f;
+}
 
 void Initialize__9CPathNodeFv(Argument0_fn_800796C4* argument0) {
     SetPosition__9CPathNodeFfff(argument0, 0.0f, 0.0f, 0.0f);
@@ -51,7 +59,7 @@ CPathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser* parser) {
     parser->Next();
     while (!parser->IsAtEnd() && parser->Depth() >= depth + 1) {
         if (node->ParseProperty(*reinterpret_cast<CTextFileParser*>(parser))) {
-            parser->Message456(lbl_80261268);
+            parser->Message456(emptyText80261268);
             parser->Next();
         } else {
             parser->Message464("Path node property");
