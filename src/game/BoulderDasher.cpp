@@ -301,7 +301,7 @@ void CBoulderDasher::AdvanceRecoverMode(float) {
 
 // 0x801C3378 (152 bytes)
 void CBoulderDasher::ExitRecoverMode() {
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     m_collidesWithPlayer = 1;
 }
 

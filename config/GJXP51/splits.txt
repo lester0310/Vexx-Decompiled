@@ -1795,60 +1795,13 @@ game/BoulderDasher.cpp:
 	.rodata     start:0x80282F7C end:0x80283108
 	.bss        start:0x8031EB9C end:0x8031EBA4
 
-game/enemies_creature_mode_speeds.cpp:
-	.text       start:0x801C3410 end:0x801C356C
-	.rodata     start:0x8028317C end:0x802831A4
+game/Creature.cpp:
+	.text       start:0x801C3410 end:0x801CFA48
+	.rodata     start:0x80283108 end:0x80284428
+	.bss        start:0x8031EBA4 end:0x8031EBB4
 
-game/enemies_creature_mode_times.cpp:
-	.text       start:0x801C356C end:0x801C35DC
-	.rodata     start:0x80283298 end:0x8028329C
-
-game/enemies_creature_update.cpp:
-	.text       start:0x801C35DC end:0x801C63F4
-	.rodata     start:0x80283804 end:0x8028393C
-	.bss        start:0x8031EBA4 end:0x8031EBAC
-
-game/enemies_creature_mode_choice.cpp:
-	.text       start:0x801C63F4 end:0x801C6828
-	.rodata     start:0x8028393C end:0x80283944
-
-game/enemies_creature_turning.cpp:
-	.text       start:0x801C6828 end:0x801C7020
-	.rodata     start:0x80283F74 end:0x80283F98
-
-game/enemies_creature_movement.cpp:
-	.text       start:0x801C7020 end:0x801C8368
-	.rodata     start:0x80283FAC end:0x80284014
-
-game/enemies_creature_contact.cpp:
-	.text       start:0x801C8368 end:0x801CA1F4
-	.rodata     start:0x80284020 end:0x802840B0
-
-game/enemies_creature_free_way.cpp:
-	.text       start:0x801CA1F4 end:0x801CA6A8
-	.rodata     start:0x802840B0 end:0x802840BC
-
-game/enemies_creature_base_modes.cpp:
-	.text       start:0x801CA6A8 end:0x801CC49C
-	.rodata     start:0x802840BC end:0x802841A8
-
-game/enemies_cwhisper_snicker.cpp:
-	.text       start:0x801CC49C end:0x801CCDE0
-	.rodata     start:0x802841D0 end:0x802841EC
-
-game/enemies_cyabuguard.cpp:
-	.text       start:0x801CCDE0 end:0x801CD790
-
-game/enemies_cyabuguarddog.cpp:
-	.text       start:0x801CD790 end:0x801CE084
-	.rodata     start:0x802842F0 end:0x802842FC
-
-game/enemies_ccreature_core.cpp:
-	.text       start:0x801CE084 end:0x801CF960
-	.rodata     start:0x802842FC end:0x802843A8
-
-game/enemies_projectile_throw.cpp:
-	.text       start:0x801CF960 end:0x801CFB68
+game/CreatureAnimationOverlays.cpp:
+	.text       start:0x801CFA48 end:0x801CFB68
 
 game/Flemblossom.cpp:
 	.text       start:0x801CFB68 end:0x801D0618

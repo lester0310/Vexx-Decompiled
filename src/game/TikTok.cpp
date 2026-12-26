@@ -52,7 +52,7 @@ void CTikTok::HandleCollisionWithPlayer(CActor& player, const CCollision&) {
         if (!IgnoreThisTarget(player)) {
             BounceThisAndPlayer(player);
             ApplyTouchDamageToPlayer(player, 7);
-            m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+            m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
             SetMode(12);
         }
     }

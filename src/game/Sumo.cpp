@@ -447,7 +447,7 @@ void CSumo::AdvanceTauntMode(float) {
 // 0x801B22DC (664 bytes): loses its balance outside of the ring
 void CSumo::EnterStunnedMode() {
     Clear(unknown1168);
-    StartCountdown(m_stunnedTime.Pick());
+    StartCountdown(m_times.m_stunned.Pick());
     ResetTargets();
     SetModeLocked(this, 1);
     vector3 goal = Position();

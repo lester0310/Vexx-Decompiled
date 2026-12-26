@@ -86,7 +86,6 @@ unsigned int FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, unsigned int item, int value, int, int, int, CLevel*);
 int ContainsPoint__7CRegionCFRC7vector3(const CActor*, const vector3& point);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(const CActor*, const vector3& position);  // negative inside
-int fn_801C9C04(CCreature* self, const vector3& direction, int, int, int, vector3& normal);
 void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(CCreature* self, const vector3& direction, const vector3& normal);
 int IsEmptyList(const ActorList*) __asm__("safe_list_empty");
 int FindHotPointIndex__14CActorTypeInfoCFPCc(const CActorTypeInfo*, const char* name);
@@ -307,7 +306,7 @@ extern "C" const CActorModeInfo m_ModeTable__Q36Bosses15CBaseNormalYabu17CYabuSh
 // 0x801B5FE0: a random point around the middle of the citadel
 void CBaseNormalYabu::CYabuShadowWraith::PickNewPatrolTarget(const vector3*) {
     const float farthest = 0.99f;
-    float distance = m_patrolDistance + m_patrolDistanceIncrease * fn_801CC9C4();
+    float distance = m_leash.m_patrolDistance + m_leash.m_patrolDistanceIncrease * fn_801CC9C4();
     distance *= x_frand__Fff(0.0f, farthest);
     vector3 point(0.0f, 0.0f, 0.0f);
     float sine, cosine;
@@ -333,7 +332,7 @@ void CBaseNormalYabu::CYabuShadowWraith::HandleAttackFromPlayer(CPlayerObject& p
 
 // 0x801B6234
 void CBaseNormalYabu::CYabuShadowWraith::EnterPatrolMode() {
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     ResetTargets();
     PickNewPatrolTarget(0);
     SetModeLocked(this, 1);
@@ -391,7 +390,7 @@ void CBaseNormalYabu::CYabuShadowWraith::AdvanceFlankMode(float) {
     SubtractFlat(direction, m_lastPosition);
     NormalizeOnly(direction);
     vector3 normal;
-    if (fn_801C9C04(this, direction, 1, 1, 0, normal)) {
+    if (fn_801C9C04(direction, 1, 1, 0, &normal)) {
         m_turnTarget.fn_801D3518(Player(this));
         HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(this, direction, normal);
         SetMode(4);
@@ -608,7 +607,7 @@ inline void CBaseNormalYabu::SendWraiths() {
 
 // 0x801B77A0
 void CBaseNormalYabu::EnterTauntMode() {
-    StartCountdown(m_tauntTime.Pick());
+    StartCountdown(m_times.m_taunt.Pick());
     m_turnTarget.fn_801D3518(Player(this));
 }
 
@@ -1838,7 +1837,7 @@ CActor* CBaseNormalYabu::CYabuShadowWraith::Make(const char* name, const char* c
 
 // 0x801BCEA8 (172 bytes)
 void CBaseNormalYabu::CYabuShadowWraith::HandleSuccessfulAttack() {
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     SetMode(2);
 }
 
@@ -2806,8 +2805,7 @@ void CMonsterYabu::HandleAllResourcesLoaded(CGeometry* geometry) {
 void CMonsterYabu::HandleEndOfAnimationOverlay() {
     if (ModeId() == 7) {
         if (m_flankTimer > 2.5f) {
-            if (m_overlay) __dt__16CSimpleAnimationFv(m_overlay, 3);
-            m_overlay = 0;
+            m_overlay.Set(0);
         } else {
             SetMode(0);
             SetMode(7);

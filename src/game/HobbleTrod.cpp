@@ -276,7 +276,7 @@ void CHobbleTrod::EnterApproachMode() {
 // 0x801D5924 (156 bytes)
 void CHobbleTrod::ExitStunFarMode() {
     CCreature::ExitStunFarMode();
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     m_waits = 1;
 }
 

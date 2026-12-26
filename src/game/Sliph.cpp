@@ -832,7 +832,7 @@ void CSliph::AdvanceThrowMode(float) {
     m_turningScale = 0.0f;
     if (m_animationHasEnded) {
         SetMode(21);
-        m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+        m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     }
 }
 

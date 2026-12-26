@@ -262,6 +262,8 @@ public:
     void RemoveComplexCollisionGeometry();
     int DetermineCollisionStatus(const CActor& from, const CActor& to, const CCollision& collision);
     int GroundInfoIsActive() const;
+    void UseGroundInfo(int uses);
+    void UseStep(int uses);
     int FindClosestBlockingCollisionFromSphere(CCollision& collision, const vector3& start, const vector3& movement, float radius) const;
     int FindClosestBlockingCollisionFromSphere(CCollision& collision, const vector3& start, const vector3& movement, float radius,
                                                unsigned int faces) const;
@@ -313,6 +315,7 @@ public:
     void SetNormalDrawDistance(float distance);
     void SetMaxDrawDistance(float distance);
     void SetUpdateDistance(float distance);  // INFERRED: the name
+    void RenderShadow(float distance);
     float Alpha() const;
     void SetAlpha(float alpha);
     void SetTimer(float time);

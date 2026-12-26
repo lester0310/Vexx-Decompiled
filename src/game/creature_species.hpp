@@ -7,18 +7,27 @@
 // Each class declares its destructor first and no file defines it: the compiler puts the method table into the file that defines the
 // first virtual function, and retail has the tables in another place (step 5b).
 #include "game/creature_class.hpp"
+#include "game/recent_player_attacks.hpp"
 
 // The enemies react to the attacks of the player. These are the only fields of CPlayerObject that they read. The shared class of the
 // player can replace this one.
 class CAttackingPlayer : public CActor {
 public:
-    char unknown616[1364];
+    char unknown616[784];
+    ActorRef m_heldActor;  // 1400: INFERRED
+    char unknown1412[568];
     int m_attackKind;    // 1980: PlayerAttackType, 0 for none
     int m_attackNumber;  // 1984
-    char unknown1988[232];
+    int unknown1988;
+    CRecentPlayerAttacks m_recentAttacks;  // 1992
+    char unknown2024[76];
+    float m_touchTime;   // 2100: cannot be touched while it is above 0. INFERRED: the name
+    char unknown2104[116];
     int m_bounceKind;    // 2220
     char unknown2224[428];
     unsigned int m_allowedActions;  // 2652: one bit for each action, 0x7FFFFFFF for all
+    char unknown2656[720];
+    int m_isJumpHeld;    // 3376: INFERRED
 };
 inline CCreature* Player(const CActor* actor) { return static_cast<CCreature*>(Player__6CLevelCFi(actor->m_level, 0)); }
 inline const CAttackingPlayer& Attacker(const CActor& player) { return static_cast<const CAttackingPlayer&>(player); }
@@ -29,18 +38,24 @@ public:
     CSimpleCreature(const char* name, const char* className, const char* geometryFileName);
     virtual ~CSimpleCreature();
 
-    void fn_801CC49C(float time);              // slot 2, PS2: Update
-    int fn_801CC5B0(CTextFileParser& parser);  // slot 46, PS2: ParseProperty
+    virtual void Update(float time);                    // 2
+    virtual const CActorModeInfo* ModeTable() const;    // 74
+    virtual const CActorModeInfoList* ModeHierarchy() const;  // 75
+    virtual int ParseProperty(CTextFileParser& parser);  // 46
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    static const CActorModeInfo m_ModeTable[];
+    static const CActorModeInfoList m_ModeHierarchy;
 };
 
-// The base of the bosses. The symbol of its constructor at 0x801CF80C has the name of CCreature by mistake: it sets the table
-// lbl_802C1AE0, and __dt__Q26Bosses9CBaseYabuFv of the PS2 build calls the destructor of CBossCreature.
+// The base of the bosses. __dt__Q26Bosses9CBaseYabuFv of the PS2 build calls the destructor of this class.
 class CBossCreature : public CCreature {
 public:
-    CBossCreature(const char* name, const char* className, const char* geometryFileName) __asm__("__ct__9CCreatureFPCcPCcPCc");
-    virtual ~CBossCreature();
+    CBossCreature(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CBossCreature() = 0;  // pure in the retail method table
 
-    void fn_801CC6C8();  // slot 5, PS2: Render
+    virtual void Render();  // 5
 
     int m_drawsShadow;  // 1400; the alignment makes the class 1408 bytes long
 };
@@ -1228,9 +1243,9 @@ inline bool ParsePropertyGroup(CTextFileParser& parser, void* group, const CProp
 }
 inline bool ParseCreatureProperty(CCreature* creature, CTextFileParser& parser) {
     return parser.GetProperty(creature, m_MemberProperties__9CCreature)
-        || ParsePropertyGroup(parser, &creature->unknown640, lbl_802831B8)
-        || ParsePropertyGroup(parser, &creature->m_leashDistance, m_MemberProperties__Q29CCreature14CCreatureLeash)
-        || ParsePropertyGroup(parser, &creature->m_idleTime, m_MemberProperties__Q29CCreature8CTimings)
+        || ParsePropertyGroup(parser, &creature->m_viewAngle, lbl_802831B8)
+        || ParsePropertyGroup(parser, &creature->m_leash, m_MemberProperties__Q29CCreature14CCreatureLeash)
+        || ParsePropertyGroup(parser, &creature->m_times, m_MemberProperties__Q29CCreature8CTimings)
         || creature->CActor::ParseProperty(parser);
 }
 

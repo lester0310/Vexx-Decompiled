@@ -34,6 +34,9 @@ class CPortalManager;
 class CPreCacheManager;
 class CProp;
 class CPropTree;
+template <class T> class CQuickVector;
+class CRegion;
+class CSimpleTask;
 class CSounds;
 class CTextFileParser;
 class CVisibility;
@@ -206,6 +209,8 @@ public:
     void SetState(int state);           // m_properties.m_state. INFERRED: the name
     void SetIsPortalTarget(int isTarget);
     int GetCurrentCameraMatrix(matrix4* matrix) __asm__("CLevel_GetCurrentCameraMatrix");
+    int FindRegions(CQuickVector<CRegion*>& regions, const vector3& position, const CCollisionSubspace* subspace, const CActor* actor) const;
+    void AddExpensiveTask(CSimpleTask* task, int priority, CActor* actor);
     int Flags() const;                  // m_properties.m_flags
     void SetClockFractionOfDay(float fraction);
     int FindClosestBlockingCollisionFromSphere(CCollision& collision, const CActor* ignored, int kinds, const vector3& start, const vector3& movement, float radius) const;

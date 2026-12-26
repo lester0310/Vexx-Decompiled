@@ -24,7 +24,6 @@ void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, co
 void UseGroundInfo__6CActorFi(CActor*, int);
 void sym_CActor_SetAnimationMultiplier(CActor*, int, float);  // the shared class does not have the first number
 float AnimationMultiplier__6CActorCFv(const CActor*);
-int fn_801C9B84(CCreature*);
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature* self);
 }
@@ -207,7 +206,7 @@ void CShadowCreep::AdvanceIdleMode(float) {
 int CShadowCreep::EnterApproachOrNextBestMode() {
     int changed = CCreature::EnterApproachOrNextBestMode();
     if (!changed && ModeId() == 18) {
-        m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+        m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
         changed = SetMode(19);
     }
     return changed;
@@ -216,7 +215,7 @@ int CShadowCreep::EnterApproachOrNextBestMode() {
 // 0x801DAFBC (252 bytes)
 void CShadowCreep::AdvanceHideMode(float) {
     if (m_animationHasEnded) {
-        if (fn_801C9B84(this)) {
+        if (fn_801C9B84()) {
             m_collidesWithPlayer = 0;
             SetRendered(0);
         }
@@ -402,7 +401,7 @@ CActor* CShadowWraith::Make(const char* name, const char* className, const char*
 
 // 0x801DB88C (172 bytes)
 void CShadowWraith::HandleSuccessfulAttack() {
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     SetMode(2);
 }
 
@@ -627,7 +626,7 @@ void CShadowCreep::AdvanceRecoverMode(float) {
 // 0x801DC158 (180 bytes)
 void CShadowCreep::HandleSuccessfulAttack() {
     m_canTurn = 0;
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     SetMode(1);
 }
 

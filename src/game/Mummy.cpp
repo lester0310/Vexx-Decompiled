@@ -154,7 +154,7 @@ void CMummy::HandleHey(CActor& caller, CActor* other, const char* message, float
 // 0x801AE42C (244 bytes)
 void CMummy::EnterRecoverMode() {
     Clear(unknown1168);
-    StartCountdown(m_recoverTime.Pick());
+    StartCountdown(m_times.m_recover.Pick());
     ResetTargets();
     SetModeLocked(this, 1);
 }

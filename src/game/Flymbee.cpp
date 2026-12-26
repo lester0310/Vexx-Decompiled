@@ -81,7 +81,7 @@ void CFlymbee::AdvanceAttackMode(float) {
     if (!IsAttackable(player) || !IsHeld(player))
         lost = 1;
     if (HitStunLeft(player) > 0.0f || lost) {
-        m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+        m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
         if (lost)
             SetMode(1);
     }
@@ -483,7 +483,7 @@ float CFlink::MovingSpeed() const {
 void CFlink::ReleasePlayer() {
     SetMode(2);
     Player(this)->AddPublicSetting(static_cast<PublicSettingType>(0x40000));
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
 }
 
 // 0x801D325C (44 bytes)

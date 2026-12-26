@@ -127,7 +127,7 @@ void CFlopper::AdvanceDiveMode(float time) {
 void CFlopper::ExitDiveMode() {
     HandleCause(6, this, HIT_GROUND_PARTICLE_SPAWN);
     ChangeAngles(this).Set(0.0f, 0.0f, 0.0f);
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     m_collidesWithPlayer = 1;
     SetRendered(0);
     TurnOffCollisionWithPlayer(0.0f);

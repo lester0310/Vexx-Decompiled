@@ -230,8 +230,8 @@ Sumo.cpp	PS2	0x107c80	0x801b0c6c	0x801b5d88	1	181	done	1 needs	Sumo.cpp
 Yabu.cpp	PS2	0x10c330	0x801b5d88	0x801c11b0	1	365	done	1 needs	Yabu.cpp
 BlastBug.cpp	PS2	0x117330	0x801c11b0	0x801c27f4	1	27	done	1 needs	BlastBug.cpp
 BoulderDasher.cpp	class	0x118b90	0x801c27f4	0x801c3410	1	42	done	1 needs	BoulderDasher.cpp
-Creature.cpp	PS2	0x119820	0x801c3410	0x801cf960	13	253	join	11 needs, 1 refuses, 1 either	enemies_creature_mode_speeds.cpp enemies_creature_mode_times.cpp enemies_creature_update.cpp enemies_creature_mode_choice.cpp enemies_creature_turning.cpp enemies_creature_movement.cpp ...
-CreatureAnimationOverlays.cpp	class	0x125d30	0x801cf960	0x801cfb68	1	6	split first	1 needs	enemies_projectile_throw.cpp
+Creature.cpp	PS2	0x119820	0x801c3410	0x801cfa48	1	256	done	1 needs	Creature.cpp
+CreatureAnimationOverlays.cpp	class	0x125d30	0x801cfa48	0x801cfb68	1	3	done	1 needs	CreatureAnimationOverlays.cpp
 Flemblossom.cpp	class	0x125ed0	0x801cfb68	0x801d0618	1	24	done	1 needs	Flemblossom.cpp
 Flopper.cpp	class	0x126a10	0x801d0618	0x801d1b88	1	51	done	1 needs	Flopper.cpp
 Flymbee.cpp	PS2	0x127e20	0x801d1b88	0x801d3288	1	41	done	1 needs	Flymbee.cpp

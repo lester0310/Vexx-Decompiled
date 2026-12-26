@@ -56,7 +56,7 @@ void CKrunk::HandleCollisionWithPlayer(CActor& player, const CCollision& collisi
             way.Set(1.0f, 0.0f, 0.0f);
         if (Dot(way, ForwardInWorld()) >= 0.7f) {
             BounceAndDamage(player);
-            m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+            m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
             SetMode(12);
         }
     }

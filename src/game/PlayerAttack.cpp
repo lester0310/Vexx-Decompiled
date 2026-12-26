@@ -99,7 +99,7 @@ struct ActorArray {
     CActor** m_end;
     CActor* m_items[kSize];
 };
-typedef ActorArray<300> CQuickVector;
+typedef ActorArray<300> CActorQuickVector;
 
 struct SubspaceActors {
     SubspaceActors() {
@@ -153,7 +153,7 @@ unsigned char NonCollidingFaceFlags__15CollisionOctreev();
 void SetNonCollidingFaceFlags__15CollisionOctreeUc(unsigned char flags);
 unsigned int Next__6CActorCFv(const CActor*);
 CActor* CreateActor__6CLevelCFPCcPCc(CLevel*, const char* className, const char* name);
-void ListCollidingActors(const CLevel*, CQuickVector&, const CAttackBox&, int kinds) __asm__("ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi");
+void ListCollidingActors(const CLevel*, CActorQuickVector&, const CAttackBox&, int kinds) __asm__("ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi");
 void x_memcpy__FPvPCvi(void* to, const void* from, int size);
 float x_1oversqrt__Ff(float);
 float x_atan2__Fff(float, float);
@@ -222,7 +222,7 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
     CLevel* level = player->m_level;
     float radius = m_radius != 0.0f ? m_radius : 0.5f;
     CAttackBox box;
-    CQuickVector actors;
+    CActorQuickVector actors;
     actors.m_first = actors.m_items;
     actors.m_last = actors.m_items;
     actors.m_end = actors.m_items + 300;
@@ -648,7 +648,7 @@ static inline bool Contains(const CVictimList& victims, CActor* const& actor) { 
 // 0x80166250 (1260 bytes): the attacks at a point hit until their time is over
 void CRecentPlayerAttacks::Update(float time, CLevel& level) {
     CAttackBox box;
-    CQuickVector actors;
+    CActorQuickVector actors;
     actors.m_first = actors.m_items;
     actors.m_last = actors.m_items;
     actors.m_end = actors.m_items + 300;

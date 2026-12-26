@@ -233,7 +233,7 @@ void CBlastBug::AdvanceAttackMode(float) {
     m_increaseScale = 1.0f;
     m_turnTarget.fn_801D3518(Player(this));
     if (ModeTime() > player->unknown1288) {
-        float wait = m_ignorePlayerTime.Pick();
+        float wait = m_times.m_ignorePlayer.Pick();
         m_ignorePlayerTimeLeft = wait;
         if (IsSet(m_partner)) {
             CBlastBug* partner = PartnerOf(this);
@@ -341,9 +341,7 @@ int CBlastBug::IsOutsideLeashRange() const {
 }
 
 static inline void StopOverlay(CCreature* creature) {
-    if (creature->m_overlay)
-        __dt__16CSimpleAnimationFv(creature->m_overlay, 3);
-    creature->m_overlay = 0;
+    creature->m_overlay.Set(0);
 }
 
 // 0x801C2424 (176 bytes)

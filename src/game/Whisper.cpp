@@ -79,8 +79,8 @@ void CGhost::AdvancePatrolMode(float) {
             DoAlert();
             place += player->m_position;
             const vector3& start = m_startPosition;
-            float highest = start.y + (m_patrolHeightIncrease * fn_801CC9C4() + m_patrolHeight);
-            float lowest = start.y - (m_patrolHeightIncrease * fn_801CC9C4() + m_patrolHeight);
+            float highest = start.y + (m_leash.m_patrolHeightIncrease * fn_801CC9C4() + m_leash.m_patrolHeight);
+            float lowest = start.y - (m_leash.m_patrolHeightIncrease * fn_801CC9C4() + m_leash.m_patrolHeight);
             if (place.y > highest)
                 place.y = highest;
             if (place.y < lowest)
@@ -197,7 +197,7 @@ void CSnicker::AdvanceAttackMode(float) {
 // 0x801E250C (232 bytes)
 void CSnicker::ExitFadeAwayMode() {
     ResetTargets();
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     ChangeAngles(this).z = 0.0f;
 }
 
@@ -338,7 +338,7 @@ void CGhost::AdvanceFadeAwayMode(float) {
 // 0x801E2B7C (148 bytes)
 void CGhost::ExitFadeAwayMode() {
     ResetTargets();
-    m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+    m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
 }
 
 // 0x801E2C10 (120 bytes)
@@ -476,7 +476,7 @@ void CSnicker::ExitSwoopAttackMode() {}
 
 // 0x801E3130 (188 bytes)
 void CSnicker::EnterAttackMode() {
-    StartCountdown(m_attackTime.Pick());
+    StartCountdown(m_times.m_attack.Pick());
     m_isLunging = 0;
 }
 

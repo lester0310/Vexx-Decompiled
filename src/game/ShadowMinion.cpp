@@ -119,7 +119,7 @@ int CShadowMinion::DoAttack() {
 // 0x801DC910 (264 bytes)
 void CShadowMinion::EnterEvadeMode() {
     CCreature* player = Player(this);
-    StartCountdown(m_evadeTime.Pick());
+    StartCountdown(m_times.m_evade.Pick());
     m_enemy.fn_801D3518(player);
     m_turnTarget.fn_801D3518(player);
     m_moveTarget.fn_801D3518(0);
@@ -302,7 +302,7 @@ void CShadowMinion::AdvanceIdleMode(float time) {
 
 // 0x801DCFA0 (208 bytes)
 void CShadowMinion::EnterApproachMode() {
-    StartCountdown(m_approachTime.Pick());
+    StartCountdown(m_times.m_approach.Pick());
     SetTargets(Player(this));
 }
 

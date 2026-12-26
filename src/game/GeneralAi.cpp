@@ -9,8 +9,6 @@ extern const char lbl_80284AB0[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80284ACC[] = "Filename not saved in release builds.";
 extern const char lbl_80284AF4[] = "";
 
-extern "C" void constructPointer(ActorRef*) __asm__("__t8safe_ptr1Z6CActor");
-
 // 0x801D3288 (392 bytes)
 float CAngleBetween::ComputeAngleBetween() const {
     vector3 way = Player(m_actor.operator->())->m_position;
@@ -26,7 +24,6 @@ extern const char lbl_80284B00[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x801D3410 (76 bytes)
 CGeneralAi::CTarget::CTarget() {
-    constructPointer(&m_actor);
     m_kind = 0;
     m_actor.Link(0);
 }

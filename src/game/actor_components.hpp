@@ -303,7 +303,10 @@ public:
     char unknown0[12];
     int m_flags;                  // 12
     float m_friction;             // 16: negative when the actor decides
-    char unknown20[16];
+    int unknown20;
+    int m_damageKinds;            // 24: the kinds of damage that the surface does. INFERRED: the name
+    float m_damage;               // 28
+    int unknown32;
     CBounceBehaviour* m_bouncer;  // 36
 };
 #include "game/collision_record.hpp"

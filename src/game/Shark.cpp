@@ -127,7 +127,7 @@ const matrix4* CShark::HeadTrackCallBack(const matrix4* m1, const matrix4* m2, c
 // 0x801DE078 (372 bytes)
 void CShark::EnterRecoverMode() {
     ResetTargets();
-    StartCountdown(m_recoverTime.Pick());
+    StartCountdown(m_times.m_recover.Pick());
     m_increaseScale = 1.0f;
     vector3 ahead = ForwardInWorld();
     NormalizeFlat(ahead);
@@ -137,7 +137,7 @@ void CShark::EnterRecoverMode() {
 
 static inline bool IsOutsideItsPatrolRange(const CCreature* creature) {
     bool isOutside = false;
-    if (creature->m_patrolDistance > 0.0f && creature->IsOutsidePatrolRange(creature->Position()))
+    if (creature->m_leash.m_patrolDistance > 0.0f && creature->IsOutsidePatrolRange(creature->Position()))
         isOutside = true;
     return isOutside;
 }
@@ -227,7 +227,7 @@ void CShark::TurnOffCollisionWithPlayer(float time) {
 // 0x801DE5C8 (200 bytes)
 void CShark::EnterModeAfterCollisionWithPlayer(CActor&) {
     if (ModeId() == 5) {
-        m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
+        m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
         SetMode(12);
     }
 }

@@ -82,7 +82,7 @@ int CYabuGuard::TargetIsWithinAttackRange(float factor) const {
 // 0x801E369C (248 bytes)
 void CYabuGuard::EnterEvadeMode() {
     CCreature* player = Player(this);
-    StartCountdown(m_evadeTime.Pick());
+    StartCountdown(m_times.m_evade.Pick());
     m_enemy.fn_801D3518(player);
     m_turnTarget.fn_801D3518(player);
     m_moveTarget.fn_801D3518(0);
