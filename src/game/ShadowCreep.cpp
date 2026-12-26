@@ -60,7 +60,7 @@ void CBaseShadowWraith::HandleCollisionToActor(CActor& other, CCollision& collis
 
 // 0x801DA548 (548 bytes)
 int CBaseShadowWraith::AttemptToAttackActor(CActor* actor) {
-    static float farthest = Square(Motion()->m_attackReach);
+    static float farthest = Square(Motion()->m_jumpDistance);
     static const float minimumCosine = x_cos__Ff(0.3926991f);
     if (FlatDistanceSquared(this, actor) <= farthest) {
         vector3 forward = ForwardInWorld();
@@ -87,7 +87,7 @@ void CBaseShadowWraith::EnterAttackMode() {
     CActor* prey = m_prey;
     float height;
     if (m_climbs && Absolute(Position().y - PositionOf(prey).y) > farthest)
-        height = Position().y + Motion()->m_attackHeight;
+        height = Position().y + Motion()->m_jumpHeight;
     else
         height = PositionOf(prey).y;
     vector3 way(PositionOf(prey).x, height, PositionOf(prey).z);

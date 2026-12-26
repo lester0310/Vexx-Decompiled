@@ -110,24 +110,6 @@ struct CCountdown {
     int m_hasExpired;
 };
 
-// The part of the current animation that moves the creature. CActor holds it as m_motion.
-class CActorMotion {
-public:
-    int unknown0;
-    int m_flags;             // 4: 0x20 swims, 0x80 flies
-    float m_movingSpeed;     // 8: MovingSpeed
-    int unknown12[2];
-    float unknown20;
-    float m_pitchingSpeed;   // 24: PitchingSpeed
-    float m_turningSpeed;    // 28: TurningSpeed
-    int unknown32;
-    float unknown36;
-    float unknown40;
-    int unknown44;
-    float m_attackHeight;    // 48
-    float m_attackReach;     // 52
-};
-
 typedef CGroundInfo CTouchedGround;
 
 // A list of animations by number
@@ -490,7 +472,7 @@ public:
 
     // Inline functions. INFERRED: the names.
     const vector3& Position() const { return m_position; }
-    CActorMotion* Motion() const { return static_cast<CActorMotion*>(m_motion); }
+    CActorMotion* Motion() const { return m_motion; }
     void StartCountdown(float time) {
         m_countdown.m_left = maxFloat(time, 0.0f);
         m_countdown.m_hasExpired = 0;
@@ -499,7 +481,7 @@ public:
     float ModeTime() const { return m_mode.Get() ? m_mode->m_time : 0.0f; }
     bool MotionHas(int flags) const {
         bool has = true;
-        if (!(Motion()->m_flags & flags)) has = false;
+        if (!(Motion()->m_kind & flags)) has = false;
         return has;
     }
     // A bit of the property "cf"

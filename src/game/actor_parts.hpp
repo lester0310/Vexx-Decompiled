@@ -145,24 +145,7 @@ public:
     int m_wasMatched;         // 28
 };
 
-class CActorMotion : public CGameClassAllocator {
-public:
-    CActorMotion();
-    int ParseProperty(CTextFileParser& parser);
-    static bool IsProperty(const CTextFileParser& parser);
-
-    int m_kind;                // 4
-    float m_forwardSpeed;      // 8
-    float m_backwardSpeed;     // 12
-    float m_leftSpeed;         // 16
-    float m_verticalSpeed;     // 20
-    vector3 m_turnSpeeds;      // 24
-    float m_stepHeight;        // 36
-    float m_wallHeight;        // 40
-    float m_fallHeight;        // 44
-    float m_jumpHeight;        // 48
-    float m_jumpDistance;      // 52
-};
+#include "game/actor_motion.hpp"
 
 class CActorShadow : public CGameClassAllocator {
 public:

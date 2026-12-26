@@ -14007,14 +14007,6 @@ inline void CPlayerObject::SetModeData(const PlayerModeDataStruct* param) {
 inline void CPlayerObject::NoHeightTuningOnJump() {
     unknown2668 &= ~2;
 }
-struct CGroundStepper {
-    int unknown0;
-    int m_isActive;
-    float m_up;      // 8
-    float m_down;    // 12
-    float m_height;  // 16
-};
-
 // 0x80196F8C (164 bytes)
 inline void CPlayerObject::SetStepping(int enabled, float up, float down) {
     // One variable for all three reads: the compiler then keeps both branches of each.
@@ -14028,7 +14020,7 @@ inline void CPlayerObject::SetStepping(int enabled, float up, float down) {
         CActorSpecialties* last;
         specialties = m_specialties.Get();
         if (specialties) {
-            found = static_cast<CGroundStepper*>(specialties->m_stepper);
+            found = specialties->m_stepper;
             first = found;
         } else {
             first = 0;
@@ -14036,7 +14028,7 @@ inline void CPlayerObject::SetStepping(int enabled, float up, float down) {
         first->m_up = up;
         specialties = m_specialties.Get();
         if (specialties) {
-            found = static_cast<CGroundStepper*>(specialties->m_stepper);
+            found = specialties->m_stepper;
             second = found;
         } else {
             second = 0;
@@ -14044,7 +14036,7 @@ inline void CPlayerObject::SetStepping(int enabled, float up, float down) {
         second->m_down = down;
         last = m_specialties.Get();
         if (last) {
-            found = static_cast<CGroundStepper*>(last->m_stepper);
+            found = last->m_stepper;
             third = found;
         } else {
             third = 0;

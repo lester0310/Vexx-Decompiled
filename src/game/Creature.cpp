@@ -69,13 +69,6 @@ public:
     T* m_last;
     T* m_end;
 };
-// The part of m_specialties that lets the actor climb steps
-class CGroundStepper {
-public:
-    int unknown0[2];
-    float m_reach;   // 8
-    float m_height;  // 12
-};
 struct DebugFlag {
     int m_isAllowed, unknown4, m_isWanted;
     bool IsOn() const {
@@ -180,10 +173,10 @@ inline bool HasAnyMode(const CActor* actor) {
 inline void LockMode(CActor* actor, int isLocked) {
     if (HasAnyMode(actor)) actor->m_mode->m_isLocked = isLocked;
 }
-inline const CActorMotion* ReadMotion(const CActor* actor) { return reinterpret_cast<const CActorMotion*>(actor->m_motion); }
+inline const CActorMotion* ReadMotion(const CActor* actor) { return actor->m_motion; }
 inline bool MotionHas(const CActorMotion* motion, int flags) {
     bool has = true;
-    if (!(motion->m_flags & flags)) has = false;
+    if (!(motion->m_kind & flags)) has = false;
     return has;
 }
 inline vector3& ChangeVelocity(CActor* actor) {
@@ -191,18 +184,15 @@ inline vector3& ChangeVelocity(CActor* actor) {
     return actor->m_physics->m_velocity;
 }
 inline CGroundStepper* StepperOf(const CActor* actor) {
-    return HasNoSpecialties(actor) ? 0 : static_cast<CGroundStepper*>(actor->m_specialties->m_stepper);
+    return HasNoSpecialties(actor) ? 0 : actor->m_specialties->m_stepper;
 }
 inline CGroundInfo* GroundOf(const CActor* actor) { return HasNoSpecialties(actor) ? 0 : actor->m_specialties->m_groundInfo; }
 inline CActor* SpawnerOf(const CActor* actor) {
     return HasNoSpecialties(actor) ? 0 : static_cast<CActor*>(const_cast<void*>(actor->m_specialties->m_trackingId));
 }
 // The stepper through a method, as in retail
-struct CSteppingSpecialties : public CActorSpecialties {
-    CGroundStepper* Stepper() const { return static_cast<CGroundStepper*>(m_stepper); }
-};
 inline CGroundStepper* Stepper(const CActor* actor) {
-    const CSteppingSpecialties* specialties = static_cast<const CSteppingSpecialties*>(actor->m_specialties.Get());
+    const CActorSpecialties* specialties = actor->m_specialties.Get();
     return actor->m_specialties.Get() ? specialties->Stepper() : 0;
 }
 inline bool IsNudged(const CActor* actor) {
@@ -711,7 +701,7 @@ void CCreature::Setup() {
         m_canAlert = 1;
     if (HasMode(this, 18))
         m_canTurnAwayFromObstacle = 1;
-    if (m_obstacleDistance > 0.0f || (m_motion && Motion()->unknown40 > 0.0f))
+    if (m_obstacleDistance > 0.0f || (m_motion && Motion()->m_wallHeight > 0.0f))
         unknown616_8000 = 1;
     if (ReadMotion(this) && ::MotionHas(ReadMotion(this), 0xBB))
         unknown616_4000 = 1;
@@ -735,11 +725,11 @@ void CCreature::Setup() {
     }
     if (m_movesOnlyAhead) {
         UseGroundInfo(1);
-        float reach = Motion()->unknown36;
+        float reach = Motion()->m_stepHeight;
         if (reach > 0.0f) {
             UseStep(1);
-            Stepper(this)->m_reach = reach;
-            Stepper(this)->m_height = reach;
+            Stepper(this)->m_up = reach;
+            Stepper(this)->m_down = reach;
         }
     }
     if (ModeId() == 0 && m_typeInfo && TextLength(m_typeInfo->m_geometryName) == 0)
@@ -1911,7 +1901,7 @@ int CCreature::fn_801C9B84() const {
 // 0x801C9C04
 // Is there no ground in this direction?
 int CCreature::fn_801C9C04(const vector3& direction, int, int, const CCollision*, vector3*) const {
-    float speed = m_motion ? Motion()->unknown40 : 0.0f;
+    float speed = m_motion ? Motion()->m_wallHeight : 0.0f;
     float ahead = 0.3f;
     if (speed != 0.0f) ahead = speed;
     const float lift = 0.2f;
@@ -1919,7 +1909,7 @@ int CCreature::fn_801C9C04(const vector3& direction, int, int, const CCollision*
     if (unknown920 != 0.0f)
         tall = unknown920;
     else if (m_motion)
-        tall = Motion()->unknown36;
+        tall = Motion()->m_stepHeight;
     float height = 0.5f;
     if (tall != 0.0f) height = tall;
     vector3 from = CopyOf(direction);
@@ -1981,7 +1971,7 @@ int CCreature::FindBestDirectionToMove(vector3& direction) const {
     FreeWay ways[3];
     int side;    // a variable: retail computes the places of the results from the first one
     vector3 from = Position();
-    from.y += Motion()->unknown36;
+    from.y += Motion()->m_stepHeight;
     CCollision collision;
     side = 0;
     {
@@ -2032,7 +2022,7 @@ int CCreature::FindBestDirectionToMove(vector3& direction) const {
 // 0x801CA6A8
 void CCreature::HandleTooCloseToGround(CActor& other, const CCollision& collision) {
     if (ModeId() != 10 && Velocity(this).y <= 0.0f) {
-        float speed = maxFloat(m_motion ? Motion()->unknown20 : 0.0f, 1.0f);
+        float speed = maxFloat(m_motion ? Motion()->m_verticalSpeed : 0.0f, 1.0f);
         unknown1168.Set(0.0f, speed, 0.0f);
         unknown1180.Set(0.0f, speed * _g_JinxedGame->m_frameTime, 0.0f);
     }
@@ -2369,7 +2359,7 @@ void CSimpleCreature::Update(float time) {
     if (HasReachablePlayer(this)) {
         MoveTowardsTarget(time);
         TurnTowardsTarget(time);
-        if (Motion() && Motion()->m_pitchingSpeed > 0.0f) PitchTowardsTarget(time);
+        if (Motion() && Motion()->m_turnSpeeds.x > 0.0f) PitchTowardsTarget(time);
         CCreature::Update(time);
     }
 }
@@ -2643,7 +2633,7 @@ inline float CCreature::TurningSpeed() const {
     float speed;
     if (motion) {
         float scale = m_increaseScale;
-        float base = motion->m_turningSpeed;
+        float base = motion->m_turnSpeeds.y;
         speed = base + m_turningSpeedIncrease * scale;
     } else {
         speed = 0.0f;
@@ -2655,7 +2645,7 @@ inline float CCreature::PitchingSpeed() const {
     float speed;
     if (motion) {
         float scale = m_increaseScale;
-        float base = motion->m_pitchingSpeed;
+        float base = motion->m_turnSpeeds.x;
         speed = base + m_pitchingSpeedIncrease * scale;
     } else {
         speed = 0.0f;
@@ -2667,7 +2657,7 @@ inline float CCreature::MovingSpeed() const {
     float speed;
     if (motion) {
         float scale = m_increaseScale;
-        float base = motion->m_movingSpeed;
+        float base = motion->m_forwardSpeed;
         speed = base + m_movingSpeedIncrease * scale;
     } else {
         speed = 0.0f;

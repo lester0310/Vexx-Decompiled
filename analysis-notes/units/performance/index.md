@@ -3,7 +3,7 @@ unit: game/performance
 symbol: performance
 status: matched
 score: 21/21
-updated: 2026-12-22
+updated: 2026-12-26
 levers: [static-init-table, nested-accessor-diamond, builtin-new, copy-member-not-constant]
 ---
 
@@ -27,6 +27,10 @@ levers: [static-init-table, nested-accessor-diamond, builtin-new, copy-member-no
   through `s`, not `c`.
 - 2026-12-22: the unit owns `.rodata` 0x8026F210-0x8026F340 and `.bss` 0x8030AB48-0x8030AC28, both equal to retail.
   `verify_unit.py --all` -> `21/21`, `asmcheck.py` 0, `main.dol` SHA-1 OK.
+- 2026-12-26: rewritten on real classes: `CPerformance`, `CPerformanceStream`, `CPerformanceSnapShot` (`performance.hpp`) and the shared `CActor`. No raw offsets are left. The names of 13 members come from the
+  property table. `CActorMotion` and `CGroundStepper` moved to `actor_motion.hpp`; its member names are from the property table of that class, and three other forms of the two classes are gone. The constructor is exact only when
+  it reads its constants like variables and sets `m_sample` and `m_fall` through a reference (each one alone: 11 to 25 of 68 different). Still 21/21.
+- `CPortal::GetAttachedActor` (0x801299E4) and `CPlayerObject::SpeedUsedToDetermineWalkingMode` are wrong names here: the first is `CPerformance::StreamOffset`, the second returns `m_abortWith`.
 
 ## Blockers
 

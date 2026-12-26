@@ -69,7 +69,7 @@ void CBoulderDasher::EnterAttackMode() {
     vector3 way(to.x, Position().y, to.z);
     way -= Position();
     vector3 velocity;
-    FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(&velocity, way, 0.5f, Motion()->m_attackHeight, gravity);
+    FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(&velocity, way, 0.5f, Motion()->m_jumpHeight, gravity);
     SetVelocity(this, velocity);
     m_alsoIgnores |= 0x20;
     m_collidesWith &= ~8;

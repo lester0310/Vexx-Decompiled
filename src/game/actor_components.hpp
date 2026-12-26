@@ -18,6 +18,7 @@ public:
     static void* operator new(unsigned int size);
     static void operator delete(void* object);
 };
+#include "game/actor_motion.hpp"
 
 // Owns an object made with new. INFERRED: the name.
 template <class T>
@@ -49,6 +50,7 @@ class ActorRef {
 public:
     CActor* Link(CActor* actor) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
     CActor* operator->() const __asm__("__rf__17safe_ptrCFv");
+    CActor& operator*() const __asm__("__ml__17safe_ptrCFv");
     CActor* Get() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
     CActor* operator()() const __asm__("__cl__Ct8safe_ptr1Z6CActor");
 
@@ -320,7 +322,7 @@ public:
 #include "game/collision_record.hpp"
 class CCollisionResponse {
 public:
-    CCollisionResponse() : m_isBlocked(1), m_flags(0), m_mode(4), m_hasVelocity(0) {}
+    CCollisionResponse(int tries = 4) : m_isBlocked(1), m_flags(0), m_mode(tries), m_hasVelocity(0) {}
 
     int m_isBlocked;     // 0
     int m_flags;         // 4
@@ -536,6 +538,7 @@ class CActorSpecialties : public CGameClassAllocator {
 public:
     CActorSpecialties();
     ~CActorSpecialties();
+    CGroundStepper* Stepper() const { return m_stepper; }
     CPathFollower* PathFollower() const { return m_pathFollower; }
     CBounceBehaviour* Bouncer() const { return m_bouncer; }
     CDamageBehaviour* Damager() const { return m_damager; }
@@ -543,7 +546,7 @@ public:
     CPlatformBehaviour* Platform() const { return m_platform; }
 
     vector3* m_spinPeriods;           // 4: the time of one turn around each axis (AddSpinPeriods)
-    void* m_stepper;                  // 8: CGroundStepper
+    CGroundStepper* m_stepper;        // 8: CActor::UseStep
     CGroundInfo* m_groundInfo;        // 12
     CBehaviours* m_behaviours;        // 16
     int unknown20;

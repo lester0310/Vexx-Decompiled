@@ -65,8 +65,8 @@ void CFlopper::AdvanceAttackMode(float) {
         ResetTargets();
         SetMode(15);
     } else if (!(m_ignorePlayerTimeLeft > 0.0f) && HitStunLeft(player) < 0.0001f && !IsDead(player)
-        && Absolute(Position().y - player->Position().y) <= Motion()->m_attackHeight) {
-        static float farthest = Motion()->m_attackReach * Motion()->m_attackReach;
+        && Absolute(Position().y - player->Position().y) <= Motion()->m_jumpHeight) {
+        static float farthest = Motion()->m_jumpDistance * Motion()->m_jumpDistance;
         static float nearest = farthest - 0.5f;
         const float touching = 0.25f;
         const float close = 2.5f;

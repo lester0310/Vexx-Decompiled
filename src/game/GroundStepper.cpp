@@ -9,22 +9,10 @@ extern const float lbl_8026C254; // 70 degrees
 float x_cos__Ff(float);
 }
 
-class CGroundStepper : public CGameClassAllocator {
-public:
-    CGroundStepper();
-    void SetMaxStepSlope(float angle);
-
-private:
-    int m_state;          // 4
-    float m_values[3];    // 8
-    float m_slope;        // 20
-    float m_slopeCosine;  // 24
-};
-
-CGroundStepper::CGroundStepper() : m_state(0) {
-    m_values[0] = lbl_8026C250;
-    m_values[1] = lbl_8026C250;
-    m_values[2] = lbl_8026C250;
+CGroundStepper::CGroundStepper() : m_isUsed(0) {
+    m_up = lbl_8026C250;
+    m_down = lbl_8026C250;
+    m_height = lbl_8026C250;
     SetMaxStepSlope(lbl_8026C254);
 }
 

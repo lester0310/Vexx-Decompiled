@@ -89,8 +89,8 @@ extern "C" const CProperty MemberProperties__11CHobbleTrod[] = {
 // 0x801D4E28 (176 bytes)
 int CHobbleTrod::CheckForBackToCliff() const {
     const float depth = 0.2f;
-    static float distance = Motion()->unknown40;
-    static float height = Motion()->unknown36;
+    static float distance = Motion()->m_wallHeight;
+    static float height = Motion()->m_stepHeight;
     vector3 back = BackwardInWorld();
     return CliffCheckSphereCast(back, distance, depth, height, 0.0f);
 }

@@ -271,8 +271,8 @@ void CMummyBall::Update(float time) {
         }
     }
     if (ModeId() == 0) return;
-    float distance = Motion()->unknown40;
-    float radius = Motion()->unknown36;
+    float distance = Motion()->m_wallHeight;
+    float radius = Motion()->m_stepHeight;
     vector3 direction = m_position;
     SubtractFlat(direction, m_lastPosition);
     NormalizeOnly(direction);
@@ -303,7 +303,7 @@ inline void RotateX(matrix4& matrix, float angle) {
 const matrix4& CMummyBall::RenderMatrix(matrix4& matrix) const {
     if (fn_801555B4(_g_JinxedGame) == 0) {
         if (ModeId() != 0)
-            m_rollAngle -= Motion() ? Motion()->m_pitchingSpeed : 0.17453292f;
+            m_rollAngle -= Motion() ? Motion()->m_turnSpeeds.x : 0.17453292f;
         else
             m_rollAngle = 0.0f;
         if (m_rollAngle < -6.2831855f) m_rollAngle += 6.2831855f;

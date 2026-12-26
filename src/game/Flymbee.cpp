@@ -184,7 +184,7 @@ void CFlink::EnterAttackMode() {
     BeginDangling__13CPlayerObjectFP6CActori(Player(this), this, 1);
     Player(this)->RemovePublicSetting(static_cast<PublicSettingType>(0x40000));
     m_liftTime = -1.0f;
-    m_speed = Motion()->m_movingSpeed;
+    m_speed = Motion()->m_forwardSpeed;
     m_start = m_position;
 }
 

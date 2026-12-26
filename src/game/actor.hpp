@@ -555,7 +555,7 @@ public:
     CRechargingLinkCauses* m_rechargingLinkCauses;  // 480
     OwnedPtr<CActorDrawInfo> m_drawInfo; // 484: AddDrawInfo
     int m_updateInfo[3];                 // 488: CActorUpdateInfo
-    void* m_motion;                      // 500: CActorMotion
+    CActorMotion* m_motion;              // 500
     OwnedPtr<CSounds> m_sounds;          // 504: LoadSound
     const CActorTypeInfo* m_typeInfo;    // 508: SetActorTypeInfo
     OwnedPtr<CActorHealth> m_health;     // 512: AddHealthInfo

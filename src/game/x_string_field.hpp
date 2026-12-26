@@ -1,6 +1,7 @@
 #ifndef GAME_X_STRING_FIELD_HPP
 #define GAME_X_STRING_FIELD_HPP
 // x_std::string for files that only read one, or that need its size as a field of another class.
+#ifndef GAME_X_STD_STRING_HPP  // it has the whole class
 namespace x_std {
 class string {
 public:
@@ -11,4 +12,6 @@ private:
     const char* data;
 };
 }
+#endif
+
 #endif
