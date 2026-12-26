@@ -167,8 +167,8 @@ int Get__17CCompiledTextPartCFRii(void* self, int* out, int index) {
     return ok;
 }
 
-// 0x8012DD28 (268 bytes): fn_8012DD28 — CCompiledTextPart::Get(short&, int).
-int fn_8012DD28(void* self, short* out, int index) {
+// 0x8012DD28 (268 bytes): Get__17CCompiledTextPartCFRsi — CCompiledTextPart::Get(short&, int).
+int Get__17CCompiledTextPartCFRsi(void* self, short* out, int index) {
     int ok = 1;
     switch (((int*)self)[1]) {
     case 5: {
@@ -216,8 +216,8 @@ int fn_8012DD28(void* self, short* out, int index) {
     return ok;
 }
 
-// 0x8012DE34 (248 bytes): fn_8012DE34 — CCompiledTextPart::Get(signed char&, int).
-int fn_8012DE34(void* self, signed char* out, int index) {
+// 0x8012DE34 (248 bytes): Get__17CCompiledTextPartCFRSci — CCompiledTextPart::Get(signed char&, int).
+int Get__17CCompiledTextPartCFRSci(void* self, signed char* out, int index) {
     int ok = 1;
     switch (((int*)self)[1]) {
     case 5: {
@@ -265,8 +265,8 @@ int fn_8012DE34(void* self, signed char* out, int index) {
     return ok;
 }
 
-// 0x8012DF2C (268 bytes): fn_8012DF2C — CCompiledTextPart::Get(unsigned short&, int).
-int fn_8012DF2C(void* self, unsigned short* out, int index) {
+// 0x8012DF2C (268 bytes): Get__17CCompiledTextPartCFRUsi — CCompiledTextPart::Get(unsigned short&, int).
+int Get__17CCompiledTextPartCFRUsi(void* self, unsigned short* out, int index) {
     int ok = 1;
     switch (((int*)self)[1]) {
     case 5: {
@@ -314,8 +314,8 @@ int fn_8012DF2C(void* self, unsigned short* out, int index) {
     return ok;
 }
 
-// 0x8012E038 (248 bytes): fn_8012E038 — CCompiledTextPart::Get(unsigned char&, int).
-int fn_8012E038(void* self, unsigned char* out, int index) {
+// 0x8012E038 (248 bytes): Get__17CCompiledTextPartCFRUci — CCompiledTextPart::Get(unsigned char&, int).
+int Get__17CCompiledTextPartCFRUci(void* self, unsigned char* out, int index) {
     int ok = 1;
     switch (((int*)self)[1]) {
     case 5: {
@@ -365,8 +365,8 @@ int fn_8012E038(void* self, unsigned char* out, int index) {
 extern void x_format__Q25x_std6stringFPCce(void*, const char*, ...);
 extern const char lbl_80270028[];
 
-// 0x8012E130 (324 bytes): fn_8012E130 — CCompiledTextPart::Get(x_std::string&).
-int fn_8012E130(void* self, void* out) {
+// 0x8012E130 (324 bytes): Get__17CCompiledTextPartCFRQ25x_std6string — CCompiledTextPart::Get(x_std::string&).
+int Get__17CCompiledTextPartCFRQ25x_std6string(void* self, void* out) {
     int ok = 0;
     switch (((int*)self)[1]) {
     case 11:

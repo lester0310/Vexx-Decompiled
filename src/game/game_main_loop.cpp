@@ -81,7 +81,7 @@ extern "C" { void* __ct__9CMaterialFPCc(void*, void*); }
 extern "C" { void* __nw__17CActorModeDetailsFUi(unsigned int); }
 extern "C" { void* __ct__17CActorModeDetailsFv(void*); }
 extern "C" { void fn_8015971C(); }
-extern "C" { void fn_80057438(void*); void CreatePredefinedEvent__10CLinkEventFPCc(void*); void CreatePredefinedConditional__16CLinkConditionalFPCc(void*); void fn_80050268(void*, int); void fn_802222A4(void*); }
+extern "C" { void CreatePredefinedCause__10CLinkCauseFPCc(void*); void CreatePredefinedEvent__10CLinkEventFPCc(void*); void CreatePredefinedConditional__16CLinkConditionalFPCc(void*); void fn_80050268(void*, int); void fn_802222A4(void*); }
 
 class CGame {
 public:
@@ -1666,7 +1666,7 @@ void Print__5CGameCFPCcii() {
 
 extern "C" {
 // 0x80043544 (36 bytes): CreateLinkCause__5CGameFPCc
-void CreateLinkCause__5CGameFPCc(void*, void* p) { fn_80057438(p); }
+void CreateLinkCause__5CGameFPCc(void*, void* p) { CreatePredefinedCause__10CLinkCauseFPCc(p); }
 }
 
 extern "C" {

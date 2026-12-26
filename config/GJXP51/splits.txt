@@ -1349,56 +1349,11 @@ game/CollisionGeometry.cpp:
 	.text       start:0x8011B3A8 end:0x8011D718
 	.rodata     start:0x8026DDDC end:0x8026DEC8
 
-game/collision_octree_records.cpp:
-	.text       start:0x8011D718 end:0x8011DAD4
-	.rodata     start:0x8026DF3C end:0x8026DF44
-
-game/collision_octree_might_touch.cpp:
-	.text       start:0x8011DAD4 end:0x8011DF38
-	.rodata     start:0x8026DF44 end:0x8026DF48
-
-game/collision_octree_leaf.cpp:
-	.text       start:0x8011DF38 end:0x8011E05C
-	.rodata     start:0x8026DF48 end:0x8026DF50
-
-game/collision_octree_touches_ray.cpp:
-	.text       start:0x8011E05C end:0x8011E4E4
-	.rodata     start:0x8026DF50 end:0x8026DF58
-
-game/collision_octree_load_faces.cpp:
-	.text       start:0x8011E4E4 end:0x8011E6D8
-
-game/collision_octree_load_face_lists.cpp:
-	.text       start:0x8011E6D8 end:0x8011E8DC
-
-game/collision_octree_load_nodes.cpp:
-	.text       start:0x8011E8DC end:0x8011ECA0
-
-game/collision_octree_load.cpp:
-	.text       start:0x8011ECA0 end:0x8011F1C8
-
-game/collision_octree_unload.cpp:
-	.text       start:0x8011F1C8 end:0x8011F39C
-
-game/collision_octree_traverse.cpp:
-	.text       start:0x8011F39C end:0x8011F680
-	.rodata     start:0x8026E0C4 end:0x8026E0C8
-
-game/collision_octree_query.cpp:
-	.text       start:0x8011F680 end:0x80120284
-	.rodata     start:0x8026E0C8 end:0x8026E0DC
-
-game/collision_octree_ray_collision.cpp:
-	.text       start:0x80120284 end:0x801213C0
-	.rodata     start:0x8026E0E4 end:0x8026E0F0
-
-game/collision_octree_sphere_collision.cpp:
-	.text       start:0x801213C0 end:0x80121D98
-	.rodata     start:0x8026E0FC end:0x8026E108
-
-game/collision_octree.cpp:
-	.text       start:0x80121D98 end:0x8012223C
-	.rodata     start:0x8026E134 end:0x8026E140
+game/CollisionOctree.cpp:
+	.text       start:0x8011D718 end:0x8012223C
+	.rodata     start:0x8026DEC8 end:0x8026E140
+	.data       start:0x802A6478 end:0x802A64BC
+	.bss        start:0x8030A114 end:0x8030A468
 
 game/CollisionPart.cpp:
 	.text       start:0x8012223C end:0x80122848

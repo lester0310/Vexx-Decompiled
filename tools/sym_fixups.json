@@ -7514,22 +7514,6 @@
    "SetResourceCallback__40TResourceManager<Q25Morph12CMorphStream>F39TResourceHandle<Q25Morph12CMorphStream>PFPv_vPv"
   ]
  ],
- "collision_octree_load.o": [
-  [
-   "Load__16CCollisionOctreeP3Iff",
-   "CCollisionOctree::Load"
-  ],
-  [
-   "push_back__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FRCP9CMaterial",
-   "push_back__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FRCP9CMaterial"
-  ]
- ],
- "collision_octree.o": [
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ]
- ],
  "resource_pak_manager.o": [
   [
    "CDebugI_PrintToScreen_802269B0",
@@ -8272,8 +8256,8 @@
    "fn_801E69A0"
   ],
   [
-   "fn_801E6B1C__17CDialogBackground",
-   "fn_801E6B1C"
+   "Render__17CDialogBackground",
+   "Render__17CDialogBackgroundFv"
   ],
   [
    "fn_801E4AC4__10CGeneratorR15CTextFileParser",
@@ -8288,20 +8272,6 @@
   [
    "ScreenHeight__C5CGame",
    "CGame::ScreenHeight"
-  ]
- ],
- "collision_octree_unload.o": [
-  [
-   "_._11COctreeNode",
-   "__dt__37COneWayOctree<20CCollisionOctreeNode>Fv"
-  ],
-  [
-   "_._13CMaterialList",
-   "__dt__10CMaterialsFv"
-  ],
-  [
-   "__dt__37COneWayOctree_20CCollisionOctreeNode_Fv",
-   "__dt__37COneWayOctree<20CCollisionOctreeNode>Fv"
   ]
  ],
  "camera_behavior_follow.o": [
@@ -8528,24 +8498,6 @@
   [
    "pop_back__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__Fv",
    "pop_back__Q25x_std106vector<PQ217CSimpleAnimations14CAnimationInfo,Q25x_std49allocator<PQ217CSimpleAnimations14CAnimationInfo>>Fv"
-  ]
- ],
- "collision_octree_load_nodes.o": [
-  [
-   "_._11COctreeNode",
-   "__dt__37COneWayOctree<20CCollisionOctreeNode>Fv"
-  ],
-  [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
-   "__dt__37COneWayOctree_20CCollisionOctreeNode_Fv",
-   "__dt__37COneWayOctree<20CCollisionOctreeNode>Fv"
-  ],
-  [
-   "ChangeChild__37COneWayOctree_20CCollisionOctreeNode_F7COctantP37COneWayOctree_20CCollisionOctreeNode_",
-   "ChangeChild__37COneWayOctree<20CCollisionOctreeNode>F7COctantP37COneWayOctree<20CCollisionOctreeNode>"
   ]
  ],
  "snapshot_effect.o": [
@@ -10662,44 +10614,6 @@
   [
    "reserve__Q25x_std6stringUi",
    "reserve__Q25x_std6stringFUi"
-  ]
- ],
- "collision_octree_load_faces.o": [
-  [
-   "LoadFaces__15CollisionOctreeR7IffFile",
-   "LoadFaces__16CCollisionOctreeFP3Iff"
-  ],
-  [
-   "chunkLength__7IffFile",
-   "chunkLength__3IffFv"
-  ],
-  [
-   "readS32__7IffFilePii",
-   "readS32_pointer"
-  ],
-  [
-   "readBytes__7IffFilePvi",
-   "readS32__3IffFPii"
-  ],
-  [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
-   "fill__H1ZP4Face_PX01T0RCX01_v",
-   "fn_802477C8"
-  ],
-  [
-   "Touch__10PackedFace",
-   "fn_80247728"
-  ],
-  [
-   "Load__4FaceRC10PackedFacePC6Vertex",
-   "Load__Q215CollisionOctree5CFaceFRCQ220CCollisionFileFormat11CFaceFormatPC7vector3"
-  ],
-  [
-   "LogWarning__5CGamePCce",
-   "LogWarning__5CGameFPCce"
   ]
  ],
  "collision.o": [
@@ -21524,26 +21438,6 @@
   [
    "FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_",
    "FirstFluidRegion__7CRegionFRC23CQuickVector<P7CRegion>"
-  ]
- ],
- "collision_octree_query.o": [
-  [
-   "FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree_20CCollisionOctreeNode_RC11CSphereCastRCQ212Intersection4CBox",
-   "FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree<20CCollisionOctreeNode>RC11CSphereCastRCQ212Intersection4CBox"
-  ],
-  [
-   "ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree_20CCollisionOctreeNode_",
-   "ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree<20CCollisionOctreeNode>"
-  ]
- ],
- "collision_octree_traverse.o": [
-  [
-   "FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree_20CCollisionOctreeNode_RC11CSphereCastRCQ212Intersection4CBox",
-   "FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree<20CCollisionOctreeNode>RC11CSphereCastRCQ212Intersection4CBox"
-  ],
-  [
-   "ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree_20CCollisionOctreeNode_",
-   "ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree<20CCollisionOctreeNode>"
   ]
  ],
  "enemies_creature_mode_speeds.o": [
@@ -35285,23 +35179,23 @@
   ],
   [
    "Update__12CHealthMeterf",
-   "fn_8015AF68"
+   "Update__12CHealthMeterFf"
   ],
   [
    "Render__12CHealthMeter",
-   "fn_8015B634"
+   "Render__12CHealthMeterFv"
   ],
   [
-   "fn_8015BC3C__12CHealthMeterf",
-   "fn_8015BC3C"
+   "UpdateBubbles__12CHealthMeterf",
+   "UpdateBubbles__12CHealthMeterFf"
   ],
   [
-   "fn_8015BE34__12CHealthMeter",
-   "fn_8015BE34"
+   "StartNewBubble__12CHealthMeter",
+   "StartNewBubble__12CHealthMeterFv"
   ],
   [
-   "fn_8015C108__C12CHealthMeterPCcPC6CLevelfffff",
-   "fn_8015C108"
+   "RenderNumber__C12CHealthMeterPCcPC6CLevelfffff",
+   "RenderNumber__12CHealthMeterCFPCcPC6CLevelfffff"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -35309,23 +35203,23 @@
   ],
   [
    "_._12CHealthMeter",
-   "fn_8015C3AC"
+   "__dt__12CHealthMeterFv"
   ],
   [
-   "fn_8015C440__C12CHealthMeterPfT1",
-   "fn_8015C440"
+   "GetDrowningInfo__C12CHealthMeterRfT1",
+   "GetDrowningInfo__12CHealthMeterCFRfRf"
   ],
   [
-   "fn_8015C4D8__12CHealthMeter",
-   "fn_8015C4D8"
+   "Dismiss__12CHealthMeter",
+   "Dismiss__12CHealthMeterFv"
   ],
   [
    "Show__12CHealthMeteri",
    "Show__12CHealthMeterFi"
   ],
   [
-   "fn_8015C534__12CHealthMeter",
-   "fn_8015C534"
+   "LockOn__12CHealthMeter",
+   "LockOn__12CHealthMeterFv"
   ],
   [
    "_GLOBAL_.I.lbl_80275180",
@@ -35904,7 +35798,7 @@
   ],
   [
    "Render__17CInventoryCounter",
-   "fn_8015CB8C"
+   "Render__17CInventoryCounterFv"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -36997,8 +36891,8 @@
    "__ct__12CHealthMeterFv"
   ],
   [
-   "fn_8015C534__12CHealthMeter",
-   "fn_8015C534"
+   "LockOn__12CHealthMeter",
+   "LockOn__12CHealthMeterFv"
   ],
   [
    "Flags__C6CLevel",
@@ -37045,8 +36939,8 @@
    "Hide__14CLetterBoxBarsFv"
   ],
   [
-   "fn_8015C4D8__12CHealthMeter",
-   "fn_8015C4D8"
+   "Dismiss__12CHealthMeter",
+   "Dismiss__12CHealthMeterFv"
   ],
   [
    "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
@@ -43989,6 +43883,267 @@
   [
    "_vt.33CLinkEventToApplyJinxAttackDamage",
    "__vt__33CLinkEventToApplyJinxAttackDamage",
+   "vtable"
+  ]
+ ],
+ "CollisionOctree.o": [
+  [
+   "Load__Q215CollisionOctree5CFaceRCQ220CCollisionFileFormat11CFaceFormatPC7vector3",
+   "Load__Q215CollisionOctree5CFaceFRCQ220CCollisionFileFormat11CFaceFormatPC7vector3"
+  ],
+  [
+   "Load__20CCollisionOctreeNodeRCQ220CCollisionFileFormat17COctreeNodeFormatPPCQ215CollisionOctree5CFace",
+   "Load__20CCollisionOctreeNodeFRCQ220CCollisionFileFormat17COctreeNodeFormatPCQ215CollisionOctree5CFacePPCQ215CollisionOctree5CFace"
+  ],
+  [
+   "MightTouchMovingSphere__C20CCollisionOctreeNodeRC11CSphereCast",
+   "MightTouchMovingSphere__20CCollisionOctreeNodeCFRC11CSphereCast"
+  ],
+  [
+   "FindCollisionFromSphere__C20CCollisionOctreeNodeR10CCollisionRC11CSphereCast",
+   "FindCollisionFromSphere__20CCollisionOctreeNodeCFR10CCollisionRC11CSphereCast"
+  ],
+  [
+   "TouchesRay__C20CCollisionOctreeNodeRC7vector3T1",
+   "TouchesRay__20CCollisionOctreeNodeCFRC7vector3RC7vector3"
+  ],
+  [
+   "LoadFaces__16CCollisionOctreeP3Iff",
+   "LoadFaces__16CCollisionOctreeFP3Iff"
+  ],
+  [
+   "LoadFaceLists__16CCollisionOctreeP3Iff",
+   "LoadFaceLists__16CCollisionOctreeFP3Iff"
+  ],
+  [
+   "LoadOctreeNodes__16CCollisionOctreeP3Iff",
+   "LoadOctreeNodes__16CCollisionOctreeFP3Iff"
+  ],
+  [
+   "Load__16CCollisionOctreeP3Iff",
+   "CCollisionOctree::Load"
+  ],
+  [
+   "FindCollisionFromSphere__C16CCollisionOctreeR10CCollisionRC11CSphereCast",
+   "FindCollisionFromSphere__16CCollisionOctreeCFR10CCollisionRC11CSphereCast"
+  ],
+  [
+   "FindCollisionFromSphere__16CCollisionOctreeR10CCollisionPCt13COneWayOctree1Z20CCollisionOctreeNodeRC11CSphereCastRCQ212Intersection4CBox",
+   "FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree<20CCollisionOctreeNode>RC11CSphereCastRCQ212Intersection4CBox"
+  ],
+  [
+   "FindCachedCollisionFromSphere__16CCollisionOctreeR10CCollisionRC11CSphereCastRC26CCollisionOctreeCachedInfo",
+   "FindCachedCollisionFromSphere__16CCollisionOctreeFR10CCollisionRC11CSphereCastRC26CCollisionOctreeCachedInfo"
+  ],
+  [
+   "ListNodesTouchingBox__16CCollisionOctreeR26CCollisionOctreeCachedInfoPCt13COneWayOctree1Z20CCollisionOctreeNode",
+   "ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree<20CCollisionOctreeNode>"
+  ],
+  [
+   "FindCollisionWithRay__CQ215CollisionOctree5CFaceR10CCollisionRC7vector3T2",
+   "FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7vector3"
+  ],
+  [
+   "FindCollisionFromSphere__CQ215CollisionOctree5CFaceR10CCollisionRC11CSphereCast",
+   "FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSphereCast"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_80121D98"
+  ],
+  [
+   "UseCachedNodes__C16CCollisionOctreei",
+   "UseCachedNodes__16CCollisionOctreei"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8026DEC8",
+   "fn_801221E4",
+   "ctor"
+  ],
+  [
+   "_GLOBAL_.D.lbl_8026DEC8",
+   "fn_80122210",
+   "dtor"
+  ],
+  [
+   "_15CollisionOctree.m_NonCollidingFaceFlags",
+   "lbl_802A6478"
+  ],
+  [
+   "_15CollisionOctree.m_DebugCountForSphereOctreeCast",
+   "m_DebugCountForSphereOctreeCast__15CollisionOctree"
+  ],
+  [
+   "_16CCollisionOctree.m_MemoryUsedByAll",
+   "lbl_8030A114"
+  ],
+  [
+   "_15CollisionOctree.m_DebugCountForRayOctreeCast",
+   "lbl_802A6480"
+  ],
+  [
+   "_15CollisionOctree.m_DebugCountForRayFaceCast",
+   "lbl_802A6488"
+  ],
+  [
+   "_15CollisionOctree.m_DebugCountForEarlyOutRayCast",
+   "lbl_802A648C"
+  ],
+  [
+   "_15CollisionOctree.m_DebugCountForSphereFaceCast",
+   "lbl_802A6490"
+  ],
+  [
+   "_15CollisionOctree.m_DebugCountForEarlyOutSphereCast",
+   "lbl_802A6494"
+  ],
+  [
+   "_15CollisionOctree.m_DebugCountForSphereEdgeCheck",
+   "lbl_802A6498"
+  ],
+  [
+   "_15CollisionOctree.m_DebugCountForSphereVertexCheck",
+   "lbl_802A649C"
+  ],
+  [
+   "exitForm__3Iff",
+   "exitForm__3IffPointer"
+  ],
+  [
+   "exitChunk__3Iff",
+   "exitChunk__3IffFv"
+  ],
+  [
+   "seekForm__3IffPCci",
+   "seekForm__3IffFPCci"
+  ],
+  [
+   "seekChunk__3IffPCci",
+   "seekChunk__3IffFPCci"
+  ],
+  [
+   "seekFirstChunk__3IffPCci",
+   "seekFirstChunk__3IffFPCci"
+  ],
+  [
+   "seekNextChunk__3IffPCci",
+   "seekNextChunk__3IffFPCci"
+  ],
+  [
+   "chunkLength__3Iff",
+   "chunkLength__3IffFv"
+  ],
+  [
+   "readS32__3IffPii",
+   "readS32_pointer"
+  ],
+  [
+   "readF32__3IffPfi",
+   "readF32_pointer"
+  ],
+  [
+   "readMisc__3IffPvi",
+   "readS32__3IffFPii"
+  ],
+  [
+   "readString__3IffPci",
+   "readString__3IffFPci"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "fill__H1ZPQ215CollisionOctree5CFace_5x_stdPX01T1RCX01_v",
+   "fn_802477C8"
+  ],
+  [
+   "min__H1Zi_5x_stdRCX01T1_RCX01",
+   "fn_8022F1F8"
+  ],
+  [
+   "__t13COneWayOctree1Z20CCollisionOctreeNode",
+   "fn_802477E8"
+  ],
+  [
+   "ChangeChild__t13COneWayOctree1Z20CCollisionOctreeNode7COctantPt13COneWayOctree1Z20CCollisionOctreeNode",
+   "ChangeChild__37COneWayOctree<20CCollisionOctreeNode>F7COctantP37COneWayOctree<20CCollisionOctreeNode>"
+  ],
+  [
+   "__20CPlainTextFileParserPCc",
+   "__ct__20CPlainTextFileParserFPCc"
+  ],
+  [
+   "Load__20CPlainTextFileParserPci",
+   "Load__20CPlainTextFileParserFPCci"
+  ],
+  [
+   "GetNext__20CPlainTextFileParser",
+   "GetNext__20CPlainTextFileParserFv"
+  ],
+  [
+   "__10CMaterials",
+   "__ct__10CMaterialsFv"
+  ],
+  [
+   "push_back__Q25x_stdt6vector2ZP9CMaterialZQ25x_stdt9allocator1ZP9CMaterialRCP9CMaterial",
+   "push_back__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FRCP9CMaterial"
+  ],
+  [
+   "_._20CPlainTextFileParser",
+   "__dt__20CPlainTextFileParserFv"
+  ],
+  [
+   "DeleteChildren__t13COneWayOctree1Z20CCollisionOctreeNode",
+   "fn_80247928"
+  ],
+  [
+   "_._t13COneWayOctree1Z20CCollisionOctreeNode",
+   "__dt__37COneWayOctree<20CCollisionOctreeNode>Fv"
+  ],
+  [
+   "_._10CMaterials",
+   "__dt__10CMaterialsFv"
+  ],
+  [
+   "Enclose__Q212Intersection4CBoxRC11CSphereCast",
+   "Enclose__Q212Intersection4CBoxFRC11CSphereCast"
+  ],
+  [
+   "LogWarning__5CGamePCce",
+   "LogWarning__5CGameFPCce"
+  ],
+  [
+   "Reset__10CCollisionPCQ212Intersection8CContactPCQ210CCollision5CFace",
+   "Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace"
+  ],
+  [
+   "MovingSphereCollidesWithLine__12IntersectionRQ212Intersection23CSphereToSegmentContactRC7vector3T2fT2T2",
+   "MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3fRC7vector3RC7vector3"
+  ],
+  [
+   "MovingSphereCollidesWithPoint__12IntersectionRQ212Intersection8CContactRC7vector3T2fT2",
+   "MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3"
+  ],
+  [
+   "__Q29Rendering28CBufferedLineSegmentVertexes",
+   "fn_8012595C"
+  ],
+  [
+   "_._Q29Rendering28CBufferedLineSegmentVertexes",
+   "__dt__Q29Rendering28CBufferedLineSegmentVertexesFv"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "FacesWithoutNormal",
+   "lbl_802A64B8"
+  ],
+  [
+   "_vt.16CCollisionOctree",
+   "_vt.16CCollisionOctree",
    "vtable"
   ]
  ]

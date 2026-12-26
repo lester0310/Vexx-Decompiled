@@ -34,7 +34,7 @@ public:
     void readU32(unsigned int* to, int count);
     void readU64(unsigned long long* to, int count);
     void readF32(float* to, int count);
-    int readString(char* to, int count);
+    void readString(char* to, int count);
     int readMisc(void* to, int size);
     int chunkLength();
     static const char* u32ToString(unsigned int id);

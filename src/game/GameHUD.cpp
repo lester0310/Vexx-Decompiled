@@ -68,12 +68,12 @@ void CGameHUD::SetHudProxy(CActor* proxy) {
         if (m_hearts) m_hearts->fn_8015CE28();
         if (m_fragments) m_fragments->fn_8015CE28();
         if (m_shards) m_shards->fn_8015CE28();
-        if (m_healthMeter) m_healthMeter->fn_8015C534();
+        if (m_healthMeter) m_healthMeter->LockOn();
     } else {
         if (m_hearts) m_hearts->fn_8015CDF4(0);
         if (m_fragments) m_fragments->fn_8015CDF4(0);
         if (m_shards) m_shards->fn_8015CDF4(0);
-        if (m_healthMeter) m_healthMeter->fn_8015C4D8();
+        if (m_healthMeter) m_healthMeter->Dismiss();
     }
 }
 
@@ -174,7 +174,7 @@ inline void CGameHUD::DismissCounters(int isNow) {
     if (m_hearts) m_hearts->fn_8015CDF4(isNow);
     if (m_fragments) m_fragments->fn_8015CDF4(isNow);
     if (m_shards) m_shards->fn_8015CDF4(isNow);
-    if (m_healthMeter) m_healthMeter->fn_8015C4D8();
+    if (m_healthMeter) m_healthMeter->Dismiss();
     if (m_powerBar) m_powerBar->fn_8015EE2C(0.1f);
 }
 

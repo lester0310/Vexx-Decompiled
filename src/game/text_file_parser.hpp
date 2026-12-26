@@ -34,6 +34,7 @@ public:
     void CutAt(unsigned int length) { RemoveLast(reinterpret_cast<const int*>(data)[-2] - length); }
     void ToLower() __asm__("x_to_lower__Q25x_std6stringFv");
     void Resize(unsigned int length) __asm__("x_resize__Q25x_std6stringFUi");
+    void Reserve(unsigned int length) __asm__("reserve__Q25x_std6stringFUi");
     char* Data() __asm__("x_data__Q25x_std6stringFv");
     void Delete() __asm__("Delete__Q25x_std6stringFv");
 };
@@ -112,11 +113,11 @@ public:
     int Get(double& value, int index) const __asm__("fn_8012E2C8");
     int Get(float& value, int index) const __asm__("fn_8012E310");
     int Get(int& value, int index) const __asm__("Get__17CCompiledTextPartCFRii");
-    int Get(short& value, int index) const __asm__("fn_8012DD28");
-    int Get(signed char& value, int index) const __asm__("fn_8012DE34");
-    int Get(unsigned short& value, int index) const __asm__("fn_8012DF2C");
-    int Get(unsigned char& value, int index) const __asm__("fn_8012E038");
-    int Get(x_std::string& value) const __asm__("fn_8012E130");
+    int Get(short& value, int index) const __asm__("Get__17CCompiledTextPartCFRsi");
+    int Get(signed char& value, int index) const __asm__("Get__17CCompiledTextPartCFRSci");
+    int Get(unsigned short& value, int index) const __asm__("Get__17CCompiledTextPartCFRUsi");
+    int Get(unsigned char& value, int index) const __asm__("Get__17CCompiledTextPartCFRUci");
+    int Get(x_std::string& value) const __asm__("Get__17CCompiledTextPartCFRQ25x_std6string");
     int GetNext(x_std::string& value, int& position) const __asm__("GetNext__17CCompiledTextPartCFRQ25x_std6stringRi");
     int GetBoolean(int& value) const __asm__("GetBoolean__17CCompiledTextPartCFRi");
     int GetInteger(int& value, int index) const __asm__("GetInteger__17CCompiledTextPartCFRii");

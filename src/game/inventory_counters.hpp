@@ -16,7 +16,7 @@ public:
     CInventoryCounter(const char* fileName);
     virtual ~CInventoryCounter();        // 1
     virtual void Update(float time);     // 2
-    virtual void Render();               // 3: fn_8015CB8C
+    virtual void Render();               // 3: Render__17CInventoryCounterFv
     virtual void fn_8015CDF4(int isNow); // 8: hides the counter
     virtual void fn_8015CE28();          // 9
     virtual int ValueToShow() = 0;       // 10

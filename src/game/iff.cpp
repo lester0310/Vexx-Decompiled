@@ -338,7 +338,7 @@ inline void Iff::readU64(unsigned long long* to, int count) { readMisc(to, count
 
 inline void Iff::readF32(float* to, int count) { readMisc(to, count * sizeof(float)); }
 
-inline int Iff::readString(char* to, int count) { return readMisc(to, count * sizeof(char)); }
+inline void Iff::readString(char* to, int count) { readMisc(to, count * sizeof(char)); }
 
 int Iff::readMisc(void* to, int size) {
     if (nodes[current].length != kForm) {
