@@ -16,7 +16,7 @@ extern "C" {
 void SMEM_StackPushMarker__Fv();
 void* SMEM_StackAlloc__Fi(int);
 void SMEM_StackPopToMarker__Fv();
-void* __nwa__FUiPCci(unsigned);
+void* __nwa__FUi(unsigned);
 }
 struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { a = w; b = z; g = y; r = x; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
 struct AlphaTri { char field0[4]; char points[96]; char normals[52]; int matrix; };
@@ -66,9 +66,9 @@ extern const char lbl_8026A6D8[] = "WARNING: TOO MANY ALPHA TRIANGLES IN THIS SC
 
 // 0x800F3958 CAlphaManager::CAlphaManager
 AlphaObject::AlphaObject() : count(0), matrixCount(0), blinking(0), highest(0) {
-    order = (int*)__nwa__FUiPCci(16384);
-    scratch = (int*)__nwa__FUiPCci(8192);
-    depths = (int*)__nwa__FUiPCci(65536);
+    order = (int*)__nwa__FUi(16384);
+    scratch = (int*)__nwa__FUi(8192);
+    depths = (int*)__nwa__FUi(65536);
     depth = 0;
     level = 0;
     savedCount[level] = count;

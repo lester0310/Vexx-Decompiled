@@ -2,7 +2,7 @@
 
 // Original fallback consumes the size in r3; other argument registers are not
 // initialized by these wrappers. Keep this observed call boundary explicit.
-extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUiPCci");
+extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUi");
 
 void *CGameClassAllocator::operator new(game_size_t size) VEXX_ALLOC_NOEXCEPT
 {

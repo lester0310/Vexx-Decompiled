@@ -1,7 +1,7 @@
 #include "actor_list.hpp"
 #include "safe_ptr_copy_impl.hpp"
 #include "placement.hpp"
-extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUiPCci");
+extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUi");
 #ifdef TARGET_GC
 class x_std_PlacementNewDummy;
 void *operator new(game_size_t, x_std_PlacementNewDummy *);

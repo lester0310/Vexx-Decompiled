@@ -3,7 +3,7 @@
 #include <limits>
 #include <new>
 #endif
-extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUiPCci");
+extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUi");
 
 extern "C" void fn_80159810(void *pointer)
 {

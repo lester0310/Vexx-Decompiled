@@ -29,7 +29,7 @@ enum { kInPak = 256 };       // x_bitmap::flags: the pixels belong to a PAK file
 
 extern "C" {
 void* __nw__FUi(unsigned int);
-void* __nwa__FUiPCci(unsigned int);
+void* __nwa__FUi(unsigned int);
 void __builtin_vec_delete(void*);
 void Reset__8x_bitmapFv(x_bitmap*);
 void* x_memcpy_pointer(void* to, const void* from, int size);
@@ -229,7 +229,7 @@ void HandleObjectDeletion__23CTextureResourceManagerFUi(CResourceManager* self, 
 // AllocateMemory of CTexturePAKFileData
 int fn_800AD5A0(CPAKFileData* self, int size) {
     if (self->data == 0) {
-        self->data = static_cast<char*>(__nwa__FUiPCci(size));
+        self->data = static_cast<char*>(__nwa__FUi(size));
         self->size = size;
     }
     return self->data != 0;

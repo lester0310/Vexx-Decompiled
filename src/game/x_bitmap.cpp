@@ -1288,3 +1288,9 @@ PixelFormatInfo DstFormat;
 char* SrcBitmap;
 char* DstBitmap;
 }
+
+// No code of the game reads these: the modes of functions that write and read a picture
+extern "C" {
+extern const char lbl_80270FD8[] = "wb";
+extern const char lbl_80270FDC[] = "rb";
+}

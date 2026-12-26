@@ -34,4 +34,11 @@ Wrong names corrected with it: 0x800B3A78 is `Iff::readMisc` (it had `readS32`),
 
 `GC_MaterialManager` (four tables) and `ps2_alpha_manager` (one) are done.
 
-Next: `x_memory` (4 units), `x_bitmap` with `x_init`, `SampleManager`.
+`x_files` library, from the string blocks (one for each original file) and the order of the PS2 build:
+
+- `x_memory_heap` has all five operators now; `allocator_debug_dispatch` is gone. `small_block` and `small_block_init` are one file.
+- `x_init` stays a file of its own. `x_init`, `x_math` and `x_plus` own their strings, and `x_math` owns the table of bit masks (0x8027106E).
+- Name corrected: `__nwa__FUiPCci` was at 0x801388B4, which only takes a size (`__nwa__FUi`); it belongs to 0x8013890C.
+- `SampleManager` is a file of its own since the earlier split (`audio_sample_manager`).
+
+Next: more function names (table slots that are left, and the order of functions between two known neighbours).

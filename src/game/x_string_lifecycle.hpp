@@ -14,7 +14,7 @@ struct StringBufferHeader {
 // its allocation has uint32 length/capacity words at data-8 and data-4.
 extern "C" {
 extern char *m_EmptyData__Q25x_std6string;
-void *__nwa__FUiPCci(unsigned int size);
+void *__nwa__FUi(unsigned int size);
 void __builtin_vec_delete(void *base);
 void Delete__Q25x_std6stringFv(void *object);
 void *__ct__Q25x_std6stringFRCQ25x_std6string(void *object, const void *source);

@@ -1456,30 +1456,28 @@ game/BoxCollisionPart.cpp:
 
 game/x_bitmap.cpp:
 	.text       start:0x80131610 end:0x801347B0
-	.rodata     start:0x802703D8 end:0x80270FD8
+	.rodata     start:0x802703D8 end:0x80270FE0
 	.data       start:0x802A6610 end:0x802A6630
 	.bss        start:0x8030AC2C end:0x8030AD24
 
 game/x_init.cpp:
 	.text       start:0x801347B0 end:0x80134800
+	.rodata     start:0x80270FE0 end:0x80271028
 
 game/x_math.cpp:
 	.text       start:0x80134800 end:0x801368EC
-	.rodata     start:0x80271090 end:0x802715A8
+	.rodata     start:0x80271028 end:0x802715A8
 	.data       start:0x802A6630 end:0x802A6650
 	.bss        start:0x8030AD28 end:0x8030AD38
 
 game/x_memory_heap.cpp:
-	.text       start:0x801368EC end:0x8013890C
-	.rodata     start:0x802715C8 end:0x80271C08
+	.text       start:0x801368EC end:0x80138964
+	.rodata     start:0x802715C8 end:0x80271BC0
 	.data       start:0x802A6664 end:0x802A6718
 	.bss        start:0x8030AD4C end:0x8030AEE0
 
-game/allocator_debug_dispatch.cpp:
-	.text       start:0x8013890C end:0x80138938
-
 game/x_qsort.cpp:
-	.text       start:0x80138938 end:0x80138D84
+	.text       start:0x80138964 end:0x80138D84
 	.bss        start:0x8030AEE0 end:0x8030AEF0
 
 game/x_memcpy.cpp:
@@ -1487,14 +1485,11 @@ game/x_memcpy.cpp:
 
 game/x_plus.cpp:
 	.text       start:0x80138EE4 end:0x80139F10
-	.rodata     start:0x80271C08 end:0x802722A0
+	.rodata     start:0x80271BC0 end:0x802722A0
 	.data       start:0x802A6718 end:0x802A671C
 
-game/small_block_init.cpp:
-	.text       start:0x80139F10 end:0x80139F78
-
 game/small_block.cpp:
-	.text       start:0x80139F78 end:0x8013A098
+	.text       start:0x80139F10 end:0x8013A098
 
 game/x_stdio.cpp:
 	.text       start:0x8013A098 end:0x8013AC50

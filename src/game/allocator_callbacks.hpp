@@ -26,7 +26,7 @@ void fn_801598C0(void *pointer);
 void *fn_80159910(void *context, unsigned int size);
 void *fn_80159970(void *context, unsigned int size, const char *tag, int detail);
 void fn_801599E0(void *context, void *pointer);
-void *fn_8013890C(unsigned int size, const char *tag, int detail);
+void *__nwa__FUiPCci(unsigned int size, const char *tag, int detail);
 void *fn_8024F6EC(void *pool, unsigned int total_size);
 void Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv(void *pool, void *allocation);
 }

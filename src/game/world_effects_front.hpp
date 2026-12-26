@@ -1220,7 +1220,7 @@ extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
 void* x_memset__FPvii(void*, int, int);
 void __builtin_vec_delete(void*);
 void __builtin_delete(void*);
-void* __nwa__FUiPCci(unsigned int);
+void* __nwa__FUi(unsigned int);
 void* __nw__FUi(unsigned int);
 void ENG_GetResolution__FRiRi(int&, int&);
 view* ENG_GetActiveView__Fv();

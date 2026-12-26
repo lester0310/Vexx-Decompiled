@@ -34,7 +34,7 @@ int vsprintf(char* buffer, const char* format, PlatformVaState* arguments);
 }
 void Print(const char* format, ...);  // prints one line of the statistics
 
-extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUiPCci");
+extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUi");
 #ifdef TARGET_GC
 extern const unsigned int &maximum_unsigned(const unsigned int &, const unsigned int &) __asm__("maximum_unsigned__FRCUiRCUi");
 extern int bucket_diagnostic(const char *, ...) __asm__("x_printf__FPCce");

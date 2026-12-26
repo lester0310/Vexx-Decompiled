@@ -98,7 +98,7 @@ extern "C" char* GetUncompressedData__Q221UncompressedAnimation6CCacheCFUiiPFPvi
 
 extern "C" {
 void* __nw__FUi(unsigned);
-void* __nwa__FUiPCci(unsigned);
+void* __nwa__FUi(unsigned);
 void __builtin_delete(void*);
 void __builtin_vec_delete(void*);
 CacheManager* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(
@@ -163,7 +163,7 @@ AnimationCache* __ct__Q221UncompressedAnimation6CCacheFUiUi(
     cache->recent = 0;
     cache->manager = 0;
     cache->stamp = 0;
-    CacheEntry* entries = static_cast<CacheEntry*>(__nwa__FUiPCci(capacity * sizeof(CacheEntry)));
+    CacheEntry* entries = static_cast<CacheEntry*>(__nwa__FUi(capacity * sizeof(CacheEntry)));
     CacheEntry* cursor = entries;
     for (unsigned i = capacity; i--; ++cursor) {
         cursor->key = 0;

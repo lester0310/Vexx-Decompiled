@@ -99,7 +99,7 @@ private:
 
 class x_std_PlacementNewDummy;
 void* operator new(unsigned int, x_std_PlacementNewDummy*);
-extern void* game_allocate_bytes(unsigned int size) __asm__("__nwa__FUiPCci");
+extern void* game_allocate_bytes(unsigned int size) __asm__("__nwa__FUi");
 
 namespace x_std {
 extern void (*x_std_deallocator_function)(void*);

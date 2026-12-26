@@ -1,5 +1,15 @@
 // Vexx (GJXP51) - x_math
-// Address: 0x80134800 - 0x801368EC, 31 functions.
+// Range: 0x80134800 - 0x801368EC, 31 functions. Owns .rodata 0x80271028-0x802715A8.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80271028[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80271054[] = "OS HALTED in DebugHalt()\n";
+// The bits of a float that stay when its last 0 to 16 bits are cleared
+extern const unsigned short kFractionMasks[] __asm__("bmask$218") = {
+    0xFFFF, 0xFFFE, 0xFFFC, 0xFFF8, 0xFFF0, 0xFFE0, 0xFFC0, 0xFF80, 0xFF00, 0xFE00, 0xFC00, 0xF800, 0xF000, 0xE000, 0xC000, 0x8000, 0,
+};
+}
 
 extern "C" {
 extern float x_sin__Ff(float);
@@ -10,8 +20,6 @@ extern float x_ModAngle2__Ff(float);
 }
 
 extern "C" {
-extern unsigned short safe_bmask_218[];
-
 // 0x80134800 (220 bytes): x_floor__Ff — IEEE-754 float floor/ceil bit-masking.
 float x_floor__Ff(float x) {
     union {
@@ -34,7 +42,7 @@ float x_floor__Ff(float x) {
             bits -= 16;
         }
         if (bits > 0) {
-            *p &= safe_bmask_218[bits];
+            *p &= kFractionMasks[bits];
         }
         if (x < 0.0f && u.f != x) {
             u.f = (float)((double)u.f - 1.0);
@@ -64,7 +72,7 @@ static inline float fmod_floor(float q) {
         exp -= 16;
     }
     if (exp > 0) {
-        *p &= safe_bmask_218[exp];
+        *p &= kFractionMasks[exp];
     }
     if (q < 0.0f && u.f != q) {
         u.f = (float)((double)u.f - 1.0);
@@ -197,7 +205,7 @@ static inline float PowFloor(float x) {
         *p-- = 0;
         bits -= 16;
     }
-    if (bits > 0) *p &= safe_bmask_218[bits];
+    if (bits > 0) *p &= kFractionMasks[bits];
     if (x < 0.0f && u.f != x) u.f = (float)((double)u.f - 1.0);
     return u.f;
 }
@@ -710,7 +718,7 @@ static inline float x_round_floor_inline(float v) {
         bits -= 16;
     }
     if (bits > 0) {
-        *p &= safe_bmask_218[bits];
+        *p &= kFractionMasks[bits];
     }
     if (v < 0.0f && u.f != v) {
         u.f = (float)((double)u.f - 1.0);
@@ -827,7 +835,7 @@ float x_ceil__Ff(float x) {
             bits -= 16;
         }
         if (bits > 0) {
-            *p &= safe_bmask_218[bits];
+            *p &= kFractionMasks[bits];
         }
         if (x < 0.0f && u.f != x) {
             u.f = (float)((double)u.f - 1.0);

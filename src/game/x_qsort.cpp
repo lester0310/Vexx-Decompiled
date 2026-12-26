@@ -1,9 +1,7 @@
-// x_files: sorting (0x80138938-0x80138D84). The functions have the shape of the qsort of 4.2BSD: quicksort down to
+// x_files: sorting (0x80138964-0x80138D84). The functions have the shape of the qsort of 4.2BSD: quicksort down to
 // four elements, then one insertion sort.
 
 extern "C" {
-extern void (*PTR_x_free_00384f48)(void* memory);
-
 typedef int (*Compare)(const void* a, const void* b);
 
 int QRecSize;      // size of an element
@@ -12,10 +10,6 @@ int QMThresh;      // 6 elements: the smallest part with a median of three
 Compare QCompare;
 
 void PseudoQuickSort__FPUcPUc(char* base, char* max);
-}
-
-void operator delete[](void* memory) {
-    PTR_x_free_00384f48(memory);
 }
 
 extern "C" {

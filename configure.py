@@ -745,11 +745,9 @@ config.libs = [
             Object(Matching, "game/x_init.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/x_math.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/x_memory_heap.cpp", extra_cflags=["-mps-float"]),
-            Object(Matching, "game/allocator_debug_dispatch.cpp"),
 
 
             Object(Matching, "game/small_block.cpp"),
-            Object(Matching, "game/small_block_init.cpp"),
             Object(Matching, "game/TextIterator.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/VexxTextMessage.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/HealthMeter.cpp", extra_cflags=["-mps-float"]),

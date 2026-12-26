@@ -381,7 +381,7 @@ DefragListIter MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllo
     }
     return cur;
 }
-extern void* __nwa_1arg(unsigned int) __asm__("__nwa__FUiPCci");
+extern void* __nwa_1arg(unsigned int) __asm__("__nwa__FUi");
 extern DefragIter fn_8012C6D0_sret(void*, DefragIter, ...) __asm__("MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
 
 // 0x8012C8C4 (252 bytes): __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb

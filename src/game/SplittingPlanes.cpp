@@ -19,7 +19,7 @@ extern const char lbl_8026B070[], lbl_8026B078[], lbl_8026B080[], lbl_8026B090[]
 extern const float lbl_8026B0D4;
 extern char* m_EmptyData__Q25x_std6string;
 void* __nw__FUi(unsigned);
-void* __nwa__FUiPCci(unsigned);
+void* __nwa__FUi(unsigned);
 void __builtin_vec_delete(void*);
 void __builtin_delete(void*);
 int seekChunk__3IffFPCci(void*, const char*, int);
@@ -40,7 +40,7 @@ static inline void allocateSide(int*& side, int& count, int size) {
     if (side) __builtin_vec_delete(side);
     count = size;
     if (size > 0) {
-        side = static_cast<int*>(__nwa__FUiPCci(size * sizeof(int)));
+        side = static_cast<int*>(__nwa__FUi(size * sizeof(int)));
         x_memset__FPvii(side, 0, count * sizeof(int));
     } else {
         side = 0;
@@ -69,7 +69,7 @@ CSplittingPlanes* CSplittingPlanes::Load(void* iff) {
     exitChunk__3IffFv(iff);
     unsigned n = count;
     result->count = n;
-    char* allocation = static_cast<char*>(__nwa__FUiPCci(n * sizeof(Plane) + 8));
+    char* allocation = static_cast<char*>(__nwa__FUi(n * sizeof(Plane) + 8));
     Plane* planes = reinterpret_cast<Plane*>(allocation + 8);
     reinterpret_cast<unsigned*>(planes)[-2] = n;
     Plane* cursor = planes;

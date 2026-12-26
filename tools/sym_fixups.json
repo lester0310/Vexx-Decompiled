@@ -501,7 +501,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "SetupBitmap__8x_bitmapiiiiiiiPviiT8ii",
@@ -1627,7 +1627,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "__ct__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRCQ25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream__",
@@ -1845,7 +1845,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_vt.25CPS2StreamingVideoManager",
@@ -2035,7 +2035,7 @@
  "AmbientVolumeManager.o": [
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "__13CLightManager",
@@ -2337,7 +2337,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ]
  ],
  "IndexedStringGroup.o": [
@@ -2591,7 +2591,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ]
  ],
  "Font.o": [
@@ -2687,7 +2687,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_._4view",
@@ -2877,7 +2877,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "str_428",
@@ -3602,7 +3602,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "DUMMY_ResolveFile__FPPCcPiT1",
@@ -3730,7 +3730,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_vt.13CMorphTargets",
@@ -5109,10 +5109,6 @@
  ],
  "x_math.o": [
   [
-   "safe_bmask_218",
-   "bmask$218"
-  ],
-  [
    "kB_351",
    "kB$351"
   ],
@@ -5588,7 +5584,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "__t9AudioList1ZP13AudioInstanceRC14AudioAllocator",
@@ -8313,7 +8309,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_vt.10SL_3DParms",
@@ -8411,7 +8407,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "push_back__t11AudioVector1Z11DiskRequestRC11DiskRequest",
@@ -8937,7 +8933,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "begin__t9AudioList1ZP13AudioInstance",
@@ -11886,7 +11882,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_._3Iff",
@@ -13077,7 +13073,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_._8x_bitmap",
@@ -13217,7 +13213,7 @@
  "SpringSystem.o": [
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ]
  ],
  "Widget.o": [
@@ -13312,7 +13308,7 @@
  "Anim.o": [
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "CPrecisePathFollower__IsEmpty",
@@ -16044,7 +16040,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "find__H2ZPPC6CLevelZPC6CLevel_5x_stdX01X01RCX11_X01",
@@ -17045,7 +17041,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ]
  ],
  "portal_renderer.o": [
@@ -17819,7 +17815,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_vt.11CStaticMesh",
@@ -18169,7 +18165,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_vt.10CWaterMesh",
@@ -18762,7 +18758,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "clear__Q25x_std7strings",
@@ -28948,7 +28944,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "eraseCollision",
@@ -42167,7 +42163,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv",
@@ -44056,7 +44052,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "CPrecisePathFollower__IsEmpty",
@@ -44996,7 +44992,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "fill__H1ZPQ215CollisionOctree5CFace_5x_stdPX01T1RCX01_v",
@@ -47269,7 +47265,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ]
  ],
  "VexxTextMessage.o": [
@@ -47493,7 +47489,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "SetRenderOrder__6CActorSc",
@@ -48107,7 +48103,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_13x_std_private.the_print_function",
@@ -50288,7 +50284,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ]
  ],
  "Backdrop.o": [
@@ -51630,7 +51626,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "__pure_virtual",
@@ -51852,7 +51848,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "sym_CTreeFileManager_Read",
@@ -52268,7 +52264,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "_vt.17CPS2ShadowManager",
@@ -52395,7 +52391,7 @@
  "SuckHoleFullscreenEffect.o": [
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "__17CFullscreenEffectPCc",
@@ -52453,7 +52449,7 @@
  "WaterWarpFullscreenEffect.o": [
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "__17CFullscreenEffectPCc",
@@ -60130,7 +60126,7 @@
   ],
   [
    "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "__nwa__FUi"
   ],
   [
    "__ml__FRC7matrix4T0",
@@ -61059,5 +61055,8 @@
   ]
  ],
  "snapshot_filter_reset.o": [],
- "StarField.o": []
+ "StarField.o": [],
+ "x_qsort.o": [],
+ "small_block.o": [],
+ "x_init.o": []
 }

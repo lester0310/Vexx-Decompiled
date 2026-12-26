@@ -22,7 +22,7 @@ extern const CProperty MemberProperties__9CMaterial[];      // the properties of
 void* memset(void* to, int value, int size, ...);
 }
 void x_memset(void* to, int value, int size) __asm__("x_memset__FPvii");
-void* operator new[](size_t size) __asm__("__nwa__FUiPCci");
+void* operator new[](size_t size) __asm__("__nwa__FUi");
 
 struct CDebugI {
     void Print(int level, const char* format, ...) __asm__("Print__7CDebugIFiPCce");

@@ -283,7 +283,7 @@ struct GXRenderModeObj {
 
 // ---------------------------------------------------------------- Engine
 extern "C" {
-void* __nwa__FUiPCci(uint);
+void* __nwa__FUi(uint);
 void ignore_arena_count__FRCUi(const uint&);
 extern int (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_Seek)(int file, int offset, int origin);

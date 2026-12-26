@@ -36,7 +36,7 @@ void* fn_802086D0(BlockPool* self, const char* tag, int detail) {
         }
     }
     if (!block)
-        block = fn_8013890C(self->blockSize, tag, detail);
+        block = __nwa__FUiPCci(self->blockSize, tag, detail);
     return block;
 }
 

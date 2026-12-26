@@ -48,7 +48,7 @@ extern s32 (*_STDIO_Read)(s32 file, void* pBuffer, s32 size);    // read
 extern s32 (*_STDIO_Seek)(s32 file, s32 offset, s32 origin);
 
 void* fn_801386E4(s32 size, const char* pFile, s32 line);
-void* __nwa__FUiPCci(u32 size);
+void* __nwa__FUi(u32 size);
 void __builtin_vec_delete(void* p);
 void* x_memcpy_pointer(void* pDest, const void* pSource, s32 size);
 char* x_strncpy__FPcPCcUi(char* pDest, const char* pSource, u32 size);
@@ -530,14 +530,14 @@ s32 MC_LoadResourceFile__FP19GCMemoryUnitManagerPc(GCMemoryUnitManager* pManager
         {
             if (header.platform == 1)
             {
-                pResource = (char*)__nwa__FUiPCci(header.fileSize);
+                pResource = (char*)__nwa__FUi(header.fileSize);
                 _STDIO_Seek(file, 0, 0);
                 if (ReadFile(pResource, header.fileSize, 1, file) == 1)
                 {
                     pManager->nTypes = header.nTypes;
-                    pManager->pTypes = (SaveGameType*)__nwa__FUiPCci(header.nTypes * sizeof(SaveGameType));
+                    pManager->pTypes = (SaveGameType*)__nwa__FUi(header.nTypes * sizeof(SaveGameType));
                     x_memcpy_pointer(pManager->pTypes, pResource + header.typesOffset, pManager->nTypes * sizeof(SaveGameType));
-                    pManager->pSaved = (SavedGames*)__nwa__FUiPCci(pManager->nTypes * sizeof(SavedGames));
+                    pManager->pSaved = (SavedGames*)__nwa__FUi(pManager->nTypes * sizeof(SavedGames));
                     MC_ClearAvailableGamesList__FPc(pManager);
                     MC_SetIconData__FPcPCiPCv(pManager, (const int*)(pResource + header.iconOffset), pResource + header.iconPaletteOffset);
                     bSuccess = 1;

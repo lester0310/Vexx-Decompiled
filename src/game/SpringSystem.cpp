@@ -35,9 +35,9 @@ struct SpringSystem {
     void setForce(int i, const Vector3& force) { current[i].force = force; }
 };
 extern "C" {
-void* __nwa__FUiPCci(unsigned);
+void* __nwa__FUi(unsigned);
 }
-inline void* SpringPoint::operator new[](unsigned size) { return __nwa__FUiPCci(size); }
+inline void* SpringPoint::operator new[](unsigned size) { return __nwa__FUi(size); }
 struct Spring { void* operator new[](unsigned size); int first, second; float length, strength, damping; int type; };
 extern "C" {
 void x_memcpy_pointer(void*, const void*, int);

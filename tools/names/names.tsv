@@ -3445,6 +3445,8 @@ address	name	evidence	confidence	date	note
 0x801380B8	x_fn_hmalloc_top__FiPCci	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees, 14% of 7 constants
 0x8013829C	x_free__FPv	PS2	high	2026-12-26	MemoryHandlers holds its address in both builds, at the same place of the table
 0x8013838C	DefaultDebugAllocateFunction__FUiPCci	PS2	high	2026-12-26	MemoryHandlers holds its address in both builds, at the same place of the table
+0x801388B4	__nwa__FUi	PS2	high	2026-12-26	calls the handler of operator new with a size only; fourth of the five operators after x_free, as in the PS2 build
+0x8013890C	__nwa__FUiPCci	PS2	high	2026-12-26	the only operator that passes on a text and a number, through the debug handler; between operator delete and operator delete[], as in the PS2 build
 0x80138964	x_qsort__FPCviiPFPCvPCv_i	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 3 of 3 callers, 60% of 5 constants
 0x80138B24	PseudoQuickSort__FPUcPUc	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 100% of 8 constants
 0x801393D8	x_sscanf__FPCcPCce	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees, 1 of 1 callers, 86% of 23 constants

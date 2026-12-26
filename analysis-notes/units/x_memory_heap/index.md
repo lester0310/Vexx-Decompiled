@@ -33,3 +33,5 @@ None.
 ## Sources
 
 - [File boundaries](../../sessions/2026-12-21-fog-suite-file-boundaries.md)
+- 2026-12-26: 32/32. `operator new[](size, text, number)` (0x8013890C, was `allocator_debug_dispatch`) and `operator delete[]` (0x80138938, was in `x_qsort`) belong to this file: in the PS2 build the five operators follow `x_free`
+  directly. The second string block (0x80271BC0) moved to `x_plus`, because each original file has one block. Not joined: `x_qsort` and `x_memcpy`. Nothing proves on which side of the border they were.

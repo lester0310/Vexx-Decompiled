@@ -275,7 +275,7 @@ s32 InitAsyncLoad(CAsyncRequest *pReq)
 
     void **pAsyncBuffer = &s_pAsyncBuffer;
     s_AsyncLength = pReq->m_Bytes;
-    void *buf = __nwa__FUiPCci(s_AsyncLength + 68);
+    void *buf = __nwa__FUi(s_AsyncLength + 68);
     register u32 offset = pReq->m_Offset;
     uintptr_t alignedAddress = (uintptr_t)buf + 0x1F;
     u32 readLength = s_AsyncLength;

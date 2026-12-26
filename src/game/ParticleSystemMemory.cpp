@@ -4,7 +4,7 @@
 
 extern "C" {
 void* __nw__FUi(unsigned int size);
-void* __nwa__FUiPCci(unsigned int size);
+void* __nwa__FUi(unsigned int size);
 void __builtin_delete(void* memory);
 void* __ct__9CParticleFv(void* self);
 void* __ct__5CEmitFv(void* self);
@@ -344,7 +344,7 @@ int fn_800A4734(CParticleSystemMemory* self, CParticleSystem* system) {
             first = 1;
     }
     if (first & self->ownsBuffer) {
-        char* buffer = static_cast<char*>(__nwa__FUiPCci((self->bufferSize + 3) & ~3));
+        char* buffer = static_cast<char*>(__nwa__FUi((self->bufferSize + 3) & ~3));
         if (!buffer)
             return 0;
         fn_800A35FC(self, buffer, (self->bufferSize + 3) & ~3, lbl_80265A24);

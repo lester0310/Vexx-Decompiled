@@ -371,3 +371,4 @@
 0x80086554	the PS2 build names the method; the PS2 types of its arguments do not exist here
 0x80086590	the PS2 build names the method; the PS2 types of its arguments do not exist here
 0x800865CC	the PS2 build names the method; the PS2 types of its arguments do not exist here
+0x801388B4	corrected: the name __nwa__FUiPCci belongs to 0x8013890C, which takes a text and a number; this one only takes a size

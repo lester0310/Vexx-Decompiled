@@ -13,6 +13,12 @@
 #include <stdexcept>
 #endif
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80271BC0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80271BEC[] = "OS HALTED in DebugHalt()\n";
+}
+
 // x_files: checksum, numbers and formatted input from text (0x80138EE4-0x801397F4).
 
 extern "C" {

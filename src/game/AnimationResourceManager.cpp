@@ -16,7 +16,7 @@ void GCNFreeSPUMemory(VAGMEM*);
 
 extern "C" {
 void* __nw__FUi(unsigned int);
-void* __nwa__FUiPCci(unsigned int);
+void* __nwa__FUi(unsigned int);
 void __builtin_vec_delete(void*);
 CSkeletonStream* __ct__Q24Anim15CSkeletonStreamFv(CSkeletonStream*);
 void __dt__Q24Anim15CSkeletonStreamFv(CSkeletonStream*, int);
@@ -106,9 +106,9 @@ CAnimationPAKFileData* LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi(C
         pak = new CAnimationPAKFileData(argument, hash);
         pak->AllocateMemory(size);
         fn_800AA5E8(pak, count);
-        unsigned int* header = static_cast<unsigned int*>(__nwa__FUiPCci(headerSize));
+        unsigned int* header = static_cast<unsigned int*>(__nwa__FUi(headerSize));
         _STDIO_Read(file, header, headerSize - 8);
-        char* data = static_cast<char*>(__nwa__FUiPCci(size));
+        char* data = static_cast<char*>(__nwa__FUi(size));
         _STDIO_Read(file, data, size);
         fn_801439DC(data, pak->data, (size + 31) & ~31, 0);
         if (data)
@@ -172,7 +172,7 @@ CAnimationResourceManager* fn_800AA388(void* storage, CMemoryManager* memory) {
     AnimationManagerWords* self = static_cast<AnimationManagerWords*>(storage);
     fn_80239928(self, memory, 1000, AsyncCallback__25CAnimationResourceManagerFPCvUiPv);
     self->table = __vt__25CAnimationResourceManager;
-    self->buffer = __nwa__FUiPCci(40960);
+    self->buffer = __nwa__FUi(40960);
     return reinterpret_cast<CAnimationResourceManager*>(self);
 }
 
@@ -224,7 +224,7 @@ void fn_800AA558(CAnimationPAKFileData* self) {
 
 // 0x800AA5E8 (124 bytes): AllocateAnimations__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi
 int fn_800AA5E8(CAnimationPAKFileData* self, int count) {
-    char* block = static_cast<char*>(__nwa__FUiPCci(count * sizeof(CSkeletonStream) + 8)) + 8;
+    char* block = static_cast<char*>(__nwa__FUi(count * sizeof(CSkeletonStream) + 8)) + 8;
     reinterpret_cast<int*>(block)[-2] = count;
     CSkeletonStream* animation = reinterpret_cast<CSkeletonStream*>(block);
     int left = count;

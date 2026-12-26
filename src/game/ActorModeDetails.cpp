@@ -78,7 +78,7 @@ extern const char lbl_80267F60[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80267F8C[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80267FA8[] = "";
 
-void* __nwa__FUiPCci(Size);
+void* __nwa__FUi(Size);
 void __builtin_vec_delete(void*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
 extern GameAllocator* _g_GameAllocator;
@@ -118,7 +118,7 @@ void __dt__17CActorModeDetailsFv(ActorModeType* self, int flags) {
 }
 
 void* __nw__17CActorModeDetailsFUi(Size size) {
-    if (!_g_GameAllocator) return __nwa__FUiPCci(size);
+    if (!_g_GameAllocator) return __nwa__FUi(size);
     return _g_GameAllocator->allocate(size);
 }
 
@@ -150,7 +150,7 @@ void Reset__10CActorModeFv(ActorMode* self) {
 }
 
 void* __nw__10CActorModeFUi(Size size) {
-    if (!_g_GameAllocator) return __nwa__FUiPCci(size);
+    if (!_g_GameAllocator) return __nwa__FUi(size);
     return _g_GameAllocator->allocate(size);
 }
 

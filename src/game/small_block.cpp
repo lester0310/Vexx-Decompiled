@@ -1,3 +1,5 @@
+// Vexx (GJXP51) - CSmallBlockAllocator: blocks of one size from a piece of memory
+// Range: 0x80139F10 - 0x8013A098.
 #include "small_block.hpp"
 #ifndef TARGET_GC
 #include <stdexcept>
@@ -8,6 +10,25 @@ extern void ignore_arena_count(const unsigned int &) __asm__("ignore_arena_count
 #else
 static inline void ignore_arena_count(const unsigned int &) {}
 #endif
+CSmallBlockAllocator::CSmallBlockAllocator(void *memory, unsigned int size, unsigned int block)
+    : base(static_cast<char *>(memory)),
+      bytes(size),
+      block_bytes(block),
+      used(0),
+      peak(0),
+      available(size / block)
+{
+    char *cursor = static_cast<char *>(memory);
+    free_head = cursor;
+    for (unsigned int i = 0; i < available; ++i) {
+        char *next = cursor + block_bytes;
+        *reinterpret_cast<char **>(cursor) = next;
+        cursor = next;
+    }
+    cursor -= block_bytes;
+    *reinterpret_cast<void **>(cursor) = 0;
+}
+
 CSmallBlockAllocator::~CSmallBlockAllocator()
 {
     unsigned int count = bytes / block_bytes;

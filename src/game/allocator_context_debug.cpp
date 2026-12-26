@@ -19,7 +19,7 @@ extern "C" void *fn_80159970(void *, unsigned int size, const char *tag, int det
     // record-form move (mr. r3,r3) that retail uses for the null test.
     void *result = block;
     if (!result)
-        result = fn_8013890C(total, tag, detail);
+        result = __nwa__FUiPCci(total, tag, detail);
 #ifndef TARGET_GC
     if (!result) throw std::bad_alloc();
 #endif

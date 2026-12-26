@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - x_memory_heap
-// Address: 0x801368EC - 0x8013890C, 30 functions.
+// Range: 0x801368EC - 0x80138964, 32 functions.
 
 extern "C" {
 extern void* __nw__FUi(unsigned int);
@@ -8,7 +8,7 @@ extern void (*_STDIO_Close)(void*);
 extern void __builtin_vec_delete(void*);
 extern void ignore_arena_count__FRCUi(const unsigned int*);
 extern void x_printf__FPCce(const char*, ...);
-extern void* __nwa_1arg(unsigned int) __asm__("__nwa__FUiPCci");
+extern void* __nwa__FUi(unsigned int);
 extern void x_free__FPv(void*);
 extern void* fn_801386E4(void*, void*, void*);
 // 0x801347B0 (40 bytes): x_Init — x_MemoryInit, x_InitSTDIO, x_InitTime.
@@ -831,7 +831,6 @@ void x_MemoryKill__Fv() {
     ignore_arena_count__FRCUi(count);
     lbl_802A6678 = 0;
 }
-extern void* __nwa__FUiPCci(unsigned int, const char*, int);
 extern void* __20CSmallBlockAllocatorPvUiUi(void*, void*, unsigned int, unsigned int);
 
 // 0x80138448 (240 bytes): fn_80138448 — x_SmallBlockInit: allocate backing
@@ -839,7 +838,7 @@ extern void* __20CSmallBlockAllocatorPvUiUi(void*, void*, unsigned int, unsigned
 void fn_80138448(unsigned int nTiny, unsigned int nSmall, unsigned int nMed, unsigned int nLarge) {
     void** tinyPool = &_gkTinyBlockAllocator;
     unsigned int szTiny = nTiny << 5;
-    void* bufTiny = __nwa_1arg(szTiny);
+    void* bufTiny = __nwa__FUi(szTiny);
     void** smallPool = &_gkSmallBlockAllocator;
     unsigned int szSmall = nSmall << 6;
     void** medPool = &_gkMediumBlockAllocator;
@@ -847,11 +846,11 @@ void fn_80138448(unsigned int nTiny, unsigned int nSmall, unsigned int nMed, uns
     *tinyPool = __20CSmallBlockAllocatorPvUiUi(__nw__FUi(28), bufTiny, szTiny, 32);
     void** largePool = &_gkLargeBlockAllocator;
     unsigned int szLarge = nLarge << 7;
-    void* bufSmall = __nwa_1arg(szSmall);
+    void* bufSmall = __nwa__FUi(szSmall);
     *smallPool = __20CSmallBlockAllocatorPvUiUi(__nw__FUi(28), bufSmall, szSmall, 64);
-    void* bufMed = __nwa_1arg(szMed);
+    void* bufMed = __nwa__FUi(szMed);
     *medPool = __20CSmallBlockAllocatorPvUiUi(__nw__FUi(28), bufMed, szMed, 96);
-    void* bufLarge = __nwa_1arg(szLarge);
+    void* bufLarge = __nwa__FUi(szLarge);
     *largePool = __20CSmallBlockAllocatorPvUiUi(__nw__FUi(28), bufLarge, szLarge, 128);
 }
 
@@ -1030,11 +1029,9 @@ void* __nw__FUi(unsigned int size) {
     return MemoryHandlers(size);
 }
 
-// 0x801388B4 (44 bytes): __nwa__FUiPCci — operator new[](unsigned int, const
-// char*, int): same MemoryHandlers tail call with three arguments; the
-// cast keeps the declaration non-variadic (no crclr).
-void* __nwa__FUiPCci(unsigned int size, const char* file, int line) {
-    return ((void* (*)(unsigned int, const char*, int))MemoryHandlers)(size, file, line);
+// 0x801388B4 (44 bytes): operator new[](unsigned int)
+void* __nwa__FUi(unsigned int size) {
+    return MemoryHandlers(size);
 }
 extern void (*PTR_x_free_00384f48)(void*);
 
@@ -1043,6 +1040,17 @@ extern void (*PTR_x_free_00384f48)(void*);
 void __builtin_delete(void* p) {
     PTR_x_free_00384f48(p);
 }
+extern void* (*lbl_802A6668)(unsigned int, const char*, int);
+
+// 0x8013890C (44 bytes): operator new[] with the place of the call
+void* __nwa__FUiPCci(unsigned int size, const char* tag, int detail) {
+    return lbl_802A6668(size, tag, detail);
+}
+}
+
+// 0x80138938 (44 bytes)
+void operator delete[](void* memory) {
+    PTR_x_free_00384f48(memory);
 }
 
 // No code of the game reads these
@@ -1055,8 +1063,6 @@ extern const char lbl_80271B60[] = "       [ %10ld ]\n";
 extern const char lbl_80271B74[] = "\n\nSmall Allocation Count\n----------------------\n\n";
 extern const char lbl_80271BA8[] = "%4ld  : %ld\n";
 extern const char lbl_80271BB8[] = "\n\nDone\n";
-extern const char lbl_80271BC0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
-extern const char lbl_80271BEC[] = "OS HALTED in DebugHalt()\n";
 }
 
 // The variables of this file

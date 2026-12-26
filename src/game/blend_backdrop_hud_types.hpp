@@ -87,7 +87,7 @@ inline matrix4 operator*(const matrix4& a, const matrix4& b) {
 
 extern "C" {
 void __builtin_delete(void*);
-void* fn_8013890C(unsigned int size, const char* tag, int detail);
+void* __nwa__FUiPCci(unsigned int size, const char* tag, int detail);
 void fn_80255DF0(char* first, char* last, const int& value);
 }
 

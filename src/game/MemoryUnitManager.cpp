@@ -119,7 +119,7 @@ void Delete__Q25x_std6stringFv(XString*);
 void fn_802315B8(SaveRequest*, const SaveRequest*);
 void fn_80231700(CommandInfo*);
 void fn_8023174C(CMemoryUnitManagerData*);
-void* __nwa__FUiPCci(unsigned int);
+void* __nwa__FUi(unsigned int);
 void __builtin_vec_delete(void*);
 void __builtin_delete(void*);
 void x_memcpy_pointer(void*, const void*, int);
@@ -641,7 +641,7 @@ int SaveData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPC
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
         int allocSz = sz + sizeof(hdr) + 10;
-        self->workBuf = static_cast<unsigned char*>(__nwa__FUiPCci(allocSz));
+        self->workBuf = static_cast<unsigned char*>(__nwa__FUi(allocSz));
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
@@ -659,7 +659,7 @@ int DeleteData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_v
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
         int allocSz = sz + sizeof(hdr) + 10;
-        self->workBuf = static_cast<unsigned char*>(__nwa__FUiPCci(allocSz));
+        self->workBuf = static_cast<unsigned char*>(__nwa__FUi(allocSz));
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
@@ -677,7 +677,7 @@ int LoadData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPC
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
         int allocSz = sz + sizeof(hdr) + 10;
-        self->workBuf = static_cast<unsigned char*>(__nwa__FUiPCci(allocSz));
+        self->workBuf = static_cast<unsigned char*>(__nwa__FUi(allocSz));
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
@@ -695,7 +695,7 @@ int FormatUnit__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_v
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
         int allocSz = sz + sizeof(hdr) + 10;
-        self->workBuf = static_cast<unsigned char*>(__nwa__FUiPCci(allocSz));
+        self->workBuf = static_cast<unsigned char*>(__nwa__FUi(allocSz));
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
@@ -713,7 +713,7 @@ int CheckAvailableSpace__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnit
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
         int allocSz = sz + sizeof(hdr) + 10;
-        self->workBuf = static_cast<unsigned char*>(__nwa__FUiPCci(allocSz));
+        self->workBuf = static_cast<unsigned char*>(__nwa__FUi(allocSz));
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
@@ -731,7 +731,7 @@ int fn_80085B8C(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
         int allocSz = sz + sizeof(hdr) + 10;
-        self->workBuf = static_cast<unsigned char*>(__nwa__FUiPCci(allocSz));
+        self->workBuf = static_cast<unsigned char*>(__nwa__FUi(allocSz));
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
