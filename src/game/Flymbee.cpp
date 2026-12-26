@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Flymbee: attacks from behind; Flink: carries the player to its drop point
 // Range: 0x801D1B88 - 0x801D3288 (5888 bytes, 41 functions). The file name is from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x80284884-0x80284A84 and .bss 0x8031EBE4-0x8031EBE8, so the constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x80284884-0x80284A84 and .bss 0x8031EBDC-0x8031EBE8, so the constants must stay literals.
 #include "game/creature_species.hpp"
 
 class CGame;

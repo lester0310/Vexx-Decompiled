@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Flopper: dives at the player, then looks around and jumps back
 // Range: 0x801D0618 - 0x801D1B88 (5488 bytes, 51 functions). INFERRED: the file name, from the class.
-// Built with -mps-float. Owns .rodata 0x80284630-0x80284884, .data 0x802A7DC0-0x802A7DC4 and .bss 0x8031EBB4-0x8031EBD4, so the constants must
+// Built with -mps-float. Owns .rodata 0x80284630-0x80284884, .data 0x802A7DC0-0x802A7DC4 and .bss 0x8031EBB4-0x8031EBDC, so the constants must
 // stay literals.
 #include "game/creature_species.hpp"
 

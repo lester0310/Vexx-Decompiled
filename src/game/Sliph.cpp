@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Sliph: hides in a hole, comes out for the player, and attacks with its long neck
 // Range: 0x801DE720 - 0x801E0944 (8740 bytes, 93 functions). The original file is Sliph.cpp; its name and the class are from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x80285CF8-0x802860F8, .data 0x802A7E00-0x802A7E0C and .bss 0x8031EC9C-0x8031ECA4.
+// Built with -mps-float. Owns .rodata 0x80285CF8-0x802860F8, .data 0x802A7E00-0x802A7E0C and .bss 0x8031EC9C-0x8031ECAC.
 //
 // The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
 #include "game/paired_matrix.hpp"

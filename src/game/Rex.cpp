@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Rex: guards a room, walks from node to node of the navigation graph, and hunts the player
 // Range: 0x801D80F0 - 0x801DA3E4 (8948 bytes, 42 functions). The file name is from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x802853F8-0x802856B4, .data 0x802A7DD8-0x802A7E00 and .bss 0x8031EC4C-0x8031EC54, so the constants must
+// Built with -mps-float. Owns .rodata 0x802853F8-0x802856B4, .data 0x802A7DD8-0x802A7E00 and .bss 0x8031EC4C-0x8031EC5C, so the constants must
 // stay literals.
 #include "game/paired_matrix.hpp"
 

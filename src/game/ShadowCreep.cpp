@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - The shadow enemies that jump on the player: their base class, the Shadow Wraith and the Shadow Creep, which hides
 // Range: 0x801DA3E4 - 0x801DC484 (8352 bytes, 77 functions). The file name is from the PS2 build (names of static variables).
-// Built with -mps-float. Owns .rodata 0x802856B4-0x80285980 and .bss 0x8031EC5C-0x8031EC84, so the constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x802856B4-0x80285980 and .bss 0x8031EC5C-0x8031EC94, so the constants must stay literals.
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

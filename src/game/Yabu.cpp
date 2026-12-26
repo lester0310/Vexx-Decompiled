@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - The boss Yabu in all his forms, with the shadow wraiths and the fireballs that he makes
 // Range: 0x801B5D88 - 0x801C11B0. The original file is Yabu.cpp; its name and the classes are from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x80281F48-0x80282E28, .data 0x802A7C38-0x802A7CF0 and .bss 0x8031EB08-0x8031EB40.
+// Built with -mps-float. Owns .rodata 0x80281F48-0x80282E28, .data 0x802A7C38-0x802A7CF0 and .bss 0x8031EB08-0x8031EB48.
 //
 // The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
 #include "game/paired_matrix.hpp"

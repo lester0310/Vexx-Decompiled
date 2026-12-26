@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - MiniGame::CRingsGameAI: the opponent of the computer in the rings game, and its two states
 // Range: 0x801F08D8 - 0x801F10D4 (2044 bytes, 17 functions). The file name is from the PS2 build (names of static variables).
-// Built with -mps-float. Owns .rodata 0x80287AAC-0x80287B88 and .bss 0x8031ED24-0x8031ED30, so the constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x80287AAC-0x80287B88 and .bss 0x8031ED24-0x8031ED34, so the constants must stay literals.
 #include "game/minigame_ai_class.hpp"
 
 extern "C" {

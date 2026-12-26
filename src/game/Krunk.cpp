@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Krunk: charges at the player
 // Range: 0x801D603C - 0x801D6DD8 (3484 bytes, 22 functions). INFERRED: the file name, from the class.
-// Built with -mps-float. Owns .rodata 0x80284F80-0x802850A8 and .bss 0x8031EC1C-0x8031EC24, so the constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x80284F80-0x802850A8 and .bss 0x8031EC1C-0x8031EC2C, so the constants must stay literals.
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

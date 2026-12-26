@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - The boss Mummy: jumps on the player, and rolls up into a ball that bounces
 // Range: 0x801AE064 - 0x801B0C6C (11272 bytes, 84 functions). The original file is Mummy.cpp; its name and the classes are from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x80281198-0x8028164C, .data 0x802A7BB0-0x802A7BD8 and .bss 0x8031EAC4-0x8031EAD4.
+// Built with -mps-float. Owns .rodata 0x80281198-0x8028164C, .data 0x802A7BB0-0x802A7BD8 and .bss 0x8031EAC4-0x8031EADC.
 //
 // The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
 #include "game/creature_bosses.hpp"

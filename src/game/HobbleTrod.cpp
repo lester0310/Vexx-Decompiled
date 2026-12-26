@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Hobble Trod: holds on to the player with lightning, and backs away from it
 // Range: 0x801D4A14 - 0x801D59EC (4056 bytes, 19 functions). The file name is from the PS2 build (names of static variables).
-// Built with -mps-float. Owns .rodata 0x80284D28-0x80284E6C, .data 0x802A7DD0-0x802A7DD8 and .bss 0x8031EBE8-0x8031EBF8, so the constants must
+// Built with -mps-float. Owns .rodata 0x80284D28-0x80284E6C, .data 0x802A7DD0-0x802A7DD8 and .bss 0x8031EBE8-0x8031EC14, so the constants must
 // stay literals.
 #include "game/creature_species.hpp"
 #include "game/collision_record.hpp"
