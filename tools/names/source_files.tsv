@@ -7,7 +7,8 @@ accum_timer.cpp	class	0x331230	0x8000d390	0x8000d4dc	1	5	rename	1 either	accum_t
 INPUTQ.cpp	class	0x331470	0x8000d4dc	0x8000d6e4	1	5	rename	1 either	INPUTQ.cpp
 E_SMem.cpp	PS2	0x331730	0x8000d6e4	0x8000dc6c	1	7	rename	1 either	smem.cpp
 _ThreadSMEMAllocations.cpp	platform	0x332260	0x8000dc6c	0x8000e384	1	4	rename	1 either	text_console.cpp
-PS2_Draw.cpp	PS2	0x332d10	0x8000e384	0x80013d28	13	40	join	13 needs	view_core.cpp view_convert_point.cpp view_math_suite.cpp view_orientation_matrices.cpp view_planes_and_rays.cpp view_screen_ray_and_edges.cpp ...
+view.cpp	class	0x332d10	0x8000e384	0x80011a48	1	32	done	1 needs	view.cpp
+PS2_Draw.cpp	PS2	0x337900	0x80011a48	0x80013d28	1	8	rename	1 needs	fullscreen_effects.cpp
 ShimmerEffectPS2.cpp	platform	0x31a530	0x800144d8	0x801f43f8	4	21	join	2 needs, 1 either, 1 other compiler	snapshot_effect.cpp shimmer_effect_draw.cpp shimmer_effect.cpp snapshot_filter_reset.cpp
 SampleManager.cpp	class	0x36ab60	0x8003a638	0x8014e46c	26	52	split first	24 other compiler, 1 refuses, 1 either	crt_format.cpp libm_fmod.c libm_log10.c libm_floor.c libm_cosf.c libm_tanf.c ...
 Game.cpp	class	0x277e00	0x8003fac8	0x800e25e4	3	135	join	2 needs, 1 either	game_main_loop.cpp actor_8008417c.cpp pickup.cpp

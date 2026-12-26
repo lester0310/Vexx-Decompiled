@@ -74,6 +74,6 @@ class names from the PS2 build. Checked with that test:
 | `PathFollower` (14 units) | 13 files. `Behaviour` is joined (2 units); the other 12 units are whole files already. Corrected in the table |
 | `E_SMem` (3 units) | 3 files by their names (`accum_timer`, `INPUTQ`, `smem`). Corrected in the table. Less certain: the first two have no strings |
 | `Creature` (13), `Actor` (41), `PredefinedLinkEvents` (4), `MiniGameCameraBehavior` (3) | One block: real joins |
-| `PS2_Draw` (13) | 12 `view_*` units with one block are one file; `fullscreen_effects` has another block and is a different file |
+| `PS2_Draw` (13) | 12 `view_*` units with one block are one file; `fullscreen_effects` has another block and is a different file. `view.cpp` is joined, and the table is corrected |
 | `FrameTime` (2) | Two units with different blocks and three other units between them: not one file. The row is still to be corrected |
 | `PS2_Engine`, `PS2_VRAM`, `VexxTextMessage`, `ShimmerEffectPS2`, `Game`, `Level`, `JinxedGame` | The units are far apart, with other files between them. The rows need a new reading before any join |

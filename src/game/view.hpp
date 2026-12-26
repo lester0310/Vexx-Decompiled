@@ -181,8 +181,8 @@ struct view
         V_AXIS_Z
     };
 
-    view(void) {}
-    ~view(void) {}
+    view();
+    ~view();
 
     void Clean(void);
     void SetMatrixLocked(xbool locked);
@@ -232,6 +232,7 @@ struct view
     // Culling & In-View Queries
     xbool PointInView(system System, const vector3& P);
     xbool SphereInView(system System, const vector3& P, f32 Radius);
+    xbool SphereOnViewFrustum(system System, const vector3& P, f32 Radius);
     xbool PolyInView(vector3* pVert, s32 NVerts,
                      vector3& TopN,  f32& TopD,
                      vector3& BotN,  f32& BotD,

@@ -1,15 +1,17 @@
-# view (planned join)
+# view
 
-- **Units:** `view_core`, `view_convert_point`, `view_math_suite`, `view_orientation_matrices`, `view_planes_and_rays`, `view_screen_ray_and_edges`, `view_box_tests`, `view_bbox_in_view`,
-  `view_horizontal_look`, `view_cleanup`, `view`, `view_accessors`: 0x8000E384-0x80011A48, all with `-mps-float`, one block of x_debug strings (0x80258938). `.rodata` would be 0x80258938-0x80258B48.
-- **Status:** Matching as 12 units. Read on 2026-12-26 for the join, nothing changed yet.
+- **Source:** `src/game/view.cpp`, with `view.hpp`. INFERRED: the file name, from the class.
+- **Range:** 0x8000E384-0x80011A48, 32 functions; `.rodata` 0x80258938-0x80258B48
+- **Status:** Matching, 32/32, one file
 
-## Plan for the join
+## Attempts
 
-- All functions belong to the class `view` in `view.hpp`. The order in the PS2 build is the same (0x00332D10-0x00337060).
-- **The work is in the constants.** Most units read them by label (`lbl_802589A4` and so on). In one file they must be literals, or named constants at their place. Change one function at a time and compare.
-- Constants that nothing here reads (for example 0x80258AD0-0x80258AE8 and 0x80258B04-0x80258B2C) belong to functions that the linker removed. `PolyInView`, `SphereVisCheck` and
-  `GetSphereVisConstants` are in the PS2 build and not in ours.
-- `GetFrustum` is written five times under other names. It is one method in the PS2 build: try one inline method.
-- Many matrix helpers write fields through byte offsets (`(char*)&t+4`). Try `t.M[0][1]` first; the shared rotations of `Emit.cpp` have that form.
-- 0x80258A38 is a table of 24 numbers (the corners of the six sides of a box): a `static const int` array in `OrientedBBoxInView`.
+- 2026-12-26: joined from 12 units (`view_core`, `view_convert_point`, `view_math_suite`, `view_orientation_matrices`, `view_planes_and_rays`, `view_screen_ray_and_edges`, `view_box_tests`,
+  `view_bbox_in_view`, `view_horizontal_look`, `view_cleanup`, `view`, `view_accessors`). No exception. Evidence for one file: one class, one block of x_debug strings, and the order of the PS2 build.
+  - With literals in place of the labels, 30 of 32 functions were exact at once. All 528 bytes of constants are equal. The unread ones belong to functions that the linker removed.
+  - `Pivot` is exact in its natural form: `RotateX` and so on on the matrix, `m_WorldOrient *= M`. Two things matter: `operator*=` returns `*this` from a method of its own (199 to 420 of 420), and the
+    rotations hold 1.0 as a literal, not as a parameter `const f32& one`, so that it is loaded after the call of `x_sincos`.
+  - One inline `GetFrustum` replaces six copies, `Identity` replaces four. `const` locals for 0.5 and 1.0 inside it are needed.
+  - Kept, because the match depends on it: `ViewMathSinCos` (414/420 without), `ViewSetMatrixTranslation` (75/80), `EY.X=EY.Y=EY.Z=0.0f` and not `Zero()` (89/191), and the two pointers in `GetV2WMatrix` (12/85).
+  - `SphereOnViewFrustum`, the constructor and the destructor are real methods of the class now.
+  - The 24 points of `ViewOrientedPoly` (0x802E79C0) and their flag are a static array of the original. They are still read by label.

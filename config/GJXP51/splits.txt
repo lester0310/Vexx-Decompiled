@@ -85,48 +85,9 @@ game/text_console.cpp:
 	.text       start:0x8000DC6C end:0x8000E384
 	.rodata     start:0x80258930 end:0x80258934
 
-game/view_core.cpp:
-	.text       start:0x8000E384 end:0x8000E7FC
-	.rodata     start:0x80258990 end:0x80258998
-
-game/view_convert_point.cpp:
-	.text       start:0x8000E7FC end:0x8000EAD0
-
-game/view_math_suite.cpp:
-	.text       start:0x8000EAD0 end:0x8000F160
-
-game/view_orientation_matrices.cpp:
-	.text       start:0x8000F160 end:0x8000FAF0
-	.rodata     start:0x802589E8 end:0x802589F0
-
-game/view_planes_and_rays.cpp:
-	.text       start:0x8000FAF0 end:0x80010060
-
-game/view_screen_ray_and_edges.cpp:
-	.text       start:0x80010060 end:0x800106A0
-	.rodata     start:0x80258A24 end:0x80258A30
-
-game/view_box_tests.cpp:
-	.text       start:0x800106A0 end:0x80010FAC
-	.rodata     start:0x80258AA0 end:0x80258AA4
-
-game/view_bbox_in_view.cpp:
-	.text       start:0x80010FAC end:0x80011350
-	.rodata     start:0x80258AB0 end:0x80258ABC
-
-game/view_horizontal_look.cpp:
-	.text       start:0x80011350 end:0x8001166C
-	.rodata     start:0x80258AC8 end:0x80258AD0
-
-game/view_cleanup.cpp:
-	.text       start:0x8001166C end:0x800116B4
-
 game/view.cpp:
-	.text       start:0x800116B4 end:0x800118B0
-
-game/view_accessors.cpp:
-	.text       start:0x800118B0 end:0x80011A48
-	.rodata     start:0x80258B30 end:0x80258B48
+	.text       start:0x8000E384 end:0x80011A48
+	.rodata     start:0x80258938 end:0x80258B48
 
 game/fullscreen_effects.cpp:
 	.text       start:0x80011A48 end:0x80013D28
