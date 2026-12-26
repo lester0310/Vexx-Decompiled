@@ -1899,6 +1899,7 @@ game/PlayerClimb.cpp:
 game/FallAwayGameAI.cpp:
 	.text       start:0x801EF838 end:0x801F0538
 	.rodata     start:0x80287928 end:0x80287A04
+	.data       start:0x802D0B50 end:0x802D0EC0
 
 game/JinxedMiniGameAI.cpp:
 	.text       start:0x801F0538 end:0x801F08D8

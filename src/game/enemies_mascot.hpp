@@ -497,8 +497,8 @@ int fn_8019E9F4(PadGame*);
 void Setup__6CActorFv(PadOpponent*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(PadOpponent*, int);
 
-int fn_801EF838(PadOpponent*, int& jumps);
-void fn_801F00BC(PadWait*, PadOpponent*);
+int FindPath__Q28MiniGame15CFallAwayGameAIFRi(PadOpponent*, int& jumps);
+void JumpOffOfFallingPlatform__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetCFPQ28MiniGame15CFallAwayGameAI(PadWait*, PadOpponent*);
 void fn_801F04F8(PadWait*);
 void fn_801F01FC(int, int);
 void __dt__Q28MiniGame17CJinxedMiniGameAIFv(PadOpponent*, int);

@@ -74,7 +74,8 @@ Done: one file, 308 of 308 exact, on 71 real event classes (`predefined_link_eve
 
 ### Method tables
 
-Files own 12,896 bytes of tables in 22 files; 19 of these files are new tonight (small actors, `YabuGuard`, `CountdownDisplay`, the shadow, fog and video managers, two effects, the two task classes, a mesh resource). Data in the build: 44.4%.
+Files own 14,656 bytes of tables in 24 files; 21 of these files are new tonight (small actors, `YabuGuard`, `CountdownDisplay`, the shadow, fog and video managers, two effects, the two task classes, a mesh resource,
+two files of the mini games). 30 more tables have the name of their class. Data in the build: 45.0%.
 A class makes its table by itself when its functions stand in the order of retail. New tools: `vtown.py` (pairs and ownership), `vtsurvey.py`, and `symfix.py` accepts more than one own table in a file.
 
 Wrong names corrected: `CTracker` was another class; it is `CCinemaDarby`, by the game's table of actor types. Also `CSynchronized`, `CAutoAdmin`, `CBossCreature`, `CCreature`, `CCompiledTextPart`, two of `CPerformance`, one of the player.

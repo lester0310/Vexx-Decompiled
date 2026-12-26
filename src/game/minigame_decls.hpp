@@ -285,7 +285,7 @@ void fn_801F6D4C(Data_lbl_802A7E40*);
 void fn_801F6D5C(Data_lbl_802A7E40*);
 void __dt__14CShimmerEffectFv(Argument0_fn_801F4344*, int);
 void x_printf__FPCce(const char*, ...);
-int fn_801F070C(MinigameAi* self);
+int ShouldUpdate__Q28MiniGame17CJinxedMiniGameAICFv(MinigameAi* self);
 int fn_801F08D8(AiChaseMode* self, MinigameAi* ai);
 int fn_801F0B44(AiChaseMode* self, MinigameAi* ai);
 int Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFfP13CStateMachine(AiChaseMode* self, MinigameAi* ai);

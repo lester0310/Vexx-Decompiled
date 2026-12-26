@@ -2605,3 +2605,20 @@ test is in block 0, together with the parameter copies, nothing can be placed th
 - **A constant of the static initializer gets a second place in `.rodata`:** declare `extern const float a __asm__("lbl_X")` for the readers and define the value under another C++ name with the same symbol, after the objects. An array of one value
   also keeps the place, but changes the order of the instructions.
 - **One stack slot too few at a call with `const T* const&`:** give it a local `const T*`, not a `T*`; the conversion makes a temporary. The other way round it removes one. Example: `AddChannelConnection`.
+
+## Where the compiler writes texts, numbers and method tables (2026-12-26)
+
+Found with `PredefinedLinkEvents` (308 functions) and the small actors. Use it to find the original order of a file.
+
+| Retail shows | The source had |
+|---|---|
+| The texts of an inline function stand early in `.rodata`, its code and its numbers late | the inline function stood where its first text is; texts are written when the compiler reads the function, code and numbers at the end of the file |
+| Texts of a function stand before texts that its code uses first | a part of it was a function of its own above it (`RadiiAreInOrder` in the camera event) |
+| An unread copy of a function's numbers | an inline function whose separate copy the original linker removed (`ComputeLineEndPoints`); needs the approved exception |
+| Numbers of a normal function before the text of an inline one | the inline function stood below it, not in the class |
+| Method tables of one file in the reverse order of what you expect | tables come out in the reverse order of the class definitions; a nested class whose table comes first was only declared inside and defined behind its owner |
+| A table differs in one slot after a rename | a name that you invented replaces a virtual function of a base class (`Reset` is slot 66 of `CActor`) |
+| `subfic`, `adde` before a test of a text | `string::empty()`, which returns a `bool`; `length() == 0` differs |
+
+- A text whose value the compiler knows is copied when a function uses its label. Write the text itself, in the right place, or give the label a second name with `__asm__`.
+- `#pragma interface` counts for one header file. A class gets its table in its own `.cpp` when it stands in a header without the pragma, and its first virtual function that is not inline is defined there.

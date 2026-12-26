@@ -7426,3 +7426,7 @@ address	name	evidence	confidence	date	note
 0x801E521C	__dt__18CPlayerLineMonitorFv	INFERRED	high	2026-12-26	slot 91 of the method table of the class
 0x801E6C38	dynamic_cast_info__17CDialogBackgroundCFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class
 0x802518C8	__ct__Q25x_std104vector<Q213CPlayerObject18PendingButtonPress,Q25x_std48allocator<Q213CPlayerObject18PendingButtonPress>>FRCQ25x_std48allocator<Q213CPlayerObject18PendingButtonPress>	PS2	high	2026-12-26	the constructor of the player calls it for the list of button presses; it only clears the vector
+0x801EF838	FindPath__Q28MiniGame15CFallAwayGameAIFRi	PS2	high	2026-12-26	method of the class in the source, exact; the same arguments, place and callers as in the PS2 build
+0x801F00BC	JumpOffOfFallingPlatform__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetCFPQ28MiniGame15CFallAwayGameAI	PS2	high	2026-12-26	method of the class in the source, exact; the same arguments, place and callers as in the PS2 build
+0x801F040C	ShouldUpdate__Q28MiniGame15CFallAwayGameAICFv	PS2	high	2026-12-26	method of the class in the source, exact; the same arguments, place and callers as in the PS2 build
+0x801F070C	ShouldUpdate__Q28MiniGame17CJinxedMiniGameAICFv	PS2	high	2026-12-26	method of the class in the source, exact; the same arguments, place and callers as in the PS2 build
