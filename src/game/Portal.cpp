@@ -133,7 +133,10 @@ extern const char lbl_80268DD4[] = "";
 
 inline float Abs(float value) { return value < 0.0f ? -value : value; }
 inline bool IsWithin(float value, float limit) { return Abs(value) <= limit; }
-inline bool IsNearPortalPlane(float distance) { return Abs(distance) <= 0.5f; }
+inline bool IsNearPortalPlane(float distance) {
+    const float limit = 0.5f;
+    return Abs(distance) <= limit;
+}
 
 inline void operator*=(matrix4& matrix, const matrix4& other) { matrix = __ml__FRC7matrix4RC7matrix4(matrix, other); }
 inline void RotateY(matrix4& matrix, float angle) {
@@ -342,7 +345,7 @@ extern "C" int ActorIsCloseToCrossing__7CPortalCFRC6CActor(const CPortal* self, 
 
 // Strings of messages that left no code. The second one is used below.
 extern const char lbl_80268E8C[] = "Portal closes while opening";
-extern const char lbl_80268EA8[] = "Retrying level load for target portal in level: %s\n";
+extern const char lbl_80268EA8[] = "Retrying level load for target portal in level: %s";
 extern const char lbl_80268EDC[] = "Portal closes while waiting";
 
 inline bool IsNegative(float value) { return value < 0.0f; }
@@ -1001,6 +1004,21 @@ void CPortal::Render(CCamera& camera) {
         targetRenderer->EnablePlane(plane->word24, plane->word32);
 }
 
+const CProperty CPortal::m_MemberProperties[] = {
+    {"Status", 8, 0x268, 0},
+    {"Mirror", 8, 0x26C, 0},
+    {"Snapshot", 8, 0x270, 0},
+    {"XFOV", 13, 0x294, 0},
+    {"YFOV", 13, 0x298, 0},
+    {"XResolution", 4, 0x2A0, 0},
+    {"YResolution", 4, 0x2A4, 0},
+    {"po_t", 13, 0x2A8, 0},
+    {"po_n", 15, 0x2B4, 0},
+    {"po_l", 15, 0x2B8, 0},
+    {"po_f", 4, 0x2BC, 0},
+    {0, 0, 0, 0},
+};
+
 extern "C" {
 // CPortal::BuildThroughMatrices: the matrices that take a point through the portal and back.
 extern "C" void BuildThroughMatrices__7CPortalFv(CPortal* self) {
@@ -1176,6 +1194,8 @@ struct SortObject {
 extern "C" { void sortReserve(Vector<SortObject>*, int); void sortPushBack(Vector<SortObject>*, const SortObject&); void sortClear(Vector<SortObject>*); }
 extern "C" void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(CPortalManagerHelper*, Vector<SortObject>& objects);
 
+extern const char lbl_802691D8[] = "PORTAL: Creating GameCube Portal Manager\n";  // for the constructor of CPortalManager below
+
 // CPortalManagerHelper::Render: draws the portals from the farthest to the nearest.
 int CPortalManagerHelper::Render(CCamera& camera) {
     if (portals->size() == 0)
@@ -1232,20 +1252,10 @@ extern "C" void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject
     }
 }
 
-const CProperty CPortal::m_MemberProperties[] = {
-    {"Status", 8, 0x268, 0},
-    {"Mirror", 8, 0x26C, 0},
-    {"Snapshot", 8, 0x270, 0},
-    {"XFOV", 13, 0x294, 0},
-    {"YFOV", 13, 0x298, 0},
-    {"XResolution", 4, 0x2A0, 0},
-    {"YResolution", 4, 0x2A4, 0},
-    {"po_t", 13, 0x2A8, 0},
-    {"po_n", 15, 0x2B4, 0},
-    {"po_l", 15, 0x2B8, 0},
-    {"po_f", 4, 0x2BC, 0},
-    {0, 0, 0, 0},
-};
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_8026920C[] = "Blocking on an async load for CRC=%x.\n";
+// Constants of functions that the original linker removed; nothing reads them.
+extern const float lbl_80269234[] = {0.0f, 0.0f, 0.0f, 90.0f};
 
 #pragma implementation
 #pragma interface
@@ -1377,7 +1387,7 @@ inline int InterLevelPortal__7CPortalCFv(const CPortal* self) {
 inline CPortalManager::CPortalManager(CLevel* newLevel) : crossActors(Allocator()) {
     setupManager(this);
     level = newLevel;
-    x_printf__FPCce("PORTAL: Creating GameCube Portal Manager\n");
+    x_printf__FPCce(lbl_802691D8);
     helper = __ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel(CGameClassAllocator::operator new(144), this, newLevel);
 }
 
