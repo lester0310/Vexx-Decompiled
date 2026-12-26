@@ -45,10 +45,12 @@ static inline void turnAround(vector3& v, float angle) {
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031ECC8).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
-static StaticObject staticObject;
+static StaticObject staticObject;  // the compiler makes the two functions of its initializer: 0x801E25F4 and 0x801E31EC
 
 // 0x801E17C4 (980 bytes)
 void CGhost::AdvancePatrolMode(float) {
@@ -122,7 +124,8 @@ extern "C" const CProperty MemberProperties__8CWhisper[] = {
 
 // 0x801E1C94 (208 bytes)
 void CWhisper::EnterAttackMode() {
-    AimBeyondPlayer(this, 15.0f);
+    const float distance = 15.0f;
+    AimBeyondPlayer(this, distance);
 }
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__8CSnicker = {m_ModeTable__8CSnicker, &m_ModeHierarchy__6CGhost};
@@ -209,12 +212,6 @@ void CSnicker::ExitFadeAwayMode() {
 
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_802865DC[] = "Blocking on an async load for CRC=%x.\n";
-
-// 0x801E25F4 (40 bytes): the compiler made it in the original, for a static variable of a header
-extern "C" void fn_801E25F4(int initialize, unsigned short priority) {
-    if (priority == 0xFFFF && initialize != 0)
-        staticObject.m_value = 0;
-}
 
 // 0x801E261C (12 bytes)
 const CActorModeInfo* CGhost::ModeTable() const {
@@ -484,9 +481,4 @@ void CSnicker::ExitSwoopAttackMode() {}
 void CSnicker::EnterAttackMode() {
     StartCountdown(m_times.m_attack.Pick());
     m_isLunging = 0;
-}
-
-// 0x801E31EC (44 bytes)
-extern "C" void fn_801E31EC() {
-    fn_801E25F4(1, 0xFFFF);
 }

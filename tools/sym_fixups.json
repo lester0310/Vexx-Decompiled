@@ -25322,12 +25322,21 @@
    "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
-   "__13CBossCreaturePCcN21",
-   "__ct__13CBossCreatureFPCcPCcPCc"
+   "__static_initialization_and_destruction_0",
+   "fn_801D68E8"
   ],
   [
-   "Render__13CBossCreature",
-   "Render__13CBossCreatureFv"
+   "_GLOBAL_.I.lbl_80284F80",
+   "fn_801D6DAC",
+   "ctor"
+  ],
+  [
+   "_.tmp_0.553",
+   "lbl_8031EC20"
+  ],
+  [
+   "minimumCosine.552",
+   "lbl_8031EC1C"
   ]
  ],
  "Snuffle.o": [
@@ -27102,10 +27111,6 @@
    "RenderMatrix__9CCreatureCFR7matrix4"
   ],
   [
-   "Render__13CBossCreature",
-   "Render__13CBossCreatureFv"
-  ],
-  [
    "Render__9CCreature",
    "Render__9CCreatureFv"
   ],
@@ -27245,10 +27250,6 @@
    "_GLOBAL_.I.lbl_802862D4",
    "fn_801E1798",
    "ctor"
-  ],
-  [
-   "__13CBossCreaturePCcN21",
-   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "__9CCreaturePCcN21",
@@ -34225,12 +34226,13 @@
    "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
-   "__13CBossCreaturePCcN21",
-   "__ct__13CBossCreatureFPCcPCcPCc"
+   "__static_initialization_and_destruction_0",
+   "fn_801E25F4"
   ],
   [
-   "Render__13CBossCreature",
-   "Render__13CBossCreatureFv"
+   "_GLOBAL_.I.lbl_802863F4",
+   "fn_801E31EC",
+   "ctor"
   ]
  ],
  "BlastBug.o": [
@@ -36827,11 +36829,20 @@
    "dynamic_cast_info__9CCreatureCFv"
   ],
   [
-   "FlankAnimationOverlays",
+   "__static_initialization_and_destruction_0",
+   "fn_801D7314"
+  ],
+  [
+   "_GLOBAL_.I.lbl_80285184",
+   "fn_801D7720",
+   "ctor"
+  ],
+  [
+   "_23_GLOBAL_.N.lbl_80285184.FlankAnimationOverlays",
    "lbl_802852A0"
   ],
   [
-   "EvadeAnimationOverlays",
+   "_23_GLOBAL_.N.lbl_80285184.EvadeAnimationOverlays",
    "lbl_8028529C"
   ]
  ],
@@ -39086,11 +39097,20 @@
    "dynamic_cast_info__9CCreatureCFv"
   ],
   [
-   "_.tmp_0.658",
+   "__static_initialization_and_destruction_0",
+   "fn_801D9D84"
+  ],
+  [
+   "_GLOBAL_.I.lbl_802853F8",
+   "fn_801DA3B8",
+   "ctor"
+  ],
+  [
+   "_.tmp_0.664",
    "lbl_8031EC50"
   ],
   [
-   "nearest.657",
+   "nearest.663",
    "lbl_8031EC4C"
   ]
  ],
@@ -40351,48 +40371,8 @@
    "dynamic_cast_info__9CCreatureCFv"
   ],
   [
-   "_.tmp_0.550",
-   "lbl_8031EC60"
-  ],
-  [
-   "farthest.549",
-   "lbl_8031EC5C"
-  ],
-  [
-   "_.tmp_1.552",
-   "lbl_8031EC68"
-  ],
-  [
-   "minimumCosine.551",
-   "lbl_8031EC64"
-  ],
-  [
-   "_.tmp_2.575",
-   "lbl_8031EC70"
-  ],
-  [
-   "nearest.574",
-   "lbl_8031EC6C"
-  ],
-  [
    "_23_GLOBAL_.N.lbl_802856B4.REAPPEAR_DISTANCE_SQRD",
    "REAPPEAR_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@"
-  ],
-  [
-   "_.tmp_3.589",
-   "lbl_8031EC78"
-  ],
-  [
-   "nearest.588",
-   "lbl_8031EC74"
-  ],
-  [
-   "_.tmp_4.594",
-   "lbl_8031EC80"
-  ],
-  [
-   "minimumCosine.593",
-   "lbl_8031EC7C"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -40406,6 +40386,46 @@
    "_GLOBAL_.I.lbl_802856B4",
    "fn_801DC458",
    "ctor"
+  ],
+  [
+   "_.tmp_0.553",
+   "lbl_8031EC60"
+  ],
+  [
+   "farthest.552",
+   "lbl_8031EC5C"
+  ],
+  [
+   "_.tmp_1.555",
+   "lbl_8031EC68"
+  ],
+  [
+   "minimumCosine.554",
+   "lbl_8031EC64"
+  ],
+  [
+   "_.tmp_2.578",
+   "lbl_8031EC70"
+  ],
+  [
+   "nearest.577",
+   "lbl_8031EC6C"
+  ],
+  [
+   "_.tmp_3.592",
+   "lbl_8031EC78"
+  ],
+  [
+   "nearest.591",
+   "lbl_8031EC74"
+  ],
+  [
+   "_.tmp_4.597",
+   "lbl_8031EC80"
+  ],
+  [
+   "minimumCosine.596",
+   "lbl_8031EC7C"
   ]
  ],
  "HobbleTrod.o": [

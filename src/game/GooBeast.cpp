@@ -190,8 +190,6 @@ const CActorModeInfoList* CBaseGooBeast::ModeHierarchy() const {
     return &m_ModeHierarchy__13CBaseGooBeast;
 }
 
-// The functions from here on are inline: the compiler writes them out in the order of their definitions.
-
 // 0x801D4210 (48 bytes)
 CBaseGooBeast::~CBaseGooBeast() {}
 
@@ -212,12 +210,12 @@ static inline void PrepareGooBeast(CBaseGooBeast* self) {
 }
 
 // 0x801D4240 (148 bytes)
-inline void CBaseGooBeast::Setup() {
+void CBaseGooBeast::Setup() {
     PrepareGooBeast(this);
 }
 
 // 0x801D42D4 (168 bytes)
-inline void CBaseGooBeast::Update(float time) {
+void CBaseGooBeast::Update(float time) {
     if (!Player(this))
         return;
     ActivateOverrideBone__6CActorCFi(this, 9);
@@ -231,25 +229,25 @@ inline void CBaseGooBeast::Update(float time) {
 }
 
 // 0x801D437C (96 bytes)
-inline void CBaseGooBeast::HandleAllResourcesLoaded(CGeometry* geometry) {
+void CBaseGooBeast::HandleAllResourcesLoaded(CGeometry* geometry) {
     CCreature::HandleAllResourcesLoaded(geometry);
     InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 9, HeadTrackCallBack, this, 0);
     DoPatrol();
 }
 
 // 0x801D43DC (68 bytes)
-inline void CBaseGooBeast::AdvanceDieMode(float) {
+void CBaseGooBeast::AdvanceDieMode(float) {
     if (m_animationHasEnded)
         End();
 }
 
 // 0x801D4420 (12 bytes)
-inline const CActorModeInfo* CGooBeast::ModeTable() const {
+const CActorModeInfo* CGooBeast::ModeTable() const {
     return m_ModeTable__9CGooBeast;
 }
 
 // 0x801D442C (12 bytes)
-inline const CActorModeInfoList* CGooBeast::ModeHierarchy() const {
+const CActorModeInfoList* CGooBeast::ModeHierarchy() const {
     return &m_ModeHierarchy__9CGooBeast;
 }
 
@@ -258,7 +256,7 @@ CGooBeast::~CGooBeast() {}
 
 // The original linker removed the separate copies of the three constructors, but kept their constants (0x80284CA8, 0x80284CC0 and 0x80284CF0). The game runs the
 // copies that are expanded in Make.
-inline STRIPPED_BY_LINKER CBaseGooBeast::CBaseGooBeast(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+STRIPPED_BY_LINKER CBaseGooBeast::CBaseGooBeast(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     m_look.m_lowest.Set(-0.87266463f, -1.0471976f, 0.0f);
     m_look.m_highest.Set(0.87266463f, 1.0471976f, 0.0f);
     m_look.m_current.Set(0.0f, 0.0f, 0.0f);
@@ -267,16 +265,16 @@ inline STRIPPED_BY_LINKER CBaseGooBeast::CBaseGooBeast(const char* name, const c
     unknown944 = 1;
     unknown945 = 0;
 }
-inline STRIPPED_BY_LINKER CGooBeast::CGooBeast(const char* name, const char* className, const char* geometryFileName) : CBaseGooBeast(name, className, geometryFileName) {}
+STRIPPED_BY_LINKER CGooBeast::CGooBeast(const char* name, const char* className, const char* geometryFileName) : CBaseGooBeast(name, className, geometryFileName) {}
 
 // 0x801D4468 (228 bytes)
-inline CActor* CGooBeast::Make(const char* name, const char* className, const char* geometryFileName) {
+CActor* CGooBeast::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CGooBeast(name, className, geometryFileName);
 }
 
 // 0x801D454C (180 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-inline void CGooBeast::Update(float time) {
+void CGooBeast::Update(float time) {
     if (!fn_801CD7E8() || !Player(this))
         return;
     ActivateOverrideBone__6CActorCFi(this, 9);
@@ -290,7 +288,7 @@ inline void CGooBeast::Update(float time) {
 }
 
 // 0x801D4600 (84 bytes)
-inline void CGooBeast::CopyStateFrom(const CCreature& other) {
+void CGooBeast::CopyStateFrom(const CCreature& other) {
     CCreature::CopyStateFrom(other);
     m_spawnId = static_cast<const CGooBeast&>(other).m_spawnId;
     bool copied = m_spawnId == -1;
@@ -299,12 +297,12 @@ inline void CGooBeast::CopyStateFrom(const CCreature& other) {
 }
 
 // 0x801D4654 (12 bytes)
-inline const CActorModeInfo* CMiniGooBeast::ModeTable() const {
+const CActorModeInfo* CMiniGooBeast::ModeTable() const {
     return m_ModeTable__13CMiniGooBeast;
 }
 
 // 0x801D4660 (12 bytes)
-inline const CActorModeInfoList* CMiniGooBeast::ModeHierarchy() const {
+const CActorModeInfoList* CMiniGooBeast::ModeHierarchy() const {
     return &m_ModeHierarchy__13CMiniGooBeast;
 }
 
@@ -312,21 +310,21 @@ inline const CActorModeInfoList* CMiniGooBeast::ModeHierarchy() const {
 // 0x801D466C (48 bytes)
 CMiniGooBeast::~CMiniGooBeast() {}
 
-inline STRIPPED_BY_LINKER CMiniGooBeast::CMiniGooBeast(const char* name, const char* className, const char* geometryFileName) : CBaseGooBeast(name, className, geometryFileName) { m_lifeTime = 0.0f; }
+STRIPPED_BY_LINKER CMiniGooBeast::CMiniGooBeast(const char* name, const char* className, const char* geometryFileName) : CBaseGooBeast(name, className, geometryFileName) { m_lifeTime = 0.0f; }
 
 // 0x801D469C (232 bytes)
-inline CActor* CMiniGooBeast::Make(const char* name, const char* className, const char* geometryFileName) {
+CActor* CMiniGooBeast::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CMiniGooBeast(name, className, geometryFileName);
 }
 
 // 0x801D4784 (160 bytes)
-inline void CMiniGooBeast::Setup() {
+void CMiniGooBeast::Setup() {
     PrepareGooBeast(this);
     SetNumberOfReincarnationsLeft(0);
 }
 
 // 0x801D4824 (104 bytes)
-inline int CMiniGooBeast::ParseProperty(CTextFileParser& parser) {
+int CMiniGooBeast::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__13CMiniGooBeast) != 0)
         parsed = 1;
@@ -336,7 +334,7 @@ inline int CMiniGooBeast::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801D488C (140 bytes)
-inline void CMiniGooBeast::HandleCollisionWithPlayer(CActor&, const CCollision&) {
+void CMiniGooBeast::HandleCollisionWithPlayer(CActor&, const CCollision&) {
     if (ModeTime() > 0.1f) {
         m_isDying = 1;
         SetHealth__6CActorFfii(this, 1, 1, 0.0f);
@@ -345,12 +343,12 @@ inline void CMiniGooBeast::HandleCollisionWithPlayer(CActor&, const CCollision&)
 }
 
 // 0x801D4918 (184 bytes)
-inline void CMiniGooBeast::HandleSpawnedActor(CActor& spawned) {
+void CMiniGooBeast::HandleSpawnedActor(CActor& spawned) {
     ChangeAngles(&spawned).y = m_rotation.Angles().y;
 }
 
 // 0x801D49D0 (68 bytes)
-inline void CMiniGooBeast::EnterDieMode() {
+void CMiniGooBeast::EnterDieMode() {
     if (m_spawnId == -1)
         sym_CJinxedLevel_DecreaseSpawnedGooBeastCount(m_level);
     CCreature::EnterDieMode();

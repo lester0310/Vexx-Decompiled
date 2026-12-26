@@ -76,30 +76,28 @@ void CTikTok::HandleBeingHurt() {
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_802863B8[] = "Blocking on an async load for CRC=%x.\n";
 
-// The functions from here on are inline: the compiler writes them out behind the initializer, in the order of their definitions.
-
 // 0x801E13D8 (12 bytes)
-inline const CActorModeInfo* CTikTok::ModeTable() const {
+const CActorModeInfo* CTikTok::ModeTable() const {
     return m_ModeTable__7CTikTok;
 }
 
 // 0x801E13E4 (12 bytes)
-inline const CActorModeInfoList* CTikTok::ModeHierarchy() const {
+const CActorModeInfoList* CTikTok::ModeHierarchy() const {
     return &m_ModeHierarchy__7CTikTok;
 }
 
 // 0x801E13F0 (32 bytes)
-inline void CTikTok::EnterIgnite(CActor& actor) {
+void CTikTok::EnterIgnite(CActor& actor) {
     static_cast<CTikTok&>(actor).EnterIgniteMode();
 }
 
 // 0x801E1410 (32 bytes)
-inline void CTikTok::AdvanceIgnite(CActor& actor, float time) {
+void CTikTok::AdvanceIgnite(CActor& actor, float time) {
     static_cast<CTikTok&>(actor).AdvanceIgniteMode(time);
 }
 
 // 0x801E1430 (32 bytes)
-inline void CTikTok::ExitIgnite(CActor& actor) {
+void CTikTok::ExitIgnite(CActor& actor) {
     static_cast<CTikTok&>(actor).ExitIgniteMode();
 }
 
@@ -107,7 +105,7 @@ inline void CTikTok::ExitIgnite(CActor& actor) {
 CTikTok::~CTikTok() {}
 
 // The original linker removed the separate copy of the constructor, but kept its constants (-1 and 0 at 0x802863E0). The game runs the copy that is expanded in Make.
-inline STRIPPED_BY_LINKER CTikTok::CTikTok(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+STRIPPED_BY_LINKER CTikTok::CTikTok(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     unknown1192 = -1.0f;
     m_nudgeScale = 0.0f;
     unknown944 = 1;
@@ -115,12 +113,12 @@ inline STRIPPED_BY_LINKER CTikTok::CTikTok(const char* name, const char* classNa
 }
 
 // 0x801E1480 (128 bytes)
-inline CActor* CTikTok::Make(const char* name, const char* className, const char* geometryFileName) {
+CActor* CTikTok::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CTikTok(name, className, geometryFileName);
 }
 
 // 0x801E1500 (104 bytes)
-inline int CTikTok::ParseProperty(CTextFileParser& parser) {
+int CTikTok::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__7CTikTok) != 0)
         parsed = 1;
@@ -132,58 +130,58 @@ inline int CTikTok::ParseProperty(CTextFileParser& parser) {
 // 0x801E1568 (116 bytes)
 // A mistake of the original, in the PS2 build too: outside mode 18 the function calls itself without an end. Probably
 // CCreature::EnterApproachOrNextBestMode was meant.
-inline int CTikTok::EnterApproachOrNextBestMode() {
+int CTikTok::EnterApproachOrNextBestMode() {
     if (ModeId() == 18)
         return SetMode(19);
     return EnterApproachOrNextBestMode();
 }
 
 // 0x801E15DC (72 bytes)
-inline void CTikTok::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
+void CTikTok::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
     if (ModeId() != 12)
         damage = 0.0f;
     CCreature::HandleAttackFromPlayer(player, attack, damage);
 }
 
 // 0x801E1624 (72 bytes)
-inline int CTikTok::IgnoresTargetOutsideLeashRange(const CActor& target) const {
+int CTikTok::IgnoresTargetOutsideLeashRange(const CActor& target) const {
     if (ModeId() != 5)
         return CCreature::IgnoresTargetOutsideLeashRange(target);
     return 0;
 }
 
 // 0x801E166C (32 bytes)
-inline void CTikTok::EnterIgniteMode() {
+void CTikTok::EnterIgniteMode() {
     ResetTargets();
 }
 
 // 0x801E168C (72 bytes)
-inline void CTikTok::AdvanceIgniteMode(float) {
+void CTikTok::AdvanceIgniteMode(float) {
     if (m_animationHasEnded)
         SetMode(5);
 }
 
 // 0x801E16D4 (4 bytes)
-inline void CTikTok::ExitIgniteMode() {}
+void CTikTok::ExitIgniteMode() {}
 
 // 0x801E16D8 (56 bytes)
-inline int CTikTok::EnterAlertOrNextBestMode() {
+int CTikTok::EnterAlertOrNextBestMode() {
     return SetMode(19);
 }
 
 // 0x801E1710 (32 bytes)
-inline void CTikTok::ExitAttackMode() {
+void CTikTok::ExitAttackMode() {
     EndFollowingParticles();
 }
 
 // 0x801E1730 (52 bytes)
-inline void CTikTok::EnterRecoverMode() {
+void CTikTok::EnterRecoverMode() {
     CCreature::EnterRecoverMode();
     ResetTargets();
 }
 
 // 0x801E1764 (52 bytes)
-inline void CTikTok::ExitRecoverMode() {
+void CTikTok::ExitRecoverMode() {
     CCreature::ExitRecoverMode();
     ResetTargets();
 }

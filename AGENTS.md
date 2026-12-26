@@ -107,6 +107,9 @@ apply the same bar here.
     - `sn_console_write` (0x800032A0-0x80003374, `write` and `_exit` of the same library) also adds `-G8`, by delegated decision on 2026-12-24: retail reads `lbl_8031FE40` with `@sda21`; `-G0` differs in every form.
   - Exception, by decision on 2026-12-22: `GC_Engine` alone adds `-finline-functions`. Retail emits its small functions, `main` included,
     after the static initializer, which only this flag does. Another unit needs the same evidence and the project owner's approval.
+  - Exception, by decision of the project owner on 2026-12-26: the creature and boss files (`creature_species.hpp`, `creature_bosses.hpp`) may add `-finline-functions`, for the same reason as `GC_Engine`. Use it only where
+    the whole file stays exact; the small functions then need no `inline`. In use: `BlastBug`, `Flemblossom`, `Flopper`, `GooBeast`, `Krunk`, `Podling`, `Rex`, `ShadowCreep`, `Shark`, `Sliph`, `Snuffle`, `TikTok` and
+    `Whisper`. A port does not need it. Evidence: `analysis-notes/sessions/2026-12-26-inline-functions-flag.md`. Any other file needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-22: `GC_Engine` alone has two **stand-in functions** for code that the original linker stripped. Their
     bodies are guesses; only their constants are in the retail game. They sit behind `MATCHING_BUILD` (defined for this unit only) with a
     comment that says why, and `symfix.py` removes their code (`"stripped"` entry). Another unit needs the project owner's approval.

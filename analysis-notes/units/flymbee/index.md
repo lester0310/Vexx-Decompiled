@@ -10,3 +10,4 @@
   - Two classes: `CFlymbee` and `CFlink`. The static initializer `fn_801D325C` is the last function (it was in `enemies_player_angle`).
   - `fn_801D2AB8` (returns 0) has no name yet.
 - 2026-12-26: the destructor is ordinary C++ and the compiler makes the method table, which is linked from our source (a unit of its own, link order). No exception: retail keeps the constructor. `MovesTowardsTargetDuringAttack` is a method of `CFlymbee` now (slot 146); it was a plain function. All functions, `.text` and `.rodata` exact.
+- 2026-12-26: `-finline-functions` tried, not used: `CFlink::DetectAndTargetPlayer` has 63 instructions and would need 73. Eleven wordings gave no exact form.

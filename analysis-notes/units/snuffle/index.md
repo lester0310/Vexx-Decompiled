@@ -10,3 +10,4 @@
   - Eight functions, the method table and the mode hierarchy have their PS2 names now, from the slots of the method table and the calls.
   - The scales of the properties (pi / 360 and 0.01) stand behind the constants of the functions, so they are defined at the end of the file.
 - 2026-12-26: the form of `TikTok` (approved by the project owner): the compiler makes the method table, the destructor and the inline functions, and the spare copy of the constructor goes to `.stripped`. The two scales of the properties are plain `static const float`: the compiler writes them at the end by itself. All functions, `.text` and `.rodata` exact; the table is compared with retail.
+- 2026-12-26: built with `-finline-functions` (approved by the project owner), without `inline` on the functions of retail. All functions and constants exact.

@@ -264,22 +264,20 @@ void CBlastBug::AdvanceAttackMode(float) {
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_80282F18[] = "Blocking on an async load for CRC=%x.\n";
 
-// The functions from here on are inline: the compiler writes them out behind the initializer, in the order of their definitions.
-
 // 0x801C20CC (104 bytes)
 CBlastBug::~CBlastBug() {}
 
 // The original linker removed the separate copy of the constructor, but kept its constants (0x80282F50). The game runs the copy that is expanded in Make.
-inline STRIPPED_BY_LINKER CBlastBug::CBlastBug(const char* name, const char* className, const char* geometryFileName)
+STRIPPED_BY_LINKER CBlastBug::CBlastBug(const char* name, const char* className, const char* geometryFileName)
     : CCreature(name, className, geometryFileName), m_partner(0), m_lightning(0), m_chargeAnimation(-1), m_chargeTime(-1.0f), m_leads(0) {}
 
 // 0x801C2134 (172 bytes)
-inline CActor* CBlastBug::Make(const char* name, const char* className, const char* geometryFileName) {
+CActor* CBlastBug::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CBlastBug(name, className, geometryFileName);
 }
 
 // 0x801C21E0 (72 bytes)
-inline void CBlastBug::Setup() {
+void CBlastBug::Setup() {
     CCreature::Setup();
     CAngleBetween& view = m_view;
     view.m_actor.Link(this);
@@ -287,7 +285,7 @@ inline void CBlastBug::Setup() {
 }
 
 // 0x801C2228 (124 bytes)
-inline void CBlastBug::HandleChangeInUpdateStatus(int isUpdated) {
+void CBlastBug::HandleChangeInUpdateStatus(int isUpdated) {
     CCreature::HandleChangeInUpdateStatus(isUpdated);
     CLevel* level = m_level;
     if (!isUpdated) {
@@ -300,7 +298,7 @@ inline void CBlastBug::HandleChangeInUpdateStatus(int isUpdated) {
 }
 
 // 0x801C22A4 (100 bytes)
-inline void CBlastBug::End() {
+void CBlastBug::End() {
     if (IsSet(m_partner))
         BreakFromBuddy();
     removeActor(BlastBugs(m_level), this);
@@ -308,7 +306,7 @@ inline void CBlastBug::End() {
 }
 
 // 0x801C2308 (104 bytes)
-inline int CBlastBug::ParseProperty(CTextFileParser& parser) {
+int CBlastBug::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__9CBlastBug) != 0)
         parsed = 1;
@@ -318,17 +316,17 @@ inline int CBlastBug::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801C2370 (12 bytes)
-inline const CActorModeInfo* CBlastBug::ModeTable() const {
+const CActorModeInfo* CBlastBug::ModeTable() const {
     return m_ModeTable__9CBlastBug;
 }
 
 // 0x801C237C (12 bytes)
-inline const CActorModeInfoList* CBlastBug::ModeHierarchy() const {
+const CActorModeInfoList* CBlastBug::ModeHierarchy() const {
     return &m_ModeHierarchy__9CBlastBug;
 }
 
 // 0x801C2388 (156 bytes)
-inline int CBlastBug::IsOutsideLeashRange() const {
+int CBlastBug::IsOutsideLeashRange() const {
     if (CCreature::IsOutsideLeashRange()) {
         const ActorRef& partner = m_partner;
         if (IsSet(partner))
@@ -344,7 +342,7 @@ static inline void StopOverlay(CCreature* creature) {
 
 // 0x801C2424 (176 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-inline void CBlastBug::HandleEndOfAnimationOverlay() {
+void CBlastBug::HandleEndOfAnimationOverlay() {
     if (ModeId() == 7) {
         if (m_chargeTime > 0.5f) {
             StopOverlay(this);
@@ -356,14 +354,14 @@ inline void CBlastBug::HandleEndOfAnimationOverlay() {
 }
 
 // 0x801C24D4 (136 bytes)
-inline void CBlastBug::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
+void CBlastBug::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
     if (attack != 8 && m_view.Angle() < 1.5707964f)
         damage = 0.0f;
     CCreature::HandleAttackFromPlayer(player, attack, damage);
 }
 
 // 0x801C255C (148 bytes)
-inline int CBlastBug::BounceAndDamagePlayerOnCollision() const {
+int CBlastBug::BounceAndDamagePlayerOnCollision() const {
     int isAhead = 0;
     if (ModeNumber(this) != 8 && ModeNumber(this) != 10 && m_view.Angle() < 1.5707964f)
         isAhead = 1;
@@ -371,7 +369,7 @@ inline int CBlastBug::BounceAndDamagePlayerOnCollision() const {
 }
 
 // 0x801C25F0 (72 bytes)
-inline int CBlastBug::ShouldIgnoreObstacleHandling() const {
+int CBlastBug::ShouldIgnoreObstacleHandling() const {
     int isCharging = 0;
     if (ModeId() == 7 && IsSet(m_partner))
         isCharging = 1;
@@ -379,7 +377,7 @@ inline int CBlastBug::ShouldIgnoreObstacleHandling() const {
 }
 
 // 0x801C2638 (140 bytes)
-inline void CBlastBug::BreakFromBuddy() {
+void CBlastBug::BreakFromBuddy() {
     m_lightning->End();
     CBlastBug* partner = PartnerOf(this);
     partner->m_lightning.Link(0);
@@ -389,12 +387,12 @@ inline void CBlastBug::BreakFromBuddy() {
 }
 
 // 0x801C26C4 (8 bytes)
-inline int CBlastBug::EnterFlankOrNextBestMode() {
+int CBlastBug::EnterFlankOrNextBestMode() {
     return 0;
 }
 
 // 0x801C26CC (72 bytes)
-inline int CBlastBug::EnterAttackOrNextBestMode() {
+int CBlastBug::EnterAttackOrNextBestMode() {
     int isPaired = IsSet(m_partner);
     int result = 0;
     if (!isPaired)
@@ -403,7 +401,7 @@ inline int CBlastBug::EnterAttackOrNextBestMode() {
 }
 
 // 0x801C2714 (120 bytes)
-inline void CBlastBug::AdvanceFlankMode(float time) {
+void CBlastBug::AdvanceFlankMode(float time) {
     m_increaseScale = 1.0f;
     m_chargeTime += time;
     if (m_chargeTime > 0.5f) {
@@ -414,7 +412,7 @@ inline void CBlastBug::AdvanceFlankMode(float time) {
 }
 
 // 0x801C278C (60 bytes)
-inline void CBlastBug::EnterDieMode() {
+void CBlastBug::EnterDieMode() {
     CCreature::EnterDieMode();
     removeActor(BlastBugs(m_level), this);
 }

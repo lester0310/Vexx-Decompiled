@@ -30,7 +30,7 @@ extern "C" const CActorModeInfo m_ModeTable__6CShark[] = {
 };
 
 // The original linker removed the separate copy of the constructor, but kept its constants (0x80285CCC). The game runs the copy that is expanded in Make.
-inline STRIPPED_BY_LINKER CShark::CShark(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+STRIPPED_BY_LINKER CShark::CShark(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     CLookAngles lowest(-0.17453292f, -0.61086524f, 0.0f);
     CLookAngles highest(0.17453292f, 0.61086524f, 0.0f);
     m_look.m_lowest = lowest;
@@ -157,15 +157,13 @@ void CShark::AdvancePatrolMode(float) {
 
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_80285CA4[] = "Blocking on an async load for CRC=%x.\n";
-// The functions from here on are inline: the compiler writes them out in the order of their definitions.
-
 // 0x801DE38C (12 bytes)
-inline const CActorModeInfo* CShark::ModeTable() const {
+const CActorModeInfo* CShark::ModeTable() const {
     return m_ModeTable__6CShark;
 }
 
 // 0x801DE398 (12 bytes)
-inline const CActorModeInfoList* CShark::ModeHierarchy() const {
+const CActorModeInfoList* CShark::ModeHierarchy() const {
     return &m_ModeHierarchy__6CShark;
 }
 
@@ -173,7 +171,7 @@ inline const CActorModeInfoList* CShark::ModeHierarchy() const {
 CShark::~CShark() {}
 
 // 0x801DE3D4 (148 bytes)
-inline void CShark::Update(float time) {
+void CShark::Update(float time) {
     if (!Player(this))
         return;
     ActivateOverrideBone__6CActorCFi(this, 13);
@@ -184,7 +182,7 @@ inline void CShark::Update(float time) {
 }
 
 // 0x801DE468 (104 bytes)
-inline int CShark::ParseProperty(CTextFileParser& parser) {
+int CShark::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__6CShark) != 0)
         parsed = 1;
@@ -194,34 +192,34 @@ inline int CShark::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801DE4D0 (100 bytes)
-inline void CShark::HandleAllResourcesLoaded(CGeometry* geometry) {
+void CShark::HandleAllResourcesLoaded(CGeometry* geometry) {
     CCreature::HandleAllResourcesLoaded(geometry);
     InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 13, HeadTrackCallBack, this, 0);
     SetMode(2);
 }
 
 // 0x801DE534 (76 bytes)
-inline void CShark::HandleCollisionWithPlayer(CActor& player, const CCollision& collision) {
+void CShark::HandleCollisionWithPlayer(CActor& player, const CCollision& collision) {
     CCreature::HandleCollisionWithPlayer(player, collision);
     TurnOffCollisionWithPlayer(1.0f);
 }
 
 // 0x801DE580 (40 bytes)
-inline void CShark::TurnOnCollisionWithPlayer() {
+void CShark::TurnOnCollisionWithPlayer() {
     m_collidesWith |= 8;
     m_alsoIgnores &= ~8;
     unknown928 = 0.0f;
 }
 
 // 0x801DE5A8 (32 bytes)
-inline void CShark::TurnOffCollisionWithPlayer(float time) {
+void CShark::TurnOffCollisionWithPlayer(float time) {
     unknown928 = time;
     m_collidesWith &= ~8;
     m_alsoIgnores |= 8;
 }
 
 // 0x801DE5C8 (200 bytes)
-inline void CShark::EnterModeAfterCollisionWithPlayer(CActor&) {
+void CShark::EnterModeAfterCollisionWithPlayer(CActor&) {
     if (ModeId() == 5) {
         m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
         SetMode(12);
@@ -229,18 +227,18 @@ inline void CShark::EnterModeAfterCollisionWithPlayer(CActor&) {
 }
 
 // 0x801DE690 (8 bytes)
-inline int CShark::EnterRecoverOrNextBestMode() {
+int CShark::EnterRecoverOrNextBestMode() {
     return 0;
 }
 
 // 0x801DE698 (84 bytes)
-inline void CShark::AdvanceRecoverMode(float) {
+void CShark::AdvanceRecoverMode(float) {
     m_increaseScale = 1.0f;
     if (m_countdown.m_hasExpired)
         SetMode(2);
 }
 
 // 0x801DE6EC (52 bytes)
-inline void CShark::AdvanceDieMode(float) {
+void CShark::AdvanceDieMode(float) {
     End();
 }

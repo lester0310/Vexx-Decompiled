@@ -12,6 +12,7 @@
     the call of `CCreature::EnterApproachOrNextBestMode` was probably meant.
 - 2026-12-26: trial for the method tables of the creatures. The compiler makes the table of `CTikTok` (all 211 slots agree with retail) and 23/23 stay exact, but the file cannot own it: link order. Recipe, results and options:
   [`2026-12-26-method-tables-and-link-order.md`](../../sessions/2026-12-26-method-tables-and-link-order.md). The source was put back.
+- 2026-12-26: built with `-finline-functions` (approved by the project owner), without `inline` on the functions of retail. All functions and constants exact.
 
 ## Request: the spare copy of the constructor goes to `.stripped` (2026-12-26, approved and landed for `TikTok`)
 

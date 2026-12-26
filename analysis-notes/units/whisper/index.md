@@ -11,3 +11,4 @@
   - All 53 functions were exact in the first compile. `CSnicker::ExitFadeAwayMode` and `CWhisper::Update` got their PS2 names from the method tables.
   - The word at 0x802A7E0C is padding: every `.data` range of the project starts at a multiple of 8, ours is only aligned to 4, so the four pointers landed 4 bytes early. No function score shows this, only
     the check of `main.dol`. A symbol for the padding does not help (dtk takes four zero bytes for alignment); `aligned(8)` on the first pointer does.
+- 2026-12-26: built with `-finline-functions` (approved by the project owner), without `inline` on the functions of retail. A named constant in `CWhisper::EnterAttackMode` makes it a large function (72 instructions are the limit). The compiler makes the initializer. All functions and constants exact.
