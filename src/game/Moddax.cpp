@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - Moddax: follows and attacks
 // Range: 0x801D6DD8 - 0x801D7064 (652 bytes, 9 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x802850A8-0x80285184, so the constants must stay literals.
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,10 +11,8 @@ extern const char lbl_802850F0[] = "Filename not saved in release builds.";
 extern const char lbl_80285118[] = "";
 
 extern "C" {
-extern const void* const __vt__7CModdax[];  // the method table of CModdax
 extern const CActorModeInfo m_ModeTable__7CModdax[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__7CModdax = {m_ModeTable__7CModdax, &m_ModeHierarchy__9CCreature};
@@ -54,13 +53,12 @@ const CActorModeInfoList* CModdax::ModeHierarchy() const {
     return &m_ModeHierarchy__7CModdax;
 }
 
-// 0x801D6EF0 (48 bytes): the destructor
-extern "C" void __dt__7CModdaxFv(CModdax* self) {
-    SetMethodTable(self, __vt__7CModdax);
-    __dt__9CCreatureFv(self);
-}
+// 0x801D6EF0 (48 bytes)
+CModdax::~CModdax() {}
 
-inline CModdax::CModdax(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {}
+// Retail has no separate copy of the constructor. It has no constant that could have left a trace; the PS2 build has the copy. The game runs the one that is
+// expanded in Make.
+STRIPPED_BY_LINKER CModdax::CModdax(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {}
 
 // 0x801D6F20 (116 bytes)
 void CModdax::Update(float time) {

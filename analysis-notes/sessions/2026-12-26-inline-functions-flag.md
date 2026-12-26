@@ -112,7 +112,7 @@ Exact with the flag: 365/365, all constants, `main.dol` identical, ten method ta
 The project owner approved the nine copies. The file is built as in the trial: 365/365, constants and `main.dol` identical, and its ten method tables are linked from our source. With it all 14 files of the list in `units/tiktok/index.md` are done, and
 16 files use the flag.
 
-## Trial of the last five creature files (2026-12-26, taken out again)
+## Trial of the last five creature files (2026-12-26)
 
 | File | Functions | Method tables | `.text` without the exception / retail |
 |---|---|---|---|
@@ -127,7 +127,7 @@ All constants and `main.dol` are identical, the tables are compared, and all gat
 - `BoulderDasher`: `AdvanceApproachMode` measures the distance through `Position()`, which makes it a large function, as in retail. The 0 at 0x80283104 is padding, not a constant: the next file starts at a multiple of 8.
 - `CGhost` has a pure virtual destructor.
 
-**Request (open).** Eight removed copies: the constructors of `CBoulderDasher`, `CKrunk`, `CModdax`, `CPuggle`, `CGhost`, `CWhisper` and `CSnicker`, and the destructor of `CGhost`.
+**Request (approved by the project owner).** Eight removed copies: the constructors of `CBoulderDasher`, `CKrunk`, `CModdax`, `CPuggle`, `CGhost`, `CWhisper` and `CSnicker`, and the destructor of `CGhost`.
 
 1. **Levers and results.** Without the exception each file has the copies that retail does not have (table above). The `#pragma` forms were tested on `Krunk`: each form with the table has the copy too (`units/tiktok/index.md`). The present
    form in the source (a destructor that is written out and stores the retail table) needs no exception, but the table stays retail's.
@@ -136,3 +136,6 @@ All constants and `main.dol` are identical, the tables are compared, and all gat
    **Evidence here:** retail has no trace, but none can be expected: these constructors use no constant (checked in the source of each), and only a constant could stay behind. The PS2 build has all eight. That is weaker than a trace, and the same as for `CBaseMummy`.
 3. **What it does, and a port.** Nothing of it runs; the game uses the expanded copies. A port has ordinary constructors and an ordinary destructor.
 
+## The last five are in (2026-12-26)
+
+The project owner approved the eight copies. The files are built as in the trial, and their seven method tables are linked from our source. 19 files use the flag.

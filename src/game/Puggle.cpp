@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - Puggle: charges at the player; when it misses, it turns around
 // Range: 0x801D774C - 0x801D80F0 (2468 bytes, 18 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x802852A4-0x802853F8 and .bss 0x8031EC34-0x8031EC4C, so the constants must stay literals.
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,11 +11,9 @@ extern const char lbl_802852EC[] = "Filename not saved in release builds.";
 extern const char lbl_80285314[] = "";
 
 extern "C" {
-extern const void* const __vt__7CPuggle[];  // the method table of CPuggle
 extern const CActorModeInfo m_ModeTable__7CPuggle[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern const float lbl_802831A4;  // 0.5
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__7CPuggle = {m_ModeTable__7CPuggle, &m_ModeHierarchy__9CCreature};
@@ -126,13 +125,12 @@ void CPuggle::AdvanceCharge(CActor& actor, float time) {
 // 0x801D7EF8 (4 bytes)
 void CPuggle::ExitCharge(CActor&) {}
 
-// 0x801D7EFC (48 bytes): the destructor
-extern "C" void __dt__7CPuggleFv(CPuggle* self) {
-    SetMethodTable(self, __vt__7CPuggle);
-    __dt__9CCreatureFv(self);
-}
+// 0x801D7EFC (48 bytes)
+CPuggle::~CPuggle() {}
 
-inline CPuggle::CPuggle(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {}
+// Retail has no separate copy of the constructor. It has no constant that could have left a trace; the PS2 build has the copy. The game runs the one that is
+// expanded in Make.
+STRIPPED_BY_LINKER CPuggle::CPuggle(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {}
 
 // 0x801D7F2C (116 bytes)
 void CPuggle::Update(float time) {

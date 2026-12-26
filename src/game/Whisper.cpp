@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - Ghost, and the two enemies that are made from it: Whisper and Snicker
 // Range: 0x801E17C4 - 0x801E3218 (6740 bytes, 53 functions). The file name is from the PS2 build (names of static variables).
 // Built with -mps-float. Owns .rodata 0x802863F4-0x80286638 and .data 0x802A7E10-0x802A7E20, so the constants must stay literals.
+// The compiler makes the method tables here. The build compares them with retail and links them from units of their own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,15 +11,11 @@ extern const char lbl_8028643C[] = "Filename not saved in release builds.";
 extern const char lbl_80286464[] = "";
 
 extern "C" {
-extern const void* const __vt__6CGhost[];  // the method table of CGhost
 extern const CActorModeInfo m_ModeTable__6CGhost[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern const void* const __vt__8CWhisper[];  // the method table of CWhisper
-extern const void* const __vt__8CSnicker[];  // the method table of CSnicker
 extern const CActorModeInfo m_ModeTable__8CWhisper[];
 extern const CActorModeInfo m_ModeTable__8CSnicker[];
 extern const float lbl_802831A4;  // 0.5
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 // The causes of link events. INFERRED: the first two names. The original tools aligned each data section to 8 bytes, ours only to 4;
@@ -367,15 +364,21 @@ const CActorModeInfoList* CWhisper::ModeHierarchy() const {
     return &m_ModeHierarchy__8CWhisper;
 }
 
-// 0x801E2CE4 (48 bytes): the destructor. Only the table of the base class is left
-extern "C" void __dt__8CWhisperFv(CWhisper* self) {
-    SetMethodTable(self, __vt__6CGhost);
-    __dt__9CCreatureFv(self);
-}
+// Retail has no separate copy of the constructor. It has no constant that could have left a trace; the PS2 build has the copy. The game runs the one that is
+// expanded in the constructors of CWhisper and CSnicker.
+STRIPPED_BY_LINKER CGhost::CGhost(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) { m_wasHit = 0; }
+// Pure in the method table. As with the constructor, only the PS2 build has a separate copy.
+STRIPPED_BY_LINKER CGhost::~CGhost() {}
 
-inline CGhost::CGhost(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) { m_wasHit = 0; }
-inline CWhisper::CWhisper(const char* name, const char* className, const char* geometryFileName) : CGhost(name, className, geometryFileName) {}
-inline CSnicker::CSnicker(const char* name, const char* className, const char* geometryFileName) : CGhost(name, className, geometryFileName) { m_isLunging = 0; }
+// 0x801E2CE4 (48 bytes)
+CWhisper::~CWhisper() {}
+
+// Retail has no separate copy of the constructor. It has no constant that could have left a trace; the PS2 build has the copy. The game runs the one that is
+// expanded in Make.
+STRIPPED_BY_LINKER CWhisper::CWhisper(const char* name, const char* className, const char* geometryFileName) : CGhost(name, className, geometryFileName) {}
+// Retail has no separate copy of the constructor. It has no constant that could have left a trace; the PS2 build has the copy. The game runs the one that is
+// expanded in Make.
+STRIPPED_BY_LINKER CSnicker::CSnicker(const char* name, const char* className, const char* geometryFileName) : CGhost(name, className, geometryFileName) { m_isLunging = 0; }
 
 // 0x801E2D14 (100 bytes)
 CActor* CWhisper::Make(const char* name, const char* className, const char* geometryFileName) {
@@ -437,11 +440,8 @@ void CSnicker::ExitSwoopAttack(CActor& actor) {
     static_cast<CSnicker&>(actor).ExitSwoopAttackMode();
 }
 
-// 0x801E2F6C (48 bytes): the destructor. Only the table of the base class is left
-extern "C" void __dt__8CSnickerFv(CSnicker* self) {
-    SetMethodTable(self, __vt__6CGhost);
-    __dt__9CCreatureFv(self);
-}
+// 0x801E2F6C (48 bytes)
+CSnicker::~CSnicker() {}
 
 // 0x801E2F9C (104 bytes)
 CActor* CSnicker::Make(const char* name, const char* className, const char* geometryFileName) {

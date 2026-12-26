@@ -535,7 +535,7 @@ public:
 class CGhost : public CCreature {
 public:
     CGhost(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CGhost();
+    virtual ~CGhost() = 0;
     virtual void AdvancePatrolMode(float time);
     virtual const CActorModeInfo* ModeTable() const;
     virtual const CActorModeInfoList* ModeHierarchy() const;

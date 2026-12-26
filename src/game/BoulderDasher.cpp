@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - Boulder Dasher: rolls to the player and jumps
 // Range: 0x801C27F4 - 0x801C3410 (3100 bytes, 42 functions). INFERRED: the file name, from the class.
-// Built with -mps-float. Owns .rodata 0x80282F7C-0x80283108 and .bss 0x8031EB9C-0x8031EBA4, so the constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x80282F7C-0x80283104 and .bss 0x8031EB9C-0x8031EBA4, so the constants must stay literals.
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,12 +11,10 @@ extern const char lbl_80282FC4[] = "Filename not saved in release builds.";
 extern const char lbl_80282FEC[] = "";
 
 extern "C" {
-extern const void* const __vt__14CBoulderDasher[];  // the method table of CBoulderDasher
 extern const CActorModeInfo m_ModeTable__14CBoulderDasher[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3* velocity, const vector3& way, float, float, float gravity);
 void CommonStunSetup__9CCreatureFv(CCreature*);
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__14CBoulderDasher = {m_ModeTable__14CBoulderDasher, &m_ModeHierarchy__9CCreature};
@@ -39,6 +38,15 @@ static inline bool StaysAtHome(const CCreature* creature) {
     return isSet;
 }
 
+static inline float DistanceSquaredBetween(const CCreature* a, const CCreature* b) {
+    float x = a->Position().x - b->Position().x, y = a->Position().y - b->Position().y, z = a->Position().z - b->Position().z;
+    vector3 way;
+    way.x = x;
+    way.y = y;
+    way.z = z;
+    return way.LengthSquared();
+}
+
 // 0x801C27F4 (272 bytes)
 void CBoulderDasher::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
     bool isOpen = ModeNumber(this) == 21 || ModeNumber(this) == 8;
@@ -53,7 +61,7 @@ void CBoulderDasher::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack
 // 0x801C2904 (204 bytes)
 void CBoulderDasher::AdvanceApproachMode(float) {
     static float nearest = Square(m_approachDistance);
-    if (DistanceSquared(this, Player(this)) < nearest)
+    if (DistanceSquaredBetween(this, Player(this)) < nearest)
         SetMode(19);
 }
 
@@ -137,13 +145,12 @@ void CBoulderDasher::AdvanceUncurl(CActor& actor, float time) {
 // 0x801C2D04 (4 bytes)
 void CBoulderDasher::ExitUncurl(CActor&) {}
 
-// 0x801C2D08 (48 bytes): the destructor
-extern "C" void __dt__14CBoulderDasherFv(CBoulderDasher* self) {
-    SetMethodTable(self, __vt__14CBoulderDasher);
-    __dt__9CCreatureFv(self);
-}
+// 0x801C2D08 (48 bytes)
+CBoulderDasher::~CBoulderDasher() {}
 
-inline CBoulderDasher::CBoulderDasher(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {}
+// Retail has no separate copy of the constructor. It has no constant that could have left a trace; the PS2 build has the copy. The game runs the one that is
+// expanded in Make.
+STRIPPED_BY_LINKER CBoulderDasher::CBoulderDasher(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {}
 
 // 0x801C2D38 (92 bytes)
 CActor* CBoulderDasher::Make(const char* name, const char* className, const char* geometryFileName) {
@@ -304,5 +311,3 @@ void CBoulderDasher::ExitRecoverMode() {
     m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     m_collidesWithPlayer = 1;
 }
-
-extern const float lbl_80283104 = 0.0f;  // no code reads it; perhaps only padding

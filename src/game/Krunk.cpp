@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - Krunk: charges at the player
 // Range: 0x801D603C - 0x801D6DD8 (3484 bytes, 22 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x80284F80-0x802850A8 and .bss 0x8031EC1C-0x8031EC2C, so the constants must stay literals.
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,12 +11,10 @@ extern const char lbl_80284FC8[] = "Filename not saved in release builds.";
 extern const char lbl_80284FF0[] = "";
 
 extern "C" {
-extern const void* const __vt__6CKrunk[];  // the method table of CKrunk
 extern const CActorModeInfo m_ModeTable__6CKrunk[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern const float lbl_802831A4;  // 0.5
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__6CKrunk = {m_ModeTable__6CKrunk, &m_ModeHierarchy__9CCreature};
@@ -131,13 +130,12 @@ const CActorModeInfoList* CKrunk::ModeHierarchy() const {
     return &m_ModeHierarchy__6CKrunk;
 }
 
-// 0x801D6928 (48 bytes): the destructor
-extern "C" void __dt__6CKrunkFv(CKrunk* self) {
-    SetMethodTable(self, __vt__6CKrunk);
-    __dt__9CCreatureFv(self);
-}
+// 0x801D6928 (48 bytes)
+CKrunk::~CKrunk() {}
 
-inline CKrunk::CKrunk(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {}
+// Retail has no separate copy of the constructor. It has no constant that could have left a trace; the PS2 build has the copy. The game runs the one that is
+// expanded in Make.
+STRIPPED_BY_LINKER CKrunk::CKrunk(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {}
 
 // 0x801D6958 (92 bytes)
 CActor* CKrunk::Make(const char* name, const char* className, const char* geometryFileName) {

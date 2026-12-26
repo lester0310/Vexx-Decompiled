@@ -1886,7 +1886,7 @@ game/BlastBug.cpp:
 
 game/BoulderDasher.cpp:
 	.text       start:0x801C27F4 end:0x801C3410
-	.rodata     start:0x80282F7C end:0x80283108
+	.rodata     start:0x80282F7C end:0x80283104
 	.bss        start:0x8031EB9C end:0x8031EBA4
 
 game/Creature.cpp:
@@ -2325,6 +2325,9 @@ game/Yabu_BaseYabu_table.cpp:
 game/BlastBug_table.cpp:
 	.data       start:0x802C0D90 end:0x802C1438
 
+game/BoulderDasher_table.cpp:
+	.data       start:0x802C1438 end:0x802C1AE0
+
 game/Creature_BossCreature_table.cpp:
 	.data       start:0x802C1AE0 end:0x802C2188
 
@@ -2361,8 +2364,17 @@ game/HobbleTrod_table.cpp:
 game/Hulk_table.cpp:
 	.data       start:0x802C6AC0 end:0x802C7168
 
+game/Krunk_table.cpp:
+	.data       start:0x802C7168 end:0x802C7810
+
+game/Moddax_table.cpp:
+	.data       start:0x802C7810 end:0x802C7EB8
+
 game/Podling_table.cpp:
 	.data       start:0x802C7EB8 end:0x802C8560
+
+game/Puggle_table.cpp:
+	.data       start:0x802C8560 end:0x802C8C08
 
 game/Rex_table.cpp:
 	.data       start:0x802C8C08 end:0x802C92B0
@@ -2390,6 +2402,15 @@ game/Snuffle_table.cpp:
 
 game/TikTok_table.cpp:
 	.data       start:0x802CC160 end:0x802CC808
+
+game/Whisper_Snicker_table.cpp:
+	.data       start:0x802CC808 end:0x802CCEC8
+
+game/Whisper_Whisper_table.cpp:
+	.data       start:0x802CCEC8 end:0x802CD588
+
+game/Whisper_Ghost_table.cpp:
+	.data       start:0x802CD588 end:0x802CDC48
 
 game/YabuGuard.cpp:
 	.text       start:0x801E3218 end:0x801E41A0
