@@ -7,7 +7,7 @@ class CSound;
 
 extern "C" {
 CLevel* TopmostLevel__5CGameCFUiii(CGame*, unsigned int, int, int);
-CSound* fn_80081104(CSounds*, int kind);
+CSound* FindLoadedSound__7CSoundsCFi(CSounds*, int kind);
 int fn_8013B95C(void*, void*);
 extern CGame* _g_Game;
 void __t8safe_ptr1Z6CActor(ActorRef*);
@@ -44,7 +44,7 @@ public:
     void* m_stream;  // 20
 };
 static inline void* StreamOf(CSounds* sounds, int kind) {
-    CSound* sound = sounds ? fn_80081104(sounds, kind) : 0;
+    CSound* sound = sounds ? FindLoadedSound__7CSoundsCFi(sounds, kind) : 0;
     return sound ? sound->m_stream : 0;
 }
 static inline bool IsEmpty(const ActorRef& ref) { return reinterpret_cast<void* const*>(&ref)[2] == 0; }
@@ -79,7 +79,7 @@ void CSynchronized::Update(float time) {
         sounds = 0;
     else
         sounds = (*source)->m_sounds.Get();
-    CSound* sound = sounds ? fn_80081104(sounds, 5) : 0;
+    CSound* sound = sounds ? FindLoadedSound__7CSoundsCFi(sounds, 5) : 0;
     int advances = 0;
     if (m_isPlaying) {
         void* stream = sound ? sound->m_stream : 0;

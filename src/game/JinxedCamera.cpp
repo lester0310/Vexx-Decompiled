@@ -52,8 +52,8 @@ extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__13CPlayerObject
 int InterLevelPortal__7CPortalCFv(const CPortal* portal);
 void DRAW_SetL2W__FPC7matrix4PC7matrix4(const matrix4* first, const matrix4* second);
 void RenderSphereWireFrame__9RenderingFRC7vector3f5colorf(const vector3& center, float radius, color lines, float segments);
-void fn_8021553C(CFreeFollowCameraBehavior* self, float value);
-void fn_802153F8(CActor* self, const vector3& position);
+void SetLookatYBlendOverride__25CFreeFollowCameraBehaviorFf(CFreeFollowCameraBehavior* self, float value);
+void SetPosition__25CFreeFollowCameraBehaviorFRC7vector3(CActor* self, const vector3& position);
 }
 
 // What the joystick does with the camera: the right stick turns it, the button 0x800 locks it or puts it behind the player
@@ -122,7 +122,7 @@ void CJinxedCamera::FirstPersonOff() {
         if (m_level->FindClosestBlockingCollisionFromSphere(collision, m_focusActor.Get(), 3, start, end - start, 0.2f))
             ResetFollowCoordinates(1);
         else
-            fn_802153F8(FollowBehavior(), behind);
+            SetPosition__25CFreeFollowCameraBehaviorFRC7vector3(FollowBehavior(), behind);
     } else {
         ResetFollowCoordinates(1);
     }
@@ -436,13 +436,13 @@ void CJinxedCamera::AddFollowAdditionalMovement(const vector3& movement) {
 // 0x801AC6D0 (80 bytes)
 void CJinxedCamera::fn_801AC6D0(float value) {
     if (FollowBehavior())
-        fn_8021553C(FollowBehavior(), value);
+        SetLookatYBlendOverride__25CFreeFollowCameraBehaviorFf(FollowBehavior(), value);
 }
 
 // 0x801AC720 (68 bytes)
 void CJinxedCamera::DoResetFollowCoordinates() {
     if (FollowBehavior())
-        fn_802153F8(FollowBehavior(), m_position);
+        SetPosition__25CFreeFollowCameraBehaviorFRC7vector3(FollowBehavior(), m_position);
 }
 
 // 0x801AC764 (96 bytes)

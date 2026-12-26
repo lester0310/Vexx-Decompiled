@@ -1451,20 +1451,25 @@ void CFreeFollowCameraBehavior::HaltMaintainingLookatRelativeVector() {
 }
 
 // 0x80215500
+// Name INFERRED (not recovered): describes what the code does.
 void CFreeFollowCameraBehavior::UpdateUserRadius() { FloatBlend__FffRffi(unknown1816, unknown1812, unknown1816, 0.1f, 1); }
 
 // 0x8021553C
+// Name INFERRED (not recovered): describes what the code does.
 void CFreeFollowCameraBehavior::SetLookatYBlendOverride(float blend) { m_lookAtBlendOverride = blend; }
 
 // 0x80215544
+// Name INFERRED (not recovered): describes what the code does.
 void CFreeFollowCameraBehavior::HandlePortalCrossed(CPortal*, CActor*) { m_escapeTime = m_occludedTime = 0.0f; }
 
 extern const float lbl_8028AA04 = 0.0f;
 
 // 0x80215558: operator new
+// Name INFERRED (not recovered): describes what the code does.
 void* CFreeFollowCameraBehavior::operator new(unsigned int) { return fn_802086A8(&lbl_8031F4C4); }
 
 // 0x80215580: operator delete
+// Name INFERRED (not recovered): describes what the code does.
 void CFreeFollowCameraBehavior::operator delete(void* memory) { fn_802087C0(&lbl_8031F4C4, memory); }
 
 // 0x802155AC

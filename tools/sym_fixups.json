@@ -20385,7 +20385,7 @@
   ],
   [
    "__nw__25CFreeFollowCameraBehaviorUi",
-   "fn_80215558"
+   "__nw__25CFreeFollowCameraBehaviorFUi"
   ]
  ],
  "MiniGameCameraBehavior.o": [
@@ -52126,8 +52126,8 @@
    "CSounds::UnSuppressSound"
   ],
   [
-   "fn_80080DC0__FP7CSounds",
-   "fn_80080DC0"
+   "RemoveAllSounds__7CSoundsFv__FP7CSounds",
+   "RemoveAllSounds__7CSoundsFv"
   ],
   [
    "fn_802256C0__FPP6CActor",
@@ -56819,7 +56819,7 @@
   ],
   [
    "AverageNonAttenuatedActorsToFollow__25CFreeFollowCameraBehavior",
-   "fn_80212000"
+   "AverageNonAttenuatedActorsToFollow__25CFreeFollowCameraBehaviorFv"
   ],
   [
    "CalculateCurrentDefaultLookatPosition__25CFreeFollowCameraBehavior",
@@ -56875,7 +56875,7 @@
   ],
   [
    "AdjustLookatToAvoidCameraFlip__25CFreeFollowCameraBehavior",
-   "fn_80213328"
+   "AdjustLookatToAvoidCameraFlip__25CFreeFollowCameraBehaviorFv"
   ],
   [
    "CalculateUserDesiredYOffset__25CFreeFollowCameraBehaviorf",
@@ -56975,7 +56975,7 @@
   ],
   [
    "SetPosition__25CFreeFollowCameraBehaviorRC7vector3",
-   "fn_802153F8"
+   "SetPosition__25CFreeFollowCameraBehaviorFRC7vector3"
   ],
   [
    "SetPosition__6CActorRC7vector3",
@@ -56987,7 +56987,7 @@
   ],
   [
    "JustFinishedUserInducedSpin__C25CFreeFollowCameraBehavior",
-   "fn_80215428"
+   "JustFinishedUserInducedSpin__25CFreeFollowCameraBehaviorCFv"
   ],
   [
    "SetDesiredYaw__25CFreeFollowCameraBehaviorfUi",
@@ -57003,23 +57003,23 @@
   ],
   [
    "UpdateUserRadius__25CFreeFollowCameraBehavior",
-   "fn_80215500"
+   "UpdateUserRadius__25CFreeFollowCameraBehaviorFv"
   ],
   [
    "SetLookatYBlendOverride__25CFreeFollowCameraBehaviorf",
-   "fn_8021553C"
+   "SetLookatYBlendOverride__25CFreeFollowCameraBehaviorFf"
   ],
   [
    "HandlePortalCrossed__25CFreeFollowCameraBehaviorP7CPortalP6CActor",
-   "fn_80215544"
+   "HandlePortalCrossed__25CFreeFollowCameraBehaviorFP7CPortalP6CActor"
   ],
   [
    "__nw__25CFreeFollowCameraBehaviorUi",
-   "fn_80215558"
+   "__nw__25CFreeFollowCameraBehaviorFUi"
   ],
   [
    "__dl__25CFreeFollowCameraBehaviorPv",
-   "fn_80215580"
+   "__dl__25CFreeFollowCameraBehaviorFPv"
   ],
   [
    "SetActors__18CCollisionSubspaceRC6CLeveli",
@@ -57193,7 +57193,7 @@
   ],
   [
    "RemoveAllSounds__7CSounds",
-   "fn_80080DC0"
+   "RemoveAllSounds__7CSoundsFv"
   ],
   [
    "PlayASound__7CSoundsRC10CSoundInfoP6CLevel",
@@ -57221,7 +57221,7 @@
   ],
   [
    "FindLoadedSound__C7CSoundsi",
-   "fn_80081104"
+   "FindLoadedSound__7CSoundsCFi"
   ],
   [
    "FindSound__7CSoundsPUi",
@@ -57369,7 +57369,7 @@
   ],
   [
    "FreeStoppedSound__7CSoundsPQ27CSounds10CSoundList",
-   "fn_800822C8"
+   "FreeStoppedSound__7CSoundsFPQ27CSounds10CSoundList"
   ],
   [
    "SetCategoryValue__7CSoundsQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf",
