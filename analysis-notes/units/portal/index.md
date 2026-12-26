@@ -131,6 +131,10 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
     `[".stripped", "", "stripped"]` for `Portal.o`; `-DMATCHING_BUILD`. Without the attribute the copy is in `.text` (72 functions against 71); without the copy: `.rodata` 1,276 of 1,280.
   - This replaces the request of `HasAutomaticDistance` below (same kind, but a function that the game does not have). Kind: unused separate copy in `.stripped`, as `ComputeLineEndPoints` of `PlayerLineMonitor`
     (the game runs the expanded copy; only the name `ActorIsNear` is a guess). A port keeps the function as it is.
+  - The label form, compiled as asked (constants behind the gap read as `extern const float`, no copy in `.stripped`): the three 0.1 of `PreRenderEnd`, `PostRender` and `PostPostRender` work as labels, but
+    the pi of `CalculateRotationThroughPortal` and the 90 of `CreatePortalActor` come from inline functions that are expanded twice (the member `CalculateRotationThroughPortal`, the constructor). As literals they
+    land at 0x8026924C and 0x80269250 instead of 0x8026925C and 0x80269260 (`.rodata` ends `90, 0, pi, 90`); as labels the constructor reads 0x80269260 where retail reads 0x80269244, and every expansion of
+    the member reads one address. It would need a second copy of both functions with the constant as a parameter. Not used.
 - 2026-12-26, **request for an exception, not decided, not in the source; replaced by the entry above** (kind: the unused separate copy of an inline function in `.stripped`).
   1. *Levers.* The constants there belong to inline functions, which the compiler writes at the end of the file in the order of their definition; a constant of the file itself always comes before all of them, so an `extern const float` cannot stand
      there. Names for all constants from `Update` on do not work either: the constructor is expanded in `CreatePortalActor`, which reads its own 90 (0x80269260), and a named constant gives 0x80269244 there. None of the functions between
