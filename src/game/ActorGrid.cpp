@@ -202,10 +202,10 @@ void __builtin_delete(void*);
 void __builtin_vec_delete(void*);
 void __ct__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCQ25x_std24allocator_P10CActorGrid_(GridSet*, const GridAllocator&);
 void __dt__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(GridSet*, int);
-void fn_8023F9C4(GridSet*);
+void pop_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(GridSet*);
 void push_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCP10CActorGrid(GridSet*, ActorGrid* const&);  // push_back
 void getWorldLimits(const Level*, Sphere*, Sphere*);
-unsigned fn_8023F73C(const ActorGrid*, int, int);
+unsigned CellIndex__10CActorGridCFii(const ActorGrid*, int, int);
 void eraseCollision(GridActor**, GridActor*);
 void pushCollision(GridActor**, GridActor*);
 void eraseRender(GridActor**, GridActor*);
@@ -410,7 +410,7 @@ static inline unsigned keyFor(const ActorGrid* grid, const Sphere& bounds) {
     int column, row;
     grid->locate(bounds.x, bounds.z, column, row);
     unsigned number = grid->id << 24;
-    return number | fn_8023F73C(grid, column, row);
+    return number | CellIndex__10CActorGridCFii(grid, column, row);
 }
 
 void AddActor__20CActorCollisionGridsFR6CActorRPCv(GridSet* grids, GridActor* actor, int& entry) {
@@ -493,7 +493,7 @@ static inline void destroy(ActorGrid* grid) {
 static inline void clear(GridSet* grids) {
     while (grids->end() > grids->begin()) {
         ActorGrid* grid = grids->end()[-1];
-        fn_8023F9C4(grids);
+        pop_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(grids);
         destroy(grid);
     }
 }

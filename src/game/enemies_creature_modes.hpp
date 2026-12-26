@@ -33,7 +33,7 @@ struct CreatureTable {
     float radius, nearForce, farForce, force, activeForce, coneAngle;
 };
 
-int x_rand2(int low, int high);
+int x_irand(int low, int high);
 
 extern "C" {
 extern char m_ModeTable__8CSnuffle[], m_ModeHierarchy__8CSnuffle[], m_ModeTable__7CTikTok[], m_ModeHierarchy__7CTikTok[];

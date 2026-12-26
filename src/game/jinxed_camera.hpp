@@ -123,7 +123,7 @@ public:
     bool UserMovingCamera() const;
     void PlayerLanded();
     void KeepOutOfWalls();             // INFERRED: moves out of a wall between the focus actor and the camera, in the first update
-    void fn_801ACC84(float value);
+    void SetFollowUserRadius(float value);
 };
 
 #endif

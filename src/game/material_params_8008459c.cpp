@@ -66,7 +66,7 @@ extern GlobalParamsStub lbl_8030AA38;
 void ClampToUnit__7vector3Fv(Vec3Stub*);
 void __builtin_delete(void*);
 
-MaterialParams8008459C* fn_8008459C(MaterialParams8008459C* self) {
+MaterialParams8008459C* __ct__9CLightingFv(MaterialParams8008459C* self) {
     float one = 1.0f;
     Vec3Stub* v = &self->ambient;
     v->x = one;
@@ -82,7 +82,7 @@ MaterialParams8008459C* fn_8008459C(MaterialParams8008459C* self) {
     return self;
 }
 
-void fn_80084628(MaterialParams8008459C* self, int flags) {
+void __dt__9CLightingFv(MaterialParams8008459C* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }

@@ -19,7 +19,8 @@ void reserve__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CText
 
 extern "C" {
 // 0x802454E8 (12 bytes)
-int fn_802454E8(const Vector8* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int DefaultFont__6CFontsCFv(const Vector8* self) {
     return self->first->b;
 }
 }

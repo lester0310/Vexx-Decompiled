@@ -57,9 +57,9 @@ void ChangeToDataFileName__5CGameCFRQ25x_std6string(CGame*, String&);
 void CMaterialManager_DeferredPreRender(CMaterialManager*);
 
 // x_std::vector<safe_ptr<CActor> >
-void fn_802442F8(Vector<ActorPtr>*);                            // pop_back
+void pop_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv(Vector<ActorPtr>*);                            // pop_back
 ActorPtr* actorVectorErase(Vector<ActorPtr>*, ActorPtr*);       // erase
-ActorPtr* fn_8023F010(ActorPtr*, ActorPtr*, CActor* const&);    // find
+ActorPtr* find_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(ActorPtr*, ActorPtr*, CActor* const&);    // find
 CActor* __rf__17safe_ptrCFv(const ActorPtr*);
 
 // CActorInfoList<CActor, CPortal::CNearbyActorInfo>
@@ -263,7 +263,7 @@ CPortal::~CPortal() {
     if (Snapshot && m_geometry)
         ForceMaterial__9CGeometryFi(m_geometry, -1);
     while (targets.size())
-        fn_802442F8(&targets);
+        pop_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv(&targets);
     if (snapshot) {
         RemoveEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(_s_pPostProcessing__15CPostProcessing, snapshot);
         delete snapshot;
@@ -560,7 +560,8 @@ void CPortal::Setup() {
     }
 }
 
-extern "C" void PreRender__7CPortalFR7CCameraUc(CPortal* self, CActor* camera, unsigned char pass) {
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void PrePreRender__7CPortalFR7CCameraUc(CPortal* self, CActor* camera, unsigned char pass) {
     const vector3& scale = self->m_scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
@@ -630,7 +631,8 @@ inline float DistanceToPlane(const CPlane* plane, const vector3& point) {
     return Dot(normal, copy) - distance;
 }
 
-extern "C" int fn_800E3998(const CPortal* self, const CActor* camera) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" int ShouldRenderFrom__7CPortalCFRC7CCamera(const CPortal* self, const CActor* camera) {
     if (!self->m_isActive)
         return 0;
     if (!self->Snapshot && !self->Mirror && self->m_level->m_worldActor && self->m_level->m_worldActor->m_geometry) {
@@ -1279,7 +1281,8 @@ inline void CPortal::Update(float seconds) {
 
 extern "C" {
 
-inline void fn_800E72B8(int value) { lbl_802A630C = value; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline void SetAutomaticPortalsEnabled__7CPortalFi(int value) { lbl_802A630C = value; }
 
 }
 
@@ -1300,6 +1303,7 @@ inline void CPortal::HandleFingeredActor(CActor* actor) {
     }
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CPortal::V98(matrix4*, unsigned char) {}
 inline void CPortal::PreProcess(matrix4*, unsigned char) {}
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
@@ -1464,7 +1468,7 @@ inline CPortal* CreatePortalActor__14CPortalManagerFPCcPCcPCc(CPortalManager* se
 }
 
 inline void AddCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager* self, CActor* actor) {
-    if (actor && fn_8023F010(self->crossActors.begin(), self->crossActors.end(), actor) == self->crossActors.end())
+    if (actor && find_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(self->crossActors.begin(), self->crossActors.end(), actor) == self->crossActors.end())
         addTarget(&self->crossActors, ActorPtr(actor));
 }
 
@@ -1481,7 +1485,7 @@ inline void RemoveCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager* se
 
 inline void ClearCrossPortalActors__14CPortalManagerFv(CPortalManager* self) {
     while (!self->crossActors.empty())
-        fn_802442F8(&self->crossActors);
+        pop_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv(&self->crossActors);
 }
 
 inline void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager* self) {

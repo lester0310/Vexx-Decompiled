@@ -42,7 +42,7 @@ extern const float lbl_8027D730;  // 3 seconds, until a player comes back. It be
 
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void* object, const CProperty* properties);
 int x_strcmp__FPCcT0(const char*, const char*);
-void fn_802256C0(CActorTree::CIterator*);          // the next actor
+void __pp__Q210CActorTree14CConstIteratorFv(CActorTree::CIterator*);          // the next actor
 void clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(VectorOf<CBaseVexxAI::CStep>*);   // clear
 void ForgetPlatforms__Q28MiniGame15CFallAwayGameAIFv(CActor* ai);                      // a function of CFallAwayGameAI: starts again
 void* __ct__Q28MiniGame15CFallAwayGameAIFv(void*);
@@ -57,7 +57,7 @@ static const char* TRIGGER_NAME = "TriggeredPlatform";
 extern "C" {
 // A constant that only a function removed by the linker used. INFERRED: its type.
 extern const float lbl_8027D634 = 4.0f;
-extern const CProperty lbl_8027D638[] = {{0, 0, 0, 0}};
+extern const CProperty MemberProperties__Q28MiniGame20CFallAwayGameReferee[] = {{0, 0, 0, 0}};
 }
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031E76C).
@@ -84,7 +84,7 @@ void CFallAwayGameReferee::Update(float time) {
             CActorTree::CIterator it(m_level->m_actors);
             while (it.IsValid()) {
                 if (x_strcmp__FPCcT0((*it)->m_name, "region") != 0) {
-                    fn_802256C0(&it);
+                    __pp__Q210CActorTree14CConstIteratorFv(&it);
                 } else {
                     (*it)->End();
                     break;
@@ -153,7 +153,7 @@ static inline float FlatDistanceSquared(const CActor* a, const CActor* b) {
 
 // 0x8019C3C8 (460 bytes): finds the platforms, and the neighbors of each.
 CFallAwayArena::CFallAwayArena(CLevel* level) : m_level(level) {
-    for (CActorTree::CIterator it(level->m_actors); it.IsValid(); fn_802256C0(&it)) {
+    for (CActorTree::CIterator it(level->m_actors); it.IsValid(); __pp__Q210CActorTree14CConstIteratorFv(&it)) {
         CFallAwayPlatform* platform = static_cast<CFallAwayPlatform*>(*it);
         if (x_strcmp__FPCcT0(platform->m_name, PLATFORM_NAME) == 0) {
             platform->m_number = m_platforms.size();
@@ -254,7 +254,7 @@ CFallAwayGameReferee::~CFallAwayGameReferee() { delete m_platformArena; }
 // 0x8019C938 (104 bytes): it has no properties of its own.
 int CFallAwayGameReferee::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(&parser, this, lbl_8027D638))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(&parser, this, MemberProperties__Q28MiniGame20CFallAwayGameReferee))
         found = 1;
     else if (CMiniGameReferee::ParseProperty(parser))
         found = 1;

@@ -210,8 +210,8 @@ struct CardControl {
 extern "C" {
 extern u8 gameChoice : 0x800030E3;
 extern u32 busClock : 0x800000F8;
-extern CardControl lbl_80300F00[2];
-extern CardDiskId lbl_80301120;          // used when the game has no disc
+extern CardControl __CARDBlock[2];
+extern CardDiskId __CARDDiskNone;          // used when the game has no disc
 extern volatile u16 videoInterface[64] : 0xCC002000;
 
 // Operating system

@@ -116,13 +116,13 @@ void OSResetSystem(int reset, unsigned long code, int forcesMenu);
 void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char* format, ...);
 void LogWarning__5CGameFPCce(CGame*, const char* format, ...);
 const char* DataFileName__5CGameCFPCc(const CGame*, const char* name);
-void RemovePathLead__5CGameFRQ25x_std6string(OwnedString& name);
+void SimplifyPath__5CGameFRQ25x_std6string(OwnedString& name);
 CLevel* FindLevelByFileName__5CGameCFPCc(const CGame*, const char* name);
 void RemoveLevel__5CGameFP6CLevel(CGame*, CLevel*);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, unsigned int item, int value, int, int, int, CLevel*);
 void NextFrameResetAllGameLevelsExceptHub__11CJinxedGameFv(CJinxedGame*);  // reloads the world levels before the next update
 void RemoveAllGameLevelsExceptHub__11CJinxedGameFv(CJinxedGame*);  // removes the world levels
-void fn_800E72B8(int);           // a setting of the portals
+void SetAutomaticPortalsEnabled__7CPortalFi(int);           // a setting of the portals
 CGameHUD* WorldActor_MoveToLevel__FPvP6CLevel(CWorldActor*, CLevel*);
 void Add__15CLevelEntryTasksFP15CLevelEntryTask(CLevelEntryTasks*, CLevelEntryTask*);
 
@@ -1059,7 +1059,7 @@ inline int CRespawnGameLinkEvent::ParseProperty(CTextFileParser& parser) {
         isParsed = 1;
         if (parser == "R") {
             m_fileName = DataFileName__5CGameCFPCc(_g_Game, m_typeName);
-            RemovePathLead__5CGameFRQ25x_std6string(m_fileName);
+            SimplifyPath__5CGameFRQ25x_std6string(m_fileName);
         }
     } else {
         isParsed = CLinkEvent::ParseProperty(parser);
@@ -1327,8 +1327,8 @@ inline CVexxLevelEvent::CVexxLevelEvent() {}
 inline void CVexxLevelEvent::Apply(CActor*, CActor*, CActor*) const {
     CJinxedGame* game = _g_JinxedGame;
     if (m_flags & 1) NextFrameResetAllGameLevelsExceptHub__11CJinxedGameFv(game);
-    if (m_flags & 2) fn_800E72B8(0);
-    if (m_flags & 4) fn_800E72B8(1);
+    if (m_flags & 2) SetAutomaticPortalsEnabled__7CPortalFi(0);
+    if (m_flags & 4) SetAutomaticPortalsEnabled__7CPortalFi(1);
     if (m_flags & 8) RemoveAllGameLevelsExceptHub__11CJinxedGameFv(game);
 }
 

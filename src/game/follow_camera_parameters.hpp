@@ -38,6 +38,6 @@ public:
     float m_value52;       // 52
 };
 
-extern CFollowCameraParameters lbl_8030A0DC; // the default distances
+extern CFollowCameraParameters FreeFollowCamBehParameters; // the default distances
 
 #endif

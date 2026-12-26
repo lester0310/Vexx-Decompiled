@@ -43,7 +43,7 @@ struct x_bitmap {
         __asm__("SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii");
 };
 
-extern s64 s_TicksPerSecond __asm__("lbl_802A6768");
+extern s64 s_TicksPerSecond __asm__("g_sTimerTicksPerSecond");
 
 void* operator new[](unsigned int size, const char* file, int line) __asm__("x_fn_malloc__FiPCci");
 void ENG_GetResolution(int& width, int& height) __asm__("ENG_GetResolution__FRiRi");
@@ -265,8 +265,8 @@ void VIDEO_PageFlip__Fi(xbool)
 }
 
 // 0x8000C860: only the (nonzero, 0xFFFF) initialization path has effects.
-// The historical ENG_SetFPS name is provisional; no rate is assigned here.
-void ENG_SetFPS(int mode, int param)
+// Start-up code of the file: sets the timing pair.
+void __sinit_GC_Video_cpp(int mode, int param)
 {
     if (param == 0xFFFF && mode != 0)
     {
@@ -350,7 +350,7 @@ void ENG_SetGlobalAlpha(float alpha)
     s_GlobalAlpha = alpha;
 }
 
-void ENG_InitDefaultFrameRate(void)
+void _GLOBAL__I_GC_Video_cpp(void)
 {
-    ENG_SetFPS(1, 0xFFFF);
+    __sinit_GC_Video_cpp(1, 0xFFFF);
 }

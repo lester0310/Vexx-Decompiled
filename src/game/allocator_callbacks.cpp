@@ -13,7 +13,7 @@ extern "C" void *vexx_allocate__FUi(unsigned int size)
     unsigned int total = size + allocator_header_size;
     void *block;
     if (total <= 256)
-        block = New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi(lbl_802A79D8, total);
+        block = New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi(vexx_memory_pool, total);
     else
         block = 0;
     // A separate local for the merged result makes combine emit the

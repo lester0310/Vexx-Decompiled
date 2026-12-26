@@ -11,7 +11,7 @@ template <> x_std::list<CSpringManager::CRegisteredActor*, x_std::allocator<CSpr
 
 extern "C" {
 // 0x80244F94 (12 bytes)
-void fn_80244F94(ListNode** self, NodeList* list) {
+void end__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(ListNode** self, NodeList* list) {
     *self = &list->root;
 }
 }
@@ -29,7 +29,7 @@ template <> bool x_std::list<CSpringManager::CRegisteredActor*, x_std::allocator
 
 extern "C" {
 // 0x80244FF0 (168 bytes)
-void fn_80244FF0(NodeList* self, int flags) {
+void __dt__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(NodeList* self, int flags) {
     ClearList(self, static_cast<int*>(0));
     if (flags & 1)
         CGameClassAllocator::operator delete(self);

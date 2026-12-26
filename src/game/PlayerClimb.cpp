@@ -330,9 +330,9 @@ Vec3 CPlayerClimb::ClimbGetNextHandDelta(int hand) {
             case kClimbRight:
                 move.z = move.y = 0.0f;
                 if (hand == 0)
-                    printValueAt(lbl_80309C01, "LH Move X= %f", 128.0f, 128.0f, move.x);
+                    printValueAt(Neil, "LH Move X= %f", 128.0f, 128.0f, move.x);
                 else
-                    printValueAt(lbl_80309C01, "RH Move X= %f", 128.0f, 148.0f, move.x);
+                    printValueAt(Neil, "RH Move X= %f", 128.0f, 148.0f, move.x);
                 if (move.x < 0.0f)
                     move.Set(0.0f, 0.0f, 0.0f);
                 break;
@@ -567,12 +567,12 @@ int CPlayerClimb::CheckHandsAreNotTooFarApartReleaseIfTheyAre() {
         tooFar = true;
     } else {
         reach = left - m_player->Position();
-        printValue(lbl_80309C01, "L Dist = %f", Length(reach));
+        printValue(Neil, "L Dist = %f", Length(reach));
         if (Length(reach) > longest) {
             tooFar = true;
         } else {
             reach = right - m_player->Position();
-            printValue(lbl_80309C01, "R Dist = %f", Length(reach));
+            printValue(Neil, "R Dist = %f", Length(reach));
             if (Length(reach) > longest)
                 tooFar = true;
         }

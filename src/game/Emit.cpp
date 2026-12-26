@@ -12,16 +12,16 @@ extern const char lbl_802630FC[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80263118[] = "Filename not saved in release builds.";
 
 void ParticleTellActorWeDied(CEmit* particle, CActor* actor);
-// A static record of CEmit::EmitOne. The original has it inside the function; the compiler would then write its cleanup, fn_8008DC94, at another place.
-int lbl_803081FC[8];    // its memory, without a constructor
-int lbl_8030821C;       // 1 when it is ready
+// A static record of CEmit::EmitOne. The original has it inside the function; the compiler would then write its cleanup, __tcf_0_Emit_cpp, at another place.
+int SpawnVars_1470[8];    // its memory, without a constructor
+int init_1472;       // 1 when it is ready
 void atexit(void (*function)());   // registers a function for the end of the game
-void fn_8008DC94();
+void __tcf_0_Emit_cpp();
 CParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars(
     CEffect* effect, CParticleSystem* system, float time, int hasMatrix, const matrix4& matrix, CParticle* parent, unsigned int index, const CSpawnParticleVars* vars);
 }
 void ParticleAddToActor(CEmit* particle, CActor* actor);
-int x_rand2(int low, int high);
+int x_irand(int low, int high);
 float x_pow(float base, float exponent);
 
 // The part of CLevel that is used here. The compiler crashes when CLevel itself is defined behind particle_types.hpp.
@@ -31,7 +31,7 @@ struct CLevelView {
 };
 
 inline void* operator new(unsigned int, void* place) { return place; }
-static inline CSpawnParticleVars& EmitVars() { return *reinterpret_cast<CSpawnParticleVars*>(lbl_803081FC); }
+static inline CSpawnParticleVars& EmitVars() { return *reinterpret_cast<CSpawnParticleVars*>(SpawnVars_1470); }
 static inline int HasFlag(const CParticle* particle, unsigned int flag) { return (particle->m_Flags.bits & flag) ? 1 : 0; }
 static inline float AbsoluteValue(float x) { return (x < 0.0f) ? -x : x; }
 static inline float ClampValue(float value, float low, float high) { return (value <= low) ? low : ((value >= high) ? high : value); }
@@ -328,10 +328,10 @@ void CEmit::SetEmitAngle(matrix4& matrix) {
 
 // 0x80088288
 int CEmit::EmitOne(float time, int hasMatrix, const matrix4& matrix) {
-    if (lbl_8030821C == 0) {
-        new (lbl_803081FC) CSpawnParticleVars;
-        lbl_8030821C = 1;
-        atexit(fn_8008DC94);
+    if (init_1472 == 0) {
+        new (SpawnVars_1470) CSpawnParticleVars;
+        init_1472 = 1;
+        atexit(__tcf_0_Emit_cpp);
     }
 
     if (m_pEmitDef->m_Chance > 0.0f) {
@@ -498,7 +498,7 @@ void CEmit::ShapeRectEdge(matrix4& matrix) {
     const vector3& size = def->m_Size;
 
     if (numPts == 0) {
-        int side = x_rand2(0, 1);
+        int side = x_irand(0, 1);
         if (size.x > x_frand(0.0f, size.x + size.z)) {
             x = x_frand(-0.5f, 0.5f) * size.x;
             z = size.z * 0.5f;
@@ -852,7 +852,7 @@ void CEmit::ShapePyramid(matrix4& matrix) {
     float height = size.z;
     unsigned int numSides = (unsigned int)size.w;
 
-    unsigned int side = (unsigned int)x_rand2(0, numSides - 1);
+    unsigned int side = (unsigned int)x_irand(0, numSides - 1);
     float u = x_frand(0.0f, 1.0f);
     float y = height * (u * u);
     float sectorAngle = arc / (float)numSides;
@@ -906,7 +906,7 @@ void CEmit::ShapeEnagon(matrix4& matrix) {
     float height = size.z;
     unsigned int numSides = (unsigned int)size.w;
 
-    unsigned int side = (unsigned int)x_rand2(0, numSides - 1);
+    unsigned int side = (unsigned int)x_irand(0, numSides - 1);
     float y = x_frand(0.0f, height);
     float sectorAngle = arc / (float)numSides;
     vector3 pos;
@@ -1037,21 +1037,21 @@ void CEmit::ShapeBoxEdge(matrix4& matrix) {
         if (face == 0) {
             x = x_frand(-0.5f, 0.5f) * size.x;
             y = x_frand(-0.5f, 0.5f) * size.y;
-            if (x_rand2(0, 1) != 0) {
+            if (x_irand(0, 1) != 0) {
                 z = size.z * 0.5f;
             } else {
                 z = -(size.z * 0.5f);
             }
         } else if (face == 1) {
             x = x_frand(-0.5f, 0.5f) * size.x;
-            if (x_rand2(0, 1) != 0) {
+            if (x_irand(0, 1) != 0) {
                 y = size.y * 0.5f;
             } else {
                 y = -(size.y * 0.5f);
             }
             z = x_frand(-0.5f, 0.5f) * size.z;
         } else {
-            if (x_rand2(0, 1) != 0) {
+            if (x_irand(0, 1) != 0) {
                 x = size.x * 0.5f;
             } else {
                 x = -(size.x * 0.5f);
@@ -1435,7 +1435,7 @@ inline void CEmit::DelayEmission(float time) {
 #pragma implementation
 #pragma interface
 // 0x8008DC94: the cleanup of the static record of EmitOne
-extern "C" inline void fn_8008DC94() { EmitVars().~CSpawnParticleVars(); }
+extern "C" inline void __tcf_0_Emit_cpp() { EmitVars().~CSpawnParticleVars(); }
 
 inline void CEmit::Remove() {
     while (m_pChildren)

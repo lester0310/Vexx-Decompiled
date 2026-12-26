@@ -6,14 +6,14 @@
 
 extern "C" {
 typedef void (*BreakpointCallback)();
-GxFifo* lbl_80320480;            // the CPU writes here
-GxFifo* lbl_80320484;            // the graphics chip reads here
-Thread* lbl_80320488;            // the thread that draws
-u8 lbl_8032048C;                 // both are the same fifo
-int lbl_80320490;                // the drawing thread sleeps
-BreakpointCallback lbl_80320494;
-u32 lbl_80320498;                // times the fifo filled up
-void* lbl_8032049C;              // breakpoint
+GxFifo* CPUFifo;            // the CPU writes here
+GxFifo* GPFifo;            // the graphics chip reads here
+Thread* __GXCurrentThread;            // the thread that draws
+u8 CPGPLinked;                 // both are the same fifo
+int GXOverflowSuspendInProgress;                // the drawing thread sleeps
+BreakpointCallback BreakPointCB;
+u32 __GXOverflowCount;                // times the fifo filled up
+void* __GXCurrentBP;              // breakpoint
 
 static void __GXFifoReadEnable();
 static void __GXFifoReadDisable();
@@ -30,25 +30,25 @@ static void GXCPInterruptHandler(s16, Context* context) {
     Context callbackContext;
     gx->cpStatus = __cpReg[0];
     if (((gx->cpEnable >> 3) & 1) && ((gx->cpStatus >> 1) & 1)) {
-        OSResumeThread(lbl_80320488);
-        lbl_80320490 = 0;
+        OSResumeThread(__GXCurrentThread);
+        GXOverflowSuspendInProgress = 0;
         __GXWriteFifoIntReset(1, 1);
         __GXWriteFifoIntEnable(1, 0);
     }
     if (((gx->cpEnable >> 2) & 1) && (gx->cpStatus & 1)) {
-        ++lbl_80320498;
+        ++__GXOverflowCount;
         __GXWriteFifoIntEnable(0, 1);
         __GXWriteFifoIntReset(1, 0);
-        lbl_80320490 = 1;
-        OSSuspendThread(lbl_80320488);
+        GXOverflowSuspendInProgress = 1;
+        OSSuspendThread(__GXCurrentThread);
     }
     if (((gx->cpEnable >> 5) & 1) && ((gx->cpStatus >> 4) & 1)) {
         SET_FIELD(gx->cpEnable, 1, 5, 0);
         UPDATE_CP_ENABLE();
-        if (lbl_80320494) {
+        if (BreakPointCB) {
             OSClearContext(&callbackContext);
             OSSetCurrentContext(&callbackContext);
-            lbl_80320494();
+            BreakPointCB();
             OSClearContext(&callbackContext);
             OSSetCurrentContext(context);
         }
@@ -92,21 +92,21 @@ void GXSetCPUFifo(GxFifo* fifo) {
     int enabled;
     u32 value;
     enabled = OSDisableInterrupts();
-    lbl_80320480 = fifo;
-    if (fifo == lbl_80320484) {
+    CPUFifo = fifo;
+    if (fifo == GPFifo) {
         __piReg[3] = PHYSICAL(fifo->base);
         __piReg[4] = PHYSICAL(fifo->top);
         value = (u32)fifo->write & 0x3FFFFFE0;
         SET_FIELD(value, 1, 26, 0);
         __piReg[5] = value;
-        lbl_8032048C = 1;
+        CPGPLinked = 1;
         __GXWriteFifoIntReset(1, 1);
         __GXWriteFifoIntEnable(1, 0);
         __GXFifoLink(1);
     } else {
-        if (lbl_8032048C) {
+        if (CPGPLinked) {
             __GXFifoLink(0);
-            lbl_8032048C = 0;
+            CPGPLinked = 0;
         }
         __GXWriteFifoIntEnable(0, 0);
         __piReg[3] = PHYSICAL(fifo->base);
@@ -125,7 +125,7 @@ void GXSetGPFifo(GxFifo* fifo) {
     enabled = OSDisableInterrupts();
     __GXFifoReadDisable();
     __GXWriteFifoIntEnable(0, 0);
-    lbl_80320484 = fifo;
+    GPFifo = fifo;
     __cpReg[16] = (u16)(u32)fifo->base;
     __cpReg[18] = (u16)(u32)fifo->top;
     __cpReg[24] = (u16)fifo->count;
@@ -141,12 +141,12 @@ void GXSetGPFifo(GxFifo* fifo) {
     __cpReg[21] = (u16)(fifo->highWatermark >> 16);
     __cpReg[23] = (u16)(fifo->lowWatermark >> 16);
     __sync();
-    if (lbl_80320480 == lbl_80320484) {
-        lbl_8032048C = 1;
+    if (CPUFifo == GPFifo) {
+        CPGPLinked = 1;
         __GXWriteFifoIntEnable(1, 0);
         __GXFifoLink(1);
     } else {
-        lbl_8032048C = 0;
+        CPGPLinked = 0;
         __GXWriteFifoIntEnable(0, 0);
         __GXFifoLink(0);
     }
@@ -159,9 +159,9 @@ void GXSetGPFifo(GxFifo* fifo) {
 // Name from the official library, identified by use; not in the PS2 symbols.
 void GXGetFifoPtrs(GxFifo* fifo, void** read, void** write) {
     u32 address;
-    if (fifo == lbl_80320480)
+    if (fifo == CPUFifo)
         fifo->write = (void*)((__piReg[5] & ~0x04000000) + 0x80000000);
-    if (fifo == lbl_80320484) {
+    if (fifo == GPFifo) {
         address = ((u32)__cpReg[29] << 16) | __cpReg[28];
         fifo->read = (void*)(address + 0x80000000);
         fifo->count = (s32)(((u32)__cpReg[25] << 16) | __cpReg[24]);
@@ -185,7 +185,7 @@ void GXEnableBreakPt(void* breakpoint) {
     SET_FIELD(gx->cpEnable, 1, 1, 1);
     SET_FIELD(gx->cpEnable, 1, 5, 1);
     UPDATE_CP_ENABLE();
-    lbl_8032049C = breakpoint;
+    __GXCurrentBP = breakpoint;
     __GXFifoReadEnable();
     OSRestoreInterrupts(enabled);
 }
@@ -194,10 +194,10 @@ void GXEnableBreakPt(void* breakpoint) {
 void __GXFifoInit() {
     __OSSetInterruptHandler(17, GXCPInterruptHandler);
     __OSUnmaskInterrupts(0x4000);
-    lbl_80320488 = OSGetCurrentThread();
-    lbl_80320490 = 0;
-    lbl_80320480 = 0;
-    lbl_80320484 = 0;
+    __GXCurrentThread = OSGetCurrentThread();
+    GXOverflowSuspendInProgress = 0;
+    CPUFifo = 0;
+    GPFifo = 0;
 }
 
 // 0x800287A4
@@ -261,11 +261,11 @@ void __GXCleanGPFifo() {
 }
 
 // 0x800289C8
-GxFifo* GXGetCPUFifo() { return lbl_80320480; }
+GxFifo* GXGetCPUFifo() { return CPUFifo; }
 
 // 0x800289D0
 // Name from the official library, identified by use; not in the PS2 symbols.
-GxFifo* GXGetGPFifo() { return lbl_80320484; }
+GxFifo* GXGetGPFifo() { return GPFifo; }
 
 // 0x800289D8: sends the write pipe to another address
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -277,11 +277,11 @@ volatile void* GXRedirectWriteGatherPipe(void* address) {
     while (PPCMfwpar() & 1)
         ;
     PPCMtwpar(0x0C008000);
-    if (lbl_8032048C) {
+    if (CPGPLinked) {
         __GXFifoLink(0);
         __GXWriteFifoIntEnable(0, 0);
     }
-    lbl_80320480->write = (void*)((__piReg[5] & ~0x04000000) + 0x80000000);
+    CPUFifo->write = (void*)((__piReg[5] & ~0x04000000) + 0x80000000);
     __piReg[3] = 0;
     __piReg[4] = 0x04000000;
     value = 0;
@@ -306,12 +306,12 @@ void GXRestoreWriteGatherPipe() {
     while (PPCMfwpar() & 1)
         ;
     PPCMtwpar(0x0C008000);
-    __piReg[3] = PHYSICAL(lbl_80320480->base);
-    __piReg[4] = PHYSICAL(lbl_80320480->top);
-    value = (u32)lbl_80320480->write & 0x3FFFFFE0;
+    __piReg[3] = PHYSICAL(CPUFifo->base);
+    __piReg[4] = PHYSICAL(CPUFifo->top);
+    value = (u32)CPUFifo->write & 0x3FFFFFE0;
     SET_FIELD(value, 1, 26, 0);
     __piReg[5] = value;
-    if (lbl_8032048C) {
+    if (CPGPLinked) {
         __GXWriteFifoIntReset(1, 1);
         __GXWriteFifoIntEnable(1, 0);
         __GXFifoLink(1);

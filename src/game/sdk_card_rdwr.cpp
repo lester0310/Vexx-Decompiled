@@ -10,7 +10,7 @@ extern "C" {
 static void BlockReadCallback(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result < 0)
         goto error;
     card->transferred += 512;
@@ -36,7 +36,7 @@ error:
 // Name from the official library, identified by use; not in the PS2 symbols.
 s32 __CARDRead(s32 channel, u32 address, s32 length, void* target, CardCallback callback) {
     CardControl* card;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (!card->attached)
         return CARD_NO_CARD;
     card->transferCallback = callback;
@@ -51,7 +51,7 @@ s32 __CARDRead(s32 channel, u32 address, s32 length, void* target, CardCallback 
 static void BlockWriteCallback(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result < 0)
         goto error;
     card->transferred += 128;
@@ -77,7 +77,7 @@ error:
 // Name from the official library, identified by use; not in the PS2 symbols.
 s32 __CARDWrite(s32 channel, u32 address, s32 length, void* source, CardCallback callback) {
     CardControl* card;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (!card->attached)
         return CARD_NO_CARD;
     card->transferCallback = callback;

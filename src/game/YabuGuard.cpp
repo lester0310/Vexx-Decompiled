@@ -177,7 +177,7 @@ inline int CYabuGuard::ParseProperty(CTextFileParser& parser) {
 // 0x801E39D8 (64 bytes)
 inline int CYabuGuard::ChooseFlankAnimationOverlay() {
     const int* overlays = FlankAnimationOverlays;
-    return overlays[x_rand2__Fii(0, 1)];
+    return overlays[x_irand__Fii(0, 1)];
 }
 
 // 0x801E3A18 (68 bytes)
@@ -230,7 +230,7 @@ inline int CYabuGuard::MovesTowardsTargetDuringAttack() const {
 inline int CYabuGuard::EnterRecoverOrNextBestMode() {
     if (ModeId() == 8)
         return EnterMode(this, 6);
-    if (x_rand2__Fii(0, 99) > 69)
+    if (x_irand__Fii(0, 99) > 69)
         return EnterMode(this, 12);
     m_ignorePlayerTimeLeft = 0.5f;
     return EnterMode(this, 1);

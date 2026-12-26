@@ -24,7 +24,8 @@ void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(void*, int);
 void __dt__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*, int);
 void __builtin_delete(void*);
 
-DEFINE_RESOURCE_TYPE(HandleD, ReserveResource__40TResourceManager_Q25Morph12CMorphStream_FPCc, fn_802294E4, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+DEFINE_RESOURCE_TYPE(HandleD, ReserveResource__40TResourceManager_Q25Morph12CMorphStream_FPCc, LoadFile__40TResourceManager_Q25Morph12CMorphStream_FUiPCc, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc)
 
 void reserve__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FUi(x_std::vector<HandleD>* self, unsigned int count) { self->reserve(count); }
 

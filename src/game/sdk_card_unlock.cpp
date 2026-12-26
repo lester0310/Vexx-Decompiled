@@ -6,7 +6,7 @@
 
 extern "C" {
 // DSP program that answers the card's challenge.
-u16 lbl_802A0620[176] __attribute__((aligned(32))) = {
+u16 CardData[176] __attribute__((aligned(32))) = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0021, 0x02FF, 0x0021,
     0x1306, 0x1203, 0x1204, 0x1305, 0x0092, 0x00FF, 0x0088, 0xFFFF,
@@ -101,7 +101,7 @@ s32 ReadArrayUnlock(s32 channel, u32 data, void* buffer, s32 length, int mode) {
     CardControl* card;
     int error;
     u8 command[5];
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (!EXISelect(channel, 0, 4))
         return CARD_NO_CARD;
     data &= 0xFFFFF000;
@@ -191,7 +191,7 @@ s32 __CARDUnlock(s32 channel, u8* id) {
     u32 challenge0;
     u32 address;
     DecodeParameters* parameters;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     task = &card->task;
     parameters = (DecodeParameters*)card->workArea;
     input = (u8*)&parameters[1]; // the question and answer follow the parameters
@@ -260,7 +260,7 @@ s32 __CARDUnlock(s32 channel, u8* id) {
     DCInvalidateRange(output, 4);
     DCFlushRange(parameters, sizeof(DecodeParameters));
     task->priority = 255;
-    physicalProgram = (u32)lbl_802A0620 - 0x80000000;
+    physicalProgram = (u32)CardData - 0x80000000;
     task->programAddress = (u16*)physicalProgram;
     task->programLength = 0x160;
     task->programTarget = 0;
@@ -285,7 +285,7 @@ static void InitCallback(void* data) {
     DecodeParameters* parameters;
     task = (DspTask*)data;
     for (channel = 0; channel < 2; ++channel) {
-        card = &lbl_80300F00[channel];
+        card = &__CARDBlock[channel];
         if ((DspTask*)&card->task == task)
             break;
     }
@@ -320,7 +320,7 @@ static void DoneCallback(void* data) {
     s32 length;
     task = (DspTask*)data;
     for (channel = 0; channel < 2; ++channel) {
-        card = &lbl_80300F00[channel];
+        card = &__CARDBlock[channel];
         if ((DspTask*)&card->task == task)
             break;
     }

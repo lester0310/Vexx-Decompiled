@@ -23,13 +23,13 @@ void CGameAllocator::ShowStatistics() {}
 
 extern "C" {
 
-void fn_800445E0() {
+void InstallFirstChanceAllocator__14CGameAllocatorFv() {
     // INFERRED (approved exception, see AGENTS.md): retail reserves 32 bytes of the stack here and does nothing else. What stood here left no
     // instructions; the type is a guess. A port can drop it.
     char unused[32];
 }
 
-void fn_800445EC() {
-    fn_80044488(1, 65535);
+void _GLOBAL__I_GameAllocator_cpp() {
+    __sinit_GameAllocator_cpp(1, 65535);
 }
 }

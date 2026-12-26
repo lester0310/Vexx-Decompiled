@@ -11,7 +11,7 @@ void FormatCallback(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
     int step;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result < 0)
         goto error;
     ++card->formatStep;

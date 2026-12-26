@@ -16,13 +16,13 @@ typedef struct malloc_chunk* mchunkptr;
 typedef struct malloc_chunk* mbinptr;
 struct mallinfo { int arena, ordblks, smblks, hblks, hblkhd, usmblks, fsmblks, uordblks, fordblks, keepcost; };
 extern _reent* _impure_ptr SDATA;  // _impure_ptr
-extern mbinptr lbl_802A74A8[];  // __malloc_av_
-unsigned long lbl_803201C0 SDATA = 0x20000;  // __malloc_trim_threshold
-unsigned long lbl_803201C4 SDATA = 0;  // __malloc_top_pad
-char* lbl_803201C8 SDATA = (char*)-1;  // __malloc_sbrk_base
-unsigned long lbl_803201CC SDATA = 0;  // __malloc_max_sbrked_mem
-unsigned long lbl_803201D0 SDATA = 0;  // __malloc_max_total_mem
-extern int lbl_80320830 SBSS;  // errno
+extern mbinptr __malloc_av_[];  // __malloc_av_
+unsigned long __malloc_trim_threshold SDATA = 0x20000;  // __malloc_trim_threshold
+unsigned long __malloc_top_pad SDATA = 0;  // __malloc_top_pad
+char* __malloc_sbrk_base SDATA = (char*)-1;  // __malloc_sbrk_base
+unsigned long __malloc_max_sbrked_mem SDATA = 0;  // __malloc_max_sbrked_mem
+unsigned long __malloc_max_total_mem SDATA = 0;  // __malloc_max_total_mem
+extern int errno SBSS;  // errno
 void* malloc(unsigned int);
 void* _malloc_r(_reent*, unsigned int);
 void malloc_extend_top(_reent*, INTERNAL_SIZE_T);
@@ -33,7 +33,7 @@ void __malloc_lock(_reent*);
 void __malloc_unlock(_reent*);
 char* sbrk(int);  // _sbrk
 
-#define av_ lbl_802A74A8
+#define av_ __malloc_av_
 #define SIZE_SZ 4
 #define MALLOC_ALIGNMENT 8
 #define MALLOC_ALIGN_MASK 7
@@ -59,7 +59,7 @@ char* sbrk(int);  // _sbrk
 #define IAV8(i) IAV(i), IAV(i + 1), IAV(i + 2), IAV(i + 3), IAV(i + 4), IAV(i + 5), IAV(i + 6), IAV(i + 7)
 #define IAV32(i) IAV8(i), IAV8(i + 8), IAV8(i + 16), IAV8(i + 24)
 mbinptr av_[258] = {0, 0, IAV32(0), IAV32(32), IAV32(64), IAV32(96)};
-struct mallinfo lbl_802A78B0 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};  // __malloc_current_mallinfo
+struct mallinfo __malloc_current_mallinfo = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};  // __malloc_current_mallinfo
 #define next_bin(b) chunk_at_offset(b, 2*SIZE_SZ)
 #define prev_bin(b) chunk_at_offset(b, -2*SIZE_SZ)
 #define top (bin_at(0)->fd)
@@ -96,14 +96,14 @@ struct mallinfo lbl_802A78B0 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};  // __malloc_curr
 #define unlink(P, BK, FD) { BK = P->bk; FD = P->fd; FD->bk = BK; BK->fd = FD; }
 #define link_last_remainder(P) { last_remainder->fd = last_remainder->bk = P; P->fd = P->bk = last_remainder; }
 #define clear_last_remainder (last_remainder->fd = last_remainder->bk = last_remainder)
-#define sbrked_mem (lbl_802A78B0.arena)
+#define sbrked_mem (__malloc_current_mallinfo.arena)
 #define MALLOC_LOCK __malloc_lock(reent_ptr)
 #define MALLOC_UNLOCK __malloc_unlock(reent_ptr)
-#define trim_threshold lbl_803201C0
-#define top_pad lbl_803201C4
-#define sbrk_base lbl_803201C8
-#define max_sbrked_mem lbl_803201CC
-#define max_total_mem lbl_803201D0
+#define trim_threshold __malloc_trim_threshold
+#define top_pad __malloc_top_pad
+#define sbrk_base __malloc_sbrk_base
+#define max_sbrked_mem __malloc_max_sbrked_mem
+#define max_total_mem __malloc_max_total_mem
 #define MORECORE(s) _sbrk_r(reent_ptr, (s))
 #define malloc_getpagesize 4096
 
@@ -315,8 +315,8 @@ void* _malloc_r(_reent* reent_ptr, unsigned int bytes) {
 // 0x80153320 (80 bytes): _sbrk_r
 char* _sbrk_r(_reent* ptr, int incr) {
     char* ret;
-    lbl_80320830 = 0;
-    if ((ret = (char*)sbrk(incr)) == (void*)-1 && lbl_80320830 != 0) ptr->_errno = lbl_80320830;
+    errno = 0;
+    if ((ret = (char*)sbrk(incr)) == (void*)-1 && errno != 0) ptr->_errno = errno;
     return ret;
 }
 

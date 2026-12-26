@@ -1,5 +1,5 @@
 extern "C" {
-void fn_80252178(void*);
+void clear__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv(void*);
 }
 
 class CRecentVictims {
@@ -11,6 +11,6 @@ public:
 };
 
 void CRecentVictims::Clear() {
-    fn_80252178(this);
-    fn_80252178(m_vector);
+    clear__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv(this);
+    clear__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv(m_vector);
 }

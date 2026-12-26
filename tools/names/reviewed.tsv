@@ -439,3 +439,148 @@
 0x80260C84	the source defines this object under this name already
 0x80260C88	the source defines this object under this name already
 0x802AB070	the old name _6CActor_virtual_table was a description, not a symbol; the PS2 build has __vt__6CActor
+0x8000BD84	wrong name corrected, see names.tsv
+0x8000C0F4	wrong name corrected, see names.tsv
+0x8000C120	wrong name corrected, see names.tsv
+0x8000C860	wrong name corrected, see names.tsv
+0x8000CA78	wrong name corrected, see names.tsv
+0x80042FE0	wrong name corrected, see names.tsv
+0x80042FE8	wrong name corrected, see names.tsv
+0x800437CC	wrong name corrected, see names.tsv
+0x80044C7C	wrong name corrected, see names.tsv
+0x80052470	wrong name corrected, see names.tsv
+0x80052498	wrong name corrected, see names.tsv
+0x800525A8	wrong name corrected, see names.tsv
+0x800776C0	wrong name corrected, see names.tsv
+0x80079BF4	wrong name corrected, see names.tsv
+0x8007C528	wrong name corrected, see names.tsv
+0x8008672C	wrong name corrected, see names.tsv
+0x8009FFB0	wrong name corrected, see names.tsv
+0x800E3468	wrong name corrected, see names.tsv
+0x800E795C	wrong name corrected, see names.tsv
+0x801285B8	wrong name corrected, see names.tsv
+0x8013873C	wrong name corrected, see names.tsv
+0x80139830	wrong name corrected, see names.tsv
+0x80147A80	wrong name corrected, see names.tsv
+0x80159718	wrong name corrected, see names.tsv
+0x8015971C	wrong name corrected, see names.tsv
+0x801CF778	wrong name corrected, see names.tsv
+0x801CFA48	wrong name corrected, see names.tsv
+0x802230C4	wrong name corrected, see names.tsv
+0x80225B20	wrong name corrected, see names.tsv
+0x802367A0	wrong name corrected, see names.tsv
+0x80239DE8	wrong name corrected, see names.tsv
+0x802A7BD8	wrong name corrected, see data_names.tsv
+0x80309E5C	wrong name corrected, see data_names.tsv
+0x802768E0	wrong name corrected, see data_names.tsv
+0x8027695C	wrong name corrected, see data_names.tsv
+0x802736F4	the sources use this name already for this object
+0x8028B3E4	the sources use this name already for this object
+0x8028B3E8	the sources use this name already for this object
+0x8028B3EC	the sources use this name already for this object
+0x8028B3F4	the sources use this name already for this object
+0x8028B3F8	the sources use this name already for this object
+0x8028B3FC	the sources use this name already for this object
+0x8028B400	the sources use this name already for this object
+0x8028B404	the sources use this name already for this object
+0x8028B408	the sources use this name already for this object
+0x8028B40C	the sources use this name already for this object
+0x8028B410	the sources use this name already for this object
+0x8028B414	the sources use this name already for this object
+0x8028B418	the sources use this name already for this object
+0x8028B41C	the sources use this name already for this object
+0x8028B420	the sources use this name already for this object
+0x8028B424	the sources use this name already for this object
+0x8028B428	the sources use this name already for this object
+0x8028B42C	the sources use this name already for this object
+0x8028B430	the sources use this name already for this object
+0x8028B434	the sources use this name already for this object
+0x8028B438	the sources use this name already for this object
+0x8028B43C	the sources use this name already for this object
+0x8028B440	the sources use this name already for this object
+0x8028B444	the sources use this name already for this object
+0x8028B448	the sources use this name already for this object
+0x8028B44C	the sources use this name already for this object
+0x8028B450	the sources use this name already for this object
+0x8028B454	the sources use this name already for this object
+0x8028B458	the sources use this name already for this object
+0x8028B45C	the sources use this name already for this object
+0x8028B460	the sources use this name already for this object
+0x8028B464	the sources use this name already for this object
+0x8028B468	the sources use this name already for this object
+0x8028B46C	the sources use this name already for this object
+0x8028B470	the sources use this name already for this object
+0x8028B474	the sources use this name already for this object
+0x8028B478	the sources use this name already for this object
+0x8028B47C	the sources use this name already for this object
+0x8028B480	the sources use this name already for this object
+0x8028B484	the sources use this name already for this object
+0x8028B488	the sources use this name already for this object
+0x8028B48C	the sources use this name already for this object
+0x8028B490	the sources use this name already for this object
+0x8028B494	the sources use this name already for this object
+0x8028B498	the sources use this name already for this object
+0x8028B49C	the sources use this name already for this object
+0x8028B4A0	the sources use this name already for this object
+0x8028B4A4	the sources use this name already for this object
+0x8028B4A8	the sources use this name already for this object
+0x8028B4AC	the sources use this name already for this object
+0x8028B4B0	the sources use this name already for this object
+0x8028B4B4	the sources use this name already for this object
+0x8028B4B8	the sources use this name already for this object
+0x8028B4BC	the sources use this name already for this object
+0x8028B4C0	the sources use this name already for this object
+0x8028B4D0	the sources use this name already for this object
+0x8028B4D4	the sources use this name already for this object
+0x8029CA28	the sources use this name already for this object
+0x8029CA2C	the sources use this name already for this object
+0x8029CA50	the sources use this name already for this object
+0x8029CA54	the sources use this name already for this object
+0x8029CA58	the sources use this name already for this object
+0x8029CA5C	the sources use this name already for this object
+0x8029CA60	the sources use this name already for this object
+0x8029CA64	the sources use this name already for this object
+0x8029CA68	the sources use this name already for this object
+0x8029CA70	the sources use this name already for this object
+0x8029CA74	the sources use this name already for this object
+0x8029CA7C	the sources use this name already for this object
+0x8029CA80	the sources use this name already for this object
+0x8029CA88	the sources use this name already for this object
+0x8029CA8C	the sources use this name already for this object
+0x8029CA90	the sources use this name already for this object
+0x8029CAE8	the sources use this name already for this object
+0x8029CAEC	the sources use this name already for this object
+0x8029CB28	the sources use this name already for this object
+0x802A42B8	the sources use this name already for this object
+0x802A4A30	the sources use this name already for this object
+0x802D5E10	the sources use this name already for this object
+0x802D5E9C	the sources use this name already for this object
+0x802D5EBC	the sources use this name already for this object
+0x802D5EE4	the sources use this name already for this object
+0x802D5F0C	the sources use this name already for this object
+0x802D5F34	the sources use this name already for this object
+0x802D5F5C	the sources use this name already for this object
+0x802D5F8C	the sources use this name already for this object
+0x802D5FD0	the sources use this name already for this object
+0x802D6168	the sources use this name already for this object
+0x802D6198	the sources use this name already for this object
+0x802E64C0	the sources use this name already for this object
+0x802E64C4	the sources use this name already for this object
+0x802E64C8	the sources use this name already for this object
+0x80302AB8	the sources use this name already for this object
+0x80309C01	the sources use this name already for this object
+0x80309C09	the sources use this name already for this object
+0x80309C0C	the sources use this name already for this object
+0x80309C17	the sources use this name already for this object
+0x8030A014	the sources use this name already for this object
+0x8030AD54	the sources use this name already for this object
+0x803203BC	the sources use this name already for this object
+0x80320420	the sources use this name already for this object
+0x803204F8	the sources use this name already for this object
+0x803204FC	the sources use this name already for this object
+0x80320500	the sources use this name already for this object
+0x80320504	the sources use this name already for this object
+0x80320544	the sources use this name already for this object
+0x803205F0	the sources use this name already for this object
+0x80320658	the sources use this name already for this object
+0x80219344	the sources use this name already

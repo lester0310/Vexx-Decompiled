@@ -18,7 +18,7 @@ static const float kRadiansPerDegree = 0.017453292f;
 
 extern "C" {
 extern const float lbl_80268ACC, lbl_80268AD0, lbl_80268AD4, lbl_80268AD8;                // of CLightning: the values of a new one
-extern const int lbl_80268ADC, lbl_80268AE0, lbl_80268AE4, lbl_80268AE8, lbl_80268AEC;
+extern const int DEFAULT_MIN_BLEND_FRAMES__10CLightning, DEFAULT_SPAWNED_BRANCH_MIN_LIFETIME__10CLightning, DEFAULT_SPAWNED_BRANCH_MAX_LIFETIME__10CLightning, DEFAULT_SPAWNED_BRANCH_MIN_SEGMENTS__10CLightning, DEFAULT_SPAWNED_BRANCH_MAX_SEGMENTS__10CLightning;
 
 void x_format__Q25x_std6stringFPCce(x_std::string* result, const char* format, ...);
 void* AAA_GetDefaultAudioInstance(int soundId);
@@ -37,7 +37,7 @@ void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 float x_atan2__Fff(float y, float x);
 float x_1oversqrt__Ff(float value);
 float x_sin__Ff(float angle);
-void fn_802256C0(CActor**);  // CActorTree::CDeepIterator::operator++
+void __pp__Q210CActorTree14CConstIteratorFv(CActor**);  // CActorTree::CDeepIterator::operator++
 void AddActorToMonitor__7CPortalFP6CActorf(CPortal*, CActor*, float);
 void RemoveActorToMonitor__7CPortalFP6CActor(CPortal*, CActor*);
 }
@@ -305,7 +305,7 @@ struct LinkActorIterator {
     LinkActorIterator(const CLevel* level) { actor = FirstOf(level->m_actors->m_actors); }
     bool HasMore() const { return actor != 0; }
     CActor* operator*() const { return actor; }
-    void operator++() { fn_802256C0(&actor); }
+    void operator++() { __pp__Q210CActorTree14CConstIteratorFv(&actor); }
 };
 
 struct LinkOffset : vector3 {
@@ -726,7 +726,7 @@ extern SoundSwitch SubsystemControl__13DebugSettings;
 
 void RemoveAllSounds__7CSoundsFv(CSounds* sounds);                                          // stops every sound
 
-void fn_802256C0(CActor**);                                              // CActorTree::CDeepIterator::operator++
+void __pp__Q210CActorTree14CConstIteratorFv(CActor**);                                              // CActorTree::CDeepIterator::operator++
 
 // Walks over all actors of a level, children included.
 
@@ -1159,9 +1159,9 @@ int CLinkEventToPlaySound::ParseProperty(CTextFileParser& parser) {
 }
 
 extern "C" {
-int lbl_802A4AC0 = 2;            // how many more times each warning appears
-int lbl_802A4AC4 = 2;
-int lbl_802A4AC8 = 2;
+int NumberOfTimesToGiveWarning_2675 = 2;            // how many more times each warning appears
+int NumberOfTimesToGiveWarning_2681 = 2;
+int NumberOfTimesToGiveWarning_2687 = 2;
 }
 
 static inline int ModeOf(const CActor* actor) { return actor->m_mode.Get() ? actor->m_mode->m_current : 0; }
@@ -1197,17 +1197,17 @@ void CLinkEventToChangeMode::Apply(CActor*, CActor*, CActor* target) const {
             if (HasMode(target, child->ModeName()))
                 mode = child->ModeName();
             if (mode && *mode) {
-                if (!target->SetMode(mode) && lbl_802A4AC0 > 0) {
-                    lbl_802A4AC0--;
+                if (!target->SetMode(mode) && NumberOfTimesToGiveWarning_2675 > 0) {
+                    NumberOfTimesToGiveWarning_2675--;
                     _g_Game->LogWarning("Could not set the child's mode to '%s' (for actor '%s').", mode, target->m_name);
                 }
-            } else if (lbl_802A4AC4 > 0) {
-                lbl_802A4AC4--;
+            } else if (NumberOfTimesToGiveWarning_2681 > 0) {
+                NumberOfTimesToGiveWarning_2681--;
                 _g_Game->LogWarning("Could not find a valid parent or child mode to change to (for actor '%s').",
                                         target->m_name);
             }
-        } else if (lbl_802A4AC8 > 0) {
-            lbl_802A4AC8--;
+        } else if (NumberOfTimesToGiveWarning_2687 > 0) {
+            NumberOfTimesToGiveWarning_2687--;
             _g_Game->LogWarning("This child does NOT appear to have a parent (for actor '%s').", target->m_name);
         }
     }
@@ -4781,7 +4781,7 @@ const CProperty CLinkEventLightningStrike::m_MemberProperties[] = {
 void CLinkEventLightningStrike::Apply(CActor*, CActor* source, CActor* target) const {
     if (source && target) {
         if (!m_starts) {
-            CLightning::CList& instances = lbl_8030A060;
+            CLightning::CList& instances = m_LightningManager__10CLightning;
             CLightning::CList::iterator it = instances.begin();
             CLightning::CList::iterator end = instances.end();
             while (it != end) {
@@ -4836,12 +4836,12 @@ inline CLinkEventLightningStrike::CLinkEventLightningStrike() {
     m_spread = lbl_80268AD0;
     m_length = lbl_80268AD4;
     m_lengthSpread = lbl_80268AD8;
-    m_minimumSteps = lbl_80268ADC;
+    m_minimumSteps = DEFAULT_MIN_BLEND_FRAMES__10CLightning;
     m_lifetime = -1;
-    m_minimumLifetime = lbl_80268AE0;
-    m_maximumLifetime = lbl_80268AE4;
-    m_minimumNodes = lbl_80268AE8;
-    m_maximumNodes = lbl_80268AEC;
+    m_minimumLifetime = DEFAULT_SPAWNED_BRANCH_MIN_LIFETIME__10CLightning;
+    m_maximumLifetime = DEFAULT_SPAWNED_BRANCH_MAX_LIFETIME__10CLightning;
+    m_minimumNodes = DEFAULT_SPAWNED_BRANCH_MIN_SEGMENTS__10CLightning;
+    m_maximumNodes = DEFAULT_SPAWNED_BRANCH_MAX_SEGMENTS__10CLightning;
     m_hasBranches = 0;
     m_starts = 1;
 }

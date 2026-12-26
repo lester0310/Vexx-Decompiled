@@ -171,8 +171,8 @@ extern const char* s_pClassname__31CPrismEdgedBlurFullscreenEffect;        // th
 extern const char* s_pClassname__27CRadialBlurFullscreenEffect;
 extern const char* s_pClassname__25CSuckHoleFullscreenEffect;
 extern const char* s_pClassname__26CWaterWarpFullscreenEffect;
-extern float lbl_802A4B04;              // how strong the edges are blurred
-extern int lbl_802A4B08;                // set while the camera moves
+extern float moveAlpha_703;              // how strong the edges are blurred
+extern int doMoveAlpha_706;                // set while the camera moves
 extern void* m_EmptyData__Q25x_std6string;
 extern const unsigned int npos__Q25x_std6string;
 

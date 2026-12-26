@@ -5,8 +5,8 @@
 #include "game/platform_card_types.hpp"
 
 extern "C" {
-CardControl lbl_80300F00[2];
-CardDiskId lbl_80301120;
+CardControl __CARDBlock[2];
+CardDiskId __CARDDiskNone;
 
 int OnReset_8001B584(int final);
 void __CARDUnlockedHandler(s32 channel, Context* context);
@@ -14,7 +14,7 @@ void __CARDUnlockedHandler(s32 channel, Context* context);
 // 0x8001A30C: wakes the threads that wait for the card
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __CARDSyncCallback(s32 channel, s32) {
-    CardControl* card = &lbl_80300F00[channel];
+    CardControl* card = &__CARDBlock[channel];
     OSWakeupThread(&card->threadQueue);
 }
 
@@ -23,7 +23,7 @@ void __CARDSyncCallback(s32 channel, s32) {
 void __CARDExtHandler(s32 channel, Context*) {
     CardControl* card;
     CardCallback callback;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (card->attached) {
         card->attached = 0;
         EXISetExiCallback(channel, 0);
@@ -54,7 +54,7 @@ void __CARDExiHandler(s32 channel, Context*) {
     CardCallback callback;
     u8 status;
     s32 result;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     OSCancelAlarm(&card->alarm);
     if (!card->attached)
         return;
@@ -86,7 +86,7 @@ void __CARDTxHandler(s32 channel, Context*) {
     CardControl* card;
     CardCallback callback;
     int error;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     error = !EXIDeselect(channel);
     EXIUnlock(channel);
     callback = card->txCallback;
@@ -101,7 +101,7 @@ void __CARDTxHandler(s32 channel, Context*) {
 void __CARDUnlockedHandler(s32 channel, Context*) {
     CardControl* card;
     CardCallback callback;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     callback = card->unlockCallback;
     if (callback) {
         card->unlockCallback = 0;
@@ -163,7 +163,7 @@ void TimeoutHandler(Alarm* alarm, Context*) {
     CardControl* card;
     CardCallback callback;
     for (channel = 0; channel < 2; ++channel) {
-        card = &lbl_80300F00[channel];
+        card = &__CARDBlock[channel];
         if (alarm == &card->alarm)
             break;
     }
@@ -196,7 +196,7 @@ static inline void startTimeout(CardControl* card) {
 // Name from the official library, identified by use; not in the PS2 symbols.
 s32 Retry(s32 channel) {
     CardControl* card;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (!EXISelect(channel, 0, 4)) {
         EXIUnlock(channel);
         return CARD_NO_CARD;
@@ -230,7 +230,7 @@ s32 Retry(s32 channel) {
 void UnlockedCallback(s32 channel, s32 result) {
     CardCallback callback;
     CardControl* card;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result >= 0) {
         card->unlockCallback = UnlockedCallback;
         if (!EXILock(channel, 0, __CARDUnlockedHandler)) {
@@ -271,7 +271,7 @@ s32 __CARDStart(s32 channel, CardCallback txCallback, CardCallback exiCallback) 
     CardControl* card;
     s32 result;
     enabled = OSDisableInterrupts();
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (!card->attached) {
         result = CARD_NO_CARD;
     } else {
@@ -307,7 +307,7 @@ s32 __CARDStart(s32 channel, CardCallback txCallback, CardCallback exiCallback) 
 s32 __CARDReadSegment(s32 channel, CardCallback callback) {
     CardControl* card;
     s32 result;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     card->command[0] = 0x52;
     card->command[1] = ADDRESS1(card->address);
     card->command[2] = ADDRESS2(card->address);
@@ -339,7 +339,7 @@ s32 __CARDReadSegment(s32 channel, CardCallback callback) {
 s32 __CARDWritePage(s32 channel, CardCallback callback) {
     CardControl* card;
     s32 result;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     card->command[0] = 0xF2;
     card->command[1] = ADDRESS1(card->address);
     card->command[2] = ADDRESS2(card->address);
@@ -370,7 +370,7 @@ s32 __CARDWritePage(s32 channel, CardCallback callback) {
 s32 __CARDEraseSector(s32 channel, u32 address, CardCallback callback) {
     CardControl* card;
     s32 result;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     card->command[0] = 0xF1;
     card->command[1] = ADDRESS1(address);
     card->command[2] = ADDRESS2(address);
@@ -401,12 +401,12 @@ ResetFunction lbl_802A05C0 = {OnReset_8001B584, 127};
 void CARDInit() {
     CardControl* card;
     s32 channel;
-    if (lbl_80300F00[0].diskId && lbl_80300F00[1].diskId)
+    if (__CARDBlock[0].diskId && __CARDBlock[1].diskId)
         return;
     DSPInit();
     OSInitAlarm();
     for (channel = 0; channel < 2; ++channel) {
-        card = &lbl_80300F00[channel];
+        card = &__CARDBlock[channel];
         card->result = CARD_NO_CARD;
         OSInitThreadQueue(&card->threadQueue);
         OSCreateAlarm(&card->alarm);
@@ -418,8 +418,8 @@ void CARDInit() {
 // 0x8001B218: sets the disc the files belong to
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __CARDSetDiskID(const CardDiskId* id) {
-    lbl_80300F00[0].diskId = id ? id : &lbl_80301120;
-    lbl_80300F00[1].diskId = id ? id : &lbl_80301120;
+    __CARDBlock[0].diskId = id ? id : &__CARDDiskNone;
+    __CARDBlock[1].diskId = id ? id : &__CARDDiskNone;
 }
 
 // 0x8001B250: reserves a channel for an operation
@@ -428,7 +428,7 @@ s32 __CARDGetControlBlock(s32 channel, CardControl** control) {
     int enabled;
     s32 result;
     CardControl* card;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (channel < 0 || channel >= 2 || card->diskId == 0)
         return CARD_FATAL;
     enabled = OSDisableInterrupts();
@@ -465,7 +465,7 @@ s32 CARDGetResultCode(s32 channel) {
     CardControl* card;
     if (channel < 0 || channel >= 2)
         return CARD_FATAL;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     return card->result;
 }
 
@@ -504,7 +504,7 @@ s32 __CARDSync(s32 channel) {
     CardControl* card;
     s32 result;
     int enabled;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     enabled = OSDisableInterrupts();
     while ((result = CARDGetResultCode(channel)) == CARD_BUSY)
         OSSleepThread(&card->threadQueue);

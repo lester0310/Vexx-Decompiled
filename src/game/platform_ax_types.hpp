@@ -122,7 +122,7 @@ void __AXGetAuxBOutputDPL2(u32* address);
 void __AXProcessAux();
 
 // Command list
-extern u32 lbl_803202E8;                // output mode
+extern u32 __AXClMode;                // output mode
 u32 __AXGetCommandListCycles();
 u32 __AXGetCommandListAddress();
 void __AXNextFrame(void* surround, void* stereo);

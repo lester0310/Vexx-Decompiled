@@ -19,7 +19,8 @@ void reserve__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__
 
 extern "C" {
 // 0x8023F73C (16 bytes)
-void* fn_8023F73C(StrideIndex* self, char* base, int index) { return reinterpret_cast<void*>(index * self->stride + reinterpret_cast<unsigned int>(base)); }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void* CellIndex__10CActorGridCFii(StrideIndex* self, char* base, int index) { return reinterpret_cast<void*>(index * self->stride + reinterpret_cast<unsigned int>(base)); }
 }
 
 extern "C" {
@@ -57,5 +58,5 @@ PointerVector* __ct__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActo
 
 extern "C" {
 // 0x8023F9C4 (16 bytes)
-void fn_8023F9C4(PointerVector* self) { self->popItem(); }
+void pop_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(PointerVector* self) { self->popItem(); }
 }

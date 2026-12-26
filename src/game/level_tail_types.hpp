@@ -399,7 +399,7 @@ struct CActorTree {
 struct DeepIterator;
 extern "C" void __pp__Q210CActorTree18CConstDeepIteratorFv(DeepIterator*);
 struct DeepIteratorAll;
-extern "C" void fn_802256C0(DeepIteratorAll*);     // CActorTree::CDeepIterator::operator++
+extern "C" void __pp__Q210CActorTree14CConstIteratorFv(DeepIteratorAll*);     // CActorTree::CDeepIterator::operator++
 // Walks over all actors of a level, children included.
 struct DeepIterator {
     CActor* actor;
@@ -422,7 +422,7 @@ struct DeepIteratorAll {
             more = false;
         return more;
     }
-    void operator++() { fn_802256C0(this); }
+    void operator++() { __pp__Q210CActorTree14CConstIteratorFv(this); }
     CActor* operator*() const { return actor; }
 };
 

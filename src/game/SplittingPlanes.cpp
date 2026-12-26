@@ -37,7 +37,7 @@ void __ct__Q25x_std6stringFPCc(char**, const char*);
 void __as__Q25x_std6stringFPCc(char**, const char*);
 void Delete__Q25x_std6stringFv(char**);
 int x_strcmp__FPCcT0(const char*, const char*);
-void fn_800FD0AC(Plane*, const char*);
+void SetName__Q216CSplittingPlanes5PlaneFPCc(Plane*, const char*);
 }
 
 static inline void allocateSide(int*& side, int& count, int size) {
@@ -103,7 +103,7 @@ CSplittingPlanes* CSplittingPlanes::Load(void* iff) {
         x_printf__FPCce(lbl_8026B080, name);
         if (!front || !back) x_printf__FPCce(lbl_8026B090, name);
         Plane* plane = &result->planes[i];
-        fn_800FD0AC(plane, name);
+        SetName__Q216CSplittingPlanes5PlaneFPCc(plane, name);
         float a = x, b = y, c = z, d = distance;
         plane->x = a;
         plane->y = b;
@@ -127,7 +127,7 @@ CSplittingPlanes* CSplittingPlanes::Load(void* iff) {
 }
 
 extern "C" {
-void fn_800FD0AC(Plane* plane, const char* name) {
+void SetName__Q216CSplittingPlanes5PlaneFPCc(Plane* plane, const char* name) {
     __as__Q25x_std6stringFPCc(&plane->name, name);
 }
 

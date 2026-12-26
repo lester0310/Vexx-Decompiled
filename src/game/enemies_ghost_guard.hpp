@@ -63,8 +63,8 @@ extern "C" {
 extern char m_ModeTable__6CGhost[], m_ModeHierarchy__6CGhost[], m_ModeTable__8CWhisper[], m_ModeHierarchy__8CWhisper[], m_ModeTable__8CSnicker[], m_ModeHierarchy__8CSnicker[], m_ModeTable__10CYabuGuard[], m_ModeHierarchy__10CYabuGuard[];
 extern const int __vt__6CGhost[], __vt__8CWhisper[], __vt__8CSnicker[], __vt__10CYabuGuard[], __vt__11CAttachment[];
 extern const Property MemberProperties__8CWhisper, MemberProperties__8CSnicker, MemberProperties__10CYabuGuard;
-extern void* lbl_802A7E10;
-extern void* lbl_802A7E14;
+extern void* FADEOUT_NORMAL_CAUSE_NAME__21_unnamed_Whisper_cpp_;
+extern void* FADEOUT_FAST_CAUSE_NAME__21_unnamed_Whisper_cpp_;
 extern void* FADEOUT_STUNNED_CAUSE_NAME__21_unnamed_Whisper_cpp_;
 extern const float lbl_802831A4;    // 0.5
 extern int lbl_8031ECC8, lbl_8031ECD8;

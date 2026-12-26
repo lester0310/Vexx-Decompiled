@@ -178,7 +178,7 @@ public:
     int Height() const { return hasHeader ? header->height : height; }
 };
 extern "C" {
-extern int lbl_802A4AD4;                    // set while bitmaps must not be sent to video memory
+extern int g_bDontDoThatStupidRegisterDammit;                    // set while bitmaps must not be sent to video memory
 void VRAM_Register__FR8x_bitmap(x_bitmap*);                // registers the bitmap in video memory
 void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);                // removes it
 void VRAM_ActivateStage__FRC8x_bitmapi(x_bitmap*, int stage);     // activates it
@@ -357,7 +357,7 @@ public:
     }
 };
 
-extern "C" CBaseTextureStage* fn_8022F07C(CBaseTextureStage* first, CBaseTextureStage* last, CBaseTextureStage* to);   // x_std::copy
+extern "C" CBaseTextureStage* copy_P17CBaseTextureStage_P17CBaseTextureStage___5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage(CBaseTextureStage* first, CBaseTextureStage* last, CBaseTextureStage* to);   // x_std::copy
 #include "game/base_material.hpp"
 #pragma interface
 

@@ -31,9 +31,9 @@ struct Header {
     u32 reserved;
 };
 Header lbl_803034A0;
-void* lbl_80320570;
-void* lbl_80320574;
-volatile int lbl_80320578;
+void* SaveStart;
+void* SaveEnd;
+volatile int Prepared;
 extern u32 resetCode : 0x817FFFFC;
 extern u32 bootMenu : 0x817FFFF8;
 extern void* regionStart : 0x812FDFF0;
@@ -57,7 +57,7 @@ void Run_80035694(register void* start) {
 
 // 0x800356D4: disc callback
 // Name from the official library, identified by use; not in the PS2 symbols.
-void Callback_800356D4() { lbl_80320578 = 1; }
+void Callback_800356D4() { Prepared = 1; }
 
 // 0x800356E0: loads the reboot program from the disc and starts it
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -71,8 +71,8 @@ void __OSReboot(u32, int) {
     resetCode = 0;
     bootMenu = 0;
     rebootFlag = 1;
-    regionStart = lbl_80320570;
-    regionEnd = lbl_80320574;
+    regionStart = SaveStart;
+    regionEnd = SaveEnd;
     OSClearContext(&context);
     OSSetCurrentContext(&context);
     DVDInit();
@@ -83,7 +83,7 @@ void __OSReboot(u32, int) {
     __OSMaskInterrupts(0xFFFFFFE0);
     __OSUnmaskInterrupts(0x400);
     OSEnableInterrupts();
-    while (!lbl_80320578)
+    while (!Prepared)
         ;
     DVDReadAbsAsyncForBS(&header, &lbl_803034A0, 32, 0x2440, 0);
     for (;;) {
@@ -98,7 +98,7 @@ void __OSReboot(u32, int) {
 headerRead:
     offset = lbl_803034A0.size + 32;
     size = (lbl_803034A0.rebootSize + 31) & ~31;
-    while (!lbl_80320578)
+    while (!Prepared)
         ;
     DVDReadAbsAsyncForBS(&code, (void*)0x81300000, size, offset + 0x2440, 0);
     for (;;) {

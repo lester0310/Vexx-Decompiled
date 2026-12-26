@@ -15,16 +15,16 @@ u16 lbl_802A7FD8[128] __attribute__((aligned(8))) = {
     18723, 19115, 19511, 19911, 20316, 20724, 21136, 21553, 21974, 22398, 22827, 23260, 23696, 24137, 24582, 25031,
     25484, 25941, 26402, 26868, 27337, 27810, 28288, 28769, 29255, 29744, 30238, 30736, 31238, 31744, 32254, 32768,
 };
-int lbl_802A80D8 = 0;          // THPPlayer is initialized
-AIDCallback lbl_802A80DC = 0;  // the sound callback before
+int s_THPInitialized = 0;          // THPPlayer is initialized
+AIDCallback s_pOldAIDCallback = 0;  // the sound callback before
 int lbl_802A80E0 = 0;          // sound system
 int lbl_802A80E4 = 0;          // file
 char lbl_802A80E8[4] = "mmc";  // no code of the game reads it
 
 THPPlayer lbl_8031ED80;                                      // g_Player
-u8 lbl_8031EF20[64] __attribute__((aligned(32)));            // the last bytes that were read
-short lbl_8031EF60[2][320] __attribute__((aligned(32)));     // sound buffers
-int lbl_8031F460;                                            // the sound buffer in use
+u8 s_THPReadBuffer[64] __attribute__((aligned(32)));            // the last bytes that were read
+short s_THPSoundBuffers[2][320] __attribute__((aligned(32)));     // sound buffers
+int s_THPSoundBufferIndex;                                            // the sound buffer in use
 short* lbl_8031F464;                                         // the last sound buffer. INFERRED
 short* lbl_8031F468;                                         // the one before it. INFERRED
 
@@ -37,23 +37,23 @@ int THPPlayerInit(int audioSystem) {
         return 0;
     int level = OSDisableInterrupts();
     lbl_802A80E0 = audioSystem;
-    lbl_8031F460 = 0;
+    s_THPSoundBufferIndex = 0;
     lbl_8031F464 = 0;
     lbl_8031F468 = 0;
-    lbl_802A80DC = AIRegisterDMACallback(THPPlayerSoundCallback);
-    if (lbl_802A80DC == 0 && lbl_802A80E0 != 0) {
+    s_pOldAIDCallback = AIRegisterDMACallback(THPPlayerSoundCallback);
+    if (s_pOldAIDCallback == 0 && lbl_802A80E0 != 0) {
         AIRegisterDMACallback(0);
         OSRestoreInterrupts(level);
         return 0;
     }
     OSRestoreInterrupts(level);
     if (lbl_802A80E0 == 0) {
-        memset_(lbl_8031EF60, 0, sizeof(lbl_8031EF60));
-        DCFlushRange(lbl_8031EF60, sizeof(lbl_8031EF60));
-        AIInitDMA(lbl_8031EF60[lbl_8031F460], 640);
+        memset_(s_THPSoundBuffers, 0, sizeof(s_THPSoundBuffers));
+        DCFlushRange(s_THPSoundBuffers, sizeof(s_THPSoundBuffers));
+        AIInitDMA(s_THPSoundBuffers[s_THPSoundBufferIndex], 640);
         AIStartDMA();
     }
-    lbl_802A80D8 = 1;
+    s_THPInitialized = 1;
     return 1;
 }
 
@@ -65,7 +65,7 @@ static inline int ReadFile(void* to, int size, int count, int file) {
 // 0x80205AFC (1096 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 int THPPlayerOpen(const char* name) {
-    if (!lbl_802A80D8)
+    if (!s_THPInitialized)
         return 0;
     if (g_Player.open)
         return 0;
@@ -75,12 +75,12 @@ int THPPlayerOpen(const char* name) {
     if (!lbl_802A80E4)
         return 0;
     SeekFile(lbl_802A80E4, 0, 0);
-    if (ReadFile(lbl_8031EF20, 64, 1, lbl_802A80E4) < 0) {
+    if (ReadFile(s_THPReadBuffer, 64, 1, lbl_802A80E4) < 0) {
         _STDIO_Close(lbl_802A80E4);
         lbl_802A80E4 = 0;
         return 0;
     }
-    g_Player.header = *(THPHeader*)lbl_8031EF20;
+    g_Player.header = *(THPHeader*)s_THPReadBuffer;
     if (strcmp_(g_Player.header.magic, "THP") != 0) {
         _STDIO_Close(lbl_802A80E4);
         lbl_802A80E4 = 0;
@@ -93,34 +93,34 @@ int THPPlayerOpen(const char* name) {
     }
     int offset = g_Player.header.componentInfoOffset;
     SeekFile(lbl_802A80E4, offset, 0);
-    if (ReadFile(lbl_8031EF20, 32, 1, lbl_802A80E4) < 0) {
+    if (ReadFile(s_THPReadBuffer, 32, 1, lbl_802A80E4) < 0) {
         _STDIO_Close(lbl_802A80E4);
         lbl_802A80E4 = 0;
         return 0;
     }
-    g_Player.components = *(THPFrameComponents*)lbl_8031EF20;
+    g_Player.components = *(THPFrameComponents*)s_THPReadBuffer;
     g_Player.audioExists = 0;
     offset += sizeof(THPFrameComponents);
     for (int i = 0; i < (int)g_Player.components.count; ++i) {
         switch (g_Player.components.type[i]) {
         case 0:
             SeekFile(lbl_802A80E4, offset, 0);
-            if (ReadFile(lbl_8031EF20, 32, 1, lbl_802A80E4) < 0) {
+            if (ReadFile(s_THPReadBuffer, 32, 1, lbl_802A80E4) < 0) {
                 _STDIO_Close(lbl_802A80E4);
                 lbl_802A80E4 = 0;
                 return 0;
             }
-            g_Player.video = *(THPVideoInfo*)lbl_8031EF20;
+            g_Player.video = *(THPVideoInfo*)s_THPReadBuffer;
             offset += sizeof(THPVideoInfo);
             break;
         case 1:
             SeekFile(lbl_802A80E4, offset, 0);
-            if (ReadFile(lbl_8031EF20, 32, 1, lbl_802A80E4) < 0) {
+            if (ReadFile(s_THPReadBuffer, 32, 1, lbl_802A80E4) < 0) {
                 _STDIO_Close(lbl_802A80E4);
                 lbl_802A80E4 = 0;
                 return 0;
             }
-            g_Player.audio = *(THPAudioInfo*)lbl_8031EF20;
+            g_Player.audio = *(THPAudioInfo*)s_THPReadBuffer;
             g_Player.audioExists = 1;
             offset += sizeof(THPAudioInfo);
             break;
@@ -511,29 +511,29 @@ void THPPlayerMix(short* to, short* from, uint samples) {
 void THPPlayerSoundCallback() {
     int level;
     if (lbl_802A80E0 == 0) {
-        lbl_8031F460 ^= 1;
-        AIInitDMA(lbl_8031EF60[lbl_8031F460], 640);
+        s_THPSoundBufferIndex ^= 1;
+        AIInitDMA(s_THPSoundBuffers[s_THPSoundBufferIndex], 640);
         level = OSEnableInterrupts();
-        THPPlayerMix(lbl_8031EF60[lbl_8031F460], 0, 160);
-        DCFlushRange(lbl_8031EF60[lbl_8031F460], 640);
+        THPPlayerMix(s_THPSoundBuffers[s_THPSoundBufferIndex], 0, 160);
+        DCFlushRange(s_THPSoundBuffers[s_THPSoundBufferIndex], 640);
         OSRestoreInterrupts(level);
     } else {
         if (lbl_802A80E0 == 1) {
             if (lbl_8031F464)
                 lbl_8031F468 = lbl_8031F464;
-            lbl_802A80DC();
+            s_pOldAIDCallback();
             lbl_8031F464 = (short*)(AIGetDMAStartAddr() + 0x80000000);
         } else {
-            lbl_802A80DC();
+            s_pOldAIDCallback();
             lbl_8031F468 = (short*)(AIGetDMAStartAddr() + 0x80000000);
         }
-        lbl_8031F460 ^= 1;
-        AIInitDMA(lbl_8031EF60[lbl_8031F460], 640);
+        s_THPSoundBufferIndex ^= 1;
+        AIInitDMA(s_THPSoundBuffers[s_THPSoundBufferIndex], 640);
         level = OSEnableInterrupts();
         if (lbl_8031F468)
             DCInvalidateRange(lbl_8031F468, 640);
-        THPPlayerMix(lbl_8031EF60[lbl_8031F460], lbl_8031F468, 160);
-        DCFlushRange(lbl_8031EF60[lbl_8031F460], 640);
+        THPPlayerMix(s_THPSoundBuffers[s_THPSoundBufferIndex], lbl_8031F468, 160);
+        DCFlushRange(s_THPSoundBuffers[s_THPSoundBufferIndex], 640);
         OSRestoreInterrupts(level);
     }
 }
@@ -573,10 +573,10 @@ int THPPlayerSetVolume(int volume, int time) {
 void THPPlayerQuit() {
     LCDisable();
     int level = OSDisableInterrupts();
-    if (lbl_802A80DC)
-        AIRegisterDMACallback(lbl_802A80DC);
+    if (s_pOldAIDCallback)
+        AIRegisterDMACallback(s_pOldAIDCallback);
     OSRestoreInterrupts(level);
-    lbl_802A80D8 = 0;
+    s_THPInitialized = 0;
 }
 
 // 0x80206F0C (16 bytes)

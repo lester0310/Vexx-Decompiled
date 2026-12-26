@@ -62,10 +62,10 @@ void __ct__17safe_ptr_6CActor_FP6CActor(LinkNode* self, LinkNode* arg) {
 
 extern "C" {
 // 0x8023F078 (168 bytes)
-void fn_8023E158(WeakVector* self, unsigned int count);
+void reserve__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FUi(WeakVector* self, unsigned int count);
 void push_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_(WeakVector* self, const WeakLink& value) {
     if (!(self->capacity > self->last))
-        fn_8023E158(self, self->size() + 1);
+        reserve__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FUi(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) WeakLink(value);
     ++self->last;
 }
@@ -90,7 +90,7 @@ PointerVector* __ct__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allo
 extern "C" {
 // 0x8023F1C8 (172 bytes)
 void insert__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUiRC25CAnimationStreamFileNames(StringPairs* self, unsigned int index, unsigned int count, const StringPair& value);
-void fn_8023F1C8(StringPairs* self, unsigned int count, StringPair value) {
+void resize__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUi25CAnimationStreamFileNames(StringPairs* self, unsigned int count, StringPair value) {
     unsigned int length = self->size();
     if (count == 0)
         erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(reinterpret_cast<Vector8*>(self), 0, length);

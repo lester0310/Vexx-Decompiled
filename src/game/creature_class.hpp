@@ -26,7 +26,7 @@ float x_acos__Ff(float);
 float x_cos__Ff(float);
 float x_MinAngleDiff__Fff(float, float);
 float x_ModAngle2__Ff(float);
-int x_rand2__Fii(int low, int high);
+int x_irand__Fii(int low, int high);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 const float& maxFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
 const float& minFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
@@ -393,7 +393,7 @@ public:
     static unsigned char MakeNextInfrequentUpdateMask();
     int IsNearStart(float distance) const;  // is it near its start?
     void SetOriginatingActorId(int id);
-    int OriginatingActorId() const;       // the symbol Next__6CActorCFv
+    int OriginatingActorId() const;       // the symbol OriginatingActorId__9CCreatureCFv
     void CommandCreatureToPosition(const vector3& point);  // goes to a point
     CActor* Generator() const;          // unknown1196
     void SetGenerator(CActor* actor);

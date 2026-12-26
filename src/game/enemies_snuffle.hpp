@@ -275,7 +275,7 @@ extern "C" {
 extern const int __vt__9CCreature[];    // virtual table
 extern CreatureAnimations* CreatureAnimationOverlays__22_unnamed_Creature_cpp_;    // shared by all creatures
 extern int NumberOfCreaturesConstructed__22_unnamed_Creature_cpp_;            // number of creatures
-extern TextureEntry lbl_8031CFC0[3];
+extern TextureEntry s_FlashMaterials[3];
 extern JinxedGame* _g_JinxedGame;
 extern CGame* _g_Game;
 

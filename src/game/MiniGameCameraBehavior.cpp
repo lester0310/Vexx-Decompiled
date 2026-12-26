@@ -9,7 +9,7 @@
 extern "C" {
 vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(float part, const vector3& from, const vector3& to, int steps);
 void PrintToScreen(void* debug, const char* format, float x, float y, ...) __asm__("print_to_screen");
-extern char lbl_80309C0C[];     // CDebugI
+extern char Bruce[];     // CDebugI
 
 // Texts of the inline functions in x_debug.hpp, and constants of functions that the original linker removed. No code here reads them.
 extern const char lbl_80281028[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -199,7 +199,7 @@ void CMiniGameCameraBehavior::AdjustYCoordinate() {
         float part = (distance - lowest) / (farthest - lowest);
         y = part * part * (highest - lowest) + lowest;
     }
-    PrintToScreen(lbl_80309C0C, "desired y : %6.3f", 10.0f, 320.0f, y);
+    PrintToScreen(Bruce, "desired y : %6.3f", 10.0f, 320.0f, y);
     vector3 position = Position(this);
     position.y = y;
     SetPosition(LinearVector3Blend__FRC7vector3RC7vector3fi(0.1f, Position(this), position, 1));

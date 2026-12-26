@@ -19,7 +19,7 @@ void PostRender__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
         DRAW_SetMode__FUi(0x05555335);
         if (!FrameStore_Capture__FPviiiii(ScreenCopies::Get(), 1, 0, 0, 0, 0))
             return;
-        fn_800137F8(1, 0, 1, 1.0f, 0.5f, 1, 1, 0, 0, 1, 1);
+        DRAW_ClearScreen__Fiiiffiiiiii(1, 0, 1, 1.0f, 0.5f, 1, 1, 0, 0, 1, 1);
         int width, height;
         ENG_GetResolution__FRiRi(width, height);
         FrameStore_ReallocateAux__FPviiii(ScreenCopies::Get(), width, height, 1, 1);
@@ -97,7 +97,7 @@ void PostRender__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
             { 0.0f, amount * half, 0.0f },
         };
         GXSetIndTexMtx(1, warp, 1);
-        fn_800137F8(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
+        DRAW_ClearScreen__Fiiiffiiiiii(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
         GXSetTevDirect(0);
         GXSetNumIndStages(0);
     }
@@ -116,7 +116,7 @@ void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
         DRAW_SetMode__FUi(0x05555335);
         if (!FrameStore_Capture__FPviiiii(ScreenCopies::Get(), 1, 0, 0, 1, 0))
             return;
-        fn_800137F8(1, 0, 1, 1.0f, 0.5f, 1, 1, 0, 0, 1, 1);
+        DRAW_ClearScreen__Fiiiffiiiiii(1, 0, 1, 1.0f, 0.5f, 1, 1, 0, 0, 1, 1);
         int width, height;
         ENG_GetResolution__FRiRi(width, height);
         FrameStore_ReallocateAux__FPviiii(ScreenCopies::Get(), width, height, 1, 1);
@@ -194,7 +194,7 @@ void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
             { 0.0f, amount * half, 0.0f },
         };
         GXSetIndTexMtx(1, warp, 1);
-        fn_800137F8(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
+        DRAW_ClearScreen__Fiiiffiiiiii(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
         GXSetTevDirect(0);
         GXSetNumIndStages(0);
     }

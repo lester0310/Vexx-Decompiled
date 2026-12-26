@@ -6,9 +6,9 @@
 
 extern "C" {
 u32 lbl_80320408;                // step
-DvdBootBlock* lbl_8032040C;
-DvdDiskId* lbl_80320410;
-u8 lbl_80302238[64];                    // holds an aligned boot block
+DvdBootBlock* bb2;
+DvdDiskId* idTmp;
+u8 bb2Buf[64];                    // holds an aligned boot block
 DvdCommand lbl_80302278;
 
 // 0x800244BC
@@ -18,12 +18,12 @@ static void cb_800244BC(s32 result, DvdCommand* command) {
         switch (lbl_80320408) {
         case 0:
             lbl_80320408 = 1;
-            DVDReadAbsAsyncForBS(command, lbl_8032040C, 32, 0x420, cb_800244BC);
+            DVDReadAbsAsyncForBS(command, bb2, 32, 0x420, cb_800244BC);
             break;
         case 1:
             lbl_80320408 = 2;
-            DVDReadAbsAsyncForBS(command, lbl_8032040C->tableAddress, (s32)ROUND_UP_32(lbl_8032040C->tableLength),
-                        (s32)lbl_8032040C->tablePosition, cb_800244BC);
+            DVDReadAbsAsyncForBS(command, bb2->tableAddress, (s32)ROUND_UP_32(bb2->tableLength),
+                        (s32)bb2->tablePosition, cb_800244BC);
             break;
         }
     } else {
@@ -32,7 +32,7 @@ static void cb_800244BC(s32 result, DvdCommand* command) {
         if (result == -4) {
             lbl_80320408 = 0;
             DVDReset();
-            DVDReadDiskID(command, lbl_80320410, cb_800244BC);
+            DVDReadDiskID(command, idTmp, cb_800244BC);
         }
     }
 }
@@ -45,17 +45,17 @@ void __fstLoad() {
     u8 idBuffer[63];
     void* arenaHigh;
     arenaHigh = OSGetArenaHi();
-    lbl_80320410 = (DvdDiskId*)ROUND_UP_32(idBuffer);
-    lbl_8032040C = (DvdBootBlock*)ROUND_UP_32(lbl_80302238);
+    idTmp = (DvdDiskId*)ROUND_UP_32(idBuffer);
+    bb2 = (DvdBootBlock*)ROUND_UP_32(bb2Buf);
     DVDReset();
-    DVDReadDiskID(&lbl_80302278, lbl_80320410, cb_800244BC);
+    DVDReadDiskID(&lbl_80302278, idTmp, cb_800244BC);
     while (DVDGetDriveStatus() != 0)
         ;
     bootInfo = (DvdBootInfo*)0x80000000;
     id = &bootInfo->id;
-    bootInfo->tableAddress = lbl_8032040C->tableAddress;
-    bootInfo->tableMaximumLength = lbl_8032040C->tableMaximumLength;
-    memcpy(id, lbl_80320410, 32);
+    bootInfo->tableAddress = bb2->tableAddress;
+    bootInfo->tableMaximumLength = bb2->tableMaximumLength;
+    memcpy(id, idTmp, 32);
     OSReport("\n");
     OSReport("  Game Name ... %c%c%c%c\n", id->gameName[0], id->gameName[1], id->gameName[2], id->gameName[3]);
     OSReport("  Company ..... %c%c\n", id->company[0], id->company[1]);
@@ -63,6 +63,6 @@ void __fstLoad() {
     OSReport("  Game ver .... %d\n", id->version);
     OSReport("  Streaming ... %s\n", (bootInfo->id.streaming == 0) ? "OFF" : "ON");
     OSReport("\n");
-    OSSetArenaHi(lbl_8032040C->tableAddress);
+    OSSetArenaHi(bb2->tableAddress);
 }
 }

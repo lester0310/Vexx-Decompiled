@@ -417,8 +417,8 @@ void reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std4
 }
 
 extern "C" {
-// 0x80247F00 (288 bytes): fn_80247F00
-void fn_80247F00(x_std::vector<char>* self, unsigned int count) {
+// 0x80247F00 (288 bytes): reserve__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUi
+void reserve__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUi(x_std::vector<char>* self, unsigned int count) {
     char* oldFirst = self->first;
     unsigned int space = self->capacity - oldFirst;
     if (space >= count)

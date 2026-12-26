@@ -790,9 +790,9 @@ void sym_erase__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera_FPP7CCa
 void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(void*, int);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(void*, int);
 void SetPreviousLevelName__5CGameFPCc(Data__g_Game*, int);
-void fn_80044488(int, int);
+void __sinit_GameAllocator_cpp(int, int);
 void DetermineHostName__9CHostInfoFv(Argument0_fn_80044C64*);
-void DetermineLanguage__9CHostInfoFv(Argument0_fn_80044B68*);
+void DetermineDefaultLanguage__9CHostInfoFv(Argument0_fn_80044B68*);
 void Clear__10CHistoriesFv(int);
 void Reset__6CLevelFv(Enemy*);
 void SetupActors__6CLevelFv(Enemy*);

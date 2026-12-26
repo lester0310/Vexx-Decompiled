@@ -284,19 +284,19 @@ inline float SquaredLength(const vector3& v) { return v.x * v.x + v.y * v.y + v.
 extern "C" {
 vector3 XAxis(1.0f, 0.0f, 0.0f), YAxis(0.0f, 1.0f, 0.0f), ZAxis(0.0f, 0.0f, 1.0f);
 vector3 lbl_80303A28(0.0f, 0.0f, 0.0f);
-extern const char* lbl_802A4A64;            // what a compiled text file begins with
+extern const char* CompiledAtiPrefix;            // what a compiled text file begins with
 int x_strlen__FPCc(const char*);
-unsigned int lbl_80303A34 = x_strlen__FPCc(lbl_802A4A64);   // the length of the text above
-extern CActor* lbl_80303A50[3000];
-extern CActor* lbl_80306930[1000];
-QuickVector<CActor*> lbl_80303A38(lbl_80303A50, 3000);   // the actors that update in this frame
-QuickVector<CActor*> lbl_80303A44(lbl_80306930, 1000);
-CActor* lbl_80303A50[3000];
-CActor* lbl_80306930[1000];
+unsigned int CompiledAtiPrefixLength = x_strlen__FPCc(CompiledAtiPrefix);   // the length of the text above
+extern CActor* s_SharedStaticActorStorage[3000];
+extern CActor* s_SharedStaticSpecialActorStorage[1000];
+QuickVector<CActor*> SharedStaticActorList(s_SharedStaticActorStorage, 3000);   // the actors that update in this frame
+QuickVector<CActor*> SharedStaticSpecialActorList(s_SharedStaticSpecialActorStorage, 1000);
+CActor* s_SharedStaticActorStorage[3000];
+CActor* s_SharedStaticSpecialActorStorage[1000];
 extern AlphaManager* g_pAlphaManager;
 extern DebugWatch Rendering__13DebugSettings;
 extern Counter ActorCollisionTestsToActor__18DebugEventCounters, ActorQuickCollisionTestsToActor__18DebugEventCounters, ActorRegionTests__18DebugEventCounters;    // of the debug statistics
-extern int lbl_802A4A68;                    // set while the actors update
+extern int UpdatingActors_3503;                    // set while the actors update
 extern CLevel* LevelThatLastInstalledHandlerForEndOfVideoStream;                 // the level that waits for the end of a video
 extern VideoPlayer* g_pStreamingVideoManager;
 extern char lbl_80309C00;                   // the debug object
@@ -373,8 +373,8 @@ CActor* CreateActor__6CLevelCFPCcPCcPCc(const CLevel*, const char* type, const c
 void ReduceMemory__6CActorFv(CActor*);
 
 void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(CLevelList<CActor*>*, int);
-void fn_80224BCC(CLevelList<CActor*>*, unsigned int);                       // reserve
-void fn_80225038(CLevelList<CActor*>*, unsigned int, ActorSlot);             // resize
+void reserve__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUi(CLevelList<CActor*>*, unsigned int);                       // reserve
+void resize__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUiQ26CLevel10CActorInfo(CLevelList<CActor*>*, unsigned int, ActorSlot);             // resize
 void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(CLevelList<CActor*>*);                                     // clear
 void erase__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActor(CLevelList<CActor*>*, CActor**);                           // erase
 void insert__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActorRCP6CActor(CLevelList<CActor*>*, CActor**, CActor* const&);           // insert
@@ -579,9 +579,9 @@ inline bool FileExists(const char* fileName) {
     return exists;
 }
 
-// A compiled text file begins with the text at lbl_802A4A64.
+// A compiled text file begins with the text at CompiledAtiPrefix.
 inline int IsCompiled(const char* data, int length) {
-    return length >= (int)lbl_80303A34 && !x_memcmp__FPCvT0i(data, lbl_802A4A64, lbl_80303A34);
+    return length >= (int)CompiledAtiPrefixLength && !x_memcmp__FPCvT0i(data, CompiledAtiPrefix, CompiledAtiPrefixLength);
 }
 
 inline void SetMass(CActor* actor, float mass) {
@@ -687,9 +687,9 @@ inline void SetActorId(CLevel* level, CActor* actor) {
     if (id) {
         CLevelList<CActor*>& actors = level->m_actorsByNumber;
         if (id >= actors.Reserved())
-            fn_80224BCC(&actors, max_i___5x_stdFRCiRCi(id + 1, 1000));
+            reserve__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUi(&actors, max_i___5x_stdFRCiRCi(id + 1, 1000));
         if (id >= actors.Count())
-            fn_80225038(&actors, id + 1, ActorSlot());
+            resize__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUiQ26CLevel10CActorInfo(&actors, id + 1, ActorSlot());
         actors[id] = actor;
     }
 }
@@ -720,18 +720,18 @@ inline void RenderActor(CLevel* level, CActor* actor) {
 
 inline int IsPortalPass(const CCamera* camera) { return camera ? camera->portalPass : 0; }
 inline RenderLists Collect(CLevel* level, CCamera* camera, int inPortal) {
-    lbl_80303A38.Clear();
-    lbl_80303A44.Clear();
+    SharedStaticActorList.Clear();
+    SharedStaticSpecialActorList.Clear();
     vector3 point;
     if (Exists(level->m_renderGrids) && level->m_renderGrids->cells.Size() > 0 && FindRenderReferencePoint__6CLevelCFR7vector3P7CCamera(level, point, camera)) {
         if (inPortal)
-            ListFarPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(level->m_renderGrids, &lbl_80303A38, &lbl_80303A44, point);
+            ListFarPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(level->m_renderGrids, &SharedStaticActorList, &SharedStaticSpecialActorList, point);
         else
-            ListNearPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(level->m_renderGrids, &lbl_80303A38, &lbl_80303A44, point);
+            ListNearPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(level->m_renderGrids, &SharedStaticActorList, &SharedStaticSpecialActorList, point);
     } else if (!level->m_properties.m_flags) {
-        ListAllRenderingActors__6CLevelCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_(level, lbl_80303A38, lbl_80303A44);
+        ListAllRenderingActors__6CLevelCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_(level, SharedStaticActorList, SharedStaticSpecialActorList);
     }
-    return RenderLists(&lbl_80303A38, &lbl_80303A44);
+    return RenderLists(&SharedStaticActorList, &SharedStaticSpecialActorList);
 }
 
 inline CActor* PlayerAt(const CLevel* level, int index) {
@@ -1007,8 +1007,8 @@ void Reset__6CLevelFv(LevelObject* level) {
 }
 
 CLevel* LevelThatLastInstalledHandlerForEndOfVideoStream = 0;                    // the level that waits for the end of a video
-const char* lbl_802A4A64 = "\001ati";       // what a compiled text file begins with
-int lbl_802A4A68 = 0;                       // set while the actors update
+const char* CompiledAtiPrefix = "\001ati";       // what a compiled text file begins with
+int UpdatingActors_3503 = 0;                       // set while the actors update
 
 // INFERRED: an inline function. Its string comes before those of CLevel_GetPreCacheFileName in .rodata.
 inline CActor* CreateLevelActor(const CLevel* level, const ActorInfo* type) { return CreateActor__6CLevelCFPCcPCc(level, "[Level]", type->name); }
@@ -1325,7 +1325,7 @@ void AddActorInstances__6CLevelFPCcPC6CActor(CLevel* level, const char* name, co
             int length = parser.RawDataLength();
             if (IsCompiled(data, length)) {
                 CompiledParser compiled;
-                if (compiled.OpenStream(data + lbl_80303A34, length - lbl_80303A34))
+                if (compiled.OpenStream(data + CompiledAtiPrefixLength, length - CompiledAtiPrefixLength))
                     AddActorInstancesFromFile__6CLevelFR15CTextFileParserPC6CActor(level, compiled, parent);
                 else
                     LogWarning__5CGameFPCce(_g_Game, "Unable to open compiled .ati file: %s", name);
@@ -1957,20 +1957,20 @@ void ListAllRenderingActors__6CLevelCFR22CQuickVector_P6CActor_R22CQuickVector_P
 
 // CLevel::ListUpdatingActors by the PS2 list; it also updates them
 void ListUpdatingActors__6CLevelCFv(CLevel* level, const float* times) {
-    lbl_80303A38.Clear();
-    lbl_802A4A68 = 1;
+    SharedStaticActorList.Clear();
+    UpdatingActors_3503 = 1;
     vector3 point;
     if (Exists(level->m_updateGrids) && level->m_updateGrids->cells.Size() > 0 && FindUpdateReferencePoint__6CLevelCFR7vector3(level, point))
-        ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector3(level->m_updateGrids, &lbl_80303A38, point);
+        ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector3(level->m_updateGrids, &SharedStaticActorList, point);
     else if (!level->m_properties.m_flags)
-        ListAllUpdatingActors__6CLevelCFR22CQuickVector_P6CActor_(level, lbl_80303A38);
-    const QuickVector<CActor*>& actors = lbl_80303A38;
+        ListAllUpdatingActors__6CLevelCFR22CQuickVector_P6CActor_(level, SharedStaticActorList);
+    const QuickVector<CActor*>& actors = SharedStaticActorList;
     clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(&level->m_updatingActors);
     push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&level->m_updatingActors, 0);
     UpdateFirstActors__6CLevelFPf(level, times);
     UpdateRegularActors__6CLevelFPfRC22CQuickVector_P6CActor_(level, times, actors);
     UpdateLastActors__6CLevelFPf(level, times);
-    lbl_802A4A68 = 0;
+    UpdatingActors_3503 = 0;
     CActor** end = level->m_updatedActors.End();
     for (CActor** it = level->m_updatedActors.Begin(); it != end; ++it) {
         if (*it)
@@ -2235,10 +2235,10 @@ void CLevel_RenderAlphaTriangles(CLevel* level) {
 void CLevel_RenderOverlays(CLevel* level, CCamera*) {
     if (_g_pFogManager)
         _g_pFogManager->TurnOff();
-    lbl_80303A38.Clear();
-    ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_(level->m_renderGrids, &lbl_80303A38);
-    CActor** first = lbl_80303A38.first;
-    CActor** end = lbl_80303A38.last;
+    SharedStaticActorList.Clear();
+    ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_(level->m_renderGrids, &SharedStaticActorList);
+    CActor** first = SharedStaticActorList.first;
+    CActor** end = SharedStaticActorList.last;
     if (first != end) {
         CActor** it = first + 1;
         CMaterialManager_DeferredPreRender(_g_pMaterialManager);
@@ -3416,7 +3416,8 @@ inline void RemoveFromRenderList__6CLevelFR6CActor(CLevel* level, CActor* actor)
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void SetParentId__6CLevelFi(CLevel* level, int value) { level->m_parentId = value; }
 
-inline void fn_800525D8(CLevel* level, CActor* actor) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline void AddStandbyChild__6CLevelFi(CLevel* level, CActor* actor) {
     CLevelList<CActor*>& list = reinterpret_cast<CLevelList<CActor*>&>(level->m_standbyChildren);
     if (find_PUi_Ui___5x_stdFPUiPUiRCUi(list.first, list.last, &actor) == list.last)
         push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(&list, &actor);
@@ -3428,5 +3429,6 @@ inline void CLevel_SetState(CLevel* level, int state) { level->m_properties.m_st
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void PrepareForLevelLoad__6CLevelFP6CActorPCc() {}
 
-inline void fn_8005263C(CLevel* level, int value) { level->unknown824 = value; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline void SetAllocatedBlocksBefore__6CLevelFi(CLevel* level, int value) { level->unknown824 = value; }
 }

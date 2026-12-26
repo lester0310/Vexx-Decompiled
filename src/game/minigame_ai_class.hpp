@@ -72,7 +72,7 @@ MiniGame::CRingsGameReferee* aiGetMinigame(const MiniGame::CJinxedMiniGameAI*) _
 void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction");
 void ClearSteps(VectorOf<CBaseVexxAI::CStep>*) __asm__("clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
 int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(CActor*);
-int x_rand2__Fii(int low, int high);
+int x_irand__Fii(int low, int high);
 }
 
 inline void AddThreeSteps(VectorOf<CBaseVexxAI::CStep>& steps, int kind, float seconds) {

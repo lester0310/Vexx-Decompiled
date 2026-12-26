@@ -72,7 +72,7 @@ int SITransfer(s32 channel, void* output, u32 outputBytes, void* input, u32 inpu
 u32 SIGetType(s32 channel);
 u32 SIGetTypeAsync(s32 channel, TypeCallback callback);
 void SIRefreshSamplingRate();
-extern u32 lbl_803205B8;                       // wireless pads to pair again
+extern u32 __PADFixBits;                       // wireless pads to pair again
 
 static void SPEC0_MakeStatus(s32 channel, PadStatus* status, u32 data[2]);
 static void SPEC1_MakeStatus(s32 channel, PadStatus* status, u32 data[2]);
@@ -83,21 +83,21 @@ SamplingCallback PADSetSamplingCallback(SamplingCallback callback);
 void PADSetSpec(u32 spec);
 
 int lbl_80320580;                                   // started
-u32 lbl_80320584;                              // one bit for each channel in use
-u32 lbl_80320588;                              // channels that wait for a reset
-u32 lbl_8032058C;                              // channels to calibrate
-u32 lbl_80320590;                              // channels that wait for a wireless pad
-u32 lbl_80320594;                              // channels being checked
-u32 lbl_80320598;                              // channels to reset later
-s32 lbl_8031FFA8 = NO_CHANNEL;                      // channel being reset
-u32 lbl_8031FFAC = ALL_CHANNELS;               // channels whose stick origin may be wrong
-u32 lbl_8031FFB0 = 0x300;                      // analog mode
-u32 lbl_8031FFB4 = 5;                          // controller specification
+u32 EnabledBits;                              // one bit for each channel in use
+u32 ResettingBits;                              // channels that wait for a reset
+u32 RecalibrateBits;                              // channels to calibrate
+u32 WaitingBits;                              // channels that wait for a wireless pad
+u32 CheckingBits;                              // channels being checked
+u32 PendingBits;                              // channels to reset later
+s32 ResettingChan = NO_CHANNEL;                      // channel being reset
+u32 XPatchBits = ALL_CHANNELS;               // channels whose stick origin may be wrong
+u32 AnalogMode = 0x300;                      // analog mode
+u32 Spec = 5;                          // controller specification
 MakeStatus lbl_8031FFB8 = SPEC2_MakeStatus;
-u32 lbl_8031FFBC = 0x41000000;                 // command: read origin
-u32 lbl_8031FFC0 = 0x42000000;                 // command: calibrate
+u32 CmdReadOrigin = 0x41000000;                 // command: read origin
+u32 CmdCalibrate = 0x42000000;                 // command: calibrate
 u32 lbl_803034C0[CHANNELS];                    // device types
-PadStatus lbl_803034D0[CHANNELS];                   // origins
+PadStatus Origin[CHANNELS];                   // origins
 u32 probeCommand[CHANNELS];
 ResetFunction lbl_802A42A8 = {OnReset_800371D0, 127, 0, 0};
 
@@ -105,10 +105,10 @@ static inline void enableChannel(s32 channel) {
     u32 bit;
     u32 data[2];
     bit = FIRST_CHANNEL >> channel;
-    lbl_80320584 |= bit;
+    EnabledBits |= bit;
     SIGetResponse(channel, data);
-    SISetCommand(channel, 0x400000 | lbl_8031FFB0);
-    SIEnablePolling(lbl_80320584);
+    SISetCommand(channel, 0x400000 | AnalogMode);
+    SIEnablePolling(EnabledBits);
 }
 
 static inline void disableChannel(s32 channel) {
@@ -117,31 +117,31 @@ static inline void disableChannel(s32 channel) {
     enabled = OSDisableInterrupts();
     bit = FIRST_CHANNEL >> channel;
     SIDisablePolling(bit);
-    lbl_80320584 &= ~bit;
-    lbl_80320590 &= ~bit;
-    lbl_80320594 &= ~bit;
-    lbl_80320598 &= ~bit;
+    EnabledBits &= ~bit;
+    WaitingBits &= ~bit;
+    CheckingBits &= ~bit;
+    PendingBits &= ~bit;
     OSSetWirelessID(channel, 0);
     OSRestoreInterrupts(enabled);
 }
 
 static inline void resetNext() {
     u32 bit;
-    lbl_8031FFA8 = __cntlzw(lbl_80320588);
-    if (lbl_8031FFA8 == NO_CHANNEL)
+    ResettingChan = __cntlzw(ResettingBits);
+    if (ResettingChan == NO_CHANNEL)
         return;
-    bit = FIRST_CHANNEL >> lbl_8031FFA8;
-    lbl_80320588 &= ~bit;
-    memset(&lbl_803034D0[lbl_8031FFA8], 0, sizeof(PadStatus));
-    SIGetTypeAsync(lbl_8031FFA8, PADTypeAndStatusCallback);
+    bit = FIRST_CHANNEL >> ResettingChan;
+    ResettingBits &= ~bit;
+    memset(&Origin[ResettingChan], 0, sizeof(PadStatus));
+    SIGetTypeAsync(ResettingChan, PADTypeAndStatusCallback);
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 static void UpdateOrigin(s32 channel) {
     PadStatus* origin;
     u32 bit = FIRST_CHANNEL >> channel;
-    origin = &lbl_803034D0[channel];
-    switch (lbl_8031FFB0 & 0x700) {
+    origin = &Origin[channel];
+    switch (AnalogMode & 0x700) {
     case 0x000:
     case 0x500:
     case 0x600:
@@ -172,7 +172,7 @@ static void UpdateOrigin(s32 channel) {
     origin->stickY -= 128;
     origin->subStickX -= 128;
     origin->subStickY -= 128;
-    if (lbl_8031FFAC & bit) {
+    if (XPatchBits & bit) {
         if (origin->stickX > 64 && (SIGetType(channel) & 0xFFFF0000) == 0x09000000)
             origin->stickX = 0;
     }
@@ -181,15 +181,15 @@ static void UpdateOrigin(s32 channel) {
 // Name from the official library, identified by use; not in the PS2 symbols.
 static void PADOriginCallback(s32, u32 error, Context*) {
     if (!(error & 15)) {
-        UpdateOrigin(lbl_8031FFA8);
-        enableChannel(lbl_8031FFA8);
+        UpdateOrigin(ResettingChan);
+        enableChannel(ResettingChan);
     }
     resetNext();
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 static void PADOriginUpdateCallback(s32 channel, u32 error, Context*) {
-    if (!(lbl_80320584 & (FIRST_CHANNEL >> channel)))
+    if (!(EnabledBits & (FIRST_CHANNEL >> channel)))
         return;
     if (!(error & 15))
         UpdateOrigin(channel);
@@ -200,8 +200,8 @@ static void PADOriginUpdateCallback(s32 channel, u32 error, Context*) {
 // Name from the official library, identified by use; not in the PS2 symbols.
 static void PADProbeCallback(s32, u32 error, Context*) {
     if (!(error & 15)) {
-        enableChannel(lbl_8031FFA8);
-        lbl_80320590 |= FIRST_CHANNEL >> lbl_8031FFA8;
+        enableChannel(ResettingChan);
+        WaitingBits |= FIRST_CHANNEL >> ResettingChan;
     }
     resetNext();
 }
@@ -212,38 +212,38 @@ static void PADTypeAndStatusCallback(s32, u32 type) {
     u32 calibrate;
     int started = 1;
     u32 error;
-    bit = FIRST_CHANNEL >> lbl_8031FFA8;
+    bit = FIRST_CHANNEL >> ResettingChan;
     error = type & 255;
-    calibrate = lbl_8032058C & bit;
-    lbl_8032058C &= ~bit;
+    calibrate = RecalibrateBits & bit;
+    RecalibrateBits &= ~bit;
     if (error & 15) {
         resetNext();
         return;
     }
     type &= ~255;
-    lbl_803034C0[lbl_8031FFA8] = type;
+    lbl_803034C0[ResettingChan] = type;
     if ((type & 0x18000000) != 0x08000000 || !(type & 0x01000000)) {
         resetNext();
         return;
     }
-    if (lbl_8031FFB4 < 2) {
-        enableChannel(lbl_8031FFA8);
+    if (Spec < 2) {
+        enableChannel(ResettingChan);
         resetNext();
         return;
     }
     if (!(type & 0x80000000) || type & 0x04000000) {
         if (calibrate)
-            started = SITransfer(lbl_8031FFA8, &lbl_8031FFC0, 3, &lbl_803034D0[lbl_8031FFA8], 10, PADOriginCallback, 0);
+            started = SITransfer(ResettingChan, &CmdCalibrate, 3, &Origin[ResettingChan], 10, PADOriginCallback, 0);
         else
-            started = SITransfer(lbl_8031FFA8, &lbl_8031FFBC, 1, &lbl_803034D0[lbl_8031FFA8], 10, PADOriginCallback, 0);
+            started = SITransfer(ResettingChan, &CmdReadOrigin, 1, &Origin[ResettingChan], 10, PADOriginCallback, 0);
     } else if (type & 0x00100000 && !(type & 0x00080000) && !(type & 0x00040000)) {
         if (type & 0x40000000)
-            started = SITransfer(lbl_8031FFA8, &lbl_8031FFBC, 1, &lbl_803034D0[lbl_8031FFA8], 10, PADOriginCallback, 0);
+            started = SITransfer(ResettingChan, &CmdReadOrigin, 1, &Origin[ResettingChan], 10, PADOriginCallback, 0);
         else
-            started = SITransfer(lbl_8031FFA8, &probeCommand[lbl_8031FFA8], 3, &lbl_803034D0[lbl_8031FFA8], 8, PADProbeCallback, 0);
+            started = SITransfer(ResettingChan, &probeCommand[ResettingChan], 3, &Origin[ResettingChan], 8, PADProbeCallback, 0);
     }
     if (!started) {
-        lbl_80320598 |= bit;
+        PendingBits |= bit;
         resetNext();
         return;
     }
@@ -254,15 +254,15 @@ static void PADReceiveCheckCallback(s32 channel, u32 type) {
     u32 error;
     u32 bit;
     bit = FIRST_CHANNEL >> channel;
-    if (!(lbl_80320584 & bit))
+    if (!(EnabledBits & bit))
         return;
     error = type & 255;
     type &= ~255;
-    lbl_80320590 &= ~bit;
-    lbl_80320594 &= ~bit;
+    WaitingBits &= ~bit;
+    CheckingBits &= ~bit;
     if (!(error & 15) && type & 0x80000000 && type & 0x00100000 && type & 0x40000000 && !(type & 0x04000000) &&
         !(type & 0x00080000) && !(type & 0x00040000))
-        SITransfer(channel, &lbl_8031FFBC, 1, &lbl_803034D0[channel], 10, PADOriginUpdateCallback, 0);
+        SITransfer(channel, &CmdReadOrigin, 1, &Origin[channel], 10, PADOriginUpdateCallback, 0);
     else
         disableChannel(channel);
 }
@@ -272,16 +272,16 @@ int PADReset(u32 mask) {
     int enabled;
     u32 disabled;
     enabled = OSDisableInterrupts();
-    mask |= lbl_80320598;
-    lbl_80320598 = 0;
-    mask &= ~(lbl_80320590 | lbl_80320594);
-    lbl_80320588 |= mask;
-    disabled = lbl_80320588 & lbl_80320584;
-    lbl_80320584 &= ~mask;
-    if (lbl_8031FFB4 == 4)
-        lbl_8032058C |= mask;
+    mask |= PendingBits;
+    PendingBits = 0;
+    mask &= ~(WaitingBits | CheckingBits);
+    ResettingBits |= mask;
+    disabled = ResettingBits & EnabledBits;
+    EnabledBits &= ~mask;
+    if (Spec == 4)
+        RecalibrateBits |= mask;
     SIDisablePolling(disabled);
-    if (lbl_8031FFA8 == NO_CHANNEL)
+    if (ResettingChan == NO_CHANNEL)
         resetNext();
     OSRestoreInterrupts(enabled);
     return 1;
@@ -292,35 +292,35 @@ int PADRecalibrate(u32 mask) {
     int enabled;
     u32 disabled;
     enabled = OSDisableInterrupts();
-    mask |= lbl_80320598;
-    lbl_80320598 = 0;
-    mask &= ~(lbl_80320590 | lbl_80320594);
-    lbl_80320588 |= mask;
-    disabled = lbl_80320588 & lbl_80320584;
-    lbl_80320584 &= ~mask;
+    mask |= PendingBits;
+    PendingBits = 0;
+    mask &= ~(WaitingBits | CheckingBits);
+    ResettingBits |= mask;
+    disabled = ResettingBits & EnabledBits;
+    EnabledBits &= ~mask;
     if (!(resetSetting & NO_RECALIBRATION))
-        lbl_8032058C |= mask;
+        RecalibrateBits |= mask;
     SIDisablePolling(disabled);
-    if (lbl_8031FFA8 == NO_CHANNEL)
+    if (ResettingChan == NO_CHANNEL)
         resetNext();
     OSRestoreInterrupts(enabled);
     return 1;
 }
 
-extern u32 lbl_803205A8;
+extern u32 __PADSpec;
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 int PADInit() {
     s32 channel;
     if (lbl_80320580)
         return 1;
-    if (lbl_803205A8)
-        PADSetSpec(lbl_803205A8);
+    if (__PADSpec)
+        PADSetSpec(__PADSpec);
     lbl_80320580 = 1;
-    if (lbl_803205B8) {
+    if (__PADFixBits) {
         long long time = OSGetTime();
         wirelessFixMode = ((time & 0xFFFF) + (time >> 16 & 0xFFFF) + (time >> 32 & 0xFFFF) + (time >> 48 & 0xFFFF)) & 0x3FFF;
-        lbl_8032058C = ALL_CHANNELS;
+        RecalibrateBits = ALL_CHANNELS;
     }
     for (channel = 0; channel < CHANNELS; channel++)
         probeCommand[channel] = 0x4D000000 | channel << 22 | (wirelessFixMode & 0x3FFF) << 8;
@@ -341,18 +341,18 @@ u32 PADRead(PadStatus* status) {
     motors = 0;
     for (channel = 0; channel < CHANNELS; channel++, status++) {
         bit = FIRST_CHANNEL >> channel;
-        if (lbl_80320598 & bit) {
+        if (PendingBits & bit) {
             PADReset(0);
             status->error = ERROR_NOT_READY;
             memset(status, 0, 10);
             continue;
         }
-        if (lbl_80320588 & bit || lbl_8031FFA8 == channel) {
+        if (ResettingBits & bit || ResettingChan == channel) {
             status->error = ERROR_NOT_READY;
             memset(status, 0, 10);
             continue;
         }
-        if (!(lbl_80320584 & bit)) {
+        if (!(EnabledBits & bit)) {
             status->error = ERROR_NO_CONTROLLER;
             memset(status, 0, 10);
             continue;
@@ -364,11 +364,11 @@ u32 PADRead(PadStatus* status) {
         }
         if (SIGetStatus(channel) & 8) {
             SIGetResponse(channel, data);
-            if (lbl_80320590 & bit) {
+            if (WaitingBits & bit) {
                 status->error = ERROR_NONE;
                 memset(status, 0, 10);
-                if (!(lbl_80320594 & bit)) {
-                    lbl_80320594 |= bit;
+                if (!(CheckingBits & bit)) {
+                    CheckingBits |= bit;
                     SIGetTypeAsync(channel, PADReceiveCheckCallback);
                 }
                 continue;
@@ -395,7 +395,7 @@ u32 PADRead(PadStatus* status) {
         if (status->buttons & BUTTON_ORIGIN) {
             status->error = ERROR_TRANSFER;
             memset(status, 0, 10);
-            SITransfer(channel, &lbl_8031FFBC, 1, &lbl_803034D0[channel], 10, PADOriginUpdateCallback, 0);
+            SITransfer(channel, &CmdReadOrigin, 1, &Origin[channel], 10, PADOriginUpdateCallback, 0);
             continue;
         }
         status->error = ERROR_NONE;
@@ -416,11 +416,11 @@ void PADControlAllMotors(const u32* commands) {
     changed = 0;
     for (channel = 0; channel < CHANNELS; channel++, commands++) {
         bit = FIRST_CHANNEL >> channel;
-        if (lbl_80320584 & bit && !(SIGetType(channel) & 0x20000000)) {
+        if (EnabledBits & bit && !(SIGetType(channel) & 0x20000000)) {
             command = *commands;
-            if (lbl_8031FFB4 < 2 && command == 2)
+            if (Spec < 2 && command == 2)
                 command = 0;
-            SISetCommand(channel, 0x400000 | lbl_8031FFB0 | (command & 3));
+            SISetCommand(channel, 0x400000 | AnalogMode | (command & 3));
             changed = 1;
         }
     }
@@ -435,10 +435,10 @@ void PADControlMotor(s32 channel, u32 command) {
     u32 bit;
     enabled = OSDisableInterrupts();
     bit = FIRST_CHANNEL >> channel;
-    if (lbl_80320584 & bit && !(SIGetType(channel) & 0x20000000)) {
-        if (lbl_8031FFB4 < 2 && command == 2)
+    if (EnabledBits & bit && !(SIGetType(channel) & 0x20000000)) {
+        if (Spec < 2 && command == 2)
             command = 0;
-        SISetCommand(channel, 0x400000 | lbl_8031FFB0 | (command & 3));
+        SISetCommand(channel, 0x400000 | AnalogMode | (command & 3));
         SITransferCommands();
     }
     OSRestoreInterrupts(enabled);
@@ -446,7 +446,7 @@ void PADControlMotor(s32 channel, u32 command) {
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 void PADSetSpec(u32 spec) {
-    lbl_803205A8 = 0;
+    __PADSpec = 0;
     switch (spec) {
     case 0:
         lbl_8031FFB8 = SPEC0_MakeStatus;
@@ -461,7 +461,7 @@ void PADSetSpec(u32 spec) {
         lbl_8031FFB8 = SPEC2_MakeStatus;
         break;
     }
-    lbl_8031FFB4 = spec;
+    Spec = spec;
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -541,7 +541,7 @@ static void SPEC2_MakeStatus(s32 channel, PadStatus* status, u32 data[2]) {
     status->buttons = (unsigned short)((data[0] >> 16) & 0x3FFF);
     status->stickX = (signed char)(data[0] >> 8);
     status->stickY = (signed char)data[0];
-    switch (lbl_8031FFB0 & 0x700) {
+    switch (AnalogMode & 0x700) {
     case 0x000:
     case 0x500:
     case 0x600:
@@ -590,7 +590,7 @@ static void SPEC2_MakeStatus(s32 channel, PadStatus* status, u32 data[2]) {
     status->stickY -= 128;
     status->subStickX -= 128;
     status->subStickY -= 128;
-    origin = &lbl_803034D0[channel];
+    origin = &Origin[channel];
     status->stickX = fromOrigin(status->stickX, origin->stickX);
     status->stickY = fromOrigin(status->stickY, origin->stickY);
     status->subStickX = fromOrigin(status->subStickX, origin->subStickX);
@@ -604,16 +604,16 @@ void PADSetAnalogMode(u32 mode) {
     int enabled;
     u32 mask;
     enabled = OSDisableInterrupts();
-    lbl_8031FFB0 = mode << 8;
-    mask = lbl_80320584;
-    lbl_80320584 &= ~mask;
-    lbl_80320590 &= ~mask;
-    lbl_80320594 &= ~mask;
+    AnalogMode = mode << 8;
+    mask = EnabledBits;
+    EnabledBits &= ~mask;
+    WaitingBits &= ~mask;
+    CheckingBits &= ~mask;
     SIDisablePolling(mask);
     OSRestoreInterrupts(enabled);
 }
 
-static inline int idle() { return lbl_80320588 == 0 && lbl_8031FFA8 == NO_CHANNEL && !SIBusy(); }
+static inline int idle() { return ResettingBits == 0 && ResettingChan == NO_CHANNEL && !SIBusy(); }
 
 u32 lbl_8032059C;                              // only used by a function the linker removed
 SamplingCallback lbl_803205A0;
@@ -636,7 +636,7 @@ static int OnReset_800371D0(int final) {
     return 1;
 }
 
-u32 lbl_803205A8;                              // specification asked for before the start
+u32 __PADSpec;                              // specification asked for before the start
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 static void SamplingHandler(short, Context* context) {

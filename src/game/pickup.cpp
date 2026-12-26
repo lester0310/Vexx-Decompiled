@@ -24,14 +24,14 @@ void CPickup::Initialize() {
 }
 
 // The class has no properties of its own.
-extern "C" const CProperty lbl_80268D2C[] = {
+extern "C" const CProperty MemberProperties__7CPickup[] = {
     {0, 0, 0, 0},
 };
 
 // Name INFERRED (not recovered): describes what the code does.
 int CPickup::ParseProperty(CTextFileParser& parser) {
     int isKnown = 0;
-    if (parser.GetProperty(this, lbl_80268D2C))
+    if (parser.GetProperty(this, MemberProperties__7CPickup))
         isKnown = 1;
     else if (CActor::ParseProperty(parser))
         isKnown = 1;

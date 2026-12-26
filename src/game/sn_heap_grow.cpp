@@ -6,7 +6,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern volatile int lbl_8031FF80; // __OSCurrHeap
+extern volatile int __OSCurrHeap; // __OSCurrHeap
 
 void* OSAllocFromHeap(int heap, u32 size); // OSAllocFromHeap
 char* OSGetArenaHi(void);               // OSGetArenaHi
@@ -27,7 +27,7 @@ void* sbrk(u32 size)
 
     if ((int)size > pHi - pLo)
     {
-        pMem = OSAllocFromHeap(lbl_8031FF80, size);
+        pMem = OSAllocFromHeap(__OSCurrHeap, size);
     }
     else
     {

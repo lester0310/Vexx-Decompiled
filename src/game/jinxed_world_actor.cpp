@@ -38,9 +38,9 @@ extern const char text_80274E88[] __asm__("lbl_80274E88");
 extern const char lbl_80274E14[], lbl_80274E28[];
 const char* VersionText = lbl_80274E14;   // the version text with its placeholders
 const char* TracerText = lbl_80274E28;   // the debug version text
-char lbl_8031D018[8];        // "mmdd"
-char lbl_8031D020[12];        // "hh:mm"
-char lbl_8031D02C[56];        // the finished version text
+char s_VersionDate[8];        // "mmdd"
+char s_VersionTime[12];        // "hh:mm"
+char s_VersionText[56];        // the finished version text
 }
 
 extern "C" {
@@ -102,17 +102,17 @@ static inline const char* BuildDate() {
     month[4] = 0;
     const char* found = x_strstr(months, month);
     if (!found) return date;
-    x_sprintf__FPcPCce(lbl_8031D018, text_80274E80, (found - months) / 4 + 1);
-    x_strncpy(lbl_8031D018 + 2, date + 4, 2);
-    if (lbl_8031D018[2] == ' ') lbl_8031D018[2] = '0';
-    lbl_8031D018[4] = 0;
-    return lbl_8031D018;
+    x_sprintf__FPcPCce(s_VersionDate, text_80274E80, (found - months) / 4 + 1);
+    x_strncpy(s_VersionDate + 2, date + 4, 2);
+    if (s_VersionDate[2] == ' ') s_VersionDate[2] = '0';
+    s_VersionDate[4] = 0;
+    return s_VersionDate;
 }
 // The build time as "hh:mm" in a static buffer.
 static inline const char* BuildTime() {
-    x_strcpy(lbl_8031D020, text_80274E88);
-    lbl_8031D020[5] = 0;
-    return lbl_8031D020;
+    x_strcpy(s_VersionTime, text_80274E88);
+    s_VersionTime[5] = 0;
+    return s_VersionTime;
 }
 // Replaces the first `from` in a text by `to`.
 static inline void Replace(char* text, const char* from, const char* to) {
@@ -142,10 +142,10 @@ extern const char lbl_80274E88[] = "16:36:07";
 // 0x8015944C: the version text, with the build date and time filled in.
 extern "C" const char* CJinxedGame__Version(CJinxedGame*) {
     if (*TracerText == 0) return TracerText;
-    x_strcpy(lbl_8031D02C, VersionText);
-    Replace(lbl_8031D02C, "<mmdd>", BuildDate());
-    Replace(lbl_8031D02C, "<hh:mm>", BuildTime());
-    return lbl_8031D02C;
+    x_strcpy(s_VersionText, VersionText);
+    Replace(s_VersionText, "<mmdd>", BuildDate());
+    Replace(s_VersionText, "<hh:mm>", BuildTime());
+    return s_VersionText;
 }
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

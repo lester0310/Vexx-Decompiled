@@ -5,20 +5,20 @@
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 // enemies_world_combat_tail_types.hpp says what each of these is
-int lbl_802A7FA0 __attribute__((aligned(8))) = 0;
-int lbl_802A7FA4 = 0;
-int lbl_802A7FA8 = 0;
-int lbl_802A7FAC = 0;
-uint lbl_802A7FB0 = 0;
-char* lbl_802A7FB4 = 0;
-int lbl_802A7FB8 = 0;
-int lbl_802A7FBC = 0;
-int lbl_802A7FC0 = 0;
+int s_MPEGInitialized __attribute__((aligned(8))) = 0;
+int s_MovieLoaded = 0;
+int s_MovieX = 0;
+int s_MovieY = 0;
+uint s_MovieBufferSize = 0;
+char* s_pMovieBuffer = 0;
+int s_DrawResult = 0;
+int s_StartMovieSound = 0;
+int s_FrameRetrace = 0;
 int lbl_802A7FC4 = 0;
-int lbl_802A7FC8 = 127;
-int lbl_802A7FCC = 0;
-int lbl_802A7FD0 = 0;
-int lbl_802A7FD4 = 0;
+int s_MovieVolume = 127;
+int s_SetVolumePending = 0;
+int s_MovieWidth = 0;
+int s_MovieHeight = 0;
 
 // The layer above the THP player. The texts of the game name it; the names of its two records are INFERRED.
 struct GC_MPEG {
@@ -223,23 +223,23 @@ void CPS2StreamingVideoManager::PreGameRender() {
 // 0x8020542C (192 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 void MPEG_Init() {
-    if (lbl_802A7FA0 == 0) {
+    if (s_MPEGInitialized == 0) {
         AIInit(0);
         THPPlayerInit(1);
-        lbl_802A7FA0 = 1;
-        lbl_802A7FA4 = 0;
-        lbl_802A7FA8 = 0;
-        lbl_802A7FAC = 0;
-        lbl_802A7FB0 = 0;
-        lbl_802A7FB4 = 0;
-        lbl_802A7FB8 = 0;
-        lbl_802A7FBC = 0;
-        lbl_802A7FC0 = 0;
+        s_MPEGInitialized = 1;
+        s_MovieLoaded = 0;
+        s_MovieX = 0;
+        s_MovieY = 0;
+        s_MovieBufferSize = 0;
+        s_pMovieBuffer = 0;
+        s_DrawResult = 0;
+        s_StartMovieSound = 0;
+        s_FrameRetrace = 0;
         lbl_802A7FC4 = 0;
-        lbl_802A7FC8 = 127;
-        lbl_802A7FCC = 0;
-        lbl_802A7FD0 = 0;
-        lbl_802A7FD4 = 0;
+        s_MovieVolume = 127;
+        s_SetVolumePending = 0;
+        s_MovieWidth = 0;
+        s_MovieHeight = 0;
         VIDEO_GC_EnableTextureCopyFiltering(0);
     }
 }
@@ -252,10 +252,10 @@ extern const char lbl_80289520[] = "done\n";
 // 0x802054EC (460 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 int MPEG_Load(const char* name) {
-    if (lbl_802A7FA0 == 1) {
-        if (lbl_802A7FA4 == 1)
+    if (s_MPEGInitialized == 1) {
+        if (s_MovieLoaded == 1)
             MPEG_Unload();
-        if (lbl_802A7FA4 == 0) {
+        if (s_MovieLoaded == 0) {
             x_printf("GC_MPEG::Load('%s')\n", name);
             if (!THPPlayerOpen(name)) {
                 x_printf("GC_MPEG::Load('%s'): File not found\n", name);
@@ -263,26 +263,26 @@ int MPEG_Load(const char* name) {
             }
             THPPlayerGetVideoInfo(&GC_MPEG::s_VideoInfo);
             THPPlayerGetAudioInfo(&GC_MPEG::s_AudioInfo);
-            lbl_802A7FB0 = THPPlayerMemorySize();
-            lbl_802A7FB4 = new char[lbl_802A7FB0];
-            if (!lbl_802A7FB4) {
-                x_printf("GC_MPEG::Load('%s'): Workspace allocation of (%ik) failed\n", name, lbl_802A7FB0 >> 10);
+            s_MovieBufferSize = THPPlayerMemorySize();
+            s_pMovieBuffer = new char[s_MovieBufferSize];
+            if (!s_pMovieBuffer) {
+                x_printf("GC_MPEG::Load('%s'): Workspace allocation of (%ik) failed\n", name, s_MovieBufferSize >> 10);
                 THPPlayerStop();
                 THPPlayerClose();
                 return 0;
             }
-            THPPlayerSetBuffer((u8*)lbl_802A7FB4);
+            THPPlayerSetBuffer((u8*)s_pMovieBuffer);
             if (!THPPlayerPreload(0)) {
                 x_printf("GC_MPEG::Load('%s'): Preload failed\n", name);
                 THPPlayerStop();
                 THPPlayerClose();
-                delete[] lbl_802A7FB4;
-                lbl_802A7FB4 = 0;
+                delete[] s_pMovieBuffer;
+                s_pMovieBuffer = 0;
                 return 0;
             }
-            lbl_802A7FBC = 1;
-            lbl_802A7FCC = 0;
-            lbl_802A7FA4 = 1;
+            s_StartMovieSound = 1;
+            s_SetVolumePending = 0;
+            s_MovieLoaded = 1;
             int frames = THPPlayerGetFrameCount();
             float rate = THPPlayerGetFrameRate();
             x_printf("GC_MPEG::Load(%s)  %i frames  %f fps\n", name, frames, rate);
@@ -304,23 +304,23 @@ extern "C" const char lbl_80289638[] = "GC_MPEG::Unload()...";
 // 0x802056B8 (332 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 int MPEG_Frame() {
-    if (lbl_802A7FA0 == 1) {
-        lbl_802A7FC0 = VIGetRetraceCount();
+    if (s_MPEGInitialized == 1) {
+        s_FrameRetrace = VIGetRetraceCount();
         GXRenderModeObj* mode = VIDEO_GetRenderMode();
-        if (lbl_802A7FD0 != 0)
-            lbl_802A7FB8 = THPPlayerDraw(mode, lbl_802A7FA8, lbl_802A7FAC, lbl_802A7FD0, lbl_802A7FD4);
+        if (s_MovieWidth != 0)
+            s_DrawResult = THPPlayerDraw(mode, s_MovieX, s_MovieY, s_MovieWidth, s_MovieHeight);
         else
-            lbl_802A7FB8 = THPPlayerDraw(mode, lbl_802A7FA8, lbl_802A7FAC, GC_MPEG::s_VideoInfo.width, GC_MPEG::s_VideoInfo.height);
-        if (lbl_802A7FCC == 1) {
-            MPEG_SetVolume(lbl_802A7FC8);
-            lbl_802A7FCC = 0;
+            s_DrawResult = THPPlayerDraw(mode, s_MovieX, s_MovieY, GC_MPEG::s_VideoInfo.width, GC_MPEG::s_VideoInfo.height);
+        if (s_SetVolumePending == 1) {
+            MPEG_SetVolume(s_MovieVolume);
+            s_SetVolumePending = 0;
         }
-        if (lbl_802A7FBC == 1) {
+        if (s_StartMovieSound == 1) {
             THPPlayerStartSound();
-            lbl_802A7FBC = 0;
-            lbl_802A7FCC = 1;
+            s_StartMovieSound = 0;
+            s_SetVolumePending = 1;
         }
-        while ((int)VIGetRetraceCount() < lbl_802A7FC0 + 1)
+        while ((int)VIGetRetraceCount() < s_FrameRetrace + 1)
             VIWaitForRetrace();
         int result = THPPlayerDecode(lbl_802A7FC4);
         if (result == 5) {
@@ -337,28 +337,28 @@ int MPEG_Frame() {
 // 0x80205804 (108 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 void MPEG_Remove() {
-    if (lbl_802A7FA0 == 1) {
+    if (s_MPEGInitialized == 1) {
         MPEG_Unload();
         x_printf(&lbl_80289508[0]);
         THPPlayerQuit();
         x_printf(&lbl_80289520[0]);
         VIDEO_GC_EnableTextureCopyFiltering(1);
-        lbl_802A7FA0 = 0;
+        s_MPEGInitialized = 0;
     }
 }
 
 // 0x80205870 (144 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 void MPEG_Unload() {
-    if (lbl_802A7FA0 == 1 && lbl_802A7FA4 == 1) {
+    if (s_MPEGInitialized == 1 && s_MovieLoaded == 1) {
         x_printf(&lbl_80289638[0]);
         THPPlayerStopSound();
         THPPlayerStop();
         THPPlayerClose();
-        delete[] lbl_802A7FB4;
-        lbl_802A7FB4 = 0;
+        delete[] s_pMovieBuffer;
+        s_pMovieBuffer = 0;
         x_printf(&lbl_80289520[0]);
-        lbl_802A7FA4 = 0;
+        s_MovieLoaded = 0;
     }
 }
 
@@ -369,7 +369,7 @@ extern "C" void MPEG_SetAudioTrack__Fi(int track) { lbl_802A7FC4 = track; }
 // 0x8020590C (60 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 void MPEG_GetSize(int* width, int* height) {
-    if (lbl_802A7FA0 == 1) {
+    if (s_MPEGInitialized == 1) {
         *width = GC_MPEG::s_VideoInfo.width;
         *height = GC_MPEG::s_VideoInfo.height;
         return;
@@ -381,23 +381,23 @@ void MPEG_GetSize(int* width, int* height) {
 // 0x80205948 (36 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 void MPEG_SetPosition(int x, int y) {
-    if (lbl_802A7FA0 != 1)
+    if (s_MPEGInitialized != 1)
         return;
-    lbl_802A7FA8 = x;
-    lbl_802A7FAC = y;
+    s_MovieX = x;
+    s_MovieY = y;
 }
 
 // 0x8020596C (72 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 void MPEG_SetVolume(int volume) {
-    if (lbl_802A7FA0 == 1) {
+    if (s_MPEGInitialized == 1) {
         THPPlayerSetVolume(volume, 0);
-        lbl_802A7FC8 = volume;
+        s_MovieVolume = volume;
     }
 }
 
 // 0x802059B4 (20 bytes)
 void MPEG_SetOrigin(int x, int y) {
-    lbl_802A7FD0 = x;
-    lbl_802A7FD4 = y;
+    s_MovieWidth = x;
+    s_MovieHeight = y;
 }

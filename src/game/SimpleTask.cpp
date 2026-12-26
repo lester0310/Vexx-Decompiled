@@ -44,10 +44,10 @@ void CSimpleTask::Update(float elapsed) { m_time += elapsed; }
 
 extern "C" {
 // 0x802191EC
-void fn_802191EC() { set_print_function__13x_std_privateFPFPCc_v(); }
+void set_print_function__16x_std_statisticsFPFPCc_v() { set_print_function__13x_std_privateFPFPCc_v(); }
 
 // 0x8021920C
-void fn_8021920C() { print_function__13x_std_privateFv(); }
+void print_function__16x_std_statisticsFv() { print_function__13x_std_privateFv(); }
 }
 
 // No code of the game reads these

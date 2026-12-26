@@ -159,7 +159,7 @@ void StopGroup__18CPerformanceGroupsFi(PerformanceGroups* self, int index) {
     PerformanceGroup* group = (*self)[index];
     for (int i = 0; i < group->size(); ++i) {
         Performance* performance = (*group)[i];
-        RestorePerformerSettings__12CPerformanceFv(performance);
+        StopPlaying__12CPerformanceFv(performance);
         fn_80129A40(performance);
     }
     group->isPlaying = 0;

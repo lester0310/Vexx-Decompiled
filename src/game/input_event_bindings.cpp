@@ -125,7 +125,7 @@ void __ct__23CPlayerFlyingParametersFv(char*);
 void __ct__30CPlayerWallKnockbackParametersFv(char*);
 void __ct__23CPlayerFlinchParametersFv(char*);
 void __ct__30CPlayerCarryingActorParametersFv(char*);
-void fn_80199FBC(char*);
+void __ct__27CPlayerSlopeSlideParametersFv(char*);
 void __ct__24CPlayerPowerupParametersFv(char*);
 void __ct__28CPlayerFirstPersonParametersFv(char*);
 void __ct__30CPlayerAutoTargetingParametersFv(char*);
@@ -140,7 +140,7 @@ void clear__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPl
 
 void reserve__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FUi(x_std::vector<Item40>* self, unsigned int count) { self->reserve(count); }
 
-int* fn_80250748(int* first, int* last, const int& value) {
+int* find_PCP6CActor_PC6CActor___5x_stdFPCP6CActorPCP6CActorRCPC6CActor(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
         if (*first == value)
             break;
@@ -297,7 +297,7 @@ char* __ct__17CPlayerParametersFv(char* self) {
     __ct__30CPlayerWallKnockbackParametersFv(self + 432);
     __ct__23CPlayerFlinchParametersFv(self + 448);
     __ct__30CPlayerCarryingActorParametersFv(self + 456);
-    fn_80199FBC(self + 472);
+    __ct__27CPlayerSlopeSlideParametersFv(self + 472);
     __ct__24CPlayerPowerupParametersFv(self + 516);
     __ct__28CPlayerFirstPersonParametersFv(self + 572);
     __ct__30CPlayerAutoTargetingParametersFv(self + 592);

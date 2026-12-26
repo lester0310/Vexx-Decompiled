@@ -24,24 +24,24 @@ struct StateStack {
     }
 };
 
-StateStack<int> lbl_802E7B90;
-StateStack<int> lbl_802E7BBC;
-StateStack<int> lbl_802E7BE8;
-StateStack<int> lbl_802E7C14;
-StateStack<int> lbl_802E7C40;
-StateStack<unsigned char> lbl_802E7C6C;
-StateStack<int> lbl_802E7C7C;
-StateStack<int> lbl_802E7CA8;
-StateStack<int> lbl_802E7CD4;
-StateStack<int> lbl_802E7D00;   // backface winding
-StateStack<int> lbl_802E7D2C;
-StateStack<int> lbl_802E7D58;
-StateStack<int> lbl_802E7D84;   // fog enabled
-StateStack<int> lbl_802E7DB0;   // fog mode
-StateStack<RGBA> lbl_802E7DDC;  // fog color
-StateStack<float> lbl_802E7E08; // fog start
-StateStack<float> lbl_802E7E34; // fog end
-StateStack<float> lbl_802E7E60;
+StateStack<int> QStackZEnable;
+StateStack<int> QStackZWriteEnable;
+StateStack<int> QStackZFunc;
+StateStack<int> QStackAlphaTestFunc;
+StateStack<int> QStackAlphaTestEnable;
+StateStack<unsigned char> QStackAlphaTestRef;
+StateStack<int> QStackAlphaBlendEnable;
+StateStack<int> QStackAlphaBlendFunc;
+StateStack<int> QStackCullMode;
+StateStack<int> QStackBackfaceWinding;   // backface winding
+StateStack<int> QStackDitherEnable;
+StateStack<int> QStackShadeMode;
+StateStack<int> QStackFogEnable;   // fog enabled
+StateStack<int> QStackFogType;   // fog mode
+StateStack<RGBA> QStackFogColor;  // fog color
+StateStack<float> QStackFogStart; // fog start
+StateStack<float> QStackFogEnd; // fog end
+StateStack<float> QStackGlobalAlpha;
 
 extern int lbl_8029CB30; // fog state locked
 
@@ -99,7 +99,7 @@ void ENG_SetCullMode__F9qcullmodei(int mode)
 
 void ENG_SetBackfaceWinding__F16qbackfacewinding(int value)
 {
-    lbl_802E7D00.Set(value);
+    QStackBackfaceWinding.Set(value);
 }
 
 // Name INFERRED (not recovered): describes what the code does.
@@ -112,7 +112,7 @@ void ENG_SetFogStateLocked__Fi(int value)
 void ENG_SetFogEnable__Fi(int value)
 {
     if (!lbl_8029CB30) {
-        int old = lbl_802E7D84.Set(value);
+        int old = QStackFogEnable.Set(value);
         if (old ? !value : value) {
             ENG_ApplyFog__Fv();
         }
@@ -123,7 +123,7 @@ void ENG_SetFogEnable__Fi(int value)
 void ENG_SetFogMode__Fi(int value)
 {
     if (!lbl_8029CB30) {
-        int old = lbl_802E7DB0.Set(value);
+        int old = QStackFogType.Set(value);
         if (old != value) {
             ENG_ApplyFog__Fv();
         }
@@ -134,7 +134,7 @@ void ENG_SetFogMode__Fi(int value)
 void ENG_SetFogColor__F5color(RGBA color)
 {
     if (!lbl_8029CB30) {
-        RGBA old = lbl_802E7DDC.Set(color);
+        RGBA old = QStackFogColor.Set(color);
         if (old.r != color.r || old.g != color.g || old.b != color.b) {
             ENG_ApplyFog__Fv();
         }
@@ -145,7 +145,7 @@ void ENG_SetFogColor__F5color(RGBA color)
 void ENG_SetFogStart__Ff(float value)
 {
     if (!lbl_8029CB30) {
-        float old = lbl_802E7E08.Set(value);
+        float old = QStackFogStart.Set(value);
         if (old != value) {
             ENG_ApplyFog__Fv();
         }
@@ -156,7 +156,7 @@ void ENG_SetFogStart__Ff(float value)
 void ENG_SetFogEnd__Ff(float value)
 {
     if (!lbl_8029CB30) {
-        float old = lbl_802E7E34.Set(value);
+        float old = QStackFogEnd.Set(value);
         if (old != value) {
             ENG_ApplyFog__Fv();
         }
@@ -203,5 +203,5 @@ extern const char lbl_80258D18[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hp
 #pragma interface
 inline int ENG_GetBackfaceWinding(void)
 {
-    return lbl_802E7D00.Get();
+    return QStackBackfaceWinding.Get();
 }

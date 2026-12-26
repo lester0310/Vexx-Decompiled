@@ -14,7 +14,7 @@ extern const char lbl_8026D2D8[] = "BlendedCamera";
 
 // Walks the actors of a level.
 class CActorIterator;
-extern "C" void fn_802256C0(CActorIterator* self);
+extern "C" void __pp__Q210CActorTree14CConstIteratorFv(CActorIterator* self);
 class CActorIterator {
 public:
     CActorIterator(const CLevel* level) {
@@ -23,7 +23,7 @@ public:
     }
     bool HasMore() const { return m_actor != 0; }
     CActor* operator*() const { return m_actor; }
-    void operator++() { fn_802256C0(this); }
+    void operator++() { __pp__Q210CActorTree14CConstIteratorFv(this); }
 
     CActor* m_actor;
 };
@@ -32,7 +32,7 @@ inline void* operator new(unsigned int, void* place) { return place; }
 inline void* operator new[](unsigned int, void* place) { return place; }
 
 extern "C" {
-extern unsigned char lbl_802A63A4;       // face flags of the octree before EnableNoCameraCollisionFaceFlags()
+extern unsigned char m_OldNonCollidingFlags__14CBlendedCamera;       // face flags of the octree before EnableNoCameraCollisionFaceFlags()
 extern float fCAMERA_VIRTUAL_COLL_RADIUS;               // radius of the camera
 
 float x_1oversqrt__Ff(float);
@@ -459,7 +459,7 @@ float fMAX_LOOKAT_BLEND = 0.5f;
 float fMIN_LOOKAT_BLEND = 0.01f;
 float fPOSITION_BLEND_RAMP_UP_TIME = 2.0f;
 float fLOOKAT_BLEND_RAMP_UP_TIME = 2.0f;
-unsigned char lbl_802A63A4 = 0;
+unsigned char m_OldNonCollidingFlags__14CBlendedCamera = 0;
 int kMAX_BLENDED_CAMERA_POSITIONS = 64;
 float fMIN_WAYPOINT_SEPARATION = 0.02f;
 float fDISTANCE_ERROR_GAIN = 9.0f;
@@ -583,11 +583,11 @@ void CBlendedCamera::ZeroPreviousLookAtMovementsArray() {
 }
 
 void CBlendedCamera::EnableNoCameraCollisionFaceFlags() {
-    lbl_802A63A4 = NonCollidingFaceFlags__15CollisionOctreev();
-    SetNonCollidingFaceFlags__15CollisionOctreeUc(lbl_802A63A4 | _g_Game->m_cameraSettings->m_noCollisionFaceFlags);
+    m_OldNonCollidingFlags__14CBlendedCamera = NonCollidingFaceFlags__15CollisionOctreev();
+    SetNonCollidingFaceFlags__15CollisionOctreeUc(m_OldNonCollidingFlags__14CBlendedCamera | _g_Game->m_cameraSettings->m_noCollisionFaceFlags);
 }
 
-void CBlendedCamera::DisableNoCameraCollisionFaceFlags() { SetNonCollidingFaceFlags__15CollisionOctreeUc(lbl_802A63A4); }
+void CBlendedCamera::DisableNoCameraCollisionFaceFlags() { SetNonCollidingFaceFlags__15CollisionOctreeUc(m_OldNonCollidingFlags__14CBlendedCamera); }
 
 // While it is locked, the camera ignores new wishes.
 void CBlendedCamera::SetIgnoreInfluencers(int isLocked) {

@@ -283,7 +283,7 @@ inline int CShadowMinion::EnterRecoverOrNextBestMode() {
 
 // 0x801DCED0 (92 bytes)
 inline int CShadowMinion::DoIdle() {
-    int mode = x_rand2__Fii(0, 4) == 0 ? 1 : 22;
+    int mode = x_irand__Fii(0, 4) == 0 ? 1 : 22;
     return SetMode(mode);
 }
 

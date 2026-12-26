@@ -162,7 +162,7 @@ void* AddTypeInfoFromFile__14CActorTypeListFPCc(CActorTypeList*, const char* pat
 void AddReference__14CActorTypeInfoCFPC6CLevel(void*, CLevel*);
 CLevel* FindLevelById__5CGameFi(CGame*, int id);  // CGame::FindLevel
 CLevel* FindLevelByFileName__5CGameCFPCc(CGame*, const char*);
-void fn_800525D8(CLevel*, int id);
+void AddStandbyChild__6CLevelFi(CLevel*, int id);
 void Set__13CGeneralClockFfiii(CGeneralClock*, float, int, int, int);  // CGeneralClock::Set
 int LogWarning__5CGameFPCce(CGame*, const char*, ...);
 CConstDeepIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
@@ -251,7 +251,7 @@ const char* lbl_802A7910[9] = {
 // The training level.
 const char* lbl_802A7934[1] = {"sundial1.atr"};
 // The big levels, which get other particle limits.
-const char* lbl_802A7938[13] = {
+const char* BigLevelFileNames[13] = {
     "lower_island.atr",
     "ac1.atr",
     "ac3.atr",
@@ -278,7 +278,7 @@ static inline const char* FileNameOfPath(const char* path) {
 static inline bool IsBigLevel(const char* path) {
     bool found = false;
     const char* name = FileNameOfPath(path);
-    const char** list = lbl_802A7938;
+    const char** list = BigLevelFileNames;
     const char** end = list + 13;
     const char** entry = list;
     while (!found && entry != end) found = x_stricmp(name, *entry++) == 0;
@@ -361,10 +361,10 @@ void CJinxedLevel::Setup() {
             CLevel* parent = FindLevelById__5CGameFi(game, m_parentId);
             bool parentActive = false;
             if (parent && (parent->Flags() & LEVEL_WORLD)) parentActive = IsActive(parent);
-            if (parentActive || popup) fn_800525D8(parent, m_id);
+            if (parentActive || popup) AddStandbyChild__6CLevelFi(parent, m_id);
         }
     }
-    x_srand(x_rand2(0, 0x7FFFFFFF) ^ game->frame);
+    x_srand(x_irand(0, 0x7FFFFFFF) ^ game->frame);
     SetupClock(this);
     SetupCamera(this);
     SetupMicrophone(this);

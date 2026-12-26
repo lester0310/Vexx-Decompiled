@@ -27,7 +27,8 @@ x_std::list<Owned<Holder> >::iterator erase__Q25x_std100list_Q25x_std26owner_ptr
     return self->eraseLink(position.position);
 }
 
-void fn_80221370(Row* rows, const Vec3& a, const Vec3& b, const Vec3& c) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetColumns__7matrix4FRC7vector3RC7vector3RC7vector3(Row* rows, const Vec3& a, const Vec3& b, const Vec3& c) {
     rows[0].x = a.x;
     rows[0].y = a.y;
     rows[0].z = a.z;

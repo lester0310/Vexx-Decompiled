@@ -11,7 +11,7 @@ typedef void (*RenderStringFunction)(int x, int y, const char* text, int large);
 
 enum { SCROLL_LINES = 8 };
 
-int lbl_8029CB28 = 0;                    // times initialised
+int s_Initialized = 0;                    // times initialised
 char* s_SmallText[2];
 char* s_LargeText[2];
 char* s_ScrollText;                  // scrolling text
@@ -35,7 +35,7 @@ static inline char* allocate(int size) { return static_cast<char*>(x_fn_malloc__
 
 extern "C" void TEXT_InitModule__FiiiiiiPFiiPCci_v(int screenWidth, int screenHeight, int characterWidth, int characterHeight,
                             int marginX, int marginY, RenderStringFunction render) {
-    if (++lbl_8029CB28 == 1) {
+    if (++s_Initialized == 1) {
         s_FontSizeX = characterWidth;
         s_FontSizeY = characterHeight;
         s_XPixelsIndented = marginX;

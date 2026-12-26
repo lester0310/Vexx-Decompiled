@@ -11,7 +11,7 @@ void* __ct__5CEmitFv(void* self);
 void* __ct__11CEmitSimpleFv(void* self);
 void __dl__19CGameClassAllocatorPv(void* memory);
 void __dt_t8safe_ptr1Z6CActor(void* self, int flags);
-void* fn_8008D96C(void* self);
+void* ShapeData__5CEmitFv(void* self);
 void __dt__9CParticleFv(void* self, int flags);
 void __dt__11CEmitSimpleFv(void* self, int flags);
 void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(CParticleSystemMemory* self);
@@ -250,7 +250,7 @@ void Delete__21CParticleSystemMemoryFP5CEmit(CParticleSystemMemory* self, CParti
         return;
     }
     *reinterpret_cast<const char**>(reinterpret_cast<char*>(particle) + 452) = _5CEmit_virtual_table;
-    __dl__19CGameClassAllocatorPv(fn_8008D96C(particle));
+    __dl__19CGameClassAllocatorPv(ShapeData__5CEmitFv(particle));
     __dt_t8safe_ptr1Z6CActor(reinterpret_cast<char*>(particle) + 464, 2);
     __dt__9CParticleFv(particle, 2);
     self->high.Clear(self->HighSlot(particle), 1);

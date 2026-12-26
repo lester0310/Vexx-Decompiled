@@ -138,11 +138,11 @@ struct BitInStream {
         return value;
     }
 };
-extern int lbl_802A6348;
+extern int gUncompressedAnimationCache;
 extern "C" {
 extern MemoryPool* m_MemoryManager__11CMeshLoader;
 extern AnimResourceManager* _gAnimResourceManager;
-int lbl_802A6340 = 0;
+int s_nAnimsLoaded_1612 = 0;
 extern const char g_kSkelId__4Anim[], g_kBonesId__4Anim[], g_kBlockByteIndex__4Anim[];
 extern const char g_kAnimId__4Anim[], g_kTypeId__4Anim[], g_kVersionId__4Anim[], g_kDateId__4Anim[], g_kHdrId__4Anim[], g_kStreamId__4Anim[], g_kDofId__4Anim[];
 int seekForm__3IffFPCci(IffChunk&, const char*, int);
@@ -155,7 +155,7 @@ void readU8__3IffFPUci(IffChunk&, void*, int);
 void readMisc__3IffFPvi(IffChunk&, void*, int);
 void readU32__3IffFPUii(IffChunk&, unsigned*, int);
 void readS16__3IffFPsi(IffChunk&, short*, int);
-int CPrecisePathFollower__IsEmpty(const MemoryPool*);
+int empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv(const MemoryPool*);
 unsigned* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(MemoryPool*);
 void* GCNAllocateSPUMemory__Fii(int size, int, const char* name, int);
 void GCNCopyToSPUMemory__FPvPvUii(const void* from, void* to, int size, int);
@@ -180,7 +180,7 @@ inline void destroyPointers(MemoryPool* pool, void* handle, unsigned count) {
 template<class T> inline void* createArray(MemoryPool* pool, unsigned count, const char* file, int line) {
     unsigned size = count * sizeof(T);
     void* handle = pool->allocate(size, file, line);
-    if (!CPrecisePathFollower__IsEmpty(pool)) *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(pool) += size;
+    if (!empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv(pool)) *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(pool) += size;
     T* items = (T*)pool->resolve(handle);
     for (unsigned i = 0; i < count; ++i) new (&items[i]) T;
     return handle;
@@ -405,7 +405,7 @@ extern "C" {
 int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
 int LoadUnpackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
 int DecompressBlock__19AnimationCompressorFR12CBitInStreamiiiffPCUcP10quaternionP7vector3(BitInStream&, int bones, int translated, int frames, float, float, const unsigned char* tracks, Quaternion*, Vector3*);
-void fn_800F9300(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info);
+void CacheMissCallback__4AnimFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info);
 void GetUncompressedFrame__Q221UncompressedAnimation6CCacheCFUiiiiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPvRQ221UncompressedAnimation18CUncompressedFrame(int manager, int id, int block, int frame, int bones, int translated, void (*miss)(SkeletonStream*, int, MemoryPool&, CacheMissInfo&), const SkeletonStream*, UncompressedFrame&);
 int GetAnimationID__Q24Anim15CSkeletonStreamCFv(const SkeletonStream* self);
 int GetBlockTranslationBufferSize__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* self, int block);
@@ -743,7 +743,7 @@ void EvaluateZeroPose__Q24Anim9CSkeletonCFP7matrix4RC7matrix4(const Skeleton* se
 int LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
     float version;
     int format;
-    ++lbl_802A6340;
+    ++s_nAnimsLoaded_1612;
     seekForm__3IffFPCci(file, g_kAnimId__4Anim, 0);
     seekChunk__3IffFPCci(file, g_kTypeId__4Anim, 0);
     exitChunk__3IffFv(file);
@@ -965,7 +965,7 @@ void GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(const SkeletonStrea
         int frames = self->blockFrames;
         int block = frame / frames;
         int index = frame - block * frames;
-        GetUncompressedFrame__Q221UncompressedAnimation6CCacheCFUiiiiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPvRQ221UncompressedAnimation18CUncompressedFrame(lbl_802A6348, GetAnimationID__Q24Anim15CSkeletonStreamCFv(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
+        GetUncompressedFrame__Q221UncompressedAnimation6CCacheCFUiiiiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPvRQ221UncompressedAnimation18CUncompressedFrame(gUncompressedAnimationCache, GetAnimationID__Q24Anim15CSkeletonStreamCFv(self), block, index, self->bones, self->translated, CacheMissCallback__4AnimFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo, self, keys);
         result = keys.rotations[bone];
     } else {
         const char* from = (const char*)self->rotations + (frame * self->bones * 8 + bone);
@@ -989,7 +989,7 @@ Quaternion* GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* 
         int frames = self->blockFrames;
         int block = frame / frames;
         int index = frame - block * frames;
-        GetUncompressedFrame__Q221UncompressedAnimation6CCacheCFUiiiiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPvRQ221UncompressedAnimation18CUncompressedFrame(lbl_802A6348, GetAnimationID__Q24Anim15CSkeletonStreamCFv(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
+        GetUncompressedFrame__Q221UncompressedAnimation6CCacheCFUiiiiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPvRQ221UncompressedAnimation18CUncompressedFrame(gUncompressedAnimationCache, GetAnimationID__Q24Anim15CSkeletonStreamCFv(self), block, index, self->bones, self->translated, CacheMissCallback__4AnimFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo, self, keys);
         return keys.rotations;
     }
     SMEM_StackPushMarker__Fv();
@@ -1024,7 +1024,7 @@ void GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(const Skelet
         int frames = self->blockFrames;
         int block = frame / frames;
         int index = frame - block * frames;
-        GetUncompressedFrame__Q221UncompressedAnimation6CCacheCFUiiiiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPvRQ221UncompressedAnimation18CUncompressedFrame(lbl_802A6348, GetAnimationID__Q24Anim15CSkeletonStreamCFv(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
+        GetUncompressedFrame__Q221UncompressedAnimation6CCacheCFUiiiiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPvRQ221UncompressedAnimation18CUncompressedFrame(gUncompressedAnimationCache, GetAnimationID__Q24Anim15CSkeletonStreamCFv(self), block, index, self->bones, self->translated, CacheMissCallback__4AnimFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo, self, keys);
         const Vector3& key = keys.translations[*self->translationIndex.at(bone)];
         result = Vector3(key.x, key.y, key.z);
     } else {
@@ -1085,7 +1085,7 @@ SkeletonStream* __ct__Q24Anim15CSkeletonStreamFv(SkeletonStream* self) {
     self->duration = 0.0f;
     self->rate = 0;
     self->format = 0;
-    self->id = GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(lbl_802A6348);
+    self->id = GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(gUncompressedAnimationCache);
     return self;
 }
 
@@ -1157,9 +1157,9 @@ int Load__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
     return result;
 }
 
-// 0x800F9300 fn_800F9300
+// 0x800F9300 CacheMissCallback__4AnimFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo
 void UncompressedCacheMiss__Q24Anim15CSkeletonStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info);
-void fn_800F9300(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) { UncompressedCacheMiss__Q24Anim15CSkeletonStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(self, block, pool, info); }
+void CacheMissCallback__4AnimFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) { UncompressedCacheMiss__Q24Anim15CSkeletonStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(self, block, pool, info); }
 
 // 0x800F9320 Anim::CSkeletonStream::UncompressedCacheMiss
 void UncompressedCacheMiss__Q24Anim15CSkeletonStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) {

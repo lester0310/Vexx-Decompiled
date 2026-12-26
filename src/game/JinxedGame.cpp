@@ -198,8 +198,8 @@ int x_sprintf__FPcPCce(char*, const char*, ...);
 int x_atoi__FPCc(const char*);
 double x_GetTime__Fv();
 const int& min_i___5x_stdFRCiRCi(const int&, const int&);        // x_min
-void fn_8024EF04(CGeometry** first, CGeometry** last, CGeometry* const& value);  // x_std::fill
-void fn_8024EF24(int* first, int* last, const int& value);                      // x_std::fill
+void fill_PP9CGeometry_P9CGeometry___5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry(CGeometry** first, CGeometry** last, CGeometry* const& value);  // x_std::fill
+void fill_PP8CHistory_P8CHistory___5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory(int* first, int* last, const int& value);                      // x_std::fill
 void Print__7CDebugIFiPCce(CDebug*, int, const char*, ...);
 void* GetMemoryBufferRequirement__21CParticleSystemMemoryFiiii(int, int, int, int);
 void SetBufferSize__21CParticleSystemMemoryFi(CParticleSystemMemory*, void*, float);
@@ -274,8 +274,8 @@ extern const char DefaultFont__13ResourceNames[];  // "$\\Data\\Fonts\\Jinx24fon
 extern const char CircleShadow__13ResourceNames[];  // the textures and the mesh of the creature shadow
 extern const char SquareShadow__13ResourceNames[];
 extern const char CreatureShadow__13ResourceNames[];
-extern const char* lbl_802A79B8[3];
-extern const char* lbl_802A79C4[3];
+extern const char* m_FlashMaterialNames__11CJinxedGame[3];
+extern const char* m_FlashMaterialIndices__11CJinxedGame[3];
 
 CActor* Make__22CAstaniTranslatingTextFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CAsteroidBeltFPCcPCcPCc(const char*, const char*, const char*);
@@ -353,9 +353,9 @@ extern const char lbl_80272D78[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\
 extern const char lbl_80272DC0[] = "Filename not saved in release builds.";
 extern const char lbl_80272DE8[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
 
-const char* lbl_802A78D8 = "supertree%d.tre";
+const char* SuperTreeFileName = "supertree%d.tre";
 CJinxedGame* _g_JinxedGame = 0;
-CLoadingScreen* lbl_802A78E0 = 0;
+CLoadingScreen* s_pLoadingScreen = 0;
 const char* m_ShadowBitmapFileNames__11CJinxedGame[2] = {CircleShadow__13ResourceNames, SquareShadow__13ResourceNames};  // shadow textures
 const char* m_ShadowMeshFileNames__11CJinxedGame[2] = {CreatureShadow__13ResourceNames, 0};             // shadow meshes
 int g_LastSavedGameIndex = 0;                                        // the save slot used last
@@ -366,14 +366,14 @@ extern const char lbl_80272EA4[];
 extern const char lbl_80272EE0[];
 int lbl_8031CFB8;  // not used by this unit
 int lbl_8031CFBC;
-GeometryEntry lbl_8031CFC0[3];
-GeometryEntry lbl_8031CFD8[3];
-double lbl_8031CFF0;
-double lbl_8031CFF8;
-int lbl_8031D000;
+GeometryEntry s_FlashMaterials[3];
+GeometryEntry s_FlashMaterialIndices[3];
+double s_LoadingScreenTime;
+double s_LastLoadingScreenUpdate;
+int s_LoadingScreenFrame;
 
 extern const CreationInfo lbl_802734BC[71];
-extern const int lbl_802736F4[10];
+extern const int HeartsInWorld[10];
 extern const int lbl_8027371C[11];
 
 int CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(CJinxedGame*);
@@ -476,7 +476,7 @@ CJinxedGame::CJinxedGame() : CGame("Jinxed") {
     topmostLevel = -1;
     worldActor = new CWorldActor;
     for (int i = 1; i >= 0; --i) CJinxedGame::m_ShadowMaterials[i] = -1;
-    fn_8024EF04(CJinxedGame::m_ShadowMeshes, CJinxedGame::m_ShadowMeshes + 2, 0);
+    fill_PP9CGeometry_P9CGeometry___5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry(CJinxedGame::m_ShadowMeshes, CJinxedGame::m_ShadowMeshes + 2, 0);
     if (_g_pMaterialManager && _g_pMaterialManager->settings) _g_pMaterialManager->settings->unknown1060 = 75.0f;
     SetBufferSize__21CParticleSystemMemoryFi(&particleMemory, GetMemoryBufferRequirement__21CParticleSystemMemoryFiiii(0, 800, 0, 0), 1.0f);
 }
@@ -493,9 +493,9 @@ CJinxedGame::~CJinxedGame() {
         CJinxedGame::m_ShadowMeshes[i] = 0;
         delete mesh;
     }
-    if (lbl_802A78E0) {
-        delete lbl_802A78E0;
-        lbl_802A78E0 = 0;
+    if (s_pLoadingScreen) {
+        delete s_pLoadingScreen;
+        s_pLoadingScreen = 0;
     }
     delete savedGame;
 }
@@ -510,7 +510,7 @@ void CJinxedGame::InitializeFileSystem() {
     CGame__InitializeFileSystem(this);
     int number = 0;
     do {
-        x_sprintf__FPcPCce(name, lbl_802A78D8, number);
+        x_sprintf__FPcPCce(name, SuperTreeFileName, number);
         if (!_STDIO_FileExists(DataFileName__5CGameCFPCc(this, name))) break;
         MountTree__16CTreeFileManagerFPCcbUi(treeFiles, DataFileName__5CGameCFPCc(this, name), 0, 0, 0);
         ++number;
@@ -550,7 +550,7 @@ void CJinxedGame::Begin(CGameSettings* unused) {
     optionsHistory->Item(6).Set(_g_Game->unknown216);
     if (frontEndHistory) frontEndHistory->Item(6).Set(1);
     frontEndHistory->Item(9).Set(0);
-    fn_8024EF24(unknown400, unknown400 + 9, 0);
+    fill_PP8CHistory_P8CHistory___5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory(unknown400, unknown400 + 9, 0);
     SetRumbleIntensity__16CGameControllersFf(_g_Game->controllers, settings->rumbleIntensity);
     for (int i = 0; i < 2; ++i) {
         const char* name = m_ShadowBitmapFileNames__11CJinxedGame[i];
@@ -561,10 +561,10 @@ void CJinxedGame::Begin(CGameSettings* unused) {
     }
     for (int i = 0; i < 2; ++i) CJinxedGame::m_ShadowMeshes[i] = MakeGeometry(m_ShadowMeshFileNames__11CJinxedGame[i]);
     for (int i = 0; i < 3; ++i) {
-        lbl_8031CFC0[i].geometry = MakeGeometry(lbl_802A79B8[i]);
-        lbl_8031CFC0[i].LoadId();
-        lbl_8031CFD8[i].geometry = MakeGeometry(lbl_802A79C4[i]);
-        lbl_8031CFD8[i].LoadId();
+        s_FlashMaterials[i].geometry = MakeGeometry(m_FlashMaterialNames__11CJinxedGame[i]);
+        s_FlashMaterials[i].LoadId();
+        s_FlashMaterialIndices[i].geometry = MakeGeometry(m_FlashMaterialIndices__11CJinxedGame[i]);
+        s_FlashMaterialIndices[i].LoadId();
     }
     SetBrowserTitleText__18CMemoryUnitManagerFPc(unknown204, "Vexx");
     GameHistory__11CJinxedGameCFv(this);
@@ -774,11 +774,11 @@ void CJinxedGame::HandleCheckAvailableSpaceComplete(CMemoryUnitData& data) {
 // 0x8015530C: CJinxedGame::UpdateLoadingScreen
 void CJinxedGame::UpdateLoadingScreen() {
     if (showsLoadingScreen) {
-        lbl_8031CFF0 += x_GetTime__Fv() - lbl_8031CFF8;
-        lbl_8031CFF8 = x_GetTime__Fv();
-        if (lbl_8031CFF0 > 0.05f) {
-            ++lbl_8031D000;
-            lbl_8031CFF0 = 0.0;
+        s_LoadingScreenTime += x_GetTime__Fv() - s_LastLoadingScreenUpdate;
+        s_LastLoadingScreenUpdate = x_GetTime__Fv();
+        if (s_LoadingScreenTime > 0.05f) {
+            ++s_LoadingScreenFrame;
+            s_LoadingScreenTime = 0.0;
             if (!_g_Game->settings->skipLoadingScreen) RenderLoadingScreen();
         }
         CGame__UpdateLoadingScreen(this);
@@ -916,24 +916,24 @@ void __sinit_JinxedGame_cpp(int initialize, int priority) {
         if (initialize) {
             lbl_8031CFBC = 0;
             for (int i = 0; i < 3; ++i) {
-                lbl_8031CFC0[i].geometry = 0;
-                lbl_8031CFC0[i].id = -1;
+                s_FlashMaterials[i].geometry = 0;
+                s_FlashMaterials[i].id = -1;
             }
             for (int i = 0; i < 3; ++i) {
-                lbl_8031CFD8[i].geometry = 0;
-                lbl_8031CFD8[i].id = -1;
+                s_FlashMaterialIndices[i].geometry = 0;
+                s_FlashMaterialIndices[i].id = -1;
             }
         } else {
-            if (lbl_8031CFD8) {
-                GeometryEntry* entry = lbl_8031CFD8 + 3;
-                while (entry != lbl_8031CFD8) {
+            if (s_FlashMaterialIndices) {
+                GeometryEntry* entry = s_FlashMaterialIndices + 3;
+                while (entry != s_FlashMaterialIndices) {
                     --entry;
                     delete entry->geometry;
                 }
             }
-            if (lbl_8031CFC0) {
-                GeometryEntry* entry = lbl_8031CFC0 + 3;
-                while (entry != lbl_8031CFC0) {
+            if (s_FlashMaterials) {
+                GeometryEntry* entry = s_FlashMaterials + 3;
+                while (entry != s_FlashMaterials) {
                     --entry;
                     delete entry->geometry;
                 }
@@ -1200,10 +1200,10 @@ CGeometry* CJinxedGame::ShadowMesh(int shape) const { return CJinxedGame::m_Shad
 // 0x80156B88
 void CJinxedGame::InitializeLoadingScreen() {
     if (!showsLoadingScreen) {
-        lbl_8031D000 = 0;
-        if (!lbl_802A78E0) lbl_802A78E0 = new CLoadingScreen;
+        s_LoadingScreenFrame = 0;
+        if (!s_pLoadingScreen) s_pLoadingScreen = new CLoadingScreen;
         showsLoadingScreen = 1;
-        lbl_8031CFF0 = 1.0;
+        s_LoadingScreenTime = 1.0;
         CGame__InitializeLoadingScreen(this);
     }
 }
@@ -1212,7 +1212,7 @@ void CJinxedGame::InitializeLoadingScreen() {
 void CJinxedGame::RenderLoadingScreen() {
     if (showsLoadingScreen) {
         currentLevel = TopLevel(activeLevels);
-        lbl_802A78E0->slot5();
+        s_pLoadingScreen->slot5();
         currentLevel = 0;
         CGame__RenderLoadingScreen(this);
     }
@@ -1246,7 +1246,7 @@ void* CJinxedGame::CreateDeity(const char* name, const char* type, const char*) 
 
 extern "C" {
 // 0x80156D6C
-int CJinxedGame__HeartsInWorld(int world) { return lbl_802736F4[world]; }
+int CJinxedGame__HeartsInWorld(int world) { return HeartsInWorld[world]; }
 
 // 0x80156D80
 int CJinxedGame__AbsoluteHeartNumber(int world, int heart) { return lbl_8027371C[world] + heart; }
@@ -1419,6 +1419,6 @@ extern const CreationInfo lbl_802734BC[] = {
     {"WindShip", Make__9CWindShipFPCcPCcPCc},
     {"Wings", Make__6CWingsFPCcPCcPCc},
 };
-extern const int lbl_802736F4[10] = {0, 10, 9, 9, 9, 10, 9, 8, 9, 8};
+extern const int HeartsInWorld[10] = {0, 10, 9, 9, 9, 10, 9, 8, 9, 8};
 extern const int lbl_8027371C[11] = {0, 0, 10, 19, 28, 37, 47, 56, 64, 73, 0};
 }

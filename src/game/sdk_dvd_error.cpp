@@ -5,7 +5,7 @@
 #include "game/platform_dvd_types.hpp"
 
 extern "C" {
-u32 lbl_802A0F80[18] = {0x00000, 0x23A00, 0x62800, 0x30200, 0x31100, 0x52000, 0x52001, 0x52100, 0x52400,
+u32 ErrorTable[18] = {0x00000, 0x23A00, 0x62800, 0x30200, 0x31100, 0x52000, 0x52001, 0x52100, 0x52400,
                         0x52401, 0x52402, 0xB5A01, 0x56300, 0x20401, 0x20400, 0x40800, 0x100007, 0};
 
 // 0x80024324
@@ -14,8 +14,8 @@ u32 lbl_802A0F80[18] = {0x00000, 0x23A00, 0x62800, 0x30200, 0x31100, 0x52000, 0x
 // Name from the official library, identified by use; not in the PS2 symbols.
 static u8 ErrorCode2Num(u32 error) {
     u32 i;
-    for (i = 0; i < sizeof(lbl_802A0F80) / sizeof(lbl_802A0F80[0]); i++) {
-        if (lbl_802A0F80[i] == error)
+    for (i = 0; i < sizeof(ErrorTable) / sizeof(ErrorTable[0]); i++) {
+        if (ErrorTable[i] == error)
             return (u8)i;
     }
     if (error >= 0x100000 && error <= 0x100008)

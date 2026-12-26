@@ -61,19 +61,19 @@ extern char __ArenaLo[];
 extern char __ArenaHi[];
 
 BootInfo* lbl_803204B8;
-u32* lbl_803204BC;
-u32 lbl_803204C0;
-int lbl_803204C4;
+u32* BI2DebugFlag;
+u32 BI2DebugFlagHolder;
+int __OSIsGcam;
 int lbl_803204C8; // INFERRED: nothing reads it; retail leaves room for it here
 int lbl_803204CC; // INFERRED: nothing reads it; retail leaves room for it here
-int lbl_803204D0;
-ExceptionHandler* lbl_803204D4;
+int AreWeInitialized;
+ExceptionHandler* OSExceptionTable;
 void* lbl_803204D8;
 void* lbl_803204DC;
-int lbl_803204E0;
-s64 lbl_803204E8;
-extern int lbl_803203A4;
-extern u32 lbl_803205A8;
+int __OSInIPL;
+s64 __OSStartTime;
+extern int __DVDLongFileNameFlag;
+extern u32 __PADSpec;
 
 void EnableMetroTRKInterrupts();
 void PPCDisableSpeculation();
@@ -164,30 +164,30 @@ void InquiryCallback(s32, DriveCommand* command) {
 void OSInit() {
     u32* debug;
     u32 type;
-    if (lbl_803204D0)
+    if (AreWeInitialized)
         return;
-    lbl_803204D0 = 1;
-    lbl_803204E8 = __OSGetSystemTime();
+    AreWeInitialized = 1;
+    __OSStartTime = __OSGetSystemTime();
     OSDisableInterrupts();
     PPCDisableSpeculation();
     PPCSetFpNonIEEEMode();
-    lbl_803204BC = 0;
+    BI2DebugFlag = 0;
     lbl_803204B8 = (BootInfo*)0x80000000;
-    lbl_803203A4 = 0;
+    __DVDLongFileNameFlag = 0;
     debug = bootDebugInfo;
     if (debug) {
-        lbl_803204BC = debug + 3;
-        lbl_803205A8 = debug[9];
-        bootDebugFlag = (u8)*lbl_803204BC;
-        bootPadSpec = (u8)lbl_803205A8;
+        BI2DebugFlag = debug + 3;
+        __PADSpec = debug[9];
+        bootDebugFlag = (u8)*BI2DebugFlag;
+        bootPadSpec = (u8)__PADSpec;
     } else if (bootArenaHigh) {
-        lbl_803204C0 = bootDebugFlag;
-        lbl_803204BC = &lbl_803204C0;
-        lbl_803205A8 = bootPadSpec;
+        BI2DebugFlagHolder = bootDebugFlag;
+        BI2DebugFlag = &BI2DebugFlagHolder;
+        __PADSpec = bootPadSpec;
     }
-    lbl_803203A4 = 1;
+    __DVDLongFileNameFlag = 1;
     OSSetArenaLo(lbl_803204B8->arenaLow == 0 ? __ArenaLo : lbl_803204B8->arenaLow);
-    if (lbl_803204B8->arenaLow == 0 && lbl_803204BC && *lbl_803204BC < 2)
+    if (lbl_803204B8->arenaLow == 0 && BI2DebugFlag && *BI2DebugFlag < 2)
         OSSetArenaLo((void*)(((u32)_stack_addr + 31) & ~31));
     OSSetArenaHi(lbl_803204B8->arenaHigh == 0 ? __ArenaHi : lbl_803204B8->arenaHigh);
     OSExceptionInit();
@@ -209,7 +209,7 @@ void OSInit() {
     else
         lbl_803204B8->consoleType = CONSOLE_RETAIL1;
     lbl_803204B8->consoleType += (processorInterface[11] & 0xF0000000) >> 28;
-    if (!lbl_803204E0)
+    if (!__OSInIPL)
         __OSInitMemoryProtection();
     OSReport("\nDolphin OS $Revision: 54 $.\n");
     OSReport("Kernel built : %s %s\n", "Jun  5 2002", "02:09:12");
@@ -238,13 +238,13 @@ void OSInit() {
     }
     OSReport("Memory %d MB\n", lbl_803204B8->memorySize >> 20);
     OSReport("Arena : 0x%x - 0x%x\n", OSGetArenaLo(), OSGetArenaHi());
-    if (lbl_803204BC && *lbl_803204BC >= 2)
+    if (BI2DebugFlag && *BI2DebugFlag >= 2)
         EnableMetroTRKInterrupts();
     ClearArena();
     OSEnableInterrupts();
-    if (!lbl_803204E0) {
+    if (!__OSInIPL) {
         DVDInit();
-        if (lbl_803204C4) {
+        if (__OSIsGcam) {
             bootDriveCode = 0x9000;
         } else {
             DCInvalidateRange(&driveInformation, 32);
@@ -277,7 +277,7 @@ void OSExceptionInit() {
         ICInvalidateRange(destination, (u8*)__OSDBJump - (u8*)__OSDBIntegrator);
     }
     for (exception = 0; exception < EXCEPTION_COUNT; exception++) {
-        if (lbl_803204BC && *lbl_803204BC >= 2 && __DBIsExceptionMarked(exception)) {
+        if (BI2DebugFlag && *BI2DebugFlag >= 2 && __DBIsExceptionMarked(exception)) {
             DBPrintf(">>> OSINIT: exception %d commandeered by TRK\n", exception);
             continue;
         }
@@ -297,7 +297,7 @@ void OSExceptionInit() {
         __sync();
         ICInvalidateRange(destination, size);
     }
-    lbl_803204D4 = (ExceptionHandler*)CACHED(0x3000);
+    OSExceptionTable = (ExceptionHandler*)CACHED(0x3000);
     for (exception = 0; exception < EXCEPTION_COUNT; exception++)
         __OSSetExceptionHandler(exception, OSDefaultExceptionHandler);
     *number = instruction;
@@ -330,14 +330,14 @@ asm void __OSDBJump() {
 // Name from the official library, identified by use; not in the PS2 symbols.
 ExceptionHandler __OSSetExceptionHandler(u8 exception, ExceptionHandler handler) {
     ExceptionHandler previous;
-    previous = lbl_803204D4[exception];
-    lbl_803204D4[exception] = handler;
+    previous = OSExceptionTable[exception];
+    OSExceptionTable[exception] = handler;
     return previous;
 }
 
 // 0x80030A0C
 // Name from the official library, identified by use; not in the PS2 symbols.
-ExceptionHandler __OSGetExceptionHandler(u8 exception) { return lbl_803204D4[exception]; }
+ExceptionHandler __OSGetExceptionHandler(u8 exception) { return OSExceptionTable[exception]; }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): exception vector that is copied to low memory
 // Name from the official library, identified by use; not in the PS2 symbols.

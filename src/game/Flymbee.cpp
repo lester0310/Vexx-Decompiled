@@ -68,7 +68,7 @@ void CFlymbee::AdvanceApproachMode(float time) {
         if (Dot(view, way) > MIN_FACING_ANGLE_COSINE) {
             if (ready)
                 SetMode(7);
-        } else if (ready && x_rand2__Fii(0, 1) == 0) {
+        } else if (ready && x_irand__Fii(0, 1) == 0) {
             m_chargesAgain = 1;
             SetMode(7);
         } else {
@@ -285,12 +285,12 @@ CActor* CFlink::Make(const char* name, const char* className, const char* geomet
 
 // 0x801D2B08 (64 bytes)
 int CFlymbee::ChooseApproachAnimationOverlay() {
-    return ApproachAnimationOverlays[x_rand2__Fii(0, 2)];
+    return ApproachAnimationOverlays[x_irand__Fii(0, 2)];
 }
 
 // 0x801D2B48 (64 bytes)
 int CFlymbee::ChooseFlankAnimationOverlay() {
-    return FlankAnimationOverlays[x_rand2__Fii(0, 2)];
+    return FlankAnimationOverlays[x_irand__Fii(0, 2)];
 }
 
 // 0x801D2B88 (12 bytes)
@@ -443,7 +443,7 @@ int CFlink::ParseProperty(CTextFileParser& parser) {
 
 // 0x801D309C (64 bytes)
 int CFlink::ChooseApproachAnimationOverlay() {
-    return ApproachAnimationOverlays[x_rand2__Fii(0, 2)];
+    return ApproachAnimationOverlays[x_irand__Fii(0, 2)];
 }
 
 // 0x801D30DC (52 bytes)

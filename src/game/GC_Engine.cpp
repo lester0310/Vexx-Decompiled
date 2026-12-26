@@ -99,7 +99,7 @@ struct GCNMemoryUnitManager;
 extern "C" {
 extern GCNMemoryUnitManager* _gpGCNMemoryUnitManager;
 
-xbool MemoryUnitIsBusy(GCNMemoryUnitManager*) __asm__("fn_8000ABDC");
+xbool MemoryUnitIsBusy(GCNMemoryUnitManager*) __asm__("MC_IsCardMounted__FPv");
 void MEMORY_UNIT_Init(const char* appName) __asm__("MEMORY_UNIT_Create__FPc");
 void MEMORY_UNIT_Destroy__Fv(void);
 void MEMORY_UNIT_Update__Fv(void);
@@ -1007,7 +1007,7 @@ void ENG_SetRenderTarget__FP8x_bitmap(x_bitmap* pBitmap)
 }
 
 // 0x80006328
-void fn_80006328(void)
+void ENG_SetClearBufferAtBeginRenderMode__Fiii(void)
 {
 }
 

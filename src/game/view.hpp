@@ -158,7 +158,7 @@ struct matrix4
 
 #ifdef TARGET_GC
     void SetColumns(const vector3& vX, const vector3& vY, const vector3& vZ)
-        __asm__("fn_80221370");
+        __asm__("SetColumns__7matrix4FRC7vector3RC7vector3RC7vector3");
 #else
     void SetColumns(const vector3& vX, const vector3& vY, const vector3& vZ);
 #endif

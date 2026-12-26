@@ -98,15 +98,15 @@ struct view {
 };
 
 extern "C" {
-    matrix4Data lbl_802E7AE8;
-    matrix4Data lbl_802E7B28;
-    Color lbl_802E7B68;
+    matrix4Data s_WorldMatrix1;
+    matrix4Data s_WorldMatrix2;
+    Color s_DrawColor;
     unsigned int s_DrawMode;
     int _s_bEND_FogLocked;
-    int lbl_802E7B74;
-    int lbl_802E7B78;
-    int lbl_802E7B7C;
-    int lbl_802E7B80;
+    int s_SavedViewportL;
+    int s_SavedViewportT;
+    int s_SavedViewportW;
+    int s_SavedViewportH;
     int lbl_802E7B84;
     int lbl_802E7B88;
 
@@ -223,12 +223,12 @@ extern "C" {
 int DRAW_Init__Fv(void)
 {
     s_DrawMode = 0;
-    lbl_802E7AE8.Identity();
-    lbl_802E7B28.Identity();
-    lbl_802E7B68.r = 255;
-    lbl_802E7B68.g = 255;
-    lbl_802E7B68.b = 255;
-    lbl_802E7B68.a = 255;
+    s_WorldMatrix1.Identity();
+    s_WorldMatrix2.Identity();
+    s_DrawColor.r = 255;
+    s_DrawColor.g = 255;
+    s_DrawColor.b = 255;
+    s_DrawColor.a = 255;
     _s_bEND_FogLocked = 0;
     return 1;
 }
@@ -241,19 +241,19 @@ void DRAW_SetL2W__FPC7matrix4PC7matrix4(const matrix4* m1, const matrix4* m2)
     float mtx2[3][4];
 
     if (m1 == 0) {
-        lbl_802E7AE8.Identity();
+        s_WorldMatrix1.Identity();
     } else {
-        lbl_802E7AE8 = *m1;
+        s_WorldMatrix1 = *m1;
     }
 
     if (m2 == 0) {
-        lbl_802E7B28.Identity();
+        s_WorldMatrix2.Identity();
     } else {
-        lbl_802E7B28 = *m2;
+        s_WorldMatrix2 = *m2;
     }
 
     GetW2VMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), w2v);
-    prod = MulAffinePS(w2v, lbl_802E7AE8);
+    prod = MulAffinePS(w2v, s_WorldMatrix1);
 
     mtx1[0][0] = -prod.M[0][0]; mtx1[1][0] = prod.M[0][1]; mtx1[2][0] = -prod.M[0][2];
     mtx1[0][1] = -prod.M[1][0]; mtx1[1][1] = prod.M[1][1]; mtx1[2][1] = -prod.M[1][2];
@@ -350,7 +350,7 @@ void DRAW_Primitives__FiiPC7vector3PC5color(int primType, int count, const vecto
         ENG_GetProjection__FR7matrix4(&savedProj);
         int w, h;
         ENG_GetResolution__FRiRi(w, h);
-        ENG_GetViewport__FRiRiRiRi(&lbl_802E7B74, &lbl_802E7B78, &lbl_802E7B7C, &lbl_802E7B80);
+        ENG_GetViewport__FRiRiRiRi(&s_SavedViewportL, &s_SavedViewportT, &s_SavedViewportW, &s_SavedViewportH);
         ENG_SetViewport__Fiiii(0, 0, w, h);
 
         matrix4 ortho;
@@ -417,7 +417,7 @@ void DRAW_Primitives__FiiPC7vector3PC5color(int primType, int count, const vecto
     if ((s_DrawMode & 3) == 3) {
         GXSetProjection(&savedProj, 0);
         GXSetCurrentMtx(18);
-        ENG_SetViewport__Fiiii(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
+        ENG_SetViewport__Fiiii(s_SavedViewportL, s_SavedViewportT, s_SavedViewportW, s_SavedViewportH);
     }
 }
 
@@ -430,7 +430,7 @@ void DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i(int primType, int
         ENG_GetProjection__FR7matrix4(&savedProj);
         int w, h;
         ENG_GetResolution__FRiRi(w, h);
-        ENG_GetViewport__FRiRiRiRi(&lbl_802E7B74, &lbl_802E7B78, &lbl_802E7B7C, &lbl_802E7B80);
+        ENG_GetViewport__FRiRiRiRi(&s_SavedViewportL, &s_SavedViewportT, &s_SavedViewportW, &s_SavedViewportH);
         ENG_SetViewport__Fiiii(0, 0, w, h);
 
         matrix4 ortho;
@@ -452,12 +452,12 @@ void DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i(int primType, int
         GXSetVtxDesc(11, 1);
         GXSetVtxAttrFmt(7, 11, 1, 5, 0);
     } else {
-        if (lbl_802E7B68.r != 255 || lbl_802E7B68.g != 255 || lbl_802E7B68.b != 255 || lbl_802E7B68.a != 255) {
+        if (s_DrawColor.r != 255 || s_DrawColor.g != 255 || s_DrawColor.b != 255 || s_DrawColor.a != 255) {
             Color c;
-            c.r = lbl_802E7B68.r;
-            c.g = lbl_802E7B68.g;
-            c.b = lbl_802E7B68.b;
-            c.a = lbl_802E7B68.a;
+            c.r = s_DrawColor.r;
+            c.g = s_DrawColor.g;
+            c.b = s_DrawColor.b;
+            c.a = s_DrawColor.a;
             GXSetChanMatColor(4, c);
         } else {
             Color c = { 255 };
@@ -512,7 +512,7 @@ void DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i(int primType, int
     if ((s_DrawMode & 3) == 3) {
         GXSetProjection(&savedProj, 0);
         GXSetCurrentMtx(18);
-        ENG_SetViewport__Fiiii(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
+        ENG_SetViewport__Fiiii(s_SavedViewportL, s_SavedViewportT, s_SavedViewportW, s_SavedViewportH);
     }
 }
 
@@ -525,7 +525,7 @@ void DRAW_SpriteUV__Ffffffffff5color(Color c, float x, float y, float z, float w
         ENG_GetProjection__FR7matrix4(&savedProj);
         int resW, resH;
         ENG_GetResolution__FRiRi(resW, resH);
-        ENG_GetViewport__FRiRiRiRi(&lbl_802E7B74, &lbl_802E7B78, &lbl_802E7B7C, &lbl_802E7B80);
+        ENG_GetViewport__FRiRiRiRi(&s_SavedViewportL, &s_SavedViewportT, &s_SavedViewportW, &s_SavedViewportH);
         ENG_SetViewport__Fiiii(0, 0, resW, resH);
 
         matrix4 ortho;
@@ -595,7 +595,7 @@ void DRAW_SpriteUV__Ffffffffff5color(Color c, float x, float y, float z, float w
     if ((s_DrawMode & 3) == 3) {
         GXSetProjection(&savedProj, 0);
         GXSetCurrentMtx(18);
-        ENG_SetViewport__Fiiii(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
+        ENG_SetViewport__Fiiii(s_SavedViewportL, s_SavedViewportT, s_SavedViewportW, s_SavedViewportH);
     }
 }
 
@@ -608,7 +608,7 @@ void DRAW_Rectangle__Ffffff5color5color5color5color(Color c0, Color c1, Color c2
         ENG_GetProjection__FR7matrix4(&savedProj);
         int resW, resH;
         ENG_GetResolution__FRiRi(resW, resH);
-        ENG_GetViewport__FRiRiRiRi(&lbl_802E7B74, &lbl_802E7B78, &lbl_802E7B7C, &lbl_802E7B80);
+        ENG_GetViewport__FRiRiRiRi(&s_SavedViewportL, &s_SavedViewportT, &s_SavedViewportW, &s_SavedViewportH);
         ENG_SetViewport__Fiiii(0, 0, resW, resH);
 
         matrix4 ortho;
@@ -672,7 +672,7 @@ void DRAW_Rectangle__Ffffff5color5color5color5color(Color c0, Color c1, Color c2
     if ((s_DrawMode & 3) == 3) {
         GXSetProjection(&savedProj, 0);
         GXSetCurrentMtx(18);
-        ENG_SetViewport__Fiiii(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
+        ENG_SetViewport__Fiiii(s_SavedViewportL, s_SavedViewportT, s_SavedViewportW, s_SavedViewportH);
     }
 }
 
@@ -681,7 +681,8 @@ struct CColor {
     inline CColor() {}
 };
 
-void fn_800137F8(int p0, int p1, int p2, float z, float alpha, int p3, int p4, int p5, int p6, int p7, int p8)
+// Name INFERRED (not recovered): describes what the code does.
+void DRAW_ClearScreen__Fiiiffiiiiii(int p0, int p1, int p2, float z, float alpha, int p3, int p4, int p5, int p6, int p7, int p8)
 {
     ENG_SetAlphaBlendEnable__Fi(1);
 

@@ -35,7 +35,7 @@ struct Obstruction {
 
 extern "C" {
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, const void*);
-extern const int ApproachTasks__22_unnamed_Creature_cpp_[], lbl_80284400[];
+extern const int ApproachTasks__22_unnamed_Creature_cpp_[], EvadeTasks__22_unnamed_Creature_cpp_[];
 extern const void* const m_dynamic_cast_info__9CCreature[];
 int sym_CGeneralAi_CTarget_operator(const ActorTarget*);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(Level*, Collision&, ActorBase*, int, const Vec3&, const Vec3&, float);

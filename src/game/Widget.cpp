@@ -14,7 +14,7 @@ extern const char lbl_8026A350[] = "Filename not saved in release builds.";
 extern const char lbl_8026A378[] = "";
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-int lbl_802A6338 __attribute__((aligned(8))) = 0;  // draws the frame of each widget. INFERRED
+int m_DebugDrawOutlines__7CWidget __attribute__((aligned(8))) = 0;  // draws the frame of each widget. INFERRED
 extern int Show__13DebugSettings;
 extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
 }
@@ -82,9 +82,9 @@ public:
     int unknown0;
     CFont** m_fonts;       // 4
 };
-extern "C" CFont* fn_802454E8(CFonts* fonts);  // the default font
+extern "C" CFont* DefaultFont__6CFontsCFv(CFonts* fonts);  // the default font
 inline CFont* CFonts::Find(int number) {
-    if (!number) return fn_802454E8(this);
+    if (!number) return DefaultFont__6CFontsCFv(this);
     return Get(number);
 }
 class CHistories {
@@ -179,7 +179,7 @@ struct ReverseColor : public color {
         r = red;
     }
 };
-extern ReverseColor lbl_8030A0A8, lbl_8030A0AC, lbl_8030A0B0;
+extern ReverseColor m_DebugOutlineColor__7CWidget, White, NoColor;
 static inline void SetBytes(color& result, int red, int green, int blue, int alpha) {
     result.a = alpha;
     result.r = red;
@@ -464,7 +464,7 @@ void CWidget::Render() {
         if (m_background.a) RenderBackgroundFill();
         const char* text = FinalText();
         RenderSprite(text != 0);
-        if (m_shadowX != 0.0f || m_shadowY != 0.0f) RenderText(text, m_shadowColor, m_shadowX, m_shadowY, lbl_8030A0B0);
+        if (m_shadowX != 0.0f || m_shadowY != 0.0f) RenderText(text, m_shadowColor, m_shadowX, m_shadowY, NoColor);
         RenderText(text, m_finalColor, 0.0f, 0.0f, m_finalEdgeColor);
         if (m_children.m_count) RenderChildren();
         if (!ParentOf(this) && m_focus && _g_Game->m_levels.IsTop(m_level)) {
@@ -475,9 +475,9 @@ void CWidget::Render() {
                 _g_Game->m_fonts->Find(leaf->m_finalFont)->PrintString(x, y, ">", leaf->m_finalScaleX, leaf->m_finalScaleY, 0, 0, 0, 0);
             }
         }
-        if (Show__13DebugSettings && lbl_802A6338) {
+        if (Show__13DebugSettings && m_DebugDrawOutlines__7CWidget) {
             DRAW_SetMode__FUi(0x05555553);
-            DRAW_Rectangle__Ffffff5color5color5color5color(lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, m_finalX, m_finalY, 0.0f, m_finalWidth, m_finalHeight);
+            DRAW_Rectangle__Ffffff5color5color5color5color(m_DebugOutlineColor__7CWidget, m_DebugOutlineColor__7CWidget, m_DebugOutlineColor__7CWidget, m_DebugOutlineColor__7CWidget, m_finalX, m_finalY, 0.0f, m_finalWidth, m_finalHeight);
         }
     }
 }
@@ -754,8 +754,8 @@ void CWidget::FinalizeMiscellaneous() {
             m_width = m_width == 0.0f && !In(this, 0x400) ? 1.0f : m_width;
             m_height = m_height == 0.0f ? 1.0f : m_height;
         }
-        if (IsUnset(m_finalColor)) m_finalColor = lbl_8030A0AC;
-        if (IsUnset(m_finalEdgeColor)) m_finalColor = lbl_8030A0AC;
+        if (IsUnset(m_finalColor)) m_finalColor = White;
+        if (IsUnset(m_finalEdgeColor)) m_finalColor = White;
     } else {
         if (!m_finalFont) m_finalFont = parent->m_finalFont;
         m_finalAlpha *= parent->m_finalAlpha;
@@ -1015,9 +1015,9 @@ void CWidget::LoadSprite() {
     }
 }
 typedef unsigned char Byte;
-ReverseColor lbl_8030A0A8(Byte(255), Byte(255), Byte(0), Byte(255));
-ReverseColor lbl_8030A0AC(Byte(255), Byte(255), Byte(255), Byte(255));
-ReverseColor lbl_8030A0B0(Byte(0), Byte(0), Byte(0), Byte(255));
+ReverseColor m_DebugOutlineColor__7CWidget(Byte(255), Byte(255), Byte(0), Byte(255));
+ReverseColor White(Byte(255), Byte(255), Byte(255), Byte(255));
+ReverseColor NoColor(Byte(0), Byte(0), Byte(0), Byte(255));
 
 // The inline functions after this point belong to this file: the compiler writes them after the static initializer.
 

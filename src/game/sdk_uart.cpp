@@ -13,37 +13,37 @@ int EXIDeselect(s32 channel);
 int EXILock(s32 channel, u32 device, ExiCallback unlocked);
 int EXIUnlock(s32 channel);
 
-s32 lbl_80320460;                // channel
-u32 lbl_80320464;                // device
-u32 lbl_80320468;                // ENABLED after a good setup
-u32 lbl_8032046C;                // ENABLED when another output is in use
+s32 Chan;                // channel
+u32 Dev;                // device
+u32 Enabled;                // ENABLED after a good setup
+u32 BarnacleEnabled;                // ENABLED when another output is in use
 #define ENABLED 0xA5FF005A
 
 // 0x80026E1C
 // Name from the official library, identified by use; not in the PS2 symbols.
 int InitializeUART() {
-    if (lbl_8032046C == ENABLED)
+    if (BarnacleEnabled == ENABLED)
         return 0;
     if ((OSGetConsoleType() & 0x10000000) == 0) {
-        lbl_80320468 = 0;
+        Enabled = 0;
         return 2;
     }
-    lbl_80320460 = 0;
-    lbl_80320464 = 1;
-    lbl_80320468 = ENABLED;
+    Chan = 0;
+    Dev = 1;
+    Enabled = ENABLED;
     return 0;
 }
 
 static inline int freeSpace() {
     u32 word;
-    if (!EXISelect(lbl_80320460, lbl_80320464, 3))
+    if (!EXISelect(Chan, Dev, 3))
         return -1;
     word = 0x20010000;
-    EXIImm(lbl_80320460, &word, 4, 1, 0);
-    EXISync(lbl_80320460);
-    EXIImm(lbl_80320460, &word, 1, 0, 0);
-    EXISync(lbl_80320460);
-    EXIDeselect(lbl_80320460);
+    EXIImm(Chan, &word, 4, 1, 0);
+    EXISync(Chan);
+    EXIImm(Chan, &word, 1, 0, 0);
+    EXISync(Chan);
+    EXIDeselect(Chan);
     return 16 - (int)(word >> 24);
 }
 
@@ -55,9 +55,9 @@ int WriteUARTN(char* text, u32 length) {
     s32 size;
     char* scan;
     int error;
-    if (lbl_80320468 != ENABLED)
+    if (Enabled != ENABLED)
         return 2;
-    if (!EXILock(lbl_80320460, lbl_80320464, 0))
+    if (!EXILock(Chan, Dev, 0))
         return 0;
     for (scan = text; (u32)(scan - text) < length; scan++) {
         if (*scan == '\n')
@@ -73,25 +73,25 @@ int WriteUARTN(char* text, u32 length) {
         }
         if (room < 12 && (u32)room < length)
             continue;
-        if (!EXISelect(lbl_80320460, lbl_80320464, 3)) {
+        if (!EXISelect(Chan, Dev, 3)) {
             error = 3;
             break;
         }
-        EXIImm(lbl_80320460, &command, 4, 1, 0);
-        EXISync(lbl_80320460);
+        EXIImm(Chan, &command, 4, 1, 0);
+        EXISync(Chan);
         while (room != 0 && length != 0) {
             if (room < 4 && (u32)room < length)
                 break;
             size = (length < 4) ? (s32)length : 4;
-            EXIImm(lbl_80320460, text, size, 1, 0);
+            EXIImm(Chan, text, size, 1, 0);
             text += size;
             length -= size;
             room -= size;
-            EXISync(lbl_80320460);
+            EXISync(Chan);
         }
-        EXIDeselect(lbl_80320460);
+        EXIDeselect(Chan);
     }
-    EXIUnlock(lbl_80320460);
+    EXIUnlock(Chan);
     return error;
 }
 }

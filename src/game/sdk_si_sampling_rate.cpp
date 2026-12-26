@@ -15,10 +15,10 @@ void OSReport(const char*, ...);
 void SISetXY(unsigned, unsigned);
 void SISetSamplingRate(unsigned rate);
 
-unsigned lbl_803205C0;  // requested rate
+unsigned SamplingRate;  // requested rate
 
 // Lines between polls, and polls per frame, for each rate.
-PollingRate lbl_802A4388[12] = {
+PollingRate XYNTSC[12] = {
     {246, 2}, {15, 18}, {30, 9}, {44, 6}, {52, 5}, {65, 4}, {87, 3}, {87, 3}, {87, 3}, {131, 2}, {131, 2}, {131, 2},
 };
 PollingRate palRates[12] = {
@@ -31,12 +31,12 @@ void SISetSamplingRate(unsigned rate) {
     if (rate > 11)
         rate = 11;
     int enabled = OSDisableInterrupts();
-    lbl_803205C0 = rate;
+    SamplingRate = rate;
     switch (VIGetTvFormat()) {
     case 0:
     case 2:
     case 5:
-        table = lbl_802A4388;
+        table = XYNTSC;
         break;
     case 1:
         table = palRates;
@@ -44,7 +44,7 @@ void SISetSamplingRate(unsigned rate) {
     default:
         OSReport("SISetSamplingRate: unknown TV format. Use default.");
         rate = 0;
-        table = lbl_802A4388;
+        table = XYNTSC;
         break;
     }
     SISetXY((((volatile unsigned short*)0xCC002000)[54] & 1 ? 2 : 1) * table[rate].lines, table[rate].count);
@@ -52,5 +52,5 @@ void SISetSamplingRate(unsigned rate) {
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
-void SIRefreshSamplingRate() { SISetSamplingRate(lbl_803205C0); }
+void SIRefreshSamplingRate() { SISetSamplingRate(SamplingRate); }
 }

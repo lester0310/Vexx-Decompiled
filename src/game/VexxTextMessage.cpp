@@ -54,7 +54,7 @@ struct CFontList {
 };
 class CFonts {
 public:
-    CFont* DefaultFont() __asm__("fn_802454E8");
+    CFont* DefaultFont() __asm__("DefaultFont__6CFontsCFv");
     int Add(const char* fileName);
     CFont* Font(int id) {
         if (id == 0) {
@@ -96,7 +96,7 @@ extern "C" {
 extern CPads m_joystick__13CInputManager;
 extern CGame* _g_Game;
 extern CGame* _g_JinxedGame;
-int lbl_802A7B90 = 0;                // 1 when the pictures of the buttons are loaded
+int s_ButtonPicturesLoaded = 0;                // 1 when the pictures of the buttons are loaded
 extern const char* ButtonGraphics__13ResourceNames[];
 extern const char AstaranFont__13ResourceNames[];       // the name of the Astani font
 extern const char DefaultFont__13ResourceNames[];       // the name of the English font
@@ -229,7 +229,7 @@ void CTextMessageHandler::Reset() {
 // 0x801A0F64 (196 bytes)
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CTextMessageHandler::LoadButtons() {
-    if (lbl_802A7B90 != 0) return;
+    if (s_ButtonPicturesLoaded != 0) return;
     for (int i = 0; i < 11; i++) {
         CTextMessageHandler::m_ButtonSprites[i] = new CScreenSprite(1);
         CTextMessageHandler::m_ButtonSprites[i]->m_alignment = 4;
@@ -238,7 +238,7 @@ void CTextMessageHandler::LoadButtons() {
         CTextMessageHandler::m_ButtonSprites[i]->m_isInCamera = 1;
         CTextMessageHandler::m_ButtonSprites[i]->m_index = 0;
     }
-    lbl_802A7B90 = 1;
+    s_ButtonPicturesLoaded = 1;
 }
 
 static inline float CosineInterpolate(float from, float to, float t) {
@@ -756,11 +756,11 @@ inline CTextMessageHandler::~CTextMessageHandler() { DeleteMessages(); }
 // 0x801A2C04
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CTextMessageHandler::DeleteButtons() {
-    if (lbl_802A7B90 != 0) {
+    if (s_ButtonPicturesLoaded != 0) {
         for (int i = 0; i < 11; i++) {
             delete CTextMessageHandler::m_ButtonSprites[i];
         }
-        lbl_802A7B90 = 0;
+        s_ButtonPicturesLoaded = 0;
     }
 }
 

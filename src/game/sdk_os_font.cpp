@@ -3,22 +3,22 @@
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
 extern "C" {
-unsigned short lbl_8031FF98 = 0xFFFF;  // font encoding, not known yet
+unsigned short FontEncode = 0xFFFF;  // font encoding, not known yet
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 unsigned short OSGetFontEncode() {
-    if (lbl_8031FF98 <= 1)
-        return lbl_8031FF98;
+    if (FontEncode <= 1)
+        return FontEncode;
     switch (*(int*)0x800000CC) {
     case 0:
-        lbl_8031FF98 = ((volatile unsigned short*)0xCC002000)[55] & 2 ? 1 : 0;
+        FontEncode = ((volatile unsigned short*)0xCC002000)[55] & 2 ? 1 : 0;
         break;
     case 1:
     case 2:
     default:
-        lbl_8031FF98 = 0;
+        FontEncode = 0;
         break;
     }
-    return lbl_8031FF98;
+    return FontEncode;
 }
 }

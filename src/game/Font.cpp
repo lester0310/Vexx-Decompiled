@@ -312,7 +312,7 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 extern CFogManager* _g_pFogManager;
 extern CMaterialManager* _g_pMaterialManager;
 extern CGame* _g_Game;
-extern char lbl_80309C01[];           // object for debug messages
+extern char Neil[];           // object for debug messages
 }
 
 x_std::string* CFont::m_stringBuffer;
@@ -563,7 +563,7 @@ void CFont::Load(const char* fileName) {
     file->exitChunk();
     file->seekChunk("UV", 1);
     if (file->chunkLength() != count * sizeof(uvrect))
-        CDebugIF::Print(lbl_80309C01, -2, "Font::load chunkLength != sizeof(uv) (%d != %d)", file->chunkLength(), 4);
+        CDebugIF::Print(Neil, -2, "Font::load chunkLength != sizeof(uv) (%d != %d)", file->chunkLength(), 4);
     uvs = new uvrect[count];
     file->readMisc(uvs, count * sizeof(uvrect));
     file->exitChunk();

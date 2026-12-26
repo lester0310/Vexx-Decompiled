@@ -19,7 +19,8 @@ void reserve__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSqua
 
 extern "C" {
 // 0x80244E74 (16 bytes)
-void* fn_80244E74(StrideIndex* self, char* base, int index) { return reinterpret_cast<void*>(index * self->stride + reinterpret_cast<unsigned int>(base)); }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void* CellIndex__17CSquareRenderGridCFii(StrideIndex* self, char* base, int index) { return reinterpret_cast<void*>(index * self->stride + reinterpret_cast<unsigned int>(base)); }
 }
 
 extern "C" {

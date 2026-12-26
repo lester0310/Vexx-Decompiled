@@ -12,7 +12,7 @@ extern const char lbl_8025C6F4[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8025C710[] = "Filename not saved in release builds.";
 extern const char lbl_8025C738[] = "";
 
-extern char lbl_80309C17[];
+extern char DebugGameLinks[];
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 }
 extern CStreamingVideoManager* g_pStreamingVideoManager;
@@ -582,7 +582,7 @@ int CControllerButtonLinkCause::ConditionIsTrue(const CActor*, const CActor* sec
         }
     }
     if (result)
-        Print__7CDebugIFiPCce(lbl_80309C17, 0, "Link cause: controller button %s\n", second->IdText());
+        Print__7CDebugIFiPCce(DebugGameLinks, 0, "Link cause: controller button %s\n", second->IdText());
     return result;
 }
 

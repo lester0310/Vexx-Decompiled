@@ -337,7 +337,7 @@ extern "C" {
 void __t8safe_ptr1Z6CActor(ActorRef*);
 extern vector3 m_YAxis__12CWallClimber;
 extern int lbl_8031ED04;
-extern char lbl_80309C01;
+extern char Neil;
 void Print__7CDebugIFiPCce(void* debug, int, const char* format, ...);
 
 void sym_CWallClimber_SetCollision(CWallClimber*, const CCollision&);

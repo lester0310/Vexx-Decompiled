@@ -5,7 +5,7 @@
 
 extern "C" {
 void CDebugI_PrintToScreen_802269B0(CDebugI*, const char*, float, float, ...);
-extern CDebugI lbl_80309C0C;
+extern CDebugI Bruce;
 }
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -81,7 +81,7 @@ void CPlayerLineMonitor::ComputeScale() {
     float projection = dot(axis, a);
     if (projection < 0.0f) {
         m_fraction = 0.0f;
-        CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
+        CDebugI_PrintToScreen_802269B0(&Bruce, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
         return;
     } else {
         float nx = -axis.x;
@@ -96,7 +96,7 @@ void CPlayerLineMonitor::ComputeScale() {
         projection = nx * bx + ny * by + nz * bz;
         if (projection < 0.0f) {
             m_fraction = 1.0f;
-            CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
+            CDebugI_PrintToScreen_802269B0(&Bruce, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
             return;
         } else {
             float distance = x_sqrt__Ff(dot(a, a));
@@ -108,7 +108,7 @@ void CPlayerLineMonitor::ComputeScale() {
             m_fraction = dot(a, axis) * distance / length;
         }
     }
-    CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
+    CDebugI_PrintToScreen_802269B0(&Bruce, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
 }
 
 inline void CPlayerLineMonitor::ComputeLineEndPoints() {

@@ -70,15 +70,15 @@ unsigned short OSGetWirelessID(int channel);
 void OSSetWirelessID(int channel, unsigned short id);
 void SISetSamplingRate(unsigned rate);
 
-Transfer lbl_802A42B8 = {NO_CHANNEL, 0, 0, 0, 0};
+Transfer Si = {NO_CHANNEL, 0, 0, 0, 0};
 unsigned lbl_802A42CC[CHANNELS] = {NO_RESPONSE, NO_RESPONSE, NO_RESPONSE, NO_RESPONSE};  // device types
 
 Packet lbl_80303510[CHANNELS];
 Alarm lbl_80303590[CHANNELS];
-long long lbl_80303630[CHANNELS];                   // when each type was read
-long long lbl_80303650[CHANNELS];                   // when each channel was last used
+long long TypeTime[CHANNELS];                   // when each type was read
+long long XferTime[CHANNELS];                   // when each channel was last used
 TypeCallback lbl_80303670[CHANNELS][4];
-InterruptHandler lbl_803036B0[4];                   // polling handlers
+InterruptHandler RDSTHandler[4];                   // polling handlers
 int inputValid[CHANNELS];
 unsigned inputBuffer[CHANNELS][2];
 volatile unsigned inputLine[CHANNELS];
@@ -93,11 +93,11 @@ static int __SITransfer(int channel, void* output, unsigned outputBytes, void* i
                        SerialCallback callback);
 
 // Name from the official library, identified by use; not in the PS2 symbols.
-int SIBusy() { return lbl_802A42B8.channel != NO_CHANNEL ? 1 : 0; }
+int SIBusy() { return Si.channel != NO_CHANNEL ? 1 : 0; }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 int SIIsChanBusy(int channel) {
-    return lbl_80303510[channel].channel != NO_CHANNEL || lbl_802A42B8.channel == channel;
+    return lbl_80303510[channel].channel != NO_CHANNEL || Si.channel == channel;
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -109,13 +109,13 @@ static unsigned CompleteTransfer() {
 
     status = serialRegisters[SI_STATUS];
     serialRegisters[SI_CONTROL] = (serialRegisters[SI_CONTROL] | 0x80000000) & ~1;
-    if (lbl_802A42B8.channel != NO_CHANNEL) {
-        lbl_80303650[lbl_802A42B8.channel] = __OSGetSystemTime();
-        input = (unsigned*)lbl_802A42B8.input;
-        length = lbl_802A42B8.inputBytes / 4;
+    if (Si.channel != NO_CHANNEL) {
+        XferTime[Si.channel] = __OSGetSystemTime();
+        input = (unsigned*)Si.input;
+        length = Si.inputBytes / 4;
         for (i = 0; i < length; i++)
             *input++ = serialRegisters[SI_BUFFER + i];
-        length = lbl_802A42B8.inputBytes & 3;
+        length = Si.inputBytes & 3;
         if (length) {
             unsigned word = serialRegisters[SI_BUFFER + i];
             unsigned char* bytes = (unsigned char*)input;
@@ -123,17 +123,17 @@ static unsigned CompleteTransfer() {
                 *bytes++ = word >> ((3 - i) * 8);
         }
         if (serialRegisters[SI_CONTROL] & 0x20000000) {
-            status >>= (3 - lbl_802A42B8.channel) * 8;
+            status >>= (3 - Si.channel) * 8;
             status &= 15;
-            if (status & NO_RESPONSE && !(lbl_802A42CC[lbl_802A42B8.channel] & TYPE_BUSY))
-                lbl_802A42CC[lbl_802A42B8.channel] = NO_RESPONSE;
+            if (status & NO_RESPONSE && !(lbl_802A42CC[Si.channel] & TYPE_BUSY))
+                lbl_802A42CC[Si.channel] = NO_RESPONSE;
             if (status == 0)
                 status = 4;
         } else {
-            lbl_80303630[lbl_802A42B8.channel] = __OSGetSystemTime();
+            TypeTime[Si.channel] = __OSGetSystemTime();
             status = 0;
         }
-        lbl_802A42B8.channel = NO_CHANNEL;
+        Si.channel = NO_CHANNEL;
     }
     return status;
 }
@@ -158,10 +158,10 @@ static inline void startNext(int channel) {
 static void SIInterruptHandler(short interrupt, Context* context) {
     unsigned control = serialRegisters[SI_CONTROL];
     if ((control & 0xC0000000) == 0xC0000000) {
-        int channel = lbl_802A42B8.channel;
+        int channel = Si.channel;
         unsigned status = CompleteTransfer();
-        SerialCallback callback = lbl_802A42B8.callback;
-        lbl_802A42B8.callback = 0;
+        SerialCallback callback = Si.callback;
+        Si.callback = 0;
         startNext(channel);
         if (callback)
             callback(channel, status, context);
@@ -176,12 +176,12 @@ static void SIInterruptHandler(short interrupt, Context* context) {
     if ((control & 0x18000000) == 0x18000000) {
         int i;
         unsigned line = VIGetCurrentLine() + 1;
-        unsigned lines = (lbl_802A42B8.poll & 0x03FF0000) >> 16;
+        unsigned lines = (Si.poll & 0x03FF0000) >> 16;
         for (i = 0; i < CHANNELS; i++)
             if (SIGetResponseRaw(i))
                 inputLine[i] = line;
         for (i = 0; i < CHANNELS; i++) {
-            if (!(lbl_802A42B8.poll & (0x80000000 >> (24 + i))))
+            if (!(Si.poll & (0x80000000 >> (24 + i))))
                 continue;
             if (inputLine[i] == 0 || inputLine[i] + lines / 2 < line)
                 return;
@@ -189,8 +189,8 @@ static void SIInterruptHandler(short interrupt, Context* context) {
         for (i = 0; i < CHANNELS; i++)
             inputLine[i] = 0;
         for (i = 0; i < 4; i++)
-            if (lbl_803036B0[i])
-                lbl_803036B0[i](interrupt, context);
+            if (RDSTHandler[i])
+                RDSTHandler[i](interrupt, context);
     }
 }
 
@@ -217,14 +217,14 @@ int SIRegisterPollingHandler(InterruptHandler handler) {
     int i;
     int enabled = OSDisableInterrupts();
     for (i = 0; i < 4; i++) {
-        if (lbl_803036B0[i] == handler) {
+        if (RDSTHandler[i] == handler) {
             OSRestoreInterrupts(enabled);
             return 1;
         }
     }
     for (i = 0; i < 4; i++) {
-        if (lbl_803036B0[i] == 0) {
-            lbl_803036B0[i] = handler;
+        if (RDSTHandler[i] == 0) {
+            RDSTHandler[i] = handler;
             SIEnablePollingInterrupt(1);
             OSRestoreInterrupts(enabled);
             return 1;
@@ -239,10 +239,10 @@ int SIUnregisterPollingHandler(InterruptHandler handler) {
     int i;
     int enabled = OSDisableInterrupts();
     for (i = 0; i < 4; i++) {
-        if (lbl_803036B0[i] == handler) {
-            lbl_803036B0[i] = 0;
+        if (RDSTHandler[i] == handler) {
+            RDSTHandler[i] = 0;
             for (i = 0; i < 4; i++)
-                if (lbl_803036B0[i])
+                if (RDSTHandler[i])
                     break;
             if (i == 4)
                 SIEnablePollingInterrupt(0);
@@ -257,7 +257,7 @@ int SIUnregisterPollingHandler(InterruptHandler handler) {
 // Name from the official library, identified by use; not in the PS2 symbols.
 void SIInit() {
     lbl_80303510[0].channel = lbl_80303510[1].channel = lbl_80303510[2].channel = lbl_80303510[3].channel = NO_CHANNEL;
-    lbl_802A42B8.poll = 0;
+    Si.poll = 0;
     SISetSamplingRate(0);
     while (serialRegisters[SI_CONTROL] & 1)
         ;
@@ -278,17 +278,17 @@ static int __SITransfer(int channel, void* output, unsigned outputBytes, void* i
     unsigned status;
     TransferControl control;
     int enabled = OSDisableInterrupts();
-    if (lbl_802A42B8.channel != NO_CHANNEL) {
+    if (Si.channel != NO_CHANNEL) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
     status = serialRegisters[SI_STATUS];
     status &= 0x0F000000 >> (channel * 8);
     serialRegisters[SI_STATUS] = status;
-    lbl_802A42B8.channel = channel;
-    lbl_802A42B8.callback = callback;
-    lbl_802A42B8.inputBytes = inputBytes;
-    lbl_802A42B8.input = input;
+    Si.channel = channel;
+    Si.callback = callback;
+    Si.inputBytes = inputBytes;
+    Si.input = input;
     length = (outputBytes + 3) / 4;
     for (i = 0; i < length; i++)
         serialRegisters[SI_BUFFER + i] = ((unsigned*)output)[i];
@@ -334,9 +334,9 @@ unsigned SISetXY(unsigned lines, unsigned count) {
     poll = lines << 16;
     poll |= count << 8;
     enabled = OSDisableInterrupts();
-    lbl_802A42B8.poll &= ~0x03FFFF00;
-    lbl_802A42B8.poll |= poll;
-    poll = lbl_802A42B8.poll;
+    Si.poll &= ~0x03FFFF00;
+    Si.poll |= poll;
+    poll = Si.poll;
     serialRegisters[SI_POLL] = poll;
     OSRestoreInterrupts(enabled);
     return poll;
@@ -347,15 +347,15 @@ unsigned SIEnablePolling(unsigned poll) {
     int enabled;
     unsigned enable;
     if (poll == 0)
-        return lbl_802A42B8.poll;
+        return Si.poll;
     enabled = OSDisableInterrupts();
     poll >>= 24;
     enable = poll & 0xF0;
-    lbl_802A42B8.poll &= ~(enable >> 4);
+    Si.poll &= ~(enable >> 4);
     poll &= 0x03FFFFF0 | (enable >> 4);
     poll &= ~0x03FFFF00;
-    lbl_802A42B8.poll |= poll;
-    poll = lbl_802A42B8.poll;
+    Si.poll |= poll;
+    poll = Si.poll;
     serialRegisters[SI_STATUS] = 0x80000000;
     serialRegisters[SI_POLL] = poll;
     OSRestoreInterrupts(enabled);
@@ -366,13 +366,13 @@ unsigned SIEnablePolling(unsigned poll) {
 unsigned SIDisablePolling(unsigned poll) {
     int enabled;
     if (poll == 0)
-        return lbl_802A42B8.poll;
+        return Si.poll;
     enabled = OSDisableInterrupts();
     poll >>= 24;
     poll &= 0xF0;
-    poll = lbl_802A42B8.poll & ~poll;
+    poll = Si.poll & ~poll;
     serialRegisters[SI_POLL] = poll;
-    lbl_802A42B8.poll = poll;
+    Si.poll = poll;
     OSRestoreInterrupts(enabled);
     return poll;
 }
@@ -423,7 +423,7 @@ int SITransfer(int channel, void* output, unsigned outputBytes, void* input, uns
     long long now;
     long long fire;
     enabled = OSDisableInterrupts();
-    if (packet->channel != NO_CHANNEL || lbl_802A42B8.channel == channel) {
+    if (packet->channel != NO_CHANNEL || Si.channel == channel) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
@@ -431,7 +431,7 @@ int SITransfer(int channel, void* output, unsigned outputBytes, void* input, uns
     if (delay == 0)
         fire = now;
     else
-        fire = lbl_80303650[channel] + delay;
+        fire = XferTime[channel] + delay;
     if (now < fire) {
         delay = fire - now;
         OSSetAlarm(&lbl_80303590[channel], delay, AlarmHandler_800383E4);
@@ -460,7 +460,7 @@ static inline void callTypeCallbacks(int channel, unsigned type) {
     }
 }
 
-extern unsigned lbl_803205B8;
+extern unsigned __PADFixBits;
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 static void GetTypeCallback(int channel, unsigned error, Context*) {
@@ -471,11 +471,11 @@ static void GetTypeCallback(int channel, unsigned error, Context*) {
     unsigned id;
     lbl_802A42CC[channel] &= ~TYPE_BUSY;
     lbl_802A42CC[channel] |= error;
-    lbl_80303630[channel] = __OSGetSystemTime();
+    TypeTime[channel] = __OSGetSystemTime();
     type = lbl_802A42CC[channel];
     bit = 0x80000000 >> channel;
-    fix = lbl_803205B8 & bit;
-    lbl_803205B8 &= ~bit;
+    fix = __PADFixBits & bit;
+    __PADFixBits &= ~bit;
     if (error & 15 || (type & 0x18000000) != 0x08000000 || !(type & 0x80000000) || type & 0x04000000) {
         OSSetWirelessID(channel, 0);
         callTypeCallbacks(channel, lbl_802A42CC[channel]);
@@ -522,10 +522,10 @@ unsigned SIGetType(int channel) {
     long long elapsed;
     enabled = OSDisableInterrupts();
     type = lbl_802A42CC[channel];
-    elapsed = __OSGetSystemTime() - lbl_80303630[channel];
-    if (lbl_802A42B8.poll & (0x80 >> channel)) {
+    elapsed = __OSGetSystemTime() - TypeTime[channel];
+    if (Si.poll & (0x80 >> channel)) {
         if (type != NO_RESPONSE) {
-            lbl_80303630[channel] = __OSGetSystemTime();
+            TypeTime[channel] = __OSGetSystemTime();
             OSRestoreInterrupts(enabled);
             return type;
         }
@@ -538,13 +538,13 @@ unsigned SIGetType(int channel) {
     } else {
         type = lbl_802A42CC[channel] = TYPE_BUSY;
     }
-    lbl_80303630[channel] = __OSGetSystemTime();
+    TypeTime[channel] = __OSGetSystemTime();
     SITransfer(channel, &lbl_803205B4, 1, &lbl_802A42CC[channel], 3, GetTypeCallback, MICROSECONDS(65));
     OSRestoreInterrupts(enabled);
     return type;
 }
 
-unsigned lbl_803205B8;                              // wireless pads to pair again
+unsigned __PADFixBits;                              // wireless pads to pair again
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 unsigned SIGetTypeAsync(int channel, TypeCallback callback) {

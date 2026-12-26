@@ -10,7 +10,7 @@ void CVexxGameAllocator::Delete(void *pointer)
         unsigned int *header = static_cast<unsigned int *>(pointer);
         block -= allocator_header_size;
         if (header[-1] <= 256) {
-            Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv(lbl_802A79D8, block);
+            Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv(vexx_memory_pool, block);
         } else if (block) {
             delete[] block;
         }

@@ -23,12 +23,12 @@ struct SPULimits { int end[MAX_REGION_LIMITS]; };
 struct ARQRequest { unsigned char data[32]; };
 
 extern "C" {
-int lbl_802A6778 = 0;           // set after the first initialisation
-volatile int lbl_802A677C = 0;  // transfers to ARAM in progress
-volatile int lbl_802A6780 = 0;  // transfers from ARAM in progress
+int s_SPUMemoryInitialized = 0;           // set after the first initialisation
+volatile int s_TransfersToARAM = 0;  // transfers to ARAM in progress
+volatile int s_TransfersFromARAM = 0;  // transfers from ARAM in progress
 int NUM_BLOCKS;           // number of regions
-unsigned int lbl_8030B334;  // first free ARAM address
-unsigned int lbl_8030B338;  // free ARAM bytes
+unsigned int s_FirstFreeARAM;  // first free ARAM address
+unsigned int s_FreeARAMBytes;  // free ARAM bytes
 SPURegion lbl_8030B33C[4];
 ARQRequest lbl_8030B3AC;
 
@@ -49,13 +49,13 @@ void GCNTransferFromSPUDone__FPv(void*);
 // 0x8014358C (380 bytes): sets up the regions. limits is a zero-terminated list of region end addresses, or null.
 // Name INFERRED (not recovered): describes what the code does.
 void GCNInitSPUMemory__FPv(const SPULimits* limits) {
-    if (!lbl_802A6778) {
+    if (!s_SPUMemoryInitialized) {
         ARInit(0, 0);
         ARQInit();
-        int start = lbl_8030B334 = ARGetBaseAddress();
-        lbl_8030B338 = ARGetSize() - lbl_8030B334;
+        int start = s_FirstFreeARAM = ARGetBaseAddress();
+        s_FreeARAMBytes = ARGetSize() - s_FirstFreeARAM;
         NUM_BLOCKS = 0;
-        lbl_802A677C = 0;
+        s_TransfersToARAM = 0;
         while (limits && NUM_BLOCKS < MAX_REGION_LIMITS && limits->end[NUM_BLOCKS]) {
             lbl_8030B33C[NUM_BLOCKS].blockCount = 0;
             lbl_8030B33C[NUM_BLOCKS].unknown4 = 0;
@@ -73,9 +73,9 @@ void GCNInitSPUMemory__FPv(const SPULimits* limits) {
         lbl_8030B33C[NUM_BLOCKS].first = 0;
         lbl_8030B33C[NUM_BLOCKS].last = 0;
         lbl_8030B33C[NUM_BLOCKS].start = start;
-        lbl_8030B33C[NUM_BLOCKS].size = lbl_8030B338 - start;
+        lbl_8030B33C[NUM_BLOCKS].size = s_FreeARAMBytes - start;
         NUM_BLOCKS++;
-        lbl_802A6778 = 1;
+        s_SPUMemoryInitialized = 1;
     }
 }
 
@@ -166,33 +166,33 @@ void GCNFreeSPUMemory__FP6VAGMEM(unsigned int address) {
 // Counts one more transfer to ARAM. The end-of-transfer callback changes the count too, so interrupts are off.
 static inline void BeginTransfer() {
     int enabled = OSDisableInterrupts() != 0;
-    lbl_802A677C++;
+    s_TransfersToARAM++;
     OSRestoreInterrupts(enabled);
 }
 
 static inline void WaitForTransfers() {
     do {
         // wait for the interrupt
-    } while (lbl_802A677C);
+    } while (s_TransfersToARAM);
 }
 
 // 0x801439DC (200 bytes): copies main memory to ARAM, and waits for the end unless async is set
 // Name INFERRED (not recovered): describes what the code does.
 void GCNCopyToSPUMemory__FPvPvUii(void* source, void* destination, unsigned int length, int async) {
-    while (lbl_802A677C) continue;  // until the interrupt
+    while (s_TransfersToARAM) continue;  // until the interrupt
     BeginTransfer();
     DCStoreRange(source, length);
     ARQPostRequest(&lbl_8030B3AC, 0, 0, 1, source, destination, length, GCNTransferToSPUDone__FPv);
-    while (lbl_802A677C && !async) continue;  // until the interrupt
+    while (s_TransfersToARAM && !async) continue;  // until the interrupt
 }
 
 // 0x80143AA4 (144 bytes): copies ARAM to main memory and waits for the end
 // Name INFERRED (not recovered): describes what the code does.
 void GCNCopyFromSPUMemory__FPvPvUi(void* destination, void* source, unsigned int length) {
-    lbl_802A6780++;
+    s_TransfersFromARAM++;
     DCInvalidateRange(destination, length);
     ARQPostRequest(&lbl_8030B3AC, 0, 1, 1, source, destination, length, GCNTransferFromSPUDone__FPv);
-    while (lbl_802A6780) continue;  // until the interrupt
+    while (s_TransfersFromARAM) continue;  // until the interrupt
 }
 
 // 0x80143B34 (224 bytes): fills ARAM with one byte value
@@ -217,11 +217,11 @@ int PlatformReturnFreeAudioMem__Fv(int region) {
 
 // 0x80143C4C (20 bytes): end of a transfer to ARAM
 // Name INFERRED (not recovered): describes what the code does.
-void GCNTransferToSPUDone__FPv(void*) { lbl_802A677C--; }
+void GCNTransferToSPUDone__FPv(void*) { s_TransfersToARAM--; }
 
 // 0x80143C60 (20 bytes): end of a transfer from ARAM
 // Name INFERRED (not recovered): describes what the code does.
-void GCNTransferFromSPUDone__FPv(void*) { lbl_802A6780--; }
+void GCNTransferFromSPUDone__FPv(void*) { s_TransfersFromARAM--; }
 }
 
 // No code of the game reads these

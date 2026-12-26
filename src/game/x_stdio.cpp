@@ -132,7 +132,7 @@ SynchronizeFunc _STDIO_Synchronize = DUMMY_Synchronize;
 ResolveFileFunc _STDIO_ResolveFile = DUMMY_ResolveFile;
 FileExistsFunc _STDIO_FileExists = DUMMY_FileExists;
 
-StaticPendingReads lbl_8030AEF0;
+StaticPendingReads sAsyncReads;
 char s_Buf1[512];
 char s_SafetyPadding[28];
 char s_Buf2[512];
@@ -205,16 +205,16 @@ void DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii(const char* name, ReadCallback callbac
     read.user = user;
     read.size = count;
     ignore_arena_count(_STDIO_Read(file, read.data, count) / count);
-    lbl_8030AEF0.push_back(read);
+    sAsyncReads.push_back(read);
     _STDIO_Close(file);
 }
 }
 
 void DUMMY_Synchronize() {
     LocalPendingReads pending;
-    while (!lbl_8030AEF0.empty()) {
-        pending.push_back(lbl_8030AEF0.back());
-        lbl_8030AEF0.pop_back();
+    while (!sAsyncReads.empty()) {
+        pending.push_back(sAsyncReads.back());
+        sAsyncReads.pop_back();
     }
     while (!pending.empty()) {
         PendingRead read = pending.back();

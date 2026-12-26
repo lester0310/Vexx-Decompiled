@@ -14,7 +14,7 @@ extern "C" {
 float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
-int x_rand2__Fii(int low, int high);
+int x_irand__Fii(int low, int high);
 int x_strlen__FPCc(const char*);
 void* __nw__FUi(unsigned int);
 }
@@ -292,7 +292,7 @@ public:
 };
 
 extern const float lbl_80265C60;
-extern unsigned int lbl_80264DC8;
+extern unsigned int MAX_TEXTURES__8CPartDef;
 extern CDebug lbl_80309C00;
 
 extern "C" {
@@ -1045,7 +1045,7 @@ SwooshColor SetEdgeColor__7CSwooshFRC8CPosTypeUi(CSwoosh* self, const CPosType& 
 int TexturePick__7CSwooshFf(CSwoosh* self, float time) {
     int current = self->currentTexture;
     unsigned int count = self->definition->textureCount;
-    if (count == 0 || count > lbl_80264DC8) {
+    if (count == 0 || count > MAX_TEXTURES__8CPartDef) {
         Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Swoosh [%s] has invalid texture count",
                               self->definition->name);
         return -1;
@@ -1058,7 +1058,7 @@ int TexturePick__7CSwooshFf(CSwoosh* self, float time) {
         case 5:
         case 6:
         case 7:
-            return x_rand2__Fii(0, count - 1);
+            return x_irand__Fii(0, count - 1);
         case 0:
         case 2:
         case 4:
@@ -1088,7 +1088,7 @@ int TexturePick__7CSwooshFf(CSwoosh* self, float time) {
         break;
     case 6:
         if (frame != static_cast<unsigned int>(self->time176 * self->definition->texFps + self->startTexture)) {
-            texture = x_rand2__Fii(0, count - 1);
+            texture = x_irand__Fii(0, count - 1);
             break;
         }
         // Falls through.

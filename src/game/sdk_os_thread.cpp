@@ -124,13 +124,13 @@ void OSLoadContext(Context*);
 void OSClearContext(Context*);
 void __OSUnlockAllMutex(Thread*);
 
-ThreadQueue lbl_80302AB8[LOWEST_PRIORITY + 1];
+ThreadQueue RunQueue[LOWEST_PRIORITY + 1];
 Thread idleThread;
 Thread defaultThread;
 Context idleContext;
-volatile unsigned lbl_80320560;     // one bit for each priority with a ready thread
-volatile int lbl_80320564;          // a switch may be needed
-int lbl_80320568;                   // switching is off while positive
+volatile unsigned RunQueueBits;     // one bit for each priority with a ready thread
+volatile int RunQueueHint;          // a switch may be needed
+int Reschedule;                   // switching is off while positive
 
 void OSInitThreadQueue(ThreadQueue* queue);
 void OSWakeupThread(ThreadQueue* queue);
@@ -154,14 +154,14 @@ void __OSThreadInit() {
     thread->stackEnd = (unsigned*)0x80321580;
     *thread->stackEnd = 0xDEADBABE;
     currentThread = thread;
-    lbl_80320560 = 0;
-    lbl_80320564 = 0;
+    RunQueueBits = 0;
+    RunQueueHint = 0;
     for (priority = 0; priority <= LOWEST_PRIORITY; priority++)
-        OSInitThreadQueue(&lbl_80302AB8[priority]);
+        OSInitThreadQueue(&RunQueue[priority]);
     OSInitThreadQueue(&activeThreads);
     APPEND(&activeThreads, thread, activeLink)
     OSClearContext(&idleContext);
-    lbl_80320568 = 0;
+    Reschedule = 0;
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -173,7 +173,7 @@ Thread* OSGetCurrentThread() { return currentThread; }
 // Name from the official library, identified by use; not in the PS2 symbols.
 int OSDisableScheduler() {
     int enabled = OSDisableInterrupts();
-    int previous = lbl_80320568++;
+    int previous = Reschedule++;
     OSRestoreInterrupts(enabled);
     return previous;
 }
@@ -181,16 +181,16 @@ int OSDisableScheduler() {
 // Name from the official library, identified by use; not in the PS2 symbols.
 int OSEnableScheduler() {
     int enabled = OSDisableInterrupts();
-    int previous = lbl_80320568--;
+    int previous = Reschedule--;
     OSRestoreInterrupts(enabled);
     return previous;
 }
 
 static inline void makeReady(Thread* thread) {
-    thread->queue = &lbl_80302AB8[thread->priority];
+    thread->queue = &RunQueue[thread->priority];
     APPEND(thread->queue, thread, link)
-    lbl_80320560 |= 1u << (LOWEST_PRIORITY - thread->priority);
-    lbl_80320564 = 1;
+    RunQueueBits |= 1u << (LOWEST_PRIORITY - thread->priority);
+    RunQueueHint = 1;
 }
 
 // Every caller in the original calls this one, although it is no larger than makeReady.
@@ -200,7 +200,7 @@ static void UnsetRun(Thread* thread) {
     ThreadQueue* queue = thread->queue;
     REMOVE(queue, thread, link)
     if (queue->head == 0)
-        lbl_80320560 &= ~(1u << (LOWEST_PRIORITY - thread->priority));
+        RunQueueBits &= ~(1u << (LOWEST_PRIORITY - thread->priority));
     thread->queue = 0;
 }
 #pragma dont_inline reset
@@ -233,7 +233,7 @@ static Thread* SetEffectivePriority(Thread* thread, int priority) {
             return thread->mutex->owner;
         break;
     case THREAD_RUNNING:
-        lbl_80320564 = 1;
+        RunQueueHint = 1;
         thread->priority = priority;
         break;
     }
@@ -253,7 +253,7 @@ static inline void updatePriority(Thread* thread) {
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 static Thread* SelectThread(int yield) {
-    if (lbl_80320568 > 0)
+    if (Reschedule > 0)
         return 0;
     Context* context = OSGetCurrentContext();
     Thread* thread = OSGetCurrentThread();
@@ -262,7 +262,7 @@ static Thread* SelectThread(int yield) {
     if (thread) {
         if (thread->state == THREAD_RUNNING) {
             if (!yield) {
-                int ready = __cntlzw(lbl_80320560);
+                int ready = __cntlzw(RunQueueBits);
                 if (thread->priority <= ready)
                     return 0;
             }
@@ -274,23 +274,23 @@ static Thread* SelectThread(int yield) {
     }
 
     currentThread = 0;
-    if (lbl_80320560 == 0) {
+    if (RunQueueBits == 0) {
         OSSetCurrentContext(&idleContext);
         do {
             OSEnableInterrupts();
-            while (lbl_80320560 == 0)
+            while (RunQueueBits == 0)
                 ;
             OSDisableInterrupts();
-        } while (lbl_80320560 == 0);
+        } while (RunQueueBits == 0);
         OSClearContext(&idleContext);
     }
-    lbl_80320564 = 0;
-    int priority = __cntlzw(lbl_80320560);
-    ThreadQueue* queue = &lbl_80302AB8[priority];
+    RunQueueHint = 0;
+    int priority = __cntlzw(RunQueueBits);
+    ThreadQueue* queue = &RunQueue[priority];
     Thread* next;
     TAKE_FIRST(queue, next, link)
     if (queue->head == 0)
-        lbl_80320560 &= ~(1u << (LOWEST_PRIORITY - priority));
+        RunQueueBits &= ~(1u << (LOWEST_PRIORITY - priority));
     next->queue = 0;
     next->state = THREAD_RUNNING;
     currentThread = next;
@@ -301,7 +301,7 @@ static Thread* SelectThread(int yield) {
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __OSReschedule() {
-    if (lbl_80320564)
+    if (RunQueueHint)
         SelectThread(0);
 }
 
@@ -314,7 +314,7 @@ void OSCancelThread(Thread* thread) {
             UnsetRun(thread);
         break;
     case THREAD_RUNNING:
-        lbl_80320564 = 1;
+        RunQueueHint = 1;
         break;
     case THREAD_WAITING:
         REMOVE(thread->queue, thread, link)
@@ -372,7 +372,7 @@ int OSSuspendThread(Thread* thread) {
     if (previous == 0) {
         switch (thread->state) {
         case THREAD_RUNNING:
-            lbl_80320564 = 1;
+            RunQueueHint = 1;
             thread->state = THREAD_READY;
             break;
         case THREAD_READY:
@@ -399,7 +399,7 @@ void OSSleepThread(ThreadQueue* queue) {
     thread->state = THREAD_WAITING;
     thread->queue = queue;
     INSERT(queue, thread, link)
-    lbl_80320564 = 1;
+    RunQueueHint = 1;
     __OSReschedule();
     OSRestoreInterrupts(enabled);
 }

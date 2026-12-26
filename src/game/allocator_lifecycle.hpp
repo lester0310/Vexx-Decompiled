@@ -3,10 +3,10 @@
 #include "allocator_callbacks.hpp"
 #include "actor_list.hpp"
 extern void *_vexx_allocator;
-extern void (*lbl_802A6674)();
+extern void (*s_pTerminateFunction)();
 extern "C" {
 void BuildGameAllocator__Fv();
-void InstallVexxAllocators__Fv();
+void HandleFirstChanceGameInitialization__Fv();
 void BeginGameAllocators__Fv();
 void debug_print(const char *);
 void EndGameAllocators();

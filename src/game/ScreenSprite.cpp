@@ -6,7 +6,7 @@
 #include "game/render_counter.hpp"
 #include "game/screen_sprite.hpp"
 
-extern CRenderCounter lbl_8030AB0C;
+extern CRenderCounter QuagmireDrawCounter__13GameProfiling;
 
 struct Color : CScreenSprite::CColor {};
 
@@ -135,7 +135,7 @@ void CScreenSprite::Draw(HotPoint point, float x, float y, int index, float alph
     ComputeHotPointOffset(point, &offset);
     x += offset.x * drawnWidth;
     y += offset.y * drawnHeight;
-    lbl_8030AB0C += 2;
+    QuagmireDrawCounter__13GameProfiling += 2;
     _g_pMaterialManager->ActivateMaterial(m_textures[index].m_material, _g_Game->m_time, 0, 0);
     DRAW_SetMode__FUi(usesActiveView ? 0x05353333 : 0x05553333);
     if (m_isClamped) {

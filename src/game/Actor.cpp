@@ -112,7 +112,7 @@ extern const float lbl_80267CBC;  // 1.0
 extern const float lbl_80267CC0;  // 1.0
 extern const float lbl_80267CC4;  // 0.0
 
-extern char NoMotion_12675[];
+extern char NoAutoSpin_12689[];
 void __dt__9CAutoSpinFv(void*, int);
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 int x_stricmp__FPCcT0(const char*, const char*);
@@ -153,7 +153,7 @@ void push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CM
     MachineConnections*, CMachineConnection* const&);
 CMachineConnection** eraseConnection(MachineConnections*, CMachineConnection**);
 ActorRef* findDriver(ActorRef*, ActorRef*, const CActor* const&);
-ActorRef* fn_8023F010(ActorRef*, ActorRef*, const CActor* const&);  // a second copy of the same function
+ActorRef* find_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(ActorRef*, ActorRef*, const CActor* const&);  // a second copy of the same function
 ActorRef* eraseDriver(VectorOf<ActorRef>*, ActorRef*);
 }
 
@@ -178,7 +178,7 @@ struct NamesAllocator {
 struct Names {
     void Construct(const NamesAllocator& allocator)
         __asm__("__ct__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FRCQ25x_std38allocator_25CAnimationStreamFileNames_");
-    void Resize(unsigned int size, const CAnimationStreamFileNames& value) __asm__("fn_8023F1C8");
+    void Resize(unsigned int size, const CAnimationStreamFileNames& value) __asm__("resize__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUi25CAnimationStreamFileNames");
     void resize(unsigned int size) { Resize(size, CAnimationStreamFileNames()); }
     Names(unsigned int size) {
         Construct(NamesAllocator());
@@ -321,7 +321,7 @@ extern "C" {
 ParticlePlace firstParticle(void*, ...) __asm__("beginParticles");
 ParticlePlace lastParticle(void*, ...) __asm__("endParticles");
 void clearParticles(void*);
-void fn_8023EDA0(void*);
+void clear__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__Fv(void*);
 void RumblePlay__13CInputManagerFiiff(int player, int motor, float intensity);  // CInputManager::RumblePlay
 float Distance__10CCollisionCFv(const CCollision&);
 float x_frand__Fff(float low, float high);
@@ -357,16 +357,16 @@ struct UpdateState {
     vector3 m_push;         // 28: the direction
     float m_pushLength;     // 40
 };
-extern const vector3 s_noTurn __asm__("lbl_8030A008");
-extern UpdateState s_update __asm__("lbl_8030A014");
+extern const vector3 s_noTurn __asm__("ZeroRotations");
+extern UpdateState s_update __asm__("UpdateState");
 struct Cosine {
     Cosine(float angle) { m_value = x_cos__Ff(angle); }
     operator float() const { return m_value; }
 
     float m_value;
 };
-extern Cosine s_floorSlope __asm__("lbl_8030A040");  // the height of the normal of a floor
-extern Cosine s_steepSlope __asm__("lbl_8030A044");
+extern Cosine s_floorSlope __asm__("Cosine_SlopeToConsiderWall");  // the height of the normal of a floor
+extern Cosine s_steepSlope __asm__("Cosine_SlopeToConsiderCeiling");
 
 extern "C" {
 extern const float s_one __asm__("lbl_80267B88");
@@ -1020,7 +1020,7 @@ static inline void Activate(CActor* actor, int isActive) {
 }
 
 void CActor::Reset() {
-    if (m_rechargingLinkCauses) fn_8023EDA0(m_rechargingLinkCauses);
+    if (m_rechargingLinkCauses) clear__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__Fv(m_rechargingLinkCauses);
     if (FollowerOf(this)) EditFollower(this)->SetResetSoon(1);
     if (PlatformIn(this)) {
         MoveTo(this, PlatformIn(this)->m_start);
@@ -1341,7 +1341,7 @@ void CActor::AddChannelConnection(CMachineConnection* connection) {
             ActorRef* first = drivers.First();
             ActorRef* last = drivers.Last();
             const CActor* actor = this;
-            int isFound = fn_8023F010(first, last, actor) != driven->m_connections->m_channelDrivers.Last() ? 1 : 0;
+            int isFound = find_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(first, last, actor) != driven->m_connections->m_channelDrivers.Last() ? 1 : 0;
             if (!isFound) static_cast<ActorRefs&>(driven->m_connections->m_channelDrivers).push_back(SafeActor(this));
         }
     }
@@ -2300,8 +2300,8 @@ inline void CActor::SetRendered(int isRendered) {
     if (!isIndependent) SuppressParticles(!isRendered);
 }
 
-extern "C" inline void fn_800D3AE0() {
-    __dt__9CAutoSpinFv(NoMotion_12675, 2);
+extern "C" inline void __tcf_0_Actor_cpp() {
+    __dt__9CAutoSpinFv(NoAutoSpin_12689, 2);
 }
 
 // The sphere in the scale of the geometry

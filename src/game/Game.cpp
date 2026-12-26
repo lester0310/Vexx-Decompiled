@@ -78,8 +78,8 @@ struct RecoveryLevelArray { void* spare; char** begin; char** end; int size() co
 struct RecoveryGameLevels { char pad[8]; RecoveryLevelArray active; inline RecoveryLevelArray* levels() { return &active; } };
 struct RecoveryGamePending { char pad[24]; RecoveryLevelArray pending; inline RecoveryLevelArray* levels() { return &pending; } };
 extern "C" {
-int fn_800AD684(void*, int, int, int, int);
-int fn_800AD688(void*, int);
+int __ct__14CMemoryMonitorFiiii(void*, int, int, int, int);
+int __dt__14CMemoryMonitorFv(void*, int);
 }
 extern "C" {
 int HistoryItemValue__5CGameFUi(char*, void*);
@@ -182,7 +182,7 @@ extern "C" {
 void* __ct__17CActorModeDetailsFv(void*);
 }
 extern "C" {
-void InstallVexxAllocators__Fv();
+void HandleFirstChanceGameInitialization__Fv();
 }
 extern "C" {
 void CreatePredefinedCause__10CLinkCauseFPCc(void*);
@@ -311,8 +311,8 @@ void Install__15CPostProcessingFii(int, int);
 void Install__5CFontFv();
 void Install__21UncompressedAnimationFUiUi(unsigned, unsigned);
 void x_GetHeapLimits__FPPvPPv(int*, int*);
-void fn_801387C8();
-void fn_8013882C();
+void x_GetFirstFreeBlock__FPPvPiPi();
+void x_GetNextFreeBlock__FPvPPvPiPi();
 void fn_800AD6B8(void*, void (*)(), void (*)());
 void fn_800AD6B4(void*, int, int);
 void Update__13CInputManagerFv();
@@ -322,7 +322,7 @@ void fn_800AD6B0(void*, int, int, int, int, int);
 void Render__5CFontFPC6CLeveli(void*, int);
 void ENG_SetActiveView__FRC4view(void*);
 int ENG_GetPageFlipCount();
-void fn_800ABACC(void*, int);
+void SetFrame__16CMemoryHierarchyFUi(void*, int);
 void MoveOldBlocks__16CMemoryHierarchyFi(void*, int);
 void platform_post_remove();
 void Remove__5CFontFv();
@@ -367,7 +367,7 @@ int QuagMain__FiPPc(int, char**) {
     Install__21UncompressedAnimationFUiUi(32, 65536);
     int first, second;
     x_GetHeapLimits__FPPvPPv(&first, &second);
-    fn_800AD6B8(&lbl_803038D8, fn_801387C8, fn_8013882C);
+    fn_800AD6B8(&lbl_803038D8, x_GetFirstFreeBlock__FPPvPiPi, x_GetNextFreeBlock__FPvPPvPiPi);
     fn_800AD6B4(&lbl_803038D8, 1, 0);
     while (!lbl_802A4A10) {
         Update__13CInputManagerFv();
@@ -385,7 +385,7 @@ int QuagMain__FiPPc(int, char**) {
         ENG_EndRenderMode__Fv();
         ENG_SetActiveView__FRC4view(view);
         ENG_PageFlip__Fv();
-        fn_800ABACC(lbl_802A629C, ENG_GetPageFlipCount());
+        SetFrame__16CMemoryHierarchyFUi(lbl_802A629C, ENG_GetPageFlipCount());
         MoveOldBlocks__16CMemoryHierarchyFi(lbl_802A629C, 0);
     }
     if (_g_Game) {
@@ -411,26 +411,26 @@ int QuagMain__FiPPc(int, char**) {
 }
 
 extern "C" {
-// 0x8003FD80 (100 bytes): fn_8003FD80
-int fn_8003FD80(int mode, unsigned int kind) { if (kind == 65535) { if (mode) return fn_800AD684(&lbl_803038D8, 600, 3, -1, -1); else return fn_800AD688(&lbl_803038D8, 2); } return mode; }
+// 0x8003FD80 (100 bytes): __sinit_Game_cpp
+int __sinit_Game_cpp(int mode, unsigned int kind) { if (kind == 65535) { if (mode) return __ct__14CMemoryMonitorFiiii(&lbl_803038D8, 600, 3, -1, -1); else return __dt__14CMemoryMonitorFv(&lbl_803038D8, 2); } return mode; }
 }
 
 extern "C" {
 // 0x8003FDE4 (32 bytes): InstallGameAllocator__Fv
 // Name INFERRED (not recovered): describes what the code does.
 void InstallGameAllocator__Fv() {
-    InstallVexxAllocators__Fv();
+    HandleFirstChanceGameInitialization__Fv();
 }
 }
 
 extern "C" {
-// 0x8003FE04 (44 bytes): fn_8003FE04
-int fn_8003FE04() { return fn_8003FD80(1, 65535); }
+// 0x8003FE04 (44 bytes): _GLOBAL__I_Game_cpp
+int _GLOBAL__I_Game_cpp() { return __sinit_Game_cpp(1, 65535); }
 }
 
 extern "C" {
-// 0x8003FE30 (44 bytes): fn_8003FE30
-int fn_8003FE30() { return fn_8003FD80(0, 65535); }
+// 0x8003FE30 (44 bytes): _GLOBAL__D_Game_cpp
+int _GLOBAL__D_Game_cpp() { return __sinit_Game_cpp(0, 65535); }
 }
 
 extern "C" {
@@ -771,7 +771,7 @@ extern "C" {
 // 0x80040870 (1012 bytes): PushLevel__5CGameFRCQ25CGame18CLevelCreationInfo
 void FlushMemory__5CGameFv(void*);
 int x_TotalAllocatedBlocks__Fv();
-void fn_8005263C(void*, int);
+void SetAllocatedBlocksBefore__6CLevelFi(void*, int);
 char** find_PP6CLevel_P6CLevel___5x_stdFPP6CLevelPP6CLevelRCP6CLevel(char**, char**, char**);
 void platform_level_set_rendered(void*, int);
 void platform_level_moved(void*, int);
@@ -817,7 +817,7 @@ char* PushLevel__5CGameFRCQ25CGame18CLevelCreationInfo(char* self, const LevelCr
             int blocks = x_TotalAllocatedBlocks__Fv();
             Factory* factory = (Factory*)((GameLayout*)self)->vtable;
             level = factory[20].call(self + factory[20].offset, copy.name);
-            fn_8005263C(level, blocks);
+            SetAllocatedBlocksBefore__6CLevelFi(level, blocks);
             SetParentId__6CLevelFi(level, info->flags);
             created = 1;
         } else {
@@ -1177,7 +1177,7 @@ void RemoveEmptyLevels__5CGameFv(RecoveryGameLevels* self) {
 
 extern "C" {
 // 0x800417F8 (952 bytes): Update__5CGameFf
-extern int lbl_8030A9B4;
+extern int Miscellaneous__13DebugSettings;
 extern char m_joystick__13CInputManager[];
 char* Player__6CLevelCFi(char*, int);
 int JoystickIsActive__6CActorCFv(void*);
@@ -1213,7 +1213,7 @@ void Update__5CGameFf(char* self, float delta) {
     struct Action { short offset, pad; void (*call)(void*, int); };
     struct Update { short offset, pad; void (*call)(void*, float); };
     RecoveryGameLevels* game = (RecoveryGameLevels*)self;
-    if (lbl_8030A9B4 && currentLevel(game->levels()) && Player__6CLevelCFi(currentLevel(game->levels()), 0)
+    if (Miscellaneous__13DebugSettings && currentLevel(game->levels()) && Player__6CLevelCFi(currentLevel(game->levels()), 0)
         && playerActive(Player__6CLevelCFi(currentLevel(game->levels()), 0))
         && inputPressed(Joystick__6CActorFv(Player__6CLevelCFi(currentLevel(game->levels()), 0)))) {
         Action* table = (Action*)((GameLayout*)self)->vtable;
@@ -1663,7 +1663,7 @@ void DeleteLevel__5CGameFP6CLevel(void* game, void* object, int materials, int f
 extern "C" {
 // 0x80043114 (76 bytes): FlushMemory__5CGameFv
 extern char* _g_GameAllocator;
-void fn_800FECCC();
+void DeleteReserves__17CActorSpecialtiesFv();
 void Flush__21UncompressedAnimationFv();
 void FlushMemory__5CGameFv(void*) {
     struct Slot { short offset, pad; void (*call)(void*); };
@@ -1672,7 +1672,7 @@ void FlushMemory__5CGameFv(void*) {
         Slot* table = *(Slot**)allocator;
         table[5].call(allocator + table[5].offset);
     }
-    fn_800FECCC();
+    DeleteReserves__17CActorSpecialtiesFv();
     Flush__21UncompressedAnimationFv();
 }
 }
@@ -1811,7 +1811,7 @@ void* CreateActorModeDetails__5CGameCFv() {
 extern "C" {
 // 0x80043614 (80 bytes): CreateLevel__5CGameFPCc
 void* CreateLevel__5CGameFPCc(void*, void* a) {
-    int n = x_TotalAllocatedBlocks__Fv(); void* p = __ct__6CLevelFPCc(__nw__FUi(864), a); fn_8005263C(p, n); return p;
+    int n = x_TotalAllocatedBlocks__Fv(); void* p = __ct__6CLevelFPCc(__nw__FUi(864), a); SetAllocatedBlocksBefore__6CLevelFi(p, n); return p;
 }
 }
 
@@ -1858,8 +1858,8 @@ int NormalizePath__5CGameFRQ25x_std6string(char** str) {
 }
 
 extern "C" {
-// 0x800437CC (124 bytes): RemovePathLead__5CGameFRQ25x_std6string
-void RemovePathLead__5CGameFRQ25x_std6string(char** str) {
+// 0x800437CC (124 bytes): SimplifyPath__5CGameFRQ25x_std6string
+void SimplifyPath__5CGameFRQ25x_std6string(char** str) {
     RemovePathLead__5CGameFPc(str);
     if (*(int*)(*str - 8)) {
         char* p = x_data__Q25x_std6stringFv(str);
@@ -2230,8 +2230,8 @@ void* MakeDeity__FPCcPCcPCc(const char* a, const char* b, const char* c) {
 }
 
 extern "C" {
-// 0x80044488 (4 bytes): fn_80044488
-void fn_80044488() {
+// 0x80044488 (4 bytes): __sinit_GameAllocator_cpp
+void __sinit_GameAllocator_cpp() {
 }
 }
 

@@ -225,7 +225,7 @@ inline CauseGame* Game() { return reinterpret_cast<CauseGame*>(_g_Game); }
     return result;
 
 extern "C" {
-extern const CProperty m_MemberProperties__19CCollisionLinkCause[], lbl_8025CC10[], lbl_8025CC50[], lbl_8025CCB0[], m_MemberProperties__14CDropLinkCause[], lbl_8025C9D8[];
+extern const CProperty m_MemberProperties__19CCollisionLinkCause[], m_MemberProperties__27CRegionEntryOrExitLinkCause[], m_MemberProperties__21CEmbarkationLinkCause[], m_MemberProperties__22CActorSpawnedLinkCause[], m_MemberProperties__14CDropLinkCause[], m_MemberProperties__26CControllerButtonLinkCause[];
 extern const char lbl_8025CA6C[];  // "S"
 }
 

@@ -29,6 +29,7 @@ public:
     }
     virtual int GetChildCount() { return m_ChildCount; }
     virtual int GetEmittedCount() { return m_EmittedCount; }
+    // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
     CEmitShapeData* ShapeData() { return m_pShape; }
     virtual CActor* GetActor() { return m_SpawnVars.m_Actor; }
     virtual int IsFollowingActor() { return m_SpawnVars.m_Word4; }

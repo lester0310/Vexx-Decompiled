@@ -41,7 +41,7 @@ s32 VerifyID(CardControl* card) {
         return CARD_WRONG_ENCODING;
     random = *(s64*)&id->serial[12];
     settings = __OSLockSramEx();
-    channel = card - lbl_80300F00;
+    channel = card - __CARDBlock;
     for (i = 0; i < 12; i++) {
         random = (random * 1103515245 + 12345) >> 16;
         if (id->serial[i] != (u8)(settings->flashId[channel][i] + random)) {

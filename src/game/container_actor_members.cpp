@@ -136,19 +136,19 @@ void reserve__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone
 
 void reserve__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80224BCC(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80224CF0(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
+void insert__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUiUiRCQ26CLevel10CActorInfo(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
     self->insert(index, count, value);
 }
 
-void fn_80225038(x_std::vector<int>* self, unsigned int count, const int& source) {
+void resize__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUiQ26CLevel10CActorInfo(x_std::vector<int>* self, unsigned int count, const int& source) {
     int value = source;
     unsigned int length = self->size();
     if (count == 0)
         self->erase(0, length);
     else if (count > length)
-        fn_80224CF0(self, length, count - length, value);
+        insert__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUiUiRCQ26CLevel10CActorInfo(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -169,7 +169,8 @@ void reserve__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 float Distance__10CCollisionCFv(const float* self) { return self[5]; }
 
-State** fn_802256C0(State** self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+State** __pp__Q210CActorTree14CConstIteratorFv(State** self) {
     *self = (*self)->next;
     return self;
 }

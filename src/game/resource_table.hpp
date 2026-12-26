@@ -130,7 +130,7 @@ struct ResourceReceiver {
     void (*receive)(const char*, int, void*);  // 44
 };
 extern "C" {
-extern LoadBuffer* lbl_802A7E40;
+extern LoadBuffer* s_pFrameStore;
 void FrameStore_Create__Fv();
 extern void* (*_STDIO_Open)(const char*, const char*);
 extern int (*_STDIO_FileLength)(void*);
@@ -143,9 +143,9 @@ extern const char lbl_8025B0D8[];   // allocation tag
 struct LoadBuffer {
     SharedBuffer* buffer;
     static inline LoadBuffer* Get() {
-        if (!lbl_802A7E40)
+        if (!s_pFrameStore)
             FrameStore_Create__Fv();
-        return lbl_802A7E40;
+        return s_pFrameStore;
     }
     static inline const char* Data() {
         SharedBuffer* buffer = Get()->buffer;

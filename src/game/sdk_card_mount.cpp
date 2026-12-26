@@ -5,9 +5,9 @@
 #include "game/platform_card_types.hpp"
 
 extern "C" {
-u16 lbl_8031FE60 = 0xFFFF; // vendor of the cards the game accepts
-u32 lbl_802A05D0[8] = {0x2000, 0x4000, 0x8000, 0x10000, 0x20000, 0x40000, 0, 0}; // sector sizes
-u32 lbl_802A05F0[8] = {4, 8, 16, 32, 64, 128, 256, 512};                          // latencies
+u16 __CARDVendorID = 0xFFFF; // vendor of the cards the game accepts
+u32 SectorSizeTable[8] = {0x2000, 0x4000, 0x8000, 0x10000, 0x20000, 0x40000, 0, 0}; // sector sizes
+u32 LatencyTable[8] = {4, 8, 16, 32, 64, 128, 256, 512};                          // latencies
 void __CARDMountCallback(s32 channel, s32 result);
 void DoUnmount(s32 channel, s32 result);
 
@@ -16,7 +16,7 @@ void DoUnmount(s32 channel, s32 result);
 int IsCard(u32 id) {
     u32 size;
     s32 sectorSize;
-    if ((id & 0xFFFF0000) && (id != 0x80000004 || lbl_8031FE60 == 0xFFFF))
+    if ((id & 0xFFFF0000) && (id != 0x80000004 || __CARDVendorID == 0xFFFF))
         return 0;
     if (id & 3)
         return 0;
@@ -32,7 +32,7 @@ int IsCard(u32 id) {
     default:
         return 0;
     }
-    sectorSize = lbl_802A05D0[(id & 0x3800) >> 11];
+    sectorSize = SectorSizeTable[(id & 0x3800) >> 11];
     if (sectorSize == 0)
         return 0;
     if ((size * 1024 * 1024 / 8) / sectorSize < 8)
@@ -52,7 +52,7 @@ s32 CARDProbeEx(s32 channel, s32* size, s32* sectorSize) {
         return CARD_FATAL;
     if (gameChoice & 0x80)
         return CARD_NO_CARD;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     enabled = OSDisableInterrupts();
     probe = EXIProbeEx(channel);
     if (probe == -1) {
@@ -77,7 +77,7 @@ s32 CARDProbeEx(s32 channel, s32* size, s32* sectorSize) {
         if (size)
             *size = (s32)(id & 0xFC);
         if (sectorSize)
-            *sectorSize = lbl_802A05D0[(id & 0x3800) >> 11];
+            *sectorSize = SectorSizeTable[(id & 0x3800) >> 11];
         result = CARD_READY;
     } else {
         result = CARD_WRONG_DEVICE;
@@ -98,7 +98,7 @@ s32 DoMount(s32 channel) {
     u8 checkSum;
     int step;
     u16 vendorId;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (card->mountStep == 0) {
         if (EXIGetID(channel, 0, &id) == 0)
             result = CARD_NO_CARD;
@@ -110,9 +110,9 @@ s32 DoMount(s32 channel) {
             goto error;
         card->cardId = id;
         card->size = (u16)(id & 0xFC);
-        card->sectorSize = lbl_802A05D0[(id & 0x3800) >> 11];
+        card->sectorSize = SectorSizeTable[(id & 0x3800) >> 11];
         card->blockCount = (u16)((card->size * 1024 * 1024 / 8) / card->sectorSize);
-        card->latency = lbl_802A05F0[(id & 0x700) >> 8];
+        card->latency = LatencyTable[(id & 0x700) >> 8];
         result = __CARDClearStatus(channel);
         if (result < 0)
             goto error;
@@ -154,7 +154,7 @@ s32 DoMount(s32 channel) {
             settings = __OSLockSramEx();
             vendorId = *(u16*)settings->flashId[channel];
             __OSUnlockSramEx(0);
-            if (lbl_8031FE60 == 0xFFFF || vendorId != lbl_8031FE60) {
+            if (__CARDVendorID == 0xFFFF || vendorId != __CARDVendorID) {
                 result = CARD_WRONG_DEVICE;
                 goto error;
             }
@@ -183,7 +183,7 @@ error:
 void __CARDMountCallback(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     switch (result) {
     case CARD_READY:
         if (++card->mountStep < 7) {
@@ -219,7 +219,7 @@ s32 CARDMountAsync(s32 channel, void* workArea, CardCallback detachCallback, Car
         return CARD_FATAL;
     if (gameChoice & 0x80)
         return CARD_NO_CARD;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     enabled = OSDisableInterrupts();
     if (card->result == CARD_BUSY) {
         OSRestoreInterrupts(enabled);
@@ -258,7 +258,7 @@ s32 CARDMountAsync(s32 channel, void* workArea, CardCallback detachCallback, Car
 void DoUnmount(s32 channel, s32 result) {
     CardControl* card;
     int enabled;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     enabled = OSDisableInterrupts();
     if (card->attached) {
         EXISetExiCallback(channel, 0);

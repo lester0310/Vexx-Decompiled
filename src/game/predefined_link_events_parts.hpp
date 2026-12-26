@@ -445,7 +445,7 @@ public:
     char unknown716[20];
     int m_hasBranches;         // 736
 };
-extern CLightning::CList lbl_8030A060;  // CLightning::instances
+extern CLightning::CList m_LightningManager__10CLightning;  // CLightning::instances
 
 // The library that plays the sounds
 struct AAA_PARM_NAME {

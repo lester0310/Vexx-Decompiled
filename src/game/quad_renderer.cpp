@@ -4,7 +4,7 @@
 #include "game/platform_game_varargs.hpp"
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-int lbl_802A7E50 __attribute__((aligned(8))) = 0;
+int s_QuadCount __attribute__((aligned(8))) = 0;
 int g_ParticleRenderHelper = 1;
 float lbl_802A7E58 = 1.3f;  // no code of the game reads it
 
@@ -71,7 +71,7 @@ void RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(QuadRenderer* sel
         }
         DRAW_SetMode__FUi(0x5335335);
         GXSetZMode(1, 6, 0);
-        lbl_802A7E50 = 0;
+        s_QuadCount = 0;
     }
 }
 
@@ -84,7 +84,7 @@ void RenderParticleList__FPv(PortalQuad* first) {
     for (quad = first; quad; quad = quad->next) count++;
     if (count) {
         for (quad = first; quad; quad = quad->next) {
-            lbl_802A7E50++;
+            s_QuadCount++;
             if (blend != (quad->flags & 7)) blend = quad->flags & 7;
             if (quad->flags & 8) {
                 RenderSimples__11CEmitSimpleFv(quad->texture);

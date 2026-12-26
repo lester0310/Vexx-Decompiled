@@ -170,7 +170,7 @@ int CSnuffle::BounceAndDamagePlayerOnCollision() const {
 
 // 0x801E0F68 (92 bytes)
 int CSnuffle::DoAttack() {
-    int mode = x_rand2__Fii(0, 1) == 0 ? 20 : 19;
+    int mode = x_irand__Fii(0, 1) == 0 ? 20 : 19;
     return SetMode(mode);
 }
 

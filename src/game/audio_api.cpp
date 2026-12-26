@@ -71,7 +71,7 @@ public:
 };
 
 extern AudioDriver* DriverPointer __asm__("DriverPointer__11AudioDriver");
-extern "C" char lbl_802A678C[];
+extern "C" char m_IRXPath__11AudioDriver[];
 extern "C" void MyExtractPath__FPCUcPUc(const char* path, char* result);
 
 static inline bool HasDriver() { return DriverPointer != 0; }
@@ -225,7 +225,7 @@ int AAA_Get3dListenerValue(AAA_THREE_D_LISTENER* listener) {
 }
 
 void AAA_InitializeHelperAppPath(const char* path) {
-    MyExtractPath__FPCUcPUc(path, lbl_802A678C);
+    MyExtractPath__FPCUcPUc(path, m_IRXPath__11AudioDriver);
 }
 
 int AAA_InitializePS2Treefile(char* path) {

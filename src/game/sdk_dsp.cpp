@@ -5,7 +5,7 @@
 #include "game/platform_dsp_types.hpp"
 
 extern "C" {
-int lbl_80320360; // the library is set up
+int __DSP_init_flag; // the library is set up
 
 // 0x80020A18: tells if the DSP has not read the last mail
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -32,7 +32,7 @@ void DSPInit() {
     int enabled;
     u16 control;
     __DSP_debug_printf("DSPInit(): Build Date: %s %s\n", "Dec 17 2001", "18:25:00");
-    if (lbl_80320360 == 1)
+    if (__DSP_init_flag == 1)
         return;
     enabled = OSDisableInterrupts();
     __OSSetInterruptHandler(7, __DSPHandler);
@@ -43,17 +43,17 @@ void DSPInit() {
     control = dspInterface[5];
     control = (u16)(control & ~0xAC);
     dspInterface[5] = control;
-    lbl_8032037C = 0;
-    lbl_80320388 = 0;
-    lbl_80320380 = 0;
-    lbl_80320384 = 0;
-    lbl_80320360 = 1;
+    __DSP_tmp_task = 0;
+    __DSP_curr_task = 0;
+    __DSP_last_task = 0;
+    __DSP_first_task = 0;
+    __DSP_init_flag = 1;
     OSRestoreInterrupts(enabled);
 }
 
 // 0x80020B1C
 // Name from the official library, identified by use; not in the PS2 symbols.
-int DSPCheckInit() { return lbl_80320360; }
+int DSPCheckInit() { return __DSP_init_flag; }
 
 // 0x80020B24
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -64,7 +64,7 @@ void DSPReset() {
     control = dspInterface[5];
     control = (u16)((control & ~0xA8) | 0x801);
     dspInterface[5] = control;
-    lbl_80320360 = 0;
+    __DSP_init_flag = 0;
     OSRestoreInterrupts(enabled);
 }
 
@@ -93,7 +93,7 @@ DspTask* DSPAddTask(DspTask* task) {
     task->state = 0;
     task->flags = 1;
     OSRestoreInterrupts(enabled);
-    if (task == lbl_80320384)
+    if (task == __DSP_first_task)
         __DSP_boot_task(task);
     return task;
 }
@@ -113,16 +113,16 @@ static inline void interruptDsp() {
 DspTask* DSPAssertTask(DspTask* task) {
     int enabled;
     enabled = OSDisableInterrupts();
-    if (lbl_80320388 == task) {
-        lbl_80320378 = task;
-        lbl_80320374 = 1;
+    if (__DSP_curr_task == task) {
+        __DSP_rude_task = task;
+        __DSP_rude_task_pending = 1;
         OSRestoreInterrupts(enabled);
         return task;
     }
-    if (task->priority < lbl_80320388->priority) {
-        lbl_80320378 = task;
-        lbl_80320374 = 1;
-        if (lbl_80320388->state == 1)
+    if (task->priority < __DSP_curr_task->priority) {
+        __DSP_rude_task = task;
+        __DSP_rude_task_pending = 1;
+        if (__DSP_curr_task->state == 1)
             interruptDsp();
         OSRestoreInterrupts(enabled);
         return task;

@@ -98,7 +98,7 @@ void __dt__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadB
         __builtin_delete(self);
 }
 
-int CGame__PreviousLevelName(const int* self) { return self[4]; }
+int size__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__CFv(const int* self) { return self[4]; }
 
 x_std::list<int>::iterator begin__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv(x_std::list<int>* self) { return self->begin(); }
 

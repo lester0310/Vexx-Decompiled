@@ -39,7 +39,7 @@ void Load__8x_bitmapFPv(x_bitmap*, x_bitmap*);
 void SetPixelPointer__8x_bitmapFPv(x_bitmap*, char* pixels);
 void VRAM_Register__FR8x_bitmap(x_bitmap*);  // makes the texture known to the graphics chip
 void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);
-void* fn_8012D2A4(void*, int size, int, int, int);
+void* __ct__27CAuxDefraggingMemoryManagerFiPFR14CMemoryManagerPvUi_vPvi(void*, int size, int, int, int);
 CMemoryManager* __ct__16CMemoryHierarchyFP14CMemoryManagerP14CMemoryManageri(void*, CMemoryManager*, void*, int size);
 void RegisterTextureResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* gResourceMemoryHeap;
@@ -135,12 +135,13 @@ CPAKFileData* CTextureResourceManager::LoadAndParsePAKFile(char* path, unsigned 
 CTextureResourceManager::CTexturePAKFileData::~CTexturePAKFileData() { FreeMemory(); }
 
 extern "C" {
-void fn_800AD304() { lbl_802A629C->Slot56(); }
+// Name INFERRED (not recovered): describes what the code does.
+void MoveBlocksToAuxMemory__Fv() { lbl_802A629C->Slot56(); }
 
 }
 
 void CTextureResourceManager::Install() {
-    lbl_802A62A0 = fn_8012D2A4(__nw__FUi(68), 0x700000, 0, 0, 0);
+    lbl_802A62A0 = __ct__27CAuxDefraggingMemoryManagerFiPFR14CMemoryManagerPvUi_vPvi(__nw__FUi(68), 0x700000, 0, 0, 0);
     lbl_802A629C = __ct__16CMemoryHierarchyFP14CMemoryManagerP14CMemoryManageri(__nw__FUi(68), gResourceMemoryHeap, lbl_802A62A0, 0x6C0000);
     _gTextureResourceManager = new CTextureResourceManager(*lbl_802A629C);
     _gTextureResourceManager->m_release = RegisterTextureResource__21CResourceCacheManagerFUi;
@@ -193,9 +194,11 @@ x_bitmap* CTextureResourceManager::LookUp(unsigned int index) {
 
 extern "C" {
 // The next functions are the methods of a small class that x_files calls for textures. INFERRED
-void fn_800AD684() {}
+// Name INFERRED (not recovered): describes what the code does.
+void __ct__14CMemoryMonitorFiiii() {}
 
-void fn_800AD688(void* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__14CMemoryMonitorFv(void* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }

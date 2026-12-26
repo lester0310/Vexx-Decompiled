@@ -24,7 +24,7 @@ char* x_strcpy__FPcPCc(char* to, const char* from);
 unsigned int x_strlen__FPCc(const char* text);
 void x_memcpy_pointer(void* to, const void* from, int size);
 void* x_memset__FPvii(void* to, int value, int size);
-unsigned int fn_8023DA3C(unsigned int value);
+unsigned int ToBigEndian__FUi(unsigned int value);
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_Seek)(void* stream, int offset, int origin);
 extern int (*_STDIO_Read)(void* stream, void* to, int size);  // read
@@ -378,7 +378,7 @@ inline int Iff::chunkLength() {
 }
 
 inline const char* Iff::u32ToString(unsigned int id) {
-    id = fn_8023DA3C(id);
+    id = ToBigEndian__FUi(id);
     str_428[0] = id;
     str_428[1] = id >> 8;
     str_428[2] = id >> 16;

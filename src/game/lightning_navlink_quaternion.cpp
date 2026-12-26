@@ -176,7 +176,7 @@ bool IsLoaded__27TResourceManager_8x_bitmap_CFUi(ResourceTable* self, unsigned i
 
 bool FindResource__27TResourceManager_8x_bitmap_CFPCc(const void* self, const char* name) { return ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(name, self) != -1; }
 
-Item60* fn_8022F07C(const Item60* from, const Item60* end, Item60* to) {
+Item60* copy_P17CBaseTextureStage_P17CBaseTextureStage___5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage(const Item60* from, const Item60* end, Item60* to) {
     for (; from != end; ++to, ++from)
         *to = *from;
     return to;

@@ -10,7 +10,7 @@ extern const char lbl_80287A04[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80287A30[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80287A4C[] = "Filename not saved in release builds.";
 
-int x_rand2__Fii(int low, int high);
+int x_irand__Fii(int low, int high);
 void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction");
 void ClearSteps(VectorOf<CBaseVexxAI::CStep>*) __asm__("clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
 void __sinit_JinxedMiniGameAI_cpp(int construct, int priority);
@@ -37,7 +37,7 @@ int CJinxedMiniGameAI::GetUpFromStun() {
     CActor* player = m_body;
     const float shortest = 0.45f;
     if (player && static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->IsPlayerStunned(player) && ModeTimeOf(player) > shortest
-        && x_rand2__Fii(0, 29) == 0) {
+        && x_irand__Fii(0, 29) == 0) {
         VectorOf<CStep>& steps = m_steps;
         if (steps.HasItems())
             ClearSteps(&steps);

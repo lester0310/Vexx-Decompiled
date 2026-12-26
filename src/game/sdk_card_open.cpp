@@ -30,7 +30,7 @@ int __CARDCompareFileName(CardEntry* entry, const char* name) {
 s32 __CARDAccess(CardControl* card, CardEntry* entry) {
     if (entry->gameName[0] == 0xFF)
         return CARD_NO_FILE;
-    if (card->diskId == &lbl_80301120
+    if (card->diskId == &__CARDDiskNone
         || (memcmp(entry->gameName, card->diskId->gameName, 4) == 0
             && memcmp(entry->company, card->diskId->company, 2) == 0))
         return CARD_READY;

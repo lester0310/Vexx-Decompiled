@@ -86,7 +86,7 @@ struct BitInStream {
 template<class T> inline void* createArray(MemoryPool* pool, unsigned count, const char* file, int line) {
     unsigned size = count * sizeof(T);
     void* handle = pool->allocate(size, file, line);
-    if (!CPrecisePathFollower__IsEmpty(pool)) *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(pool) += size;
+    if (!empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv(pool)) *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(pool) += size;
     T* items = (T*)pool->resolve(handle);
     for (unsigned i = 0; i < count; ++i) new (&items[i]) T;
     return handle;

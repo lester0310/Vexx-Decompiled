@@ -101,7 +101,7 @@ public:
 
 extern "C" {
 extern const JoystickState m_joystick__13CInputManager[];
-extern CDebugI lbl_80309C01;
+extern CDebugI Neil;
 void printValueAt(CDebugI&, const char*, float x, float y, ...) __asm__("sym_CDebugI_PrintToScreen_802269B0");
 
 int isPressed(const void* actions, int action) __asm__("JustStarted__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction");

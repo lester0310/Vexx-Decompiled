@@ -28,8 +28,8 @@ struct FollowSpeed {
 };
 
 extern "C" {
-extern FollowSpeed lbl_8030A0DC;
-extern char lbl_80309C0C[];              // CDebugI
+extern FollowSpeed FreeFollowCamBehParameters;
+extern char Bruce[];              // CDebugI
 void PrintToScreen(void* debug, const char* format, float x, float y, ...) __asm__("fn_print_to_screen");
 }
 
@@ -88,16 +88,16 @@ void CCameraPathBehavior::UpdateFOLLOW_ACTOR(float) {
     float distance = velocity.Length();
     const float backwards = -7.5f;
     const float fastest = 10.0f;
-    if (distance < lbl_8030A0DC.m_nearest)
+    if (distance < FreeFollowCamBehParameters.m_nearest)
         speed = backwards;
-    else if (distance < lbl_8030A0DC.m_near)
+    else if (distance < FreeFollowCamBehParameters.m_near)
         ; // near enough: stay
-    else if (distance < lbl_8030A0DC.m_far)
-        speed = (distance - lbl_8030A0DC.m_near) / (lbl_8030A0DC.m_far - lbl_8030A0DC.m_near) * fastest;
+    else if (distance < FreeFollowCamBehParameters.m_far)
+        speed = (distance - FreeFollowCamBehParameters.m_near) / (FreeFollowCamBehParameters.m_far - FreeFollowCamBehParameters.m_near) * fastest;
     else
         speed = fastest;
     SetLength(velocity, speed);
-    PrintToScreen(lbl_80309C0C, "Vel:%6.3f", 10.0f, 300.0f, speed);
+    PrintToScreen(Bruce, "Vel:%6.3f", 10.0f, 300.0f, speed);
     if (!m_physics)
         AddPhysics();
     m_physics->m_velocity = velocity;

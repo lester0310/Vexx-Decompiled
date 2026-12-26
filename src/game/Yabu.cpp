@@ -82,12 +82,12 @@ void UseGroundInfo__6CActorFi(CActor*, int);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int number, matrix4& matrix);
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3& velocity, const vector3& way, float time, float gravity);
 int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(const CActor* player);                // is its mode one of 38 to 40?
-void fn_8019BE10(CActor* player, CActor* target);     // the player runs to the actor
-void fn_8019BF50(CActor* player, CActor* target);
+void MakeAI__20CVexxJumpingCinemaAIFP13CPlayerObjectP6CActor(CActor* player, CActor* target);     // the player runs to the actor
+void MakeAI__17CVexxYabuCinemaAIFP13CPlayerObjectP6CActor(CActor* player, CActor* target);
 void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
 void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // stops the function of the bone. INFERRED
 void DeactivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts it. INFERRED
-void fn_802256C0(CActor**);           // the next actor of the level
+void __pp__Q210CActorTree14CConstIteratorFv(CActor**);           // the next actor of the level
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
 matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("__amu__7matrix4FRC7matrix4");
 }
@@ -226,7 +226,7 @@ inline CActor* FirstActor(const CLevel* level) {
 struct LevelActors {
     LevelActors(CActor* first) : m_actor(first) {}
     bool HasMore() const { return m_actor != 0; }
-    void operator++() { fn_802256C0(&m_actor); }
+    void operator++() { __pp__Q210CActorTree14CConstIteratorFv(&m_actor); }
     CActor* operator*() const { return m_actor; }
 
     CActor* m_actor;
@@ -235,7 +235,7 @@ inline bool IsNamed(const CActor* actor, const char* name) { return x_strcmp__FP
 
 CStaticActorRef CBaseYabu::m_pCitadelRegion;
 
-extern "C" const CProperty lbl_80281FC4[] = {
+extern "C" const CProperty MemberProperties__Q26Bosses9CBaseYabu[] = {
     {0, 0, 0, 0},
 };
 
@@ -268,7 +268,7 @@ const CActorModeInfoList* CBaseYabu::ModeHierarchy() const {
 // 0x801BCB74 (104 bytes)
 int CBaseYabu::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_80281FC4) != 0)
+    if (parser.GetProperty(this, MemberProperties__Q26Bosses9CBaseYabu) != 0)
         parsed = 1;
     else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;
@@ -309,7 +309,7 @@ void CBaseYabu::Begin() {
     }
 }
 
-extern "C" const CProperty lbl_8028206C[] = {
+extern "C" const CProperty MemberProperties__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith[] = {
     {0, 0, 0, 0},
 };
 
@@ -375,7 +375,7 @@ void CBaseNormalYabu::CBaseYabuShadowWraith::HandleSuccessfulAttack() {}
 // 0x801BCC3C (104 bytes)
 int CBaseNormalYabu::CBaseYabuShadowWraith::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_8028206C) != 0)
+    if (parser.GetProperty(this, MemberProperties__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith) != 0)
         parsed = 1;
     else if (CBaseShadowWraith::ParseProperty(parser) != 0)
         parsed = 1;
@@ -602,7 +602,7 @@ void CBaseNormalYabu::CYabuShadowWraith::AdvanceFlankMode(float) {
     if (ModeTime() > longest) SetMode(4);
 }
 
-extern "C" const CProperty lbl_8028213C[] = {
+extern "C" const CProperty MemberProperties__Q26Bosses15CBaseNormalYabu[] = {
     {0, 0, 0, 0},
 };
 
@@ -769,7 +769,7 @@ CBaseNormalYabu::~CBaseNormalYabu() {}
 // 0x801BD7A8 (148 bytes)
 int CBaseNormalYabu::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_8028213C) != 0)
+    if (parser.GetProperty(this, MemberProperties__Q26Bosses15CBaseNormalYabu) != 0)
         parsed = 1;
     else if (CBaseYabu::ParseProperty(parser) != 0)
         parsed = 1;
@@ -891,15 +891,15 @@ void CBaseNormalYabu::GetReappearPoint(vector3& point) {
             own = i;
         }
     }
-    target = target + x_rand2__Fii(-1, 1);
+    target = target + x_irand__Fii(-1, 1);
     target = WrapPoint(target);
     if (target == own) {
-        target += (x_rand2__Fii(0, 1) == 0) ? -1 : 1;
+        target += (x_irand__Fii(0, 1) == 0) ? -1 : 1;
         target = WrapPoint(target);
     }
     if (target == m_point) {
         if (m_summonsLeft <= 0 && m_roundsDone == m_rounds - 1) {
-            int sign = (x_rand2__Fii(0, 1) == 0) ? 1 : -1;
+            int sign = (x_irand__Fii(0, 1) == 0) ? 1 : -1;
             target += sign;
             target = WrapPoint(target);
             if (target == own) {
@@ -1455,7 +1455,7 @@ void CNormalYabu1::HandleHey(CActor& caller, CActor* other, const char* message,
                 m_fightIsInHistory = 1;
             }
         } else if (x_strcmp__FPCcT0(message, MAKE_PLAYER_RUN) == 0) {
-            fn_8019BE10(Player(this), m_yourMom.Get());
+            MakeAI__20CVexxJumpingCinemaAIFP13CPlayerObjectP6CActor(Player(this), m_yourMom.Get());
             caller.End();
         }
     }
@@ -1484,7 +1484,7 @@ void CNormalYabu1::HandleSummonDefeat() {
     unknown1637 = 1;
     CPlayerFields* player = static_cast<CPlayerFields*>(static_cast<CActor*>(Player(this)));
     if (IsEmptyList(&player->m_inhibitors) != 1) player->HandleMessage(this, 7, 0, 0);
-    fn_8019BF50(player, m_pCitadelRegion());
+    MakeAI__17CVexxYabuCinemaAIFP13CPlayerObjectP6CActor(player, m_pCitadelRegion());
     m_isDefeated = 1;
 }
 
@@ -2045,7 +2045,7 @@ void CMonsterYabu::Update(float time) {
             if (Mode(this) == 4 || Mode(this) == 7) {
                 if (FlatDistanceSquaredToPlayer(this) <= MAX_SLAP_ATTACK_DISTANCE_SQUARED && m_playerAngle.Angle() > 1.5707964f) {
                     if (m_quickTurns <= 0) {
-                        if (PreviousMode(this) != 29 && x_rand2__Fii(0, 99) <= 59) {
+                        if (PreviousMode(this) != 29 && x_irand__Fii(0, 99) <= 59) {
                             m_isCharging = 1;
                             ++m_quickTurns;
                         }
@@ -2195,7 +2195,7 @@ int CMonsterYabu::AttemptAttack() {
     if (HitStunLeft(player) < 0.0001f) {
         float distance = FlatDistanceSquared(this, player);
         if (m_firePeriod.IsOver() || IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(player)) {
-            if (HealthOf(this) < weak && (HealthOf(this) < 2.0f || x_rand2__Fii(0, 1) == 0)) m_repeats = 4;
+            if (HealthOf(this) < weak && (HealthOf(this) < 2.0f || x_irand__Fii(0, 1) == 0)) m_repeats = 4;
             return DoFireballAttack();
         }
         if (!m_isAlmostDead) {
@@ -2205,7 +2205,7 @@ int CMonsterYabu::AttemptAttack() {
         if (distance < MIN_SLAP_ATTACK_DISTANCE_SQUARED + 1.0f) return SetMode(7);
         if (ModeId() != 7) {
             static float jumpDistance = Square(7.0f);
-            if (distance < jumpDistance && x_rand2__Fii(0, 99) <= 19 && m_playerAngle.Angle() < 0.7853982f
+            if (distance < jumpDistance && x_irand__Fii(0, 99) <= 19 && m_playerAngle.Angle() < 0.7853982f
                 && Velocity(player).LengthSquared() > Square(2.0f)) {
                 // Jumps over the player, when it lands inside the citadel.
                 vector3 jump = player->Position();
@@ -2706,7 +2706,7 @@ void CMonsterYabu::AdvanceJumpTurnMode(float) {
         SetMode(26);
     } else if (m_attacksNext != 0) {
         m_attacksNext = 0;
-        switch (x_rand2__Fii(0, 1)) {
+        switch (x_irand__Fii(0, 1)) {
         case 0:
             if (AttemptSlapAttack(0.3926991f)) return;
             break;
@@ -2718,7 +2718,7 @@ void CMonsterYabu::AdvanceJumpTurnMode(float) {
         }
         SetMode(4);
     } else if (m_isCharging != 0) {
-        if (x_rand2__Fii(0, 1) == 0) {
+        if (x_irand__Fii(0, 1) == 0) {
             if (AttemptSlapAttack(0.7853982f)) return;
         } else {
             if (AttemptStabAttack()) return;
@@ -3237,7 +3237,7 @@ void CNormalYabu2::EnterReappearMode() {
         position.y = m_startPosition.y;
         SetPosition(position);
     } else {
-        m_pillar = FindPillar(m_pillars, m_pillars[x_rand2__Fii(0, m_pillars.Size() - 1)]);
+        m_pillar = FindPillar(m_pillars, m_pillars[x_irand__Fii(0, m_pillars.Size() - 1)]);
         const vector3& position = PositionOf(m_pillar->second);
         SetPosition(position);
         m_pillarPoint->SetPosition(position);

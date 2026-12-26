@@ -17,18 +17,18 @@ struct Request {
 typedef void (*RequestCallback)(u32 request);
 
 extern "C" {
-Request* lbl_80320690;           // first urgent request
-Request* lbl_80320694;           // last urgent request
-Request* lbl_80320698;           // first normal request
-Request* lbl_8032069C;           // last normal request
+Request* __ARQRequestQueueHi;           // first urgent request
+Request* __ARQRequestTailHi;           // last urgent request
+Request* __ARQRequestQueueLo;           // first normal request
+Request* __ARQRequestTailLo;           // last normal request
 int lbl_803206A0; // INFERRED: nothing reads it; retail leaves room for it here
 int lbl_803206A4; // INFERRED: nothing reads it; retail leaves room for it here
-Request* lbl_803206A8;           // urgent request in progress
-Request* lbl_803206AC;           // normal request in progress
-RequestCallback lbl_803206B0;    // callback of the urgent request
-RequestCallback lbl_803206B4;    // callback of the normal request
-u32 lbl_803206B8;                // bytes sent at a time for a normal request
-int lbl_803206BC;                // initialized
+Request* __ARQRequestPendingHi;           // urgent request in progress
+Request* __ARQRequestPendingLo;           // normal request in progress
+RequestCallback __ARQCallbackHi;    // callback of the urgent request
+RequestCallback __ARQCallbackLo;    // callback of the normal request
+u32 __ARQChunkSize;                // bytes sent at a time for a normal request
+int __ARQ_init_flag;                // initialized
 
 void* ARRegisterDMACallback(void (*callback)());
 void ARStartDMA(u32 type, u32 mainAddress, u32 audioAddress, u32 length);
@@ -36,25 +36,25 @@ void ARStartDMA(u32 type, u32 mainAddress, u32 audioAddress, u32 length);
 // 0x8014F8D4: send the next part of the normal queue
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __ARQServiceQueueLo() {
-    if (lbl_803206AC == 0 && lbl_80320698) {
-        lbl_803206AC = lbl_80320698;
-        lbl_80320698 = lbl_80320698->next;
+    if (__ARQRequestPendingLo == 0 && __ARQRequestQueueLo) {
+        __ARQRequestPendingLo = __ARQRequestQueueLo;
+        __ARQRequestQueueLo = __ARQRequestQueueLo->next;
     }
-    if (lbl_803206AC) {
-        if (lbl_803206AC->length <= lbl_803206B8) {
-            if (lbl_803206AC->type == 0)
-                ARStartDMA(lbl_803206AC->type, lbl_803206AC->source, lbl_803206AC->destination, lbl_803206AC->length);
+    if (__ARQRequestPendingLo) {
+        if (__ARQRequestPendingLo->length <= __ARQChunkSize) {
+            if (__ARQRequestPendingLo->type == 0)
+                ARStartDMA(__ARQRequestPendingLo->type, __ARQRequestPendingLo->source, __ARQRequestPendingLo->destination, __ARQRequestPendingLo->length);
             else
-                ARStartDMA(lbl_803206AC->type, lbl_803206AC->destination, lbl_803206AC->source, lbl_803206AC->length);
-            lbl_803206B4 = lbl_803206AC->callback;
-        } else if (lbl_803206AC->type == 0) {
-            ARStartDMA(lbl_803206AC->type, lbl_803206AC->source, lbl_803206AC->destination, lbl_803206B8);
+                ARStartDMA(__ARQRequestPendingLo->type, __ARQRequestPendingLo->destination, __ARQRequestPendingLo->source, __ARQRequestPendingLo->length);
+            __ARQCallbackLo = __ARQRequestPendingLo->callback;
+        } else if (__ARQRequestPendingLo->type == 0) {
+            ARStartDMA(__ARQRequestPendingLo->type, __ARQRequestPendingLo->source, __ARQRequestPendingLo->destination, __ARQChunkSize);
         } else {
-            ARStartDMA(lbl_803206AC->type, lbl_803206AC->destination, lbl_803206AC->source, lbl_803206B8);
+            ARStartDMA(__ARQRequestPendingLo->type, __ARQRequestPendingLo->destination, __ARQRequestPendingLo->source, __ARQChunkSize);
         }
-        lbl_803206AC->length -= lbl_803206B8;
-        lbl_803206AC->source += lbl_803206B8;
-        lbl_803206AC->destination += lbl_803206B8;
+        __ARQRequestPendingLo->length -= __ARQChunkSize;
+        __ARQRequestPendingLo->source += __ARQChunkSize;
+        __ARQRequestPendingLo->destination += __ARQChunkSize;
     }
 }
 
@@ -63,47 +63,47 @@ void __ARQServiceQueueLo() {
 void __ARQCallbackHack(u32) {}
 
 static inline void SendUrgent() {
-    if (lbl_80320690) {
-        if (lbl_80320690->type == 0)
-            ARStartDMA(lbl_80320690->type, lbl_80320690->source, lbl_80320690->destination, lbl_80320690->length);
+    if (__ARQRequestQueueHi) {
+        if (__ARQRequestQueueHi->type == 0)
+            ARStartDMA(__ARQRequestQueueHi->type, __ARQRequestQueueHi->source, __ARQRequestQueueHi->destination, __ARQRequestQueueHi->length);
         else
-            ARStartDMA(lbl_80320690->type, lbl_80320690->destination, lbl_80320690->source, lbl_80320690->length);
-        lbl_803206B0 = lbl_80320690->callback;
-        lbl_803206A8 = lbl_80320690;
-        lbl_80320690 = lbl_80320690->next;
+            ARStartDMA(__ARQRequestQueueHi->type, __ARQRequestQueueHi->destination, __ARQRequestQueueHi->source, __ARQRequestQueueHi->length);
+        __ARQCallbackHi = __ARQRequestQueueHi->callback;
+        __ARQRequestPendingHi = __ARQRequestQueueHi;
+        __ARQRequestQueueHi = __ARQRequestQueueHi->next;
     }
 }
 
 // 0x8014F9D8: a transfer ended
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __ARQInterruptServiceRoutine() {
-    if (lbl_803206B0) {
-        lbl_803206B0((u32)lbl_803206A8);
-        lbl_803206A8 = 0;
-        lbl_803206B0 = 0;
-    } else if (lbl_803206B4) {
-        lbl_803206B4((u32)lbl_803206AC);
-        lbl_803206AC = 0;
-        lbl_803206B4 = 0;
+    if (__ARQCallbackHi) {
+        __ARQCallbackHi((u32)__ARQRequestPendingHi);
+        __ARQRequestPendingHi = 0;
+        __ARQCallbackHi = 0;
+    } else if (__ARQCallbackLo) {
+        __ARQCallbackLo((u32)__ARQRequestPendingLo);
+        __ARQRequestPendingLo = 0;
+        __ARQCallbackLo = 0;
     }
     SendUrgent();
-    if (lbl_803206A8 == 0)
+    if (__ARQRequestPendingHi == 0)
         __ARQServiceQueueLo();
 }
 
 // 0x8014FAA4: start the queue
 // Name from the official library, identified by use; not in the PS2 symbols.
 void ARQInit() {
-    if (lbl_803206BC == 1)
+    if (__ARQ_init_flag == 1)
         return;
-    lbl_80320690 = lbl_80320698 = 0;
-    lbl_803206B8 = 0x1000;
+    __ARQRequestQueueHi = __ARQRequestQueueLo = 0;
+    __ARQChunkSize = 0x1000;
     ARRegisterDMACallback(__ARQInterruptServiceRoutine);
-    lbl_803206A8 = 0;
-    lbl_803206AC = 0;
-    lbl_803206B0 = 0;
-    lbl_803206B4 = 0;
-    lbl_803206BC = 1;
+    __ARQRequestPendingHi = 0;
+    __ARQRequestPendingLo = 0;
+    __ARQCallbackHi = 0;
+    __ARQCallbackLo = 0;
+    __ARQ_init_flag = 1;
 }
 
 // 0x8014FB0C: add a request
@@ -123,23 +123,23 @@ void ARQPostRequest(Request* request, u32 owner, u32 type, u32 priority, u32 sou
     int enabled = OSDisableInterrupts();
     switch (priority) {
     case 0:
-        if (lbl_80320698)
-            lbl_8032069C->next = request;
+        if (__ARQRequestQueueLo)
+            __ARQRequestTailLo->next = request;
         else
-            lbl_80320698 = request;
-        lbl_8032069C = request;
+            __ARQRequestQueueLo = request;
+        __ARQRequestTailLo = request;
         break;
     case 1:
-        if (lbl_80320690)
-            lbl_80320694->next = request;
+        if (__ARQRequestQueueHi)
+            __ARQRequestTailHi->next = request;
         else
-            lbl_80320690 = request;
-        lbl_80320694 = request;
+            __ARQRequestQueueHi = request;
+        __ARQRequestTailHi = request;
         break;
     }
-    if (lbl_803206A8 == 0 && lbl_803206AC == 0) {
+    if (__ARQRequestPendingHi == 0 && __ARQRequestPendingLo == 0) {
         SendUrgent();
-        if (lbl_803206A8 == 0)
+        if (__ARQRequestPendingHi == 0)
             __ARQServiceQueueLo();
     }
     OSRestoreInterrupts(enabled);

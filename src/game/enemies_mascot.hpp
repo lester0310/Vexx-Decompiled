@@ -319,7 +319,7 @@ float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
 float x_acos__Ff(float);
 float x_atan2__Fff(float, float);
-int x_rand2__Fii(int, int);
+int x_irand__Fii(int, int);
 Vec3 WorldDirection__6CActorCFRC7vector3(const MascotActor*, const Vec3&);
 Vec3 ForwardInWorld__6CActorCFv(const MascotActor*);
 void printValue(CDebugI&, const char*, ...) __asm__("sym_CDebugI_PrintToScreen_80255BA8");

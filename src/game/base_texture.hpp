@@ -50,7 +50,7 @@ inline x_bitmap* CBaseTexture::ReadyBitmap(int index) {
         else
             bitmap = handles[index].Get();
     }
-    if (bitmap && bitmap->textureId == -1 && !lbl_802A4AD4)
+    if (bitmap && bitmap->textureId == -1 && !g_bDontDoThatStupidRegisterDammit)
         VRAM_Register__FR8x_bitmap(bitmap);
     return bitmap;
 }

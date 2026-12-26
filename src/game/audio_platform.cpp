@@ -54,16 +54,16 @@ struct Reverb {
 extern "C" {
 
 extern void* _g_Game;
-char* lbl_802A68A0 = 0;         // buffers of the stereo streams
-char* lbl_802A68A4 = 0;         // buffers of the mono streams
-unsigned int lbl_802A68A8 = 0;  // stereo buffers in use, one bit for each
-unsigned int lbl_802A68AC = 0;  // mono buffers in use
-unsigned int lbl_802A68B0 = 2;  // number of stereo buffers
-unsigned int lbl_802A68B4 = 3;  // number of mono buffers
-int lbl_802A68B8 = 0;           // is the sound hardware started?
+char* s_pStereoStreamBuffers = 0;         // buffers of the stereo streams
+char* s_pMonoStreamBuffers = 0;         // buffers of the mono streams
+unsigned int s_StereoBuffersInUse = 0;  // stereo buffers in use, one bit for each
+unsigned int s_MonoBuffersInUse = 0;  // mono buffers in use
+unsigned int s_StereoBufferCount = 2;  // number of stereo buffers
+unsigned int s_MonoBufferCount = 3;  // number of mono buffers
+int gbHWInitialized = 0;           // is the sound hardware started?
 int gbListenerChanged = 0;
-int lbl_802A68C0 = 125;           // largest pan value of the hardware
-int lbl_802A68C4 = 2;           // smallest pan value
+int s_MaxHardwarePan = 125;           // largest pan value of the hardware
+int s_MinHardwarePan = 2;           // smallest pan value
 int lbl_802A68C8 = 0;             // the reverb is running
 int lbl_802A68CC = 0;             // no code of the game uses this number and the next one
 int lbl_802A68D0 = 0;
@@ -148,8 +148,8 @@ inline unsigned int RoundUp32(unsigned int size) { return (size + 31) & ~31; }
 // The pan of the hardware for a pan value from -1 to 1.
 inline int HardwarePan(float pan) {
     int position = static_cast<int>(pan * 64.0f + 64.0f);
-    if (position < lbl_802A68C4) position = lbl_802A68C4;
-    if (position > lbl_802A68C0) position = lbl_802A68C0;
+    if (position < s_MinHardwarePan) position = s_MinHardwarePan;
+    if (position > s_MaxHardwarePan) position = s_MaxHardwarePan;
     return position;
 }
 
@@ -241,7 +241,7 @@ extern int (*_STDIO_AsyncLoad)(const char*, int (*)(void*, int, int), int, unsig
 extern int (*_STDIO_Synchronize)();                                                               // services the reads
 
 extern int lbl_802A6890;             // the number of the last asynchronous read
-extern int lbl_8030AA00;             // shows the streams on the screen
+extern int SoundProfileSettings__13DebugSettings;             // shows the streams on the screen
 // The memory of the platform's part of the sound system
 static char fName[256];                   // the last name that BuildFileName made
 static int lbl_8030B500[5];               // the objects that own the stream buffers
@@ -252,11 +252,11 @@ static Reverb lbl_8030B5C0 __attribute__((aligned(32)));
 // INFERRED: the 32 bytes behind each buffer; retail leaves them free
 static char lbl_8030B720[0x8000 + 32] __attribute__((aligned(32)));  // the data of the even channels of a stream
 static char lbl_80313740[0x8000 + 32] __attribute__((aligned(32)));  // the data of the odd channels
-extern volatile int lbl_8031FF80;           // the heap of the operating system
+extern volatile int __OSCurrHeap;           // the heap of the operating system
 
 unsigned int PlatformReturnFreeAudioMem__Fv(int region);
-void fn_8024E544(AudioTime*, int seconds);
-void fn_8024E54C(AudioTime*, int milliseconds);
+void SetSeconds__9AudioTimeFi(AudioTime*, int seconds);
+void SetMilliseconds__9AudioTimeFi(AudioTime*, int milliseconds);
 
 void* OSAllocFromHeap(int, unsigned int);    // OSAllocFromHeap
 void OSFreeToHeap(int, void*);            // OSFreeToHeap
@@ -333,33 +333,33 @@ char* GetFreeStreamBuffer__Fiii(int size, int channels, int id) {
     unsigned int i;
     if (size > LARGEST_STREAM_HALF) return 0;
     if (channels == 2) {
-        for (i = 0; i < lbl_802A68B0 && !buffer; i++) {
-            if (!(lbl_802A68A8 & (1 << i))) {
-                lbl_802A68A8 |= 1 << i;
-                buffer = lbl_802A68A0 + i * STEREO_BUFFER_SIZE;
+        for (i = 0; i < s_StereoBufferCount && !buffer; i++) {
+            if (!(s_StereoBuffersInUse & (1 << i))) {
+                s_StereoBuffersInUse |= 1 << i;
+                buffer = s_pStereoStreamBuffers + i * STEREO_BUFFER_SIZE;
                 lbl_8030B500[i] = id;
             }
         }
         if (!buffer) {
             LogWarning__5CGameFPCce(_g_Game, "\n*** Stereo stream overflow trying to play sound: %i! ***");
-            LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 1: %s ***", lbl_802A68A8 & 1 ? "Used" : "Empty");
-            LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 2: %s ***", lbl_802A68A8 & 2 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 1: %s ***", s_StereoBuffersInUse & 1 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 2: %s ***", s_StereoBuffersInUse & 2 ? "Used" : "Empty");
             LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 1 IID: %i ***", lbl_8030B500[0]);
             LogWarning__5CGameFPCce(_g_Game, "*** Stereo stream 2 IID: %i ***\n", lbl_8030B500[1]);
         }
     } else if (channels == 1) {
-        for (i = 0; i < lbl_802A68B4 && !buffer; i++) {
-            if (!(lbl_802A68AC & (1 << i))) {
-                lbl_802A68AC |= 1 << i;
-                buffer = lbl_802A68A4 + i * MONO_BUFFER_SIZE;
-                lbl_8030B500[lbl_802A68B0 + i] = id;
+        for (i = 0; i < s_MonoBufferCount && !buffer; i++) {
+            if (!(s_MonoBuffersInUse & (1 << i))) {
+                s_MonoBuffersInUse |= 1 << i;
+                buffer = s_pMonoStreamBuffers + i * MONO_BUFFER_SIZE;
+                lbl_8030B500[s_StereoBufferCount + i] = id;
             }
         }
         if (!buffer) {
             LogWarning__5CGameFPCce(_g_Game, "\n*** Mono stream overflow trying to play sound: %i! ***");
-            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 1: %s ***", lbl_802A68AC & 1 ? "Used" : "Empty");
-            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 2: %s ***", lbl_802A68AC & 2 ? "Used" : "Empty");
-            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 3: %s ***", lbl_802A68AC & 4 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 1: %s ***", s_MonoBuffersInUse & 1 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 2: %s ***", s_MonoBuffersInUse & 2 ? "Used" : "Empty");
+            LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 3: %s ***", s_MonoBuffersInUse & 4 ? "Used" : "Empty");
             LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 1 IID: %i ***", lbl_8030B500[2]);
             LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 2 IID: %i ***", lbl_8030B500[3]);
             LogWarning__5CGameFPCce(_g_Game, "*** Mono stream 3 IID: %i ***\n", lbl_8030B500[4]);
@@ -371,18 +371,18 @@ char* GetFreeStreamBuffer__Fiii(int size, int channels, int id) {
 // 0x801480C0 (332 bytes): gives a stream buffer back
 // Name INFERRED (not recovered): describes what the code does.
 void ReleaseStreamBuffer__FPc(char* buffer) {
-    if (buffer >= lbl_802A68A0 && buffer < lbl_802A68A0 + lbl_802A68B0 * STEREO_BUFFER_SIZE) {
-        for (unsigned int i = 0; i < lbl_802A68B0; i++) {
-            if (buffer >= lbl_802A68A0 + i * STEREO_BUFFER_SIZE && buffer < lbl_802A68A0 + (i + 1) * STEREO_BUFFER_SIZE) {
-                lbl_802A68A8 &= ~(1 << i);
+    if (buffer >= s_pStereoStreamBuffers && buffer < s_pStereoStreamBuffers + s_StereoBufferCount * STEREO_BUFFER_SIZE) {
+        for (unsigned int i = 0; i < s_StereoBufferCount; i++) {
+            if (buffer >= s_pStereoStreamBuffers + i * STEREO_BUFFER_SIZE && buffer < s_pStereoStreamBuffers + (i + 1) * STEREO_BUFFER_SIZE) {
+                s_StereoBuffersInUse &= ~(1 << i);
                 lbl_8030B500[i] = -1;
             }
         }
-    } else if (buffer >= lbl_802A68A4 && buffer < lbl_802A68A4 + lbl_802A68B4 * MONO_BUFFER_SIZE) {
-        for (unsigned int i = 0; i < lbl_802A68B4; i++) {
-            if (buffer >= lbl_802A68A4 + i * MONO_BUFFER_SIZE && buffer < lbl_802A68A4 + (i + 1) * MONO_BUFFER_SIZE) {
-                lbl_802A68AC &= ~(1 << i);
-                lbl_8030B500[lbl_802A68B0 + i] = -1;
+    } else if (buffer >= s_pMonoStreamBuffers && buffer < s_pMonoStreamBuffers + s_MonoBufferCount * MONO_BUFFER_SIZE) {
+        for (unsigned int i = 0; i < s_MonoBufferCount; i++) {
+            if (buffer >= s_pMonoStreamBuffers + i * MONO_BUFFER_SIZE && buffer < s_pMonoStreamBuffers + (i + 1) * MONO_BUFFER_SIZE) {
+                s_MonoBuffersInUse &= ~(1 << i);
+                lbl_8030B500[s_StereoBufferCount + i] = -1;
             }
         }
     }
@@ -424,7 +424,7 @@ int ChooseInstanceCopy__FP13AudioInstance(AudioInstance* instance) {
 // 0x8014D284: memory of the operating system heap for the reverb
 // Name INFERRED (not recovered): describes what the code does.
 inline void* AllocateReverbMemory__Fi(int size) {
-    void* memory = OSAllocFromHeap(lbl_8031FF80, size);
+    void* memory = OSAllocFromHeap(__OSCurrHeap, size);
     if (!memory) {
         x_printf__FPCce("Sound memory overrun on alloc of %i bytes. Please shrink the size of x_memory's heap.\n", size);
         memory = SystemAllocate(size);
@@ -434,7 +434,7 @@ inline void* AllocateReverbMemory__Fi(int size) {
 
 // 0x8014D2EC
 // Name INFERRED (not recovered): describes what the code does.
-inline void FreeReverbMemory__FPv(void* memory) { OSFreeToHeap(lbl_8031FF80, memory); }
+inline void FreeReverbMemory__FPv(void* memory) { OSFreeToHeap(__OSCurrHeap, memory); }
 
 // 0x8014D318: the hardware took the voice away
 // Name INFERRED (not recovered): describes what the code does.
@@ -714,13 +714,13 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
 
 // 0x80148EC0 (360 bytes): starts the sound hardware
 int PlatformInitializeSound__FiPv(int, const char*) {
-    if (lbl_802A68B8) return -1;
-    lbl_802A68B8 = 1;
-    for (unsigned int i = 0; i < lbl_802A68B0 + lbl_802A68B4; i++) lbl_8030B500[i] = -1;
-    lbl_802A68A8 = 0;
-    lbl_802A68AC = 0;
-    lbl_802A68A0 = static_cast<char*>(SystemAllocate(lbl_802A68B0 * STEREO_BUFFER_SIZE));
-    lbl_802A68A4 = static_cast<char*>(SystemAllocate(lbl_802A68B4 * MONO_BUFFER_SIZE));
+    if (gbHWInitialized) return -1;
+    gbHWInitialized = 1;
+    for (unsigned int i = 0; i < s_StereoBufferCount + s_MonoBufferCount; i++) lbl_8030B500[i] = -1;
+    s_StereoBuffersInUse = 0;
+    s_MonoBuffersInUse = 0;
+    s_pStereoStreamBuffers = static_cast<char*>(SystemAllocate(s_StereoBufferCount * STEREO_BUFFER_SIZE));
+    s_pMonoStreamBuffers = static_cast<char*>(SystemAllocate(s_MonoBufferCount * MONO_BUFFER_SIZE));
     AIInit(0);
     AXInit();
     MIXInit();
@@ -742,12 +742,12 @@ int PlatformInitializeSound__FiPv(int, const char*) {
 // 0x8014D410: stops the sound hardware
 inline int PlatformAbortSound__FPv(int) {
     int result = 0;
-    if (lbl_802A68B8) {
-        lbl_802A68B8 = 0;
-        if (lbl_802A68A0) x_free__FPv(lbl_802A68A0);
-        lbl_802A68A0 = 0;
-        if (lbl_802A68A4) x_free__FPv(lbl_802A68A4);
-        lbl_802A68A4 = 0;
+    if (gbHWInitialized) {
+        gbHWInitialized = 0;
+        if (s_pStereoStreamBuffers) x_free__FPv(s_pStereoStreamBuffers);
+        s_pStereoStreamBuffers = 0;
+        if (s_pMonoStreamBuffers) x_free__FPv(s_pMonoStreamBuffers);
+        s_pMonoStreamBuffers = 0;
         if (lbl_802A68C8) {
             AXFXReverbStdShutdown(&lbl_8030B5C0);
             AXRegisterAuxACallback(0, 0);
@@ -763,7 +763,7 @@ inline int PlatformAbortSound__FPv(int) {
 inline void PlatformPumpSoundHardware__Fv() {
     gbListenerChanged = 0;
     _STDIO_Synchronize();
-    if (lbl_8030AA00 > 0) {
+    if (SoundProfileSettings__13DebugSettings > 0) {
         x_printfxy__FiiPCce(1, 19, "Stereo Stream [1]: %i", lbl_8030B500[0]);
         x_printfxy__FiiPCce(1, 20, "Stereo Stream [2]: %i", lbl_8030B500[1]);
         x_printfxy__FiiPCce(1, 21, "Mono Stream [1]: %i", lbl_8030B500[2]);
@@ -1054,9 +1054,9 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
                 if (header->flags & ITEM_HAS_PAN) value = instance->parms3D->position.y;
                 if (header->Is3D()) value = voices->pan->front;
                 int position = static_cast<int>(value * 64.0f + 64.0f);
-                if (position < lbl_802A68C4) position = lbl_802A68C4;
-                if (position > lbl_802A68C0) position = lbl_802A68C0;
-                if (AudioDriver::DriverPointer->speakers <= 1) position = lbl_802A68C0;
+                if (position < s_MinHardwarePan) position = s_MinHardwarePan;
+                if (position > s_MaxHardwarePan) position = s_MaxHardwarePan;
+                if (AudioDriver::DriverPointer->speakers <= 1) position = s_MaxHardwarePan;
                 bool enabled = OSDisableInterrupts();
                 for (j = 0; j < count; j++) {
                     if (voice[j].hardware) MIXSetSPan(voice[j].hardware, position);
@@ -2126,8 +2126,8 @@ inline void PlatformUpdateTime__FP11AudioDriver(AudioDriver*) {
     int seconds = int(time);
     short milliseconds = short((time - float(seconds)) * 1000.0f);
     AudioTime* now = &AudioDriver::m_FrameTime;
-    fn_8024E544(now, seconds);
-    fn_8024E54C(now, milliseconds);
+    SetSeconds__9AudioTimeFi(now, seconds);
+    SetMilliseconds__9AudioTimeFi(now, milliseconds);
 }
 
 // 0x8014DB44
@@ -2338,8 +2338,8 @@ int InstancePan__FP13AudioInstance(AudioInstance* instance) {
     VoiceInterface* voices = Voices(instance);
     if (instance->object->header.Is3D()) pan += voices->pan->side;
     int value = int(pan * 64.0f + 64.0f);
-    if (value < lbl_802A68C4) value = lbl_802A68C4;
-    if (value > lbl_802A68C0) value = lbl_802A68C0;
+    if (value < s_MinHardwarePan) value = s_MinHardwarePan;
+    if (value > s_MaxHardwarePan) value = s_MaxHardwarePan;
     return value;
 }
 
@@ -2352,9 +2352,9 @@ int InstanceSurroundPan__FP13AudioInstance(AudioInstance* instance) {
     if (flags & ITEM_IS_3D) front = voices->pan->front;
     if (flags & ITEM_HAS_PAN) front = instance->parms3D->position.y;
     int value = int(front * 64.0f + 64.0f);
-    if (value < lbl_802A68C4) value = lbl_802A68C4;
-    if (value > lbl_802A68C0) value = lbl_802A68C0;
-    if (AudioDriver::DriverPointer->speakers <= 1) value = lbl_802A68C0;
+    if (value < s_MinHardwarePan) value = s_MinHardwarePan;
+    if (value > s_MaxHardwarePan) value = s_MaxHardwarePan;
+    if (AudioDriver::DriverPointer->speakers <= 1) value = s_MaxHardwarePan;
     return value;
 }
 

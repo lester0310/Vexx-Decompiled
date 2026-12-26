@@ -437,10 +437,10 @@ extern Data_lbl_8031ED54 lbl_8031ED54;
 extern Data_lbl_8031ED60 lbl_8031ED60;
 extern Data__g_pFogManager* _g_pFogManager;
 extern Data__g_pMaterialManager* _g_pMaterialManager;
-extern Data_lbl_802A7E40* lbl_802A7E40;
+extern Data_lbl_802A7E40* s_pFrameStore;
 extern int lbl_8031ED5C;
 extern int lbl_8031ED68;
-extern struct RibbonSource* lbl_8031ED70;
+extern struct RibbonSource* s_pCurrentSwoosh;
 void sym_CMeshResource___ct(Argument0_fn_801FA5A4*);
 void ENG_SetAlphaBlendEnable__Fi(int);
 void sym_dl__19CGameClassAllocatorPv(void*);
@@ -1228,7 +1228,7 @@ void GetW2VMatrix__4viewFR7matrix4(view*, WorldMatrix&);
 unsigned int GXGetTexBufferSize(unsigned short, unsigned short, int, unsigned char, unsigned char);
 void GXInitTexObj(void*, void*, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(void*, int, int, float, float, float, unsigned char, unsigned char, int);
-void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
+void DRAW_ClearScreen__Fiiiffiiiiii(int, int, int, float, float, int, int, int, int, int, int);
 void GXLoadPosMtxImm(const void*, int);
 void GXSetCurrentMtx(int);
 void FrameStore_Release__FPv(FrameStore*);
@@ -1239,17 +1239,17 @@ void FrameStore_AllocateAlphaMask__FPv(FrameStore*);
 struct Iff { const char* name; };
 extern GameState* _g_Game;
 extern CacheManager* m_MemoryManager__11CMeshLoader;
-extern int lbl_802A7E50;
+extern int s_QuadCount;
 extern int g_ParticleRenderHelper;
 extern float lbl_802A7E68;
 extern int lbl_802A7E64;
-extern int lbl_802A7E60;
-extern int lbl_802A7E70;
-extern int lbl_802A7EB4[];
-extern int lbl_802A7EF4[];
-extern int lbl_802A7F14[];
-extern int lbl_802A7F34[];
-extern int lbl_802A7F5C[];
+extern int s_DeferredRenderCalls;
+extern int s_IndirectStageActive;
+extern int s_TevStageNumbers[];
+extern int s_TexMapNumbers[];
+extern int s_TexCoordNumbers[];
+extern int s_TexMatrixNumbers[];
+extern int s_PostTexMatrixNumbers[];
 void PSMTXIdentity(float (*)[4]);
 void GXSetTevDirect(int);
 void GXSetNumIndStages(int);
@@ -1270,8 +1270,8 @@ void GXSetTevIndWarp(int, int, int, int, int);
 void GXSetIndTexMtx(int, const float (*)[3], int);
 void ENG_SendConstantColors__Fi(int);
 void GetCurrentCameraMatrix(void*, float (*)[4]);
-void fn_801FC4FC(int, int, int, int, int, int, int, float, int, int);
-extern int lbl_802A7E74[];
+void SetupTevStage__Fiiiiiiifii(int, int, int, int, int, int, int, float, int, int);
+extern int s_StageModes[];
 int ENG_GetAlphaBlendEnable();
 void ENG_SetConstantColor__Fif(int, float);
 void ENG_SetStageConstantColor__Fii(int, int);
@@ -1291,8 +1291,8 @@ void IncrementWorldDepth__14CPortalManagerFv(int);
 void DecrementWorldDepth__14CPortalManagerFv(int);
 int WillRender__7CPortalFv(SceneActor*);
 int IsSnapshot__7CPortalCFv(SceneActor*);
-int fn_800E3998(SceneActor*, SceneActor*);
-void PreRender__7CPortalFR7CCameraUc(SceneActor*, SceneActor*, int);
+int ShouldRenderFrom__7CPortalCFRC7CCamera(SceneActor*, SceneActor*);
+void PrePreRender__7CPortalFR7CCameraUc(SceneActor*, SceneActor*, int);
 void fn_800E35E8(SceneActor*, SceneActor*, int);
 void PostRender__7CPortalFR7CCameraUc(SceneActor*, SceneActor*, int);
 void GXSetNumTevStages(unsigned char);
@@ -1403,7 +1403,7 @@ void Initialize__Q219CStaticMeshResource11OctTreeNodeFv(MeshNode*);
 int vsprintf(char*, const char*, struct PlatformVaState*);
 void OSReport(const char*, ...);
 void OSPanic(const char*, int, const char*, ...);
-void fn_80219344(const char*, ...);
+void printf(const char*, ...);
 }
 
 inline MeshNode::MeshNode() {
@@ -1548,10 +1548,10 @@ inline void WriteWaterVertex(const WaterVertex* vertices, unsigned short index) 
 }
 
 inline FrameStore* GetFrameStore() {
-    if (lbl_802A7E40 == 0) {
+    if (s_pFrameStore == 0) {
         FrameStore_Create__Fv();
     }
-    return reinterpret_cast<FrameStore*>(lbl_802A7E40);
+    return reinterpret_cast<FrameStore*>(s_pFrameStore);
 }
 
 inline void DeleteFrameTexture(FrameTexture* texture) {

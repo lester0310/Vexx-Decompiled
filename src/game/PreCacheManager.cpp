@@ -255,7 +255,7 @@ extern CSkeletonResourceManager* gMorphResourceManager;
 extern CResourceCacheManager* _gResourceCacheManager;
 extern void* lbl_802A629C;
 extern CDebugIF lbl_80309C00;
-extern CDebugIF lbl_80309C01;
+extern CDebugIF Neil;
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void* file);
 extern void (*_STDIO_Read)(void* file, void* data, int length);
@@ -422,7 +422,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
                 _g_Game->GetDataFileName(lists[list][i].file.data, path);
                 x_std::string name(path);
                 EResourceType type = GetResourceTypeFromFileName(name);
-                lbl_80309C01.Print(0, "Pre-Cache %s\n", path);
+                Neil.Print(0, "Pre-Cache %s\n", path);
                 if (lists[list][i].isSound) {
                     LoadSoundResource(x_std::string(lists[list][i].file.data));
                 } else if (!FileExists(path)) {
@@ -445,7 +445,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
                     case kEmitter:
                     case kEffect:
                     default:
-                        lbl_80309C01.Print(5, "Unknown Pre-Cache PAK file type [%s] ", name.data);
+                        Neil.Print(5, "Unknown Pre-Cache PAK file type [%s] ", name.data);
                         break;
                     }
                 } else {
@@ -480,7 +480,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
                         LoadActorType(name);
                         break;
                     default:
-                        lbl_80309C01.Print(5, "Unknown Pre-Cache file type [%s] ", name.data);
+                        Neil.Print(5, "Unknown Pre-Cache file type [%s] ", name.data);
                         break;
                     }
                 }
@@ -763,7 +763,7 @@ int CPreCacheManager::ParseInputPCL(CPlainTextFileParser& parser) {
                 if (parser == "ST")
                     isTemporary = !x_strcmp(parser.Token().name, "T");
                 if (file.find("data\\levels\\", 0) != npos__Q25x_std6string && file.find(".mtf", 0) != npos__Q25x_std6string) {
-                    lbl_80309C01.Print(0, "Ignoreing pre-cache item for level mtf");
+                    Neil.Print(0, "Ignoreing pre-cache item for level mtf");
                 } else {
                     CPreCacheEntry entry;
                     entry.isInCommonList = 0;

@@ -199,7 +199,7 @@ void pop_back__Q25x_std104vector_PQ214CActorTypeInfo16CModeInformation_Q25x_std4
 extern "C" {
 // 0x80241964 (140 bytes)
 void erase__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__FUiUi(Vector28* self, unsigned int index, unsigned int count);
-void fn_80241964(Vector28* self, int flags) {
+void __dt__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__Fv(Vector28* self, int flags) {
     erase__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__FUiUi(self, 0, self->size());
     Deallocate(self->first);
     if (flags & 1)

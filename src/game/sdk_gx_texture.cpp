@@ -5,14 +5,14 @@
 #include "game/platform_gx_types.hpp"
 
 extern "C" {
-u8 lbl_8031FF30[8] = {0x80, 0x81, 0x82, 0x83, 0xA0, 0xA1, 0xA2, 0xA3};
-u8 lbl_8031FF38[8] = {0x84, 0x85, 0x86, 0x87, 0xA4, 0xA5, 0xA6, 0xA7};
-u8 lbl_8031FF40[8] = {0x88, 0x89, 0x8A, 0x8B, 0xA8, 0xA9, 0xAA, 0xAB};
-u8 lbl_8031FF48[8] = {0x8C, 0x8D, 0x8E, 0x8F, 0xAC, 0xAD, 0xAE, 0xAF};
-u8 lbl_8031FF50[8] = {0x90, 0x91, 0x92, 0x93, 0xB0, 0xB1, 0xB2, 0xB3};
-u8 lbl_8031FF58[8] = {0x94, 0x95, 0x96, 0x97, 0xB4, 0xB5, 0xB6, 0xB7};
-u8 lbl_8031FF60[8] = {0x98, 0x99, 0x9A, 0x9B, 0xB8, 0xB9, 0xBA, 0xBB};
-u8 lbl_8031FF68[6] = {0, 4, 1, 5, 2, 6}; // filter numbers of the chip
+u8 GXTexMode0Ids[8] = {0x80, 0x81, 0x82, 0x83, 0xA0, 0xA1, 0xA2, 0xA3};
+u8 GXTexMode1Ids[8] = {0x84, 0x85, 0x86, 0x87, 0xA4, 0xA5, 0xA6, 0xA7};
+u8 GXTexImage0Ids[8] = {0x88, 0x89, 0x8A, 0x8B, 0xA8, 0xA9, 0xAA, 0xAB};
+u8 GXTexImage1Ids[8] = {0x8C, 0x8D, 0x8E, 0x8F, 0xAC, 0xAD, 0xAE, 0xAF};
+u8 GXTexImage2Ids[8] = {0x90, 0x91, 0x92, 0x93, 0xB0, 0xB1, 0xB2, 0xB3};
+u8 GXTexImage3Ids[8] = {0x94, 0x95, 0x96, 0x97, 0xB4, 0xB5, 0xB6, 0xB7};
+u8 GXTexTlutIds[8] = {0x98, 0x99, 0x9A, 0x9B, 0xB8, 0xB9, 0xBA, 0xBB};
+u8 GX2HWFiltConv[6] = {0, 4, 1, 5, 2, 6}; // filter numbers of the chip
 #define PHYSICAL(address) ((u32)(address) & 0x3FFFFFFF)
 
 // 0x8002C5F4: tile size of a format, as shifts
@@ -213,7 +213,7 @@ void GXInitTexObjLOD(GxTexture* texture, int shrink, int grow, f32 lowest, f32 h
     levelBias = (u8)(32.0f * bias);
     SET_FIELD(texture->mode, 8, 9, levelBias);
     SET_FIELD(texture->mode, 1, 4, (grow == 1) ? 1 : 0);
-    SET_FIELD(texture->mode, 3, 5, lbl_8031FF68[shrink]);
+    SET_FIELD(texture->mode, 3, 5, GX2HWFiltConv[shrink]);
     SET_FIELD(texture->mode, 1, 8, edges ? 0 : 1);
     SET_FIELD(texture->mode, 1, 17, 0);
     SET_FIELD(texture->mode, 1, 18, 0);
@@ -241,12 +241,12 @@ int GXGetTexObjFmt(GxTexture* texture) { return texture->format; }
 // Name from the official library, identified by use; not in the PS2 symbols.
 void GXLoadTexObjPreLoaded(GxTexture* texture, GxTextureRegion* region, int map) {
     GxPaletteRegion* palette;
-    SET_FIELD(texture->mode, 8, 24, lbl_8031FF30[map]);
-    SET_FIELD(texture->levels, 8, 24, lbl_8031FF38[map]);
-    SET_FIELD(texture->image, 8, 24, lbl_8031FF40[map]);
-    SET_FIELD(region->even, 8, 24, lbl_8031FF48[map]);
-    SET_FIELD(region->odd, 8, 24, lbl_8031FF50[map]);
-    SET_FIELD(texture->address, 8, 24, lbl_8031FF58[map]);
+    SET_FIELD(texture->mode, 8, 24, GXTexMode0Ids[map]);
+    SET_FIELD(texture->levels, 8, 24, GXTexMode1Ids[map]);
+    SET_FIELD(texture->image, 8, 24, GXTexImage0Ids[map]);
+    SET_FIELD(region->even, 8, 24, GXTexImage1Ids[map]);
+    SET_FIELD(region->odd, 8, 24, GXTexImage2Ids[map]);
+    SET_FIELD(texture->address, 8, 24, GXTexImage3Ids[map]);
     SEND_PIXEL_REGISTER(texture->mode);
     SEND_PIXEL_REGISTER(texture->levels);
     SEND_PIXEL_REGISTER(texture->image);
@@ -255,7 +255,7 @@ void GXLoadTexObjPreLoaded(GxTexture* texture, GxTextureRegion* region, int map)
     SEND_PIXEL_REGISTER(texture->address);
     if ((texture->flags & 2) == 0) {
         palette = gx->paletteRegionCallback(texture->palette);
-        SET_FIELD(palette->palette.format, 8, 24, lbl_8031FF60[map]);
+        SET_FIELD(palette->palette.format, 8, 24, GXTexTlutIds[map]);
         SEND_PIXEL_REGISTER(palette->palette.format);
     }
     gx->textureImage[map] = texture->image;

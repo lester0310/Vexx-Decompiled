@@ -48,7 +48,7 @@ public:
 extern "C" {
 extern CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-CActor::dynamic_cast_info_type lbl_802A6330 __attribute__((aligned(8))) = {&m_dynamic_cast_info__6CActor};
+CActor::dynamic_cast_info_type m_dynamic_cast_info__11CWaterActor __attribute__((aligned(8))) = {&m_dynamic_cast_info__6CActor};
 
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_8026A1B8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -121,7 +121,7 @@ int CWaterActor::HandleCollisionFromActor(CActor&, const CCollision& collision) 
 // CWaterActor::dynamic_cast_info__6CActorCFv, slot 1 of the method table. It stays a plain function: the compiler puts the method table into the
 // unit that defines the first virtual function, and retail has the table in another place.
 // Name INFERRED (not recovered): describes what the code does.
-extern "C" const CActor::dynamic_cast_info_type* dynamic_cast_info__11CWaterActorCFv() { return &lbl_802A6330; }
+extern "C" const CActor::dynamic_cast_info_type* dynamic_cast_info__11CWaterActorCFv() { return &m_dynamic_cast_info__11CWaterActor; }
 
 CActor* CWaterActor::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CWaterActor(name, className, geometryFileName);

@@ -24,8 +24,8 @@ void MEMIntrruptHandler(s16, Context* context) {
     cause = memoryInterface[15];
     address = ((u32)memoryInterface[18] & 0x3FF) << 16 | memoryInterface[17];
     memoryInterface[16] = 0;
-    if (lbl_80302A10[15]) {
-        lbl_80302A10[15](15, context, cause, address);
+    if (__OSErrorTable[15]) {
+        __OSErrorTable[15](15, context, cause, address);
         return;
     }
     __OSUnhandledException(15, context, cause, address);

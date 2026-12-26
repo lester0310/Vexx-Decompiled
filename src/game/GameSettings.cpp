@@ -51,5 +51,6 @@ extern const float lbl_80259B10[] = {1.0f, 15.0f, 25.0f, 20.0f, 25.0f, 1.0f};
 
 CGameSettings::~CGameSettings() {}
 
-// 0x80044B58. INFERRED: the name; it is still fn_80044B58 in symbols.txt
+// 0x80044B58. INFERRED: the name; it is still Value__13CGameSettingsCFiPCc in symbols.txt
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CGameSettings::Value(int index) const { return values[index]; }

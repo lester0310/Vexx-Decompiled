@@ -545,13 +545,13 @@ int lbl_80309E1C;
 }
 extern "C" {
 const void* m_dynamic_cast_info__6CActor = 0;  // the type information of CActor: it has no base class
-int lbl_802A62D4 = 1;
-int lbl_802A62D8 = 0;
-int lbl_802A62DC = 0;
+int s_IsFirstReduce = 1;
+int s_ReleasedAngularPhysics = 0;
+int s_ReleasedDrawInfos = 0;
 int _IsDoingBaseUpdate = 0;
 }
-extern "C" CAngularPhysics* lbl_802A6360;
-extern "C" CActorDrawInfo* lbl_802A6364;
+extern "C" CAngularPhysics* s_pReserveAngularPhysics;
+extern "C" CActorDrawInfo* s_pReserveDrawInfo;
 extern "C" void __ct__12CActorMotionFv(DefaultMotion*);
 
 // Deletes the parts that have only default values.
@@ -562,26 +562,26 @@ void CActor::ReduceMemory() {
             __ct__12CActorMotionFv(&lbl_80309DE4);
             lbl_80309E1C = 1;
         }
-        if (lbl_802A62D4) {
-            lbl_802A62D4 = 0;
+        if (s_IsFirstReduce) {
+            s_IsFirstReduce = 0;
             lbl_80309DE4.m_word4 = 1;
         }
         if (!HasKind(32) && x_memcmp__FPCvT0i(m_motion.Get(), &lbl_80309DE4, 56) == 0)
             m_motion.Set(0);
     }
     if (m_angularPhysics.IsSet() && m_angularPhysics->IsEmpty()) {
-        if (!lbl_802A6360)
-            lbl_802A6360 = m_angularPhysics.Release();
+        if (!s_pReserveAngularPhysics)
+            s_pReserveAngularPhysics = m_angularPhysics.Release();
         else {
-            ++lbl_802A62D8;
+            ++s_ReleasedAngularPhysics;
             m_angularPhysics.Set(0);
         }
     }
     if (m_drawInfo.IsSet() && m_drawInfo->IsEmpty()) {
-        if (!lbl_802A6364)
-            lbl_802A6364 = m_drawInfo.Release();
+        if (!s_pReserveDrawInfo)
+            s_pReserveDrawInfo = m_drawInfo.Release();
         else {
-            ++lbl_802A62DC;
+            ++s_ReleasedDrawInfos;
             m_drawInfo.Set(0);
         }
     }
@@ -613,8 +613,8 @@ struct UpdateCounters {
     char unknown0[24];
     int m_actors; // 24
 };
-extern UpdateState s_update __asm__("lbl_8030A014");
-extern const vector3 s_noTurn __asm__("lbl_8030A008");
+extern UpdateState s_update __asm__("UpdateState");
+extern const vector3 s_noTurn __asm__("ZeroRotations");
 extern "C" int _IsDoingBaseUpdate;
 extern "C" UpdateCounters ActorUpdates__18DebugEventCounters;
 
@@ -1044,8 +1044,8 @@ int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) 
 
 // 0x800C03E4 (2444 bytes): HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse
 extern "C" {
-extern float s_floorSlope __asm__("lbl_8030A040"); // the height of the normal of a floor
-extern float s_steepSlope __asm__("lbl_8030A044");
+extern float s_floorSlope __asm__("Cosine_SlopeToConsiderWall"); // the height of the normal of a floor
+extern float s_steepSlope __asm__("Cosine_SlopeToConsiderCeiling");
 float Nudge__6CActorFR6CActorRC10CCollisioni(CActor& self, CActor& other, const CCollision& collision, int flag);
 }
 inline int HitsHollowPart(const CActor& self, const CActor& other, const CCollision& collision) {

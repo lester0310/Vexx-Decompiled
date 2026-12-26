@@ -36,7 +36,7 @@ void* memmove(void*, const void*, u32);
 #define EXI_REGISTER(channel, index) externalInterface[(channel)*5 + (index)]
 #define TICKS_TO_MILLISECONDS(ticks) ((ticks) / ((busClock / 4) / 1000))
 
-ExiControl lbl_80302378[3];
+ExiControl Ecb[3];
 
 int EXIImm(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback);
 int EXISync(s32 channel);
@@ -51,7 +51,7 @@ s32 EXIGetID(s32 channel, u32 device, u32* id);
 // Name from the official library, identified by use; not in the PS2 symbols.
 static void SetExiInterruptMask(s32 channel, ExiControl* control) {
     ExiControl* third;
-    third = &lbl_80302378[2];
+    third = &Ecb[2];
     switch (channel) {
     case 0:
         if ((control->interruptCallback == 0 && third->interruptCallback == 0) || (control->state & STATE_LOCKED))
@@ -75,7 +75,7 @@ static void SetExiInterruptMask(s32 channel, ExiControl* control) {
 }
 
 static inline void completeTransfer(s32 channel) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     u8* buffer;
     u32 data;
     int i;
@@ -94,7 +94,7 @@ static inline void completeTransfer(s32 channel) {
 // 0x80025644: transfers up to four bytes
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXIImm(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int enabled;
     u32 data;
     int i;
@@ -141,7 +141,7 @@ int EXIImmEx(s32 channel, void* buffer, s32 length, u32 type) {
 // 0x80025940
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXIDma(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int enabled;
     enabled = OSDisableInterrupts();
     if ((control->state & STATE_BUSY) || !(control->state & STATE_SELECTED)) {
@@ -164,7 +164,7 @@ int EXIDma(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback
 // 0x80025A2C: waits for a transfer
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXISync(s32 channel) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int done;
     int enabled;
     done = 0;
@@ -206,7 +206,7 @@ u32 EXIClearInterrupts(s32 channel, int interrupt, int transfer, int removed) {
 // 0x80025CAC
 // Name from the official library, identified by use; not in the PS2 symbols.
 ExiCallback EXISetExiCallback(s32 channel, ExiCallback callback) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     ExiCallback previous;
     int enabled;
     enabled = OSDisableInterrupts();
@@ -215,7 +215,7 @@ ExiCallback EXISetExiCallback(s32 channel, ExiCallback callback) {
     if (channel != 2)
         SetExiInterruptMask(channel, control);
     else
-        SetExiInterruptMask(0, &lbl_80302378[0]);
+        SetExiInterruptMask(0, &Ecb[0]);
     OSRestoreInterrupts(enabled);
     return previous;
 }
@@ -223,7 +223,7 @@ ExiCallback EXISetExiCallback(s32 channel, ExiCallback callback) {
 // 0x80025D28: tells if a device has been in the slot for 0.3 seconds
 // Name from the official library, identified by use; not in the PS2 symbols.
 int __EXIProbe(s32 channel) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int enabled;
     int found;
     u32 status;
@@ -262,7 +262,7 @@ int __EXIProbe(s32 channel) {
 // 0x80025E9C
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXIProbe(s32 channel) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int found;
     u32 id;
     found = __EXIProbe(channel);
@@ -283,7 +283,7 @@ s32 EXIProbeEx(s32 channel) {
 }
 
 static inline int attach(s32 channel, ExiCallback callback) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int enabled;
     enabled = OSDisableInterrupts();
     if ((control->state & STATE_ATTACHED) || __EXIProbe(channel) == 0) {
@@ -301,7 +301,7 @@ static inline int attach(s32 channel, ExiCallback callback) {
 // 0x80025FD0
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXIAttach(s32 channel, ExiCallback callback) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int enabled;
     int attached;
     EXIProbe(channel);
@@ -318,7 +318,7 @@ int EXIAttach(s32 channel, ExiCallback callback) {
 // 0x800260DC
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXIDetach(s32 channel) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int enabled;
     enabled = OSDisableInterrupts();
     if (!(control->state & STATE_ATTACHED)) {
@@ -338,7 +338,7 @@ int EXIDetach(s32 channel) {
 // 0x80026198
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXISelect(s32 channel, u32 device, u32 frequency) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     u32 status;
     int enabled;
     enabled = OSDisableInterrupts();
@@ -371,7 +371,7 @@ int EXISelect(s32 channel, u32 device, u32 frequency) {
 // 0x800262C4
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXIDeselect(s32 channel) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     u32 status;
     int enabled;
     enabled = OSDisableInterrupts();
@@ -405,7 +405,7 @@ static void EXIIntrruptHandler(s16 interrupt, Context* context) {
     ExiControl* control;
     ExiCallback callback;
     channel = (interrupt - 9) / 3;
-    control = &lbl_80302378[channel];
+    control = &Ecb[channel];
     EXIClearInterrupts(channel, 1, 0, 0);
     callback = control->interruptCallback;
     if (callback) {
@@ -426,7 +426,7 @@ static void TCIntrruptHandler(s16 interrupt, Context* context) {
     ExiControl* control;
     ExiCallback callback;
     channel = (interrupt - 10) / 3;
-    control = &lbl_80302378[channel];
+    control = &Ecb[channel];
     __OSMaskInterrupts(0x80000000u >> interrupt);
     EXIClearInterrupts(channel, 0, 1, 0);
     callback = control->transferCallback;
@@ -450,7 +450,7 @@ static void EXTIntrruptHandler(s16 interrupt, Context* context) {
     channel = (interrupt - 11) / 3;
     __OSMaskInterrupts(0x700000u >> (3 * channel));
     EXI_REGISTER(channel, 0) = 0;
-    control = &lbl_80302378[channel];
+    control = &Ecb[channel];
     callback = control->removeCallback;
     control->state &= ~STATE_ATTACHED;
     if (callback) {
@@ -482,7 +482,7 @@ void EXIInit() {
     __OSSetInterruptHandler(16, TCIntrruptHandler);
     if (OSGetConsoleType() & 0x10000000) {
         probeStartTime[0] = probeStartTime[1] = 0;
-        lbl_80302378[0].idTime = lbl_80302378[1].idTime = 0;
+        Ecb[0].idTime = Ecb[1].idTime = 0;
         __EXIProbe(0);
         __EXIProbe(1);
     }
@@ -491,7 +491,7 @@ void EXIInit() {
 // 0x80026890
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXILock(s32 channel, u32 device, ExiCallback callback) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int enabled;
     int i;
     enabled = OSDisableInterrupts();
@@ -520,7 +520,7 @@ int EXILock(s32 channel, u32 device, ExiCallback callback) {
 // 0x80026984
 // Name from the official library, identified by use; not in the PS2 symbols.
 int EXIUnlock(s32 channel) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int enabled;
     ExiCallback callback;
     enabled = OSDisableInterrupts();
@@ -543,7 +543,7 @@ int EXIUnlock(s32 channel) {
 // 0x80026A60
 // Name from the official library, identified by use; not in the PS2 symbols.
 u32 EXIGetState(s32 channel) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     return control->state;
 }
 
@@ -557,7 +557,7 @@ static void UnlockedHandler(s32 channel, Context*) {
 // 0x80026AA0: reads what kind of device is in the slot
 // Name from the official library, identified by use; not in the PS2 symbols.
 s32 EXIGetID(s32 channel, u32 device, u32* id) {
-    ExiControl* control = &lbl_80302378[channel];
+    ExiControl* control = &Ecb[channel];
     int error;
     u32 command;
     s32 startTime;

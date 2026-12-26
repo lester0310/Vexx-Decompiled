@@ -108,7 +108,7 @@ extern "C" {
 // 0x802442F8 (44 bytes)
 struct Node12 { void* f0; void* f4; void* f8; };
 struct ListTail { void* f0; void* f4; Node12* tail; };
-void fn_802442F8(x_std::vector<safe_ptr<CActor>, x_std::allocator<safe_ptr<CActor> > >* self) { self->popItem(); }
+void pop_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv(x_std::vector<safe_ptr<CActor>, x_std::allocator<safe_ptr<CActor> > >* self) { self->popItem(); }
 }
 
 // 0x80244324 (16 bytes)

@@ -425,7 +425,7 @@ int MC_DeleteGame__FPvii(GCMemoryUnitManager* pManager, int type, int offset);
 int MC_GetSavedGameList__FPviPiPv(GCMemoryUnitManager* pManager, int type, int *pMax, void *pListings);
 int MC_IsCommandComplete__FPv(GCMemoryUnitManager* pManager);
 int MC_GetLastCommandValues__FPvPiPi(GCMemoryUnitManager* pManager, int *pReturnValue, int *pErrorCode);
-int fn_8000ABDC(GCMemoryUnitManager* pManager);
+int MC_IsCardMounted__FPv(GCMemoryUnitManager* pManager);
 void MC_CompleteCommand__FPvii(GCMemoryUnitManager* pManager, int returnVal, int errorCode);
 int MC_RequestNewCommand__FPvi(GCMemoryUnitManager* pManager, int newCommand);
 
@@ -467,8 +467,8 @@ extern const char lbl_8025837C[] = "%s has been mounted, now checking...\n";
 
 extern const char lbl_802583C0[];   // "%s was Removed"
 extern const char lbl_802583D0[];   // "%s%d"
-extern const char* lbl_8029CA30[6]; // the names of the commands
-extern const char* lbl_8029CA48;
+extern const char* s_CommandNames[6]; // the names of the commands
+extern const char* s_UnknownCommandName;
 
 // 0x800084BC: debug output, removed in the retail build
 void MC_PRINT__FUcPce(const char*, ...)
@@ -1339,8 +1339,8 @@ s32 MC_ContinueWrite__FP19GCMemoryUnitManagerPi(GCMemoryUnitManager* pManager, s
 extern "C" {
 extern const char lbl_802583C0[] = "%s was Removed";
 extern const char lbl_802583D0[] = "%s%d";
-const char* lbl_8029CA30[6] = {"GCMU_CMD_NONE", "GCMU_CMD_MOUNT", "GCMU_CMD_FORMAT", "GCMU_CMD_SAVE", "GCMU_CMD_LOAD", "GCMU_CMD_DELETE"};
-const char* lbl_8029CA48 = "UNKNOWN_CMD";
+const char* s_CommandNames[6] = {"GCMU_CMD_NONE", "GCMU_CMD_MOUNT", "GCMU_CMD_FORMAT", "GCMU_CMD_SAVE", "GCMU_CMD_LOAD", "GCMU_CMD_DELETE"};
+const char* s_UnknownCommandName = "UNKNOWN_CMD";
 
 // 0x80009F5C
 int MEMORY_UNIT_Create__FPc(char *appName)
@@ -1854,7 +1854,8 @@ int MC_GetLastCommandValues__FPvPiPi(GCMemoryUnitManager* pManager, int *pReturn
 }
 
 // 0x8000ABDC
-int fn_8000ABDC(GCMemoryUnitManager* pManager)
+// Name INFERRED (not recovered): describes what the code does.
+int MC_IsCardMounted__FPv(GCMemoryUnitManager* pManager)
 {
     return pManager->unknown64;
 }
@@ -2032,9 +2033,9 @@ void MC_MakeSavedGameFileName__FPciiPc(GCMemoryUnitManager* pManager, int type, 
 const char* MC_GetCommandName__FPcUi(GCMemoryUnitManager*, unsigned int command)
 {
     if (command <= 5)
-        return lbl_8029CA30[command];
+        return s_CommandNames[command];
     else
-        return lbl_8029CA48;
+        return s_UnknownCommandName;
 }
 
 // Name INFERRED (not recovered): describes what the code does.

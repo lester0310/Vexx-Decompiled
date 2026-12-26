@@ -119,10 +119,10 @@ int ModeSelectionRecursion = 0;       // depth of nested mode changes
 extern const char lbl_80284014[];
 const char* lbl_802A7D14 = lbl_80284014;         // "vexxbounce", the name of a cause
 unsigned char lbl_802A7D18 = 0;       // MakeNextInfrequentUpdateMask
-extern const SkinTexture lbl_8031CFC0[];
+extern const SkinTexture s_FlashMaterials[];
 extern DebugFlag Show__13DebugSettings;
 extern int Rendering__13DebugSettings[];  // options, 19 numbers
-extern CCounter lbl_8030AB20, lbl_8030AB34;
+extern CCounter SimpleShadowsRenderedCounter__13GameProfiling, SimpleShadowsCulledCounter__13GameProfiling;
 extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
 extern int m_bPlayerIsInvincible__13CPlayerObject;
 
@@ -1039,7 +1039,7 @@ void CCreature::Render() {
     if (!PauseScreenActive__11CJinxedGameFv(_g_JinxedGame) && m_skinTime >= 0.0f && m_geometry) {
         CMesh* mesh = m_geometry->m_mesh;
         if (m_showsSkinFrames)
-            mesh->ForceMaterial((lbl_8031CFC0 + m_lastSkinFrame)->m_id);
+            mesh->ForceMaterial((s_FlashMaterials + m_lastSkinFrame)->m_id);
         else
             mesh->ForceMaterial(-1);
         m_showsSkinFrames = !m_showsSkinFrames;
@@ -2368,10 +2368,10 @@ void CSimpleCreature::Update(float time) {
     }
 }
 
-extern "C" const CProperty lbl_802841D8 = {0, 0, 0, 0};
+extern "C" const CProperty m_MemberProperties__15CSimpleCreature = {0, 0, 0, 0};
 
 // 0x801CC5B0
-int CSimpleCreature::ParseProperty(CTextFileParser& parser) { return parser.GetProperty(this, &lbl_802841D8) || ParseCreatureProperty(this, parser); }
+int CSimpleCreature::ParseProperty(CTextFileParser& parser) { return parser.GetProperty(this, &m_MemberProperties__15CSimpleCreature) || ParseCreatureProperty(this, parser); }
 
 // 0x801CC6C8: draws the shadow too when the camera can see this boss.
 // Name INFERRED (not recovered): describes what the code does.
@@ -2394,8 +2394,8 @@ void CBossCreature::Render() {
             RenderShadow(distance);
             distances->Set(normal, maximum);
         }
-        lbl_8030AB20.Add(rendered);
-        lbl_8030AB34.Add(!rendered);
+        SimpleShadowsRenderedCounter__13GameProfiling.Add(rendered);
+        SimpleShadowsCulledCounter__13GameProfiling.Add(!rendered);
     }
 }
 

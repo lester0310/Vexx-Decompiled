@@ -28,7 +28,7 @@ void reserve__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocat
 
 x_std::vector<int>* __ct__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FRCQ25x_std42allocator_Q214CRecentVictims11CVictimInfo_(IntVector* self) { return self->init(); }
 
-void fn_80252178(LinkedVector* self) { erase__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FUiUi(self, 0, self->size()); }
+void clear__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv(LinkedVector* self) { erase__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FUiUi(self, 0, self->size()); }
 
 void __dt__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv(LinkedVector* self, int flags) {
     erase__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FUiUi(self, 0, self->size());
@@ -313,7 +313,7 @@ void reverse_PUi___5x_stdFPUiPUi(int* first, int* last) { Reverse(first, last); 
 void random_shuffle_PUi_22CRandomNumberGenerator___5x_stdFPUiPUiR22CRandomNumberGenerator(int* first, int* last) {
     for (unsigned int count = last - first; count > 1; ++first) {
         --count;
-        int* other = first + x_rand2(0, count);
+        int* other = first + x_irand(0, count);
         Swap(*first, *other);
     }
 }

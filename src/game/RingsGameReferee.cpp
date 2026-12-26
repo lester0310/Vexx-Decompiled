@@ -12,7 +12,7 @@ struct CProperty {
 };
 
 // All actors of a level
-extern "C" void fn_802256C0(void*);
+extern "C" void __pp__Q210CActorTree14CConstIteratorFv(void*);
 class CActorTree {
 public:
     CActor* m_first;
@@ -24,7 +24,7 @@ public:
         CIterator(const CActorTree* tree) : m_actor(tree->m_count != 0 ? tree->m_first : 0) {}
         CActor* operator*() const { return m_actor; }
         int IsValid() const { return m_actor != 0; }
-        void operator++() { fn_802256C0(this); }
+        void operator++() { __pp__Q210CActorTree14CConstIteratorFv(this); }
         bool HasActor() const { return m_actor != 0; }
 
         CActor* m_actor;
@@ -138,7 +138,7 @@ void CRingsGameReferee::Setup() {
     CMiniGameReferee::Setup();
     for (int i = 0; i < 4; i++)
         m_closest[i].link(0);
-    for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); fn_802256C0(&it)) {
+    for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); __pp__Q210CActorTree14CConstIteratorFv(&it)) {
         if (x_strcmp__FPCcT0((*it)->m_name, POINT_1_NAME) == 0)
             m_points[0] = *it;
         else if (x_strcmp__FPCcT0((*it)->m_name, POINT_2_NAME) == 0)
@@ -232,7 +232,7 @@ void CRingsGameReferee::Update(float time) {
         CalculateRingsClosestToPlayers();
     } else if (!m_ringsAreGone) {
         m_ringsAreGone = 1;
-        for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); fn_802256C0(&it)) {
+        for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); __pp__Q210CActorTree14CConstIteratorFv(&it)) {
             CActor* actor = *it;
             if (IsRing(actor) && m_wraithHeart)
                 actor->HandleCause(6, actor, RING_EXPLODE_CAUSE_NAME);
@@ -242,7 +242,7 @@ void CRingsGameReferee::Update(float time) {
 
 // 0x8019F724 (244 bytes)
 void CRingsGameReferee::CheckOutOfBoundRings() {
-    for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); fn_802256C0(&it)) {
+    for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); __pp__Q210CActorTree14CConstIteratorFv(&it)) {
         CActor* actor = *it;
         if (IsRing(actor) && !actor->m_hasEnded && HasActorFallenOutOfArena(actor)) {
             --m_ringCount;
@@ -363,7 +363,7 @@ void CRingsGameReferee::CalculateRingsClosestToPlayers() {
         CPlayerObject* player = PlayerOf(this, i);
         CActor* closest = 0;
         float best = range * range;
-        for (CActorTree::CIterator it(player->m_level->m_actors); it.HasActor(); fn_802256C0(&it)) {
+        for (CActorTree::CIterator it(player->m_level->m_actors); it.HasActor(); __pp__Q210CActorTree14CConstIteratorFv(&it)) {
             CActor* ring = *it;
             if (IsOfKind(ring, CActor::kCanBePickedUp) && !ring->m_hasEnded && Position(ring).y < 3.0f && !HasActorFallenOutOfArena(ring)
                 && ring != m_wraithHeart) {

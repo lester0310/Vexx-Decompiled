@@ -59,7 +59,7 @@ extern CGame* _g_Game;
 extern float fCAMERA_VIRTUAL_COLL_RADIUS;          // radius of the camera in tests
 extern float fCAMERA_INPUT_DRIVEN_SPIN_YAW_DELTA_PER_SECOND;          // degrees that the user can turn in a second
 extern const float lbl_8026D6B8;    // time of one frame
-extern CDebugI lbl_80309C0C;
+extern CDebugI Bruce;
 
 float x_acos__Ff(float);
 float x_cos__Ff(float);
@@ -286,12 +286,12 @@ CActor::dynamic_cast_info_type CFreeFollowCameraBehavior::m_dynamic_cast_info __
 extern "C" {
 float fMAX_OCCLUSION_TIME_ALLOWED = 0.05f;  // time that the view may stay blocked
 int kCollisionAvoidanceTypes = 0;           // the kinds of actors that block the view
-int lbl_802A80FC = 0;                       // the dome is made
-PointListMemory lbl_8031F4A4;
-DistanceList lbl_8031F4B4;                  // distances of the dome points
-BlockPool lbl_8031F4C4;                     // memory of the behaviors
+int hasGeneratedPoints_3400 = 0;                       // the dome is made
+PointListMemory points_3396;
+DistanceList distanceToCamera_3559;                  // distances of the dome points
+BlockPool s_FreeFollowCameraPool;                     // memory of the behaviors
 }
-inline PointList& DomePoints() { return reinterpret_cast<PointList&>(lbl_8031F4A4); }  // directions of the dome
+inline PointList& DomePoints() { return reinterpret_cast<PointList&>(points_3396); }  // directions of the dome
 
 // 0x8020F0EC
 CFreeFollowCameraBehavior::CFreeFollowCameraBehavior(const char* name, const char* className, const char* geometryFileName)
@@ -342,18 +342,18 @@ void CFreeFollowCameraBehavior::Initialize() {
     Zero(m_additionalMovement);
     m_hasDesiredYaw = 0;
     m_desiredYaw = 0.0f;
-    m_rampBelow = lbl_8030A0DC.m_value44;
-    m_rampAbove = lbl_8030A0DC.m_value32;
-    m_radius1 = lbl_8030A0DC.m_radius1;
-    m_radius2 = lbl_8030A0DC.m_radius2;
-    m_radius3 = lbl_8030A0DC.m_radius3;
-    m_radius4 = lbl_8030A0DC.m_radius4;
-    m_desiredRadius1 = lbl_8030A0DC.m_radius1;
-    m_desiredRadius2 = lbl_8030A0DC.m_radius2;
-    m_desiredRadius3 = lbl_8030A0DC.m_radius3;
-    m_desiredRadius4 = lbl_8030A0DC.m_radius4;
-    m_distanceBelow = lbl_8030A0DC.m_distanceBelow;
-    m_distanceAbove = lbl_8030A0DC.m_distanceAbove;
+    m_rampBelow = FreeFollowCamBehParameters.m_value44;
+    m_rampAbove = FreeFollowCamBehParameters.m_value32;
+    m_radius1 = FreeFollowCamBehParameters.m_radius1;
+    m_radius2 = FreeFollowCamBehParameters.m_radius2;
+    m_radius3 = FreeFollowCamBehParameters.m_radius3;
+    m_radius4 = FreeFollowCamBehParameters.m_radius4;
+    m_desiredRadius1 = FreeFollowCamBehParameters.m_radius1;
+    m_desiredRadius2 = FreeFollowCamBehParameters.m_radius2;
+    m_desiredRadius3 = FreeFollowCamBehParameters.m_radius3;
+    m_desiredRadius4 = FreeFollowCamBehParameters.m_radius4;
+    m_distanceBelow = FreeFollowCamBehParameters.m_distanceBelow;
+    m_distanceAbove = FreeFollowCamBehParameters.m_distanceAbove;
     m_overrideAbove = m_overrideBelow = -1.0f;
     m_desiredBelow = m_distanceBelow;
     m_desiredAbove = m_distanceAbove;
@@ -361,8 +361,8 @@ void CFreeFollowCameraBehavior::Initialize() {
     m_escapeTime = 0.0f;
     Zero(m_escapeTo);
     m_desiredLookAtBlend = m_lookAtBlend = 0.05f;
-    m_verticalBlend = lbl_8030A0DC.m_value28;
-    m_desiredVerticalBlend = lbl_8030A0DC.m_value28;
+    m_verticalBlend = FreeFollowCamBehParameters.m_value28;
+    m_desiredVerticalBlend = FreeFollowCamBehParameters.m_value28;
     m_followDistance = 10.0f;
     m_timeToReachMaxStrength = 0.0f;
     m_timeToTurnOff = 0.0f;
@@ -384,7 +384,7 @@ void CFreeFollowCameraBehavior::Initialize() {
     m_collidesWith = kCollisionAvoidanceTypes;
     unknown115 = 1;
     reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(&DomePoints(), 1000);
-    reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(&lbl_8031F4B4, 1000);
+    reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(&distanceToCamera_3559, 1000);
 }
 
 extern const float lbl_8028A6C0 = 0.0f;
@@ -659,7 +659,7 @@ vector3 CFreeFollowCameraBehavior::CalculateDesiredPosition(float time) {
 
 // 0x80210A90: DesiredPositionVerticalBlendSpeed
 float CFreeFollowCameraBehavior::DesiredPositionVerticalBlendSpeed(float difference) const {
-    float speed = lbl_8030A0DC.m_value28;
+    float speed = FreeFollowCamBehParameters.m_value28;
     if (m_userHeight != 0.0f) {
         speed = 0.1f;
     } else if (Distance() < Radius2()) {
@@ -667,15 +667,15 @@ float CFreeFollowCameraBehavior::DesiredPositionVerticalBlendSpeed(float differe
     } else if (GetThirdPersonCamera()->m_focusActor.Get()) {
         if (Velocity(*GetThirdPersonCamera()->m_focusActor.Get()).LengthSquared() > 0.01f) {
             if (difference > m_rampAbove) {
-                if (difference < lbl_8030A0DC.m_value36)
-                    speed = LineValueAtGivenX__Ffffff(m_rampAbove, lbl_8030A0DC.m_value28, lbl_8030A0DC.m_value36, lbl_8030A0DC.m_value40, difference);
+                if (difference < FreeFollowCamBehParameters.m_value36)
+                    speed = LineValueAtGivenX__Ffffff(m_rampAbove, FreeFollowCamBehParameters.m_value28, FreeFollowCamBehParameters.m_value36, FreeFollowCamBehParameters.m_value40, difference);
                 else
-                    speed = lbl_8030A0DC.m_value40;
+                    speed = FreeFollowCamBehParameters.m_value40;
             } else if (difference < m_rampBelow) {
-                if (difference > lbl_8030A0DC.m_value48)
-                    speed = LineValueAtGivenX__Ffffff(m_rampBelow, lbl_8030A0DC.m_value28, lbl_8030A0DC.m_value48, lbl_8030A0DC.m_value52, difference);
+                if (difference > FreeFollowCamBehParameters.m_value48)
+                    speed = LineValueAtGivenX__Ffffff(m_rampBelow, FreeFollowCamBehParameters.m_value28, FreeFollowCamBehParameters.m_value48, FreeFollowCamBehParameters.m_value52, difference);
                 else
-                    speed = lbl_8030A0DC.m_value52;
+                    speed = FreeFollowCamBehParameters.m_value52;
             }
         }
     }
@@ -687,18 +687,18 @@ float CFreeFollowCameraBehavior::CalculatePosBlendFromActorCameraDistance(float 
     if (distance < Radius1())
         return 1.0f;
     if (distance < Radius2()) {
-        float blend = lbl_8030A0DC.m_value16;
+        float blend = FreeFollowCamBehParameters.m_value16;
         float slope = blend / (Radius1() - Radius2());
-        return (distance - Radius1()) * slope + lbl_8030A0DC.m_value16;
+        return (distance - Radius1()) * slope + FreeFollowCamBehParameters.m_value16;
     }
     if (distance < Radius3())
         return 0.0f;
     if (distance < Radius4()) {
-        float blend = lbl_8030A0DC.m_value16;
+        float blend = FreeFollowCamBehParameters.m_value16;
         float slope = blend / (Radius4() - Radius3());
         return (distance - Radius3()) * slope;
     }
-    return lbl_8030A0DC.m_value16;
+    return FreeFollowCamBehParameters.m_value16;
 }
 
 // 0x80210D28: PivotPointForSpin
@@ -990,7 +990,7 @@ void CFreeFollowCameraBehavior::UpdateYawSpeed(float time, float input) {
         FloatBlend__FffRffi(m_yawSpeed, speed, m_yawSpeed, 0.75f, static_cast<int>(time / lbl_8026D6B8));
     }
     if (m_isShown)
-        PrintToScreen(lbl_80309C0C, 10.0f, 360.0f, "Des. Yaw Spd : %6.3f", m_yawSpeed);
+        PrintToScreen(Bruce, 10.0f, 360.0f, "Des. Yaw Spd : %6.3f", m_yawSpeed);
 }
 
 extern const float lbl_8028A85C = 0.1f;
@@ -1030,7 +1030,7 @@ void CFreeFollowCameraBehavior::Update(float time) {
             int occluded = TestForOcclusion();
             if (m_escapeTime <= 0.0f && (occluded || close)) {
                 m_occludedTime += time;
-                PrintToScreen(lbl_80309C0C, 10.0f, 320.0f, "Occluded time:%6.3f", m_occludedTime);
+                PrintToScreen(Bruce, 10.0f, 320.0f, "Occluded time:%6.3f", m_occludedTime);
             } else {
                 m_occludedTime = 0.0f;
             }
@@ -1197,7 +1197,7 @@ void GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vecto
 
 // 0x8021439C: GenerateGeodesicDomePoints
 PointList& GenerateGeodesicDomePoints__Fv() {
-    if (!lbl_802A80FC) {
+    if (!hasGeneratedPoints_3400) {
         LocalPointList points;
         reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(&points, 1000);
         CTurn turn(vector3(0.0f, 1.0f, 0.0f), 2.09439516f);
@@ -1219,7 +1219,7 @@ PointList& GenerateGeodesicDomePoints__Fv() {
                     push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&DomePoints(), direction);
             }
         }
-        lbl_802A80FC = 1;
+        hasGeneratedPoints_3400 = 1;
     }
     return DomePoints();
 }
@@ -1235,19 +1235,19 @@ vector3 CFreeFollowCameraBehavior::NewBruteForceOcclusionResolution() {
     vector3 camera = GetThirdPersonCamera()->m_position;
     PointList& points = GenerateGeodesicDomePoints__Fv();
     int casts = 0;
-    clear__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(&lbl_8031F4B4);
-    reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(&lbl_8031F4B4, points.size());
+    clear__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(&distanceToCamera_3559);
+    reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(&distanceToCamera_3559, points.size());
     {
         vector3 offset = focus - camera;
         for (unsigned int i = 0; i < points.size(); ++i)
-            push_back__Q25x_std32vector_f_Q25x_std12allocator_f__FRCf(&lbl_8031F4B4, (points[i] * radius + offset).LengthSquared());
+            push_back__Q25x_std32vector_f_Q25x_std12allocator_f__FRCf(&distanceToCamera_3559, (points[i] * radius + offset).LengthSquared());
         for (unsigned int i = 0; i < points.size() - 1; ++i) {
-            float nearest = lbl_8031F4B4[i];
+            float nearest = distanceToCamera_3559[i];
             for (unsigned int j = i + 1; j < points.size(); ++j) {
-                float distance = lbl_8031F4B4[j];
+                float distance = distanceToCamera_3559[j];
                 if (nearest > distance) {
-                    lbl_8031F4B4[i] = distance;
-                    lbl_8031F4B4[j] = nearest;
+                    distanceToCamera_3559[i] = distance;
+                    distanceToCamera_3559[j] = nearest;
                     nearest = distance;
                     vector3 point = points[i];
                     points[i] = points[j];
@@ -1311,11 +1311,11 @@ void __sinit_FreeFollowCameraBehavior_cpp(int initialize, int priority) {
     if (priority == 65535) {
         if (initialize) {
             DomePoints().init();
-            reinterpret_cast<x_std::vector<float>&>(lbl_8031F4B4).init();
-            __ct__9BlockPoolFii(&lbl_8031F4C4, 1824, 3);
+            reinterpret_cast<x_std::vector<float>&>(distanceToCamera_3559).init();
+            __ct__9BlockPoolFii(&s_FreeFollowCameraPool, 1824, 3);
         } else {
-            __dt__9BlockPoolFv(&lbl_8031F4C4, 2);
-            fn_8022F88C(&lbl_8031F4B4, 2);
+            __dt__9BlockPoolFv(&s_FreeFollowCameraPool, 2);
+            fn_8022F88C(&distanceToCamera_3559, 2);
             DestroyPoints(DomePoints());
         }
     }
@@ -1373,9 +1373,9 @@ extern const float lbl_8028A988[] = {0.0f, 0.1f, 0.1f};
 // 0x80215258: -1 selects the default
 void CFreeFollowCameraBehavior::SetVerticalDifferenceRange(float a, float b) {
     if (a == -1.0f)
-        a = lbl_8030A0DC.m_distanceBelow;
+        a = FreeFollowCamBehParameters.m_distanceBelow;
     if (b == -1.0f)
-        b = lbl_8030A0DC.m_distanceAbove;
+        b = FreeFollowCamBehParameters.m_distanceAbove;
     m_desiredBelow = a;
     m_desiredAbove = b;
 }
@@ -1389,7 +1389,7 @@ void CFreeFollowCameraBehavior::SetVerticalDifferenceRangeOverride(float a, floa
 // 0x80215298
 void CFreeFollowCameraBehavior::SetDistanceBelowToBeginVerticalBlendSpeedRampUp(float a) {
     if (a == -1.0f)
-        a = lbl_8030A0DC.m_value44;
+        a = FreeFollowCamBehParameters.m_value44;
     m_rampBelow = a;
 }
 
@@ -1398,13 +1398,13 @@ extern const float lbl_8028A99C = -1.0f;
 // 0x802152B8
 void CFreeFollowCameraBehavior::SetControlRadii(float a, float b, float c, float d) {
     if (a == -1.0f)
-        a = lbl_8030A0DC.m_radius1;
+        a = FreeFollowCamBehParameters.m_radius1;
     if (b == -1.0f)
-        b = lbl_8030A0DC.m_radius2;
+        b = FreeFollowCamBehParameters.m_radius2;
     if (c == -1.0f)
-        c = lbl_8030A0DC.m_radius3;
+        c = FreeFollowCamBehParameters.m_radius3;
     if (d == -1.0f)
-        d = lbl_8030A0DC.m_radius4;
+        d = FreeFollowCamBehParameters.m_radius4;
     m_desiredRadius1 = a;
     m_desiredRadius2 = b;
     m_desiredRadius3 = c;
@@ -1489,11 +1489,11 @@ extern const float lbl_8028AA04 = 0.0f;
 
 // 0x80215558: operator new
 // Name INFERRED (not recovered): describes what the code does.
-void* CFreeFollowCameraBehavior::operator new(unsigned int) { return Allocate__9BlockPoolFv(&lbl_8031F4C4); }
+void* CFreeFollowCameraBehavior::operator new(unsigned int) { return Allocate__9BlockPoolFv(&s_FreeFollowCameraPool); }
 
 // 0x80215580: operator delete
 // Name INFERRED (not recovered): describes what the code does.
-void CFreeFollowCameraBehavior::operator delete(void* memory) { Free__9BlockPoolFPv(&lbl_8031F4C4, memory); }
+void CFreeFollowCameraBehavior::operator delete(void* memory) { Free__9BlockPoolFPv(&s_FreeFollowCameraPool, memory); }
 
 // 0x802155AC
 void _GLOBAL__I_FreeFollowCameraBehavior_cpp() { __sinit_FreeFollowCameraBehavior_cpp(1, 65535); }

@@ -39,7 +39,7 @@ extern const char lbl_8026E880[] = "Filename not saved in release builds.";
 }
 
 extern "C" {
-CTimedDebugMessage::CMessages *lbl_802A64E0 = 0;  // all messages, or 0
+CTimedDebugMessage::CMessages *m_Messages__18CTimedDebugMessage = 0;  // all messages, or 0
 CTimedDebugMessage** find_PP7CWidget_P18CTimedDebugMessage___5x_stdFPP7CWidgetPP7CWidgetRCP18CTimedDebugMessage(CTimedDebugMessage** first, CTimedDebugMessage** last, CTimedDebugMessage* const& message);  // x_std::find
 void erase__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__FPP7CWidget(CTimedDebugMessage::CMessages*, CTimedDebugMessage** at);                                                    // erase
 }
@@ -53,7 +53,7 @@ void CTimedDebugMessage::Update(float time) {
         m_shownX = shown;
         m_shownY = shown;
     }
-    CMessages* messages = lbl_802A64E0;
+    CMessages* messages = m_Messages__18CTimedDebugMessage;
     if (messages != 0) {
         // The newest message stands lowest.
         const float lineHeight = 0.05f;
@@ -91,12 +91,12 @@ CTimedDebugMessage::CTimedDebugMessage(const char* text, float time) : CWidget(0
 
 // 0x801242A4 (172 bytes)
 CTimedDebugMessage::~CTimedDebugMessage() {
-    if (lbl_802A64E0 != 0) {
-        CTimedDebugMessage** at = find_PP7CWidget_P18CTimedDebugMessage___5x_stdFPP7CWidgetPP7CWidgetRCP18CTimedDebugMessage(lbl_802A64E0->m_first, lbl_802A64E0->m_last, this);
-        if (at != lbl_802A64E0->m_last) erase__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__FPP7CWidget(lbl_802A64E0, at);
-        if (lbl_802A64E0->m_last <= lbl_802A64E0->m_first) {
-            delete lbl_802A64E0;
-            lbl_802A64E0 = 0;
+    if (m_Messages__18CTimedDebugMessage != 0) {
+        CTimedDebugMessage** at = find_PP7CWidget_P18CTimedDebugMessage___5x_stdFPP7CWidgetPP7CWidgetRCP18CTimedDebugMessage(m_Messages__18CTimedDebugMessage->m_first, m_Messages__18CTimedDebugMessage->m_last, this);
+        if (at != m_Messages__18CTimedDebugMessage->m_last) erase__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__FPP7CWidget(m_Messages__18CTimedDebugMessage, at);
+        if (m_Messages__18CTimedDebugMessage->m_last <= m_Messages__18CTimedDebugMessage->m_first) {
+            delete m_Messages__18CTimedDebugMessage;
+            m_Messages__18CTimedDebugMessage = 0;
         }
     }
 }

@@ -140,12 +140,12 @@ CPodling::~CPodling() {}
 
 // 0x801D7468 (64 bytes)
 int CPodling::ChooseFlankAnimationOverlay() {
-    return FlankAnimationOverlays[x_rand2__Fii(0, 0)];
+    return FlankAnimationOverlays[x_irand__Fii(0, 0)];
 }
 
 // 0x801D74A8 (64 bytes)
 int CPodling::ChooseEvadeAnimationOverlay() {
-    return EvadeAnimationOverlays[x_rand2__Fii(0, 0)];
+    return EvadeAnimationOverlays[x_irand__Fii(0, 0)];
 }
 
 // 0x801D74E8 (236 bytes)

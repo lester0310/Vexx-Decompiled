@@ -9,7 +9,7 @@ extern "C" {
 struct IntVector;
 void __builtin_delete(void*);
 }
-int x_rand2(int low, int high);
+int x_irand(int low, int high);
 float x_frand(float low, float high);
 
 struct IntPair {

@@ -10,7 +10,7 @@ extern "C" {
 static void DeleteCallback(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     callback = card->apiCallback;
     card->apiCallback = 0;
     if (result < 0)

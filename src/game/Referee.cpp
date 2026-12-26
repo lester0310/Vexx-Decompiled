@@ -84,7 +84,7 @@ void getWorldLimits(const CLevel*, vector3*, vector3*) __asm__("safe_get_world_l
 struct FoundActor { CActor* m_actor; };
 void FirstActorByName__10CActorTreeCFPCc(FoundActor* found, const CActorTree*, const char* name, ...);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void* object, const CProperty* properties);
-void fn_802256C0(CActorTree::CIterator*);  // the next actor
+void __pp__Q210CActorTree14CConstIteratorFv(CActorTree::CIterator*);  // the next actor
 CJoystick* Joystick__6CActorFv(CActor*);
 void SetPlayerNumber__13CPlayerObjectFi(CPlayerObject*, int number);
 void SetMiniGameAI__13CPlayerObjectFP6CActor(CPlayerObject*, CActor* ai);  // sets m_miniGameAI
@@ -232,7 +232,7 @@ void CMiniGameReferee::Setup() {
     AddState(2, new CStateEndGame);
 
     CActor* points[3];
-    for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); fn_802256C0(&it)) {
+    for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); __pp__Q210CActorTree14CConstIteratorFv(&it)) {
         if (x_strcmp__FPCcT0((*it)->m_name, POINT_1_NAME) == 0)
             points[0] = *it;
         else if (x_strcmp__FPCcT0((*it)->m_name, POINT_2_NAME) == 0)

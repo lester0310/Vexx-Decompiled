@@ -464,10 +464,10 @@ public:
     // Handlers of the buttons (table s_actions)
     void HandleJumpButtonPress(float, float);
     void HandleJumpButtonHold(float, float);
-    void fn_801968D4(float, float);
+    void HandleActionButtonPress(float, float);
     void fn_801979BC(float, float);
-    void fn_80196948(float, float);
-    void fn_8019696C(float, float);
+    void HandleCrouchButtonPress(float, float);
+    void HandleMightyGauntletsButtonPress(float, float);
     void FirstPersonOff();
     void BattleCamOn();
     void NoHeightTuningOnJump();

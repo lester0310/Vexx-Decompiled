@@ -4,7 +4,7 @@
 #include "game/platform_game_varargs.hpp"
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-Data_lbl_802A7E40* lbl_802A7E40 __attribute__((aligned(8))) = 0;  // the frame store that all effects share
+Data_lbl_802A7E40* s_pFrameStore __attribute__((aligned(8))) = 0;  // the frame store that all effects share
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
@@ -375,9 +375,9 @@ int FrameStore_CaptureAux__FPviiii(FrameStore* self, int useColor, int useDepth,
 
 // Name INFERRED (not recovered): describes what the code does.
 void FrameStore_Create__Fv() {
-    if (lbl_802A7E40 == 0) {
+    if (s_pFrameStore == 0) {
         Result___nw__FUi* value24 = static_cast<Result___nw__FUi*>(operator new(60));
-        lbl_802A7E40 = reinterpret_cast<Data_lbl_802A7E40*>(FrameStore_Construct__FPv(value24));
+        s_pFrameStore = reinterpret_cast<Data_lbl_802A7E40*>(FrameStore_Construct__FPv(value24));
     }
 }
 

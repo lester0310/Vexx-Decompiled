@@ -33,7 +33,7 @@ struct CGame { char field0[156]; GameSettings* settings; };
 
 extern "C" {
 void RenderProp__5CPropCFf(CProp*, float distance);
-int fn_80244E74(const struct CSquareRenderGrid*, int column, int row);
+int CellIndex__17CSquareRenderGridCFii(const struct CSquareRenderGrid*, int column, int row);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 const int& max_i___5x_stdFRCiRCi(const int&, const int&);  // x_max
 float x_sqrt__Ff(float);
@@ -41,7 +41,7 @@ void x_printf__FPCce(const char*, ...);
 void erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(CProp**, CProp*);  // erase
 void push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(CProp**, CProp*);  // push_front
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-int lbl_802A6320 __attribute__((aligned(8))) = 0;          // INFERRED: bytes used by the prop grids
+int m_total_memory_size__16CRenderOptimizer __attribute__((aligned(8))) = 0;          // INFERRED: bytes used by the prop grids
 extern CGame* _g_Game;
 }
 void getWorldLimits(const CLevel*, Vector4*, Vector4*) __asm__("getWorldLimits");
@@ -209,14 +209,14 @@ CSquareRenderGrids::CSquareRenderGrids(const vector3& low, const vector3& high, 
 
 // 0x800EC2D4 (296 bytes)
 CRenderOptimizer::~CRenderOptimizer() {
-    if (grids.isSet()) lbl_802A6320 -= grids->memorySize();
+    if (grids.isSet()) m_total_memory_size__16CRenderOptimizer -= grids->memorySize();
 }
 
 // 0x800EC3FC (708 bytes)
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CRenderOptimizer::SetLevel(CLevel* newLevel) {
     level = newLevel;
-    if (grids.isSet()) lbl_802A6320 -= grids->memorySize();
+    if (grids.isSet()) m_total_memory_size__16CRenderOptimizer -= grids->memorySize();
     grids.reset(0);
     if (level) {
         Vector4 low, high;
@@ -227,7 +227,7 @@ void CRenderOptimizer::SetLevel(CLevel* newLevel) {
         float smallest = 0.81f * _g_Game->settings->propGridRadius * scale;
         grids.reset(new CSquareRenderGrids((const vector3&)low, (const vector3&)high, smallest));
     }
-    lbl_802A6320 += grids->memorySize();
+    m_total_memory_size__16CRenderOptimizer += grids->memorySize();
 }
 
 // 0x800EC6C0 (360 bytes): the entry says in which square the prop is
@@ -239,7 +239,7 @@ void CRenderOptimizer::AddProp(CProp& prop, int& entry) {
         int column, row;
         grid->locate(p, column, row);
         unsigned number = grid->id << 24;
-        int key = number | fn_80244E74(grid, column, row);
+        int key = number | CellIndex__17CSquareRenderGridCFii(grid, column, row);
         if (key != old) {
             if (old) erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(&grids->cell(old)->first, &prop);
             push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(&grid->cells[key & 0xffffff].first, &prop);

@@ -18,22 +18,22 @@ int OSDisableInterrupts();
 int OSRestoreInterrupts(int);
 int __OSMaskInterrupts(unsigned);
 long long __OSGetSystemTime();
-extern long long lbl_803204E8;  // time the console started
+extern long long __OSStartTime;  // time the console started
 
 ResetCallback lbl_80320540;     // called once when the button goes down
-int lbl_80320544;               // button is down
+int Down;               // button is down
 int lbl_80320548;               // last reported state
-long long lbl_80320550;         // time the button came up
-long long lbl_80320558;         // time the button went down
+long long HoldUp;         // time the button came up
+long long HoldDown;         // time the button went down
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __OSResetSWInterruptHandler(short, Context*) {
-    lbl_80320558 = __OSGetSystemTime();
+    HoldDown = __OSGetSystemTime();
     unsigned delay = MICROSECONDS_TO_TICKS(100);
-    while (__OSGetSystemTime() - lbl_80320558 < delay && !(processorInterface[0] & RESET_RELEASED))
+    while (__OSGetSystemTime() - HoldDown < delay && !(processorInterface[0] & RESET_RELEASED))
         ;
     if (!(processorInterface[0] & RESET_RELEASED)) {
-        lbl_80320544 = 1;
+        Down = 1;
         lbl_80320548 = 1;
         __OSMaskInterrupts(0x200);
         if (lbl_80320540) {
@@ -52,32 +52,32 @@ int OSGetResetButtonState() {
     long long now = __OSGetSystemTime();
     unsigned status = processorInterface[0];
     if (!(status & RESET_RELEASED)) {
-        if (!lbl_80320544) {
-            lbl_80320544 = 1;
-            state = lbl_80320550 ? 1 : 0;
-            lbl_80320558 = now;
+        if (!Down) {
+            Down = 1;
+            state = HoldUp ? 1 : 0;
+            HoldDown = now;
         } else {
-            state = lbl_80320550 || MICROSECONDS_TO_TICKS(100) < now - lbl_80320558 ? 1 : 0;
+            state = HoldUp || MICROSECONDS_TO_TICKS(100) < now - HoldDown ? 1 : 0;
         }
-    } else if (lbl_80320544) {
-        lbl_80320544 = 0;
+    } else if (Down) {
+        Down = 0;
         state = lbl_80320548;
         if (state)
-            lbl_80320550 = now;
+            HoldUp = now;
         else
-            lbl_80320550 = 0;
-    } else if (lbl_80320550 && now - lbl_80320550 < 40 * TICKS_PER_MILLISECOND) {
+            HoldUp = 0;
+    } else if (HoldUp && now - HoldUp < 40 * TICKS_PER_MILLISECOND) {
         state = 1;
     } else {
         state = 0;
-        lbl_80320550 = 0;
+        HoldUp = 0;
     }
     lbl_80320548 = state;
 
     // After the configured delay, alternate two seconds on and two off.
     if (resetSetting & 63) {
         int seconds = (resetSetting & 63) * 60;
-        long long deadline = lbl_803204E8 + (long long)seconds * (long long)TICKS_PER_SECOND;
+        long long deadline = __OSStartTime + (long long)seconds * (long long)TICKS_PER_SECOND;
         if (deadline < now) {
             now -= deadline;
             now /= TICKS_PER_SECOND;

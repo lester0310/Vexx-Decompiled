@@ -9,7 +9,7 @@ struct QueueLink {
     DvdCommand* next;
     DvdCommand* previous;
 };
-QueueLink lbl_80302218[4]; // one ring for each priority
+QueueLink WaitingQueue[4]; // one ring for each priority
 
 // 0x8002412C
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -17,7 +17,7 @@ void __DVDClearWaitingQueue() {
     u32 i;
     DvdCommand* queue;
     for (i = 0; i < 4; i++) {
-        queue = (DvdCommand*)&lbl_80302218[i];
+        queue = (DvdCommand*)&WaitingQueue[i];
         queue->next = queue;
         queue->previous = queue;
     }
@@ -29,7 +29,7 @@ int __DVDPushWaitingQueue(s32 priority, DvdCommand* command) {
     int enabled;
     DvdCommand* queue;
     enabled = OSDisableInterrupts();
-    queue = (DvdCommand*)&lbl_80302218[priority];
+    queue = (DvdCommand*)&WaitingQueue[priority];
     queue->previous->next = command;
     command->previous = queue->previous;
     command->next = queue;
@@ -43,7 +43,7 @@ static inline DvdCommand* takeFirst(s32 priority) {
     int enabled;
     DvdCommand* queue;
     enabled = OSDisableInterrupts();
-    queue = (DvdCommand*)&lbl_80302218[priority];
+    queue = (DvdCommand*)&WaitingQueue[priority];
     first = queue->next;
     queue->next = first->next;
     first->next->previous = queue;
@@ -61,7 +61,7 @@ DvdCommand* __DVDPopWaitingQueue() {
     DvdCommand* queue;
     enabled = OSDisableInterrupts();
     for (i = 0; i < 4; i++) {
-        queue = (DvdCommand*)&lbl_80302218[i];
+        queue = (DvdCommand*)&WaitingQueue[i];
         if (queue->next != queue) {
             OSRestoreInterrupts(enabled);
             return takeFirst((s32)i);
@@ -79,7 +79,7 @@ int __DVDCheckWaitingQueue() {
     DvdCommand* queue;
     enabled = OSDisableInterrupts();
     for (i = 0; i < 4; i++) {
-        queue = (DvdCommand*)&lbl_80302218[i];
+        queue = (DvdCommand*)&WaitingQueue[i];
         if (queue->next != queue) {
             OSRestoreInterrupts(enabled);
             return 1;
@@ -111,7 +111,7 @@ int __DVDDequeueWaitingQueue(DvdCommand* command) {
 
 // The names of the commands and three texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
 extern "C" {
-const char* lbl_802A0EC4[] = {
+const char* CommandNames[] = {
     "",
     "READ",
     "SEEK",

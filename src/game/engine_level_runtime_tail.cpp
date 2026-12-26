@@ -185,7 +185,8 @@ void __dt__24CDynamicMeshResourceBaseFv(OwnerPart* self, int flags) {
 
 void __dt__16CPS2AlphaManagerFv(void* self) { __dt__13CAlphaManagerFv(self); }
 
-void fn_80255DF0(char* first, char* last, const int& value) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void fill_Pc_i___5x_stdFPcPcRCi(char* first, char* last, const int& value) {
     for (; first != last; ++first)
         *first = value;
 }

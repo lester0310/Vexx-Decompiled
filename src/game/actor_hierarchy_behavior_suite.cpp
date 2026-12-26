@@ -63,7 +63,7 @@ struct UpdateState {
     vector3 m_push;         // 28: the direction
     float m_pushLength;     // 40
 };
-extern UpdateState lbl_8030A014;
+extern UpdateState UpdateState;
 void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(void* grid, CActorArray&, const vector3&, int);
 void FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
 void SetGlobalRenderFlags__5CGameFUi(CGame*, int);  // CGame::SetGlobalRenderFlags
@@ -86,7 +86,7 @@ void RenderChildren__6CActorFv(CActor*);
 struct RenderStatistics { char field0[24]; int checks; };
 extern "C" RenderStatistics ActorRenders__18DebugEventCounters;
 struct RenderCounter { void Add(int) __asm__("sym_addCount"); int field0[5]; };
-extern "C" RenderCounter lbl_8030AB20, lbl_8030AB34;
+extern "C" RenderCounter SimpleShadowsRenderedCounter__13GameProfiling, SimpleShadowsCulledCounter__13GameProfiling;
 struct RenderOptions { int field0[9]; int shadows; };
 extern "C" RenderOptions Rendering__13DebugSettings;
 
@@ -489,12 +489,12 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
             if (self->physics) self->physics->field40 = m_ZeroVector__6CActor;
             HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, step, *actors, 0);
             if (!self->field112 && before == self->Position()) self->SetPosition(self->Position() + step);
-            if (_IsDoingBaseUpdate) lbl_8030A014.m_gravityStep.Clear();
+            if (_IsDoingBaseUpdate) UpdateState.m_gravityStep.Clear();
         } else {
             hit = 1;
             if (_IsDoingBaseUpdate) {
                 const vector3& normal = collision.m_contact.m_normal;
-            float along = lbl_8030A014.m_gravityStep.Dot(normal);
+            float along = UpdateState.m_gravityStep.Dot(normal);
                 self->EditVelocity() -= normal * (along * (1.0f - collision.m_contact.m_fraction));
             }
             step *= collision.m_contact.m_fraction;
@@ -905,7 +905,7 @@ void CheckRegions__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspac
     self->regionFlags &= ~48;
     RegionList& regions = self->associates->regions;
     if (self->RegionCount() > 0) {
-        for (RegionListIterator it = regions.begin(); it != regions.end(); ++it) removed[removedCount++] = fn_8023EEE4(it);
+        for (RegionListIterator it = regions.begin(); it != regions.end(); ++it) removed[removedCount++] = Actor__20CActorList_7CRegion_FRCQ35x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___8iterator(it);
     }
     regions.clear();
     if (outside) {
@@ -915,7 +915,7 @@ void CheckRegions__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspac
     FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(self->level, regions, self->position, space, self);
     int inWater = 0;
     for (RegionListIterator it = regions.begin(); it != regions.end(); ++it) {
-        CActor* region = fn_8023EEE4(it);
+        CActor* region = Actor__20CActorList_7CRegion_FRCQ35x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___8iterator(it);
         int known = 0;
         for (int i = 0; i < removedCount; ++i) {
             if (region == removed[i]) {
@@ -1049,8 +1049,8 @@ void Render__6CActorFv(CActor* self) {
             RenderShadow__6CActorFf(self, distance);
             drawn = 1;
         }
-        lbl_8030AB20.Add(drawn);
-        lbl_8030AB34.Add(!drawn);
+        SimpleShadowsRenderedCounter__13GameProfiling.Add(drawn);
+        SimpleShadowsCulledCounter__13GameProfiling.Add(!drawn);
     }
     if (!self->children.empty()) RenderChildren__6CActorFv(self);
 }
@@ -1171,21 +1171,21 @@ void RenderChildren__6CActorFv(CActor* self) {
 // Parts of the level file that say what an actor is. A part is made only if the file gives it a value that is not the usual one.
 extern "C" {
 extern const float lbl_80267CC8;       // the factor for "TurnOn"
-extern CActorSpin* lbl_802A6360;      // parts in reserve
-extern CActorDrawInfo* lbl_802A6364;
+extern CActorSpin* s_pReserveAngularPhysics;      // parts in reserve
+extern CActorDrawInfo* s_pReserveDrawInfo;
 // Parts with the usual values, each with a flag that tells whether it was made
-extern CActorMotion lbl_80309E20 __asm__("lbl_80309E20");
-extern int lbl_80309E58;
-extern CAutoSpin NoMotion_12675 __asm__("NoMotion_12675");
-extern int lbl_80309E90;
-extern CActorPhysics lbl_80309E94 __asm__("lbl_80309E94");
-extern int lbl_80309ED4;
-extern CActorBody lbl_80309ED8 __asm__("lbl_80309ED8");
-extern int lbl_80309EF4;
-extern CActorSpin lbl_80309EF8 __asm__("lbl_80309EF8");
-extern int lbl_80309F74;
+extern CActorMotion NoMotion_12675 __asm__("NoMotion_12675");
+extern int init_12676;
+extern CAutoSpin NoAutoSpin_12689 __asm__("NoAutoSpin_12689");
+extern int init_12691;
+extern CActorPhysics Default_12723 __asm__("Default_12723");
+extern int init_12724;
+extern CActorBody Default_12765 __asm__("Default_12765");
+extern int init_12766;
+extern CActorSpin NoAngularPhysics_12779 __asm__("NoAngularPhysics_12779");
+extern int init_12780;
 int atexit(void (*)());  // atexit
-void fn_800D3AE0();           // destroys NoMotion_12675
+void __tcf_0_Actor_cpp();           // destroys NoAutoSpin_12689
 int AddCounters__6CActorFi(CActor*, int);  // CActor::AddCounters
 void AddTimers__6CActorFv(CActor*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
@@ -1318,12 +1318,12 @@ int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& fil
         if (!handled) {
             if (self->HasMotion()) handled = self->motion.object->ParseProperty(file);
             else if (CActorMotion::IsProperty(file)) {
-                if (!lbl_80309E58) {
-                    lbl_80309E20.Construct();
-                    lbl_80309E58 = 1;
+                if (!init_12676) {
+                    NoMotion_12675.Construct();
+                    init_12676 = 1;
                 }
                 CActorMotion motion;
-                if (motion.ParseProperty(file) && x_memcmp__FPCvT0i(&motion, &lbl_80309E20, sizeof(motion)))
+                if (motion.ParseProperty(file) && x_memcmp__FPCvT0i(&motion, &NoMotion_12675, sizeof(motion)))
                     self->motion.Set(new CActorMotion(motion));
                 handled = 1;
             }
@@ -1331,13 +1331,13 @@ int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& fil
         if (!handled) {
             if (self->HasAutoSpin()) handled = self->AutoSpin()->ParseProperty(file);
             else if (CAutoSpin::IsProperty(file)) {
-                if (!lbl_80309E90) {
-                    NoMotion_12675.Construct();
-                    lbl_80309E90 = 1;
-                    atexit(fn_800D3AE0);
+                if (!init_12691) {
+                    NoAutoSpin_12689.Construct();
+                    init_12691 = 1;
+                    atexit(__tcf_0_Actor_cpp);
                 }
                 CAutoSpin spin;
-                if (spin.ParseProperty(file) && x_memcmp__FPCvT0i(&spin, &NoMotion_12675, sizeof(spin)))
+                if (spin.ParseProperty(file) && x_memcmp__FPCvT0i(&spin, &NoAutoSpin_12689, sizeof(spin)))
                     self->Specialties()->autoSpin.Set(new CAutoSpin(spin));
                 handled = 1;
             }
@@ -1345,8 +1345,8 @@ int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& fil
         if (!handled) {
             if (self->HasDrawing()) handled = self->drawInfo.object->ParseProperty(file);
             else if (CActorDrawInfo::IsProperty(file)) {
-                self->drawInfo.Set(lbl_802A6364);
-                lbl_802A6364 = 0;
+                self->drawInfo.Set(s_pReserveDrawInfo);
+                s_pReserveDrawInfo = 0;
                 if (!self->drawInfo.object) self->drawInfo.Set(new CActorDrawInfo);
                 else *self->drawInfo.object = CActorDrawInfo();
                 handled = self->drawInfo.object->ParseProperty(file);
@@ -1363,12 +1363,12 @@ int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& fil
         if (!handled) {
             if (self->physics) handled = self->physics->ParseProperty(file);
             else if (CActorPhysics::IsProperty(file)) {
-                if (!lbl_80309ED4) {
-                    lbl_80309E94.Construct();
-                    lbl_80309ED4 = 1;
+                if (!init_12724) {
+                    Default_12723.Construct();
+                    init_12724 = 1;
                 }
                 CActorPhysics physics;
-                if (physics.ParseProperty(file) && x_memcmp__FPCvT0i(&physics, &lbl_80309E94, sizeof(physics)))
+                if (physics.ParseProperty(file) && x_memcmp__FPCvT0i(&physics, &Default_12723, sizeof(physics)))
                     self->physics = new CActorPhysics(physics);
                 handled = 1;
             }
@@ -1399,12 +1399,12 @@ int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& fil
         if (!handled) {
             if (self->HasBody()) handled = self->body.object->ParseProperty(file);
             else if (CActorBody::IsProperty(file)) {
-                if (!lbl_80309EF4) {
-                    lbl_80309ED8.Construct();
-                    lbl_80309EF4 = 1;
+                if (!init_12766) {
+                    Default_12765.Construct();
+                    init_12766 = 1;
                 }
                 CActorBody body;
-                if (body.ParseProperty(file) && x_memcmp__FPCvT0i(&body, &lbl_80309ED8, sizeof(body)))
+                if (body.ParseProperty(file) && x_memcmp__FPCvT0i(&body, &Default_12765, sizeof(body)))
                     self->body.Set(new CActorBody(body));
                 handled = 1;
             }
@@ -1412,14 +1412,14 @@ int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& fil
         if (!handled) {
             if (self->HasSpin()) handled = self->spin.object->ParseProperty(file);
             else if (CActorSpin::IsProperty(file)) {
-                if (!lbl_80309F74) {
-                    lbl_80309EF8.Construct();
-                    lbl_80309F74 = 1;
+                if (!init_12780) {
+                    NoAngularPhysics_12779.Construct();
+                    init_12780 = 1;
                 }
                 CActorSpin spin;
                 if (spin.ParseProperty(file) && !spin.IsEmpty()) {
-                    self->spin.Set(lbl_802A6360);
-                    lbl_802A6360 = 0;
+                    self->spin.Set(s_pReserveAngularPhysics);
+                    s_pReserveAngularPhysics = 0;
                     if (!self->spin.object) self->spin.Set(new CActorSpin(spin));
                     else *self->spin.object = spin;
                 }

@@ -30,7 +30,7 @@ void ReportSeriousError__5CGameFPCce(CGame*, const char*, ...);
 unsigned int GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(AnimationCache*);  // the next id of the cache
 void __ct__12CBitInStreamFPCUci(BitReader*, const unsigned char*, int bits);
 void DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(BitReader*, int count, short* to);
-int IsEmpty(CacheManager*) __asm__("CPrecisePathFollower__IsEmpty");
+int IsEmpty(CacheManager*) __asm__("empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv");
 unsigned int* Top(CacheManager*) __asm__("top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv");
 }
 
@@ -188,7 +188,7 @@ int CMorphStream::Load(Iff& iff) {
         m_streams = new CMorphSubstream[m_count];
         for (int i = 0; i < m_count; ++i) iff.readS32(&m_streams[i].m_target, 1);
         iff.exitChunk();
-        m_cacheId = reinterpret_cast<void*>(GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(lbl_802A6348));
+        m_cacheId = reinterpret_cast<void*>(GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(gUncompressedAnimationCache));
     } else {
         Log__FPCce("Morph (%s) has unknown compression type %d\n", iff.fileName, m_encoding);
         return 0;
@@ -340,7 +340,7 @@ float* CMorphStream::GetUncompressedFrame(int frame) const {
     int block = frame / m_framesPerBlock;
     frame -= block * m_framesPerBlock;
     char* data = GetUncompressedData__Q221UncompressedAnimation6CCacheCFUiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPv(
-        lbl_802A6348, GetCacheID(), block, CacheMissCallback__5MorphFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo, const_cast<CMorphStream*>(this));
+        gUncompressedAnimationCache, GetCacheID(), block, CacheMissCallback__5MorphFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo, const_cast<CMorphStream*>(this));
     return reinterpret_cast<float*>(data) + frame * m_count;
 }
 

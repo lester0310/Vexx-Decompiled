@@ -81,10 +81,10 @@ struct pad_state {
 extern "C" {
 xbool _Initialized = 0;
 s32 s_EventSequence __asm__("lbl_8029CA24") = 0;
-f32 s_DeadZone __asm__("lbl_8029CA28") = 0.2f;
-f32 s_Saturation __asm__("lbl_8029CA2C") = 0.9f;
-PADStatus s_PadStatus[MAX_PADS] __asm__("lbl_802D6168");
-pad_state s_PadState[MAX_PADS] __asm__("lbl_802D6198");
+f32 s_DeadZone __asm__("s_DeadZone") = 0.2f;
+f32 s_Saturation __asm__("s_Saturation") = 0.9f;
+PADStatus s_PadStatus[MAX_PADS] __asm__("s_PadStatus");
+pad_state s_PadState[MAX_PADS] __asm__("s_PadState");
 
 int PADReset(u32 mask) __asm__("PADReset");
 int PADRecalibrate(u32 mask) __asm__("PADRecalibrate");

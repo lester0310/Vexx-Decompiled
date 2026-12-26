@@ -92,7 +92,7 @@ void CalculateTimes__9CBasePathFv(Path* self) {
     self->length = time;
 }
 
-int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, float time, vector3* position, quaternion* rotation, vector3* scale) {
+int GetSplinePosition__9CBasePathCFfP7vector3P10quaternionP7vector3(const Path* self, float time, vector3* position, quaternion* rotation, vector3* scale) {
     if (self->type == 1) {
         if (time >= self->length) {
             int last = self->nodes.size() - 1;
@@ -314,7 +314,7 @@ void Unitize__9CBasePathFv(Path* self) {
         for (int step = 1; step <= 4; ++step) {
             vector3 place;
             float start = node->leaveTime;
-            GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, start + next->duration * (step * 0.25f), &place, 0, 0);
+            GetSplinePosition__9CBasePathCFfP7vector3P10quaternionP7vector3(self, start + next->duration * (step * 0.25f), &place, 0, 0);
             distance += Distance(position, place);
             position = place;
         }
@@ -341,7 +341,7 @@ float ApproximateSplineDistanceToNextNode__9CBasePathCFii(const Path* self, int 
         if (steps == 1)
             GetPosition__9CPathNodeCFP7vector3(next, &place);
         else
-            GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, time, &place, 0, 0);
+            GetSplinePosition__9CBasePathCFfP7vector3P10quaternionP7vector3(self, time, &place, 0, 0);
         vector3 delta = place - position;
         distance += x_sqrt__Ff(delta.SquareLength());
         position = place;
@@ -544,7 +544,7 @@ CPath::~CPath() {}
 
 extern "C" {
 int GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3(const Path* self, float time, vector3* position, quaternion* rotation, vector3* scale) {
-    return GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, time, position, self->hasTurns ? rotation : 0, self->hasScales ? scale : 0);
+    return GetSplinePosition__9CBasePathCFfP7vector3P10quaternionP7vector3(self, time, position, self->hasTurns ? rotation : 0, self->hasScales ? scale : 0);
 }
 
 }

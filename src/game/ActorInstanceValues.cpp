@@ -49,7 +49,7 @@ public:
 
 extern "C" {
 void resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(CActorInstanceValues::CValues*, unsigned int count, int value);
-void fn_80247F00(CActorInstanceValues::CValues*, unsigned int count);  // reserve
+void reserve__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUi(CActorInstanceValues::CValues*, unsigned int count);  // reserve
 void clear__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv(CActorInstanceValues::CValues*);                      // clear
 // x_std::find: the first lookup of the level, or `last`
 const CActorInstanceValues::CLevelLookup* find_PCQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPCQ220CActorInstanceValues12CLevelLookupPCQ220CActorInstanceValues12CLevelLookupRCUi(const CActorInstanceValues::CLevelLookup* first, const CActorInstanceValues::CLevelLookup* last,
@@ -84,7 +84,7 @@ CActorInstanceValues::~CActorInstanceValues() {}
 // 0x80126744 (60 bytes)
 void CActorInstanceValues::Reserve(int levels, int values) {
     m_levels.reserve(levels);
-    fn_80247F00(&m_values, values);
+    reserve__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUi(&m_values, values);
 }
 
 // 0x80126780 (144 bytes)

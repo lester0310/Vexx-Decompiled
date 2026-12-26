@@ -9,31 +9,31 @@ struct ResetQueue {
     ResetFunction* head;
     ResetFunction* tail;
 };
-ResetQueue lbl_80320538;
+ResetQueue ResetFunctionQueue;
 
 // 0x80033578: inserts by priority
 // Name from the official library, identified by use; not in the PS2 symbols.
 void OSRegisterResetFunction(ResetFunction* entry) {
-    ResetFunction* next = lbl_80320538.head;
+    ResetFunction* next = ResetFunctionQueue.head;
     while (next && next->priority <= entry->priority)
         next = next->next;
 
     if (!next) {
-        ResetFunction* tail = lbl_80320538.tail;
+        ResetFunction* tail = ResetFunctionQueue.tail;
         if (!tail)
-            lbl_80320538.head = entry;
+            ResetFunctionQueue.head = entry;
         else
             tail->next = entry;
         entry->previous = tail;
         entry->next = 0;
-        lbl_80320538.tail = entry;
+        ResetFunctionQueue.tail = entry;
     } else {
         entry->next = next;
         ResetFunction* previous = next->previous;
         next->previous = entry;
         entry->previous = previous;
         if (!previous)
-            lbl_80320538.head = entry;
+            ResetFunctionQueue.head = entry;
         else
             previous->next = entry;
     }
@@ -95,7 +95,7 @@ void __OSDoHotReset(u32 code) {
 }
 
 static inline int callReset(int final) {
-    ResetQueue* queue = &lbl_80320538;
+    ResetQueue* queue = &ResetFunctionQueue;
     ResetFunction* entry;
     s32 failed;
     entry = queue->head;

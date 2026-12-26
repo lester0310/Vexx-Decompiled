@@ -251,7 +251,7 @@ extern const float lbl_80271138 = 0.16666666f;
 extern const float lbl_8027113C = 1.0f;
 
 // log2/exp2 tables for x_pow (Cephes powf): 2^(-i/16), its rounding error, and 2^(i/16).
-extern const float lbl_80271140[17] = {
+extern const float kA_350[17] = {
     1.0f, 0.9576033f, 0.91700405f, 0.8781261f, 0.8408964f, 0.80524516f,
     0.7711054f, 0.7384131f, 0.70710677f, 0.6771278f, 0.6484198f, 0.6209289f,
     0.59460354f, 0.5693943f, 0.5452539f, 0.52213687f, 0.5f,
@@ -260,7 +260,7 @@ extern const float kB_351[9] = {
     0.0f, -5.619639e-09f, -1.2377663e-08f, 4.0354524e-09f, 1.21016175e-08f, -2.0094998e-08f,
     1.8988176e-08f, -6.53877e-09f, 0.0f,
 };
-extern const float lbl_802711A8[17] = {
+extern const float kAinv_352[17] = {
     1.0f, 1.0442737f, 1.0905077f, 1.1387886f, 1.1892071f, 1.2418578f,
     1.2968396f, 1.3542556f, 1.4142135f, 1.4768262f, 1.5422108f, 1.6104903f,
     1.6817929f, 1.7562522f, 1.8340081f, 1.9152066f, 2.0f,
@@ -283,14 +283,14 @@ float x_pow__Fff(float x, float y) {
     }
     x = PowFrexp(x, e);
     int i = 1;
-    if (x <= lbl_80271140[9]) i = 9;
-    if (x <= lbl_80271140[i + 4]) i += 4;
-    if (x <= lbl_80271140[i + 2]) i += 2;
-    if (x >= lbl_80271140[1]) i = -1;
+    if (x <= kA_350[9]) i = 9;
+    if (x <= kA_350[i + 4]) i += 4;
+    if (x <= kA_350[i + 2]) i += 2;
+    if (x >= kA_350[1]) i = -1;
     i += 1;
-    x -= lbl_80271140[i];
+    x -= kA_350[i];
     x -= kB_351[i >> 1];
-    x *= lbl_802711A8[i];
+    x *= kAinv_352[i];
     float z = x * x;
     w = (((x * -0.1663883f + 0.20037703f) * x - 0.25000063f) * x + 0.3333331f) * x * z;
     w -= 0.5f * z;
@@ -323,7 +323,7 @@ float x_pow__Fff(float x, float y) {
     if (e < 0) i = -(-e >> 4);
     else i = (e >> 4) + 1;
     e = (i << 4) - e;
-    w = lbl_80271140[e];
+    w = kA_350[e];
     z = w + w * z;
     z = x_ldexp__Ffi(z, i);
     if (negative) {

@@ -21,10 +21,10 @@ struct RenderMode {
 };
 
 extern "C" {
-extern RenderMode lbl_802A1480; // NTSC
-extern RenderMode lbl_802A169C; // MPAL
-extern RenderMode lbl_802A1840; // PAL
-extern RenderMode lbl_802A19E4; // EURGB60
+extern RenderMode GXNtsc480IntDf; // NTSC
+extern RenderMode GXMpal480IntDf; // MPAL
+extern RenderMode GXPal528IntDf; // PAL
+extern RenderMode GXEurgb60Hz480IntDf; // EURGB60
 u32 VIGetTvFormat();
 u32 PPCMfhid2(); // reads HID2
 void GXInitTexCacheRegion(GxTextureRegion* region, u8 wide, u32 evenAddress, int evenSize, u32 oddAddress, int oddSize);
@@ -249,19 +249,19 @@ void __GXInitGX() {
     u32 i;
     switch (VIGetTvFormat()) {
     case 0:
-        mode = &lbl_802A1480;
+        mode = &GXNtsc480IntDf;
         break;
     case 1:
-        mode = &lbl_802A1840;
+        mode = &GXPal528IntDf;
         break;
     case 5:
-        mode = &lbl_802A19E4;
+        mode = &GXEurgb60Hz480IntDf;
         break;
     case 2:
-        mode = &lbl_802A169C;
+        mode = &GXMpal480IntDf;
         break;
     default:
-        mode = &lbl_802A1480;
+        mode = &GXNtsc480IntDf;
         break;
     }
     GXSetCopyClear(clearColor, 0xFFFFFF);

@@ -88,7 +88,7 @@ extern "C" {
 struct CGameTextStub;
 extern CGameTextStub* _g_Game;
 extern char* m_EmptyData__Q25x_std6string;
-int lbl_802A4B30 = 0;
+int s_NormalCharactersReady = 0;
 unsigned char NormalCharacters[255];
 extern const TextEntityEntry SymbolEntities__18_unnamed_Text_cpp_[42];
 extern const char text_802621E4[] __asm__("lbl_802621E4");
@@ -489,8 +489,8 @@ void SetNumber__7CTextIdFUs(CTextId* self, unsigned short idx) {
 
 // Name INFERRED (not recovered): describes what the code does.
 int NormalizeCharacter__Fi(int ch) {
-    if (lbl_802A4B30 == 0) {
-        lbl_802A4B30 = 1;
+    if (s_NormalCharactersReady == 0) {
+        s_NormalCharactersReady = 1;
         unsigned char space = 32;
         fill_Pc_c___5x_stdFPcPcRCc(NormalCharacters, NormalCharacters + 255, &space);
         for (int i = 32; i < 127; ++i)

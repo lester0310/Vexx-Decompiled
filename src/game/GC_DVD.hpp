@@ -225,8 +225,8 @@ s32 InitAsyncLoad(CAsyncRequest *pReq);
 
 void DVD_InitModule(GC_DVD_MsgFunc pMsgFunc);
 
-// 0x8000BD84 (size 0x07C): Module cleanup and list tear-down
-void DVD_KillModule(int param1, int param2);
+// 0x8000BD84 (size 0x07C): start-up code of the file, constructs and destroys the list of requests
+void __sinit_GC_DVD_cpp(int param1, int param2);
 
 // 0x8000BE00 (size 0x108): Drive state error check and prompt messaging
 void GC_CheckDriveStatus(s32 status);
@@ -259,10 +259,10 @@ u32 GAMECUBE_FileLength(CBufferedFile *pFile);
 void GCDVD_AsyncCallback(s32 result, DVDFileInfo *pFileInfo);
 
 // 0x8000C0F4 (size 0x02C): High-level cleanup wrapper (mode 1)
-void GCDVD_KillModule1(void);
+void _GLOBAL__I_GC_DVD_cpp(void);
 
 // 0x8000C120 (size 0x02C): High-level cleanup wrapper (mode 0)
-void GCDVD_KillModule0(void);
+void _GLOBAL__D_GC_DVD_cpp(void);
 }
 
 #endif // GAME_GC_DVD_HPP

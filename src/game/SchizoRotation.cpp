@@ -23,16 +23,16 @@ struct quaternion {
 
 // Only the shell of the profiler is left in the release.
 class CRealTimeProfiler {};
-extern "C" { CRealTimeProfiler* lbl_80309DE0; }
+extern "C" { CRealTimeProfiler* g_RealTimeProfiler; }
 
 inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
 
 extern "C" {
-void ProfilerInstall() { lbl_80309DE0 = new CRealTimeProfiler; }
+void ProfilerInstall() { g_RealTimeProfiler = new CRealTimeProfiler; }
 
 void ProfilerRemove() {
-    delete lbl_80309DE0;
-    lbl_80309DE0 = 0;
+    delete g_RealTimeProfiler;
+    g_RealTimeProfiler = 0;
 }
 
 // The angles about x, y and z of a rotation: the quaternion becomes a matrix (row and column in the names) first.

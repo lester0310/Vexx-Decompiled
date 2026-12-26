@@ -118,6 +118,6 @@ const char* ButtonGraphics__13ResourceNames[12] = {
     lbl_802745F4, lbl_80274628, lbl_8027465C, lbl_80274690, lbl_802746C4, lbl_802746F8
 };
 // The materials of the hit flash: of the creatures and of Vexx
-const char* lbl_802A79B8[3] = {lbl_8027472C, lbl_80274760, lbl_80274794};
-const char* lbl_802A79C4[3] = {lbl_802747C8, lbl_80274800, lbl_80274838};
+const char* m_FlashMaterialNames__11CJinxedGame[3] = {lbl_8027472C, lbl_80274760, lbl_80274794};
+const char* m_FlashMaterialIndices__11CJinxedGame[3] = {lbl_802747C8, lbl_80274800, lbl_80274838};
 }

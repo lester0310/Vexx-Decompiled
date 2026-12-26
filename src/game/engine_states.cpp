@@ -3,7 +3,7 @@ struct Color { unsigned char r,g,b,a; };
 struct Param { int value[10]; int index; inline const int& Get() const {return value[index];}inline void Set(int n){value[index]=n;} };
 extern int _s_bEND_FogLocked;
 extern unsigned int s_DrawMode;
-extern Param lbl_802E7D84,lbl_802E7DDC,lbl_802E7DB0,lbl_802E7E08,lbl_802E7E34;
+extern Param QStackFogEnable,QStackFogColor,QStackFogType,QStackFogStart,QStackFogEnd;
 extern const int lbl_80258D0C[];
 void DRAW_Primitives__FiiPC7vector3PC5color(int,int,int,int);
 void DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i(int,int,int,int,int,int);
@@ -12,7 +12,7 @@ void *ENG_GetActiveView__Fv();
 void GetZLimits__C4viewRfT1(void*,float*,float*);
 void GXSetFog(int,Color,float,float,float,float);
 void GXSetTevKColor(int,Color);
-void fn_80013D28(int,int) {}
+void __sinit_GC_Draw_cpp(int,int) {}
 // Name INFERRED (not recovered): describes what the code does.
 void DRAW_Kill__Fv(int) {_s_bEND_FogLocked=0;}
 void ENG_SetFogLocked__Fi(int locked){_s_bEND_FogLocked=locked;}
@@ -22,15 +22,15 @@ void DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(int a,int b,int
 // Name INFERRED (not recovered): describes what the code does.
 void DRAW_Sprite__FRC5colorfffff(const Color&color,float a,float b,float c,float d,float e){DRAW_SpriteUV__Ffffffffff5color(color,a,b,c,d,e,0.0f,0.0f,1.0f,1.0f);}
 extern const char debugPadding[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
-void fn_80013E6C(){fn_80013D28(1,65535);}
+void _GLOBAL__I_GC_Draw_cpp(){__sinit_GC_Draw_cpp(1,65535);}
 // Name INFERRED (not recovered): describes what the code does.
 void ENG_ApplyFog__Fv(){Color color;
- if(lbl_802E7D84.Get()) {
-  unsigned packed=lbl_802E7DDC.Get();
+ if(QStackFogEnable.Get()) {
+  unsigned packed=QStackFogColor.Get();
   color.r=packed>>24;color.g=(packed&0x00ff0000)>>16;color.b=(packed&0x0000ff00)>>8;color.a=255;
   float nearZ,farZ;GetZLimits__C4viewRfT1(ENG_GetActiveView__Fv(),&nearZ,&farZ);
-  GXSetFog(lbl_80258D0C[lbl_802E7DB0.Get()],color,
-   ((float*)lbl_802E7E08.value)[lbl_802E7E08.index],((float*)lbl_802E7E34.value)[lbl_802E7E34.index],nearZ,farZ);
+  GXSetFog(lbl_80258D0C[QStackFogType.Get()],color,
+   ((float*)QStackFogStart.value)[QStackFogStart.index],((float*)QStackFogEnd.value)[QStackFogEnd.index],nearZ,farZ);
  }else{color.r=0;color.g=0;color.b=0;color.a=0;GXSetFog(0,color,0.0f,1.0f,0.1f,1.0f);}
 }
 struct Color4 { unsigned char c[4]; };

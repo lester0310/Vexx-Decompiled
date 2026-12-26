@@ -12,7 +12,7 @@ static u32 commandFrame;
 static u16* volatile nextCommand;
 static u32 cycles;
 static u32 compresses;
-u32 lbl_803202E8;
+u32 __AXClMode;
 
 #define PUT(value)                    \
     {                                 \
@@ -53,7 +53,7 @@ void __AXNextFrame(void* surround, void* stereo) {
     PUT(0);
     PUT_ADDRESS(address);
     cycles += 11844;
-    switch (lbl_803202E8) {
+    switch (__AXClMode) {
     case 0:
         PUT(7);
         PUT_ADDRESS((u32)surround);
@@ -71,7 +71,7 @@ void __AXNextFrame(void* surround, void* stereo) {
     PUT(2);
     PUT_ADDRESS(address);
     PUT(3);
-    if (lbl_803202E8 == 2) {
+    if (__AXClMode == 2) {
         __AXGetAuxAInput(&address);
         if (address) {
             PUT(19);
@@ -131,7 +131,7 @@ void __AXNextFrame(void* surround, void* stereo) {
 // 0x800185E4
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __AXClInit() {
-    lbl_803202E8 = 0;
+    __AXClMode = 0;
     commandFrame = 0;
     nextCommand = commands[0];
     compresses = 1;
@@ -144,8 +144,8 @@ void __AXClQuit() {}
 // 0x8001860C
 // Name from the official library, identified by use; not in the PS2 symbols.
 void AXSetMode(u32 mode) {
-    if (lbl_803202E8 == mode)
+    if (__AXClMode == mode)
         return;
-    lbl_803202E8 = mode;
+    __AXClMode = mode;
 }
 }

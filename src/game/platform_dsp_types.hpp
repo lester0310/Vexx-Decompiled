@@ -26,12 +26,12 @@ struct DspTask {
 };
 
 extern "C" {
-extern int lbl_80320374;                // an urgent task is waiting
-extern DspTask* lbl_80320378;           // the urgent task
-extern DspTask* lbl_8032037C;           // unused
-extern DspTask* lbl_80320380;           // last task
-extern DspTask* lbl_80320384;           // first task
-extern DspTask* lbl_80320388;           // current task
+extern int __DSP_rude_task_pending;                // an urgent task is waiting
+extern DspTask* __DSP_rude_task;           // the urgent task
+extern DspTask* __DSP_tmp_task;           // unused
+extern DspTask* __DSP_last_task;           // last task
+extern DspTask* __DSP_first_task;           // first task
+extern DspTask* __DSP_curr_task;           // current task
 
 u32 DSPCheckMailToDSP();
 u32 DSPCheckMailFromDSP();

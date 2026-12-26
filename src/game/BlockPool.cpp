@@ -36,7 +36,7 @@ void* Allocate__9BlockPoolFPCci(BlockPool* self, const char* tag, int detail) {
     if (!self->blocks && self->count > 0) {
         self->blocks = new char[self->bytes];
         self->used = new char[self->count];
-        fn_80255DF0(self->used, self->used + self->count, 0);
+        fill_Pc_i___5x_stdFPcPcRCi(self->used, self->used + self->count, 0);
     }
     void* block = 0;
     if (self->blocks) {

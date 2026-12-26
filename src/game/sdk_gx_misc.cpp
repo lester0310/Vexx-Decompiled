@@ -7,10 +7,10 @@
 extern "C" {
 typedef void (*TokenCallback)(u16 token);
 typedef void (*FinishCallback)();
-TokenCallback lbl_803204A0;
-FinishCallback lbl_803204A4;
-volatile u8 lbl_803204A8;        // the chip finished drawing
-ThreadQueue lbl_803204AC;
+TokenCallback TokenCB;
+FinishCallback DrawDoneCB;
+volatile u8 DrawDone;        // the chip finished drawing
+ThreadQueue FinishQueue;
 
 // 0x8002A5B4
 void GXSetMisc(int token, u32 value) {
@@ -92,15 +92,15 @@ static inline void askFinish() {
     value = 0x45000002;
     SEND_PIXEL_REGISTER(value);
     GXFlush();
-    lbl_803204A8 = 0;
+    DrawDone = 0;
     OSRestoreInterrupts(enabled);
 }
 
 static inline void waitFinish() {
     int enabled;
     enabled = OSDisableInterrupts();
-    while (!lbl_803204A8)
-        OSSleepThread(&lbl_803204AC);
+    while (!DrawDone)
+        OSSleepThread(&FinishQueue);
     OSRestoreInterrupts(enabled);
 }
 
@@ -213,10 +213,10 @@ static void GXTokenInterruptHandler(s16, Context* context) {
     Context callbackContext;
     u32 value;
     token = __peReg[7];
-    if (lbl_803204A0) {
+    if (TokenCB) {
         OSClearContext(&callbackContext);
         OSSetCurrentContext(&callbackContext);
-        lbl_803204A0(token);
+        TokenCB(token);
         OSClearContext(&callbackContext);
         OSSetCurrentContext(context);
     }
@@ -233,15 +233,15 @@ static void GXFinishInterruptHandler(s16, Context* context) {
     value = __peReg[5];
     SET_FIELD(value, 1, 3, 1);
     __peReg[5] = (u16)value;
-    lbl_803204A8 = 1;
-    if (lbl_803204A4) {
+    DrawDone = 1;
+    if (DrawDoneCB) {
         OSClearContext(&callbackContext);
         OSSetCurrentContext(&callbackContext);
-        lbl_803204A4();
+        DrawDoneCB();
         OSClearContext(&callbackContext);
         OSSetCurrentContext(context);
     }
-    OSWakeupThread(&lbl_803204AC);
+    OSWakeupThread(&FinishQueue);
 }
 
 // 0x8002AB2C
@@ -249,7 +249,7 @@ void __GXPEInit() {
     u32 value;
     __OSSetInterruptHandler(18, GXTokenInterruptHandler);
     __OSSetInterruptHandler(19, GXFinishInterruptHandler);
-    OSInitThreadQueue(&lbl_803204AC);
+    OSInitThreadQueue(&FinishQueue);
     __OSUnmaskInterrupts(0x2000);
     __OSUnmaskInterrupts(0x1000);
     value = __peReg[5];

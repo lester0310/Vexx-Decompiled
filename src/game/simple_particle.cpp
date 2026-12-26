@@ -5,7 +5,7 @@
 #include "game/emit_simple.hpp"
 #include "game/particle_matrix.hpp"
 
-int x_rand2(int, int);
+int x_irand(int, int);
 
 // The strings stand in front of another string, away from the constants of this file, so they are linked from the retail data.
 extern "C" const char lbl_8026F958[];  // "PLAY_ONCE animation mode cannot handle negative texture frame rate."
@@ -145,14 +145,14 @@ void InitializeSimpleParticle__11CEmitSimpleFP15CSimpleParticleP8CPartDeffiPC7ma
         case 3:
         case 5:
         case 10:
-            texture = x_rand2(def->m_FirstTexture, def->m_FirstTexture + def->m_TextureCount - 1);
+            texture = x_irand(def->m_FirstTexture, def->m_FirstTexture + def->m_TextureCount - 1);
             break;
         case 8:
-            texture = x_rand2(def->m_FirstTexture, def->m_FirstTexture + def->m_TextureCount - 1);
+            texture = x_irand(def->m_FirstTexture, def->m_FirstTexture + def->m_TextureCount - 1);
             break;
         case 7:
-            texture = x_rand2(def->m_FirstTexture, def->m_FirstTexture + def->m_TextureCount - 1);
-            particle->m_Flags.Set(PlaysForwards, x_rand2(0, 1) != 0);
+            texture = x_irand(def->m_FirstTexture, def->m_FirstTexture + def->m_TextureCount - 1);
+            particle->m_Flags.Set(PlaysForwards, x_irand(0, 1) != 0);
             break;
         }
         if (def->m_FrameRate < 0.0f && def->m_PlayType == 0) {
@@ -285,7 +285,7 @@ void UpdateSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDeff(CEmitSim
                 break;
             }
             case 8:
-                texture = x_rand2(0, def->m_TextureCount - 1);
+                texture = x_irand(0, def->m_TextureCount - 1);
                 break;
             }
         }

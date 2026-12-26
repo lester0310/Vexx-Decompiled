@@ -119,7 +119,7 @@ extern CMemoryManager* lbl_802A629C;  // the memory for textures
 extern CMemoryManager* lbl_802A62A0;
 extern char __vt__14CMemoryManager[];
 extern char __vt__15CMainHeapMemMgr[];
-extern char lbl_80309C01[];           // the debug output
+extern char Neil[];           // the debug output
 }
 void Unused(const CMemoryManager& value) __asm__("UNREF__FRC14CMemoryManager");
 void Unused(const int& value) __asm__("UNREF__FRCPv");
@@ -196,8 +196,8 @@ void FlushAnyResourcesNotInThePreCacheLists__21CResourceCacheManagerFP6CLevel(CR
             i--;
         }
     }
-    Print__7CDebugIFiPCce(lbl_80309C01, 0, "Total Resources Before Flush = %d\n", total);
-    Print__7CDebugIFiPCce(lbl_80309C01, 0, "Flushed resources = %d\n", flushed);
+    Print__7CDebugIFiPCce(Neil, 0, "Total Resources Before Flush = %d\n", total);
+    Print__7CDebugIFiPCce(Neil, 0, "Flushed resources = %d\n", flushed);
 }
 
 void ReleaseAllResources__21CResourceCacheManagerFv(CResourceCacheManager* self);

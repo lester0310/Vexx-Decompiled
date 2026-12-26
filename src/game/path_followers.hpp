@@ -41,7 +41,7 @@ public:
     vector3 UnitTangent(float time) const __asm__("UnitTangent__9CBasePathCFf");
     // Returns the last node before the time.
     int GetPosition(float time, vector3* position, quaternion* rotation, vector3* scale) const
-        __asm__("GetPosition__5CPathCFfP7vector3P10quaternionP7vector3");
+        __asm__("GetSplinePosition__9CBasePathCFfP7vector3P10quaternionP7vector3");
     void GetNextPosition(float time, vector3* position, quaternion* rotation, vector3* scale) const
         __asm__("GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3");
     int LastIndex() const { return m_nodes.size() - 1; }

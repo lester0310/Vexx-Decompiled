@@ -88,7 +88,7 @@ int CRingsGameAI::CStateCollect::CheckForAttackingNearbyPlayer(CJinxedMiniGameAI
                     return 0;
             }
         }
-        if (x_rand2__Fii(0, 3))
+        if (x_irand__Fii(0, 3))
             return 1;
     }
     return 0;
@@ -102,13 +102,13 @@ CState* CRingsGameAI::CStateAttack::Update(float, CStateMachine* machine) {
     CActor* body = ai->m_body;
     if (!IsIt(chased) || !IsIt(body)) {
         ai->m_speed = lbl_8027D4E0;
-        if (x_rand2__Fii(0, 99) < 69) {
+        if (x_irand__Fii(0, 99) < 69) {
             AddStep(&ai->m_steps, CBaseVexxAI::CStep(0, 0.35f));
             AddStep(&ai->m_steps, CBaseVexxAI::CStep(9, 0.0f));
         } else if (!IsIt(body)) {
             AddStep(&ai->m_steps, CBaseVexxAI::CStep(2, 0.0f));
         }
-    } else if (x_rand2__Fii(0, 99) < 60) {
+    } else if (x_irand__Fii(0, 99) < 60) {
         AddStep(&ai->m_steps, CBaseVexxAI::CStep(0, 0.25f));
         AddStep(&ai->m_steps, CBaseVexxAI::CStep(9, 0.0f));
         ai->m_speed = lbl_8027D4E0;

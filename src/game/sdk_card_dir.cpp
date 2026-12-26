@@ -16,7 +16,7 @@ static void WriteCallback_8001B9E0(s32 channel, s32 result) {
     CardCallback callback;
     CardEntry* dir0;
     CardEntry* dir1;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result >= 0) {
         dir0 = (CardEntry*)((u8*)card->workArea + 0x2000);
         dir1 = (CardEntry*)((u8*)card->workArea + 0x4000);
@@ -45,7 +45,7 @@ static void EraseCallback_8001BAB0(s32 channel, s32 result) {
     CardEntry* dir;
     u32 address;
     void* workArea;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result < 0)
         goto error;
     dir = __CARDGetDirBlock(card);
@@ -73,7 +73,7 @@ s32 __CARDUpdateDir(s32 channel, CardCallback callback) {
     u32 address;
     CardEntry* dir;
     void* workArea;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (!card->attached)
         return CARD_NO_CARD;
     dir = __CARDGetDirBlock(card);

@@ -584,6 +584,10 @@
   [
    "pop_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv",
    "pop_back__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>Fv"
+  ],
+  [
+   "reserve__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUi",
+   "reserve__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FUi"
   ]
  ],
  "engine_audio_containers_suite.o": [
@@ -986,6 +990,22 @@
   [
    "push_back__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FRCPFv_v",
    "push_back__Q25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>FRCPFv_v"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>CFv"
+  ],
+  [
+   "fill_PP9CGeometry_P9CGeometry___5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry",
+   "fill<PP9CGeometry,P9CGeometry>__5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry"
+  ],
+  [
+   "fill_PP8CHistory_P8CHistory___5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory",
+   "fill<PP8CHistory,P8CHistory>__5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory"
   ]
  ],
  "Level.o": [
@@ -1031,7 +1051,7 @@
   ],
   [
    "CLevel_SetRendered",
-   "CLevel::SetRendered"
+   "SetPendingReload__6CLevelFi"
   ],
   [
    "CLevel_SetWasJustMovedOffStandby",
@@ -1039,7 +1059,7 @@
   ],
   [
    "CGame_StartThreadedLevelLoad",
-   "CGame::StartThreadedLevelLoad"
+   "UpdateIncrementalLoad__6CLevelFf"
   ],
   [
    "CGame_MoveLevelToStandby",
@@ -1075,7 +1095,7 @@
   ],
   [
    "swapActors",
-   "CCreature::GetLeashAndPatrolPropertiesFrom"
+   "swap__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FRQ25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>"
   ],
   [
    "eraseCamera",
@@ -1183,11 +1203,11 @@
   ],
   [
    "_._13NavigationMap",
-   "fn_80084628"
+   "__dt__9CLightingFv"
   ],
   [
    "__13NavigationMap",
-   "fn_8008459C"
+   "__ct__9CLightingFv"
   ],
   [
    "_._14FragmentObject",
@@ -1299,7 +1319,7 @@
   ],
   [
    "CLevel_StopPostProcessing",
-   "CGame::RemoveThreading"
+   "EndOfLevel__15CPostProcessingFv"
   ],
   [
    "CLevel_ForgetInMaterials",
@@ -1631,7 +1651,7 @@
   ],
   [
    "CLevel_SetPendingReload",
-   "CLevel::SetPendingReload"
+   "SetRendered__6CLevelFi"
   ],
   [
    "CLevel_SetDead",
@@ -1727,6 +1747,22 @@
    "_GLOBAL_.I.lbl_80259E00",
    "_GLOBAL__I_scene_level_management_suite_cpp",
    "ctor"
+  ],
+  [
+   "swap__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRQ25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__",
+   "swap__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FRQ25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>"
+  ],
+  [
+   "reserve__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUi",
+   "reserve__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUi"
+  ],
+  [
+   "resize__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUiQ26CLevel10CActorInfo",
+   "resize__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUiQ26CLevel10CActorInfo"
+  ],
+  [
+   "UpdatingActors_3503",
+   "UpdatingActors$3503"
   ]
  ],
  "System.o": [
@@ -2322,7 +2358,7 @@
   ],
   [
    "sym_CSimpleParticle_GetPhyVelocity",
-   "CSimpleParticle::GetPhyVelocity"
+   "Scale__9CPathNodeCFv"
   ],
   [
    "reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi",
@@ -2394,7 +2430,7 @@
  "PathNode.o": [
   [
    "sym_CSimpleParticle_GetPhyVelocity",
-   "CSimpleParticle::GetPhyVelocity"
+   "Scale__9CPathNodeCFv"
   ],
   [
    "ParseProperty__9CPathNodeR15CTextFileParser",
@@ -2766,7 +2802,7 @@
   ],
   [
    "IsEmptySizes",
-   "CPrecisePathFollower::IsEmpty"
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
   ],
   [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
@@ -2812,7 +2848,7 @@
   ],
   [
    "Load__t16TResourceManager1Z8x_bitmapUiPCc",
-   "fn_8022897C"
+   "LoadFile__27TResourceManager<8x_bitmap>FUiPCc"
   ],
   [
    "_vt.12CPAKFileData",
@@ -2889,12 +2925,20 @@
   [
    "push_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__FRCUi",
    "push_back__Q25x_std32list<Ui,Q25x_std13allocator<Ui>>FRCUi"
+  ],
+  [
+   "empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv",
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
+  ],
+  [
+   "LoadFile__27TResourceManager_8x_bitmap_FUiPCc",
+   "LoadFile__27TResourceManager<8x_bitmap>FUiPCc"
   ]
  ],
  "MorphResourceManager.o": [
   [
    "IsEmptySizes",
-   "CPrecisePathFollower::IsEmpty"
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
   ],
   [
    "__3Iffi",
@@ -2944,7 +2988,7 @@
   ],
   [
    "Load__t16TResourceManager1Z6CMorphUiPCc",
-   "fn_802294E4"
+   "LoadFile__40TResourceManager<Q25Morph12CMorphStream>FUiPCc"
   ],
   [
    "Remove__21CMorphResourceManager",
@@ -3027,6 +3071,14 @@
   [
    "__ct__12MorphPtr_Uc_Fv",
    "__ct__12MorphPtr<Uc>Fv"
+  ],
+  [
+   "empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv",
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
+  ],
+  [
+   "LoadFile__40TResourceManager_Q25Morph12CMorphStream_FUiPCc",
+   "LoadFile__40TResourceManager<Q25Morph12CMorphStream>FUiPCc"
   ]
  ],
  "BitArray.o": [
@@ -4411,6 +4463,10 @@
    "__vt__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHold",
    "unit_vtable",
    "minigame_container_copies_table.o"
+  ],
+  [
+   "clear__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv",
+   "clear__Q25x_std92vector<Q214CRecentVictims11CVictimInfo,Q25x_std42allocator<Q214CRecentVictims11CVictimInfo>>Fv"
   ]
  ],
  "minigame_camera_list_copies.o": [
@@ -4733,6 +4789,10 @@
   [
    "push_back__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___FRCQ25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo_",
    "push_back__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>FRCQ25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>"
+  ],
+  [
+   "fill_Pc_i___5x_stdFPcPcRCi",
+   "fill<Pc,i>__5x_stdFPcPcRCi"
   ]
  ],
  "allocator_flush.o": [
@@ -4764,7 +4824,7 @@
   ],
   [
    "SwapVectors",
-   "CCreature::GetLeashAndPatrolPropertiesFrom"
+   "swap__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FRQ25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>"
   ],
   [
    "PopBackProp",
@@ -4913,6 +4973,10 @@
   [
    "insert__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActorRCP6CActor",
    "insert__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FPP6CActorRCP6CActor"
+  ],
+  [
+   "swap__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRQ25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__",
+   "swap__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FRQ25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>"
   ]
  ],
  "x_std_strings.o": [
@@ -5127,6 +5191,46 @@
    "RecursionCount$9988"
   ],
   [
+   "Actor__20CActorList_7CRegion_FRCQ35x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___8iterator",
+   "Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>8iterator"
+  ],
+  [
+   "NoAutoSpin_12689",
+   "NoAutoSpin$12689"
+  ],
+  [
+   "init_12676",
+   "init$12676"
+  ],
+  [
+   "init_12691",
+   "init$12691"
+  ],
+  [
+   "Default_12723",
+   "Default$12723"
+  ],
+  [
+   "init_12724",
+   "init$12724"
+  ],
+  [
+   "Default_12765",
+   "Default$12765"
+  ],
+  [
+   "init_12766",
+   "init$12766"
+  ],
+  [
+   "NoAngularPhysics_12779",
+   "NoAngularPhysics$12779"
+  ],
+  [
+   "init_12780",
+   "init$12780"
+  ],
+  [
    "NoMotion_12675",
    "NoMotion$12675"
   ]
@@ -5315,10 +5419,6 @@
    "__dt__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>Fv"
   ],
   [
-   "CPartDef__GetAlign",
-   "CPartDef::GetAlign"
-  ],
-  [
    "__ct__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__FRCQ25x_std19allocator_7matrix4_",
    "__ct__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>FRCQ25x_std19allocator<7matrix4>"
   ],
@@ -5353,10 +5453,6 @@
   [
    "PushPoint__7CSwooshFRQ25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__R8CPosType",
    "PushPoint__7CSwooshFRQ25x_std46list<8CPosType,Q25x_std20allocator<8CPosType>>R8CPosType"
-  ],
-  [
-   "CPrecisePathFollower__IsEmpty",
-   "CPrecisePathFollower::IsEmpty"
   ],
   [
    "CMainHeapMemMgr__Report",
@@ -6305,6 +6401,42 @@
   [
    "insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiRCUi",
    "insert__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FUiUiRCUi"
+  ],
+  [
+   "size__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__CFv",
+   "size__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>CFv"
+  ],
+  [
+   "empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv",
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
+  ],
+  [
+   "clear__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__Fv",
+   "clear__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>Fv"
+  ],
+  [
+   "__dt__Q213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__Fv",
+   "__dt__Q213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>Fv"
+  ],
+  [
+   "insert__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FUiUiRC18CRenderSwooshPoint",
+   "insert__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FUiUiRC18CRenderSwooshPoint"
+  ],
+  [
+   "resize__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FUi18CRenderSwooshPoint",
+   "resize__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FUi18CRenderSwooshPoint"
+  ],
+  [
+   "front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
+   "front__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
+  ],
+  [
+   "LoadFile__38TResourceManager_18CGeometryResources_FUiPCc",
+   "LoadFile__38TResourceManager<18CGeometryResources>FUiPCc"
+  ],
+  [
+   "reserve__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FUi",
+   "reserve__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FUi"
   ]
  ],
  "Fonts.o": [
@@ -6459,6 +6591,10 @@
   [
    "clear__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv",
    "clear__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>Fv"
+  ],
+  [
+   "reserve__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUi",
+   "reserve__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FUi"
   ]
  ],
  "game_language_settings.o": [
@@ -6473,19 +6609,19 @@
   ],
   [
    "__13CameraOptions",
-   "fn_80123B10"
+   "__ct__23CGameCubeRenderSettingsFv"
   ],
   [
    "Clear__10Options9D4",
-   "fn_80123F84"
+   "Reset__Q213DebugSettings25CActorCostProfileSettingsFv"
   ],
   [
    "Clear__10Options9E8",
-   "fn_80123FA0"
+   "Reset__Q213DebugSettings28CMaterialCostProfileSettingsFv"
   ],
   [
    "Update__14LanguageOption",
-   "fn_80123FC0"
+   "Update__14LanguageOptionFv"
   ],
   [
    "_GLOBAL_.I.lbl_8026E624",
@@ -6557,7 +6693,7 @@
   ],
   [
    "RestorePerformerSettings__12CPerformance",
-   "RestorePerformerSettings__12CPerformanceFv"
+   "StopPlaying__12CPerformanceFv"
   ],
   [
    "SetModeUpdated__6CActori",
@@ -6743,7 +6879,7 @@
   ],
   [
    "ShapeData__5CEmit",
-   "fn_8008D96C"
+   "ShapeData__5CEmitFv"
   ],
   [
    "_._9CParticle",
@@ -6877,7 +7013,7 @@
   ],
   [
    "GetActor__5CEmit",
-   "fn_8008D974"
+   "GetActor__5CEmitCFv"
   ],
   [
    "IsFollowingActor__5CEmit",
@@ -6994,6 +7130,14 @@
   [
    "x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "x_clear__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>CFv"
   ]
  ],
  "aux_defragging_memory_manager.o": [
@@ -7061,11 +7205,11 @@
   ],
   [
    "__26CGCAuxilliaryMemoryManageriPFR14CMemoryManagerPvUi_vPvi",
-   "fn_8012D2A4"
+   "__ct__27CAuxDefraggingMemoryManagerFiPFR14CMemoryManagerPvUi_vPvi"
   ],
   [
    "AllocatePool__26CGCAuxilliaryMemoryManager",
-   "fn_8012D338"
+   "AllocatePool__27CAuxDefraggingMemoryManagerFv"
   ],
   [
    "AllocateMemory__26CGCAuxilliaryMemoryManagerUiPCci",
@@ -7073,7 +7217,7 @@
   ],
   [
    "TryAllocate__26CGCAuxilliaryMemoryManagerUiPCci",
-   "fn_8012D4FC"
+   "TryAllocate__27CAuxDefraggingMemoryManagerFUiPCci"
   ],
   [
    "FreeMemory__26CGCAuxilliaryMemoryManagerUi",
@@ -7106,6 +7250,18 @@
   [
    "x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "x_clear__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
+  ],
+  [
+   "SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci",
+   "SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>CFv"
   ]
  ],
  "CompiledTextPart.o": [
@@ -7155,19 +7311,19 @@
   ],
   [
    "Get__C17CCompiledTextPartRdi",
-   "fn_8012E2C8"
+   "Get__17CCompiledTextPartCFRdi"
   ],
   [
    "Get__C17CCompiledTextPartRfi",
-   "fn_8012E310"
+   "Get__17CCompiledTextPartCFRfi"
   ],
   [
    "Get__C17CCompiledTextPartR7vector2i",
-   "fn_8012E358"
+   "Get__17CCompiledTextPartCFR7vector2i"
   ],
   [
    "Get__C17CCompiledTextPartR7vector3i",
-   "fn_8012E3B4"
+   "Get__17CCompiledTextPartCFR7vector3i"
   ],
   [
    "Get__C17CCompiledTextPartR7vector4i",
@@ -7175,7 +7331,7 @@
   ],
   [
    "Get__C17CCompiledTextPartR10quaternioni",
-   "fn_8012E46C"
+   "Get__17CCompiledTextPartCFR10quaternioni"
   ],
   [
    "GetNext__C17CCompiledTextPartRQ25x_std6stringRi",
@@ -7316,6 +7472,14 @@
   [
    "SignArray_750",
    "SignArray$750"
+  ],
+  [
+   "kA_350",
+   "kA$350"
+  ],
+  [
+   "kAinv_352",
+   "kAinv$352"
   ]
  ],
  "x_memory_heap.o": [
@@ -7359,7 +7523,7 @@
   ],
   [
    "platform_level_set_rendered",
-   "CLevel::SetRendered"
+   "SetPendingReload__6CLevelFi"
   ],
   [
    "platform_level_moved",
@@ -7371,7 +7535,7 @@
   ],
   [
    "platform_level_reload",
-   "CLevel::SetPendingReload"
+   "SetRendered__6CLevelFi"
   ],
   [
    "PushLevel__5CGamePvii",
@@ -7379,7 +7543,7 @@
   ],
   [
    "HandleSpawnedParticle__6CActorPv",
-   "CActor::HandleSpawnedParticle"
+   "StartThreadedLevelLoad__5CGameFP6CLevel"
   ],
   [
    "UpdateFakeJoystickInputs__5CGame",
@@ -7391,7 +7555,7 @@
   ],
   [
    "Initialize__14CPortalManager",
-   "CPortalManager::Initialize"
+   "SetupThreading__5CGameFv"
   ],
   [
    "platform_memory_unit_initialize",
@@ -8339,7 +8503,7 @@
   ],
   [
    "__as__11SaveRequestRC11SaveRequest",
-   "fn_802315B8"
+   "__as__15CMemoryUnitDataFRC15CMemoryUnitData"
   ]
  ],
  "InputManager.o": [
@@ -8411,7 +8575,7 @@
  "EffectSys.o": [
   [
    "CEffectSys_AddPartDef",
-   "CActorModeDetails::__dt"
+   "AddPartDef__10CEffectSysFP8CPartDef"
   ],
   [
    "CEffectSys_ctor",
@@ -8471,7 +8635,7 @@
   ],
   [
    "_._10EffectNode",
-   "fn_0x80233EA8"
+   "__dt__Q213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>Fv"
   ],
   [
    "__dt__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv",
@@ -8576,6 +8740,10 @@
   [
    "find__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHash",
    "find__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FRC11CStringHash"
+  ],
+  [
+   "__dt__Q213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__Fv",
+   "__dt__Q213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>Fv"
   ]
  ],
  "engine_actor_list_clear_bridge.o": [
@@ -8622,6 +8790,10 @@
   [
    "__dt__Q25x_std92list_Q26CActor21CParticleOwnedByActor_Q25x_std43allocator_Q26CActor21CParticleOwnedByActor__Fv",
    "__dt__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+  ],
+  [
+   "clear__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__Fv",
+   "clear__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>Fv"
   ]
  ],
  "actor_inlines.o": [
@@ -8631,7 +8803,7 @@
   ],
   [
    "Actor__t10CActorList1Z6CLevelRCQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor14const_iterator",
-   "fn_8023EEE4"
+   "Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>8iterator"
   ],
   [
    "begin__Q25x_stdt4list2ZQ26CActor21CParticleOwnedByActorZQ25x_stdt9allocator1ZQ26CActor21CParticleOwnedByActor",
@@ -8647,7 +8819,7 @@
   ],
   [
    "find__H2ZPt8safe_ptr1Z6CActorZP6CActor_5x_stdX01X01RCX11_X01",
-   "fn_8023F010"
+   "find<P17safe_ptr<6CActor>,P6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCP6CActor"
   ],
   [
    "push_back__t11CInlineList2Z6CActorZ18CActorSiblingLinksP6CActor",
@@ -8709,6 +8881,22 @@
   [
    "insert__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUiRC25CAnimationStreamFileNames",
    "insert__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FUiUiRC25CAnimationStreamFileNames"
+  ],
+  [
+   "reserve__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FUi",
+   "reserve__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FUi"
+  ],
+  [
+   "Actor__20CActorList_7CRegion_FRCQ35x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___8iterator",
+   "Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>8iterator"
+  ],
+  [
+   "find_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor",
+   "find<P17safe_ptr<6CActor>,P6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCP6CActor"
+  ],
+  [
+   "resize__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUi25CAnimationStreamFileNames",
+   "resize__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FUi25CAnimationStreamFileNames"
   ]
  ],
  "actor_grid_inlines.o": [
@@ -8746,7 +8934,7 @@
   ],
   [
    "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F9C4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F9C4",
-   "fn_8023F9C4"
+   "pop_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>Fv"
   ],
   [
    "push_back__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F74CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F74CRCPQ25x_std13TTag_8023F74C",
@@ -8779,6 +8967,10 @@
   [
    "__ct__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCQ25x_std24allocator_P10CActorGrid_",
    "__ct__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FRCQ25x_std24allocator<P10CActorGrid>"
+  ],
+  [
+   "pop_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv",
+   "pop_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>Fv"
   ]
  ],
  "actor_type_inlines.o": [
@@ -9021,6 +9213,10 @@
   [
    "push_back__Q25x_std72vector_19CAnimationVariation_Q25x_std32allocator_19CAnimationVariation__FRC19CAnimationVariation",
    "push_back__Q25x_std72vector<19CAnimationVariation,Q25x_std32allocator<19CAnimationVariation>>FRC19CAnimationVariation"
+  ],
+  [
+   "__dt__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__Fv",
+   "__dt__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>Fv"
   ]
  ],
  "actor_type_list_inlines.o": [
@@ -9349,6 +9545,10 @@
   [
    "__ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUiRC10SortObjectRCQ25x_std23allocator_10SortObject_",
    "__ct__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUiRC10SortObjectRCQ25x_std23allocator<10SortObject>"
+  ],
+  [
+   "pop_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv",
+   "pop_back__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv"
   ]
  ],
  "region_inlines.o": [
@@ -9463,6 +9663,14 @@
   [
    "__ct__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FRCQ25x_std48allocator_PQ214CSpringManager16CRegisteredActor_",
    "__ct__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>FRCQ25x_std48allocator<PQ214CSpringManager16CRegisteredActor>"
+  ],
+  [
+   "end__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "end__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
+  ],
+  [
+   "__dt__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "__dt__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
   ]
  ],
  "text_message_inlines.o": [
@@ -9787,6 +9995,18 @@
   [
    "insert__Q25x_std32vector_i_Q25x_std12allocator_i__FUiUiPCi",
    "insert__Q25x_std32vector<i,Q25x_std12allocator<i>>FUiUiPCi"
+  ],
+  [
+   "clear__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__Fv",
+   "clear__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>Fv"
+  ],
+  [
+   "__ct__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FRCQ25x_std31allocator_18CRenderSwooshPoint_",
+   "__ct__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FRCQ25x_std31allocator<18CRenderSwooshPoint>"
+  ],
+  [
+   "__dt__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__Fv",
+   "__dt__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>Fv"
   ]
  ],
  "engine_bucket_allocator_bridge.o": [
@@ -9919,6 +10139,10 @@
   [
    "__ct__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_Fv",
    "__ct__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>Fv"
+  ],
+  [
+   "find_PCP6CActor_PC6CActor___5x_stdFPCP6CActorPCP6CActorRCPC6CActor",
+   "find<PCP6CActor,PC6CActor>__5x_stdFPCP6CActorPCP6CActorRCPC6CActor"
   ]
  ],
  "stl_containers_debug_tail.o": [
@@ -10054,10 +10278,6 @@
   ]
  ],
  "container_vector_members.o": [
-  [
-   "CGame__PreviousLevelName",
-   "CGame::PreviousLevelName"
-  ],
   [
    "_DT_safe_ptr_CActor",
    "_._t8safe_ptr1Z6CActor"
@@ -10201,6 +10421,10 @@
   [
    "erase__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FP16CLookAheadBuffer",
    "erase__Q25x_std66vector<16CLookAheadBuffer,Q25x_std29allocator<16CLookAheadBuffer>>FP16CLookAheadBuffer"
+  ],
+  [
+   "size__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__CFv",
+   "size__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>CFv"
   ]
  ],
  "fn_802232CC.o": [
@@ -10369,6 +10593,18 @@
   [
    "resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii",
    "resize__Q25x_std32vector<i,Q25x_std12allocator<i>>FUii"
+  ],
+  [
+   "reserve__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUi",
+   "reserve__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUi"
+  ],
+  [
+   "insert__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUiUiRCQ26CLevel10CActorInfo",
+   "insert__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUiUiRCQ26CLevel10CActorInfo"
+  ],
+  [
+   "resize__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUiQ26CLevel10CActorInfo",
+   "resize__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUiQ26CLevel10CActorInfo"
   ]
  ],
  "snapshot_effect.o": [
@@ -10543,7 +10779,7 @@
   ],
   [
    "s_Bitmap",
-   "lbl_802D60D0"
+   "s_FontBMP"
   ],
   [
    "s_RowHeight",
@@ -11522,7 +11758,7 @@
   ],
   [
    "Value__C19CJinxedGameSettingsi",
-   "fn_8024EE1C"
+   "Value__17CVexxGameSettingsCFiPCc"
   ],
   [
    "_vt.19CJinxedGameSettings",
@@ -11532,11 +11768,19 @@
   ],
   [
    "_._19CJinxedGameSettings",
-   "fn_8024EDFC"
+   "__dt__17CVexxGameSettingsFv"
   ],
   [
    "push_back__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FRCPFv_v",
    "push_back__Q25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>FRCPFv_v"
+  ],
+  [
+   "fill_PP9CGeometry_P9CGeometry___5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry",
+   "fill<PP9CGeometry,P9CGeometry>__5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry"
+  ],
+  [
+   "fill_PP8CHistory_P8CHistory___5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory",
+   "fill<PP8CHistory,P8CHistory>__5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory"
   ]
  ],
  "ItemInstancePairManager.o": [
@@ -12194,7 +12438,7 @@
   ],
   [
    "SetFileName__11AudioDriverPCc",
-   "SetFileName__11AudioDriverFPCc"
+   "ADBFilename__11AudioDriverFPCUc"
   ],
   [
    "SetSpeakers__11AudioDriveri",
@@ -12515,6 +12759,18 @@
   [
    "resize__t11AudioVector1ZPvUiPv",
    "resize__Q25x_std34vector<Pv,Q25x_std13allocator<Pv>>FUiPv"
+  ],
+  [
+   "pFilePtr_1117",
+   "pFilePtr$1117"
+  ],
+  [
+   "BaseFileOffset_1120",
+   "BaseFileOffset$1120"
+  ],
+  [
+   "init_948",
+   "init$948"
   ]
  ],
  "audio_platform.o": [
@@ -15686,6 +15942,10 @@
   [
    "pop_back__Q25x_std58vector_P11CBaseShader_Q25x_std25allocator_P11CBaseShader__Fv",
    "pop_back__Q25x_std58vector<P11CBaseShader,Q25x_std25allocator<P11CBaseShader>>Fv"
+  ],
+  [
+   "copy_P17CBaseTextureStage_P17CBaseTextureStage___5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage",
+   "copy<P17CBaseTextureStage,P17CBaseTextureStage>__5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage"
   ]
  ],
  "NavData.o": [
@@ -16058,7 +16318,7 @@
   ],
   [
    "_._Q25x_stdt6vector2ZP12CSwooshPointZQ25x_stdt9allocator1ZP12CSwooshPoint",
-   "fn_80226A3C"
+   "__dt__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>Fv"
   ],
   [
    "__10CEffectSys",
@@ -16098,7 +16358,7 @@
   ],
   [
    "__Q25x_stdt6vector2ZP12CSwooshPointZQ25x_stdt9allocator1ZP12CSwooshPointRCQ25x_stdt9allocator1ZP12CSwooshPoint",
-   "fn_80226A14"
+   "__ct__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FRCQ25x_std31allocator<18CRenderSwooshPoint>"
   ],
   [
    "__builtin_new",
@@ -16127,6 +16387,26 @@
   [
    "Update__18CParticleContainer",
    "CParticleContainer::Update"
+  ],
+  [
+   "__ct__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FRCQ25x_std31allocator_18CRenderSwooshPoint_",
+   "__ct__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FRCQ25x_std31allocator<18CRenderSwooshPoint>"
+  ],
+  [
+   "__dt__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__Fv",
+   "__dt__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>Fv"
+  ],
+  [
+   "Limiter_1124",
+   "Limiter$1124"
+  ],
+  [
+   "Limiter_1132",
+   "Limiter$1132"
+  ],
+  [
+   "numberOfNULLParticlesToDisplay_1144",
+   "numberOfNULLParticlesToDisplay$1144"
   ]
  ],
  "LinkConditional.o": [
@@ -16896,7 +17176,7 @@
   ],
   [
    "_._32CMainHeapAuxilliaryMemoryManager",
-   "fn_8023B3CC"
+   "__dt__25CMainHeapAuxMemoryManagerFv"
   ],
   [
    "AllocateMemory__32CMainHeapAuxilliaryMemoryManagerUiPCci",
@@ -16920,7 +17200,7 @@
   ],
   [
    "TryAllocate__32CMainHeapAuxilliaryMemoryManagerUiPCci",
-   "fn_8023B54C"
+   "TryAllocate__25CMainHeapAuxMemoryManagerFUiPCci"
   ],
   [
    "_._24CAuxilliaryMemoryManager",
@@ -16928,15 +17208,15 @@
   ],
   [
    "CopyIn__24CAuxilliaryMemoryManagerPvPCvi",
-   "fn_8023B374"
+   "CopyIn__17CAuxMemoryManagerFPvPCvi"
   ],
   [
    "CopyOut__24CAuxilliaryMemoryManagerPvPCvi",
-   "fn_8023B3A0"
+   "CopyOut__17CAuxMemoryManagerFPvPCvi"
   ],
   [
    "__15MemoryBlockList",
-   "fn_8023B7A4"
+   "__ct__15MemoryBlockListFv"
   ],
   [
    "AllocateMemory__15CMainHeapMemMgrUiPCci",
@@ -16998,7 +17278,7 @@
   ],
   [
    "IsEmptySizes",
-   "CPrecisePathFollower::IsEmpty"
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
   ],
   [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
@@ -17040,7 +17320,7 @@
   ],
   [
    "Load__t16TResourceManager1Z15CSkeletonStreamUiPCc",
-   "fn_80228FD0"
+   "LoadFile__42TResourceManager<Q24Anim15CSkeletonStream>FUiPCc"
   ],
   [
    "__t16TResourceManager1Z15CSkeletonStreamR14CMemoryManagerUiPFPCvUiPv_v",
@@ -17147,6 +17427,14 @@
   [
    "push_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__FRCUi",
    "push_back__Q25x_std32list<Ui,Q25x_std13allocator<Ui>>FRCUi"
+  ],
+  [
+   "empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv",
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
+  ],
+  [
+   "LoadFile__42TResourceManager_Q24Anim15CSkeletonStream_FUiPCc",
+   "LoadFile__42TResourceManager<Q24Anim15CSkeletonStream>FUiPCc"
   ]
  ],
  "BasicPhysics.o": [
@@ -17389,10 +17677,6 @@
   [
    "CPostProcessing__AddFullscreenEffect",
    "CPostProcessing::AddFullscreenEffect"
-  ],
-  [
-   "CGame__RemoveThreading",
-   "CGame::RemoveThreading"
   ],
   [
    "_._11CEffectUser",
@@ -17904,7 +18188,7 @@
   ],
   [
    "_._Q214CSpringManager17CRegisteredActors",
-   "fn_80244FF0"
+   "__dt__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
   ],
   [
    "__Q214CSpringManager17CRegisteredActorsRCQ314CSpringManager17CRegisteredActors9Allocator",
@@ -17916,7 +18200,7 @@
   ],
   [
    "end__Q214CSpringManager17CRegisteredActors",
-   "fn_80244F94"
+   "end__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
   ],
   [
    "empty__CQ214CSpringManager17CRegisteredActors",
@@ -17939,6 +18223,14 @@
    "__vt__14CSpringManager",
    "unit_vtable",
    "SpringManager_table.o"
+  ],
+  [
+   "end__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "end__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
+  ],
+  [
+   "__dt__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "__dt__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
   ]
  ],
  "SpringSystem.o": [
@@ -18818,10 +19110,6 @@
    "__nwa__FUi"
   ],
   [
-   "CPrecisePathFollower__IsEmpty",
-   "CPrecisePathFollower::IsEmpty"
-  ],
-  [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
   ],
@@ -18840,6 +19128,14 @@
   [
    "__ct__11AnimPtr_Uc_Fv",
    "__ct__11AnimPtr<Uc>Fv"
+  ],
+  [
+   "empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv",
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
+  ],
+  [
+   "s_nAnimsLoaded_1612",
+   "s_nAnimsLoaded$1612"
   ]
  ],
  "Geometry.o": [
@@ -20860,12 +21156,12 @@
    "__sinit_follow_camera_parameters_cpp"
   ],
   [
-   "_GLOBAL_.I.lbl_8030A0C4",
+   "_GLOBAL_.I.vCHASE_CAMERA_TARGET_PLAYER_RELATIVE",
    "_GLOBAL__I_follow_camera_parameters_cpp",
    "ctor"
   ],
   [
-   "_GLOBAL_.D.lbl_8030A0C4",
+   "_GLOBAL_.D.vCHASE_CAMERA_TARGET_PLAYER_RELATIVE",
    "_GLOBAL__D_follow_camera_parameters_cpp",
    "dtor"
   ]
@@ -22625,7 +22921,7 @@
   ],
   [
    "_19CMachinePartFormula.s_isAngle",
-   "lbl_8026C3AC"
+   "m_IsAngle__19CMachinePartFormula"
   ],
   [
    "SetBlue__4CFogf",
@@ -22671,7 +22967,7 @@
   ],
   [
    "IsEmptySizes",
-   "CPrecisePathFollower::IsEmpty"
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
   ],
   [
    "Load__16CCollisionOctreeP3Iff",
@@ -22773,7 +23069,7 @@
   ],
   [
    "Load__t16TResourceManager1Z13CMeshResourceUiPCc",
-   "fn_8023A888"
+   "LoadFile__38TResourceManager<18CGeometryResources>FUiPCc"
   ],
   [
    "Remove__24CGeometryResourceManager",
@@ -22816,6 +23112,14 @@
   [
    "push_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__FRCUi",
    "push_back__Q25x_std32list<Ui,Q25x_std13allocator<Ui>>FRCUi"
+  ],
+  [
+   "empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv",
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
+  ],
+  [
+   "LoadFile__38TResourceManager_18CGeometryResources_FUiPCc",
+   "LoadFile__38TResourceManager<18CGeometryResources>FUiPCc"
   ]
  ],
  "Particle.o": [
@@ -23129,16 +23433,16 @@
   ],
   [
    "__static_initialization_and_destruction_0",
-   "fn_8009DB8C"
+   "__sinit_Particle_cpp"
   ],
   [
    "_GLOBAL_.I.lbl_802650A8",
-   "clear__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>Fv",
+   "_GLOBAL__I_Particle_cpp",
    "ctor"
   ],
   [
    "g_ZeroVector",
-   "lbl_80308248"
+   "g_v3Zero"
   ],
   [
    "AddChild__5CEmitP9CParticle",
@@ -23154,7 +23458,7 @@
   ],
   [
    "size__C10MatrixList",
-   "CPartDef::GetAlign"
+   "size__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>CFv"
   ],
   [
    ".stripped",
@@ -23206,6 +23510,10 @@
   [
    "push_back__Q25x_std30list_i_Q25x_std12allocator_i__FRCi",
    "push_back__Q25x_std30list<i,Q25x_std12allocator<i>>FRCi"
+  ],
+  [
+   "size__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__CFv",
+   "size__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>CFv"
   ]
  ],
  "PartDef.o": [
@@ -23607,7 +23915,7 @@
   ],
   [
    "__dt__17CActorModeDetails",
-   "CActorModeDetails::__dt"
+   "AddPartDef__10CEffectSysFP8CPartDef"
   ],
   [
    "GetPosition__C9CTextFile",
@@ -24395,7 +24703,7 @@
   ],
   [
    "_._Q25x_stdt6vector1ZQ214CActorTypeInfo17CTransitionTarget",
-   "fn_80241964"
+   "__dt__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>Fv"
   ],
   [
    "resize__Q25x_stdt6vector1ZQ214CActorTypeInfo17CTransitionTargetUiGQ214CActorTypeInfo17CTransitionTarget",
@@ -24472,6 +24780,10 @@
   [
    "push_back__Q25x_std72vector_19CAnimationVariation_Q25x_std32allocator_19CAnimationVariation__FRC19CAnimationVariation",
    "push_back__Q25x_std72vector<19CAnimationVariation,Q25x_std32allocator<19CAnimationVariation>>FRC19CAnimationVariation"
+  ],
+  [
+   "__dt__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__Fv",
+   "__dt__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>Fv"
   ]
  ],
  "LightningBolt.o": [
@@ -24633,19 +24945,19 @@
   ],
   [
    "_10CLightning.instances",
-   "lbl_8030A060"
+   "m_LightningManager__10CLightning"
   ],
   [
    "sOne",
-   "lbl_8030A074"
+   "PARTICLE_SCALE__27@unnamed@LightningBolt_cpp@"
   ],
   [
    "sZero",
-   "lbl_8030A080"
+   "PARTICLE_OFFSET__27@unnamed@LightningBolt_cpp@"
   ],
   [
    "sZeroAngles",
-   "lbl_8030A08C"
+   "PARTICLE_ROTATION__27@unnamed@LightningBolt_cpp@"
   ],
   [
    "ArrivalNode__C6CActor",
@@ -25090,6 +25402,18 @@
   [
    "__ct__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator_Q310CLightning7CBranch11CBranchNode_",
    "__ct__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator<Q310CLightning7CBranch11CBranchNode>"
+  ],
+  [
+   "PARTICLE_SCALE__27_unnamed_LightningBolt_cpp_",
+   "PARTICLE_SCALE__27@unnamed@LightningBolt_cpp@"
+  ],
+  [
+   "PARTICLE_OFFSET__27_unnamed_LightningBolt_cpp_",
+   "PARTICLE_OFFSET__27@unnamed@LightningBolt_cpp@"
+  ],
+  [
+   "PARTICLE_ROTATION__27_unnamed_LightningBolt_cpp_",
+   "PARTICLE_ROTATION__27@unnamed@LightningBolt_cpp@"
   ]
  ],
  "Portal.o": [
@@ -25199,7 +25523,7 @@
   ],
   [
    "CLevel_SetPendingReload",
-   "CLevel::SetPendingReload"
+   "SetRendered__6CLevelFi"
   ],
   [
    "unrefTexture",
@@ -25231,7 +25555,7 @@
   ],
   [
    "setupManager",
-   "CMemoryUnitManager::SetBrowserTitleText"
+   "Initialize__14CPortalManagerFv"
   ],
   [
    "begin__16CNearbyActorList",
@@ -25427,7 +25751,7 @@
   ],
   [
    "V98__7CPortalP7matrix4Uc",
-   "fn_800E73A4"
+   "PrePreProcess__7CPortalFP7matrix4Uc"
   ],
   [
    "V100__7CPortalR7CCameraUc",
@@ -25884,6 +26208,14 @@
   [
    "__ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUiRC10SortObjectRCQ25x_std23allocator_10SortObject_",
    "__ct__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUiRC10SortObjectRCQ25x_std23allocator<10SortObject>"
+  ],
+  [
+   "find_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor",
+   "find<P17safe_ptr<6CActor>,P6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCP6CActor"
+  ],
+  [
+   "pop_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv",
+   "pop_back__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv"
   ]
  ],
  "WallClimber.o": [
@@ -26679,7 +27011,7 @@
   ],
   [
    "V98__7CPortalP7matrix4Uc",
-   "fn_800E73A4"
+   "PrePreProcess__7CPortalFP7matrix4Uc"
   ],
   [
    "clear__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__Fv",
@@ -26689,7 +27021,7 @@
  "MeshLoader.o": [
   [
    "sym_CPrecisePathFollower_IsEmpty",
-   "CPrecisePathFollower::IsEmpty"
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
   ],
   [
    "__builtin_new",
@@ -26698,6 +27030,10 @@
   [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
+  ],
+  [
+   "empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv",
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
   ]
  ],
  "quad_renderer.o": [
@@ -28733,6 +29069,18 @@
   [
    "clear__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv",
    "clear__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>Fv"
+  ],
+  [
+   "end__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "end__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
+  ],
+  [
+   "__dt__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "__dt__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
+  ],
+  [
+   "s_nAnimsLoaded_1612",
+   "s_nAnimsLoaded$1612"
   ]
  ],
  "resource_manager_entries.o": [
@@ -28987,6 +29335,10 @@
   [
    "pop_back__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__Fv",
    "pop_back__Q25x_std44vector<P5CLink,Q25x_std18allocator<P5CLink>>Fv"
+  ],
+  [
+   "LoadFile__40TResourceManager_Q25Morph12CMorphStream_FUiPCc",
+   "LoadFile__40TResourceManager<Q25Morph12CMorphStream>FUiPCc"
   ]
  ],
  "engine_camera_mesh_transform_suite.o": [
@@ -29509,6 +29861,42 @@
   [
    "__ct__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator_Q310CLightning7CBranch11CBranchNode_",
    "__ct__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator<Q310CLightning7CBranch11CBranchNode>"
+  ],
+  [
+   "reserve__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FUi",
+   "reserve__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FUi"
+  ],
+  [
+   "Actor__20CActorList_7CRegion_FRCQ35x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___8iterator",
+   "Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>8iterator"
+  ],
+  [
+   "find_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor",
+   "find<P17safe_ptr<6CActor>,P6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCP6CActor"
+  ],
+  [
+   "resize__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUi25CAnimationStreamFileNames",
+   "resize__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FUi25CAnimationStreamFileNames"
+  ],
+  [
+   "pop_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv",
+   "pop_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>Fv"
+  ],
+  [
+   "__dt__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__Fv",
+   "__dt__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>Fv"
+  ],
+  [
+   "pop_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv",
+   "pop_back__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv"
+  ],
+  [
+   "end__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "end__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
+  ],
+  [
+   "__dt__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "__dt__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
   ]
  ],
  "nav_data_traversal.o": [
@@ -29843,6 +30231,10 @@
   [
    "pop_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__Fv",
    "pop_back__Q25x_std52vector<P9CPathNode,Q25x_std22allocator<P9CPathNode>>Fv"
+  ],
+  [
+   "copy_P17CBaseTextureStage_P17CBaseTextureStage___5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage",
+   "copy<P17CBaseTextureStage,P17CBaseTextureStage>__5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage"
   ]
  ],
  "scene_materials_navigation_suite.o": [
@@ -29871,10 +30263,6 @@
   [
    "SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi",
    "SetLoadedStatus__38TResourceManager<18CGeometryResources>FUiUiUi"
-  ],
-  [
-   "clear__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv",
-   "clear__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>Fv"
   ],
   [
    "__dt__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__Fv",
@@ -29935,6 +30323,10 @@
   [
    "__ct__42TResourceManager_Q24Anim15CSkeletonStream_FR14CMemoryManagerUiPFPCvUiPv_v",
    "__ct__42TResourceManager<Q24Anim15CSkeletonStream>FR14CMemoryManagerUiPFPCvUiPv_v"
+  ],
+  [
+   "SpawnVars_1470",
+   "SpawnVars$1470"
   ]
  ],
  "enemies_cgoobeast.o": [
@@ -30241,6 +30633,30 @@
   [
    "pop_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv",
    "pop_back__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>Fv"
+  ],
+  [
+   "SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci",
+   "SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci"
+  ],
+  [
+   "reserve__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUi",
+   "reserve__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FUi"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>CFv"
+  ],
+  [
+   "kA_350",
+   "kA$350"
+  ],
+  [
+   "kAinv_352",
+   "kAinv$352"
   ]
  ],
  "world_effects_front.o": [
@@ -30409,6 +30825,14 @@
   [
    "ReserveResource__27TResourceManager_8x_bitmap_FPCc",
    "ReserveResource__27TResourceManager<8x_bitmap>FPCc"
+  ],
+  [
+   "LoadFile__27TResourceManager_8x_bitmap_FUiPCc",
+   "LoadFile__27TResourceManager<8x_bitmap>FUiPCc"
+  ],
+  [
+   "LoadFile__42TResourceManager_Q24Anim15CSkeletonStream_FUiPCc",
+   "LoadFile__42TResourceManager<Q24Anim15CSkeletonStream>FUiPCc"
   ]
  ],
  "HotPoints.o": [
@@ -32672,19 +33096,19 @@
   ],
   [
    "GRABBED_PLAYER.619",
-   "lbl_802A7E04"
+   "GRABBED_PLAYER$1138"
   ],
   [
    "THROW_PLAYER.620",
-   "lbl_802A7E08"
+   "THROW_PLAYER$1141"
   ],
   [
    "_.tmp_0.631",
-   "lbl_8031ECA0"
+   "init$1488"
   ],
   [
    "near.630",
-   "lbl_8031EC9C"
+   "MAX_ATTACK_RANGE$1487"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -34182,8 +34606,8 @@
    "SetLookatYBlendOverride__13CJinxedCameraFf"
   ],
   [
-   "fn_801ACC84__13CJinxedCameraf",
-   "fn_801ACC84"
+   "SetFollowUserRadius__13CJinxedCameraf",
+   "SetFollowUserRadius__13CJinxedCameraFf"
   ],
   [
    "__builtin_new",
@@ -36101,11 +36525,11 @@
   ],
   [
    "_.tmp_0.541",
-   "lbl_8031EC18"
+   "init$719"
   ],
   [
    "minimumCosine.540",
-   "lbl_8031EC14"
+   "MAX_ATTACK_COSINE_ANGLE$718"
   ]
  ],
  "Krunk.o": [
@@ -37079,11 +37503,11 @@
   ],
   [
    "_.tmp_0.559",
-   "lbl_8031EC20"
+   "init$913"
   ],
   [
    "minimumCosine.558",
-   "lbl_8031EC1C"
+   "MIN_FACING_ANGLE_COSINE$912"
   ]
  ],
  "Snuffle.o": [
@@ -38048,19 +38472,19 @@
   ],
   [
    "_.tmp_0.550",
-   "lbl_8031ECB0"
+   "init$878"
   ],
   [
    "radiusSquared.549",
-   "lbl_8031ECAC"
+   "RadiusSquared$877"
   ],
   [
    "_.tmp_1.552",
-   "lbl_8031ECB8"
+   "init$894"
   ],
   [
    "rate.551",
-   "lbl_8031ECB4"
+   "RampUpDuration$893"
   ],
   [
    "min_f___5x_stdFRCfRCf",
@@ -40047,11 +40471,11 @@
   ],
   [
    "_.tmp_0.553",
-   "lbl_8031ECD0"
+   "init$1111"
   ],
   [
    "minimumCosine.552",
-   "lbl_8031ECCC"
+   "MAX_ATTACK_COSINE_ANGLE$1110"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -41097,11 +41521,11 @@
   ],
   [
    "_.tmp_0.559",
-   "lbl_8031EBA0"
+   "init$877"
   ],
   [
    "nearest.558",
-   "lbl_8031EB9C"
+   "ATTACK_DISTANCE_SQRD$876"
   ]
  ],
  "Flopper.o": [
@@ -42214,35 +42638,35 @@
   ],
   [
    "_.tmp_0.547",
-   "lbl_8031EBB8"
+   "init$873"
   ],
   [
    "farthest.546",
-   "lbl_8031EBB4"
+   "MAX_JUMP_DIST_SQRD$872"
   ],
   [
    "_.tmp_1.549",
-   "lbl_8031EBC0"
+   "init$876"
   ],
   [
    "nearest.548",
-   "lbl_8031EBBC"
+   "MIN_DIST_SQRD_FOR_JUMP$875"
   ],
   [
    "_.tmp_2.551",
-   "lbl_8031EBC8"
+   "init$893"
   ],
   [
    "slow.550",
-   "lbl_8031EBC4"
+   "MIN_PLAYER_MOVING_VELOCITY$892"
   ],
   [
    "_.tmp_3.568",
-   "lbl_8031EBD0"
+   "init$1383"
   ],
   [
    "farthest.567",
-   "lbl_8031EBCC"
+   "RESUME_ATTACK_DIST_SQRD$1382"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -45453,11 +45877,11 @@
   ],
   [
    "_.tmp_0.553",
-   "lbl_8031EC98"
+   "init$984"
   ],
   [
    "narrow.552",
-   "lbl_8031EC94"
+   "MAX_ATTACK_COSINE_ANGLE$983"
   ]
  ],
  "Shark.o": [
@@ -46430,11 +46854,11 @@
  "Whisper.o": [
   [
    "FADEOUT_CAUSE_NAME",
-   "lbl_802A7E10"
+   "FADEOUT_NORMAL_CAUSE_NAME__21@unnamed@Whisper_cpp@"
   ],
   [
    "FADEOUT_FAST_CAUSE_NAME",
-   "lbl_802A7E14"
+   "FADEOUT_FAST_CAUSE_NAME__21@unnamed@Whisper_cpp@"
   ],
   [
    "FADEOUT_STUNNED_CAUSE_NAME",
@@ -47579,6 +48003,14 @@
   [
    "dynamic_cast_info__C9CCreature",
    "dynamic_cast_info__9CCreatureCFv"
+  ],
+  [
+   "FADEOUT_NORMAL_CAUSE_NAME__21_unnamed_Whisper_cpp_",
+   "FADEOUT_NORMAL_CAUSE_NAME__21@unnamed@Whisper_cpp@"
+  ],
+  [
+   "FADEOUT_FAST_CAUSE_NAME__21_unnamed_Whisper_cpp_",
+   "FADEOUT_FAST_CAUSE_NAME__21@unnamed@Whisper_cpp@"
   ]
  ],
  "BlastBug.o": [
@@ -47592,7 +48024,7 @@
   ],
   [
    "ELECTRICUTE_CAUSE_NAME",
-   "lbl_802A7CF0"
+   "LIGHTNING_CAUSE_NAME$1274"
   ],
   [
    "AddAssociatesIntermediate__6CActor",
@@ -48639,15 +49071,15 @@
   ],
   [
    "_.tmp_0.568",
-   "lbl_8031EB7C"
+   "init$821"
   ],
   [
    "nearest.567",
-   "lbl_8031EB78"
+   "MIN_DISTANCE_SQUARED_TO_BUDDY$820"
   ],
   [
    "_23_GLOBAL_.N.lbl_80282E28.kDistanceSquared94",
-   "lbl_8031EB94"
+   "MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@"
   ],
   [
    "_23_GLOBAL_.N.lbl_80282E28.LIGHTNING_DAMAGE_RADIUS_SQRD",
@@ -48663,12 +49095,24 @@
   ],
   [
    "_23_GLOBAL_.N.lbl_80282E28.kDistanceSquared8C",
-   "lbl_8031EB8C"
+   "LIGHTNING_PLAYER_DAMAGE_RADIUS_SQRD__22@unnamed@BlastBug_cpp@"
   ],
   [
    "_GLOBAL_.I.lbl_80282E28",
    "_GLOBAL__I_BlastBug_cpp",
    "ctor"
+  ],
+  [
+   "LIGHTNING_CAUSE_NAME_1274",
+   "LIGHTNING_CAUSE_NAME$1274"
+  ],
+  [
+   "LIGHTNING_PLAYER_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_",
+   "LIGHTNING_PLAYER_DAMAGE_RADIUS_SQRD__22@unnamed@BlastBug_cpp@"
+  ],
+  [
+   "MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_",
+   "MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@"
   ]
  ],
  "Mummy.o": [
@@ -49981,7 +50425,7 @@
   ],
   [
    "START_FADE_IN.692",
-   "lbl_802A7BB8"
+   "START_MUMMYBALL_FADEIN$947"
   ],
   [
    "SHADOW_SPAWNED.693",
@@ -49989,47 +50433,47 @@
   ],
   [
    "PLAYER_ENTERED.672",
-   "lbl_802A7BB0"
+   "ENTERED_RING$733"
   ],
   [
    "PLAYER_EXITED.673",
-   "lbl_802A7BB4"
+   "EXITED_RING$736"
   ],
   [
    "FADE_IN.700",
-   "lbl_802A7BC0"
+   "FADE_IN$1102"
   ],
   [
    "FADE_OUT.701",
-   "lbl_802A7BC4"
+   "FADE_OUT$1105"
   ],
   [
    "FADE_IN.906",
-   "lbl_802A7BC8"
+   "FADE_IN$1624"
   ],
   [
    "FADE_OUT.907",
-   "lbl_802A7BCC"
+   "FADE_OUT$1627"
   ],
   [
    "_.tmp_0.915",
-   "lbl_8031EAC8"
+   "init$1676"
   ],
   [
    "nearSquared.914",
-   "lbl_8031EAC4"
+   "MIN_DISTANCE_SQUARED_FOR_LOCKON$1675"
   ],
   [
    "_.tmp_1.917",
-   "lbl_8031EAD0"
+   "init$1681"
   ],
   [
    "minimumCosine.916",
-   "lbl_8031EACC"
+   "MAX_PLAYER_FACING$1680"
   ],
   [
    "HIT_GROUND.930",
-   "lbl_802A7BD0"
+   "PLAY_HITGROUND_SOUNDS_CAUSE_NAME$1969"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -51912,11 +52356,15 @@
   ],
   [
    "_23_GLOBAL_.N.lbl_80285184.FlankAnimationOverlays",
-   "lbl_802852A0"
+   "FlankAnimationOverlays__21@unnamed@Podling_cpp@"
   ],
   [
    "_23_GLOBAL_.N.lbl_80285184.EvadeAnimationOverlays",
    "lbl_8028529C"
+  ],
+  [
+   "FlankAnimationOverlays__21_unnamed_Podling_cpp_",
+   "FlankAnimationOverlays__21@unnamed@Podling_cpp@"
   ]
  ],
  "GooBeast.o": [
@@ -51934,7 +52382,7 @@
   ],
   [
    "SPAWN_MINI_GOOBEAST_CAUSE",
-   "lbl_802A7DC8"
+   "SPAWN_MINIGOOBEAST_CAUSE$1008"
   ],
   [
    "AdvanceDieMode__13CBaseGooBeastf",
@@ -52970,6 +53418,10 @@
   [
    "SPAWN_GOOBEAST_CAUSE.603",
    "SPAWN_GOOBEAST_CAUSE$1092"
+  ],
+  [
+   "SPAWN_MINIGOOBEAST_CAUSE_1008",
+   "SPAWN_MINIGOOBEAST_CAUSE$1008"
   ]
  ],
  "GeneralAi.o": [
@@ -53037,27 +53489,27 @@
   ],
   [
    "MESSAGE_FLOOR",
-   "lbl_802A7DDC"
+   "PLAYER_ON_FLOOR$1173"
   ],
   [
    "MESSAGE_APPROACH_ENTERED",
-   "lbl_802A7DE0"
+   "APPROACH_REGION_ENTERED$1176"
   ],
   [
    "MESSAGE_APPROACH_EXITED",
-   "lbl_802A7DE4"
+   "APPROACH_REGION_EXITED$1179"
   ],
   [
    "MESSAGE_JUMP_ENTERED",
-   "lbl_802A7DE8"
+   "JUMP_REGION_ENTERED$1182"
   ],
   [
    "MESSAGE_JUMP_EXITED",
-   "lbl_802A7DEC"
+   "JUMP_REGION_EXITED$1185"
   ],
   [
    "MESSAGE_INTRO_CINEMA",
-   "lbl_802A7DF0"
+   "CUTSCENE_STARTED$1188"
   ],
   [
    "MESSAGE_IGNORE",
@@ -54185,6 +54637,30 @@
   [
    "nearest.663",
    "lbl_8031EC4C"
+  ],
+  [
+   "PLAYER_ON_FLOOR_1173",
+   "PLAYER_ON_FLOOR$1173"
+  ],
+  [
+   "APPROACH_REGION_ENTERED_1176",
+   "APPROACH_REGION_ENTERED$1176"
+  ],
+  [
+   "APPROACH_REGION_EXITED_1179",
+   "APPROACH_REGION_EXITED$1179"
+  ],
+  [
+   "JUMP_REGION_ENTERED_1182",
+   "JUMP_REGION_ENTERED$1182"
+  ],
+  [
+   "JUMP_REGION_EXITED_1185",
+   "JUMP_REGION_EXITED$1185"
+  ],
+  [
+   "CUTSCENE_STARTED_1188",
+   "CUTSCENE_STARTED$1188"
   ]
  ],
  "ShadowCreep.o": [
@@ -55458,43 +55934,43 @@
   ],
   [
    "_.tmp_0.553",
-   "lbl_8031EC60"
+   "init$901"
   ],
   [
    "farthest.552",
-   "lbl_8031EC5C"
+   "MAX_JUMP_DIST_SQRD$900"
   ],
   [
    "_.tmp_1.555",
-   "lbl_8031EC68"
+   "init$904"
   ],
   [
    "minimumCosine.554",
-   "lbl_8031EC64"
+   "MIN_FACING$903"
   ],
   [
    "_.tmp_2.578",
-   "lbl_8031EC70"
+   "init$1429"
   ],
   [
    "nearest.577",
-   "lbl_8031EC6C"
+   "HIDE_DISTANCE_SQUARED$1428"
   ],
   [
    "_.tmp_3.592",
-   "lbl_8031EC78"
+   "init$1570"
   ],
   [
    "nearest.591",
-   "lbl_8031EC74"
+   "MIN_SAFE_DISTANCE_TO_PLAYER_SQRD$1569"
   ],
   [
    "_.tmp_4.597",
-   "lbl_8031EC80"
+   "init$1642"
   ],
   [
    "minimumCosine.596",
-   "lbl_8031EC7C"
+   "MAX_FACING$1641"
   ]
  ],
  "HobbleTrod.o": [
@@ -55508,7 +55984,7 @@
   ],
   [
    "ATTACH_CAUSE_NAME",
-   "lbl_802A7DD4"
+   "INHIBIT_PLAYER_CAUSE_NAME$791"
   ],
   [
    "AddPhysics__6CActor",
@@ -56515,27 +56991,27 @@
   ],
   [
    "_23_GLOBAL_.N.lbl_80284D28.kFirstDistanceSquared",
-   "lbl_8031EC00"
+   "ATTACK_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
   ],
   [
    "_23_GLOBAL_.N.lbl_80284D28.kLastDistanceSquared",
-   "lbl_8031EC10"
+   "DETACH_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
   ],
   [
    "_.tmp_0.559",
-   "lbl_8031EBEC"
+   "init$988"
   ],
   [
    "distance.558",
-   "lbl_8031EBE8"
+   "DistanceAheadToStart$987"
   ],
   [
    "_.tmp_1.561",
-   "lbl_8031EBF4"
+   "init$992"
   ],
   [
    "height.560",
-   "lbl_8031EBF0"
+   "DistanceDownToCheck$991"
   ],
   [
    "_23_GLOBAL_.N.lbl_80284D28.DISTANCE_SQRD_TO_APPROACH",
@@ -56557,6 +57033,18 @@
    "_GLOBAL_.I.lbl_80284D28",
    "_GLOBAL__I_HobbleTrod_cpp",
    "ctor"
+  ],
+  [
+   "INHIBIT_PLAYER_CAUSE_NAME_791",
+   "INHIBIT_PLAYER_CAUSE_NAME$791"
+  ],
+  [
+   "ATTACK_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
+   "ATTACK_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
+  ],
+  [
+   "DETACH_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
+   "DETACH_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
   ]
  ],
  "Puggle.o": [
@@ -57529,27 +58017,27 @@
   ],
   [
    "_.tmp_0.550",
-   "lbl_8031EC38"
+   "init$756"
   ],
   [
    "minimumCosine.549",
-   "lbl_8031EC34"
+   "MIN_COSINE_FOR_CHARGE$755"
   ],
   [
    "_.tmp_1.561",
-   "lbl_8031EC40"
+   "init$871"
   ],
   [
    "minimumCosine.560",
-   "lbl_8031EC3C"
+   "MIN_COSINE_FOR_MISS$870"
   ],
   [
    "_.tmp_2.566",
-   "lbl_8031EC48"
+   "init$922"
   ],
   [
    "minimumCosine.565",
-   "lbl_8031EC44"
+   "ATTACK_AGAIN_ANGLE$921"
   ]
  ],
  "Sumo.o": [
@@ -59182,7 +59670,7 @@
   ],
   [
    "_6Bosses.SUMO_SCORE",
-   "SUMO_SCORE__Q26Bosses18@unnamed@Sumo_cpp@"
+   "ROUND_STARTED__Q26Bosses18@unnamed@Sumo_cpp@"
   ],
   [
    "_6Bosses.PLAYER_KNOCKOUTS",
@@ -59228,27 +59716,27 @@
   ],
   [
    "ENTERED.720",
-   "lbl_802A7BDC"
+   "ENTERED_RING$1303"
   ],
   [
    "EXITED.721",
-   "lbl_802A7BE0"
+   "EXITED_RING$1306"
   ],
   [
    "_.tmp_0.726",
-   "lbl_8031EAE0"
+   "init$1527"
   ],
   [
    "nearSquared.725",
-   "lbl_8031EADC"
+   "CLOSE_RANGE_ATTACK_DIST_SQRD$1526"
   ],
   [
    "_.tmp_1.731",
-   "lbl_8031EAE8"
+   "init$1611"
   ],
   [
    "minimumCosine.730",
-   "lbl_8031EAE4"
+   "ANGLE_FACING_AWAY_FROM_CENTER$1610"
   ],
   [
    "INTERFACE.1002",
@@ -59260,39 +59748,43 @@
   ],
   [
    "PUNCHED_PLAYER.1013",
-   "lbl_802A7C04"
+   "PUNCHED_PLAYER$2461"
   ],
   [
    "RELEASE_PLAYER.1014",
-   "lbl_802A7C08"
+   "RELEASE_PLAYER$2464"
   ],
   [
    "GIVE_THROW_VELOCITY.1016",
-   "lbl_802A7C10"
+   "PLAYER_THROW_VELOCITY_CAUSE_NAME$2474"
   ],
   [
    "THROW_PLAYER.1017",
-   "lbl_802A7C14"
+   "THROW_PLAYER_CAUSE_NAME$2477"
   ],
   [
    "RESTORE_USER_CONTROL.1018",
-   "lbl_802A7C18"
+   "RESTORE_USER_CONTROL_CAUSE_NAME$2483"
   ],
   [
    "SUMO_SCORED.1015",
-   "lbl_802A7C0C"
+   "SUMO_SCORE__Q26Bosses18@unnamed@Sumo_cpp@"
   ],
   [
    "REMOVE_USER_CONTROL.1019",
-   "lbl_802A7C1C"
+   "REMOVE_USER_CONTROL_CAUSE_NAME$2490"
   ],
   [
    "_.tmp_2.1030",
-   "lbl_8031EAF0"
+   "init$2842"
   ],
   [
    "PICKUP_DIST_SQRD.1029",
    "PICKUP_DIST_SQRD$2841"
+  ],
+  [
+   "ROUND_STARTED__Q26Bosses18_unnamed_Sumo_cpp_",
+   "ROUND_STARTED__Q26Bosses18@unnamed@Sumo_cpp@"
   ]
  ],
  "MotionBlurFullscreenEffectPS2.o": [
@@ -59418,11 +59910,11 @@
   ],
   [
    "_.tmp_0.142",
-   "lbl_8031ED40"
+   "init$907"
   ],
   [
    "_.tmp_1.144",
-   "lbl_8031ED50"
+   "init$910"
   ],
   [
    "__31CPrismEdgedBlurFullscreenEffect",
@@ -59448,11 +59940,19 @@
   ],
   [
    "lastPosition.141",
-   "lbl_8031ED34"
+   "lastCamPos$914"
   ],
   [
    "lastRotation.143",
-   "lbl_8031ED44"
+   "lastCamRot$917"
+  ],
+  [
+   "moveAlpha_906",
+   "moveAlpha$906"
+  ],
+  [
+   "doMoveAlpha_909",
+   "doMoveAlpha$909"
   ]
  ],
  "RadialBlurFullscreenEffectPS2.o": [
@@ -59743,6 +60243,10 @@
   [
    "__ct__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCQ25x_std24allocator_P10CActorGrid_",
    "__ct__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FRCQ25x_std24allocator<P10CActorGrid>"
+  ],
+  [
+   "pop_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv",
+   "pop_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>Fv"
   ]
  ],
  "Mesh.o": [
@@ -61448,11 +61952,11 @@
   ],
   [
    "Get__C17CCompiledTextPartRdi",
-   "fn_8012E2C8"
+   "Get__17CCompiledTextPartCFRdi"
   ],
   [
    "Get__C17CCompiledTextPartRfi",
-   "fn_8012E310"
+   "Get__17CCompiledTextPartCFRfi"
   ],
   [
    "Get__C17CCompiledTextPartRii",
@@ -61488,15 +61992,15 @@
   ],
   [
    "Get__C17CCompiledTextPartR7vector2i",
-   "fn_8012E358"
+   "Get__17CCompiledTextPartCFR7vector2i"
   ],
   [
    "Get__C17CCompiledTextPartR7vector3i",
-   "fn_8012E3B4"
+   "Get__17CCompiledTextPartCFR7vector3i"
   ],
   [
    "Get__C17CCompiledTextPartR10quaternioni",
-   "fn_8012E46C"
+   "Get__17CCompiledTextPartCFR10quaternioni"
   ],
   [
    "GetNext__C17CCompiledTextPartRQ25x_std6stringRi",
@@ -66496,11 +67000,11 @@
   ],
   [
    "MakeAI__20CVexxJumpingCinemaAIP13CPlayerObjectP6CActor",
-   "fn_8019BE10"
+   "MakeAI__20CVexxJumpingCinemaAIFP13CPlayerObjectP6CActor"
   ],
   [
    "MakeAI__17CVexxYabuCinemaAIP13CPlayerObjectP6CActor",
-   "fn_8019BF50"
+   "MakeAI__17CVexxYabuCinemaAIFP13CPlayerObjectP6CActor"
   ],
   [
    "_GLOBAL_.I.lbl_8027D470",
@@ -66617,11 +67121,11 @@
   ],
   [
    "Destroy__20CVexxJumpingCinemaAIi",
-   "fn_8019BD78"
+   "__dt__20CVexxJumpingCinemaAIFv"
   ],
   [
    "Destroy__17CVexxYabuCinemaAIi",
-   "fn_8019BEB8"
+   "__dt__17CVexxYabuCinemaAIFv"
   ],
   [
    "_._13CVexxCinemaAI",
@@ -66629,11 +67133,11 @@
   ],
   [
    "_._20CVexxJumpingCinemaAI",
-   "fn_8019BD78"
+   "__dt__20CVexxJumpingCinemaAIFv"
   ],
   [
    "_._17CVexxYabuCinemaAI",
-   "fn_8019BEB8"
+   "__dt__17CVexxYabuCinemaAIFv"
   ],
   [
    "ArrivalNode__C6CActor",
@@ -67017,11 +67521,11 @@
   ],
   [
    "_.tmp_0.484",
-   "lbl_8031E74C"
+   "init$1008"
   ],
   [
    "reach.483",
-   "lbl_8031E748"
+   "ARRIVAL_DISTANCE_SQUARED$1007"
   ],
   [
    "_.tmp_1.495",
@@ -70601,7 +71105,7 @@
   ],
   [
    "_23CVexxCountdownLinkCause.MemberProperties",
-   "lbl_80275C0C"
+   "MemberProperties__23CVexxCountdownLinkCause"
   ],
   [
    "_29CVexxMessageStateChangedCause.MemberProperties",
@@ -72967,7 +73471,7 @@
   ],
   [
    "SetPendingReload__6CLeveli",
-   "CLevel::SetPendingReload"
+   "SetRendered__6CLevelFi"
   ],
   [
    "SetPosition__6CActorRC7vector3",
@@ -72975,7 +73479,7 @@
   ],
   [
    "SetRendered__6CLeveli",
-   "CLevel::SetRendered"
+   "SetPendingReload__6CLevelFi"
   ],
   [
    "SetRotations__6CActorRC7radian3",
@@ -73702,16 +74206,16 @@
    "HandleJumpButtonHold__13CPlayerObjectFff"
   ],
   [
-   "fn_801968D4__13CPlayerObjectff",
-   "fn_801968D4"
+   "HandleActionButtonPress__13CPlayerObjectff",
+   "HandleActionButtonPress__13CPlayerObjectFff"
   ],
   [
-   "fn_80196948__13CPlayerObjectff",
-   "fn_80196948"
+   "HandleCrouchButtonPress__13CPlayerObjectff",
+   "HandleCrouchButtonPress__13CPlayerObjectFff"
   ],
   [
-   "fn_8019696C__13CPlayerObjectff",
-   "fn_8019696C"
+   "HandleMightyGauntletsButtonPress__13CPlayerObjectff",
+   "HandleMightyGauntletsButtonPress__13CPlayerObjectFff"
   ],
   [
    "fn_801979BC__13CPlayerObjectff",
@@ -74382,6 +74886,10 @@
   [
    "push_back__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FRC23CPlayerAttackDamageInfo",
    "push_back__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FRC23CPlayerAttackDamageInfo"
+  ],
+  [
+   "find_PCP6CActor_PC6CActor___5x_stdFPCP6CActorPCP6CActorRCPC6CActor",
+   "find<PCP6CActor,PC6CActor>__5x_stdFPCP6CActorPCP6CActorRCPC6CActor"
   ]
  ],
  "CountdownDisplay.o": [
@@ -75217,7 +75725,7 @@
   ],
   [
    "_6Bosses.INHIBIT_DISTANCE_SQUARED",
-   "lbl_8031EB54"
+   "DISAPPEAR_DISTANCE_SQRD__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "AddPhysics__6CActor",
@@ -77734,11 +78242,11 @@
   ],
   [
    "MakeAI__17CVexxYabuCinemaAIP13CPlayerObjectP6CActor",
-   "fn_8019BF50"
+   "MakeAI__17CVexxYabuCinemaAIFP13CPlayerObjectP6CActor"
   ],
   [
    "MakeAI__20CVexxJumpingCinemaAIP13CPlayerObjectP6CActor",
-   "fn_8019BE10"
+   "MakeAI__20CVexxJumpingCinemaAIFP13CPlayerObjectP6CActor"
   ],
   [
    "ModeHierarchy__C6CActor",
@@ -78110,15 +78618,15 @@
   ],
   [
    "_6Bosses.SECOND_YABU",
-   "lbl_802A7C70"
+   "DARKYABU2_NAME$2579"
   ],
   [
    "_6Bosses.MONSTER",
-   "lbl_802A7C6C"
+   "MONSTERYABU_NAME$2576"
   ],
   [
    "_6Bosses.MEDALLION",
-   "lbl_802A7C74"
+   "YABU_MEDALLION_NAME$2582"
   ],
   [
    "_6Bosses.YOUR_MOM",
@@ -78126,7 +78634,7 @@
   ],
   [
    "SKIP_CUTSCENE.1265",
-   "lbl_802A7C7C"
+   "USER_SKIPPED_PAST_CUTSCENE2$2673"
   ],
   [
    "BOSS_FIGHT_TRIGGERED.1266",
@@ -78138,35 +78646,35 @@
   ],
   [
    "VEXX_HIT_MEDALLION.1547",
-   "lbl_802A7C8C"
+   "VEXX_HIT_MEDALLION$3900"
   ],
   [
    "LAUNCH_FIREBALL.1548",
-   "lbl_802A7C90"
+   "LAUNCH_FIREBALL$3903"
   ],
   [
    "THROW.1549",
-   "lbl_802A7C94"
+   "LAUNCH_FIREBALL_CAUSE_NAME$3921"
   ],
   [
    "HEAD.1553",
-   "lbl_802A7C98"
+   "HEAD_COLLISION_SPHERE$4054"
   ],
   [
    "_.tmp_0.1564",
-   "lbl_8031EB0C"
+   "init$4151"
   ],
   [
    "jumpDistance.1563",
-   "lbl_8031EB08"
+   "MIN_DISTANCE_SQUARED_FOR_CUTOFF$4150"
   ],
   [
    "_.tmp_1.1578",
-   "lbl_8031EB14"
+   "init$4344"
   ],
   [
    "distance.1577",
-   "lbl_8031EB10"
+   "EVADE_DISTANCE_SQUARED$4343"
   ],
   [
    "_.tmp_2.1601",
@@ -78178,11 +78686,11 @@
   ],
   [
    "_.tmp_3.1807",
-   "lbl_8031EB24"
+   "init$5216"
   ],
   [
    "farDistance.1806",
-   "lbl_8031EB20"
+   "MAX_DISTANCE_SQUARED_FROM_CITADEL$5215"
   ],
   [
    "_Q26Bosses23_GLOBAL_.N.lbl_80281F50.EXPLODE_CAUSE_NAME",
@@ -78190,75 +78698,75 @@
   ],
   [
    "_.tmp_4.1825",
-   "lbl_8031EB2C"
+   "init$5368"
   ],
   [
    "betweenCosine.1824",
-   "lbl_8031EB28"
+   "MAX_COSINE_FOR_SLASH_HITBACK$5367"
   ],
   [
    "_.tmp_5.1827",
-   "lbl_8031EB34"
+   "init$5373"
   ],
   [
    "facingCosine.1826",
-   "lbl_8031EB30"
+   "MIN_COSINE_FOR_SLASH_HITBACK$5372"
   ],
   [
    "YABU_KILLED.1823",
-   "lbl_802A7CA0"
+   "YABU_KILLED_CAUSE_NAME$5387"
   ],
   [
    "_6Bosses.PILLAR_POINT",
-   "lbl_802A7CD4"
+   "TARGET_PILLAR_POINT__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR1",
-   "lbl_802A7CA4"
+   "PILLAR1_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR2",
-   "lbl_802A7CA8"
+   "PILLAR2_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR3",
-   "lbl_802A7CAC"
+   "PILLAR3_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR4",
-   "lbl_802A7CB0"
+   "PILLAR4_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR5",
-   "lbl_802A7CB4"
+   "PILLAR5_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR6",
-   "lbl_802A7CB8"
+   "PILLAR6_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR_POINT1",
-   "lbl_802A7CBC"
+   "PILLAR_POINT1_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR_POINT2",
-   "lbl_802A7CC0"
+   "PILLAR_POINT2_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR_POINT3",
-   "lbl_802A7CC4"
+   "PILLAR_POINT3_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR_POINT4",
-   "lbl_802A7CC8"
+   "PILLAR_POINT4_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR_POINT5",
-   "lbl_802A7CCC"
+   "PILLAR_POINT5_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "_6Bosses.PILLAR_POINT6",
-   "lbl_802A7CD0"
+   "PILLAR_POINT6_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ],
   [
    "PUT_YABU2_INTO_IDLE.1895",
@@ -78294,11 +78802,11 @@
   ],
   [
    "_6Bosses.INHALE",
-   "lbl_802A7C88"
+   "FIREBALL_HOTPOINT_NAME$3408"
   ],
   [
    "_6Bosses.BIG_FIREBALL",
-   "lbl_802A7CE8"
+   "BIGFIREBALL_ACTOR_NAME$5866"
   ],
   [
    "_GLOBAL_.I.lbl_80281F50",
@@ -78325,6 +78833,82 @@
   [
    "__dt__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___Fv",
    "__dt__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+  ],
+  [
+   "MONSTERYABU_NAME_2576",
+   "MONSTERYABU_NAME$2576"
+  ],
+  [
+   "DARKYABU2_NAME_2579",
+   "DARKYABU2_NAME$2579"
+  ],
+  [
+   "YABU_MEDALLION_NAME_2582",
+   "YABU_MEDALLION_NAME$2582"
+  ],
+  [
+   "FIREBALL_HOTPOINT_NAME_3408",
+   "FIREBALL_HOTPOINT_NAME$3408"
+  ],
+  [
+   "PILLAR1_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR1_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR2_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR2_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR3_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR3_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR4_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR4_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR5_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR5_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR6_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR6_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT1_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT1_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT2_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT2_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT3_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT3_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT4_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT4_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT5_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT5_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT6_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT6_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "TARGET_PILLAR_POINT__Q26Bosses18_unnamed_Yabu_cpp_",
+   "TARGET_PILLAR_POINT__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "BIGFIREBALL_ACTOR_NAME_5866",
+   "BIGFIREBALL_ACTOR_NAME$5866"
+  ],
+  [
+   "DISAPPEAR_DISTANCE_SQRD__Q26Bosses18_unnamed_Yabu_cpp_",
+   "DISAPPEAR_DISTANCE_SQRD__Q26Bosses18@unnamed@Yabu_cpp@"
   ]
  ],
  "Morph.o": [
@@ -78399,10 +78983,6 @@
    "__nwa__FUi"
   ],
   [
-   "CPrecisePathFollower__IsEmpty",
-   "CPrecisePathFollower::IsEmpty"
-  ],
-  [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
   ],
@@ -78445,6 +79025,10 @@
   [
    "readU8__3IffPUci",
    "readU8__3IffFPUci"
+  ],
+  [
+   "empty__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___CFv",
+   "empty__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>CFv"
   ]
  ],
  "GameEvents.o": [
@@ -78903,7 +79487,7 @@
   ],
   [
    "_23CLinkEventXBOXDashboard.m_MemberProperties",
-   "m_MemberProperties__23CLinkEventXBOXDashboard"
+   "MemberProperties__23CLinkEventXBOXDashboard"
   ],
   [
    "_23CVexxCountdownLinkEvent.m_MemberProperties",
@@ -78923,7 +79507,7 @@
   ],
   [
    "_28CLinkEventToCheckSavedHearts.m_MemberProperties",
-   "m_MemberProperties__28CLinkEventToCheckSavedHearts"
+   "MemberProperties__28CLinkEventToCheckSavedHearts"
   ],
   [
    "_28CSpawnOnLevelReloadLinkEvent.m_MemberProperties",
@@ -79161,7 +79745,7 @@
   ],
   [
    "HeartHints",
-   "lbl_80276A64"
+   "HeartHintLocations"
   ],
   [
    "ReplaceRecords__10CGeneratorP6CActorT1",
@@ -79261,7 +79845,7 @@
   ],
   [
    "_15CollisionOctree.m_NonCollidingFaceFlags",
-   "lbl_802A6478"
+   "m_NonCollidingFaceFlags__15CollisionOctree"
   ],
   [
    "_15CollisionOctree.m_DebugCountForSphereOctreeCast",
@@ -79269,35 +79853,35 @@
   ],
   [
    "_16CCollisionOctree.m_MemoryUsedByAll",
-   "lbl_8030A114"
+   "m_MemoryUsedByAll__16CCollisionOctree"
   ],
   [
    "_15CollisionOctree.m_DebugCountForRayOctreeCast",
-   "lbl_802A6480"
+   "m_DebugCountForRayOctreeCast__15CollisionOctree"
   ],
   [
    "_15CollisionOctree.m_DebugCountForRayFaceCast",
-   "lbl_802A6488"
+   "m_DebugCountForRayFaceCast__15CollisionOctree"
   ],
   [
    "_15CollisionOctree.m_DebugCountForEarlyOutRayCast",
-   "lbl_802A648C"
+   "m_DebugCountForEarlyOutRayCast__15CollisionOctree"
   ],
   [
    "_15CollisionOctree.m_DebugCountForSphereFaceCast",
-   "lbl_802A6490"
+   "m_DebugCountForSphereFaceCast__15CollisionOctree"
   ],
   [
    "_15CollisionOctree.m_DebugCountForEarlyOutSphereCast",
-   "lbl_802A6494"
+   "m_DebugCountForEarlyOutSphereCast__15CollisionOctree"
   ],
   [
    "_15CollisionOctree.m_DebugCountForSphereEdgeCheck",
-   "lbl_802A6498"
+   "m_DebugCountForSphereEdgeCheck__15CollisionOctree"
   ],
   [
    "_15CollisionOctree.m_DebugCountForSphereVertexCheck",
-   "lbl_802A649C"
+   "m_DebugCountForSphereVertexCheck__15CollisionOctree"
   ],
   [
    "exitForm__3Iff",
@@ -79433,7 +80017,7 @@
   ],
   [
    "FacesWithoutNormal",
-   "lbl_802A64B8"
+   "NumberOfFacesWithoutProperNormal"
   ],
   [
    "_vt.16CCollisionOctree",
@@ -79631,11 +80215,11 @@
   ],
   [
    "ShapeData__5CEmit",
-   "fn_8008D96C"
+   "ShapeData__5CEmitFv"
   ],
   [
    "GetActor__5CEmit",
-   "fn_8008D974"
+   "GetActor__5CEmitCFv"
   ],
   [
    "IsFollowingActor__5CEmit",
@@ -79766,6 +80350,14 @@
   [
    "SetSounds__9CParticleP7CSounds",
    "SetSounds__9CParticleFP7CSounds"
+  ],
+  [
+   "SpawnVars_1470",
+   "SpawnVars$1470"
+  ],
+  [
+   "init_1472",
+   "init$1472"
   ]
  ],
  "Actor.o": [
@@ -80276,10 +80868,6 @@
   [
    "UpwardInWorld__C6CActor",
    "UpwardInWorld__6CActorCFv"
-  ],
-  [
-   "NoMotion_12675",
-   "NoMotion$12675"
   ],
   [
    "HandleSpawnedParticle__6CActorR9CParticlePCc",
@@ -81535,6 +82123,22 @@
    "__vt__6CActor",
    "unit_vtable",
    "Actor_table.o"
+  ],
+  [
+   "clear__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__Fv",
+   "clear__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>Fv"
+  ],
+  [
+   "find_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor",
+   "find<P17safe_ptr<6CActor>,P6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCP6CActor"
+  ],
+  [
+   "resize__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUi25CAnimationStreamFileNames",
+   "resize__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FUi25CAnimationStreamFileNames"
+  ],
+  [
+   "NoAutoSpin_12689",
+   "NoAutoSpin$12689"
   ]
  ],
  "ActorCreation.o": [
@@ -83522,7 +84126,7 @@
   ],
   [
    "OriginatingActorId__C9CCreature",
-   "Next__6CActorCFv"
+   "OriginatingActorId__9CCreatureCFv"
   ],
   [
    "SetOriginatingActorId__9CCreaturei",
@@ -83603,11 +84207,11 @@
   ],
   [
    "_15CSimpleCreature.m_ModeTable",
-   "lbl_802841B0"
+   "m_ModeTable__15CSimpleCreature"
   ],
   [
    "_15CSimpleCreature.m_ModeHierarchy",
-   "lbl_802841A8"
+   "m_ModeHierarchy__15CSimpleCreature"
   ],
   [
    "__6CActorPCcN21",
@@ -83980,7 +84584,7 @@
   ],
   [
    "__26CCreatureAnimationOverlays",
-   "CTestPathFollower::Stop"
+   "__ct__26CCreatureAnimationOverlaysFv"
   ],
   [
    "_vt.9CCreature",
@@ -84308,7 +84912,7 @@
  "CreatureAnimationOverlays.o": [
   [
    "__26CCreatureAnimationOverlays",
-   "CTestPathFollower::Stop"
+   "__ct__26CCreatureAnimationOverlaysFv"
   ],
   [
    "_._26CCreatureAnimationOverlays",
@@ -84347,6 +84951,10 @@
   [
    "Clear__18CRenderSwooshTable",
    "CRenderSwooshTable::Clear"
+  ],
+  [
+   "resize__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FUi18CRenderSwooshPoint",
+   "resize__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FUi18CRenderSwooshPoint"
   ]
  ],
  "SimpleParticle.o": [
@@ -84469,6 +85077,10 @@
   [
    "make_pair_Q313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iteratorRCb",
    "make_pair<Q313x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>8iterator,b>__5x_stdFRCQ313x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>8iteratorRCb"
+  ],
+  [
+   "front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
+   "front__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
   ]
  ],
  "GroundInfo.o": [
@@ -84756,6 +85368,10 @@
   [
    "__builtin_vec_new",
    "__nwa__FUi"
+  ],
+  [
+   "fill_Pc_i___5x_stdFPcPcRCi",
+   "fill<Pc,i>__5x_stdFPcPcRCi"
   ]
  ],
  "Backdrop.o": [
@@ -86291,7 +86907,7 @@
   ],
   [
    "_.tmp_0.331",
-   "lbl_8031F4A0"
+   "init$1012"
   ],
   [
    "__14CWaterMeshBase",
@@ -86327,7 +86943,7 @@
   ],
   [
    "down.330",
-   "lbl_8031F494"
+   "way_down$1011"
   ],
   [
    "GetFace__5CMeshiP7vector3",
@@ -86515,7 +87131,7 @@
   ],
   [
    "Value__C13CGameSettingsi",
-   "fn_80044B58"
+   "Value__13CGameSettingsCFiPCc"
   ],
   [
    "fill_Pi_i___5x_stdFPiPiRCi",
@@ -86541,7 +87157,7 @@
   ],
   [
    "DetermineLanguage__9CHostInfo",
-   "DetermineLanguage__9CHostInfoFv"
+   "DetermineDefaultLanguage__9CHostInfoFv"
   ]
  ],
  "TreeFileManager.o": [
@@ -86571,7 +87187,7 @@
   ],
   [
    "sym_CGame_PreviousLevelName",
-   "CGame::PreviousLevelName"
+   "size__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>CFv"
   ],
   [
    "_._9TreeFiles",
@@ -86684,6 +87300,10 @@
   [
    "rbegin__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv",
    "rbegin__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>Fv"
+  ],
+  [
+   "size__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__CFv",
+   "size__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>CFv"
   ]
  ],
  "GC_MaterialManager.o": [
@@ -87069,19 +87689,19 @@
   ],
   [
    "_.tmp_0.157",
-   "lbl_8030790C"
+   "init$712"
   ],
   [
    "_.tmp_1.159",
-   "lbl_8030791C"
+   "init$715"
   ],
   [
    "lastPosition.156",
-   "lbl_80307900"
+   "lastCamPos$711"
   ],
   [
    "lastRotation.158",
-   "lbl_80307910"
+   "lastCamRot$714"
   ],
   [
    "PostRenderAfterOverlays__7CEffect",
@@ -87094,6 +87714,30 @@
   [
    "DisplayAfterOverlays__17CFullscreenEffect",
    "DisplayAfterOverlays__Q215CPostProcessing17CFullscreenEffectFv"
+  ],
+  [
+   "moveAlpha_703",
+   "moveAlpha$703"
+  ],
+  [
+   "doMoveAlpha_706",
+   "doMoveAlpha$706"
+  ],
+  [
+   "lastCamPos_711",
+   "lastCamPos$711"
+  ],
+  [
+   "init_712",
+   "init$712"
+  ],
+  [
+   "lastCamRot_714",
+   "lastCamRot$714"
+  ],
+  [
+   "init_715",
+   "init$715"
   ]
  ],
  "RadialBlurFullscreenEffect.o": [
@@ -91818,7 +92462,7 @@
    "__ct__14CRenderCounterFv"
   ],
   [
-   "_GLOBAL_.I.lbl_8030AABC",
+   "_GLOBAL_.I.StaticMeshCounter__13GameProfiling",
    "_GLOBAL__I_DebugRenderCounters_cpp",
    "ctor"
   ]
@@ -91889,7 +92533,7 @@
   ],
   [
    "__22CPlayerSlideParameters",
-   "fn_80199FBC"
+   "__ct__27CPlayerSlopeSlideParametersFv"
   ],
   [
    "__27CPlayerAirControlParameters",
@@ -91932,7 +92576,12 @@
  ],
  "cgamecause_createcause.o": [],
  "material_params_8008459c.o": [],
- "crecentvictims_clear.o": [],
+ "crecentvictims_clear.o": [
+  [
+   "clear__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv",
+   "clear__Q25x_std92vector<Q214CRecentVictims11CVictimInfo,Q25x_std42allocator<Q214CRecentVictims11CVictimInfo>>Fv"
+  ]
+ ],
  "splash_screen.o": [],
  "actor_8008417c.o": [
   [
@@ -94102,11 +94751,11 @@
   ],
   [
    "CLevel_SetPendingReload",
-   "CLevel::SetPendingReload"
+   "SetRendered__6CLevelFi"
   ],
   [
    "CLevel_SetRendered",
-   "CLevel::SetRendered"
+   "SetPendingReload__6CLevelFi"
   ],
   [
    "Apply__C21CLinkEventToChangeFogP6CActorN21",
@@ -97016,6 +97665,18 @@
   [
    "min_f___5x_stdFRCfRCf",
    "min<f>__5x_stdFRCfRCf"
+  ],
+  [
+   "NumberOfTimesToGiveWarning_2675",
+   "NumberOfTimesToGiveWarning$2675"
+  ],
+  [
+   "NumberOfTimesToGiveWarning_2681",
+   "NumberOfTimesToGiveWarning$2681"
+  ],
+  [
+   "NumberOfTimesToGiveWarning_2687",
+   "NumberOfTimesToGiveWarning$2687"
   ]
  ],
  "fn_80167640.o": [
@@ -99672,6 +100333,18 @@
   [
    "_15CCameraBehavior.m_dynamic_cast_info",
    "m_dynamic_cast_info__15CCameraBehavior"
+  ],
+  [
+   "hasGeneratedPoints_3400",
+   "hasGeneratedPoints$3400"
+  ],
+  [
+   "points_3396",
+   "points$3396"
+  ],
+  [
+   "distanceToCamera_3559",
+   "distanceToCamera$3559"
   ]
  ],
  "Sounds.o": [
@@ -100608,6 +101281,14 @@
   [
    "push_back__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FRCQ27CSounds10CSoundList",
    "push_back__Q25x_std74vector<Q27CSounds10CSoundList,Q25x_std33allocator<Q27CSounds10CSoundList>>FRCQ27CSounds10CSoundList"
+  ],
+  [
+   "moveAlpha_703",
+   "moveAlpha$703"
+  ],
+  [
+   "doMoveAlpha_706",
+   "doMoveAlpha$706"
   ]
  ],
  "render_particle_table.o": [
@@ -100782,6 +101463,10 @@
   [
    "push_back__Q25x_std72vector_19CAnimationVariation_Q25x_std32allocator_19CAnimationVariation__FRC19CAnimationVariation",
    "push_back__Q25x_std72vector<19CAnimationVariation,Q25x_std32allocator<19CAnimationVariation>>FRC19CAnimationVariation"
+  ],
+  [
+   "__dt__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__Fv",
+   "__dt__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>Fv"
   ]
  ],
  "actor_type_list.o": [
@@ -100806,6 +101491,18 @@
   [
    "__ct__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator_Q310CLightning7CBranch11CBranchNode_",
    "__ct__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator<Q310CLightning7CBranch11CBranchNode>"
+  ],
+  [
+   "PARTICLE_SCALE__27_unnamed_LightningBolt_cpp_",
+   "PARTICLE_SCALE__27@unnamed@LightningBolt_cpp@"
+  ],
+  [
+   "PARTICLE_OFFSET__27_unnamed_LightningBolt_cpp_",
+   "PARTICLE_OFFSET__27@unnamed@LightningBolt_cpp@"
+  ],
+  [
+   "PARTICLE_ROTATION__27_unnamed_LightningBolt_cpp_",
+   "PARTICLE_ROTATION__27@unnamed@LightningBolt_cpp@"
   ]
  ],
  "text_message.o": [
@@ -100852,6 +101549,10 @@
   [
    "__ct__11AnimPtr_Uc_Fv",
    "__ct__11AnimPtr<Uc>Fv"
+  ],
+  [
+   "s_nAnimsLoaded_1612",
+   "s_nAnimsLoaded$1612"
   ]
  ],
  "behaviours.o": [
@@ -100898,12 +101599,32 @@
   [
    "x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "x_clear__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
+  ],
+  [
+   "end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv",
+   "end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>CFv"
   ]
  ],
  "audio_driver.o": [
   [
    "erase__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__FP11DiskRequest",
    "erase__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FP11DiskRequest"
+  ],
+  [
+   "pFilePtr_1117",
+   "pFilePtr$1117"
+  ],
+  [
+   "BaseFileOffset_1120",
+   "BaseFileOffset$1120"
+  ],
+  [
+   "init_948",
+   "init$948"
   ]
  ],
  "fn_8019c024.o": [
@@ -100942,6 +101663,10 @@
   [
    "erase__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FP23CPlayerAttackDamageInfo",
    "erase__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FP23CPlayerAttackDamageInfo"
+  ],
+  [
+   "find_PCP6CActor_PC6CActor___5x_stdFPCP6CActorPCP6CActorRCPC6CActor",
+   "find<PCP6CActor,PC6CActor>__5x_stdFPCP6CActorPCP6CActorRCPC6CActor"
   ]
  ],
  "fn_80250488.o": [
@@ -101042,6 +101767,10 @@
   [
    "__dt__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___Fv",
    "__dt__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+  ],
+  [
+   "BIGFIREBALL_ACTOR_NAME_5866",
+   "BIGFIREBALL_ACTOR_NAME$5866"
   ]
  ],
  "enemies_burrower_modes.o": [
@@ -101080,6 +101809,10 @@
   [
    "Add__22CActorList_9CCreature_FP9CCreature",
    "Add__22CActorList<9CCreature>FP9CCreature"
+  ],
+  [
+   "EvadeTasks__22_unnamed_Creature_cpp_",
+   "EvadeTasks__22@unnamed@Creature_cpp@"
   ]
  ],
  "enemies_respawner_tracker_proxy.o": [
@@ -101112,6 +101845,14 @@
   [
    "max_i___5x_stdFRCiRCi",
    "max<i>__5x_stdFRCiRCi"
+  ],
+  [
+   "points_3396",
+   "points$3396"
+  ],
+  [
+   "distanceToCamera_3559",
+   "distanceToCamera$3559"
   ]
  ],
  "countdown_display_end.o": [
@@ -101158,6 +101899,18 @@
   [
    "__dt__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___Fv",
    "__dt__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>Fv"
+  ],
+  [
+   "hasGeneratedPoints_3400",
+   "hasGeneratedPoints$3400"
+  ],
+  [
+   "points_3396",
+   "points$3396"
+  ],
+  [
+   "distanceToCamera_3559",
+   "distanceToCamera$3559"
   ]
  ],
  "camera_behavior_follow.o": [
@@ -101176,12 +101929,32 @@
   [
    "__dt__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___Fv",
    "__dt__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>Fv"
+  ],
+  [
+   "hasGeneratedPoints_3400",
+   "hasGeneratedPoints$3400"
+  ],
+  [
+   "points_3396",
+   "points$3396"
+  ],
+  [
+   "distanceToCamera_3559",
+   "distanceToCamera$3559"
   ]
  ],
  "FreeFollowCameraBehaviorA.o": [
   [
    "erase__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___FQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator",
    "erase__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>FQ35x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>8iterator"
+  ],
+  [
+   "points_3396",
+   "points$3396"
+  ],
+  [
+   "distanceToCamera_3559",
+   "distanceToCamera$3559"
   ]
  ],
  "resource_cache_manager.o": [
@@ -101238,6 +102011,10 @@
   [
    "__ct__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCQ25x_std24allocator_P10CActorGrid_",
    "__ct__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FRCQ25x_std24allocator<P10CActorGrid>"
+  ],
+  [
+   "pop_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv",
+   "pop_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>Fv"
   ]
  ],
  "fn_801b5808.o": [
@@ -101286,6 +102063,10 @@
   [
    "pop_back__Q25x_std58vector_P11CBaseShader_Q25x_std25allocator_P11CBaseShader__Fv",
    "pop_back__Q25x_std58vector<P11CBaseShader,Q25x_std25allocator<P11CBaseShader>>Fv"
+  ],
+  [
+   "copy_P17CBaseTextureStage_P17CBaseTextureStage___5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage",
+   "copy<P17CBaseTextureStage,P17CBaseTextureStage>__5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage"
   ]
  ],
  "render_grids.o": [
@@ -101368,6 +102149,14 @@
   [
    "push_back__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FRCPFv_v",
    "push_back__Q25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>FRCPFv_v"
+  ],
+  [
+   "fill_PP9CGeometry_P9CGeometry___5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry",
+   "fill<PP9CGeometry,P9CGeometry>__5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry"
+  ],
+  [
+   "fill_PP8CHistory_P8CHistory___5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory",
+   "fill<PP8CHistory,P8CHistory>__5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory"
   ]
  ],
  "post_effects.o": [
@@ -101478,6 +102267,10 @@
   [
    "find__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHash",
    "find__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FRC11CStringHash"
+  ],
+  [
+   "__dt__Q213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__Fv",
+   "__dt__Q213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>Fv"
   ]
  ],
  "actor_grid_traversal.o": [
@@ -101498,6 +102291,10 @@
   [
    "clear__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv",
    "clear__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>Fv"
+  ],
+  [
+   "reserve__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUi",
+   "reserve__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FUi"
   ]
  ],
  "text_iterator_step.o": [
@@ -103100,9 +103897,24 @@
    "pop_back__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>Fv"
   ]
  ],
- "TextureResourceManager_table.o": [],
- "AnimationResourceManager_table.o": [],
- "MorphResourceManager_table.o": [],
+ "TextureResourceManager_table.o": [
+  [
+   "LoadFile__27TResourceManager_8x_bitmap_FUiPCc",
+   "LoadFile__27TResourceManager<8x_bitmap>FUiPCc"
+  ]
+ ],
+ "AnimationResourceManager_table.o": [
+  [
+   "LoadFile__42TResourceManager_Q24Anim15CSkeletonStream_FUiPCc",
+   "LoadFile__42TResourceManager<Q24Anim15CSkeletonStream>FUiPCc"
+  ]
+ ],
+ "MorphResourceManager_table.o": [
+  [
+   "LoadFile__40TResourceManager_Q25Morph12CMorphStream_FUiPCc",
+   "LoadFile__40TResourceManager<Q25Morph12CMorphStream>FUiPCc"
+  ]
+ ],
  "astani_line_wrap.o": [
   [
    "min_f___5x_stdFRCfRCf",
@@ -103161,6 +103973,18 @@
   [
    "min_f___5x_stdFRCfRCf",
    "min<f>__5x_stdFRCfRCf"
+  ],
+  [
+   "NumberOfTimesToGiveWarning_2675",
+   "NumberOfTimesToGiveWarning$2675"
+  ],
+  [
+   "NumberOfTimesToGiveWarning_2681",
+   "NumberOfTimesToGiveWarning$2681"
+  ],
+  [
+   "NumberOfTimesToGiveWarning_2687",
+   "NumberOfTimesToGiveWarning$2687"
   ]
  ],
  "nav_data.o": [
@@ -103305,10 +104129,36 @@
   [
    "make_pair_Q313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iteratorRCb",
    "make_pair<Q313x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>8iterator,b>__5x_stdFRCQ313x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>8iteratorRCb"
+  ],
+  [
+   "resize__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FUi18CRenderSwooshPoint",
+   "resize__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FUi18CRenderSwooshPoint"
+  ],
+  [
+   "front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
+   "front__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
   ]
  ],
- "GeometryResourceManager_table.o": [],
- "actor_grid_and_links.o": [],
+ "GeometryResourceManager_table.o": [
+  [
+   "LoadFile__38TResourceManager_18CGeometryResources_FUiPCc",
+   "LoadFile__38TResourceManager<18CGeometryResources>FUiPCc"
+  ]
+ ],
+ "actor_grid_and_links.o": [
+  [
+   "clear__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__Fv",
+   "clear__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>Fv"
+  ],
+  [
+   "find_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor",
+   "find<P17safe_ptr<6CActor>,P6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCP6CActor"
+  ],
+  [
+   "resize__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUi25CAnimationStreamFileNames",
+   "resize__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FUi25CAnimationStreamFileNames"
+  ]
+ ],
  "light_manager.o": [
   [
    "fill_Pb_b___5x_stdFPbPbRCb",
@@ -103449,6 +104299,10 @@
   [
    "__dt__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___Fv",
    "__dt__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv"
+  ],
+  [
+   "FIREBALL_HOTPOINT_NAME_3408",
+   "FIREBALL_HOTPOINT_NAME$3408"
   ]
  ],
  "pad_opponent_init.o": [
@@ -103487,6 +104341,514 @@
    "__vt__17CActorModeDetails",
    "unit_vtable",
    "ActorModeDetails_table.o"
+  ]
+ ],
+ "scene_level_management_suite.o": [
+  [
+   "reserve__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUi",
+   "reserve__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUi"
+  ],
+  [
+   "resize__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FUiQ26CLevel10CActorInfo",
+   "resize__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FUiQ26CLevel10CActorInfo"
+  ],
+  [
+   "UpdatingActors_3503",
+   "UpdatingActors$3503"
+  ]
+ ],
+ "particle_container.o": [
+  [
+   "__ct__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FRCQ25x_std31allocator_18CRenderSwooshPoint_",
+   "__ct__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>FRCQ25x_std31allocator<18CRenderSwooshPoint>"
+  ],
+  [
+   "__dt__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__Fv",
+   "__dt__Q25x_std70vector<18CRenderSwooshPoint,Q25x_std31allocator<18CRenderSwooshPoint>>Fv"
+  ],
+  [
+   "Limiter_1124",
+   "Limiter$1124"
+  ],
+  [
+   "Limiter_1132",
+   "Limiter$1132"
+  ],
+  [
+   "numberOfNULLParticlesToDisplay_1144",
+   "numberOfNULLParticlesToDisplay$1144"
+  ]
+ ],
+ "spring_manager.o": [
+  [
+   "end__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "end__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
+  ],
+  [
+   "__dt__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv",
+   "__dt__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv"
+  ]
+ ],
+ "crecentplayerattacks_hasrecentvictim.o": [
+  [
+   "find_PCP6CActor_PC6CActor___5x_stdFPCP6CActorPCP6CActorRCPC6CActor",
+   "find<PCP6CActor,PC6CActor>__5x_stdFPCP6CActorPCP6CActorRCPC6CActor"
+  ]
+ ],
+ "hud_ui_overlay_suite.o": [
+  [
+   "fill_Pc_i___5x_stdFPcPcRCi",
+   "fill<Pc,i>__5x_stdFPcPcRCi"
+  ]
+ ],
+ "enemies_predator_types.o": [
+  [
+   "FlankAnimationOverlays__21_unnamed_Podling_cpp_",
+   "FlankAnimationOverlays__21@unnamed@Podling_cpp@"
+  ]
+ ],
+ "fn_801ae2c0.o": [
+  [
+   "ENTERED_RING_733",
+   "ENTERED_RING$733"
+  ],
+  [
+   "EXITED_RING_736",
+   "EXITED_RING$736"
+  ],
+  [
+   "START_MUMMYBALL_FADEIN_947",
+   "START_MUMMYBALL_FADEIN$947"
+  ]
+ ],
+ "fn_801afd88.o": [
+  [
+   "ENTERED_RING_733",
+   "ENTERED_RING$733"
+  ],
+  [
+   "EXITED_RING_736",
+   "EXITED_RING$736"
+  ]
+ ],
+ "fn_801ae520.o": [
+  [
+   "FADE_IN_1102",
+   "FADE_IN$1102"
+  ],
+  [
+   "FADE_OUT_1105",
+   "FADE_OUT$1105"
+  ]
+ ],
+ "fn_801aef60.o": [
+  [
+   "FADE_IN_1624",
+   "FADE_IN$1624"
+  ],
+  [
+   "FADE_OUT_1627",
+   "FADE_OUT$1627"
+  ]
+ ],
+ "bosses_cmummyball.o": [
+  [
+   "PLAY_HITGROUND_SOUNDS_CAUSE_NAME_1969",
+   "PLAY_HITGROUND_SOUNDS_CAUSE_NAME$1969"
+  ]
+ ],
+ "fn_801b1644.o": [
+  [
+   "ENTERED_RING_1303",
+   "ENTERED_RING$1303"
+  ],
+  [
+   "EXITED_RING_1306",
+   "EXITED_RING$1306"
+  ]
+ ],
+ "fn_801b2708.o": [
+  [
+   "PUNCHED_PLAYER_2461",
+   "PUNCHED_PLAYER$2461"
+  ],
+  [
+   "RELEASE_PLAYER_2464",
+   "RELEASE_PLAYER$2464"
+  ],
+  [
+   "PLAYER_THROW_VELOCITY_CAUSE_NAME_2474",
+   "PLAYER_THROW_VELOCITY_CAUSE_NAME$2474"
+  ],
+  [
+   "THROW_PLAYER_CAUSE_NAME_2477",
+   "THROW_PLAYER_CAUSE_NAME$2477"
+  ],
+  [
+   "RESTORE_USER_CONTROL_CAUSE_NAME_2483",
+   "RESTORE_USER_CONTROL_CAUSE_NAME$2483"
+  ],
+  [
+   "REMOVE_USER_CONTROL_CAUSE_NAME_2490",
+   "REMOVE_USER_CONTROL_CAUSE_NAME$2490"
+  ],
+  [
+   "SUMO_SCORE__Q26Bosses18_unnamed_Sumo_cpp_",
+   "SUMO_SCORE__Q26Bosses18@unnamed@Sumo_cpp@"
+  ]
+ ],
+ "bosses_cnormalyabu1.o": [
+  [
+   "MONSTERYABU_NAME_2576",
+   "MONSTERYABU_NAME$2576"
+  ],
+  [
+   "DARKYABU2_NAME_2579",
+   "DARKYABU2_NAME$2579"
+  ],
+  [
+   "YABU_MEDALLION_NAME_2582",
+   "YABU_MEDALLION_NAME$2582"
+  ]
+ ],
+ "bosses_cnormalyabu1_801b7fc0.o": [
+  [
+   "USER_SKIPPED_PAST_CUTSCENE2_2673",
+   "USER_SKIPPED_PAST_CUTSCENE2$2673"
+  ]
+ ],
+ "fn_801b99a4.o": [
+  [
+   "VEXX_HIT_MEDALLION_3900",
+   "VEXX_HIT_MEDALLION$3900"
+  ],
+  [
+   "LAUNCH_FIREBALL_3903",
+   "LAUNCH_FIREBALL$3903"
+  ],
+  [
+   "LAUNCH_FIREBALL_CAUSE_NAME_3921",
+   "LAUNCH_FIREBALL_CAUSE_NAME$3921"
+  ]
+ ],
+ "bosses_cmonsteryabu.o": [
+  [
+   "HEAD_COLLISION_SPHERE_4054",
+   "HEAD_COLLISION_SPHERE$4054"
+  ]
+ ],
+ "fn_801bb990.o": [
+  [
+   "YABU_KILLED_CAUSE_NAME_5387",
+   "YABU_KILLED_CAUSE_NAME$5387"
+  ],
+  [
+   "MAX_COSINE_FOR_SLASH_HITBACK_5367",
+   "MAX_COSINE_FOR_SLASH_HITBACK$5367"
+  ],
+  [
+   "init_5368",
+   "init$5368"
+  ],
+  [
+   "MIN_COSINE_FOR_SLASH_HITBACK_5372",
+   "MIN_COSINE_FOR_SLASH_HITBACK$5372"
+  ],
+  [
+   "init_5373",
+   "init$5373"
+  ]
+ ],
+ "bosses_cnormalyabu2.o": [
+  [
+   "PILLAR1_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR1_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR2_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR2_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR3_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR3_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR4_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR4_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR5_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR5_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR6_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR6_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT1_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT1_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT2_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT2_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT3_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT3_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT4_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT4_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT5_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT5_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "PILLAR_POINT6_ACTOR_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "PILLAR_POINT6_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "TARGET_PILLAR_POINT__Q26Bosses18_unnamed_Yabu_cpp_",
+   "TARGET_PILLAR_POINT__Q26Bosses18@unnamed@Yabu_cpp@"
+  ]
+ ],
+ "enemies_electricute_join.o": [
+  [
+   "LIGHTNING_CAUSE_NAME_1274",
+   "LIGHTNING_CAUSE_NAME$1274"
+  ],
+  [
+   "MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_",
+   "MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@"
+  ]
+ ],
+ "enemies_goobeast_attacked.o": [
+  [
+   "SPAWN_MINIGOOBEAST_CAUSE_1008",
+   "SPAWN_MINIGOOBEAST_CAUSE$1008"
+  ]
+ ],
+ "enemies_clinger_update.o": [
+  [
+   "INHIBIT_PLAYER_CAUSE_NAME_791",
+   "INHIBIT_PLAYER_CAUSE_NAME$791"
+  ],
+  [
+   "ATTACK_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
+   "ATTACK_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
+  ],
+  [
+   "DETACH_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
+   "DETACH_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
+  ]
+ ],
+ "enemies_predator_modes.o": [
+  [
+   "PLAYER_ON_FLOOR_1173",
+   "PLAYER_ON_FLOOR$1173"
+  ],
+  [
+   "APPROACH_REGION_ENTERED_1176",
+   "APPROACH_REGION_ENTERED$1176"
+  ],
+  [
+   "APPROACH_REGION_EXITED_1179",
+   "APPROACH_REGION_EXITED$1179"
+  ],
+  [
+   "JUMP_REGION_ENTERED_1182",
+   "JUMP_REGION_ENTERED$1182"
+  ],
+  [
+   "JUMP_REGION_EXITED_1185",
+   "JUMP_REGION_EXITED$1185"
+  ],
+  [
+   "CUTSCENE_STARTED_1188",
+   "CUTSCENE_STARTED$1188"
+  ]
+ ],
+ "enemies_hider_attack.o": [
+  [
+   "GRABBED_PLAYER_1138",
+   "GRABBED_PLAYER$1138"
+  ],
+  [
+   "THROW_PLAYER_1141",
+   "THROW_PLAYER$1141"
+  ]
+ ],
+ "enemies_cghost_fade_away.o": [
+  [
+   "FADEOUT_NORMAL_CAUSE_NAME__21_unnamed_Whisper_cpp_",
+   "FADEOUT_NORMAL_CAUSE_NAME__21@unnamed@Whisper_cpp@"
+  ],
+  [
+   "FADEOUT_FAST_CAUSE_NAME__21_unnamed_Whisper_cpp_",
+   "FADEOUT_FAST_CAUSE_NAME__21@unnamed@Whisper_cpp@"
+  ]
+ ],
+ "prism_blur_draw.o": [
+  [
+   "moveAlpha_906",
+   "moveAlpha$906"
+  ],
+  [
+   "doMoveAlpha_909",
+   "doMoveAlpha$909"
+  ]
+ ],
+ "emit_shape_tri.o": [
+  [
+   "SpawnVars_1470",
+   "SpawnVars$1470"
+  ]
+ ],
+ "emit_spawn_particle.o": [
+  [
+   "SpawnVars_1470",
+   "SpawnVars$1470"
+  ],
+  [
+   "init_1472",
+   "init$1472"
+  ]
+ ],
+ "actor_collision_placement.o": [
+  [
+   "Color_20045",
+   "Color$20045"
+  ],
+  [
+   "init_20046",
+   "init$20046"
+  ]
+ ],
+ "cvexxcountdownlinkevent_starttimer.o": [
+  [
+   "DefaultSound_2138",
+   "DefaultSound$2138"
+  ],
+  [
+   "init_2139",
+   "init$2139"
+  ]
+ ],
+ "fn_8019aa64.o": [
+  [
+   "ARRIVAL_DISTANCE_SQUARED_1007",
+   "ARRIVAL_DISTANCE_SQUARED$1007"
+  ],
+  [
+   "init_1008",
+   "init$1008"
+  ]
+ ],
+ "fn_801af1e0.o": [
+  [
+   "MIN_DISTANCE_SQUARED_FOR_LOCKON_1675",
+   "MIN_DISTANCE_SQUARED_FOR_LOCKON$1675"
+  ],
+  [
+   "init_1676",
+   "init$1676"
+  ],
+  [
+   "MAX_PLAYER_FACING_1680",
+   "MAX_PLAYER_FACING$1680"
+  ],
+  [
+   "init_1681",
+   "init$1681"
+  ]
+ ],
+ "fn_801b18cc.o": [
+  [
+   "CLOSE_RANGE_ATTACK_DIST_SQRD_1526",
+   "CLOSE_RANGE_ATTACK_DIST_SQRD$1526"
+  ],
+  [
+   "init_1527",
+   "init$1527"
+  ]
+ ],
+ "fn_801b1a48.o": [
+  [
+   "ANGLE_FACING_AWAY_FROM_CENTER_1610",
+   "ANGLE_FACING_AWAY_FROM_CENTER$1610"
+  ],
+  [
+   "init_1611",
+   "init$1611"
+  ]
+ ],
+ "fn_801b2e5c.o": [
+  [
+   "init_2842",
+   "init$2842"
+  ]
+ ],
+ "fn_801b9e0c.o": [
+  [
+   "MIN_DISTANCE_SQUARED_FOR_CUTOFF_4150",
+   "MIN_DISTANCE_SQUARED_FOR_CUTOFF$4150"
+  ],
+  [
+   "init_4151",
+   "init$4151"
+  ]
+ ],
+ "fn_801ba304.o": [
+  [
+   "EVADE_DISTANCE_SQUARED_4343",
+   "EVADE_DISTANCE_SQUARED$4343"
+  ],
+  [
+   "init_4344",
+   "init$4344"
+  ]
+ ],
+ "fn_801bb498.o": [
+  [
+   "MAX_DISTANCE_SQUARED_FROM_CITADEL_5215",
+   "MAX_DISTANCE_SQUARED_FROM_CITADEL$5215"
+  ],
+  [
+   "init_5216",
+   "init$5216"
+  ]
+ ],
+ "bosses_cbasenormalyabu.o": [
+  [
+   "DISAPPEAR_DISTANCE_SQRD__Q26Bosses18_unnamed_Yabu_cpp_",
+   "DISAPPEAR_DISTANCE_SQRD__Q26Bosses18@unnamed@Yabu_cpp@"
+  ]
+ ],
+ "fn_801bca50.o": [
+  [
+   "DISAPPEAR_DISTANCE_SQRD__Q26Bosses18_unnamed_Yabu_cpp_",
+   "DISAPPEAR_DISTANCE_SQRD__Q26Bosses18@unnamed@Yabu_cpp@"
+  ]
+ ],
+ "enemies_electricute_constants.o": [
+  [
+   "LIGHTNING_PLAYER_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_",
+   "LIGHTNING_PLAYER_DAMAGE_RADIUS_SQRD__22@unnamed@BlastBug_cpp@"
+  ],
+  [
+   "MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_",
+   "MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@"
+  ]
+ ],
+ "enemies_clinger_limits.o": [
+  [
+   "ATTACK_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
+   "ATTACK_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
+  ],
+  [
+   "DETACH_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
+   "DETACH_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
   ]
  ]
 }

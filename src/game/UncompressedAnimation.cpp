@@ -138,23 +138,23 @@ void Flush__Q221UncompressedAnimation6CCacheFv(AnimationCache* cache) {
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 extern "C" {
-AnimationCache* lbl_802A6348 __attribute__((aligned(8))) = 0;  // the cache in use
+AnimationCache* gUncompressedAnimationCache __attribute__((aligned(8))) = 0;  // the cache in use
 }
 
 void Install__21UncompressedAnimationFUiUi(unsigned capacity, unsigned bytes) {
-    AnimationCache*& installed = lbl_802A6348;
+    AnimationCache*& installed = gUncompressedAnimationCache;
     installed = __ct__Q221UncompressedAnimation6CCacheFUiUi(
         static_cast<AnimationCache*>(__nw__FUi(sizeof(AnimationCache))), capacity, bytes);
 }
 
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void Flush__21UncompressedAnimationFv() {
-    Flush__Q221UncompressedAnimation6CCacheFv(lbl_802A6348);
+    Flush__Q221UncompressedAnimation6CCacheFv(gUncompressedAnimationCache);
 }
 
 void Remove__21UncompressedAnimationFv() {
-    if (lbl_802A6348) __dt__Q221UncompressedAnimation6CCacheFv(lbl_802A6348, 3);
-    lbl_802A6348 = 0;
+    if (gUncompressedAnimationCache) __dt__Q221UncompressedAnimation6CCacheFv(gUncompressedAnimationCache, 3);
+    gUncompressedAnimationCache = 0;
 }
 
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.

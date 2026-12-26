@@ -3,7 +3,7 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
-struct RibbonSource* lbl_8031ED70;  // the source of the ribbon that is drawn
+struct RibbonSource* s_pCurrentSwoosh;  // the source of the ribbon that is drawn
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
@@ -38,10 +38,10 @@ void RenderSwooshTable__FR18CRenderSwooshTable(RibbonBatches* self) {
     GXSetZMode(1, 3, 0);
     LoadSwooshViewMatrix__Fv();
     DRAW_SetMode__FUi(0x5333335);
-    lbl_8031ED70 = 0;
+    s_pCurrentSwoosh = 0;
     for (unsigned int i = 0; i < self->count; i++) {
         RenderSwooshEntry__FPv(&self->entries.At(i));
-        lbl_8031ED70 = self->entries.At(i).source;
+        s_pCurrentSwoosh = self->entries.At(i).source;
     }
     FOG->SetColor(saved);
     DRAW_SetMode__FUi(0x5335335);
@@ -99,11 +99,11 @@ void RenderSwooshStrip__FPv(RibbonBatch* self) {
 
 // Name INFERRED (not recovered): describes what the code does.
 void RenderSwooshEntry__FPv(RibbonBatch* self) {
-    if (lbl_8031ED70 != self->source) {
+    if (s_pCurrentSwoosh != self->source) {
         fn_801FB040();
     }
     RenderSwooshIfReady__FPv(self);
-    lbl_8031ED70 = self->source;
+    s_pCurrentSwoosh = self->source;
 }
 
 void fn_801FB040() {

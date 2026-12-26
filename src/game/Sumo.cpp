@@ -45,7 +45,7 @@ void SetMass__13CBasicPhysicsFf(CBasicPhysics*, float mass);
 int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(const CActor* player);  // is its mode one of 38 to 40?
 void GrabbedBySumo__13CPlayerObjectFP6CActori(CActor* player, CActor* holder, int);
 void HandleKnocked__13CPlayerObjectFv(CActor* player);
-void fn_802256C0(CActor**);  // the next actor of the level
+void __pp__Q210CActorTree14CConstIteratorFv(CActor**);  // the next actor of the level
 const int& maxInt(const int& a, const int& b) __asm__("max_i___5x_stdFRCiRCi");
 }
 
@@ -377,7 +377,7 @@ void CSumo::EndRound(int sumoWins, int isLastRound) {
 // 0x801B1D10 (456 bytes)
 void CSumo::AdvanceApproachMode(float) {
     SetTargets(Player(this));
-    if (m_comeOnPeriod.m_elapsed > 3.0f || (m_escapeChance > 0 && x_rand2__Fii(0, 99) <= m_escapeChance)) {
+    if (m_comeOnPeriod.m_elapsed > 3.0f || (m_escapeChance > 0 && x_irand__Fii(0, 99) <= m_escapeChance)) {
         const float margin = -3.5f;
         if (SignedDistanceToBoundary__7CRegionCFRC7vector3(RingOf(this), m_position) > margin) {
             float angle = m_playerAngle.Angle();
@@ -975,7 +975,7 @@ inline CActor* FirstActor(const CLevel* level) {
 struct LevelActors {
     LevelActors(CActor* first) : m_actor(first) {}
     bool HasMore() const { return m_actor != 0; }
-    void operator++() { fn_802256C0(&m_actor); }
+    void operator++() { __pp__Q210CActorTree14CConstIteratorFv(&m_actor); }
     CActor* operator*() const { return m_actor; }
 
     CActor* m_actor;
@@ -1610,7 +1610,7 @@ void CSumo2::SelectKnockoutAnim(int number) {
 // 0x801B5808 (124 bytes)
 void CSumo2::DoSummonAttack() {
     m_rocksThrown = 0;
-    m_rockCount = maxInt(x_rand2__Fii(-1, 1) + 3, 1);
+    m_rockCount = maxInt(x_irand__Fii(-1, 1) + 3, 1);
     SetMode(27);
 }
 

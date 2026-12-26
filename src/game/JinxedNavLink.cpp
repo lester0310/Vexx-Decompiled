@@ -20,7 +20,7 @@ struct CLinkTypeInfo {
     int m_type;
     int m_value;
 };
-extern "C" const CLinkTypeInfo lbl_80276D18[2] = {{0, 1}, {1, 0}};
+extern "C" const CLinkTypeInfo LinkInfo[2] = {{0, 1}, {1, 0}};
 
 // 0x80164058 (28 bytes)
-int CGameNavLink::IsTwoWay() const { return lbl_80276D18[static_cast<unsigned int>(m_Type)].m_value; }
+int CGameNavLink::IsTwoWay() const { return LinkInfo[static_cast<unsigned int>(m_Type)].m_value; }

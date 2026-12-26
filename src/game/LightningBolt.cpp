@@ -8,7 +8,7 @@ extern "C" {
 float x_1oversqrt__Ff(float);
 float x_sin__Ff(float);
 float x_frand__Fff(float low, float high);
-int x_rand2__Fii(int low, int high);
+int x_irand__Fii(int low, int high);
 float x_round__Fff(float value, float step);
 }
 // INFERRED: the names of these functions
@@ -82,11 +82,11 @@ extern const float lbl_80268ACC[] = {1.0f};
 extern const float lbl_80268AD0[] = {1.0471976f};
 extern const float lbl_80268AD4[] = {0.35f};
 extern const float lbl_80268AD8[] = {0.15f};
-extern const int lbl_80268ADC[] = {5};
-extern const int lbl_80268AE0[] = {20};
-extern const int lbl_80268AE4[] = {120};
-extern const int lbl_80268AE8[] = {20};
-extern const int lbl_80268AEC[] = {80};
+extern const int DEFAULT_MIN_BLEND_FRAMES__10CLightning[] = {5};
+extern const int DEFAULT_SPAWNED_BRANCH_MIN_LIFETIME__10CLightning[] = {20};
+extern const int DEFAULT_SPAWNED_BRANCH_MAX_LIFETIME__10CLightning[] = {120};
+extern const int DEFAULT_SPAWNED_BRANCH_MIN_SEGMENTS__10CLightning[] = {20};
+extern const int DEFAULT_SPAWNED_BRANCH_MAX_SEGMENTS__10CLightning[] = {80};
 }
 const CProperty CLightning::MemberProperties[] = {{0, 0, 0, 0}};
 
@@ -172,9 +172,9 @@ void CLightning::UpdateBranch(CBranch& branch) {
     int i;
     for (i = 1; i < last; ++i) {
         CBranch::CBranchNode& node = branch.nodes[i];
-        if (spawnBranches && branch.node < 0 && spawnedCount <= 2 && x_rand2__Fii(0, 99) <= 4) {
-            int count = x_rand2__Fii(minNodes, maxNodes);
-            int lifetime = x_rand2__Fii(minLifetime, maxLifetime);
+        if (spawnBranches && branch.node < 0 && spawnedCount <= 2 && x_irand__Fii(0, 99) <= 4) {
+            int count = x_irand__Fii(minNodes, maxNodes);
+            int lifetime = x_irand__Fii(minLifetime, maxLifetime);
             CBranch spawned(count, count, lifetime, i, branch.direction);
             branches.push_back(spawned);
             ++spawnedCount;

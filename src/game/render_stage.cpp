@@ -4,17 +4,17 @@
 #include "game/platform_game_varargs.hpp"
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-int lbl_802A7E60 __attribute__((aligned(8))) = 0;  // number of calls of DeferredRender
+int s_DeferredRenderCalls __attribute__((aligned(8))) = 0;  // number of calls of DeferredRender
 int lbl_802A7E64 = 1;  // use the scales of DrawSettings for the ambient light
 float lbl_802A7E68 = 0.0f;
 int lbl_802A7E6C = 0;
-int lbl_802A7E70 = 0;
-int lbl_802A7E74[16] = {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2};
-int lbl_802A7EB4[16] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
-int lbl_802A7EF4[8] = {0, 1, 2, 3, 4, 5, 6, 7};
-int lbl_802A7F14[8] = {0, 1, 2, 3, 4, 5, 6, 7};
-int lbl_802A7F34[10] = {30, 33, 36, 39, 42, 45, 48, 51, 54, 57};  // GX_TEXMTX0 to GX_TEXMTX9
-int lbl_802A7F5C[10] = {64, 67, 70, 73, 76, 79, 82, 85, 88, 91};  // GX_DTTMTX0 to GX_DTTMTX9
+int s_IndirectStageActive = 0;
+int s_StageModes[16] = {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2};
+int s_TevStageNumbers[16] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int s_TexMapNumbers[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+int s_TexCoordNumbers[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+int s_TexMatrixNumbers[10] = {30, 33, 36, 39, 42, 45, 48, 51, 54, 57};  // GX_TEXMTX0 to GX_TEXMTX9
+int s_PostTexMatrixNumbers[10] = {64, 67, 70, 73, 76, 79, 82, 85, 88, 91};  // GX_DTTMTX0 to GX_DTTMTX9
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
@@ -88,11 +88,12 @@ void Activate__11CPS2TextureFifPC10CAnimTimeri(AnimatedTexture* self, int stage,
     }
 }
 
-void fn_801FC4FC(int stage, int mode, int isDetailed, int, int isAdded, int isModulated, int isAlphaFixed, float opacity, int isChained, int isAlphaKept) {
+// Name INFERRED (not recovered): describes what the code does.
+void SetupTevStage__Fiiiiiiifii(int stage, int mode, int isDetailed, int, int isAdded, int isModulated, int isAlphaFixed, float opacity, int isChained, int isAlphaKept) {
     if (mode == 7) opacity = *reinterpret_cast<const float*>(reinterpret_cast<const char*>(&lbl_8030AA38) + 88);
-    lbl_802A7E74[stage] = mode;
+    s_StageModes[stage] = mode;
     int previous = 3;
-    if (isChained && stage != 0 && lbl_802A7E74[stage - 1] == 12) previous = 2;
+    if (isChained && stage != 0 && s_StageModes[stage - 1] == 12) previous = 2;
     if (ENG_GetAlphaBlendEnable() == 1) return;
     int color = 10;
     int alpha = 5;
@@ -317,10 +318,10 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
     int i;
     float identity[3][4];
     PSMTXIdentity(identity);
-    if (lbl_802A7E70 == 1) {
+    if (s_IndirectStageActive == 1) {
         GXSetTevDirect(0);
         GXSetNumIndStages(0);
-        lbl_802A7E70 = 0;
+        s_IndirectStageActive = 0;
     }
     for (i = 0; i < self->stageCount; i++) {
         TextureStage& stage = self->stages[i];
@@ -329,13 +330,13 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
     if (lbl_802A7E6C) {
         ENG_SetConstantColor__Fif(12, lbl_802A7E68);
         if (!ENG_GetAlphaBlendEnable()) {
-            GXSetTexCoordGen2(lbl_802A7F14[0], 0, 4, 60, 0, 125);
-            GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[0], lbl_802A7EF4[0], 4);
+            GXSetTexCoordGen2(s_TexCoordNumbers[0], 0, 4, 60, 0, 125);
+            GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[0], s_TexMapNumbers[0], 4);
         }
-        fn_801FC4FC(lbl_802A7EB4[numTev], 18, 0, 0, 0, 0, 0, 1.0f, 0, 1);
+        SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 18, 0, 0, 0, 0, 0, 1.0f, 0, 1);
         numTev++;
-        if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[0], lbl_802A7EF4[1], 4);
-        fn_801FC4FC(lbl_802A7EB4[numTev], 19, 0, 0, 0, 0, 0, 1.0f, 0, 1);
+        if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[0], s_TexMapNumbers[1], 4);
+        SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 19, 0, 0, 0, 0, 0, 1.0f, 0, 1);
         numTev++;
         lastMap = 1;
     } else {
@@ -472,15 +473,15 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
                 VRAM_ActivateTextureOnly__FP8x_bitmapi(*reinterpret_cast<void**>(MATERIALS->shadowView + 456), i);
                 VRAM_SetStageWrapMode__Fiii(1, 1, i);
                 if (!ENG_GetAlphaBlendEnable()) {
-                    GXSetTexCoordGen2(lbl_802A7F14[i], 0, 0, lbl_802A7F34[9], 0, 125);
-                    GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 5);
+                    GXSetTexCoordGen2(s_TexCoordNumbers[i], 0, 0, s_TexMatrixNumbers[9], 0, 125);
+                    GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[i], s_TexMapNumbers[i], 5);
                 }
-                fn_801FC4FC(lbl_802A7EB4[numTev], 22, 0, 0, 0, 0, 0, 1.0f, 0, 1);
+                SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 22, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
                 position++;
             } else if (i == 1025) {
-                if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
-                fn_801FC4FC(lbl_802A7EB4[numTev], 23, 0, 0, 0, 0, 0, 1.0f, 0, 1);
+                if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(s_TevStageNumbers[numTev], 255, 255, 4);
+                SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 23, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
                 position++;
             } else {
@@ -489,18 +490,18 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
                     if (i > lastMap) lastMap = i;
                     if (lbl_802A7E64) {
                         if (!ENG_GetAlphaBlendEnable()) {
-                            GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, 60, 0, 125);
-                            GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                            GXSetTexCoordGen2(s_TexCoordNumbers[i], 1, filter, 60, 0, 125);
+                            GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[i], s_TexMapNumbers[i], 4);
                         }
-                        fn_801FC4FC(lbl_802A7EB4[numTev], 6, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
+                        SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 6, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                         numTev++;
                         position++;
                     }
                     if (!ENG_GetAlphaBlendEnable()) {
-                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, 60, 0, 125);
-                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(s_TexCoordNumbers[i], 1, filter, 60, 0, 125);
+                        GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[i], s_TexMapNumbers[i], 4);
                     }
-                    fn_801FC4FC(lbl_802A7EB4[numTev], 7, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
+                    SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 7, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                     numTev++;
                     position++;
                     hasDetail = 1;
@@ -532,21 +533,21 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
                             PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
                             PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                             PSMTXConcat(scale, translation, matrix);
-                            if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
+                            if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, s_TexMatrixNumbers[i], 1);
                         }
                         if (i > lastMap) lastMap = i;
                         if (!ENG_GetAlphaBlendEnable()) {
-                            GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                            GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                            GXSetTexCoordGen2(s_TexCoordNumbers[i], 1, filter, s_TexMatrixNumbers[i], 0, 125);
+                            GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[i], s_TexMapNumbers[i], 4);
                         }
                         if (numTextures == 0) {
                             if (numColors > 1) {
-                                fn_801FC4FC(lbl_802A7EB4[numTev], 10, hasDetail, 0, isMasked, isLit, isPair, alpha, wasPair, 1);
+                                SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 10, hasDetail, 0, isMasked, isLit, isPair, alpha, wasPair, 1);
                             } else {
-                                fn_801FC4FC(lbl_802A7EB4[numTev], 9, hasDetail, 0, isMasked, isLit, isPair, alpha, wasPair, mode == 2 ? 0 : 1);
+                                SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 9, hasDetail, 0, isMasked, isLit, isPair, alpha, wasPair, mode == 2 ? 0 : 1);
                             }
                         } else if (numTextures == 1) {
-                            fn_801FC4FC(lbl_802A7EB4[numTev], 11, hasDetail, 0, isMasked, isLit, isPair, 1.0f, wasPair, 1);
+                            SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 11, hasDetail, 0, isMasked, isLit, isPair, 1.0f, wasPair, 1);
                         }
                         numTextures++;
                         numTev++;
@@ -563,14 +564,14 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
                         PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
                         PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                         PSMTXConcat(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, s_TexMatrixNumbers[i], 1);
                     }
                     if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(s_TexCoordNumbers[i], 1, filter, s_TexMatrixNumbers[i], 0, 125);
+                        GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[i], s_TexMapNumbers[i], 4);
                     }
-                    fn_801FC4FC(lbl_802A7EB4[numTev], 1, hasDetail, 1, isMasked, 0, 0, stage->bias, wasPair, 1);
+                    SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 1, hasDetail, 1, isMasked, 0, 0, stage->bias, wasPair, 1);
                     numTev++;
                     position++;
                     if (isMasked) isMasked = 0;
@@ -584,21 +585,21 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
                         PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
                         PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                         PSMTXConcat(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, s_TexMatrixNumbers[i], 1);
                     }
                     if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(s_TexCoordNumbers[i], 1, filter, s_TexMatrixNumbers[i], 0, 125);
+                        GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[i], s_TexMapNumbers[i], 4);
                     }
                     if (numTextures == 0) {
                         if (numColors > 1) {
-                            fn_801FC4FC(lbl_802A7EB4[numTev], 10, hasDetail, 0, isMasked, 0, 0, 1.0f, 0, 1);
+                            SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 10, hasDetail, 0, isMasked, 0, 0, 1.0f, 0, 1);
                         } else {
-                            fn_801FC4FC(lbl_802A7EB4[numTev], 15, hasDetail, 0, isMasked, 0, 0, stage->bias, wasPair, 1);
+                            SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 15, hasDetail, 0, isMasked, 0, 0, stage->bias, wasPair, 1);
                         }
                     } else {
-                        fn_801FC4FC(lbl_802A7EB4[numTev], 15, hasDetail, 0, isMasked, 0, 0, stage->bias, wasPair, 1);
+                        SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 15, hasDetail, 0, isMasked, 0, 0, stage->bias, wasPair, 1);
                     }
                     numTev++;
                     position++;
@@ -612,14 +613,14 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
                         PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
                         PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                         PSMTXConcat(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, s_TexMatrixNumbers[i], 1);
                     }
                     if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(s_TexCoordNumbers[i], 1, filter, s_TexMatrixNumbers[i], 0, 125);
+                        GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[i], s_TexMapNumbers[i], 4);
                     }
-                    fn_801FC4FC(lbl_802A7EB4[numTev], 24, hasDetail, 0, isMasked, 0, 0, 1.0f, 0, 1);
+                    SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 24, hasDetail, 0, isMasked, 0, 0, 1.0f, 0, 1);
                     numTev++;
                     position++;
                     if (isMasked) isMasked = 0;
@@ -633,15 +634,15 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
                         PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
                         PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
                         PSMTXConcat(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, s_TexMatrixNumbers[i], 1);
                     }
                     if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(s_TexCoordNumbers[i], 1, filter, s_TexMatrixNumbers[i], 0, 125);
+                        GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[i], s_TexMapNumbers[i], 4);
                     }
                     isPair = 1;
-                    fn_801FC4FC(lbl_802A7EB4[numTev], 12, hasDetail, 1, 0, 0, 0, nextStage->bias, 0, 1);
+                    SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 12, hasDetail, 1, 0, 0, 0, nextStage->bias, 0, 1);
                     position++;
                     wasPair = 0;
                     numTev++;
@@ -655,23 +656,23 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
                         float normal[3][4];
                         GetCurrentCameraMatrix(MATERIALS->level, camera.m);
                         PSMTXCopy(camera.m, normal);
-                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(normal, lbl_802A7F34[i], 0);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(normal, s_TexMatrixNumbers[i], 0);
                         float translation[3][4];
                         float scale[3][4];
                         float matrix[3][4];
                         PSMTXScale(scale, 0.5f, -0.5f, 0.0f);
                         PSMTXTrans(translation, 0.5f, 0.5f, 1.0f);
                         PSMTXConcat(translation, scale, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F5C[i], 0);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, s_PostTexMatrixNumbers[i], 0);
                         if (i > lastMap) lastMap = i;
                         if (!ENG_GetAlphaBlendEnable()) {
-                            GXSetTexCoordGen2(lbl_802A7F14[i], 0, 1, lbl_802A7F34[i], 0, lbl_802A7F5C[i]);
-                            GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                            GXSetTexCoordGen2(s_TexCoordNumbers[i], 0, 1, s_TexMatrixNumbers[i], 0, s_PostTexMatrixNumbers[i]);
+                            GXSetTevOrder(s_TevStageNumbers[numTev], s_TexCoordNumbers[i], s_TexMapNumbers[i], 4);
                         }
                         if (isMaskReady) {
-                            fn_801FC4FC(lbl_802A7EB4[numTev], 13, hasDetail, 1, 0, 0, 0, stage->bias, 1, 1);
+                            SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 13, hasDetail, 1, 0, 0, 0, stage->bias, 1, 1);
                         } else {
-                            fn_801FC4FC(lbl_802A7EB4[numTev], 14, hasDetail, 0, 0, 0, 0, stage->bias, wasPair, 1);
+                            SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 14, hasDetail, 0, 0, 0, 0, stage->bias, wasPair, 1);
                         }
                         numTev++;
                         position++;
@@ -689,28 +690,28 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
         }
         if (numTextures > 1) {
             if (hasDetail) {
-                if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
-                fn_801FC4FC(lbl_802A7EB4[numTev], 16, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
+                if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(s_TevStageNumbers[numTev], 255, 255, 4);
+                SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 16, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
             } else {
-                if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
-                fn_801FC4FC(lbl_802A7EB4[numTev], 17, 0, 0, 0, 0, 0, 1.0f, 0, 1);
+                if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(s_TevStageNumbers[numTev], 255, 255, 4);
+                SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 17, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
             }
         }
         if (opacity < 1.0f && MATERIALS->isFogged) {
-            if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
+            if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(s_TevStageNumbers[numTev], 255, 255, 4);
             ENG_SetConstantColor__Fif(14, opacity);
-            fn_801FC4FC(lbl_802A7EB4[numTev], 21, 0, 0, 0, 0, 0, 1.0f, 0, 1);
+            SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 21, 0, 0, 0, 0, 0, 1.0f, 0, 1);
             numTev++;
         } else if (MATERIALS->isFogged) {
-            if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
-            fn_801FC4FC(lbl_802A7EB4[numTev], 20, 0, 0, 0, 0, 0, 1.0f, 0, 1);
+            if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(s_TevStageNumbers[numTev], 255, 255, 4);
+            SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 20, 0, 0, 0, 0, 0, 1.0f, 0, 1);
             numTev++;
         } else if (opacity < 1.0f) {
-            if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
+            if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(s_TevStageNumbers[numTev], 255, 255, 4);
             ENG_SetConstantColor__Fif(14, opacity);
-            fn_801FC4FC(lbl_802A7EB4[numTev], 21, 0, 0, 0, 0, 0, 1.0f, 0, 1);
+            SetupTevStage__Fiiiiiiifii(s_TevStageNumbers[numTev], 21, 0, 0, 0, 0, 0, 1.0f, 0, 1);
             numTev++;
         }
     }
@@ -729,14 +730,14 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
     }
     if (self->isShadowed) {
         ENG_SetConstantColor__Fif(0, 0.8980392f);
-        ENG_SetStageConstantAlpha__Fii(lbl_802A7EB4[0], 0);
-        GXSetTevAlphaIn(lbl_802A7EB4[0], 7, 6, 5, 7);
-        GXSetTevAlphaOp(lbl_802A7EB4[0], 0, 0, 0, 1, 0);
+        ENG_SetStageConstantAlpha__Fii(s_TevStageNumbers[0], 0);
+        GXSetTevAlphaIn(s_TevStageNumbers[0], 7, 6, 5, 7);
+        GXSetTevAlphaOp(s_TevStageNumbers[0], 0, 0, 0, 1, 0);
         GXSetNumTexGens(2);
-        GXSetTexCoordGen2(lbl_802A7F14[1], 1, 4, 60, 0, 125);
-        GXSetIndTexOrder(0, lbl_802A7F14[1], lbl_802A7EF4[1]);
+        GXSetTexCoordGen2(s_TexCoordNumbers[1], 1, 4, 60, 0, 125);
+        GXSetIndTexOrder(0, s_TexCoordNumbers[1], s_TexMapNumbers[1]);
         GXSetIndTexCoordScale(0, 0, 0);
-        GXSetTevIndWarp(lbl_802A7EB4[0], 0, 1, 0, 1);
+        GXSetTevIndWarp(s_TevStageNumbers[0], 0, 1, 0, 1);
         float matrix[2][3];
         float size = lbl_80288CE0;
         matrix[0][2] = 0.0f;
@@ -747,13 +748,13 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
         matrix[0][1] = 0.0f;
         GXSetNumIndStages(1);
         GXSetIndTexMtx(1, matrix, 1);
-        lbl_802A7E70 = 1;
+        s_IndirectStageActive = 1;
     }
     ENG_SendConstantColors__Fi(0);
     lbl_802A7E6C = 0;
     const int* debug = reinterpret_cast<const int*>(&lbl_8030AA38);
     if (debug[10]) {
-        int isBright = lbl_802A7E60 / 30 & 1;
+        int isBright = s_DeferredRenderCalls / 30 & 1;
         PlainColor colors[10] = {
             {0, 0, 255, 255}, {0, 128, 128, 255}, {0, 192, 0, 255}, {255, 255, 0, 255}, {255, 128, 0, 255},
             {255, 0, 0, 255}, {255, 0, 255, 255}, {255, 255, 255, 255}, {GetFlash(isBright), 0, 0, 255}, {GetFlash(isBright), GetFlash(isBright), 0, 255},
@@ -786,8 +787,8 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
             for (int i = 0; i < numTev; i++) {
                 if (self->stages[i].operation == 3) {
                     GXSetTexCoordGen2(0, 1, 5, 60, 0, 125);
-                    GXSetTevOrder(0, 0, lbl_802A7EF4[i], 4);
-                    GXSetTevOrder(1, 0, lbl_802A7EF4[i], 4);
+                    GXSetTevOrder(0, 0, s_TexMapNumbers[i], 4);
+                    GXSetTevOrder(1, 0, s_TexMapNumbers[i], 4);
                 }
             }
             GXSetTevColorIn(0, 15, 12, 13, 10);

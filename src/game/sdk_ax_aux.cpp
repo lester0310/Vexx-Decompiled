@@ -110,7 +110,7 @@ void __AXProcessAux() {
     writeB = samplesB[writeFrame][0];
     readB = samplesB[readFrame][0];
     if (callbackA) {
-        if (lbl_803202E8 == 2) {
+        if (__AXClMode == 2) {
             s32* channels[4];
             channels[0] = samplesA[userFrame][0];
             channels[1] = samplesA[userFrame][1];
@@ -131,7 +131,7 @@ void __AXProcessAux() {
             DCFlushRangeNoSync(channels[0], sizeof(samplesA[0]));
         }
     }
-    if (callbackB && lbl_803202E8 != 2) {
+    if (callbackB && __AXClMode != 2) {
         s32* channels[3];
         channels[0] = samplesB[userFrame][0];
         channels[1] = samplesB[userFrame][1];

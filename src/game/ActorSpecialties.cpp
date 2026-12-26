@@ -100,18 +100,18 @@ extern const char lbl_8026B768[] = "";
 extern "C" {
 
 // Parts in reserve
-vector3 *lbl_802A6350 = 0;
-CBounce *lbl_802A6354 = 0;
-CDamageBehaviour *lbl_802A6358 = 0;
-CPlatformBehaviour *lbl_802A635C = 0;
-CPlainPart *lbl_802A6360 = 0;
-CActorDrawInfo *lbl_802A6364 = 0;
+vector3 *s_pReserveSpin = 0;
+CBounce *s_pReserveBounce = 0;
+CDamageBehaviour *s_pReserveDamage = 0;
+CPlatformBehaviour *s_pReservePlatform = 0;
+CPlainPart *s_pReserveAngularPhysics = 0;
+CActorDrawInfo *s_pReserveDrawInfo = 0;
 
 // Number of parts that were deleted because there already was one in reserve
 int lbl_802A6368 = 0;
-int lbl_802A636C = 0;
-int lbl_802A6370 = 0;
-int lbl_802A6374 = 0;
+int s_ReleasedSpins = 0;
+int s_ReleasedBounces = 0;
+int s_ReleasedDamages = 0;
 int lbl_802A6378 = 0;
 }
 
@@ -125,13 +125,14 @@ inline void DeleteReserve(T*& part) {
     part = 0;
 }
 
-extern "C" void fn_800FECCC() {
-    DeleteReserve(lbl_802A6350);
-    DeleteReserve(lbl_802A6354);
-    DeleteReserve(lbl_802A6358);
-    DeleteReserve(lbl_802A635C);
-    DeleteReserve(lbl_802A6360);
-    DeleteReserve(lbl_802A6364);
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" void DeleteReserves__17CActorSpecialtiesFv() {
+    DeleteReserve(s_pReserveSpin);
+    DeleteReserve(s_pReserveBounce);
+    DeleteReserve(s_pReserveDamage);
+    DeleteReserve(s_pReservePlatform);
+    DeleteReserve(s_pReserveAngularPhysics);
+    DeleteReserve(s_pReserveDrawInfo);
 }
 
 CActorSpecialties::CActorSpecialties() {
@@ -145,8 +146,8 @@ CActorSpecialties::~CActorSpecialties() {}
 
 void CActorSpecialties::AddSpin() {
     if (!m_spin.Get()) {
-        m_spin.Set(lbl_802A6350);
-        lbl_802A6350 = 0;
+        m_spin.Set(s_pReserveSpin);
+        s_pReserveSpin = 0;
         if (!m_spin.Get())
             m_spin.Set(new vector3(0.0f, 0.0f, 0.0f));
         else
@@ -157,8 +158,8 @@ void CActorSpecialties::AddSpin() {
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CActorSpecialties::AddBounce(const CBounce& bounce) {
     if (!m_bounce.Get()) {
-        m_bounce.Set(lbl_802A6354);
-        lbl_802A6354 = 0;
+        m_bounce.Set(s_pReserveBounce);
+        s_pReserveBounce = 0;
         if (!m_bounce.Get())
             m_bounce.Set(new CBounce(bounce));
         else
@@ -169,8 +170,8 @@ void CActorSpecialties::AddBounce(const CBounce& bounce) {
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CActorSpecialties::AddDamage(const CDamageBehaviour& damage) {
     if (!m_damage.Get()) {
-        m_damage.Set(lbl_802A6358);
-        lbl_802A6358 = 0;
+        m_damage.Set(s_pReserveDamage);
+        s_pReserveDamage = 0;
         if (!m_damage.Get())
             m_damage.Set(new CDamageBehaviour(damage));
         else
@@ -181,8 +182,8 @@ void CActorSpecialties::AddDamage(const CDamageBehaviour& damage) {
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CActorSpecialties::AddPlatform(const CPlatformBehaviour& platform) {
     if (!m_platform.Get()) {
-        m_platform.Set(lbl_802A635C);
-        lbl_802A635C = 0;
+        m_platform.Set(s_pReservePlatform);
+        s_pReservePlatform = 0;
         if (!m_platform.Get())
             m_platform.Set(new CPlatformBehaviour(platform));
         else
@@ -197,8 +198,8 @@ int CActorSpecialties::Reduce() {
         if (m_platform->DoesSomething())
             isEmpty = 0;
         else {
-            if (!lbl_802A635C) {
-                lbl_802A635C = m_platform.Release();
+            if (!s_pReservePlatform) {
+                s_pReservePlatform = m_platform.Release();
             } else {
                 ++lbl_802A6368;
                 m_platform.Set(0);
@@ -207,10 +208,10 @@ int CActorSpecialties::Reduce() {
     }
     if (m_spin.IsSet()) {
         if (*m_spin == lbl_8030A0B8) {
-            if (!lbl_802A6350) {
-                lbl_802A6350 = m_spin.Release();
+            if (!s_pReserveSpin) {
+                s_pReserveSpin = m_spin.Release();
             } else {
-                ++lbl_802A636C;
+                ++s_ReleasedSpins;
                 m_spin.Set(0);
             }
         } else {
@@ -235,10 +236,10 @@ int CActorSpecialties::Reduce() {
         isEmpty = 0;
     if (m_bounce.IsSet()) {
         if (m_bounce->m_isActive == 0) {
-            if (!lbl_802A6354) {
-                lbl_802A6354 = m_bounce.Release();
+            if (!s_pReserveBounce) {
+                s_pReserveBounce = m_bounce.Release();
             } else {
-                ++lbl_802A6370;
+                ++s_ReleasedBounces;
                 m_bounce.Set(0);
             }
         } else {
@@ -247,10 +248,10 @@ int CActorSpecialties::Reduce() {
     }
     if (m_damage.IsSet()) {
         if (m_damage->m_kinds == 0) {
-            if (!lbl_802A6358) {
-                lbl_802A6358 = m_damage.Release();
+            if (!s_pReserveDamage) {
+                s_pReserveDamage = m_damage.Release();
             } else {
-                ++lbl_802A6374;
+                ++s_ReleasedDamages;
                 m_damage.Set(0);
             }
         } else {
@@ -269,8 +270,8 @@ int CActorSpecialties::Reduce() {
         isEmpty = 0;
     if (m_platform.IsSet()) {
         if (!m_platform->DoesSomething()) {
-            if (!lbl_802A635C) {
-                lbl_802A635C = m_platform.Release();
+            if (!s_pReservePlatform) {
+                s_pReservePlatform = m_platform.Release();
             } else {
                 ++lbl_802A6378;
                 m_platform.Set(0);

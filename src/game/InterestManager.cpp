@@ -39,7 +39,7 @@ extern "C" {
 void _dt_safe_ptr(safe_ptr<CActor>*, int);
 void _dt_InterestList(InterestList*, int);
 void Add__19CActorList_6CActor_FP6CActor(InterestList*, CActor*);       // Add__19CActorList<6CActor>FP6CActor
-void fn_802256C0(ActorIterator*);               // to the next actor
+void __pp__Q210CActorTree14CConstIteratorFv(ActorIterator*);               // to the next actor
 
 void ProcessMasterList__16CInterestManagerFv(CInterestManager*);
 float EvaluateInterestLevel__16CInterestManagerFP6CActorf(CInterestManager*, CActor*, float);
@@ -51,7 +51,7 @@ void Initialize__16CInterestManagerFP6CActori7vector2i(CInterestManager* self, C
     self->limits.Set(limits.x * 0.0174532924f, limits.y * 0.0174532924f);
     self->unknown84 = unknown84;
     self->clear();
-    for (ActorIterator it(actor->level->m_actors->First()); it != 0; fn_802256C0(&it)) {
+    for (ActorIterator it(actor->level->m_actors->First()); it != 0; __pp__Q210CActorTree14CConstIteratorFv(&it)) {
         if ((*it)->Interest())
             Add__19CActorList_6CActor_FP6CActor(self, *it);
     }

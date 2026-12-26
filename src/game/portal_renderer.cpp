@@ -92,9 +92,9 @@ extern const void* const kPortalTable[] __asm__("_vt.10CPS2Portal");
 void __ct__7CPortalFPCcPCcPCcP14CPortalManager(CPortal*, const char* type, const char* name, const char* values, CPortalManager* manager);
 extern CFogManager* _g_pFogManager;
 extern CMaterialManager* _g_pMaterialManager;
-extern FrameStore* lbl_802A7E40;
+extern FrameStore* s_pFrameStore;
 void FrameStore_Create__Fv();  // makes it
-void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
+void DRAW_ClearScreen__Fiiiffiiiiii(int, int, int, float, float, int, int, int, int, int, int);
 void GXSetColorUpdate(unsigned char);
 void x_printf__FPCce(const char*, ...);
 void reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(CSortObjects*, int count);
@@ -105,9 +105,9 @@ void IncrementWorldDepth__14CPortalManagerFv(CPortalManager*);
 void DecrementWorldDepth__14CPortalManagerFv(CPortalManager*);
 void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager*);
 void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(CPortalManagerHelper*, CSortObjects&);  // sorts them
-void PreRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
+void PrePreRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
 void fn_800E35E8(CPortal*, CCamera&, unsigned char pass);
-int fn_800E3998(const CPortal*, const CCamera&);
+int ShouldRenderFrom__7CPortalCFRC7CCamera(const CPortal*, const CCamera&);
 void PreRenderEnd__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
 void PostRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
 void PostPostRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
@@ -116,15 +116,15 @@ int IsSnapshot__7CPortalCFv(const CPortal*);
 }
 
 inline FrameStore* GetFrameStore() {
-    if (!lbl_802A7E40)
+    if (!s_pFrameStore)
         FrameStore_Create__Fv();
-    return lbl_802A7E40;
+    return s_pFrameStore;
 }
 
 // 0x801F6E0C
 void CPS2Portal::PostProcess(unsigned char) {
     if (_g_pFogManager) _g_pFogManager->Deactivate();
-    fn_800137F8(0, 1, 0, 1.0f, 1.0f, 0, 0, 0, 0, 0, 1);
+    DRAW_ClearScreen__Fiiiffiiiiii(0, 1, 0, 1.0f, 1.0f, 0, 0, 0, 0, 0, 1);
     GXSetColorUpdate(0);
     if (_g_pMaterialManager) _g_pMaterialManager->DeferredRender(1, 1);
     if (_g_pMaterialManager) _g_pMaterialManager->DeferredPreRender();
@@ -174,9 +174,9 @@ int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
                 x_printf__FPCce("**************************\n");
             }
             if (!IsSnapshot__7CPortalCFv(portal)) numOpen++;
-            if (fn_800E3998(portal, camera) == 1) {
+            if (ShouldRenderFrom__7CPortalCFRC7CCamera(portal, camera) == 1) {
                 if (!IsSnapshot__7CPortalCFv(portal)) {
-                    PreRender__7CPortalFR7CCameraUc(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
+                    PrePreRender__7CPortalFR7CCameraUc(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
                     fn_800E35E8(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
                 }
                 portal->Render(camera, GetWorldDepth__14CPortalManagerFv(manager));
@@ -204,7 +204,7 @@ extern const char lbl_80288644[] = "Blocking on an async load for CRC=%x.\n";
 // 0x801F75D4
 void CPS2Portal::PreProcess(matrix4*, unsigned char) {
     if (_g_pFogManager) _g_pFogManager->Deactivate();
-    fn_800137F8(1, 1, 0, 1.0f, 1.0f, 0, 1, 0, 0, 0, 1);
+    DRAW_ClearScreen__Fiiiffiiiiii(1, 1, 0, 1.0f, 1.0f, 0, 1, 0, 0, 0, 1);
 }
 
 // 0x801F7650 - 0x801F765C

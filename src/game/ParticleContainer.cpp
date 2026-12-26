@@ -274,10 +274,10 @@ extern CPostProcessing* _s_pPostProcessing__15CPostProcessing;
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 CSwooshManager* m_SwooshManager__18CParticleContainer __attribute__((aligned(8))) = 0;
 int m_SwooshManagerReferenceCount__18CParticleContainer = 0;
-int lbl_802A4A78 = 5;
-int lbl_802A4A7C = 5;
-int lbl_802A4A80 = 10;
-extern CDebug lbl_80309C09;
+int Limiter_1124 = 5;
+int Limiter_1132 = 5;
+int numberOfNULLParticlesToDisplay_1144 = 10;
+extern CDebug Steve;
 extern int Rendering__13DebugSettings[6];
 
 
@@ -399,8 +399,8 @@ void CParticleContainer::Render(int stage) {
         system->swooshes->Render(&camera);
     if (system->particleCount != 0) {
         system->Render(&camera, stage);
-        lbl_80309C09.PrintToScreen("particle count:%d", 50.0f, 370.0f, system->particleCount);
-        lbl_80309C09.PrintToScreen("Swoosh points:%d", 50.0f, 380.0f, swooshes->count);
+        Steve.PrintToScreen("particle count:%d", 50.0f, 370.0f, system->particleCount);
+        Steve.PrintToScreen("Swoosh points:%d", 50.0f, 380.0f, swooshes->count);
     }
 }
 
@@ -431,8 +431,8 @@ CParticle* CParticleContainer::SpawnParticle(const char* name, int flags, const 
         x_std::string spawned(effect);
         if (isPart) {
             if (!particles->loader->LoadPartDef(*effectSystem, file, effect)) {
-                if (lbl_802A4A78 > 0) {
-                    --lbl_802A4A78;
+                if (Limiter_1124 > 0) {
+                    --Limiter_1124;
                     _g_Game->LogWarning("cant load particle [%s] for [%s]", file.data, effect.data);
                 }
                 return 0;
@@ -441,8 +441,8 @@ CParticle* CParticleContainer::SpawnParticle(const char* name, int flags, const 
             effectSystem->AddSimpleEffect(spawned, effectSystem->FindPartDef(effect.data), 0, 0, 0, 0, 0);
         } else {
             if (!particles->loader->LoadEffect(*effectSystem, file, effect)) {
-                if (lbl_802A4A7C > 0) {
-                    --lbl_802A4A7C;
+                if (Limiter_1132 > 0) {
+                    --Limiter_1132;
                     _g_Game->LogWarning("cant load particle EFFECT definition [%s] for [%s]", file.data, effect.data);
                 }
                 return 0;
@@ -464,9 +464,9 @@ CParticle* CParticleContainer::SpawnParticle(const char* name, int flags, const 
         particle = effectSystem->Spawn(spawned, particles, level->m_time, spawnFlags, matrix, 0, 0, spawnVars);
     }
     if (!particle) {
-        if (lbl_802A4A80 > 0) {
+        if (numberOfNULLParticlesToDisplay_1144 > 0) {
             _g_Game->LogWarning("Particle spawn for '%s' returned Null", name);
-            --lbl_802A4A80;
+            --numberOfNULLParticlesToDisplay_1144;
         }
     }
     return particle;

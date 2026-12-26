@@ -80,8 +80,8 @@ struct TextureMemory {
 };
 
 extern "C" {
-TextureMemory *s_pVRAM __asm__("lbl_8029CAE8") = 0;
-f32 s_LODBias __asm__("lbl_8029CAEC") = 0.0f;
+TextureMemory *s_pVRAM __asm__("s_pVRAM") = 0;
+f32 s_LODBias __asm__("s_LODBias") = 0.0f;
 extern const BitmapFormatInfo s_FormatInfo[] __asm__("s_Format__8x_bitmap");
 
 int ENG_GetAlphaBlendEnable(void);

@@ -127,7 +127,7 @@ extern Data_lbl_802D1278 __vt__Q38MiniGame12CRingsGameAI13CStateCollect;
 extern Data_lbl_802D12C0 __vt__Q28MiniGame12CRingsGameAI;
 extern Data_lbl_802D16D8 __vt__17CShimmerEffectPS2;
 extern Data_ssing__15CPostProcessing* _s_pPostProcessing__15CPostProcessing;
-extern ScreenCopies* lbl_802A7E40;
+extern ScreenCopies* s_pFrameStore;
 extern int lbl_8031ED30;
 float sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*, int, int);
 int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*, int, int);

@@ -56,7 +56,7 @@ InsertResult make_pair_Q313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLe
 void __ct__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCQ25x_std31allocator_P17CSwooshDefinition_(DefinitionList*, const char& allocator);
 void __dt__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*, int flags);
 bool IsEmptyDefinitions(const DefinitionList*);
-CSwooshDefinition** fn_802392B4(DefinitionList*);
+CSwooshDefinition** front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
 void pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
 void push_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCP17CSwooshDefinition(DefinitionList*, CSwooshDefinition* const&);
 DefinitionList::iterator begin__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
@@ -274,7 +274,7 @@ static inline void destroyDefinition(CSwooshDefinition* self) {
 // 0x800A5FE0 (108 bytes): DeleteAll__14CSwooshManagerFv
 void DeleteAll__14CSwooshManagerFv(CSwooshManager* self) {
     while (!IsEmptyDefinitions(&self->definitions)) {
-        destroyDefinition(*fn_802392B4(&self->definitions));
+        destroyDefinition(*front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(&self->definitions));
         pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(&self->definitions);
     }
 }

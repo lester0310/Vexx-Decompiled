@@ -11,7 +11,7 @@ public:
 };
 
 CDebugIF Debug __asm__("lbl_80309C00");
-CDebugIF Neil __asm__("lbl_80309C01");
+CDebugIF Neil __asm__("Neil");
 CDebugIF unknown2;
 CDebugIF unknown3;
 CDebugIF unknown4;
@@ -19,10 +19,10 @@ CDebugIF unknown5;
 CDebugIF unknown6;
 CDebugIF unknown7;
 CDebugIF unknown8;
-CDebugIF Steve __asm__("lbl_80309C09");
+CDebugIF Steve __asm__("Steve");
 CDebugIF unknown10;
 CDebugIF unknown11;
-CDebugIF Bruce __asm__("lbl_80309C0C");
+CDebugIF Bruce __asm__("Bruce");
 CDebugIF unknown13;
 CDebugIF unknown14;
 CDebugIF unknown15;
@@ -33,5 +33,5 @@ CDebugIF unknown19;
 CDebugIF unknown20;
 CDebugIF unknown21;
 CDebugIF DebugGameLoad __asm__("lbl_80309C16");
-CDebugIF DebugGameLinks __asm__("lbl_80309C17");
+CDebugIF DebugGameLinks __asm__("DebugGameLinks");
 CDebugIF DebugNarrative;

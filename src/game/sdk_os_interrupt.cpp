@@ -9,12 +9,12 @@ extern "C" {
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
 
-InterruptHandler* lbl_80320520;          // handler table
-volatile u32 lbl_80320524;               // address the last interrupt stopped
-volatile s16 lbl_80320528;               // last interrupt
-volatile s64 lbl_80320530;               // time of the last interrupt
+InterruptHandler* InterruptHandlerTable;          // handler table
+volatile u32 __OSLastInterruptSrr0;               // address the last interrupt stopped
+volatile s16 __OSLastInterrupt;               // last interrupt
+volatile s64 __OSLastInterruptTime;               // time of the last interrupt
 // interrupt masks by priority
-u32 lbl_802A39A8[] = {
+u32 InterruptPrioTable[] = {
     0x00000100, 0x00000040, 0xF8000000, 0x00000200, 0x00000080, 0x00003000,
     0x00000020, 0x03FF8C00, 0x04000000, 0x00004000, 0xFFFFFFFF
 };
@@ -64,22 +64,22 @@ at_80032A54:
 // 0x80032A60
 // Name from the official library, identified by use; not in the PS2 symbols.
 InterruptHandler __OSSetInterruptHandler(s16 interrupt, InterruptHandler handler) {
-    InterruptHandler previous = lbl_80320520[interrupt];
-    lbl_80320520[interrupt] = handler;
+    InterruptHandler previous = InterruptHandlerTable[interrupt];
+    InterruptHandlerTable[interrupt] = handler;
     return previous;
 }
 
-static inline InterruptHandler getHandler(s16 interrupt) { return lbl_80320520[interrupt]; }
+static inline InterruptHandler getHandler(s16 interrupt) { return InterruptHandlerTable[interrupt]; }
 
 // 0x80032A7C
 // Name from the official library, identified by use; not in the PS2 symbols.
-InterruptHandler __OSGetInterruptHandler(s16 interrupt) { return lbl_80320520[interrupt]; }
+InterruptHandler __OSGetInterruptHandler(s16 interrupt) { return InterruptHandlerTable[interrupt]; }
 
 // 0x80032A90
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __OSInterruptInit() {
-    lbl_80320520 = (InterruptHandler*)0x80003040;
-    memset(lbl_80320520, 0, 128);
+    InterruptHandlerTable = (InterruptHandler*)0x80003040;
+    memset(InterruptHandlerTable, 0, 128);
     ((u32*)0x80000000)[49] = 0;                 // interruptMask
     ((u32*)0x80000000)[50] = 0;                 // interruptUserMask
     processorInterface[1] = 0xF0;
@@ -285,7 +285,7 @@ void __OSDispatchInterrupt(u8, Context* context) {
     if (source & 1) cause |= BIT(23);
     unmasked = cause & ~(interruptMask | interruptUserMask);
     if (unmasked) {
-        for (priority = lbl_802A39A8;; priority++) {
+        for (priority = InterruptPrioTable;; priority++) {
             if (unmasked & *priority) {
                 interrupt = (s16)__cntlzw(unmasked & *priority);
                 break;
@@ -294,9 +294,9 @@ void __OSDispatchInterrupt(u8, Context* context) {
         handler = getHandler(interrupt);
         if (handler) {
             if (interrupt > 4) {
-                lbl_80320528 = interrupt;
-                lbl_80320530 = OSGetTime();
-                lbl_80320524 = context->srr0;
+                __OSLastInterrupt = interrupt;
+                __OSLastInterruptTime = OSGetTime();
+                __OSLastInterruptSrr0 = context->srr0;
             }
             OSDisableScheduler();
             handler(interrupt, context);

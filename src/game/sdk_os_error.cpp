@@ -34,11 +34,11 @@ void OSLoadContext(Context*);
 void OSDumpContext(Context*);
 long long OSGetTime();
 
-extern volatile unsigned lbl_80320524;           // where the last interrupt came
-extern volatile short lbl_80320528;              // its number
-extern volatile long long lbl_80320530;          // its time
+extern volatile unsigned __OSLastInterruptSrr0;           // where the last interrupt came
+extern volatile short __OSLastInterrupt;              // its number
+extern volatile long long __OSLastInterruptTime;          // its time
 
-ErrorHandler lbl_80302A10[ERROR_COUNT];
+ErrorHandler __OSErrorTable[ERROR_COUNT];
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 void OSReport(const char* format, ...) {
@@ -67,8 +67,8 @@ void OSPanic(const char* file, int line, const char* format, ...) {
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 ErrorHandler OSSetErrorHandler(unsigned short error, ErrorHandler handler) {
-    ErrorHandler previous = lbl_80302A10[error];
-    lbl_80302A10[error] = handler;
+    ErrorHandler previous = __OSErrorTable[error];
+    __OSErrorTable[error] = handler;
     return previous;
 }
 
@@ -77,9 +77,9 @@ void __OSUnhandledException(unsigned char error, Context* context, unsigned dsis
     if (!(context->srr1 & SRR1_RECOVERABLE)) {
         OSReport("Non-recoverable Exception %d", error);
     } else {
-        if (lbl_80302A10[error]) {
+        if (__OSErrorTable[error]) {
             OSDisableScheduler();
-            lbl_80302A10[error](error, context, dsisr, dar);
+            __OSErrorTable[error](error, context, dsisr, dar);
             OSEnableScheduler();
             __OSReschedule();
             OSLoadContext(context);
@@ -115,7 +115,7 @@ void __OSUnhandledException(unsigned char error, Context* context, unsigned dsis
         OSReport("DI DMA Address =   0x%08x\n", discInterface[5]);
         break;
     }
-    OSReport("\nLast interrupt (%d): SRR0 = 0x%08x  TB = 0x%016llx\n", lbl_80320528, lbl_80320524, lbl_80320530);
+    OSReport("\nLast interrupt (%d): SRR0 = 0x%08x  TB = 0x%016llx\n", __OSLastInterrupt, __OSLastInterruptSrr0, __OSLastInterruptTime);
     PPCHalt();
 }
 }

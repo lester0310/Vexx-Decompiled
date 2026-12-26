@@ -140,7 +140,7 @@ struct ScreenTexture {
 };
 struct ScreenCopies;
 extern "C" {
-extern ScreenCopies* sharedCopies __asm__("lbl_802A7E40");
+extern ScreenCopies* sharedCopies __asm__("s_pFrameStore");
 void ScreenCopies_Create() __asm__("FrameStore_Create__Fv");
 void FrameStore_AllocateColor__FPv(ScreenCopies*);
 void FrameStore_AllocateAuxColor__FPv(ScreenCopies*);
@@ -218,15 +218,15 @@ extern "C" {
 extern ScreenMaterialManager* _g_pMaterialManager;
 extern ScreenFogManager* _g_pFogManager;
 extern PostProcessing* screenEffects __asm__("_s_pPostProcessing__15CPostProcessing");
-extern float lbl_802A7E30;          // strength of the edge blur
-extern int lbl_802A7E34;            // whether the camera moved
+extern float moveAlpha_906;          // strength of the edge blur
+extern int doMoveAlpha_909;            // whether the camera moved
 ScreenBitmap* getRenderTarget() __asm__("ENG_GetRenderTarget__Fv");
 void GetRotations__6CActorCFP7radian3(const ScreenActor*, AiVec3*);
 float x_sqrt__Ff(float);
 void x_sincos__FfRfRf(float, float&, float&);
 void DRAW_SetMode__FUi(unsigned int);
 void DRAW_SpriteUV__Ffffffffff5color(const VertexColor&, float x, float y, float z, float width, float height, float u0, float v0, float u1, float v1);
-void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
+void DRAW_ClearScreen__Fiiiffiiiiii(int, int, int, float, float, int, int, int, int, int, int);
 void DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(int, const Vertex*, const VertexColor*, const TexCoord*, int, int);
 void ENG_Set2DClipArea__Fiiii(int, int, int, int);
 void ENG_Get2DClipArea(int&, int&, int&, int&);

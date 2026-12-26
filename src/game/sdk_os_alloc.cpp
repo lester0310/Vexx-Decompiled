@@ -18,11 +18,11 @@ struct Heap {
 };
 
 extern "C" {
-Heap* lbl_803204F8;          // heap table
-int lbl_803204FC;            // number of slots in the table
-void* lbl_80320500;          // arena start, after the table
-void* lbl_80320504;          // arena end
-int lbl_8031FF80 = -1;       // current heap
+Heap* HeapArray;          // heap table
+int NumHeaps;            // number of slots in the table
+void* ArenaStart;          // arena start, after the table
+void* ArenaEnd;          // arena end
+int __OSCurrHeap = -1;       // current heap
 
 inline unsigned long alignUp(unsigned long value) { return (value + ALIGNMENT - 1) & ~(ALIGNMENT - 1); }
 inline unsigned long alignDown(unsigned long value) { return value & ~(ALIGNMENT - 1); }
@@ -84,7 +84,7 @@ Cell* DLInsert(Cell* list, Cell* cell) {
 // 0x800312B8: allocate from a heap, splitting the block when enough is left.
 // Name from the official library, identified by use; not in the PS2 symbols.
 void* OSAllocFromHeap(int heapIndex, unsigned long size) {
-    Heap* heap = &lbl_803204F8[heapIndex];
+    Heap* heap = &HeapArray[heapIndex];
     long needed = alignUp(size + HEADER_SIZE);
     Cell* cell;
 
@@ -119,7 +119,7 @@ void* OSAllocFromHeap(int heapIndex, unsigned long size) {
 // Name from the official library, identified by use; not in the PS2 symbols.
 void OSFreeToHeap(int heapIndex, void* block) {
     Cell* cell = (Cell*)((unsigned long)block - HEADER_SIZE);
-    Heap* heap = &lbl_803204F8[heapIndex];
+    Heap* heap = &HeapArray[heapIndex];
     heap->allocated = extract(heap->allocated, cell);
     heap->free = DLInsert(heap->free, cell);
 }
@@ -127,8 +127,8 @@ void OSFreeToHeap(int heapIndex, void* block) {
 // 0x80031430: select the current heap and return the previous one.
 // Name from the official library, identified by use; not in the PS2 symbols.
 int OSSetCurrentHeap(int heapIndex) {
-    int previous = lbl_8031FF80;
-    lbl_8031FF80 = heapIndex;
+    int previous = __OSCurrHeap;
+    __OSCurrHeap = heapIndex;
     return previous;
 }
 
@@ -136,18 +136,18 @@ int OSSetCurrentHeap(int heapIndex) {
 // Name from the official library, identified by use; not in the PS2 symbols.
 void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps) {
     unsigned long tableSize = maxHeaps * sizeof(Heap);
-    lbl_803204F8 = (Heap*)arenaStart;
-    lbl_803204FC = maxHeaps;
-    for (int i = 0; i < lbl_803204FC; ++i) {
-        Heap* heap = &lbl_803204F8[i];
+    HeapArray = (Heap*)arenaStart;
+    NumHeaps = maxHeaps;
+    for (int i = 0; i < NumHeaps; ++i) {
+        Heap* heap = &HeapArray[i];
         heap->size = -1;
         heap->free = heap->allocated = 0;
     }
-    lbl_8031FF80 = -1;
-    arenaStart = (void*)((unsigned long)lbl_803204F8 + tableSize);
+    __OSCurrHeap = -1;
+    arenaStart = (void*)((unsigned long)HeapArray + tableSize);
     arenaStart = (void*)alignUp((unsigned long)arenaStart);
-    lbl_80320500 = arenaStart;
-    lbl_80320504 = (void*)alignDown((unsigned long)arenaEnd);
+    ArenaStart = arenaStart;
+    ArenaEnd = (void*)alignDown((unsigned long)arenaEnd);
     return arenaStart;
 }
 
@@ -156,8 +156,8 @@ void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps) {
 int OSCreateHeap(void* start, void* end) {
     Cell* cell = (Cell*)alignUp((unsigned long)start);
     end = (void*)alignDown((unsigned long)end);
-    for (int i = 0; i < lbl_803204FC; ++i) {
-        Heap* heap = &lbl_803204F8[i];
+    for (int i = 0; i < NumHeaps; ++i) {
+        Heap* heap = &HeapArray[i];
         if (heap->size < 0) {
             heap->size = (unsigned long)end - (unsigned long)cell;
             cell->prev = 0;

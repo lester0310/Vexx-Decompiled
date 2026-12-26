@@ -30,8 +30,8 @@ ListPosition begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNo
 }
 
 extern "C" {
-// 0x8024ADB8 (12 bytes): fn_8024ADB8
-ListPosition fn_8024ADB8(ItemList* self) { return ListPosition(&self->root); }
+// 0x8024ADB8 (12 bytes): end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv
+ListPosition end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(ItemList* self) { return ListPosition(&self->root); }
 }
 
 extern "C" {
@@ -50,8 +50,8 @@ ListPosition begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNo
 }
 
 extern "C" {
-// 0x8024AEFC (12 bytes): fn_8024AEFC
-ListPosition fn_8024AEFC(ItemList* self) { return ListPosition(&self->root); }
+// 0x8024AEFC (12 bytes): end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv
+ListPosition end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(ItemList* self) { return ListPosition(&self->root); }
 }
 
 extern "C" {
@@ -1126,13 +1126,15 @@ int insert__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__FP
 }
 
 extern "C" {
-// 0x8024E544 (8 bytes): fn_8024E544
-void fn_8024E544(Object3* self, int value) { self->field0 = value; }
+// 0x8024E544 (8 bytes): SetSeconds__9AudioTimeFi
+// Name INFERRED (not recovered): describes what the code does.
+void SetSeconds__9AudioTimeFi(Object3* self, int value) { self->field0 = value; }
 }
 
 extern "C" {
-// 0x8024E54C (8 bytes): fn_8024E54C
-void fn_8024E54C(Object3* self, unsigned short value) { self->field4 = value; }
+// 0x8024E54C (8 bytes): SetMilliseconds__9AudioTimeFi
+// Name INFERRED (not recovered): describes what the code does.
+void SetMilliseconds__9AudioTimeFi(Object3* self, unsigned short value) { self->field4 = value; }
 }
 
 extern "C" {
@@ -1196,18 +1198,18 @@ void reserve__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FUi(x_std::vecto
 }
 
 extern "C" {
-// 0x8024EDFC (32 bytes): fn_8024EDFC, destructor of a class that adds nothing to its base
-void fn_8024EDFC(void* self, int flags) { __dt__13CGameSettingsFv(self, flags); }
+// 0x8024EDFC (32 bytes): __dt__17CVexxGameSettingsFv, destructor of a class that adds nothing to its base
+void __dt__17CVexxGameSettingsFv(void* self, int flags) { __dt__13CGameSettingsFv(self, flags); }
 }
 
 extern "C" {
-// 0x8024EE1C (184 bytes): fn_8024EE1C
+// 0x8024EE1C (184 bytes): Value__17CVexxGameSettingsCFiPCc
 extern void* m_EmptyData__Q25x_std6string;
 extern const void* _g_JinxedGame;
 extern const char lbl_80272E70[], lbl_80272E78[];
 const char* DataFileName__5CGameCFPCc(const void* game, const char* name);
 char* x_strstr__FPCcT0(const char* text, const char* part);
-int fn_80044B58(void* self, void* argument, const char* fileName);
+int Value__13CGameSettingsCFiPCc(void* self, void* argument, const char* fileName);
 struct String {
     char* data;
     String(const char* text) __asm__("__ct__Q25x_std6stringFPCc");
@@ -1218,12 +1220,13 @@ struct String {
     void Delete() __asm__("Delete__Q25x_std6stringFv");
     void ToUpper() __asm__("x_to_upper__Q25x_std6stringFv");
 };
-int fn_8024EE1C(void* self, void* argument, const char* name) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int Value__17CVexxGameSettingsCFiPCc(void* self, void* argument, const char* name) {
     int result = 0;
     String fileName(DataFileName__5CGameCFPCc(_g_JinxedGame, name));
     fileName.ToUpper();
     if (!x_strstr__FPCcT0(fileName.data, lbl_80272E70) && !x_strstr__FPCcT0(fileName.data, lbl_80272E78))
-        result = fn_80044B58(self, argument, fileName.data);
+        result = Value__13CGameSettingsCFiPCc(self, argument, fileName.data);
     return result;
 }
 }
@@ -1241,16 +1244,16 @@ IntVector* __ct__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FRCQ25x_std16
 }
 
 extern "C" {
-// 0x8024EF04 (32 bytes): fn_8024EF04
-void fn_8024EF04(int* first, int* last, const int& value) {
+// 0x8024EF04 (32 bytes): fill_PP9CGeometry_P9CGeometry___5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry
+void fill_PP9CGeometry_P9CGeometry___5x_stdFPP9CGeometryPP9CGeometryRCP9CGeometry(int* first, int* last, const int& value) {
     for (; first != last; ++first)
         *first = value;
 }
 }
 
 extern "C" {
-// 0x8024EF24 (32 bytes): fn_8024EF24
-void fn_8024EF24(int* first, int* last, const int& value) {
+// 0x8024EF24 (32 bytes): fill_PP8CHistory_P8CHistory___5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory
+void fill_PP8CHistory_P8CHistory___5x_stdFPP8CHistoryPP8CHistoryRCP8CHistory(int* first, int* last, const int& value) {
     for (; first != last; ++first)
         *first = value;
 }

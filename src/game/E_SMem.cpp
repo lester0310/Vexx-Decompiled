@@ -41,7 +41,7 @@ Statistic StatSMemAvailable = {0.0f, 100000000.0f, -100000000.0f};
 Statistic StatSMemStackUsed = {0.0f, 100000000.0f, -100000000.0f};
 Statistic StatSMemBufferUsed = {0.0f, 100000000.0f, -100000000.0f};
 int _s_ActiveSection;
-int lbl_802E7928;            // size of each buffer
+int s_StorageSize;            // size of each buffer
 int s_DesiredStorageSize;            // size wanted from the next toggle on
 char* s_Marker[16];
 int _s_TopMarker;
@@ -56,10 +56,10 @@ void ENG_WaitForGraphicsSynch();
 
 void InitializeSection() {
     _s_StackTop = s_Storage[_s_ActiveSection];
-    s_BufferPoint = _s_StackTop + lbl_802E7928;
+    s_BufferPoint = _s_StackTop + s_StorageSize;
     _s_TopMarker = 0;
     s_Marker[0] = _s_StackTop;
-    StatSMemAvailable.Set(lbl_802E7928);
+    StatSMemAvailable.Set(s_StorageSize);
     StatSMemStackUsed.Set(0.0f);
     StatSMemBufferUsed.Set(0.0f);
 }
@@ -90,7 +90,7 @@ void SMEM_InitModule(int size) {
     size = (size + 15) & ~15;
     s_Storage[0] = allocate(size);
     s_Storage[1] = allocate(size);
-    lbl_802E7928 = size;
+    s_StorageSize = size;
     s_DesiredStorageSize = size;
     _s_ActiveSection = 0;
     InitializeSection();
@@ -108,14 +108,14 @@ extern "C" void SMEM_KillModule__Fv() {
 }
 
 void SMEM_Toggle() {
-    if (s_DesiredStorageSize != lbl_802E7928) {
+    if (s_DesiredStorageSize != s_StorageSize) {
         ENG_WaitForGraphicsSynch();
         ENG_WaitForGraphicsSynch();
         x_free__FPv(s_Storage[0]);
         x_free__FPv(s_Storage[1]);
         s_Storage[0] = allocate(s_DesiredStorageSize);
         s_Storage[1] = allocate(s_DesiredStorageSize);
-        lbl_802E7928 = s_DesiredStorageSize;
+        s_StorageSize = s_DesiredStorageSize;
     }
     _s_ActiveSection = 1 - _s_ActiveSection;
     InitializeSection();

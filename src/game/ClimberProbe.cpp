@@ -129,7 +129,7 @@ int Move__12CShimmyProbeFif(LedgeHands* self, int side, float distance) {
             if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < turnLimit || oldLength < shortest || isCloser)
                 result = 1;
             else
-                Print__7CDebugIFiPCce(&lbl_80309C01, 0, "Ok\n");
+                Print__7CDebugIFiPCce(&Neil, 0, "Ok\n");
         }
     } else {
         vector3 before = self->player->Position() - point;
@@ -138,7 +138,7 @@ int Move__12CShimmyProbeFif(LedgeHands* self, int side, float distance) {
                 if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < turnLimit || oldLength < shortest || isCloser)
                     result = 1;
                 else
-                    Print__7CDebugIFiPCce(&lbl_80309C01, 0, "Ok\n");
+                    Print__7CDebugIFiPCce(&Neil, 0, "Ok\n");
             }
         }
         }

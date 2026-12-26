@@ -87,7 +87,7 @@ void SetSkinningFormats__12CDynamicMeshFv(CDynamicMesh*);
 void SkinOneBone__12CDynamicMeshFi(CDynamicMesh*, int out);
 void SkinTwoBones__12CDynamicMeshFi(CDynamicMesh*, int out);
 void SkinThreeBones__12CDynamicMeshFi(CDynamicMesh*, int out);
-void fn_80204090(CDynamicMesh*, void* vertices);
+void SkinVertices__12CDynamicMeshFPv(CDynamicMesh*, void* vertices);
 }
 
 inline void Zero(vector3& v) { v.x = v.y = v.z = 0.0f; }
@@ -305,7 +305,7 @@ void CDynamicMesh::Render(const matrix4& world, float time) {
     if (!vertices)
         return;
     DCInvalidateRange(vertices, size);
-    fn_80204090(this, vertices);
+    SkinVertices__12CDynamicMeshFPv(this, vertices);
     int index = DeferredAllocMatrices__16CMaterialManagerFi(_g_pMaterialManager, 1);
     matrix4* toView = &_g_pMaterialManager->m_matrices[index];
     if (!(m_options & kMoved)) {
@@ -1062,7 +1062,8 @@ void DynamicMeshClient::Render(int chunk) const {
 
 extern "C" {
 // 0x80204090 (140 bytes)
-void fn_80204090(CDynamicMesh* self, void* vertices) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SkinVertices__12CDynamicMeshFPv(CDynamicMesh* self, void* vertices) {
     int fifo = GXRedirectWriteGatherPipe(vertices);
     CDynamicMeshResource* resource = ResourceOf(self);
     SetSkinningFormats__12CDynamicMeshFv(self);

@@ -50,7 +50,7 @@ static void ReadCallback_8001E748(s32 channel, s32 result) {
     u16* fat;
     CardFile* file;
     s32 length;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result < 0)
         goto error;
     file = card->fileInfo;

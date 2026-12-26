@@ -19,7 +19,7 @@ static void WriteCallback_8001B5DC(s32 channel, s32 result) {
     CardCallback callback;
     u16* fat0;
     u16* fat1;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result >= 0) {
         fat0 = (u16*)((u8*)card->workArea + 0x6000);
         fat1 = (u16*)((u8*)card->workArea + 0x8000);
@@ -47,7 +47,7 @@ static void EraseCallback_8001B6B0(s32 channel, s32 result) {
     CardCallback callback;
     u32 address;
     u16* fat;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result < 0)
         goto error;
     fat = __CARDGetFatBlock(card);
@@ -75,7 +75,7 @@ s32 __CARDAllocBlock(s32 channel, u32 blocks, CardCallback callback) {
     u16 startBlock;
     u16 previousBlock;
     u16 count;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (!card->attached)
         return CARD_NO_CARD;
     fat = __CARDGetFatBlock(card);
@@ -112,7 +112,7 @@ s32 __CARDFreeBlock(s32 channel, u16 block, CardCallback callback) {
     CardControl* card;
     u16* fat;
     u16 next;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (!card->attached)
         return CARD_NO_CARD;
     fat = __CARDGetFatBlock(card);
@@ -131,7 +131,7 @@ s32 __CARDFreeBlock(s32 channel, u16 block, CardCallback callback) {
 // Name from the official library, identified by use; not in the PS2 symbols.
 s32 __CARDUpdateFatBlock(s32 channel, u16* fat, CardCallback callback) {
     CardControl* card;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     ++fat[2];
     __CARDCheckSum(fat + 2, 0x1FFC, &fat[0], &fat[1]);
     DCStoreRange(fat, 0x2000);

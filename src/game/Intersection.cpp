@@ -100,7 +100,7 @@ int m_DebugCountForMovingSphereCollidesWithLine__12Intersection = 0;
 int m_DebugCountForMovingPointCollidesWithSphere__12Intersection = 0;
 int m_DebugCountForMovingSphereCollidesWithConvexPolygon__12Intersection = 0;
 extern int lbl_802A62C4;
-extern int lbl_802A62C8;
+extern int m_DebugPrinter__15CTextFileParser;
 
 // MovingSphereCollidesWithPoint
 int MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(CContact& contact, const vector3& center, const vector3& motion, float radius, const vector3& point) {

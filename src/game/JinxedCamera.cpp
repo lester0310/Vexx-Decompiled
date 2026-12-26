@@ -325,7 +325,7 @@ void* Allocate__9BlockPoolFv(BlockPool* self);                     // a new bloc
 void Free__9BlockPoolFPv(BlockPool* self, void* block);         // gives a block back
 int lbl_8031E784;
 LineSegments lbl_8031E788;
-BlockPool lbl_8031EAB0;
+BlockPool s_CameraPool;
 
 // 0x801AC044 (132 bytes): the initializer of the static objects. The compiler would write it at the end of the file
 void __sinit_JinxedCamera_cpp(int isStart, unsigned int priority) {
@@ -333,9 +333,9 @@ void __sinit_JinxedCamera_cpp(int isStart, unsigned int priority) {
         if (isStart) {
             lbl_8031E784 = 0;
             __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(&lbl_8031E788);
-            __ct__9BlockPoolFii(&lbl_8031EAB0, sizeof(CJinxedCamera), 3);
+            __ct__9BlockPoolFii(&s_CameraPool, sizeof(CJinxedCamera), 3);
         } else {
-            __dt__9BlockPoolFv(&lbl_8031EAB0, 2);
+            __dt__9BlockPoolFv(&s_CameraPool, 2);
             __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(&lbl_8031E788, 2);
         }
     }
@@ -551,18 +551,19 @@ void CJinxedCamera::EndFollowMaintainRelativeVectorToFocusActor() {
 }
 
 // 0x801ACC84 (80 bytes)
-void CJinxedCamera::fn_801ACC84(float value) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CJinxedCamera::SetFollowUserRadius(float value) {
     if (Follow(this))
         Follow(this)->unknown1812 = value;
 }
 
 // 0x801ACCD4 (40 bytes)
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-void* CJinxedCamera::operator new(unsigned int) { return Allocate__9BlockPoolFv(&lbl_8031EAB0); }
+void* CJinxedCamera::operator new(unsigned int) { return Allocate__9BlockPoolFv(&s_CameraPool); }
 
 // 0x801ACCFC (44 bytes)
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-void CJinxedCamera::operator delete(void* memory) { Free__9BlockPoolFPv(&lbl_8031EAB0, memory); }
+void CJinxedCamera::operator delete(void* memory) { Free__9BlockPoolFPv(&s_CameraPool, memory); }
 
 // 0x801ACD28 (44 bytes)
 extern "C" void _GLOBAL__I_JinxedCamera_cpp() { __sinit_JinxedCamera_cpp(1, 0xFFFF); }

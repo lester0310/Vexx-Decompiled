@@ -25,7 +25,7 @@ extern const char lbl_802674DC[];  // ",": end of a line
 extern const char lbl_802674E0[];  // "rb": mode for reading
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-void (*lbl_802A62C8)(const char* format, ...) __attribute__((aligned(8))) = 0;  // output of the messages
+void (*m_DebugPrinter__15CTextFileParser)(const char* format, ...) __attribute__((aligned(8))) = 0;  // output of the messages
 
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void* stream);
@@ -358,24 +358,24 @@ int CTextFileParser::GetProperty(void* object, const CProperty* properties) {
 }
 
 void CTextFileParser::NoteSuccess(const char* text) const {
-    if (lbl_802A62C8) {
+    if (m_DebugPrinter__15CTextFileParser) {
         char number[24];
         if (Count())
             x_sprintf__FPcPCce(number, lbl_80267478, Count());
         else
             number[0] = 0;
-        lbl_802A62C8(lbl_80267480, text ? text : lbl_80267474, Name(), number, Value());
+        m_DebugPrinter__15CTextFileParser(lbl_80267480, text ? text : lbl_80267474, Name(), number, Value());
     }
 }
 
 void CTextFileParser::NoteFailure(const char* text) const {
-    if (lbl_802A62C8) {
+    if (m_DebugPrinter__15CTextFileParser) {
         char number[24];
         if (Count())
             x_sprintf__FPcPCce(number, lbl_80267478, Count());
         else
             number[0] = 0;
-        lbl_802A62C8(lbl_802674A0, text ? text : lbl_80267474, Name(), number, Value());
+        m_DebugPrinter__15CTextFileParser(lbl_802674A0, text ? text : lbl_80267474, Name(), number, Value());
     }
 }
 

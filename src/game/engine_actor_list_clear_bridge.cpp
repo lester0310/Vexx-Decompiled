@@ -193,8 +193,8 @@ void fn_0x8023ED90(void*** self) {
 }
 
 extern "C" {
-// 0x8023EDA0 (56 bytes): fn_8023EDA0
-void fn_8023EDA0(UpdateVector* self) {
+// 0x8023EDA0 (56 bytes): clear__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__Fv
+void clear__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__Fv(UpdateVector* self) {
     self->erase(self->first, self->last);
 }
 }

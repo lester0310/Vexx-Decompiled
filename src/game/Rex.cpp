@@ -428,7 +428,7 @@ static inline int EndOf(const NavLink* link) { return link->m_to; }
 // The other end of a link picked by chance; not the way back, unless there is no other.
 static inline int NodeByChance(const CRex* self, const NavLinks& links, int count) {
     while (true) {
-        NavLink* link = CNavData_GetLink(self->m_nav, links.m_items[x_rand2__Fii(0, count - 1)]);
+        NavLink* link = CNavData_GetLink(self->m_nav, links.m_items[x_irand__Fii(0, count - 1)]);
         if (((self->m_lastNode == link->m_from && self->m_nextNode == EndOf(link))
              || (self->m_nextNode == link->m_from && self->m_lastNode == link->m_to)) && count != 1)
             continue;

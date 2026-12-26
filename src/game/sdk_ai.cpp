@@ -8,16 +8,16 @@ typedef void (*AudioCallback)();
 typedef void (*StreamCallback)(u32 samples);
 
 extern "C" {
-StreamCallback lbl_80320620;     // called when the stream reaches the trigger
-AudioCallback lbl_80320624;      // called when the audio DMA ends
-u8* lbl_80320628;                // stack of the DMA callback
-u8* lbl_8032062C;                // stack pointer saved during the callback
-int lbl_80320630;                // initialized
-s64 lbl_80320638;                // length of a 32 kHz sample
-s64 lbl_80320640;                // length of a 48 kHz sample
-s64 lbl_80320648;                // shortest wait
-s64 lbl_80320650;                // longest wait
-s64 lbl_80320658;                // tolerance
+StreamCallback __AIS_Callback;     // called when the stream reaches the trigger
+AudioCallback __AID_Callback;      // called when the audio DMA ends
+u8* __CallbackStack;                // stack of the DMA callback
+u8* __OldStack;                // stack pointer saved during the callback
+int __AI_init_flag;                // initialized
+s64 bound_32KHz;                // length of a 32 kHz sample
+s64 bound_48KHz;                // length of a 48 kHz sample
+s64 min_wait;                // shortest wait
+s64 max_wait;                // longest wait
+s64 buffer;                // tolerance
 extern u32 busClock : 0x800000F8;
 
 void AISetStreamPlayState(u32 state);
@@ -49,9 +49,9 @@ static inline void WriteRightVolume(u8 volume) {
 // 0x8014E46C: set the DMA callback
 // Name from the official library, identified by use; not in the PS2 symbols.
 AudioCallback AIRegisterDMACallback(AudioCallback callback) {
-    AudioCallback previous = lbl_80320624;
+    AudioCallback previous = __AID_Callback;
     int enabled = OSDisableInterrupts();
-    lbl_80320624 = callback;
+    __AID_Callback = callback;
     OSRestoreInterrupts(enabled);
     return previous;
 }
@@ -179,27 +179,27 @@ u8 AIGetStreamVolRight() { return audioInterface[1] >> 8; }
 // 0x8014E89C: start the audio interface
 // Name from the official library, identified by use; not in the PS2 symbols.
 void AIInit(u8* stack) {
-    if (lbl_80320630 == 1)
+    if (__AI_init_flag == 1)
         return;
-    lbl_80320638 = NANOSECONDS_TO_TICKS(31524);
-    lbl_80320640 = NANOSECONDS_TO_TICKS(42024);
-    lbl_80320648 = NANOSECONDS_TO_TICKS(42000);
-    lbl_80320650 = NANOSECONDS_TO_TICKS(63000);
-    lbl_80320658 = NANOSECONDS_TO_TICKS(3000);
+    bound_32KHz = NANOSECONDS_TO_TICKS(31524);
+    bound_48KHz = NANOSECONDS_TO_TICKS(42024);
+    min_wait = NANOSECONDS_TO_TICKS(42000);
+    max_wait = NANOSECONDS_TO_TICKS(63000);
+    buffer = NANOSECONDS_TO_TICKS(3000);
     WriteRightVolume(0);
     WriteLeftVolume(0);
     audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
     audioInterface[3] = 0;
     AISetStreamSampleRate(1);
     AISetDSPSampleRate(0);
-    lbl_80320620 = 0;
-    lbl_80320624 = 0;
-    lbl_80320628 = stack;
+    __AIS_Callback = 0;
+    __AID_Callback = 0;
+    __CallbackStack = stack;
     __OSSetInterruptHandler(5, __AIDHandler);
     __OSUnmaskInterrupts(0x04000000);
     __OSSetInterruptHandler(8, __AISHandler);
     __OSUnmaskInterrupts(0x00800000);
-    lbl_80320630 = 1;
+    __AI_init_flag = 1;
 }
 
 // 0x8014EA00: the stream reached the trigger
@@ -209,8 +209,8 @@ void __AISHandler(s16, Context* context) {
     audioInterface[0] |= 8;
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(&exceptionContext);
-    if (lbl_80320620)
-        lbl_80320620(audioInterface[2]);
+    if (__AIS_Callback)
+        __AIS_Callback(audioInterface[2]);
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
 }
@@ -223,11 +223,11 @@ void __AIDHandler(s16, Context* context) {
     dspInterface[5] = (control & ~0xA0) | 8;
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(&exceptionContext);
-    if (lbl_80320624) {
-        if (lbl_80320628)
-            __AICallbackStackSwitch(lbl_80320624);
+    if (__AID_Callback) {
+        if (__CallbackStack)
+            __AICallbackStackSwitch(__AID_Callback);
         else
-            lbl_80320624();
+            __AID_Callback();
     }
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
@@ -243,17 +243,17 @@ asm void __AICallbackStackSwitch(void (*)()) {
     stwu r1, -0x18(r1)
     stw r31, 0x14(r1)
     mr r31, r3
-    lis r5, lbl_8032062C@ha
-    addi r5, r5, lbl_8032062C@l
+    lis r5, __OldStack@ha
+    addi r5, r5, __OldStack@l
     stw r1, 0x0(r5)
-    lis r5, lbl_80320628@ha
-    addi r5, r5, lbl_80320628@l
+    lis r5, __CallbackStack@ha
+    addi r5, r5, __CallbackStack@l
     lwz r1, 0x0(r5)
     subi r1, r1, 0x8
     mtlr r31
     blrl
-    lis r5, lbl_8032062C@ha
-    addi r5, r5, lbl_8032062C@l
+    lis r5, __OldStack@ha
+    addi r5, r5, __OldStack@l
     lwz r1, 0x0(r5)
     lwz r0, 0x1c(r1)
     lwz r31, 0x14(r1)
@@ -293,11 +293,11 @@ void __AI_SRC_INIT() {
         difference = rise48 - rise32;
         audioInterface[0] &= ~2;
         audioInterface[0] &= ~1;
-        if (difference < lbl_80320638 - lbl_80320658) {
-            wait = lbl_80320648;
+        if (difference < bound_32KHz - buffer) {
+            wait = min_wait;
             done = 1;
-        } else if (difference >= lbl_80320638 + lbl_80320658 && difference < lbl_80320640 - lbl_80320658) {
-            wait = lbl_80320650;
+        } else if (difference >= bound_32KHz + buffer && difference < bound_48KHz - buffer) {
+            wait = max_wait;
             done = 1;
         } else {
             done = 0;

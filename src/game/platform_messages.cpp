@@ -10,7 +10,7 @@ void Log__FPCce(const char* format, ...) {
     platform_va_start(arguments, format);
     vsprintf(text, format, arguments);
     platform_va_end(arguments);
-    fn_80219344("%s", text);
+    printf("%s", text);
     OSReport(text);
 }
 
@@ -23,7 +23,7 @@ void Fatal__FPCce(const char* format, ...) {
     platform_va_start(arguments, format);
     vsprintf(text, format, arguments);
     platform_va_end(arguments);
-    fn_80219344("FATAL: %s\n", text);
+    printf("FATAL: %s\n", text);
     OSReport("FATAL : ");
     OSReport(text);
     OSReport("\n");

@@ -7,11 +7,11 @@
 extern const char lbl_8028AE04[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_8028AE30[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8028AE4C[] = "Filename not saved in release builds.";
-extern const char lbl_8028AE74[] = "SnapshotEffect";  // lbl_802A8108 points to it
+extern const char lbl_8028AE74[] = "SnapshotEffect";  // s_pClassname__15CSnapshotEffect points to it
 extern const char lbl_8028AE84[] = "Blocking on an async load for CRC=%x.\n";
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-extern "C" const char* lbl_802A8108;
-const char* lbl_802A8108 __attribute__((aligned(8))) = lbl_8028AE74;
+extern "C" const char* s_pClassname__15CSnapshotEffect;
+const char* s_pClassname__15CSnapshotEffect __attribute__((aligned(8))) = lbl_8028AE74;
 
 struct MaterialManager {
     char unknown0[12620];
@@ -70,7 +70,7 @@ static inline Screen* ScreenOf(const CSnapshotEffect& effect) {
     return _s_pPostProcessing__15CPostProcessing->screen;
 }
 
-CSnapshotEffect::CSnapshotEffect(x_bitmap* bitmap_) : Effect(lbl_802A8108), ownsBitmap(0), hasSource(0), screen(0) {
+CSnapshotEffect::CSnapshotEffect(x_bitmap* bitmap_) : Effect(s_pClassname__15CSnapshotEffect), ownsBitmap(0), hasSource(0), screen(0) {
     if (bitmap_) {
         bitmap = bitmap_;
         ownsBitmap = 0;

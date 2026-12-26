@@ -12,7 +12,7 @@ extern const char lbl_80261818[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 extern "C" {
-void fn_80006328(int, int, int);
+void ENG_SetClearBufferAtBeginRenderMode__Fiii(int, int, int);
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 const char *s_pClassname__27CMotionBlurFullscreenEffect __attribute__((aligned(8))) = lbl_802617FC;    // the name of the effect
 }
@@ -44,9 +44,9 @@ CMotionBlurFullscreenEffect::~CMotionBlurFullscreenEffect() {}
 void CMotionBlurFullscreenEffect::Set(int state_) {
     state = state_;
     if (isActive())
-        fn_80006328(1, 0, 1);
+        ENG_SetClearBufferAtBeginRenderMode__Fiii(1, 0, 1);
     else
-        fn_80006328(1, 1, 1);
+        ENG_SetClearBufferAtBeginRenderMode__Fiii(1, 1, 1);
 }
 
 // 0x8007B2F0

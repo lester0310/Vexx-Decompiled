@@ -25,7 +25,7 @@ static inline int list_iter_neq(void* a, void* b) {
 extern void __builtin_vec_delete(void*);
 extern void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(void*, int);
 extern void begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(void*, void*, ...);
-extern void fn_8024ADB8(void*, void*, ...);
+extern void end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(void*, void*, ...);
 extern void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(void*);
 void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void*, void*);
 struct DefragIter;
@@ -54,7 +54,7 @@ static inline DefragBlockInfo* block_at(void* it) { return *(DefragBlockInfo**)(
 extern DefragIter fn_8024ADC4_sret(void*, DefragIter, void*, ...) __asm__("insert__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorRCP10CAllocNode");
 extern void UNREF_10CAllocNode___FRC10CAllocNode(void*);
 extern void begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(void*, void*, ...);
-extern void fn_8024AEFC(void*, void*, ...);
+extern void end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(void*, void*, ...);
 extern void x_printf__FPCce(const char*, ...);
 
 struct DefragUsage {
@@ -125,7 +125,7 @@ struct DefragManager {
 
 extern "C" {
     extern DefragListIter defrag_begin(void*, ...) __asm__("begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv");
-    extern DefragListIter defrag_end(void*, ...) __asm__("fn_8024ADB8");
+    extern DefragListIter defrag_end(void*, ...) __asm__("end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv");
     extern DefragListIter defrag_erase(void*, DefragListIter, ...) __asm__("CombineNodes__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
     extern void defrag_push(void*, DefragBlock* const&) __asm__("push_back__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCP10CAllocNode");
     extern void defrag_check(void*) __asm__("UNREF_10CAllocNode___FRC10CAllocNode");
@@ -176,7 +176,7 @@ CGCAuxilliaryMemoryManager::~CGCAuxilliaryMemoryManager() {
     void* it;
     void* end;
     begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&it, &m_nodes);
-    while (fn_8024ADB8(&end, &m_nodes), list_iter_neq(it, end)) {
+    while (end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&end, &m_nodes), list_iter_neq(it, end)) {
         __builtin_delete(*(void**)((char*)it + 8));
         it = *(void**)it;
     }
@@ -188,8 +188,9 @@ CGCAuxilliaryMemoryManager::~CGCAuxilliaryMemoryManager() {
 
 extern "C" {
 
-// 0x8012CD28 (364 bytes): fn_8012CD28 — identical to SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci.
-void* fn_8012CD28(void* out, void* self, void** iterPtr, unsigned int size, void* user1, void* user2) {
+// 0x8012CD28 (364 bytes): SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci — identical to SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci.
+// Name INFERRED (not recovered): describes what the code does.
+void* SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci(void* out, void* self, void** iterPtr, unsigned int size, void* user1, void* user2) {
     void* node = *iterPtr;
     DefragBlockInfo* blk = *(DefragBlockInfo**)((char*)node + 8);
     if (size == blk->size) {
@@ -217,7 +218,7 @@ void CheckHeap__27CAuxDefraggingMemoryManagerCFv(void* self) {
     void* end;
     begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(&tmp, list);
     begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(&it, list);
-    while (fn_8024AEFC(&end, (char*)self + 24), list_iter_neq(it, end)) {
+    while (end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(&end, (char*)self + 24), list_iter_neq(it, end)) {
         char* item = *(char**)((char*)it + 8);
         if (*(int*)(item + 20) == 0) {
             UNREF_10CAllocNode___FRC10CAllocNode(item);
@@ -239,7 +240,7 @@ void CGCAuxilliaryMemoryManager::Report() const {
     void* it;
     void* end;
     begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(&it, (char*)this + 24);
-    while (fn_8024AEFC(&end, (char*)this + 24), list_iter_neq(it, end)) {
+    while (end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(&end, (char*)this + 24), list_iter_neq(it, end)) {
         x_printf__FPCce("[%4s]-Addr(%8X)-Size(%10d)-Fn(%8X)-Line(%4d)-File(%s)\n",
                         block_at(it)->inUse ? "USED" : "FREE", block_at(it)->ptr, block_at(it)->size,
                         block_at(it)->fn, block_at(it)->user2,
@@ -277,8 +278,9 @@ DefragListIter MakeBlockFree__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CA
 
 }
 
-// 0x8012D2A4 (148 bytes): fn_8012D2A4 — ctor initializing base/list members
+// 0x8012D2A4 (148 bytes): __ct__27CAuxDefraggingMemoryManagerFiPFR14CMemoryManagerPvUi_vPvi — ctor initializing base/list members
 // and aligning arg2 up to 32 bytes.
+// Name INFERRED (not recovered): describes what the code does.
 CGCAuxilliaryMemoryManager::CGCAuxilliaryMemoryManager(int size, FreeSome freeSome, void* argument, int canMove) {
     m_size = (size + 31) & ~31;
     m_freeSome = freeSome;
@@ -289,8 +291,9 @@ CGCAuxilliaryMemoryManager::CGCAuxilliaryMemoryManager(int size, FreeSome freeSo
 }
 
 
-// 0x8012D338 (192 bytes): fn_8012D338 — allocate aligned pool via GCNAllocateSPUMemory__Fii,
+// 0x8012D338 (192 bytes): AllocatePool__27CAuxDefraggingMemoryManagerFv — allocate aligned pool via GCNAllocateSPUMemory__Fii,
 // create 24-byte free-block descriptor, push to list at +24, and call MakeBlockFree__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator.
+// Name INFERRED (not recovered): describes what the code does.
 void CGCAuxilliaryMemoryManager::AllocatePool() {
     void* pool = defrag_alloc_pool((m_size + 31) & ~31, 0, lbl_8026FE58, 0);
     m_pool = (char*)pool;
@@ -300,7 +303,7 @@ void CGCAuxilliaryMemoryManager::AllocatePool() {
 
 extern "C" {
 extern void fn_8012D754_var(void*, void*, int, ...) __asm__("FindBestFit__27CAuxDefraggingMemoryManagerFUi");
-extern void fn_8012CD28_val(void*, void*, DefragIter, int, const char*, int, ...) __asm__("fn_8012CD28");
+extern void fn_8012CD28_val(void*, void*, DefragIter, int, const char*, int, ...) __asm__("SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci");
 extern void* fn_8012D838_val(void*, DefragIter) __asm__("ConvertToHandle__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
 
 }
@@ -316,11 +319,11 @@ unsigned int CGCAuxilliaryMemoryManager::AllocateMemory(unsigned int size, const
     DefragIter end;
     unsigned int used;
     DefragIter split;
-    fn_8024ADB8(&it, (char*)self + 24);
+    end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&it, (char*)self + 24);
     while (1) {
         fn_8012D754_var(&found, self, aligned);
         it = found;
-        fn_8024ADB8(&end, (char*)self + 24);
+        end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&end, (char*)self + 24);
         if (it.node == end.node) {
             used = *(unsigned int*)((char*)self + 60);
             ignore_arena_count__FRCUi(&used);
@@ -341,9 +344,10 @@ extern void* ConvertToHandle__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CA
 
 }
 
-// 0x8012D4FC (212 bytes): fn_8012D4FC — allocate aligned size from free list:
-// find fit via FindBestFit__27CAuxDefraggingMemoryManagerFUi, split via fn_8012CD28, add to used bytes at +60,
+// 0x8012D4FC (212 bytes): TryAllocate__27CAuxDefraggingMemoryManagerFUiPCci — allocate aligned size from free list:
+// find fit via FindBestFit__27CAuxDefraggingMemoryManagerFUi, split via SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci, add to used bytes at +60,
 // return block pointer via ConvertToHandle__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator (or 0 if not found).
+// Name INFERRED (not recovered): describes what the code does.
 unsigned int CGCAuxilliaryMemoryManager::TryAllocate(unsigned int size, const char* a3, int a4) {
     void* self = this;
     int aligned = (size + 31) & ~31;
@@ -352,10 +356,10 @@ unsigned int CGCAuxilliaryMemoryManager::TryAllocate(unsigned int size, const ch
     DefragIter found;
     DefragIter end;
     DefragIter split;
-    fn_8024ADB8(&it, list);
+    end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&it, list);
     fn_8012D754_var(&found, self, aligned);
     it = found;
-    fn_8024ADB8(&end, list);
+    end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&end, list);
     if (it.node == end.node) {
         return 0;
     }
@@ -405,14 +409,14 @@ void* ConvertToIterator__27CAuxDefraggingMemoryManagerFUi(void* out, void* self,
     void* end;
     void* end2;
     begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&it, (char*)self + 24);
-    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+    while (end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&end, (char*)self + 24), list_iter_neq(it, end)) {
         if (*(void**)((char*)it + 8) == key) {
             *(void**)out = it;
             goto done;
         }
         it = *(void**)it;
     }
-    fn_8024ADB8(&end2, (char*)self + 24);
+    end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&end2, (char*)self + 24);
     *(void**)out = end2;
 done:
     return out;
@@ -425,10 +429,10 @@ void* FindBestFit__27CAuxDefraggingMemoryManagerFUi(void* out, void* self, unsig
     void* best;
     void* it;
     void* end;
-    fn_8024ADB8(&best, list);
+    end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&best, list);
     unsigned int bestSize = 1000000000u;
     begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&it, list);
-    while (fn_8024ADB8(&end, (char*)self + 24), list_iter_neq(it, end)) {
+    while (end__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(&end, (char*)self + 24), list_iter_neq(it, end)) {
         char* blk = *(char**)((char*)it + 8);
         if (*(int*)(blk + 20) == 0) {
             UNREF_10CAllocNode___FRC10CAllocNode(blk);

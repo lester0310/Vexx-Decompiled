@@ -22,7 +22,7 @@ extern const float lbl_80272894;    // 0.0
 extern const float lbl_80272898;    // 0.5
 extern const float lbl_8027289C;    // 0.0
 int _NewItem[3];                    // static object of LoadAudioObject: the memory of an ItemInstancePair, without its constructor
-int lbl_8030B3D8;                   // is _NewItem constructed?
+int init_948;                   // is _NewItem constructed?
 // The memory of AudioDriver::m_FrameTime. It has no constructor here, because the initializer below is written out.
 struct AudioTimeMemory {
     unsigned int seconds;
@@ -36,12 +36,12 @@ void __sinit_Layer2_cpp(int, int);
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 AudioDriver* AudioDriver::DriverPointer __attribute__((aligned(8))) = 0;
-extern "C" char lbl_802A678C[256] = {0};  // the file list of the sound hardware
+extern "C" char m_IRXPath__11AudioDriver[256] = {0};  // the file list of the sound hardware
 int AudioDriver::m_AudioDriverDebugLevel = 0;
 extern "C" {
 int lbl_802A6890 = 0;        // the number of the last asynchronous read; used in audio_platform
-void* lbl_802A6894 = 0;      // file handle and offset of the last file that was opened
-int lbl_802A6898 = 0;
+void* pFilePtr_1117 = 0;      // file handle and offset of the last file that was opened
+int BaseFileOffset_1120 = 0;
 int bBlockingRead = 0;       // static object of DiskInterface
 }
 
@@ -154,7 +154,7 @@ AudioDriver::AudioDriver(const char* name, int mode, float rate, unsigned int me
                 categories[i].volume = lbl_80272854;
             }
             channels.resize(PlatformGetNumberOfChannels__Fv(), 0);
-            PlatformInitializeSound__FiPv(mode, lbl_802A678C);
+            PlatformInitializeSound__FiPv(mode, m_IRXPath__11AudioDriver);
             error = 0;
         }
         GameRelease(header);
@@ -298,9 +298,9 @@ int AudioDriver::QueueClearPastInstance(int channel, AudioInstance* instance) {
 int AudioDriver::LoadAudioObject(unsigned int id, AudioInstance** result, AudioInstance* parent) {
     int error = AUDIO_FAILED;
     // The first call constructs the static object. Its destructor is empty.
-    if (!lbl_8030B3D8) {
+    if (!init_948) {
         reinterpret_cast<ItemInstancePair*>(_NewItem)->Set(AUDIO_FAILED, 0, 0);
-        lbl_8030B3D8 = 1;
+        init_948 = 1;
         atexit(fn_80147814);
     }
     const char* table = cache;
@@ -487,7 +487,7 @@ int AudioDriver::DiskInterface() {
                 bBlockingRead = 1;
                 switch (object->state) {
                 case ITEM_READ_HEADER:
-                    if (!PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(object->id, &lbl_802A6894, &lbl_802A6898, lbl_80272884)) {
+                    if (!PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(object->id, &pFilePtr_1117, &BaseFileOffset_1120, lbl_80272884)) {
                         object->file = 0;
                         object->header.type = ITEM_INVALID;
                         object->state = ITEM_LOADED;
@@ -496,8 +496,8 @@ int AudioDriver::DiskInterface() {
                     }
                     {
                         ItemHeader* info = object->Info();
-                        object->file = lbl_802A6894;
-                        object->fileOffset = lbl_802A6898;
+                        object->file = pFilePtr_1117;
+                        object->fileOffset = BaseFileOffset_1120;
                         ReadCache(&entry, object->id);
                         info->type = entry.type;
                         info->flags = entry.flags;
@@ -528,10 +528,10 @@ int AudioDriver::DiskInterface() {
                             if (instance) instance->PostLoadOperations(false);
                             break;
                         }
-                        if (PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(object->header.linkedID, &lbl_802A6894, &lbl_802A6898,
+                        if (PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(object->header.linkedID, &pFilePtr_1117, &BaseFileOffset_1120,
                                                                               lbl_8027288C)) {
-                            object->file = lbl_802A6894;
-                            object->fileOffset = lbl_802A6898;
+                            object->file = pFilePtr_1117;
+                            object->fileOffset = BaseFileOffset_1120;
                             object->state = ITEM_READ_DATA;
                         } else {
                             object->Info()->type = ITEM_INVALID;
@@ -542,10 +542,10 @@ int AudioDriver::DiskInterface() {
                         break;
                     case ITEM_STREAM:
                         if (object->Info()->format & 0x03000000) break;
-                        if (PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(object->header.linkedID, &lbl_802A6894, &lbl_802A6898,
+                        if (PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(object->header.linkedID, &pFilePtr_1117, &BaseFileOffset_1120,
                                                                               lbl_8027288C)) {
-                            object->file = lbl_802A6894;
-                            object->fileOffset = lbl_802A6898;
+                            object->file = pFilePtr_1117;
+                            object->fileOffset = BaseFileOffset_1120;
                             object->state = ITEM_READ_STREAM_HEADER;
                         } else {
                             object->Info()->type = ITEM_INVALID;
@@ -561,9 +561,9 @@ int AudioDriver::DiskInterface() {
                     case ITEM_TYPE_135:
                     case ITEM_LIST_137:
                     case ITEM_LIST_138:
-                        if (PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(object->id, &lbl_802A6894, &lbl_802A6898, lbl_80272884)) {
-                            object->file = lbl_802A6894;
-                            object->fileOffset = object->LoadDigitalParms(0) + lbl_802A6898 + ITEM_HEADER_SIZE;
+                        if (PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(object->id, &pFilePtr_1117, &BaseFileOffset_1120, lbl_80272884)) {
+                            object->file = pFilePtr_1117;
+                            object->fileOffset = object->LoadDigitalParms(0) + BaseFileOffset_1120 + ITEM_HEADER_SIZE;
                             object->state = ITEM_READ_DATA;
                         } else {
                             object->Info()->type = ITEM_INVALID;
@@ -1073,7 +1073,6 @@ void AudioDriver::CallBack_Resumed(AudioInstance* instance) {
 }
 
 // 0x80147A80 (200 bytes)
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void AudioDriver::SetFileName(const char* name) {
     if (fileName) GameRelease(fileName);
     fileName = static_cast<char*>(GAME_NEW_BYTES(x_strlen__FPCc(name) + 1));

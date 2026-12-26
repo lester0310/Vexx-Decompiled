@@ -10,8 +10,8 @@ typedef ScreenBitmap EffectBitmap;
 #include "game/fullscreen_effect_classes.hpp"
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-float lbl_802A7E30 __attribute__((aligned(8))) = 0.95f;  // strength of the edge blur
-int lbl_802A7E34 = 0;            // whether the camera moved
+float moveAlpha_906 __attribute__((aligned(8))) = 0.95f;  // strength of the edge blur
+int doMoveAlpha_909 = 0;            // whether the camera moved
 
 class CPrismEdgedBlurFullscreenEffectPS2 : public CPrismEdgedBlurFullscreenEffect {
 public:
@@ -129,21 +129,21 @@ void CPrismEdgedBlurFullscreenEffectPS2::Display(float u0, float v0, float u1, f
         AiVec3 moved;
         moved = position - lastPosition;
         if (x_sqrt__Ff(moved.SquaredLength()) > 0.25f) {
-            lbl_802A7E34 = 1;
-            if (lbl_802A7E30 > 0.1f)
-                lbl_802A7E30 -= 0.026666667f;
+            doMoveAlpha_909 = 1;
+            if (moveAlpha_906 > 0.1f)
+                moveAlpha_906 -= 0.026666667f;
             lastPosition = position;
             lastRotation = rotation;
-        } else if (lbl_802A7E34 == 1) {
-            if (lbl_802A7E30 < 0.95f) {
-                lbl_802A7E30 += 0.006666667f;
+        } else if (doMoveAlpha_909 == 1) {
+            if (moveAlpha_906 < 0.95f) {
+                moveAlpha_906 += 0.006666667f;
             } else {
-                lbl_802A7E30 = 0.95f;
-                lbl_802A7E34 = 0;
+                moveAlpha_906 = 0.95f;
+                doMoveAlpha_909 = 0;
             }
         }
     } else {
-        lbl_802A7E34 = 0;
+        doMoveAlpha_909 = 0;
     }
     float stepWidth = (lastWidth - width) / steps;
     float stepHeight = (lastHeight - height) / steps;
@@ -151,8 +151,8 @@ void CPrismEdgedBlurFullscreenEffectPS2::Display(float u0, float v0, float u1, f
     float stepV = (v1 - v0) * inset / steps;
     for (int i = 0; i < steps; ++i) {
         if (i > 0) {
-            if (lbl_802A7E34 == 1)
-                strength = lbl_802A7E30;
+            if (doMoveAlpha_909 == 1)
+                strength = moveAlpha_906;
             else if (i < steps - 1)
                 strength = 0.7f;
             else

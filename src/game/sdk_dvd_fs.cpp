@@ -31,11 +31,11 @@ typedef void (*DvdCommandCallback)(s32 result, DvdCommand* command);
 
 extern "C" {
 BootInfo* lbl_80320390;
-DiskEntry* lbl_80320394;
-char* lbl_80320398;              // names
-u32 lbl_8032039C;                // entry count
-u32 lbl_803203A0;                // current directory
-u32 lbl_803203A4;                // long file names are allowed
+DiskEntry* FstStart;
+char* FstStringStart;              // names
+u32 MaxEntryNum;                // entry count
+u32 currentDirectory;                // current directory
+u32 __DVDLongFileNameFlag;                // long file names are allowed
 
 int tolower(int character);
 void OSPanic(const char* file, int line, const char* message, ...);
@@ -44,17 +44,17 @@ s32 DVDCancel(DvdCommand* command);
 int DVDGetCurrentDir(char* path, u32 size);
 static void cbForReadAsync(s32 result, DvdCommand* command);
 
-#define IS_DIRECTORY(entry) ((lbl_80320394[entry].nameOffset & 0xFF000000) == 0 ? 0 : 1)
-#define ENTRY_NAME(entry) (lbl_80320398 + (lbl_80320394[entry].nameOffset & ~0xFF000000))
+#define IS_DIRECTORY(entry) ((FstStart[entry].nameOffset & 0xFF000000) == 0 ? 0 : 1)
+#define ENTRY_NAME(entry) (FstStringStart + (FstStart[entry].nameOffset & ~0xFF000000))
 
 // 0x800215C8
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __DVDFSInit() {
     lbl_80320390 = (BootInfo*)0x80000000;
-    lbl_80320394 = lbl_80320390->entries;
-    if (lbl_80320394) {
-        lbl_8032039C = lbl_80320394[0].length;
-        lbl_80320398 = (char*)&lbl_80320394[lbl_8032039C];
+    FstStart = lbl_80320390->entries;
+    if (FstStart) {
+        MaxEntryNum = FstStart[0].length;
+        FstStringStart = (char*)&FstStart[MaxEntryNum];
     }
 }
 
@@ -81,7 +81,7 @@ s32 DVDConvertPathToEntrynum(const char* path) {
     int illegal;
     int hasExtension;
     char* name;
-    directory = lbl_803203A0;
+    directory = currentDirectory;
     while (1) {
         if (*path == 0) {
             return (s32)directory;
@@ -92,11 +92,11 @@ s32 DVDConvertPathToEntrynum(const char* path) {
         } else if (*path == '.') {
             if (path[1] == '.') {
                 if (path[2] == '/') {
-                    directory = lbl_80320394[directory].position;
+                    directory = FstStart[directory].position;
                     path += 3;
                     continue;
                 } else if (path[2] == 0) {
-                    return (s32)lbl_80320394[directory].position;
+                    return (s32)FstStart[directory].position;
                 }
             } else if (path[1] == '/') {
                 path += 2;
@@ -105,7 +105,7 @@ s32 DVDConvertPathToEntrynum(const char* path) {
                 return (s32)directory;
             }
         }
-        if (lbl_803203A4 == 0) {
+        if (__DVDLongFileNameFlag == 0) {
             hasExtension = 0;
             illegal = 0;
             for (end = path; *end != 0 && *end != '/'; end++) {
@@ -134,8 +134,8 @@ s32 DVDConvertPathToEntrynum(const char* path) {
         }
         isDirectory = (*end == 0) ? 0 : 1;
         length = end - path;
-        for (i = directory + 1; i < lbl_80320394[directory].length;
-             i = IS_DIRECTORY(i) ? lbl_80320394[i].length : i + 1) {
+        for (i = directory + 1; i < FstStart[directory].length;
+             i = IS_DIRECTORY(i) ? FstStart[i].length : i + 1) {
             if (IS_DIRECTORY(i) == 0 && isDirectory == 1)
                 continue;
             name = ENTRY_NAME(i);
@@ -164,8 +164,8 @@ int DVDOpen(const char* name, DvdFile* file) {
     }
     if (IS_DIRECTORY(entry))
         return 0;
-    file->startAddress = lbl_80320394[entry].position;
-    file->length = lbl_80320394[entry].length;
+    file->startAddress = FstStart[entry].position;
+    file->length = FstStart[entry].length;
     file->callback = 0;
     file->command.state = 0;
     return 1;
@@ -195,7 +195,7 @@ static u32 entryToPath(u32 entry, char* path, u32 size) {
     if (entry == 0)
         return 0;
     name = ENTRY_NAME(entry);
-    position = entryToPath(lbl_80320394[entry].position, path, size);
+    position = entryToPath(FstStart[entry].position, path, size);
     if (position == size)
         return position;
     path[position++] = '/';
@@ -223,7 +223,7 @@ static inline int DVDConvertEntrynumToPath(s32 entry, char* path, u32 size) {
 
 // 0x80021B40: the path of the current directory
 // Name from the official library, identified by use; not in the PS2 symbols.
-int DVDGetCurrentDir(char* path, u32 size) { return DVDConvertEntrynumToPath((s32)lbl_803203A0, path, size); }
+int DVDGetCurrentDir(char* path, u32 size) { return DVDConvertEntrynumToPath((s32)currentDirectory, path, size); }
 
 // 0x80021C04
 // Name from the official library, identified by use; not in the PS2 symbols.

@@ -34,7 +34,7 @@ struct CColor {
 };
 
 extern "C" {
-extern unsigned char lbl_802A63C4;  // face flags of the octree before EnableNoCameraCollisionFaceFlags()
+extern unsigned char m_OldNonCollidingFlags__15CCameraBehavior;  // face flags of the octree before EnableNoCameraCollisionFaceFlags()
 
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 int Setup__20CCosineInterpolationFfff(CCosineInterpolation* self, float from, float to, float duration);
@@ -215,7 +215,7 @@ CActor::dynamic_cast_info_type CCameraBehavior::m_dynamic_cast_info __attribute_
 
 // The settings of the cameras. The other cameras read two of them; nothing reads the others, whose names are unknown.
 extern "C" {
-unsigned char lbl_802A63C4 = 0;
+unsigned char m_OldNonCollidingFlags__15CCameraBehavior = 0;
 float lbl_802A63C8 = 0.25f;
 float lbl_802A63CC = 80.0f;
 float lbl_802A63D0 = -60.0f;
@@ -407,11 +407,11 @@ void CCameraBehavior::ClearStandbyState() {
 }
 
 void CCameraBehavior::EnableNoCameraCollisionFaceFlags() {
-    lbl_802A63C4 = NonCollidingFaceFlags__15CollisionOctreev();
-    SetNonCollidingFaceFlags__15CollisionOctreeUc(lbl_802A63C4 | _g_Game->m_cameraSettings->m_noCollisionFaceFlags);
+    m_OldNonCollidingFlags__15CCameraBehavior = NonCollidingFaceFlags__15CollisionOctreev();
+    SetNonCollidingFaceFlags__15CollisionOctreeUc(m_OldNonCollidingFlags__15CCameraBehavior | _g_Game->m_cameraSettings->m_noCollisionFaceFlags);
 }
 
-void CCameraBehavior::DisableNoCameraCollisionFaceFlags() { SetNonCollidingFaceFlags__15CollisionOctreeUc(lbl_802A63C4); }
+void CCameraBehavior::DisableNoCameraCollisionFaceFlags() { SetNonCollidingFaceFlags__15CollisionOctreeUc(m_OldNonCollidingFlags__15CCameraBehavior); }
 
 // Name INFERRED (not recovered): describes what the code does.
 void CCameraBehavior::End() { CActor::End(); }

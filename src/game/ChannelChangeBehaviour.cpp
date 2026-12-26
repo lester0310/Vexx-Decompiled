@@ -7,7 +7,7 @@
 #include "game/channel_change_behaviour.hpp"
 
 extern "C" {
-extern const int lbl_8026C3AC[];       // for each channel: is it an angle?
+extern const int m_IsAngle__19CMachinePartFormula[];       // for each channel: is it an angle?
 float x_sin__Ff(float);
 float x_cos__Ff(float);
 float x_MinAngleDiff__Fff(float to, float from);
@@ -77,7 +77,7 @@ void CChannelChangeBehaviour::Update(float dt) {
             value = m_info.m_value;
         } else {
             float change;
-            if (lbl_8026C3AC[m_info.m_channel])
+            if (m_IsAngle__19CMachinePartFormula[m_info.m_channel])
                 change = x_MinAngleDiff__Fff(m_info.m_value * 0.017453292f, m_start * 0.017453292f) * 57.295776f;
             else
                 change = m_info.m_value - m_start;

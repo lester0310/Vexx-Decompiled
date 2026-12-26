@@ -697,7 +697,7 @@ extern CStatCounter g_AdvancedPriority2 __asm__("ParticlePriority2__18DebugEvent
 extern CStatCounter g_AdvancedPriority3 __asm__("ParticlePriority3__18DebugEventCounters");
 extern CStatCounter g_AdvancedPriority4 __asm__("ParticlePriority4__18DebugEventCounters");
 extern int g_SwooshesDisabled __asm__("g_CalculatingAutoBounds");
-extern CParticle* g_pLastBounced __asm__("lbl_80308254");
+extern CParticle* g_pLastBounced __asm__("g_spParticleMoving");
 inline float NoBounceTime() { return -1.0f; }
 extern int g_IsFirstCollision __asm__("g_bFirstCollision");
 extern int g_BounceCount __asm__("g_nPreviousBounces");

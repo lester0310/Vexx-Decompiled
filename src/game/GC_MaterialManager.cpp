@@ -281,13 +281,13 @@ void GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(CPS2MaterialM
 // 0x801FF9EC (516 bytes): DeferredRender
 }  // extern "C"
 void CPS2MaterialManager::DeferredRender(int opaque, int transparent) {
-    ++lbl_802A7E60;
+    ++s_DeferredRenderCalls;
     if (!opaqueMaterials && !transparentMaterials)
         return;
     CPS2ShadowManager* shadows = Shadows(this);
     if (shadows && Rendering__13DebugSettings.useShadows) {
         if (shadows->HasTarget()) {
-            fn_802013F8(shadows);
+            SetupShadowLight__17CPS2ShadowManagerFv(shadows);
             shadowed = 1;
         } else {
             shadowed = 0;
@@ -390,7 +390,7 @@ void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager* self
                 if (self->shadowed && shadows && *mesh != 2 &&
                     (lastWorld != world || (previousShadowed != lastShadowed && lastShadowed))) {
                     SetShadowTextureMatrix__17CPS2ShadowManagerFPC7matrix4(shadows, world);
-                    GXLoadTexMtxImm(shadows->worldToTexture, lbl_802A7F34[9], 0);
+                    GXLoadTexMtxImm(shadows->worldToTexture, s_TexMatrixNumbers[9], 0);
                 }
                 if (lastWorld != world) {
                     Mtx34 inverse;

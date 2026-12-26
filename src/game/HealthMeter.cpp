@@ -62,7 +62,7 @@ struct FlashStep {
     float m_alpha;
     int m_isLit;  // INFERRED: nothing reads it
 };
-extern "C" const FlashStep lbl_802751F0[4] = {{0.0f, 0.0f, 0}, {0.25f, 1.0f, 1}, {0.15f, 0.6f, 1}, {0.3f, 0.0f, 0}};
+extern "C" const FlashStep m_stages__12CHealthMeter[4] = {{0.0f, 0.0f, 0}, {0.25f, 1.0f, 1}, {0.15f, 0.6f, 1}, {0.3f, 0.0f, 0}};
 extern "C" const float lbl_80275220[] = {3.0f};  // INFERRED: a named constant; the functions have their own copies
 
 extern "C" {
@@ -172,7 +172,7 @@ static inline float Clamp(float value, float low, float high) {
 
 static inline void SetFlashStep(CHealthMeter& meter, int step) {
     meter.m_flashStep = step;
-    meter.m_flashTime = lbl_802751F0[step].m_time;
+    meter.m_flashTime = m_stages__12CHealthMeter[step].m_time;
 }
 
 // 0x8015AF68 (1740 bytes)
@@ -230,7 +230,7 @@ void CHealthMeter::Update(float time) {
                 }
                 SetFlashStep(*this, next);
             }
-            m_flashAlpha = lbl_802751F0[m_flashStep].m_alpha * x_sin__Ff(m_flashTime * 3.1415927f / lbl_802751F0[m_flashStep].m_time);
+            m_flashAlpha = m_stages__12CHealthMeter[m_flashStep].m_alpha * x_sin__Ff(m_flashTime * 3.1415927f / m_stages__12CHealthMeter[m_flashStep].m_time);
         }
         if (lives != m_lives) m_livesTime = 0.0f;
         if (health != m_health || lives != m_lives) {

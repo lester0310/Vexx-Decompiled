@@ -55,7 +55,7 @@ struct ActorIterator {
     CActor* node;
 
     ActorIterator(CActor* first) : node(first) {}
-    ActorIterator& operator++() __asm__("fn_802256C0");
+    ActorIterator& operator++() __asm__("__pp__Q210CActorTree14CConstIteratorFv");
     bool operator!=(const ActorIterator& other) const { return node != other.node; }
     CActor* operator*() const { return node; }
 };

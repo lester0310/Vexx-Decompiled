@@ -18,7 +18,7 @@ extern void ClampToUnit__7vector3Fv(void*);
 // The names of the languages
 extern const char lbl_8026E69C[], lbl_8026E6A4[], lbl_8026E6B0[], lbl_8026E6B8[], lbl_8026E6C0[], lbl_8026E6C8[], lbl_8026E6D4[], lbl_8026E6DC[];
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-const char* lbl_802A64C0[] __attribute__((aligned(8))) = {lbl_8026E69C, lbl_8026E6A4, lbl_8026E6B0, lbl_8026E6B8, lbl_8026E6C0, lbl_8026E6C8, lbl_8026E6D4, lbl_8026E6DC};
+const char* s_LanguageNames[] __attribute__((aligned(8))) = {lbl_8026E69C, lbl_8026E6A4, lbl_8026E6B0, lbl_8026E6B8, lbl_8026E6C0, lbl_8026E6C8, lbl_8026E6D4, lbl_8026E6DC};
 }
 
 struct Color {
@@ -244,6 +244,7 @@ struct LanguageOption {
 };
 
 // 0x80123B10 (256 bytes): CameraOptions::CameraOptions()
+// Name INFERRED (not recovered): describes what the code does.
 CameraOptions::CameraOptions()
     : flag0(1),
       flag1(1),
@@ -286,19 +287,19 @@ Options908 Show__13DebugSettings;
 Options930 Fps__13DebugSettings;
 Options938 Performance__13DebugSettings;
 Options96C SubsystemControl__13DebugSettings;
-Options974 lbl_8030A974;
-Options980 lbl_8030A980;
-Options984 lbl_8030A984;
-Options998 lbl_8030A998;
-Options9B4 lbl_8030A9B4;
-Options9D4 lbl_8030A9D4;
-Options9E8 lbl_8030A9E8;
-OptionsA00 lbl_8030AA00;
-OptionsA04 lbl_8030AA04;
+Options974 SingleStep__13DebugSettings;
+Options980 Players__13DebugSettings;
+Options984 ScreenCapture__13DebugSettings;
+Options998 Narrative__13DebugSettings;
+Options9B4 Miscellaneous__13DebugSettings;
+Options9D4 ActorCostProfile__13DebugSettings;
+Options9E8 MaterialCostProfile__13DebugSettings;
+OptionsA00 SoundProfileSettings__13DebugSettings;
+OptionsA04 ParticleProfileSettings__13DebugSettings;
 CameraOptions lbl_8030AA38;
 LanguageOption lbl_8030AAB0;  // The language option.
 
-// The names that lbl_802A64C0 points to.
+// The names that s_LanguageNames points to.
 extern "C" {
 extern const char lbl_8026E69C[] = "None";
 extern const char lbl_8026E6A4[] = "American";
@@ -337,6 +338,7 @@ inline void Options9E8::Clear() {
 
 // 0x80123FC0 (76 bytes): for a language in [0, 7] that differs from the current one,
 // store it and look up its name. Returns 1 on change.
+// Name INFERRED (not recovered): describes what the code does.
 inline int LanguageOption::Update() {
     unsigned int index = language;
     int changed = 0;
@@ -347,7 +349,7 @@ inline int LanguageOption::Update() {
         }
         if (changed != 0) {
             current = index;
-            name = lbl_802A64C0[index];
+            name = s_LanguageNames[index];
         }
     }
     return changed;

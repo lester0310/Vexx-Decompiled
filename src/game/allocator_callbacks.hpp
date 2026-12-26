@@ -15,8 +15,8 @@ extern GameReleaseCallback _deallocator_function;
 void set_string_allocator(GameAllocationCallback, GameReleaseCallback);
 
 // Pools are opaque at this callback boundary; their layouts are in bucket_pool.hpp.
-extern void *(*lbl_802A6668)(unsigned int, const char *, int);
-extern void *lbl_802A79D8;
+extern void *(*s_pDebugAllocateFunction)(unsigned int, const char *, int);
+extern void *vexx_memory_pool;
 extern void *lbl_802A79DC;
 extern "C" {
 void *vexx_allocate__FUi(unsigned int size);

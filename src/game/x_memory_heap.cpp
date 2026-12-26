@@ -18,7 +18,7 @@ extern void x_MemoryKill__Fv();
 // Free-list heads and end markers: [0] = next, [1] = previous.
 extern void* global_head __asm__("_GlobalHead");
 extern int high_mem_head __asm__("HighMemHead");
-extern int low_mem_tail __asm__("lbl_8030AD54");
+extern int low_mem_tail __asm__("LowMemTail");
 extern void* bucket_heads[21][2] __asm__("FreeHead");
 extern void* bucket_tails[21][2] __asm__("FreeTail");
 extern void* active_head[2] __asm__("HeapHead");
@@ -31,8 +31,8 @@ extern int _TinyBlockOverflows, _SmallBlockOverflows, _MediumBlockOverflows, _La
 extern int init_done __asm__("lbl_8030AEDC");
 extern void* arena_blocks[] __asm__("SysMemPtr");
 // The Dolphin SDK declares its current heap as volatile (__OSCurrHeap).
-extern volatile int main_heap __asm__("lbl_8031FF80");
-extern int lbl_802A667C, lbl_802A6678, lbl_802A6690;
+extern volatile int main_heap __asm__("__OSCurrHeap");
+extern int AllowGrowth, lbl_802A6678, NDonations;
 extern char* arena_high() __asm__("OSGetArenaHi");
 extern char* arena_low() __asm__("OSGetArenaLo");
 extern void* heap_alloc(int, int) __asm__("OSAllocFromHeap");
@@ -66,7 +66,7 @@ void x_MemoryInit() {
     _MediumBlockOverflows = 0;
     _LargeBlockOverflows = 0;
     lbl_802A6678 = 1;
-    lbl_802A667C = 1;
+    AllowGrowth = 1;
     int size = arena_high() - arena_low() - 102 * 1024;
     while ((arena_blocks[0] = heap_alloc(main_heap, size)) == 0) {
         size -= 1024;
@@ -77,7 +77,7 @@ void x_MemoryInit() {
     }
     arena_free = size;
     x_DonateBlock__FPUci((unsigned int)arena_blocks[0], size);
-    lbl_802A6690 = 1;
+    NDonations = 1;
     init_done = 1;
 }
 extern int MinUsefulBlockSize;
@@ -209,11 +209,11 @@ struct BlockAlloc {
 extern "C" {
 extern const char* x_format(const char*, ...) __asm__("fs__FPCce");
 extern void x_fprintf__FPUiPCce(void*, const char*, ...);
-extern void (*lbl_802A6670)(void (*)(const char*));
+extern void (*s_pDumpFunction)(void (*)(const char*));
 extern void* PrinterFile;
 extern void PrintDumpInfo__FPCc(const char*);
 extern HeapBlock* heapHead __asm__("_GlobalHead");
-extern unsigned int HighMemHead, lbl_8030AD54;
+extern unsigned int HighMemHead, LowMemTail;
 extern BlockAlloc* tinyBlocks __asm__("_gkTinyBlockAllocator");
 extern BlockAlloc* smallBlocks __asm__("_gkSmallBlockAllocator");
 extern BlockAlloc* mediumBlocks __asm__("_gkMediumBlockAllocator");
@@ -277,9 +277,9 @@ void x_DumpHeapInfo__FPCci(const char*, int) {
     unsigned char* blockEnd = 0;
     int wasted = 0;
     void* file = 0;
-    if (lbl_802A6670 != 0) {
+    if (s_pDumpFunction != 0) {
         PrinterFile = file;
-        lbl_802A6670(PrintDumpInfo__FPCc);
+        s_pDumpFunction(PrintDumpInfo__FPCc);
         PrinterFile = 0;
     }
     HeapBlock* block = heapHead;
@@ -335,7 +335,7 @@ void x_DumpHeapInfo__FPCci(const char*, int) {
     PrintLine(file, x_format("---------------------------------------------------------------------------------------------\n"));
     PrintLine(file, x_format("\nTotal wasted space = %ld bytes\n", wasted));
     PrintLine(file, x_format("HighMemHead = %lu\n", HighMemHead));
-    PrintLine(file, x_format("LowMemTail  = %lu\n", lbl_8030AD54));
+    PrintLine(file, x_format("LowMemTail  = %lu\n", LowMemTail));
     PrintLine(file, x_format("Total tiny   block alloc overflows (did not get accelerated) = %ld\n", _TinyBlockOverflows));
     PrintLine(file, x_format("Total small  block alloc overflows (did not get accelerated) = %ld\n", _SmallBlockOverflows));
     PrintLine(file, x_format("Total medium block alloc overflows (did not get accelerated) = %ld\n", _MediumBlockOverflows));
@@ -463,7 +463,7 @@ s_mem_block_hdr* AllocateBlock__FP11s_mem_blockPUciPCci(s_mem_block_hdr* block, 
 }
 extern unsigned int lbl_8030AEDC;
 extern unsigned int HighMemHead;
-extern unsigned int lbl_8030AD54;
+extern unsigned int LowMemTail;
 extern int NumFrees;
 
 // 0x801378C4 (812 bytes): FreeBlock__FP11s_mem_block — free and coalesce s_mem_block.
@@ -479,11 +479,11 @@ void FreeBlock__FP11s_mem_block(void* blkVoid) {
             walk = walk->nextGlobal;
         }
     }
-    if (blk->isHigh == 0 && (unsigned int)blk->start <= lbl_8030AD54 && (unsigned int)(blk->start + blk->size) >= lbl_8030AD54) {
-        lbl_8030AD54 = 0;
+    if (blk->isHigh == 0 && (unsigned int)blk->start <= LowMemTail && (unsigned int)(blk->start + blk->size) >= LowMemTail) {
+        LowMemTail = 0;
         s_mem_block_hdr* walk = blk->prevGlobal;
-        while (walk != 0 && lbl_8030AD54 == 0) {
-            if (walk->isFree == 0 && walk->isHigh == 0) lbl_8030AD54 = (unsigned int)(walk->start + walk->reqSize - 1);
+        while (walk != 0 && LowMemTail == 0) {
+            if (walk->isFree == 0 && walk->isHigh == 0) LowMemTail = (unsigned int)(walk->start + walk->reqSize - 1);
             walk = walk->prevGlobal;
         }
     }
@@ -594,8 +594,8 @@ void FindAlignedMemory__FPP11s_mem_blockPPUcii(void** outBlock, unsigned char** 
     }
     if (bestBlock != 0) {
         unsigned int top = (unsigned int)bestPtr + (unsigned int)size;
-        if (lbl_8030AD54 == 0 || top > lbl_8030AD54) {
-            lbl_8030AD54 = top - 1;
+        if (LowMemTail == 0 || top > LowMemTail) {
+            LowMemTail = top - 1;
         }
     }
     *outBlock = bestBlock;
@@ -606,12 +606,12 @@ extern int _TinyBlockOverflows;
 extern int _SmallBlockOverflows;
 extern int _MediumBlockOverflows;
 extern int _LargeBlockOverflows;
-extern int lbl_802A667C;
-extern int lbl_802A6690;
+extern int AllowGrowth;
+extern int NDonations;
 extern void* SysMemPtr[];
-extern void* lbl_8031FF80;
+extern void* __OSCurrHeap;
 extern void* OSAllocFromHeap(void*, int);
-extern int fn_800AD304();
+extern int MoveBlocksToAuxMemory__Fv();
 
 // 0x80137D8C (812 bytes): x_fn_hmalloc__FiPCci — main heap allocator.
 void* x_fn_hmalloc__FiPCci(int size, int alignShift, const char* file, int line) {
@@ -659,7 +659,7 @@ retry:
     void* blk;
     unsigned char* ptr;
     FindAlignedMemory__FPP11s_mem_blockPPUcii(&blk, &ptr, size, alignShift);
-    if (blk == 0 && lbl_802A667C != 0) {
+    if (blk == 0 && AllowGrowth != 0) {
         int grow = 0x100000;
         int need = size + (MinUsefulBlockSize + MinUsefulBlockSize) + 64;
         if (grow < need) {
@@ -671,17 +671,17 @@ retry:
             i++;
         }
         if (i <= 31) {
-            void* mem = OSAllocFromHeap(lbl_8031FF80, alignedGrow);
+            void* mem = OSAllocFromHeap(__OSCurrHeap, alignedGrow);
             SysMemPtr[i] = mem;
             if (mem != 0) {
                 x_DonateBlock__FPUci((unsigned int)mem, alignedGrow);
-                lbl_802A6690++;
+                NDonations++;
                 FindAlignedMemory__FPP11s_mem_blockPPUcii(&blk, &ptr, size, alignShift);
             }
         }
     }
     if (blk == 0) {
-        if (fn_800AD304() != 0) {
+        if (MoveBlocksToAuxMemory__Fv() != 0) {
             unsigned int cnt = lbl_8030AEDC;
             ignore_arena_count__FRCUi(&cnt);
             goto retry;
@@ -727,7 +727,7 @@ static inline void FindHighAlignedMemory(void** outBlock, unsigned char** outPtr
         }
     }
     if (bestBlock != 0) {
-        if ((unsigned int)bestPtr > lbl_8030AD54 || (unsigned int)bestPtr > HighMemHead) {
+        if ((unsigned int)bestPtr > LowMemTail || (unsigned int)bestPtr > HighMemHead) {
             if (HighMemHead == 0 || (unsigned int)bestPtr < HighMemHead) {
                 HighMemHead = (unsigned int)bestPtr;
             }
@@ -754,7 +754,7 @@ void* x_fn_hmalloc_top__FiPCci(int size, int alignShift, const char* file, int l
         // Unreachable: the out-of-memory retry of x_fn_hmalloc, left behind the return.
         // Retail keeps its two stack slots and reloads the block because of it.
         while (block == 0) {
-            if (fn_800AD304() != 0) {
+            if (MoveBlocksToAuxMemory__Fv() != 0) {
                 unsigned int count = lbl_8030AEDC;
                 ignore_arena_count__FRCUi(&count);
                 continue;
@@ -807,7 +807,7 @@ void* DefaultAllocateFunction__FUi(unsigned int size) {
 void* DefaultDebugAllocateFunction__FUiPCci(unsigned int size, const char* file, int line) {
     return x_fn_hmalloc_tail_ref((void*)size, 5, file, line);
 }
-extern void (*lbl_802A6674)();
+extern void (*s_pTerminateFunction)();
 extern void* SysMemPtr[32];
 extern void OSFreeToHeap(void*, void*);
 extern int lbl_802A6678;
@@ -816,15 +816,15 @@ extern int lbl_802A6678;
 // free up to 32 arenas in SysMemPtr via OSFreeToHeap, ignore arena count,
 // and clear lbl_802A6678.
 void x_MemoryKill__Fv() {
-    if (lbl_802A6674 != 0) {
-        lbl_802A6674();
+    if (s_pTerminateFunction != 0) {
+        s_pTerminateFunction();
     }
     unsigned int cnt;
     unsigned int* count = &cnt;
     int i;
     for (i = 0; i < 32; i++) {
         if (SysMemPtr[i] != 0) {
-            OSFreeToHeap(lbl_8031FF80, SysMemPtr[i]);
+            OSFreeToHeap(__OSCurrHeap, SysMemPtr[i]);
         }
     }
     cnt = lbl_8030AEDC;
@@ -926,30 +926,32 @@ void* MergeNeighboringFrees__FP11s_mem_block(void* blk) {
     }
     return cur;
 }
-extern void* __ct__8CPosTypeFUi(void*, int, const char*, int);
+extern void* x_fn_malloc_align__FiiPCci(void*, int, const char*, int);
 
-// 0x801386E4 (44 bytes): x_fn_malloc__FiPCci — __ct__8CPosTypeFUi(arg1, 5, arg2,
+// 0x801386E4 (44 bytes): x_fn_malloc__FiPCci — x_fn_malloc_align__FiiPCci(arg1, 5, arg2,
 // arg3); retail shuffles b to r5 and c to r6 around the constant 5.
 void* x_fn_malloc__FiPCci(void* a, void* b, void* c) {
-    return __ct__8CPosTypeFUi(a, 5, (const char*)b, (int)c);
+    return x_fn_malloc_align__FiiPCci(a, 5, (const char*)b, (int)c);
 }
-extern void* fn_8013875C_ref(void*, int, const char*, int) __asm__("fn_8013875C");
+extern void* fn_8013875C_ref(void*, int, const char*, int) __asm__("x_fn_malloc_align_top__FiiPCci");
 
-// 0x80138710 (44 bytes): x_fn_malloc_top__FiPCci — fn_8013875C(arg1, 5, arg2, arg3);
+// 0x80138710 (44 bytes): x_fn_malloc_top__FiPCci — x_fn_malloc_align_top__FiiPCci(arg1, 5, arg2, arg3);
 // retail shuffles b to r5 and c to r6 around the constant 5.
 void* x_fn_malloc_top__FiPCci(void* a, void* b, void* c) {
     return fn_8013875C_ref(a, 5, (const char*)b, (int)c);
 }
 
-// 0x8013873C (32 bytes): __ct__8CPosTypeFUi — tail call to x_fn_hmalloc with
+// 0x8013873C (32 bytes): x_fn_malloc_align__FiiPCci — tail call to x_fn_hmalloc with
 // pass-through argument registers (retail sets no arguments before the bl).
-void* __ct__8CPosTypeFUi(void* self, int type, const char* file, int line) {
+// Name INFERRED (not recovered): describes what the code does.
+void* x_fn_malloc_align__FiiPCci(void* self, int type, const char* file, int line) {
     return x_fn_hmalloc_tail_ref(self, type, file, line);
 }
-// 0x8013875C (32 bytes): fn_8013875C
+// 0x8013875C (32 bytes): x_fn_malloc_align_top__FiiPCci
 extern "C" void fn_801380B8_ref() __asm__("x_fn_hmalloc_top__FiPCci");
 
-void fn_8013875C() {
+// Name INFERRED (not recovered): describes what the code does.
+void x_fn_malloc_align_top__FiiPCci() {
     fn_801380B8_ref();
 }
 
@@ -983,9 +985,10 @@ void* fn_801387C0(void) {
     return 0;
 }
 
-// 0x801387C8 (100 bytes): fn_801387C8 — walk the _GlobalHead list for a node
+// 0x801387C8 (100 bytes): x_GetFirstFreeBlock__FPPvPiPi — walk the _GlobalHead list for a node
 // whose short at +28 is 0; on success store node+32, node[5], and -1.
-int fn_801387C8(int* out1, int* out2, int* out3) {
+// Name INFERRED (not recovered): describes what the code does.
+int x_GetFirstFreeBlock__FPPvPiPi(int* out1, int* out2, int* out3) {
     void* node = _GlobalHead;
     while (node != 0) {
         if (*(unsigned short*)((char*)node + 28) == 0) {
@@ -1002,10 +1005,11 @@ int fn_801387C8(int* out1, int* out2, int* out3) {
     return 0;
 }
 
-// 0x8013882C (92 bytes): fn_8013882C — walk the list whose head is at
+// 0x8013882C (92 bytes): x_GetNextFreeBlock__FPvPPvPiPi — walk the list whose head is at
 // self-24 for a node whose short at +28 is 0; on success store node+32,
 // node[5], and -1.
-int fn_8013882C(void* self, int* out1, int* out2, int* out3) {
+// Name INFERRED (not recovered): describes what the code does.
+int x_GetNextFreeBlock__FPvPPvPiPi(void* self, int* out1, int* out2, int* out3) {
     void* node = *(void**)((char*)self - 24);
     while (node != 0) {
         if (*(unsigned short*)((char*)node + 28) == 0) {
@@ -1042,11 +1046,11 @@ extern void (*PTR_x_free_00384f48)(void*);
 void __builtin_delete(void* p) {
     PTR_x_free_00384f48(p);
 }
-extern void* (*lbl_802A6668)(unsigned int, const char*, int);
+extern void* (*s_pDebugAllocateFunction)(unsigned int, const char*, int);
 
 // 0x8013890C (44 bytes): operator new[] with the place of the call
 void* __nwa__FUiPCci(unsigned int size, const char* tag, int detail) {
-    return lbl_802A6668(size, tag, detail);
+    return s_pDebugAllocateFunction(size, tag, detail);
 }
 }
 
@@ -1089,17 +1093,17 @@ int init_done;
 // The functions that allocate and free, and the block allocators
 extern "C" {
 void* (*MemoryHandlers)(unsigned int) = DefaultAllocateFunction__FUi;
-void* (*lbl_802A6668)(unsigned int, const char*, int) = DefaultDebugAllocateFunction__FUiPCci;
+void* (*s_pDebugAllocateFunction)(unsigned int, const char*, int) = DefaultDebugAllocateFunction__FUiPCci;
 void (*PTR_x_free_00384f48)(void*) = x_free__FPv;
-void (*lbl_802A6670)(void (*)(const char*)) = 0;
-void (*lbl_802A6674)() = 0;
+void (*s_pDumpFunction)(void (*)(const char*)) = 0;
+void (*s_pTerminateFunction)() = 0;
 int lbl_802A6678 = 0;
-int lbl_802A667C = 0;
+int AllowGrowth = 0;
 void* _gkTinyBlockAllocator = 0;
 void* _gkSmallBlockAllocator = 0;
 void* _gkMediumBlockAllocator = 0;
 void* _gkLargeBlockAllocator = 0;
-int lbl_802A6690 = 0;
+int NDonations = 0;
 void* SysMemPtr[32] = {0};
 void* PrinterFile = 0;
 }

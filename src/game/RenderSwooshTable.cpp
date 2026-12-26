@@ -39,13 +39,13 @@ public:
     void Clear();
 };
 extern "C" {
-void fn_802381BC(SwooshPointVector*, unsigned int count, const SwooshPointData& value);  // resize
+void resize__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FUi18CRenderSwooshPoint(SwooshPointVector*, unsigned int count, const SwooshPointData& value);  // resize
 
 // 0x800A57D0 (76 bytes): Initialise__18CRenderSwooshTableFi
 void Initialise__18CRenderSwooshTableFi(CRenderSwooshTable* self, int count) {
     self->Clear();
     SwooshPointData blank;
-    fn_802381BC(&self->points, count, blank);
+    resize__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FUi18CRenderSwooshPoint(&self->points, count, blank);
 }
 }
 

@@ -116,8 +116,8 @@ void TriggerLinks__5CGameFsP6CActorPCv(void*, int, int, GameEventPayload*, int);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void clear__Q25x_std6stringFv(XString*);
 void Delete__Q25x_std6stringFv(XString*);
-void fn_802315B8(SaveRequest*, const SaveRequest*);
-void fn_80231700(CommandInfo*);
+void __as__15CMemoryUnitDataFRC15CMemoryUnitData(SaveRequest*, const SaveRequest*);
+void Reset__Q218CMemoryUnitManager11CommandInfoFv(CommandInfo*);
 void Reset__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 void* __nwa__FUi(unsigned int);
 void __builtin_vec_delete(void*);
@@ -585,7 +585,7 @@ void HandleStateComplete__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
 CMemoryUnitManagerData* __ct__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     new (&self->req) SaveRequest;
     self->cmd.cmdStr.data = m_EmptyData__Q25x_std6string;
-    fn_80231700(&self->cmd);
+    Reset__Q218CMemoryUnitManager11CommandInfoFv(&self->cmd);
     self->workBuf = 0;
     Reset__18CMemoryUnitManagerFv(self);
     self->isConnected = 0;
@@ -636,7 +636,7 @@ int SaveData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPC
         SaveHeader hdr;
         _gpGCNMemoryUnitManager->busy = 1;
         self->state = 1;
-        fn_802315B8(&self->req, req);
+        __as__15CMemoryUnitDataFRC15CMemoryUnitData(&self->req, req);
         self->callback = cb;
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
@@ -654,7 +654,7 @@ int DeleteData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_v
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 3;
-        fn_802315B8(&self->req, req);
+        __as__15CMemoryUnitDataFRC15CMemoryUnitData(&self->req, req);
         self->callback = cb;
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
@@ -672,7 +672,7 @@ int LoadData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPC
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 2;
-        fn_802315B8(&self->req, req);
+        __as__15CMemoryUnitDataFRC15CMemoryUnitData(&self->req, req);
         self->callback = cb;
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
@@ -690,7 +690,7 @@ int FormatUnit__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_v
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 4;
-        fn_802315B8(&self->req, req);
+        __as__15CMemoryUnitDataFRC15CMemoryUnitData(&self->req, req);
         self->callback = cb;
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
@@ -708,7 +708,7 @@ int CheckAvailableSpace__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnit
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 5;
-        fn_802315B8(&self->req, req);
+        __as__15CMemoryUnitDataFRC15CMemoryUnitData(&self->req, req);
         self->callback = cb;
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
@@ -726,7 +726,7 @@ int CheckFileExist__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataP
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 6;
-        fn_802315B8(&self->req, req);
+        __as__15CMemoryUnitDataFRC15CMemoryUnitData(&self->req, req);
         self->callback = cb;
         self->callbackData = cbData;
         int sz = MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(self->req.saveType);
@@ -743,7 +743,7 @@ int CheckFileExist__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataP
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int EnableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
     if (self->state == 0) {
-        fn_802315B8(&self->req, req);
+        __as__15CMemoryUnitDataFRC15CMemoryUnitData(&self->req, req);
         self->callback = cb;
         self->callbackData = cbData;
         if (MEMORY_UNIT_EnableSerialCheck__Fi(self->req.unitId) != 0)
@@ -759,7 +759,7 @@ int EnableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDa
 
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int DisableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
-    fn_802315B8(&self->req, req);
+    __as__15CMemoryUnitDataFRC15CMemoryUnitData(&self->req, req);
     self->callback = cb;
     self->callbackData = cbData;
     if (MEMORY_UNIT_DisableSerialCheck__Fi(self->req.unitId) != 0)

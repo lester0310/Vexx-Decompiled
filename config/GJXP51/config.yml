@@ -127,16 +127,16 @@ add_relocations:
   # GC_Engine, __sinit_GC_Engine_cpp: dtk leaves these four references as plain numbers.
   - source: .text:0x80005D3C
     type: ha
-    target: lbl_8028B498
+    target: s_GermanDiscCover
   - source: .text:0x80005D5C
     type: ha
-    target: lbl_8028B47C
+    target: s_ItalianReadError
   - source: .text:0x80005DFC
     type: l
-    target: lbl_8028B47C
+    target: s_ItalianReadError
   - source: .text:0x80005E10
     type: l
-    target: lbl_8028B498
+    target: s_GermanDiscCover
   # CJinxedGame, HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData: dtk leaves this reference as a plain number.
   - source: .text:0x801551C8
     type: ha

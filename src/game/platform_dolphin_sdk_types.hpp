@@ -114,7 +114,7 @@ void OSSwitchFPUContext(u8, Context*);
 void OSReport(const char*, ...);
 ErrorHandler OSSetErrorHandler(u16, ErrorHandler);
 void __OSUnhandledException(u16, Context*, u32, u32);
-extern ErrorHandler lbl_80302A10[20];
+extern ErrorHandler __OSErrorTable[20];
 
 // Interrupts
 int OSDisableInterrupts();

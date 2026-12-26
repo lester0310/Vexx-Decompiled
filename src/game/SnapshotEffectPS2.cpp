@@ -85,7 +85,7 @@ void CSnapshotEffectPS2::SetupToUseMaterial() {
 void CSnapshotEffectPS2::Snap() {
     if (ScreenCopies::Get()->isCurrent)
         return;
-    fn_800137F8(1, 1, 0, 1.0f, 1.0f, 0, 1, 0, 1, 0, 1);
+    DRAW_ClearScreen__Fiiiffiiiiii(1, 1, 0, 1.0f, 1.0f, 0, 1, 0, 1, 0, 1);
     ScreenCamera* source = Source();
     ScreenLevel* level = Onto();
     if (level && source)

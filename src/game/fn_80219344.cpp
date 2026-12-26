@@ -15,7 +15,7 @@ extern "C" {
 extern Reent* _impure_ptr __attribute__((section(".sdata")));
 int x_vsprintf_pointer(File* file, const char* format, PlatformVaList arguments);
 
-int fn_80219344(const char* format, ...) {
+int printf(const char* format, ...) {
     PlatformVaList arguments;
     platform_va_start(arguments, format);
     _impure_ptr->output->reent = _impure_ptr;

@@ -12,8 +12,8 @@ void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(x_bitmap*, int form
 void VRAM_RegisterRenderTarget__FR8x_bitmapi(x_bitmap*, int);
 void VRAM_UnRegisterRenderTarget(x_bitmap*) __asm__("UNREF__FRCQ25x_std84vector_");
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-int lbl_802A4AF0 __attribute__((aligned(8))) = 1;            // the id of the next effect
-int lbl_802A4AF4 = 0;            // users of the shared render target
+int s_nextID__Q215CPostProcessing7CEffect __attribute__((aligned(8))) = 1;            // the id of the next effect
+int s_installed__Q215CPostProcessing17CFullscreenEffect = 0;            // users of the shared render target
 x_bitmap* s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect = 0;      // the shared render target
 CPostProcessing* _s_pPostProcessing__15CPostProcessing = 0;
 }
@@ -25,26 +25,26 @@ struct x_bitmap {
 };
 
 inline void useSharedTarget() {
-    if (lbl_802A4AF4 == 0) {
+    if (s_installed__Q215CPostProcessing17CFullscreenEffect == 0) {
         s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect = new x_bitmap;
         SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect, VRAM_GetRenderTargetBitmapFormat__Fv(),
             VRAM_GetRenderTargetSuggestedHeight__Fv(), VRAM_GetRenderTargetSuggestedWidth__Fv());
         VRAM_RegisterRenderTarget__FR8x_bitmapi(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect, 0);
     }
-    ++lbl_802A4AF4;
+    ++s_installed__Q215CPostProcessing17CFullscreenEffect;
 }
 
 inline void releaseSharedTarget() {
-    if (lbl_802A4AF4 > 0)
-        --lbl_802A4AF4;
-    if (lbl_802A4AF4 == 0) {
+    if (s_installed__Q215CPostProcessing17CFullscreenEffect > 0)
+        --s_installed__Q215CPostProcessing17CFullscreenEffect;
+    if (s_installed__Q215CPostProcessing17CFullscreenEffect == 0) {
         VRAM_UnRegisterRenderTarget(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
         delete s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect;
         s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect = 0;
     }
 }
 
-inline int nextEffectId() { return lbl_802A4AF0++; }
+inline int nextEffectId() { return s_nextID__Q215CPostProcessing7CEffect++; }
 
 // The separate copies of these functions have their retail names below
 #pragma interface "post_processing_effect_inlines"
@@ -327,5 +327,5 @@ CEffect* GetEffect__15CPostProcessingFPCci(CPostProcessing* self, const char* na
 }
 
 // 0x8007C528: an empty function; retail shares its symbol with CGame::RemoveThreading
-void CGame__RemoveThreading() {}
+void EndOfLevel__15CPostProcessingFv() {}
 }

@@ -72,7 +72,7 @@ inline void CBaseRenderStage::SetStageCount(int count) {
     if (count > stageCount) {
         CBaseTextureStage* larger = new CBaseTextureStage[count];
         if (stages)
-            fn_8022F07C(stages, stages + stageCount, larger);
+            copy_P17CBaseTextureStage_P17CBaseTextureStage___5x_stdFP17CBaseTextureStageP17CBaseTextureStageP17CBaseTextureStage(stages, stages + stageCount, larger);
         delete[] stages;
         stages = larger;
     }

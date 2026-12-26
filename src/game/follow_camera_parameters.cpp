@@ -6,6 +6,6 @@
 #include "game/actor_motion_math.hpp"
 #include "game/follow_camera_parameters.hpp"
 
-vector3 lbl_8030A0C4(0.0f, 0.6f, -1.0f);
-vector3 lbl_8030A0D0(0.0f, 1.0f, 0.0f);
-CFollowCameraParameters lbl_8030A0DC;
+vector3 vCHASE_CAMERA_TARGET_PLAYER_RELATIVE(0.0f, 0.6f, -1.0f);
+vector3 vCAMERA_FIRSTPERSON_OFFSET_FROM_PLAYER_ROOT(0.0f, 1.0f, 0.0f);
+CFollowCameraParameters FreeFollowCamBehParameters;

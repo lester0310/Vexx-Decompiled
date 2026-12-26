@@ -3,7 +3,7 @@
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 extern "C" {
 // DSP program that clears its instruction memory at boot.
-unsigned short lbl_802A26F0[64] = {
+unsigned short DSPInitCode[64] = {
     0x029F, 0x0010, 0x029F, 0x0033, 0x029F, 0x0034, 0x029F, 0x0035,
     0x029F, 0x0036, 0x029F, 0x0037, 0x029F, 0x0038, 0x029F, 0x0039,
     0x1206, 0x1203, 0x1204, 0x1205, 0x0080, 0x8000, 0x0088, 0xFFFF,
@@ -29,7 +29,7 @@ extern volatile unsigned short DSP_REGS[32] : 0xCC005000;
 #define ARAM_DMA_ARAM (*(volatile unsigned long*)&DSP_REGS[18])
 #define ARAM_DMA_SIZE (*(volatile unsigned long*)&DSP_REGS[20])
 #define AUDIO_DMA_CONTROL DSP_REGS[27]
-#define DSP_READY 0x80544348  // sent by lbl_802A26F0: 0x0054 (the hardware sets the top bit), 0x4348
+#define DSP_READY 0x80544348  // sent by DSPInitCode: 0x0054 (the hardware sets the top bit), 0x4348
 #define BOOT_AREA ((void*)0x81000000)
 
 enum {
@@ -51,7 +51,7 @@ void __OSInitAudioSystem() {
 
     // The boot area is borrowed for the program and restored below.
     memcpy((char*)OSGetArenaHi() - 128, BOOT_AREA, 128);
-    memcpy(BOOT_AREA, lbl_802A26F0, 128);
+    memcpy(BOOT_AREA, DSPInitCode, 128);
     DCFlushRange(BOOT_AREA, 128);
 
     ARAM_SIZE = 67;

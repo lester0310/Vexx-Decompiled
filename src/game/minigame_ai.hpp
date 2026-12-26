@@ -139,7 +139,7 @@ void NavigateToTarget__11CBaseVexxAIFRC7vector3(MinigameAi*, const AiVec3*);
 AiBody* GetRingClosestToPlayer__Q28MiniGame17CRingsGameRefereeFP13CPlayerObject(JinxedMinigame*, AiBody*);
 void SetGoal__Q28MiniGame17CRingsGameRefereeFP13CStateMachineP6CActor(JinxedMinigame*, MinigameAi*, int);
 AiBody* ChooseGoal__Q28MiniGame17CRingsGameRefereeFP13CStateMachine(JinxedMinigame*, MinigameAi*);
-int x_rand2__Fii(int, int);
+int x_irand__Fii(int, int);
 }
 
 #endif

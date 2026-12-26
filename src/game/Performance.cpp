@@ -29,21 +29,21 @@ extern const char lbl_8026F1FC[] = "Meters";
 extern const char lbl_8026F204[] = "Fall";
 // The names of the properties
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-const char* lbl_802A64F0 __attribute__((aligned(8))) = lbl_8026F184;
-const char* lbl_802A64F4 = lbl_8026F18C;
-const char* lbl_802A64F8 = lbl_8026F194;
-const char* lbl_802A64FC = lbl_8026F19C;
-const char* lbl_802A6500 = lbl_8026F1A4;
-const char* lbl_802A6504 = lbl_8026F1AC;
-const char* lbl_802A6508 = lbl_8026F1B4;
-const char* lbl_802A650C = lbl_8026F1C0;
-const char* lbl_802A6510 = lbl_8026F1C8;
-const char* lbl_802A6514 = lbl_8026F1D4;
-const char* lbl_802A6518 = lbl_8026F1E0;
-const char* lbl_802A651C = lbl_8026F1E8;
-const char* lbl_802A6520 = lbl_8026F1F4;
-const char* lbl_802A6524 = lbl_8026F1FC;
-const char* lbl_802A6528 = lbl_8026F204;
+const char* SizeKey __attribute__((aligned(8))) = lbl_8026F184;
+const char* StartKey = lbl_8026F18C;
+const char* TimeKey = lbl_8026F194;
+const char* SampleKey = lbl_8026F19C;
+const char* RateKey = lbl_8026F1A4;
+const char* StreamKey = lbl_8026F1AC;
+const char* BeginWithKey = lbl_8026F1B4;
+const char* EndWithKey = lbl_8026F1C0;
+const char* AbortWithKey = lbl_8026F1C8;
+const char* BeginModeKey = lbl_8026F1D4;
+const char* EndModeKey = lbl_8026F1E0;
+const char* AbortModeKey = lbl_8026F1E8;
+const char* DegreeKey = lbl_8026F1F4;
+const char* MeterKey = lbl_8026F1FC;
+const char* FallBehindKey = lbl_8026F204;
 extern const float lbl_8026F20C = 0.0f;
 }
 
@@ -176,7 +176,7 @@ CPerformance* CPerformance::CreateByParsing(CTextFileParser& parser) {
         if (parser.Indentation() < depth + 1) break;
         if (performance->ParseProperty(parser)) {
             parser.GetNext();
-        } else if (parser == lbl_802A6504) {
+        } else if (parser == StreamKey) {
             x_std::string& data = performance->m_stream->m_data;
             data.resize(0, 0);
             const char* text = parser.RawData();
@@ -569,20 +569,20 @@ enum PropertyKind { kFloat = 13, kChoice = 14, kString = 15 };  // INFERRED: the
 #define PERFORMANCE_OFFSET(member) ((unsigned int)&reinterpret_cast<CPerformance*>(16)->member - 16)
 
 // The property table. Its constructor calls are 0x80129590 (1092 bytes) and 0x80129BA4 (44 bytes, the last function of the file).
-static inline CPropertyEntry StartProperty() { return CPropertyEntry().Set(lbl_802A64F4, kFloat, PERFORMANCE_OFFSET(m_start)); }
-static inline CPropertyEntry TimeProperty() { return CPropertyEntry().Set(lbl_802A64F8, kFloat, PERFORMANCE_OFFSET(m_time)); }
-static inline CPropertyEntry SampleProperty() { return CPropertyEntry().Set(lbl_802A64FC, kFloat, PERFORMANCE_OFFSET(m_sample)); }
-static inline CPropertyEntry MetersProperty() { return CPropertyEntry().Set(lbl_802A6524, kFloat, PERFORMANCE_OFFSET(m_meters)); }
-static inline CPropertyEntry DegreesProperty() { return CPropertyEntry().Set(lbl_802A6520, kFloat, PERFORMANCE_OFFSET(m_degrees)); }
-static inline CPropertyEntry RateProperty() { return CPropertyEntry().Set(lbl_802A6500, kFloat, PERFORMANCE_OFFSET(m_rate)); }
-static inline CPropertyEntry BeginWithProperty() { return CPropertyEntry().Set(lbl_802A6508, kChoice, PERFORMANCE_OFFSET(m_beginWith)); }
-static inline CPropertyEntry BeginModeProperty() { return CPropertyEntry().Set(lbl_802A6514, kString, PERFORMANCE_OFFSET(m_beginMode)); }
-static inline CPropertyEntry EndWithProperty() { return CPropertyEntry().Set(lbl_802A650C, kChoice, PERFORMANCE_OFFSET(m_endWith)); }
-static inline CPropertyEntry EndModeProperty() { return CPropertyEntry().Set(lbl_802A6518, kString, PERFORMANCE_OFFSET(m_endMode)); }
-static inline CPropertyEntry AbortWithProperty() { return CPropertyEntry().Set(lbl_802A6510, kChoice, PERFORMANCE_OFFSET(m_abortWith)); }
-static inline CPropertyEntry AbortModeProperty() { return CPropertyEntry().Set(lbl_802A651C, kString, PERFORMANCE_OFFSET(m_abortMode)); }
-static inline CPropertyEntry FallProperty() { return CPropertyEntry().Set(lbl_802A6528, kFloat, PERFORMANCE_OFFSET(m_fall)); }
-CPropertyEntry lbl_8030AB48[14] = {
+static inline CPropertyEntry StartProperty() { return CPropertyEntry().Set(StartKey, kFloat, PERFORMANCE_OFFSET(m_start)); }
+static inline CPropertyEntry TimeProperty() { return CPropertyEntry().Set(TimeKey, kFloat, PERFORMANCE_OFFSET(m_time)); }
+static inline CPropertyEntry SampleProperty() { return CPropertyEntry().Set(SampleKey, kFloat, PERFORMANCE_OFFSET(m_sample)); }
+static inline CPropertyEntry MetersProperty() { return CPropertyEntry().Set(MeterKey, kFloat, PERFORMANCE_OFFSET(m_meters)); }
+static inline CPropertyEntry DegreesProperty() { return CPropertyEntry().Set(DegreeKey, kFloat, PERFORMANCE_OFFSET(m_degrees)); }
+static inline CPropertyEntry RateProperty() { return CPropertyEntry().Set(RateKey, kFloat, PERFORMANCE_OFFSET(m_rate)); }
+static inline CPropertyEntry BeginWithProperty() { return CPropertyEntry().Set(BeginWithKey, kChoice, PERFORMANCE_OFFSET(m_beginWith)); }
+static inline CPropertyEntry BeginModeProperty() { return CPropertyEntry().Set(BeginModeKey, kString, PERFORMANCE_OFFSET(m_beginMode)); }
+static inline CPropertyEntry EndWithProperty() { return CPropertyEntry().Set(EndWithKey, kChoice, PERFORMANCE_OFFSET(m_endWith)); }
+static inline CPropertyEntry EndModeProperty() { return CPropertyEntry().Set(EndModeKey, kString, PERFORMANCE_OFFSET(m_endMode)); }
+static inline CPropertyEntry AbortWithProperty() { return CPropertyEntry().Set(AbortWithKey, kChoice, PERFORMANCE_OFFSET(m_abortWith)); }
+static inline CPropertyEntry AbortModeProperty() { return CPropertyEntry().Set(AbortModeKey, kString, PERFORMANCE_OFFSET(m_abortMode)); }
+static inline CPropertyEntry FallProperty() { return CPropertyEntry().Set(FallBehindKey, kFloat, PERFORMANCE_OFFSET(m_fall)); }
+CPropertyEntry MemberProperties__12CPerformance[14] = {
     StartProperty(),
     TimeProperty(),
     SampleProperty(),
@@ -656,9 +656,9 @@ inline int CPerformance::Update(float time) {
 inline int CPerformance::ParseProperty(CTextFileParser& parser) {
     int isKnown = 0;
     int size = 0;
-    if (parser.GetProperty(this, lbl_8030AB48) != 0) {
+    if (parser.GetProperty(this, MemberProperties__12CPerformance) != 0) {
         isKnown = 1;
-    } else if (parser.Get(lbl_802A64F0, &size) != 0) {
+    } else if (parser.Get(SizeKey, &size) != 0) {
         isKnown = 1;
         m_stream->m_data.reserve(size);
     }

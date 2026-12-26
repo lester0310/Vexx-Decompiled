@@ -39,7 +39,7 @@ struct QuaternionValue {
 };
 
 extern "C" {
-QuaternionValue lbl_8031F484;
+QuaternionValue BindRotation;
 extern ResourceTable* _gAnimResourceManager;
 int UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf(const void* stream, StreamControl& control, float time);
 void EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(const void* stream, quaternion& rotation, vector3& translation, const StreamControl& control);
@@ -77,7 +77,7 @@ void Setup__16CSimpleAnimationFPCQ24Anim9CSkeletonPCQ24Anim15CSkeletonStreamfQ24
     self->control = StreamControl();
     self->control.mode = mode;
     EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(self->stream, self->rotation, self->translation, self->control);
-    self->rotation = static_cast<const quaternion&>(lbl_8031F484) * self->rotation;
+    self->rotation = static_cast<const quaternion&>(BindRotation) * self->rotation;
     self->speed = speed;
 }
 }
@@ -91,7 +91,7 @@ int CSimpleAnimation::Update(vector3& movement, quaternion& turn, float time) {
         vector3 newTranslation;
         result = UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf(stream, control, time);
         EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(stream, newRotation, newTranslation, control);
-        newRotation = static_cast<const quaternion&>(lbl_8031F484) * newRotation;
+        newRotation = static_cast<const quaternion&>(BindRotation) * newRotation;
         movement = newTranslation;
         movement -= translation;
         quaternion inverse = rotation;
@@ -141,7 +141,7 @@ extern const char lbl_80289FE0[] = "rb";
 // 0x8020CFC8: sets the constant quaternion below
 void __sinit_SimpleAnimations_cpp(int initialize, int priority) {
     if (priority == 65535 && initialize)
-        lbl_8031F484.Set(-0.5f, 0.5f, 0.5f, 0.5f);
+        BindRotation.Set(-0.5f, 0.5f, 0.5f, 0.5f);
 }
 
 // 0x8020D00C: destructor of CSimpleAnimation

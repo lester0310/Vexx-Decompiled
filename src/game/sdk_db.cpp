@@ -16,16 +16,16 @@ extern "C" {
 u8 DBStack[4096];
 u8* DBStackEnd = &DBStack[sizeof DBStack - 8];
 
-DebugInterface* lbl_80320358;
-int lbl_8032035C;
+DebugInterface* __DBInterface;
+int DBVerbose;
 void __DBExceptionDestination();
 
 // 0x8002092C
 // Name from the official library, identified by use; not in the PS2 symbols.
 void DBInit() {
-    lbl_80320358 = (DebugInterface*)0x80000040;
-    lbl_80320358->destination = (void*)((u32)__DBExceptionDestination - 0x80000000);
-    lbl_8032035C = 1;
+    __DBInterface = (DebugInterface*)0x80000040;
+    __DBInterface->destination = (void*)((u32)__DBExceptionDestination - 0x80000000);
+    DBVerbose = 1;
 }
 
 // 0x80020954: shows the context of an exception
@@ -51,7 +51,7 @@ asm void __DBExceptionDestination() {
 
 // 0x800209AC
 // Name from the official library, identified by use; not in the PS2 symbols.
-int __DBIsExceptionMarked(u8 exception) { return (int)(lbl_80320358->exceptionMask & (1 << exception)); }
+int __DBIsExceptionMarked(u8 exception) { return (int)(__DBInterface->exceptionMask & (1 << exception)); }
 
 // 0x800209C8: debug output, empty in the released library
 // Name from the official library, identified by use; not in the PS2 symbols.

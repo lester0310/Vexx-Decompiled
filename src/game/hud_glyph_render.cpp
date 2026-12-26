@@ -1,7 +1,7 @@
 extern "C" {
-int HandleFirstChanceGameInitialization(int, unsigned int);
+int __sinit_VexxAllocator_cpp(int, unsigned int);
 
-int fn_80159BB4() {
-    return HandleFirstChanceGameInitialization(1, 0xffff);
+int _GLOBAL__I_VexxAllocator_cpp() {
+    return __sinit_VexxAllocator_cpp(1, 0xffff);
 }
 }

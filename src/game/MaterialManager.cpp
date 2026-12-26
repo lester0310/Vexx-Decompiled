@@ -12,14 +12,14 @@ extern const char lbl_80260ABC[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80260AD8[] = "Filename not saved in release builds.";
 
 // Numbers of two shaders. LoadParticle.cpp reads the first, which is PARTICLE_SHADER_SUID in the PS2 build. Nothing reads the second.
-extern const uint64 lbl_80260B00[2] = {0xDEADF00DULL, 0xDEADBEEFULL};
+extern const uint64 PARTICLE_SHADER_SUID[2] = {0xDEADF00DULL, 0xDEADBEEFULL};
 
 extern "C" const float lbl_80260C60[];
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 CMaterialManager* _g_pMaterialManager __attribute__((aligned(8))) = 0;
 extern "C" {
-int lbl_802A4AD4 = 0;  // set while bitmaps must not be sent to video memory
+int g_bDontDoThatStupidRegisterDammit = 0;  // set while bitmaps must not be sent to video memory
 }
 
 inline int FileExists(const char* path) { return _STDIO_FileExists(path); }

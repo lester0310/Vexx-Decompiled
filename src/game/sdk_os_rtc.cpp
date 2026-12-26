@@ -48,16 +48,16 @@ int EXIDma(int channel, void* data, int length, unsigned type, TransferCallback 
 int EXIImmEx(int channel, void* data, int length, unsigned type);
 int EXISync(int channel);
 
-SettingsControl lbl_80302A60;
+SettingsControl Scb;
 
 static int WriteSram(void* data, unsigned offset, unsigned length);
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 static void WriteSramCallback(int, Context*) {
-    lbl_80302A60.synced =
-        WriteSram(lbl_80302A60.data + lbl_80302A60.offset, lbl_80302A60.offset, SRAM_SIZE - lbl_80302A60.offset);
-    if (lbl_80302A60.synced)
-        lbl_80302A60.offset = SRAM_SIZE;
+    Scb.synced =
+        WriteSram(Scb.data + Scb.offset, Scb.offset, SRAM_SIZE - Scb.offset);
+    if (Scb.synced)
+        Scb.offset = SRAM_SIZE;
 }
 
 inline int readSettings(void* data) {
@@ -104,20 +104,20 @@ static int WriteSram(void* data, unsigned offset, unsigned length) {
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 void __OSInitSram() {
-    lbl_80302A60.locked = lbl_80302A60.interrupts = 0;
-    lbl_80302A60.synced = readSettings(lbl_80302A60.data);
-    lbl_80302A60.offset = SRAM_SIZE;
+    Scb.locked = Scb.interrupts = 0;
+    Scb.synced = readSettings(Scb.data);
+    Scb.offset = SRAM_SIZE;
 }
 
 static inline void* lockSettings(unsigned offset) {
     int enabled = OSDisableInterrupts();
-    if (lbl_80302A60.locked) {
+    if (Scb.locked) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    lbl_80302A60.interrupts = enabled;
-    lbl_80302A60.locked = 1;
-    return lbl_80302A60.data + offset;
+    Scb.interrupts = enabled;
+    Scb.locked = 1;
+    return Scb.data + offset;
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -131,25 +131,25 @@ static int UnlockSram(int commit, unsigned offset) {
     unsigned short* word;
     if (commit) {
         if (offset == 0) {
-            Settings* settings = (Settings*)lbl_80302A60.data;
+            Settings* settings = (Settings*)Scb.data;
             if ((settings->flags & 3) > 2u)
                 settings->flags &= ~3;
             settings->checkSum = settings->checkSumInverse = 0;
-            for (word = (unsigned short*)&settings->counterBias; word < (unsigned short*)(lbl_80302A60.data + EXTENDED_OFFSET); word++) {
+            for (word = (unsigned short*)&settings->counterBias; word < (unsigned short*)(Scb.data + EXTENDED_OFFSET); word++) {
                 settings->checkSum += *word;
                 settings->checkSumInverse += ~*word;
             }
         }
-        if (offset < lbl_80302A60.offset)
-            lbl_80302A60.offset = offset;
-        lbl_80302A60.synced =
-            WriteSram(lbl_80302A60.data + lbl_80302A60.offset, lbl_80302A60.offset, SRAM_SIZE - lbl_80302A60.offset);
-        if (lbl_80302A60.synced)
-            lbl_80302A60.offset = SRAM_SIZE;
+        if (offset < Scb.offset)
+            Scb.offset = offset;
+        Scb.synced =
+            WriteSram(Scb.data + Scb.offset, Scb.offset, SRAM_SIZE - Scb.offset);
+        if (Scb.synced)
+            Scb.offset = SRAM_SIZE;
     }
-    lbl_80302A60.locked = 0;
-    OSRestoreInterrupts(lbl_80302A60.interrupts);
-    return lbl_80302A60.synced;
+    Scb.locked = 0;
+    OSRestoreInterrupts(Scb.interrupts);
+    return Scb.synced;
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -159,7 +159,7 @@ int __OSUnlockSram(int commit) { return UnlockSram(commit, 0); }
 int __OSUnlockSramEx(int commit) { return UnlockSram(commit, EXTENDED_OFFSET); }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
-int __OSSyncSram() { return lbl_80302A60.synced; }
+int __OSSyncSram() { return Scb.synced; }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 unsigned OSGetSoundMode() {

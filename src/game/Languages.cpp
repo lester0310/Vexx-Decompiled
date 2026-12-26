@@ -3,7 +3,7 @@
 // Range: 0x80126BEC - 0x80126C00 (20 bytes, 1 function). Owns .rodata 0x8026EDCC-0x8026EEE4.
 #include "game/languages.hpp"
 
-extern const Languages::CInfo lbl_8026EE14[] = {
+extern const Languages::CInfo LanguageInfo[] = {
     {Languages::kNone, "None", 0},
     {Languages::kAmerican, "American", "American"},
     {Languages::kBritish, "British", "British"},
@@ -14,7 +14,7 @@ extern const Languages::CInfo lbl_8026EE14[] = {
     {Languages::kItalian, "Italian", "Italian"},
 };
 
-const Languages::CInfo* Languages::Info(LanguageType type) { return &lbl_8026EE14[type]; }
+const Languages::CInfo* Languages::Info(LanguageType type) { return &LanguageInfo[type]; }
 
 // Strings of the inline functions in x_debug.hpp, emitted by this file
 extern "C" {

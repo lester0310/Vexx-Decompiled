@@ -81,9 +81,9 @@ extern const int __vt__9CBlastBug[], __vt__14CBoulderDasher[];
 extern char m_ModeHierarchy__9CBlastBug[], m_ModeTable__9CBlastBug[], m_ModeHierarchy__14CBoulderDasher[], m_ModeTable__14CBoulderDasher[];
 extern const Property MemberProperties__9CBlastBug, MemberProperties__14CBoulderDasher;
 extern int m_bPlayerIsInvincible__13CPlayerObject, m_AllCreaturesAreBrainDead__9CCreature;
-extern void* lbl_802A7CF0;
+extern void* LIGHTNING_CAUSE_NAME_1274;
 extern int lbl_8031EB84;
-extern const float LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_, lbl_8031EB8C, lbl_8031EB90, lbl_8031EB94, MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_;    // squares of 5, 9, 9, 7 and 1.5
+extern const float LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_, LIGHTNING_PLAYER_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_, lbl_8031EB90, MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_, MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_;    // squares of 5, 9, 9, 7 and 1.5
 
 int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const ActorList*);
 ActorIterator begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(ActorList*, ...);

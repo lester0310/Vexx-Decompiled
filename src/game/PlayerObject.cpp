@@ -200,7 +200,7 @@ extern vector3 vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE;
 extern const float lbl_8026D6B8;
 extern vector3 vPLAYER_COLL_SPHERE_FEET_POS;
 extern vector3 vPLAYER_COLL_SPHERE_HEAD_POS;
-extern char lbl_80309C0C[];
+extern char Bruce[];
 }
 namespace x_std {
 template <class T> const T& max(const T& a, const T& b);
@@ -344,7 +344,7 @@ extern const char lbl_802770E8[] = "";
 extern "C" const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
 // Retail aligns the .data of this file to 8 bytes, but the compiler gives this object only 4.
 int CPlayerObject::m_bPlayerIsInvincible __attribute__((aligned(8))) = 0;
-extern "C" int lbl_802A7A04 = 0;
+extern "C" int m_bPlayerCanUseFlyMode__13CPlayerObject = 0;
   // INFERRED: 1 lets the player fly, see fn_80196764
 extern "C" int lbl_802A7A08 = 1;
   // nothing reads it
@@ -576,10 +576,10 @@ extern "C" const CActorModeInfo m_ModeTable__13CPlayerObject[] = {
 // The buttons of the player
 extern const CPlayerActions::CAction s_actions[]  = {
     {0x1000, 0, 4, 0, 4, &CPlayerObject::HandleJumpButtonPress, &CPlayerObject::HandleJumpButtonHold, {0, 0, 0, 0, 0}, 0, 0},
-    {0x2000, 0, 4, 0, 4, &CPlayerObject::fn_801968D4, 0, {0, 0, 0, 0, 0}, 0, 1},
+    {0x2000, 0, 4, 0, 4, &CPlayerObject::HandleActionButtonPress, 0, {0, 0, 0, 0, 0}, 0, 1},
     {0x80, 0, 4, 0x80, 4, &CPlayerObject::fn_801979BC, 0, {0, 0, 0, 0, 0}, 0, 11},
-    {0x20, 0, 4, 0, 4, &CPlayerObject::fn_80196948, 0, {0, 0, 0, 0, 0}, 0, 7},
-    {0x80, 0, 4, 0, 4, &CPlayerObject::fn_8019696C, 0, {0, 0, 0, 0, 0}, 0, 7},
+    {0x20, 0, 4, 0, 4, &CPlayerObject::HandleCrouchButtonPress, 0, {0, 0, 0, 0, 0}, 0, 7},
+    {0x80, 0, 4, 0, 4, &CPlayerObject::HandleMightyGauntletsButtonPress, 0, {0, 0, 0, 0, 0}, 0, 7},
     {0x0, 0, 4, 0, 0, 0, 0, {0, 0, 0, 0, 0}, &CPlayerObject::m_stickX, 0},
     {0x0, 0, 4, 0, 1, &CPlayerObject::HandleJoystickMovementAxes, &CPlayerObject::HandleJoystickMovementAxes, {0, 0, 0, 0, 0}, &CPlayerObject::m_stickY, 0},
     {0x400, 0, 4, 0, 4, &CPlayerObject::HandleFirstPersonToggle, 0, {0, 0, 0, 0, 0}, 0, 0},
@@ -856,7 +856,7 @@ void CPlayerObject::Setup() {
 }
 extern "C" void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(void*);
 extern "C" void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(void*, void*);
-extern "C" void fn_802256C0(void*);
+extern "C" void __pp__Q210CActorTree14CConstIteratorFv(void*);
 class CActorTree {
 public:
     CActor* m_first;
@@ -905,7 +905,7 @@ void CPlayerObject::InitializePoleActorList() {
         int f = cur->m_kinds;
         if (!(f & 0x20000000)) flag = 0;
         if (flag) push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&unknown2688, &actor);
-        fn_802256C0(&it);
+        __pp__Q210CActorTree14CConstIteratorFv(&it);
     }
 }
 extern "C" const char lbl_80279EC0[] = "JINX_MODEL.ATF";
@@ -941,7 +941,7 @@ struct CFlashTexture {
     int unknown0;
     int m_id;
 };
-extern "C" { extern CFlashTexture lbl_8031CFD8[3]; }
+extern "C" { extern CFlashTexture s_FlashMaterialIndices[3]; }
 extern "C" { extern ActorRef m_pSumo__Q26Bosses6CSumo1; }
 extern "C" matrix4& __amu__7matrix4FRC7matrix4(matrix4* self, const matrix4& other);
 extern "C" int PauseScreenActive__11CJinxedGameFv(void*);
@@ -989,7 +989,7 @@ struct CTurnZ : matrix4 {
 };
 static inline float InvulnerableLeft(const CActor* actor) { return actor->m_health.Get() ? actor->m_health->m_hitStunLeft : 0.0f; }
 static inline float InvulnerableTime(const CActor* actor) { return actor->m_health.Get() ? actor->m_health->m_hitStunTime : 0.0f; }
-static inline const CFlashTexture& FlashTexture(int i) { return lbl_8031CFD8[i]; }
+static inline const CFlashTexture& FlashTexture(int i) { return s_FlashMaterialIndices[i]; }
 
 // 0x8016859C (1160 bytes)
 void CPlayerObject::Render() {
@@ -1287,7 +1287,7 @@ void CPlayerObject::Update(float time) {
     unknown2100 -= time;
     if (unknown3484 > 0.0f) {
         unknown3484 -= time;
-        CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "fall scale timer : %6.3f", 10.0f, 300.0f, unknown3484);
+        CDebugI_PrintToScreen_802269B0(Bruce, "fall scale timer : %6.3f", 10.0f, 300.0f, unknown3484);
     }
     Update__20CRecentPlayerAttacksFfR6CLevel(&m_recentAttacks, time, m_level);
     Update__17CVexxFireBallModeFf(&m_gauntlets, time);
@@ -1845,13 +1845,13 @@ void CPlayerObject::CalculateGlidingVelocity(float elapsed) {
     }
     m_glideSpeed = Max(m_glideSpeed, zero);
     m_glideSpeed = Min(m_glideSpeed, m_parameters.m_stoneAndGlide.fGlidingMaximumForwardSpeed);
-    CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "GFS:%6.3f", 10.0f, 300.0f, m_glideSpeed);
+    CDebugI_PrintToScreen_802269B0(Bruce, "GFS:%6.3f", 10.0f, 300.0f, m_glideSpeed);
 
     vector3 forward = ForwardInWorld();
     Stretch(forward, m_glideSpeed);
     vector3 velocity = forward;
 
-    CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "Pitch : %6.3f", 10.0f, 320.0f, RotationsOfPlayer(this).x);
+    CDebugI_PrintToScreen_802269B0(Bruce, "Pitch : %6.3f", 10.0f, 320.0f, RotationsOfPlayer(this).x);
     if (RotationsOfPlayer(this).x <= 0.0f) {
         velocity.y = Min(m_parameters.m_stoneAndGlide.fGlidingMinFallSpeed, forward.y);
     } else if (m_glideSpeed <= 0.0f) {
@@ -2555,7 +2555,7 @@ void CPlayerObject::FirstPersonWaterAdvance(CActor& actor, float elapsed) {
     SetEye(self, eye);
     if (_g_JinxedGame->unknown304) {
         ::color color(255, 0, 255, 255);
-        CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "Rot. Ofs: %6.3f", 10.0f, 300.0f, self->m_lookYaw);
+        CDebugI_PrintToScreen_802269B0(Bruce, "Rot. Ofs: %6.3f", 10.0f, 300.0f, self->m_lookYaw);
     }
     self->UpdateFPCameraPosition();
     self->GetBlendedCamera()->m_flags |= 8;
@@ -5825,7 +5825,7 @@ public:
 };
 }
 extern "C" void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(const CLevel* level, void* actors, const Intersection::CBox& box, int kinds);
-extern "C" void fn_801ACC84(CJinxedCamera* camera, float margin);
+extern "C" void SetFollowUserRadius__13CJinxedCameraFf(CJinxedCamera* camera, float margin);
 class CActorVector {
 public:
     CActor** m_first;
@@ -5867,10 +5867,10 @@ extern "C" void UpdateBattleCamDistance__13CPlayerObjectFv(CPlayerObject* self) 
             if (actors.m_first != actors.m_last) {
                 margin = 1.5f;
             }
-            fn_801ACC84(self->GetJinxedCamera(), margin);
+            SetFollowUserRadius__13CJinxedCameraFf(self->GetJinxedCamera(), margin);
         }
     } else if (camera != 0) {
-        fn_801ACC84(camera, 0.0f);
+        SetFollowUserRadius__13CJinxedCameraFf(camera, 0.0f);
     }
 }
 extern "C" int SuggestedDeathMode__13CPlayerObjectCFv(CPlayerObject* self);
@@ -7599,7 +7599,7 @@ int CPlayerObject::PickUpNearbyCarryableActor() {
         CLevel* level = m_level;
         const CActorTree* tree = reinterpret_cast<const CActorTree*>(level->m_actors);
 
-        for (CActorTree::CIterator it(tree); it.HasMore(); fn_802256C0(&it)) {
+        for (CActorTree::CIterator it(tree); it.HasMore(); __pp__Q210CActorTree14CConstIteratorFv(&it)) {
             CActor* actor = static_cast<CActor*>(*it);
             if (actor != this && CanCarryActor(*actor)) {
                 if (chosen == 0) {
@@ -7820,7 +7820,7 @@ struct CActorNumber {
         m_actor = actors->m_count != 0 ? actors->m_first : 0;
     }
     CActor* operator*() const { return m_actor; }
-    void operator++() { fn_802256C0(this); }
+    void operator++() { __pp__Q210CActorTree14CConstIteratorFv(this); }
 
     CActor* m_actor;
 };
@@ -7922,9 +7922,9 @@ void CPlayerObject::ManageInhibitedState(float elapsed) {
             }
         }
         m_wasInhibited = 1;
-        CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "Inhib. Break : %6.3f", 10.0f, 320.0f, m_inhibitorBreakValue);
+        CDebugI_PrintToScreen_802269B0(Bruce, "Inhib. Break : %6.3f", 10.0f, 320.0f, m_inhibitorBreakValue);
         CGame* game = _g_JinxedGame;
-        CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "Inhib. Scale : %d", 10.0f, 350.0f,
+        CDebugI_PrintToScreen_802269B0(Bruce, "Inhib. Scale : %d", 10.0f, 350.0f,
                                        HistoryItemValue__5CGameFUi(game, (int)FindHistoryItem__10CHistoriesCFPCcUs(game->histories, GameHistory__13ResourceNames, 66)));
     } else {
         if (m_wasInhibited) {
@@ -10977,7 +10977,7 @@ extern "C" void MonkeyBarLook__13CPlayerObjectFf(CPlayerObject* self, float elap
     eye += PositionOf(self);
     if (_g_JinxedGame->unknown304) {
         color color(255, 0, 255, 255);
-        CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "Rot. Ofs: %6.3f", 10.0f, 300.0f, self->m_lookYaw);
+        CDebugI_PrintToScreen_802269B0(Bruce, "Rot. Ofs: %6.3f", 10.0f, 300.0f, self->m_lookYaw);
     }
     self->UpdateFPCameraPosition();
     self->GetBlendedCamera()->m_flags |= 8;
@@ -11121,7 +11121,7 @@ extern "C" const char lbl_8027C39C[] = "RIGHT LEAN";
 extern "C" const char lbl_8027C3A8[] = "LEFT LEAN";
 extern "C" const char lbl_8027C3B4[] = "NO LEAN";
 extern "C" const char lbl_8027C38C[];
-extern "C" char lbl_80309C01[];
+extern "C" char Neil[];
 static inline float LengthOf(const vector3* v) { return x_sqrt__Ff(v->x * v->x + v->y * v->y + v->z * v->z); }
 static inline void Blend(vector3& v, float scale, const vector3& other, float otherScale) {
     v.x = v.x * scale + other.x * otherScale;
@@ -11155,7 +11155,7 @@ void CPlayerObject::SlopeSlideAdvanceNormal(float time) {
         Move(step, 0, 0);
     }
     float slope = x_acos__Ff(ground.y);
-    CDebugI_PrintToScreen_802269B0(lbl_80309C01, lbl_8027C38C, 128.0f, 128.0f, slope * 57.295776f);
+    CDebugI_PrintToScreen_802269B0(Neil, lbl_8027C38C, 128.0f, 128.0f, slope * 57.295776f);
     CalculateDesiredChangeInYawScreenRelative();
     int isBackwards = Abs(m_yawStep) > 2.3561945f;
     int steps = static_cast<int>(time / 0.017f) + 1;
@@ -13715,7 +13715,7 @@ inline int CPlayerObject::IsFlinching() {
 
 // 0x80196764 (176 bytes)
 inline void CPlayerObject::HandleFlyModeJustStarted(float, float) {
-    if (!lbl_802A7A04) {
+    if (!m_bPlayerCanUseFlyMode__13CPlayerObject) {
         return;
     }
     if (VexxPowerLevel__11CJinxedGameCFv(_g_JinxedGame) >= VexxPowerLimit__11CJinxedGameCFv(_g_JinxedGame)) {
@@ -13752,7 +13752,7 @@ extern "C" const float lbl_8027CE28;
 
 // 0x801968D4 (116 bytes)
   // 0
-inline void CPlayerObject::fn_801968D4(float, float) {
+inline void CPlayerObject::HandleActionButtonPress(float, float) {
     unknown2656 = lbl_8027CE28;
     int action = 1;
     if (IsPressed(this, 7) && unknown2124 && m_powerup != 2) {
@@ -13762,12 +13762,12 @@ inline void CPlayerObject::fn_801968D4(float, float) {
 }
 
 // 0x80196948 (36 bytes)
-inline void CPlayerObject::fn_80196948(float, float) {
+inline void CPlayerObject::HandleCrouchButtonPress(float, float) {
     AddPendingButtonPress(static_cast<ePlayerAction>(7));
 }
 
 // 0x8019696C (36 bytes)
-inline void CPlayerObject::fn_8019696C(float, float) {
+inline void CPlayerObject::HandleMightyGauntletsButtonPress(float, float) {
     AddPendingButtonPress(static_cast<ePlayerAction>(13));
 }
 

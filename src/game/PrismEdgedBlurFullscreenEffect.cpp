@@ -12,8 +12,8 @@ extern const char lbl_802619A4[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_802619C0[] = "Filename not saved in release builds.";
 extern const char lbl_802619E8[] = "PrismEdgedBlurFullscreenEffect";  // s_pClassname points to it
 const char* s_pClassname__31CPrismEdgedBlurFullscreenEffect = lbl_802619E8;  // the name of the effect
-float lbl_802A4B04 = 0.95f;  // how strong the edges are blurred
-int lbl_802A4B08 = 0;        // set while the camera moves
+float moveAlpha_703 = 0.95f;  // how strong the edges are blurred
+int doMoveAlpha_706 = 0;        // set while the camera moves
 
 void CPrismEdgedBlurFullscreenEffect::Display() {
     if (!isActive())
@@ -49,21 +49,21 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
         Vec3 move;
         move = position - lastPosition;
         if (Length(move) > 0.25f) {
-            lbl_802A4B08 = 1;
-            if (lbl_802A4B04 > 0.1f)
-                lbl_802A4B04 -= 0.026666667f;
+            doMoveAlpha_706 = 1;
+            if (moveAlpha_703 > 0.1f)
+                moveAlpha_703 -= 0.026666667f;
             lastPosition = position;
             lastRotation = rotation;
-        } else if (lbl_802A4B08 == 1) {
-            if (lbl_802A4B04 < 0.95f) {
-                lbl_802A4B04 += 0.006666667f;
+        } else if (doMoveAlpha_706 == 1) {
+            if (moveAlpha_703 < 0.95f) {
+                moveAlpha_703 += 0.006666667f;
             } else {
-                lbl_802A4B04 = 0.95f;
-                lbl_802A4B08 = 0;
+                moveAlpha_703 = 0.95f;
+                doMoveAlpha_706 = 0;
             }
         }
     } else {
-        lbl_802A4B08 = 0;
+        doMoveAlpha_706 = 0;
     }
     float stepW = (endW - w) / static_cast<float>(steps);
     float stepH = (endH - h) / static_cast<float>(steps);
@@ -71,8 +71,8 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
     for (int i = 0; i < steps; ++i) {
         float alpha;
         if (i > 0) {
-            if (lbl_802A4B08 == 1)
-                alpha = lbl_802A4B04;
+            if (doMoveAlpha_706 == 1)
+                alpha = moveAlpha_703;
             else if (i < steps - 1)
                 alpha = 0.7f;
             else

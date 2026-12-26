@@ -5,7 +5,7 @@
 #include "game/platform_dolphin_sdk_types.hpp"
 
 extern "C" {
-extern int lbl_8031FF80;                // current heap
+extern int __OSCurrHeap;                // current heap
 void* __AXFXAlloc(u32 size);
 void __AXFXFree(void* block);
 void* (*lbl_803201B8)(u32 size) = __AXFXAlloc; // allocate
@@ -16,11 +16,11 @@ void OSFreeToHeap(int heap, void* block);
 
 // 0x80150864: default allocator
 // Name from the official library, identified by use; not in the PS2 symbols.
-void* __AXFXAlloc(u32 size) { return OSAllocFromHeap(lbl_8031FF80, size); }
+void* __AXFXAlloc(u32 size) { return OSAllocFromHeap(__OSCurrHeap, size); }
 
 // 0x8015088C: default free
 // Name from the official library, identified by use; not in the PS2 symbols.
-void __AXFXFree(void* block) { OSFreeToHeap(lbl_8031FF80, block); }
+void __AXFXFree(void* block) { OSFreeToHeap(__OSCurrHeap, block); }
 
 // 0x801508B4: set the allocator
 // Name from the official library, identified by use; not in the PS2 symbols.

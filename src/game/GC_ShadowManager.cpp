@@ -114,7 +114,8 @@ void InitRenderToTexture__17CPS2ShadowManagerFv(CPS2ShadowManager* self) {
 }
 
 // 0x802013F8 (796 bytes): the light that makes the shadow
-void fn_802013F8(CPS2ShadowManager* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetupShadowLight__17CPS2ShadowManagerFv(CPS2ShadowManager* self) {
     vector3 lightPosition, lightDirection;
     Matrix toView;
     toView.Identity();

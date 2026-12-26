@@ -20,7 +20,7 @@ int HasCause__6CLinksCFs(CLinks* links, int);
 extern const char lbl_80264D58[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80264D84[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80264DA0[] = "Filename not saved in release builds.";
-extern const int lbl_80264DC8 = 64;
+extern const int MAX_TEXTURES__8CPartDef = 64;
 
 static NameValue sAlignTypes[] = {
     {"PARENT", 0},

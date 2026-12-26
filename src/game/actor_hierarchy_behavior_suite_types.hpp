@@ -494,7 +494,7 @@ RegionListIterator begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocato
 RegionListIterator SetThickness__4CFogPc(RegionList*, ...);  // end; retail has one copy of equal functions
 RegionListIterator begin__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const RegionList*, ...);
 RegionListIterator end__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const RegionList*, ...);
-CActor* fn_8023EEE4(const RegionListIterator&);
+CActor* Actor__20CActorList_7CRegion_FRCQ35x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___8iterator(const RegionListIterator&);
 CActor* sym_regionActor(const RegionListIterator&);
 }
 struct RegionList {

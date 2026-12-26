@@ -367,7 +367,7 @@ struct GameState {
     float alpha;                            // 188
 };
 #define g_Game ((GameState*)_g_Game)
-extern "C" int lbl_802A7E60;                // number of calls of DeferredRender
+extern "C" int s_DeferredRenderCalls;                // number of calls of DeferredRender
 extern "C" int lbl_802A7E64;                // use the scales of DrawSettings for the ambient light
 
 struct GameOptions {
@@ -728,26 +728,26 @@ struct THPPlayer {
 };
 extern "C" {
 extern THPPlayer lbl_8031ED80;
-extern u8 lbl_8031EF20[64];                 // the last bytes that were read
-extern short lbl_8031EF60[2][320];          // sound buffers
-extern int lbl_8031F460;                    // the sound buffer in use
+extern u8 s_THPReadBuffer[64];                 // the last bytes that were read
+extern short s_THPSoundBuffers[2][320];          // sound buffers
+extern int s_THPSoundBufferIndex;                    // the sound buffer in use
 extern short* lbl_8031F464;
 extern short* lbl_8031F468;
 extern u16 lbl_802A7FD8[128];               // volume curve
-extern int lbl_802A7FA0;                    // the player is initialized
-extern int lbl_802A7FA4;                    // a movie is loaded
-extern int lbl_802A7FA8, lbl_802A7FAC;      // position
-extern uint lbl_802A7FB0;                   // size of the work memory
-extern char* lbl_802A7FB4;                  // work memory
-extern int lbl_802A7FB8;                    // the frame that was drawn last
-extern int lbl_802A7FBC;                    // start the sound after the next frame
-extern int lbl_802A7FC0;                    // retrace count of the last frame
+extern int s_MPEGInitialized;                    // the player is initialized
+extern int s_MovieLoaded;                    // a movie is loaded
+extern int s_MovieX, s_MovieY;      // position
+extern uint s_MovieBufferSize;                   // size of the work memory
+extern char* s_pMovieBuffer;                  // work memory
+extern int s_DrawResult;                    // the frame that was drawn last
+extern int s_StartMovieSound;                    // start the sound after the next frame
+extern int s_FrameRetrace;                    // retrace count of the last frame
 extern int lbl_802A7FC4;                    // sound track
-extern int lbl_802A7FC8;                    // volume
-extern int lbl_802A7FCC;                    // the volume has to be set again
-extern int lbl_802A7FD0, lbl_802A7FD4;      // size
-extern int lbl_802A80D8;                    // THPPlayer is initialized
-extern AIDCallback lbl_802A80DC;            // the sound callback before
+extern int s_MovieVolume;                    // volume
+extern int s_SetVolumePending;                    // the volume has to be set again
+extern int s_MovieWidth, s_MovieHeight;      // size
+extern int s_THPInitialized;                    // THPPlayer is initialized
+extern AIDCallback s_pOldAIDCallback;            // the sound callback before
 extern int lbl_802A80E0;                    // sound system
 extern int lbl_802A80E4;                    // file
 }
@@ -812,8 +812,8 @@ void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager*, int
 void RenderDeferredBucket__FPv(const void* mesh);
 void RenderWaterSurface__FPv(const void* mesh);
 extern uint lbl_80288E08;                 // the number of the position matrix: the first of kPositionMatrices
-extern int lbl_802A7F34[10];                    // GX_TEXMTX0 to GX_TEXMTX9; the last is for the shadow
+extern int s_TexMatrixNumbers[10];                    // GX_TEXMTX0 to GX_TEXMTX9; the last is for the shadow
 void SetShadowTextureMatrix__17CPS2ShadowManagerFPC7matrix4(CPS2ShadowManager*, const Matrix* world);
-void fn_802013F8(CPS2ShadowManager*);
+void SetupShadowLight__17CPS2ShadowManagerFv(CPS2ShadowManager*);
 }
 #endif

@@ -12,7 +12,7 @@ static void CreateCallbackFat(s32 channel, s32 result) {
     CardEntry* dir;
     CardEntry* entry;
     CardCallback callback;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     callback = card->apiCallback;
     card->apiCallback = 0;
     if (result < 0)

@@ -34,21 +34,21 @@ void  x_SetIOHandlers(void *openFn, void *closeFn, void *readFn, void *writeFn,
 // Global state lives in the retail .data/.bss splits; this unit only
 // references it, under the retail labels.
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-QSyncReadCallback s_SyncReadCallback __asm__("lbl_8029CA50") __attribute__((aligned(8))) = (QSyncReadCallback)GC_CheckDriveStatus;
-s32 s_bAsyncComplete __asm__("lbl_8029CA54") = 0;
-s32 s_bAsyncBusy __asm__("lbl_8029CA58") = 0;
-u32 s_AsyncLength __asm__("lbl_8029CA5C") = 0;
-void *s_pAsyncBuffer __asm__("lbl_8029CA60") = 0;
-void *s_pAsyncAlignedBuf __asm__("lbl_8029CA64") = 0;
-CAsyncRequest *s_pActiveRequest __asm__("lbl_8029CA68") = 0;
+QSyncReadCallback s_SyncReadCallback __asm__("s_SyncReadCallback") __attribute__((aligned(8))) = (QSyncReadCallback)GC_CheckDriveStatus;
+s32 s_bAsyncComplete __asm__("s_bAsyncComplete") = 0;
+s32 s_bAsyncBusy __asm__("s_bAsyncBusy") = 0;
+u32 s_AsyncLength __asm__("s_AsyncLength") = 0;
+void *s_pAsyncBuffer __asm__("s_pAsyncBuffer") = 0;
+void *s_pAsyncAlignedBuf __asm__("s_pAsyncAlignedBuf") = 0;
+CAsyncRequest *s_pActiveRequest __asm__("s_pActiveRequest") = 0;
 
 // 64 KB bounce buffer, used from its first multiple of 32. INFERRED: its size; the last 4 bytes may be another variable.
 u8 s_ReadProxyBuffer[0x10000 + 68];
 
 // Tracked active file and async request collections
-x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > >* s_pFileList __asm__("lbl_802E64C0");
-x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> >* s_pAsyncRequestList __asm__("lbl_802E64C4");
-DVDFileInfo s_AsyncFileInfo __asm__("lbl_802E64C8");
+x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > >* s_pFileList __asm__("s_pFileList");
+x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> >* s_pAsyncRequestList __asm__("s_pAsyncRequestList");
+DVDFileInfo s_AsyncFileInfo __asm__("s_AsyncFileInfo");
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
@@ -342,8 +342,8 @@ void DVD_InitModule(GC_DVD_MsgFunc pMsgFunc)
                     0, 0);
 }
 
-// 0x8000BD84 (size 0x07C): Module cleanup and list tear-down
-void DVD_KillModule(int param1, int param2)
+// 0x8000BD84 (size 0x07C): start-up code of the file, constructs and destroys the list of requests
+void __sinit_GC_DVD_cpp(int param1, int param2)
 {
     if (param2 == 0xFFFF)
     {
@@ -423,15 +423,15 @@ s32 GAMECUBE_Read(CBufferedFile *pFile, void *pDest, s32 bytesToRead)
 #include "game/GC_DVD.hpp"
 
 extern "C" {
-extern void *lbl_8029CA60;
-extern void *lbl_8029CA64;
-extern CAsyncRequest *lbl_8029CA68;
-extern s32 lbl_8029CA54;
-#define s_pAsyncBuffer lbl_8029CA60
-#define s_pAsyncAlignedBuf lbl_8029CA64
-#define s_pActiveRequest lbl_8029CA68
-#define s_bAsyncComplete lbl_8029CA54
-void DVD_KillModule(int param1, int param2);
+extern void *s_pAsyncBuffer;
+extern void *s_pAsyncAlignedBuf;
+extern CAsyncRequest *s_pActiveRequest;
+extern s32 s_bAsyncComplete;
+#define s_pAsyncBuffer s_pAsyncBuffer
+#define s_pAsyncAlignedBuf s_pAsyncAlignedBuf
+#define s_pActiveRequest s_pActiveRequest
+#define s_bAsyncComplete s_bAsyncComplete
+void __sinit_GC_DVD_cpp(int param1, int param2);
 // 0x8000C044 (size 0x008): Stubbed file write handler (returns 0)
 s32 GAMECUBE_Write(CBufferedFile *pFile, const void *pSrc, u32 bytes)
 {
@@ -500,15 +500,15 @@ void GCDVD_AsyncCallback(s32 result, DVDFileInfo *pFileInfo)
 }
 
 // 0x8000C0F4 (size 0x02C): High-level cleanup wrapper (mode 1)
-void GCDVD_KillModule1(void)
+void _GLOBAL__I_GC_DVD_cpp(void)
 {
-    DVD_KillModule(1, 0xFFFF);
+    __sinit_GC_DVD_cpp(1, 0xFFFF);
 }
 
 // 0x8000C120 (size 0x02C): High-level cleanup wrapper (mode 0)
-void GCDVD_KillModule0(void)
+void _GLOBAL__D_GC_DVD_cpp(void)
 {
-    DVD_KillModule(0, 0xFFFF);
+    __sinit_GC_DVD_cpp(0, 0xFFFF);
 }
 
 }

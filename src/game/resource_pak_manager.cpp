@@ -64,7 +64,8 @@ x_std::vector<int>* __ct__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator
 
 void pop_back__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
-void fn_8022696C(x_std::vector<Item392>* self) { self->clear(); }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void clear__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__Fv(x_std::vector<Item392>* self) { self->clear(); }
 
 void CDebugI_PrintToScreen_802269B0(void*, const char*, ...) {}
 
@@ -75,10 +76,12 @@ bool IsSet__8CPartDefCFi(const int* self, int mask) {
     return false;
 }
 
-x_std::vector<int>* fn_80226A14(x_std::vector<int>* self) { return self->init(); }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+x_std::vector<int>* __ct__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__FRCQ25x_std31allocator_18CRenderSwooshPoint_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_80226A3C(x_std::vector<Item392>* self, int flags) {
-    fn_8022696C(self);
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void __dt__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__Fv(x_std::vector<Item392>* self, int flags) {
+    clear__Q25x_std70vector_18CRenderSwooshPoint_Q25x_std31allocator_18CRenderSwooshPoint__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);

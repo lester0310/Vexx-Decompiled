@@ -239,7 +239,7 @@ static inline int next_random()
 }
 extern "C" void x_srand(unsigned int seed) { s_LastRand = seed; }
 int x_rand() { return next_random(); }
-int x_rand2(int lower, int upper)
+int x_irand(int lower, int upper)
 {
     int value = next_random();
     unsigned int span_bits = static_cast<unsigned int>(upper) - static_cast<unsigned int>(lower) + 1u;

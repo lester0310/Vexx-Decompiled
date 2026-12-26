@@ -115,27 +115,27 @@ u16 filterTaps[25] = {
     496, 476, 430, 372, 297, 219, 142, 70, 12, 226, 203, 192, 196, 207, 222, 236, 252, 8, 15, 19, 19, 15, 12, 8, 1,
 };
 
-volatile u32 lbl_803205C8;              // retraces since the start
-volatile u32 lbl_803205CC;              // the shadow registers are ready to be used
-ThreadQueue lbl_803205D0;
-RetraceCallback lbl_803205D8;           // before the registers are written
-RetraceCallback lbl_803205DC;           // after
-u32 lbl_803205E0;                       // encoder type
-s16 lbl_803205E4;                       // horizontal position chosen by the user
-s16 lbl_803205E6;
-volatile u32 lbl_803205E8;              // the scan mode changed
-volatile u64 lbl_803205F0;              // registers changed since the last flush
-volatile u32 lbl_803205F8;              // the same two, for the shadow registers
-volatile u64 lbl_80320600;
-VideoTiming* lbl_80320608;
-u32 lbl_8032060C;                       // current format
-u32 lbl_80320610;                       // a buffer was set
+volatile u32 retraceCount;              // retraces since the start
+volatile u32 flushFlag;              // the shadow registers are ready to be used
+ThreadQueue retraceQueue;
+RetraceCallback PreCB;           // before the registers are written
+RetraceCallback PostCB;           // after
+u32 encoderType;                       // encoder type
+s16 displayOffsetH;                       // horizontal position chosen by the user
+s16 displayOffsetV;
+volatile u32 changeMode;              // the scan mode changed
+volatile u64 changed;              // registers changed since the last flush
+volatile u32 shdwChangeMode;              // the same two, for the shadow registers
+volatile u64 shdwChanged;
+VideoTiming* CurrTiming;
+u32 CurrTvMode;                       // current format
+u32 FBSet;                       // a buffer was set
 
-u16 lbl_80303710[59];                   // next values
-u16 lbl_80303788[59];                   // values to write at the next retrace
-DisplayState lbl_80303800;
+u16 regs[59];                   // next values
+u16 shdwRegs[59];                   // values to write at the next retrace
+DisplayState HorVer;
 
-#define CHANGED(index) lbl_803205F0 |= REGISTER_BIT(index)
+#define CHANGED(index) changed |= REGISTER_BIT(index)
 
 static u32 getCurrentFieldEvenOdd();
 
@@ -153,15 +153,15 @@ static inline s32 firstBit(u64 bits) {
 
 static inline int writeRegisters() {
     s32 index;
-    if (!(lbl_803205F8 == 1 && getCurrentFieldEvenOdd() == 0)) {
-        while (lbl_80320600) {
-            index = firstBit(lbl_80320600);
-            videoRegisters[index] = lbl_80303788[index];
-            lbl_80320600 &= ~REGISTER_BIT(index);
+    if (!(shdwChangeMode == 1 && getCurrentFieldEvenOdd() == 0)) {
+        while (shdwChanged) {
+            index = firstBit(shdwChanged);
+            videoRegisters[index] = shdwRegs[index];
+            shdwChanged &= ~REGISTER_BIT(index);
         }
-        lbl_803205F8 = 0;
-        lbl_80320608 = lbl_80303800.timing;
-        lbl_8032060C = lbl_80303800.format;
+        shdwChangeMode = 0;
+        CurrTiming = HorVer.timing;
+        CurrTvMode = HorVer.format;
         return 1;
     }
     return 0;
@@ -197,23 +197,23 @@ static void __VIRetraceHandler(s16, Context* context) {
         OSSetCurrentContext(context);
         return;
     }
-    lbl_803205C8++;
+    retraceCount++;
     OSClearContext(&temporary);
     OSSetCurrentContext(&temporary);
-    if (lbl_803205D8)
-        lbl_803205D8(lbl_803205C8);
-    if (lbl_803205CC) {
+    if (PreCB)
+        PreCB(retraceCount);
+    if (flushFlag) {
         written = writeRegisters();
         if (written) {
-            lbl_803205CC = 0;
+            flushFlag = 0;
             SIRefreshSamplingRate();
         }
     }
-    if (lbl_803205DC) {
+    if (PostCB) {
         OSClearContext(&temporary);
-        lbl_803205DC(lbl_803205C8);
+        PostCB(retraceCount);
     }
-    OSWakeupThread(&lbl_803205D0);
+    OSWakeupThread(&retraceQueue);
     OSClearContext(&temporary);
     OSSetCurrentContext(context);
 }
@@ -303,27 +303,27 @@ void __VIInit(s32 mode) {
 static inline void adjustPosition(u16 activeLines) {
     s32 scale;
     s32 parity;
-    lbl_80303800.adjustedX = (u16)CLAMP((s16)lbl_80303800.x + lbl_803205E4, 0, SCREEN_WIDTH - lbl_80303800.width);
-    scale = lbl_80303800.fieldMode == 0 ? 2 : 1;
-    parity = lbl_80303800.y & 1;
-    lbl_80303800.adjustedY = (u16)MAXIMUM((s16)lbl_80303800.y + lbl_803205E6, parity);
-    lbl_80303800.adjustedHeight =
-        (u16)(lbl_80303800.height + MINIMUM((s16)lbl_80303800.y + lbl_803205E6 - parity, 0) -
-              MAXIMUM((s16)lbl_80303800.y + (s16)lbl_80303800.height + lbl_803205E6 - ((s16)activeLines * 2 - parity),
+    HorVer.adjustedX = (u16)CLAMP((s16)HorVer.x + displayOffsetH, 0, SCREEN_WIDTH - HorVer.width);
+    scale = HorVer.fieldMode == 0 ? 2 : 1;
+    parity = HorVer.y & 1;
+    HorVer.adjustedY = (u16)MAXIMUM((s16)HorVer.y + displayOffsetV, parity);
+    HorVer.adjustedHeight =
+        (u16)(HorVer.height + MINIMUM((s16)HorVer.y + displayOffsetV - parity, 0) -
+              MAXIMUM((s16)HorVer.y + (s16)HorVer.height + displayOffsetV - ((s16)activeLines * 2 - parity),
                       0));
-    lbl_80303800.adjustedPanY =
-        (u16)(lbl_80303800.panY - MINIMUM((s16)lbl_80303800.y + lbl_803205E6 - parity, 0) / scale);
-    lbl_80303800.adjustedPanHeight =
-        (u16)(lbl_80303800.panHeight + MINIMUM((s16)lbl_80303800.y + lbl_803205E6 - parity, 0) / scale -
-              MAXIMUM((s16)lbl_80303800.y + (s16)lbl_80303800.height + lbl_803205E6 - ((s16)activeLines * 2 - parity),
+    HorVer.adjustedPanY =
+        (u16)(HorVer.panY - MINIMUM((s16)HorVer.y + displayOffsetV - parity, 0) / scale);
+    HorVer.adjustedPanHeight =
+        (u16)(HorVer.panHeight + MINIMUM((s16)HorVer.y + displayOffsetV - parity, 0) / scale -
+              MAXIMUM((s16)HorVer.y + (s16)HorVer.height + displayOffsetV - ((s16)activeLines * 2 - parity),
                       0) / scale);
 }
 
 static inline void readSettings() {
     Settings* settings;
     settings = __OSLockSram();
-    lbl_803205E4 = settings->displayOffset;
-    lbl_803205E6 = 0;
+    displayOffsetH = settings->displayOffset;
+    displayOffsetV = 0;
     __OSUnlockSram(0);
 }
 
@@ -332,15 +332,15 @@ void VIInit() {
     u16 control;
     u32 format;
     u16 value;
-    lbl_803205E0 = 1;
+    encoderType = 1;
     if (!(videoRegisters[1] & 1))
         __VIInit(0);
-    lbl_803205C8 = 0;
-    lbl_803205F0 = 0;
-    lbl_80320600 = 0;
-    lbl_803205E8 = 0;
-    lbl_803205F8 = 0;
-    lbl_803205CC = 0;
+    retraceCount = 0;
+    changed = 0;
+    shdwChanged = 0;
+    changeMode = 0;
+    shdwChangeMode = 0;
+    flushFlag = 0;
     videoRegisters[39] = (u16)(filterTaps[0] | (filterTaps[1] & 63) << 10);
     videoRegisters[38] = (u16)(filterTaps[1] >> 6 | filterTaps[2] << 4);
     videoRegisters[41] = (u16)(filterTaps[3] | (filterTaps[4] & 63) << 10);
@@ -358,40 +358,40 @@ void VIInit() {
     videoRegisters[56] = 640;
     readSettings();
     control = videoRegisters[1];
-    lbl_80303800.scanMode = (u32)(control >> 2 & 1);
-    lbl_80303800.format = (u32)(control >> 8 & 3);
-    format = lbl_80303800.format == FORMAT_DEBUG ? FORMAT_NTSC : lbl_80303800.format;
-    lbl_80303800.timing = getTiming((format << 2) + lbl_80303800.scanMode);
-    lbl_80303710[1] = control;
-    lbl_80320608 = lbl_80303800.timing;
-    lbl_8032060C = lbl_80303800.format;
-    lbl_80303800.width = 640;
-    lbl_80303800.height = (u16)(lbl_80320608->activeLines * 2);
-    lbl_80303800.x = (u16)((SCREEN_WIDTH - lbl_80303800.width) / 2);
-    lbl_80303800.y = 0;
-    adjustPosition(lbl_80320608->activeLines);
-    lbl_80303800.bufferWidth = 640;
-    lbl_80303800.bufferHeight = (u16)(lbl_80320608->activeLines * 2);
-    lbl_80303800.panX = 0;
-    lbl_80303800.panY = 0;
-    lbl_80303800.panWidth = 640;
-    lbl_80303800.panHeight = (u16)(lbl_80320608->activeLines * 2);
-    lbl_80303800.fieldMode = 0;
-    lbl_80303800.wordsPerLine = 40;
-    lbl_80303800.stride = 40;
-    lbl_80303800.visibleWords = 40;
-    lbl_80303800.xOffset = 0;
-    lbl_80303800.black = 1;
-    lbl_80303800.stereo = 0;
-    OSInitThreadQueue(&lbl_803205D0);
+    HorVer.scanMode = (u32)(control >> 2 & 1);
+    HorVer.format = (u32)(control >> 8 & 3);
+    format = HorVer.format == FORMAT_DEBUG ? FORMAT_NTSC : HorVer.format;
+    HorVer.timing = getTiming((format << 2) + HorVer.scanMode);
+    regs[1] = control;
+    CurrTiming = HorVer.timing;
+    CurrTvMode = HorVer.format;
+    HorVer.width = 640;
+    HorVer.height = (u16)(CurrTiming->activeLines * 2);
+    HorVer.x = (u16)((SCREEN_WIDTH - HorVer.width) / 2);
+    HorVer.y = 0;
+    adjustPosition(CurrTiming->activeLines);
+    HorVer.bufferWidth = 640;
+    HorVer.bufferHeight = (u16)(CurrTiming->activeLines * 2);
+    HorVer.panX = 0;
+    HorVer.panY = 0;
+    HorVer.panWidth = 640;
+    HorVer.panHeight = (u16)(CurrTiming->activeLines * 2);
+    HorVer.fieldMode = 0;
+    HorVer.wordsPerLine = 40;
+    HorVer.stride = 40;
+    HorVer.visibleWords = 40;
+    HorVer.xOffset = 0;
+    HorVer.black = 1;
+    HorVer.stereo = 0;
+    OSInitThreadQueue(&retraceQueue);
     value = videoRegisters[24];
     value = (u16)(value & 0x7FFF);
     videoRegisters[24] = value;
     value = videoRegisters[26];
     value = (u16)(value & 0x7FFF);
     videoRegisters[26] = value;
-    lbl_803205D8 = 0;
-    lbl_803205DC = 0;
+    PreCB = 0;
+    PostCB = 0;
     __OSSetInterruptHandler(24, __VIRetraceHandler);
     __OSUnmaskInterrupts(0x80);
 }
@@ -401,10 +401,10 @@ void VIWaitForRetrace() {
     int enabled;
     u32 count;
     enabled = OSDisableInterrupts();
-    count = lbl_803205C8;
+    count = retraceCount;
     do {
-        OSSleepThread(&lbl_803205D0);
-    } while (count == lbl_803205C8);
+        OSSleepThread(&retraceQueue);
+    } while (count == retraceCount);
     OSRestoreInterrupts(enabled);
 }
 
@@ -443,22 +443,22 @@ static void setFbbRegs(DisplayState* state, u32* top, u32* bottom, u32* rightTop
         *rightTop >>= 5;
         *rightBottom >>= 5;
     }
-    lbl_80303710[15] = (u16)(*top & 0xFFFF);
+    regs[15] = (u16)(*top & 0xFFFF);
     CHANGED(15);
-    lbl_80303710[14] = (u16)(*top >> 16 | state->xOffset << 8 | blocks << 12);
+    regs[14] = (u16)(*top >> 16 | state->xOffset << 8 | blocks << 12);
     CHANGED(14);
-    lbl_80303710[19] = (u16)(*bottom & 0xFFFF);
+    regs[19] = (u16)(*bottom & 0xFFFF);
     CHANGED(19);
-    lbl_80303710[18] = (u16)(*bottom >> 16);
+    regs[18] = (u16)(*bottom >> 16);
     CHANGED(18);
     if (state->stereo) {
-        lbl_80303710[17] = (u16)(*rightTop & 0xFFFF);
+        regs[17] = (u16)(*rightTop & 0xFFFF);
         CHANGED(17);
-        lbl_80303710[16] = (u16)(*rightTop >> 16);
+        regs[16] = (u16)(*rightTop >> 16);
         CHANGED(16);
-        lbl_80303710[21] = (u16)(*rightBottom & 0xFFFF);
+        regs[21] = (u16)(*rightBottom & 0xFFFF);
         CHANGED(21);
-        lbl_80303710[20] = (u16)(*rightBottom >> 16);
+        regs[20] = (u16)(*rightBottom >> 16);
         CHANGED(20);
     }
 }
@@ -495,15 +495,15 @@ static void setVerticalRegs(u16 y, u16 height, u8 equalization, u16 activeLines,
         secondAfter += 2;
         lines = 0;
     }
-    lbl_80303710[0] = (u16)(equalization | lines << 4);
+    regs[0] = (u16)(equalization | lines << 4);
     CHANGED(0);
-    lbl_80303710[7] = (u16)(firstBefore & 0xFFFF);
+    regs[7] = (u16)(firstBefore & 0xFFFF);
     CHANGED(7);
-    lbl_80303710[6] = (u16)(firstAfter & 0xFFFF);
+    regs[6] = (u16)(firstAfter & 0xFFFF);
     CHANGED(6);
-    lbl_80303710[9] = (u16)(secondBefore & 0xFFFF);
+    regs[9] = (u16)(secondBefore & 0xFFFF);
     CHANGED(9);
-    lbl_80303710[8] = (u16)(secondAfter & 0xFFFF);
+    regs[8] = (u16)(secondAfter & 0xFFFF);
     CHANGED(8);
 }
 
@@ -516,9 +516,9 @@ static inline void setInterrupts(VideoTiming* timing) {
     horizontal = (u16)(odd ? timing->halfLineWidth : 0);
     vertical++;
     horizontal++;
-    lbl_80303710[25] = (u16)horizontal;
+    regs[25] = (u16)horizontal;
     CHANGED(25);
-    lbl_80303710[24] = (u16)(vertical | 1 << 12);
+    regs[24] = (u16)(vertical | 1 << 12);
     CHANGED(24);
 }
 
@@ -527,45 +527,45 @@ static inline void setScale(u16 panWidth, u16 width, s32 stereo) {
     panWidth = (u16)(stereo ? panWidth * 2 : panWidth);
     if (panWidth < width) {
         scale = (256 * (u32)panWidth + (u32)width - 1) / (u32)width;
-        lbl_80303710[37] = (u16)(scale | 1 << 12);
+        regs[37] = (u16)(scale | 1 << 12);
         CHANGED(37);
-        lbl_80303710[56] = (u16)panWidth;
+        regs[56] = (u16)panWidth;
         CHANGED(56);
     } else {
-        lbl_80303710[37] = 256;
+        regs[37] = 256;
         CHANGED(37);
     }
 }
 
 static inline void setHorizontal(VideoTiming* timing, u16 x, u16 width) {
     u32 end, start, endLow, endHigh;
-    lbl_80303710[3] = (u16)timing->halfLineWidth;
+    regs[3] = (u16)timing->halfLineWidth;
     CHANGED(3);
-    lbl_80303710[2] = (u16)(timing->colorBurstEnd | timing->colorBurstStart << 8);
+    regs[2] = (u16)(timing->colorBurstEnd | timing->colorBurstStart << 8);
     CHANGED(2);
     end = (u32)(timing->blankEnd - 40 + x);
     start = (u32)(timing->blankStart + 40 + x - (SCREEN_WIDTH - width));
     endLow = end & 511;
     endHigh = end >> 9;
-    lbl_80303710[5] = (u16)(timing->syncWidth | endLow << 7);
+    regs[5] = (u16)(timing->syncWidth | endLow << 7);
     CHANGED(5);
-    lbl_80303710[4] = (u16)(endHigh | start << 1);
+    regs[4] = (u16)(endHigh | start << 1);
     CHANGED(4);
 }
 
 static inline void setBursts(VideoTiming* timing) {
     u16 value;
     value = (u16)(timing->burstStart[0] | timing->burstEnd[0] << 5);
-    lbl_80303710[11] = value;
+    regs[11] = value;
     CHANGED(11);
     value = (u16)(timing->burstStart[2] | timing->burstEnd[2] << 5);
-    lbl_80303710[10] = value;
+    regs[10] = value;
     CHANGED(10);
     value = (u16)(timing->burstStart[1] | timing->burstEnd[1] << 5);
-    lbl_80303710[13] = value;
+    regs[13] = value;
     CHANGED(13);
     value = (u16)(timing->burstStart[3] | timing->burstEnd[3] << 5);
-    lbl_80303710[12] = value;
+    regs[12] = value;
     CHANGED(12);
 }
 
@@ -575,7 +575,7 @@ static inline void setPicture(u16 bufferWidth, s32 fieldMode, u16 panX, u16 panW
     *stride = (u8)(fieldMode == 0 ? *wordsPerLine : (u8)(2 * *wordsPerLine));
     *xOffset = (u8)(panX % 16);
     *visibleWords = (u8)((*xOffset + panWidth + 15) / 16);
-    lbl_80303710[36] = (u16)(*stride | *visibleWords << 8);
+    regs[36] = (u16)(*stride | *visibleWords << 8);
     CHANGED(36);
 }
 
@@ -589,9 +589,9 @@ void VIConfigure(RenderMode* mode) {
     u16 clock;
     enabled = OSDisableInterrupts();
     scanMode = (u32)mode->mode & 3;
-    if (lbl_80303800.scanMode != scanMode) {
-        lbl_803205E8 = 1;
-        lbl_80303800.scanMode = scanMode;
+    if (HorVer.scanMode != scanMode) {
+        changeMode = 1;
+        HorVer.scanMode = scanMode;
     }
     format = (u32)mode->mode >> 2;
     bootedFormat = bootFormat;
@@ -609,59 +609,59 @@ void VIConfigure(RenderMode* mode) {
         }
     }
     if (format == FORMAT_NTSC || format == FORMAT_MPAL)
-        lbl_80303800.format = bootedFormat;
+        HorVer.format = bootedFormat;
     else
-        lbl_80303800.format = format;
-    lbl_80303800.x = mode->x;
-    lbl_80303800.y = (u16)(lbl_80303800.scanMode == SCAN_SINGLE_FIELD ? (u16)(mode->y * 2) : mode->y);
-    lbl_80303800.width = mode->width;
-    lbl_80303800.bufferWidth = mode->bufferWidth;
-    lbl_80303800.bufferHeight = mode->bufferHeight;
-    lbl_80303800.fieldMode = mode->fieldMode;
-    lbl_80303800.panWidth = lbl_80303800.bufferWidth;
-    lbl_80303800.panHeight = lbl_80303800.bufferHeight;
-    lbl_80303800.panX = 0;
-    lbl_80303800.panY = 0;
-    lbl_80303800.height = (u16)(lbl_80303800.scanMode == SCAN_PROGRESSIVE ? lbl_80303800.panHeight
-                                : lbl_80303800.scanMode == SCAN_STEREO    ? lbl_80303800.panHeight
-                                : lbl_80303800.fieldMode == 0             ? (u16)(2 * lbl_80303800.panHeight)
-                                                                          : lbl_80303800.panHeight);
-    lbl_80303800.stereo = lbl_80303800.scanMode == SCAN_STEREO ? 1 : 0;
-    timing = getTiming((lbl_80303800.format << 2) + lbl_80303800.scanMode);
-    lbl_80303800.timing = timing;
+        HorVer.format = format;
+    HorVer.x = mode->x;
+    HorVer.y = (u16)(HorVer.scanMode == SCAN_SINGLE_FIELD ? (u16)(mode->y * 2) : mode->y);
+    HorVer.width = mode->width;
+    HorVer.bufferWidth = mode->bufferWidth;
+    HorVer.bufferHeight = mode->bufferHeight;
+    HorVer.fieldMode = mode->fieldMode;
+    HorVer.panWidth = HorVer.bufferWidth;
+    HorVer.panHeight = HorVer.bufferHeight;
+    HorVer.panX = 0;
+    HorVer.panY = 0;
+    HorVer.height = (u16)(HorVer.scanMode == SCAN_PROGRESSIVE ? HorVer.panHeight
+                                : HorVer.scanMode == SCAN_STEREO    ? HorVer.panHeight
+                                : HorVer.fieldMode == 0             ? (u16)(2 * HorVer.panHeight)
+                                                                          : HorVer.panHeight);
+    HorVer.stereo = HorVer.scanMode == SCAN_STEREO ? 1 : 0;
+    timing = getTiming((HorVer.format << 2) + HorVer.scanMode);
+    HorVer.timing = timing;
     adjustPosition(timing->activeLines);
-    if (lbl_803205E0 == 0)
-        lbl_80303800.format = FORMAT_DEBUG;
+    if (encoderType == 0)
+        HorVer.format = FORMAT_DEBUG;
     setInterrupts(timing);
-    control = lbl_80303710[1];
-    if (lbl_80303800.scanMode == SCAN_PROGRESSIVE || lbl_80303800.scanMode == SCAN_STEREO)
+    control = regs[1];
+    if (HorVer.scanMode == SCAN_PROGRESSIVE || HorVer.scanMode == SCAN_STEREO)
         control = (control & ~4) | 1 << 2;
     else
-        control = (control & ~4) | (lbl_80303800.scanMode & 1) << 2;
-    control = (control & ~8) | lbl_80303800.stereo << 3;
-    if (lbl_80303800.format == FORMAT_DEBUG_PAL || lbl_80303800.format == FORMAT_EURGB60)
+        control = (control & ~4) | (HorVer.scanMode & 1) << 2;
+    control = (control & ~8) | HorVer.stereo << 3;
+    if (HorVer.format == FORMAT_DEBUG_PAL || HorVer.format == FORMAT_EURGB60)
         control = control & ~0x300;
     else
-        control = (control & ~0x300) | lbl_80303800.format << 8;
-    lbl_80303710[1] = (u16)control;
+        control = (control & ~0x300) | HorVer.format << 8;
+    regs[1] = (u16)control;
     CHANGED(1);
-    clock = lbl_80303710[54];
+    clock = regs[54];
     if (mode->mode == 2 || mode->mode == 3)
         clock = (clock & ~1) | 1;
     else
         clock = clock & ~1;
-    lbl_80303710[54] = clock;
+    regs[54] = clock;
     CHANGED(54);
-    setScale(lbl_80303800.panWidth, lbl_80303800.width, lbl_80303800.stereo);
-    setHorizontal(timing, lbl_80303800.adjustedX, lbl_80303800.width);
+    setScale(HorVer.panWidth, HorVer.width, HorVer.stereo);
+    setHorizontal(timing, HorVer.adjustedX, HorVer.width);
     setBursts(timing);
-    setPicture(lbl_80303800.bufferWidth, lbl_80303800.fieldMode, lbl_80303800.panX, lbl_80303800.panWidth,
-               &lbl_80303800.wordsPerLine, &lbl_80303800.stride, &lbl_80303800.visibleWords, &lbl_80303800.xOffset);
-    if (lbl_80320610)
-        setFbbRegs(&lbl_80303800, &lbl_80303800.top, &lbl_80303800.bottom, &lbl_80303800.rightTop,
-                    &lbl_80303800.rightBottom);
-    setVerticalRegs(lbl_80303800.adjustedY, lbl_80303800.adjustedHeight, timing->equalization, timing->activeLines,
-                timing->preOdd, timing->preEven, timing->postOdd, timing->postEven, lbl_80303800.black);
+    setPicture(HorVer.bufferWidth, HorVer.fieldMode, HorVer.panX, HorVer.panWidth,
+               &HorVer.wordsPerLine, &HorVer.stride, &HorVer.visibleWords, &HorVer.xOffset);
+    if (FBSet)
+        setFbbRegs(&HorVer, &HorVer.top, &HorVer.bottom, &HorVer.rightTop,
+                    &HorVer.rightBottom);
+    setVerticalRegs(HorVer.adjustedY, HorVer.adjustedHeight, timing->equalization, timing->activeLines,
+                timing->preOdd, timing->preEven, timing->postOdd, timing->postEven, HorVer.black);
     OSRestoreInterrupts(enabled);
 }
 
@@ -670,25 +670,25 @@ void VIFlush() {
     int enabled;
     s32 index;
     enabled = OSDisableInterrupts();
-    lbl_803205F8 |= lbl_803205E8;
-    lbl_803205E8 = 0;
-    lbl_80320600 |= lbl_803205F0;
-    while (lbl_803205F0) {
-        index = firstBit(lbl_803205F0);
-        lbl_80303788[index] = lbl_80303710[index];
-        lbl_803205F0 &= ~REGISTER_BIT(index);
+    shdwChangeMode |= changeMode;
+    changeMode = 0;
+    shdwChanged |= changed;
+    while (changed) {
+        index = firstBit(changed);
+        shdwRegs[index] = regs[index];
+        changed &= ~REGISTER_BIT(index);
     }
-    lbl_803205CC = 1;
+    flushFlag = 1;
     OSRestoreInterrupts(enabled);
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 void VISetNextFrameBuffer(void* buffer) {
     int enabled = OSDisableInterrupts();
-    lbl_80303800.buffer = (u32)buffer;
-    lbl_80320610 = 1;
-    setFbbRegs(&lbl_80303800, &lbl_80303800.top, &lbl_80303800.bottom, &lbl_80303800.rightTop,
-                &lbl_80303800.rightBottom);
+    HorVer.buffer = (u32)buffer;
+    FBSet = 1;
+    setFbbRegs(&HorVer, &HorVer.top, &HorVer.bottom, &HorVer.rightTop,
+                &HorVer.rightBottom);
     OSRestoreInterrupts(enabled);
 }
 
@@ -697,15 +697,15 @@ void VISetBlack(s32 black) {
     int enabled;
     VideoTiming* timing;
     enabled = OSDisableInterrupts();
-    lbl_80303800.black = black;
-    timing = lbl_80303800.timing;
-    setVerticalRegs(lbl_80303800.adjustedY, lbl_80303800.height, timing->equalization, timing->activeLines, timing->preOdd,
-                timing->preEven, timing->postOdd, timing->postEven, lbl_80303800.black);
+    HorVer.black = black;
+    timing = HorVer.timing;
+    setVerticalRegs(HorVer.adjustedY, HorVer.height, timing->equalization, timing->activeLines, timing->preOdd,
+                timing->preEven, timing->postOdd, timing->postEven, HorVer.black);
     OSRestoreInterrupts(enabled);
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
-u32 VIGetRetraceCount() { return lbl_803205C8; }
+u32 VIGetRetraceCount() { return retraceCount; }
 
 static inline u32 currentHalfLine() {
     u32 horizontal;
@@ -717,11 +717,11 @@ static inline u32 currentHalfLine() {
         horizontal = videoRegisters[23] & 0x7FFu;
         vertical = videoRegisters[22] & 0x7FFu;
     } while (previous != vertical);
-    return (vertical - 1) * 2 + (horizontal - 1) / lbl_80320608->halfLineWidth;
+    return (vertical - 1) * 2 + (horizontal - 1) / CurrTiming->halfLineWidth;
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
-static u32 getCurrentFieldEvenOdd() { return currentHalfLine() < lbl_80320608->halfLines ? 1 : 0; }
+static u32 getCurrentFieldEvenOdd() { return currentHalfLine() < CurrTiming->halfLines ? 1 : 0; }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 u32 VIGetNextField() {
@@ -730,7 +730,7 @@ u32 VIGetNextField() {
     enabled = OSDisableInterrupts();
     next = getCurrentFieldEvenOdd() ^ 1;
     OSRestoreInterrupts(enabled);
-    return next ^ (lbl_80303800.adjustedY & 1);
+    return next ^ (HorVer.adjustedY & 1);
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -738,7 +738,7 @@ u32 VIGetCurrentLine() {
     u32 halfLine;
     VideoTiming* timing;
     int enabled;
-    timing = lbl_80320608;
+    timing = CurrTiming;
     enabled = OSDisableInterrupts();
     halfLine = currentHalfLine();
     OSRestoreInterrupts(enabled);
@@ -752,7 +752,7 @@ u32 VIGetTvFormat() {
     u32 format;
     int enabled;
     enabled = OSDisableInterrupts();
-    switch (lbl_8032060C) {
+    switch (CurrTvMode) {
     case FORMAT_NTSC:
     case FORMAT_DEBUG:
         format = FORMAT_NTSC;
@@ -763,7 +763,7 @@ u32 VIGetTvFormat() {
         break;
     case FORMAT_MPAL:
     case FORMAT_EURGB60:
-        format = lbl_8032060C;
+        format = CurrTvMode;
         break;
     }
     OSRestoreInterrupts(enabled);

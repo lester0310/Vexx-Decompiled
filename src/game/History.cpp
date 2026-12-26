@@ -16,14 +16,14 @@ int ParseKeyValuePairs(const char* text, int* count, x_std::strings* pairs) __as
 CHistory* Find__10CHistoriesCFPCc(const CHistories* self, const char* name);
 extern const char lbl_80259CF0[] = "";  // the name of an item that has none; the first string of the file in retail
 // Marks in the item names
-extern const char* lbl_802A4A50;
-extern const char* lbl_802A4A54;
-extern const char* lbl_802A4A58;
-extern const char* lbl_802A4A5C;
-const char* lbl_802A4A50 = "(save";
-const char* lbl_802A4A54 = "(persistent)";
-const char* lbl_802A4A58 = "<";
-const char* lbl_802A4A5C = ">";
+extern const char* HISTORY_ITEM_SAVE_STRING;
+extern const char* HISTORY_ITEM_PERSISTENT_STRING;
+extern const char* HISTORY_ITEM_DEFAULT_OPEN_PARENTHESIS;
+extern const char* HISTORY_ITEM_DEFAULT_CLOSE_PARENTHESIS;
+const char* HISTORY_ITEM_SAVE_STRING = "(save";
+const char* HISTORY_ITEM_PERSISTENT_STRING = "(persistent)";
+const char* HISTORY_ITEM_DEFAULT_OPEN_PARENTHESIS = "<";
+const char* HISTORY_ITEM_DEFAULT_CLOSE_PARENTHESIS = ">";
 
 // CHistoryItem::ParseProperty
 int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(CHistoryItem* self, CTextFileParser* parser, const char* historyKey, const char* itemKey) {
@@ -67,16 +67,16 @@ void CHistory::InitializeItemFlags() {
     for (int i = 1; i <= NumberOfItems(); i++) {
         text = ItemName(i);
         text.x_to_lower();
-        if (text.find(lbl_802A4A50, 0) != npos__Q25x_std6string) {
+        if (text.find(HISTORY_ITEM_SAVE_STRING, 0) != npos__Q25x_std6string) {
             SetItemSaveFlag(i);
             savedItems++;
         }
-        if (text.find(lbl_802A4A54, 0) != npos__Q25x_std6string)
+        if (text.find(HISTORY_ITEM_PERSISTENT_STRING, 0) != npos__Q25x_std6string)
             SetItemPersistentFlag(i);
         int value = 0;
-        unsigned int open = text.rfind(lbl_802A4A58, npos__Q25x_std6string);
+        unsigned int open = text.rfind(HISTORY_ITEM_DEFAULT_OPEN_PARENTHESIS, npos__Q25x_std6string);
         if (open != npos__Q25x_std6string) {
-            unsigned int close = text.rfind(lbl_802A4A5C, npos__Q25x_std6string);
+            unsigned int close = text.rfind(HISTORY_ITEM_DEFAULT_CLOSE_PARENTHESIS, npos__Q25x_std6string);
             if (close != npos__Q25x_std6string && open < close - 1) {
                 number = x_std::string(text, open + 1, close - open - 1);
                 value = x_atoi__FPCc(number.c_str());

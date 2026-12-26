@@ -8,16 +8,16 @@ CTreeFileManager* s_Instance;      // the only manager
 
 extern "C" {
 extern void (*_STDIO_Close)(void* file);
-extern double lbl_802A4A30;
-extern int lbl_802A4A38;
-extern int lbl_802A4A3C;
-extern int lbl_802A4A40;
-extern int lbl_802A4A44;
-double lbl_802A4A30 = 0.0;                  // the time when the manager was made
-int lbl_802A4A38 = 0;                       // bytes that were read
-int lbl_802A4A3C = 0;                       // calls of Read
-int lbl_802A4A40 = 0;                       // reads that are larger than the buffer
-int lbl_802A4A44 = 0;                       // times that a buffer was filled
+extern double startTime;
+extern int s_BytesRead;
+extern int s_ReadCalls;
+extern int s_LargeReads;
+extern int s_BufferFills;
+double startTime = 0.0;                  // the time when the manager was made
+int s_BytesRead = 0;                       // bytes that were read
+int s_ReadCalls = 0;                       // calls of Read
+int s_LargeReads = 0;                       // reads that are larger than the buffer
+int s_BufferFills = 0;                       // times that a buffer was filled
 extern const char lbl_80259C34[];           // the report of Read; retail has it after all other strings of the file
 
 double x_GetTime__Fv();
@@ -44,7 +44,7 @@ CTreeFileManager::CTreeFileManager()
     : open(0), close(0), read(0), write(0), flush(0), seek(0), tell(0), endOfFile(0), fileLength(0), readAsync(0), synchronize(0),
       resolveFile(0), fileExists(0), unknown108(0) {
     m_LookOutsideTreeFiles = 1;
-    lbl_802A4A30 = x_GetTime__Fv();
+    startTime = x_GetTime__Fv();
     x_GetIOHandlers(&open, &close, &read, &write, &flush, &seek, &tell, &endOfFile, &fileLength, &readAsync, &synchronize, &resolveFile,
                     &fileExists);
     x_SetIOHandlers(Open__16CTreeFileManagerFPCcPCc, sym_CTreeFileManager_Close, sym_CTreeFileManager_Read, Write__16CTreeFileManagerFPUiPCUci, sym_CTreeFileManager_Flush,
@@ -135,8 +135,8 @@ int ResolveFileInternal__16CTreeFileManagerFPCcPPcPiPib(const char* name, const 
 
 int sym_CTreeFileManager_Read(void* handle, void* buffer, int size) {
     CTreeFileHandle* file = static_cast<CTreeFileHandle*>(handle);
-    lbl_802A4A38 += size;
-    lbl_802A4A3C++;
+    s_BytesRead += size;
+    s_ReadCalls++;
     int count;
     if (file->position + size >= 0) {
         int rest = file->length - file->position;
@@ -170,18 +170,18 @@ int sym_CTreeFileManager_Read(void* handle, void* buffer, int size) {
                 count -= done;
                 if (count == 0)
                     return done;
-                lbl_802A4A44++;
+                s_BufferFills++;
                 if (count < ahead.size) {
                     UNREF__FRCi(s_Instance->seek(file->handle, file->position + file->offset, 0));
                     s_Instance->read(file->handle, ahead.data, ahead.size);
                     file->mustSeek = 1;
                     ahead.position = offset + file->position;
-                    lbl_802A4A3C--;
+                    s_ReadCalls--;
                     return done + sym_CTreeFileManager_Read(file, buffer, count);
                 }
-                x_printf__FPCce(lbl_80259C34, lbl_802A4A38, lbl_802A4A3C,
-                                lbl_802A4A40, lbl_802A4A44);
-                lbl_802A4A40++;
+                x_printf__FPCce(lbl_80259C34, s_BytesRead, s_ReadCalls,
+                                s_LargeReads, s_BufferFills);
+                s_LargeReads++;
                 break;
             }
         }

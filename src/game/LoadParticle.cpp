@@ -311,7 +311,7 @@ extern "C" {
 extern CGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
 extern CDebug lbl_80309C00;
-extern const unsigned long long lbl_80260B00[2];     // number of the default shader
+extern const unsigned long long PARTICLE_SHADER_SUID[2];     // number of the default shader
 extern int (*_STDIO_FileExists)(const char* name);
 extern const char* TEX_DIR;    // folder of the textures
 extern const char* MESH_DIR;    // folder of the meshes
@@ -1716,7 +1716,7 @@ int CLoadParticle::LoadPartDef(CEffectSys& system, char* text, int size, x_std::
 
 int CLoadParticle::GetTexOffDisk(const x_std::string& fileName, int& texture) {
     CMaterialManager* materials = _g_pMaterialManager;
-    int format = materials->table[5].function(reinterpret_cast<char*>(materials) + materials->table[5].adjust, lbl_80260B00[0], 1);
+    int format = materials->table[5].function(reinterpret_cast<char*>(materials) + materials->table[5].adjust, PARTICLE_SHADER_SUID[0], 1);
     texture = _g_pMaterialManager->LoadImageFile(fileName.c_str(), format, 0, 0);
     return texture == -1 ? 0 : 1;
 }

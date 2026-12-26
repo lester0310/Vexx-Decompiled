@@ -45,8 +45,8 @@ void fn_8023B71C(AgeHeap* self);
 void* fn_8023B6F4(AgeHeap* self, const x_std::allocator& alloc);
 void fn_8023B050(AgeHeap* self, unsigned int count);
 void fn_8023AFB4(AgeHeap* self, int flags);
-void fn_8023B7BC(MemoryBlockList* self, MemoryBlock* block);
-void fn_8023B7F0(MemoryBlockList* self, MemoryBlock* block);
+void push_front__15MemoryBlockListFP11MemoryBlock(MemoryBlockList* self, MemoryBlock* block);
+void erase__15MemoryBlockListFP11MemoryBlock(MemoryBlockList* self, MemoryBlock* block);
 void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void* self, const x_std::allocator& alloc);
 void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(void* self);
 void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(void* self, int flags);
@@ -153,7 +153,7 @@ void CMemoryHierarchy::FreeMemory(unsigned int key) {
         aux->FreeMemory(block->handle);
         auxUsed -= block->size;
     }
-    fn_8023B7F0(&blocks, block);
+    erase__15MemoryBlockListFP11MemoryBlock(&blocks, block);
     delete block;
 }
 
@@ -279,7 +279,7 @@ unsigned int CMemoryHierarchy::AllocateMemory(unsigned int size, const char* nam
     mainUsed += size;
     int index = heap->size();
     MemoryBlock* block = new MemoryBlock(MemoryBlockInfo(1, handle, size, index, name, line));
-    fn_8023B7BC(&blocks, block);
+    push_front__15MemoryBlockListFP11MemoryBlock(&blocks, block);
     AgePair entry;
     entry.age = age;
     entry.block = block;

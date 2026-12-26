@@ -16,7 +16,7 @@ static void WriteCallback_8001E9C0(s32 channel, s32 result) {
     CardEntry* dir;
     CardEntry* entry;
     CardFile* file;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result < 0)
         goto error;
     file = card->fileInfo;
@@ -58,7 +58,7 @@ static void EraseCallback_8001EB30(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
     CardFile* file;
-    card = &lbl_80300F00[channel];
+    card = &__CARDBlock[channel];
     if (result < 0)
         goto error;
     file = card->fileInfo;

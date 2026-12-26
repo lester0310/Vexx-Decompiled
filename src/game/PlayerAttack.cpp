@@ -156,7 +156,7 @@ extern const char VexxFireBallAtr__13ResourceNames[];  // the picture of the fir
 
 unsigned char NonCollidingFaceFlags__15CollisionOctreev();
 void SetNonCollidingFaceFlags__15CollisionOctreeUc(unsigned char flags);
-unsigned int Next__6CActorCFv(const CActor*);
+unsigned int OriginatingActorId__9CCreatureCFv(const CActor*);
 CActor* CreateActor__6CLevelCFPCcPCc(CLevel*, const char* className, const char* name);
 void ListCollidingActors(const CLevel*, CActorQuickVector&, const CAttackBox&, int kinds) __asm__("ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi");
 void x_memcpy__FPvPCvi(void* to, const void* from, int size);
@@ -167,7 +167,7 @@ float x_MinAngleDiff__Fff(float, float);
 // Functions of the standard templates
 const float& SmallestFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 const float& LargestFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
-CActor** FindVictim(CActor** first, CActor** last, CActor* const& actor) __asm__("fn_80250748");
+CActor** FindVictim(CActor** first, CActor** last, CActor* const& actor) __asm__("find_PCP6CActor_PC6CActor___5x_stdFPCP6CActorPCP6CActorRCPC6CActor");
 CActor** FindActor(CActor** first, CActor** last, CActor* const& actor) __asm__("findActor");
 }
 
@@ -433,7 +433,7 @@ void CPlayerAttack::ApplyPlayerAttack(CActor& victim, const vector3& position, i
     if (isCreature) {
         if (IsDead(creature)) {
             if (creature->m_id == 0) {
-                _g_JinxedGame->m_values->SetValue(Next__6CActorCFv(creature), *level, 1);
+                _g_JinxedGame->m_values->SetValue(OriginatingActorId__9CCreatureCFv(creature), *level, 1);
             } else {
                 _g_JinxedGame->m_values->SetValue(creature, 1);
             }

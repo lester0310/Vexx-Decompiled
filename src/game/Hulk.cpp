@@ -86,7 +86,7 @@ CHulk::~CHulk() {}
 
 // 0x801D5DA0 (64 bytes)
 int CHulk::ChooseEvadeAnimationOverlay() {
-    return lbl_80284F74[x_rand2__Fii(0, 2)];
+    return lbl_80284F74[x_irand__Fii(0, 2)];
 }
 
 // 0x801D5DE0 (144 bytes)

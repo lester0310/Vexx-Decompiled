@@ -275,8 +275,10 @@ inline CVexxCinemaAI* CVexxCinemaAI::MakeAI(CPlayerObject* player, const vector3
     return ai;
 }
 
+// Name INFERRED (not recovered): describes what the code does.
 DESTRUCTOR(CVexxJumpingCinemaAI)
 
+// Name INFERRED (not recovered): describes what the code does.
 inline CVexxJumpingCinemaAI* CVexxJumpingCinemaAI::MakeAI(CPlayerObject* player, CActor* target) {
     CVexxJumpingCinemaAI* ai = new CVexxJumpingCinemaAI;
     ai->m_body = player;
@@ -291,8 +293,10 @@ inline CVexxJumpingCinemaAI* CVexxJumpingCinemaAI::MakeAI(CPlayerObject* player,
     return ai;
 }
 
+// Name INFERRED (not recovered): describes what the code does.
 DESTRUCTOR(CVexxYabuCinemaAI)
 
+// Name INFERRED (not recovered): describes what the code does.
 inline CVexxYabuCinemaAI* CVexxYabuCinemaAI::MakeAI(CPlayerObject* player, CActor* target) {
     CVexxYabuCinemaAI* ai = new CVexxYabuCinemaAI;
     ai->m_body = player;
