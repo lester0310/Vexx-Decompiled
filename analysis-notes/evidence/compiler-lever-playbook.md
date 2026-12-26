@@ -2650,3 +2650,14 @@ Evidence: `SpawnParticle` of [ParticleContainer](../units/particlecontainer/inde
 | `mr r22,r5; mr r23,r6` in retail, `mr r23,r5; mr r22,r6` in ours, nothing else. `-dl`: the priorities (`refs * log2(refs) * 10000 / live length`, as an integer) are equal | Take the address of the parameters that must lose: `const int& f = flags;`, or pass them to an inline function by `const&`. `gen_mem_addressof` moves such a parameter to a **new pseudo with a higher number**, and in a tie the lowest number goes first. Do it for every parameter that must come after the winner (`flags` alone or `vars` alone changes nothing). A parameter that is a reference itself cannot move: `&matrix` is its value | 4 to 0 |
 
 The code does not change: the address is resolved again before `gcse`. It works only for ties; it does not change references or live lengths.
+
+## The two address registers of a struct copy are swapped (2026-12-26)
+
+Evidence: `Render__7CPortalFR7CCamera` of [Portal](../units/portal/index.md), 26 different to 0 of 1797.
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| The copy loop of a large struct (`m = Product(a, m);`) has source and destination in each other's register (`r6`/`r7`), the rest is equal | Assign through an inline function that takes the **pointer to the destination by reference**: `static inline void AssignTo(matrix4* const& to, const matrix4& from) { *to = from; }`, called with `&m`. A plain reference, a plain pointer or `operator=` changes nothing | 26 to 0 |
+
+The pointer is then an address-taken temporary until after `cse`, so the address is one instruction and one register more when the first scheduler and the allocator count. It is the lever of `PositionOf(const CActor* const&)`
+and of "Two parameters have each other's saved register": **pass an address or a parameter to an inline function by `const&`** when only registers differ. It is cheap to try with `tools/search/variants.py`: one variant for each argument.

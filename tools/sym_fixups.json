@@ -24653,6 +24653,10 @@
  ],
  "Portal.o": [
   [
+   "_7CPortal.m_dynamic_cast_info",
+   "m_dynamic_cast_info__7CPortal"
+  ],
+  [
    "__7CPortalPCcN21P14CPortalManager",
    "__ct__7CPortalFPCcPCcPCcP14CPortalManager"
   ],
