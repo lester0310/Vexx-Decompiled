@@ -2,6 +2,7 @@
 // Range: 0x801AB340 - 0x801ACD80 (6720 bytes, 50 functions). Built with -mps-float.
 //
 // The file name is from the PS2 build. Owns .rodata 0x80280DF0-0x80281010, so all constants must stay literals.
+#pragma implementation "jinxed_camera.hpp"
 #include "game/player.hpp"
 #include "game/camera_math.hpp"
 #include "game/free_follow_camera.hpp"

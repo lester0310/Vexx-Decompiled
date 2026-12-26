@@ -19,6 +19,7 @@ public:
     // 4: the method table
 };
 
+#pragma interface "anim_link_without_table"
 class CAnimLink {
 public:
     enum Order { kSame, kRandom, kInTurn };       // INFERRED: the names

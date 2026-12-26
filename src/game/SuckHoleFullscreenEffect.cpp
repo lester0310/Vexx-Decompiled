@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CSuckHoleFullscreenEffect: the picture is sucked into a point
 // INFERRED: the file name, from the class.
 // Range: 0x8007D2EC - 0x8007DE70.
+#pragma implementation "suck_hole_effect.hpp"
 #include "game/post_effect_and_sound_types.hpp"
 
 #pragma interface

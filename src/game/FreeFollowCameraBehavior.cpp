@@ -1,11 +1,14 @@
 // Vexx (GJXP51) - CFreeFollowCameraBehavior: keeps the camera behind the focus actor
 // Range: 0x8020F0EC - 0x80215604 (25880 bytes, 60 functions). INFERRED: the file name, from the class.
 // Owns .rodata 0x8028A638-0x8028AA08, so the constants must stay literals.
+#pragma implementation "free_follow_camera.hpp"
 #include "game/camera_math.hpp"
 #include "game/free_follow_camera.hpp"
 #include "game/collision_subspace.hpp"
 #include "game/follow_camera_parameters.hpp"
 #include "game/x_vector.hpp"
+// Inline functions of this file are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "free_follow_camera_inlines"
 
 typedef x_std::vector<vector3> PointList;
 typedef x_std::vector<float> DistanceList;

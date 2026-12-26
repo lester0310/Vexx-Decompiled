@@ -29,8 +29,8 @@ struct CProperty {
 
 class CTextFileParser {
 public:
-    CTextFileParser() {}
-    virtual ~CTextFileParser() {}
+    CTextFileParser();
+    virtual ~CTextFileParser();
     virtual const char* FileName() const = 0;
     virtual int IsCompiled() const = 0;
     virtual int IsDone() const = 0;
@@ -95,5 +95,11 @@ public:
     const CProperty* FindProperty(const CProperty* properties);
     int GetProperty(void* object, const CProperty* properties);
 };
+
+// Small functions that are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "property_parser_inlines"
+inline CTextFileParser::CTextFileParser() {}
+inline CTextFileParser::~CTextFileParser() {}
+#pragma interface
 
 #endif

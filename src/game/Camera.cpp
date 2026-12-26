@@ -1,6 +1,8 @@
 // Camera actor, 0x800DCD78 - 0x800DDBA4.
 // INFERRED: the file name, from the class.
 // INFERRED: the member names. The class and most function names come from the PS2 build.
+#pragma implementation "swoosh_particles_types.hpp"
+#pragma implementation "camera_class.hpp"
 #include "game/camera_math.hpp"
 
 extern "C" {

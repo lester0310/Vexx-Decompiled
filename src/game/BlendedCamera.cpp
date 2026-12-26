@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CBlendedCamera: a camera that blends the positions and look-at points that its behaviors ask for
 // INFERRED: the file name, from the class.
 // Range: 0x80113518 - 0x80115CAC (10132 bytes, 34 functions). Built with -mps-float.
+#pragma implementation "blended_camera.hpp"
 #include "game/camera_core.hpp"
 
 // No code of the game reads these

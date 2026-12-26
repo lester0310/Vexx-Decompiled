@@ -14,8 +14,8 @@ public:
     // x_std::vector<CTimedDebugMessage*>
     struct CMessages {
         ~CMessages();  // __dt__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__Fv
-        unsigned int size() const { return (unsigned int)(m_last - m_first); }
-        CTimedDebugMessage*& operator[](unsigned int i) { return m_first[i]; }
+        unsigned int size() const;
+        CTimedDebugMessage*& operator[](unsigned int i);
 
         int m_allocator;
         CTimedDebugMessage** m_first;
@@ -23,5 +23,11 @@ public:
         CTimedDebugMessage** m_end;
     };
 };
+
+// Small functions that are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "timed_debug_message_inlines"
+inline unsigned int CTimedDebugMessage::CMessages::size() const { return (unsigned int)(m_last - m_first); }
+inline CTimedDebugMessage*& CTimedDebugMessage::CMessages::operator[](unsigned int i) { return m_first[i]; }
+#pragma interface
 
 #endif

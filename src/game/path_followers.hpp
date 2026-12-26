@@ -1,6 +1,7 @@
 #ifndef GAME_PATH_FOLLOWERS_HPP
 #define GAME_PATH_FOLLOWERS_HPP
-#pragma interface
+// The helper types come first. Their small functions are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "path_followers_helpers"
 
 // Paths and the objects that move an actor along a path. Class names and most function names come from the PS2 build.
 // Include camera_behaviors.hpp or camera.hpp first: the files have different forms of CActor.
@@ -55,26 +56,13 @@ public:
     int m_isAbsolute;  // 60: the positions are in the level, not relative to the start
 };
 
+// PathFollower.cpp writes the method tables of the followers.
+#pragma interface
 class CPathFollower {
 public:
     // From the memory of the game, but its destructor gives it back with the ordinary delete.
     static void* operator new(unsigned int size) __asm__("__nw__19CGameClassAllocatorUi");
-    CPathFollower() {
-        m_time = 0.0f;
-        m_path = 0;
-        m_isForward = 1;
-        m_stopNode = -1;
-        m_isStopped = 0;
-        m_isPaused = 0;
-        m_startNode = -1;
-        m_node = -1;
-        m_leftNode = -1;
-        m_isAtEnd = 0;
-        SetAllParts(m_offset, 0.0f);
-        m_isTimeSet = 0;
-        m_isAtStopNode = 0;
-        m_isJump = 0;
-    }
+    CPathFollower();
     virtual ~CPathFollower();                                                  // 1
     virtual void DoActions(int actions, int node);                             // 2
     virtual void Stop();                                                       // 3
@@ -99,34 +87,18 @@ public:
     virtual void AdvanceActor(CActor& actor, float dt, const vector3* offset) = 0; // 22
     virtual float CheckAdvanceTime(float dt);                                  // 23
 
-    int ParseBaseProperty(CTextFileParser& parser);
+    inline int ParseBaseProperty(CTextFileParser& parser);
     int NextNode() const;
     void GetSurroundingNodes(int& before, int& after) const;
     void AdvanceTime(float dt);
     float TimeUntilStoppedByTarget(float dt) const;
 
-    int FirstNode() const {
-        int node = -1;
-        if (m_path)
-            node = 0;
-        return node;
-    }
-    int LastNode() const { return m_path ? m_path->LastIndex() : -1; }
-    int IsStopped() const { return m_isStopped; }
-    int IsPaused() const { return m_isPaused; }
-    float TimeAfter(float dt) const {
-        float time = m_time;
-        return !m_isForward ? time - dt : time + dt;
-    }
-    void NextPosition(float dt, vector3* position, quaternion* rotation, vector3* scale) const {
-        if (m_path) {
-            m_path->GetNextPosition(TimeAfter(dt), position, rotation, scale);
-            if (position) {
-                const vector3& offset = m_offset;
-                *position += offset;
-            }
-        }
-    }
+    int FirstNode() const;
+    int LastNode() const;
+    int IsStopped() const;
+    int IsPaused() const;
+    float TimeAfter(float dt) const;
+    void NextPosition(float dt, vector3* position, quaternion* rotation, vector3* scale) const;
 
     CBasePath* m_path;            // 0
     float m_time;                 // 4
@@ -178,5 +150,47 @@ public:
     float m_push;           // 92
     int m_doesWarpBack;     // 96
 };
+
+// Small functions that are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "path_followers_inlines"
+inline CPathFollower::CPathFollower() {
+    m_time = 0.0f;
+    m_path = 0;
+    m_isForward = 1;
+    m_stopNode = -1;
+    m_isStopped = 0;
+    m_isPaused = 0;
+    m_startNode = -1;
+    m_node = -1;
+    m_leftNode = -1;
+    m_isAtEnd = 0;
+    SetAllParts(m_offset, 0.0f);
+    m_isTimeSet = 0;
+    m_isAtStopNode = 0;
+    m_isJump = 0;
+}
+inline int CPathFollower::FirstNode() const {
+    int node = -1;
+    if (m_path)
+        node = 0;
+    return node;
+}
+inline int CPathFollower::LastNode() const { return m_path ? m_path->LastIndex() : -1; }
+inline int CPathFollower::IsStopped() const { return m_isStopped; }
+inline int CPathFollower::IsPaused() const { return m_isPaused; }
+inline float CPathFollower::TimeAfter(float dt) const {
+    float time = m_time;
+    return !m_isForward ? time - dt : time + dt;
+}
+inline void CPathFollower::NextPosition(float dt, vector3* position, quaternion* rotation, vector3* scale) const {
+    if (m_path) {
+        m_path->GetNextPosition(TimeAfter(dt), position, rotation, scale);
+        if (position) {
+            const vector3& offset = m_offset;
+            *position += offset;
+        }
+    }
+}
+#pragma interface
 
 #endif

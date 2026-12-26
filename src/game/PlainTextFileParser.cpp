@@ -1,6 +1,11 @@
 // Vexx (GJXP51) - the readers of text files: CTextFileParser, CPlainTextFileParser and CCompiledTextFileParser
 // Range: 0x800B69FC - 0x800BA00C (13840 bytes, 134 functions). INFERRED: the file name, from the class.
 // Owns .rodata 0x8026742C-0x80267524. The method names and argument types are from the PS2 release.
+#pragma implementation "text_file_parser.hpp"
+#pragma implementation "history_types.hpp"
+#pragma implementation "materials_paths_types.hpp"
+#pragma implementation "scene_materials_types.hpp"
+#pragma implementation "property_parser.hpp"
 #include "game/text_file_parser.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

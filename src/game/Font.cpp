@@ -260,6 +260,7 @@ public:
 };
 
 // The method table is in another place in retail, so the class itself is only an interface here.
+#pragma implementation
 #pragma interface
 
 class CFont {

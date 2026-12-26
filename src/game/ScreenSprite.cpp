@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CScreenSprite: a picture at a place of the screen
 // INFERRED: the file name, from the class.
 // Range: 0x8012F758 - 0x8013031C (3012 bytes, 15 functions). Built with -mps-float.
+#pragma implementation "screen_sprite.hpp"
 #include "game/camera.hpp"
 #include "game/render_counter.hpp"
 #include "game/screen_sprite.hpp"

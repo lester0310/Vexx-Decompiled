@@ -70,3 +70,20 @@ The tables that are left need work on the class first, or an exception for a spa
 
 Then five more: `Hulk`, `Podling`, `Rex` and `Flymbee` (two). Retail keeps their constructors, so an ordinary destructor is enough and nothing is removed. 89 tables in 45 files are linked from our source.
 The rest still needs work: the files with a private struct in place of the class (`Light`, `Prop`, `LoadingScreen`, `StreamingVideoManager` and others) need the class first, and `BoulderDasher`, `Krunk`, `Moddax`, `Puggle` and `Whisper` leave a constructor copy that retail does not have (no approval for these).
+
+## 24 more files: real classes that did not write their table (same day)
+
+Many files were on real classes already, but `#pragma interface` kept the compiler from writing the table. Now `X.cpp` has `#pragma implementation "x.hpp"` and the header keeps `#pragma interface`.
+102 tables in 24 files: `PredefinedLinkEvents` (71), `SkyBackdrops` (6), `PlainTextFileParser` (3), `PathFollower` (2), all cameras and their behaviors, `Behaviour`, `Fog`, `Font`, `Inventory`, `JinxedLevel`,
+`LinkEvent`, `MotionBlurFullscreenEffect`, `ScreenSprite`, `ShardPickup`, `SuckHoleFullscreenEffect`, `TimedDebugMessage`, `WaterActor`, `pickup`.
+
+- **Several tables in one unit:** tables that follow each other in retail may name the same `X_table.o` in `sym_fixups.json`. `symfix.py` checks each one, checks that there is no gap, and joins them (`join_tables`).
+- **Extra copies of small functions:** after `#pragma implementation` the compiler writes a copy of every inline function of that header. Retail has no copy of those that are only used in place. Move their bodies behind the class,
+  after `#pragma interface "x_inlines"` (any name that no file implements), and end with `#pragma interface`. In a `.cpp`, the same line after the last include does it for the inline functions of the file. No code changes.
+- **Two classes in one header** that different files write: give each a header of its own (`blended_camera.hpp`, `shard_pickup.hpp`, `link_event_helpers.hpp`).
+- **A destructor that the class does not mention** gives a separate copy (`.gnu.linkonce.t`) that retail keeps elsewhere: declare `virtual ~X();`.
+- **The comparison finds missing methods:** `CJinxedLevel` has its own `Render` and six more; they were plain functions that the class did not declare. They are methods now.
+
+Still to do. The file writes its table by hand (`__vt__...` stored in a constructor): `Region`, `PredefinedLinkCauses` (27 tables), `PredefinedLinkConditionals`, `PostEffectLinkEvents`, `Game`, `Light`, `LoadingScreen`,
+`SpringManager`, `StarField`, `StaticMeshBase`, `Widget`, `AlphaManager`. A private copy of a class: `LightningBolt`, `Portal`, the three behaviours. Missing methods in the class: `CAnimLinkToken` (`Init`, `AddLink`).
+Extra copies: `ItemObject`, `PostProcessing`, `Material`, `NavLink`, `DynamicMesh`.

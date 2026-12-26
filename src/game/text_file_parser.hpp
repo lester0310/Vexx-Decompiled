@@ -165,16 +165,10 @@ public:
     void SavePosition(CPosition& position) const;
     void RestorePosition(const CPosition& position);
 
-    void Save(CPosition& position) const {
-        position.line = file->line;
-        position.offset = file->GetPosition();
-    }
-    void Restore(const CPosition& position) {
-        file->Skip(position.offset - file->GetPosition());
-        file->line = position.line;
-    }
-    bool HasFile() const { return file != 0; }
-    const CTextFile::tokentype& Token() const { return token; }
+    void Save(CPosition& position) const;
+    void Restore(const CPosition& position);
+    bool HasFile() const;
+    const CTextFile::tokentype& Token() const;
 };
 
 class CCompiledTextFileParser : public CTextFileParser {
@@ -238,12 +232,28 @@ public:
     virtual void SavePosition();
     virtual void RestorePosition();
 
-    void Reset() {
-        data = 0;
-        dataLength = 0;
-        started = 0;
-    }
-    bool HasStream() const { return data && dataLength; }
+    void Reset();
+    bool HasStream() const;
 };
+
+// Small functions that are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "text_file_parser_inlines"
+inline void CPlainTextFileParser::Save(CPosition& position) const {
+    position.line = file->line;
+    position.offset = file->GetPosition();
+}
+inline void CPlainTextFileParser::Restore(const CPosition& position) {
+    file->Skip(position.offset - file->GetPosition());
+    file->line = position.line;
+}
+inline bool CPlainTextFileParser::HasFile() const { return file != 0; }
+inline const CTextFile::tokentype& CPlainTextFileParser::Token() const { return token; }
+inline void CCompiledTextFileParser::Reset() {
+    data = 0;
+    dataLength = 0;
+    started = 0;
+}
+inline bool CCompiledTextFileParser::HasStream() const { return data && dataLength; }
+#pragma interface
 
 #endif

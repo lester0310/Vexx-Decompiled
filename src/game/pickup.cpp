@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - CPickup: an actor that can be picked up
 // Range: 0x800E24D8 - 0x800E25E4. Class and method names are from the PS2 build.
+#pragma implementation "pickup.hpp"
 #include "game/pickup.hpp"
 #include "game/property_parser.hpp"
 

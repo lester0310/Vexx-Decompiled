@@ -2900,7 +2900,9 @@
   ],
   [
    "_vt.5CFont",
-   "__vt__5CFont"
+   "__vt__5CFont",
+   "unit_vtable",
+   "Font_table.o"
   ],
   [
    "resize__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FUiQ25CFont6CEntry",
@@ -5628,7 +5630,9 @@
   ],
   [
    "_vt.13CScreenSprite",
-   "__vt__13CScreenSprite"
+   "__vt__13CScreenSprite",
+   "unit_vtable",
+   "ScreenSprite_table.o"
   ],
   [
    "_._Q213CScreenSprite9CTextures",
@@ -8200,11 +8204,17 @@
   ],
   [
    "_vt.11CFogManager",
-   "__vt__11CFogManager"
+   "__vt__11CFogManager",
+   "unit_vtable",
+   "Fog_table.o"
   ],
   [
    "_4CFog.MemberProperties",
    "MemberProperties__4CFog"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
   ]
  ],
  "simple_particle.o": [
@@ -8603,7 +8613,9 @@
   ],
   [
    "_vt.12CJinxedLevel",
-   "__vt__12CJinxedLevel"
+   "__vt__12CJinxedLevel",
+   "unit_vtable",
+   "JinxedLevel_table.o"
   ],
   [
    "SetState__6CLeveli",
@@ -8616,6 +8628,82 @@
   [
    "max_i___5x_stdFRCiRCi",
    "max<i>__5x_stdFRCiRCi"
+  ],
+  [
+   "Reload__6CLeveli",
+   "Reload__12CJinxedLevelFv"
+  ],
+  [
+   "Setup__6CLevel",
+   "Setup__12CJinxedLevelFv"
+  ],
+  [
+   "InitializeParticleSystem__6CLevel",
+   "InitializeParticleSystem__6CLevelFv"
+  ],
+  [
+   "EnableParticleSystem__6CLevel",
+   "EnableParticleSystem__12CJinxedLevelFv"
+  ],
+  [
+   "Update__6CLevelf",
+   "Update__12CJinxedLevelFf"
+  ],
+  [
+   "PrepareForPlayerEntry__6CLeveli",
+   "PrepareForPlayerEntry__12CJinxedLevelFi"
+  ],
+  [
+   "fn_80052638__6CLevelP6CActorPCc",
+   "fn_80157B64"
+  ],
+  [
+   "Render__6CLevelP7CCamera",
+   "Render__6CLevelFP7CCamera"
+  ],
+  [
+   "RenderOverlays__6CLevelP7CCamera",
+   "CLevel::RenderOverlays"
+  ],
+  [
+   "HandleEndOfVideoStream__6CLevel",
+   "HandleEndOfVideoStream__6CLevelFv"
+  ],
+  [
+   "Print__C6CLevelPCcii",
+   "Print__6CLevelCFPCcii"
+  ],
+  [
+   "ParseProperty__6CLevelR15CTextFileParser",
+   "ParseProperty__6CLevelFR15CTextFileParser"
+  ],
+  [
+   "Reload__12CJinxedLeveli",
+   "Reload__12CJinxedLevelFv"
+  ],
+  [
+   "Setup__12CJinxedLevel",
+   "Setup__12CJinxedLevelFv"
+  ],
+  [
+   "EnableParticleSystem__12CJinxedLevel",
+   "EnableParticleSystem__12CJinxedLevelFv"
+  ],
+  [
+   "Update__12CJinxedLevelf",
+   "Update__12CJinxedLevelFf"
+  ],
+  [
+   "PrepareForPlayerEntry__12CJinxedLeveli",
+   "PrepareForPlayerEntry__12CJinxedLevelFi"
+  ],
+  [
+   "fn_80052638__12CJinxedLevelP6CActorPCc",
+   "fn_80157B64"
+  ],
+  [
+   "Render__12CJinxedLevel",
+   "Render__12CJinxedLevelFv"
   ]
  ],
  "JinxedGame.o": [
@@ -12190,7 +12278,9 @@
   ],
   [
    "_vt.10CInventory",
-   "__vt__10CInventory"
+   "__vt__10CInventory",
+   "unit_vtable",
+   "Inventory_table.o"
   ],
   [
    "resize__Q25x_std62vector_14CInventoryItem_Q25x_std27allocator_14CInventoryItem__FUi14CInventoryItem",
@@ -13807,7 +13897,17 @@
   ],
   [
    "_vt.27CMotionBlurFullscreenEffect",
-   "__vt__27CMotionBlurFullscreenEffect"
+   "__vt__27CMotionBlurFullscreenEffect",
+   "unit_vtable",
+   "MotionBlurFullscreenEffect_table.o"
+  ],
+  [
+   "PostRenderAfterOverlays__7CEffect",
+   "PostRenderAfterOverlays__Q215CPostProcessing7CEffectFv"
+  ],
+  [
+   "DisplayAfterOverlays__17CFullscreenEffect",
+   "DisplayAfterOverlays__Q215CPostProcessing17CFullscreenEffectFv"
   ]
  ],
  "PostEffects.o": [
@@ -14740,11 +14840,365 @@
   ],
   [
    "_vt.15CCameraBehavior",
-   "__vt__15CCameraBehavior"
+   "__vt__15CCameraBehavior",
+   "unit_vtable",
+   "CameraBehavior_table.o"
   ],
   [
    "DisableNoCameraCollisionFaceFlags__15CCameraBehavior",
    "DisableNoCameraCollisionFaceFlags__15CCameraBehaviorFv"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__6CActor",
+   "Render__6CActorFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "_._15CCameraBehavior",
+   "__dt__15CCameraBehaviorFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
   ]
  ],
  "BlendedCamera.o": [
@@ -14978,7 +15432,9 @@
   ],
   [
    "_vt.14CBlendedCamera",
-   "__vt__14CBlendedCamera"
+   "__vt__14CBlendedCamera",
+   "unit_vtable",
+   "BlendedCamera_table.o"
   ],
   [
    "GetNextLookAtPosition__14CBlendedCamera",
@@ -14999,6 +15455,382 @@
   [
    "clear__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__Fv",
    "clear__Q25x_std108vector<Q214CBlendedCamera19CCameraBlendedPoint,Q25x_std50allocator<Q214CBlendedCamera19CCameraBlendedPoint>>Fv"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "ParseProperty__6CActorR15CTextFileParser",
+   "ParseProperty__6CActorFR15CTextFileParser"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C7CCameraPC7matrix4",
+   "RecomputeMatrices__7CCameraCFPC7matrix4"
+  ],
+  [
+   "HandleLevelPreRender__7CCamera",
+   "HandleLevelPreRender__7CCameraFv"
+  ],
+  [
+   "HandleLevelPostRender__7CCamera",
+   "HandleLevelPostRender__7CCameraFv"
+  ],
+  [
+   "ActorCrossedPortal__7CCameraP6CActorP7CPortalT1",
+   "ActorCrossedPortal__7CCameraFP6CActorP7CPortalP6CActor"
   ]
  ],
  "TurnBehaviour.o": [
@@ -15168,11 +16000,15 @@
   ],
   [
    "_vt.13CPathFollower",
-   "__vt__13CPathFollower"
+   "__vt__13CPathFollower",
+   "unit_vtable",
+   "PathFollower_table.o"
   ],
   [
    "_vt.20CPrecisePathFollower",
-   "__vt__20CPrecisePathFollower"
+   "__vt__20CPrecisePathFollower",
+   "unit_vtable",
+   "PathFollower_table.o"
   ],
   [
    "DoActions__13CPathFollowerii",
@@ -15321,6 +16157,14 @@
   [
    "AdvanceActor__20CPrecisePathFollowerR6CActorfPC7vector3",
    "Advance__20CPrecisePathFollowerFR6CActorfPC7vector3"
+  ],
+  [
+   "_._20CPrecisePathFollower",
+   "__dt__20CPrecisePathFollowerFv"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
   ]
  ],
  "PlatformBehaviour.o": [
@@ -19292,7 +20136,9 @@
   ],
   [
    "_vt.10CLinkEvent",
-   "__vt__10CLinkEvent"
+   "__vt__10CLinkEvent",
+   "unit_vtable",
+   "LinkEvent_table.o"
   ],
   [
    "clear__18CPendingLinkEvents",
@@ -21803,7 +22649,381 @@
   ],
   [
    "_vt.11CWaterActor",
-   "__vt__11CWaterActor"
+   "__vt__11CWaterActor",
+   "unit_vtable",
+   "WaterActor_table.o"
+  ],
+  [
+   "dynamic_cast_info__C11CWaterActor",
+   "dynamic_cast_info__11CWaterActorCFv"
+  ],
+  [
+   "Update__6CActorf",
+   "Update__6CActorFf"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__6CActor",
+   "Render__6CActorFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
   ]
  ],
  "platform_boot_hardware_init_suite.o": [
@@ -23435,11 +24655,401 @@
   ],
   [
    "_vt.18CThirdPersonCamera",
-   "__vt__18CThirdPersonCamera"
+   "__vt__18CThirdPersonCamera",
+   "unit_vtable",
+   "ThirdPersonCamera_table.o"
   ],
   [
    "_14CBlendedCamera.m_dynamic_cast_info",
    "m_dynamic_cast_info__14CBlendedCamera"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__14CBlendedCamera",
+   "Render__14CBlendedCameraFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__14CBlendedCameraR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__14CBlendedCameraFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "ParseProperty__6CActorR15CTextFileParser",
+   "ParseProperty__6CActorFR15CTextFileParser"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C7CCameraPC7matrix4",
+   "RecomputeMatrices__7CCameraCFPC7matrix4"
+  ],
+  [
+   "HandleLevelPreRender__7CCamera",
+   "HandleLevelPreRender__7CCameraFv"
+  ],
+  [
+   "HandleLevelPostRender__7CCamera",
+   "HandleLevelPostRender__7CCameraFv"
+  ],
+  [
+   "CurrentRoll__C14CBlendedCamera",
+   "CurrentRoll__14CBlendedCameraCFv"
+  ],
+  [
+   "SetCameraPosition__14CBlendedCameraG7vector3",
+   "SetCameraPosition__14CBlendedCameraF7vector3"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
   ]
  ],
  "Camera.o": [
@@ -23449,7 +25059,9 @@
   ],
   [
    "_vt.7CCamera",
-   "__vt__7CCamera"
+   "__vt__7CCamera",
+   "unit_vtable",
+   "Camera_table.o"
   ],
   [
    "ActorCrossedPortal__7CCameraP6CActorP7CPortalT1",
@@ -23542,12 +25154,386 @@
   [
    "dynamic_cast_info__C7CCamera",
    "dynamic_cast_info__7CCameraCFv"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__6CActor",
+   "Render__6CActorFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "ParseProperty__6CActorR15CTextFileParser",
+   "ParseProperty__6CActorFR15CTextFileParser"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Setup__6CActor",
+   "Setup__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
   ]
  ],
  "JinxedCamera.o": [
   [
    "_vt.13CJinxedCamera",
-   "__vt__13CJinxedCamera"
+   "__vt__13CJinxedCamera",
+   "unit_vtable",
+   "JinxedCamera_table.o"
   ],
   [
    "__28CJinxedCameraJoystickHandler",
@@ -24014,6 +26000,378 @@
   [
    "__nw__25CFreeFollowCameraBehaviorUi",
    "__nw__25CFreeFollowCameraBehaviorFUi"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__14CBlendedCameraR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__14CBlendedCameraFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "ParseProperty__6CActorR15CTextFileParser",
+   "ParseProperty__6CActorFR15CTextFileParser"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C7CCameraPC7matrix4",
+   "RecomputeMatrices__7CCameraCFPC7matrix4"
+  ],
+  [
+   "HandleLevelPreRender__7CCamera",
+   "HandleLevelPreRender__7CCameraFv"
+  ],
+  [
+   "HandleLevelPostRender__7CCamera",
+   "HandleLevelPostRender__7CCameraFv"
+  ],
+  [
+   "ActorCrossedPortal__18CThirdPersonCameraP6CActorP7CPortalT1",
+   "ActorCrossedPortal__18CThirdPersonCameraFP6CActorP7CPortalP6CActor"
+  ],
+  [
+   "CurrentRoll__C14CBlendedCamera",
+   "CurrentRoll__14CBlendedCameraCFv"
+  ],
+  [
+   "UserTakingControlOfCamera__18CThirdPersonCamera",
+   "UserTakingControlOfCamera__18CThirdPersonCameraFv"
+  ],
+  [
+   "SetCameraPosition__14CBlendedCameraG7vector3",
+   "SetCameraPosition__14CBlendedCameraF7vector3"
   ]
  ],
  "MiniGameCameraBehavior.o": [
@@ -24047,7 +26405,9 @@
   ],
   [
    "_vt.23CMiniGameCameraBehavior",
-   "__vt__23CMiniGameCameraBehavior"
+   "__vt__23CMiniGameCameraBehavior",
+   "unit_vtable",
+   "MiniGameCameraBehavior_table.o"
   ],
   [
    "_vt.15CCameraBehavior",
@@ -24196,6 +26556,394 @@
   [
    "_15CCameraBehavior.m_dynamic_cast_info",
    "m_dynamic_cast_info__15CCameraBehavior"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__6CActor",
+   "Render__6CActorFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "ParseProperty__15CCameraBehaviorR15CTextFileParser",
+   "ParseProperty__15CCameraBehaviorFR15CTextFileParser"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__15CCameraBehaviorP6CActoriPCvT3",
+   "HandleMessage__15CCameraBehaviorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__15CCameraBehavior",
+   "End__15CCameraBehaviorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C15CCameraBehavior",
+   "Strength__15CCameraBehaviorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__15CCameraBehavior",
+   "TurnOff__15CCameraBehaviorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
+  ],
+  [
+   "HandleUserControlEnds__15CCameraBehavior",
+   "HandleUserControlEnds__15CCameraBehaviorFv"
+  ],
+  [
+   "IsInactive__C15CCameraBehavior",
+   "IsInactive__15CCameraBehaviorCFv"
+  ],
+  [
+   "IsTurningOff__C15CCameraBehavior",
+   "IsTurningOff__15CCameraBehaviorCFv"
+  ],
+  [
+   "IsTurningOn__C15CCameraBehavior",
+   "IsTurningOn__15CCameraBehaviorCFv"
+  ],
+  [
+   "IsScriptedBehavior__15CCameraBehavior",
+   "IsScriptedBehavior__15CCameraBehaviorFv"
   ]
  ],
  "CameraParms.o": [
@@ -46146,11 +48894,15 @@
   ],
   [
    "_vt.15CTextFileParser",
-   "__vt__15CTextFileParser"
+   "__vt__15CTextFileParser",
+   "unit_vtable",
+   "PlainTextFileParser_table.o"
   ],
   [
    "_vt.20CPlainTextFileParser",
-   "__vt__20CPlainTextFileParser"
+   "__vt__20CPlainTextFileParser",
+   "unit_vtable",
+   "PlainTextFileParser_table.o"
   ],
   [
    "SavePosition__20CPlainTextFileParser",
@@ -46334,7 +49086,9 @@
   ],
   [
    "_vt.23CCompiledTextFileParser",
-   "__vt__23CCompiledTextFileParser"
+   "__vt__23CCompiledTextFileParser",
+   "unit_vtable",
+   "PlainTextFileParser_table.o"
   ],
   [
    "Get__C17CCompiledTextPartR7vector4i",
@@ -46403,6 +49157,14 @@
   [
    "GetNext__C17CCompiledTextPartRQ25x_std6stringRi",
    "GetNext__17CCompiledTextPartCFRQ25x_std6stringRi"
+  ],
+  [
+   "_._15CTextFileParser",
+   "__dt__15CTextFileParserFv"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
   ]
  ],
  "LoadingScreen.o": [
@@ -62951,7 +65713,9 @@
   ],
   [
    "_vt.10CBehaviour",
-   "__vt__10CBehaviour"
+   "__vt__10CBehaviour",
+   "unit_vtable",
+   "Behaviour_table.o"
   ],
   [
    "_._13BehaviourList",
@@ -68257,7 +71021,9 @@
   ],
   [
    "_vt.25CSuckHoleFullscreenEffect",
-   "__vt__25CSuckHoleFullscreenEffect"
+   "__vt__25CSuckHoleFullscreenEffect",
+   "unit_vtable",
+   "SuckHoleFullscreenEffect_table.o"
   ],
   [
    "PreRender__25CSuckHoleFullscreenEffect",
@@ -68294,6 +71060,14 @@
   [
    "__25CSuckHoleFullscreenEffectff",
    "__ct__25CSuckHoleFullscreenEffectFff"
+  ],
+  [
+   "PostRenderAfterOverlays__7CEffect",
+   "PostRenderAfterOverlays__Q215CPostProcessing7CEffectFv"
+  ],
+  [
+   "DisplayAfterOverlays__17CFullscreenEffect",
+   "DisplayAfterOverlays__Q215CPostProcessing17CFullscreenEffectFv"
   ]
  ],
  "WaterWarpFullscreenEffect.o": [
@@ -70856,7 +73630,9 @@
   ],
   [
    "_vt.18CTimedDebugMessage",
-   "__vt__18CTimedDebugMessage"
+   "__vt__18CTimedDebugMessage",
+   "unit_vtable",
+   "TimedDebugMessage_table.o"
   ],
   [
    "SetTimer__6CActorf",
@@ -70889,6 +73665,438 @@
   [
    "find_PP7CWidget_P18CTimedDebugMessage___5x_stdFPP7CWidgetPP7CWidgetRCP18CTimedDebugMessage",
    "find<PP7CWidget,P18CTimedDebugMessage>__5x_stdFPP7CWidgetPP7CWidgetRCP18CTimedDebugMessage"
+  ],
+  [
+   "dynamic_cast_info__C7CWidget",
+   "dynamic_cast_info__7CWidgetCFv"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__7CWidget",
+   "Render__7CWidgetFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "ParseProperty__7CWidgetR15CTextFileParser",
+   "CWidget::ParseProperty"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Setup__7CWidget",
+   "Setup__7CWidgetFv"
+  ],
+  [
+   "Begin__7CWidget",
+   "Begin__7CWidgetFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__7CWidget",
+   "CWidget::End"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
+  ],
+  [
+   "HandleUp__7CWidget",
+   "HandleUp__7CWidgetFv"
+  ],
+  [
+   "HandleDown__7CWidget",
+   "HandleDown__7CWidgetFv"
+  ],
+  [
+   "HandleLeft__7CWidget",
+   "HandleLeft__7CWidgetFv"
+  ],
+  [
+   "HandleRight__7CWidget",
+   "HandleRight__7CWidgetFv"
+  ],
+  [
+   "HandleAccept__7CWidget",
+   "HandleAccept__7CWidgetFv"
+  ],
+  [
+   "HandleSelect__7CWidget",
+   "HandleSelect__17CCommonSelectMenuFv"
+  ],
+  [
+   "HandleStart__7CWidget",
+   "HandleStart__7CWidgetFv"
+  ],
+  [
+   "HandleCancel__7CWidget",
+   "HandleCancel__17CCommonSelectMenuFv"
+  ],
+  [
+   "HandleQuit__7CWidget",
+   "HandleQuit__7CWidgetFv"
+  ],
+  [
+   "HandleButtonsJustPressed__7CWidgetUiUi",
+   "HandleButtonsJustPressed__7CWidgetFUiUi"
+  ],
+  [
+   "HandleButtonsJustReleased__7CWidgetUiUi",
+   "HandleButtonsJustReleased__7CWidgetFUiUi"
+  ],
+  [
+   "HandleGotFocus__7CWidget",
+   "HandleGotFocus__7CWidgetFv"
+  ],
+  [
+   "HandleLosingFocus__7CWidget",
+   "HandleLosingFocus__7CWidgetFv"
+  ],
+  [
+   "Finalize__7CWidget",
+   "Finalize__7CWidgetFv"
   ]
  ],
  "SkyBackdrops.o": [
@@ -70898,7 +74106,9 @@
   ],
   [
    "_vt.13CAsteroidBelt",
-   "__vt__13CAsteroidBelt"
+   "__vt__13CAsteroidBelt",
+   "unit_vtable",
+   "SkyBackdrops_table.o"
   ],
   [
    "Initialize__13CAsteroidBelt",
@@ -70914,7 +74124,9 @@
   ],
   [
    "_vt.14CCentralIsland",
-   "__vt__14CCentralIsland"
+   "__vt__14CCentralIsland",
+   "unit_vtable",
+   "SkyBackdrops_table.o"
   ],
   [
    "Initialize__14CCentralIsland",
@@ -70926,7 +74138,9 @@
   ],
   [
    "_vt.7CClouds",
-   "__vt__7CClouds"
+   "__vt__7CClouds",
+   "unit_vtable",
+   "SkyBackdrops_table.o"
   ],
   [
    "Initialize__7CClouds",
@@ -70942,7 +74156,9 @@
   ],
   [
    "_vt.24CInitialPositionBackDrop",
-   "__vt__24CInitialPositionBackDrop"
+   "__vt__24CInitialPositionBackDrop",
+   "unit_vtable",
+   "SkyBackdrops_table.o"
   ],
   [
    "Setup__24CInitialPositionBackDrop",
@@ -70962,7 +74178,9 @@
   ],
   [
    "_vt.7CMeteor",
-   "__vt__7CMeteor"
+   "__vt__7CMeteor",
+   "unit_vtable",
+   "SkyBackdrops_table.o"
   ],
   [
    "Initialize__7CMeteor",
@@ -70974,7 +74192,9 @@
   ],
   [
    "_vt.12COuterIsland",
-   "__vt__12COuterIsland"
+   "__vt__12COuterIsland",
+   "unit_vtable",
+   "SkyBackdrops_table.o"
   ],
   [
    "Initialize__12COuterIsland",
@@ -70987,6 +74207,410 @@
   [
    "SetPosition__6CActorRC7vector3",
    "SetPosition__6CActorFRC7vector3"
+  ],
+  [
+   "dynamic_cast_info__C6CActor",
+   "dynamic_cast_info__6CActorCFv"
+  ],
+  [
+   "Update__6CActorf",
+   "Update__6CActorFf"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__9CBackdrop",
+   "Render__9CBackdropFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "ParseProperty__6CActorR15CTextFileParser",
+   "ParseProperty__6CActorFR15CTextFileParser"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "_._12COuterIsland",
+   "__dt__12COuterIslandFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
+  ],
+  [
+   "_._7CMeteor",
+   "__dt__7CMeteorFv"
+  ],
+  [
+   "_._7CClouds",
+   "__dt__7CCloudsFv"
+  ],
+  [
+   "_._14CCentralIsland",
+   "__dt__14CCentralIslandFv"
+  ],
+  [
+   "_._13CAsteroidBelt",
+   "__dt__13CAsteroidBeltFv"
+  ],
+  [
+   "_._24CInitialPositionBackDrop",
+   "__dt__24CInitialPositionBackDropFv"
   ]
  ],
  "GameMaterial.o": [
@@ -71061,7 +74685,9 @@
   ],
   [
    "_vt.12CShardPickup",
-   "__vt__12CShardPickup"
+   "__vt__12CShardPickup",
+   "unit_vtable",
+   "ShardPickup_table.o"
   ],
   [
    "_._12CShardPickup",
@@ -71090,6 +74716,382 @@
   [
    "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
    "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "dynamic_cast_info__C6CActor",
+   "dynamic_cast_info__6CActorCFv"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__6CActor",
+   "Render__6CActorFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "ParseProperty__7CPickupR15CTextFileParser",
+   "ParseProperty__7CPickupFR15CTextFileParser"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Setup__6CActor",
+   "Setup__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
   ]
  ],
  "pickup.o": [
@@ -71111,7 +75113,9 @@
   ],
   [
    "_vt.7CPickup",
-   "__vt__7CPickup"
+   "__vt__7CPickup",
+   "unit_vtable",
+   "pickup_table.o"
   ],
   [
    "Initialize__7CPickup",
@@ -71128,6 +75132,390 @@
   [
    "ParseProperty__6CActorR15CTextFileParser",
    "ParseProperty__6CActorFR15CTextFileParser"
+  ],
+  [
+   "dynamic_cast_info__C6CActor",
+   "dynamic_cast_info__6CActorCFv"
+  ],
+  [
+   "Update__6CActorf",
+   "Update__6CActorFf"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__6CActor",
+   "Render__6CActorFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Setup__6CActor",
+   "Setup__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "_._7CPickup",
+   "__dt__7CPickupFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
   ]
  ],
  "EventCounter.o": [
@@ -71416,7 +75804,9 @@
   ],
   [
    "_vt.21CLinkEventToPlaySound",
-   "__vt__21CLinkEventToPlaySound"
+   "__vt__21CLinkEventToPlaySound",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "__10CSoundInfo",
@@ -71904,7 +76294,9 @@
   ],
   [
    "_vt.25CLinkEventToSpawnParticle",
-   "__vt__25CLinkEventToSpawnParticle"
+   "__vt__25CLinkEventToSpawnParticle",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C25CLinkEventToSpawnParticleP6CActorN21",
@@ -72056,7 +76448,9 @@
   ],
   [
    "_vt.24CLinkEventToChangeCamera",
-   "__vt__24CLinkEventToChangeCamera"
+   "__vt__24CLinkEventToChangeCamera",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C24CLinkEventToChangeCameraP6CActorN21",
@@ -72432,7 +76826,9 @@
   ],
   [
    "_vt.16CWidgetLinkEvent",
-   "__vt__16CWidgetLinkEvent"
+   "__vt__16CWidgetLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "__7CTextId",
@@ -72560,7 +76956,9 @@
   ],
   [
    "_vt.19CLinkEventToDestroy",
-   "__vt__19CLinkEventToDestroy"
+   "__vt__19CLinkEventToDestroy",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Make__21CLinkEventToIntroduce",
@@ -72568,7 +76966,9 @@
   ],
   [
    "_vt.21CLinkEventToIntroduce",
-   "__vt__21CLinkEventToIntroduce"
+   "__vt__21CLinkEventToIntroduce",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Make__14CTextLinkEvent",
@@ -73036,7 +77436,9 @@
   ],
   [
    "_vt.24CLinkEventToCallFunction",
-   "__vt__24CLinkEventToCallFunction"
+   "__vt__24CLinkEventToCallFunction",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "__24CLinkEventToCallFunctionPM6CActorFP6CActorf_v",
@@ -73076,7 +77478,9 @@
   ],
   [
    "_vt.28CLinkEventToStartOrStopTimer",
-   "__vt__28CLinkEventToStartOrStopTimer"
+   "__vt__28CLinkEventToStartOrStopTimer",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C28CLinkEventToStartOrStopTimerP6CActorN21",
@@ -73092,7 +77496,9 @@
   ],
   [
    "_vt.15CTimerLinkEvent",
-   "__vt__15CTimerLinkEvent"
+   "__vt__15CTimerLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__15CTimerLinkEventR15CTextFileParser",
@@ -73104,7 +77510,9 @@
   ],
   [
    "_vt.20CLinkEventToActivate",
-   "__vt__20CLinkEventToActivate"
+   "__vt__20CLinkEventToActivate",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__20CLinkEventToActivateR15CTextFileParser",
@@ -73128,7 +77536,9 @@
   ],
   [
    "_vt.28CLinkEventToChangeVisibility",
-   "__vt__28CLinkEventToChangeVisibility"
+   "__vt__28CLinkEventToChangeVisibility",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C28CLinkEventToChangeVisibilityP6CActorN21",
@@ -73144,7 +77554,9 @@
   ],
   [
    "_vt.27CLinkEventToChangeCollision",
-   "__vt__27CLinkEventToChangeCollision"
+   "__vt__27CLinkEventToChangeCollision",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C27CLinkEventToChangeCollisionP6CActorN21",
@@ -73160,7 +77572,9 @@
   ],
   [
    "_vt.23CLinkEventToTurnOnOrOff",
-   "__vt__23CLinkEventToTurnOnOrOff"
+   "__vt__23CLinkEventToTurnOnOrOff",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C23CLinkEventToTurnOnOrOffP6CActorN21",
@@ -73172,7 +77586,9 @@
   ],
   [
    "_vt.17CLinkEventToReset",
-   "__vt__17CLinkEventToReset"
+   "__vt__17CLinkEventToReset",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C17CLinkEventToResetP6CActorN21",
@@ -73184,7 +77600,9 @@
   ],
   [
    "_vt.25CLinkEventToPlayAnimation",
-   "__vt__25CLinkEventToPlayAnimation"
+   "__vt__25CLinkEventToPlayAnimation",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C25CLinkEventToPlayAnimationP6CActorN21",
@@ -73244,7 +77662,9 @@
   ],
   [
    "_vt.22CLinkEventToChangeMode",
-   "__vt__22CLinkEventToChangeMode"
+   "__vt__22CLinkEventToChangeMode",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__22CLinkEventToChangeModeR15CTextFileParser",
@@ -73252,7 +77672,9 @@
   ],
   [
    "_vt.23CLinkEventToTriggerName",
-   "__vt__23CLinkEventToTriggerName"
+   "__vt__23CLinkEventToTriggerName",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C23CLinkEventToTriggerNameP6CActorN21",
@@ -73264,7 +77686,9 @@
   ],
   [
    "_vt.31CLinkEventToSetShadowParameters",
-   "__vt__31CLinkEventToSetShadowParameters"
+   "__vt__31CLinkEventToSetShadowParameters",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C31CLinkEventToSetShadowParametersP6CActorN21",
@@ -73276,7 +77700,9 @@
   ],
   [
    "_vt.26CLinkEventToDisplayMessage",
-   "__vt__26CLinkEventToDisplayMessage"
+   "__vt__26CLinkEventToDisplayMessage",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C26CLinkEventToDisplayMessageP6CActorN21",
@@ -73292,7 +77718,9 @@
   ],
   [
    "_vt.22CLinkEventToChangeMesh",
-   "__vt__22CLinkEventToChangeMesh"
+   "__vt__22CLinkEventToChangeMesh",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C22CLinkEventToChangeMeshP6CActorN21",
@@ -73304,7 +77732,9 @@
   ],
   [
    "_vt.25CLinkEventToChangeCounter",
-   "__vt__25CLinkEventToChangeCounter"
+   "__vt__25CLinkEventToChangeCounter",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__25CLinkEventToChangeCounterR15CTextFileParser",
@@ -73312,7 +77742,9 @@
   ],
   [
    "_vt.27CLinkEventToChangeTimeOfDay",
-   "__vt__27CLinkEventToChangeTimeOfDay"
+   "__vt__27CLinkEventToChangeTimeOfDay",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__27CLinkEventToChangeTimeOfDayR15CTextFileParser",
@@ -73320,7 +77752,9 @@
   ],
   [
    "_vt.17CLinkEventToMerge",
-   "__vt__17CLinkEventToMerge"
+   "__vt__17CLinkEventToMerge",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C17CLinkEventToMergeP6CActorN21",
@@ -73332,7 +77766,9 @@
   ],
   [
    "_vt.27CLinkEventToConnectChannels",
-   "__vt__27CLinkEventToConnectChannels"
+   "__vt__27CLinkEventToConnectChannels",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C27CLinkEventToConnectChannelsP6CActorN21",
@@ -73348,7 +77784,9 @@
   ],
   [
    "_vt.30CLinkEventToDisconnectChannels",
-   "__vt__30CLinkEventToDisconnectChannels"
+   "__vt__30CLinkEventToDisconnectChannels",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__30CLinkEventToDisconnectChannelsR15CTextFileParser",
@@ -73356,7 +77794,9 @@
   ],
   [
    "_vt.18CLinkEventToAttach",
-   "__vt__18CLinkEventToAttach"
+   "__vt__18CLinkEventToAttach",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__18CLinkEventToAttachR15CTextFileParser",
@@ -73364,7 +77804,9 @@
   ],
   [
    "_vt.25CLinkEventToChangeChannel",
-   "__vt__25CLinkEventToChangeChannel"
+   "__vt__25CLinkEventToChangeChannel",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "__Q223CChannelChangeBehaviour11CChangeInfo",
@@ -73380,7 +77822,9 @@
   ],
   [
    "_vt.22CLinkEventToSpawnActor",
-   "__vt__22CLinkEventToSpawnActor"
+   "__vt__22CLinkEventToSpawnActor",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__22CLinkEventToSpawnActorR15CTextFileParser",
@@ -73392,7 +77836,9 @@
   ],
   [
    "_vt.26CLinkEventToBounceParticle",
-   "__vt__26CLinkEventToBounceParticle"
+   "__vt__26CLinkEventToBounceParticle",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C26CLinkEventToBounceParticleP6CActorN21",
@@ -73412,7 +77858,9 @@
   ],
   [
    "_vt.23CLinkEventToShakeScreen",
-   "__vt__23CLinkEventToShakeScreen"
+   "__vt__23CLinkEventToShakeScreen",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C23CLinkEventToShakeScreenP6CActorN21",
@@ -73432,7 +77880,9 @@
   ],
   [
    "_vt.18CLinkEventToRumble",
-   "__vt__18CLinkEventToRumble"
+   "__vt__18CLinkEventToRumble",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C18CLinkEventToRumbleP6CActorN21",
@@ -73444,7 +77894,9 @@
   ],
   [
    "_vt.27CLinkEventToActivateRumbles",
-   "__vt__27CLinkEventToActivateRumbles"
+   "__vt__27CLinkEventToActivateRumbles",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__27CLinkEventToActivateRumblesR15CTextFileParser",
@@ -73452,7 +77904,9 @@
   ],
   [
    "_vt.18CLinkEventToDamage",
-   "__vt__18CLinkEventToDamage"
+   "__vt__18CLinkEventToDamage",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__18CLinkEventToDamageR15CTextFileParser",
@@ -73460,7 +77914,9 @@
   ],
   [
    "_vt.23CLinkEventToFlashScreen",
-   "__vt__23CLinkEventToFlashScreen"
+   "__vt__23CLinkEventToFlashScreen",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C23CLinkEventToFlashScreenP6CActorN21",
@@ -73480,7 +77936,9 @@
   ],
   [
    "_vt.24CLinkEventToForceImpulse",
-   "__vt__24CLinkEventToForceImpulse"
+   "__vt__24CLinkEventToForceImpulse",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C24CLinkEventToForceImpulseP9CParticle",
@@ -73492,7 +77950,9 @@
   ],
   [
    "_vt.23CLinkEventToSetHotPoint",
-   "__vt__23CLinkEventToSetHotPoint"
+   "__vt__23CLinkEventToSetHotPoint",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C23CLinkEventToSetHotPointP6CActorN21",
@@ -73508,7 +77968,9 @@
   ],
   [
    "_vt.25CLinkEventToChangeTexture",
-   "__vt__25CLinkEventToChangeTexture"
+   "__vt__25CLinkEventToChangeTexture",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C25CLinkEventToChangeTextureP6CActorN21",
@@ -73524,7 +77986,9 @@
   ],
   [
    "_vt.29CLinkEventToChangeHistoryItem",
-   "__vt__29CLinkEventToChangeHistoryItem"
+   "__vt__29CLinkEventToChangeHistoryItem",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "__12CHistoryItem",
@@ -73536,7 +78000,9 @@
   ],
   [
    "_vt.21CCopyHistoryLinkEvent",
-   "__vt__21CCopyHistoryLinkEvent"
+   "__vt__21CCopyHistoryLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__21CCopyHistoryLinkEventR15CTextFileParser",
@@ -73544,7 +78010,9 @@
   ],
   [
    "_vt.30CLinkEventToGotoAnimationFrame",
-   "__vt__30CLinkEventToGotoAnimationFrame"
+   "__vt__30CLinkEventToGotoAnimationFrame",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C30CLinkEventToGotoAnimationFrameP6CActorN21",
@@ -73556,7 +78024,9 @@
   ],
   [
    "_vt.26CPerformanceGroupLinkEvent",
-   "__vt__26CPerformanceGroupLinkEvent"
+   "__vt__26CPerformanceGroupLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._26CPerformanceGroupLinkEvent",
@@ -73580,7 +78050,9 @@
   ],
   [
    "_vt.18CLinkEventToFinger",
-   "__vt__18CLinkEventToFinger"
+   "__vt__18CLinkEventToFinger",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._18CLinkEventToFinger",
@@ -73596,7 +78068,9 @@
   ],
   [
    "_vt.18CLinkEventToNotify",
-   "__vt__18CLinkEventToNotify"
+   "__vt__18CLinkEventToNotify",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._18CLinkEventToNotify",
@@ -73612,7 +78086,9 @@
   ],
   [
    "_vt.22CLinkEventToChangePath",
-   "__vt__22CLinkEventToChangePath"
+   "__vt__22CLinkEventToChangePath",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._22CLinkEventToChangePath",
@@ -73632,7 +78108,9 @@
   ],
   [
    "_vt.16CPortalLinkEvent",
-   "__vt__16CPortalLinkEvent"
+   "__vt__16CPortalLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._16CPortalLinkEvent",
@@ -73644,7 +78122,9 @@
   ],
   [
    "_vt.23CLinkEventToChangeLevel",
-   "__vt__23CLinkEventToChangeLevel"
+   "__vt__23CLinkEventToChangeLevel",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._23CLinkEventToChangeLevel",
@@ -73656,7 +78136,9 @@
   ],
   [
    "_vt.20CActorGroupLinkEvent",
-   "__vt__20CActorGroupLinkEvent"
+   "__vt__20CActorGroupLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._20CActorGroupLinkEvent",
@@ -73668,7 +78150,9 @@
   ],
   [
    "_vt.18CTimeWarpLinkEvent",
-   "__vt__18CTimeWarpLinkEvent"
+   "__vt__18CTimeWarpLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._18CTimeWarpLinkEvent",
@@ -73688,7 +78172,9 @@
   ],
   [
    "_vt.28CLinkEventToChangeController",
-   "__vt__28CLinkEventToChangeController"
+   "__vt__28CLinkEventToChangeController",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__28CLinkEventToChangeControllerR15CTextFileParser",
@@ -73696,7 +78182,9 @@
   ],
   [
    "_vt.15CFocusLinkEvent",
-   "__vt__15CFocusLinkEvent"
+   "__vt__15CFocusLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__15CFocusLinkEventR15CTextFileParser",
@@ -73704,7 +78192,9 @@
   ],
   [
    "_vt.16CLinkEventToMove",
-   "__vt__16CLinkEventToMove"
+   "__vt__16CLinkEventToMove",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "__Q214CMoveBehaviour9CMoveInfo",
@@ -73724,7 +78214,9 @@
   ],
   [
    "_vt.18CVelocityLinkEvent",
-   "__vt__18CVelocityLinkEvent"
+   "__vt__18CVelocityLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._18CVelocityLinkEvent",
@@ -73736,7 +78228,9 @@
   ],
   [
    "_vt.16CLinkEventToTurn",
-   "__vt__16CLinkEventToTurn"
+   "__vt__16CLinkEventToTurn",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "__Q214CTurnBehaviour9CTurnInfo",
@@ -73772,7 +78266,9 @@
   ],
   [
    "_vt.24CPublicSettingsLinkEvent",
-   "__vt__24CPublicSettingsLinkEvent"
+   "__vt__24CPublicSettingsLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._24CPublicSettingsLinkEvent",
@@ -73788,7 +78284,9 @@
   ],
   [
    "_vt.18CMaterialLinkEvent",
-   "__vt__18CMaterialLinkEvent"
+   "__vt__18CMaterialLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C18CMaterialLinkEventP6CActorN21",
@@ -73812,7 +78310,9 @@
   ],
   [
    "_vt.21CLinkEventToChangeFog",
-   "__vt__21CLinkEventToChangeFog"
+   "__vt__21CLinkEventToChangeFog",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__21CLinkEventToChangeFogR15CTextFileParser",
@@ -73824,7 +78324,9 @@
   ],
   [
    "_vt.24CLinkEventToProcessSound",
-   "__vt__24CLinkEventToProcessSound"
+   "__vt__24CLinkEventToProcessSound",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__24CLinkEventToProcessSoundR15CTextFileParser",
@@ -73832,7 +78334,9 @@
   ],
   [
    "_vt.33CLinkEventToChangeSoundProperties",
-   "__vt__33CLinkEventToChangeSoundProperties"
+   "__vt__33CLinkEventToChangeSoundProperties",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C33CLinkEventToChangeSoundPropertiesP6CActorN21",
@@ -73844,7 +78348,9 @@
   ],
   [
    "_vt.29CLinkEventToChangeKeySequence",
-   "__vt__29CLinkEventToChangeKeySequence"
+   "__vt__29CLinkEventToChangeKeySequence",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__29CLinkEventToChangeKeySequenceR15CTextFileParser",
@@ -73852,7 +78358,9 @@
   ],
   [
    "_vt.33CLinkEventRegisterToSpringManager",
-   "__vt__33CLinkEventRegisterToSpringManager"
+   "__vt__33CLinkEventRegisterToSpringManager",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C33CLinkEventRegisterToSpringManagerP6CActorN21",
@@ -73868,7 +78376,9 @@
   ],
   [
    "_vt.21CVideoStreamLinkEvent",
-   "__vt__21CVideoStreamLinkEvent"
+   "__vt__21CVideoStreamLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__21CVideoStreamLinkEventR15CTextFileParser",
@@ -73876,11 +78386,15 @@
   ],
   [
    "_vt.20CCalculatorLinkEvent",
-   "__vt__20CCalculatorLinkEvent"
+   "__vt__20CCalculatorLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_vt.20CMemoryUnitLinkEvent",
-   "__vt__20CMemoryUnitLinkEvent"
+   "__vt__20CMemoryUnitLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "RemoveMemoryUnitCallbacks__20CMemoryUnitLinkEventP6CLevel",
@@ -73892,7 +78406,9 @@
   ],
   [
    "_vt.28CWidgetSubstitutionLinkEvent",
-   "__vt__28CWidgetSubstitutionLinkEvent"
+   "__vt__28CWidgetSubstitutionLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "__17CTextSubstitution",
@@ -73924,7 +78440,9 @@
   ],
   [
    "_vt.25CLinkEventLightningStrike",
-   "__vt__25CLinkEventLightningStrike"
+   "__vt__25CLinkEventLightningStrike",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__25CLinkEventLightningStrikeR15CTextFileParser",
@@ -73932,7 +78450,9 @@
   ],
   [
    "_vt.18CLanguageLinkEvent",
-   "__vt__18CLanguageLinkEvent"
+   "__vt__18CLanguageLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_._18CLanguageLinkEvent",
@@ -73948,7 +78468,9 @@
   ],
   [
    "_vt.23CInstanceValueLinkEvent",
-   "__vt__23CInstanceValueLinkEvent"
+   "__vt__23CInstanceValueLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "ParseProperty__23CInstanceValueLinkEventR15CTextFileParser",
@@ -73956,7 +78478,9 @@
   ],
   [
    "_vt.24CLinkEventToSetSoundMode",
-   "__vt__24CLinkEventToSetSoundMode"
+   "__vt__24CLinkEventToSetSoundMode",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C24CLinkEventToSetSoundModeP6CActorN21",
@@ -73968,11 +78492,15 @@
   ],
   [
    "_vt.25CLinkEventMorphExpression",
-   "__vt__25CLinkEventMorphExpression"
+   "__vt__25CLinkEventMorphExpression",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "_vt.14CTextLinkEvent",
-   "__vt__14CTextLinkEvent"
+   "__vt__14CTextLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C14CTextLinkEventP6CActorN21",
@@ -73992,7 +78520,9 @@
   ],
   [
    "_vt.28CFollowingParticlesLinkEvent",
-   "__vt__28CFollowingParticlesLinkEvent"
+   "__vt__28CFollowingParticlesLinkEvent",
+   "unit_vtable",
+   "PredefinedLinkEvents_table.o"
   ],
   [
    "Apply__C28CFollowingParticlesLinkEventP6CActorN21",
@@ -74290,6 +78820,234 @@
   [
    "ChangePitch__7CSoundsifif",
    "ChangePitch__7CSoundsFifif"
+  ],
+  [
+   "_._28CFollowingParticlesLinkEvent",
+   "__dt__28CFollowingParticlesLinkEventFv"
+  ],
+  [
+   "Apply__C10CLinkEventP9CParticle",
+   "Apply__10CLinkEventCFP9CParticle"
+  ],
+  [
+   "_._25CLinkEventMorphExpression",
+   "__dt__25CLinkEventMorphExpressionFv"
+  ],
+  [
+   "_._24CLinkEventToSetSoundMode",
+   "__dt__24CLinkEventToSetSoundModeFv"
+  ],
+  [
+   "_._23CInstanceValueLinkEvent",
+   "__dt__23CInstanceValueLinkEventFv"
+  ],
+  [
+   "_._25CLinkEventLightningStrike",
+   "__dt__25CLinkEventLightningStrikeFv"
+  ],
+  [
+   "_._20CMemoryUnitLinkEvent",
+   "__dt__20CMemoryUnitLinkEventFv"
+  ],
+  [
+   "_._28CWidgetSubstitutionLinkEvent",
+   "__dt__28CWidgetSubstitutionLinkEventFv"
+  ],
+  [
+   "_._16CWidgetLinkEvent",
+   "__dt__16CWidgetLinkEventFv"
+  ],
+  [
+   "_._20CCalculatorLinkEvent",
+   "__dt__20CCalculatorLinkEventFv"
+  ],
+  [
+   "_._21CVideoStreamLinkEvent",
+   "__dt__21CVideoStreamLinkEventFv"
+  ],
+  [
+   "_._33CLinkEventRegisterToSpringManager",
+   "__dt__33CLinkEventRegisterToSpringManagerFv"
+  ],
+  [
+   "_._29CLinkEventToChangeKeySequence",
+   "__dt__29CLinkEventToChangeKeySequenceFv"
+  ],
+  [
+   "_._33CLinkEventToChangeSoundProperties",
+   "__dt__33CLinkEventToChangeSoundPropertiesFv"
+  ],
+  [
+   "_._24CLinkEventToProcessSound",
+   "__dt__24CLinkEventToProcessSoundFv"
+  ],
+  [
+   "_._21CLinkEventToChangeFog",
+   "__dt__21CLinkEventToChangeFogFv"
+  ],
+  [
+   "_._18CMaterialLinkEvent",
+   "__dt__18CMaterialLinkEventFv"
+  ],
+  [
+   "_._15CFocusLinkEvent",
+   "__dt__15CFocusLinkEventFv"
+  ],
+  [
+   "_._28CLinkEventToChangeController",
+   "__dt__28CLinkEventToChangeControllerFv"
+  ],
+  [
+   "_._30CLinkEventToGotoAnimationFrame",
+   "__dt__30CLinkEventToGotoAnimationFrameFv"
+  ],
+  [
+   "_._21CCopyHistoryLinkEvent",
+   "__dt__21CCopyHistoryLinkEventFv"
+  ],
+  [
+   "_._29CLinkEventToChangeHistoryItem",
+   "__dt__29CLinkEventToChangeHistoryItemFv"
+  ],
+  [
+   "_._25CLinkEventToChangeTexture",
+   "__dt__25CLinkEventToChangeTextureFv"
+  ],
+  [
+   "_._23CLinkEventToSetHotPoint",
+   "__dt__23CLinkEventToSetHotPointFv"
+  ],
+  [
+   "_._24CLinkEventToForceImpulse",
+   "__dt__24CLinkEventToForceImpulseFv"
+  ],
+  [
+   "_._23CLinkEventToFlashScreen",
+   "__dt__23CLinkEventToFlashScreenFv"
+  ],
+  [
+   "_._18CLinkEventToDamage",
+   "__dt__18CLinkEventToDamageFv"
+  ],
+  [
+   "_._27CLinkEventToActivateRumbles",
+   "__dt__27CLinkEventToActivateRumblesFv"
+  ],
+  [
+   "_._18CLinkEventToRumble",
+   "__dt__18CLinkEventToRumbleFv"
+  ],
+  [
+   "_._23CLinkEventToShakeScreen",
+   "__dt__23CLinkEventToShakeScreenFv"
+  ],
+  [
+   "_._26CLinkEventToBounceParticle",
+   "__dt__26CLinkEventToBounceParticleFv"
+  ],
+  [
+   "_._25CLinkEventToSpawnParticle",
+   "__dt__25CLinkEventToSpawnParticleFv"
+  ],
+  [
+   "_._22CLinkEventToSpawnActor",
+   "__dt__22CLinkEventToSpawnActorFv"
+  ],
+  [
+   "_._25CLinkEventToChangeChannel",
+   "__dt__25CLinkEventToChangeChannelFv"
+  ],
+  [
+   "_._18CLinkEventToAttach",
+   "__dt__18CLinkEventToAttachFv"
+  ],
+  [
+   "_._30CLinkEventToDisconnectChannels",
+   "__dt__30CLinkEventToDisconnectChannelsFv"
+  ],
+  [
+   "_._27CLinkEventToConnectChannels",
+   "__dt__27CLinkEventToConnectChannelsFv"
+  ],
+  [
+   "_._17CLinkEventToMerge",
+   "__dt__17CLinkEventToMergeFv"
+  ],
+  [
+   "_._27CLinkEventToChangeTimeOfDay",
+   "__dt__27CLinkEventToChangeTimeOfDayFv"
+  ],
+  [
+   "_._25CLinkEventToChangeCounter",
+   "__dt__25CLinkEventToChangeCounterFv"
+  ],
+  [
+   "_._22CLinkEventToChangeMesh",
+   "__dt__22CLinkEventToChangeMeshFv"
+  ],
+  [
+   "_._26CLinkEventToDisplayMessage",
+   "__dt__26CLinkEventToDisplayMessageFv"
+  ],
+  [
+   "_._31CLinkEventToSetShadowParameters",
+   "__dt__31CLinkEventToSetShadowParametersFv"
+  ],
+  [
+   "_._23CLinkEventToTriggerName",
+   "__dt__23CLinkEventToTriggerNameFv"
+  ],
+  [
+   "_._22CLinkEventToChangeMode",
+   "__dt__22CLinkEventToChangeModeFv"
+  ],
+  [
+   "_._25CLinkEventToPlayAnimation",
+   "__dt__25CLinkEventToPlayAnimationFv"
+  ],
+  [
+   "_._17CLinkEventToReset",
+   "__dt__17CLinkEventToResetFv"
+  ],
+  [
+   "_._23CLinkEventToTurnOnOrOff",
+   "__dt__23CLinkEventToTurnOnOrOffFv"
+  ],
+  [
+   "_._27CLinkEventToChangeCollision",
+   "__dt__27CLinkEventToChangeCollisionFv"
+  ],
+  [
+   "_._28CLinkEventToChangeVisibility",
+   "__dt__28CLinkEventToChangeVisibilityFv"
+  ],
+  [
+   "_._20CLinkEventToActivate",
+   "__dt__20CLinkEventToActivateFv"
+  ],
+  [
+   "_._15CTimerLinkEvent",
+   "__dt__15CTimerLinkEventFv"
+  ],
+  [
+   "_._14CTextLinkEvent",
+   "__dt__14CTextLinkEventFv"
+  ],
+  [
+   "_._28CLinkEventToStartOrStopTimer",
+   "__dt__28CLinkEventToStartOrStopTimerFv"
+  ],
+  [
+   "_._24CLinkEventToCallFunction",
+   "__dt__24CLinkEventToCallFunctionFv"
+  ],
+  [
+   "_._21CLinkEventToIntroduce",
+   "__dt__21CLinkEventToIntroduceFv"
+  ],
+  [
+   "_._19CLinkEventToDestroy",
+   "__dt__19CLinkEventToDestroyFv"
   ]
  ],
  "fn_80167640.o": [
@@ -76076,7 +80834,9 @@
   ],
   [
    "_vt.25CFreeFollowCameraBehavior",
-   "__vt__25CFreeFollowCameraBehavior"
+   "__vt__25CFreeFollowCameraBehavior",
+   "unit_vtable",
+   "FreeFollowCameraBehavior_table.o"
   ],
   [
    "PrintToScreen",
@@ -76573,6 +81333,386 @@
   [
    "__dt__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___Fv",
    "__dt__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>Fv"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ],
+  [
+   "Render__6CActor",
+   "Render__6CActorFv"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleChangeInUpdateStatus__6CActori",
+   "HandleChangeInUpdateStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanCrossNavigationLink__C6CActorRC8CNavLinki",
+   "CanCrossNavigationLink__6CActorCFRC8CNavLinki"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleEntryIntoRegion__6CActorR7CRegion",
+   "HandleEntryIntoRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "ParseProperty__15CCameraBehaviorR15CTextFileParser",
+   "ParseProperty__15CCameraBehaviorFR15CTextFileParser"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__6CActor",
+   "HandleBeingRemovedFromLevel__6CActorFv"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__15CCameraBehaviorP6CActoriPCvT3",
+   "HandleMessage__15CCameraBehaviorFP6CActoriPCvPCv"
+  ],
+  [
+   "End__15CCameraBehavior",
+   "End__15CCameraBehaviorFv"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ],
+  [
+   "Strength__C15CCameraBehavior",
+   "Strength__15CCameraBehaviorCFv"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "TurnOff__15CCameraBehavior",
+   "TurnOff__15CCameraBehaviorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "ModeTable__C6CActor",
+   "ModeTable__6CActorCFv"
+  ],
+  [
+   "ModeHierarchy__C6CActor",
+   "ModeHierarchy__6CActorCFv"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
+   "PlayAnyModeAnimation__6CActor",
+   "PlayAnyModeAnimation__6CActorFv"
+  ],
+  [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
+  ],
+  [
+   "HandleUserControlEnds__15CCameraBehavior",
+   "HandleUserControlEnds__15CCameraBehaviorFv"
+  ],
+  [
+   "IsInactive__C15CCameraBehavior",
+   "IsInactive__15CCameraBehaviorCFv"
+  ],
+  [
+   "IsTurningOff__C15CCameraBehavior",
+   "IsTurningOff__15CCameraBehaviorCFv"
+  ],
+  [
+   "IsTurningOn__C15CCameraBehavior",
+   "IsTurningOn__15CCameraBehaviorCFv"
+  ],
+  [
+   "IsScriptedBehavior__15CCameraBehavior",
+   "IsScriptedBehavior__15CCameraBehaviorFv"
   ]
  ],
  "Sounds.o": [

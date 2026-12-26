@@ -4,7 +4,6 @@
 // Class, method and argument names come from the PS2 build's symbols.
 
 // The CFogManager table is linked from the retail data section, not emitted here.
-#pragma interface
 
 // Strings of the inline functions in x_debug.hpp, emitted by this file.
 extern const char kDebugStrings[76] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";

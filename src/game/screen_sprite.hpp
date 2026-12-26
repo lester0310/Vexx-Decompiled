@@ -3,7 +3,8 @@
 
 // CScreenSprite: a picture at a place of the screen. Class and function names are from the PS2 build; the order of the virtual functions is from
 // the method table (0x802B16E8). Member names are descriptive; a member unknownN (N is its byte offset) has no evidence for a name yet.
-#pragma interface
+// The helper types come first. Their small functions are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "screen_sprite_helpers"
 
 struct Color;
 struct CCameraView;
@@ -19,26 +20,28 @@ struct vector2 {
     void SetBoth(float value) { y = x = value; }
 };
 
+// ScreenSprite.cpp writes the method table.
+#pragma interface
 class CScreenSprite {
 public:
     struct CTexture {
         // INFERRED: that the two sizes are an array of objects. Retail has the loop that makes such an array.
         struct CSide {
-            CSide() {}
+            CSide();
             int m_pixels;
         };
-        CTexture() {}
+        CTexture();
 
         int m_material;       // 0: -1 for none
         CSide m_sides[2];     // 4: width and height
-        int Width() const { return m_sides[0].m_pixels; }
-        int Height() const { return m_sides[1].m_pixels; }
+        int Width() const;
+        int Height() const;
     };
 
     // x_std::vector<CTexture>. The library has its functions.
     struct CTextures {
         struct Allocator {
-            Allocator() {}
+            Allocator();
         };
         CTextures(const Allocator& allocator = Allocator()) __asm__(
             "__ct__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FRCQ25x_std36allocator_Q213CScreenSprite7Texture_");
@@ -46,9 +49,9 @@ public:
         void clear() __asm__("clear__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv");
         void resize(unsigned int count, const CTexture& value) __asm__(
             "resize__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiQ213CScreenSprite7Texture");
-        int size() const { return m_last - m_first; }
-        CTexture& operator[](int index) { return m_first[index]; }
-        const CTexture& operator[](int index) const { return m_first[index]; }
+        int size() const;
+        CTexture& operator[](int index);
+        const CTexture& operator[](int index) const;
 
         int m_allocator;
         CTexture* m_first;    // 4
@@ -57,12 +60,7 @@ public:
     };
     struct CColor {
         unsigned char r, g, b, a;
-        void Fill(int value) {
-            a = value;
-            r = value;
-            g = value;
-            b = value;
-        }
+        void Fill(int value);
     };
 
     CScreenSprite(int count);
@@ -89,33 +87,12 @@ public:
     void DrawTexture(float alpha);
 
     // The size of the picture, or 1 by 1 without one
-    void GetSize(int& width, int& height) const {
-        bool isLoaded = false;
-        if (m_textures[0].m_material != -1) isLoaded = true;
-        width = 1;
-        height = 1;
-        if (isLoaded) {
-            width = m_textures[0].Width();
-            height = m_textures[0].Height();
-        }
-    }
+    void GetSize(int& width, int& height) const;
 
     // The same, for the texture that is shown
-    const CTexture& Current() const { return m_textures[m_index]; }
-    bool IsLoaded() const {
-        bool isLoaded = false;
-        if (m_index >= 0 && Current().m_material != -1) isLoaded = true;
-        return isLoaded;
-    }
-    void GetCurrentSize(int& width, int& height) const {
-        bool isLoaded = IsLoaded();
-        width = 1;
-        height = 1;
-        if (isLoaded) {
-            width = Current().Width();
-            height = Current().Height();
-        }
-    }
+    const CTexture& Current() const;
+    bool IsLoaded() const;
+    void GetCurrentSize(int& width, int& height) const;
 
     CTextures m_textures;     // 0
     int m_index;              // 16: of the texture
@@ -130,5 +107,48 @@ public:
     int m_isClamped;          // 72: the texture is not repeated. INFERRED: the name
     // 76: the method table
 };
+
+// Small functions that are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "screen_sprite_inlines"
+inline CScreenSprite::CTexture::CSide::CSide() {}
+inline CScreenSprite::CTexture::CTexture() {}
+inline int CScreenSprite::CTexture::Width() const { return m_sides[0].m_pixels; }
+inline int CScreenSprite::CTexture::Height() const { return m_sides[1].m_pixels; }
+inline CScreenSprite::CTextures::Allocator::Allocator() {}
+inline int CScreenSprite::CTextures::size() const { return m_last - m_first; }
+inline CScreenSprite::CTexture& CScreenSprite::CTextures::operator[](int index) { return m_first[index]; }
+inline const CScreenSprite::CTexture& CScreenSprite::CTextures::operator[](int index) const { return m_first[index]; }
+inline void CScreenSprite::CColor::Fill(int value) {
+    a = value;
+    r = value;
+    g = value;
+    b = value;
+}
+inline void CScreenSprite::GetSize(int& width, int& height) const {
+    bool isLoaded = false;
+    if (m_textures[0].m_material != -1) isLoaded = true;
+    width = 1;
+    height = 1;
+    if (isLoaded) {
+        width = m_textures[0].Width();
+        height = m_textures[0].Height();
+    }
+}
+inline const CScreenSprite::CTexture& CScreenSprite::Current() const { return m_textures[m_index]; }
+inline bool CScreenSprite::IsLoaded() const {
+    bool isLoaded = false;
+    if (m_index >= 0 && Current().m_material != -1) isLoaded = true;
+    return isLoaded;
+}
+inline void CScreenSprite::GetCurrentSize(int& width, int& height) const {
+    bool isLoaded = IsLoaded();
+    width = 1;
+    height = 1;
+    if (isLoaded) {
+        width = Current().Width();
+        height = Current().Height();
+    }
+}
+#pragma interface
 
 #endif

@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import symfix  # noqa: E402
@@ -63,6 +64,31 @@ class TableUnit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "this file only"):
             self.write("Hidden: blr", "Hidden")
 
+
+@unittest.skipUnless(AS.exists(), "the binutils are not downloaded")
+class JoinedTables(unittest.TestCase):
+    """Tables that follow each other in retail share one unit."""
+    def join(self, second):
+        ranges = {"__vt__1A": (0x802A0000, 0x802A0008), "__vt__1B": second}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(symfix, "table_range", ranges.__getitem__):
+            parts = []
+            for name, word in (("1B", 2), ("1A", 1)):  # the compiler's order is not retail's
+                path = Path(folder) / (name + ".part")
+                source = ".section .data\n.globl __vt__%s\n__vt__%s: .long %d, Run\n" % (name, name, word)
+                subprocess.run([str(AS), "-o", str(path)], input=source, text=True, check=True)
+                parts.append(("__vt__" + name, path))
+            unit = Path(folder) / "A_table.o"
+            symfix.join_tables(unit, parts)
+            return subprocess.run([str(symfix.OBJDUMP), "-s", "-r", "-j", ".data", str(unit)], capture_output=True, text=True, check=True).stdout
+
+    def test_the_tables_stand_in_retail_order(self):
+        listing = self.join((0x802A0008, 0x802A0010))
+        self.assertIn("00000001 00000000 00000002 00000000", listing)
+        self.assertEqual(listing.count("R_PPC_ADDR32"), 2)
+
+    def test_a_gap_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "does not follow"):
+            self.join((0x802A0010, 0x802A0018))
 
 if __name__ == "__main__":
     unittest.main()

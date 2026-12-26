@@ -18,6 +18,7 @@ const char *s_pClassname__27CMotionBlurFullscreenEffect __attribute__((aligned(8
 }
 
 // The class table is linked from the retail data section, not emitted here.
+#pragma implementation
 #pragma interface
 struct CMotionBlurFullscreenEffect : CFullscreenEffect {
     int depth;              // 36
