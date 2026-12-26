@@ -1,5 +1,6 @@
 // Portal.cpp, 0x800E25E4 - 0x800E80A4.
 // INFERRED: the file name, from the class.
+#pragma implementation "portal.hpp"
 #include "game/portal_types.hpp"
 
 struct CGame;
@@ -38,12 +39,13 @@ extern "C" {
 extern CGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
 extern CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
-extern const char __vt__7CPortal[], __vt__20CPortalManagerHelper[];               // the virtual functions of CPortal and CPortalManagerHelper
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 unsigned char m_WorldDepth__14CPortalManager __attribute__((aligned(8))) = 0;                              // the number of portals that the view went through
 int lbl_802A630C = 1;
-CActor::dynamic_cast_info_type lbl_802A6310 = {&m_dynamic_cast_info__6CActor};           // the type information of CPortal
 
+}
+CActor::dynamic_cast_info_type CPortal::m_dynamic_cast_info = {&m_dynamic_cast_info__6CActor};
+extern "C" {
 void* __nw__FUi(unsigned int);
 CPortalManagerHelper* __ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel(void*, CPortalManager*, CLevel*);     // constructor of the GameCube helper
 void __builtin_delete(void*);
@@ -51,7 +53,6 @@ int x_printf__FPCce(const char*, ...);
 float x_ModAngle2__Ff(float);
 void* x_memset__FPvii(void*, int, int);
 
-int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 void ChangeToDataFileName__5CGameCFRQ25x_std6string(CGame*, String&);
 void CMaterialManager_DeferredPreRender(CMaterialManager*);
 
@@ -303,11 +304,13 @@ extern "C" CActor* FindTargetActor__7CPortalCFv(CPortal* self) {
     return found;
 }
 
+#pragma interface "portal_inlines"  // only used in place
 inline void CPortal::OpenAutomaticPortal(CActor* actor) {
     HandleFingeredActor(actor);
     HandleCause(6, 0, "Opened");
 }
 
+#pragma interface "portal_inlines"  // only used in place
 inline void CPortal::CloseAutomaticPortal() {
     HandleFingeredActor(this);
     HandleCause(6, 0, "Closed");
@@ -343,6 +346,7 @@ extern const char lbl_80268EA8[] = "Retrying level load for target portal in lev
 extern const char lbl_80268EDC[] = "Portal closes while waiting";
 
 inline bool IsNegative(float value) { return value < 0.0f; }
+#pragma interface "portal_inlines"  // only used in place
 inline int CPortal::ActorIsNear(const CActor* actor, float factor) const {
     int near = 0;
     if (!HasState(actor, 0x1000000)) {
@@ -535,18 +539,18 @@ extern "C" void Initialize__7CPortalFv(CPortal* self) {
     self->automaticHigh = 0.0f;
 }
 
-extern "C" void Setup__7CPortalFv(CPortal* self) {
-    self->XFOV *= 0.017453292f;
-    self->YFOV *= 0.017453292f;
-    self->CActor::Setup();
-    self->AddPublicSetting(static_cast<CActor::PublicSettingType>(0x80000));
-    if (self->automaticDistance != 0.0f) {
-        const CBounds* bounds = self->Bounds();
+void CPortal::Setup() {
+    XFOV *= 0.017453292f;
+    YFOV *= 0.017453292f;
+    CActor::Setup();
+    AddPublicSetting(static_cast<CActor::PublicSettingType>(0x80000));
+    if (automaticDistance != 0.0f) {
+        const CBounds* bounds = Bounds();
         if (bounds) {
             const vector3& size = bounds->m_size;
-            const vector3& scale = self->m_scale;
-            self->automaticLow = scale.y * (bounds->m_center.y - size.y * 0.5f * 1.4f);
-            self->automaticHigh = scale.y * (bounds->m_center.y + size.y * 0.5f * 1.4f);
+            const vector3& scale = m_scale;
+            automaticLow = scale.y * (bounds->m_center.y - size.y * 0.5f * 1.4f);
+            automaticHigh = scale.y * (bounds->m_center.y + size.y * 0.5f * 1.4f);
         } else {
             LogWarning__5CGameFPCce(_g_Game, "Portal did not have necessary bounds information.");
         }
@@ -559,7 +563,7 @@ extern "C" void fn_800E3468(CPortal* self, CActor* camera, unsigned char pass) {
         return;
     if (pass <= 1 && (self->targets.size() || self->Mirror) && self->m_isActive) {
         matrix4 matrix = ObjectToWorldOf(camera);
-        self->PreProcess(matrix, pass);
+        self->V98(&matrix, pass);
     }
 }
 
@@ -569,25 +573,25 @@ extern "C" void fn_800E35E8(CPortal* self, CActor* camera, unsigned char pass) {
         return;
     if (pass <= 1 && (self->targets.size() || self->Mirror) && self->m_isActive) {
         matrix4 matrix = ObjectToWorldOf(camera);
-        self->V99(matrix, pass);
+        self->PreProcess(&matrix, pass);
     }
 }
 
-extern "C" void Render__7CPortalFR7CCameraUc(CPortal* self, CCamera& camera, unsigned char pass) {
-    const vector3& scale = self->m_scale;
+void CPortal::Render(CCamera& camera, unsigned char pass) {
+    const vector3& scale = m_scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
     if (pass > 1)
         return;
-    ActorPtr* i = self->targets.begin();
-    while (i != self->targets.end()) {
+    ActorPtr* i = targets.begin();
+    while (i != targets.end()) {
         if (!i->target)
-            i = actorVectorErase(&self->targets, i);
+            i = actorVectorErase(&targets, i);
         else
             i++;
     }
-    if ((self->targets.size() || self->Mirror || self->Snapshot == 1) && self->m_isActive)
-        self->RenderPortal(camera);
+    if ((targets.size() || Mirror || Snapshot == 1) && m_isActive)
+        Render(camera);
 }
 
 extern "C" void BuildMirrorMatrix__FR7matrix4RC7vector3RC7vector3(matrix4& matrix, const vector3& point, const vector3& normal) {
@@ -641,6 +645,7 @@ extern "C" int fn_800E3998(const CPortal* self, const CActor* camera) {
     return 1;
 }
 
+#pragma interface "portal_inlines"  // only used in place
 inline void CPortal::CalculateRotationThroughPortal() {
     CActor* target = Target();
     rotationThroughPortal = AnglesOf(target).y + 3.1415927f - AnglesOf(this).y;
@@ -656,8 +661,6 @@ inline vector3 operator-(const vector3& a, const vector3& b) {
 }
 inline float DotProduct(const vector3& a, const vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
-extern "C" {
-}
 
 inline void SetRotation(matrix4& matrix, const radian3& angles) {
     float sx, cx, sy, cy, sz, cz;
@@ -761,14 +764,14 @@ static inline void CopyPosition(const CActor& a, vector3& to) { to = a.m_positio
 static inline vector3 PositionOf(const CActor* const& actor) { return actor->m_position; }
 // Draws what is seen through the portal: into a texture (Snapshot), as a mirror, or from the target portal.
 // NEAR MATCH: 1797 of 1797 instructions, 26 differ: the two address registers of one matrix copy are swapped.
-extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
+void CPortal::Render(CCamera& camera) {
     void* targetPlanes = 0;
     CSceneRenderer* targetRenderer = 0;
-    CSceneTree* tree = SceneTreeOf(self->m_level->m_worldActor);
+    CSceneTree* tree = SceneTreeOf(m_level->m_worldActor);
     CSceneRenderer* renderer = tree->renderer;
     void* planes = tree->owner->Find(tree->key)->planes;
-    if (self->targets.size()) {
-        CLevel* level = __rf__17safe_ptrCFv(&self->targets.front())->m_level;
+    if (targets.size()) {
+        CLevel* level = __rf__17safe_ptrCFv(&targets.front())->m_level;
         CActor* scene = level ? level->m_worldActor : 0;
         if (scene) {
             CSceneTree* targetTree = SceneTreeOf(scene);
@@ -776,7 +779,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
             targetPlanes = targetTree->owner->Find(targetTree->key)->planes;
         }
     }
-    if (!planes && !targetPlanes && !self->Snapshot) {
+    if (!planes && !targetPlanes && !Snapshot) {
         x_printf__FPCce("PORTAL: ********************\n");
         x_printf__FPCce("PORTAL:\n");
         x_printf__FPCce("PORTAL: No Splitting Planes... bye...\n");
@@ -787,7 +790,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
     vector3 portalPosition;
     vector3 savedPosition;
     vector3 position = PositionOf(&camera);
-    portalPosition = self->m_position;
+    portalPosition = m_position;
     const CPlane* plane = 0;
     ObjectToWorldOf(&camera);
     CView view = ViewOf(camera);
@@ -796,58 +799,58 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
     matrix4 matrix;
     view.GetMatrix(&matrix);
     matrix4 savedMatrix = matrix;
-    CGeometry* geometry = self->m_geometry;
-    if (self->Snapshot) {
+    CGeometry* geometry = m_geometry;
+    if (Snapshot) {
         if (geometry) {
-            if (!self->snapshot && self->targets.size()) {
+            if (!snapshot && targets.size()) {
                 x_printf__FPCce("Portal: *****************************************************\n");
                 if (CSnapshotEffect_InTextureRender() == 1 && geometry->m_mesh) {
                     CSnapshotTexture* texture = GetTextureFromMaterial__16CMaterialManagerCFiii(_g_pMaterialManager, GetMaterial__9CGeometryFv(geometry), 0, 0);
                     if (texture) {
-                        self->XResolution = texture->Width();
-                        self->YResolution = texture->Height();
+                        XResolution = texture->Width();
+                        YResolution = texture->Height();
                     } else {
                         x_printf__FPCce("Portal: Snapshot portal geometry has no texture\n");
                         return;
                     }
-                    x_printf__FPCce("Portal: Snapshot portal will render to texture (%ix%i)\n", self->XResolution, self->YResolution);
+                    x_printf__FPCce("Portal: Snapshot portal will render to texture (%ix%i)\n", XResolution, YResolution);
                 }
-                fn_801F467C(&self->XResolution, &self->YResolution);
-                self->snapshotTexture = new CSnapshotTexture;
-                SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(self->snapshotTexture, VRAM_GetRenderTargetBitmapFormat__Fv(), self->XResolution, self->YResolution);
-                x_printf__FPCce("Portal: Snapshot portal being created (%ix%i)\n", self->XResolution, self->YResolution);
-                VRAM_RegisterRenderTarget__FR8x_bitmapi(self->snapshotTexture, 0);
-                self->snapshot = Alloc__15CSnapshotEffectFP8x_bitmap(self->snapshotTexture);
-                self->word656 = self->snapshot->Texture();
-                self->snapshot->isPortal = 1;
+                fn_801F467C(&XResolution, &YResolution);
+                snapshotTexture = new CSnapshotTexture;
+                SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(snapshotTexture, VRAM_GetRenderTargetBitmapFormat__Fv(), XResolution, YResolution);
+                x_printf__FPCce("Portal: Snapshot portal being created (%ix%i)\n", XResolution, YResolution);
+                VRAM_RegisterRenderTarget__FR8x_bitmapi(snapshotTexture, 0);
+                snapshot = Alloc__15CSnapshotEffectFP8x_bitmap(snapshotTexture);
+                word656 = snapshot->Texture();
+                snapshot->isPortal = 1;
                 if (geometry) {
                     CMesh* mesh = geometry->m_mesh;
                     if (mesh) {
                         if (CSnapshotEffect_InTextureRender() == 1) {
                             CSnapshotTexture* texture = GetTextureFromMaterial__16CMaterialManagerCFiii(_g_pMaterialManager, GetMaterial__9CGeometryFv(geometry), 0, 0);
-                            self->snapshot->SetBaseTexture(texture);
+                            snapshot->SetBaseTexture(texture);
                         }
                         if (mesh->m_kind == 2) {
-                            self->word656 = self->snapshot->BlendedTexture();
-                            ForceMaterial__9CGeometryFi(geometry, self->word656);
+                            word656 = snapshot->BlendedTexture();
+                            ForceMaterial__9CGeometryFi(geometry, word656);
                         } else if (mesh->m_kind == 1) {
-                            self->word656 = self->snapshot->Texture();
-                            ForceMaterial__9CGeometryFi(geometry, self->word656);
+                            word656 = snapshot->Texture();
+                            ForceMaterial__9CGeometryFi(geometry, word656);
                         }
                     }
                     x_printf__FPCce("Portal: *****************************************************\n");
                 }
                 if (_g_pMaterialManager)
                     CMaterialManager_DeferredPreRender(_g_pMaterialManager);
-                self->CActor::Render();
+                CActor::Render();
                 if (_g_pMaterialManager)
                     _g_pMaterialManager->DeferredRender(1, 1);
             }
-            self->snapshot->BeginSnapshot();
-            if (self->targets.size()) {
-                vector3 targetPosition = CopyOfPosition(__rf__17safe_ptrCFv(&self->targets.front()));
+            snapshot->BeginSnapshot();
+            if (targets.size()) {
+                vector3 targetPosition = CopyOfPosition(__rf__17safe_ptrCFv(&targets.front()));
                 radian3 angles;
-                __rf__17safe_ptrCFv(&self->targets.front())->GetRotations(&angles);
+                __rf__17safe_ptrCFv(&targets.front())->GetRotations(&angles);
                 matrix4 targetMatrix;
                 Identity(targetMatrix);
                 Rotate(targetMatrix, angles);
@@ -856,54 +859,54 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
                     fn_800145E8(1);
                 }
                 CView snapshotView;
-                CCamera* snapshotCamera = &self->snapshot->camera;
+                CCamera* snapshotCamera = &snapshot->camera;
                 ObjectToWorldOf(snapshotCamera);
                 snapshotView = ViewOf(*snapshotCamera);
-                snapshotView.SetViewport(0, 0, self->snapshotTexture->Width(), self->snapshotTexture->Height());
-                snapshotView.SetXFOV(self->XFOV);
-                snapshotView.SetPixelSize(snapshotView.CalculatePixelSizeForYFOV(self->YFOV));
+                snapshotView.SetViewport(0, 0, snapshotTexture->Width(), snapshotTexture->Height());
+                snapshotView.SetXFOV(XFOV);
+                snapshotView.SetPixelSize(snapshotView.CalculatePixelSizeForYFOV(YFOV));
                 snapshotView.SetMatrix(targetMatrix);
                 ViewOf(*snapshotCamera) = snapshotView;
                 snapshotCamera->SetPosition(targetPosition);
-                CCamera* savedCamera = self->m_level->m_renderCamera;
-                self->m_level->m_renderCamera = snapshotCamera;
+                CCamera* savedCamera = m_level->m_renderCamera;
+                m_level->m_renderCamera = snapshotCamera;
                 snapshotCamera->m_renderKind = 3;
-                BeginRender__6CLevelFP7CCamera(self->m_level, snapshotCamera);
-                self->snapshot->BeginRender();
-                self->m_level->EndRender(snapshotCamera);
+                BeginRender__6CLevelFP7CCamera(m_level, snapshotCamera);
+                snapshot->BeginRender();
+                m_level->EndRender(snapshotCamera);
                 snapshotCamera->m_renderKind = 0;
                 if (_g_pFogManager)
                     fn_800145E8(0);
-                self->m_level->m_renderCamera = savedCamera;
-                BeginRender__6CLevelFP7CCamera(self->m_level, &camera);
+                m_level->m_renderCamera = savedCamera;
+                BeginRender__6CLevelFP7CCamera(m_level, &camera);
             }
             if (_g_pFogManager) {
                 _g_pFogManager->Update();
                 fn_800145E8(1);
             }
-            self->SetRendered(1);
+            SetRendered(1);
             if (_g_pMaterialManager)
                 CMaterialManager_DeferredPreRender(_g_pMaterialManager);
-            self->snapshot->BeginGeometry();
-            self->CActor::Render();
+            snapshot->BeginGeometry();
+            CActor::Render();
             if (_g_pMaterialManager)
                 _g_pMaterialManager->DeferredRender(1, 1);
-            self->snapshot->EndGeometry();
-            self->SetRendered(0);
+            snapshot->EndGeometry();
+            SetRendered(0);
             if (_g_pFogManager)
                 fn_800145E8(0);
-            self->snapshot->EndSnapshot();
+            snapshot->EndSnapshot();
         }
-    } else if (self->Mirror) {
+    } else if (Mirror) {
         vector3 normal;
-        plane = GetPlaneByName__16CSplittingPlanesCFPCc(planes, self->m_name);
+        plane = GetPlaneByName__16CSplittingPlanesCFPCc(planes, m_name);
         if (plane) {
             renderer->DisablePlane(plane->word24, plane->word32);
             normal.x = plane->x;
             normal.y = plane->y;
             normal.z = plane->z;
         } else {
-            x_printf__FPCce("PORTAL: Unable to find plane '%s'\n", self->m_name);
+            x_printf__FPCce("PORTAL: Unable to find plane '%s'\n", m_name);
         }
         int winding = ENG_GetBackfaceWinding__Fv();
         if (winding == 1)
@@ -921,36 +924,36 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         view.SetMatrixLocked(1);
         ViewOf(camera) = view;
         camera.m_renderKind = 2;
-        CCamera* savedCamera = self->m_level->m_renderCamera;
-        self->m_level->m_renderCamera = &camera;
+        CCamera* savedCamera = m_level->m_renderCamera;
+        m_level->m_renderCamera = &camera;
         SetPortalPosition(camera, mirrored);
-        BeginRender__6CLevelFP7CCamera(self->m_level, &camera);
-        self->m_level->Render(&camera);
-        self->m_level->EndRender(&camera);
+        BeginRender__6CLevelFP7CCamera(m_level, &camera);
+        m_level->Render(&camera);
+        m_level->EndRender(&camera);
         camera.m_renderKind = 0;
         SetPortalPosition(camera, vector3(0.0f, 0.0f, 0.0f));
-        self->m_level->m_renderCamera = savedCamera;
+        m_level->m_renderCamera = savedCamera;
         savedView.SetMatrix(savedMatrix);
         ViewOf(camera) = savedView;
         camera.SetPosition(position);
-        BeginRender__6CLevelFP7CCamera(self->m_level, &camera);
+        BeginRender__6CLevelFP7CCamera(m_level, &camera);
         ENG_SetBackfaceWinding__F16qbackfacewinding(winding);
         ENG_SetCullMode__F9qcullmodei(ENG_GetBackfaceWinding__Fv(), 1);
         if (plane)
             renderer->EnablePlane(plane->word24, plane->word32);
     } else {
         if (targetPlanes)
-            plane = GetPlaneByName__16CSplittingPlanesCFPCc(targetPlanes, __rf__17safe_ptrCFv(&self->targets.front())->m_name);
+            plane = GetPlaneByName__16CSplittingPlanesCFPCc(targetPlanes, __rf__17safe_ptrCFv(&targets.front())->m_name);
         if (plane && targetRenderer)
             targetRenderer->DisablePlane(plane->word24, plane->word32);
         radian3 turn;
         vector3 newPosition;
-        vector3 targetPosition = CopyOfPosition(__rf__17safe_ptrCFv(&self->targets.front()));
+        vector3 targetPosition = CopyOfPosition(__rf__17safe_ptrCFv(&targets.front()));
         radian3 angles;
         radian3 targetAngles;
         radian3 cameraAngles;
-        __rf__17safe_ptrCFv(&self->targets.front())->GetRotations(&targetAngles);
-        self->GetRotations(&angles);
+        __rf__17safe_ptrCFv(&targets.front())->GetRotations(&targetAngles);
+        GetRotations(&angles);
         camera.GetRotations(&cameraAngles);
         turn = targetAngles;
         turn.x -= angles.x;
@@ -974,24 +977,24 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         view.SetMatrix(matrix);
         ViewOf(camera) = view;
         camera.SetPosition(newPosition);
-        CCamera* savedCamera = self->m_level->m_renderCamera;
-        self->m_level->m_renderCamera = &camera;
+        CCamera* savedCamera = m_level->m_renderCamera;
+        m_level->m_renderCamera = &camera;
         camera.m_renderKind = 1;
         SetPortalPosition(camera, newPosition);
-        BeginRender__6CLevelFP7CCamera(__rf__17safe_ptrCFv(&self->targets.front())->m_level, &camera);
-        __rf__17safe_ptrCFv(&self->targets.front())->m_level->Render(&camera);
-        __rf__17safe_ptrCFv(&self->targets.front())->m_level->EndRender(&camera);
-        self->RigForCrossPortalActors();
-        RenderCrossPortalActors__14CPortalManagerFv(self->manager);
-        self->UnRigForCrossPortalActors();
+        BeginRender__6CLevelFP7CCamera(__rf__17safe_ptrCFv(&targets.front())->m_level, &camera);
+        __rf__17safe_ptrCFv(&targets.front())->m_level->Render(&camera);
+        __rf__17safe_ptrCFv(&targets.front())->m_level->EndRender(&camera);
+        RigForCrossPortalActors();
+        RenderCrossPortalActors__14CPortalManagerFv(manager);
+        UnRigForCrossPortalActors();
         camera.m_renderKind = 0;
         SetPortalPosition(camera, vector3(0.0f, 0.0f, 0.0f));
-        self->m_level->m_renderCamera = savedCamera;
+        m_level->m_renderCamera = savedCamera;
         savedView.SetMatrix(savedMatrix);
         ViewOf(camera) = savedView;
         camera.SetPosition(position);
-        BeginRender__6CLevelFP7CCamera(__rf__17safe_ptrCFv(&self->targets.front())->m_level, &camera);
-        BeginRender__6CLevelFP7CCamera(self->m_level, &camera);
+        BeginRender__6CLevelFP7CCamera(__rf__17safe_ptrCFv(&targets.front())->m_level, &camera);
+        BeginRender__6CLevelFP7CCamera(m_level, &camera);
     }
     if (plane && targetRenderer)
         targetRenderer->EnablePlane(plane->word24, plane->word32);
@@ -1087,7 +1090,7 @@ inline bool IsType(const CTypeInfo* wanted, const CTypeInfo* type) {
 }
 inline CPortal* CastToPortal(CActor* actor) {
     CPortal* portal;
-    if (!IsType(&lbl_802A6310, actor->dynamic_cast_info()))
+    if (!IsType(&CPortal::m_dynamic_cast_info, actor->dynamic_cast_info()))
         portal = 0;
     else
         portal = static_cast<CPortal*>(actor);
@@ -1173,28 +1176,28 @@ extern "C" { void sortReserve(Vector<SortObject>*, int); void sortPushBack(Vecto
 extern "C" void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(CPortalManagerHelper*, Vector<SortObject>& objects);
 
 // CPortalManagerHelper::Render: draws the portals from the farthest to the nearest.
-extern "C" int Render__20CPortalManagerHelperFR7CCamera(CPortalManagerHelper* self, CCamera& camera) {
-    if (self->portals->size() == 0)
+int CPortalManagerHelper::Render(CCamera& camera) {
+    if (portals->size() == 0)
         return 1;
     ObjectToWorldOf(&camera);
     CView view = ViewOf(camera);
     Vector<SortObject> objects = Allocator();
-    sortReserve(&objects, self->portals->last - self->portals->first);
+    sortReserve(&objects, portals->last - portals->first);
     int i;
-    for (i = 0; i < self->portals->size(); i++) {
+    for (i = 0; i < portals->size(); i++) {
         PsMatrix matrix;
         vector3 position;
-        matrix = Product(ObjectToWorldOf(&camera), ObjectToWorldOf((*self->portals)[i]));
-        position = matrix.Transform((*self->portals)[i]->m_position);
+        matrix = Product(ObjectToWorldOf(&camera), ObjectToWorldOf((*portals)[i]));
+        position = matrix.Transform((*portals)[i]->m_position);
         SortObject object;
         object.portal = i;
         object.key = (int)(position.z * 10000.0f + 10000000.0f);
         sortPushBack(&objects, object);
     }
-    RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(self, objects);
+    RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(this, objects);
     m_WorldDepth__14CPortalManager++;
     for (i = 0; i < objects.size(); i++)
-        (*self->portals)[objects[i].portal]->RenderPass(camera, m_WorldDepth__14CPortalManager);
+        (*portals)[objects[i].portal]->Render(camera, m_WorldDepth__14CPortalManager);
     m_WorldDepth__14CPortalManager--;
     sortClear(&objects);
     return 0;
@@ -1228,10 +1231,7 @@ extern "C" void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject
     }
 }
 
-//@NEXT
-extern "C" {
-//@TAIL
-extern const CProperty m_MemberProperties__7CPortal[] = {
+const CProperty CPortal::m_MemberProperties[] = {
     {"Status", 8, 0x268, 0},
     {"Mirror", 8, 0x26C, 0},
     {"Snapshot", 8, 0x270, 0},
@@ -1248,49 +1248,54 @@ extern const CProperty m_MemberProperties__7CPortal[] = {
 
 #pragma implementation
 #pragma interface
-// Name INFERRED (not recovered): describes what the code does.
-inline const CTypeInfo* dynamic_cast_info__7CPortalCFv() { return &lbl_802A6310; }
 
-}
+// Name INFERRED (not recovered): describes what the code does.
+inline const CActor::dynamic_cast_info_type* CPortal::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
 inline CPortal::CPortal(const char* type, const char* name, const char* values, CPortalManager* newManager)
     : CActor(type, name, values), Mirror(0), Snapshot(0), float628(90.0f), targets(Allocator()), snapshot(0), snapshotTexture(0), word656(0), manager(newManager) {
     Initialize__7CPortalFv(this);
 }
-extern "C" {
-inline void Update__7CPortalFf(CPortal* self, float seconds) {
-    infoListReduce(&self->nearbyActors);
-    UpdateNearbyActors__7CPortalFf(self, seconds);
-    self->CActor::Update(seconds);
-    if (self->automaticDistance != 0.0f)
-        UpdateAutomaticPortal__7CPortalFf(self, seconds);
-    self->SetRendered(0);
+
+inline void CPortal::Update(float seconds) {
+    infoListReduce(&nearbyActors);
+    UpdateNearbyActors__7CPortalFf(this, seconds);
+    CActor::Update(seconds);
+    if (automaticDistance != 0.0f)
+        UpdateAutomaticPortal__7CPortalFf(this, seconds);
+    SetRendered(0);
 }
+
+extern "C" {
 
 inline void fn_800E72B8(int value) { lbl_802A630C = value; }
 
-// Name INFERRED (not recovered): describes what the code does.
-inline void TurnOff__7CPortalFv(CPortal* self) {
-    if (self->m_level->Player(0))
-        self->CActor::TurnOff();
 }
 
-inline void HandleFingeredActor__7CPortalFP6CActor(CPortal* self, CActor* actor) {
-    if (actor == self) {
-        clearTargets(&self->targets);
-        clear__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__Q25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo___Fv(&self->nearbyActors);
+// Name INFERRED (not recovered): describes what the code does.
+inline void CPortal::TurnOff() {
+    if (m_level->Player(0))
+        CActor::TurnOff();
+}
+
+inline void CPortal::HandleFingeredActor(CActor* actor) {
+    if (actor == this) {
+        clearTargets(&targets);
+        clear__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__Q25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo___Fv(&nearbyActors);
     } else if (actor) {
-        self->SetTarget(actor);
-        BuildThroughMatrices__7CPortalFv(self);
-        CalculateRotationThroughPortal__7CPortalFv(self);
+        SetTarget(actor);
+        BuildThroughMatrices__7CPortalFv(this);
+        CalculateRotationThroughPortal__7CPortalFv(this);
     }
 }
 
-inline void fn_800E73A4(CPortal*) {}
-inline void PreProcess__7CPortalFP7matrix4Uc(CPortal*) {}
-inline void fn_800E73AC(CPortal*, CCamera&, unsigned char) {}
-inline void PostProcess__7CPortalFUc(CPortal*, unsigned char) {}
-inline void fn_800E73B4(CPortal*, unsigned char) {}
+inline void CPortal::V98(matrix4*, unsigned char) {}
+inline void CPortal::PreProcess(matrix4*, unsigned char) {}
+inline void CPortal::V100(CCamera&, unsigned char) {}
+inline void CPortal::PostProcess(unsigned char) {}
+inline void CPortal::V103(unsigned char) {}
+
+extern "C" {
 
 inline void fn_800E73B8(CPortal* self, CCamera& camera, unsigned char pass) {
     const vector3& scale = self->m_scale;
@@ -1323,20 +1328,24 @@ inline int fn_800E75C4(CPortal* self) {
 }
 
 inline int fn_800E7664(const CPortal* self) { return self->Snapshot; }
-inline void RigForCrossPortalActors__7CPortalFv(CPortal*) {}
-inline void UnRigForCrossPortalActors__7CPortalFv(CPortal*) {}
+}
 
-inline int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
+inline void CPortal::RigForCrossPortalActors() {}
+inline void CPortal::UnRigForCrossPortalActors() {}
+
+inline int CPortal::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__7CPortal)) {
+    if (parser.GetProperty(this, m_MemberProperties)) {
         found = 1;
-        if (parser->Is("po_l"))
-            ChangeToDataFileName__5CGameCFRQ25x_std6string(_g_Game, self->targetLevel);
-    } else if (self->CActor::ParseProperty(*parser)) {
+        if (parser == "po_l")
+            ChangeToDataFileName__5CGameCFRQ25x_std6string(_g_Game, targetLevel);
+    } else if (CActor::ParseProperty(parser)) {
         found = 1;
     }
     return found;
 }
+
+extern "C" {
 
 inline void CalculateRotationThroughPortal__7CPortalFv(CPortal* self) {
     self->CalculateRotationThroughPortal();
@@ -1501,14 +1510,15 @@ inline int Remove__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper* self, 
     return 1;
 }
 
-inline int fn_800E7FB4(CPortalManagerHelper*) { return 0; }
-inline int fn_800E7FBC(CPortalManagerHelper*) { return 0; }
-inline int PostPostRender__20CPortalManagerHelperFR7CCamera(CPortalManagerHelper*) { return 0; }
-
-inline CPortal* CreatePortalActor__20CPortalManagerHelperFPCcPCcPCc(CPortalManagerHelper* self, const char* type, const char* name, const char* values) {
-    return new CPortal(type, name, values, self->manager);
 }
 
+inline int CPortalManagerHelper::PreRender(CCamera&) { return 0; }
+inline int CPortalManagerHelper::PreRenderEnd(CCamera&) { return 0; }
+inline int CPortalManagerHelper::PostPostRender(CCamera&) { return 0; }
+
+inline CPortal* CPortalManagerHelper::CreatePortalActor(const char* type, const char* name, const char* values) {
+    return new CPortal(type, name, values, manager);
 }
+
 
 inline CAutomaticPortalState::CAutomaticPortalState() : state(0), updates(0) {}

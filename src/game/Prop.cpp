@@ -1,109 +1,47 @@
 // Prop, 0x800E80A4 - 0x800E8A5C.
-struct CProperty { const char* name; int type; int offset; const float* scale; };
-struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} };
+// INFERRED: the file name, from the class.
+#pragma implementation "prop.hpp"
+#include "game/prop.hpp"
+
 extern "C" void x_sincos__FfRfRf(float, float&, float&);
-struct Matrix {
-    float rows[4][4];
-    void identity() {
-        rows[0][1] = rows[0][2] = rows[0][3] = rows[1][0] = rows[1][2] = rows[1][3] = rows[2][0] = rows[2][1] = rows[2][3] = rows[3][0] = rows[3][1] = rows[3][2] = 0.0f;
-        rows[0][0] = rows[1][1] = rows[2][2] = rows[3][3] = 1.0f;
-    }
-    void scale(const Vector3& v) {
-        rows[0][0] *= v.x; rows[0][1] *= v.x; rows[0][2] *= v.x; rows[0][3] *= v.x;
-        rows[1][0] *= v.y; rows[1][1] *= v.y; rows[1][2] *= v.y; rows[1][3] *= v.y;
-        rows[2][0] *= v.z; rows[2][1] *= v.z; rows[2][2] *= v.z; rows[2][3] *= v.z;
-    }
-    void setEulerRotation(const Vector3& angles) {
-        float sx, cx, sy, cy, sz, cz;
-        x_sincos__FfRfRf(angles.x, sx, cx);
-        x_sincos__FfRfRf(angles.y, sy, cy);
-        x_sincos__FfRfRf(angles.z, sz, cz);
-        identity();
-        float sxsz = sx * sz;
-        float sxcz = sx * cz;
-        rows[0][0] = cy * cz + sy * sxsz;
-        rows[0][1] = cx * sz;
-        rows[0][2] = cy * sxsz - sy * cz;
-        rows[1][0] = sy * sxcz - sz * cy;
-        rows[1][1] = cx * cz;
-        rows[1][2] = sy * sz + sxcz * cy;
-        rows[2][0] = cx * sy;
-        rows[2][1] = -sx;
-        rows[2][2] = cx * cy;
-    }
-    void setTranslation(const Vector3& v) { rows[3][0] = v.x; rows[3][1] = v.y; rows[3][2] = v.z; }
-};
-struct Parser {
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual const char* value();
-    virtual int is(const char* name);
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual int vector(const char* name, Vector3& value);
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual int number(const char* name, int* value);
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-};
-struct PropMesh { char field0[88]; virtual void v1(); virtual void v2(); virtual void render(const Matrix& world, float alpha); };
-struct ActorTypeInfo { int field0; PropMesh* mesh; char field8[168]; Vector3 scale; char fieldBC[36]; float radius; };
-struct GameDetail { char field0[44]; float nearDistance, farDistance; };
-struct Game { char field0[156]; GameDetail* detail; char fieldA0[28]; float alpha; };
-struct PropCount { int count, peak; void clear() { count = 0; peak = 0; } void increment() { if (++count > peak) peak = count; } void decrement() { --count; } };
-struct RenderLevel { char field0[40]; struct RenderOptimizer* optimizer; };
-class CProp {
-public:
-    void Setup();
-    void RemoveRenderPlacement(RenderLevel* level);
-    void SetRenderPlacement(RenderLevel* level);
-    char field0[12];
-    float nearDistance, farDistance, radius;
-    ActorTypeInfo* typeInfo;
-    unsigned char field1C;
-    Matrix world;
-    int placement;
-    const void* methods;
-};
+
+// INFERRED: the names of the functions for a matrix
+inline void Identity(matrix4& matrix) {
+    matrix.M[0][1] = matrix.M[0][2] = matrix.M[0][3] = matrix.M[1][0] = matrix.M[1][2] = matrix.M[1][3] = matrix.M[2][0] = matrix.M[2][1] = matrix.M[2][3] = matrix.M[3][0] = matrix.M[3][1] = matrix.M[3][2] = 0.0f;
+    matrix.M[0][0] = matrix.M[1][1] = matrix.M[2][2] = matrix.M[3][3] = 1.0f;
+}
+inline void Scale(matrix4& matrix, const vector3& v) {
+    matrix.M[0][0] *= v.x; matrix.M[0][1] *= v.x; matrix.M[0][2] *= v.x; matrix.M[0][3] *= v.x;
+    matrix.M[1][0] *= v.y; matrix.M[1][1] *= v.y; matrix.M[1][2] *= v.y; matrix.M[1][3] *= v.y;
+    matrix.M[2][0] *= v.z; matrix.M[2][1] *= v.z; matrix.M[2][2] *= v.z; matrix.M[2][3] *= v.z;
+}
+inline void SetEulerRotation(matrix4& matrix, const vector3& angles) {
+    float sx, cx, sy, cy, sz, cz;
+    x_sincos__FfRfRf(angles.x, sx, cx);
+    x_sincos__FfRfRf(angles.y, sy, cy);
+    x_sincos__FfRfRf(angles.z, sz, cz);
+    Identity(matrix);
+    float sxsz = sx * sz;
+    float sxcz = sx * cz;
+    matrix.M[0][0] = cy * cz + sy * sxsz;
+    matrix.M[0][1] = cx * sz;
+    matrix.M[0][2] = cy * sxsz - sy * cz;
+    matrix.M[1][0] = sy * sxcz - sz * cy;
+    matrix.M[1][1] = cx * cz;
+    matrix.M[1][2] = sy * sz + sxcz * cy;
+    matrix.M[2][0] = cx * sy;
+    matrix.M[2][1] = -sx;
+    matrix.M[2][2] = cx * cy;
+}
+inline void SetTranslation(matrix4& matrix, const vector3& v) { matrix.M[3][0] = v.x; matrix.M[3][1] = v.y; matrix.M[3][2] = v.z; }
+
+struct GameDetail { char unknown0[44]; float m_nearDistance, m_farDistance; };
+struct Game { char unknown0[156]; GameDetail* m_detail; char unknown160[28]; float m_alpha; };
+// INFERRED: the names
+inline void Clear(CProp::CTotalCount& count) { count.m_count = 0; count.m_highest = 0; }
+inline void Increment(CProp::CTotalCount& count) { if (++count.m_count > count.m_highest) count.m_highest = count.m_count; }
+inline void Decrement(CProp::CTotalCount& count) { --count.m_count; }
+
 extern "C" {
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_80269264[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -112,126 +50,113 @@ extern const char lbl_802692AC[] = "Filename not saved in release builds.";
 extern const char lbl_802692D4[] = "";
 
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
-void AddReference__14CActorTypeInfoCFv(const ActorTypeInfo*);
-void RemoveReference__14CActorTypeInfoCFv(const ActorTypeInfo*);
-void LoadGeometry__14CActorTypeInfoFv(ActorTypeInfo*);
-int AddProp__16CRenderOptimizerFR5CPropRPCv(struct RenderOptimizer*, CProp*, int*);
-void RemoveProp__16CRenderOptimizerFR5CPropRPCv(struct RenderOptimizer*, CProp*, int*);
-void __dl__19CGameClassAllocatorPv(void*);
 void ENG_SetGlobalAlpha__Ff(float);
-void __ml__FRC7matrix4RC7matrix4(Matrix*, const Matrix*);
-int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
 extern Game* _g_Game;
-extern PropCount m_TotalCount__5CProp;
-extern const char __vt__5CProp[];
-// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-const void* lbl_802A6318 __attribute__((aligned(8))) = 0;  // the type information: it names no base class
+void __ml__FRC7matrix4RC7matrix4(matrix4*, const matrix4*);
+int AddProp__16CRenderOptimizerFR5CPropRPCv(CPropTree*, CProp*, int*);
+void RemoveProp__16CRenderOptimizerFR5CPropRPCv(CPropTree*, CProp*, int*);
 }
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CActor::dynamic_cast_info_type CProp::m_dynamic_cast_info __attribute__((aligned(8))) = {0};  // it names no base class
+
 inline const float& largest(const float& a, const float& b, const float& c) { return max__H1Zf_5x_stdRCX01T1_RCX01(max__H1Zf_5x_stdRCX01T1_RCX01(a, b), c); }
-extern "C" {
-CProp* __ct__5CPropFPC14CActorTypeInfo(CProp* self, ActorTypeInfo* typeInfo) {
-    self->methods = __vt__5CProp;
-    const GameDetail* detail = _g_Game->detail;
-    self->typeInfo = typeInfo;
-    self->nearDistance = detail->nearDistance * detail->nearDistance;
-    self->farDistance = detail->farDistance * detail->farDistance;
-    self->world.identity();
-    self->field1C = 0;
-    self->placement = 0;
-    Vector3 scale = self->typeInfo->scale;
+
+CProp::CProp(const CActorTypeInfo* typeInfo) {
+    const GameDetail* detail = _g_Game->m_detail;
+    m_typeInfo = typeInfo;
+    m_nearDistance = detail->m_nearDistance * detail->m_nearDistance;
+    m_farDistance = detail->m_farDistance * detail->m_farDistance;
+    Identity(m_world);
+    m_flags = 0;
+    m_placement = 0;
+    vector3 scale = m_typeInfo->m_scale;
     float size = largest(scale.x, scale.y, scale.z);
-    self->radius = self->typeInfo->radius * size;
-    if (self->typeInfo) AddReference__14CActorTypeInfoCFv(self->typeInfo);
-    m_TotalCount__5CProp.increment();
-    return self;
+    m_radius = m_typeInfo->m_radius * size;
+    if (m_typeInfo) m_typeInfo->AddReference();
+    Increment(m_TotalCount);
 }
 
 // Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
-void RenderProp__5CPropCFf(CProp* self, float distance) {
-    Matrix unused;
-    Vector3 unusedScale;
-    if (distance <= self->nearDistance) {
-        if (self->typeInfo->mesh) self->typeInfo->mesh->render(self->world, 0.0f);
+void CProp::RenderProp(float distance) const {
+    matrix4 unused;
+    vector3 unusedScale;
+    if (distance <= m_nearDistance) {
+        if (m_typeInfo->m_mesh) m_typeInfo->m_mesh->Render(m_world, 0.0f);
         return;
     }
-    float visible = 1.0f - (distance - self->nearDistance) / (self->farDistance - self->nearDistance);
+    float visible = 1.0f - (distance - m_nearDistance) / (m_farDistance - m_nearDistance);
     Game* game = _g_Game;
-    float saved = game->alpha;
+    float saved = game->m_alpha;
     if (visible >= 1.0f / 256.0f) {
         float alpha = visible * saved;
-        game->alpha = alpha;
+        game->m_alpha = alpha;
         ENG_SetGlobalAlpha__Ff(alpha);
-        if (self->typeInfo->mesh) self->typeInfo->mesh->render(self->world, 0.0f);
-        game->alpha = saved;
+        if (m_typeInfo->m_mesh) m_typeInfo->m_mesh->Render(m_world, 0.0f);
+        game->m_alpha = saved;
         ENG_SetGlobalAlpha__Ff(saved);
     }
 }
 
-extern const CProperty m_MemberProperties__5CProp[] = {
+const CProperty CProp::m_MemberProperties[] = {
     {"p_nd", 13, 0xC, 0},
     {"p_md", 13, 0x10, 0},
     {"p_fl", 5, 0x1C, 0},
     {0, 0, 0, 0},
 };
 
-int ParseProperty__5CPropFR15CTextFileParser(CProp* self, Parser* parser) {
+int CProp::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__5CProp)) {
+    if (parser.GetProperty(this, m_MemberProperties)) {
         found = 1;
-        if (parser->is("p_nd")) {
-            if (self->nearDistance == 0.0f) self->nearDistance = _g_Game->detail->nearDistance;
-            if (self->nearDistance < 0.0f) self->nearDistance = 1e28f;
-            self->nearDistance *= self->nearDistance;
-        } else if (parser->is("p_md")) {
-            if (self->farDistance == 0.0f) self->farDistance = _g_Game->detail->farDistance;
-            if (self->farDistance < 0.0f) self->farDistance = 1e28f;
-            self->farDistance *= self->farDistance;
+        if (parser == "p_nd") {
+            if (m_nearDistance == 0.0f) m_nearDistance = _g_Game->m_detail->m_nearDistance;
+            if (m_nearDistance < 0.0f) m_nearDistance = 1e28f;
+            m_nearDistance *= m_nearDistance;
+        } else if (parser == "p_md") {
+            if (m_farDistance == 0.0f) m_farDistance = _g_Game->m_detail->m_farDistance;
+            if (m_farDistance < 0.0f) m_farDistance = 1e28f;
+            m_farDistance *= m_farDistance;
         }
-        self->farDistance = max__H1Zf_5x_stdRCX01T1_RCX01(self->farDistance, self->nearDistance);
-    } else if (parser->is("Pos")) {
-        Vector3 position;
+        m_farDistance = max__H1Zf_5x_stdRCX01T1_RCX01(m_farDistance, m_nearDistance);
+    } else if (parser == "Pos") {
+        vector3 position;
         found = 1;
-        if (parser->vector("Pos", position)) self->world.setTranslation(position);
-    } else if (parser->is("Rot")) {
-        Matrix& world = self->world;
-        Vector3 rotation;
+        if (parser.Get("Pos", &position)) SetTranslation(m_world, position);
+    } else if (parser == "Rot") {
+        matrix4& world = m_world;
+        vector3 rotation;
         found = 1;
-        parser->vector("Rot", rotation);
-        Vector3 radians(rotation.x * 0.017453292f, rotation.y * 0.017453292f, rotation.z * 0.017453292f);
-        Matrix matrix;
-        matrix.setEulerRotation(radians);
+        parser.Get("Rot", &rotation);
+        vector3 radians(rotation.x * 0.017453292f, rotation.y * 0.017453292f, rotation.z * 0.017453292f);
+        matrix4 matrix;
+        SetEulerRotation(matrix, radians);
         __ml__FRC7matrix4RC7matrix4(&world, &matrix);
-    } else if (parser->is("Scale")) {
-        Vector3 scale;
+    } else if (parser == "Scale") {
+        vector3 scale;
         found = 1;
-        if (parser->vector("Scale", scale)) {
-            self->world.scale(scale);
-            self->radius *= largest(scale.x, scale.y, scale.z);
+        if (parser.Get("Scale", &scale)) {
+            Scale(m_world, scale);
+            m_radius *= largest(scale.x, scale.y, scale.z);
         }
     }
     return found;
 }
 
 static void fn_800E8754(int initialize, int priority) {
-    if (priority == 65535 && initialize) m_TotalCount__5CProp.clear();
+    if (priority == 65535 && initialize) Clear(CProp::m_TotalCount);
 }
 
-const void* dynamic_cast_info__5CPropCFv() { return &lbl_802A6318; }
+const CActor::dynamic_cast_info_type* CProp::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
-void RemoveActorTypeInfo__5CPropFv(CProp* self);
-void __dt__5CPropFv(CProp* self, int flags) {
-    self->methods = __vt__5CProp;
-    RemoveActorTypeInfo__5CPropFv(self);
-    m_TotalCount__5CProp.decrement();
-    if (flags & 1) __dl__19CGameClassAllocatorPv(self);
-}
-void LoadGeometry__5CPropFv(CProp* self);
+CProp::~CProp() {
+    RemoveActorTypeInfo();
+    Decrement(m_TotalCount);
 }
 
 void CProp::Setup() {
-    LoadGeometry__5CPropFv(this);
-    Vector3 scale = typeInfo->scale;
-    world.scale(scale);
+    LoadGeometry();
+    vector3 scale = m_typeInfo->m_scale;
+    Scale(m_world, scale);
 }
 
 extern "C" {
@@ -239,35 +164,33 @@ extern "C" {
 extern const char lbl_80269364[] = "Blocking on an async load for CRC=%x.\n";
 // A constant that no function here reads: it belongs to a function that the original linker removed.
 extern const float lbl_8026938C[] = {1e28f};
-
-void LoadGeometry__5CPropFv(CProp* self) {
-    ActorTypeInfo* typeInfo = self->typeInfo;
-    if (!typeInfo->mesh) LoadGeometry__14CActorTypeInfoFv(typeInfo);
 }
 
-void RemoveActorTypeInfo__5CPropFv(CProp* self) {
-    if (self->typeInfo) {
-        RemoveReference__14CActorTypeInfoCFv(self->typeInfo);
-        self->typeInfo = 0;
+void CProp::LoadGeometry() {
+    const CActorTypeInfo* typeInfo = m_typeInfo;
+    if (!typeInfo->m_mesh) const_cast<CActorTypeInfo*>(typeInfo)->LoadGeometry();
+}
+
+void CProp::RemoveActorTypeInfo() {
+    if (m_typeInfo) {
+        m_typeInfo->RemoveReference();
+        m_typeInfo = 0;
     }
 }
 
-void SetActorTypeInfo__5CPropFPC14CActorTypeInfo(CProp* self, ActorTypeInfo* typeInfo) {
-    if (self->typeInfo) {
-        RemoveReference__14CActorTypeInfoCFv(self->typeInfo);
-        self->typeInfo = 0;
+void CProp::SetActorTypeInfo(const CActorTypeInfo* typeInfo) {
+    if (m_typeInfo) {
+        m_typeInfo->RemoveReference();
+        m_typeInfo = 0;
     }
-    self->typeInfo = typeInfo;
-    if (typeInfo) AddReference__14CActorTypeInfoCFv(typeInfo);
-}
-}
-
-void CProp::RemoveRenderPlacement(RenderLevel* level) {
-    if (placement) RemoveProp__16CRenderOptimizerFR5CPropRPCv(level->optimizer, this, &placement);
+    m_typeInfo = typeInfo;
+    if (typeInfo) typeInfo->AddReference();
 }
 
-void CProp::SetRenderPlacement(RenderLevel* level) {
-    AddProp__16CRenderOptimizerFR5CPropRPCv(level->optimizer, this, &placement);
+void CProp::RemoveRenderPlacement(CLevel& level) {
+    if (m_placement) RemoveProp__16CRenderOptimizerFR5CPropRPCv(level.m_propTree, this, &m_placement);
 }
+
+void CProp::SetRenderPlacement(CLevel& level) { AddProp__16CRenderOptimizerFR5CPropRPCv(level.m_propTree, this, &m_placement); }
 
 extern "C" void fn_800E8A30() { fn_800E8754(1, 65535); }

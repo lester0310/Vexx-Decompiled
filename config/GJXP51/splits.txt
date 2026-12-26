@@ -2046,6 +2046,9 @@ game/Microphone_table.cpp:
 game/pickup_table.cpp:
 	.data       start:0x802AC338 end:0x802AC650
 
+game/Prop_table.cpp:
+	.data       start:0x802AC9F0 end:0x802ACA28
+
 game/Region_table.cpp:
 	.data       start:0x802ACA28 end:0x802ADCE8
 

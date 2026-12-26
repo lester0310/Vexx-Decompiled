@@ -229,8 +229,11 @@ public:
     int HotPointCount() const;
     const CHotPoint* HotPoint(int index) const;
     int GetMorphIndex(const char* name) const;
+    void LoadGeometry();
 
-    char unknown0[16];
+    int unknown0;
+    CMesh* m_mesh;               // 4: LoadGeometry
+    char unknown8[8];
     const char* m_fileName;      // 16: an x_std::string
     const char* m_geometryName;  // 20: GeometryFileName returns it
     const char* m_className;     // 24: ClassName returns it
@@ -245,9 +248,12 @@ public:
     VectorOf<CTransition*> m_transitions;  // 136
     int m_transitionsAreFound;             // 152: CreateAnimationTransitions
     VectorOf<CMorph*> m_morphs;            // 156
-    char unknown172[16];
+    int unknown172;
+    vector3 m_scale;             // 176: of a prop
     CBounds m_bounds;            // 188: Bounds returns it
-    char unknown212[36];
+    char unknown212[12];
+    float m_radius;              // 224: of a prop, before its scale
+    char unknown228[20];
     CLinks* m_links;             // 248: used when the actor has no link of its own for a cause
     const CActorModeInfo* m_modeTable;  // 252: ModeTable returns it
 };

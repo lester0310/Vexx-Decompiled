@@ -32,7 +32,7 @@ class CPS2Portal : public CPortal {
 public:
     CPS2Portal();  // see CreatePortalActor
     virtual ~CPS2Portal();                                              // 91
-    virtual void V99(const matrix4& matrix, unsigned char pass);
+    virtual void PreProcess(matrix4* matrix, unsigned char pass);
     virtual void V100(CCamera& camera, unsigned char pass);
     virtual void PostProcess(unsigned char pass);                       // 102
     virtual void V103(unsigned char pass);
@@ -178,7 +178,7 @@ int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
                     fn_800E3468(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
                     fn_800E35E8(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
                 }
-                portal->RenderPass(camera, GetWorldDepth__14CPortalManagerFv(manager));
+                portal->Render(camera, GetWorldDepth__14CPortalManagerFv(manager));
                 if (!fn_800E7664(portal)) {
                     portal->RigForCrossPortalActors();
                     RenderCrossPortalActors__14CPortalManagerFv(manager);
@@ -201,7 +201,7 @@ CPS2Portal::~CPS2Portal() {}
 extern const char lbl_80288644[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x801F75D4
-void CPS2Portal::V99(const matrix4&, unsigned char) {
+void CPS2Portal::PreProcess(matrix4*, unsigned char) {
     if (_g_pFogManager) _g_pFogManager->Deactivate();
     fn_800137F8(1, 1, 0, 1.0f, 1.0f, 0, 1, 0, 0, 0, 1);
 }

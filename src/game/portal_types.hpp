@@ -5,6 +5,7 @@
 // except those that a property names (Status, Mirror, Snapshot, XFOV, YFOV, XResolution, YResolution).
 
 #include "game/actor.hpp"
+#include "game/property_parser.hpp"
 
 class CPortal;
 class CCamera;
@@ -52,16 +53,8 @@ template <class T> struct safe_ptr {
 };
 typedef safe_ptr<CActor> ActorPtr;
 
-struct CProperty { const char* name; int type; int offset; const float* scale; };
-
 #define VIRTUALS4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define VIRTUALS8(n) VIRTUALS4(n) virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
-
-struct CTextFileParser {
-    VIRTUALS8(A)
-    virtual void V9(); virtual void V10();
-    virtual int Is(const char* name);                           // 11
-};
 
 // x_std::string. The length is stored before the characters.
 extern const char* emptyString __asm__("m_EmptyData__Q25x_std6string");
@@ -149,24 +142,6 @@ public:
     CPortalManagerHelper* helper;                               // 4
     Vector<ActorPtr> crossActors;                               // 8
 };
-struct CPortalManagerHelperBase {
-    int word0;
-    CLevel* level;                                              // 4
-    Vector<CPortal*>* portals;                                  // 8
-    CPortalManager* manager;                                    // 12
-};
-struct CPortalManagerHelper : CPortalManagerHelperBase {
-    virtual ~CPortalManagerHelper();                            // 1
-    virtual int PreRender(CCamera& camera);
-    virtual int PreRenderEnd(CCamera& camera);                  // 3
-    virtual int Render(CCamera& camera);                        // 4
-    virtual int PostPostRender(CCamera& camera);                // 5
-    virtual CPortal* CreatePortalActor(const char* type, const char* name, const char* values);   // 6
-
-    CPortalManagerHelper(CPortalManager* manager, CLevel* level);
-    void operator delete(void* memory) { CGameClassAllocator::operator delete(memory); }
-};
-
 struct CAutomaticPortalState {
     enum { kClosed, kLoading, kOpen, kCrossing, kCrossed, kClosing };   // INFERRED
     int state;
@@ -240,62 +215,6 @@ struct CSnapshotTexture {                                       // an x_bitmap
 void clearTargets(Vector<ActorPtr>* targets) __asm__("clear__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv");
 void addTarget(Vector<ActorPtr>* targets, const ActorPtr& target) __asm__("push_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_");
 
-class CPortal : public CActor {
-public:
-    virtual const dynamic_cast_info_type* dynamic_cast_info() const;        // 1
-    virtual void Update(float time);                                        // 2
-    virtual void HandleFingeredActor(CActor* other);                        // 15
-    virtual int ParseProperty(::CTextFileParser& parser);                   // 46
-    virtual void Setup();                                                   // 49
-    virtual void TurnOff();                                                 // 67
-    virtual void PreProcess(const matrix4& matrix, unsigned char pass);     // 98
-    virtual void V99(const matrix4& matrix, unsigned char pass);
-    virtual void V100(CCamera& camera, unsigned char pass);
-    virtual void RenderPass(CCamera& camera, unsigned char pass);           // 101
-    virtual void PostProcess(unsigned char pass);               // 102
-    virtual void V103(unsigned char pass);
-    virtual void RenderPortal(CCamera& camera);                 // 104
-    virtual void RigForCrossPortalActors();                     // 105
-    virtual void UnRigForCrossPortalActors();                   // 106
-
-    CPortal(const char* type, const char* name, const char* values, CPortalManager* manager);
-    virtual ~CPortal();
-
-    int Status;                                                 // 616
-    int Mirror;                                                 // 620
-    int Snapshot;                                               // 624
-    float float628;
-    Vector<ActorPtr> targets;                                   // 632
-    CSnapshotEffect* snapshot;                                  // 648
-    CSnapshotTexture* snapshotTexture;                          // 652
-    int word656;
-    float XFOV, YFOV;                                           // 660
-    CPortalManager* manager;                                    // 668
-    int XResolution, YResolution;                               // 672
-    float automaticDistance;                                    // 680, property po_t
-    float automaticLow, automaticHigh;                          // 684
-    String targetName;                                          // 692, property po_n
-    String targetLevel;                                         // 696, property po_l
-    int automaticFlags;                                         // 700, property po_f
-    CAutomaticPortalState automaticState;                       // 704
-    CNearbyActors nearbyActors;                                 // 712
-    matrix4 through;                                            // 736
-    matrix4 throughBack;                                        // 800
-    float rotationThroughPortal;                                // 864
-    int word868;
-
-    CActor* Target() const { return targets.front(); }
-    int ActorIsNear(const CActor* actor, float factor) const;  // INFERRED
-    void OpenAutomaticPortal(CActor* actor);
-    void CloseAutomaticPortal();
-    void CalculateRotationThroughPortal();
-    int IsAutomatic() const { return !(automaticFlags & 1); }   // INFERRED
-    // Leaves one target, the given actor.
-    void SetTarget(CActor* actor) {
-        clearTargets(&targets);
-        addTarget(&targets, ActorPtr());
-        targets.back().link(actor);
-    }
-};
+#include "game/portal.hpp"
 
 #endif

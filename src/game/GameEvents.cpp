@@ -1075,7 +1075,7 @@ const CProperty CRespawnGameLinkEvent::m_MemberProperties[] = {
 };
 
 // CActorTypeInfo has no field for it yet: 16
-static inline const char* TypeNameOf(const CActorTypeInfo* info) { return *reinterpret_cast<const char* const*>(&info->unknown0[16]); }
+static inline const char* TypeNameOf(const CActorTypeInfo* info) { return info->m_fileName; }
 static inline bool IsWithoutHealth(const CActor* actor) { return actor->m_health.Get() == 0 || actor->m_health->m_health <= 0.0f; }
 static inline void GetTypeName(const CActor* actor, const char*& name) {
     if (actor->m_typeInfo) {
@@ -1239,7 +1239,7 @@ void CSpawnOnLevelReloadLinkEvent::Apply(CActor*, CActor*, CActor* target) const
     task->m_position = target->m_position;
     task->m_angles = target->m_rotation.Angles();
     if (task->m_history.m_id == 0) task->m_history.SetHistoryItem(DefaultHistoryOf(target));
-    if (LengthOf(task->m_typeName) == 0 && target->m_typeInfo) task->m_typeName = reinterpret_cast<const OwnedString&>(target->m_typeInfo->unknown0[16]);
+    if (LengthOf(task->m_typeName) == 0 && target->m_typeInfo) task->m_typeName = reinterpret_cast<const OwnedString&>(target->m_typeInfo->m_fileName);
     if (LengthOf(task->m_typeName) == 0) {
         LogWarning__5CGameFPCce(game, "Spawn on level load event: no actor type specified.");
         delete task;
