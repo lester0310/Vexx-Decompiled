@@ -264,6 +264,7 @@ game/sdk_gx_geometry.cpp:
 
 game/sdk_gx_framebuffer.cpp:
 	.text       start:0x8002AF8C end:0x8002BCE8
+	.data       start:0x802A1390 end:0x802A1AD8
 	.sdata2     start:0x803208A8 end:0x803208B8
 
 game/sdk_gx_light.cpp:
@@ -1428,6 +1429,7 @@ game/sdk_mix.cpp:
 
 game/crt_malloc.cpp:
 	.text       start:0x80152B44 end:0x80153704
+	.data       start:0x802A74A8 end:0x802A78B0
 
 game/libm_powf.c:
 	.text       start:0x80153704 end:0x80153E34
