@@ -605,11 +605,13 @@ public:
 // The storage of a list of actors through CActorSiblingLinks
 struct CActorSiblings {
     struct iterator {
+        iterator() {}
         iterator(CActor* actor, CActorSiblings* siblings) {
             m_siblings = siblings;
             m_actor = actor;
         }
         int operator!=(const iterator& other) const { return m_actor != other.m_actor ? 1 : 0; }
+        iterator& operator++();
 
         CActor* m_actor;
         CActorSiblings* m_siblings;

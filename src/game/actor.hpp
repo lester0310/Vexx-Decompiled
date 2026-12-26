@@ -547,7 +547,7 @@ public:
     mutable matrix4 m_objectToWorld __attribute__((aligned(8)));  // 328: SetObjectToWorld
     mutable matrix4 m_worldToObject;     // 392
     CActor* m_nextOfSameName;            // 456
-    int unknown460;
+    CActor* m_nextOfSameClass;           // 460
     float unknown464;
     int m_id;                            // 468: property "Id"
     OwnedPtr<CLinks> m_links;            // 472: AddLinks

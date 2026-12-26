@@ -715,6 +715,7 @@ config.libs = [
             Object(Matching, "game/Fog.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/ActorInstanceValues.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/tree_file.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/Languages.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/actor_tree.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/HotPoints.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/Materials.cpp", extra_cflags=["-mps-float"]),

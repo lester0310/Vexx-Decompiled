@@ -4061,24 +4061,6 @@
    "CActorInstanceValues::ResetValues"
   ]
  ],
- "actor_tree.o": [
-  [
-   "safe_inline_list_push_back_actor",
-   "push_back__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActor"
-  ],
-  [
-   "erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb",
-   "erase__41CInlineList<6CActor,18CActorSiblingLinks>FQ241CInlineList<6CActor,18CActorSiblingLinks>8iteratorb"
-  ],
-  [
-   "__ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc",
-   "__ct__34CNamedTypedItemSearchTree<6CActor>FPFPC6CActor_PCc"
-  ],
-  [
-   "pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv",
-   "pop_back__41CInlineList<6CActor,18CActorSiblingLinks>Fv"
-  ]
- ],
  "game_language_settings.o": [
   [
    "__static_initialization_and_destruction_0",
@@ -48275,5 +48257,135 @@
    "SlideOut__17CDialogBackgroundFv"
   ]
  ],
- "x_plus.o": []
+ "x_plus.o": [],
+ "NamedItemSearchTree.o": [
+  [
+   "Insert__Q220CNamedItemSearchTree5CNodePCcPFPvPCv_PCcPCv",
+   "Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv"
+  ],
+  [
+   "Remove__Q220CNamedItemSearchTree5CNodei",
+   "Remove__Q220CNamedItemSearchTree5CNodeFi"
+  ],
+  [
+   "_._Q220CNamedItemSearchTree5CNode",
+   "__dt__Q220CNamedItemSearchTree5CNodeFv"
+  ],
+  [
+   "Locate__Q220CNamedItemSearchTree5CNodePCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv",
+   "Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv"
+  ],
+  [
+   "Remove__20CNamedItemSearchTreePCc",
+   "Remove__20CNamedItemSearchTreeFPCc"
+  ],
+  [
+   "RemoveLargest__Q220CNamedItemSearchTree5CNode",
+   "RemoveLargest__Q220CNamedItemSearchTree5CNodeFv"
+  ],
+  [
+   "RemoveSmallest__Q220CNamedItemSearchTree5CNode",
+   "fn_8012F42C"
+  ],
+  [
+   "FindIndex__CQ220CNamedItemSearchTree5CNodeRbPCcPFPvPCv_PCcPCv",
+   "FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv"
+  ],
+  [
+   "__20CNamedItemSearchTreePFPvPCv_PCcPCv",
+   "__ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv"
+  ],
+  [
+   "_._20CNamedItemSearchTree",
+   "fn_8012F5F0"
+  ],
+  [
+   "Add__20CNamedItemSearchTreePCcRb",
+   "Add__20CNamedItemSearchTreeFPCcRb"
+  ],
+  [
+   "Find__20CNamedItemSearchTreePCc",
+   "Find__20CNamedItemSearchTreeFPCc"
+  ],
+  [
+   "LocateNode__C20CNamedItemSearchTreePCcRPPvRPQ220CNamedItemSearchTree5CNode",
+   "LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode"
+  ]
+ ],
+ "Languages.o": [
+  [
+   "Info__9LanguagesQ29Languages12LanguageType",
+   "Info__9LanguagesFQ29Languages12LanguageType"
+  ]
+ ],
+ "actor_tree.o": [
+  [
+   "safe_inline_list_push_back_actor",
+   "push_back__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActor"
+  ],
+  [
+   "erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb",
+   "erase__41CInlineList<6CActor,18CActorSiblingLinks>FQ241CInlineList<6CActor,18CActorSiblingLinks>8iteratorb"
+  ],
+  [
+   "__ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc",
+   "__ct__34CNamedTypedItemSearchTree<6CActor>FPFPC6CActor_PCc"
+  ],
+  [
+   "pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv",
+   "pop_back__41CInlineList<6CActor,18CActorSiblingLinks>Fv"
+  ],
+  [
+   "RemoveActorNames__10CActorTreeP6CActor",
+   "RemoveActorNames__10CActorTreeFP6CActor"
+  ],
+  [
+   "ClassName__C6CActor",
+   "ClassName__6CActorCFv"
+  ],
+  [
+   "RemoveActor__10CActorTreeP6CActor",
+   "RemoveActor__10CActorTreeFP6CActor"
+  ],
+  [
+   "__pp__Q210CActorTree18CConstDeepIterator",
+   "__pp__Q210CActorTree18CConstDeepIteratorFv"
+  ],
+  [
+   "__10CActorTree",
+   "__ct__10CActorTreeFv"
+  ],
+  [
+   "_._10CActorTree",
+   "__dt__10CActorTreeFv"
+  ],
+  [
+   "_._16CActorSearchTree",
+   "fn_80248BD8"
+  ],
+  [
+   "AddActor__10CActorTreeP6CActor",
+   "AddActor__10CActorTreeFP6CActor"
+  ],
+  [
+   "AddActorNames__10CActorTreeP6CActor",
+   "AddActorNames__10CActorTreeFP6CActor"
+  ],
+  [
+   "FirstActorByName__C10CActorTreePCc",
+   "FirstActorByName__10CActorTreeCFPCc"
+  ],
+  [
+   "NameOfActor__FPC6CActor",
+   "fn_801270EC"
+  ],
+  [
+   "TypeOfActor__FPC6CActor",
+   "fn_801270F4"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ]
 }

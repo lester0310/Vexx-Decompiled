@@ -1,434 +1,272 @@
-// Vexx (GJXP51) - named_item_search_tree
+// Vexx (GJXP51) - CNamedItemSearchTree: items sorted by their names
 // INFERRED: the file name, from the class.
-// Address: 0x8012ECF8 - 0x8012F758, 12 functions.
+// Range: 0x8012ECF8 - 0x8012F758 (2656 bytes, 12 functions).
+#include "game/game_allocator.hpp"
+#include "game/x_memory.hpp"
+#include "game/x_string.hpp"
+#include "game/named_item_search_tree.hpp"
+
+// 0x8012ECF8 (364 bytes)
+void** CNamedItemSearchTree::CNode::Insert(const char* name, NameFunction nameOf, const void* data) {
+    bool isFound;
+    int index = FindIndex(isFound, name, nameOf, data);
+    CNode* node = this;
+    void** place = 0;
+    int needsPlace = 0;
+    if (isFound) {
+        place = &node->m_items[index];
+    } else {
+        if (node->m_last > kCapacity - 2) {
+            // Splits the full node into three with 10 items each.
+            CNode* left = new CNode;
+            CNode* right = new CNode;
+            left->m_left = node->m_left;
+            right->m_right = node->m_right;
+            node->m_left = left;
+            node->m_right = right;
+            x_memcpy_pointer(left->m_items, node->m_items, 10 * sizeof(void*));
+            x_memcpy_pointer(right->m_items, &node->m_items[20], 10 * sizeof(void*));
+            x_memcpy(node->m_items, &node->m_items[10], 10 * sizeof(void*));
+            left->m_last = 9;
+            node->m_last = 9;
+            right->m_last = 9;
+            index -= 10;
+            if (index <= 0) {
+                node = left;
+                index += 10;
+            } else if (index > 10) {
+                node = right;
+                index -= 10;
+            }
+        }
+        needsPlace = 1;
+    }
+    if (needsPlace) {
+        int last = node->m_last + 1;
+        place = &node->m_items[index];
+        int moved = last - index;
+        node->m_last = last;
+        if (moved != 0) x_memcpy(place + 1, place, moved * sizeof(void*));
+    }
+    return place;
+}
+
+// 0x8012EE64 (604 bytes)
+void* CNamedItemSearchTree::CNode::Remove(int index) {
+    void* removed = m_items[index];
+    int moved = m_last - index;
+    if (moved > 0) x_memcpy(&m_items[index], &m_items[index + 1], moved * sizeof(void*));
+    m_last--;
+    if (m_last <= kHalf - 1) {
+        // Takes one item from each side.
+        CNode* left = m_left;
+        if (left != 0) {
+            void* largest;
+            if (left->m_right == 0) {
+                largest = left->Remove(left->m_last);
+            } else {
+                largest = left->m_right->RemoveLargest();
+                if (left->m_right->IsEmpty()) {
+                    delete left->m_right;
+                    left->m_right = 0;
+                }
+            }
+            if (m_left->IsEmpty()) {
+                delete m_left;
+                m_left = 0;
+            }
+            void** items = m_items;
+            int count = ++m_last;
+            if (count != 0) x_memcpy(items + 1, items, count * sizeof(void*));
+            m_items[0] = largest;
+        }
+        CNode* right = m_right;
+        if (right != 0) {
+            void* smallest;
+            if (right->m_left == 0) {
+                smallest = right->Remove(0);
+            } else {
+                smallest = right->m_left->RemoveSmallest();
+                if (right->m_left->IsEmpty()) {
+                    delete right->m_left;
+                    right->m_left = 0;
+                }
+            }
+            if (m_right->IsEmpty()) {
+                delete m_right;
+                m_right = 0;
+            }
+            void*& place = m_items[++m_last];
+            place = smallest;
+        }
+    }
+    return removed;
+}
+
+// The inline functions of the class stand at the end of the file in retail.
+#pragma implementation
+#pragma interface
+
+// 0x8012F388 (164 bytes)
+inline void* CNamedItemSearchTree::CNode::RemoveLargest() {
+    void* removed;
+    if (m_right == 0) {
+        removed = Remove(m_last);
+    } else {
+        removed = m_right->RemoveLargest();
+        if (m_right->IsEmpty()) {
+            delete m_right;
+            m_right = 0;
+        }
+    }
+    return removed;
+}
+
+// 0x8012F42C (164 bytes)
+inline void* CNamedItemSearchTree::CNode::RemoveSmallest() {
+    void* removed;
+    if (m_left == 0) {
+        removed = Remove(0);
+    } else {
+        removed = m_left->RemoveSmallest();
+        if (m_left->IsEmpty()) {
+            delete m_left;
+            m_left = 0;
+        }
+    }
+    return removed;
+}
+
+// 0x8012F4D0 (192 bytes)
+// Gives the index of the item, or the index where it belongs.
+inline int CNamedItemSearchTree::CNode::FindIndex(bool& isFound, const char* name, NameFunction nameOf, const void* data) const {
+    int low = 0;
+    int high = m_last;
+    isFound = false;
+    while (high >= low) {
+        int middle = (high + low) / 2;
+        const char* other = nameOf(m_items[middle], data);
+        int order = other ? x_stricmp(name, other) : 1;
+        if (order > 0) {
+            low = middle + 1;
+        } else if (order < 0) {
+            high = middle - 1;
+        } else {
+            isFound = true;
+            return middle;
+        }
+    }
+    return low;
+}
+
+// 0x8012F0C0 (420 bytes)
+// Gives the node with the name, or the one where it belongs. `place` is 0 if the name is not there.
+CNamedItemSearchTree::CNode* CNamedItemSearchTree::CNode::Locate(const char* name, void**& place, CNode*& parent, NameFunction nameOf,
+                                                                const void* data) {
+    int isDone = 0;
+    parent = 0;
+    place = 0;
+    CNode* node = this;
+    while (!isDone) {
+        if (node->m_last < 0) {
+            isDone = 1;
+        } else {
+            const char* first = nameOf(node->m_items[0], data);
+            if (x_stricmp(name, first) < 0) {
+                if (node->m_left == 0) {
+                    isDone = 1;
+                } else {
+                    parent = node;
+                    node = node->m_left;
+                }
+            } else {
+                const char* last = nameOf(node->m_items[node->m_last], data);
+                if (x_stricmp(name, last) > 0) {
+                    if (node->m_right == 0) {
+                        isDone = 1;
+                    } else {
+                        parent = node;
+                        node = node->m_right;
+                    }
+                } else {
+                    bool isFound = false;
+                    isDone = 1;
+                    int index = node->FindIndex(isFound, name, nameOf, data);
+                    if (isFound) place = &node->m_items[index];
+                }
+            }
+        }
+    }
+    return node;
+}
+
+// 0x8012F264 (292 bytes)
+void* CNamedItemSearchTree::Remove(const char* name) {
+    void** place = 0;
+    void* removed = 0;
+    CNode* parent = 0;
+    CNode* node = LocateNode(name, place, parent);
+    if (place != 0) {
+        removed = *place;
+        node->Remove(place - node->m_items);
+        if (node->IsEmpty() && parent != 0) {
+            if (parent->m_left == node) {
+                delete node;
+                parent->m_left = 0;
+            } else if (parent->m_right == node) {
+                delete parent->m_right;
+                parent->m_right = 0;
+            }
+        }
+    }
+    return removed;
+}
+
+// 0x8012F590 (96 bytes)
+inline CNamedItemSearchTree::CNamedItemSearchTree(NameFunction nameOf, const void* data) {
+    m_root = new CNode;
+    m_nameOf = nameOf;
+    m_data = data;
+}
+
+// 0x8012F5F0 (128 bytes)
+inline CNamedItemSearchTree::~CNamedItemSearchTree() {
+    delete m_root;
+    m_root = 0;
+}
+
+// 0x8012F670 (132 bytes)
+// Gives the place for the item. If the name was there already, it holds the old item.
+inline void** CNamedItemSearchTree::Add(const char* name, bool& wasThere) {
+    void** place;
+    CNode* parent;
+    if (name == 0) name = "";
+    CNode* node = LocateNode(name, place, parent);
+    wasThere = place != 0;
+    if (place == 0) place = node->Insert(name, m_nameOf, m_data);
+    return place;
+}
+
+// 0x8012F6F4 (52 bytes)
+// Gives 0 if the name is not there.
+inline void** CNamedItemSearchTree::Find(const char* name) {
+    void** place = 0;
+    CNode* parent;
+    LocateNode(name, place, parent);
+    return place;
+}
+
+// 0x8012F728 (48 bytes)
+inline CNamedItemSearchTree::CNode* CNamedItemSearchTree::LocateNode(const char* name, void**& place, CNode*& parent) const {
+    return m_root->Locate(name, place, parent, m_nameOf, m_data);
+}
 
 extern "C" {
-extern void __builtin_delete(void*);
-extern int x_stricmp__FPCcT0(const char*, const char*);
-extern void* x_memcpy_pointer(void*, void*, int);
-extern void* __nw__19CGameClassAllocatorUi(unsigned int);
-extern void __dl__19CGameClassAllocatorPv(void*);
-extern int x_memcpy__FPvPCvi(void*, const void*, int);
-extern int FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv(
-    void*, int*, const char*, const char* (*)(void*, const void*), const void*);
-
-// 0x8012ECF8 (364 bytes): Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv
-void* Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv(
-        void* selfPtr, const char* key, void* getName, void* userData) {
-    int found;
-    int idx = FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv(
-        selfPtr, &found, key, (const char* (*)(void*, const void*))getName, userData);
-    char* self = (char*)selfPtr;
-    void* slot = 0;
-    int needInsert = 0;
-    if (found != 0) {
-        slot = self + (idx * 4 + 4);
-    } else {
-        if (*(int*)(self + 0x7c) > 0x1c) {
-            char* left = (char*)__nw__19CGameClassAllocatorUi(0x88);
-            *(int*)(left + 0x7c) = -1;
-            *(void**)(left + 0x80) = 0;
-            *(void**)(left + 0x84) = 0;
-            char* right = (char*)__nw__19CGameClassAllocatorUi(0x88);
-            *(int*)(right + 0x7c) = -1;
-            *(void**)(right + 0x80) = 0;
-            *(void**)(right + 0x84) = 0;
-            *(void**)(left + 0x80) = *(void**)(self + 0x80);
-            *(void**)(right + 0x84) = *(void**)(self + 0x84);
-            *(void**)(self + 0x80) = left;
-            *(void**)(self + 0x84) = right;
-            x_memcpy_pointer(left + 4, self + 4, 0x28);
-            x_memcpy_pointer(right + 4, self + 0x54, 0x28);
-            x_memcpy__FPvPCvi(self + 4, self + 0x2c, 0x28);
-            *(int*)(left + 0x7c) = 9;
-            *(int*)(self + 0x7c) = 9;
-            *(int*)(right + 0x7c) = 9;
-            idx -= 10;
-            if (idx <= 0) {
-                self = left;
-                idx += 10;
-            } else if (idx > 10) {
-                self = right;
-                idx -= 10;
-            }
-        }
-        needInsert = 1;
-    }
-    if (needInsert != 0) {
-        int newMax = *(int*)(self + 0x7c) + 1;
-        slot = self + (idx * 4 + 4);
-        int moveCount = newMax - idx;
-        *(int*)(self + 0x7c) = newMax;
-        if (moveCount != 0) {
-            x_memcpy__FPvPCvi((char*)slot + 4, slot, moveCount * 4);
-        }
-    }
-    return slot;
-}
-extern void* RemoveLargest__Q220CNamedItemSearchTree5CNodeFv(void*);
-extern void* fn_8012F42C(void*);
-extern void __dt__Q220CNamedItemSearchTree5CNodeFv(void*, int);
-
-struct NamedTreeNodeRem {
-    int pad;
-    void* items[30];
-    int lastIdx;
-    NamedTreeNodeRem* left;
-    NamedTreeNodeRem* right;
-};
-
-static inline void delete_named_tree_node(NamedTreeNodeRem* n) {
-    if (n != 0) {
-        if (n->left != 0) {
-            __dt__Q220CNamedItemSearchTree5CNodeFv(n->left, 3);
-        }
-        if (n->right != 0) {
-            __dt__Q220CNamedItemSearchTree5CNodeFv(n->right, 3);
-        }
-        __dl__19CGameClassAllocatorPv(n);
-    }
-}
-
-// 0x8012EE64 (604 bytes): Remove__Q220CNamedItemSearchTree5CNodeFi
-void* Remove__Q220CNamedItemSearchTree5CNodeFi(void* selfVoid, int idx) {
-    NamedTreeNodeRem* self = (NamedTreeNodeRem*)selfVoid;
-    void* removed = self->items[idx];
-    int rem = self->lastIdx - idx;
-    if (rem > 0) {
-        x_memcpy__FPvPCvi(&self->items[idx], &self->items[idx + 1], rem * 4);
-    }
-    self->lastIdx--;
-    if (self->lastIdx <= 14) {
-        NamedTreeNodeRem* l = self->left;
-        if (l != 0) {
-            void* rep;
-            if (l->right == 0) {
-                rep = Remove__Q220CNamedItemSearchTree5CNodeFi(l, l->lastIdx);
-            } else {
-                rep = RemoveLargest__Q220CNamedItemSearchTree5CNodeFv(l->right);
-                if (l->right->lastIdx < 0) {
-                    delete_named_tree_node(l->right);
-                    l->right = 0;
-                }
-            }
-            if (self->left->lastIdx < 0) {
-                delete_named_tree_node(self->left);
-                self->left = 0;
-            }
-            void** items = self->items;
-            int cnt = ++self->lastIdx;
-            if (cnt != 0) {
-                x_memcpy__FPvPCvi(items + 1, items, cnt * 4);
-            }
-            self->items[0] = rep;
-        }
-        NamedTreeNodeRem* r = self->right;
-        if (r != 0) {
-            void* rep;
-            if (r->left == 0) {
-                rep = Remove__Q220CNamedItemSearchTree5CNodeFi(r, 0);
-            } else {
-                rep = fn_8012F42C(r->left);
-                if (r->left->lastIdx < 0) {
-                    delete_named_tree_node(r->left);
-                    r->left = 0;
-                }
-            }
-            if (self->right->lastIdx < 0) {
-                delete_named_tree_node(self->right);
-                self->right = 0;
-            }
-            int newIdx = ++self->lastIdx;
-            unsigned int off = newIdx * 4 + 4;
-            *(void**)(off + (char*)self) = rep;
-        }
-    }
-    return removed;
-}
-
-struct SearchTreeNode {
-    int pad;
-    void* items[30];
-    int maxIdx;
-    SearchTreeNode* left;
-    SearchTreeNode* right;
-};
-
-// 0x8012F0C0 (420 bytes): Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv
-void* Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
-        void* selfPtr, void* keyPtr, void* outSlotPtr, void* outParentPtr, void* getNamePtr, void* userData) {
-    const char* key = (const char*)keyPtr;
-    void** outSlot = (void**)outSlotPtr;
-    void** outParent = (void**)outParentPtr;
-    typedef const char* (*GetNameFn)(void*, const void*);
-    int done = 0;
-    *outParent = 0;
-    *outSlot = 0;
-    SearchTreeNode* cur = (SearchTreeNode*)selfPtr;
-    while (!done) {
-        if (cur->maxIdx < 0) {
-            done = 1;
-        } else {
-            const char* firstName = ((GetNameFn)getNamePtr)(cur->items[0], userData);
-            if (x_stricmp__FPCcT0(key, firstName) < 0) {
-                if (cur->left == 0) {
-                    done = 1;
-                } else {
-                    *outParent = cur;
-                    cur = cur->left;
-                }
-            } else {
-                const char* lastName = ((GetNameFn)getNamePtr)(cur->items[cur->maxIdx], userData);
-                if (x_stricmp__FPCcT0(key, lastName) > 0) {
-                    if (cur->right == 0) {
-                        done = 1;
-                    } else {
-                        *outParent = cur;
-                        cur = cur->right;
-                    }
-                } else {
-                    int found = 0;
-                    int lo = 0;
-                    int hi = cur->maxIdx;
-                    int idx;
-                    done = 1;
-                    int* pFound = &found;
-                    *pFound = 0;
-                    while (hi >= lo) {
-                        int mid = (hi + lo) / 2;
-                        const char* midName = ((GetNameFn)getNamePtr)(cur->items[mid], userData);
-                        int cmp = midName ? x_stricmp__FPCcT0(key, midName) : 1;
-                        if (cmp > 0) {
-                            lo = mid + 1;
-                        } else if (cmp < 0) {
-                            hi = mid - 1;
-                        } else {
-                            *pFound = 1;
-                            idx = mid;
-                            goto got_idx;
-                        }
-                    }
-                    idx = lo;
-                got_idx:
-                    if (found != 0) {
-                        *outSlot = &cur->items[idx];
-                    }
-                }
-            }
-        }
-    }
-    return cur;
-}
-extern void* LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
-    void*, const char*, void**, void**);
-
-// 0x8012F264 (292 bytes): Remove__20CNamedItemSearchTreeFPCc — locate node,
-// remove entry, and prune node from parent if it becomes empty.
-void* Remove__20CNamedItemSearchTreeFPCc(void* self, const char* name) {
-    void* slot = 0;
-    void* removed = 0;
-    void* parent = 0;
-    char* node = (char*)LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
-        self, name, &slot, &parent);
-    if (slot != 0) {
-        removed = *(void**)slot;
-        char* base = (char*)slot - 4;
-        int idx = (base - node) >> 2;
-        Remove__Q220CNamedItemSearchTree5CNodeFi(node, idx);
-        if (*(int*)(node + 124) < 0 && parent != 0) {
-            if (*(char**)((char*)parent + 128) == node) {
-                if (node != 0) {
-                    void* l = *(void**)(node + 128);
-                    if (l != 0) {
-                        __dt__Q220CNamedItemSearchTree5CNodeFv(l, 3);
-                    }
-                    void* r = *(void**)(node + 132);
-                    if (r != 0) {
-                        __dt__Q220CNamedItemSearchTree5CNodeFv(r, 3);
-                    }
-                    __dl__19CGameClassAllocatorPv(node);
-                }
-                *(void**)((char*)parent + 128) = 0;
-            } else if (*(char**)((char*)parent + 132) == node) {
-                char* rnode = *(char**)((char*)parent + 132);
-                if (rnode != 0) {
-                    void* l = *(void**)(rnode + 128);
-                    if (l != 0) {
-                        __dt__Q220CNamedItemSearchTree5CNodeFv(l, 3);
-                    }
-                    void* r = *(void**)(rnode + 132);
-                    if (r != 0) {
-                        __dt__Q220CNamedItemSearchTree5CNodeFv(r, 3);
-                    }
-                    __dl__19CGameClassAllocatorPv(rnode);
-                }
-                *(void**)((char*)parent + 132) = 0;
-            }
-        }
-    }
-    return removed;
-}
-
-// 0x8012F388 (164 bytes): RemoveLargest__Q220CNamedItemSearchTree5CNodeFv —
-// recurse down right child (+132); if leaf remove last entry, else prune empty
-// right child on unwind.
-void* RemoveLargest__Q220CNamedItemSearchTree5CNodeFv(void* self) {
-    char* right = *(char**)((char*)self + 132);
-    void* res;
-    if (right == 0) {
-        res = Remove__Q220CNamedItemSearchTree5CNodeFi(self, *(int*)((char*)self + 124));
-    } else {
-        res = RemoveLargest__Q220CNamedItemSearchTree5CNodeFv(right);
-        char* r2 = *(char**)((char*)self + 132);
-        if (*(int*)(r2 + 124) < 0) {
-            if (r2 != 0) {
-                void* l = *(void**)(r2 + 128);
-                if (l != 0) {
-                    __dt__Q220CNamedItemSearchTree5CNodeFv(l, 3);
-                }
-                void* r = *(void**)(r2 + 132);
-                if (r != 0) {
-                    __dt__Q220CNamedItemSearchTree5CNodeFv(r, 3);
-                }
-                __dl__19CGameClassAllocatorPv(r2);
-            }
-            *(void**)((char*)self + 132) = 0;
-        }
-    }
-    return res;
-}
-
-// 0x8012F42C (164 bytes): fn_8012F42C — RemoveSmallest: mirror of RemoveLargest
-// on left child (+128) removing index 0.
-void* fn_8012F42C(void* self) {
-    char* left = *(char**)((char*)self + 128);
-    void* res;
-    if (left == 0) {
-        res = Remove__Q220CNamedItemSearchTree5CNodeFi(self, 0);
-    } else {
-        res = fn_8012F42C(left);
-        char* l2 = *(char**)((char*)self + 128);
-        if (*(int*)(l2 + 124) < 0) {
-            if (l2 != 0) {
-                void* l = *(void**)(l2 + 128);
-                if (l != 0) {
-                    __dt__Q220CNamedItemSearchTree5CNodeFv(l, 3);
-                }
-                void* r = *(void**)(l2 + 132);
-                if (r != 0) {
-                    __dt__Q220CNamedItemSearchTree5CNodeFv(r, 3);
-                }
-                __dl__19CGameClassAllocatorPv(l2);
-            }
-            *(void**)((char*)self + 128) = 0;
-        }
-    }
-    return res;
-}
-
-// 0x8012F4D0 (192 bytes): FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv —
-// binary search over sorted node entries [0..self[31]] using getName callback + x_stricmp.
-int FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv(
-        void* self, int* found, const char* name,
-        const char* (*getName)(void*, const void*), const void* ctx) {
-    int hi = *(int*)((char*)self + 124);
-    int lo = 0;
-    *found = 0;
-    if (hi >= 0) {
-        void** entries = (void**)((char*)self + 4);
-        do {
-            int mid = (hi + lo) / 2;
-            const char* entryName = getName(*(void**)((int)entries + (mid << 2)), ctx);
-            int cmp = entryName ? x_stricmp__FPCcT0(name, entryName) : 1;
-            if (cmp > 0) {
-                lo = mid + 1;
-            } else if (cmp < 0) {
-                hi = mid - 1;
-            } else {
-                *found = 1;
-                return mid;
-            }
-        } while (hi >= lo);
-    }
-    return lo;
-}
-
-// 0x8012F590 (96 bytes): __ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv — CNamedItemSearchTree ctor.
-void* __ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv(void* self, void* a, void* b) {
-    void* obj = __nw__19CGameClassAllocatorUi(136);
-    *(int*)((char*)obj + 128) = 0;
-    *(int*)((char*)obj + 124) = -1;
-    *(int*)((char*)obj + 132) = 0;
-    ((void**)self)[0] = obj;
-    ((void**)self)[1] = a;
-    ((void**)self)[2] = b;
-    return self;
-}
-
-// 0x8012F5F0 (128 bytes): fn_8012F5F0 — tear down the children at
-// node+128 / node+132 (if present), free the node, zero self[0], and
-// delete self when flag & 1.
-void fn_8012F5F0(void* self, unsigned int flag) {
-    void* node = *(void**)self;
-    if (node != 0) {
-        void* child = *(void**)((char*)node + 128);
-        if (child != 0) {
-            __dt__Q220CNamedItemSearchTree5CNodeFv(child, 3);
-        }
-        child = *(void**)((char*)node + 132);
-        if (child != 0) {
-            __dt__Q220CNamedItemSearchTree5CNodeFv(child, 3);
-        }
-        __dl__19CGameClassAllocatorPv(node);
-    }
-    *(int*)self = 0;
-    if (flag & 1) {
-        __builtin_delete(self);
-    }
-}
-extern const char lbl_802701E4[];
-
-// 0x8012F670 (132 bytes): Add__20CNamedItemSearchTreeFPCcRb — default null name
-// to "", locate node, set *existed = (slot != 0), insert if absent, return slot.
-void* Add__20CNamedItemSearchTreeFPCcRb(void* self, const char* name, int* existed) {
-    void* slot;
-    void* node;
-    if (name == 0) {
-        name = lbl_802701E4;
-    }
-    void* ret = LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
-        self, name, &slot, &node);
-    *existed = (slot != 0);
-    if (slot == 0) {
-        slot = Insert__Q220CNamedItemSearchTree5CNodeFPCcPFPvPCv_PCcPCv(
-            ret, name, ((void**)self)[1], ((void**)self)[2]);
-    }
-    return slot;
-}
-
-// 0x8012F6F4 (52 bytes): Find — stack-slot output params to LocateNode
-// (slot 1 zeroed, slot 2 uninitialized), returns slot 1 (lwz r3,8(r1)).
-void* Find__20CNamedItemSearchTreeFPCc(void* self, const char* name) {
-    void* result = 0;
-    void* node;
-    LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
-        self, name, &result, &node);
-    return result;
-}
-extern void* Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
-    void*, void*, void*, void*, void*, void*);
-
-// 0x8012F728 (48 bytes): LocateNode — loads ctx[0], ctx[1], ctx[2] and
-// forwards to Locate with self as the seventh argument. NEAR-MISS (52/48):
-// ProDG allocates the load base to r11 and copies it to r9 for the seventh
-// arg (mr r11,r3; mr r9,r11); retail instead saves self straight into r9
-// (mr r9,r3) and loads from it. Seven source formulations (direct deref,
-// ctx local, reordered locals, void** param) all reproduce the r11+copy
-// form — register-allocation wall, left stubbed for re-probe.
-void* LocateNode__20CNamedItemSearchTreeCFPCcRPPvRPQ220CNamedItemSearchTree5CNode(
-        void* self, const char* name, void** out1, void** out2) {
-    return Locate__Q220CNamedItemSearchTree5CNodeFPCcRPPvRPQ220CNamedItemSearchTree5CNodePFPvPCv_PCcPCv(
-        ((void**)self)[0], (void*)name, out1, out2,
-        ((void**)self)[1], ((void**)self)[2]);
-}
+// Texts of a debug function that is not in the game: it printed the tree
+extern const char lbl_802701E8[] = "Less ----->";
+extern const char lbl_802701F4[] = "Greater -->";
+// Strings of the inline functions in x_debug.hpp, emitted by this file
+extern const char lbl_80270200[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8027022C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80270248[] = "Filename not saved in release builds.";
 }

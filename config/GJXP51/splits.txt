@@ -1220,8 +1220,13 @@ game/ActorInstanceValues.cpp:
 game/tree_file.cpp:
 	.text       start:0x80126960 end:0x80126BEC
 
+game/Languages.cpp:
+	.text       start:0x80126BEC end:0x80126C00
+	.rodata     start:0x8026EDCC end:0x8026EEE4
+
 game/actor_tree.cpp:
-	.text       start:0x80126BEC end:0x80127114
+	.text       start:0x80126C00 end:0x80127114
+	.rodata     start:0x8026EEE4 end:0x8026EFB8
 
 game/HotPoints.cpp:
 	.text       start:0x80127114 end:0x8012757C
@@ -1287,6 +1292,7 @@ game/sphere.cpp:
 
 game/NamedItemSearchTree.cpp:
 	.text       start:0x8012ECF8 end:0x8012F758
+	.rodata     start:0x802701E4 end:0x80270270
 
 game/ScreenSprite.cpp:
 	.text       start:0x8012F758 end:0x8013031C
