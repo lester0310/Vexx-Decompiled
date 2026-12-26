@@ -2449,39 +2449,117 @@
    "CPrecisePathFollower::IsEmpty"
   ],
   [
-   "_vt.19CTexturePAKFileData",
-   "__vt__Q223CTextureResourceManager19CTexturePAKFileData"
-  ],
-  [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
   ],
   [
-   "__ct__27TResourceManager_8x_bitmap_FR14CMemoryManagerUiPFPCvUiPv_v",
-   "__ct__27TResourceManager<8x_bitmap>FR14CMemoryManagerUiPFPCvUiPv_v"
+   "HandleObjectDeletion__t16TResourceManager1Z8x_bitmapUi",
+   "HandleObjectDeletion__27TResourceManager<8x_bitmap>FUi"
   ],
   [
-   "SetLoadedStatus__27TResourceManager_8x_bitmap_FUiUiUi",
-   "SetLoadedStatus__27TResourceManager<8x_bitmap>FUiUiUi"
+   "LoadAndParsePAKFile__t16TResourceManager1Z8x_bitmapPcUiUi",
+   "LoadAndParsePAKFile__27TResourceManager<8x_bitmap>FPcUiUi"
   ],
   [
-   "_RegisterPAKResource__27TResourceManager_8x_bitmap_FUiP8x_bitmapP12CPAKFileData",
-   "_RegisterPAKResource__27TResourceManager<8x_bitmap>FUiP8x_bitmapP12CPAKFileData"
-  ],
-  [
-   "LookUp__27TResourceManager_8x_bitmap_FUi",
+   "LookUp__t16TResourceManager1Z8x_bitmapUi",
    "LookUp__27TResourceManager<8x_bitmap>FUi"
   ],
   [
-   "__dt__27TResourceManager_8x_bitmap_Fv",
+   "SetLoadedStatus__t16TResourceManager1Z8x_bitmapUiUiUi",
+   "SetLoadedStatus__27TResourceManager<8x_bitmap>FUiUiUi"
+  ],
+  [
+   "Unload__t16TResourceManager1Z8x_bitmapUi",
+   "Unload__27TResourceManager<8x_bitmap>FUi"
+  ],
+  [
+   "_._t16TResourceManager1Z8x_bitmap",
    "__dt__27TResourceManager<8x_bitmap>Fv"
+  ],
+  [
+   "_RegisterPAKResource__t16TResourceManager1Z8x_bitmapUiP8x_bitmapP12CPAKFileData",
+   "_RegisterPAKResource__27TResourceManager<8x_bitmap>FUiP8x_bitmapP12CPAKFileData"
+  ],
+  [
+   "__t16TResourceManager1Z8x_bitmapR14CMemoryManagerUiPFPCvUiPv_v",
+   "__ct__27TResourceManager<8x_bitmap>FR14CMemoryManagerUiPFPCvUiPv_v"
+  ],
+  [
+   "_vt.t16TResourceManager1Z8x_bitmap",
+   "__vt__27TResourceManager<8x_bitmap>",
+   "unit_vtable",
+   "TextureResourceManager_table.o"
+  ],
+  [
+   "Load__t16TResourceManager1Z8x_bitmapUiPCc",
+   "fn_8022897C"
+  ],
+  [
+   "_vt.12CPAKFileData",
+   "__vt__12CPAKFileData"
+  ],
+  [
+   "Load__23CTextureResourceManagerUiPCc",
+   "fn_800ACF5C"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUi"
+  ],
+  [
+   "AllocateMemory__Q223CTextureResourceManager19CTexturePAKFileDataUi",
+   "AllocateMemory__Q223CTextureResourceManager19CTexturePAKFileDataFUi"
+  ],
+  [
+   "AsyncCallback__23CTextureResourceManagerPCvUiPv",
+   "AsyncCallback__23CTextureResourceManagerFPCvUiPv"
+  ],
+  [
+   "FreeMemory__Q223CTextureResourceManager19CTexturePAKFileData",
+   "FreeMemory__Q223CTextureResourceManager19CTexturePAKFileDataFv"
+  ],
+  [
+   "HandleObjectDeletion__23CTextureResourceManagerUi",
+   "HandleObjectDeletion__23CTextureResourceManagerFUi"
+  ],
+  [
+   "Install__23CTextureResourceManager",
+   "Install__23CTextureResourceManagerFv"
+  ],
+  [
+   "LoadAndParsePAKFile__23CTextureResourceManagerPcUiUi",
+   "LoadAndParsePAKFile__23CTextureResourceManagerFPcUiUi"
+  ],
+  [
+   "LookUp__23CTextureResourceManagerUi",
+   "LookUp__23CTextureResourceManagerFUi"
+  ],
+  [
+   "_._23CTextureResourceManager",
+   "__dt__23CTextureResourceManagerFv"
+  ],
+  [
+   "_._Q223CTextureResourceManager19CTexturePAKFileData",
+   "__dt__Q223CTextureResourceManager19CTexturePAKFileDataFv"
+  ],
+  [
+   "__23CTextureResourceManagerR14CMemoryManager",
+   "__ct__23CTextureResourceManagerFR14CMemoryManager"
+  ],
+  [
+   "_vt.23CTextureResourceManager",
+   "__vt__23CTextureResourceManager",
+   "unit_vtable",
+   "TextureResourceManager_table.o"
+  ],
+  [
+   "_vt.Q223CTextureResourceManager19CTexturePAKFileData",
+   "__vt__Q223CTextureResourceManager19CTexturePAKFileData",
+   "unit_vtable",
+   "TextureResourceManager_table.o"
   ]
  ],
  "MorphResourceManager.o": [
-  [
-   "_vt.6CMorph",
-   "lbl_802AA9C8"
-  ],
   [
    "IsEmptySizes",
    "CPrecisePathFollower::IsEmpty"
@@ -2495,20 +2573,112 @@
    "__dt__3IffFv"
   ],
   [
-   "SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi",
-   "SetLoadedStatus__40TResourceManager<Q25Morph12CMorphStream>FUiUiUi"
-  ],
-  [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
   ],
   [
-   "__ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v",
+   "HandleObjectDeletion__t16TResourceManager1Z6CMorphUi",
+   "HandleObjectDeletion__40TResourceManager<Q25Morph12CMorphStream>FUi"
+  ],
+  [
+   "LoadAndParsePAKFile__t16TResourceManager1Z6CMorphPcUiUi",
+   "LoadAndParsePAKFile__40TResourceManager<Q25Morph12CMorphStream>FPcUiUi"
+  ],
+  [
+   "LookUp__t16TResourceManager1Z6CMorphUi",
+   "LookUp__40TResourceManager<Q25Morph12CMorphStream>FUi"
+  ],
+  [
+   "SetLoadedStatus__t16TResourceManager1Z6CMorphUiUiUi",
+   "SetLoadedStatus__40TResourceManager<Q25Morph12CMorphStream>FUiUiUi"
+  ],
+  [
+   "Unload__t16TResourceManager1Z6CMorphUi",
+   "Unload__40TResourceManager<Q25Morph12CMorphStream>FUi"
+  ],
+  [
+   "_._t16TResourceManager1Z6CMorph",
+   "__dt__40TResourceManager<Q25Morph12CMorphStream>Fv"
+  ],
+  [
+   "__t16TResourceManager1Z6CMorphR14CMemoryManagerUiPFPCvUiPv_v",
    "__ct__40TResourceManager<Q25Morph12CMorphStream>FR14CMemoryManagerUiPFPCvUiPv_v"
   ],
   [
-   "__dt__40TResourceManager_Q25Morph12CMorphStream_Fv",
-   "__dt__40TResourceManager<Q25Morph12CMorphStream>Fv"
+   "_vt.t16TResourceManager1Z6CMorph",
+   "__vt__40TResourceManager<Q25Morph12CMorphStream>",
+   "unit_vtable",
+   "MorphResourceManager_table.o"
+  ],
+  [
+   "Load__t16TResourceManager1Z6CMorphUiPCc",
+   "fn_802294E4"
+  ],
+  [
+   "Remove__21CMorphResourceManager",
+   "fn_800ABD10"
+  ],
+  [
+   "_._6CMorph",
+   "fn_8023BE10"
+  ],
+  [
+   "_vt.6CMorph",
+   "lbl_802AA9C8",
+   "unit_vtable",
+   "MorphResourceManager_table.o"
+  ],
+  [
+   "AllocateMemory__Q221CMorphResourceManager17CMorphPAKFileDataUi",
+   "AllocateMemory__Q221CMorphResourceManager17CMorphPAKFileDataFUi"
+  ],
+  [
+   "AsyncCallback__21CMorphResourceManagerPCvUiPv",
+   "AsyncCallback__21CMorphResourceManagerFPCvUiPv"
+  ],
+  [
+   "FreeMemory__Q221CMorphResourceManager17CMorphPAKFileData",
+   "FreeMemory__Q221CMorphResourceManager17CMorphPAKFileDataFv"
+  ],
+  [
+   "Install__21CMorphResourceManager",
+   "Install__21CMorphResourceManagerFv"
+  ],
+  [
+   "LoadAndParsePAKFile__21CMorphResourceManagerPcUiUi",
+   "LoadAndParsePAKFile__21CMorphResourceManagerFPcUiUi"
+  ],
+  [
+   "_._21CMorphResourceManager",
+   "__dt__21CMorphResourceManagerFv"
+  ],
+  [
+   "_._Q221CMorphResourceManager17CMorphPAKFileData",
+   "__dt__Q221CMorphResourceManager17CMorphPAKFileDataFv"
+  ],
+  [
+   "__21CMorphResourceManagerR14CMemoryManager",
+   "__ct__21CMorphResourceManagerFR14CMemoryManager"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "_vt.21CMorphResourceManager",
+   "__vt__21CMorphResourceManager",
+   "unit_vtable",
+   "MorphResourceManager_table.o"
+  ],
+  [
+   "_vt.Q221CMorphResourceManager17CMorphPAKFileData",
+   "__vt__Q221CMorphResourceManager17CMorphPAKFileData",
+   "unit_vtable",
+   "MorphResourceManager_table.o"
+  ],
+  [
+   "_vt.12CPAKFileData",
+   "__vt__12CPAKFileData"
   ]
  ],
  "BitArray.o": [
@@ -14208,10 +14378,6 @@
  ],
  "AnimationResourceManager.o": [
   [
-   "_vt.21CAnimationPAKFileData",
-   "__vt__Q225CAnimationResourceManager21CAnimationPAKFileData"
-  ],
-  [
    "__builtin_new",
    "__nw__FUi"
   ],
@@ -14228,20 +14394,144 @@
    "CPrecisePathFollower::IsEmpty"
   ],
   [
-   "SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi",
-   "SetLoadedStatus__42TResourceManager<Q24Anim15CSkeletonStream>FUiUiUi"
-  ],
-  [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
   ],
   [
-   "_RegisterPAKResource__42TResourceManager_Q24Anim15CSkeletonStream_FUiPQ24Anim15CSkeletonStreamP12CPAKFileData",
+   "HandleObjectDeletion__t16TResourceManager1Z15CSkeletonStreamUi",
+   "HandleObjectDeletion__42TResourceManager<Q24Anim15CSkeletonStream>FUi"
+  ],
+  [
+   "LoadAndParsePAKFile__t16TResourceManager1Z15CSkeletonStreamPcUiUi",
+   "LoadAndParsePAKFile__42TResourceManager<Q24Anim15CSkeletonStream>FPcUiUi"
+  ],
+  [
+   "LookUp__t16TResourceManager1Z15CSkeletonStreamUi",
+   "LookUp__42TResourceManager<Q24Anim15CSkeletonStream>FUi"
+  ],
+  [
+   "SetLoadedStatus__t16TResourceManager1Z15CSkeletonStreamUiUiUi",
+   "SetLoadedStatus__42TResourceManager<Q24Anim15CSkeletonStream>FUiUiUi"
+  ],
+  [
+   "Unload__t16TResourceManager1Z15CSkeletonStreamUi",
+   "Unload__42TResourceManager<Q24Anim15CSkeletonStream>FUi"
+  ],
+  [
+   "_._t16TResourceManager1Z15CSkeletonStream",
+   "__dt__42TResourceManager<Q24Anim15CSkeletonStream>Fv"
+  ],
+  [
+   "_RegisterPAKResource__t16TResourceManager1Z15CSkeletonStreamUiP15CSkeletonStreamP12CPAKFileData",
    "_RegisterPAKResource__42TResourceManager<Q24Anim15CSkeletonStream>FUiPQ24Anim15CSkeletonStreamP12CPAKFileData"
   ],
   [
-   "__dt__42TResourceManager_Q24Anim15CSkeletonStream_Fv",
-   "__dt__42TResourceManager<Q24Anim15CSkeletonStream>Fv"
+   "_vt.t16TResourceManager1Z15CSkeletonStream",
+   "__vt__42TResourceManager<Q24Anim15CSkeletonStream>",
+   "unit_vtable",
+   "AnimationResourceManager_table.o"
+  ],
+  [
+   "Load__t16TResourceManager1Z15CSkeletonStreamUiPCc",
+   "fn_80228FD0"
+  ],
+  [
+   "__t16TResourceManager1Z15CSkeletonStreamR14CMemoryManagerUiPFPCvUiPv_v",
+   "fn_80239928"
+  ],
+  [
+   "Load__25CAnimationResourceManagerUiPCc",
+   "fn_800AA434"
+  ],
+  [
+   "Remove__25CAnimationResourceManager",
+   "fn_800AA330"
+  ],
+  [
+   "LoadHeaderInformation__15CSkeletonStreamR3Iff",
+   "LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff"
+  ],
+  [
+   "Load__15CSkeletonStreamR3Iff",
+   "Load__Q24Anim15CSkeletonStreamFR3Iff"
+  ],
+  [
+   "SetData__15CSkeletonStreamPv",
+   "SetData__Q24Anim15CSkeletonStreamFPv"
+  ],
+  [
+   "_._15CSkeletonStream",
+   "__dt__Q24Anim15CSkeletonStreamFv"
+  ],
+  [
+   "__15CSkeletonStream",
+   "__ct__Q24Anim15CSkeletonStreamFv"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
+  ],
+  [
+   "AllocateAnimations__Q225CAnimationResourceManager21CAnimationPAKFileDataUi",
+   "AllocateAnimations__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi"
+  ],
+  [
+   "AllocateMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataUi",
+   "AllocateMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi"
+  ],
+  [
+   "AsyncCallback__25CAnimationResourceManagerPCvUiPv",
+   "AsyncCallback__25CAnimationResourceManagerFPCvUiPv"
+  ],
+  [
+   "FreeMemory__Q225CAnimationResourceManager21CAnimationPAKFileData",
+   "FreeMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFv"
+  ],
+  [
+   "Install__25CAnimationResourceManager",
+   "Install__25CAnimationResourceManagerFv"
+  ],
+  [
+   "LoadAndParsePAKFile__25CAnimationResourceManagerPcUiUi",
+   "LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi"
+  ],
+  [
+   "_._12CPAKFileData",
+   "__dt__12CPAKFileDataFv"
+  ],
+  [
+   "_._25CAnimationResourceManager",
+   "__dt__25CAnimationResourceManagerFv"
+  ],
+  [
+   "_._Q225CAnimationResourceManager21CAnimationPAKFileData",
+   "__dt__Q225CAnimationResourceManager21CAnimationPAKFileDataFv"
+  ],
+  [
+   "__25CAnimationResourceManagerR14CMemoryManager",
+   "__ct__25CAnimationResourceManagerFR14CMemoryManager"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUi"
+  ],
+  [
+   "_vt.25CAnimationResourceManager",
+   "__vt__25CAnimationResourceManager",
+   "unit_vtable",
+   "AnimationResourceManager_table.o"
+  ],
+  [
+   "_vt.Q225CAnimationResourceManager21CAnimationPAKFileData",
+   "__vt__Q225CAnimationResourceManager21CAnimationPAKFileData",
+   "unit_vtable",
+   "AnimationResourceManager_table.o"
+  ],
+  [
+   "_vt.12CPAKFileData",
+   "__vt__12CPAKFileData",
+   "unit_vtable",
+   "AnimationResourceManager_table.o"
   ]
  ],
  "BasicPhysics.o": [
@@ -17271,16 +17561,8 @@
    "CSplittingPlanes::Load"
   ],
   [
-   "AsyncCallback__24CGeometryResourceManagerPCciUi",
-   "CGeometryResourceManager::AsyncCallback"
-  ],
-  [
    "ReserveResource__38TResourceManager_18CGeometryResources_FPCc",
    "ReserveResource__38TResourceManager<18CGeometryResources>FPCc"
-  ],
-  [
-   "SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi",
-   "SetLoadedStatus__38TResourceManager<18CGeometryResources>FUiUiUi"
   ],
   [
    "push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink",
@@ -17303,24 +17585,12 @@
    "__ct__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>FRCQ25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>"
   ],
   [
-   "__dt__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv",
-   "__dt__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>Fv"
-  ],
-  [
    "__ct__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__FRCQ25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink_",
    "__ct__Q25x_std116list<Q224CGeometryResourceManager14CMemoryKeyLink,Q25x_std55allocator<Q224CGeometryResourceManager14CMemoryKeyLink>>FRCQ25x_std55allocator<Q224CGeometryResourceManager14CMemoryKeyLink>"
   ],
   [
-   "__dt__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv",
-   "__dt__Q25x_std116list<Q224CGeometryResourceManager14CMemoryKeyLink,Q25x_std55allocator<Q224CGeometryResourceManager14CMemoryKeyLink>>Fv"
-  ],
-  [
    "Preload__38TResourceManager_18CGeometryResources_FUiPCcb",
    "Preload__38TResourceManager<18CGeometryResources>FUiPCcb"
-  ],
-  [
-   "__ct__38TResourceManager_18CGeometryResources_FR14CMemoryManagerUiPFPCvUiPv_v",
-   "__ct__38TResourceManager<18CGeometryResources>FR14CMemoryManagerUiPFPCvUiPv_v"
   ],
   [
    "clear__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv",
@@ -17343,12 +17613,80 @@
    "erase__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>FQ35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iterator"
   ],
   [
-   "__dt__38TResourceManager_18CGeometryResources_Fv",
+   "find_if_Q35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator_10SearchArgs___5x_stdFQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iteratorQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator10SearchArgs",
+   "find_if<Q35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iterator,10SearchArgs>__5x_stdFQ35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iteratorQ35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iterator10SearchArgs"
+  ],
+  [
+   "HandleObjectDeletion__t16TResourceManager1Z13CMeshResourceUi",
+   "HandleObjectDeletion__38TResourceManager<18CGeometryResources>FUi"
+  ],
+  [
+   "LoadAndParsePAKFile__t16TResourceManager1Z13CMeshResourcePcUiUi",
+   "LoadAndParsePAKFile__38TResourceManager<18CGeometryResources>FPcUiUi"
+  ],
+  [
+   "LookUp__t16TResourceManager1Z13CMeshResourceUi",
+   "LookUp__38TResourceManager<18CGeometryResources>FUi"
+  ],
+  [
+   "SetLoadedStatus__t16TResourceManager1Z13CMeshResourceUiUiUi",
+   "SetLoadedStatus__38TResourceManager<18CGeometryResources>FUiUiUi"
+  ],
+  [
+   "Unload__t16TResourceManager1Z13CMeshResourceUi",
+   "Unload__38TResourceManager<18CGeometryResources>FUi"
+  ],
+  [
+   "_._t16TResourceManager1Z13CMeshResource",
    "__dt__38TResourceManager<18CGeometryResources>Fv"
   ],
   [
-   "find_if_Q35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator_10SearchArgs___5x_stdFQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iteratorQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator10SearchArgs",
-   "find_if<Q35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iterator,10SearchArgs>__5x_stdFQ35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iteratorQ35x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>8iterator10SearchArgs"
+   "__t16TResourceManager1Z13CMeshResourceR14CMemoryManagerUiPFPCvUiPv_v",
+   "__ct__38TResourceManager<18CGeometryResources>FR14CMemoryManagerUiPFPCvUiPv_v"
+  ],
+  [
+   "_vt.t16TResourceManager1Z13CMeshResource",
+   "__vt__38TResourceManager<18CGeometryResources>",
+   "unit_vtable",
+   "GeometryResourceManager_table.o"
+  ],
+  [
+   "Load__t16TResourceManager1Z13CMeshResourceUiPCc",
+   "fn_8023A888"
+  ],
+  [
+   "Remove__24CGeometryResourceManager",
+   "fn_800AA918"
+  ],
+  [
+   "_._7KeyList",
+   "__dt__Q25x_std116list<Q224CGeometryResourceManager14CMemoryKeyLink,Q25x_std55allocator<Q224CGeometryResourceManager14CMemoryKeyLink>>Fv"
+  ],
+  [
+   "_._8ArgsList",
+   "__dt__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>Fv"
+  ],
+  [
+   "AsyncCallback__24CGeometryResourceManagerPCvUiPv",
+   "CGeometryResourceManager::AsyncCallback"
+  ],
+  [
+   "Install__24CGeometryResourceManager",
+   "Install__24CGeometryResourceManagerFv"
+  ],
+  [
+   "_._24CGeometryResourceManager",
+   "__dt__24CGeometryResourceManagerFv"
+  ],
+  [
+   "__24CGeometryResourceManagerR14CMemoryManager",
+   "__ct__24CGeometryResourceManagerFR14CMemoryManager"
+  ],
+  [
+   "_vt.24CGeometryResourceManager",
+   "__vt__24CGeometryResourceManager",
+   "unit_vtable",
+   "GeometryResourceManager_table.o"
   ]
  ],
  "Particle.o": [

@@ -2070,6 +2070,18 @@ game/Particle_table.cpp:
 game/ParticleSystem_table.cpp:
 	.data       start:0x802AA5E8 end:0x802AA608
 
+game/AnimationResourceManager_table.cpp:
+	.data       start:0x802AA608 end:0x802AA6D8
+
+game/GeometryResourceManager_table.cpp:
+	.data       start:0x802AA6D8 end:0x802AA758
+
+game/MorphResourceManager_table.cpp:
+	.data       start:0x802AA920 end:0x802AA9E0
+
+game/TextureResourceManager_table.cpp:
+	.data       start:0x802AA9E0 end:0x802AAA88
+
 game/Font_table.cpp:
 	.data       start:0x802AAA88 end:0x802AAAA0
 
