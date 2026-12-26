@@ -1,7 +1,7 @@
 #ifndef GAME_LEVEL_TAIL_TYPES_HPP
 #define GAME_LEVEL_TAIL_TYPES_HPP
 
-// Types that the back part of CLevel.cpp shares: level_core.cpp and level_tail.cpp.
+// Types of Level.cpp.
 
 struct CLevel;
 struct CActor;

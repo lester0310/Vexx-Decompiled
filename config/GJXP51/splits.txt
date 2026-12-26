@@ -624,19 +624,14 @@ game/History.cpp:
 	.rodata     start:0x80259C80 end:0x80259DFC
 	.data       start:0x802A4A50 end:0x802A4A60
 
-game/level_constants.cpp:
-	.rodata     start:0x8025A48C end:0x8025A530
-
-game/scene_level_management_suite.cpp:
-	.text       start:0x80046F80 end:0x80050620
+game/Level.cpp:
+	.text       start:0x80046F80 end:0x80052670
+	.rodata     start:0x80259E00 end:0x8025A498
 	.data       start:0x802A4A60 end:0x802A4A6C
 	.bss        start:0x80303A04 end:0x803078D0
 
-game/level_tail.cpp:
-	.text       start:0x80050620 end:0x80052340
-
-game/level_inline_functions.cpp:
-	.text       start:0x80052340 end:0x80052670
+game/level_constants.cpp:
+	.rodata     start:0x8025A498 end:0x8025A530
 
 game/LevelFragments.cpp:
 	.text       start:0x80052670 end:0x80052FE8
@@ -2294,7 +2289,7 @@ game/GameSettings_table.cpp:
 game/History_table.cpp:
 	.data       start:0x802A8398 end:0x802A83C0
 
-game/level_inline_functions_table.cpp:
+game/Level_table.cpp:
 	.data       start:0x802A83C0 end:0x802A8440
 
 game/LinkCause_table.cpp:

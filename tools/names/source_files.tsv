@@ -25,7 +25,7 @@ GameSettings.cpp	class	0x27e120	0x80044a4c	0x80044b68	1	3	done	1 needs	GameSetti
 HostInfo.cpp	class	0x27e1f0	0x80044b68	0x80044d24	1	6	done	1 needs	HostInfo.cpp
 TreeFileManager.cpp	class	0x27eff0	0x80044d24	0x80045efc	1	23	done	1 needs	TreeFileManager.cpp
 History.cpp	read	0x281260	0x80045efc	0x80046f80	1	24	done	1 needs	History.cpp
-Level.cpp	PS2	0x2830a0	0x80046f80	0x80052670	3	172	join	2 needs	scene_level_management_suite.cpp level_tail.cpp level_inline_functions.cpp
+Level.cpp	PS2	0x2830a0	0x80046f80	0x80052670	1	172	done	1 needs	Level.cpp
 Languages.cpp	class	0x2828b0	0x80126bec	0x80126c00	1	1	done	none	Languages.cpp
 actor tree (name not known)	none	0x2828b0	0x80126c00	0x80127114	1	10	rename	?	actor_tree.cpp
 LevelFragments.cpp	read	0x2918c0	0x80052670	0x80052fe8	1	19	done	1 needs	LevelFragments.cpp

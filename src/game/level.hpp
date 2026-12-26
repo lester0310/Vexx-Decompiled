@@ -6,7 +6,7 @@
 // unknownN (N is its byte offset) has no evidence for a name yet.
 // The file that includes this needs a complete vector3 first. The files have their own forms of that class.
 
-// level_inline_functions.cpp writes the method table (0x802A83C0).
+// Level.cpp writes the method table (0x802A83C0).
 #pragma interface
 
 #include "game/fog.hpp"
