@@ -508,6 +508,8 @@ public:
     ActorList m_chasers;     // 900: INFERRED
     ActorList m_targets;     // 920: INFERRED
     CActor* m_referee;       // 940: CMiniGameReferee
+    char unknown944[16];
+    ActorRef m_administrator;  // 960: hears when the bars of the screen come and go
 
     CJinxedLevel(const char* name);
 };

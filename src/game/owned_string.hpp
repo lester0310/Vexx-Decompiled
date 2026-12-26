@@ -12,7 +12,10 @@ public:
         if (m_text != m_EmptyData) Delete();
     }
     operator const char*() const { return m_text; }
+    OwnedString(const OwnedString& other) __asm__("__ct__Q25x_std6stringFRCQ25x_std6string");
+    OwnedString(const char* text) __asm__("__ct__Q25x_std6stringFPCc");
     OwnedString& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
+    OwnedString& operator=(const OwnedString& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
 
 private:
     void Delete() __asm__("Delete__Q25x_std6stringFv");

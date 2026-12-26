@@ -34,7 +34,7 @@ public:
     float m_playerPush;      // 24: property "pbb"; the player bounces back
     float m_playerDeceleration;  // 28: property "pbbd"
     PlayerAttackType m_type; // 32: property "type"
-    int unknown36;           // 36: property "ctype"
+    int m_creatureType;      // 36: property "ctype"; 0 for an attack of the player
     int m_usesPoint;         // 40
     vector3 m_point;         // 44: properties "dx", "dy" and "dz"; relative to the player
     float m_time;            // 56: property "T"; how long the attack stays at its point

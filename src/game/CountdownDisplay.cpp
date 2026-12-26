@@ -5,6 +5,7 @@
 #include "game/countdown.hpp"
 #include "game/level.hpp"
 #include "game/text_params.hpp"
+#include "game/sound_info.hpp"
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -33,12 +34,6 @@ public:
     char unknown0[164];
     CFonts* m_fonts;         // 164
 };
-class CSoundInfo {
-public:
-    char unknown0[16];
-    short m_number;          // 16
-};
-
 struct Allocator {
     Allocator() {}
 };

@@ -991,10 +991,10 @@ CDialogBackground* __ct__17CDialogBackgroundFPCcPCcPCc(CDialogBackground* self, 
     delete self->m_sprite;
     self->m_sprite = sprite;
     if (texture) {
-        sprite->SetTexture(0, texture);
-        self->m_sprite->SetSize(initialY, lbl_80287220);
-        self->m_sprite->unknown20 = 4;
-        self->m_sprite->unknown16 = 0;
+        sprite->Load(0, texture);
+        self->m_sprite->SetScale(initialY, lbl_80287220);
+        self->m_sprite->m_alignment = 4;
+        self->m_sprite->m_index = 0;
         self->m_sprite->SetPosition(self->m_endX, self->m_endY);
     }
     return self;

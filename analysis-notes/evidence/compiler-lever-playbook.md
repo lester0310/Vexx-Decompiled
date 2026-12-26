@@ -2572,6 +2572,11 @@ test is in block 0, together with the parameter copies, nothing can be placed th
 - **An inline function with a `static const` local** is not delayed: it is emitted at its place.
 - **`static const float` locals are emitted in the order of first use**, not of declaration. A wrong pool order can be fixed by a named constant that is used earlier.
 - **A missing 0 before a double** in the pool is often only the padding to 8 bytes.
+- **Inline methods in a class of a header with `#pragma implementation`** are written out as separate functions, and `main.dol` grows. Put a small value class (`color`) in a header of its own with `#pragma interface`, and a helper that only
+  one file needs in that file as `static inline` (`GameEvents`, 2026-12-25).
+- **One saved register too few around the last argument of a call:** `f(..., *Cast(level->Player(0)))` against `CPlayerObject* victim = Cast(level->Player(0)); f(..., *victim);`. The local brings back retail's copy
+  of the object (`Apply` of `CLinkEventToApplyJinxAttackDamage`, 116/116; eleven forms of the test before the call changed nothing).
+- **The method tables need `vtable` pairs** in `sym_fixups.json` (`["_vt.X", "__vt__X", "vtable"]`). Without them the linker adds the tables again and `.data` grows by their size.
 - **Constants that nothing reads, after the pool of the initializer:** the file cannot own them. Give it `.rodata` up to there, read the rest by label, and put them in a unit with data only.
 - **A label instead of a literal changes the code.** What brings retail's code back:
 

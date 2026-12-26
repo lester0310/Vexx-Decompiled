@@ -40,22 +40,6 @@ public:
     CTextGroups* m_textGroups;  // 196
 };
 
-// The number of a text: the group in the high half, the place in the group in the low half
-class CTextId {
-public:
-    CTextId();
-    void SetTextId(unsigned int id);
-    void SetGroupId(short id);
-    int ParseProperty(CTextFileParser& parser, const char* fileProperty, const char* textProperty);
-
-    short Group() const { return m_group; }
-    unsigned short Number() const { return m_number; }
-
-    int unknown0;
-    short m_group;            // 4
-    unsigned short m_number;  // 6: the first one; 0 for 1
-};
-
 struct Allocator {
     Allocator() {}
 };
@@ -177,7 +161,7 @@ static inline void Next(CTextIterator* self, CActor* widget) {
 static inline void SetText(const CTextIterator* self, CActor* actor, int offset) {
     CWidget* widget = WidgetCast(actor);
     if (widget)
-        reinterpret_cast<CTextId&>(widget->m_textId).SetTextId(self->m_textId + offset);
+        widget->m_textId.SetTextId(self->m_textId + offset);
     else
         LogWarning__5CGameFPCce(_g_Game, "Text iterator 'Set' cause was not triggered from a widget.");
 }

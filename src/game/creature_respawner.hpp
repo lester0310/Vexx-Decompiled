@@ -4,6 +4,7 @@
 // The actors around the creatures: the one that brings a creature back, and an actor that hangs on another one.
 // Class names: the symbols of the PS2 build. Fields: the functions of the classes.
 #include "game/creature_species.hpp"
+#include "game/screen_sprite.hpp"
 
 // Brings a creature back when the camera does not see its place any more.
 class CCreatureRespawner : public CActor {
@@ -151,21 +152,6 @@ public:
     CWindShip(const char* name, const char* className, const char* geometryFileName);
     virtual ~CWindShip();
     virtual void Update(float time);
-};
-
-class CScreenSprite {
-public:
-    char unknown0[16];
-    int unknown16;
-    int unknown20;
-    char unknown24[52];
-    // 76: table of virtual functions. INFERRED: the names
-    virtual ~CScreenSprite();                               // 1
-    virtual void unknown2();
-    virtual void unknown3();
-    virtual void SetTexture(int stage, const char* name);   // 4
-    virtual void SetPosition(float x, float y);             // 5
-    virtual void SetSize(float width, float height);        // 6
 };
 
 // The picture behind the text of a dialog. It moves in and out.

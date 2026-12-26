@@ -180,7 +180,7 @@ ScreenSlash.cpp	class	0x14d9c0	0x8015ee80	0x8015efa4	1	6	done	1 needs	ScreenSlas
 AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	1	6	done	1 needs	AccentLight.cpp
 GameCauses.cpp	PS2	0x14df40	0x8015f474	0x8015fcbc	1	17	done	1 needs	GameCauses.cpp
 GameConditionals.cpp	read	0x14ec30	0x8015fd14	0x801600e0	1	3	done	1 needs	GameConditionals.cpp
-GameEvents.cpp	PS2	0x14f210	0x8016043c	0x80163dcc	58	58	join	52 either, 4 needs, 2 refuses	fn_8016043c.cpp fn_8016062c.cpp fn_801607fc.cpp apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp fn_801609dc.cpp fn_80160b68.cpp ...
+GameEvents.cpp	PS2	0x14f210	0x8016043c	0x80163ed4	1	61	done	1 needs	GameEvents.cpp
 GameMaterial.cpp	PS2	0x153b90	0x80163efc	0x80163fac	1	2	done	1 either	GameMaterial.cpp
 PlayerAttack.cpp	PS2	0x157700	0x80164168	0x80167640	1	28	done	1 needs	PlayerAttack.cpp
 PlayerObject.cpp	PS2	0x15f560	0x80167640	0x80199674	1	568	done	1 needs	PlayerObject.cpp

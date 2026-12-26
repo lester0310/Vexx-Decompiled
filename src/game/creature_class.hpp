@@ -11,25 +11,11 @@
 #include "game/actor.hpp"
 #include "game/method_table.hpp"
 #include "game/player_attack.hpp"
+#include "game/property_parser.hpp"
 
 class CCreature;
 class CPlayerObject;
 class CSimpleAnimation;
-
-struct CProperty {
-    const char* m_name;
-    int m_type;           // 4 a number, 8 a truth value, 13 a decimal number
-    int m_offset;
-    const float* m_scale;
-};
-class CTextFileParser {
-public:
-    int GetProperty(void* object, const CProperty* properties);
-#define SLOT(n) virtual void Slot##n();
-    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10)
-    virtual int IsName(const char* name);  // 11
-#undef SLOT
-};
 
 extern "C" {
 ActorRef* __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(ActorRef*, const ActorRef*);  // operator=

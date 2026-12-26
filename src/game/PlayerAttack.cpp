@@ -906,7 +906,7 @@ CPlayerAttack::CPlayerAttack() {
     m_playerPush = 0.0f;
     m_playerDeceleration = 0.0f;
     m_type = kDefaultAttack;
-    unknown36 = 0;
+    m_creatureType = 0;
     m_direction = 0;
     m_usesPoint = 0;
     vector3& point = m_point;
@@ -918,7 +918,7 @@ int CPlayerAttack::ParseProperty(CTextFileParser& parser) {
     int isParsed = 0;
     if (parser.GetProperty(this, MemberProperties)) {
         isParsed = 1;
-        if (parser.IsName(lbl_80276F74.m_text)) m_type = static_cast<PlayerAttackType>(m_type + 1);
+        if (parser == lbl_80276F74.m_text) m_type = static_cast<PlayerAttackType>(m_type + 1);
         if (!(m_point.x == 0.0f && m_point.y == 0.0f && m_point.z == 0.0f)) m_usesPoint = 1;
     }
     return isParsed;
