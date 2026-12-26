@@ -40,12 +40,9 @@ struct Argument0_fn_801FA638;
 struct Argument0_fn_801FA79C;
 struct Argument0_fn_801FA79C_92;
 struct Argument0_fn_801FA79C_92In16;
-struct Argument0_fn_801FA7B8;
 struct Argument0_fn_801FA7FC;
 struct Argument0_fn_801FA8F8;
 struct Argument0_fn_801FA91C;
-struct Argument0_fn_801FA940;
-struct Argument0_fn_801FA970;
 struct Argument0_fn_801FAFF0;
 struct Argument0_fn_801FBD8C;
 struct Result___nw__FUi;
@@ -435,8 +432,6 @@ struct SceneActor : Argument0_fn_801F7768_140Base {
 extern "C" {
 extern Data_lbl_802D1710 __vt__18CSnapshotEffectPS2;
 extern Data_lbl_802D1790 __vt__28CSuckHoleFullscreenEffectPS2;
-extern Data_lbl_802D1BD0 __vt__11CStaticMesh;
-extern Data_lbl_802D1D58 __vt__19CStaticMeshResource;
 extern Data_lbl_802D1D80 __vt__10CWaterMesh;
 extern Data_lbl_8030AA38 lbl_8030AA38;
 extern Data_lbl_8031ED54 lbl_8031ED54;
@@ -469,19 +464,11 @@ int __ct__28CSuckHoleFullscreenEffectPS2Fff(Argument0_fn_801F47F0*, float, float
 int fn_801F5930(Result___nw__FUi*);
 void fn_801F6D08();
 void fn_801F6D4C(Argument0_fn_801F6D4C*);
-void fn_801F86B4(Argument0_fn_801FA5E8*);
 
-void Initialize__19CStaticMeshResourceFv(Argument0_fn_801FA638*);
-int fn_801FA7B8(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
-void fn_801FA84C(void*);
-void fn_801FA850();
-void fn_801FA940(Argument0_fn_801FA940*, int, int);
-void fn_801FA970(Argument0_fn_801FA970*, int, int);
 void fn_801FB040();
 int __ct__10CWaterMeshFv(void*);
 void fn_801FEF00(Enemy*, Local8_fn_80200B18*, int, int);
 int __ct__12CDynamicMeshFP13CMeshResource(void*, Argument0_fn_801F7B18*);
-void __ct__15CStaticMeshBaseFP13CMeshResource(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
 void __dt__14CWaterMeshBaseFv(Argument0_fn_801FBD8C*, int);
 void Destroy__22CWaterMeshBaseResourceFv(int);
 void __ct__15CSnapshotEffectFP8x_bitmap(Argument0_fn_801F4698*, int);
@@ -1349,9 +1336,6 @@ int seekNextForm__3IffFPCci(struct Iff*, const char*, int);
 void exitForm__3IffPointer(struct Iff*);
 int x_sprintf__FPcPCce(char*, const char*, ...);
 void fn_80216ABC(void*);
-void fn_801F88FC(StaticMeshResource*, struct Iff*, MeshLod*);
-void fn_801F9028(StaticMeshResource*, struct Iff*, MeshBucket*);
-void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(StaticMeshResource*, struct Iff*, MeshNode*);
 extern void* g_pAlphaManager;
 extern const float lbl_8028A100;
 extern const float lbl_8028A104;
@@ -1401,11 +1385,10 @@ void RenderSimples__11CEmitSimpleFv(void*);
 void UpdateAnimation__9CParticleFv(void*);
 void fn_801F7BA0(const WorldMatrix&, int);
 void fn_801F8138(struct PortalQuad*);
-void fn_801F9E04(StaticMeshResource*, MeshBucket*, const WorldMatrix&, float, const AnimTimers*, int);
-void fn_801F9FFC(StaticMeshResource*, MeshNode*, const WorldMatrix&, float, const AnimTimers*);
 void fn_801FA9A0();
 void* __ct__20CDynamicMeshResourceFv(void*);
 int __ct__19CStaticMeshResourceFv(Argument0_fn_801FA5A4*);
+int __ct__11CStaticMeshFP13CMeshResource(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
 void fn_801F8364(const WorldMatrix&, const unsigned int&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&);
 int fn_801FAC5C(RibbonBatch*);
 void fn_801FAE14(RibbonBatch*);
@@ -1418,13 +1401,9 @@ void fn_801F6D5C(Argument0_fn_801F6D5C*);
 void fn_801F6D6C(Argument0_fn_801F6D6C*, int);
 void fn_801F6DA4(FrameStore*);
 void fn_801F856C(MeshNode*, int);
-void fn_801F8798(StaticMeshResource*, MeshNode*);
-void fn_801FA388(void*, MeshNode*, int, int, const int*);
 void fn_801FA4E4(MeshBucket*);
 void fn_801FA51C(MeshSubset*);
 void fn_801FA53C(MeshNode*);
-void fn_801FA658(StaticMeshResource*, MeshNode*, int);
-void fn_801FA71C(StaticMeshResource*, MeshNode*);
 int __ct__14CWaterMeshBaseFv(void*);
 int __ct__22CWaterMeshBaseResourceFP3IffP14CWaterMeshBase(void*, int, void*, int);
 int __ct__22CWaterMeshBaseResourceFP14CWaterMeshBase(void*, void*);
@@ -1560,14 +1539,6 @@ inline bool IsNewStage(const int* order, int count, int index) {
         if (order[i] == index) return false;
     }
     return true;
-}
-
-inline void RenderSubset(StaticMeshResource* self, MeshSubset* subset) {
-    MeshMaterials& materials = self->materials;
-    if (subset && subset->hidden >= 0) {
-        int material = materials.GetMaterial(subset->materialIndex);
-        AddAlphaTris__13CAlphaManagerFP8AlphaTriiiif(g_pAlphaManager, subset->triangles, self->shadow, subset->numTriangles, material, _g_Game->time);
-    }
 }
 
 inline int GetFadeFlags() {
