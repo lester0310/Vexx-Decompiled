@@ -24,6 +24,8 @@ public:
 };
 
 // A surface of water. Property names are from the property table below.
+#pragma implementation
+#pragma interface
 class CWaterActor : public CActor {
 public:
     CWaterActor(const char* name, const char* className, const char* geometryFileName);

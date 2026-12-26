@@ -2,6 +2,7 @@
 // Range: 0x80100604 - 0x801008C4 (704 bytes, 12 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x8026BAA8-0x8026BAAC, so the constant must stay a literal.
 // The strings of x_debug.hpp at 0x8026BA60 belong to this file too, but are not in it: an unread constant of another file stands directly before them.
+#pragma implementation "behaviour.hpp"
 #include "game/behaviour.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

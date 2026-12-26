@@ -1995,11 +1995,26 @@ game/Whisper.cpp:
 	.data       start:0x802A7E10 end:0x802A7E20
 	.bss        start:0x8031ECC4 end:0x8031ECCC
 
+game/PredefinedLinkEvents_table.cpp:
+	.data       start:0x802A8EB8 end:0x802A9C08
+
 game/PathNode_table.cpp:
 	.data       start:0x802A9E90 end:0x802A9EB0
 
+game/MotionBlurFullscreenEffect_table.cpp:
+	.data       start:0x802A9EB0 end:0x802A9F00
+
+game/SuckHoleFullscreenEffect_table.cpp:
+	.data       start:0x802AA050 end:0x802AA0A0
+
 game/Emit_table.cpp:
 	.data       start:0x802AA470 end:0x802AA530
+
+game/Font_table.cpp:
+	.data       start:0x802AAA88 end:0x802AAAA0
+
+game/WaterActor_table.cpp:
+	.data       start:0x802AECD0 end:0x802AEFE8
 
 game/Mesh_Mesh_table.cpp:
 	.data       start:0x802AF430 end:0x802AF5B8
@@ -2009,6 +2024,12 @@ game/Mesh_MeshResource_table.cpp:
 
 game/Morph_table.cpp:
 	.data       start:0x802AF5D8 end:0x802AF5F8
+
+game/Behaviour_table.cpp:
+	.data       start:0x802AF5F8 end:0x802AF638
+
+game/Inventory_table.cpp:
+	.data       start:0x802AF690 end:0x802AF6B8
 
 game/CameraCircleBehavior_table.cpp:
 	.data       start:0x802AFF80 end:0x802B02C0
@@ -2027,6 +2048,12 @@ game/CollisionOctree_table.cpp:
 
 game/CollisionPart_table.cpp:
 	.data       start:0x802B1040 end:0x802B1098
+
+game/Fog_table.cpp:
+	.data       start:0x802B1528 end:0x802B1588
+
+game/JinxedLevel_table.cpp:
+	.data       start:0x802B2120 end:0x802B21A0
 
 game/AstaniTranslatingText_table.cpp:
 	.data       start:0x802B24F0 end:0x802B2878
@@ -2189,6 +2216,9 @@ game/VexxTextMessage_VexxTextMessage_table.cpp:
 
 game/VexxTextMessage_TextMessageHandler_table.cpp:
 	.data       start:0x802B7CF0 end:0x802B8008
+
+game/SkyBackdrops_table.cpp:
+	.data       start:0x802B8008 end:0x802B92C8
 
 game/Sun_table.cpp:
 	.data       start:0x802B9908 end:0x802B9C28

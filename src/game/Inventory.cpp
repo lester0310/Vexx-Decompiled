@@ -3,7 +3,6 @@
 // Range: 0x80102474 - 0x80102664 (496 bytes, 5 functions)
 //
 // Items are numbered from 1.
-#pragma interface
 #include "game/actor_parts.hpp"
 
 extern "C" int x_stricmp__FPCcT0(const char* a, const char* b);

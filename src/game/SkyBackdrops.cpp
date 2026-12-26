@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - the objects in the sky: asteroids, islands, clouds and meteors
 // INFERRED: the file name. The class names are proven: the table of actor types gives each name with the function that makes the class.
 // Range: 0x801AA3C0 - 0x801AA6D8 (792 bytes, 13 functions).
+#pragma implementation "backdrop_class.hpp"
 #include "game/backdrop_class.hpp"
 
 // 0x801AA3C0 (68 bytes)

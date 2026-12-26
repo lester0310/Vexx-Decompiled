@@ -22,6 +22,7 @@ is compared and stays, because the unit owns its bytes in splits.txt.
 A pair ["_vt.7CTikTok", "__vt__7CTikTok", "unit_vtable", "TikTok_table.o"] is for a table that has a unit of its own in
 splits.txt. The original linker put the tables behind all other data, so a file whose neighbours have early .data cannot
 own its table. The table is compared with retail as above, written to the second object next to this one, and dropped here.
+Several tables of a file may name the same unit when they follow each other in retail; they are joined in retail's order.
 
 A pair [".rodata", "<retail address>", "rodata"] is for a shared inline copy whose
 constants sit with an earlier file: its code and constants then need opposite link
@@ -46,6 +47,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJCOPY = ROOT / "build/binutils/powerpc-eabi-objcopy"
+LD = ROOT / "build/binutils/powerpc-eabi-ld"
 OBJDUMP = ROOT / "build/binutils/powerpc-eabi-objdump"
 NM = ROOT / "build/binutils/powerpc-eabi-nm"
 TABLE = ROOT / "tools/sym_fixups.json"
@@ -210,6 +212,23 @@ def write_table_unit(obj: Path, output: Path, section: str, source: str, target:
                     "--redefine-sym", "%s=%s" % (source, target), str(output)], check=True)
 
 
+def table_range(target: str):
+    """Start and end address of a retail table, from symbols.txt."""
+    m = re.search(r"^%s = \.\w+:0x([0-9A-Fa-f]{8});.*size:0x([0-9A-Fa-f]+)" % re.escape(target), SYMBOLS.read_text(), re.M)
+    if not m:
+        raise ValueError(target + " is not in symbols.txt")
+    return int(m[1], 16), int(m[1], 16) + int(m[2], 16)
+
+
+def join_tables(output: Path, parts):
+    """Join the objects of several tables, (target, path) each, to one unit. The tables must follow each other in retail."""
+    parts = sorted((table_range(target) + (target, path)) for target, path in parts)
+    for (_, end, first, _), (start, _, second, _) in zip(parts, parts[1:]):
+        if end != start:
+            raise ValueError("%s does not follow %s, so they cannot share the unit %s" % (second, first, output.name))
+    subprocess.run([str(LD), "-r", "-o", str(output)] + [str(path) for *_, path in parts], check=True)
+
+
 def redirect_table(obj: Path, source: str, target: str, own: bool = False, owned_data: bool = False, unit: Path = None):
     """Compare the method table `source` that the compiler made with the retail one, drop it and use `target`.
 
@@ -337,20 +356,33 @@ def main() -> int:
                 status = 1
     owned = False
     units = [obj.with_name(e[3]) for e in entries if "unit_vtable" in e[2:]]
-    if len(set(units)) != len(units):
-        raise SystemExit("symfix: %s: two tables have the same unit" % obj)
+    parts = {unit: [] for unit in units if units.count(unit) > 1}  # units with several tables that follow each other
     for unit in units:  # an old one must not stay when something fails
         unit.unlink(missing_ok=True)
     for source, target, flag, *rest in (e for e in entries if {"vtable", "own_vtable", "unit_vtable"} & set(e[2:])):  # after the renames: the table names functions
         if status == 0:
             try:
-                redirect_table(obj, source, target, own=flag == "own_vtable", owned_data=owned,
-                               unit=obj.with_name(rest[0]) if flag == "unit_vtable" else None)
+                unit = obj.with_name(rest[0]) if flag == "unit_vtable" else None
+                if unit in parts:
+                    part = unit.with_suffix(".part%d" % len(parts[unit]))
+                    parts[unit].append((target, part))
+                    unit = part
+                redirect_table(obj, source, target, own=flag == "own_vtable", owned_data=owned, unit=unit)
                 owned = owned or flag == "own_vtable"
             except (ValueError, subprocess.CalledProcessError) as error:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
                 obj.unlink()  # ninja must not take the unchecked object as built
                 status = 1
+    for unit, tables in parts.items():
+        if status == 0:
+            try:
+                join_tables(unit, tables)
+            except (ValueError, subprocess.CalledProcessError) as error:
+                sys.stderr.write("symfix: %s: %s\n" % (obj, error))
+                obj.unlink()  # ninja must not take the unchecked object as built
+                status = 1
+        for _, part in tables:
+            part.unlink(missing_ok=True)
     for section, *_ in (e for e in entries if "stripped" in e[2:]):
         if status == 0:
             try:

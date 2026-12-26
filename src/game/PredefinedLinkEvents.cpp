@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - PredefinedLinkEvents: the events that a link can start in every level
 // The file name is from the PS2 build. Range: 0x800614B8 - 0x800708D8 (308 functions).
 // The order of the functions, the property tables and their texts must stay: the compiler writes the texts in the order of the file.
+#pragma implementation "predefined_link_events.hpp"
 #include "game/predefined_link_events_parts.hpp"
 
 extern "C" {
