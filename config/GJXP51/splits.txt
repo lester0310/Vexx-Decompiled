@@ -2001,6 +2001,9 @@ game/LinkEvent_table.cpp:
 game/PredefinedLinkCauses_table.cpp:
 	.data       start:0x802A8798 end:0x802A8CD8
 
+game/PredefinedLinkConditionals_table.cpp:
+	.data       start:0x802A8CD8 end:0x802A8EB8
+
 game/PredefinedLinkEvents_table.cpp:
 	.data       start:0x802A8EB8 end:0x802A9C08
 
@@ -2141,6 +2144,9 @@ game/GameCauses_HitByCreatureCause_table.cpp:
 
 game/GameCauses_HitByVexxCause_table.cpp:
 	.data       start:0x802B3B08 end:0x802B3B38
+
+game/GameConditionals_table.cpp:
+	.data       start:0x802B3B38 end:0x802B3B60
 
 game/GameEvents_VexxLevelEvent_table.cpp:
 	.data       start:0x802B3B60 end:0x802B3B90

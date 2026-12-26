@@ -25,6 +25,7 @@ public:
     unsigned int m_used;       // 4
     unsigned int m_disabled;   // 8
 
+    int NumberOfConnectedControllers() const;
     int FindController();  // the retail name has an argument, but the caller does not set it
     void SetUsed(int number, int isUsed) __asm__("SetUsed__16CGameControllersFii");        // INFERRED: the names of these three
     void Disable(int number, int isDisabled) __asm__("Disable__16CGameControllersFii");
@@ -38,6 +39,11 @@ public:
     void KillAllRumbles();
     void PauseAllRumbles();
     void ResumeAllRumbles();
+};
+
+class CHostInfo {
+public:
+    int VideoSignal() const;
 };
 
 class CSoundManager {
@@ -167,6 +173,9 @@ public:
     const char* FingeredLevelFileName() const;
     void SetFingeredLevelFileName(const char* name);
     CLevel* FindLevelByFileName(const char* name) const;
+    CLevel* FindStandbyLevelByFileName(const char* name) const;
+    int IsLevelPushScheduled();
+    int HistoryItemValue(unsigned int item);
     const char* DataFileName(const char* name) const;
     x_std::string MakeDataFileName(const char* name) const;
     static void NormalizePath(x_std::string& path);
@@ -191,7 +200,8 @@ public:
 
     char unknown0[132];
     float m_frameTime;                       // 132
-    char unknown136[20];
+    char unknown136[16];
+    CHostInfo* m_host;                       // 152
     CStreamingFiles* m_files;                // 156
     CActorInstanceValues* m_instanceValues;  // 160
     CFonts* m_fonts;                         // 164
@@ -203,7 +213,7 @@ public:
     CMemoryUnitManager* m_memoryUnits;       // 204
     CSoundManager* m_sounds;                 // 208
     CGameControllers* m_controllers;         // 212
-    int m_videoStream;                       // 216
+    int m_language;                          // 216: Languages::LanguageType, also the number of the sound in a video
     char unknown220[40];
     // 260: the method table
     virtual ~CGame();                                                 // 1

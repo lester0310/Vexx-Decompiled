@@ -4370,7 +4370,7 @@ void CVideoStreamLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
         if (m_fileName.empty()) {
             fn_80084544(videos);
         } else {
-            videos->m_stream = _g_Game->m_files->OpenStream(_g_Game->m_videoStream, m_fileName.c_str());
+            videos->m_stream = _g_Game->m_files->OpenStream(_g_Game->m_language, m_fileName.c_str());
             if (videos->Play(m_fileName.c_str(), volume)) {
                 target->m_level->SetHandlerForEndOfVideoStream();
             } else {

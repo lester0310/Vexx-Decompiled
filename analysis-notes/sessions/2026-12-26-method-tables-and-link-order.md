@@ -84,8 +84,8 @@ Many files were on real classes already, but `#pragma interface` kept the compil
 - **A destructor that the class does not mention** gives a separate copy (`.gnu.linkonce.t`) that retail keeps elsewhere: declare `virtual ~X();`.
 - **The comparison finds missing methods:** `CJinxedLevel` has its own `Render` and six more; they were plain functions that the class did not declare. They are methods now.
 
-`PredefinedLinkCauses` (28 tables) and `Region` (6) followed later the same day, on real classes.
+`PredefinedLinkCauses` (28 tables), `Region` (6), `PredefinedLinkConditionals` (12) and `GameConditionals` (1) followed later the same day, on real classes.
 
-Still to do. The file writes its table by hand (`__vt__...` stored in a constructor): `PredefinedLinkConditionals`, `PostEffectLinkEvents`, `Game`, `Light`, `LoadingScreen`,
+Still to do. The file writes its table by hand (`__vt__...` stored in a constructor): `PostEffectLinkEvents`, `Game`, `Light`, `LoadingScreen`,
 `SpringManager`, `StarField`, `StaticMeshBase`, `Widget`, `AlphaManager`. A private copy of a class: `LightningBolt`, `Portal`, the three behaviours. Missing methods in the class: `CAnimLinkToken` (`Init`, `AddLink`).
 Extra copies: `ItemObject`, `PostProcessing`, `Material`, `NavLink`, `DynamicMesh`.

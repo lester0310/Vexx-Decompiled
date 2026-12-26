@@ -286,20 +286,8 @@ public:
     int HasCause(const CLinkCause* cause) const;  // HasCause__21CRechargingLinkCausesCFPC10CLinkCause
 };
 
-class CLinkConditional : public CGameClassAllocator {
-public:
-    x_std::string name;                         // 4
-    int type;                                   // 8
-    int target;                                 // 12
-    int source;                                 // 16
-    int targetNumber;                           // 20
-
-    CLinkConditional();
-    virtual ~CLinkConditional();
-    virtual int ParseProperty(CTextFileParser& parser);
-    virtual int IsTrue(CActor* target, CActor* first, CActor* second) const;
-    static CLinkConditional* CreateByParsing(CTextFileParser& parser);  // CreateByParsing__16CLinkConditionalFR15CTextFileParser
-};
+#include "game/link_conditional.hpp"
+#pragma interface
 
 class CLinkConditionals : public CGameClassAllocator {
 public:

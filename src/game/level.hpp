@@ -201,6 +201,7 @@ public:
     void HandleScaleCollisions(CActor& actor, const vector3& scale, int isNew, const CActor* ignored);
     int PlayerCount() const;
     CActor* Player(int number) const;
+    int CameraCount() const;
     CActor* Camera(int number) const;
     CMicrophone* Microphone(int number) const;
     int MicrophoneCount() const;

@@ -133,7 +133,7 @@ int CLinkConditionals::IsTrue(CLevel& level, int formula, int source, CActor* fi
                 CActor* target =
                     CLinkEvent::FindTarget(conditional->target, conditional->targetNumber, level, first, second);
                 if (target)
-                    result = conditional->IsTrue(target, first, second);
+                    result = conditional->IsTrue(*target, first, second);
                 else
                     result = 0;
             }
@@ -150,7 +150,7 @@ int CLinkConditionals::IsTrue(CLevel& level, int formula, int source, CActor* fi
                 CActor* target =
                     CLinkEvent::FindTarget(conditional->target, conditional->targetNumber, level, first, second);
                 if (target)
-                    result = conditional->IsTrue(target, first, second);
+                    result = conditional->IsTrue(*target, first, second);
             }
             ++it;
             if (result)
@@ -164,7 +164,7 @@ int CLinkConditionals::IsTrue(CLevel& level, int formula, int source, CActor* fi
                 CActor* target =
                     CLinkEvent::FindTarget(conditional->target, conditional->targetNumber, level, first, second);
                 if (target)
-                    result = !conditional->IsTrue(target, first, second);
+                    result = !conditional->IsTrue(*target, first, second);
             }
             ++it;
             if (!result)
@@ -192,7 +192,7 @@ extern const char lbl_8025B844[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 // 0x80057F80 (8 bytes)
-inline int CLinkConditional::IsTrue(CActor*, CActor*, CActor*) const {
+inline int CLinkConditional::IsTrue(CActor&, CActor*, CActor*) const {
     return 1;
 }
 

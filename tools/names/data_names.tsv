@@ -1175,3 +1175,8 @@ address	name	evidence	confidence	date	note
 0x8032085C	m_ClipLeft__19CTextMessageHandler	PS2	high	2026-12-26	one of the nine static members of CTextMessageHandler in both builds; the code uses it as the name says
 0x80320860	m_ClipBottom__19CTextMessageHandler	PS2	high	2026-12-26	one of the nine static members of CTextMessageHandler in both builds; the code uses it as the name says
 0x80320864	m_ClipRight__19CTextMessageHandler	PS2	high	2026-12-26	one of the nine static members of CTextMessageHandler in both builds; the code uses it as the name says
+0x8025D048	MemberProperties__28CActorCounterLinkConditional	PS2	high	2026-12-26	the property table that ParseProperty of the class reads; the PS2 build has a symbol of this name
+0x8025D1BC	MemberProperties__26CCalculatorLinkConditional	PS2	high	2026-12-26	the property table that ParseProperty of the class reads; the PS2 build has a symbol of this name
+0x8025D210	MemberProperties__28CSpecialValueLinkConditional	PS2	high	2026-12-26	the property table that ParseProperty of the class reads; the PS2 build has a symbol of this name
+0x8025D2A0	MemberProperties__25CTimeOfDayLinkConditional	PS2	high	2026-12-26	the property table that ParseProperty of the class reads; the PS2 build has a symbol of this name
+0x80275D4C	MemberProperties__31CVexxSpecialCaseLinkConditional	PS2	high	2026-12-26	the property table that ParseProperty of the class reads; the PS2 build has a symbol of this name
