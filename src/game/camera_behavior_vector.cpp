@@ -3,7 +3,7 @@
 //
 // Owns .rodata 0x8026DCC0-0x8026DCD0, so the name and the constants of Update() must stay literals. After them retail has a
 // string that no function here reads, so the later constants are external.
-#include "game/camera.hpp"
+#include "game/camera_math.hpp"
 
 class CCameraVectorBehavior : public CCameraBehavior {
 public:

@@ -10,7 +10,7 @@ extern const float lbl_80280F44; // 0.5f
 extern const float lbl_80280F48; // 4.0f
 extern const float lbl_80280F4C; // 0.2f
 
-void fn_8011531C();
+void HandleUserInducedMovementEnding__14CBlendedCameraFv();
 void Setup__20CCosineInterpolationFfff(void* p, float cur, float a, float b);
 int fn_801ACA04(void* self);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* actorRef);
@@ -21,7 +21,7 @@ void ResetFollowCoordinates__18CThirdPersonCameraFi(void* self, int arg);
 void fn_802153F8(int a, const vector3* pos);
 
 void fn_801AB574(char* self) {
-    fn_8011531C();
+    HandleUserInducedMovementEnding__14CBlendedCameraFv();
     Setup__20CCosineInterpolationFfff(self + 1984, *(float*)(self + 1984), lbl_80280F40, lbl_80280F44);
 
     void* actorRef;

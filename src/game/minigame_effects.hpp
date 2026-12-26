@@ -251,7 +251,7 @@ void PreRender__14CShimmerEffectFv(SnapshotEffect*);
 int Camera__6CLevelCFi(const ScreenLevel*, int);
 void beginRender(ScreenLevel*, ScreenCamera*) __asm__("fn_8004C7D0");
 void endRender(ScreenLevel*, ScreenCamera*) __asm__("EndRender__6CLevelFP7CCamera");
-void getViewMatrix(ScreenCamera*, Matrix4&) __asm__("fn_800DDB60");
+void getViewMatrix(ScreenCamera*, Matrix4&) __asm__("GetViewToWorldMatrix__7CCameraCFR7matrix4");
 void renderDeferred(ScreenMaterialManager*) __asm__("sym_CMaterialManager_DeferredPreRender");
 int hasSecondStage(ParticleLayer*) __asm__("sym_CParticleSystem_ParticlesIn2ndRenderStage");
 void renderParticles(ParticleLayer*, const Matrix4&, int stage) __asm__("sym_CParticleSystem_Render");

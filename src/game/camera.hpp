@@ -11,30 +11,12 @@
 #include "game/actor.hpp"
 #include "game/cosine_interpolation.hpp"
 
-extern "C" {
-float x_atan2__Fff(float, float);
-int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void* object, const void* properties);
-}
-
-// Functions that the vector class of the camera files has. INFERRED: the names.
-inline float Heading(const vector3& v) { return x_atan2__Fff(v.x, v.z); }
-inline void SetAll(vector3& v, float value) { v.x = v.y = v.z = value; }
-inline void RotateY(vector3& v, float sine, float cosine) {
-    float oldX = v.x, oldZ = v.z;
-    v.x = cosine * oldX + sine * oldZ;
-    v.z = cosine * oldZ - sine * oldX;
-}
-
-// Scales to a given length; a zero vector stays zero.
-inline vector3& SetLength(vector3& v, float length) {
-    float current = v.Length();
-    float scale = current > 0.0f ? length / current : 0.0f;
-    return v *= scale;
-}
-
 // The view of a camera. The files have their own forms of the class view.
 struct CCameraView {
     float words[110];
+
+    CCameraView() __asm__("__ct__4viewFv");
+    ~CCameraView();  // __dt__4viewFv
 };
 
 class CCamera : public CActor {
@@ -49,7 +31,19 @@ public:
     matrix4 m_viewToWorld;              // 1104
     matrix4 m_worldToView;              // 1168
 
+    static const dynamic_cast_info_type m_dynamic_cast_info;
+
+    CCamera();
     CCamera(const char* name, const char* className, const char* geometryFileName);
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;                    // 1
+    virtual void Update(float time);                                                    // 2
+    virtual ~CCamera();                                                                 // 91
+    virtual void RecomputeMatrices(const matrix4* parent) const;                        // 97
+    void Initialize();
+    void SetLookAtPoint(const vector3& point);
+    void SetLookAtPoint(const vector3& position, const vector3& point);
+    void AddCameraShake(float x, float y);
+    void GetViewToWorldMatrix(matrix4& matrix) const;
     virtual void HandleLevelPreRender();                                                // 98
     virtual void HandleLevelPostRender();                                               // 99
     virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);    // 100
@@ -85,6 +79,7 @@ struct CCameraPoints {
     };
     CCameraPoints() {}
     CCameraPoints(const Allocator& allocator) __asm__("fn_802473E8");
+    ~CCameraPoints();
     void reserve(int size) __asm__("reserve__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__FUi");
     void clear() __asm__("fn_80247214");
     void push_back(const CCameraPoint& point) __asm__("push_back__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__FRCQ214CBlendedCamera19CCameraBlendedPoint");
@@ -102,6 +97,7 @@ struct CCameraPoints {
 class CBlendedCamera : public CCamera {
 public:
     enum ePositionPriority { kLowestPriority };
+    static const dynamic_cast_info_type m_dynamic_cast_info;
 
     vector3 m_previousPosition;       // 1232
     vector3 m_previousLookAt;         // 1244
@@ -151,6 +147,38 @@ public:
     void SetLookAtPriorityAttenuation(ePositionPriority priority, float weight);
     vector3 LookAtPosition() const { return m_lookAt; }
 
+    enum eRollDirectionType { kRollLeft, kRollRight };   // INFERRED: the two names
+
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;                    // 1
+    virtual void Update(float time);                                                    // 2
+    virtual void Render();                                                              // 5
+    virtual void HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response);  // 33
+    virtual void Setup();                                                               // 49
+    virtual ~CBlendedCamera();                                                          // 91
+
+    void Initialize();
+    vector3 GetNextPosition();
+    vector3 GetNextLookAtPosition();
+    void DoNextPosition(float time);
+    void DoNextLookAtPosition(float time);
+    vector3 AverageRecentLookAtMovements(const vector3& point, float time);
+    void ZeroPreviousLookAtMovementsArray();
+    void SetLookAtPosition(const vector3& position);
+    void NormalizedScreenCoordinates(const vector3& point, float* x, float* y, float partX, float partY);
+    void ClearPositions();
+    void ClearLookAtPositions();
+    void PutCameraInfluencersOnStandby();
+    void HandleUserInducedMovementEnding();
+    void SetIgnoreInfluencers(int isIgnored);
+    void ToggleLockedState();
+    void ApplyCurrentRoll();
+    void UpdateCurrentRoll(float time);
+    void SetupRoll(float angle, eRollDirectionType side, float time);
+    void UpdateCurrentXFOV(float time);
+    void SetupXFOVChange(float angle, float time);
+    void EnableNoCameraCollisionFaceFlags();
+    void DisableNoCameraCollisionFaceFlags();
+
     int HasFlag(int flag) const { return m_flags & flag; }
     bool IsLookAtFrozen() const {
         bool result = false;
@@ -167,19 +195,30 @@ public:
     }
 };
 
-inline CBlendedCamera::ePositionPriority Priority(int number) { return static_cast<CBlendedCamera::ePositionPriority>(number); }
-inline const vector3& Position(const CActor* actor) { return actor->m_position; }
-inline vector3 CopyOfPosition(const CActor* actor) { return actor->m_position; }
+// An x_std::safe_ptr<CActor> with its constructor and destructor, which ActorRef leaves out
+struct ActorPointer : ActorRef {
+    ActorPointer() __asm__("__t8safe_ptr1Z6CActor");
+    ~ActorPointer() __asm__("_._t8safe_ptr1Z6CActor");
+};
 
 class CThirdPersonCamera : public CBlendedCamera {
 public:
     static const dynamic_cast_info_type m_dynamic_cast_info;
 
-    ActorRef m_focusActor;            // 1784
+    ActorPointer m_focusActor;        // 1784
     float m_height;                   // 1796
     vector3 m_focusPosition;          // 1800
     int m_followFlags;                // 1812
-    CPortal* m_portal;                // 1816
+    CPortal* m_portal;                // 1816: the focus actor is on its other side
+    int m_portalState;                // 1820
+    float m_stateTime;                // 1824
+    float m_settleDuration;           // 1828
+    float m_settleTime;               // 1832
+    vector3 m_settleTo;               // 1836
+    vector3 m_settleFrom;             // 1848
+    float m_portalDistance;           // 1860
+    float m_portalTime;               // 1864
+    CActor* m_yawActor;               // 1868
 
     CThirdPersonCamera(const char* name, const char* className, const char* geometryFileName);
 
@@ -196,20 +235,54 @@ public:
     virtual void FollowMaintainRelativeVectorToFocusActor(vector3 direction, float, float, float);  // 114
     virtual void EndFollowMaintainRelativeVectorToFocusActor();                         // 115
 
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;                    // 1
+    virtual void Update(float time);                                                    // 2
+    virtual void Setup();                                                               // 49
+    virtual ~CThirdPersonCamera();                                                      // 91
+    virtual void HandlePortalCrossed(CPortal* portal, CActor* other);                   // 93
+    virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);    // 100
+    virtual void UserTakingControlOfCamera();                                           // 102
+
+    void Initialize();
     vector3 FocusActorPosition() const;
+    vector3 FocusActorTrackingPosition();
+    matrix4 FocusActorPortalUntransformMatrix() const;
+    float InputRotationAdjust() const;
+    void SetPositionWhenFocusActorThroughPortal(float time);
+    void AdvancePortalSettlingState(float time);
+    void SetupAdjustingForPortalSettlingState(const CActor& portal);
     void ResetFollowCoordinates(int now);
 };
 
-// Is the actor of this class, or of one that derives from it?
-template <const CActor::dynamic_cast_info_type* Type>
-inline bool IsKindOf(const CActor* actor) {
-    bool result = false;
-    const CActor::dynamic_cast_info_type* type = actor->dynamic_cast_info();
-    const CActor::dynamic_cast_info_type* wanted = Type;
-    if (wanted == type || (type && CActor::dynamic_cast_type_is_in_hierarchy(wanted, type->m_parent)))
-        result = true;
-    return result;
-}
+// The camera of the game (0x802B9C28)
+class CJinxedCamera : public CThirdPersonCamera {
+public:
+    static const dynamic_cast_info_type m_dynamic_cast_info;
+
+    CJinxedCamera(const char* name, const char* className, const char* geometryFileName);
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;                    // 1
+    virtual void Update(float time);                                                    // 2
+    virtual void Render();                                                              // 5
+    virtual float BounceBack(CActor& other, const CCollision& collision);               // 44
+    virtual void Setup();                                                               // 49
+    virtual void Begin();                                                               // 50
+    virtual void TurnOn();                                                              // 65
+    virtual ~CJinxedCamera();                                                           // 91
+    virtual void HandlePortalCrossed(CPortal* portal, CActor* other);                   // 93
+    virtual void HandleImpendingPortalCrossing(CPortal* portal);                        // 94
+    virtual void SetFocusActor(CActor* actor, int option);                              // 104
+    virtual void AddActorToKeepInView(CActor* actor, int, int, int);                    // 105
+    virtual void RemoveActorToKeepInView(CActor* actor);                                // 106
+    virtual void RemoveAllActorsToKeepInView();                                         // 107
+    virtual void SetFollowRadii(float, float, float, float);                            // 108
+    virtual void SetFollowVerticalDifferenceRange(float low, float high);               // 109
+    virtual void SetFollowVerticalDifferenceRangeOverride(float low, float high);       // 110
+    virtual void DoResetFollowCoordinates();                                            // 111
+    virtual void FocusActorJustCameBackThroughPortal();                                 // 112
+    virtual void SetMicrophoneActor(CActor* actor);                                     // 113
+    virtual void FollowMaintainRelativeVectorToFocusActor(vector3 direction, float, float, float);  // 114
+    virtual void EndFollowMaintainRelativeVectorToFocusActor();                         // 115
+};
 
 class CCameraBehavior : public CActor {
 public:
@@ -234,6 +307,8 @@ public:
     int m_hasCinematicPriority;     // 712
     int m_collidesWhileActive;      // 716
 
+    static const dynamic_cast_info_type m_dynamic_cast_info;
+
     CCameraBehavior(const char* name, const char* className, const char* geometryFileName);
     virtual const dynamic_cast_info_type* dynamic_cast_info() const;      // 1: dynamic_cast_info
     virtual void Update(float time);                                // 2
@@ -256,6 +331,13 @@ public:
     CThirdPersonCamera* GetThirdPersonCamera() const;
     int ShouldGenerateSuggestedPosition();
     vector3 SuggestedPosition() const;
+    vector3 RotateAboutPosition(const vector3& point, const vector3& centre, const float& angle) const;
+    void CameraBehaviorTurnOff();
+    void UpdateStandbyState(float time);
+    void PutOnStandby();
+    void ClearStandbyState();
+    void EnableNoCameraCollisionFaceFlags();
+    void DisableNoCameraCollisionFaceFlags();
     void AddPositionToCamera(const vector3& position, CBlendedCamera::ePositionPriority priority, int, char* name);
 
     float Weight() const { return Strength() * m_weight; }

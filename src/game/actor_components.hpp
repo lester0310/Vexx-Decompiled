@@ -79,6 +79,7 @@ public:
     ~CCollisionGeometry();
     void Clear();
     void AddSpherePart(float radius);
+    void AddSphereParts(int count, float radius);
     void RemovePart(int index);
 
     float m_radius;                     // 4

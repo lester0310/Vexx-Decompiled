@@ -2,7 +2,7 @@
 // Range: 0x80118D9C - 0x80119140 (932 bytes, 9 functions). Built with -mps-float.
 //
 // Owns .rodata 0x8026DAF0-0x8026DB00, so the name and the constants of Update() must stay literals.
-#include "game/camera.hpp"
+#include "game/camera_math.hpp"
 
 class CCameraPointAttractBehavior : public CCameraBehavior {
 public:

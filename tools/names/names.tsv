@@ -2510,6 +2510,7 @@ address	name	evidence	confidence	date	note
 0x800DD9C0	SetLookAtPoint__7CCameraFRC7vector3RC7vector3	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 50% of 6 constants
 0x800DDAAC	AddCameraShake__7CCameraFff	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 1 of 1 callers, 0% of 6 constants
 0x800DDB44	HandleLevelPostRender__7CCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
+0x800DDB60	GetViewToWorldMatrix__7CCameraCFR7matrix4	PS2	high	2026-12-25	verify_names: agrees; calls GetV2WMatrix of the view
 0x800DDB84	Update__7CCameraFf	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 1 callers, size 4.0
 0x800DDBB0	__ct__6CDeityFPCcPCc	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 3 of 3 callers
 0x800DDC04	ParseProperty__6CDeityFR15CTextFileParser	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers
@@ -2984,13 +2985,17 @@ address	name	evidence	confidence	date	note
 0x80113430	Start__14CTurnBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
 0x80113450	Stop__14CTurnBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
 0x80113470	End__14CTurnBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
+0x80113518	__ct__14CBlendedCameraFPCcPCcPCc	PS2	high	2026-12-25	calls the constructor of CCamera, stores the method table of CBlendedCamera and calls its Initialize
 0x801135CC	Initialize__14CBlendedCameraFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 10 of 10 callees, 33% of 87 constants
 0x8011390C	Setup__14CBlendedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 6% of 15 constants
+0x8011399C	GetNextPosition__14CBlendedCameraFv	PS2	high	2026-12-25	verify_names: agrees; DoNextPosition calls it. SumPositions is expanded inside
+0x80113C80	GetNextLookAtPosition__14CBlendedCameraFv	PS2	medium	2026-12-25	twin of GetNextPosition: DoNextLookAtPosition calls it
 0x801144EC	DoNextPosition__14CBlendedCameraFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 4 of 4 callees, 1 of 1 callers, 7% of 81 constants
 0x80114A80	DoNextLookAtPosition__14CBlendedCameraFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 4 callees, 1 of 1 callers, 11% of 35 constants
 0x80114C88	Update__14CBlendedCameraFf	PS2	high	2026-12-25	matcher (table), strong; code: 8 of 8 callees, 1 of 1 callers, 32% of 28 constants
 0x80114ED4	AverageRecentLookAtMovements__14CBlendedCameraFRC7vector3f	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 37% of 32 constants
 0x80115214	PutCameraInfluencersOnStandby__14CBlendedCameraFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers, 30% of 10 constants
+0x8011531C	HandleUserInducedMovementEnding__14CBlendedCameraFv	PS2	medium	2026-12-25	ends the control by the user and calls HandleUserControlEnds of all waiting behaviors; the caller agrees
 0x80115460	CurrentRoll__14CBlendedCameraCFv	PS2	high	2026-12-25	slot 101 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80115468	UserTakingControlOfCamera__14CBlendedCameraFv	PS2	high	2026-12-25	slot 102 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x8011546C	dynamic_cast_info__14CBlendedCameraCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
@@ -2998,15 +3003,19 @@ address	name	evidence	confidence	date	note
 0x80115498	__dt__14CBlendedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers
 0x801154F4	Render__14CBlendedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 1 of 1 callers
 0x80115514	AddPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPc	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 6 of 6 callers, 18% of 11 constants
+0x801155D4	ClearPositions__14CBlendedCameraFv	PS2	high	2026-12-25	clears the positions, next to ClearLookAtPositions
 0x801155F8	AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 4 of 4 callers, 11% of 17 constants
 0x8011575C	SetPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf	PS2	high	2026-12-25	matcher (callee), strong; code: 7 of 7 callers, 66% of 9 constants
 0x801157D4	SetLookAtPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callers, 66% of 9 constants
+0x8011582C	ToggleLockedState__14CBlendedCameraFv	PS2	high	2026-12-25	toggles the flag that locks the look-at point; constants agree
 0x80115850	ApplyCurrentRoll__14CBlendedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees, 1 of 1 callers, 12% of 8 constants
 0x8011591C	UpdateCurrentRoll__14CBlendedCameraFf	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 50% of 4 constants
 0x8011596C	SetupRoll__14CBlendedCameraFfQ214CBlendedCamera18eRollDirectionTypef	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers
 0x801159CC	UpdateCurrentXFOV__14CBlendedCameraFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callees, 1 of 1 callers, 16% of 12 constants
 0x80115AC8	SetupXFOVChange__14CBlendedCameraFff	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees, 1 of 1 callers, 37% of 8 constants
 0x80115B9C	ZeroPreviousLookAtMovementsArray__14CBlendedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 12% of 8 constants
+0x80115C4C	DisableNoCameraCollisionFaceFlags__14CBlendedCameraFv	PS2	high	2026-12-25	restores the flags that EnableNoCameraCollisionFaceFlags, the function before it, saved
+0x80115C74	SetIgnoreInfluencers__14CBlendedCameraFi	PS2	high	2026-12-25	sets the flag that makes AddPosition ignore new wishes; constants agree
 0x80115C9C	HandleCollisionToActor__14CBlendedCameraFR6CActorR10CCollisionR18CCollisionResponse	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80115CAC	CameraBehaviorTurnOff__15CCameraBehaviorFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 5 of 5 callees, 1 of 1 callers, 11% of 26 constants
 0x80115E50	GetThirdPersonCamera__15CCameraBehaviorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 22 of 23 callers, 40% of 5 constants
@@ -3032,6 +3041,7 @@ address	name	evidence	confidence	date	note
 0x80116EF0	UpdateStandbyState__15CCameraBehaviorFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 20% of 5 constants
 0x80116F58	PutOnStandby__15CCameraBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 16% of 6 constants
 0x80116FC0	ClearStandbyState__15CCameraBehaviorFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers
+0x8011701C	DisableNoCameraCollisionFaceFlags__15CCameraBehaviorFv	PS2	high	2026-12-25	restores the flags that EnableNoCameraCollisionFaceFlags, the function before it, saved
 0x801171C0	LinearVector3Blend__FRC7vector3RC7vector3fi	PS2	medium	2026-12-25	matcher (callee), fair; code: 9 of 9 callers, 53% of 26 constants
 0x80117300	Interpolate__20CCosineInterpolationFf	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 100% of 14 constants; the source calls it Update__20CCosineInterpolationFf
 0x801173FC	LineValueAtGivenX__Ffffff	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (callee): 1 of 1 callers; replaces our own name MapLinear__Ffffff
@@ -3039,6 +3049,7 @@ address	name	evidence	confidence	date	note
 0x8011750C	FloatCosBlend__Fffff	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 3 of 3 callers, 100% of 4 constants
 0x801175B0	Setup__20CCosineInterpolationFfff	PS2	high	2026-12-25	matcher (callee), strong; code: 6 of 6 callers, 100% of 7 constants
 0x801175EC	TurnOn__21CCameraCircleBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 7 of 7 callees, 3% of 27 constants
+0x80117748	CalculateCurrentlyDesiredPosition__21CCameraCircleBehaviorFv	PS2	high	2026-12-25	verify_names: agrees; the same five callees in the same order, only TurnOn calls it, and the other 16 functions of the class all have a partner. Rejected at first, before those had names
 0x80117864	PositionBasedOnYaw__21CCameraCircleBehaviorCFf	PS2	medium	2026-12-25	matcher; the source describes the same with CirclePositionAt
 0x80117A20	MinYawOffset__21CCameraCircleBehaviorCFv	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 30% of 13 constants
 0x80117B8C	CurrentlyDesiredYaw__21CCameraCircleBehaviorCFv	PS2	medium	2026-12-25	matcher; the source describes the same with CircleTargetYaw
@@ -3050,6 +3061,7 @@ address	name	evidence	confidence	date	note
 0x80118368	IsScriptedBehavior__21CCameraCircleBehaviorFv	PS2	high	2026-12-25	slot 102 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80118370	__ct__21CCameraCircleBehaviorFPCcPCcPCc	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
 0x801183B4	Initialize__21CCameraCircleBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 11% of 9 constants
+0x8011843C	YawFromPosition__21CCameraCircleBehaviorCFRC7vector3	PS2	high	2026-12-25	verify_names: agrees
 0x801184C4	ParseProperty__21CCameraCircleBehaviorFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees
 0x801187D8	Update__19CCameraPathBehaviorFf	PS2	high	2026-12-25	matcher (string-list), strong; code: 1 texts, 9 of 9 callees, 38% of 34 constants
 0x80118AE8	dynamic_cast_info__19CCameraPathBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables

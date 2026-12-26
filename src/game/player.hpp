@@ -283,37 +283,7 @@ public:
     char unknown9808[16];
 };
 // The camera that follows the player
-class CJinxedCamera : public CActor {
-public:
-    char unknown616[1320 - 616];
-    float m_blendTime;     // 1320
-    char unknown1324[1356 - 1324];
-    vector3 m_lookPosition;  // 1356: FirstPersonSetup copies it. INFERRED: the name
-    char unknown1368[1476 - 1368];
-    unsigned int m_flags;  // 1476
-    char unknown1480[1784 - 1480];
-    ActorRef m_subject;    // 1784: the actor that it follows
-
-    // The method table goes on after the one of CActor (0x802B9C28).
-    virtual void HandleLevelPreRender();                                    // 98
-    virtual void HandleLevelPostRender();                                   // 99
-    virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);  // 100
-    virtual void CurrentRoll__14CBlendedCameraCFv();                                             // 101
-    virtual void UserTakingControlOfCamera();                               // 102
-    virtual void SetCameraPosition__14CBlendedCameraF7vector3();                                             // 103
-    virtual void SetFocusActor(CActor* actor, int option);                  // 104
-    virtual void AddActorToKeepInView(CActor* actor, int, int, int);        // 105
-    virtual void RemoveActorToKeepInView(CActor* actor);                    // 106
-    virtual void RemoveAllActorsToKeepInView();                             // 107
-    virtual void SetFollowRadii(float, float, float, float);                // 108
-    virtual void SetFollowVerticalDifferenceRange(float low, float high);   // 109
-    virtual void SetFollowVerticalDifferenceRangeOverride(float low, float high);  // 110
-    virtual void DoResetFollowCoordinates();                                // 111
-    virtual void FocusActorJustCameBackThroughPortal__13CJinxedCameraFv();                                             // 112
-    virtual void SetMicrophoneActor__13CJinxedCameraFP6CActor();                                             // 113
-    virtual void FollowMaintainRelativeVectorToFocusActor(vector3 offset, float, float);  // 114
-    virtual void EndFollowMaintainRelativeVectorToFocusActor();             // 115
-};
+#include "game/camera.hpp"
 
 namespace MiniGame {
 // The rules of a mini game. The method table goes on after the one of CActor (0x802B68B8).

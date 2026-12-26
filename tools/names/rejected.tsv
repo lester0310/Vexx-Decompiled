@@ -122,7 +122,6 @@ address	name	date	reason
 0x80112290	GarnerZBounds__17CPS2ShadowManagerFP6CActor	2026-12-25	read: not supported by the code
 0x8011582C	LookatPointLocked__14CBlendedCameraFv	2026-12-25	read: not supported by the code
 0x80117474	CalculateGlidingPitch__13CPlayerObjectFf	2026-12-25	read: not supported by the code
-0x80117748	CalculateCurrentlyDesiredPosition__21CCameraCircleBehaviorFv	2026-12-25	not proved: neighbours, class or siblings do not fit
 0x801221E4	DetachChild__37COneWayOctree<20CCollisionOctreeNode>F7COctant	2026-12-25	start-up code of a file
 0x80122210	destroy_up__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FPP9CMaterialPP9CMaterial	2026-12-25	start-up code of a file
 0x801236B8	__sinit_DebugEventCounters.cpp	2026-12-25	file initialiser: named with the files (step 6)

@@ -819,7 +819,7 @@ void __dt__7CSoundsFv(int, int);
 void fn_80086518(int);
 void fn_80086554(int);
 void fn_80086590(int);
-void fn_800DDB60(int, int);
+void GetViewToWorldMatrix__7CCameraCFR7matrix4(int, int);
 void Render__14CPortalManagerFR7CCamera(int, int);
 int FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(void*);
 void fn_800EC3FC(int, Enemy*);

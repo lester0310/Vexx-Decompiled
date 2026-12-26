@@ -9,7 +9,7 @@ extern float fPLAYER_MAX_STEP_HEIGHT;
 
 float x_ModAngle2__Ff(float angle);
 
-static inline vector3 LookPosition(const CJinxedCamera* camera) { return camera->m_lookPosition; }
+static inline vector3 LookPosition(const CJinxedCamera* camera) { return camera->m_lookAt; }
 
 }
 

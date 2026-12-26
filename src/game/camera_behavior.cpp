@@ -4,15 +4,13 @@
 
 #include "game/collision_record.hpp"
 
-class CThirdPersonCamera : public CBlendedCamera {
-public:
-    vector3 FocusPosition() const __asm__("FocusActorPosition__18CThirdPersonCameraCFv");
-    void ResetFollowCoordinates(int now) __asm__("ResetFollowCoordinates__18CThirdPersonCameraFi");
-    int HasFocusActor() const {
-        if (static_cast<CActor*>(m_focusActor))
-            return 1;
-        return 0;
-    }
+// CPendingLinkEvents
+struct PendingEvents {
+    bool IsEmpty() const { return last <= first; }
+
+    int allocator;
+    void** first;
+    void** last;
 };
 
 struct CColor {
@@ -30,22 +28,9 @@ extern "C" {
 extern unsigned char lbl_802A63C4;  // face flags of the octree before EnableNoCameraCollisionFaceFlags()
 
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
-CActor* Camera__6CLevelCFi(CLevel* level, int number);
-int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-    CLevel* level, CCollision& collision, const CActor* actor, int mask, const vector3& start, const vector3& motion, float radius);
-void __ct__6CActorFPCcPCcPCc_800BA2D4(CActor* self, const char* a, const char* b, const char* c);
-void End__6CActorFv(CActor* self);
-int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser* parser);                       // CActor::ParseProperty
-int HandleMessage__6CActorFP6CActoriPCvPCv(CActor* self, CActor* sender, int message, const float* value); // CActor: receives a message
-void TurnOn__6CActorFv(CActor* self);                                               // CActor::TurnOn
-void TurnOff__6CActorFv(CActor* self);                                               // CActor::TurnOff
 int Setup__20CCosineInterpolationFfff(CCosineInterpolation* self, float from, float to, float duration);
-void ClearStandbyState__15CCameraBehaviorFv(CCameraBehavior* self);
-void UpdateStandbyState__15CCameraBehaviorFf(CCameraBehavior* self, float dt);
-void Initialize__15CCameraBehaviorFv(CCameraBehavior* self);
-void CameraBehaviorTurnOff__15CCameraBehaviorFv(CCameraBehavior* self);
-void fn_8011701C(CCameraBehavior* self);
-void EnableNoCameraCollisionFaceFlags(CCameraBehavior* self);
+void __dt__6CActorFv(CActor* self, int flags);
+extern const void* const __vt__15CCameraBehavior[];
 }
 
 
@@ -60,18 +45,23 @@ inline vector3 Cross(const vector3& a, const vector3& b) {
 }
 
 
+inline int HasFocusActor(const CThirdPersonCamera* camera) {
+    if (camera->m_focusActor.Get())
+        return 1;
+    return 0;
+}
+
 inline CBlendedCamera* BlendedCamera(const CCameraBehavior* self) {
     CBlendedCamera* camera = 0;
     if (self->m_level)
-        camera = ActorCast<CBlendedCamera, &m_dynamic_cast_info__14CBlendedCamera>(Camera__6CLevelCFi(self->m_level, 0));
+        camera = ActorCast<CBlendedCamera, &CBlendedCamera::m_dynamic_cast_info>(self->m_level->Camera(0));
     return camera;
 }
 
-extern "C" {
 // Not read by any code
-extern const float lbl_8026D440 = 0.0f;
+extern "C" const float lbl_8026D440 = 0.0f;
 
-extern const CProperty MemberProperties__15CCameraBehavior[] = {
+extern "C" const CProperty MemberProperties__15CCameraBehavior[] = {
     {"MaxStrength", 13, 616, 0},
     {"TimeToReachMaxStrength", 13, 620, 0},
     {"TimeToTurnOff", 13, 624, 0},
@@ -86,28 +76,28 @@ extern const CProperty MemberProperties__15CCameraBehavior[] = {
 };
 
 // Starts to turn off. The strength goes down in the time of TimeToTurnOff.
-void CameraBehaviorTurnOff__15CCameraBehaviorFv(CCameraBehavior* self) {
-    self->m_flags &= ~2;
-    if (self->Camera() && !self->m_blend.EndsAtZero()) {
+void CCameraBehavior::CameraBehaviorTurnOff() {
+    m_flags &= ~2;
+    if (Camera() && !m_blend.EndsAtZero()) {
         bool isFull = true;
-        if (self->Weight() < 1.0f)
+        if (Weight() < 1.0f)
             isFull = false;
-        if (self->m_timeToTurnOff < 0.0f) {
-            Setup__20CCosineInterpolationFfff(&self->m_blend, self->Slot61(), 0.0f, 0.0f);
-            self->m_strength = 0.0f;
-            if (self->m_affectsTarget)
-                self->Camera()->m_flags |= 16;
+        if (m_timeToTurnOff < 0.0f) {
+            Setup__20CCosineInterpolationFfff(&m_blend, Strength(), 0.0f, 0.0f);
+            m_strength = 0.0f;
+            if (m_affectsTarget)
+                Camera()->m_flags |= 16;
             else
-                self->Camera()->m_flags |= 8;
+                Camera()->m_flags |= 8;
         } else {
-            Setup__20CCosineInterpolationFfff(&self->m_blend, self->Slot61(), 0.0f, self->m_timeToTurnOff);
-            if (!self->m_affectsTarget || self->HasSuggestedPosition()) {
-                CThirdPersonCamera* camera = static_cast<CThirdPersonCamera*>(self->ThirdPersonCamera());
+            Setup__20CCosineInterpolationFfff(&m_blend, Strength(), 0.0f, m_timeToTurnOff);
+            if (!m_affectsTarget || ShouldGenerateSuggestedPosition()) {
+                CThirdPersonCamera* camera = GetThirdPersonCamera();
                 if (camera) {
                     camera->ResetFollowCoordinates(1);
                     if (!isFull) {
-                        self->m_flags |= 4;
-                        self->m_lastPosition = self->Camera()->Position();
+                        m_flags |= 4;
+                        m_lastCameraPosition = ::Position(Camera());
                     }
                 }
             }
@@ -115,9 +105,8 @@ void CameraBehaviorTurnOff__15CCameraBehaviorFv(CCameraBehavior* self) {
     }
 }
 
-CBlendedCamera* GetThirdPersonCamera__15CCameraBehaviorCFv(const CCameraBehavior* self) {
-    return ActorCast<CThirdPersonCamera, &m_dynamic_cast_info__18CThirdPersonCamera>(BlendedCamera(self));
-}
+CThirdPersonCamera* CCameraBehavior::GetThirdPersonCamera() const {
+    return ActorCast<CThirdPersonCamera, &CThirdPersonCamera::m_dynamic_cast_info>(BlendedCamera(this));
 }
 
 inline float Zero() { return 0.0f; }
@@ -125,271 +114,263 @@ inline float Zero() { return 0.0f; }
 // A position behind the focus actor, on the line from this behavior, that the properties PlayerCameraHorzOffset and
 // PlayerCameraVertOffset set.
 vector3 CCameraBehavior::SuggestedPosition() const {
-    CThirdPersonCamera* camera = static_cast<CThirdPersonCamera*>(ThirdPersonCamera());
-    vector3 focus = camera->FocusPosition();
+    CThirdPersonCamera* camera = GetThirdPersonCamera();
+    vector3 focus = camera->FocusActorPosition();
     vector3 away = focus;
-    away -= Position();
-    away.SetLength(m_horizontalOffset);
+    away -= ::Position(this);
+    SetLength(away, m_horizontalOffset);
     vector3 position = away;
     position += focus;
     vector3 up(Zero(), 1.0f, 0.0f);
     vector3 side = Cross(away, up);
     vector3 above = Cross(side, away);
-    above.SetLength(m_verticalOffset);
+    SetLength(above, m_verticalOffset);
     vector3 wanted = position;
     wanted += above;
     vector3 result = wanted;
     vector3 start = focus;
     vector3 motion = result;
     motion -= start;
-    EnableNoCameraCollisionFaceFlags(const_cast<CCameraBehavior*>(this));
+    const_cast<CCameraBehavior*>(this)->EnableNoCameraCollisionFaceFlags();
     CCollision collision;
-    if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            m_level, collision, camera->m_focusActor, 258, start, motion, 0.1f))
+    if (m_level->FindClosestBlockingCollisionFromSphere(collision, camera->m_focusActor.Get(), 258, start, motion, 0.1f))
         result = collision.SourcePosition();
-    fn_8011701C(const_cast<CCameraBehavior*>(this));
+    const_cast<CCameraBehavior*>(this)->DisableNoCameraCollisionFaceFlags();
     return result;
 }
 
-extern "C" {
-void AddPositionToCamera__15CCameraBehaviorFRC7vector3Q214CBlendedCamera17ePositionPriorityiPc(CCameraBehavior* self, const vector3& wanted, int priority, int a, const char* name) {
+void CCameraBehavior::AddPositionToCamera(const vector3& wanted, CBlendedCamera::ePositionPriority priority, int a, char* name) {
     vector3 position = wanted;
-    if (self->m_flags & 4)
-        position = self->m_lastPosition;
-    BlendedCamera(self)->AddPosition(position, self->Weight(), priority, a, name);
+    if (m_flags & 4)
+        position = m_lastCameraPosition;
+    BlendedCamera(this)->AddPosition(position, Weight(), priority, a, name);
 }
 
 // Not read by any code
-extern const float lbl_8026D5D8 = 0.0f;
+extern "C" const float lbl_8026D5D8 = 0.0f;
 
 // Turns a point around a centre, at the same distance.
-vector3 RotateAboutPosition__15CCameraBehaviorCFRC7vector3RC7vector3RCf(const CCameraBehavior*, const vector3& point, const vector3& centre, const float& angle) {
+vector3 CCameraBehavior::RotateAboutPosition(const vector3& point, const vector3& centre, const float& angle) const {
     vector3 position = point;
     position -= centre;
     float distance = position.Length();
     float sine, cosine;
     x_sincos__FfRfRf(angle, sine, cosine);
-    position.RotateY(sine, cosine);
-    position.SetLength(distance);
+    RotateY(position, sine, cosine);
+    SetLength(position, distance);
     position += centre;
     return position;
 }
 
 // Not read by any code
-extern const float lbl_8026D5E0 = 57.295776f;
-extern const float lbl_8026D5E4 = -60.0f;
-extern const float lbl_8026D5E8 = 0.0f;
-extern const float lbl_8026D5EC = 80.0f;
-extern const float lbl_8026D5F0 = 1.0f;
-extern const float lbl_8026D5F4 = 0.5f;
+extern "C" const float lbl_8026D5E0 = 57.295776f;
+extern "C" const float lbl_8026D5E4 = -60.0f;
+extern "C" const float lbl_8026D5E8 = 0.0f;
+extern "C" const float lbl_8026D5EC = 80.0f;
+extern "C" const float lbl_8026D5F0 = 1.0f;
+extern "C" const float lbl_8026D5F4 = 0.5f;
 
-void Update__15CCameraBehaviorFf(CCameraBehavior* self, float dt) {
-    if (self->m_flags & 2)
-        CameraBehaviorTurnOff__15CCameraBehaviorFv(self);
-    if (self->m_flags & 8) {
-        self->m_flags &= ~8;
-        if (BlendedCamera(self)) {
-            if (self->m_affectsTarget)
-                BlendedCamera(self)->m_flags |= 16;
+void CCameraBehavior::Update(float dt) {
+    if (m_flags & 2)
+        CameraBehaviorTurnOff();
+    if (m_flags & 8) {
+        m_flags &= ~8;
+        if (BlendedCamera(this)) {
+            if (m_affectsTarget)
+                BlendedCamera(this)->m_flags |= 16;
             else
-                BlendedCamera(self)->m_flags |= 8;
+                BlendedCamera(this)->m_flags |= 8;
         }
     }
     int none = 0;
-    self->m_strength = self->m_blend.Update(dt);
-    LimitToOne(self->m_strength);
-    Update__6CActorFf(self, dt);
-    self->m_updateNumber = self->m_level->m_frame;
-    if (self->m_isShown)
+    m_strength = m_blend.Update(dt);
+    LimitToOne(m_strength);
+    CActor::Update(dt);
+    m_updateNumber = m_level->m_frame;
+    if (m_isShown)
         CColor color(none, 255, none, 255);
-    if (self->Slot99()) {
-        if (!self->m_children || self->m_children->IsEmpty()) {
-            if (!self->IsWaiting()) {
-                AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x4000);
-                RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
+    if (IsInactive()) {
+        if (!m_pendingLinkEvents || static_cast<PendingEvents*>(m_pendingLinkEvents)->IsEmpty()) {
+            if (!IsWaiting()) {
+                AddPublicSetting(PublicSettingType(0x4000));
+                RemovePublicSetting(PublicSettingType(0x80000));
             }
         }
     }
-    if (BlendedCamera(self) && self->m_preventsUserControl)
-        BlendedCamera(self)->m_controlTime++;
-    UpdateStandbyState__15CCameraBehaviorFf(self, dt);
+    if (BlendedCamera(this) && m_preventsUserControl)
+        BlendedCamera(this)->m_controlTime++;
+    UpdateStandbyState(dt);
 }
 
-const TypeInfo* dynamic_cast_info__15CCameraBehaviorCFv() { return &m_dynamic_cast_info__15CCameraBehavior; }
+const CActor::dynamic_cast_info_type* CCameraBehavior::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
-void __dt__15CCameraBehaviorFv(CCameraBehavior* self, int flags) {
-    SetVirtualFunctions(self, __vt__15CCameraBehavior);
+// The separate copy of the inline destructor
+extern "C" void __dt__15CCameraBehaviorFv(CCameraBehavior* self, int flags) {
+    *reinterpret_cast<const void* const**>(reinterpret_cast<char*>(self) + 608) = __vt__15CCameraBehavior;
     __dt__6CActorFv(self, flags);
 }
 
-float Strength__15CCameraBehaviorCFv(const CCameraBehavior* self) { return self->m_strength; }
+float CCameraBehavior::Strength() const { return m_strength; }
 
-int IsScriptedBehavior__15CCameraBehaviorFv() { return 0; }
+int CCameraBehavior::IsScriptedBehavior() { return 0; }
 
 // Not read by any code
-extern const char lbl_8026D600[] = "Blocking on an async load for CRC=%x.\n";
-extern const float lbl_8026D628 = 0.0f;
-extern const float lbl_8026D62C = 0.0f;
+extern "C" const char lbl_8026D600[] = "Blocking on an async load for CRC=%x.\n";
+extern "C" const float lbl_8026D628 = 0.0f;
+extern "C" const float lbl_8026D62C = 0.0f;
 
-void* __ct__15CCameraBehaviorFPCcPCcPCc(void* object, const char* a, const char* b, const char* c) {
-    CCameraBehavior* self = static_cast<CCameraBehavior*>(object);
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    SetVirtualFunctions(self, __vt__15CCameraBehavior);
-    self->m_blend.Reset();
-    Initialize__15CCameraBehaviorFv(self);
-    return self;
+CCameraBehavior::CCameraBehavior(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) {
+    m_blend.Reset();
+    Initialize();
 }
 
-void Initialize__15CCameraBehaviorFv(CCameraBehavior* self) {
-    self->m_maxStrength = 1.0f;
-    self->m_timeToReachMaxStrength = 0.0f;
-    self->m_timeToTurnOff = 0.0f;
-    self->m_affectsTarget = 0;
-    self->m_horizontalOffset = 0.0f;
-    self->m_verticalOffset = 0.0f;
-    self->m_preventsUserControl = 0;
-    self->m_turnBackOnTime = 0.0f;
-    self->m_hasCinematicPriority = 0;
-    self->m_strength = 1.0f;
-    self->m_isShown = 0;
-    self->m_updateNumber = 0;
-    self->m_startsCountdown = 0;
-    self->m_collidesWhileActive = 0;
-    self->m_weight = 1.0f;
-    self->m_value668 = 0.0f;
-    self->m_flags = 0;
-}
-}
-
-void CCameraBehavior_Setup(CCameraBehavior* self) {
-    Setup__6CActorFv(self);
-    SetRendered__6CActorFi(self, 0);
-    self->m_actorFlags |= 1;
+void CCameraBehavior::Initialize() {
+    m_maxStrength = 1.0f;
+    m_timeToReachMaxStrength = 0.0f;
+    m_timeToTurnOff = 0.0f;
+    m_affectsTarget = 0;
+    m_horizontalOffset = 0.0f;
+    m_verticalOffset = 0.0f;
+    m_preventsUserControl = 0;
+    m_turnBackOnTime = 0.0f;
+    m_hasCinematicPriority = 0;
+    m_strength = 1.0f;
+    m_isShown = 0;
+    m_updateNumber = 0;
+    m_startsCountdown = 0;
+    m_collidesWhileActive = 0;
+    m_weight = 1.0f;
+    unknown668 = 0.0f;
+    m_flags = 0;
 }
 
-extern "C" {
+void CCameraBehavior::Setup() {
+    CActor::Setup();
+    SetRendered(0);
+    m_privateSettings |= 1;
+}
+
 // Message 1 sets the weight.
-int HandleMessage__15CCameraBehaviorFP6CActoriPCvPCv(CCameraBehavior* self, CActor* sender, int message, const float* value) {
+int CCameraBehavior::HandleMessage(CActor* from, int message, const void* first, const void* second) {
     if (message == 1)
-        self->m_weight = *value;
+        m_weight = *static_cast<const float*>(first);
     else
-        HandleMessage__6CActorFP6CActoriPCvPCv(self, sender, message, value);
+        CActor::HandleMessage(from, message, first, second);
     return 0;
 }
 
-int ParseProperty__15CCameraBehaviorFR15CTextFileParser(void* object, CTextFileParser* parser) {
+int CCameraBehavior::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, object, MemberProperties__15CCameraBehavior))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(&parser, this, MemberProperties__15CCameraBehavior))
         found = 1;
-    else if (ParseProperty__6CActorFR15CTextFileParser(static_cast<CActor*>(object), parser))
+    else if (CActor::ParseProperty(parser))
         found = 1;
     return found;
 }
 
 // Not read by any code
-extern const float lbl_8026D63C = 1.0f;
-extern const float lbl_8026D640 = 0.0f;
+extern "C" const float lbl_8026D63C = 1.0f;
+extern "C" const float lbl_8026D640 = 0.0f;
 
 // Turns on
-void TurnOn__15CCameraBehaviorFv(CCameraBehavior* self) {
-    Setup__20CCosineInterpolationFfff(&self->m_blend, 0.0f, self->m_maxStrength, self->m_timeToReachMaxStrength);
-    RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x4000);
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
-    if (self->m_timeToReachMaxStrength == 0.0f)
-        self->m_flags |= 8;
-    self->m_flags &= ~6;
-    ClearStandbyState__15CCameraBehaviorFv(self);
-    TurnOn__6CActorFv(self);
+void CCameraBehavior::TurnOn() {
+    Setup__20CCosineInterpolationFfff(&m_blend, 0.0f, m_maxStrength, m_timeToReachMaxStrength);
+    RemovePublicSetting(PublicSettingType(0x4000));
+    AddPublicSetting(PublicSettingType(0x80000));
+    if (m_timeToReachMaxStrength == 0.0f)
+        m_flags |= 8;
+    m_flags &= ~6;
+    ClearStandbyState();
+    CActor::TurnOn();
 }
 
 // Turns off; the next update does the work.
-void TurnOff__15CCameraBehaviorFv(CCameraBehavior* self) {
-    if (self->m_isOn) {
-        self->m_flags |= 2;
-        TurnOff__6CActorFv(self);
+void CCameraBehavior::TurnOff() {
+    if (m_isOn) {
+        m_flags |= 2;
+        CActor::TurnOff();
     }
-    ClearStandbyState__15CCameraBehaviorFv(self);
+    ClearStandbyState();
 }
 
 // Not read by any code
-extern const float lbl_8026D648 = 0.0f;
+extern "C" const float lbl_8026D648 = 0.0f;
 
 // Is off, and does not turn on
-int IsInactive__15CCameraBehaviorCFv(const CCameraBehavior* self) {
-    if (self->Slot61() <= 0.0f && self->m_blend.EndsAtZero() && self->m_blend.IsOver())
+int CCameraBehavior::IsInactive() const {
+    if (Strength() <= 0.0f && m_blend.EndsAtZero() && m_blend.IsOver())
         return 1;
     return 0;
 }
 
 // Turns off now
-int IsTurningOff__15CCameraBehaviorCFv(const CCameraBehavior* self) {
-    if ((self->m_blend.EndsAtZero() && !self->m_blend.IsOver()) || (self->m_flags & 2))
+int CCameraBehavior::IsTurningOff() const {
+    if ((m_blend.EndsAtZero() && !m_blend.IsOver()) || (m_flags & 2))
         return 1;
     return 0;
 }
 
 // Turns on now
-int IsTurningOn__15CCameraBehaviorCFv(const CCameraBehavior* self) {
-    if (!self->m_blend.EndsAtZero() && !self->m_blend.IsOver())
+int CCameraBehavior::IsTurningOn() const {
+    if (!m_blend.EndsAtZero() && !m_blend.IsOver())
         return 1;
     return 0;
 }
 
-CBlendedCamera* Camera__15CCameraBehaviorCFv(const CCameraBehavior* self) { return BlendedCamera(self); }
+CBlendedCamera* CCameraBehavior::Camera() const { return BlendedCamera(this); }
 
-int ShouldGenerateSuggestedPosition__15CCameraBehaviorFv(const CCameraBehavior* self) {
-    if (self->m_affectsTarget && self->m_horizontalOffset > 0.0f && self->m_verticalOffset > 0.0f) {
-        CThirdPersonCamera* camera = static_cast<CThirdPersonCamera*>(self->ThirdPersonCamera());
+int CCameraBehavior::ShouldGenerateSuggestedPosition() {
+    if (m_affectsTarget && m_horizontalOffset > 0.0f && m_verticalOffset > 0.0f) {
+        CThirdPersonCamera* camera = GetThirdPersonCamera();
         if (camera)
-            return camera->HasFocusActor();
+            return HasFocusActor(camera);
     }
     return 0;
 }
 
 // Starts the countdown of TurnBackOnCountdown when Stop() asked for it.
-void HandleUserControlEnds__15CCameraBehaviorFv(CCameraBehavior* self) {
-    if (self->m_startsCountdown) {
-        self->m_startsCountdown = 0;
-        if (self->m_turnBackOnTime != -1.0f)
-            self->m_countdown = self->m_turnBackOnTime;
+void CCameraBehavior::HandleUserControlEnds() {
+    if (m_startsCountdown) {
+        m_startsCountdown = 0;
+        if (m_turnBackOnTime != -1.0f)
+            m_countdown = m_turnBackOnTime;
     }
 }
 
 // Counts down and turns on again.
-void UpdateStandbyState__15CCameraBehaviorFf(CCameraBehavior* self, float dt) {
-    if (self->m_countdown > 0.0f) {
-        self->m_countdown -= dt;
-        if (self->m_countdown < 0.0f && !self->m_isOn)
-            self->Slot65();
+void CCameraBehavior::UpdateStandbyState(float dt) {
+    if (m_countdown > 0.0f) {
+        m_countdown -= dt;
+        if (m_countdown < 0.0f && !m_isOn)
+            TurnOn();
     }
 }
 
 // Turns off, and on again after some time.
-void PutOnStandby__15CCameraBehaviorFv(CCameraBehavior* self) {
-    if (self->m_isOn) {
-        self->Slot67();
-        if (self->m_turnBackOnTime != -1.0f)
-            self->m_startsCountdown = 1;
+void CCameraBehavior::PutOnStandby() {
+    if (m_isOn) {
+        TurnOff();
+        if (m_turnBackOnTime != -1.0f)
+            m_startsCountdown = 1;
     }
 }
 
-void ClearStandbyState__15CCameraBehaviorFv(CCameraBehavior* self) {
-    self->m_startsCountdown = 0;
-    self->m_countdown = -1.0f;
+void CCameraBehavior::ClearStandbyState() {
+    m_startsCountdown = 0;
+    m_countdown = -1.0f;
 }
 
-void EnableNoCameraCollisionFaceFlags(CCameraBehavior*) {
+void CCameraBehavior::EnableNoCameraCollisionFaceFlags() {
     lbl_802A63C4 = NonCollidingFaceFlags__15CollisionOctreev();
     SetNonCollidingFaceFlags__15CollisionOctreeUc(lbl_802A63C4 | _g_Game->m_cameraSettings->m_noCollisionFaceFlags);
 }
 
-void fn_8011701C(CCameraBehavior*) { SetNonCollidingFaceFlags__15CollisionOctreeUc(lbl_802A63C4); }
+void CCameraBehavior::DisableNoCameraCollisionFaceFlags() { SetNonCollidingFaceFlags__15CollisionOctreeUc(lbl_802A63C4); }
 
-void fn_80117044(CCameraBehavior* self) { End__6CActorFv(self); }
+void CCameraBehavior::End() { CActor::End(); }
 
 // Not read by any code
-extern const char lbl_8026D66C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
-extern const char lbl_8026D698[] = "OS HALTED in DebugHalt()\n";
-extern const int lbl_8026D6B4 = 60;
-extern const float lbl_8026D6B8 = 1.0f / 60.0f;
-}
+extern "C" const char lbl_8026D66C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern "C" const char lbl_8026D698[] = "OS HALTED in DebugHalt()\n";
+extern "C" const int lbl_8026D6B4 = 60;
+extern "C" const float lbl_8026D6B8 = 1.0f / 60.0f;

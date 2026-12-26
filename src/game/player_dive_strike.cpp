@@ -56,7 +56,7 @@ static inline const vector3& Velocity(const CActor* actor) { return actor->m_phy
 // Moves the point the camera tracks ahead of the player. The lead grows with speed and shrinks when the
 // player runs towards the camera.
 void CPlayerObject::UpdateCameraTrackingPosition(float dt) {
-    if (GetJinxedCamera() && __opP6CActor__Ct8safe_ptr1Z6CActor(&GetJinxedCamera()->m_subject) != this) {
+    if (GetJinxedCamera() && __opP6CActor__Ct8safe_ptr1Z6CActor(&GetJinxedCamera()->m_focusActor) != this) {
         Clear(m_trackingOffset);
     } else {
         float speed = Velocity(this).Length();
