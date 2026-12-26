@@ -71,6 +71,8 @@ class Object:
             "shift_jis": None,
             "source": name,
             "src_dir": None,
+            "table_units": [],  # the units that get the method tables of this object, see tools/symfix.py
+            "is_table": False,  # this object is made together with the object of its source
         }
         self.options.update(options)
 
@@ -1065,8 +1067,14 @@ def generate_build_ninja(
             # Add compiler build rule
             lib_name = obj.options["lib"]
             n.comment(f"{obj.name}: {lib_name} (linked {obj.completed})")
+            table_objects = []
+            for name in obj.options["table_units"]:
+                if name not in objects or not objects[name].options["is_table"]:
+                    sys.exit(f"{obj.name}: {name} is not a table unit in configure.py")
+                table_objects.append(objects[name].src_obj_path)
             n.build(
                 outputs=obj.src_obj_path,
+                implicit_outputs=table_objects or None,
                 rule="mwcc" if is_mwcc else "prodg_library" if is_library else "prodg",
                 inputs=src_path,
                 variables={
@@ -1161,7 +1169,12 @@ def generate_build_ninja(
             built_obj_path: Optional[Path] = None
             if obj.src_path is not None and obj.src_path.exists():
                 check_path_case(obj.src_path)
-                if file_is_c_cpp(obj.src_path):
+                if obj.options["is_table"]:
+                    # The compile step of the source writes this object too
+                    built_obj_path = obj.src_obj_path
+                    if obj.options["add_to_all"]:
+                        source_inputs.append(obj.src_obj_path)
+                elif file_is_c_cpp(obj.src_path):
                     # Add C/C++ build rule
                     built_obj_path = c_build(obj, obj.src_path)
                 elif file_is_asm(obj.src_path):
@@ -1732,7 +1745,7 @@ def generate_objdiff_config(
                 "c_flags": cflags_str,
                 "preset_id": obj.options["scratch_preset_id"],
             }
-            if src_exists:
+            if src_exists and not obj.options["is_table"]:
                 unit_config["scratch"].update(
                     {
                         "ctx_path": obj.ctx_path,

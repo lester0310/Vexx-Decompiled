@@ -19,6 +19,10 @@ A pair ["_vt.6CActor", "__vt__6CActor", "vtable"] is for a method table that the
 makes from a class. It is compared with the retail table and then replaced by it. "own_vtable" instead: the table
 is compared and stays, because the unit owns its bytes in splits.txt.
 
+A pair ["_vt.7CTikTok", "__vt__7CTikTok", "unit_vtable", "TikTok_table.o"] is for a table that has a unit of its own in
+splits.txt. The original linker put the tables behind all other data, so a file whose neighbours have early .data cannot
+own its table. The table is compared with retail as above, written to the second object next to this one, and dropped here.
+
 A pair [".rodata", "<retail address>", "rodata"] is for a shared inline copy whose
 constants sit with an earlier file: its code and constants then need opposite link
 orders, so the object cannot own the range. The object's .rodata is compared with the
@@ -174,7 +178,39 @@ def table_words(data: bytes, relocations, addresses):
     return words
 
 
-def redirect_table(obj: Path, source: str, target: str, own: bool = False, owned_data: bool = False):
+def write_table_unit(obj: Path, output: Path, section: str, source: str, target: str):
+    """Write the table `source` of the object, which has been compared with retail, to an object that holds nothing else.
+
+    The bytes and relocations are the compiler's. The functions that the table names become references to other objects."""
+    elf = bytearray(obj.read_bytes())
+    shoff, = struct.unpack_from(">I", elf, 0x20)
+    shnum, shstrndx = struct.unpack_from(">HH", elf, 0x30)
+    headers = [struct.unpack_from(">10I", elf, shoff + 40 * i) for i in range(shnum)]
+
+    def cstr(table, at):
+        start = headers[table][4] + at
+        return elf[start:elf.index(b"\0", start)].decode()
+
+    index = [cstr(shstrndx, h[0]) for h in headers].index(section)
+    symtab = next(h for h in headers if h[1] == 2)
+    used = {struct.unpack_from(">I", elf, at + 4)[0] >> 8
+            for h in headers if h[1] == 4 and h[7] == index for at in range(h[4], h[4] + h[5], 12)}
+    for i in used:
+        name, _, _, info, other, where = struct.unpack_from(">IIIBBH", elf, symtab[4] + 16 * i)
+        if info >> 4 == 0:
+            raise ValueError("the table %s names a function of this file only: %s" % (source, cstr(symtab[6], name) or "a section"))
+        if where != index:
+            struct.pack_into(">IIIBBH", elf, symtab[4] + 16 * i, name, 0, 0, 0x10, other, 0)
+    output.write_bytes(elf)
+    others = [name for name, h in ((cstr(shstrndx, h[0]), h) for h in headers) if h[1] in (1, 8) and name != section]
+    drop = [option for name in others for option in ("--remove-section", name)]
+    subprocess.run([str(OBJCOPY)] + drop + [str(output)], check=True)
+    subprocess.run([str(OBJCOPY), "--strip-unneeded", "--keep-symbol", source, str(output)], check=True)
+    subprocess.run([str(OBJCOPY), "--rename-section", section + "=.data", "--globalize-symbol", source,
+                    "--redefine-sym", "%s=%s" % (source, target), str(output)], check=True)
+
+
+def redirect_table(obj: Path, source: str, target: str, own: bool = False, owned_data: bool = False, unit: Path = None):
     """Compare the method table `source` that the compiler made with the retail one, drop it and use `target`.
 
     The compiler puts each table in a section of its own, and the linker places these after all other data. No unit owns
@@ -182,6 +218,7 @@ def redirect_table(obj: Path, source: str, target: str, own: bool = False, owned
 
     With `own` the unit has the table in splits.txt: the table stays, and its section becomes .data. The linker places
     .gnu.linkonce.d after the .data of all objects, so without this the table would be at the end of the block.
+    With `unit` the table is written to that object, which has the range in splits.txt.
     `owned_data`: the .data that the object has is a table that this function gave to it before."""
     section = ".gnu.linkonce.d." + source
     elf = bytearray(obj.read_bytes())
@@ -227,6 +264,8 @@ def redirect_table(obj: Path, source: str, target: str, own: bool = False, owned
         subprocess.run([str(OBJCOPY), "--rename-section", section + "=.data", "--globalize-symbol", source,
                         "--redefine-sym", "%s=%s" % (source, target), str(obj)], check=True)
         return
+    if unit is not None:
+        write_table_unit(obj, unit, section, source, target)
     for i in range(symtab[5] // 16):  # the symbol becomes a reference to another object
         name, _, _, _, other, where = symbol(i)
         if cstr(symtab[6], name) == source:
@@ -286,7 +325,7 @@ def main() -> int:
         return 2
     obj = Path(sys.argv[1])
     entries = renames_for(obj)
-    pairs = [e for e in entries if not {"rodata", "stripped", "vtable", "own_vtable"} & set(e[2:])]
+    pairs = [e for e in entries if not {"rodata", "stripped", "vtable", "own_vtable", "unit_vtable"} & set(e[2:])]
     status = rename(obj, pairs) if pairs else 0
     for _, address, *_ in (e for e in entries if "rodata" in e[2:]):
         if status == 0:
@@ -297,10 +336,16 @@ def main() -> int:
                 obj.unlink()  # ninja must not take the unchecked object as built
                 status = 1
     owned = False
-    for source, target, flag in (e for e in entries if {"vtable", "own_vtable"} & set(e[2:])):  # after the renames: the table names functions
+    units = [obj.with_name(e[3]) for e in entries if "unit_vtable" in e[2:]]
+    if len(set(units)) != len(units):
+        raise SystemExit("symfix: %s: two tables have the same unit" % obj)
+    for unit in units:  # an old one must not stay when something fails
+        unit.unlink(missing_ok=True)
+    for source, target, flag, *rest in (e for e in entries if {"vtable", "own_vtable", "unit_vtable"} & set(e[2:])):  # after the renames: the table names functions
         if status == 0:
             try:
-                redirect_table(obj, source, target, own=flag == "own_vtable", owned_data=owned)
+                redirect_table(obj, source, target, own=flag == "own_vtable", owned_data=owned,
+                               unit=obj.with_name(rest[0]) if flag == "unit_vtable" else None)
                 owned = owned or flag == "own_vtable"
             except (ValueError, subprocess.CalledProcessError) as error:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
@@ -314,6 +359,9 @@ def main() -> int:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
                 obj.unlink()  # ninja must not take the unchecked object as built
                 status = 1
+    if status:
+        for unit in units:
+            unit.unlink(missing_ok=True)
     return status
 
 
