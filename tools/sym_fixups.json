@@ -47888,6 +47888,10 @@
   [
    "SetRenderOrder__6CActorSc",
    "SetRenderOrder__6CActorFSc"
+  ],
+  [
+   "SlideOut__17CDialogBackground",
+   "SlideOut__17CDialogBackgroundFv"
   ]
  ]
 }

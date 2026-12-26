@@ -33,7 +33,7 @@ Written as the night goes on.
 
 **Not done**
 - PredefinedLinkEvents (308 functions): its four pieces have four forms of the same classes. It belongs to step 5a.
-- Four classes are still in two halves: `DynamicMeshBase` (A, B), `FreeFollowCameraBehavior` (A, B), `Sounds` (`SoundsA`, `sounds_tail`), `DialogBackground` (A and the old file).
+- Three classes are still in two halves: `DynamicMeshBase` (A, B), `FreeFollowCameraBehavior` (A, B), `Sounds` (`SoundsA`, `sounds_tail`). Their halves have different forms of the class, so they join in step 5a.
 - Splits still open: `x_math` (23 units) and `SampleManager` (26 units, most of them with another compiler).
 
 **For the review of the owner**
@@ -45,3 +45,6 @@ Written as the night goes on.
 - PS2 addresses run on inside a file and jump between files (`ps2map.py`).
 - A function that calls the static initializer with (1, 65535) is the last one of its file; the initializer stands before the late inline functions.
 - The tools are in `analysis-notes/runs/joins-tools` of the work tree `joins` (not in Git): `dosplit.sh`, `autosplit.py`, `split.py`, `unite.py`, `autopair.py`, `sizes.py`, `undef.py`, `night.sh`, `nland.sh`.
+
+**A mistake, repaired:** commit bc22829d landed on local `main` although it did not link (a name pair for `SlideOut` was missing). My command line hid the failed build. The next commit repairs it, and the
+landing script now refuses to land when the build fails or `main.dol` differs. Nothing was pushed in between.
