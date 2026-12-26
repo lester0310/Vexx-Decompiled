@@ -7024,3 +7024,23 @@ address	name	evidence	confidence	date	note
 0x801A8C28	Formula_6__Fv	INFERRED	high	2026-12-25	the text of its table row, "6", in the letter code that gives the PS2 name of all 286 other formulas
 0x801A99A4	Formula_sinBtT720C__Fv	INFERRED	high	2026-12-25	the text of its table row, "sin(t*720)", in the letter code that gives the PS2 name of all 286 other formulas
 0x801B01D0	HandleDamage__Q26Bosses6CMummyFR11CDamageInfoi	INFERRED	high	2026-12-25	slot 59 of the method table, HandleDamage in CActor and CCreature; calls the function of CCreature
+0x801B22DC	EnterStunnedMode__Q26Bosses5CSumoFv	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801B2574	Begin__Q26Bosses6CSumo1Fv	INFERRED	high	2026-12-25	slot 50 of the method table, Begin in CActor and CCreature; calls the function of CCreature
+0x801B2CF4	ApplySummonPlayerForce__Q26Bosses6CSumo1CFv	PS2	high	2026-12-25	read: the code does what the name says; called by AdvanceSummonPlayerMode only
+0x801B2FCC	Update__Q26Bosses6CSumo2Ff	INFERRED	high	2026-12-25	slot 2 of the method table of CSumo2, Update in CActor; calls Update of CSumo
+0x801B30C4	AssignMovementAttributes__Q26Bosses6CSumo2Fv	PS2	high	2026-12-25	read: the code does what the name says; slot 216 of the method table
+0x801B364C	HandleDamage__Q26Bosses5CSumoFR11CDamageInfoi	INFERRED	high	2026-12-25	slot 59 of the method table, HandleDamage in CActor and CCreature; calls the function of CCreature
+0x801B3B10	EnterReturnMode__Q26Bosses5CSumoFv	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801B3D08	AdvanceAttackMode__Q26Bosses5CSumoFf	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801B3F54	EnterTauntMode__Q26Bosses5CSumoFv	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801B4944	Update__Q26Bosses6CSumo1Ff	INFERRED	high	2026-12-25	slot 2 of the method table of CSumo1, Update in CActor; calls Update of CSumo
+0x801B4AB0	BouncePlayer__Q26Bosses6CSumo1Fv	PS2	high	2026-12-25	read: the code does what the name says; slot 220 of the method table
+0x801B4B18	IsKnockoutMode__Q26Bosses6CSumo1CFi	PS2	high	2026-12-25	read: the code does what the name says; slot 214 of the method table
+0x801B4B38	CommonKnockoutSetup__Q26Bosses6CSumo1Fv	INFERRED	high	2026-12-25	slot 215 of the method table, CommonKnockoutSetup in CSumo; the same work and the text of the player's win
+0x801B4C20	HasSumoWon__Q26Bosses6CSumo1CFv	PS2	high	2026-12-25	read: the code does what the name says; slot 213 of the method table
+0x801B5720	BouncePlayer__Q26Bosses6CSumo2Fv	INFERRED	high	2026-12-25	slot 220 of the method table of CSumo2 only, BouncePlayer in CSumo1; stands among the functions of CSumo2 (the PS2 build has it in CSumo)
+0x801B5760	IsKnockoutMode__Q26Bosses6CSumo2CFi	PS2	high	2026-12-25	read: the code does what the name says; slot 214 of the method table
+0x801B577C	HasSumoWon__Q26Bosses6CSumo2CFv	PS2	high	2026-12-25	read: the code does what the name says; slot 213 of the method table
+0x801B5790	SelectKnockoutAnim__Q26Bosses6CSumo2Fi	PS2	high	2026-12-25	read: the code does what the name says; slot 217 of the method table
+0x801B5808	DoSummonAttack__Q26Bosses6CSumo2Fv	PS2	high	2026-12-25	read: the code does what the name says; slot 218 of the method table
+0x801B5884	IsSummoning__Q26Bosses6CSumo2CFv	PS2	high	2026-12-25	read: the code does what the name says; slot 219 of the method table

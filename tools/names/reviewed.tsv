@@ -197,3 +197,8 @@
 0x801D454C	slot 2 of the method table of CGooBeast, not of CBaseGooBeast; the base has its own function at 0x801D42D4
 0x801D42D4	slot 2 of the method table of CBaseGooBeast; its name was on 0x801D454C
 0x80285750	the joined source uses the name already, see data_names.tsv
+0x801B22DC	hand-made spelling corrected, see names.tsv
+0x801B3F54	hand-made spelling corrected, see names.tsv
+0x801B3B10	hand-made spelling corrected, see names.tsv
+0x801B3D08	hand-made spelling corrected, see names.tsv
+0x801B5720	wrong class corrected: slot 220 of CSumo2 only, see names.tsv

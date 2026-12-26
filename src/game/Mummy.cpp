@@ -35,8 +35,6 @@ extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern CGame* _g_JinxedGame;
 int fn_801555B4(CGame*);  // is the game paused?
 int x_strcmp__FPCcT0(const char*, const char*);
-int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const void*);
-CActor* Region__6CActorCFi(const CActor*, int number);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(const CRegion*, const vector3& position);  // negative inside
 void UseGroundInfo__6CActorFi(CActor*, int);
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3* velocity, const vector3& way, float, float, float gravity);  // did it find one?
@@ -46,10 +44,6 @@ void fn_801CF850(CBossCreature* self);       // the destructor of CBossCreature
 }
 
 namespace Bosses {
-
-inline int RegionCountOf(const CActor* actor) {
-    return actor->m_associates.Get() ? size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(actor->m_associates->m_regions) : 0;
-}
 
 inline void CBaseMummy::UpdateInArena(float time) {
     if (!Player(this)) return;
@@ -90,11 +84,6 @@ inline CMummyBall* CMummy::SpawnBall() {
     return static_cast<CMummyBall*>(SpawnActor("MummyBall", lbl_80273FD0, 0, 0));
 }
 
-inline void Clear(vector3& v) { v.x = v.y = v.z = 0.0f; }
-inline void SetModeLocked(CActor* actor, int isLocked) {
-    bool hasMode = actor->m_mode.Get() != 0;
-    if (hasMode) actor->m_mode->m_isLocked = isLocked;
-}
 inline void CBaseMummy::SetupBase() {
     CCreature::Setup();
     unknown1192 = -1.0f;
