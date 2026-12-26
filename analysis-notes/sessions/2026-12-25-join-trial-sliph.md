@@ -16,7 +16,8 @@ Step 2 of the [source file plan](2026-12-25-source-file-names.md). Four units (`
 - **The five floats at 0x80286084 are the constructor's.** The PS2 build has `__ct__6CSliphFPCcPCcPCc`. The original linker removed the separate copy but kept its constants.
 - **Retail's function order looks like the work of `-finline-functions`.** A scratch copy (not in the repository) had the functions in the order of the PS2 build, a normal constructor and a normal static object, and
   nothing placed by hand. With `-finline-functions` added, the compiler wrote all 93 functions with the retail code in the retail order, and also the constructor that the linker removed. So the flag was probably used for
-  more than `GC_Engine`. This is evidence from one file, not a decision: `AGENTS.md` allows the flag for `GC_Engine` only, and `Sliph.cpp` does not use it. Test it on two or three other files before asking for it.
+  more than `GC_Engine`. This is evidence from one file, not a decision: `AGENTS.md` allows the flag for `GC_Engine` only, and `Sliph.cpp` does not use it. The test on more files is in
+  [`2026-12-25-inline-functions-flag.md`](2026-12-25-inline-functions-flag.md): probably yes for most of the game, but we do not need it.
 
 ## Method for the next join
 
