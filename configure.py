@@ -877,7 +877,6 @@ config.libs = [
         Object(Matching, "game/Tracker.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/WavingProjectile.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/WindShip.cpp", extra_cflags=["-mps-float"]),
-        Object(Matching, "game/DialogBackgroundA.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/DialogBackground.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/CountdownDisplay.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/WallClimber.cpp", extra_cflags=["-mps-float"]),

@@ -272,7 +272,7 @@ PlayerProximityMonitor.cpp	class	0x13e7b0	0x801e5550	0x801e5b20	1	13	done	1 need
 Tracker.cpp	class	0x13ed70	0x801e5b20	0x801e610c	1	18	done	1 needs	Tracker.cpp
 WavingProjectile.cpp	class		0x801e610c	0x801e65d8	1	5	done	1 needs	WavingProjectile.cpp
 WindShip.cpp	class	0x13f230	0x801e65d8	0x801e6718	1	4	done	1 needs	WindShip.cpp
-DialogBackground.cpp	class	0x13f3c0	0x801e6718	0x801e6e58	2	11	join	1 needs	DialogBackgroundA.cpp DialogBackground.cpp
+DialogBackground.cpp	class	0x13f3c0	0x801e6718	0x801e6e58	1	11	done	1 needs	DialogBackground.cpp
 CountdownDisplay.cpp	class	0x147600	0x801e6e58	0x801e86d4	1	19	done	1 needs	CountdownDisplay.cpp
 WallClimber.cpp	PS2	0x154960	0x801e86d4	0x801e9718	1	11	done	1 needs	WallClimber.cpp
 ClimberProbe.cpp	PS2	0x155b00	0x801e9718	0x801eb928	1	10	done	1 needs	ClimberProbe.cpp

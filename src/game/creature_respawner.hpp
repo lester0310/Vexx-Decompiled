@@ -162,6 +162,8 @@ public:
     CDialogBackground(const char* name, const char* className, const char* geometryFileName);
     virtual ~CDialogBackground();
 
+    void SlideIn();
+    void SlideOut();
     void fn_801E69A0(float time);  // slot 2, Update
     virtual void Render();         // slot 5
 

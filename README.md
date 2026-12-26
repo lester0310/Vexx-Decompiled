@@ -208,7 +208,7 @@ Game code (`src/game/`) figures, matching the
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units configured `Matching` | 634 | 640 | 99.1% |
+| Units configured `Matching` | 633 | 640 | 98.9% |
 | Functions | 10,699 | 10,713 | 99.9% |
 | Code bytes (ObjDiff matched) | 2,413,272 | 2,440,332 | 98.9% |
 | `main.dol` SHA-1 | — | — | OK |

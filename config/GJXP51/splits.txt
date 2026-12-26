@@ -1981,11 +1981,8 @@ game/WavingProjectile.cpp:
 game/WindShip.cpp:
 	.text       start:0x801E65D8 end:0x801E6718
 
-game/DialogBackgroundA.cpp:
-	.text       start:0x801E6718 end:0x801E6E30
-
 game/DialogBackground.cpp:
-	.text       start:0x801E6E30 end:0x801E6E58
+	.text       start:0x801E6718 end:0x801E6E58
 	.rodata     start:0x80287290 end:0x80287298
 
 game/CountdownDisplay.cpp:
