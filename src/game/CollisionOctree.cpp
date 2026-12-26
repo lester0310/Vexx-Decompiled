@@ -21,7 +21,7 @@ public:
 };
 extern "C" CGame* _g_Game;
 extern "C" void x_DumpHeapInfo2();
-extern "C" float fn_802256B8(const CCollision* collision);  // the separate copy of CCollision::Fraction
+extern "C" float Distance__10CCollisionCFv(const CCollision* collision);  // the separate copy of CCollision::Fraction
 CMaterial* CreateMaterialByParsing(CTextFileParser& parser) __asm__("CreateByParsing__9CMaterialFR15CTextFileParser");
 
 namespace x_std {
@@ -968,8 +968,8 @@ bool CCollisionOctree::FindCollisionWithRay(CCollision& collision,
                         if (bHit)
                         {
                             const CCollision* pLocal = &localCol;
-                            float localDist = fn_802256B8(pLocal);
-                            bool bCloser = localDist < fn_802256B8(r_collision);
+                            float localDist = Distance__10CCollisionCFv(pLocal);
+                            bool bCloser = localDist < Distance__10CCollisionCFv(r_collision);
                             if (!bCloser)
                                 goto skip_interior;
                         }
@@ -991,8 +991,8 @@ bool CCollisionOctree::FindCollisionWithRay(CCollision& collision,
                 {
                     if (leafHit)
                     {
-                        float localDist = fn_802256B8(&localCol);
-                        bool bCloser = localDist < fn_802256B8(r_collision);
+                        float localDist = Distance__10CCollisionCFv(&localCol);
+                        bool bCloser = localDist < Distance__10CCollisionCFv(r_collision);
                         if (!bCloser)
                             goto skip_leaf;
                     }

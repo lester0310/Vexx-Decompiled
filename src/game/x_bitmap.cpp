@@ -618,7 +618,7 @@ struct MipLevel {
 extern "C" {
 extern void* mip_alloc(int, const char*, int) __asm__("x_fn_malloc__FiPCci");
 extern void mip_free(void*) __asm__("x_free__FPv");
-extern void fn_8024B818(void*, int, int, int, int, void*, int, int, int);
+extern void SetupBitmap__8x_bitmapFiiiiPvPvii(void*, int, int, int, int, void*, int, int, int);
 extern void mip_resample(void*, const void*, int, int, void*, int, int) __asm__("Build32BitMipData__8x_bitmapFPUiiiPUiii");
 extern int mip_find_color(const void*, const void*, const void*, int) __asm__("FindBestColorInClut__F5colorP5colorP7vector3i");
 extern MipColor mip_clut_color(int) __asm__("GetClutColor__8x_bitmapFi");
@@ -784,7 +784,7 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
     int offset = tableSize;
     char* full = (char*)mip_alloc(w0 * 4 * h0, lbl_80270F88, 0);
     PixelBitmap* rgba = NewBitmap();
-    fn_8024B818(rgba, 42, w0, h0, 0, full, 0, 0, 0);
+    SetupBitmap__8x_bitmapFiiiiPvPvii(rgba, 42, w0, h0, 0, full, 0, 0, 0);
     SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc(rgba, self, 0, 0, 0);
     for (int y = 0; y < h0; y++) {
         for (int x = 0; x < w0; x++) {
@@ -836,8 +836,8 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
                 }
             }
         } else {
-            fn_8024B818(from, 42, w[i], h[i], 0, buf, 0, 0, hasClut);
-            fn_8024B818(to, self->format, w[i], h[i], 0, data + offsets[i], 0, 0, hasClut);
+            SetupBitmap__8x_bitmapFiiiiPvPvii(from, 42, w[i], h[i], 0, buf, 0, 0, hasClut);
+            SetupBitmap__8x_bitmapFiiiiPvPvii(to, self->format, w[i], h[i], 0, data + offsets[i], 0, 0, hasClut);
             SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc(to, from, 0, 0, 0);
             for (int y = 0; y < h[i]; y++) {
                 for (int x = 0; x < w[i]; x++) {
@@ -1155,8 +1155,9 @@ void IW_4__Fv() {
     }
 }
 
-// 0x80134578 (32 bytes): fn_80134578
-void fn_80134578(void* self, int value) {
+// 0x80134578 (32 bytes): SetPixelPointer__8x_bitmapFPv
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetPixelPointer__8x_bitmapFPv(void* self, int value) {
     int field8 = *(int*)((char*)self + 8);
     int fieldC = *(int*)((char*)self + 0xc);
     *(int*)((char*)self + 4) = value;
@@ -1233,10 +1234,11 @@ static inline void* bitmap_alloc(int size) {
     return x_fn_malloc__FiPCci((void*)size, (void*)lbl_80270F88, 0);
 }
 
-// 0x801346F8 (184 bytes): fn_801346F8 — x_bitmap::Load: read 32-byte header
+// 0x801346F8 (184 bytes): Load__8x_bitmapFPUi — x_bitmap::Load: read 32-byte header
 // via _STDIO_Read, allocate and read pixel buffer (+4/+8) and optional clut
 // buffer (+0/+12).
-int fn_801346F8(void* self, void* file) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int Load__8x_bitmapFPUi(void* self, void* file) {
     BitmapFile* bitmap = (BitmapFile*)self;
     _STDIO_Read(file, bitmap, 32);
     _STDIO_Read(file, bitmap->pixels = bitmap_alloc(bitmap->pixelSize), bitmap->pixelSize);

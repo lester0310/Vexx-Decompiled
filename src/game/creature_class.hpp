@@ -29,7 +29,7 @@ float x_ModAngle2__Ff(float);
 int x_rand2__Fii(int low, int high);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 const float& maxFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
-const float& minFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& minFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 
 // Functions of CLevel and CActor that the shared classes do not have yet
 CActor* Player__6CLevelCFi(const CLevel*, int number);
@@ -370,9 +370,9 @@ public:
     void SetTargets(CActor* actor);
     void ResetTargets();
 
-    int fn_801CD7E8();    // INFERRED: is there a player, at a height that it can reach?
-    float fn_801CC9C4() const;  // m_bodyScale
-    float fn_801C7760();
+    int HasReachablePlayer();    // INFERRED: is there a player, at a height that it can reach?
+    float IncreaseScale() const;  // m_bodyScale
+    float HowWellPlayerIsSeen();
     void Initialize();                    // Initialize__9CCreatureFv. INFERRED: the name
     void HandleEntryIntoWater();
     void UpdateOutsideOfLeashBehavior(float time);
@@ -385,17 +385,17 @@ public:
     void PlayerBounceOffOfHeadEffect(CActor& player);
     void CommonStunSetup();
     int TurnTowardsPlayer(float time);
-    void fn_801C75D8();                   // chooses the point to walk to: the target, or the next node of a path to it
+    void NavigateToTarget();                   // chooses the point to walk to: the target, or the next node of a path to it
     void StopAnimationOverlay();
     void SetAnimationOverlayPlayListBegin(const CCreatureAnimationOverlays::CPlayListItem* item);
     int PlayAnimationOverlay(CCreatureAnimationOverlays::IdType overlay, float speed, Anim::ePlayMode playMode);
     void RampUpMovementMultiplier(float time);
     static unsigned char MakeNextInfrequentUpdateMask();
-    int fn_801CF9AC(float distance) const;  // is it near its start?
+    int IsNearStart(float distance) const;  // is it near its start?
     void SetOriginatingActorId(int id);
     int OriginatingActorId() const;       // the symbol Next__6CActorCFv
     void CommandCreatureToPosition(const vector3& point);  // goes to a point
-    CActor* fn_801CF880() const;          // unknown1196
+    CActor* Generator() const;          // unknown1196
     void SetGenerator(CActor* actor);
     int MoveTowardsTarget(float time);
     int PitchTowardsTarget(float time);
@@ -467,8 +467,8 @@ public:
     static void AdvanceTurnAwayFromObstacle(CActor& actor, float time);
     static void ExitTurnAwayFromObstacle(CActor& actor);
     // The tasks of the modes
-    static int fn_801CCAB4(CActor& actor);  // DetectAndTargetPlayer
-    static int fn_801CCB04(CActor& actor);  // DetectPlayerAttack
+    static int DetectAndTargetPlayer(CActor& actor);
+    static int DetectPlayerAttack(CActor& actor);
     static int CheckPatrolTarget(CActor& actor);
     static int CheckRetreatTarget(CActor& actor);
 

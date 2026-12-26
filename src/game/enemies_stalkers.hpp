@@ -62,7 +62,7 @@ int EnterAttackOrNextBestMode__9CCreatureFv(Creature*);
 void Begin__9CCreatureFv(Creature*);
 int PitchTowardsTarget__9CCreatureFf(Creature*, float);       // returns a value; the order of the instructions at the call depends on it
 void HandleBeingHurt__9CCreatureFv(Creature*);
-void fn_801DB414(int, int);
+void __sinit_ShadowCreep_cpp(int, int);
 const Matrix4* HeadTrackCallBack__6CSharkFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
 void EnterIdleLookMode__13CShadowMinionFv();
 void AdvanceIdleLookMode__13CShadowMinionFf(Creature*);

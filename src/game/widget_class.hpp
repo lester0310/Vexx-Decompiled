@@ -132,7 +132,7 @@ public:
     void SetSprite(const char* name);
     void AddTextSubstitution(CTextSubstitution* substitution);
     void ClearSubstitutions();
-    void Quit();                     // fn_800F3494: calls HandleQuit
+    void Quit();                     // Quit__7CWidgetFv: calls HandleQuit
 
     int unknown616;
     int m_isFinal;                   // 620: Finalize was called

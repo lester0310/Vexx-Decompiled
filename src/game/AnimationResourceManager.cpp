@@ -29,8 +29,8 @@ void GCNFreeSPUMemory(VAGMEM*);
 template class TResourceManager<CSkeletonStream>;  // for its class table
 
 extern "C" {
-void fn_801439DC(const void* from, char* to, int size, int);
-void* fn_80143708(int, int, const char*, int);
+void GCNCopyToSPUMemory__FPvPvUii(const void* from, char* to, int size, int);
+void* GCNAllocateSPUMemory__Fii(int, int, const char*, int);
 void RegisterAnimationResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* gResourceMemoryHeap;
 CAnimationResourceManager *_gAnimResourceManager = 0;
@@ -72,7 +72,7 @@ CPAKFileData* CAnimationResourceManager::LoadAndParsePAKFile(char* path, unsigne
         _STDIO_Read(file, header, headerSize - 8);
         char* data = new char[size];
         _STDIO_Read(file, data, size);
-        fn_801439DC(data, pak->m_data, (size + 31) & ~31, 0);
+        GCNCopyToSPUMemory__FPvPvUii(data, pak->m_data, (size + 31) & ~31, 0);
         delete[] data;
         _STDIO_Close(file);
         const unsigned int* entry = header;
@@ -118,6 +118,7 @@ CAnimationResourceManager::CAnimationResourceManager(CMemoryManager& memory) : T
 CAnimationResourceManager::~CAnimationResourceManager() { delete[] m_buffer; }
 
 // 0x800AA434 (188 bytes): loads one animation file, through the buffer when it fits
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CAnimationResourceManager::Load(unsigned int index, const char* path) {
     int size = 0;
     void* file = _STDIO_Open(path, "rb");
@@ -134,7 +135,7 @@ void CAnimationResourceManager::Load(unsigned int index, const char* path) {
 // 0x800AA4F0 (104 bytes)
 bool CAnimationResourceManager::CAnimationPAKFileData::AllocateMemory(unsigned int size) {
     if (m_data == 0)
-        m_data = static_cast<char*>(fn_80143708((size + 31) & ~31, 0, "", 0));
+        m_data = static_cast<char*>(GCNAllocateSPUMemory__Fii((size + 31) & ~31, 0, "", 0));
     return m_data != 0;
 }
 

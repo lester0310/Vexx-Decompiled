@@ -90,7 +90,7 @@ void CMotionBlurFullscreenEffectPS2::Display() {
         ENG_SetAlphaBlendEnable__Fi(0);
         beginMaterials();
         ScreenCopies::Get()->isCurrent = 0;
-        fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 0, 0);
+        FrameStore_Capture__FPviiiii(ScreenCopies::Get(), 1, 0, 0, 0, 0);
         ScreenCopies::Get()->isCurrent = 1;
     }
 }
@@ -177,13 +177,13 @@ extern const char lbl_80287C4C[] = "Blocking on an async load for CRC=%x.\n";
 CMotionBlurFullscreenEffectPS2::CMotionBlurFullscreenEffectPS2() : m_camera(0) {
     x_printf__FPCce(lbl_80287BF8);
     m_target = getRenderTarget();
-    fn_801F6D4C(ScreenCopies::Get());
+    FrameStore_AddUser__FPv(ScreenCopies::Get());
 }
 
 // 0x801F192C (136 bytes)
 CMotionBlurFullscreenEffectPS2::~CMotionBlurFullscreenEffectPS2() {
     ScreenCopies::Get()->isCurrent = 0;
-    fn_801F59DC(ScreenCopies::Get());
+    FrameStore_Release__FPv(ScreenCopies::Get());
     x_printf__FPCce(lbl_80287C14);
 }
 

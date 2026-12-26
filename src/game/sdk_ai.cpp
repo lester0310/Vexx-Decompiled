@@ -20,20 +20,20 @@ s64 lbl_80320650;                // longest wait
 s64 lbl_80320658;                // tolerance
 extern u32 busClock : 0x800000F8;
 
-void fn_8014E584(u32 state);
-u32 fn_8014E65C();
-void fn_8014E66C(u32 rate);
-u32 fn_8014E74C();
-void fn_8014E760(u32 rate);
-u32 fn_8014E834();
-void fn_8014E844(u8 volume);
-u8 fn_8014E860();
-void fn_8014E870(u8 volume);
-u8 fn_8014E88C();
-void fn_8014EA00(s16 interrupt, Context* context);
-void fn_8014EA7C(s16 interrupt, Context* context);
-void fn_8014EB0C(void (*callback)());
-void fn_8014EB64();
+void AISetStreamPlayState(u32 state);
+u32 AIGetStreamPlayState();
+void AISetDSPSampleRate(u32 rate);
+u32 AIGetDSPSampleRate();
+void AISetStreamSampleRate(u32 rate);
+u32 AIGetStreamSampleRate();
+void AISetStreamVolLeft(u8 volume);
+u8 AIGetStreamVolLeft();
+void AISetStreamVolRight(u8 volume);
+u8 AIGetStreamVolRight();
+void __AISHandler(s16 interrupt, Context* context);
+void __AIDHandler(s16 interrupt, Context* context);
+void __AICallbackStackSwitch(void (*callback)());
+void __AI_SRC_INIT();
 
 #define NANOSECONDS_TO_TICKS(nanoseconds) ((nanoseconds) * (busClock / 4 / 125000) / 8000)
 
@@ -47,7 +47,8 @@ static inline void WriteRightVolume(u8 volume) {
 }
 
 // 0x8014E46C: set the DMA callback
-AudioCallback fn_8014E46C(AudioCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+AudioCallback AIRegisterDMACallback(AudioCallback callback) {
     AudioCallback previous = lbl_80320624;
     int enabled = OSDisableInterrupts();
     lbl_80320624 = callback;
@@ -56,7 +57,8 @@ AudioCallback fn_8014E46C(AudioCallback callback) {
 }
 
 // 0x8014E4B0: set the DMA buffer
-void fn_8014E4B0(u32 address, u32 length) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AIInitDMA(u32 address, u32 length) {
     int enabled = OSDisableInterrupts();
     dspInterface[24] = (dspInterface[24] & ~0x3FF) | (address >> 16);
     dspInterface[25] = (dspInterface[25] & ~0xFFE0) | (address & 0xFFFF);
@@ -65,104 +67,118 @@ void fn_8014E4B0(u32 address, u32 length) {
 }
 
 // 0x8014E538: start the DMA
-void fn_8014E538() { dspInterface[27] |= 0x8000; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AIStartDMA() { dspInterface[27] |= 0x8000; }
 
 // 0x8014E550: stop the DMA
-void fn_8014E550() { dspInterface[27] &= ~0x8000; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AIStopDMA() { dspInterface[27] &= ~0x8000; }
 
 // 0x8014E568: address of the DMA buffer
-u32 fn_8014E568() { return ((dspInterface[24] & 0x3FF) << 16) | (dspInterface[25] & 0xFFE0); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 AIGetDMAStartAddr() { return ((dspInterface[24] & 0x3FF) << 16) | (dspInterface[25] & 0xFFE0); }
 
 // 0x8014E584: start or stop the disc stream
-void fn_8014E584(u32 state) {
-    if (state == fn_8014E65C())
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AISetStreamPlayState(u32 state) {
+    if (state == AIGetStreamPlayState())
         return;
-    if (fn_8014E834() == 0 && state == 1) {
+    if (AIGetStreamSampleRate() == 0 && state == 1) {
         int enabled;
-        u8 right = fn_8014E88C();
-        u8 left = fn_8014E860();
-        fn_8014E870(0);
-        fn_8014E844(0);
+        u8 right = AIGetStreamVolRight();
+        u8 left = AIGetStreamVolLeft();
+        AISetStreamVolRight(0);
+        AISetStreamVolLeft(0);
         enabled = OSDisableInterrupts();
-        fn_8014EB64();
+        __AI_SRC_INIT();
         audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
         audioInterface[0] = (audioInterface[0] & ~1) | 1;
         OSRestoreInterrupts(enabled);
-        fn_8014E844(right);
-        fn_8014E870(left);
+        AISetStreamVolLeft(right);
+        AISetStreamVolRight(left);
     } else {
         audioInterface[0] = (audioInterface[0] & ~1) | state;
     }
 }
 
 // 0x8014E65C
-u32 fn_8014E65C() { return audioInterface[0] & 1; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 AIGetStreamPlayState() { return audioInterface[0] & 1; }
 
 // 0x8014E66C: set the sample rate of the DSP
-void fn_8014E66C(u32 rate) {
-    if (rate == fn_8014E74C())
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AISetDSPSampleRate(u32 rate) {
+    if (rate == AIGetDSPSampleRate())
         return;
     audioInterface[0] &= ~0x40;
     if (rate == 0) {
         u32 state;
-        u8 left = fn_8014E860();
-        u8 right = fn_8014E88C();
+        u8 left = AIGetStreamVolLeft();
+        u8 right = AIGetStreamVolRight();
         u32 streamRate;
         state = audioInterface[0] & 1;
-        streamRate = fn_8014E834();
-        fn_8014E844(0);
-        fn_8014E870(0);
+        streamRate = AIGetStreamSampleRate();
+        AISetStreamVolLeft(0);
+        AISetStreamVolRight(0);
         int enabled = OSDisableInterrupts();
-        fn_8014EB64();
+        __AI_SRC_INIT();
         audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
         audioInterface[0] = (audioInterface[0] & ~2) | (streamRate << 1);
         audioInterface[0] = (audioInterface[0] & ~1) | state;
         audioInterface[0] |= 0x40;
         OSRestoreInterrupts(enabled);
-        fn_8014E844(left);
-        fn_8014E870(right);
+        AISetStreamVolLeft(left);
+        AISetStreamVolRight(right);
     }
 }
 
 // 0x8014E74C: sample rate of the DSP
-u32 fn_8014E74C() { return ((audioInterface[0] >> 6) & 1) ^ 1; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 AIGetDSPSampleRate() { return ((audioInterface[0] >> 6) & 1) ^ 1; }
 
 // 0x8014E760: set the sample rate of the stream
-void fn_8014E760(u32 rate) {
-    if (rate == fn_8014E834())
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AISetStreamSampleRate(u32 rate) {
+    if (rate == AIGetStreamSampleRate())
         return;
     int enabled;
     u32 state = ReadPlayState();
-    u8 left = fn_8014E860();
-    u8 right = fn_8014E88C();
-    fn_8014E870(0);
-    fn_8014E844(0);
+    u8 left = AIGetStreamVolLeft();
+    u8 right = AIGetStreamVolRight();
+    AISetStreamVolRight(0);
+    AISetStreamVolLeft(0);
     u32 dspRate = audioInterface[0] & 0x40;
     audioInterface[0] &= ~0x40;
     enabled = OSDisableInterrupts();
-    fn_8014EB64();
+    __AI_SRC_INIT();
     audioInterface[0] |= dspRate;
     audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
     audioInterface[0] = (audioInterface[0] & ~2) | (rate << 1);
     OSRestoreInterrupts(enabled);
-    fn_8014E584(state);
-    fn_8014E844(left);
-    fn_8014E870(right);
+    AISetStreamPlayState(state);
+    AISetStreamVolLeft(left);
+    AISetStreamVolRight(right);
 }
 
 // 0x8014E834: sample rate of the stream
-u32 fn_8014E834() { return (audioInterface[0] >> 1) & 1; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 AIGetStreamSampleRate() { return (audioInterface[0] >> 1) & 1; }
 
 // 0x8014E844: left volume
-void fn_8014E844(u8 volume) { audioInterface[1] = (audioInterface[1] & ~0xFF) | (volume & 0xFF); }
-u8 fn_8014E860() { return audioInterface[1]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AISetStreamVolLeft(u8 volume) { audioInterface[1] = (audioInterface[1] & ~0xFF) | (volume & 0xFF); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u8 AIGetStreamVolLeft() { return audioInterface[1]; }
 
 // 0x8014E870: right volume
-void fn_8014E870(u8 volume) { audioInterface[1] = (audioInterface[1] & ~0xFF00) | ((volume & 0xFF) << 8); }
-u8 fn_8014E88C() { return audioInterface[1] >> 8; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AISetStreamVolRight(u8 volume) { audioInterface[1] = (audioInterface[1] & ~0xFF00) | ((volume & 0xFF) << 8); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u8 AIGetStreamVolRight() { return audioInterface[1] >> 8; }
 
 // 0x8014E89C: start the audio interface
-void fn_8014E89C(u8* stack) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AIInit(u8* stack) {
     if (lbl_80320630 == 1)
         return;
     lbl_80320638 = NANOSECONDS_TO_TICKS(31524);
@@ -174,20 +190,21 @@ void fn_8014E89C(u8* stack) {
     WriteLeftVolume(0);
     audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
     audioInterface[3] = 0;
-    fn_8014E760(1);
-    fn_8014E66C(0);
+    AISetStreamSampleRate(1);
+    AISetDSPSampleRate(0);
     lbl_80320620 = 0;
     lbl_80320624 = 0;
     lbl_80320628 = stack;
-    __OSSetInterruptHandler(5, fn_8014EA7C);
+    __OSSetInterruptHandler(5, __AIDHandler);
     __OSUnmaskInterrupts(0x04000000);
-    __OSSetInterruptHandler(8, fn_8014EA00);
+    __OSSetInterruptHandler(8, __AISHandler);
     __OSUnmaskInterrupts(0x00800000);
     lbl_80320630 = 1;
 }
 
 // 0x8014EA00: the stream reached the trigger
-void fn_8014EA00(s16, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AISHandler(s16, Context* context) {
     Context exceptionContext;
     audioInterface[0] |= 8;
     OSClearContext(&exceptionContext);
@@ -199,7 +216,8 @@ void fn_8014EA00(s16, Context* context) {
 }
 
 // 0x8014EA7C: the audio DMA ended
-void fn_8014EA7C(s16, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AIDHandler(s16, Context* context) {
     Context exceptionContext;
     u16 control = dspInterface[5];
     dspInterface[5] = (control & ~0xA0) | 8;
@@ -207,7 +225,7 @@ void fn_8014EA7C(s16, Context* context) {
     OSSetCurrentContext(&exceptionContext);
     if (lbl_80320624) {
         if (lbl_80320628)
-            fn_8014EB0C(lbl_80320624);
+            __AICallbackStackSwitch(lbl_80320624);
         else
             lbl_80320624();
     }
@@ -217,7 +235,8 @@ void fn_8014EA7C(s16, Context* context) {
 
 // 0x8014EB0C: run a callback on its own stack
 // ASM EXCEPTION (docs/asm-exceptions.md): it moves the stack pointer to the callback stack.
-asm void fn_8014EB0C(void (*)()) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __AICallbackStackSwitch(void (*)()) {
     nofralloc
     mflr r0
     stw r0, 0x4(r1)
@@ -249,7 +268,8 @@ static inline u32 ReadSampleCount() {
 }
 
 // 0x8014EB64: wait until the sample rate converter is in step
-void fn_8014EB64() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AI_SRC_INIT() {
     s64 rise32 = 0;
     s64 rise48 = 0;
     s64 difference = 0;

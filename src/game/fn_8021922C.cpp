@@ -17,7 +17,8 @@ void __GXSendFlushPrim();
 
 #define WRITE_PIPE (*reinterpret_cast<volatile WriteGatherPipe*>(0xCC008000))
 
-void fn_8021922C(void* list, unsigned int size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXCallDisplayList(void* list, unsigned int size) {
     if (gx->dirtyState)
         __GXSetDirtyState();
     if (!gx->hasNoPrimitive)

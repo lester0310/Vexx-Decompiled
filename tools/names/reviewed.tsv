@@ -396,3 +396,17 @@
 0x801AA534	corrected: the PS2 build spells the class CInitialPositionBackDrop
 0x801982B8	corrected: ClearanceForGroundBlast is 0x80183BD8, which this function calls
 0x800ABDE0	corrected: it stands in the table of CMorphResourceManager; the function of the base class is 0x8023BFB0
+0x800032FC	the sources use this name for this function already
+0x8000DFA0	the sources use this name for this function already
+0x8014E46C	the sources use this name for this function already
+0x8014E4B0	the sources use this name for this function already
+0x8014E538	the sources use this name for this function already
+0x8014E568	the sources use this name for this function already
+0x8014E74C	the sources use this name for this function already
+0x8014E89C	the sources use this name for this function already
+0x8021922C	the sources use this name for this function already
+0x8021929C	the sources use this name for this function already
+0x802192F0	the sources use this name for this function already
+0x802193F0	the sources use this name for this function already
+0x802208B8	the sources use this name for this function already
+0x80220930	the sources use this name for this function already

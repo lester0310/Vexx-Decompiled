@@ -3,11 +3,13 @@
 #include "game/blend_backdrop_hud_types.hpp"
 
 // 0x8020860C
+// Name INFERRED (not recovered): describes what the code does.
 BlockPool::BlockPool(int size, int count_) : blockSize(RoundUp(size, 4)), count(count_), blocks(0), used(0) { bytes = blockSize * count; }
 
 extern "C" {
 // 0x80208640: destructor
-void fn_80208640(BlockPool* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__9BlockPoolFv(BlockPool* self, int flags) {
     delete[] self->blocks;
     self->blocks = 0;
     delete[] self->used;
@@ -17,10 +19,12 @@ void fn_80208640(BlockPool* self, int flags) {
 }
 
 // 0x802086A8
-void* fn_802086A8(BlockPool* self) { return fn_802086D0(self, 0, 0); }
+// Name INFERRED (not recovered): describes what the code does.
+void* Allocate__9BlockPoolFv(BlockPool* self) { return Allocate__9BlockPoolFPCci(self, 0, 0); }
 
 // 0x802086D0: gives a free block, or one from the heap when the pool is full
-void* fn_802086D0(BlockPool* self, const char* tag, int detail) {
+// Name INFERRED (not recovered): describes what the code does.
+void* Allocate__9BlockPoolFPCci(BlockPool* self, const char* tag, int detail) {
     if (!self->blocks && self->count > 0) {
         self->blocks = new char[self->bytes];
         self->used = new char[self->count];
@@ -41,7 +45,8 @@ void* fn_802086D0(BlockPool* self, const char* tag, int detail) {
 }
 
 // 0x802087C0: gives a block back
-void fn_802087C0(BlockPool* self, char* block) {
+// Name INFERRED (not recovered): describes what the code does.
+void Free__9BlockPoolFPv(BlockPool* self, char* block) {
     const char* end = self->blocks + self->bytes;
     if (block >= self->blocks && block < end)
         self->used[(block - self->blocks) / self->blockSize] = 0;
@@ -57,7 +62,8 @@ void ConstantBlend__8BlendingFR7vector3RC7vector3ff(vector3* current, const vect
 }
 
 // 0x802088D4: box around a transformed box
-void fn_802088D4(const matrix4& matrix, vector3& low, vector3& high) {
+// Name INFERRED (not recovered): describes what the code does.
+void TransformBox__FRC7matrix4R7vector3R7vector3(const matrix4& matrix, vector3& low, vector3& high) {
     vector3 oldLow, oldHigh;
     oldLow = low;
     oldHigh = high;

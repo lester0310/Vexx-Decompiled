@@ -100,7 +100,7 @@ struct CPartDef {
     char bytes388[60];
     Geometry* geometry;             // 448
 
-    int IsSet(int flag) const __asm__("fn_802269FC");
+    int IsSet(int flag) const __asm__("IsSet__8CPartDefCFi");
     bool CanSpawn() const { return maxParticles != -1 ? particleCount < maxParticles : true; }
 };
 
@@ -270,14 +270,14 @@ public:
     char bytes512[24];
 
     CEmit();
-    void DelayEmission(float time) __asm__("fn_8008DC20");
+    void DelayEmission(float time) __asm__("DelayEmission__5CEmitFf");
 };
 class CEmitSimple : public CEmit {
 public:
     char bytes536[24];
 
     CEmitSimple();
-    int KillForPriority(int keepOne) __asm__("fn_8012B40C");
+    int KillForPriority(int keepOne) __asm__("FreeRandom__11CEmitSimpleFi");
 };
 
 // Marks the used slots of a buffer. `highest` is the last slot in use, or -1.
@@ -381,9 +381,9 @@ public:
     void Delete(CParticle* particle) __asm__("Delete__21CParticleSystemMemoryFP9CParticle");
     void Delete(CEmit* emitter) __asm__("Delete__21CParticleSystemMemoryFP5CEmit");
     void Delete(CEmitSimple* emitter) __asm__("Delete__21CParticleSystemMemoryFP11CEmitSimple");
-    char* GetBuffer() __asm__("fn_800A4660");
-    int AddUser(CParticleSystem* system) __asm__("fn_800A4734");
-    void RemoveUser(CParticleSystem* system) __asm__("fn_800A4824");
+    char* GetBuffer() __asm__("GetBuffer__21CParticleSystemMemoryFv");
+    int AddUser(CParticleSystem* system) __asm__("AddUser__21CParticleSystemMemoryFP15CParticleSystem");
+    void RemoveUser(CParticleSystem* system) __asm__("RemoveUser__21CParticleSystemMemoryFP15CParticleSystem");
     bool IsActive() const { return buffer != 0; }
     void LowEnd(void*& end) {
         int slot = low.Highest();

@@ -120,13 +120,13 @@ void RemovePathLead__5CGameFRQ25x_std6string(OwnedString& name);
 CLevel* FindLevelByFileName__5CGameCFPCc(const CGame*, const char* name);
 void RemoveLevel__5CGameFP6CLevel(CGame*, CLevel*);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, unsigned int item, int value, int, int, int, CLevel*);
-void fn_80155AA0(CJinxedGame*);  // reloads the world levels before the next update
-void fn_80155974(CJinxedGame*);  // removes the world levels
+void NextFrameResetAllGameLevelsExceptHub__11CJinxedGameFv(CJinxedGame*);  // reloads the world levels before the next update
+void RemoveAllGameLevelsExceptHub__11CJinxedGameFv(CJinxedGame*);  // removes the world levels
 void fn_800E72B8(int);           // a setting of the portals
-CGameHUD* fn_801591F0(CWorldActor*, CLevel*);
+CGameHUD* WorldActor_MoveToLevel__FPvP6CLevel(CWorldActor*, CLevel*);
 void Add__15CLevelEntryTasksFP15CLevelEntryTask(CLevelEntryTasks*, CLevelEntryTask*);
 
-void fn_80050268(CLevel*, int);
+void SetStandby__6CLevelFi(CLevel*, int);
 void SetFingeredActor__6CLevelFiP6CActor(CLevel*, int number, CActor*);
 CActor* CreateActor__6CLevelCFPCcPCc(const CLevel*, const char* name, const char* type);
 CLevel* Level__9CParticle(const CParticle*);
@@ -135,7 +135,7 @@ void SetCounter__6CActorFii(CActor*, int counter, int value);
 void SetHideTime__6CActorFf(CActor*, float time);
 void TakeLinksFrom__6CActorFR6CActor(CActor*, CActor&);
 void GetLeashAndPatrolPropertiesFrom__9CCreatureFRC9CCreature(CCreature*, const CCreature*);
-CGenerator* fn_801CF880(const CCreature*);
+CGenerator* Generator__9CCreatureCFv(const CCreature*);
 void CommandCreatureToPosition__9CCreatureFRC7vector3(CCreature*, const vector3& place);
 void TwitchIdleAnimsOn__13CPlayerObjectFv(CPlayerObject*);  // TwitchIdleAnimsOn. INFERRED: the name
 
@@ -147,7 +147,7 @@ void fn_8024FD70(ActorList*);  // removes the actors that do not exist any more
 int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const ActorList*);
 }
 // The library has these two under other names.
-const float& minFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& minFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 
 template <const TypeInfo* Type>
 static inline bool IsKindOf(const CActor* actor) {
@@ -747,11 +747,11 @@ void CSpecialCaseLinkEvent::PutLevelsOnStandby() const {
     CJinxedGame* game = _g_JinxedGame;
     for (int i = 0; i < static_cast<int>(game->activeLevels.size()); i++) {
         CLevel* level = game->activeLevels[i];
-        if (IsWorldInPlay(level)) fn_80050268(level, 1);
+        if (IsWorldInPlay(level)) SetStandby__6CLevelFi(level, 1);
     }
     for (int i = 0; i < static_cast<int>(game->standbyLevels.size()); i++) {
         CLevel* level = game->standbyLevels[i];
-        if (IsWorldInPlay(level)) fn_80050268(level, 1);
+        if (IsWorldInPlay(level)) SetStandby__6CLevelFi(level, 1);
     }
 }
 
@@ -1117,7 +1117,7 @@ void CRespawnGameLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
                 GetLeashAndPatrolPropertiesFrom__9CCreatureFRC9CCreature(respawned, creature);
                 respawned->SetPosition(creature->m_startPosition);
                 respawned->SetRotations(StartAngles(creature));
-                CGenerator* generator = fn_801CF880(creature);
+                CGenerator* generator = Generator__9CCreatureCFv(creature);
                 if (generator) generator->ReplaceRecords(creature, respawned);
             } else if (isAtStart) {
                 actor->SetPosition(creature->m_startPosition);
@@ -1177,7 +1177,7 @@ void CHudLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     CNamedActor found = FirstActorByName__10CActorTreeCFPCc(level->m_actors, lbl_80289D44);
     CGameHUD* hud = ActorCast<CGameHUD, &m_dynamic_cast_info__8CGameHUD>(found.m_actor);
     CJinxedGame* game = _g_JinxedGame;
-    if (hud == 0) hud = fn_801591F0(game->worldActor, level);
+    if (hud == 0) hud = WorldActor_MoveToLevel__FPvP6CLevel(game->worldActor, level);
     if (hud == 0) return;
 
     CActor* administrator = static_cast<CJinxedLevel*>(level)->m_administrator.Get();
@@ -1326,10 +1326,10 @@ inline CVexxLevelEvent::CVexxLevelEvent() {}
 
 inline void CVexxLevelEvent::Apply(CActor*, CActor*, CActor*) const {
     CJinxedGame* game = _g_JinxedGame;
-    if (m_flags & 1) fn_80155AA0(game);
+    if (m_flags & 1) NextFrameResetAllGameLevelsExceptHub__11CJinxedGameFv(game);
     if (m_flags & 2) fn_800E72B8(0);
     if (m_flags & 4) fn_800E72B8(1);
-    if (m_flags & 8) fn_80155974(game);
+    if (m_flags & 8) RemoveAllGameLevelsExceptHub__11CJinxedGameFv(game);
 }
 
 inline int CVexxLevelEvent::ParseProperty(CTextFileParser& parser) {

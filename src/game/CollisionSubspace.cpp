@@ -12,7 +12,7 @@ class CActor;
 
 extern "C" {
 void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(const void* level, void* actors, const void* box, int mask);
-const float& minFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& minFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 }
 
 struct ActorArray

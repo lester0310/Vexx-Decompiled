@@ -2,7 +2,7 @@
 //
 // Each StateStack holds ten saved values and the index of the current one.
 // The file-scope stacks below are built by the compiler-generated static
-// initializer (fn_800148DC), which is run through fn_80014A9C.
+// initializer (__sinit_snapshot_effect_cpp), which is run through _GLOBAL__I_snapshot_effect_cpp.
 struct RGBA {
     unsigned char r, g, b, a;
     RGBA() {}
@@ -58,7 +58,7 @@ void CSnapshotEffect::ConstrainXY(int& x, int& y)
 
 extern "C" {
 
-void fn_80013E98(void);
+void ENG_ApplyFog__Fv(void);
 void GXSetCullMode(int);
 void GXSetTevKColorSel(int, int);
 void GXSetTevKAlphaSel(int, int);
@@ -102,62 +102,69 @@ void ENG_SetBackfaceWinding__F16qbackfacewinding(int value)
     lbl_802E7D00.Set(value);
 }
 
-void fn_800145E8(int value)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetFogStateLocked__Fi(int value)
 {
     lbl_8029CB30 = (value != 0);
 }
 
-void fn_80014604(int value)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetFogEnable__Fi(int value)
 {
     if (!lbl_8029CB30) {
         int old = lbl_802E7D84.Set(value);
         if (old ? !value : value) {
-            fn_80013E98();
+            ENG_ApplyFog__Fv();
         }
     }
 }
 
-void fn_80014668(int value)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetFogMode__Fi(int value)
 {
     if (!lbl_8029CB30) {
         int old = lbl_802E7DB0.Set(value);
         if (old != value) {
-            fn_80013E98();
+            ENG_ApplyFog__Fv();
         }
     }
 }
 
-void fn_800146B8(RGBA color)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetFogColor__F5color(RGBA color)
 {
     if (!lbl_8029CB30) {
         RGBA old = lbl_802E7DDC.Set(color);
         if (old.r != color.r || old.g != color.g || old.b != color.b) {
-            fn_80013E98();
+            ENG_ApplyFog__Fv();
         }
     }
 }
 
-void fn_80014744(float value)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetFogStart__Ff(float value)
 {
     if (!lbl_8029CB30) {
         float old = lbl_802E7E08.Set(value);
         if (old != value) {
-            fn_80013E98();
+            ENG_ApplyFog__Fv();
         }
     }
 }
 
-void fn_80014794(float value)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetFogEnd__Ff(float value)
 {
     if (!lbl_8029CB30) {
         float old = lbl_802E7E34.Set(value);
         if (old != value) {
-            fn_80013E98();
+            ENG_ApplyFog__Fv();
         }
     }
 }
 
-void fn_800147E4(int arg, int index)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetStageConstantColor__Fii(int arg, int index)
 {
     int modes[18] = {
         16, 20, 24, 28,
@@ -169,7 +176,8 @@ void fn_800147E4(int arg, int index)
     GXSetTevKColorSel(arg, modes[index]);
 }
 
-void fn_80014860(int arg, int index)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetStageConstantAlpha__Fii(int arg, int index)
 {
     int modes[18] = {
         16, 20, 24, 28,
@@ -182,7 +190,7 @@ void fn_80014860(int arg, int index)
 }
 
 extern const int lbl_80258CF0[7] = { 0, 1, 2, 3, 4, 6, 7 };
-extern const int lbl_80258D0C[3] = { 4, 5, 2 }; // fog mode table, read by fn_80013E98
+extern const int lbl_80258D0C[3] = { 4, 5, 2 }; // fog mode table, read by ENG_ApplyFog__Fv
 // String literals from x_debug.hpp.
 extern const char lbl_80258D18[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
 

@@ -5,23 +5,26 @@ extern int _s_bEND_FogLocked;
 extern unsigned int s_DrawMode;
 extern Param lbl_802E7D84,lbl_802E7DDC,lbl_802E7DB0,lbl_802E7E08,lbl_802E7E34;
 extern const int lbl_80258D0C[];
-void fn_80012200(int,int,int,int);
-void fn_80012624(int,int,int,int,int,int);
+void DRAW_Primitives__FiiPC7vector3PC5color(int,int,int,int);
+void DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i(int,int,int,int,int,int);
 void DRAW_SpriteUV__Ffffffffff5color(Color,float,float,float,float,float,float,float,float,float);
 void *ENG_GetActiveView__Fv();
 void GetZLimits__C4viewRfT1(void*,float*,float*);
 void GXSetFog(int,Color,float,float,float,float);
 void GXSetTevKColor(int,Color);
 void fn_80013D28(int,int) {}
-void fn_80013D2C(int) {_s_bEND_FogLocked=0;}
+// Name INFERRED (not recovered): describes what the code does.
+void DRAW_Kill__Fv(int) {_s_bEND_FogLocked=0;}
 void ENG_SetFogLocked__Fi(int locked){_s_bEND_FogLocked=locked;}
-void fn_80013D48(int a,int b,int c){fn_80012200(168,a,b,c);}
-void DRAW_Triangles__FiPC7vector3PC5colorPC7vector2PC7vector3(int a,int b,int c,int d,int e){fn_80012624(144,a,b,c,d,e);}
-void DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(int a,int b,int c,int d,int e){unsigned old=s_DrawMode;s_DrawMode=(old&~4U)|3;fn_80012624(144,a,b,c,d,e);s_DrawMode=old;}
-void fn_80013E24(const Color&color,float a,float b,float c,float d,float e){DRAW_SpriteUV__Ffffffffff5color(color,a,b,c,d,e,0.0f,0.0f,1.0f,1.0f);}
+void DRAW_Lines__FiPC7vector3PC5color(int a,int b,int c){DRAW_Primitives__FiiPC7vector3PC5color(168,a,b,c);}
+void DRAW_Triangles__FiPC7vector3PC5colorPC7vector2PC7vector3(int a,int b,int c,int d,int e){DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i(144,a,b,c,d,e);}
+void DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(int a,int b,int c,int d,int e){unsigned old=s_DrawMode;s_DrawMode=(old&~4U)|3;DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i(144,a,b,c,d,e);s_DrawMode=old;}
+// Name INFERRED (not recovered): describes what the code does.
+void DRAW_Sprite__FRC5colorfffff(const Color&color,float a,float b,float c,float d,float e){DRAW_SpriteUV__Ffffffffff5color(color,a,b,c,d,e,0.0f,0.0f,1.0f,1.0f);}
 extern const char debugPadding[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
 void fn_80013E6C(){fn_80013D28(1,65535);}
-void fn_80013E98(){Color color;
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_ApplyFog__Fv(){Color color;
  if(lbl_802E7D84.Get()) {
   unsigned packed=lbl_802E7DDC.Get();
   color.r=packed>>24;color.g=(packed&0x00ff0000)>>16;color.b=(packed&0x0000ff00)>>8;color.a=255;
@@ -66,7 +69,8 @@ unsigned char lbl_8029CB51 = 255;
 unsigned char lbl_8029CB52 = 255;
 unsigned char lbl_8029CB53 = 255;
 
-void fn_80013FC4(int index,float value) { if(value<0.0f)value=0.0f;if(value>1.0f)value=1.0f;switch(index){
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetConstantColor__Fif(int index,float value) { if(value<0.0f)value=0.0f;if(value>1.0f)value=1.0f;switch(index){
 case 0:lbl_8029CB34=(int)(value*255.0f);break;
 case 1:lbl_8029CB35=(int)(value*255.0f);break;
 case 2:lbl_8029CB36=(int)(value*255.0f);break;
@@ -85,7 +89,8 @@ case 14:lbl_8029CB42=(int)(value*255.0f);break;
 case 16:break;case 15:lbl_8029CB43=(int)(value*255.0f);break;
 }}
 inline static bool different(const Color4&a,const Color4&b){return a.c[0]!=b.c[0] || a.c[1]!=b.c[1] || a.c[2]!=b.c[2] || a.c[3]!=b.c[3];}
-void fn_800142B8(int force){
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SendConstantColors__Fi(int force){
 if(force || ((Color4*)&lbl_8029CB44)->c[0]!=((Color4*)&lbl_8029CB34)->c[0] || ((Color4*)&lbl_8029CB44)->c[1]!=((Color4*)&lbl_8029CB34)->c[1] || ((Color4*)&lbl_8029CB44)->c[2]!=((Color4*)&lbl_8029CB34)->c[2] || ((Color4*)&lbl_8029CB44)->c[3]!=((Color4*)&lbl_8029CB34)->c[3]){GXSetTevKColor(0,*(Color*)&lbl_8029CB34);*(Color4*)&lbl_8029CB44=*(Color4*)&lbl_8029CB34;}
 if(force || ((Color4*)&lbl_8029CB48)->c[0]!=((Color4*)&lbl_8029CB38)->c[0] || ((Color4*)&lbl_8029CB48)->c[1]!=((Color4*)&lbl_8029CB38)->c[1] || ((Color4*)&lbl_8029CB48)->c[2]!=((Color4*)&lbl_8029CB38)->c[2] || ((Color4*)&lbl_8029CB48)->c[3]!=((Color4*)&lbl_8029CB38)->c[3]){GXSetTevKColor(1,*(Color*)&lbl_8029CB38);*(Color4*)&lbl_8029CB48=*(Color4*)&lbl_8029CB38;}
 if(force || ((Color4*)&lbl_8029CB4C)->c[0]!=((Color4*)&lbl_8029CB3C)->c[0] || ((Color4*)&lbl_8029CB4C)->c[1]!=((Color4*)&lbl_8029CB3C)->c[1] || ((Color4*)&lbl_8029CB4C)->c[2]!=((Color4*)&lbl_8029CB3C)->c[2] || ((Color4*)&lbl_8029CB4C)->c[3]!=((Color4*)&lbl_8029CB3C)->c[3]){GXSetTevKColor(2,*(Color*)&lbl_8029CB3C);*(Color4*)&lbl_8029CB48=*(Color4*)&lbl_8029CB38;}

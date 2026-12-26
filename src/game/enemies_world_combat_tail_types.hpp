@@ -204,7 +204,7 @@ void GXClearVtxDesc() __asm__("GXClearVtxDesc");
 void GXSetVtxDesc(int, int) __asm__("GXSetVtxDesc");
 void GXSetVtxAttrFmt(int, int, int, int, u8) __asm__("GXSetVtxAttrFmt");
 void GXSetArray(int, const void*, u8) __asm__("GXSetArray");
-void GXCallDisplayList(const void*, uint) __asm__("fn_8021922C");
+void GXCallDisplayList(const void*, uint) __asm__("GXCallDisplayList");
 void GXBegin(int, int, u16) __asm__("GXBegin");
 void GXDrawDone() __asm__("GXFlush");
 void GXPixModeSync() __asm__("GXPixModeSync");
@@ -235,8 +235,8 @@ void C_MTXLightPerspective(Mtx34, float, float, float, float, float, float) __as
 void PSMTXIdentity(void*) __asm__("PSMTXIdentity");
 void PSMTXConcat(const void*, const void*, void*) __asm__("PSMTXConcat");
 void PSMTXInverse(const void*, void*) __asm__("PSMTXInvXpose");
-void PSMTXMultVec(const Matrix*, const vector3*, vector3*) __asm__("fn_8021929C");
-void PSMTXMultVecSR(const Matrix*, const vector3*, vector3*) __asm__("fn_802192F0");
+void PSMTXMultVec(const Matrix*, const vector3*, vector3*) __asm__("PSMTXMultVec");
+void PSMTXMultVecSR(const Matrix*, const vector3*, vector3*) __asm__("PSMTXMultVecSR");
 int OSDisableInterrupts() __asm__("OSDisableInterrupts");
 int OSEnableInterrupts() __asm__("OSEnableInterrupts");
 int OSRestoreInterrupts(int) __asm__("OSRestoreInterrupts");
@@ -246,13 +246,13 @@ void LCEnable() __asm__("LCEnable");
 void LCDisable() __asm__("LCDisable");
 uint VIGetRetraceCount() __asm__("VIGetRetraceCount");
 void VIWaitForRetrace() __asm__("VIWaitForRetrace");
-void AIInit(void*) __asm__("fn_8014E89C");
+void AIInit(void*) __asm__("AIInit");
 typedef void (*AIDCallback)();
-AIDCallback AIRegisterDMACallback(AIDCallback) __asm__("fn_8014E46C");
-void AIInitDMA(void*, uint) __asm__("fn_8014E4B0");
-void AIStartDMA() __asm__("fn_8014E538");
-uint AIGetDMAStartAddr() __asm__("fn_8014E568");
-int AIGetDSPSampleRate() __asm__("fn_8014E74C");
+AIDCallback AIRegisterDMACallback(AIDCallback) __asm__("AIRegisterDMACallback");
+void AIInitDMA(void*, uint) __asm__("AIInitDMA");
+void AIStartDMA() __asm__("AIStartDMA");
+uint AIGetDMAStartAddr() __asm__("AIGetDMAStartAddr");
+int AIGetDSPSampleRate() __asm__("AIGetDSPSampleRate");
 struct DVDFileInfo {
     int words[15];
 };
@@ -264,9 +264,9 @@ int DVDCancel(DVDFileInfo*) __asm__("DVDCancel");
 void* memset_(void*, int, uint) __asm__("memset");
 extern "C" void* memcpy(void*, ...);       // memcpy
 int strcmp_(const char*, const char*) __asm__("strcmp");
-int THPInit() __asm__("fn_802208B8");
-int THPVideoDecode(void*, void*, void*, void*, void*) __asm__("fn_802193F0");
-uint THPAudioDecode(short*, u8*, int) __asm__("fn_80220930");
+int THPInit() __asm__("THPInit");
+int THPVideoDecode(void*, void*, void*, void*, void*) __asm__("THPVideoDecode");
+uint THPAudioDecode(short*, u8*, int) __asm__("THPAudioDecode");
 struct THPFrameHeader {
     uint nextSize, previousSize;
     uint sizes[1];              // one for each component
@@ -290,14 +290,14 @@ extern int (*_STDIO_Seek)(int file, int offset, int origin);
 extern int (*_STDIO_Read)(int file, void* to, int size);       // _STDIO_Read
 extern int (*_STDIO_Close)(int file);
 extern void (*_STDIO_Synchronize)();                                  // called before each movie frame
-void fn_80013FC4(int, float);
-void fn_800142B8(int);
+void ENG_SetConstantColor__Fif(int, float);
+void ENG_SendConstantColors__Fi(int);
 void VRAM_SetLODBias__Ff(float);
-void fn_80014604(int);
-void fn_80014668(int);
-void fn_800146B8(color);
-void fn_80014744(float);
-void fn_80014794(float);
+void ENG_SetFogEnable__Fi(int);
+void ENG_SetFogMode__Fi(int);
+void ENG_SetFogColor__F5color(color);
+void ENG_SetFogStart__Ff(float);
+void ENG_SetFogEnd__Ff(float);
 void ENG_GetViewport__FRiRiRiRi(int*, int*, int*, int*);
 void ENG_EndRenderMode__Fv();
 void ENG_Set2DClipArea__Fiiii(int, int, int, int);
@@ -785,7 +785,7 @@ int MPEG_Load(const char* name);
 int MPEG_Frame();
 void MPEG_Remove();
 void MPEG_Unload();
-extern "C" void fn_80205900(int track);     // SetTrack
+extern "C" void MPEG_SetAudioTrack__Fi(int track);     // SetTrack
 void MPEG_GetSize(int* width, int* height);
 void MPEG_SetPosition(int x, int y);
 void MPEG_SetVolume(int volume);
@@ -805,15 +805,15 @@ struct DynamicMeshClient {
 extern "C" {
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CPS2MaterialManager*, const void* renderer, int material);     // DeferredBegin
 void DeferredEnd__16CMaterialManagerFv(CPS2MaterialManager*);                                         // DeferredEnd
-void fn_801FEF00(CPS2MaterialManager*, LightSet* lights, const Matrix* world, int type);
-void fn_801FF44C(CPS2MaterialManager*, int unused, LightSet* lights, int, int type);
-void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result);
+void BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(CPS2MaterialManager*, LightSet* lights, const Matrix* world, int type);
+void ActivateLights__19CPS2MaterialManagerFiPvii(CPS2MaterialManager*, int unused, LightSet* lights, int, int type);
+void GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(CPS2MaterialManager*, const Matrix* world, Matrix* result);
 void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager*, int material, int transparent, int pass);
-void fn_801F9B74(const void* mesh);
-void fn_801FB750(const void* mesh);
+void RenderDeferredBucket__FPv(const void* mesh);
+void RenderWaterSurface__FPv(const void* mesh);
 extern uint lbl_80288E08;                 // the number of the position matrix: the first of kPositionMatrices
 extern int lbl_802A7F34[10];                    // GX_TEXMTX0 to GX_TEXMTX9; the last is for the shadow
-void fn_80201000(CPS2ShadowManager*, const Matrix* world);
+void SetShadowTextureMatrix__17CPS2ShadowManagerFPC7matrix4(CPS2ShadowManager*, const Matrix* world);
 void fn_802013F8(CPS2ShadowManager*);
 }
 #endif

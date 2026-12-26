@@ -21,8 +21,8 @@ public:
 };
 
 extern "C" {
-void fn_80158BF4(int, int);
-void fn_8015938C(CWorldActor*, CActor*);
+void __sinit_MascotSavedGame_cpp(int, int);
+void WorldActor_Set__FPvP6CActor(CWorldActor*, CActor*);
 void DismissCounters__8CGameHUDFv(CActor*, int);
 void RemoveRenderGridPlacement__6CActorFv(CActor*);
 void CActor__RemoveUpdateGridPlacement(CActor*);
@@ -46,11 +46,12 @@ char lbl_8031D02C[56];        // the finished version text
 extern "C" {
 
 // Runs the static initializers of the CMascotSavedGame unit.
-void fn_801591C4() { fn_80158BF4(1, 65535); }
+void _GLOBAL__I_MascotSavedGame_cpp() { __sinit_MascotSavedGame_cpp(1, 65535); }
 
 // Moves the world actor to a level; creates it on the first call.
-CActor* fn_801591F0(CWorldActor* self, CLevel* level) {
-    if (self->actor.IsNull()) fn_8015938C(self, new CWorldActorObject(0));
+// Name INFERRED (not recovered): describes what the code does.
+CActor* WorldActor_MoveToLevel__FPvP6CLevel(CWorldActor* self, CLevel* level) {
+    if (self->actor.IsNull()) WorldActor_Set__FPvP6CActor(self, new CWorldActorObject(0));
     CLevel* oldLevel = self->actor->level;
     if (oldLevel && oldLevel != level) RemoveActor__6CLevelFP6CActor(oldLevel, self->actor);
     if (level && self->actor->level != level) {
@@ -68,18 +69,22 @@ CActor* fn_801591F0(CWorldActor* self, CLevel* level) {
 }
 
 // 0x801592F0
+// Name INFERRED (not recovered): describes what the code does.
 CWorldActor::CWorldActor() { exists = 0; }
 
 // 0x80159328
+// Name INFERRED (not recovered): describes what the code does.
 CWorldActor::~CWorldActor() {}
 
 extern "C" {
 
 // The actor itself.
-CActor* fn_8015936C(CWorldActor* self) { return self->actor; }
+// Name INFERRED (not recovered): describes what the code does.
+CActor* WorldActor_Get__FPv(CWorldActor* self) { return self->actor; }
 
 // Replaces the actor. The old one is deleted if no level owns it.
-void fn_8015938C(CWorldActor* self, CActor* actor) {
+// Name INFERRED (not recovered): describes what the code does.
+void WorldActor_Set__FPvP6CActor(CWorldActor* self, CActor* actor) {
     if (self->actor != actor) {
         if (self->actor.Exists() && !self->actor->level) delete static_cast<CActor*>(self->actor);
         self->actor.link(actor);

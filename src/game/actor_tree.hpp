@@ -17,7 +17,7 @@ public:
     typedef const char* (*ActorNameFunction)(const CActor* actor);
 
     CActorSearchTree(ActorNameFunction nameOf) __asm__("__ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc");
-    ~CActorSearchTree();  // fn_80248BD8
+    ~CActorSearchTree();  // __dt__34CNamedTypedItemSearchTree_6CActor_Fv
     CActor** Find(const char* name) const __asm__("Find__34CNamedTypedItemSearchTree_6CActor_FPCc");
     CActor* Remove(const char* name) __asm__("Remove__34CNamedTypedItemSearchTree_6CActor_FPCc");
     CActor** Add(const char* name, bool& wasThere) __asm__("Add_pointer__20CNamedItemSearchTreeFPCcRb");

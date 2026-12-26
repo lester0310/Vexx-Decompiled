@@ -6,7 +6,8 @@
 extern "C" {
 // 0x80245BF4 (200 bytes)
 // Reads the next `bits` bits of a stream, lowest bit first.
-short fn_80245BF4(BitReader* self, int bits) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+short ReadS16__12CBitInStreamFi(BitReader* self, int bits) {
     int value;
     switch (static_cast<unsigned int>(bits + self->bit) >> 3) {
     case 0:

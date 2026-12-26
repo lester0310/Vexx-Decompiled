@@ -184,8 +184,8 @@ int CLinkConditionals::IsTrue(CLevel& level, int formula, int source, CActor* fi
 }
 
 extern "C" {
-// 0x80057E38 (48 bytes): fn_80057E38
-void fn_80057E38(int initialize, int priority) {
+// 0x80057E38 (48 bytes): __sinit_LinkConditional_cpp
+void __sinit_LinkConditional_cpp(int initialize, int priority) {
     if (priority != 0xFFFF) {
         return;
     }
@@ -238,8 +238,8 @@ inline int CLinkConditionals::IsTrue(CLevel& level, int formula, CActor* first, 
 }
 
 extern "C" {
-// 0x80058108 (44 bytes): fn_80058108
-inline void fn_80058108() {
-    fn_80057E38(1, 0xFFFF);
+// 0x80058108 (44 bytes): _GLOBAL__I_LinkConditional_cpp
+inline void _GLOBAL__I_LinkConditional_cpp() {
+    __sinit_LinkConditional_cpp(1, 0xFFFF);
 }
 }

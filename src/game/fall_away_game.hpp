@@ -12,7 +12,7 @@ struct Allocator {
 // An x_std::vector<int>
 struct IntVector {
     IntVector(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_");
-    IntVector(unsigned int count, const int& value = 0, const Allocator& allocator = Allocator()) __asm__("fn_80255CBC");
+    IntVector(unsigned int count, const int& value = 0, const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FUiRCiRCQ25x_std12allocator_i_");
     ~IntVector();
     int* begin() const { return m_first; }
     int* end() const { return m_last; }
@@ -112,7 +112,7 @@ public:
     virtual void Begin();                                // 50
     virtual ~CFallAwayGameReferee();                     // 91
     virtual int HasActorFallenOutOfArena(CActor* actor) const;              // 99: HasActorFallenOutOfArena__Q28MiniGame20CFallAwayGameRefereeCFP6CActor
-    virtual int fn_8019EAC8(CPlayerObject* player);      // 106: fn_8019C2AC
+    virtual int RespawnPlayer(CPlayerObject* player);      // 106: RespawnPlayer__Q28MiniGame20CFallAwayGameRefereeFP13CPlayerObject
     virtual void* SpawnAI() const;                       // 109
 
     int m_platformOf[4];      // 864: the number of the platform under each player, or -1

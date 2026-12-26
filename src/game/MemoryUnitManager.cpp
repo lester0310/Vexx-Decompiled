@@ -118,7 +118,7 @@ void clear__Q25x_std6stringFv(XString*);
 void Delete__Q25x_std6stringFv(XString*);
 void fn_802315B8(SaveRequest*, const SaveRequest*);
 void fn_80231700(CommandInfo*);
-void fn_8023174C(CMemoryUnitManagerData*);
+void Reset__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 void* __nwa__FUi(unsigned int);
 void __builtin_vec_delete(void*);
 void __builtin_delete(void*);
@@ -587,7 +587,7 @@ CMemoryUnitManagerData* fn_80085504(CMemoryUnitManagerData* self) {
     self->cmd.cmdStr.data = m_EmptyData__Q25x_std6string;
     fn_80231700(&self->cmd);
     self->workBuf = 0;
-    fn_8023174C(self);
+    Reset__18CMemoryUnitManagerFv(self);
     self->isConnected = 0;
     self->isInitialized = 0;
     return self;
@@ -607,7 +607,7 @@ void CMemoryUnitManager_Initialize(CMemoryUnitManagerData* self, void* arg) {
     self->isInitialized = 1;
 }
 
-void fn_80085678(CMemoryUnitManagerData* self, int arg) {
+void SetBrowserTitleText__18CMemoryUnitManagerFPc(CMemoryUnitManagerData* self, int arg) {
     MEMORY_UNIT_SetBrowserTitleText__FPc(arg);
 }
 
@@ -722,7 +722,7 @@ int CheckAvailableSpace__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnit
     return 1;
 }
 
-int fn_80085B8C(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
+int CheckFileExist__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 6;
@@ -740,7 +740,8 @@ int fn_80085B8C(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
     return 1;
 }
 
-int fn_80085C68(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int EnableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
     if (self->state == 0) {
         fn_802315B8(&self->req, req);
         self->callback = cb;
@@ -756,7 +757,8 @@ int fn_80085C68(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
     return 1;
 }
 
-int fn_80085D00(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int DisableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
     fn_802315B8(&self->req, req);
     self->callback = cb;
     self->callbackData = cbData;

@@ -167,7 +167,7 @@ void CBoulderDasher::Setup() {
 
 // 0x801C2DD0 (144 bytes)
 void CBoulderDasher::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         if (MovesOnlyWhenSet(this))
             MoveTowardsTarget(time);
         TurnTowardsTarget(time);

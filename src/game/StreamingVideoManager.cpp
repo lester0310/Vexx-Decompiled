@@ -52,6 +52,7 @@ int CStreamingVideoManager::Play(const char* fileName, float volume) {
 int CStreamingVideoManager::Stop() { return StopNow(); }
 
 // 0x80084444: returns 0 when the film is over
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CStreamingVideoManager::Update() {
     int goesOn = 0;
     if (m_isPlaying != 0 && m_isPaused == 0) {
@@ -62,12 +63,14 @@ int CStreamingVideoManager::Update() {
 }
 
 // 0x80084508
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CStreamingVideoManager::Pause() {
     m_isPaused = 1;
     PlatformPause();
 }
 
 // 0x80084544
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CStreamingVideoManager::Resume() {
     m_isPaused = 0;
     PlatformResume();

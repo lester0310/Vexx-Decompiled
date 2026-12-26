@@ -119,7 +119,7 @@ void __dt__13CMaterialListFv(CMaterialList* self, int mode) {
 }
 
 // 0x80127768 (60 bytes): makes room for a number of materials.
-void fn_80127768(CMaterialList* self, unsigned int count) {
+void Reserve__13CMaterialListFi(CMaterialList* self, unsigned int count) {
     reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(&self->m_names, count);
     reserve__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FUi(&self->m_slots, count);
 }

@@ -15,7 +15,7 @@ struct CItem {
     int m_count;
     int m_maximum;
     CItem(int count, int maximum) : m_count(count), m_maximum(maximum) {}
-    void SetMaximum(int maximum) __asm__("fn_80223C08");
+    void SetMaximum(int maximum) __asm__("LimitTo__13CHistoryValueFi");
 };
 
 // x_std::vector of items

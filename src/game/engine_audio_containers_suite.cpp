@@ -168,7 +168,7 @@ void __dt__17CBoxCollisionPartFv(void* self, int flags) {
 }
 
 extern "C" {
-// 0x8024B818 (160 bytes): fn_8024B818
+// 0x8024B818 (160 bytes): SetupBitmap__8x_bitmapFiiiiPvPvii
 }
 struct BitmapFormat {
     int word0, word4;
@@ -183,7 +183,8 @@ public:
                      int paletteSize, void* palette, int colors, int levels);
 };
 extern "C" {
-void fn_8024B818(x_bitmap* self, int format, int width, int height, int owned, void* data, void* palette, int colors, int levels) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetupBitmap__8x_bitmapFiiiiPvPvii(x_bitmap* self, int format, int width, int height, int owned, void* data, void* palette, int colors, int levels) {
     self->SetupBitmap(format, width, height, width, height, owned, s_Format__8x_bitmap[format].bitsPerPixel * width * height / 8, data, owned,
                       s_Format__8x_bitmap[format].bitsPerColor * colors / 8, palette, colors, levels);
 }
@@ -373,8 +374,8 @@ void insert__Q25x_std66vector_16ItemInstancePair_Q25x_std29allocator_16ItemInsta
 }
 
 extern "C" {
-// 0x8024CB50 (180 bytes): fn_8024CB50
-Item12* fn_8024CB50(x_std::vector<Item12>* self, Item12* position) { return reinterpret_cast<Item12*>(reinterpret_cast<x_std::vector<CopiedItem12>*>(self)->erase(reinterpret_cast<CopiedItem12*>(position))); }
+// 0x8024CB50 (180 bytes): erase__Q25x_std66vector_16ItemInstancePair_Q25x_std29allocator_16ItemInstancePair__FP16ItemInstancePair
+Item12* erase__Q25x_std66vector_16ItemInstancePair_Q25x_std29allocator_16ItemInstancePair__FP16ItemInstancePair(x_std::vector<Item12>* self, Item12* position) { return reinterpret_cast<Item12*>(reinterpret_cast<x_std::vector<CopiedItem12>*>(self)->erase(reinterpret_cast<CopiedItem12*>(position))); }
 }
 
 extern "C" {
@@ -1142,8 +1143,8 @@ void insert__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__FUi
 }
 
 extern "C" {
-// 0x8024E92C (180 bytes): fn_8024E92C
-Item12* fn_8024E92C(x_std::vector<Item12>* self, Item12* position) { return reinterpret_cast<Item12*>(reinterpret_cast<x_std::vector<CopiedItem12>*>(self)->erase(reinterpret_cast<CopiedItem12*>(position))); }
+// 0x8024E92C (180 bytes): erase__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__FP10SampleInfo
+Item12* erase__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__FP10SampleInfo(x_std::vector<Item12>* self, Item12* position) { return reinterpret_cast<Item12*>(reinterpret_cast<x_std::vector<CopiedItem12>*>(self)->erase(reinterpret_cast<CopiedItem12*>(position))); }
 }
 
 extern "C" {
@@ -1167,8 +1168,8 @@ Item12* insert__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__
 }
 
 extern "C" {
-// 0x8024EAC8 (316 bytes): fn_8024EAC8
-void fn_8024EAC8(x_std::vector<Item16>* self, unsigned int count) {
+// 0x8024EAC8 (316 bytes): reserve__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FUi
+void reserve__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FUi(x_std::vector<Item16>* self, unsigned int count) {
     self->reserve(count);
 }
 }
@@ -1188,8 +1189,8 @@ void __dt__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__Fv(x_std::vector<It
 }
 
 extern "C" {
-// 0x8024ECD8 (292 bytes): fn_8024ECD8
-void fn_8024ECD8(x_std::vector<Item4>* self, unsigned int count) {
+// 0x8024ECD8 (292 bytes): reserve__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FUi
+void reserve__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FUi(x_std::vector<Item4>* self, unsigned int count) {
     self->reserve(count);
 }
 }
@@ -1256,11 +1257,11 @@ void fn_8024EF24(int* first, int* last, const int& value) {
 }
 
 extern "C" {
-// 0x8024EF44 (112 bytes): fn_8024EF44
-void fn_8024ECD8(x_std::vector<Item4>* self, unsigned int count);
-void fn_8024EF44(x_std::vector<Item4>* self, const Item4& value) {
+// 0x8024EF44 (112 bytes): push_back__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FRCPFv_v
+void reserve__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FUi(x_std::vector<Item4>* self, unsigned int count);
+void push_back__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FRCPFv_v(x_std::vector<Item4>* self, const Item4& value) {
     if (!(self->capacity > self->last))
-        fn_8024ECD8(self, self->size() + 1);
+        reserve__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__FUi(self, self->size() + 1);
     self->append(value);
 }
 }

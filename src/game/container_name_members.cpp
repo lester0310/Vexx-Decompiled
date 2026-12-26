@@ -1,13 +1,16 @@
 #include "game/stl_containers.hpp"
 
 extern "C" {
-const int& fn_802214BC(const int& a, const int& b) { return a <= b ? a : b; }
+// Name INFERRED (not recovered): describes what the code does.
+const int& minimum_int__FRCiRCi(const int& a, const int& b) { return a <= b ? a : b; }
 
-const int& fn_802214D4(const int& a, const int& b) { return a >= b ? a : b; }
+// Name INFERRED (not recovered): describes what the code does.
+const int& maximum_int__FRCiRCi(const int& a, const int& b) { return a >= b ? a : b; }
 
 const unsigned int& maximum_unsigned__FRCUiRCUi(const unsigned int& a, const unsigned int& b) { return a >= b ? a : b; }
 
-const unsigned int& fn_80221504(const unsigned int& a, const unsigned int& b) { return a <= b ? a : b; }
+// Name INFERRED (not recovered): describes what the code does.
+const unsigned int& minimum_unsigned__FRCUiRCUi(const unsigned int& a, const unsigned int& b) { return a <= b ? a : b; }
 
 void __dt__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
@@ -23,9 +26,9 @@ DEFINE_RESOURCE_WAIT(WaitForCompletion__42TResourceManager_Q24Anim15CSkeletonStr
 
 DEFINE_RESOURCE_DATA(LookUp__42TResourceManager_Q24Anim15CSkeletonStream_FUi, WaitForCompletion__42TResourceManager_Q24Anim15CSkeletonStream_FUi)
 
-DEFINE_RESOURCE_WAIT(fn_802219D0, lbl_802592AC)
+DEFINE_RESOURCE_WAIT(WaitForCompletion__40TResourceManager_Q25Morph12CMorphStream_FUi, lbl_802592AC)
 
-DEFINE_RESOURCE_DATA(LookUp__40TResourceManager_Q25Morph12CMorphStream_FUi, fn_802219D0)
+DEFINE_RESOURCE_DATA(LookUp__40TResourceManager_Q25Morph12CMorphStream_FUi, WaitForCompletion__40TResourceManager_Q25Morph12CMorphStream_FUi)
 
 DEFINE_RESOURCE_WAIT(WaitForCompletion__38TResourceManager_18CGeometryResources_FUi, lbl_802592AC)
 

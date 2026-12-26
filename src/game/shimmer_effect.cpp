@@ -16,13 +16,13 @@ int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEff
     argument0->field32 = reinterpret_cast<int>(&__vt__17CShimmerEffectPS2);
     x_printf__FPCce(lbl_80287F18);
     if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
+        FrameStore_Create__Fv();
     }
-    fn_801F6D4C(lbl_802A7E40);
+    FrameStore_AddUser__FPv(lbl_802A7E40);
     if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
+        FrameStore_Create__Fv();
     }
-    fn_801F6D5C(lbl_802A7E40);
+    FrameStore_AddAuxUser__FPv(lbl_802A7E40);
     return reinterpret_cast<int>(argument0);
 }
 
@@ -30,13 +30,13 @@ int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEff
 void __dt__17CShimmerEffectPS2Fv(Argument0_fn_801F4344* argument0, int argument1) {
     argument0->field32 = reinterpret_cast<int>(&__vt__17CShimmerEffectPS2);
     if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
+        FrameStore_Create__Fv();
     }
-    fn_801F59DC(lbl_802A7E40);
+    FrameStore_Release__FPv(lbl_802A7E40);
     if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
+        FrameStore_Create__Fv();
     }
-    fn_801F5AEC(lbl_802A7E40);
+    FrameStore_ReleaseAux__FPv(lbl_802A7E40);
     x_printf__FPCce(lbl_80287F30);
     __dt__14CShimmerEffectFv(argument0, argument1);
 }

@@ -14,7 +14,8 @@ extern const char lbl_80288238[] = "Filename not saved in release builds.";
 }
 
 extern "C" {
-int fn_801F5930(Result___nw__FUi* memory) {
+// Name INFERRED (not recovered): describes what the code does.
+int FrameStore_Construct__FPv(Result___nw__FUi* memory) {
     FrameStore* self = reinterpret_cast<FrameStore*>(memory);
     self->color = 0;
     self->depth = 0;
@@ -29,14 +30,15 @@ int fn_801F5930(Result___nw__FUi* memory) {
     self->users = 0;
     self->auxUsers = 0;
     ENG_GetResolution__FRiRi(self->width, self->height);
-    if (!self->color) fn_801F5BC8(self);
-    if (!self->auxColor) fn_801F6370(self);
-    fn_801F6D4C(reinterpret_cast<Argument0_fn_801F6D4C*>(self));
-    fn_801F6D5C(reinterpret_cast<Argument0_fn_801F6D5C*>(self));
+    if (!self->color) FrameStore_AllocateColor__FPv(self);
+    if (!self->auxColor) FrameStore_AllocateAuxColor__FPv(self);
+    FrameStore_AddUser__FPv(reinterpret_cast<Argument0_fn_801F6D4C*>(self));
+    FrameStore_AddAuxUser__FPv(reinterpret_cast<Argument0_fn_801F6D5C*>(self));
     return reinterpret_cast<int>(self);
 }
 
-void fn_801F59DC(FrameStore* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_Release__FPv(FrameStore* self) {
     if (self->users > 0) {
         self->users--;
         if (self->users == 0) {
@@ -48,7 +50,8 @@ void fn_801F59DC(FrameStore* self) {
     }
 }
 
-void fn_801F5AEC(FrameStore* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_ReleaseAux__FPv(FrameStore* self) {
     if (self->auxUsers > 0) {
         self->auxUsers--;
         if (self->auxUsers == 0) {
@@ -62,14 +65,15 @@ void fn_801F5AEC(FrameStore* self) {
     }
 }
 
-void fn_801F5BC8(FrameStore* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_AllocateColor__FPv(FrameStore* self) {
     if (!self->color) {
         self->color = new FrameTexture;
         if (!self->color) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: Color Buffer Allocation Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         self->color->capacity = GXGetTexBufferSize(self->width, self->height, 6, 0, 0);
@@ -82,7 +86,7 @@ void fn_801F5BC8(FrameStore* self) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: Color Buffer Allocation 2 Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         GXInitTexObj(self->color->object, self->color->pixels, self->width, self->height, 6, 0, 0, 0);
@@ -92,14 +96,15 @@ void fn_801F5BC8(FrameStore* self) {
     }
 }
 
-void fn_801F5D8C(FrameStore* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_AllocateDepth__FPv(FrameStore* self) {
     if (!self->depth) {
         self->depth = new FrameTexture;
         if (!self->depth) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: Depth Buffer Allocation Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         self->depth->capacity = GXGetTexBufferSize(self->width, self->height, 22, 0, 0);
@@ -112,7 +117,7 @@ void fn_801F5D8C(FrameStore* self) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: Depth Buffer Allocation 2 Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         GXInitTexObj(self->depth->object, self->depth->pixels, self->width, self->height, 22, 0, 0, 0);
@@ -120,14 +125,15 @@ void fn_801F5D8C(FrameStore* self) {
     }
 }
 
-void fn_801F5EE4(FrameStore* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_AllocateAlphaMask__FPv(FrameStore* self) {
     if (!self->alphaMask) {
         self->alphaMask = new FrameTexture;
         if (!self->alphaMask) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: AlphaMask Buffer Allocation Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         self->alphaMask->capacity = GXGetTexBufferSize(self->width, self->height, 0, 0, 0);
@@ -140,7 +146,7 @@ void fn_801F5EE4(FrameStore* self) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: AlphaMask Buffer Allocation 2 Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         GXInitTexObj(self->alphaMask->object, self->alphaMask->pixels, self->width, self->height, 0, 0, 0, 0);
@@ -148,7 +154,8 @@ void fn_801F5EE4(FrameStore* self) {
     }
 }
 
-void fn_801F603C(FrameStore* self, int width, int height, int opaque, int isHalf) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_ReallocateAux__FPviiii(FrameStore* self, int width, int height, int opaque, int isHalf) {
     if (isHalf) {
         width /= 2;
         height /= 2;
@@ -174,7 +181,7 @@ void fn_801F603C(FrameStore* self, int width, int height, int opaque, int isHalf
                     x_printf__FPCce("FrameStore: -----------------------------\n");
                     x_printf__FPCce("FrameStore: Auxiliary Color Buffer Reallocation Failed\n");
                     x_printf__FPCce("FrameStore: -----------------------------\n");
-                    fn_801F6DA4(self);
+                    FrameStore_HandleFailure__FPv(self);
                     return;
                 }
             }
@@ -205,7 +212,7 @@ void fn_801F603C(FrameStore* self, int width, int height, int opaque, int isHalf
                     x_printf__FPCce("FrameStore: -----------------------------\n");
                     x_printf__FPCce("FrameStore: Auxiliary Depth Buffer Reallocation Failed\n");
                     x_printf__FPCce("FrameStore: -----------------------------\n");
-                    fn_801F6DA4(self);
+                    FrameStore_HandleFailure__FPv(self);
                     return;
                 }
             }
@@ -216,14 +223,15 @@ void fn_801F603C(FrameStore* self, int width, int height, int opaque, int isHalf
     }
 }
 
-void fn_801F6370(FrameStore* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_AllocateAuxColor__FPv(FrameStore* self) {
     if (!self->auxColor) {
         self->auxColor = new FrameTexture;
         if (!self->auxColor) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: Auxiliary Color Buffer Allocation Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         if (self->auxOpaque == 0)
@@ -240,7 +248,7 @@ void fn_801F6370(FrameStore* self) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: Auxiliary Color Buffer Allocation 2 Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         if (((self->auxWidth - 1) & self->auxWidth) == 0 && ((self->auxHeight - 1) & self->auxHeight) == 0) {
@@ -258,14 +266,15 @@ void fn_801F6370(FrameStore* self) {
     }
 }
 
-void fn_801F6594(FrameStore* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_AllocateAuxDepth__FPv(FrameStore* self) {
     if (!self->auxDepth) {
         self->auxDepth = new FrameTexture;
         if (!self->auxDepth) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: Auxiliary Depth Buffer Allocation Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         self->auxDepth->capacity = GXGetTexBufferSize(self->auxWidth, self->auxHeight, 22, 0, 0);
@@ -279,14 +288,15 @@ void fn_801F6594(FrameStore* self) {
             x_printf__FPCce("FrameStore: -----------------------------\n");
             x_printf__FPCce("FrameStore: Auxiliary Depth Buffer Allocation 2 Failed\n");
             x_printf__FPCce("FrameStore: -----------------------------\n");
-            fn_801F6DA4(self);
+            FrameStore_HandleFailure__FPv(self);
             return;
         }
         GXInitTexObj(self->auxDepth->object, self->auxDepth->pixels, self->auxWidth, self->auxHeight, 22, 0, 0, 0);
     }
 }
 
-void fn_801F66C8(FrameStore* self, void* color, void* depth, void* alphaMask, int useColor, int useDepth, int useAlphaMask, int width, int height, int isCleared, int isHalf) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_CopyScreen__FPvPvPvPviiiiiii(FrameStore* self, void* color, void* depth, void* alphaMask, int useColor, int useDepth, int useAlphaMask, int width, int height, int isCleared, int isHalf) {
     GXSetCopyFilter(0, 0, 0, 0);
     if (useColor == 1) {
         void* auxPixels = 0;
@@ -339,7 +349,8 @@ void fn_801F66C8(FrameStore* self, void* color, void* depth, void* alphaMask, in
     GXSetCopyFilter(mode[25], mode + 26, 1, mode + 50);
 }
 
-int fn_801F6988(FrameStore* self, int useColor, int useDepth, int useAlphaMask, int isCleared, int isHalf) {
+// Name INFERRED (not recovered): describes what the code does.
+int FrameStore_Capture__FPviiiii(FrameStore* self, int useColor, int useDepth, int useAlphaMask, int isCleared, int isHalf) {
     if (self->isColorValid) return 0;
     if (useColor == 1 && !GetColorPixels(self)) return 0;
     if (useDepth == 1 && !GetDepthPixels(self)) return 0;
@@ -347,36 +358,41 @@ int fn_801F6988(FrameStore* self, int useColor, int useDepth, int useAlphaMask, 
     void* color = useColor == 1 ? GetColorPixels(self) : 0;
     void* depth = useDepth == 1 ? GetDepthPixels(self) : 0;
     void* alphaMask = useAlphaMask == 1 ? GetAlphaMaskPixels(self) : 0;
-    fn_801F66C8(self, color, depth, alphaMask, useColor, useDepth, useAlphaMask, self->width, self->height, isCleared, isHalf);
+    FrameStore_CopyScreen__FPvPvPvPviiiiiii(self, color, depth, alphaMask, useColor, useDepth, useAlphaMask, self->width, self->height, isCleared, isHalf);
     return 1;
 }
 
-int fn_801F6B88(FrameStore* self, int useColor, int useDepth, int argument3, int argument4) {
+// Name INFERRED (not recovered): describes what the code does.
+int FrameStore_CaptureAux__FPviiii(FrameStore* self, int useColor, int useDepth, int argument3, int argument4) {
     if (self->isAuxBusy) return 0;
     if (useColor == 1 && !GetAuxColorPixels(self)) return 0;
     if (useDepth == 1 && !GetAuxDepthPixels(self)) return 0;
     void* color = useColor == 1 ? GetAuxColorPixels(self) : 0;
     void* depth = useDepth == 1 ? GetAuxDepthPixels(self) : 0;
-    fn_801F66C8(self, color, depth, 0, useColor, useDepth, 0, self->auxWidth, self->auxHeight, argument3, argument4);
+    FrameStore_CopyScreen__FPvPvPvPviiiiiii(self, color, depth, 0, useColor, useDepth, 0, self->auxWidth, self->auxHeight, argument3, argument4);
     return 1;
 }
 
-void fn_801F6D08() {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_Create__Fv() {
     if (lbl_802A7E40 == 0) {
         Result___nw__FUi* value24 = static_cast<Result___nw__FUi*>(operator new(60));
-        lbl_802A7E40 = reinterpret_cast<Data_lbl_802A7E40*>(fn_801F5930(value24));
+        lbl_802A7E40 = reinterpret_cast<Data_lbl_802A7E40*>(FrameStore_Construct__FPv(value24));
     }
 }
 
-void fn_801F6D4C(Argument0_fn_801F6D4C* argument0) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_AddUser__FPv(Argument0_fn_801F6D4C* argument0) {
     argument0->field52 = argument0->field52 + 1;
 }
 
-void fn_801F6D5C(Argument0_fn_801F6D5C* argument0) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_AddAuxUser__FPv(Argument0_fn_801F6D5C* argument0) {
     argument0->field56 = argument0->field56 + 1;
 }
 
-void fn_801F6D6C(Argument0_fn_801F6D6C* argument0, int argument1) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameTexture_Destroy__FPvi(Argument0_fn_801F6D6C* argument0, int argument1) {
     argument0->field0 = 0;
     argument0->field4 = 0;
     argument0->field72 = 0;
@@ -385,13 +401,14 @@ void fn_801F6D6C(Argument0_fn_801F6D6C* argument0, int argument1) {
     }
 }
 
-void fn_801F6DA4(FrameStore*) {
+// Name INFERRED (not recovered): describes what the code does.
+void FrameStore_HandleFailure__FPv(FrameStore*) {
     _s_pPostProcessing__15CPostProcessing->field144 = 0;
     FrameStore* store = GetFrameStore();
     store->users = 1;
     store->auxUsers = 1;
-    fn_801F59DC(store);
-    fn_801F5AEC(store);
+    FrameStore_Release__FPv(store);
+    FrameStore_ReleaseAux__FPv(store);
 }
 }
 

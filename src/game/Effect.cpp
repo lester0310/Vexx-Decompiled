@@ -22,7 +22,7 @@ extern const char lbl_8026F708[] = "_simpleadd";  // is added to the name of an 
 typedef float PairedFloat __attribute__((mode(PS)));
 
 extern "C" {
-    extern void spawn_vars_init(void*) __asm__("fn_80226AA8");
+    extern void spawn_vars_init(void*) __asm__("Clear__18CSpawnParticleVarsFv");
     extern void Clear__14CSpawnParticleFf(void*, float);
 }
 
@@ -182,8 +182,8 @@ struct SpawnIter {
 extern "C" {
     extern SpawnIter spawn_items_begin(void*, ...) __asm__("safe_list_effect_item_begin");
     extern SpawnIter spawn_items_end(void*, ...) __asm__("end__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv");
-    extern int fn_802269FC(void*, int);
-    extern int fn_80234880(void*, unsigned int);
+    extern int IsSet__8CPartDefCFi(void*, int);
+    extern int IsSet__8CEmitDefCFi(void*, unsigned int);
     extern CEffect* find_effect(void*, CStringHash) __asm__("FindEffect__10CEffectSysF11CStringHash");
     extern SpawnedParticle* spawn_particle(SpawnSystem*, const SpawnParams&) __asm__("Spawn__15CParticleSystemFRC14CSpawnParticle");
 
@@ -238,14 +238,14 @@ SpawnedParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18
         spawn.hash = item.hash;
         spawn.def = item.def;
         spawn.system = system;
-        spawn.field68 = fn_802269FC((void*)item.hash, 1);
+        spawn.field68 = IsSet__8CPartDefCFi((void*)item.hash, 1);
         spawn.SetField8C(0);
         if (spawn.def != 0) {
             spawn.field14 = spawn.def->firstDelay;
             if (spawn.def->effect == 0) {
                 CStringHash name = spawn.def->effectName;
                 CStringHash simpleName = spawn.def->simpleEffectName;
-                if (fn_80234880(spawn.def, 2)) {
+                if (IsSet__8CEmitDefCFi(spawn.def, 2)) {
                     CEmitDef* def = spawn.def;
                     def->effect = find_effect(system->effects, simpleName);
                 } else {

@@ -117,12 +117,12 @@ public:
     void UseUnderwaterSwimCam(int isUsed);
     void SetFollowLookatYBlendOverride(float blend);
     void AddFollowAdditionalMovement(const vector3& movement);
-    void fn_801AC6D0(float value);
+    void SetLookatYBlendOverride(float value);
     void SetDistanceBelowToBeginVerticalBlendSpeedRampUp(float distance);
     void HaltYTravel();
     bool UserMovingCamera() const;
     void PlayerLanded();
-    void fn_801ABF44();             // INFERRED: moves out of a wall between the focus actor and the camera, in the first update
+    void KeepOutOfWalls();             // INFERRED: moves out of a wall between the focus actor and the camera, in the first update
     void fn_801ACC84(float value);
 };
 

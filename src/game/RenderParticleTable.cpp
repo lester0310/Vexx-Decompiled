@@ -32,11 +32,11 @@ void __ct__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51
 void __dt__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(x_std::vector<RenderEntry>* self, int flags);
 void __dt__Q25x_std30list_i_Q25x_std12allocator_i__Fv(IntList* self, int flags);
 void __dt__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__Fv(x_std::vector<IndexEntry>* self, int flags);
-void fn_802372A8(x_std::vector<RenderEntry>* self, unsigned int count, const RenderEntry& value);
-void fn_80237330(x_std::vector<IndexEntry>* self, unsigned int count);
+void resize__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FUi15CRenderParticle(x_std::vector<RenderEntry>* self, unsigned int count, const RenderEntry& value);
+void reserve__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUi(x_std::vector<IndexEntry>* self, unsigned int count);
 void __as__11CStringHashFPCc(StringHash* self, const char* text);
-GeometryIterator fn_802363E4(void* self, const StringHash& key);
-GeometryIterator fn_80236290(void* self);
+GeometryIterator find__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRC11CStringHash(void* self, const StringHash& key);
+GeometryIterator end__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv(void* self);
 void SetGlobalRenderFlags__5CGameFUi(CGame* self, unsigned int flags);
 void ENG_SetGlobalAlpha__Ff(float alpha);
 void __builtin_delete(void* memory);
@@ -50,7 +50,7 @@ extern const char lbl_80265A70[] = "Filename not saved in release builds.";
 extern const char lbl_80265A98[] = "";
 SortEntry* SearchForAlternateHashPosition(CRenderParticleTable* self, SortEntry* place);
 
-int fn_800A57A8(const void* left, const void* right);
+int RenderTableQSortCompareFunction__FPCvPCv(const void* left, const void* right);
 void FreeSortArray__20CRenderParticleTableFv(CRenderParticleTable* self);
 void CreateSortArray__20CRenderParticleTableFi(CRenderParticleTable* self, int count);
 
@@ -157,7 +157,7 @@ void QuickSort__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, co
         ++place;
     }
     self->sortEnd = place;
-    x_qsort__FPCviiPFPCvPCv_i(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
+    x_qsort__FPCviiPFPCvPCv_i(self->sortArray, self->SortedCount(), sizeof(SortEntry), RenderTableQSortCompareFunction__FPCvPCv);
 }
 
 // QuickSortWithinTexture
@@ -178,7 +178,7 @@ void QuickSortWithinTexture__20CRenderParticleTableFRC7vector3(CRenderParticleTa
             ++place;
         }
         self->sortEnd = place;
-        x_qsort__FPCviiPFPCvPCv_i(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
+        x_qsort__FPCviiPFPCvPCv_i(self->sortArray, self->SortedCount(), sizeof(SortEntry), RenderTableQSortCompareFunction__FPCvPCv);
         entry = self->sortArray->entry;
         item->head = entry;
         for (place = self->sortArray + 1; place < self->sortEnd; ++place) {
@@ -215,7 +215,7 @@ void QuickSortWithinTextureAndBlendMode__20CRenderParticleTableFRC7vector3(CRend
                     mode = entry->flags & 7;
             }
             self->sortEnd = place;
-            x_qsort__FPCviiPFPCvPCv_i(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
+            x_qsort__FPCviiPFPCvPCv_i(self->sortArray, self->SortedCount(), sizeof(SortEntry), RenderTableQSortCompareFunction__FPCvPCv);
             RenderEntry* sorted = self->sortArray->entry;
             if (previous)
                 previous->next = sorted;
@@ -265,8 +265,8 @@ int Render3DLoad__20CRenderParticleTableFR15CRenderParticleRP9CGeometry(CRenderP
     void* geometries = &self->system->loader->geometries;
     StringHash key;
     __as__11CStringHashFPCc(&key, entry.particle->definition->geometryName);
-    GeometryIterator it = fn_802363E4(geometries, key);
-    if (fn_80236290(geometries) != it) {
+    GeometryIterator it = find__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRC11CStringHash(geometries, key);
+    if (end__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv(geometries) != it) {
         geometry = it.position->geometry;
         return 1;
     }
@@ -331,8 +331,8 @@ void __dt__20CRenderParticleTableFv(CRenderParticleTable* self, int flags) {
 void Initialise__20CRenderParticleTableFP15CParticleSystemi(CRenderParticleTable* self, CParticleSystem* system, int count) {
     Clear__20CRenderParticleTableFv(self);
     RenderEntry blank;
-    fn_802372A8(&self->entries, count, blank);
-    fn_80237330(&self->index, 128);
+    resize__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FUi15CRenderParticle(&self->entries, count, blank);
+    reserve__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUi(&self->index, 128);
     FreeSortArray__20CRenderParticleTableFv(self);
     CreateSortArray__20CRenderParticleTableFi(self, count);
     self->system = system;
@@ -381,7 +381,7 @@ void SortParticleRenderTable__20CRenderParticleTableFRC7vector3i(CRenderParticle
     }
 }
 
-int fn_800A57A8(const void* left, const void* right) {
+int RenderTableQSortCompareFunction__FPCvPCv(const void* left, const void* right) {
     float a = static_cast<const SortEntry*>(left)->distance;
     float b = static_cast<const SortEntry*>(right)->distance;
     if (a < b)

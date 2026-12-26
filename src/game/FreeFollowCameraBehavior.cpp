@@ -73,15 +73,15 @@ void push_back__Q25x_std32vector_f_Q25x_std12allocator_f__FRCf(DistanceList*, co
 void reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(DistanceList*, unsigned int);
 void clear__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(DistanceList*);
 void fn_8022F88C(DistanceList*, int) __asm__("__dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv");
-void fn_8020860C(BlockPool*, int size, int count);
-void fn_80208640(BlockPool*, int);
-void* fn_802086A8(BlockPool*);
-void fn_802087C0(BlockPool*, void*);
+void __ct__9BlockPoolFii(BlockPool*, int size, int count);
+void __dt__9BlockPoolFv(BlockPool*, int);
+void* Allocate__9BlockPoolFv(BlockPool*);
+void Free__9BlockPoolFPv(BlockPool*, void*);
 void GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(const vector3& a, const vector3& b, const vector3& c, PointList& points, int depth);
 PointList& GenerateGeodesicDomePoints__Fv();
-void fn_80214F74(int initialize, int priority);
-void fn_802155AC();
-void fn_802155D8();
+void __sinit_FreeFollowCameraBehavior_cpp(int initialize, int priority);
+void _GLOBAL__I_FreeFollowCameraBehavior_cpp();
+void _GLOBAL__D_FreeFollowCameraBehavior_cpp();
 }
 
 // Inline functions of the math library. INFERRED: their names
@@ -1287,14 +1287,14 @@ extern const char lbl_8028A94C[] = "Blocking on an async load for CRC=%x.\n";
 extern const float lbl_8028A974[] = {0.0f, 0.0f};
 
 // 0x80214F74: makes and destroys the globals above
-void fn_80214F74(int initialize, int priority) {
+void __sinit_FreeFollowCameraBehavior_cpp(int initialize, int priority) {
     if (priority == 65535) {
         if (initialize) {
             lbl_8031F4A4.init();
             lbl_8031F4B4.init();
-            fn_8020860C(&lbl_8031F4C4, 1824, 3);
+            __ct__9BlockPoolFii(&lbl_8031F4C4, 1824, 3);
         } else {
-            fn_80208640(&lbl_8031F4C4, 2);
+            __dt__9BlockPoolFv(&lbl_8031F4C4, 2);
             fn_8022F88C(&lbl_8031F4B4, 2);
             DestroyPoints(lbl_8031F4A4);
         }
@@ -1469,14 +1469,14 @@ extern const float lbl_8028AA04 = 0.0f;
 
 // 0x80215558: operator new
 // Name INFERRED (not recovered): describes what the code does.
-void* CFreeFollowCameraBehavior::operator new(unsigned int) { return fn_802086A8(&lbl_8031F4C4); }
+void* CFreeFollowCameraBehavior::operator new(unsigned int) { return Allocate__9BlockPoolFv(&lbl_8031F4C4); }
 
 // 0x80215580: operator delete
 // Name INFERRED (not recovered): describes what the code does.
-void CFreeFollowCameraBehavior::operator delete(void* memory) { fn_802087C0(&lbl_8031F4C4, memory); }
+void CFreeFollowCameraBehavior::operator delete(void* memory) { Free__9BlockPoolFPv(&lbl_8031F4C4, memory); }
 
 // 0x802155AC
-void fn_802155AC() { fn_80214F74(1, 65535); }
+void _GLOBAL__I_FreeFollowCameraBehavior_cpp() { __sinit_FreeFollowCameraBehavior_cpp(1, 65535); }
 
 // 0x802155D8
-void fn_802155D8() { fn_80214F74(0, 65535); }
+void _GLOBAL__D_FreeFollowCameraBehavior_cpp() { __sinit_FreeFollowCameraBehavior_cpp(0, 65535); }

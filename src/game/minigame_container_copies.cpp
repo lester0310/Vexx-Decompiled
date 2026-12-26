@@ -49,9 +49,10 @@ void push_back__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std
 
 void erase__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FUiUi(LinkedVector* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-void fn_80251FCC(LinkedVector* self, unsigned int count) { self->reserve(count); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void reserve__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FUi(LinkedVector* self, unsigned int count) { self->reserve(count); }
 
-x_std::vector<int>* fn_80252150(IntVector* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FRCQ25x_std42allocator_Q214CRecentVictims11CVictimInfo_(IntVector* self) { return self->init(); }
 
 void fn_80252178(LinkedVector* self) { erase__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FUiUi(self, 0, self->size()); }
 
@@ -82,12 +83,13 @@ void assign__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ21
 }
 
 }
+// Name INFERRED (not recovered): describes what the code does.
 TimedValue::TimedValue(int v, float t) : value(v), time(t), elapsed(lbl_8027D584), state(0) {}
 extern "C" {
 
-void fn_802524F0(ItemVector* self, const ItemVector::Item& value) {
+void push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction(ItemVector* self, const ItemVector::Item& value) {
     if (self->capacity <= self->last)
-        fn_8024EAC8(self, self->size() + 1);
+        reserve__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -105,7 +107,7 @@ DeleteObject fn_802525E8(DeletableObject** first, DeletableObject** last, Delete
     return action;
 }
 
-void fn_80252660(ItemVector* self, int flags) {
+void __dt__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(ItemVector* self, int flags) {
     clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
@@ -177,7 +179,7 @@ void Setup__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBe
 
 int Update__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFfP13CStateMachine(void*, StageActor* actor) {
     if (actor->level->player->word708) {
-        fn_801936B4(actor->held, 0);
+        SetMiniGameAI__13CPlayerObjectFP6CActor(actor->held, 0);
         actor->V55();
         actor->held = 0;
     }
@@ -202,7 +204,7 @@ void CStateHold::Setup(StageActor* actor) {
     StageActor* player = actor->level->player;
     if (player->V99(held))
         player->V106(held);
-    fn_801936B4(held, actor);
+    SetMiniGameAI__13CPlayerObjectFP6CActor(held, actor);
 }
 
 // Is the held actor gone, or replaced by the player?
@@ -214,7 +216,7 @@ static inline bool IsFinished(StageActor* held, StageActor* player) {
             SetHealth__6CActorFfii(held, 1, 1, lbl_8027D93C);
         }
         bool done = false;
-        if (fn_8019EA50(player))
+        if (GameIsOver__Q28MiniGame16CMiniGameRefereeFv(player))
             done = held == player->actor856;
         return done;
     }
@@ -230,7 +232,7 @@ int CStateHold::Update(float, StageActor* actor) {
     held->GetPhysics()->velocity.x = lbl_8027D93C;
     held->GetPhysics()->velocity.z = lbl_8027D93C;
     if (IsFinished(held, player)) {
-        fn_801936B4(actor->held, 0);
+        SetMiniGameAI__13CPlayerObjectFP6CActor(actor->held, 0);
         actor->V55();
         actor->held = 0;
     }
@@ -274,7 +276,7 @@ void Setup__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameRefer
         player->replaced[number] = GetMiniGameAI__13CPlayerObjectCFv(held);
         SetActive__6CActorFi(GetMiniGameAI__13CPlayerObjectCFv(held), 0);
     }
-    fn_801936B4(held, actor);
+    SetMiniGameAI__13CPlayerObjectFP6CActor(held, actor);
 }
 
 int Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFfP13CStateMachine(void*, StageActor* actor) {
@@ -284,14 +286,14 @@ int Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameRefer
     if (held->ModeId() != 30)
         held->V76(30);
     if (held->word2124) {
-        fn_801936B4(actor->held, 0);
+        SetMiniGameAI__13CPlayerObjectFP6CActor(actor->held, 0);
         actor->V55();
         StageActor* released = actor->held;
         StageActor* player = actor->level->player;
         int number = released->number;
         RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(released, 8192);
         if (player->replaced[number]) {
-            fn_801936B4(released, player->replaced[number]);
+            SetMiniGameAI__13CPlayerObjectFP6CActor(released, player->replaced[number]);
             SetActive__6CActorFi(GetMiniGameAI__13CPlayerObjectCFv(released), 1);
             player->replaced[number] = 0;
         }
@@ -302,7 +304,8 @@ int Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameRefer
 
 void Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine() {}
 
-void fn_80253248(int* first, int* last, const int& value) { Fill(first, last, value); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void fill_PP6CActor_P6CActor___5x_stdFPP6CActorPP6CActorRCP6CActor(int* first, int* last, const int& value) { Fill(first, last, value); }
 
 // Name INFERRED (not recovered): describes what the code does.
 void __dt__13CTextIteratorFv(RouteActor* self, int flags) {
@@ -380,19 +383,19 @@ void __dt__15CSkyColorSphereFv(TableActor* self, int flags) {
 
 void clear__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(x_std::vector<Item16>* self) { self->clear(); }
 
-void fn_8025377C(x_std::vector<Item16>* self, unsigned int index, unsigned int count, const Item16& value) { self->insert(index, count, value); }
+void insert__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__FUiUiRCQ257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus(x_std::vector<Item16>* self, unsigned int index, unsigned int count, const Item16& value) { self->insert(index, count, value); }
 
-void fn_80253B9C(x_std::vector<Item16>* self, unsigned int count, const Item16& value) {
+void resize__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__FUiQ257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus(x_std::vector<Item16>* self, unsigned int count, const Item16& value) {
     unsigned int length = self->size();
     if (count == 0)
         clear__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(self);
     else if (count > length)
-        fn_8025377C(self, length, count - length, value);
+        insert__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__FUiUiRCQ257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
 
-void fn_80253C18(Controls* self, Bindable* object) {
+void UpdateObject__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_CFP13CJinxedCamera(Controls* self, Bindable* object) {
     self->stopped = 0;
     if (object) {
         int i;
@@ -437,7 +440,7 @@ static inline bool UsesAxis(const Binding& binding) {
     return uses;
 }
 
-void fn_80253ECC(Controls* self, Bindable* object, float seconds) {
+void Update__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_FfP13CJinxedCamera(Controls* self, Bindable* object, float seconds) {
     int held = self->pad.Held();
     int pressed = self->pad.Pressed();
     int available = self->pad.Available();
@@ -477,7 +480,7 @@ void fn_80253ECC(Controls* self, Bindable* object, float seconds) {
         }
     }
     if (object)
-        fn_80253C18(self, object);
+        UpdateObject__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_CFP13CJinxedCamera(self, object);
 }
 
 void __dt__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(ItemVector* self, int flags) {
@@ -498,7 +501,7 @@ void SetActions__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_FPCQ
     else
         self->count = 0;
     EmptyState empty;
-    fn_80253B9C(&self->states, self->count, empty);
+    resize__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__FUiQ257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus(&self->states, self->count, empty);
     for (int i = 0; i < self->count; ++i) {
         BindingState& state = self->states.State(i);
         state.down = 0;

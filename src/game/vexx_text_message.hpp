@@ -73,9 +73,9 @@ public:
     virtual void Reset();             // 66: Reset__19CTextMessageHandlerFv
     virtual ~CTextMessageHandler();   // 91
 
-    void DeleteMessages();            // fn_801A0D74: those of its level
-    static void LoadButtons();        // fn_801A0F64
-    static void DeleteButtons();      // fn_801A2C04
+    void DeleteMessages();            // DeleteMessages__19CTextMessageHandlerFv: those of its level
+    static void LoadButtons();        // LoadButtons__19CTextMessageHandlerFv
+    static void DeleteButtons();      // DeleteButtons__19CTextMessageHandlerFv
     void Spawn(const char* text, color tint, CActor* listener, int needsButton, int isFast, int canBeSkipped, int hasPages, float duration, const color* corners);
     void SetPosition(float x, float y);
     void SetJoystickDoesNotNeedRestored();

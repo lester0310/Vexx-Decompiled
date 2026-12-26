@@ -8,16 +8,16 @@ struct VAGMEM;
 void GCNFreeSPUMemory(VAGMEM*);
 
 extern "C" {
-void fn_8023BEDC(int* part);
-void fn_8023BEE8(int* part);
+void __ct__11MorphPtr_i_Fv(int* part);
+void __ct__12MorphPtr_Uc_Fv(int* part);
 }
 struct MorphPart {
     int value;
-    MorphPart() { fn_8023BEDC(&value); }
+    MorphPart() { __ct__11MorphPtr_i_Fv(&value); }
 };
 struct MorphPart2 {
     int value;
-    MorphPart2() { fn_8023BEE8(&value); }
+    MorphPart2() { __ct__12MorphPtr_Uc_Fv(&value); }
 };
 
 inline void* operator new(unsigned int, void* place) { return place; }
@@ -28,7 +28,7 @@ inline void* operator new(unsigned int, void* place) { return place; }
 template class TResourceManager<CMorph>;  // for its class table
 
 extern "C" {
-void* fn_80143708(int, int, const char*, int);
+void* GCNAllocateSPUMemory__Fii(int, int, const char*, int);
 extern CMemoryManager* gResourceMemoryHeap;
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 CMorphResourceManager *gMorphResourceManager __attribute__((aligned(8))) = 0;
@@ -78,7 +78,7 @@ CPAKFileData* CMorphResourceManager::LoadAndParsePAKFile(char* path, unsigned in
 // Name INFERRED (not recovered): describes what the code does.
 bool CMorphResourceManager::CMorphPAKFileData::AllocateMemory(unsigned int size) {
     if (m_data == 0)
-        m_data = static_cast<char*>(fn_80143708((size + 31) & ~31, 0, "", 0));
+        m_data = static_cast<char*>(GCNAllocateSPUMemory__Fii((size + 31) & ~31, 0, "", 0));
     return m_data != 0;
 }
 

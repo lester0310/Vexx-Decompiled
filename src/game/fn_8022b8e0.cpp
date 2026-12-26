@@ -16,7 +16,8 @@ struct Color {
 
 extern "C" {
 // 0x8022B8E0: colour bytes to the 0-1 range
-Vec3 fn_8022B8E0(const Color* color) {
+// Name INFERRED (not recovered): describes what the code does.
+Vec3 ColorToVector__FRC5color(const Color* color) {
     return Vec3(color->red() / 255.0f, color->green() / 255.0f, color->blue() / 255.0f);
 }
 }

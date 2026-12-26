@@ -110,7 +110,7 @@ extern "C" {
 Vec3 BuildAngles__15CSchizoRotationFRC10quaternion(const float* quaternion);
 float x_frand__Fff(float low, float high);
 const float& maxFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
-const float& minFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& minFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 }
 
 // Holds a quaternion or angles; reading the angles converts it.

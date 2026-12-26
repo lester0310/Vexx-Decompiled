@@ -68,7 +68,7 @@ ActorType* FindType__14CActorTypeListCFPCc(ActorTypeList*, const char*);
 int AddActorInstances__6CLevelFPCcPC6CActor(CLevel*, const char*, const CActor*);
 void CParticleContainer_EnableParticleSystem(CParticleContainer*);
 void InitializeParticleSystem__18CParticleContainerFv(CParticleContainer*);               // CParticleContainer::InitializeParticleSystem
-void fn_800EC3FC(CPropTree*, CLevel*);
+void SetLevel__16CRenderOptimizerFP6CLevel(CPropTree*, CLevel*);
 void CProp_SetRenderPlacement(CProp*, CLevel*);
 void CProp_RemoveRenderPlacement(CProp*, CLevel*);
 void popProp(CLevelList<CProp*>*);
@@ -77,8 +77,8 @@ CCamera** find_PP7CCamera_P7CCamera___5x_stdFPP7CCameraPP7CCameraRCP7CCamera(CCa
 void push_back__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FRCP7CCamera(CLevelList<CCamera*>*, CCamera* const&);
 void eraseCamera(CLevelList<CCamera*>*, CCamera**);
 void clear__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv(CLevelList<CCamera*>*);
-CMicrophone** fn_80225C54(CMicrophone**, CMicrophone**, CMicrophone* const&);
-void fn_80225C88(CLevelList<CMicrophone*>*, CMicrophone* const&);
+CMicrophone** find_PP11CMicrophone_P11CMicrophone___5x_stdFPP11CMicrophonePP11CMicrophoneRCP11CMicrophone(CMicrophone**, CMicrophone**, CMicrophone* const&);
+void push_back__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FRCP11CMicrophone(CLevelList<CMicrophone*>*, CMicrophone* const&);
 void eraseMicrophone(CLevelList<CMicrophone*>*, CMicrophone**);
 void clear__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv(CLevelList<CMicrophone*>*);
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
@@ -156,8 +156,8 @@ inline void AddOneCamera(CLevel* level, CCamera* camera) {
 inline void AddOneMicrophone(CLevel* level, CMicrophone* microphone) {
     if (microphone) {
         CLevelList<CMicrophone*>& microphones = level->m_microphones;
-        if (fn_80225C54(microphones.first, microphones.last, microphone) == microphones.last)
-            fn_80225C88(&microphones, microphone);
+        if (find_PP11CMicrophone_P11CMicrophone___5x_stdFPP11CMicrophonePP11CMicrophoneRCP11CMicrophone(microphones.first, microphones.last, microphone) == microphones.last)
+            push_back__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FRCP11CMicrophone(&microphones, microphone);
     }
 }
 inline Region* FluidRegionAt(const CLevel* level, const vector3& position) {
@@ -229,7 +229,7 @@ void InitializeParticleSystem__6CLevelFv(CLevel* level) {
 void CLevel_SetupProps(CLevel* level) {
     CLevelList<CProp*>& props = level->m_props;
     if (props.last > props.first) {
-        fn_800EC3FC(level->m_propTree, level);
+        SetLevel__16CRenderOptimizerFP6CLevel(level->m_propTree, level);
         CProp** end = props.last;
         for (CProp** it = props.first; it != end;) {
             CProp* prop = *it++;
@@ -308,7 +308,7 @@ int RemoveMicrophone__6CLevelFP11CMicrophone(CLevel* level, CMicrophone* microph
     int removed = 0;
     if (microphone) {
         CLevelList<CMicrophone*>& microphones = level->m_microphones;
-        CMicrophone** found = fn_80225C54(microphones.first, microphones.last, microphone);
+        CMicrophone** found = find_PP11CMicrophone_P11CMicrophone___5x_stdFPP11CMicrophonePP11CMicrophoneRCP11CMicrophone(microphones.first, microphones.last, microphone);
         if (found != microphones.last) {
             removed = 1;
             eraseMicrophone(&microphones, found);
@@ -378,7 +378,7 @@ void DoNotUpdate__6CLevelFv(CLevel* level) { level->m_updateTime = lbl_8025A494;
 void CLevel_UpdateIncrementalLoad() {}
 
 // CLevel::DoNotUpdateActor
-void fn_80050F94(CLevel* level, CActor* actor) {
+void DoNotUpdateActor__6CLevelFR6CActor(CLevel* level, CActor* actor) {
     if (actor->level == level) {
         actor->updateIndex = 0;
         actor->SetUpdating(0);
@@ -432,7 +432,7 @@ int RenderProps__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
 }
 
 // CLevel::DoNotRenderActor
-void fn_8005124C(CLevel*, CActor* actor) {
+void DoNotRenderActor__6CLevelFR6CActor(CLevel*, CActor* actor) {
     actor->renderIndex = 0;
     actor->SetRendering(0);
 }
@@ -622,7 +622,8 @@ void ActivateRumble__6CLevelFffffP6CActor(CLevel* level, CActor* actor, float a,
     ActivateRumble__6CLevelFffffRC7vector3(level, a, b, c, d, actor->position);
 }
 
-void fn_80051CC4(CLevel*, int player, float strength) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void ActivateRumble__6CLevelFiff(CLevel*, int player, float strength) {
     GameClock* clock = _g_Game->clock;
     if (!(clock->stopped & (1 << player)))
         RumblePlay__13CInputManagerFiiff(player, 0, clock->scale * clock->seconds * strength);

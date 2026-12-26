@@ -37,11 +37,11 @@ CPS2FogManager::CPS2FogManager() {
     vectors[1].Zero();
     vectors[2].Zero();
     vectors[3].Zero();
-    fn_80014604(0);
-    fn_80014668(2);
-    fn_800146B8(fogColor);
-    fn_80014744(start);
-    fn_80014794(end);
+    ENG_SetFogEnable__Fi(0);
+    ENG_SetFogMode__Fi(2);
+    ENG_SetFogColor__F5color(fogColor);
+    ENG_SetFogStart__Ff(start);
+    ENG_SetFogEnd__Ff(end);
 }
 
 // 0x802042F8 (368 bytes)
@@ -53,7 +53,7 @@ void CPS2FogManager::SetColor(color c) {
         *(packed_color*)&fogColor = Pack(lbl_8030AA38.fogColor);
     else
         fogColor = c;
-    fn_800146B8(fogColor);
+    ENG_SetFogColor__F5color(fogColor);
 }
 
 // 0x80204468 (48 bytes)
@@ -62,7 +62,7 @@ CPS2FogManager::~CPS2FogManager() {}
 // 0x80204498 (112 bytes)
 void CPS2FogManager::Activate() {
     if (IsActive()) {
-        fn_80014604(1);
+        ENG_SetFogEnable__Fi(1);
         enabled = 1;
     } else {
         Deactivate();
@@ -71,7 +71,7 @@ void CPS2FogManager::Activate() {
 
 // 0x80204508 (56 bytes)
 void CPS2FogManager::Deactivate() {
-    fn_80014604(0);
+    ENG_SetFogEnable__Fi(0);
     enabled = 0;
 }
 
@@ -98,8 +98,8 @@ void CPS2FogManager::SetRange(float start_, float end_, float density_) {
         density = density_;
     }
     scale = start != end ? 1.0f / (end - start) : 0.0f;
-    fn_80014744(start);
-    fn_80014794(AdjustedEnd(start, end, density));
+    ENG_SetFogStart__Ff(start);
+    ENG_SetFogEnd__Ff(AdjustedEnd(start, end, density));
 }
 
 // 0x80204658 (4 bytes)

@@ -59,9 +59,9 @@ int x_strcmp__FPCcT0(const char*, const char*);
 float x_frand__Fff(float low, float high);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 void fill_Pf_f___5x_stdFPfPfRCf(float* first, float* last, const float& value);             // x_std::fill
-void fn_80253248(CActor** first, CActor** last, CActor* const& value);       // x_std::fill
+void fill_PP6CActor_P6CActor___5x_stdFPP6CActorPP6CActorRCP6CActor(CActor** first, CActor** last, CActor* const& value);       // x_std::fill
 void clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(VectorOf<CBaseVexxAI::CStep>*);                             // clear
-void fn_8019FF84(int construct, int priority);
+void __sinit_RingsGameReferee_cpp(int construct, int priority);
 }
 
 // The causes of link events and the names of actors
@@ -120,8 +120,8 @@ CRingsGameReferee::CRingsGameReferee() : CMiniGameReferee(3) {
     m_ringsAreGone = 0;
     m_wraithHeart = 0;
     fill_Pf_f___5x_stdFPfPfRCf(m_timeOut, m_timeOut + 4, -1.0f);
-    fn_80253248(m_points, m_points + 6, 0);
-    fn_80253248(m_goals, m_goals + 4, 0);
+    fill_PP6CActor_P6CActor___5x_stdFPP6CActorPP6CActorRCP6CActor(m_points, m_points + 6, 0);
+    fill_PP6CActor_P6CActor___5x_stdFPP6CActorPP6CActorRCP6CActor(m_goals, m_goals + 4, 0);
 }
 
 static const char* POINT_1_NAME = "VexxPoint1";
@@ -204,9 +204,9 @@ void CRingsGameReferee::Update(float time) {
                 if (player == m_vexx)
                     m_shadow->SetRendered(1);
                 m_timeOut[number] = -1.0f;
-                fn_8019EAC8(player);
-                fn_8019EC60(player);
-                int rings = fn_8019ECF0(player);
+                RespawnPlayer(player);
+                TakeAwayControlWhileFalling(player);
+                int rings = GetScore(player);
                 SetHistory(MinigameHistory__13ResourceNames, number + 30, rings);
             }
         } else {
@@ -398,9 +398,10 @@ static inline float Absolute(float value) {
 }
 
 // 0x8019FE00 (388 bytes): the goal of the opponent until it is there, and then the point that is near and ahead.
-CActor* CRingsGameReferee::fn_8019FE00(CStateMachine* opponent) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+CActor* CRingsGameReferee::ChooseGoal(CStateMachine* opponent) {
     CActor* body = opponent->m_body;
-    CActor* goal = fn_801A046C(opponent);
+    CActor* goal = GetGoal(opponent);
     if (goal) {
         if (!(DistanceSquared(body->m_position, goal->m_position) < 1.0f))
             return goal;
@@ -434,7 +435,7 @@ extern "C" {
 extern const char lbl_8027DBCC[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x8019FF84 (40 bytes)
-void fn_8019FF84(int construct, int priority) {
+void __sinit_RingsGameReferee_cpp(int construct, int priority) {
     if (priority == 65535 && construct)
         staticObject.m_value = 0;
 }
@@ -489,9 +490,9 @@ void CRingsGameReferee::NotifyOfPlayerCollision(CPlayerObject* player, CActor* o
 // 0x801A0220 (176 bytes): the player gets the ring.
 void CRingsGameReferee::HandleRingCollision(CPlayerObject* player, CActor* ring) {
     int number = player->m_playerIndex;
-    fn_8019ED04(player, 1);
+    AddToScore(player, 1);
     --m_ringCount;
-    int rings = fn_8019ECF0(player);
+    int rings = GetScore(player);
     SetHistory(MinigameHistory__13ResourceNames, number + 30, rings);
     ring->End();
 }
@@ -499,7 +500,7 @@ void CRingsGameReferee::HandleRingCollision(CPlayerObject* player, CActor* ring)
 // 0x801A02D0 (192 bytes): loses a part of the rings, but at least one.
 void CRingsGameReferee::ScatterPlayerRings(CPlayerObject* player, float percent) {
     if (percent > 0.0f) {
-        int rings = fn_8019ECF0(player);
+        int rings = GetScore(player);
         if (rings > 0) {
             int lost = (int)((float)rings * percent / 100.0f);
             if (lost > rings)
@@ -514,17 +515,19 @@ void CRingsGameReferee::ScatterPlayerRings(CPlayerObject* player, float percent)
 // 0x801A0390 (172 bytes)
 void CRingsGameReferee::PlayerLosesRings(CPlayerObject* player, int count) {
     int number = player->m_playerIndex;
-    fn_8019ED04(player, -count);
-    int rings = fn_8019ECF0(player);
+    AddToScore(player, -count);
+    int rings = GetScore(player);
     SetHistory(MinigameHistory__13ResourceNames, number + 30, rings);
     for (int i = 0; i < count; i++)
         SpawnRing(player);
 }
 
 // 0x801A043C - 0x801A049C
-CActor* CRingsGameReferee::fn_801A043C(CActor* player) { return m_closest[static_cast<CPlayerObject*>(player)->m_playerIndex]; }
-CActor* CRingsGameReferee::fn_801A046C(CStateMachine* opponent) { return m_goals[static_cast<CPlayerObject*>(opponent->m_body)->m_playerIndex]; }
-void CRingsGameReferee::fn_801A0484(CStateMachine* opponent, CActor* point) {
+CActor* CRingsGameReferee::GetRingClosestToPlayer(CActor* player) { return m_closest[static_cast<CPlayerObject*>(player)->m_playerIndex]; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+CActor* CRingsGameReferee::GetGoal(CStateMachine* opponent) { return m_goals[static_cast<CPlayerObject*>(opponent->m_body)->m_playerIndex]; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CRingsGameReferee::SetGoal(CStateMachine* opponent, CActor* point) {
     m_goals[static_cast<CPlayerObject*>(opponent->m_body)->m_playerIndex] = point;
 }
 
@@ -553,4 +556,4 @@ void CSubtractRingPickup::HandleCollisionToActor(CActor& other, CCollision& coll
 }
 
 // 0x801A05EC (44 bytes): the static initializer
-extern "C" void fn_801A05EC() { fn_8019FF84(1, 65535); }
+extern "C" void _GLOBAL__I_RingsGameReferee_cpp() { __sinit_RingsGameReferee_cpp(1, 65535); }

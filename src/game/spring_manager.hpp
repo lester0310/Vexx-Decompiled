@@ -20,7 +20,7 @@ public:
     CSpringSystem();
     ~CSpringSystem();
     void BuildChain(int count);
-    void CreateSprings() __asm__("fn_800EE864");  // INFERRED: the name
+    void CreateSprings() __asm__("CreateSpringsForChain__13CSpringSystemFv");  // INFERRED: the name
     void ResetForces();
     void Update(float time);
 

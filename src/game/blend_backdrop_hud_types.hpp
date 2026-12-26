@@ -105,7 +105,7 @@ struct BlockPool {
 };
 
 extern "C" {
-void* fn_802086D0(BlockPool* self, const char* tag, int detail);
+void* Allocate__9BlockPoolFPCci(BlockPool* self, const char* tag, int detail);
 }
 
 

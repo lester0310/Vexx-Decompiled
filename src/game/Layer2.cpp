@@ -23,9 +23,9 @@ extern const float lbl_80272898;    // 0.5
 extern const float lbl_8027289C;    // 0.0
 int _NewItem[3];                    // static object of LoadAudioObject: the memory of an ItemInstancePair, without its constructor
 int lbl_8030B3D8;                   // is _NewItem constructed?
-int fn_80152B44(void (*)());        // atexit
+int atexit(void (*)());        // atexit
 void fn_80147814();
-void fn_801473B8(int, int);
+void __sinit_Layer2_cpp(int, int);
 }
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
@@ -295,7 +295,7 @@ int AudioDriver::LoadAudioObject(unsigned int id, AudioInstance** result, AudioI
     if (!lbl_8030B3D8) {
         reinterpret_cast<ItemInstancePair*>(_NewItem)->Set(AUDIO_FAILED, 0, 0);
         lbl_8030B3D8 = 1;
-        fn_80152B44(fn_80147814);
+        atexit(fn_80147814);
     }
     const char* table = cache;
     *result = 0;
@@ -909,7 +909,7 @@ void AudioDriver::AudioInstance_RequestPriorityService(const DiskRequest& reques
 }
 
 // 0x801473B8 (48 bytes): static initializer of m_FrameTime
-void fn_801473B8(int initialize, int priority) {
+void __sinit_Layer2_cpp(int initialize, int priority) {
     if (priority == 0xFFFF && initialize) {
         AudioDriver::m_FrameTime.seconds = 0;
         AudioDriver::m_FrameTime.milliseconds = 0;
@@ -937,6 +937,7 @@ void AudioDriver::ResumeAll() {
 }
 
 // 0x801474B0 (40 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void AudioDriver::AbortAtOnce() { Abort(lbl_80272898); }
 
 // 0x801474D8 (152 bytes)
@@ -1130,10 +1131,10 @@ int AudioDriver::CheckStream(int id) {
 }
 
 // 0x80147D2C (44 bytes): global constructors
-void fn_80147D2C() { fn_801473B8(1, 0xFFFF); }
+void _GLOBAL__I_Layer2_cpp() { __sinit_Layer2_cpp(1, 0xFFFF); }
 
 // 0x80147D58 (44 bytes): global destructors
-void fn_80147D58() { fn_801473B8(0, 0xFFFF); }
+void _GLOBAL__D_Layer2_cpp() { __sinit_Layer2_cpp(0, 0xFFFF); }
 
 // The constants of this file. The types of those that nothing reads are INFERRED.
 extern "C" {

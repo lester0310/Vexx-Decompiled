@@ -54,7 +54,7 @@ struct CRotation : quaternion {
     CRotation(const matrix4& matrix) { SetMatrix(matrix); }
     void Conjugate() { w = -w; }
     void SetAngles(const radian3& angles) __asm__("__ct__10quaternionFRC7radian3");
-    void SetMatrix(const matrix4& matrix) __asm__("fn_802455A8");
+    void SetMatrix(const matrix4& matrix) __asm__("SetMatrix__10quaternionFRC7matrix4");
 };
 inline CRotation operator*(const quaternion& a, const quaternion& b) {
     CRotation product;

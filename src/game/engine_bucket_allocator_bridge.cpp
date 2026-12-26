@@ -99,7 +99,8 @@ int* front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite
 
 void pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(x_std::list<int>* self) { self->pop_front(); }
 
-Pair* fn_8024FB5C(const Pair* first, const Pair* last, Pair* to) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+Pair* copy_PCQ29CPowerBar5CGain_PQ29CPowerBar5CGain___5x_stdFPCQ29CPowerBar5CGainPCQ29CPowerBar5CGainPQ29CPowerBar5CGain(const Pair* first, const Pair* last, Pair* to) {
     while (first != last) {
         *to = *first;
         ++first;
@@ -108,7 +109,8 @@ Pair* fn_8024FB5C(const Pair* first, const Pair* last, Pair* to) {
     return to;
 }
 
-Pair* fn_8024FB8C(const Pair* first, const Pair* last, Pair* to) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+Pair* copy_backward_PCQ29CPowerBar5CGain_PQ29CPowerBar5CGain___5x_stdFPCQ29CPowerBar5CGainPCQ29CPowerBar5CGainPQ29CPowerBar5CGain(const Pair* first, const Pair* last, Pair* to) {
     while (first != last)
         *--to = *--last;
     return to;

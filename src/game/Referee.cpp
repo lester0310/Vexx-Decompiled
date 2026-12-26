@@ -88,8 +88,8 @@ void FirstActorByName__10CActorTreeCFPCc(FoundActor* found, const CActorTree*, c
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void* object, const CProperty* properties);
 void fn_802256C0(CActorTree::CIterator*);  // the next actor
 CJoystick* Joystick__6CActorFv(CActor*);
-void fn_801933F0(CPlayerObject*, int number);
-void fn_801936B4(CPlayerObject*, CActor* ai);  // sets m_miniGameAI
+void SetPlayerNumber__13CPlayerObjectFi(CPlayerObject*, int number);
+void SetMiniGameAI__13CPlayerObjectFP6CActor(CPlayerObject*, CActor* ai);  // sets m_miniGameAI
 int x_strcmp__FPCcT0(const char*, const char*);
 float x_1oversqrt__Ff(float);
 void x_format__Q25x_std6stringFPCce(void*, const char* format, ...);
@@ -97,7 +97,7 @@ void Delete__Q25x_std6stringFv(void*);
 void PointToScreen__4viewQ24view6systemRC7vector3R7vector3(const CCameraView*, int system, const vector3& point, vector3& screen);
 void GetSize__5CFontCFPCcRfRf(const CFont*, const char* text, float& width, float& height);
 void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(const CFont*, const char* text, const PrintParameters&);
-void fn_8019E710(int construct, int priority);
+void __sinit_Referee_cpp(int construct, int priority);
 }
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031E774).
@@ -279,7 +279,7 @@ void CMiniGameReferee::Setup() {
         CJinxedMiniGameAI* ai = static_cast<CJinxedMiniGameAI*>(SpawnAI());
         ai->SetPosition(points[i]->m_position);
         ai->m_body = shadow;
-        fn_801936B4(static_cast<CPlayerObject*>(shadow), ai);
+        SetMiniGameAI__13CPlayerObjectFP6CActor(static_cast<CPlayerObject*>(shadow), ai);
         ai->MoveTo(m_position);
         m_level->SpawnActor(ai, 0);
     }
@@ -299,11 +299,11 @@ void CMiniGameReferee::Setup() {
     for (i = 0; i < m_lastPlayer + 1; i++) {
         CPlayerObject* player = PlayerOf(m_level, i);
         if (!HasOpponent(player)) {
-            fn_801933F0(player, number);
+            SetPlayerNumber__13CPlayerObjectFi(player, number);
             CWaitForRoundStartAI* ai = new CWaitForRoundStartAI(player);
             m_level->SpawnActor(ai, 0);
             ai->StartAI();
-            fn_801936B4(player, ai);
+            SetMiniGameAI__13CPlayerObjectFP6CActor(player, ai);
             ai->MoveTo(m_position);
             player->m_oldParts |= 2;
             player->m_rotation.EditAngles().y += player->YawTo(m_position);
@@ -352,7 +352,7 @@ void CMiniGameReferee::Update(float time) {
         if (!HasActorFallenOutOfArena(player)) {
             m_activePlayers[m_activeCount++] = player;
             m_outTime[number] = -1.0f;
-        } else if (fn_8019EA50()) {
+        } else if (GameIsOver()) {
             if (m_outTime[number] < 0.0f)
                 m_outTime[number] = 0.0f;
             m_outTime[number] += time;
@@ -362,7 +362,7 @@ void CMiniGameReferee::Update(float time) {
                 CWaitForRespawnAI* ai = new CWaitForRespawnAI(player);
                 m_level->SpawnActor(ai, 0);
                 ai->StartAI();
-                fn_801936B4(player, ai);
+                SetMiniGameAI__13CPlayerObjectFP6CActor(player, ai);
                 if (previous) {
                     int number = player->m_playerIndex;
                     previous->End();
@@ -386,12 +386,12 @@ struct ScoreText {
 // 0x8019D7F4 (228 bytes): the score above each player
 void CMiniGameReferee::Render() {
     CActor::Render();
-    if (m_isPlaying && !fn_8019EA50()) {
+    if (m_isPlaying && !GameIsOver()) {
         for (int i = 0; i < m_lastPlayer + 1; ++i) {
             CActor* player = m_level->Player(i);
             if (player->m_isActive) {
                 ScoreText text;
-                x_format__Q25x_std6stringFPCce(&text, "%d", fn_8019ECF0(player));
+                x_format__Q25x_std6stringFPCce(&text, "%d", GetScore(player));
                 RenderTextOverActor(player, text.m_text);
             }
         }
@@ -404,18 +404,18 @@ extern const char lbl_8027D8A0[] = "nextround";
 }
 
 // 0x8019D8D8 (316 bytes)
-void CMiniGameReferee::fn_8019D8D8() {
+void CMiniGameReferee::AssignRanks() {
     CPlayerObject* best = 0;
     int highest = 0;
     int count = m_playerCount;
-    int own = fn_8019ECF0(m_vexx);
+    int own = GetScore(m_vexx);
     int i;
     CPlayerObject* player;
     int score;
     for (i = 0; i < count; i++) {
         player = m_players[i];
         if (HasOpponent(player)) {
-            score = fn_8019ECF0(player);
+            score = GetScore(player);
             if (best == 0 || score > highest) {
                 highest = score;
                 best = player;
@@ -427,7 +427,7 @@ void CMiniGameReferee::fn_8019D8D8() {
     for (i = 0; i < count; i++) {
         player = m_players[i];
         if (HasOpponent(player)) {
-            score = fn_8019ECF0(player);
+            score = GetScore(player);
             if (worst == 0 || score < lowest) {
                 lowest = score;
                 worst = player;
@@ -515,7 +515,7 @@ int CMiniGameReferee::NotifyOfPlayerDamage(CPlayerObject* player, float damage, 
         }
     }
     if (IsControlled(player) && !handled)
-        OpponentOf(player)->fn_801F0798(source);
+        OpponentOf(player)->HandleDamage(source);
     return handled;
 }
 
@@ -593,7 +593,7 @@ static const char* PLAYER_LOST_CAUSE_NAME = "PlayerLost";
 // 0x8019E2FC (704 bytes): writes the result, and stops all players.
 void CStateEndRound::Setup(CStateMachine* machine) {
     CMiniGameReferee* referee = static_cast<CMiniGameReferee*>(machine);
-    referee->fn_8019D8D8();
+    referee->AssignRanks();
     CActor* worst = referee->m_worst;
     CActor* best = referee->m_best;
     referee->m_shadow->SetRendered(0);
@@ -620,7 +620,7 @@ void CStateEndRound::Setup(CStateMachine* machine) {
         CWaitForRespawnAI* ai = new CWaitForRespawnAI(player);
         referee->m_level->SpawnActor(ai, 0);
         ai->StartAI();
-        fn_801936B4(player, ai);
+        SetMiniGameAI__13CPlayerObjectFP6CActor(player, ai);
         if (previous) {
             int number = player->m_playerIndex;
             previous->End();
@@ -659,7 +659,7 @@ extern "C" {
 extern const char lbl_8027D8F0[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x8019E710 (40 bytes)
-void fn_8019E710(int construct, int priority) {
+void __sinit_Referee_cpp(int construct, int priority) {
     if (priority == 65535 && construct)
         staticObject.m_value = 0;
 }
@@ -723,7 +723,8 @@ void CMiniGameReferee::HandleHey(CActor& caller, CActor* other, const char* mess
 int CMiniGameReferee::RoundOver() { return IsRoundOver(this); }
 
 // 0x8019EA50 (120 bytes)
-int CMiniGameReferee::fn_8019EA50() {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int CMiniGameReferee::GameIsOver() {
     int isLast = 0;
     if (IsRoundOver(this) && m_playerCount <= 2)
         isLast = 1;
@@ -731,7 +732,8 @@ int CMiniGameReferee::fn_8019EA50() {
 }
 
 // 0x8019EAC8 (128 bytes): back into the arena, from above
-int CMiniGameReferee::fn_8019EAC8(CPlayerObject* player) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int CMiniGameReferee::RespawnPlayer(CPlayerObject* player) {
     vector3 position = HasOpponent(player) ? player->m_miniGameAI->m_position : player->m_startPosition;
     position.y += 5.0f;
     player->SetPosition(position);
@@ -741,7 +743,7 @@ int CMiniGameReferee::fn_8019EAC8(CPlayerObject* player) {
 // 0x8019EB48 (84 bytes)
 void CMiniGameReferee::NotifyOfPlayerCollision(CPlayerObject* player, CActor* other) {
     if (HasOpponent(player))
-        OpponentOf(player)->fn_801F0828(other);
+        OpponentOf(player)->HandleCollision(other);
 }
 
 // 0x8019EB9C (8 bytes)
@@ -758,24 +760,27 @@ int CMiniGameReferee::NoCollisionWith(const CPlayerObject* player, const CActor*
 // 0x8019EC00 (84 bytes)
 void CMiniGameReferee::NotifyOfAttackToOtherPlayer(CPlayerObject* player, float, int, CPlayerObject* other) {
     if (HasOpponent(player))
-        OpponentOf(player)->fn_801F07E0(other);
+        OpponentOf(player)->HandleSuccessfulAttack(other);
 }
 
 // 0x8019EC54 (12 bytes): nobody loses health.
 float CMiniGameReferee::DamageMultiplier(const CActor*) const { return 0.0f; }
 
 // 0x8019EC60 (144 bytes)
-void* CMiniGameReferee::fn_8019EC60(CPlayerObject* player) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void* CMiniGameReferee::TakeAwayControlWhileFalling(CPlayerObject* player) {
     CNoControlWhileFallingAI* ai = new CNoControlWhileFallingAI(player);
     m_level->SpawnActor(ai, 0);
     ai->StartAI();
-    fn_801936B4(player, ai);
+    SetMiniGameAI__13CPlayerObjectFP6CActor(player, ai);
     return ai;
 }
 
 // 0x8019ECF0 (20 bytes) and 0x8019ED04 (28 bytes)
-int CMiniGameReferee::fn_8019ECF0(CActor* player) { return m_scores[static_cast<CPlayerObject*>(player)->m_playerIndex]; }
-void CMiniGameReferee::fn_8019ED04(CPlayerObject* player, int points) { m_scores[player->m_playerIndex] += points; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int CMiniGameReferee::GetScore(CActor* player) { return m_scores[static_cast<CPlayerObject*>(player)->m_playerIndex]; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CMiniGameReferee::AddToScore(CPlayerObject* player, int points) { m_scores[player->m_playerIndex] += points; }
 
 static inline int ModeIn(const CActor* actor) {
     return actor->m_mode.IsNull() ? 0 : actor->m_mode->m_current;
@@ -839,4 +844,4 @@ void CStateEndGame::Exit(CStateMachine*) {}
 }
 
 // 0x8019EF5C (44 bytes): the static initializer
-extern "C" void fn_8019EF5C() { fn_8019E710(1, 65535); }
+extern "C" void _GLOBAL__I_Referee_cpp() { __sinit_Referee_cpp(1, 65535); }

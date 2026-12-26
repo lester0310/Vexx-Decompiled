@@ -99,6 +99,7 @@ inline void CParticle::DePro_UpdateDebugAndProfileInfo() {}
 
 inline int CParticle::DePro_GetTypeOfParticle() { return 1; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::Virtual64(int*, int* particles, int*, int*) { ++*particles; }
 
 inline void CParticle::Validate() {}

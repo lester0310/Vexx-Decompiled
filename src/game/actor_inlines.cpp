@@ -89,13 +89,13 @@ PointerVector* __ct__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allo
 
 extern "C" {
 // 0x8023F1C8 (172 bytes)
-void fn_8023E4CC(StringPairs* self, unsigned int index, unsigned int count, const StringPair& value);
+void insert__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUiRC25CAnimationStreamFileNames(StringPairs* self, unsigned int index, unsigned int count, const StringPair& value);
 void fn_8023F1C8(StringPairs* self, unsigned int count, StringPair value) {
     unsigned int length = self->size();
     if (count == 0)
         erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(reinterpret_cast<Vector8*>(self), 0, length);
     else if (count > length)
-        fn_8023E4CC(self, length, count - length, value);
+        insert__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUiRC25CAnimationStreamFileNames(self, length, count - length, value);
     else if (count < length)
         erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(reinterpret_cast<Vector8*>(self), count, length - count);
 }
@@ -104,7 +104,8 @@ void fn_8023F1C8(StringPairs* self, unsigned int count, StringPair value) {
 extern "C" {
 // 0x8023F274 (140 bytes)
 // The three bytes of a color as fractions
-Color3 fn_8023F274(unsigned int color) {
+// Name INFERRED (not recovered): describes what the code does.
+Color3 __ct__7fcolor3F5color(unsigned int color) {
     return Color3((color & 0xFF) / 255.0f, ((color >> 8) & 0xFF) / 255.0f, ((color >> 16) & 0xFF) / 255.0f);
 }
 }

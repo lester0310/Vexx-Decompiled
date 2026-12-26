@@ -1,7 +1,7 @@
 #include "game/stl_containers.hpp"
 
 extern "C" {
-x_std::list<int>::iterator fn_8022339C(x_std::list<int>* self) { return x_std::list<int>::iterator(self->root.previous); }
+x_std::list<int>::iterator rbegin__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv(x_std::list<int>* self) { return x_std::list<int>::iterator(self->root.previous); }
 
 void UNREF__FRCPCc() {}
 
@@ -30,7 +30,7 @@ void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(void* data, int flags) {
         __builtin_delete(self);
 }
 
-void fn_8022365C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
+void insert__Q25x_std32vector_i_Q25x_std12allocator_i__FUiUiRCi(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
     self->insert(index, count, value);
 }
 
@@ -39,7 +39,7 @@ void fn_802239A4(x_std::vector<int>* self, unsigned int count, int value) {
     if (count == 0)
         self->erase(0, length);
     else if (count > length)
-        fn_8022365C(self, length, count - length, value);
+        insert__Q25x_std32vector_i_Q25x_std12allocator_i__FUiUiRCi(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -50,9 +50,10 @@ void __dt__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__Fv(x_std:
         __builtin_delete(self);
 }
 
-void fn_80223AE4(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-bool fn_80223C08(int* self, int value) {
+// Name INFERRED (not recovered): describes what the code does.
+bool LimitTo__13CHistoryValueFi(int* self, int value) {
     bool changed;
     if (*self > value) {
         *self = value;
@@ -67,9 +68,9 @@ x_std::vector<int>* __ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_
 
 x_std::vector<int>* __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_80223C78(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__FRCP8CHistory(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_80223AE4(self, self->size() + 1);
+        reserve__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -77,9 +78,9 @@ x_std::vector<int>* __ct__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHis
 
 void pop_back__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
-DEFINE_RESOURCE_UNLOAD(Unload__40TResourceManager_Q25Morph12CMorphStream_FUi, fn_802219D0, destroyResource52)
+DEFINE_RESOURCE_UNLOAD(Unload__40TResourceManager_Q25Morph12CMorphStream_FUi, WaitForCompletion__40TResourceManager_Q25Morph12CMorphStream_FUi, destroyResource52)
 
-void fn_0x80223F20(x_std::vector<InlineHandle>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+void erase__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FUiUi(x_std::vector<InlineHandle>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
 void __dt__Q25x_std68vector_Q26CLevel9CMenuInfo_Q25x_std30allocator_Q26CLevel9CMenuInfo__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
@@ -131,7 +132,7 @@ void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>
 
 void reserve__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80224984(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void reserve__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
@@ -152,7 +153,7 @@ void fn_80225038(x_std::vector<int>* self, unsigned int count, const int& source
         self->erase(count, length - count);
 }
 
-void fn_802250E0(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
+void insert__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUiUiRCP6CActor(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
     self->insert(index, count, value);
 }
 
@@ -165,7 +166,8 @@ void Add__20CActorList_7CRegion_FP7CRegion(x_std::list<ActorLink>* self, ActorLi
 
 void reserve__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUi(x_std::vector<ActorRecord>* self, unsigned int count) { self->reserve(count); }
 
-float fn_802256B8(const float* self) { return self[5]; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+float Distance__10CCollisionCFv(const float* self) { return self[5]; }
 
 State** fn_802256C0(State** self) {
     *self = (*self)->next;

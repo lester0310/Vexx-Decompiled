@@ -99,7 +99,7 @@ int _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsL
 CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc(CArgsLink* self, unsigned int index, int argument, signed char flag);
 CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFv(CArgsLink* self);
 CMesh* LoadMesh__24CGeometryResourceManagerFP3IffiSc(Iff* iff, int argument, signed char flag);
-void fn_800AA970(unsigned int index, void* handle, int bytes);
+void MeshIsLoaded__24CGeometryResourceManagerFUiPvi(unsigned int index, void* handle, int bytes);
 }
 
 // 0x800AA664 (604 bytes): AsyncCallback__24CGeometryResourceManagerFPCvUiPv
@@ -138,7 +138,7 @@ void CGeometryResourceManager::AsyncCallback(const void* data, unsigned int size
     if (resource->mesh == 0)
         gGeometryResourceManager->SetLoadedStatus(reinterpret_cast<unsigned int>(index), reinterpret_cast<unsigned int>(handle), bytes);
     else
-        SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(resource->mesh, fn_800AA970, reinterpret_cast<unsigned int>(index), handle, bytes);
+        SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(resource->mesh, MeshIsLoaded__24CGeometryResourceManagerFUiPvi, reinterpret_cast<unsigned int>(index), handle, bytes);
 }
 
 // 0x800AA8C0 (88 bytes)
@@ -156,7 +156,8 @@ void CGeometryResourceManager::Remove() {
 
 extern "C" {
 // 0x800AA970 (60 bytes): the mesh of an entry is ready
-void fn_800AA970(unsigned int index, void* handle, int bytes) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void MeshIsLoaded__24CGeometryResourceManagerFUiPvi(unsigned int index, void* handle, int bytes) {
     gGeometryResourceManager->SetLoadedStatus(index, reinterpret_cast<unsigned int>(handle), bytes);
 }
 

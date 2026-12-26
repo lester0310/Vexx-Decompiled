@@ -47,7 +47,7 @@ void AiTarget_Set(AiTarget*, AiBody*) __asm__("link__t8safe_ptr1Z6CActorP6CActor
 // A step of an opponent: what it does and for how long.
 struct AiStep {
     int words[4];
-    AiStep(int kind, float seconds) __asm__("fn_802524CC");
+    AiStep(int kind, float seconds) __asm__("__ct__Q211CBaseVexxAI14AIPlayerActionFif");
 };
 struct AiSteps {
     int unknown0;
@@ -58,7 +58,7 @@ struct AiSteps {
     bool HasSteps() const { return size() != 0; }
 };
 extern "C" {
-void AiSteps_Add(AiSteps*, const AiStep&) __asm__("fn_802524F0");
+void AiSteps_Add(AiSteps*, const AiStep&) __asm__("push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction");
 void AiSteps_Clear(AiSteps*) __asm__("clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
 }
 inline void addThreeSteps(AiSteps& steps, int kind, float seconds) {
@@ -131,14 +131,14 @@ extern const float lbl_8027D4E4;    // 0.95f
 JinxedMinigame* aiGetMinigame(const MinigameAi*) __asm__("sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef");
 int RoundOver__Q28MiniGame16CMiniGameRefereeCFv(JinxedMinigame*);
 int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(AiBody*);
-int fn_801F0538(MinigameAi*);
+int GetUpFromStun__Q28MiniGame17CJinxedMiniGameAIFv(MinigameAi*);
 int IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor(JinxedMinigame*, AiBody*);
 float YawTo__6CActorCFRC6CActor(AiBody*, const AiBody*);
 void MoveTo__11CBaseVexxAIFRC7vector3(MinigameAi*, const AiVec3*);
-void fn_8019A6A0(MinigameAi*, const AiVec3*);
-AiBody* fn_801A043C(JinxedMinigame*, AiBody*);
-void fn_801A0484(JinxedMinigame*, MinigameAi*, int);
-AiBody* fn_8019FE00(JinxedMinigame*, MinigameAi*);
+void NavigateToTarget__11CBaseVexxAIFRC7vector3(MinigameAi*, const AiVec3*);
+AiBody* GetRingClosestToPlayer__Q28MiniGame17CRingsGameRefereeFP13CPlayerObject(JinxedMinigame*, AiBody*);
+void SetGoal__Q28MiniGame17CRingsGameRefereeFP13CStateMachineP6CActor(JinxedMinigame*, MinigameAi*, int);
+AiBody* ChooseGoal__Q28MiniGame17CRingsGameRefereeFP13CStateMachine(JinxedMinigame*, MinigameAi*);
 int x_rand2__Fii(int, int);
 }
 

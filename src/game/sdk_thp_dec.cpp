@@ -49,24 +49,24 @@ void DCZeroRange(void*, u32);       // DCZeroRange
 void LCStoreData(void*, void*, u32); // LCStoreData
 void LCQueueWait(u32);              // LCQueueWait
 
-s32 fn_802193F0(void* file, void* tileY, void* tileU, void* tileV, void* work);
-void fn_80219634();
-u8 fn_80219678();
-u8 fn_802197B4();
-u8 fn_802198D0();
-u8 fn_80219C8C();
-void fn_80219E6C();
-void fn_80219F5C();
-void fn_80219FC4(u8 index);
-void fn_8021A180();
-void fn_8021A1D4();
-void fn_8021A420(void* tileY, void* tileU, void* tileV);
-void fn_8021A52C();
-void fn_8021BFB4();
-void fn_8021DA40();
-void fn_8021F4EC(register THPFileInfo* info, register THPCoeff* block);
-void fn_8021FB68(register THPFileInfo* info, register THPCoeff* block);
-void fn_80220210(register THPFileInfo* info, register THPCoeff* block);
+s32 THPVideoDecode(void* file, void* tileY, void* tileU, void* tileV, void* work);
+void __THPSetupBuffers();
+u8 __THPReadFrameHeader();
+u8 __THPReadScaneHeader();
+u8 __THPReadQuantizationTable();
+u8 __THPReadHuffmanTableSpecification();
+void __THPHuffGenerateSizeTable();
+void __THPHuffGenerateCodeTable();
+void __THPHuffGenerateDecoderTables(u8 index);
+void __THPRestartDefinition();
+void __THPPrepBitStream();
+void __THPDecompressYUV(void* tileY, void* tileU, void* tileV);
+void __THPDecompressiMCURow512x448();
+void __THPDecompressiMCURow640x480();
+void __THPDecompressiMCURowNxN();
+void __THPHuffDecodeDCTCompY(register THPFileInfo* info, register THPCoeff* block);
+void __THPHuffDecodeDCTCompU(register THPFileInfo* info, register THPCoeff* block);
+void __THPHuffDecodeDCTCompV(register THPFileInfo* info, register THPCoeff* block);
 }
 
 static const u8 jpegNaturalOrder[80] = {
@@ -104,7 +104,8 @@ static BOOL initialized;
 
 extern "C" {
 
-s32 fn_802193F0(void* file, void* tileY, void* tileU, void* tileV, void* work) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 THPVideoDecode(void* file, void* tileY, void* tileU, void* tileV, void* work) {
     u8 allDone, status;
     s32 errorCode;
 
@@ -138,11 +139,11 @@ s32 fn_802193F0(void* file, void* tileY, void* tileU, void* tileV, void* work) {
 
         if (status <= 0xD7) {
             if (status == 0xC4) {
-                status = fn_80219C8C();
+                status = __THPReadHuffmanTableSpecification();
                 if (status != 0)
                     goto headerError;
             } else if (status == 0xC0) {
-                status = fn_80219678();
+                status = __THPReadFrameHeader();
                 if (status != 0)
                     goto headerError;
             } else {
@@ -150,13 +151,13 @@ s32 fn_802193F0(void* file, void* tileY, void* tileU, void* tileV, void* work) {
             }
         } else if (0xD8 <= status && status <= 0xDF) {
             if (status == 0xDD) {
-                fn_8021A180();
+                __THPRestartDefinition();
             } else if (status == 0xDB) {
-                status = fn_802198D0();
+                status = __THPReadQuantizationTable();
                 if (status != 0)
                     goto headerError;
             } else if (status == 0xDA) {
-                status = fn_802197B4();
+                status = __THPReadScaneHeader();
                 if (status != 0)
                     goto headerError;
                 allDone = 1;
@@ -175,8 +176,8 @@ s32 fn_802193F0(void* file, void* tileY, void* tileU, void* tileV, void* work) {
             break;
     }
 
-    fn_80219634();
-    fn_8021A420(tileY, tileU, tileV);
+    __THPSetupBuffers();
+    __THPDecompressYUV(tileY, tileU, tileV);
     return 0;
 
 noInput:
@@ -197,14 +198,16 @@ notInitialized:
     return 29;
 }
 
-void fn_80219634() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPSetupBuffers() {
     u8 i;
     THPCoeff* buffer = (THPCoeff*)(((u32)workArea + 31) & ~31);
     for (i = 0; i < 6; i++)
         mcuBuffer[i] = &buffer[i * 64];
 }
 
-u8 fn_80219678() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u8 __THPReadFrameHeader() {
     u8 i, value;
 
     fileInfo->file += 2;
@@ -227,7 +230,8 @@ u8 fn_80219678() {
     return 0;
 }
 
-u8 fn_802197B4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u8 __THPReadScaneHeader() {
     u8 i, value;
 
     fileInfo->file += 2;
@@ -253,7 +257,8 @@ u8 fn_802197B4() {
     return 0;
 }
 
-u8 fn_802198D0() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u8 __THPReadQuantizationTable() {
     u16 length, id, i, row, col;
     f32 table[64];
 
@@ -278,7 +283,8 @@ u8 fn_802198D0() {
     return 0;
 }
 
-u8 fn_80219C8C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u8 __THPReadHuffmanTableSpecification() {
     u8 i, index, type;
     u16 length, count;
 
@@ -299,16 +305,17 @@ u8 fn_80219C8C() {
             count += *(fileInfo->file)++;
         fileInfo->huffmanTabs[index].values = fileInfo->file;
         fileInfo->file += count;
-        fn_80219E6C();
-        fn_80219F5C();
-        fn_80219FC4(index);
+        __THPHuffGenerateSizeTable();
+        __THPHuffGenerateCodeTable();
+        __THPHuffGenerateDecoderTables(index);
         fileInfo->validHuffmanTabs |= 1 << index;
         length = (u16)(length - (count + 17));
     } while (length);
     return 0;
 }
 
-void fn_80219E6C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPHuffGenerateSizeTable() {
     s32 p = 0;
     s32 l, i;
 
@@ -320,7 +327,8 @@ void fn_80219E6C() {
     huffmanSizeTab[p] = 0;
 }
 
-void fn_80219F5C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPHuffGenerateCodeTable() {
     u8 si = huffmanSizeTab[0];
     u16 p = 0;
     u16 code = 0;
@@ -335,7 +343,8 @@ void fn_80219F5C() {
     }
 }
 
-void fn_80219FC4(u8 index) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPHuffGenerateDecoderTables(u8 index) {
     s32 p, l;
     THPHuffmanTab* tab = &fileInfo->huffmanTabs[index];
 
@@ -353,7 +362,8 @@ void fn_80219FC4(u8 index) {
     tab->maxCode[17] = 0xFFFFF;
 }
 
-void fn_8021A180() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPRestartDefinition() {
     fileInfo->hasRestart = 1;
     fileInfo->file += 2;
     fileInfo->nMCU = (u16)(fileInfo->file[0] << 8 | fileInfo->file[1]);
@@ -361,7 +371,8 @@ void fn_8021A180() {
     fileInfo->currMCU = fileInfo->nMCU;
 }
 
-void fn_8021A1D4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPPrepBitStream() {
     u32* word;
     u32 offset, i, j, k;
     s32 code;
@@ -408,7 +419,8 @@ void fn_8021A1D4() {
     }
 }
 
-void fn_8021A420(void* tileY, void* tileU, void* tileV) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPDecompressYUV(void* tileY, void* tileU, void* tileV) {
     u16 line, height;
     register u32 gqr6, gqr5;
 
@@ -435,21 +447,21 @@ void fn_8021A420(void* tileY, void* tileU, void* tileV) {
         mtspr GQR6, r3
     }
 
-    fn_8021A1D4();
+    __THPPrepBitStream();
 
     if (fileInfo->xPixelSize == 512 && height == 448) {
         while (line < height) {
-            fn_8021A52C();
+            __THPDecompressiMCURow512x448();
             line += 16;
         }
     } else if (fileInfo->xPixelSize == 640 && height == 480) {
         while (line < height) {
-            fn_8021BFB4();
+            __THPDecompressiMCURow640x480();
             line += 16;
         }
     } else {
         while (line < height) {
-            fn_8021DA40();
+            __THPDecompressiMCURowNxN();
             line += 16;
         }
     }
@@ -1351,18 +1363,19 @@ static inline void InverseDCTBottom(register THPCoeff* in, u32 column) {
     }
 }
 
-void fn_8021A52C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPDecompressiMCURow512x448() {
     u8 mcu;
     u32 x;
 
     LCQueueWait(3);
     for (mcu = 0; mcu < fileInfo->xMCU; mcu++) {
-        fn_8021F4EC(fileInfo, mcuBuffer[0]);
-        fn_8021F4EC(fileInfo, mcuBuffer[1]);
-        fn_8021F4EC(fileInfo, mcuBuffer[2]);
-        fn_8021F4EC(fileInfo, mcuBuffer[3]);
-        fn_8021FB68(fileInfo, mcuBuffer[4]);
-        fn_80220210(fileInfo, mcuBuffer[5]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[0]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[1]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[2]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[3]);
+        __THPHuffDecodeDCTCompU(fileInfo, mcuBuffer[4]);
+        __THPHuffDecodeDCTCompV(fileInfo, mcuBuffer[5]);
 
         idctBase = lcWork512[0];
         x = (u32)(mcu * 16);
@@ -1404,18 +1417,19 @@ void fn_8021A52C() {
     fileInfo->dLC[2] += 0x800;
 }
 
-void fn_8021BFB4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPDecompressiMCURow640x480() {
     u8 mcu;
     u32 x;
 
     LCQueueWait(3);
     for (mcu = 0; mcu < fileInfo->xMCU; mcu++) {
-        fn_8021F4EC(fileInfo, mcuBuffer[0]);
-        fn_8021F4EC(fileInfo, mcuBuffer[1]);
-        fn_8021F4EC(fileInfo, mcuBuffer[2]);
-        fn_8021F4EC(fileInfo, mcuBuffer[3]);
-        fn_8021FB68(fileInfo, mcuBuffer[4]);
-        fn_80220210(fileInfo, mcuBuffer[5]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[0]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[1]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[2]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[3]);
+        __THPHuffDecodeDCTCompU(fileInfo, mcuBuffer[4]);
+        __THPHuffDecodeDCTCompV(fileInfo, mcuBuffer[5]);
 
         idctBase = lcWork640[0];
         x = (u32)(mcu * 16);
@@ -1458,7 +1472,8 @@ void fn_8021BFB4() {
     fileInfo->dLC[2] += 0xA00;
 }
 
-void fn_8021DA40() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPDecompressiMCURowNxN() {
     THPFileInfo* info;
     u8 mcu;
     u32 width = fileInfo->xPixelSize;
@@ -1466,12 +1481,12 @@ void fn_8021DA40() {
 
     LCQueueWait(3);
     for (mcu = 0; mcu < fileInfo->xMCU; mcu++) {
-        fn_8021F4EC(fileInfo, mcuBuffer[0]);
-        fn_8021F4EC(fileInfo, mcuBuffer[1]);
-        fn_8021F4EC(fileInfo, mcuBuffer[2]);
-        fn_8021F4EC(fileInfo, mcuBuffer[3]);
-        fn_8021FB68(fileInfo, mcuBuffer[4]);
-        fn_80220210(fileInfo, mcuBuffer[5]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[0]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[1]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[2]);
+        __THPHuffDecodeDCTCompY(fileInfo, mcuBuffer[3]);
+        __THPHuffDecodeDCTCompU(fileInfo, mcuBuffer[4]);
+        __THPHuffDecodeDCTCompV(fileInfo, mcuBuffer[5]);
 
         idctBase = lcWork640[0];
         idctWidth = width;
@@ -1522,7 +1537,8 @@ void fn_8021DA40() {
 // docs/asm-exceptions.md). To be double-checked: analysis-notes/units/sdk_thp_dec/2026-12-23-huffman-asm-review.md
 // info: 1668/1674/1680 predDC of Y/U/V, 1692 file, 1696 currByte, 1700 cnt. Tables: 0 quick, 32 increment,
 // 64 values, 68 maxCode, 140 valPtr. A port needs C++ versions.
-asm void fn_8021F4EC(THPFileInfo* info, THPCoeff* block) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __THPHuffDecodeDCTCompY(THPFileInfo* info, THPCoeff* block) {
     nofralloc
     stwu r1,-32(r1)
     stw r31,28(r1)
@@ -1989,7 +2005,8 @@ L660:
     blr
 }
 
-asm void fn_8021FB68(THPFileInfo* info, THPCoeff* block) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __THPHuffDecodeDCTCompU(THPFileInfo* info, THPCoeff* block) {
     nofralloc
     stwu r1,-24(r1)
     stw r31,20(r1)
@@ -2468,7 +2485,8 @@ L698:
     blr
 }
 
-asm void fn_80220210(THPFileInfo* info, THPCoeff* block) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __THPHuffDecodeDCTCompV(THPFileInfo* info, THPCoeff* block) {
     nofralloc
     stwu r1,-24(r1)
     stw r31,20(r1)
@@ -2947,7 +2965,8 @@ L698:
     blr
 }
 
-BOOL fn_802208B8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+BOOL THPInit() {
     u8* base = (u8*)0xE0000000; // the locked cache
     lcWork512[0] = base;
     base += 0x2000;

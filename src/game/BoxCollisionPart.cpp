@@ -39,7 +39,7 @@ public:
 
 extern "C" {
 extern void __builtin_delete(void*);
- extern int fn_80125ACC(int, void*, void*, int);
+ extern int RenderLines__9RenderingFiPC7vector3PC5colori(int, void*, void*, int);
 extern float x_sqrt__Ff(float);
 
 void* __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(void* self);
@@ -48,7 +48,7 @@ void __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(void* self, unsigned int
 
 void Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(void* self, float x, float y, float z, const int* color);
 extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
-extern const float* fn_0x8022DBB4(const float*, const float*);
+extern const float* min_f___5x_stdFRCfRCf(const float*, const float*);
 
 // 0x80130958 (764 bytes): RenderBoxWireFrame__FRC7vector3RC7vector35color
 void RenderBoxWireFrame__FRC7vector3RC7vector35color(void* centerArg, void* sizeArg, void* color) {
@@ -197,7 +197,7 @@ float CBoxCollisionPart::SignedDistanceToBoundary(const vector3& point) const {
     float dz = (point.z <= 0.0f) ? (-point.z - m_halfSize.z) : (point.z - m_halfSize.z);
     float res;
     if (dx <= 0.0f && dy <= 0.0f && dz <= 0.0f) {
-        res = *max__H1Zf_5x_stdRCX01T1_RCX01(&dx, fn_0x8022DBB4(&dy, &dz));
+        res = *max__H1Zf_5x_stdRCX01T1_RCX01(&dx, min_f___5x_stdFRCfRCf(&dy, &dz));
     } else if (dx <= 0.0f) {
         if (dy <= 0.0f) {
             res = dz;

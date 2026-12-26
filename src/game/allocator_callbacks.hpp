@@ -19,10 +19,10 @@ extern void *(*lbl_802A6668)(unsigned int, const char *, int);
 extern void *lbl_802A79D8;
 extern void *lbl_802A79DC;
 extern "C" {
-void *fn_801597B0(unsigned int size);
-void fn_80159810(void *pointer);
-void *fn_80159860(unsigned int size);
-void fn_801598C0(void *pointer);
+void *vexx_allocate__FUi(unsigned int size);
+void vexx_deallocate__FPv(void *pointer);
+void *vexx_string_allocate__FUi(unsigned int size);
+void vexx_string_deallocate__FPv(void *pointer);
 void *__nwa__FUiPCci(unsigned int size, const char *tag, int detail);
 void *New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi(void *pool, unsigned int total_size);
 void Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv(void *pool, void *allocation);

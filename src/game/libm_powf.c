@@ -1,4 +1,4 @@
-/* fn_80153704: __ieee754_powf. Built from newlib 1.8.2, libm/math/ef_pow.c. */
+/* powf: __ieee754_powf. Built from newlib 1.8.2, libm/math/ef_pow.c. */
 
 /* ef_pow.c -- float version of e_pow.c.
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -50,6 +50,7 @@ ivln2    =  1.4426950216e+00, /* 0x3fb8aa3b =1/ln2 */
 ivln2_h  =  1.4426879883e+00, /* 0x3fb8aa00 =16b 1/ln2*/
 ivln2_l  =  7.0526075433e-06; /* 0x36eca570 =1/ln2 tail*/
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float __ieee754_powf(float x, float y)
 {
 	float z,ax,z_h,z_l,p_h,p_l;

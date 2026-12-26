@@ -151,7 +151,7 @@ struct CStringHash {
 };
 
 struct CPartFlags {
-    int Test(int mask) const __asm__("fn_802269FC");
+    int Test(int mask) const __asm__("IsSet__8CPartDefCFi");
 };
 
 struct CSpawnParticleVars {
@@ -163,7 +163,7 @@ struct CSpawnParticleVars {
     int field28;
 
     CSpawnParticleVars() { Clear(); }
-    void Clear() __asm__("fn_80226AA8");
+    void Clear() __asm__("Clear__18CSpawnParticleVarsFv");
 };
 
 class CParticleSystem;

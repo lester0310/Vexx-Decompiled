@@ -36,7 +36,7 @@ extern const char AddendumText__13ResourceNames[];  // the names of two text gro
 extern const char HeartHintsText__13ResourceNames[];
 void* __nw__FUi(unsigned int size);
 void LogWarning__5CGameFPCce(CGame*, const char* format, ...);
-const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& SmallestFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 }
 
 // x_std::string with the functions that this file uses

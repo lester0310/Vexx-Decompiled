@@ -63,7 +63,7 @@ extern "C" {
 extern MaterialManagerStub* _g_pMaterialManager;
 extern GlobalParamsStub lbl_8030AA38;
 
-void fn_80231544(Vec3Stub*);
+void ClampToUnit__7vector3Fv(Vec3Stub*);
 void __builtin_delete(void*);
 
 MaterialParams8008459C* fn_8008459C(MaterialParams8008459C* self) {
@@ -72,7 +72,7 @@ MaterialParams8008459C* fn_8008459C(MaterialParams8008459C* self) {
     v->x = one;
     v->y = one;
     v->z = one;
-    fn_80231544(v);
+    ClampToUnit__7vector3Fv(v);
     self->f00 = 1.7f;
     self->f04 = 0.0f;
     self->f0C = 0.5f;
@@ -87,7 +87,7 @@ void fn_80084628(MaterialParams8008459C* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_80084650(MaterialParams8008459C* self, ApplyContextStub* ctx) {
+void Apply__9CLightingCFR6CLevel(MaterialParams8008459C* self, ApplyContextStub* ctx) {
     if (_g_pMaterialManager != 0 && _g_pMaterialManager->active != 0) {
         ActiveMatStub* m = _g_pMaterialManager->active;
         const Vec3Stub* v = &self->ambient;

@@ -17,12 +17,12 @@ void PostRender__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
     if (!missing && self->particles->count) {
         beginMaterials();
         DRAW_SetMode__FUi(0x05555335);
-        if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 0, 0))
+        if (!FrameStore_Capture__FPviiiii(ScreenCopies::Get(), 1, 0, 0, 0, 0))
             return;
         fn_800137F8(1, 0, 1, 1.0f, 0.5f, 1, 1, 0, 0, 1, 1);
         int width, height;
         ENG_GetResolution__FRiRi(width, height);
-        fn_801F603C(ScreenCopies::Get(), width, height, 1, 1);
+        FrameStore_ReallocateAux__FPviiii(ScreenCopies::Get(), width, height, 1, 1);
         updateFog();
         if (!self->cameras.empty()) {
             ScreenCamera* lastCamera = level->camera;
@@ -75,7 +75,7 @@ void PostRender__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
             if (_g_pMaterialManager)
                 _g_pMaterialManager->RenderDeferred(1, 1);
         }
-        if (!fn_801F6B88(ScreenCopies::Get(), 1, 0, 1, 1)) {
+        if (!FrameStore_CaptureAux__FPviiii(ScreenCopies::Get(), 1, 0, 1, 1)) {
             GXSetBlendMode(1, 4, 5, 0);
             return;
         }
@@ -114,12 +114,12 @@ void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
     if (level && (camera || !self->cameras.empty()) && self->particles->count && hasSecondStage(self->particles) == 1) {
         beginMaterials();
         DRAW_SetMode__FUi(0x05555335);
-        if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0))
+        if (!FrameStore_Capture__FPviiiii(ScreenCopies::Get(), 1, 0, 0, 1, 0))
             return;
         fn_800137F8(1, 0, 1, 1.0f, 0.5f, 1, 1, 0, 0, 1, 1);
         int width, height;
         ENG_GetResolution__FRiRi(width, height);
-        fn_801F603C(ScreenCopies::Get(), width, height, 1, 1);
+        FrameStore_ReallocateAux__FPviiii(ScreenCopies::Get(), width, height, 1, 1);
         updateFog();
         if (!self->cameras.empty()) {
             ScreenCamera* lastCamera = level->camera;
@@ -172,7 +172,7 @@ void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
             if (_g_pMaterialManager)
                 _g_pMaterialManager->RenderDeferred(1, 1);
         }
-        if (!fn_801F6B88(ScreenCopies::Get(), 1, 0, 1, 1)) {
+        if (!FrameStore_CaptureAux__FPviiii(ScreenCopies::Get(), 1, 0, 1, 1)) {
             GXSetBlendMode(1, 4, 5, 0);
             return;
         }

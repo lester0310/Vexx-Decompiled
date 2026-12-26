@@ -20,11 +20,12 @@ struct THPAudioDecodeInfo {
 };
 
 extern "C" {
-u32 fn_80220930(s16* audioBuffer, u8* audioFrame, s32 flag);
-s32 fn_80220D94(THPAudioDecodeInfo* info);
-void fn_80220E24(THPAudioDecodeInfo* info, u8* data);
+u32 THPAudioDecode(s16* audioBuffer, u8* audioFrame, s32 flag);
+s32 __THPAudioGetNewSample(THPAudioDecodeInfo* info);
+void __THPAudioInitialize(THPAudioDecodeInfo* info, u8* data);
 
-u32 fn_80220930(s16* audioBuffer, u8* audioFrame, s32 flag) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 THPAudioDecode(s16* audioBuffer, u8* audioFrame, s32 flag) {
     THPAudioRecordHeader* header;
     THPAudioDecodeInfo info;
     u8 *left, *right;
@@ -52,11 +53,11 @@ u32 fn_80220930(s16* audioBuffer, u8* audioFrame, s32 flag) {
     }
 
     if (header->offsetNextChannel == 0) {
-        fn_80220E24(&info, left);
+        __THPAudioInitialize(&info, left);
         yn1 = header->history[0][0];
         yn2 = header->history[0][1];
         for (i = 0; i < header->sampleSize; i++) {
-            sample = fn_80220D94(&info);
+            sample = __THPAudioGetNewSample(&info);
             yn = header->coefs[0][info.predictor][1] * yn2;
             yn += header->coefs[0][info.predictor][0] * yn1;
             yn += (sample << info.scale) << 11;
@@ -77,11 +78,11 @@ u32 fn_80220930(s16* audioBuffer, u8* audioFrame, s32 flag) {
             yn1 = (s16)(yn >> 16);
         }
     } else {
-        fn_80220E24(&info, left);
+        __THPAudioInitialize(&info, left);
         yn1 = header->history[0][0];
         yn2 = header->history[0][1];
         for (i = 0; i < header->sampleSize; i++) {
-            sample = fn_80220D94(&info);
+            sample = __THPAudioGetNewSample(&info);
             yn = header->coefs[0][info.predictor][1] * yn2;
             yn += header->coefs[0][info.predictor][0] * yn1;
             yn += (sample << info.scale) << 11;
@@ -99,11 +100,11 @@ u32 fn_80220930(s16* audioBuffer, u8* audioFrame, s32 flag) {
             yn2 = yn1;
             yn1 = (s16)(yn >> 16);
         }
-        fn_80220E24(&info, right);
+        __THPAudioInitialize(&info, right);
         yn1 = header->history[1][0];
         yn2 = header->history[1][1];
         for (i = 0; i < header->sampleSize; i++) {
-            sample = fn_80220D94(&info);
+            sample = __THPAudioGetNewSample(&info);
             yn = header->coefs[1][info.predictor][1] * yn2;
             yn += header->coefs[1][info.predictor][0] * yn1;
             yn += (sample << info.scale) << 11;
@@ -125,7 +126,8 @@ u32 fn_80220930(s16* audioBuffer, u8* audioFrame, s32 flag) {
     return header->sampleSize;
 }
 
-s32 fn_80220D94(THPAudioDecodeInfo* info) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 __THPAudioGetNewSample(THPAudioDecodeInfo* info) {
     s32 sample;
 
     if (!(info->offsetNibbles & 15)) {
@@ -144,7 +146,8 @@ s32 fn_80220D94(THPAudioDecodeInfo* info) {
     return sample;
 }
 
-void fn_80220E24(THPAudioDecodeInfo* info, u8* data) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __THPAudioInitialize(THPAudioDecodeInfo* info, u8* data) {
     info->encodeData = data;
     info->offsetNibbles = 2;
     info->predictor = (u8)((*info->encodeData & 0x70) >> 4);

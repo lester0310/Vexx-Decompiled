@@ -12,7 +12,8 @@ int PCwrite(...);                    // host call: write to a file of the debugg
 int PCread(...);                    // host call: exit
 
 // 0x800032A0: write text to the serial console
-int fn_800032A0(const char* pText, int length)
+// Name INFERRED (not recovered): describes what the code does.
+int WriteToConsole__FPCci(const char* pText, int length)
 {
     if (lbl_8031FE40) {
         lbl_8031FE40 = 0;
@@ -23,10 +24,10 @@ int fn_800032A0(const char* pText, int length)
 }
 
 // 0x800032FC: write. Files 1 and 2 (output and errors) go to the console, all others to the debugger
-int fn_800032FC(int file, const char* pText, int length)
+int write(int file, const char* pText, int length)
 {
     if (file == 1 || file == 2)
-        return fn_800032A0(pText, length);
+        return WriteToConsole__FPCci(pText, length);
     if (file == 0)
         return -1;
     return PCwrite(file, pText, length);

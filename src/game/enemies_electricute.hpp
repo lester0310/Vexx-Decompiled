@@ -98,7 +98,7 @@ void destroyCreature(void*, int) __asm__("__dt__9CCreatureFv");
 AssociatedActors* AddAssociatesIntermediate(ActorBase*);
 void End__6CActorFv(ActorBase*);
 void PushPlayerFromPillar__Q26Bosses12CNormalYabu2Fv(Creature*);
-void fn_801BCA50(int, int);
+void __sinit_Yabu_cpp(int, int);
 ActorBase* FindFirstInstance__10CLightningFPC6CActor(ActorBase*);
 int EnterAttackOrNextBestMode__9CCreatureFv(Creature*);
 void CommonStunSetup__9CCreatureFv(Creature*);
@@ -114,7 +114,7 @@ void addActor(ActorList*, ActorBase*) __asm__("Add__22CActorList_9CBlastBug_FP9C
 
 void AttemptToFormCircuit__9CBlastBugFv(Electricute*);
 int LightningCollidedWithPlayer__9CBlastBugCFv(Electricute*);
-void fn_801C204C(int, int);
+void __sinit_BlastBug_cpp(int, int);
 void BreakFromBuddy__9CBlastBugFv(Electricute*);
 void EnterPrepareToJumpMode__14CBoulderDasherFv(Creature*);
 void AdvancePrepareToJumpMode__14CBoulderDasherFf(Creature*);

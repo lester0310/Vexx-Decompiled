@@ -20,7 +20,7 @@ public:
     CRandomPeriod() : m_period(-1.0f), m_variation(-1.0f), m_length(-1.0f), m_elapsed(-1.0f) {}
     CRandomPeriod(float period, float variation)
         : m_period(period), m_variation(variation), m_length(-1.0f), m_elapsed(-1.0f) { Reset(); }
-    void Reset() __asm__("fn_80254C58");
+    void Reset() __asm__("Reset__13CRandomPeriodFv");
     // The same as Reset, expanded in place
     void Restart() {
         m_length = m_period + x_frand__Fff(-m_variation, m_variation);
@@ -636,7 +636,7 @@ public:
             }
         };
 
-        CWraithList(const Allocator& allocator = Allocator()) __asm__("fn_80254CC8");
+        CWraithList(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___FRCQ25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f__");
         ~CWraithList() {}
         Position Begin() __asm__("begin_yabu_list");
         Position End() __asm__("end_yabu_list");
@@ -873,7 +873,7 @@ public:
     typedef x_std::pair<CActor*, CActor*> Pillar;  // the pillar, and the point on top of it
     class CPillars {
     public:
-        CPillars(unsigned int count, Pillar value = Pillar(), const CWraithList::Allocator& allocator = CWraithList::Allocator()) __asm__("fn_80254E00");
+        CPillars(unsigned int count, Pillar value = Pillar(), const CWraithList::Allocator& allocator = CWraithList::Allocator()) __asm__("__ct__Q25x_std96vector_Q25x_std23pair_P6CActor_P6CActor__Q25x_std44allocator_Q25x_std23pair_P6CActor_P6CActor___FUiRCQ25x_std23pair_P6CActor_P6CActor_RCQ25x_std44allocator_Q25x_std23pair_P6CActor_P6CActor__");
         ~CPillars() __asm__("_._destroy_yabu_pillars");
         int IsEmpty() const { return m_last <= m_first; }
         int Size() const { return m_last - m_first; }

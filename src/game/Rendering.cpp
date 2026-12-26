@@ -15,7 +15,7 @@ public:
 
 extern "C" {
 extern void __builtin_delete(void*);
- extern int fn_80125ACC(int, void*, void*, int);
+ extern int RenderLines__9RenderingFiPC7vector3PC5colori(int, void*, void*, int);
 }
 
 struct LineVec {
@@ -35,7 +35,7 @@ struct LineColor {
 };
 
 // Inline view of Rendering::CBufferedLineSegmentVertexes: up to 50 vertices,
-// flushed through fn_80125ACC when full and when the buffer is destroyed.
+// flushed through RenderLines__9RenderingFiPC7vector3PC5colori when full and when the buffer is destroyed.
 struct LineBuffer {
     int count;
     LineVec verts[50];
@@ -50,7 +50,7 @@ struct LineBuffer {
 
     void Flush() {
         if (count > 0) {
-            fn_80125ACC(count, verts, colors, mode);
+            RenderLines__9RenderingFiPC7vector3PC5colori(count, verts, colors, mode);
             count = 0;
         }
     }
@@ -288,7 +288,7 @@ void __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(void* self, unsigned int
 }
 
 // 0x801259D0 (76 bytes): Rendering::CBufferedLineSegmentVertexes::Render —
-// if the vertex count at self[0] is > 0, emit the batch through fn_80125ACC
+// if the vertex count at self[0] is > 0, emit the batch through RenderLines__9RenderingFiPC7vector3PC5colori
 // (count, self+4, self+604, self[804]) and reset the count to zero. The
 // loaded count doubles as the compare value and the call's first argument.
 void Rendering::CBufferedLineSegmentVertexes::Render() {
@@ -300,19 +300,19 @@ extern "C" {
 // flush batch if count > 49, append (x, y, z) and *color, increment count.
 void Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color(LineBuffer* self, float x, float y, float z, const int* color) { self->Add(x, y, z, *color); }
  extern unsigned int DRAW_SetMode__FUi(unsigned int);
- extern int fn_80013D48(int, void*, void*);
+ extern int DRAW_Lines__FiPC7vector3PC5color(int, void*, void*);
 }
 
-// 0x80125ACC (112 bytes): fn_80125ACC — guard on count and second arg;
+// 0x80125ACC (112 bytes): RenderLines__9RenderingFiPC7vector3PC5colori — guard on count and second arg;
 // flag word differs by fourth arg, then forward the three args.
-int fn_80125ACC(int a, void* b, void* c, int d) {
+int RenderLines__9RenderingFiPC7vector3PC5colori(int a, void* b, void* c, int d) {
     if (a != 0 && b != 0) {
         if (d != 0) {
             DRAW_SetMode__FUi(0x05535535U);
         } else {
             DRAW_SetMode__FUi(0x05555533U);
         }
-        return fn_80013D48(a, b, c);
+        return DRAW_Lines__FiPC7vector3PC5color(a, b, c);
     }
 }
 

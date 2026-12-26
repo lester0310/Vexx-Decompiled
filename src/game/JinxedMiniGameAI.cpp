@@ -11,9 +11,9 @@ extern const char lbl_80287A30[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80287A4C[] = "Filename not saved in release builds.";
 
 int x_rand2__Fii(int low, int high);
-void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("fn_802524F0");
+void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction");
 void ClearSteps(VectorOf<CBaseVexxAI::CStep>*) __asm__("clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
-void fn_801F0634(int construct, int priority);
+void __sinit_JinxedMiniGameAI_cpp(int construct, int priority);
 }
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031ED20).
@@ -32,7 +32,8 @@ static inline int IsDead(const CActor* actor) {
 }
 
 // 0x801F0538 (252 bytes): gets up after a while, by pressing two buttons.
-int CJinxedMiniGameAI::fn_801F0538() {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int CJinxedMiniGameAI::GetUpFromStun() {
     CActor* player = m_body;
     const float shortest = 0.45f;
     if (player && static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->IsPlayerStunned(player) && ModeTimeOf(player) > shortest
@@ -55,7 +56,7 @@ extern const char lbl_80287A7C[] = "Blocking on an async load for CRC=%x.\n";
 extern const float lbl_80287AA4 = 0.0f;
 
 // 0x801F0634 (40 bytes)
-void fn_801F0634(int construct, int priority) {
+void __sinit_JinxedMiniGameAI_cpp(int construct, int priority) {
     if (priority == 65535 && construct)
         staticObject.m_value = 0;
 }
@@ -87,15 +88,18 @@ int CJinxedMiniGameAI::ShouldUpdate() const {
 }
 
 // 0x801F0798, 0x801F07E0 and 0x801F0828 (72 bytes each): the state decides what the opponent does.
-void CJinxedMiniGameAI::fn_801F0798(CActor* attacker) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CJinxedMiniGameAI::HandleDamage(CActor* attacker) {
     if (m_state)
         static_cast<CMiniGameState*>(m_state)->HandleDamage(this, attacker);
 }
-void CJinxedMiniGameAI::fn_801F07E0(CPlayerObject* victim) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CJinxedMiniGameAI::HandleSuccessfulAttack(CPlayerObject* victim) {
     if (m_state)
         static_cast<CMiniGameState*>(m_state)->HandleSuccessfulAttack(this, victim);
 }
-void CJinxedMiniGameAI::fn_801F0828(CActor* other) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CJinxedMiniGameAI::HandleCollision(CActor* other) {
     if (m_state)
         static_cast<CMiniGameState*>(m_state)->HandleCollision(this, other);
 }
@@ -109,4 +113,4 @@ void CMiniGameState::HandleCollision(CJinxedMiniGameAI*, CActor*) {}
 }
 
 // 0x801F08AC (44 bytes): the static initializer
-extern "C" void fn_801F08AC() { fn_801F0634(1, 65535); }
+extern "C" void _GLOBAL__I_JinxedMiniGameAI_cpp() { __sinit_JinxedMiniGameAI_cpp(1, 65535); }

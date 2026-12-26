@@ -94,7 +94,7 @@ void LoadHistory__16CMascotSavedGameFv(CMascotSavedGame* self) {
                     } else {
                         CHistoryValue& item = _g_JinxedGame->histories->histories[i]->values[j - 1];
                         item.value = self->savedGame[STREAM_ITEMS + saved].value;
-                        fn_80223C08(&item, item.limit);
+                        LimitTo__13CHistoryValueFi(&item, item.limit);
                         saved++;
                     }
                 }
@@ -171,7 +171,7 @@ void CMascotSavedGame__RequestLoadForSavedGame(CMascotSavedGame* self, int slot)
 }
 
 // 0x80158BF4 (40 bytes): static initialisation of the event list
-void fn_80158BF4(int initialize, int priority) {
+void __sinit_MascotSavedGame_cpp(int initialize, int priority) {
     if (priority == 0xFFFF && initialize) staticObject.m_value = 0;
 }
 
@@ -211,7 +211,7 @@ int ProcessOptionsSaveBuffer__16CMascotSavedGameFv(CMascotSavedGame* self) {
         if (i != 5) {
             CHistoryValue& item = history->values[i];
             item.value = self->options[i];
-            fn_80223C08(&item, item.limit);
+            LimitTo__13CHistoryValueFi(&item, item.limit);
         }
     }
     return 1;

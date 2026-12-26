@@ -7,7 +7,8 @@ void __dl__19CGameClassAllocatorPv(void*);
 void __dt__10CLinkEventFv(char*, int);
 void __dt__10CLinkCauseFv(char*, int);
 
-void fn_8022B978(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__30CFullScreenPostEffectLinkEventFv(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -62,7 +63,8 @@ void __dt__22CCounterValueLinkCauseFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022BB98(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__19CActorKindLinkCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

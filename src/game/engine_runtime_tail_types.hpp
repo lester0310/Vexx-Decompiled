@@ -492,14 +492,14 @@ static inline void Reverse(int* first, int* last) {
 
 extern "C" {
 void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(PairVector* self, unsigned int count);
-void fn_8024EAC8(ItemVector* self, unsigned int count);
+void reserve__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FUi(ItemVector* self, unsigned int count);
 void clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(ItemVector* self);
 void Setup__Q28MiniGame17CJinxedMiniGameAIFv(void* self);
 void __dt__Q28MiniGame17CJinxedMiniGameAIFv(void* self, int flags);
 void __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(void* self, int flags);
 void AddState__13CStateMachineFUiPQ213CStateMachine6CState(void* self, int index, StateOwner* state);
 void* __nw__FUi(unsigned int size);
-void fn_801936B4(StageActor* self, StageActor* target);
+void SetMiniGameAI__13CPlayerObjectFP6CActor(StageActor* self, StageActor* target);
 StageActor* GetMiniGameAI__13CPlayerObjectCFv(StageActor* self);
 void SetActive__6CActorFi(StageActor* self, int active);
 void SetPosition__6CActorFRC7vector3(StageActor* self, const Vec3& position);
@@ -507,7 +507,7 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(StageActor* self, in
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(StageActor* self, int setting);
 int x_strcmp__FPCcT0(const char* a, const char* b);
 void SetHealth__6CActorFfii(StageActor* self, int a, int b, float time);
-int fn_8019EA50(StageActor* self);
+int GameIsOver__Q28MiniGame16CMiniGameRefereeFv(StageActor* self);
 StageActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* link);
 void Delete__Q25x_std6stringFv(void* self);
 void DestroyActorList(void* self, int flags) __asm__("_._Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");

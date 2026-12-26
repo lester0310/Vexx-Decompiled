@@ -134,7 +134,7 @@ STRIPPED_BY_LINKER CPuggle::CPuggle(const char* name, const char* className, con
 
 // 0x801D7F2C (116 bytes)
 void CPuggle::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         MoveTowardsTarget(time);
         TurnTowardsTarget(time);
         CCreature::Update(time);

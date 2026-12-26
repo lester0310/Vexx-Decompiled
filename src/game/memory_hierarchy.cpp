@@ -48,15 +48,15 @@ void fn_8023AFB4(AgeHeap* self, int flags);
 void fn_8023B7BC(MemoryBlockList* self, MemoryBlock* block);
 void fn_8023B7F0(MemoryBlockList* self, MemoryBlock* block);
 void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void* self, const x_std::allocator& alloc);
-void fn_8023B660(void* self);
+void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(void* self);
 void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(void* self, int flags);
 int x_printf__FPCce(const char*, ...);
 extern const char text_802664A4[] __asm__("lbl_802664A4");
 extern const char emptyText802664EC[] __asm__("lbl_802664EC");
 extern const char text_802664F0[] __asm__("lbl_802664F0");
 
-void fn_800AADB0(AgeHeap* self, int index);
-void fn_800AAEB4(AgeHeap* self, const AgePair& value);
+void AgeHeap_MoveDown__FPvi(AgeHeap* self, int index);
+void AgeHeap_Add__FPvPCv(AgeHeap* self, const AgePair& value);
 }
 
 // Binary heap of blocks, oldest first.
@@ -78,7 +78,7 @@ struct AgeHeap {
         at(index) = back();
         at(index).block->heapIndex = index;
         fn_8023B71C(this);
-        fn_800AADB0(this, index);
+        AgeHeap_MoveDown__FPvi(this, index);
     }
 };
 
@@ -86,25 +86,26 @@ struct AgeHeap {
 #pragma interface "memory_manager_inlines"
 inline CMemoryManager::CMemoryManager() {
     __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(this, x_std::allocator());
-    fn_8023B660(this);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this);
 }
 inline CMemoryManager::~CMemoryManager() {
-    fn_8023B660(this);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(this, 2);
 }
 #pragma interface
 
 extern "C" {
-void fn_800AB08C(CMemoryHierarchy* self, MemoryBlock* block, unsigned int handle);
-int fn_800AB820(CMemoryHierarchy* self, MemoryBlock* keep, int force);
-void fn_800AB940(CMemoryHierarchy* self, MemoryBlock* block);
-MemoryBlock* fn_800ABA44(const CMemoryHierarchy* self, unsigned int key);
-unsigned int fn_800ABA4C(const CMemoryHierarchy* self, MemoryBlock* block);
-void fn_800ABA54(CMemoryHierarchy* self, MemoryBlock* block);
-void fn_800ABA90(CMemoryHierarchy* self, MemoryBlock* block);
+void MoveToAuxMemory__16CMemoryHierarchyFPvPv(CMemoryHierarchy* self, MemoryBlock* block, unsigned int handle);
+int MoveOldBlocksExcept__16CMemoryHierarchyFPvi(CMemoryHierarchy* self, MemoryBlock* keep, int force);
+void MoveToMainMemory__16CMemoryHierarchyFPv(CMemoryHierarchy* self, MemoryBlock* block);
+MemoryBlock* HandleToBlock__16CMemoryHierarchyFUi(const CMemoryHierarchy* self, unsigned int key);
+unsigned int BlockToHandle__16CMemoryHierarchyFPv(const CMemoryHierarchy* self, MemoryBlock* block);
+void FreeInMainMemory__16CMemoryHierarchyFPv(CMemoryHierarchy* self, MemoryBlock* block);
+void FreeInAuxMemory__16CMemoryHierarchyFPv(CMemoryHierarchy* self, MemoryBlock* block);
 
 // 0x800AADB0 (260 bytes): move an entry down to its place
-void fn_800AADB0(AgeHeap* self, int index) {
+// Name INFERRED (not recovered): describes what the code does.
+void AgeHeap_MoveDown__FPvi(AgeHeap* self, int index) {
     int left = index << 1;
     int right = left + 1;
     int oldest = index;
@@ -119,12 +120,13 @@ void fn_800AADB0(AgeHeap* self, int index) {
         self->at(oldest) = held;
         self->at(index).block->heapIndex = index;
         self->at(oldest).block->heapIndex = oldest;
-        fn_800AADB0(self, oldest);
+        AgeHeap_MoveDown__FPvi(self, oldest);
     }
 }
 
 // 0x800AAEB4 (204 bytes): add an entry
-void fn_800AAEB4(AgeHeap* self, const AgePair& value) {
+// Name INFERRED (not recovered): describes what the code does.
+void AgeHeap_Add__FPvPCv(AgeHeap* self, const AgePair& value) {
     unsigned int index = self->size();
     fn_8023B72C(self, value);
     while (index != 0 && (*self)[index / 2].age > value.age) {
@@ -140,8 +142,9 @@ void fn_800AAEB4(AgeHeap* self, const AgePair& value) {
 }
 
 // 0x800AAF80 (268 bytes): FreeMemory
+// Name INFERRED (not recovered): describes what the code does.
 void CMemoryHierarchy::FreeMemory(unsigned int key) {
-    MemoryBlock* block = fn_800ABA44(this, key);
+    MemoryBlock* block = HandleToBlock__16CMemoryHierarchyFUi(this, key);
     if (block->inMain) {
         heap->remove(block->heapIndex);
         main->FreeMemory(block->handle);
@@ -157,11 +160,12 @@ void CMemoryHierarchy::FreeMemory(unsigned int key) {
 extern "C" {
 
 // 0x800AB08C (312 bytes): move a block to the slower memory
-void fn_800AB08C(CMemoryHierarchy* self, MemoryBlock* block, unsigned int handle) {
+// Name INFERRED (not recovered): describes what the code does.
+void MoveToAuxMemory__16CMemoryHierarchyFPvPv(CMemoryHierarchy* self, MemoryBlock* block, unsigned int handle) {
     void* from = self->main->LookUp(block->handle);
     void* to = self->aux->LookUp(handle);
     self->aux->CopyIn(to, from, block->size);
-    fn_800ABA54(self, block);
+    FreeInMainMemory__16CMemoryHierarchyFPv(self, block);
     block->inMain = 0;
     block->handle = handle;
     self->heap->remove(block->heapIndex);
@@ -182,6 +186,7 @@ extern const char lbl_802664F0[] = "BEGIN MEMORY HIERARCHY DUMP \n";
 }
 
 // 0x800AB1C4 (512 bytes): Report
+// Name INFERRED (not recovered): describes what the code does.
 void CMemoryHierarchy::Report() const {
     x_printf__FPCce(text_802664F0);
     MemoryBlock* block;
@@ -210,6 +215,7 @@ extern "C" {
 }
 
 // 0x800AB3C4 (8 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int CMemoryHierarchy::MainUsed() const { return mainUsed; }
 
 extern "C" {
@@ -217,6 +223,7 @@ extern "C" {
 }
 
 // 0x800AB3CC (8 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int CMemoryHierarchy::AuxUsed() const { return auxUsed; }
 
 extern "C" {
@@ -224,15 +231,17 @@ extern "C" {
 }
 
 // 0x800AB3D4 (176 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 CMemoryHierarchy::CMemoryHierarchy(CMemoryManager* newMain, CAuxilliaryMemoryManager* newAux, int newLimit)
     : age(0), locked(0), main(newMain), aux(newAux), heap(0), mainUsed(0), auxUsed(0), auxLimit(newLimit) {
     heap = new AgeHeap(512);
 }
 
 // 0x800AB484 (184 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 CMemoryHierarchy::~CMemoryHierarchy() {
     for (MemoryBlock* block = blocks.head; block; block = block->next)
-        CMemoryHierarchy::FreeMemory(fn_800ABA4C(this, block));
+        CMemoryHierarchy::FreeMemory(BlockToHandle__16CMemoryHierarchyFPv(this, block));
     delete heap;
 }
 
@@ -240,6 +249,7 @@ extern "C" {
 }
 
 // 0x800AB53C (180 bytes): move blocks out until the slower memory is full
+// Name INFERRED (not recovered): describes what the code does.
 int CMemoryHierarchy::MoveAllOut() {
     int moved = 0;
     int done;
@@ -250,7 +260,7 @@ int CMemoryHierarchy::MoveAllOut() {
             unsigned int handle = aux->TryAllocate(block->size, text_802664A4, 270);
             if (handle) {
                 done = 0;
-                fn_800AB08C(this, block, handle);
+                MoveToAuxMemory__16CMemoryHierarchyFPvPv(this, block, handle);
                 moved = 1;
             }
         }
@@ -263,6 +273,7 @@ extern "C" {
 }
 
 // 0x800AB5F0 (256 bytes): AllocateMemory
+// Name INFERRED (not recovered): describes what the code does.
 unsigned int CMemoryHierarchy::AllocateMemory(unsigned int size, const char* name, int line) {
     unsigned int handle = (unsigned int)x_fn_malloc_top__FiPCci(size, emptyText802664EC, 0);
     mainUsed += size;
@@ -272,8 +283,8 @@ unsigned int CMemoryHierarchy::AllocateMemory(unsigned int size, const char* nam
     AgePair entry;
     entry.age = age;
     entry.block = block;
-    fn_800AAEB4(heap, entry);
-    return fn_800ABA4C(this, block);
+    AgeHeap_Add__FPvPCv(heap, entry);
+    return BlockToHandle__16CMemoryHierarchyFPv(this, block);
 }
 
 extern "C" {
@@ -281,6 +292,7 @@ extern "C" {
 }
 
 // 0x800AB6F0 (128 bytes): CheckHeap
+// Name INFERRED (not recovered): describes what the code does.
 int CMemoryHierarchy::Defragment() {
     int isMainDone = main->Defragment();
     int isAuxDone = aux->Defragment();
@@ -292,23 +304,26 @@ extern "C" {
 }
 
 // 0x800AB770 (136 bytes): LookUp
+// Name INFERRED (not recovered): describes what the code does.
 void* CMemoryHierarchy::LookUp(unsigned int key) const {
-    MemoryBlock* block = fn_800ABA44(this, key);
+    MemoryBlock* block = HandleToBlock__16CMemoryHierarchyFUi(this, key);
     if (!block->inMain)
-        fn_800AB940(const_cast<CMemoryHierarchy*>(this), block);
+        MoveToMainMemory__16CMemoryHierarchyFPv(const_cast<CMemoryHierarchy*>(this), block);
     int index = block->heapIndex;
     heap->at(index).age = age;
-    fn_800AADB0(heap, index);
+    AgeHeap_MoveDown__FPvi(heap, index);
     return main->LookUp(block->handle);
 }
 
 extern "C" {
 
 // 0x800AB7F8 (40 bytes)
-int fn_800AB7F8(CMemoryHierarchy* self, int force) { return fn_800AB820(self, 0, force); }
+// Name INFERRED (not recovered): describes what the code does.
+int MoveOldBlocks__16CMemoryHierarchyFi(CMemoryHierarchy* self, int force) { return MoveOldBlocksExcept__16CMemoryHierarchyFPvi(self, 0, force); }
 
 // 0x800AB820 (288 bytes): move old blocks out, at most 64 KB at a time
-int fn_800AB820(CMemoryHierarchy* self, MemoryBlock* keep, int force) {
+// Name INFERRED (not recovered): describes what the code does.
+int MoveOldBlocksExcept__16CMemoryHierarchyFPvi(CMemoryHierarchy* self, MemoryBlock* keep, int force) {
     unsigned int total = 0;
     int count = 0;
     int done;
@@ -321,7 +336,7 @@ int fn_800AB820(CMemoryHierarchy* self, MemoryBlock* keep, int force) {
                 unsigned int handle = self->aux->TryAllocate(block->size, text_802664A4, 467);
                 if (handle) {
                     ++count;
-                    fn_800AB08C(self, block, handle);
+                    MoveToAuxMemory__16CMemoryHierarchyFPvPv(self, block, handle);
                     done = 0;
                     total += block->size;
                 }
@@ -332,33 +347,38 @@ int fn_800AB820(CMemoryHierarchy* self, MemoryBlock* keep, int force) {
 }
 
 // 0x800AB940 (260 bytes): bring a block back to main memory
-void fn_800AB940(CMemoryHierarchy* self, MemoryBlock* block) {
+// Name INFERRED (not recovered): describes what the code does.
+void MoveToMainMemory__16CMemoryHierarchyFPv(CMemoryHierarchy* self, MemoryBlock* block) {
     unsigned int handle = (unsigned int)x_fn_malloc_top__FiPCci(block->size, emptyText802664EC, 0);
     void* to = self->main->LookUp(handle);
     void* from = self->aux->LookUp(block->handle);
     self->aux->CopyOut(to, from, block->size);
-    fn_800ABA90(self, block);
+    FreeInAuxMemory__16CMemoryHierarchyFPv(self, block);
     block->inMain = 1;
     block->handle = handle;
     AgePair entry;
     entry.age = self->age;
     entry.block = block;
-    fn_800AAEB4(self->heap, entry);
+    AgeHeap_Add__FPvPCv(self->heap, entry);
     self->mainUsed += block->size;
     self->auxUsed -= block->size;
 }
 
 // 0x800ABA44 (8 bytes): handle to block
-MemoryBlock* fn_800ABA44(const CMemoryHierarchy*, unsigned int key) { return reinterpret_cast<MemoryBlock*>(key); }
+// Name INFERRED (not recovered): describes what the code does.
+MemoryBlock* HandleToBlock__16CMemoryHierarchyFUi(const CMemoryHierarchy*, unsigned int key) { return reinterpret_cast<MemoryBlock*>(key); }
 
 // 0x800ABA4C (8 bytes): block to handle
-unsigned int fn_800ABA4C(const CMemoryHierarchy*, MemoryBlock* block) { return reinterpret_cast<unsigned int>(block); }
+// Name INFERRED (not recovered): describes what the code does.
+unsigned int BlockToHandle__16CMemoryHierarchyFPv(const CMemoryHierarchy*, MemoryBlock* block) { return reinterpret_cast<unsigned int>(block); }
 
 // 0x800ABA54 (60 bytes)
-void fn_800ABA54(CMemoryHierarchy* self, MemoryBlock* block) { self->main->FreeMemory(block->handle); }
+// Name INFERRED (not recovered): describes what the code does.
+void FreeInMainMemory__16CMemoryHierarchyFPv(CMemoryHierarchy* self, MemoryBlock* block) { self->main->FreeMemory(block->handle); }
 
 // 0x800ABA90 (60 bytes)
-void fn_800ABA90(CMemoryHierarchy* self, MemoryBlock* block) { self->aux->FreeMemory(block->handle); }
+// Name INFERRED (not recovered): describes what the code does.
+void FreeInAuxMemory__16CMemoryHierarchyFPv(CMemoryHierarchy* self, MemoryBlock* block) { self->aux->FreeMemory(block->handle); }
 }
 
 // No code of the game reads these

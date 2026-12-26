@@ -199,7 +199,8 @@ inline BucketPage* CMemoryBucket::NewChunk() {
     return page;
 }
 
-inline int CMemoryBucket::fn_802083C8() {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline int CMemoryBucket::HasFreeChunk() {
     if (m_empty.m_count || m_partial.m_count) return 1;
     CSmallBlockAllocator* arena = m_arena;
     if (arena && arena->available * arena->block_bytes) return 1;

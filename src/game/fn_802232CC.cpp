@@ -25,7 +25,7 @@ struct FileRequest {
     unsigned int nameHash;          // 28: x_crc32 of the name
 };
 
-extern "C" void fn_802232CC(x_std::list<FileRequest>* self, const FileRequest& value) {
+extern "C" void push_back__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__FRC7TF_FILE(x_std::list<FileRequest>* self, const FileRequest& value) {
     typedef x_std::list<FileRequest> List;
     List::node* entry = self->newNode();
     ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) FileRequest(value);

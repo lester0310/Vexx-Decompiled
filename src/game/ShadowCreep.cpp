@@ -146,7 +146,7 @@ extern "C" const CActorModeInfo m_ModeTable__13CShadowWraith[] = {
 
 // 0x801DAAB0 (228 bytes)
 void CShadowWraith::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         if (ModeNumber(this) == 5 || ModeNumber(this) == 12) {
             m_turnTarget.Set(0);
             m_moveTarget.Set(0);
@@ -515,7 +515,7 @@ int CShadowCreep::ParseProperty(CTextFileParser& parser) {
 // 0x801DBDA0 (144 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 void CShadowCreep::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         if (MovesOnlyWhenSet(this))
             MoveTowardsTarget(time);
         TurnTowardsTarget(time);

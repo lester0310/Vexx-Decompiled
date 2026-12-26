@@ -57,8 +57,8 @@ struct CEmitDef {
     unsigned int m_Points;      // 184: of the shape, 0 for random places
     float m_Angle;              // 188
 
-    int IsSet(int flag) const __asm__("fn_80234880");
-    void SetFlag(int flag, int on) __asm__("fn_80236174");
+    int IsSet(int flag) const __asm__("IsSet__8CEmitDefCFi");
+    void SetFlag(int flag, int on) __asm__("SetFlag__8CEmitDefFii");
     // The definition of the particles of a simple emitter
     CPartDef* FirstParticle() const { return (*m_pEffect->m_Items.begin()).m_pDef; }
     unsigned int Count() const { return m_Count; }

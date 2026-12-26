@@ -34,7 +34,7 @@ static StaticObject staticObject;  // the compiler makes the two functions of it
 
 // 0x801D603C (236 bytes)
 void CKrunk::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         if (Mode(this) != 3 && Mode(this) != 4 && Mode(this) != 5)
             m_increaseScale = 0.0f;
         if (ModeId() != 12) {

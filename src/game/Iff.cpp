@@ -361,6 +361,7 @@ int Iff::readMisc(void* to, int size) {
     return size;
 }
 
+// Name INFERRED (not recovered): describes what the code does.
 void IffNode::Clear() {
     id = 0;
     parent = -1;

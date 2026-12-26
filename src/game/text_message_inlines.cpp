@@ -14,7 +14,8 @@ void __dt__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__Fv(PointerV
 
 extern "C" {
 // 0x80245260 (52 bytes)
-int* fn_80245260(int* first, int* last, const int& value) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int* find_PP7CWidget_P7CWidget___5x_stdFPP7CWidgetPP7CWidgetRCP7CWidget(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
         if (*first == value)
             break;

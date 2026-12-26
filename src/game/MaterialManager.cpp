@@ -81,6 +81,7 @@ inline CRenderTargetTexture::CRenderTargetTexture() {
 // The functions of the source file.
 
 // 0x800711DC (648 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void CUVModifier::Update() {
     switch (type) {
     case 0:

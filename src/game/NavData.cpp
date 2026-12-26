@@ -78,7 +78,7 @@ extern const char lbl_80260D00[] = "";
 
 extern "C" {
 void* x_memset__FPvii(void* block, int value, int size);
-void fn_8022F7B8(void* list);
+void clear__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__Fv(void* list);
 float lbl_802A4AD8 = 1.5f;
 }
 
@@ -332,7 +332,7 @@ inline void CNavData::ClearNodesAndLinks() {
         delete GetLink(i);
 }
 
-inline void CNavData::ClearGoalNodes() { fn_8022F7B8(&m_Goals); }
+inline void CNavData::ClearGoalNodes() { clear__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__Fv(&m_Goals); }
 
 inline int CNavData::GetNodeCount() const { return NodeTotal(); }
 
@@ -350,7 +350,7 @@ inline void CNavData::AddGoalNode(int node) {
 inline void CNavData::ClearPathfindData() {
     for (int i = 0; i < NodeTotal(); ++i)
         NodeAt(i)->ClearPathfindData();
-    fn_8022F7B8(&m_Goals);
+    clear__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__Fv(&m_Goals);
     m_FoundGoal = -1;
     m_ClosestEstimate = -1.0f;
     m_ClosestNode = -1;

@@ -46,10 +46,10 @@ void CRadialBlurFullscreenEffectPS2::Display() {
     beginMaterials();
     DRAW_SetMode__FUi(0x05555335);
     if (!m_cameras.empty()) {
-        if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 0, 0))
+        if (!FrameStore_Capture__FPviiiii(ScreenCopies::Get(), 1, 0, 0, 0, 0))
             return;
     } else {
-        if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0))
+        if (!FrameStore_Capture__FPviiiii(ScreenCopies::Get(), 1, 0, 0, 1, 0))
             return;
     }
     beginMaterials();
@@ -183,12 +183,12 @@ extern const char lbl_80287E7C[] = "Blocking on an async load for CRC=%x.\n";
 CRadialBlurFullscreenEffectPS2::CRadialBlurFullscreenEffectPS2() {
     x_printf__FPCce(lbl_80287E08);
     m_target = getRenderTarget();
-    fn_801F6D4C(ScreenCopies::Get());
+    FrameStore_AddUser__FPv(ScreenCopies::Get());
 }
 
 // 0x801F314C (112 bytes)
 CRadialBlurFullscreenEffectPS2::~CRadialBlurFullscreenEffectPS2() {
-    fn_801F59DC(ScreenCopies::Get());
+    FrameStore_Release__FPv(ScreenCopies::Get());
     x_printf__FPCce(lbl_80287E24);
 }
 

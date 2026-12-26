@@ -68,8 +68,8 @@ extern "C" {
 int DeferredAllocMatrices__16CMaterialManagerFi(CMaterialManager*, int count);
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CMaterialManager*, const void* renderer, int material);
 void DeferredEnd__16CMaterialManagerFv(CMaterialManager*);
-void fn_801FEF00(CMaterialManager*, LightSet* lights, const matrix4* world, int type);
-void fn_801FF7B8(CMaterialManager*, const matrix4* world, matrix4* result);
+void BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(CMaterialManager*, LightSet* lights, const matrix4* world, int type);
+void GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(CMaterialManager*, const matrix4* world, matrix4* result);
 void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
 void ignore_arena_count__FRCUi(const unsigned int&);
 void* SMEM_StackAlloc__Fi(int);
@@ -79,13 +79,13 @@ void GXClearVtxDesc();
 void GXSetVtxDesc(int, int);
 void GXSetVtxAttrFmt(int, int, int, int, unsigned char);
 void GXSetArray(int, const void*, unsigned char);
-void fn_8021922C(const void*, unsigned int);  // GXCallDisplayList
+void GXCallDisplayList(const void*, unsigned int);  // GXCallDisplayList
 int GXRedirectWriteGatherPipe(void*);
 void GXRestoreWriteGatherPipe();
-void fn_80203208(CDynamicMesh*);
-void fn_80203244(CDynamicMesh*, int out);
-void fn_802034D8(CDynamicMesh*, int out);
-void fn_802038C4(CDynamicMesh*, int out);
+void SetSkinningFormats__12CDynamicMeshFv(CDynamicMesh*);
+void SkinOneBone__12CDynamicMeshFi(CDynamicMesh*, int out);
+void SkinTwoBones__12CDynamicMeshFi(CDynamicMesh*, int out);
+void SkinThreeBones__12CDynamicMeshFi(CDynamicMesh*, int out);
 void fn_80204090(CDynamicMesh*, void* vertices);
 }
 
@@ -308,13 +308,13 @@ void CDynamicMesh::Render(const matrix4& world, float time) {
     int index = DeferredAllocMatrices__16CMaterialManagerFi(_g_pMaterialManager, 1);
     matrix4* toView = &_g_pMaterialManager->m_matrices[index];
     if (!(m_options & kMoved)) {
-        fn_801FF7B8(_g_pMaterialManager, &world, toView);
-        fn_801FEF00(_g_pMaterialManager, &m_lights, &world, 2);
+        GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(_g_pMaterialManager, &world, toView);
+        BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(_g_pMaterialManager, &m_lights, &world, 2);
     } else {
         matrix4 moved = world;
         Translate(moved, m_vertexOffset);
-        fn_801FF7B8(_g_pMaterialManager, &moved, toView);
-        fn_801FEF00(_g_pMaterialManager, &m_lights, &moved, 2);
+        GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(_g_pMaterialManager, &moved, toView);
+        BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(_g_pMaterialManager, &m_lights, &moved, 2);
     }
     for (int i = 0; i < resource->m_chunkCount; ++i) {
         const MeshChunk& chunk = resource->m_chunks[i];
@@ -360,7 +360,8 @@ struct QuantFormat {
 // 0x80203208 (60 bytes): sets the number formats of the skinned vertices. Loads are plain floats, stores are s16 (type 7) with
 // `vertexShift` bits of fraction for positions (GQR6) and 14 for normals (GQR7).
 // ASM EXCEPTION (docs/asm-exceptions.md): writes of special registers (918 = GQR6, 919 = GQR7) have no C++ form
-void fn_80203208(CDynamicMesh* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetSkinningFormats__12CDynamicMeshFv(CDynamicMesh* self) {
     unsigned int shift = ResourceOf(self)->m_vertexShift;
     QuantFormat position;
     position.loadType = 0;
@@ -445,7 +446,8 @@ static inline void AddMorph1(const MorphPoints* target, float weight, SkinIndex*
 }
 
 // 0x80203244 (660 bytes): skins the vertices that have one bone
-void fn_80203244(CDynamicMesh* self, int out) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SkinOneBone__12CDynamicMeshFi(CDynamicMesh* self, int out) {
     CDynamicMeshResource* resource = ResourceOf(self);
     CMorphTargets* morphs = (CMorphTargets*)resource->m_morphTargets;
     SkinIndex* skin = resource->m_skin1;
@@ -579,7 +581,8 @@ static inline void AddMorph2(const MorphPoints* target, float weight, SkinIndex2
 }
 
 // 0x802034D8 (1004 bytes): skins the vertices that have two bones
-void fn_802034D8(CDynamicMesh* self, int out) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SkinTwoBones__12CDynamicMeshFi(CDynamicMesh* self, int out) {
     CDynamicMeshResource* resource = ResourceOf(self);
     CMorphTargets* morphs = (CMorphTargets*)resource->m_morphTargets;
     int first = resource->m_count1;
@@ -779,7 +782,8 @@ static inline void AddMorph3(const MorphPoints* target, float weight, SkinIndex3
 }
 
 // 0x802038C4 (1324 bytes): skins the vertices that have three bones
-void fn_802038C4(CDynamicMesh* self, int out) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SkinThreeBones__12CDynamicMeshFi(CDynamicMesh* self, int out) {
     CDynamicMeshResource* resource = ResourceOf(self);
     CMorphTargets* morphs = (CMorphTargets*)resource->m_morphTargets;
     int first = resource->m_count1 + resource->m_count2;
@@ -1034,6 +1038,7 @@ void CDynamicMesh::RemoveSkinFifo() {
 }
 
 // 0x80203F88 (264 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void DynamicMeshClient::Render(int chunk) const {
     CDynamicMeshResource* mesh = resource;
     if (_g_pMaterialManager->m_vertexFormat != 2) {
@@ -1051,7 +1056,7 @@ void DynamicMeshClient::Render(int chunk) const {
     GXSetArray(10, v, 12);
     GXSetArray(9, v + 6, 12);
     GXSetArray(13, mesh->m_texturePoints, 8);
-    fn_8021922C((void*)c->list, c->size);
+    GXCallDisplayList((void*)c->list, c->size);
 }
 
 extern "C" {
@@ -1059,13 +1064,13 @@ extern "C" {
 void fn_80204090(CDynamicMesh* self, void* vertices) {
     int fifo = GXRedirectWriteGatherPipe(vertices);
     CDynamicMeshResource* resource = ResourceOf(self);
-    fn_80203208(self);
+    SetSkinningFormats__12CDynamicMeshFv(self);
     if (resource->m_count1)
-        fn_80203244(self, fifo);
+        SkinOneBone__12CDynamicMeshFi(self, fifo);
     if (resource->m_count2)
-        fn_802034D8(self, fifo);
+        SkinTwoBones__12CDynamicMeshFi(self, fifo);
     if (resource->m_count3)
-        fn_802038C4(self, fifo);
+        SkinThreeBones__12CDynamicMeshFi(self, fifo);
     GXRestoreWriteGatherPipe();
 }
 
@@ -1080,7 +1085,8 @@ int CDynamicMesh::GetMaterialCount() const { return ResourceOf(this)->m_chunkCou
 int CDynamicMesh::GetMaterial(int part) const { return ResourceOf(this)->m_chunks[part].material; }
 
 // 0x8020413C (52 bytes)
-int CDynamicMesh::fn_800FB8F4(int part) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int CDynamicMesh::GetPartMaterial(int part) {
     CDynamicMeshResource* resource = ResourceOf(this);
     return resource->MaterialOf(resource->m_chunks[part].material);
 }

@@ -13,7 +13,8 @@ extern const char lbl_80288A60[] = "Filename not saved in release builds.";
 }
 
 extern "C" {
-void fn_801FA9A0() {
+// Name INFERRED (not recovered): describes what the code does.
+void LoadSwooshViewMatrix__Fv() {
     WorldMatrix viewMatrix, m;
     float out[12];
     GetW2VMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), viewMatrix);
@@ -35,11 +36,11 @@ void RenderSwooshTable__FR18CRenderSwooshTable(RibbonBatches* self) {
     FOG->SetColor(Color(0, 0, 0, 0));
     GXSetCullMode(0);
     GXSetZMode(1, 3, 0);
-    fn_801FA9A0();
+    LoadSwooshViewMatrix__Fv();
     DRAW_SetMode__FUi(0x5333335);
     lbl_8031ED70 = 0;
     for (unsigned int i = 0; i < self->count; i++) {
-        fn_801FAFF0(&self->entries.At(i));
+        RenderSwooshEntry__FPv(&self->entries.At(i));
         lbl_8031ED70 = self->entries.At(i).source;
     }
     FOG->SetColor(saved);
@@ -47,7 +48,8 @@ void RenderSwooshTable__FR18CRenderSwooshTable(RibbonBatches* self) {
     GXSetBlendMode(1, 4, 5, 0);
 }
 
-int fn_801FAC5C(RibbonBatch* self) {
+// Name INFERRED (not recovered): describes what the code does.
+int SwooshTextureIsReady__FPv(RibbonBatch* self) {
     switch (self->source->settings->kind) {
         case 2:
             break;
@@ -67,7 +69,8 @@ int fn_801FAC5C(RibbonBatch* self) {
     return 1;
 }
 
-void fn_801FAE14(RibbonBatch* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void RenderSwooshStrip__FPv(RibbonBatch* self) {
     GXSetCullMode(0);
     switch (self->source->settings->blend) {
         case 0:
@@ -94,20 +97,22 @@ void fn_801FAE14(RibbonBatch* self) {
     }
 }
 
-void fn_801FAFF0(RibbonBatch* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void RenderSwooshEntry__FPv(RibbonBatch* self) {
     if (lbl_8031ED70 != self->source) {
         fn_801FB040();
     }
-    fn_801FB044(self);
+    RenderSwooshIfReady__FPv(self);
     lbl_8031ED70 = self->source;
 }
 
 void fn_801FB040() {
 }
 
-void fn_801FB044(RibbonBatch* self) {
-    if (fn_801FAC5C(self) != 0) {
-        fn_801FAE14(self);
+// Name INFERRED (not recovered): describes what the code does.
+void RenderSwooshIfReady__FPv(RibbonBatch* self) {
+    if (SwooshTextureIsReady__FPv(self) != 0) {
+        RenderSwooshStrip__FPv(self);
     }
 }
 }

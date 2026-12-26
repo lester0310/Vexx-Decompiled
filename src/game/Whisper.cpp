@@ -84,8 +84,8 @@ void CGhost::AdvancePatrolMode(float) {
             DoAlert();
             place += player->m_position;
             const vector3& start = m_startPosition;
-            float highest = start.y + (m_leash.m_patrolHeightIncrease * fn_801CC9C4() + m_leash.m_patrolHeight);
-            float lowest = start.y - (m_leash.m_patrolHeightIncrease * fn_801CC9C4() + m_leash.m_patrolHeight);
+            float highest = start.y + (m_leash.m_patrolHeightIncrease * IncreaseScale() + m_leash.m_patrolHeight);
+            float lowest = start.y - (m_leash.m_patrolHeightIncrease * IncreaseScale() + m_leash.m_patrolHeight);
             if (place.y > highest)
                 place.y = highest;
             if (place.y < lowest)
@@ -147,7 +147,7 @@ static inline bool IsDangerous(const CActor* actor) {
 // 0x801E1D64 (1076 bytes)
 void CSnicker::Update(float time) {
     const float maximumLean = 0.7853982f;
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         if (Mode(this) == 19) {
             ChangeAngles(this).z = StepTowards(m_rotation.Angles().z, 0.0f, time * 0.61086524f);
         } else if (Mode(this) == 20 || Mode(this) == 5) {
@@ -397,7 +397,7 @@ int CWhisper::ParseProperty(CTextFileParser& parser) {
 
 // 0x801E2DE0 (116 bytes)
 void CWhisper::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         MoveTowardsTarget(time);
         TurnTowardsTarget(time);
         CCreature::Update(time);

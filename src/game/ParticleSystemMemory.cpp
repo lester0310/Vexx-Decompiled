@@ -18,18 +18,18 @@ void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(CParticleSystemMemory* 
 extern const float lbl_80265A24;
 extern char _5CEmit_virtual_table[];
 
-void fn_800A4538(SlotBits* self);
+void ClearMemoryMap__24CParticleSystemMemoryMapFv(SlotBits* self);
 int FindBuffer__24CParticleSystemMemoryMapFi(int* first, int* last);
 
 inline void setMemoryMap(SlotBits* map, char* memory, int count) {
     int words = count / 32;
     map->first = reinterpret_cast<int*>(memory);
     map->last = reinterpret_cast<int*>(memory) + words;
-    fn_800A4538(map);
+    ClearMemoryMap__24CParticleSystemMemoryMapFv(map);
 }
 
 // Constants that no function here reads: they belong to the inline functions in x_debug.hpp and to debug functions
-// that the original linker removed (they printed the memory map). The same holds for the ones after fn_800A35FC.
+// that the original linker removed (they printed the memory map). The same holds for the ones after SetMemoryBuffer__21CParticleSystemMemoryFPcif.
 // The last two constants of ParticleSystem.cpp. They are here because the compiler puts them in front of others in that file.
 extern const double lbl_80265908 = 4503599627370496.0;  // converts a whole number; nothing reads it
 extern const float lbl_80265910 = 0.0f;                 // read by CParticleSystem::DetermineFrameRateCullDistance
@@ -40,7 +40,8 @@ extern const char lbl_80265960[] = "Filename not saved in release builds.";
 extern const char lbl_80265988[] = "%d:%s\n";
 
 // SetMemoryBuffer
-void fn_800A35FC(CParticleSystemMemory* self, char* buffer, int size, float share) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetMemoryBuffer__21CParticleSystemMemoryFPcif(CParticleSystemMemory* self, char* buffer, int size, float share) {
     int room = size - 8;
     share *= static_cast<float>(room);
     int bytes = static_cast<int>(share);
@@ -257,7 +258,7 @@ void Delete__21CParticleSystemMemoryFP5CEmit(CParticleSystemMemory* self, CParti
 }
 
 // ClearMemoryMap
-void fn_800A4538(SlotBits* self) {
+void ClearMemoryMap__24CParticleSystemMemoryMapFv(SlotBits* self) {
     for (int* word = self->first; word < self->last; ++word)
         *word = 0;
     self->highest = -1;
@@ -307,10 +308,10 @@ void __dt__21CParticleSystemMemoryFv(CParticleSystemMemory* self, int flags) {
         __builtin_delete(self);
 }
 
-char* fn_800A4660(CParticleSystemMemory* self) { return self->buffer; }
+char* GetBuffer__21CParticleSystemMemoryFv(CParticleSystemMemory* self) { return self->buffer; }
 
 // GetMemoryBufferRequirement
-int fn_800A4668(int particles, int emitters, int simple, int trails) {
+int GetMemoryBufferRequirement__21CParticleSystemMemoryFiiii(int particles, int emitters, int simple, int trails) {
     unsigned int low = particles * 456 + emitters * 560;
     unsigned int high = simple * 632 + trails * 192;
     int particleBits = low / 456;
@@ -321,7 +322,8 @@ int fn_800A4668(int particles, int emitters, int simple, int trails) {
            ((simpleBits + 31) >> 5) * 4 + ((trailBits + 31) >> 5) * 4 + 8;
 }
 
-void fn_800A470C(CParticleSystemMemory* self, int size) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetBufferSize__21CParticleSystemMemoryFi(CParticleSystemMemory* self, int size) {
     if (size > 0) {
         self->bufferSize = size;
         self->ownsBuffer = 1;
@@ -331,7 +333,8 @@ void fn_800A470C(CParticleSystemMemory* self, int size) {
     }
 }
 
-int fn_800A4734(CParticleSystemMemory* self, CParticleSystem* system) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int AddUser__21CParticleSystemMemoryFP15CParticleSystem(CParticleSystemMemory* self, CParticleSystem* system) {
     int first = 0;
     int found = 0;
     int i;
@@ -351,12 +354,13 @@ int fn_800A4734(CParticleSystemMemory* self, CParticleSystem* system) {
         char* buffer = static_cast<char*>(__nwa__FUi((self->bufferSize + 3) & ~3));
         if (!buffer)
             return 0;
-        fn_800A35FC(self, buffer, (self->bufferSize + 3) & ~3, lbl_80265A24);
+        SetMemoryBuffer__21CParticleSystemMemoryFPcif(self, buffer, (self->bufferSize + 3) & ~3, lbl_80265A24);
     }
     return 1;
 }
 
-void fn_800A4824(CParticleSystemMemory* self, CParticleSystem* system) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void RemoveUser__21CParticleSystemMemoryFP15CParticleSystem(CParticleSystemMemory* self, CParticleSystem* system) {
     int last = 0;
     int found = 0;
     int i;
@@ -393,5 +397,5 @@ void Delete__21CParticleSystemMemoryFP11CEmitSimple(CParticleSystemMemory* self,
 }
 }
 
-// Defined last, where retail has it. fn_800A4734 reads it.
+// Defined last, where retail has it. AddUser__21CParticleSystemMemoryFP15CParticleSystem reads it.
 extern const float lbl_80265A24 = 1.0f;

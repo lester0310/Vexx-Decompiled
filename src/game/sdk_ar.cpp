@@ -18,11 +18,12 @@ int lbl_8032068C;                // initialized
 
 void PPCSync();
 void* memset(void* destination, int value, u32 length);
-void fn_8014EF48(s16 interrupt, Context* context);
-void fn_8014EFC0();
+void __ARHandler(s16 interrupt, Context* context);
+void __ARChecksize();
 
 // 0x8014ED48: set the transfer callback
-TransferCallback fn_8014ED48(TransferCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+TransferCallback ARRegisterDMACallback(TransferCallback callback) {
     TransferCallback previous = lbl_80320670;
     int enabled = OSDisableInterrupts();
     lbl_80320670 = callback;
@@ -31,7 +32,8 @@ TransferCallback fn_8014ED48(TransferCallback callback) {
 }
 
 // 0x8014ED8C: start a transfer
-void fn_8014ED8C(u32 type, u32 mainAddress, u32 audioAddress, u32 length) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void ARStartDMA(u32 type, u32 mainAddress, u32 audioAddress, u32 length) {
     int enabled = OSDisableInterrupts();
     dspInterface[16] = (dspInterface[16] & ~0x3FF) | (mainAddress >> 16);
     dspInterface[17] = (dspInterface[17] & ~0xFFE0) | (mainAddress & 0xFFFF);
@@ -44,31 +46,35 @@ void fn_8014ED8C(u32 type, u32 mainAddress, u32 audioAddress, u32 length) {
 }
 
 // 0x8014EE7C: start the audio RAM and its allocator
-u32 fn_8014EE7C(u32* lengths, u32 count) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 ARInit(u32* lengths, u32 count) {
     if (lbl_8032068C == 1)
         return 0x4000;
     int enabled = OSDisableInterrupts();
     lbl_80320670 = 0;
-    __OSSetInterruptHandler(6, fn_8014EF48);
+    __OSSetInterruptHandler(6, __ARHandler);
     __OSUnmaskInterrupts(0x02000000);
     lbl_80320680 = 0x4000;
     lbl_80320684 = count;
     lbl_80320688 = lengths;
     dspInterface[13] = (dspInterface[13] & 0xFF) | (dspInterface[13] & ~0xFF);
-    fn_8014EFC0();
+    __ARChecksize();
     lbl_8032068C = 1;
     OSRestoreInterrupts(enabled);
     return lbl_80320680;
 }
 
 // 0x8014EF38: first usable address
-u32 fn_8014EF38() { return 0x4000; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 ARGetBaseAddress() { return 0x4000; }
 
 // 0x8014EF40: size of the audio RAM
-u32 fn_8014EF40() { return lbl_80320674; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 ARGetSize() { return lbl_80320674; }
 
 // 0x8014EF48: a transfer ended
-void fn_8014EF48(s16, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __ARHandler(s16, Context* context) {
     Context exceptionContext;
     u16 control = dspInterface[5];
     dspInterface[5] = (control & ~0x88) | 0x20;
@@ -115,7 +121,8 @@ static inline void ReadBlock(u32 mainAddress, u32 audioAddress, u32 length) {
 }
 
 // 0x8014EFC0: find the size of the audio RAM and its expansion
-void fn_8014EFC0() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __ARChecksize() {
     u8 testSpace[64];
     u8 dummySpace[64];
     u8 bufferSpace[64];

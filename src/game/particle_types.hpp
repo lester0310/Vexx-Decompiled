@@ -394,11 +394,11 @@ struct MatrixList {
     int m_Allocator;
     MatrixList(const Allocator& allocator = Allocator());
     ~MatrixList();
-    MatrixIterator begin() __asm__("fn_80236944");
-    MatrixIterator end() __asm__("fn_80236954");
+    MatrixIterator begin() __asm__("begin__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv");
+    MatrixIterator end() __asm__("end__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv");
     unsigned int size() const;
-    void pop_back() __asm__("fn_802367A8");
-    void push_front(const matrix4& matrix) __asm__("fn_8023681C");
+    void pop_back() __asm__("pop_back__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv");
+    void push_front(const matrix4& matrix) __asm__("push_front__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__FRC7matrix4");
 };
 // Earlier positions of a particle that is drawn several times.
 struct CPrevList {
@@ -470,7 +470,7 @@ struct CSpawnParticleVars {
     unsigned int m_GameSpecificData;    // 28
 
     CSpawnParticleVars() { Reset(); }
-    void Reset() __asm__("fn_80226AA8");
+    void Reset() __asm__("Clear__18CSpawnParticleVarsFv");
     // Gives the place to follow. Returns 1 if it is a complete matrix.
     int Follow(vector3& position, matrix4& matrix) const __asm__("ParticleFollow__FPC18CSpawnParticleVarsR7vector3R7matrix4");
 };
@@ -605,7 +605,7 @@ struct CPartDef {
     char m_Bytes604[20];
     float m_CollisionRadius;    // 624
 
-    int IsSet(int flag) const __asm__("fn_802269FC");
+    int IsSet(int flag) const __asm__("IsSet__8CPartDefCFi");
     void ConsiderPossibleOldestParticle(CParticle* particle, float age) __asm__("ConsiderPossibleOldestParticle__8CPartDefFP9CParticlef");
     int HasNoPhysics() const { return !IsSet(0x1000); }
     vector3 Velocity() const { return m_Velocity; }
@@ -717,7 +717,7 @@ struct CRenderEntry {
     int m_Word116;
 };
 struct IndexList {
-    void push_back(const int& index) __asm__("fn_80236960");
+    void push_back(const int& index) __asm__("push_back__Q25x_std30list_i_Q25x_std12allocator_i__FRCi");
 };
 class CRenderParticleTable {
 public:

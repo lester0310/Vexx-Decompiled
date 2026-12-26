@@ -106,8 +106,8 @@ int DoesFileExistInAPreCacheList__16CPreCacheManagerFUi(CPreCacheManager*, unsig
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 void CleanFileName__16CTreeFileManagerFPCcPc(const char*, char*);
 void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void*, const EmptyAllocator&);
-void fn_8023B660(void*);
-int fn_800AB7F8(CMemoryManager*, int);
+void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(void*);
+int MoveOldBlocks__16CMemoryHierarchyFi(CMemoryManager*, int);
 CMemoryManager* gResourceMemoryHeap;
 CResourceCacheManager* _gResourceCacheManager;
 // INFERRED: a buffer for texts. No code reads it
@@ -122,7 +122,7 @@ extern char __vt__15CMainHeapMemMgr[];
 extern char lbl_80309C01[];           // the debug output
 }
 void Unused(const CMemoryManager& value) __asm__("UNREF__FRC14CMemoryManager");
-void Unused(const int& value) __asm__("fn_8023B878");
+void Unused(const int& value) __asm__("UNREF__FRCPv");
 void Unused(const unsigned int& value) __asm__("ignore_arena_count__FRCUi");
 inline unsigned int MemoryInUse() {
     const MainMemory* memory = reinterpret_cast<const MainMemory*>(gResourceMemoryHeap);
@@ -218,7 +218,7 @@ struct CacheMemoryBase {
     CacheMemoryBase() {
         table = __vt__14CMemoryManager;
         __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(this, EmptyAllocator());
-        fn_8023B660(this);
+        x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this);
     }
 };
 struct CacheMemory : CacheMemoryBase {
@@ -261,7 +261,7 @@ void ReleaseAllResources__21CResourceCacheManagerFv(CResourceCacheManager* self)
 inline unsigned int FreeTextures(unsigned int size) {
     unsigned int freed = 0;
     do {
-        int bytes = fn_800AB7F8(lbl_802A629C, 0);
+        int bytes = MoveOldBlocks__16CMemoryHierarchyFi(lbl_802A629C, 0);
         freed += bytes;
         if (bytes == 0)
             break;
@@ -401,7 +401,7 @@ int ResourceSystem_FindEmptySlot__FRCQ25x_std84vector_25CReferenceCountedResourc
 }
 
 // Remove of CTextureResourceManager
-void fn_800ACEA4() {
+void Remove__23CTextureResourceManagerFv() {
     delete reinterpret_cast<CResourceManager*>(_gTextureResourceManager);
     _gTextureResourceManager = 0;
     delete lbl_802A629C;

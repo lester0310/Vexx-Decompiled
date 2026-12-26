@@ -63,7 +63,7 @@ public:
         float CPlayerObject::*m_value;         // 56
         int m_action;                          // 60: an ePlayerAction
     };
-    CPlayerActions() __asm__("fn_80251878");
+    CPlayerActions() __asm__("__ct__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_Fv");
 
     int unknown0[5];
     CStatuses m_statuses;  // 20
@@ -173,7 +173,7 @@ struct CTwoActorGrip {
 // Climbing on walls and bars with inverse kinematics for the hands
 class CPlayerClimb {
 public:
-    CPlayerClimb() __asm__("fn_80251670");
+    CPlayerClimb() __asm__("__ct__12CPlayerClimbFv");
     void StopClimbing() { m_isClimbing = 0; }
     void Setup(CPlayerObject* player);  // INFERRED: the name
     int ShimmyNotClimbing();

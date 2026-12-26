@@ -370,13 +370,13 @@ public:
 };
 class CShaders : public x_std::vector_base<CBaseShader*> {
 public:
-    CShaders(const x_std::allocator& a = x_std::allocator()) __asm__("fn_8022F100");
+    CShaders(const x_std::allocator& a = x_std::allocator()) __asm__("__ct__Q25x_std58vector_P11CBaseShader_Q25x_std25allocator_P11CBaseShader__FRCQ25x_std25allocator_P11CBaseShader_");
     ~CShaders();
-    void pop_back() __asm__("fn_8022F178");
+    void pop_back() __asm__("pop_back__Q25x_std58vector_P11CBaseShader_Q25x_std25allocator_P11CBaseShader__Fv");
 };
 class CMatrices : public x_std::vector_base<matrix4> {
 public:
-    CMatrices(const x_std::allocator& a = x_std::allocator()) __asm__("fn_8022F128");
+    CMatrices(const x_std::allocator& a = x_std::allocator()) __asm__("__ct__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__FRCQ25x_std19allocator_7matrix4_");
     ~CMatrices();
     void resize(uint count, const matrix4& value) __asm__("resize__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__FUi7matrix4");
 };
@@ -429,7 +429,7 @@ public:
 };
 class CDeferredClients : public x_std::vector_base<CDeferredClient> {
 public:
-    CDeferredClients(const x_std::allocator& a = x_std::allocator()) __asm__("fn_8022F150");
+    CDeferredClients(const x_std::allocator& a = x_std::allocator()) __asm__("__ct__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__FRCQ25x_std28allocator_15CDeferredClient_");
     ~CDeferredClients();
     void resize(uint count, const CDeferredClient& value) __asm__("resize__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__FUi15CDeferredClient");
 };
@@ -461,7 +461,7 @@ public:
         if (i >= 0)
             entries[i].flags |= flag;
     }
-    void Reserve(int count) __asm__("fn_80127768");
+    void Reserve(int count) __asm__("Reserve__13CMaterialListFi");
     int AddMaterial(const char* name, int material) __asm__("AddMaterial__13CMaterialListFPCci");
 };
 

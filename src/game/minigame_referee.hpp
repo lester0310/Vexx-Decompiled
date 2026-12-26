@@ -13,7 +13,7 @@ class CBaseVexxAI : public CStateMachine {
 public:
     // CBaseVexxAI::AIPlayerAction: what the player does next, and for how long
     struct CStep {
-        CStep(int kind, float seconds) __asm__("fn_802524CC");
+        CStep(int kind, float seconds) __asm__("__ct__Q211CBaseVexxAI14AIPlayerActionFif");
 
         int m_kind;              // 0: a button
         float m_duration;        // 4
@@ -40,8 +40,8 @@ public:
 #endif
 
     void MoveTo(const vector3& point);
-    int fn_8019A6A0(const vector3& point);                // walks to a point, with the navigation data of the level
-    void fn_8019A790(const vector3& point);               // the same, when both ends have a node
+    int NavigateToTarget(const vector3& point);                // walks to a point, with the navigation data of the level
+    void Pathfind(const vector3& point);               // the same, when both ends have a node
 
     vector3 m_direction;       // 648
     vector3 m_place;           // 660: where it goes when it has no target
@@ -68,10 +68,10 @@ public:
     virtual void StartAI() = 0;                          // 99. Called when it gets its player, and at the start
 
     CMiniGameReferee* GetMiniGameRef() const;
-    int fn_801F0538();                                    // a player who is stunned gets up again
-    void fn_801F0798(CActor* attacker);                   // the player was hit
-    void fn_801F07E0(CPlayerObject* victim);              // the player hit another one
-    void fn_801F0828(CActor* other);                      // the player touched something
+    int GetUpFromStun();                                    // a player who is stunned gets up again
+    void HandleDamage(CActor* attacker);                   // the player was hit
+    void HandleSuccessfulAttack(CPlayerObject* victim);              // the player hit another one
+    void HandleCollision(CActor* other);                      // the player touched something
 
 };
 
@@ -97,21 +97,21 @@ public:
     virtual int NotifyOfPlayerDamage(CPlayerObject* player, float damage, int kind, CActor* source);  // 103
     virtual void NotifyOfAttackToOtherPlayer(CPlayerObject* player, float damage, int kind, CPlayerObject* other);  // 104
     virtual float DamageMultiplier(const CActor* actor) const;                   // 105
-    virtual int fn_8019EAC8(CPlayerObject* player);       // 106: puts the player above its start
+    virtual int RespawnPlayer(CPlayerObject* player);       // 106: puts the player above its start
     virtual void ResetHistoryToStartOfGame() const;       // 107
     virtual void KnockPlayerBack(CPlayerObject* player, const CActor* source, int option) const;  // 108
     virtual void* SpawnAI() const = 0;                    // 109
 
     int RoundOver();                                    // is the round over?
-    int fn_8019EA50();                                    // is it over, with two players or fewer?
-    void fn_8019D8D8();                                   // finds m_best and m_worst
+    int GameIsOver();                                    // is it over, with two players or fewer?
+    void AssignRanks();                                   // finds m_best and m_worst
     void RenderTextOverActor(CActor* actor, const char* text);
     int IsPlayerKnockedBack(CActor* actor) const;
     int DetermineAttackResult(CPlayerObject* player, CPlayerObject* attacker) const;
     int AttackModeToAttackStrLevel(const CPlayerObject* player) const;
-    void* fn_8019EC60(CPlayerObject* player);             // gives the player an opponent of the computer
-    int fn_8019ECF0(CActor* player);                      // the score
-    void fn_8019ED04(CPlayerObject* player, int points);  // adds to the score
+    void* TakeAwayControlWhileFalling(CPlayerObject* player);             // gives the player an opponent of the computer
+    int GetScore(CActor* player);                      // the score
+    void AddToScore(CPlayerObject* player, int points);  // adds to the score
     int IsPlayerStunned(CActor* actor) const;
 
     float m_knockUpStrong;         // 648: "KnockupStrong"

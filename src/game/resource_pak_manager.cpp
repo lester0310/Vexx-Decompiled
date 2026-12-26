@@ -23,7 +23,8 @@ void push_back__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLev
     self->append(value);
 }
 
-int* fn_802262E4(int* first, int* last, const int& value) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int* find_PUi_Ui___5x_stdFPUiPUiRCUi(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
         if (*first == value)
             break;
@@ -37,7 +38,7 @@ void push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(x_std::vector<
     self->append(value);
 }
 
-void fn_80226388(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -45,7 +46,7 @@ void fn_80226388(x_std::vector<int>* self, int flags) {
 
 void reserve__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_0x80226548(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
+void insert__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUiUiRCP14CLevelFragment(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
     self->insert(index, count, value);
 }
 
@@ -54,20 +55,21 @@ void resize__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFra
     if (count == 0)
         self->erase(0, length);
     else if (count > length)
-        fn_0x80226548(self, length, count - length, value);
+        insert__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUiUiRCP14CLevelFragment(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
 
 x_std::vector<int>* __ct__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FRCQ25x_std28allocator_P14CLevelFragment_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_8022695C(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 void fn_8022696C(x_std::vector<Item392>* self) { self->clear(); }
 
 void CDebugI_PrintToScreen_802269B0(void*, const char*, ...) {}
 
-bool fn_802269FC(const int* self, int mask) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+bool IsSet__8CPartDefCFi(const int* self, int mask) {
     if (*self & mask)
         return true;
     return false;
@@ -82,7 +84,8 @@ void fn_80226A3C(x_std::vector<Item392>* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_80226AA8(ActorOwner* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void Clear__18CSpawnParticleVarsFv(ActorOwner* self) {
     self->word0 = 0;
     self->word4 = 0;
     link__t8safe_ptr1Z6CActorP6CActor(self->actor, 0);
@@ -110,14 +113,14 @@ void __dt__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__Fv(x_std::vector<int>* se
         __builtin_delete(self);
 }
 
-void fn_80227640(x_std::vector<int>* self, unsigned int index, unsigned int count, const int* values) {
+void insert__Q25x_std32vector_i_Q25x_std12allocator_i__FUiUiPCi(x_std::vector<int>* self, unsigned int index, unsigned int count, const int* values) {
     self->insertRange(index, count, values);
 }
 
 void assign__Q25x_std32vector_i_Q25x_std12allocator_i__FPCiPCi(x_std::vector<int>* self, const int* first, const int* last) {
     self->clear();
     if (last > first)
-        fn_80227640(self, 0, last - first, first);
+        insert__Q25x_std32vector_i_Q25x_std12allocator_i__FUiUiPCi(self, 0, last - first, first);
 }
 
 void clear__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<NameText>* self) { self->clear(); }

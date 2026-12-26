@@ -33,7 +33,7 @@ ActorTime* Add__52CActorInfoList_6CActor_Q27CPortal16CNearbyActorInfo_FP6CActor(
 
 extern "C" {
 // 0x80243C80 (236 bytes)
-bool fn_80243C80(x_std::inline_list<ActorLink>* self, const ActorLink* actor) {
+bool Erase__52CActorInfoList_6CActor_Q27CPortal16CNearbyActorInfo_FPC6CActor(x_std::inline_list<ActorLink>* self, const ActorLink* actor) {
     bool found = false;
     for (x_std::inline_list<ActorLink>::iterator it = self->begin(); !found && it != self->end(); ++it) {
         if ((*it).target == actor) {
@@ -47,7 +47,7 @@ bool fn_80243C80(x_std::inline_list<ActorLink>* self, const ActorLink* actor) {
 
 extern "C" {
 // 0x80243D6C (156 bytes)
-void fn_80243D6C(PointerVector* self, int flags) {
+void __dt__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -77,7 +77,7 @@ extern "C" {
 // 0x802440F4 (208 bytes)
 void reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(Vector8* self, unsigned int count);
 // The vector gets `count` copies of a value.
-void fn_802440F4(Vector8* self, unsigned int count, const Item8& value) {
+void assign__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUiRC10SortObject(Vector8* self, unsigned int count, const Item8& value) {
     self->clearItems();
     reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(self, count);
     for (; count != 0; --count) {
@@ -137,7 +137,7 @@ template <> CPortal::CNearbyActorInfo* CActorInfoList<CActor, CPortal::CNearbyAc
 
 extern "C" {
 // 0x80244404 (56 bytes)
-void fn_80244404(Vector8* self) { self->clearItems(); }
+void clear__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__Fv(Vector8* self) { self->clearItems(); }
 }
 
 extern "C" {
@@ -158,9 +158,9 @@ void push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__
 
 extern "C" {
 // 0x802444DC (72 bytes)
-Vector8* fn_802444DC(Vector8* self, unsigned int count, const Item8& value) {
+Vector8* __ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUiRC10SortObjectRCQ25x_std23allocator_10SortObject_(Vector8* self, unsigned int count, const Item8& value) {
     self->init();
-    fn_802440F4(self, count, value);
+    assign__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUiRC10SortObject(self, count, value);
     return self;
 }
 }

@@ -58,7 +58,7 @@ void CShadowMinion::Begin() {
 
 // 0x801DC514 (220 bytes)
 void CShadowMinion::Update(float time) {
-    if (!fn_801CD7E8())
+    if (!HasReachablePlayer())
         return;
     MoveTowardsTarget(time);
     TurnTowardsTarget(time);

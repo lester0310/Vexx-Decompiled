@@ -129,7 +129,8 @@ void push_back__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCo
 
 void PrintNothing(void*, ...) {}
 
-void fn_80255BF4(IntVector* self, unsigned int count, const IntVector::Item& value) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void assign__Q25x_std32vector_i_Q25x_std12allocator_i__FUiRCi(IntVector* self, unsigned int count, const IntVector::Item& value) {
     self->clear();
     reserve__Q25x_std32vector_i_Q25x_std12allocator_i__FUi(self, count);
     for (; count != 0; --count) {
@@ -139,9 +140,10 @@ void fn_80255BF4(IntVector* self, unsigned int count, const IntVector::Item& val
     }
 }
 
-IntVector* fn_80255CBC(IntVector* self, unsigned int count, const IntVector::Item& value) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+IntVector* __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FUiRCiRCQ25x_std12allocator_i_(IntVector* self, unsigned int count, const IntVector::Item& value) {
     self->init();
-    fn_80255BF4(self, count, value);
+    assign__Q25x_std32vector_i_Q25x_std12allocator_i__FUiRCi(self, count, value);
     return self;
 }
 
@@ -198,9 +200,9 @@ void resize__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49
         self->erase(count, length - count);
 }
 
-void fn_802564B0(IntVector* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FUi(IntVector* self, unsigned int count) { self->reserve(count); }
 
-x_std::vector<int>* fn_802565D4(IntVector* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FRCQ25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo_(IntVector* self) { return self->init(); }
 
 void pop_back__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__Fv(IntVector* self) { self->pop_back(); }
 
@@ -213,12 +215,12 @@ void reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(Vector
 
 void reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(FloatVector* self, unsigned int count) { self->reserve(count); }
 
-void fn_802568A8(ActorFollowList* self, const ActorFollowList::Item& value) { self->push_back(value); }
+void push_back__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___FRCQ25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo_(ActorFollowList* self, const ActorFollowList::Item& value) { self->push_back(value); }
 
 FollowInfo* Add__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FP6CActor(ActorFollowList* self, ActorLink* actor) {
     FollowInfo* info = 0;
     if (actor) {
-        fn_802568A8(self, ActorFollowList::Item(ActorLink(actor), FollowInfo()));
+        push_back__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___FRCQ25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo_(self, ActorFollowList::Item(ActorLink(actor), FollowInfo()));
         info = &self->back().info;
     }
     return info;

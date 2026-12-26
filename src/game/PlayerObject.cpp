@@ -86,7 +86,7 @@ public:
     vector3 m_position;          // 52
     vector3 m_normal;            // 64
     vector3 m_faceNormal;        // 76
-    CWallClimber(CLevel* level, float radius, float floor, int floorKinds, float slope, int slopeKinds, float wall, int wallKinds, float ceiling) __asm__("fn_801E94B4");
+    CWallClimber(CLevel* level, float radius, float floor, int floorKinds, float slope, int slopeKinds, float wall, int wallKinds, float ceiling) __asm__("__ct__12CWallClimberFPC6CLevelfiUiUcffff");
 };
 extern "C" {
 bool empty__Q25x_std_list(const CActorList* list);
@@ -749,9 +749,9 @@ extern "C" int FindIndex__10CHotPointsCFPCc(const void*, const char*);
 extern "C" void SetActions__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FPCQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_7CActioni(void*, const char*, int);
 extern "C" CNamesakeIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
 extern "C" void Initialize__16CInterestManagerFP6CActori7vector2i(void*, CPlayerObject*, int, CRange, int);
-extern "C" void fn_801683AC(CPlayerObject*, CLevel*);
-extern "C" int fn_8015936C(void*);
-extern "C" void fn_8015938C(void*, void*);
+extern "C" void InitializeWallClimbers__13CPlayerObjectFP6CLevel(CPlayerObject*, CLevel*);
+extern "C" int WorldActor_Get__FPv(void*);
+extern "C" void WorldActor_Set__FPvP6CActor(void*, void*);
 extern "C" void* __nw__FUi(unsigned int);
 extern "C" void* __ct__8CGameHUDFPC7CCamera(void*, int);
 extern "C" CActor* __ct__19CTextMessageHandlerFv(void*);
@@ -831,11 +831,11 @@ void CPlayerObject::Setup() {
     m_physics->m_gravity = fPLAYER_GRAVITY_EFFECT;
     m_physics->m_friction = 1.0f;
     m_physics->m_elasticity = 0.0f;
-    fn_801683AC(this, level);
+    InitializeWallClimbers__13CPlayerObjectFP6CLevel(this, level);
     unknown3616 = 0;
     void* world = game->m_worldActor;
-    if (!fn_8015936C(world)) {
-        fn_8015938C(world, __ct__8CGameHUDFPC7CCamera(__nw__FUi(680), 0));
+    if (!WorldActor_Get__FPv(world)) {
+        WorldActor_Set__FPvP6CActor(world, __ct__8CGameHUDFPC7CCamera(__nw__FUi(680), 0));
     }
     if (m_level->m_properties.m_flags & 1) {
         CActor* message = __ct__19CTextMessageHandlerFv(__nw__FUi(696));
@@ -916,14 +916,15 @@ static inline CWallClimber* NewClimber(CLevel* level) {
 }
 
 // 0x801683AC (376 bytes)
-extern "C" void fn_801683AC(CPlayerObject* self, CLevel* level) {
+extern "C" void InitializeWallClimbers__13CPlayerObjectFP6CLevel(CPlayerObject* self, CLevel* level) {
     x_memset__FPvii(&self->m_leftClimber, 0, 12);
     self->m_leftClimber = NewClimber(level);
     self->m_rightClimber = NewClimber(level);
 }
 
 // 0x80168524 (120 bytes)
-extern "C" void fn_80168524(CPlayerObject* self, unsigned char collides, unsigned char blocks) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" void SetCollisionPartsForMode__13CPlayerObjectFUcUc(CPlayerObject* self, unsigned char collides, unsigned char blocks) {
     CCollisionGeometry* geometry = self->m_collision.Get();
     CCollisionPart* feet = geometry->m_parts.m_first[0];
     CCollisionPart* middle = geometry->m_parts.m_first[1];
@@ -1086,7 +1087,7 @@ void CPlayerObject::HandleExitFromRegion(CRegion& region) {
     CActor::HandleExitFromRegion(region);
 }
 extern "C" CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorRef*);
-extern "C" void fn_801AC6D0(CJinxedCamera*, float);
+extern "C" void SetLookatYBlendOverride__13CJinxedCameraFf(CJinxedCamera*, float);
 static inline void Approach(float& value, float target, float rate, int ticks) { FloatBlend__FffRffi(value, target, value, rate, ticks); }
 static inline const vector3& LastPosition(const CActor* actor) { return actor->m_lastPosition; }
 static inline bool HasState(const CActor* actor, unsigned int mask) { return (actor->m_privateSettings & mask) != 0; }
@@ -1111,17 +1112,17 @@ void CPlayerObject::ManageCamera(float elapsed) {
         vector3 movement = PositionOf(this);
         movement -= LastPosition(this);
         GetJinxedCamera()->AddFollowAdditionalMovement(movement);
-        fn_801AC6D0(GetJinxedCamera(), 0.5f);
+        SetLookatYBlendOverride__13CJinxedCameraFf(GetJinxedCamera(), 0.5f);
     } else if (!IsOnWaterSurface() && (RunningUphill() > 0.1f || RunningDownhill() > 0.1f) && !GetJinxedCamera()->UserMovingCamera()) {
         vector3 movement = PositionOf(this);
         movement -= LastPosition(this);
         movement.x = 0.0f;
         movement.z = 0.0f;
         GetJinxedCamera()->AddFollowAdditionalMovement(movement);
-        fn_801AC6D0(GetJinxedCamera(), 0.5f);
+        SetLookatYBlendOverride__13CJinxedCameraFf(GetJinxedCamera(), 0.5f);
     }
 }
-extern "C" void fn_80177EDC(CPlayerObject* self);
+extern "C" void UpdateBattleCamDistance__13CPlayerObjectFv(CPlayerObject* self);
 
 // 0x80168DB8 (228 bytes)
 void CPlayerObject::ManageBattleCam() {
@@ -1149,7 +1150,7 @@ void CPlayerObject::ManageBattleCam() {
         {
             if (_g_JinxedGame->unknown340 != 0)
             {
-                fn_80177EDC(this);
+                UpdateBattleCamDistance__13CPlayerObjectFv(this);
                 return;
             }
         }
@@ -1779,7 +1780,8 @@ float CPlayerObject::AirControlSideAttenuation() {
 }
 
 // 0x8016A95C (336 bytes)
-extern "C" float fn_8016A95C(CPlayerObject* player) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" float AirControlAttenuation__13CPlayerObjectFv(CPlayerObject* player) {
     Frame frame;
     frame.scale = player->AirControlSideAttenuation();
     if (player->m_powerup == 2)
@@ -1903,7 +1905,7 @@ void CPlayerObject::LandFromGlide() {
         if(speed>threshold) ChangeMode(this,0x59); else ChangeMode(this,1);
     }
 }
-extern "C" float fn_8016A95C(CPlayerObject* player);
+extern "C" float AirControlAttenuation__13CPlayerObjectFv(CPlayerObject* player);
 static inline void ScaleAlong(vector3& v, const vector3& axis, float scale) {
     float along = v.Dot(axis);
     v += axis * (along * scale - along);
@@ -1956,7 +1958,7 @@ void CPlayerObject::CalculateAirborneMovement(float dt, int useStick) {
     if (delta.Length() > velocity.Length() / 50.0f) {
         Resize(delta, acceleration);
         ScaleAlong(delta, ForwardInWorld(), AirControlSideAttenuation());
-        ScaleAlong(delta, RightwardInWorld(), fn_8016A95C(this));
+        ScaleAlong(delta, RightwardInWorld(), AirControlAttenuation__13CPlayerObjectFv(this));
         velocity += delta;
         if (velocity.Length() > topSpeed) {
             Resize(velocity, CurrentRateOfDeceleration());
@@ -2124,7 +2126,7 @@ change:
         self->SetMode(next);
     }
 }
-extern "C" void fn_801934FC(CPlayerObject* self, float limit);
+extern "C" void ApplyYawStep__13CPlayerObjectFf(CPlayerObject* self, float limit);
 
 // 0x8016BC9C (396 bytes)
 void CPlayerObject::SneakAdvance(CActor& actor, float dt) {
@@ -2138,7 +2140,7 @@ void CPlayerObject::SneakAdvance(CActor& actor, float dt) {
     }
 
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, (self->m_parameters.m_run.fTurnSpeed * 0.017453292f) * dt);
+    ApplyYawStep__13CPlayerObjectFf(self, (self->m_parameters.m_run.fTurnSpeed * 0.017453292f) * dt);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
     float f31 = self->ReduceVelocity(dt);
     self->m_desiredSpeed = self->CalculateDesiredHorizontalVelocityScale();
@@ -2170,7 +2172,7 @@ void CPlayerObject::WalkAdvance(CActor& actor, float dt) {
     }
 
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, (self->m_parameters.m_run.fTurnSpeed * 0.017453292f) * dt);
+    ApplyYawStep__13CPlayerObjectFf(self, (self->m_parameters.m_run.fTurnSpeed * 0.017453292f) * dt);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
 
     float f31 = self->ReduceVelocity(dt);
@@ -2278,7 +2280,7 @@ void CPlayerObject::StoneRunAdvance(CActor& actor, float elapsed) {
         return;
     }
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * elapsed);
+    ApplyYawStep__13CPlayerObjectFf(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * elapsed);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
     float speed = self->ReduceVelocity(elapsed);
     self->m_desiredSpeed = self->CalculateDesiredHorizontalVelocityScale();
@@ -2698,7 +2700,7 @@ void CPlayerObject::FlyAdvance(CActor& actor, float time) {
     tmp.x = 0.0f;
 
     self->GetJinxedCamera()->AddFollowAdditionalMovement(tmp);
-    fn_801AC6D0(self->GetJinxedCamera(), 1.0f);
+    SetLookatYBlendOverride__13CJinxedCameraFf(self->GetJinxedCamera(), 1.0f);
 }
 static inline void CopyHeading(vector3* dst, CPlayerObject* parent) {
     vector3* d = dst;
@@ -4124,7 +4126,7 @@ void CPlayerObject::IdleCarryingActorAdvance(CActor& actor, float dt) {
     }
 
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * dt);
+    ApplyYawStep__13CPlayerObjectFf(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * dt);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
     float a = self->ReduceVelocity(dt);
     self->m_desiredSpeed = self->CalculateDesiredHorizontalVelocityScale();
@@ -4150,7 +4152,7 @@ void CPlayerObject::WalkCarryingActorAdvance(CActor& actor, float dt) {
     }
 
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, (self->m_parameters.m_run.fTurnSpeed * 0.017453292f) * dt);
+    ApplyYawStep__13CPlayerObjectFf(self, (self->m_parameters.m_run.fTurnSpeed * 0.017453292f) * dt);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
     float f31 = self->ReduceVelocity(dt);
     self->m_desiredSpeed = self->CalculateDesiredHorizontalVelocityScale();
@@ -4209,7 +4211,7 @@ extern "C" void SetRendered__6CLeveli(CLevel*, int);
 extern "C" void SetPendingReload__6CLeveli(CLevel*, int);
 extern "C" void ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(void* cam, vector3* p, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int arg);
 extern "C" void CleanLevels__5CGameFv(void* game);
-extern "C" void fn_80155AA0(void* game);
+extern "C" void NextFrameResetAllGameLevelsExceptHub__11CJinxedGameFv(void* game);
 extern "C" int x_strlen__FPCc(const char*);
 extern "C" void RemoveLevel__5CGameFP6CLevel(void* game, void* level);
 extern "C" const char* DataFileName__5CGameCFPCc(void* game, const char* path);
@@ -4308,7 +4310,7 @@ void CPlayerObject::DeathAdvance(CActor& actor, float dt) {
                         CLevel* level = self->m_level;
                         SetRendered__6CLeveli(level, 1);
                         CleanLevels__5CGameFv(game);
-                        fn_80155AA0(game);
+                        NextFrameResetAllGameLevelsExceptHub__11CJinxedGameFv(game);
 
                         const char* filename = self->m_level->m_name;
                         if (x_strstr__FPCcT0(filename, "escher_") != 0) {
@@ -4611,7 +4613,7 @@ extern "C" int WallSneakMode__13CPlayerObjectCFRC10CCollision(CPlayerObject* sel
     return state;
 }
 extern "C" int WallSneakMode__13CPlayerObjectCFRC10CCollision(CPlayerObject* self, const CCollision& wall);
-extern "C" int fn_80197160(CPlayerObject* self, vector3 position, const vector3& movement, CCollision& collision);
+extern "C" int IsBlockedByWall__13CPlayerObjectF7vector3RC7vector3R10CCollision(CPlayerObject* self, vector3 position, const vector3& movement, CCollision& collision);
 
 // 0x80173618 (548 bytes)
 void CPlayerObject::WallSneakIdleAdvance(CActor& actor, float) {
@@ -4633,7 +4635,7 @@ void CPlayerObject::WallSneakIdleAdvance(CActor& actor, float) {
             break;
         }
         CCollision hit;
-        if (fn_80197160(self, self->m_position, movement, hit)) {
+        if (IsBlockedByWall__13CPlayerObjectF7vector3RC7vector3R10CCollision(self, self->m_position, movement, hit)) {
             isBlocked = 1;
         }
         if (!isBlocked) {
@@ -4646,7 +4648,7 @@ void CPlayerObject::WallSneakIdleAdvance(CActor& actor, float) {
     vector3 movement = self->BackwardInWorld();
     SetLength(movement, 0.75f);
     CCollision hit;
-    if (!fn_80197160(self, position, movement, hit)) {
+    if (!IsBlockedByWall__13CPlayerObjectF7vector3RC7vector3R10CCollision(self, position, movement, hit)) {
         self->SetMode(1);
     }
 }
@@ -4674,7 +4676,7 @@ void CPlayerObject::WallSneakMoveAdvance(CActor& actor, float elapsed) {
     vector3 step = direction;
     Resize(step, 0.1f);
     start += step;
-    if (!fn_80197160(self, start, backward, self->m_wall)) {
+    if (!IsBlockedByWall__13CPlayerObjectF7vector3RC7vector3R10CCollision(self, start, backward, self->m_wall)) {
         self->SetMode(1);
         return;
     }
@@ -4683,7 +4685,7 @@ void CPlayerObject::WallSneakMoveAdvance(CActor& actor, float elapsed) {
     backward = direction;
     Resize(backward, 0.5f);
     CCollision hit;
-    if (fn_80197160(self, ahead, backward, hit)) {
+    if (IsBlockedByWall__13CPlayerObjectF7vector3RC7vector3R10CCollision(self, ahead, backward, hit)) {
         const vector3& aheadNormal = hit.m_contact.m_normal;
         const float limit = 0.7853982f;
         if (x_acos__Ff(self->m_wall.m_contact.m_normal.Dot(aheadNormal)) > limit) {
@@ -4697,7 +4699,7 @@ void CPlayerObject::WallSneakMoveAdvance(CActor& actor, float elapsed) {
         corner += offset;
         vector3 toWall = self->BackwardInWorld();
         Resize(toWall, 1.0f);
-        if (!fn_80197160(self, corner, toWall, hit)) {
+        if (!IsBlockedByWall__13CPlayerObjectF7vector3RC7vector3R10CCollision(self, corner, toWall, hit)) {
             int mode = 233;
             if (ModeOf(self) == 232) {
                 mode = 234;
@@ -4722,7 +4724,7 @@ void CPlayerObject::WallSneakPeekAdvance(CActor& actor, float) {
     position.y += vPLAYER_COLL_SPHERE_HEAD_POS.y;
     vector3 movement = self->BackwardInWorld();
     Resize(movement, 1.5f);
-    if (!fn_80197160(self, position, movement, self->m_wall)) {
+    if (!IsBlockedByWall__13CPlayerObjectF7vector3RC7vector3R10CCollision(self, position, movement, self->m_wall)) {
         self->SetMode(1);
         return;
     }
@@ -4821,7 +4823,7 @@ void CPlayerObject::OrientPlayerOnCliff() {
 }
 extern "C" void UNREF_color(const color&);
 extern "C" vector3 TargetEdge__10CCollisionCFi(const CCollision*, int edge);
-extern "C" int fn_801EAE7C(void*, const vector3& from, const vector3& to);
+extern "C" int EstablishHandPositions__12CShimmyProbeFRC7vector3RC7vector3(void*, const vector3& from, const vector3& to);
 extern "C" void OrientPlayerOnLedge__13CPlayerObjectFv(CPlayerObject* self);
 extern "C" vector3 GetPositionBetweenGrabbers__13CPlayerObjectFv(CPlayerObject* self);
 static inline bool IsDifferent(const vector3& a, const vector3& b) { return a.x != b.x || a.y != b.y || a.z != b.z; }
@@ -4870,7 +4872,7 @@ int CPlayerObject::GrabLedge(CActor* , const CCollision& hit) {
                 Negate(edge);
             }
             vector3 half = edge * 0.3f;
-            if (!fn_801EAE7C(&m_grip.m_left, PositionOfOf(&hit) - half, PositionOfOf(&hit) + half)) {
+            if (!EstablishHandPositions__12CShimmyProbeFRC7vector3RC7vector3(&m_grip.m_left, PositionOfOf(&hit) - half, PositionOfOf(&hit) + half)) {
                 SetCollides(1);
                 return 0;
             }
@@ -5778,7 +5780,8 @@ void CPlayerObject::UpdateFPCameraPosition() {
 static inline vector3 LookAt(const CBlendedCamera* c) { return c->m_lookAt; }
 
 // 0x80177D00 (296 bytes)
-extern "C" void fn_80177D00(CPlayerObject* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" void BeginFirstPerson__13CPlayerObjectFv(CPlayerObject* self) {
     self->unknown3036 = 1;
     SetToZero(PhysicsOf(self)->m_velocity);
     self->m_yawStep = 0.0f;
@@ -5796,7 +5799,7 @@ extern "C" void fn_80177D00(CPlayerObject* self) {
         self->m_lookPosition = LookAt(camera);
     }
 }
-extern "C" void fn_80177D00(CPlayerObject* self);
+extern "C" void BeginFirstPerson__13CPlayerObjectFv(CPlayerObject* self);
 
 // 0x80177E28 (180 bytes)
 void CPlayerObject::FirstPersonOn() {
@@ -5804,7 +5807,7 @@ void CPlayerObject::FirstPersonOn() {
     int arg = 0x1a;
 
     if (ModeOf(this) == 0x34 || ModeOf(this) == 0x35) {
-        fn_80177D00(this);
+        BeginFirstPerson__13CPlayerObjectFv(this);
     } else {
         if (ModeOf(this) == 0x3f) {
             arg = 0xd7;
@@ -5840,7 +5843,8 @@ static inline void SetBox(Intersection::CBox& box, const vector3& centre, float 
 }
 
 // 0x80177EDC (288 bytes)
-extern "C" void fn_80177EDC(CPlayerObject* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" void UpdateBattleCamDistance__13CPlayerObjectFv(CPlayerObject* self) {
     CJinxedCamera* camera = self->GetJinxedCamera();
     if (!(Flags__6CLevelCFv(self->m_level) & 16)) {
         if (camera != 0) {
@@ -6424,9 +6428,9 @@ void CPlayerObject::BeginPushing(const CCollision& arg1, CActor* arg2) {
 
     SetMode(6);
 }
-extern "C" vector3 fn_802516EC(const vector3& v);
+extern "C" vector3 NormalizeOrXAxis__FRC7vector3(const vector3& v);
   // a vector of length 1
-static inline vector3 Unit(const vector3& v) { return fn_802516EC(v); }
+static inline vector3 Unit(const vector3& v) { return NormalizeOrXAxis__FRC7vector3(v); }
 
 // 0x80179A58 (592 bytes)
 float CPlayerObject::WallJumpFacing(const vector3 wall) const {
@@ -6532,7 +6536,8 @@ int CPlayerObject::SetMode(int attackId) {
 }
 
 // 0x8017A3E4 (320 bytes)
-extern "C" int fn_8017A3E4(CPlayerObject* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" int AttemptGroundJump__13CPlayerObjectFv(CPlayerObject* self) {
     if (self->unknown2132) {
         return 0;
     }
@@ -6564,7 +6569,8 @@ extern "C" int fn_8017A3E4(CPlayerObject* self) {
 static inline int CanJumpAttack(const CPlayerObject* self) { return self->m_powerup != 2 && IsPressed(self, 7); }
 
 // 0x8017A524 (608 bytes)
-extern "C" int fn_8017A524(CPlayerObject* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" int AttemptAirJump__13CPlayerObjectFv(CPlayerObject* self) {
     if (ModeTime(self) < 0.1f && PreviousModeOf(self) != 28 && PreviousModeOf(self) != 29 && PreviousModeOf(self) != 37 && PreviousModeOf(self) != 85 && PreviousModeOf(self) != 98 &&
         PreviousModeOf(self) != 10 && PreviousModeOf(self) != 82 && PreviousModeOf(self) != 83 && PreviousModeOf(self) != 61 && PreviousModeOf(self) != 191 && PreviousModeOf(self) != 91 &&
         PreviousModeOf(self) != 56 && PreviousModeOf(self) != 79 && PreviousModeOf(self) != 81) {
@@ -7928,13 +7934,13 @@ void CPlayerObject::ManageInhibitedState(float elapsed) {
     }
 }
 static inline vector3 Blend(const vector3& from, const vector3& to, float part) { return from + (to - from) * part; }
-extern "C" double fn_801357B8(double* whole, double value);
+extern "C" double x_modf__FdPd(double* whole, double value);
 
 // 0x8017F180 (460 bytes)
 vector3 CPlayerObject::GetLiftActorPositionForTime(float time) {
     double whole = 0.0;
     float frame = time * 29.0f;
-    double part = fn_801357B8(&whole, frame);
+    double part = x_modf__FdPd(&whole, frame);
     vector3 result;
     if (time < 0.0f || whole >= 29.0) {
         result = m_climbOffsets[29];
@@ -8047,7 +8053,7 @@ float CPlayerObject::CurrentRateOfDeceleration() const {
     return speed;
 }
 extern "C" void SetAllActive__18CCollisionGeometryFi(CCollisionGeometry*, int);
-extern "C" void fn_80168524(CPlayerObject* self, unsigned char collides, unsigned char blocks);
+extern "C" void SetCollisionPartsForMode__13CPlayerObjectFUcUc(CPlayerObject* self, unsigned char collides, unsigned char blocks);
 static inline void Set(CCollisionPart* part, char on) {
     part->m_isActive = part->m_isSolid = on;
 }
@@ -8098,7 +8104,7 @@ void CPlayerObject::SetCollisionForMode() {
     case 46:
     case 47:
     case 49:
-        fn_80168524(this, 1, 1);
+        SetCollisionPartsForMode__13CPlayerObjectFUcUc(this, 1, 1);
         break;
     case 189:
         Set(Channel(this, 8), 1);
@@ -8181,7 +8187,7 @@ void CPlayerObject::UpdatePendingButtonPresses(float time) {
         }
     }
 }
-extern "C" void fn_80180E90(CPlayerObject* self);
+extern "C" void AttemptToHandleSwingAgain__13CPlayerObjectFv(CPlayerObject* self);
 
 // 0x8017FF0C (276 bytes)
 int CPlayerObject::AttemptToHandleButtonPress(int action) {
@@ -8214,7 +8220,7 @@ int CPlayerObject::AttemptToHandleButtonPress(int action) {
             ret = AttemptToHandleMightyGauntlets();
             break;
         case 11:
-            fn_80180E90(this);
+            AttemptToHandleSwingAgain__13CPlayerObjectFv(this);
             ret = 1;
             break;
         }
@@ -8711,13 +8717,14 @@ static inline void SwingAgain(CPlayerObject* self) {
 }
 
 // 0x80180E90 (248 bytes)
-extern "C" void fn_80180E90(CPlayerObject* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" void AttemptToHandleSwingAgain__13CPlayerObjectFv(CPlayerObject* self) {
     if ((ModeOf(self) == 64 || ModeOf(self) == 63) && self->m_swingTime > 0.6f) {
         SwingAgain(self);
     }
 }
-extern "C" int fn_8017A3E4(CPlayerObject* self);
-extern "C" int fn_8017A524(CPlayerObject* self);
+extern "C" int AttemptGroundJump__13CPlayerObjectFv(CPlayerObject* self);
+extern "C" int AttemptAirJump__13CPlayerObjectFv(CPlayerObject* self);
 extern "C" bool CanPullupFromLedge__13CPlayerObjectFv(CPlayerObject* self);
 static inline void Face(CPlayerObject* self, const vector3& direction) { Angles(self).y = self->WallJumpFacing(direction); }
 static inline void Jump(CPlayerObject* self) {
@@ -8737,7 +8744,7 @@ int CPlayerObject::AttemptToHandleJumpButtonPress() {
             Jump(this);
             break;
         case 25: case 89: case 90:
-            fn_8017A3E4(this);
+            AttemptGroundJump__13CPlayerObjectFv(this);
             break;
         case 102: case 112: case 114:
             if (!(Flags__6CLevelCFv(m_level) & 16) || ModeTime(this) > 0.45f) SetMode(98);
@@ -8764,7 +8771,7 @@ int CPlayerObject::AttemptToHandleJumpButtonPress() {
             SetMode(98);
             break;
         case 30:
-            fn_8017A524(this);
+            AttemptAirJump__13CPlayerObjectFv(this);
             break;
         case 38: case 39: case 40:
             if (m_stickY > 0.3f) LedgeHangLetGoAndFall__13CPlayerObjectFv(this);
@@ -9924,7 +9931,7 @@ void CPlayerObject::UpdateHeadTracking(float) {
     DeactivateOverrideBone__6CActorCFi(this, 9);
     DeactivateOverrideBone__6CActorCFi(this, 0xA);
 }
-extern "C" void fn_802455A8(quaternion*, const matrix4&);
+extern "C" void SetMatrix__10quaternionFRC7matrix4(quaternion*, const matrix4&);
 static inline void BuildMatrix(const quaternion& Q, matrix4& M) {
     float tx  = 2.0f * Q.x;
     float ty  = 2.0f * Q.y;
@@ -9992,7 +9999,7 @@ static inline void ClearTranslation(matrix4& m) {
 }
 static inline CInterestManager& InterestsOf(CPlayerObject* player) { return player->m_interests; }
 struct CRotationOf : quaternion {
-    CRotationOf(const matrix4& m) { fn_802455A8(this, m); }
+    CRotationOf(const matrix4& m) { SetMatrix__10quaternionFRC7matrix4(this, m); }
 };
 
 // 0x80184CA8 (4444 bytes)
@@ -10529,8 +10536,8 @@ void CPlayerObject::LedgeShimmyLeftAdvance(CActor& actor, float) {
     }
     self->LedgeShimmyCommonAdvance(step);
 }
-extern "C" void fn_801EA1A4(void* sub, int idx, float val);
-extern "C" void fn_801966B8(CPlayerObject* self);
+extern "C" void Move__12CShimmyProbeFif(void* sub, int idx, float val);
+extern "C" void PositionPlayerOnLedge__13CPlayerObjectFv(CPlayerObject* self);
 
 // 0x801885CC (424 bytes)
 void CPlayerObject::LedgeShimmyCommonAdvance(vector3& arg) {
@@ -10553,13 +10560,13 @@ void CPlayerObject::LedgeShimmyCommonAdvance(vector3& arg) {
         return;
 
     CTwoActorGrip* sub = &m_grip;
-    fn_801EA1A4(sub, m_movingHand, val);
+    Move__12CShimmyProbeFif(sub, m_movingHand, val);
 
     if (JinxCanStandHere(zero) == 0) {
         int ok = 1;
         if (Validate__12CShimmyProbeFv(sub) == 0) ok = 0;
         if (ok) {
-            fn_801966B8(this);
+            PositionPlayerOnLedge__13CPlayerObjectFv(this);
             OrientPlayerOnLedge__13CPlayerObjectFv(this);
         }
         int ok2 = ok;
@@ -10610,7 +10617,7 @@ static inline bool HasGrip(CPlayerObject* self) {
 static inline bool UpdateGrip(CPlayerObject* self) {
     bool holding = HasGrip(self);
     if (holding) {
-        fn_801966B8(self);
+        PositionPlayerOnLedge__13CPlayerObjectFv(self);
         OrientPlayerOnLedge__13CPlayerObjectFv(self);
     }
     return holding;
@@ -10948,7 +10955,8 @@ static inline CActor* Camera(CPlayerObject* player) {
 }
 
 // 0x8018988C (856 bytes)
-extern "C" void fn_8018988C(CPlayerObject* self, float elapsed) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" void MonkeyBarLook__13CPlayerObjectFf(CPlayerObject* self, float elapsed) {
     if (!self->m_firstPersonIsOff) {
         Look(self, elapsed);
     }
@@ -11974,7 +11982,7 @@ inline void CPlayerObject::HandleAllResourcesLoaded(CGeometry* geometry) {
     InitializeBoneOverrides();
     CMesh* res = Mesh();
 
-    int material = res->fn_800FB8F4(0);
+    int material = res->GetPartMaterial(0);
     m_flashTexture = (*(short*)((char*)(GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(_g_pMaterialManager, material, 0)) + 8)) - 1;
 }
 extern "C" const char lbl_80279EC0[];
@@ -12005,7 +12013,8 @@ extern "C" inline void LoadGeometry__13CPlayerObjectFPCci(CPlayerObject* self, c
 }
 
 // 0x801933F0 (96 bytes)
-extern "C" inline void fn_801933F0(CPlayerObject* self, int number) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline void SetPlayerNumber__13CPlayerObjectFi(CPlayerObject* self, int number) {
     CJoystick first(number);
     self->SetJoystick(first);
     CJoystick second(number);
@@ -12039,7 +12048,8 @@ extern "C" const float lbl_8027CC84;
 
 // 0x801934FC (248 bytes)
   // 0
-extern "C" inline void fn_801934FC(CPlayerObject* self, float limit) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline void ApplyYawStep__13CPlayerObjectFf(CPlayerObject* self, float limit) {
     if (self->m_yawStep == lbl_8027CC84) {
         return;
     }
@@ -12108,13 +12118,14 @@ inline void CPlayerObject::UpdateAirControlLockout(float elapsed) {
         FloatBlend__FffRffi(m_airControl, lbl_8027CCB0, m_airControl, lbl_8027CCB4, 1);
     }
 }
-extern "C" void fn_80251D20(void* handler);
-extern "C" void fn_80251CE8(void* presses);
+extern "C" void Reset__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_Fv(void* handler);
+extern "C" void clear__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__Fv(void* presses);
 
 // 0x801936B4 (64 bytes)
-extern "C" inline void fn_801936B4(CPlayerObject* self, CActor* ai) {
-    fn_80251D20(&self->unknown1328);
-    fn_80251CE8(&self->m_pendingButtonPresses);
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline void SetMiniGameAI__13CPlayerObjectFP6CActor(CPlayerObject* self, CActor* ai) {
+    Reset__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_Fv(&self->unknown1328);
+    clear__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__Fv(&self->m_pendingButtonPresses);
     self->m_miniGameAI = ai;
 }
 extern "C" const float lbl_8027CCE8;
@@ -12332,7 +12343,7 @@ extern "C" const float lbl_8027CD14;
 extern "C" float lbl_8027CD18;
   // 0
 extern "C" const float lbl_8027CD1C;
-extern "C" void fn_80251C3C(void* list, void* first);
+extern "C" void erase__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FPQ211CBaseVexxAI14AIPlayerAction(void* list, void* first);
 
 // 0x80193D54 (144 bytes)
 inline void CPlayerObject::JumpSetup(CActor& actor) {
@@ -12365,7 +12376,7 @@ inline void CPlayerObject::JumpExit(CActor& actor) {
         PendingButtonPress* end = list->m_last;
         int remove = 0;
         if (end > first) remove = first->m_action == 0;
-        if (remove) fn_80251C3C(list, first);
+        if (remove) erase__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FPQ211CBaseVexxAI14AIPlayerAction(list, first);
     }
 }
 
@@ -13176,7 +13187,7 @@ inline void CPlayerObject::FallToDeathExit(CActor&) {}
 extern "C" const float lbl_8027CDB0;
   // 0.5
 extern "C" const float lbl_8027CDB4;
-extern "C" float *fn_8022DBB4(float *a, float *b) __asm__("fn_0x8022DBB4");
+extern "C" float *fn_8022DBB4(float *a, float *b) __asm__("min_f___5x_stdFRCfRCf");
 
 // 0x801956EC (160 bytes)
 inline void CPlayerObject::OnFireSetup(CActor& actor) {
@@ -13679,7 +13690,7 @@ inline void CPlayerObject::SmartBombExit(CActor& actor) {
 }
 
 // 0x801966B8 (104 bytes)
-extern "C" inline void fn_801966B8(CPlayerObject* self) {
+extern "C" inline void PositionPlayerOnLedge__13CPlayerObjectFv(CPlayerObject* self) {
     vector3 movement = GetPositionBetweenGrabbers__13CPlayerObjectFv(self);
     self->MovePlayerWhileShimmyingOrClimbing(movement, fPLAYER_SHIMMY_MOVE_TEST_WALL_CLEARANCE);
 }
@@ -14106,7 +14117,8 @@ static inline bool IsWallSlope(vector3 normal, const float& zero) {
 }
 
 // 0x80197160 (184 bytes)
-extern "C" inline int fn_80197160(CPlayerObject* self, vector3 position, const vector3& movement, CCollision& collision) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline int IsBlockedByWall__13CPlayerObjectF7vector3RC7vector3R10CCollision(CPlayerObject* self, vector3 position, const vector3& movement, CCollision& collision) {
     int isBlocked = 0;
     const float& zero = lbl_8027CEA8;
     if (self->m_level->FindClosestBlockingCollisionFromSphere(collision, self, 3, position, movement, zero)) {
@@ -14290,7 +14302,7 @@ inline float CPlayerObject::GetLiftActorRotationForTime(float t) {
     FrameLocals locals;
     locals.intpart = lbl_8027CEB8;
     double dprod = (double)(t * lbl_8027CEC0);
-    double frac = fn_801357B8(&locals.intpart, dprod);
+    double frac = x_modf__FdPd(&locals.intpart, dprod);
 
     if (t < lbl_8027CEC4 || locals.intpart >= lbl_8027CEC8) {
         return m_climbLeans[29];
@@ -15177,7 +15189,7 @@ inline void CPlayerObject::MonkeyBarIdleSetup(CActor& actor) {
 *(int*)(base->unknown88) = 1;
 player->unknown3036 = 0;
 }
-extern "C" void fn_8018988C(CPlayerObject* self, float elapsed);
+extern "C" void MonkeyBarLook__13CPlayerObjectFf(CPlayerObject* self, float elapsed);
 
 // 0x801991E4 (100 bytes)
 inline void CPlayerObject::MonkeyBarIdleAdvance(CActor& actor, float f) {
@@ -15186,7 +15198,7 @@ inline void CPlayerObject::MonkeyBarIdleAdvance(CActor& actor, float f) {
     {
         if (self->unknown3036 != 0)
         {
-            fn_8018988C(self, f);
+            MonkeyBarLook__13CPlayerObjectFf(self, f);
         }
         else
         {

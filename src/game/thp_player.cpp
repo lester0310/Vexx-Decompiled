@@ -608,7 +608,7 @@ int THPPlayerDraw(GXRenderModeObj* mode, int x, int y, int width, int height) {
         THPDrawFrame(g_Player.textureY, g_Player.textureU, g_Player.textureV, x, y, g_Player.video.width, g_Player.video.height,
                      width, height);
         THPDrawEnd();
-        fn_800142B8(1);
+        ENG_SendConstantColors__Fi(1);
         return g_Player.textureFrame;
     }
     return -1;

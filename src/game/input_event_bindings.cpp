@@ -113,32 +113,32 @@ extern const float lbl_8027CC68, lbl_8027CC6C, lbl_8027CC70, lbl_8027CFB8;
 
 
 extern "C" {
-void fn_80199DF8(char*);
-void fn_80199878(char*);
-void fn_8019A048(char*);
-void fn_80199E7C(char*);
-void fn_80199674(char*);
-void fn_80199780(char*);
-void fn_80199D2C(char*);
-void fn_80199DA8(char*);
-void fn_80199DD8(char*);
-void fn_80199CA8(char*);
-void fn_80199D0C(char*);
-void fn_80199D70(char*);
+void __ct__31CPlayerGroundMovementParametersFv(char*);
+void __ct__24CPlayerJumpingParametersFv(char*);
+void __ct__27CPlayerAirControlParametersFv(char*);
+void __ct__24CPlayerFallingParametersFv(char*);
+void __ct__23CPlayerAttackParametersFv(char*);
+void __ct__25CPlayerSwimmingParametersFv(char*);
+void __ct__25CPlayerClimbingParametersFv(char*);
+void __ct__29CPlayerPoleClimbingParametersFv(char*);
+void __ct__23CPlayerFlyingParametersFv(char*);
+void __ct__30CPlayerWallKnockbackParametersFv(char*);
+void __ct__23CPlayerFlinchParametersFv(char*);
+void __ct__30CPlayerCarryingActorParametersFv(char*);
 void fn_80199FBC(char*);
-void fn_80199F04(char*);
-void fn_8019A074(char*);
-void fn_8019A0B0(char*);
-void fn_8019A0DC(char*);
-void fn_8019A10C(char*);
-void fn_8019A138(char*);
-void fn_8019A14C(char*);
-void fn_80199CE0(char*);
+void __ct__24CPlayerPowerupParametersFv(char*);
+void __ct__28CPlayerFirstPersonParametersFv(char*);
+void __ct__30CPlayerAutoTargetingParametersFv(char*);
+void __ct__29CPlayerFireBouncingParametersFv(char*);
+void __ct__27CPlayerIdleTwitchParametersFv(char*);
+void __ct__24CPlayerShockedParametersFv(char*);
+void __ct__26CPlayerInhibitedParametersFv(char*);
+void __ct__26CPlayerWallSneakParametersFv(char*);
 float x_1oversqrt__Ff(float);
 void __builtin_delete(void*);
 void clear__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(x_std::vector<Item40>*);
 
-void fn_802505B0(x_std::vector<Item40>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FUi(x_std::vector<Item40>* self, unsigned int count) { self->reserve(count); }
 
 int* fn_80250748(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
@@ -157,9 +157,9 @@ void __dt__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPla
         __builtin_delete(self);
 }
 
-void fn_80250810(x_std::vector<Item40>* self, const Item40& value) {
+void push_back__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FRC23CPlayerAttackDamageInfo(x_std::vector<Item40>* self, const Item40& value) {
     if (self->capacity <= self->last)
-        fn_802505B0(self, self->size() + 1);
+        reserve__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -171,16 +171,16 @@ void __dt__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48all
         __builtin_delete(self);
 }
 
-void fn_802509C0(x_std::vector<InputState>* self, unsigned int index, unsigned int count, const InputState& value) {
+void insert__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__FUiUiRCQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus(x_std::vector<InputState>* self, unsigned int index, unsigned int count, const InputState& value) {
     self->insert(index, count, value);
 }
 
-void fn_80250DE0(x_std::vector<InputState>* self, unsigned int count, const InputState& value) {
+void resize__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__FUiQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus(x_std::vector<InputState>* self, unsigned int count, const InputState& value) {
     unsigned int length = self->size();
     if (count == 0)
         clear__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv(self);
     else if (count > length)
-        fn_802509C0(self, length, count - length, value);
+        insert__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__FUiUiRCQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -278,40 +278,43 @@ void remove__Q25x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6
 void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
 
 // 0x80251558: default settings, one group after another
-char* fn_80251558(char* self) {
-    fn_80199DF8(self);
-    fn_80199878(self + 36);
-    fn_8019A048(self + 116);
-    fn_80199E7C(self + 128);
-    fn_80199674(self + 168);
-    fn_80199780(self + 264);
-    fn_80199D2C(self + 352);
-    fn_80199DA8(self + 380);
-    fn_80199DD8(self + 396);
+// Name INFERRED (not recovered): describes what the code does.
+char* __ct__17CPlayerParametersFv(char* self) {
+    __ct__31CPlayerGroundMovementParametersFv(self);
+    __ct__24CPlayerJumpingParametersFv(self + 36);
+    __ct__27CPlayerAirControlParametersFv(self + 116);
+    __ct__24CPlayerFallingParametersFv(self + 128);
+    __ct__23CPlayerAttackParametersFv(self + 168);
+    __ct__25CPlayerSwimmingParametersFv(self + 264);
+    __ct__25CPlayerClimbingParametersFv(self + 352);
+    __ct__29CPlayerPoleClimbingParametersFv(self + 380);
+    __ct__23CPlayerFlyingParametersFv(self + 396);
     *reinterpret_cast<float*>(self + 404) = lbl_8027CC48;
     *reinterpret_cast<float*>(self + 408) = lbl_8027CC4C;
     *reinterpret_cast<float*>(self + 412) = lbl_8027CC50;
     *reinterpret_cast<float*>(self + 416) = lbl_8027CC54;
     reinterpret_cast<Vec3*>(self + 420)->set(lbl_8027CC58);
-    fn_80199CA8(self + 432);
-    fn_80199D0C(self + 448);
-    fn_80199D70(self + 456);
+    __ct__30CPlayerWallKnockbackParametersFv(self + 432);
+    __ct__23CPlayerFlinchParametersFv(self + 448);
+    __ct__30CPlayerCarryingActorParametersFv(self + 456);
     fn_80199FBC(self + 472);
-    fn_80199F04(self + 516);
-    fn_8019A074(self + 572);
-    fn_8019A0B0(self + 592);
-    fn_8019A0DC(self + 604);
-    fn_8019A10C(self + 620);
-    fn_8019A138(self + 632);
-    fn_8019A14C(self + 636);
-    fn_80199CE0(self + 660);
+    __ct__24CPlayerPowerupParametersFv(self + 516);
+    __ct__28CPlayerFirstPersonParametersFv(self + 572);
+    __ct__30CPlayerAutoTargetingParametersFv(self + 592);
+    __ct__29CPlayerFireBouncingParametersFv(self + 604);
+    __ct__27CPlayerIdleTwitchParametersFv(self + 620);
+    __ct__24CPlayerShockedParametersFv(self + 632);
+    __ct__26CPlayerInhibitedParametersFv(self + 636);
+    __ct__26CPlayerWallSneakParametersFv(self + 660);
     return self;
 }
 
-EmptyArrays* fn_80251670(EmptyArrays* self) { return new (reinterpret_cast<InPlace*>(self)) EmptyArrays; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+EmptyArrays* __ct__12CPlayerClimbFv(EmptyArrays* self) { return new (reinterpret_cast<InPlace*>(self)) EmptyArrays; }
 
 // 0x802516EC: unit vector, or the x axis when the length is near zero
-Vec3 fn_802516EC(const Vec3& value) {
+// Name INFERRED (not recovered): describes what the code does.
+Vec3 NormalizeOrXAxis__FRC7vector3(const Vec3& value) {
     float square = value.x * value.x + value.y * value.y + value.z * value.z;
     if (square >= lbl_8027CC68) {
         float scale = x_1oversqrt__Ff(square);
@@ -340,7 +343,7 @@ void __dt__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObj
         __builtin_delete(self);
 }
 
-InputMap* fn_80251878(InputMap* self) { return new (reinterpret_cast<InPlace*>(self)) InputMap; }
+InputMap* __ct__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_Fv(InputMap* self) { return new (reinterpret_cast<InPlace*>(self)) InputMap; }
 
 x_std::vector<int>* CGenerator__Initialize(x_std::vector<int>* self) { return self->init(); }
 
@@ -351,7 +354,7 @@ void SetActions__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAc
     self->events = events;
     self->count = events ? count : 0;
     InputState empty;
-    fn_80250DE0(&self->states, self->count, empty);
+    resize__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__FUiQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus(&self->states, self->count, empty);
     for (int i = 0; i < self->count; ++i) {
         InputState& state = self->State(i);
         state.active = 0;

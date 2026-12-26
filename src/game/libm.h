@@ -19,8 +19,8 @@
 #define floorf                floorf
 #define scalbnf               scalbnf
 #define copysignf             copysignf
-#define __ieee754_powf        fn_80153704
-#define __ieee754_sqrtf       fn_80153E34
+#define __ieee754_powf        powf
+#define __ieee754_sqrtf       sqrtf
 
 typedef int __int32_t;
 typedef unsigned int __uint32_t;

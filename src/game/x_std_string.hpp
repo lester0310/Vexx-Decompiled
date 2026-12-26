@@ -11,7 +11,7 @@ extern "C" {
 extern void* (*lbl_8029CB70)(uint);                 // allocator callback, may be 0
 extern void (*_deallocator_function)(void*);        // may be 0
 void* x_memcpy_pointer(void* destination, const void* source, int count);
-const int& fn_802214BC(const int& a, const int& b);  // x_std::min<int>
+const int& minimum_int__FRCiRCi(const int& a, const int& b);  // x_std::min<int>
 }
 void* operator new[](uint size);
 void operator delete[](void* memory);
@@ -122,8 +122,8 @@ public:
 
     // Not in the C++ library
     void x_remove_end(uint count);        // INFERRED: x_trim_right__Q25x_std6stringFUi
-    string x_left(uint count) const;      // INFERRED: fn_8001542C
-    string x_right(uint count) const;     // INFERRED: fn_80015648
+    string x_left(uint count) const;      // INFERRED: x_left__Q25x_std6stringCFUi
+    string x_right(uint count) const;     // INFERRED: x_right__Q25x_std6stringCFUi
     string& x_format(const char* format, ...);
     char* x_data();
     void x_resize(uint count);
@@ -162,7 +162,7 @@ private:
         int oldLength = length();
         const int most = oldLength - static_cast<int>(position);
         if (count > 0) {
-            const int removed = fn_802214BC(most, static_cast<const int&>(count));
+            const int removed = minimum_int__FRCiRCi(most, static_cast<const int&>(count));
             if (removed > 0) {
                 const int newLength = oldLength - removed;
                 x_memcpy(data + position, data + (position + removed), most - removed);

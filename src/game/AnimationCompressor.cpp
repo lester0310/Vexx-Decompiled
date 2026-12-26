@@ -119,7 +119,7 @@ struct SkeletonStream {
     int rate, format;
 };
 extern "C" {
-int fn_80245BF4(BitInStream* stream, int bits);
+int ReadS16__12CBitInStreamFi(BitInStream* stream, int bits);
 
 // 0x800F9464 Anim::CSkeletonStream::GetBlockRotationBufferSize
 int GetBlockRotationBufferSize__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* self, int block) {
@@ -132,14 +132,14 @@ int GetBlockRotationBufferSize__Q24Anim15CSkeletonStreamCFi(const SkeletonStream
 
 // 0x800F94A4 AnimationCompressor::DecompressS16
 int DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(BitInStream& stream, int count, short* out) {
-    short value = fn_80245BF4(&stream, 16);
+    short value = ReadS16__12CBitInStreamFi(&stream, 16);
     short delta = 0;
     int i;
     short change;
     if ((stream.peek4() >> stream.position & 15) == 0) {
         stream.skipAny(4);
         for (i = 0; i < count; ++i) {
-            change = fn_80245BF4(&stream, 16);
+            change = ReadS16__12CBitInStreamFi(&stream, 16);
             delta += change;
             value += delta;
             *out++ = value;

@@ -101,6 +101,7 @@ void CEmitSimple::Spawn(const CSpawnParticle& spawn) {
 
 // 0x8012B40C (340 bytes)
 // Makes room: removes one chunk or one particle, chosen by chance. Returns 1 if it removed a particle.
+// Name INFERRED (not recovered): describes what the code does.
 int CEmitSimple::FreeRandom(int wholeChunk) {
     CPartDef* def = m_pEmitDef->FirstParticle();
     if (m_pChunks != 0) {
@@ -167,6 +168,7 @@ inline SimpleParticleChunk* CEmitSimple::NewChunk(int priority) {
 
 // 0x8012B560 (328 bytes)
 // Gives the first free place, in a new chunk if all are full.
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 CSimpleParticle* CEmitSimple::NewParticle(int priority) {
     if (m_ParticleCount == m_ChunkCount * SimpleParticleChunk::kSize) {
         SimpleParticleChunk* added = NewChunk(priority);
@@ -204,7 +206,7 @@ int CEmitSimple::EmitOne(float time, int hasMatrix, const matrix4& matrix) {
     }
     CSimpleParticle* particle = NewParticle(def->m_Priority);
     if (particle == 0) return 0;
-    fn_80249334(this, particle, def, time, hasMatrix, &matrix);
+    InitializeSimpleParticle__11CEmitSimpleFP15CSimpleParticleP8CPartDeffiPC7matrix4(this, particle, def, time, hasMatrix, &matrix);
     return 1;
 }
 
@@ -289,6 +291,7 @@ void CEmitSimple::Delete() {
 
 // 0x8012BB34 (232 bytes)
 // Counts the particles and emitters below this one.
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CEmitSimple::Virtual64(int* simpleParticles, int* particles, int* emitters, int* simpleEmitters) {
     ++*simpleEmitters;
     int count = 0;

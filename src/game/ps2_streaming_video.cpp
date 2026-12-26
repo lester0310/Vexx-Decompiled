@@ -119,7 +119,7 @@ int CPS2StreamingVideoManager::PlatformPlay() {
         }
         x_printf("CGCStreamingVideoManager::Platform() %s\n", name);
         MPEG_Init();
-        fn_80205900(track);
+        MPEG_SetAudioTrack__Fi(track);
         if (!MPEG_Load(name)) {
             MPEG_Unload();
             MPEG_Remove();
@@ -363,7 +363,8 @@ void MPEG_Unload() {
 }
 
 // 0x80205900 (12 bytes)
-extern "C" void fn_80205900(int track) { lbl_802A7FC4 = track; }
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void MPEG_SetAudioTrack__Fi(int track) { lbl_802A7FC4 = track; }
 
 // 0x8020590C (60 bytes)
 // Name INFERRED (not recovered): describes what the code does.

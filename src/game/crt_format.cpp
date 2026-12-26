@@ -185,7 +185,7 @@ unsigned strlen(const char*);
 char* localeconv();
 int _mbtowc_r(void*, int*, const unsigned char*, unsigned, int*);
 double log10(double);
-int fn_800032FC(int, const char*, int);
+int write(int, const char*, int);
 }
 
 // SN's va_arg, written out for the shared PlatformVaState.
@@ -204,7 +204,7 @@ int fn_800032FC(int, const char*, int);
     else { p = (double*)(ap)->overflow; (ap)->overflow += 8; } p; }))
 #define PRINT(ptr, len) { \
     if (fp->flags & 0x200) { CopyBytes(fp->cursor, (ptr), (len)); fp->cursor += (len); } \
-    else { if (!fp->flags && !fp->descriptor) fp->descriptor = 1; fn_800032FC(fp->descriptor, (ptr), (len)); } }
+    else { if (!fp->flags && !fp->descriptor) fp->descriptor = 1; write(fp->descriptor, (ptr), (len)); } }
 #define PAD(howmany, with) { if ((n = (howmany)) > 0) { while (n > 16) { PRINT(with, 16); n -= 16; } PRINT(with, n); } }
 #define SARG() (flags & 32 ? VA_LL(ap, long long) : flags & 16 ? VA_INT(ap, long) : flags & 64 ? (long)(short)VA_INT(ap, int) : (long)VA_INT(ap, int))
 #define UARG() (flags & 32 ? VA_LL(ap, unsigned long long) : flags & 16 ? VA_INT(ap, unsigned long) : flags & 64 ? (unsigned long)(unsigned short)VA_INT(ap, int) : (unsigned long)VA_INT(ap, unsigned))

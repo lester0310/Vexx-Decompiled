@@ -61,7 +61,8 @@ extern const CActorCall lbl_8025B9E0 = {0, -1, Hold__6CActorFf};
 extern const CActorCall lbl_8025B9E8 = {0, -1, Release__6CActorFv};
 
 // 0x80058134 (284 bytes): writes one text for each "<...>" part, without the other "<...>" parts
-int fn_80058134(x_std::strings& list, const char* text) {
+// Name INFERRED (not recovered): describes what the code does.
+int ExpandEventChoices__FRQ25x_std7stringsPCc(x_std::strings& list, const char* text) {
     list.clear();
     const char* start = x_strchr__FPCcc(text, '<');
     while (start) {
@@ -297,7 +298,7 @@ int CLinkEvent::ParseEvents(CQuickVector<CLinkEvent*>& events, CTextFileParser& 
     int last = start - 1;
     CLinkEvent* event;
     const char* name = 0;
-    if (fn_80058134(names, parser.Value())) {
+    if (ExpandEventChoices__FRQ25x_std7stringsPCc(names, parser.Value())) {
         Print__7CDebugIFiPCce(lbl_80309C16, 0, "  Permuting event: '%s'\n", parser.Value());
         for (int i = 0; i < int(names.size()); ++i) {
             name = names[i]->data;
@@ -537,8 +538,8 @@ void CLinkEvents::RemoveUnusedEvents() {
 }
 
 extern "C" {
-// 0x80059C9C (48 bytes): fn_80059C9C
-void fn_80059C9C(int initialize, int priority) {
+// 0x80059C9C (48 bytes): __sinit_LinkEvent_cpp
+void __sinit_LinkEvent_cpp(int initialize, int priority) {
     if (priority != 0xFFFF) {
         return;
     }
@@ -683,9 +684,9 @@ inline CLinkEvent* MakeEventToChangeHistory__Fv() {
     return __ct__29CLinkEventToChangeHistoryItemFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 
-// 0x8005A390 (44 bytes): fn_8005A390
-inline void fn_8005A390() {
-    fn_80059C9C(1, 0xFFFF);
+// 0x8005A390 (44 bytes): _GLOBAL__I_LinkEvent_cpp
+inline void _GLOBAL__I_LinkEvent_cpp() {
+    __sinit_LinkEvent_cpp(1, 0xFFFF);
 }
 }
 

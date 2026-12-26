@@ -64,7 +64,7 @@ public:
     void DelReference(unsigned int number) __asm__("DelReference__38TResourceManager_18CGeometryResources_FUi");
     CGeometry::CFile LoadResources(const char* fileName, int unknown, signed char kind, bool isAsynchronous);
     void SetResourceCallback(CGeometry::CFile file, void (*function)(void*), void* argument) __asm__("SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHandle_18CGeometryResources_PFPv_vPv");
-    int IsLoaded(int number) __asm__("fn_80245E58");  // INFERRED: the name
+    int IsLoaded(int number) __asm__("IsLoaded__38TResourceManager_18CGeometryResources_CFUi");  // INFERRED: the name
 
     char unknown0[72];
     virtual void Unused1();
@@ -74,7 +74,7 @@ public:
 };
 extern CGeometryResourceManager* gGeometryResourceManager;
 extern "C" {
-void fn_800FB7F0(CMesh* mesh, CGeometry* geometry);   // calls AnimationsLoadedCallback when all animations are there
+void SetOwner__5CMeshFP9CGeometry(CMesh* mesh, CGeometry* geometry);   // calls AnimationsLoadedCallback when all animations are there
 const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 }
 
@@ -110,7 +110,7 @@ void CGeometry::LoadFinished() {
         const CStreamFileNamesList* names = m_animations;
         if (names && names->Size()) {
             m_mesh->LoadStreams(names);
-            fn_800FB7F0(m_mesh, this);
+            SetOwner__5CMeshFP9CGeometry(m_mesh, this);
         } else AllResourcesAreLoaded(this);
     } else AllResourcesAreLoaded(this);
 }

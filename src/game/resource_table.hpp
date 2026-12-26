@@ -131,7 +131,7 @@ struct ResourceReceiver {
 };
 extern "C" {
 extern LoadBuffer* lbl_802A7E40;
-void fn_801F6D08();
+void FrameStore_Create__Fv();
 extern void* (*_STDIO_Open)(const char*, const char*);
 extern int (*_STDIO_FileLength)(void*);
 extern int (*_STDIO_Read)(void*, const void*, int);
@@ -144,7 +144,7 @@ struct LoadBuffer {
     SharedBuffer* buffer;
     static inline LoadBuffer* Get() {
         if (!lbl_802A7E40)
-            fn_801F6D08();
+            FrameStore_Create__Fv();
         return lbl_802A7E40;
     }
     static inline const char* Data() {
@@ -225,7 +225,7 @@ int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResou
 int ResourceSystem_FindEmptySlot__FRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(ResourceTable*);
 unsigned int x_strlen__FPCc(const char*);
 unsigned int x_crc32__FPCUcUiUi(const char*, unsigned int, unsigned int);
-void fn_80228648(x_std::vector<ResourceEntry>*, unsigned int);
+void reserve__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__FUi(x_std::vector<ResourceEntry>*, unsigned int);
 }
 
 // The three functions retail repeats for every resource type:
@@ -252,7 +252,7 @@ Handle makeHandle(ResourceTable* table, const char* name) { \
     entry.pak = 0; \
     if (slot == -1) { \
         if (table->entries.capacity <= table->entries.last) \
-            fn_80228648(&table->entries, table->entries.size() + 1); \
+            reserve__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__FUi(&table->entries, table->entries.size() + 1); \
         table->entries.append(entry); \
         return Handle(table->entries.size() - 1, table); \
     } \

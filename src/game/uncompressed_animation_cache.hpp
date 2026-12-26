@@ -52,7 +52,7 @@ struct AnimationCache {
     }
 };
 
-extern "C" int fn_800FDA48(AnimationCache*);
+extern "C" int ReleaseOldestBlock__Q221UncompressedAnimation6CCacheFv(AnimationCache*);
 
 struct LoadedBlocks {
     void* first;

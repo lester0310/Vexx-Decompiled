@@ -42,17 +42,17 @@ ASM_EXCEPTIONS = {
     "src/game/x_memory_heap.cpp": {"x_MemoryInit": 1},
     # Vertex skinning, approved by delegated decision on 2026-12-24
     "src/game/DynamicMesh.cpp": {
-        "fn_80203208": 2,
-        "fn_80203244": 70,
-        "fn_802034D8": 130,
-        "fn_802038C4": 205,
+        "SetSkinningFormats__12CDynamicMeshFv": 2,
+        "SkinOneBone__12CDynamicMeshFi": 70,
+        "SkinTwoBones__12CDynamicMeshFi": 130,
+        "SkinThreeBones__12CDynamicMeshFi": 205,
     },
     # Dolphin SDK, approved as a group on 2026-12-22
     "src/game/sdk_ai.cpp": {
-        "fn_8014EB0C": 22,
+        "__AICallbackStackSwitch": 22,
     },
     "src/game/sdk_axfx_reverb.cpp": {
-        "fn_8015025C": 237,
+        "HandleReverb": 237,
     },
     "src/game/sdk_db.cpp": {
         "__DBExceptionDestination": 4,
@@ -63,8 +63,8 @@ ASM_EXCEPTIONS = {
         "WriteMTXPS4x2": 9,
     },
     "src/game/fn_8021929C.cpp": {
-        "fn_8021929C": 21,
-        "fn_802192F0": 21,
+        "PSMTXMultVec": 21,
+        "PSMTXMultVecSR": 21,
     },
     "src/game/sdk_mtx.cpp": {
         "PSMTXIdentity": 8,
@@ -204,14 +204,14 @@ ASM_EXCEPTIONS = {
         "SNSaveContext": 47,
     },
     "src/game/sdk_thp_dec.cpp": {
-        "fn_8021A420": 10,
-        "fn_802208B8": 12,
+        "__THPDecompressYUV": 10,
+        "THPInit": 12,
         "InverseDCTTopLuma": 253,
         "InverseDCTTopChroma": 253,
         "InverseDCTBottom": 254,
-        "fn_8021F4EC": 415,
-        "fn_8021FB68": 426,
-        "fn_80220210": 426,
+        "__THPHuffDecodeDCTCompY": 415,
+        "__THPHuffDecodeDCTCompU": 426,
+        "__THPHuffDecodeDCTCompV": 426,
     },
 }
 # Directives that place raw words in the code, so they count as instructions.

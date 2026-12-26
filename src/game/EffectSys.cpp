@@ -275,32 +275,32 @@ extern "C" {
 
 void __dt__8CPartDefFv(CPartDef*, int);
 PartDefIter begin__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(PartDefTree*);
-PartDefIter fn_0x80233FA4(PartDefTree*);
-void fn_80233F00(EffectTree*);
-void fn_80233D68(PartDefTree*);
-void fn_80233E1C(EmitDefTree*);
+PartDefIter end__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(PartDefTree*);
+void erase__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FQ313x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__8iterator(EffectTree*);
+void erase__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FQ313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iterator(PartDefTree*);
+void erase__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FQ313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iterator(EmitDefTree*);
 
-PartDefIter fn_80233FD4(PartDefTree*, const CStringHash*, int*);
-void* fn_80234084(void*, unsigned int);
-void fn_802330B4(PartDefTree*, PartDefNode*, PartDefNode*);
-void fn_802340F0(PartDefInsertRetRaw*, const PartDefIter&, const int&);
+PartDefIter find_nearest__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRC11CStringHashRb(PartDefTree*, const CStringHash*, int*);
+void* allocate_node__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FUi(void*, unsigned int);
+void insertNode__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__PQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__(PartDefTree*, PartDefNode*, PartDefNode*);
+void make_pair_Q313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iterator_b___5x_stdFRCQ313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iteratorRCb(PartDefInsertRetRaw*, const PartDefIter&, const int&);
 
-void fn_80234110(EmitDefIter*, EmitDefTree*, const CStringHash*, int*);
-void* fn_802341C0(void*, unsigned int);
-void fn_8023348C(EmitDefTree*, EmitDefNode*, EmitDefNode*);
-EmitDefInsertRet fn_80234278(const EmitDefIter&, const int&);
+void find_nearest__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHashRb(EmitDefIter*, EmitDefTree*, const CStringHash*, int*);
+void* allocate_node__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FUi(void*, unsigned int);
+void insertNode__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__PQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__(EmitDefTree*, EmitDefNode*, EmitDefNode*);
+EmitDefInsertRet make_pair_Q313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iterator_b___5x_stdFRCQ313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iteratorRCb(const EmitDefIter&, const int&);
 
 EffectIter xtree_CEffect_find_nearest(EffectTree*, const CStringHash*, int*);
 void* xalloc_CEffect_allocate_char(void*, unsigned int);
-void fn_0x80233968(EffectTree*, EffectNode*, EffectNode*);
+void insertNode__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__PQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__(EffectTree*, EffectNode*, EffectNode*);
 void xstd_make_pair_CEffect(EffectInsertRetRaw*, const EffectIter&, const int&);
 
 void __ct__7CEffectFv(CEffect*);
 void AddEffectItem__7CEffectFRC11CEffectItem(CEffect*, const CEffectItem*);
 
-void* fn_80234544(PartDefTree*, const unsigned char*, const unsigned char*);
-void* fn_802345DC(EmitDefTree*, const unsigned char*, const unsigned char*);
-void* fn_80234674(EffectTree*, const unsigned char*, const unsigned char*);
+void* __ct__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRCQ25x_std19less_11CStringHash_RCQ25x_std21allocator_P8CPartDef_(PartDefTree*, const unsigned char*, const unsigned char*);
+void* __ct__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRCQ25x_std19less_11CStringHash_RCQ25x_std20allocator_8CEmitDef_(EmitDefTree*, const unsigned char*, const unsigned char*);
+void* __ct__Q25x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRCQ25x_std19less_11CStringHash_RCQ25x_std19allocator_7CEffect_(EffectTree*, const unsigned char*, const unsigned char*);
 void __dt__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv(EffectTree*, int);
 void __dt__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv(EmitDefTree*, int);
 void __dt__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(PartDefTree*, int);
@@ -310,7 +310,7 @@ int Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticl
     CEffect*, void*, float, int, const matrix4*, void*, unsigned int, const void*);
 
 PartDefIter xtree_CPartDef_find(PartDefTree*, const CStringHash*);
-EmitDefIter fn_80234780(EmitDefTree*, const CStringHash*);
+EmitDefIter find__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHash(EmitDefTree*, const CStringHash*);
 EmitDefIter end__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv(EmitDefTree*);
 EffectIter xtree_CEffect_find(EffectTree*, const CStringHash*);
 EffectIter xtree_CEffect_end(EffectTree*);
@@ -319,7 +319,7 @@ int AddEffect__10CEffectSysFRC7CEffect(CEffectSysData*, const CEffect*);
 CEffect* FindEffect__10CEffectSysF11CStringHash(CEffectSysData*, CStringHash);
 
 static inline PartDefIter MapBegin(PartDefTree* tree) { return begin__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(tree); }
-static inline PartDefIter MapEnd(PartDefTree* tree) { return fn_0x80233FA4(tree); }
+static inline PartDefIter MapEnd(PartDefTree* tree) { return end__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(tree); }
 static inline int IterNotEq(PartDefNode* endNode, PartDefNode* curNode) { return (endNode != curNode) ? 1 : 0; }
 void EmptyAllLists__10CEffectSysFv(CEffectSysData* self) {
     PartDefIter it;
@@ -330,18 +330,18 @@ void EmptyAllLists__10CEffectSysFv(CEffectSysData* self) {
             __dt__8CPartDefFv(pd, 3);
         it.next();
     }
-    fn_80233F00(&self->effects);
-    fn_80233D68(&self->partDefs);
-    fn_80233E1C(&self->emitDefs);
+    erase__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FQ313x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__8iterator(&self->effects);
+    erase__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FQ313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iterator(&self->partDefs);
+    erase__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FQ313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iterator(&self->emitDefs);
 }
 
 int CEffectSys_AddPartDef(CEffectSysData* self, CPartDef* partDef) {
     PartDefInsertRetRaw ret; PartDefPair val; val.first = partDef->hash; val.second = partDef;
-    UninitTag tag; PartDefIter nearest(tag); int found; nearest.node = 0; nearest.tree = 0; PartDefIter tmp = fn_80233FD4(&self->partDefs, &val.first, &found); nearest.node = tmp.node; nearest.tree = tmp.tree;
+    UninitTag tag; PartDefIter nearest(tag); int found; nearest.node = 0; nearest.tree = 0; PartDefIter tmp = find_nearest__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRC11CStringHashRb(&self->partDefs, &val.first, &found); nearest.node = tmp.node; nearest.tree = tmp.tree;
     if (found != 0) { ret.node = nearest.node; ret.tree = nearest.tree; ret.second = 0; }
-    else { self->partDefs.count++; PartDefNode* mem = static_cast<PartDefNode*>(fn_80234084(reinterpret_cast<char*>(&self->partDefs) + 1, sizeof(PartDefNode)));
-        ConstructPartDefNode(mem, val); fn_802330B4(&self->partDefs, mem, nearest.node);
-        tmp.node = mem; tmp.tree = &self->partDefs; fn_802340F0(&ret, tmp, 1); }
+    else { self->partDefs.count++; PartDefNode* mem = static_cast<PartDefNode*>(allocate_node__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FUi(reinterpret_cast<char*>(&self->partDefs) + 1, sizeof(PartDefNode)));
+        ConstructPartDefNode(mem, val); insertNode__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__PQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__(&self->partDefs, mem, nearest.node);
+        tmp.node = mem; tmp.tree = &self->partDefs; make_pair_Q313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iterator_b___5x_stdFRCQ313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iteratorRCb(&ret, tmp, 1); }
     return ret.second;
 }
 static inline void InitEmitIter(EmitDefIter* it) { it->node=0; it->tree=0; }
@@ -351,10 +351,10 @@ static inline EmitDefInsertRet InsertEmitDefFromSelf(CEffectSysData* self, const
  { EmitDefIter tmp(uninit); InitEmitIter(&nearest);
 
  EmitDefIter* ptmp=reinterpret_cast<EmitDefIter*>(reinterpret_cast<char*>(&tmp)+zero);
- tree=&self->emitDefs; pval=&val; fn_80234110(ptmp,tree,&pval->first,&found); nearest.node=tmp.node; nearest.tree=tmp.tree; }
+ tree=&self->emitDefs; pval=&val; find_nearest__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHashRb(ptmp,tree,&pval->first,&found); nearest.node=tmp.node; nearest.tree=tmp.tree; }
  if (found != 0) return EmitDefInsertRet(nearest,0);
- tree->count++; EmitDefNode* mem=static_cast<EmitDefNode*>(fn_802341C0(reinterpret_cast<char*>(&self->emitDefs)+1,sizeof(EmitDefNode)));
- x_construct(mem,EmitDefNode(*pval)); fn_8023348C(tree,mem,nearest.node); return fn_80234278(EmitDefIter(mem,tree),1);
+ tree->count++; EmitDefNode* mem=static_cast<EmitDefNode*>(allocate_node__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FUi(reinterpret_cast<char*>(&self->emitDefs)+1,sizeof(EmitDefNode)));
+ x_construct(mem,EmitDefNode(*pval)); insertNode__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__PQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__(tree,mem,nearest.node); return make_pair_Q313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iterator_b___5x_stdFRCQ313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iteratorRCb(EmitDefIter(mem,tree),1);
 }
 
 int AddEmitDef__10CEffectSysFRC8CEmitDef(CEffectSysData* self, const CEmitDef* emitDef) { return InsertEmitDefFromSelf(self,*emitDef).second; }
@@ -381,7 +381,7 @@ int AddEffect__10CEffectSysFRC7CEffect(CEffectSysData* self, const CEffect* effe
         EffectNode* mem = static_cast<EffectNode*>(
             xalloc_CEffect_allocate_char(reinterpret_cast<char*>(&self->effects) + 1, sizeof(EffectNode)));
         ConstructEffectNodeDirect(mem, val);
-        fn_0x80233968(tree, mem, nearest.node);
+        insertNode__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__PQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__(tree, mem, nearest.node);
         tmp.node = mem;
         tmp.tree = tree;
         xstd_make_pair_CEffect(&ret, tmp, 1);
@@ -439,11 +439,11 @@ CEffectSysData* CEffectSys_ctor(CEffectSysData* self) {
     struct MapCmp { unsigned char v; };
     struct MapAlloc { unsigned char v; };
     MapCmp cmp0 = {0}; MapAlloc alloc0;
-    fn_80234544(&self->partDefs, &cmp0.v, &alloc0.v);
+    __ct__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRCQ25x_std19less_11CStringHash_RCQ25x_std21allocator_P8CPartDef_(&self->partDefs, &cmp0.v, &alloc0.v);
     MapCmp cmp1 = {0}; MapAlloc alloc1;
-    fn_802345DC(&self->emitDefs, &cmp1.v, &alloc1.v);
+    __ct__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRCQ25x_std19less_11CStringHash_RCQ25x_std20allocator_8CEmitDef_(&self->emitDefs, &cmp1.v, &alloc1.v);
     MapCmp cmp2 = {0}; MapAlloc alloc2;
-    fn_80234674(&self->effects, &cmp2.v, &alloc2.v);
+    __ct__Q25x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRCQ25x_std19less_11CStringHash_RCQ25x_std19allocator_7CEffect_(&self->effects, &cmp2.v, &alloc2.v);
     self->unk1A4 = 0;
     self->unk1A8 = 0;
     TrailingPair* tp = &self->unk1AC;
@@ -473,13 +473,13 @@ int Spawn__10CEffectSysFRCQ25x_std6stringP15CParticleSystemfiRC7matrix4P9CPartic
 
 CPartDef* FindPartDef__10CEffectSysF11CStringHash(CEffectSysData* self, CStringHash key) {
     PartDefIter it = xtree_CPartDef_find(&self->partDefs, &key);
-    if (it != fn_0x80233FA4(&self->partDefs))
+    if (it != end__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(&self->partDefs))
         return it.node->value.second;
     return 0;
 }
 
 CEmitDef* FindEmitDef__10CEffectSysF11CStringHash(CEffectSysData* self, CStringHash key) {
-    EmitDefIter it = fn_80234780(&self->emitDefs, &key);
+    EmitDefIter it = find__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHash(&self->emitDefs, &key);
     if (it != end__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv(&self->emitDefs))
         return &it.node->value.second;
     return 0;

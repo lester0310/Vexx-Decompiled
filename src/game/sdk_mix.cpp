@@ -131,8 +131,8 @@ int lbl_803206C0;                // stream volume
 int lbl_803206C4;                // stream volume to reach
 u32 lbl_803206C8;                // sound mode
 
-void fn_8014E844(u8 volume);
-void fn_8014E870(u8 volume);
+void AISetStreamVolLeft(u8 volume);
+void AISetStreamVolRight(u8 volume);
 
 static inline u16 GetVolume(int volume) {
     int index = volume;
@@ -144,7 +144,8 @@ static inline u16 GetVolume(int volume) {
 }
 
 // 0x801508C0: attenuations for the pan and span of a channel
-void fn_801508C0(Channel* channel) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __MIXSetPan(Channel* channel) {
     int pan = channel->pan;
     int span = channel->span;
     int left = 127 - pan;
@@ -182,11 +183,12 @@ static inline void ResetChannel(Channel* channel) {
     channel->right.current = 0;
     channel->left.current = 0;
     channel->input.current = 0;
-        fn_801508C0(channel);
+        __MIXSetPan(channel);
 }
 
 // 0x8015097C: start the mixer
-void fn_8015097C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXInit() {
     int i;
     for (i = 0; i < 64; i++)
         ResetChannel(&lbl_8031B790[i]);
@@ -196,13 +198,16 @@ void fn_8015097C() {
 }
 
 // 0x80150A44: stop the mixer
-void fn_80150A44() {}
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXQuit() {}
 
 // 0x80150A48: set the sound mode
-void fn_80150A48(u32 mode) { lbl_803206C8 = mode; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXSetSoundMode(u32 mode) { lbl_803206C8 = mode; }
 
 // 0x80150A50: give a voice its first settings
-void fn_80150A50(Voice* voice, u32 flags, int input, int auxA, int auxB, int pan, int span, int fader) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXInitChannel(Voice* voice, u32 flags, int input, int auxA, int auxB, int pan, int span, int fader) {
     Channel* channel;
     u32 control;
     u16* mix;
@@ -216,7 +221,7 @@ void fn_80150A50(Voice* voice, u32 flags, int input, int auxA, int auxB, int pan
     channel->pan = pan;
     channel->span = span;
     channel->fader = fader;
-    fn_801508C0(channel);
+    __MIXSetPan(channel);
     if (channel->flags & 4)
         channel->input.current = 0;
     else
@@ -326,38 +331,44 @@ void fn_80150A50(Voice* voice, u32 flags, int input, int auxA, int auxB, int pan
 }
 
 // 0x801518C4: release the channel of a voice
-void fn_801518C4(Voice* voice) { lbl_8031B790[voice->index].voice = 0; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXReleaseChannel(Voice* voice) { lbl_8031B790[voice->index].voice = 0; }
 
 // 0x801518E4: input volume
-void fn_801518E4(Voice* voice, int volume) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXSetInput(Voice* voice, int volume) {
     Channel* channel = &lbl_8031B790[voice->index];
     channel->inputVolume = volume;
     channel->flags |= 0x10000000;
 }
 
 // 0x8015190C: send to auxiliary bus A after the fader
-void fn_8015190C(Voice* voice) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXAuxAPostFader(Voice* voice) {
     Channel* channel = &lbl_8031B790[voice->index];
     channel->flags &= ~1;
     channel->flags |= 0x40000000;
 }
 
 // 0x8015193C: volume of auxiliary bus A
-void fn_8015193C(Voice* voice, int volume) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXSetAuxA(Voice* voice, int volume) {
     Channel* channel = &lbl_8031B790[voice->index];
     channel->auxA = volume;
     channel->flags |= 0x40000000;
 }
 
 // 0x80151964: send to auxiliary bus B after the fader
-void fn_80151964(Voice* voice) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXAuxBPostFader(Voice* voice) {
     Channel* channel = &lbl_8031B790[voice->index];
     channel->flags &= ~2;
     channel->flags |= 0x40000000;
 }
 
 // 0x80151994: volume of auxiliary bus B
-void fn_80151994(Voice* voice, int volume) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXSetAuxB(Voice* voice, int volume) {
     if (lbl_803206C8 == 3)
         return;
     Channel* channel = &lbl_8031B790[voice->index];
@@ -366,38 +377,42 @@ void fn_80151994(Voice* voice, int volume) {
 }
 
 // 0x801519C8: pan, 0 (left) to 127 (right)
-void fn_801519C8(Voice* voice, int pan) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXSetPan(Voice* voice, int pan) {
     Channel* channel = &lbl_8031B790[voice->index];
     if (pan < 0)
         pan = 0;
     else if (pan > 127)
         pan = 127;
     channel->pan = pan;
-    fn_801508C0(channel);
+    __MIXSetPan(channel);
     channel->flags |= 0x40000000;
 }
 
 // 0x80151A34: span, 0 (back) to 127 (front)
-void fn_80151A34(Voice* voice, int span) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXSetSPan(Voice* voice, int span) {
     Channel* channel = &lbl_8031B790[voice->index];
     if (span < 0)
         span = 0;
     else if (span > 127)
         span = 127;
     channel->span = span;
-    fn_801508C0(channel);
+    __MIXSetPan(channel);
     channel->flags |= 0x40000000;
 }
 
 // 0x80151AA0: fader
-void fn_80151AA0(Voice* voice, int volume) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXSetFader(Voice* voice, int volume) {
     Channel* channel = &lbl_8031B790[voice->index];
     channel->fader = volume;
     channel->flags |= 0x40000000;
 }
 
 // 0x80151AC8: send changed settings to the voices, once per audio frame
-void fn_80151AC8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MIXUpdateSettings() {
     int i;
     for (i = 0; i < 64; i++) {
         Channel* channel = &lbl_8031B790[i];
@@ -558,12 +573,12 @@ void fn_80151AC8() {
     }
     if (lbl_803206C4 > lbl_803206C0) {
         lbl_803206C0++;
-        fn_8014E844(streamVolumeTable[lbl_803206C0]);
-        fn_8014E870(streamVolumeTable[lbl_803206C0]);
+        AISetStreamVolLeft(streamVolumeTable[lbl_803206C0]);
+        AISetStreamVolRight(streamVolumeTable[lbl_803206C0]);
     } else if (lbl_803206C4 < lbl_803206C0) {
         lbl_803206C0--;
-        fn_8014E844(streamVolumeTable[lbl_803206C0]);
-        fn_8014E870(streamVolumeTable[lbl_803206C0]);
+        AISetStreamVolLeft(streamVolumeTable[lbl_803206C0]);
+        AISetStreamVolRight(streamVolumeTable[lbl_803206C0]);
     }
 }
 }

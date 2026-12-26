@@ -584,7 +584,8 @@ void Enclose__Q212Intersection4CBoxFRC11CSphereCast(CBox* box, const CSphereCast
 extern const float lbl_80267328 = 0.0f;
 
 // Do a box and a sphere overlap?
-bool fn_800B6434(const CBox& box, const sphere& ball) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+bool AreColliding__12IntersectionFRCQ212Intersection4CBoxRC6sphere(const CBox& box, const sphere& ball) {
     float total = 0.0f;
     float x = box.low.x - ball.center.x;
     if (x > 0.0f) {

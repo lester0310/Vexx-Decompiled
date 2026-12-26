@@ -14,17 +14,17 @@ void reserve__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_s
 void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(x_std::vector<HandleA>*, unsigned int, unsigned int);
 void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<HandleB>*, unsigned int, unsigned int);
 void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<HandleC>*, unsigned int, unsigned int);
-void fn_0x80223F20(x_std::vector<HandleD>*, unsigned int, unsigned int);
+void erase__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FUiUi(x_std::vector<HandleD>*, unsigned int, unsigned int);
 void clear__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*);
 void* x_fn_malloc_top__FiPCci(unsigned int, const char*, int);
 void x_free__FPv(void*);
-void fn_80227E2C(NamedListsVector*);
+void clear__Q25x_std62vector_14CPreCacheEntry_Q25x_std27allocator_14CPreCacheEntry__Fv(NamedListsVector*);
 void __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__(NamedLists*, const NamedLists&);
 void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(void*, int);
 void __dt__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*, int);
 void __builtin_delete(void*);
 
-DEFINE_RESOURCE_TYPE(HandleD, fn_80229300, fn_802294E4, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc)
+DEFINE_RESOURCE_TYPE(HandleD, ReserveResource__40TResourceManager_Q25Morph12CMorphStream_FPCc, fn_802294E4, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc)
 
 void reserve__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FUi(x_std::vector<HandleD>* self, unsigned int count) { self->reserve(count); }
 
@@ -75,14 +75,15 @@ void DelReference__40TResourceManager_Q25Morph12CMorphStream_FUi(ResourceTable* 
 void AddReference__40TResourceManager_Q25Morph12CMorphStream_FUi(ResourceTable* self, unsigned int index) { self->AddReference(index); }
 
 void __dt__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___Fv(x_std::vector<HandleD>* self, int flags) {
-    fn_0x80223F20(self, 0, self->size());
+    erase__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FUiUi(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8022A0DC(NamedListsVector* self, int flags) {
-    fn_80227E2C(self);
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __dt__Q25x_std62vector_14CPreCacheEntry_Q25x_std27allocator_14CPreCacheEntry__Fv(NamedListsVector* self, int flags) {
+    clear__Q25x_std62vector_14CPreCacheEntry_Q25x_std27allocator_14CPreCacheEntry__Fv(self);
     if (self->first)
         x_free__FPv(self->first);
     if (flags & 1)
@@ -91,7 +92,8 @@ void fn_8022A0DC(NamedListsVector* self, int flags) {
 
 void pop_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
-x_std::vector<int>* fn_8022A13C(x_std::vector<int>* self) { return self->init(); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+x_std::vector<int>* __ct__Q25x_std62vector_14CPreCacheEntry_Q25x_std27allocator_14CPreCacheEntry__FRCQ25x_std27allocator_14CPreCacheEntry_(x_std::vector<int>* self) { return self->init(); }
 
 void pop_back__Q25x_std102vector_Q216CPreCacheManager14t_PreCacheItem_Q25x_std47allocator_Q216CPreCacheManager14t_PreCacheItem__Fv(NamedListsVector* self) { self->pop_back(); }
 
@@ -178,7 +180,7 @@ void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x
     self->append(value);
 }
 
-void fn_0x8022A824(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -198,5 +200,5 @@ void insert__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FUiUiRCP5CLin
 
 void reserve__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_0x8022AEF4(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__Fv(x_std::vector<int>* self) { self->pop_back(); }
 }

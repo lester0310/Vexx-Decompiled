@@ -262,7 +262,7 @@ extern void (*_STDIO_Read)(void* file, void* data, int length);
 extern void (*_STDIO_Close)(void* file);
 extern int (*_STDIO_FileExists)(const char* name);
 extern void (*_STDIO_Synchronize)();
-void fn_800AB7F8(void* self, int);
+void MoveOldBlocks__16CMemoryHierarchyFi(void* self, int);
 AudioInstance* AAA_GetDefaultAudioInstance(int number);
 int AAA_IsNotPrecacheCandidate(int number);
 void AAA_FreeAudioObject(AudioInstance* sound);
@@ -486,7 +486,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
                 }
             }
             _g_Game->KeepAlive();
-            fn_800AB7F8(lbl_802A629C, 1);
+            MoveOldBlocks__16CMemoryHierarchyFi(lbl_802A629C, 1);
             _STDIO_Synchronize();
         }
         _g_Game->treeFiles->SetFileExistsBehavior(true);
@@ -842,9 +842,10 @@ inline int CPreCacheManager::DoesFileExistInAPreCacheList(unsigned int hash) {
 }
 
 extern "C" {
-// 0x8005605C (296 bytes): fn_8005605C
+// 0x8005605C (296 bytes): ExpandChoices__FRQ25x_std7stringsPCc
 // Makes one text for each choice: "a<b><c>" gives "ab" and "ac".
-inline int fn_8005605C(x_std::strings& list, const char* text) {
+// Name INFERRED (not recovered): describes what the code does.
+inline int ExpandChoices__FRQ25x_std7stringsPCc(x_std::strings& list, const char* text) {
     list.clear();
     const char* choice = x_strchr(text, '<');
     while (choice) {

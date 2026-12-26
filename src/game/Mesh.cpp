@@ -69,10 +69,10 @@ const char* DataFileName__5CGameCFPCc(void* game, const char* name);
 void GetDataFileName__5CGameCFPCcPc(void* game, const char* name, char* path);
 void LogWarning__5CGameFPCce(void* game, const char* format, ...);
 int AllTexturesLoaded__16CMaterialManagerFP13CMaterialList(void* manager, CMaterialList* materials);
-void fn_800FA840(CGeometry* geometry);
+void AnimationsLoadedCallback__9CGeometryFv(CGeometry* geometry);
 void UNREF__FRCi(const int&);
 
-int fn_80246160(CSkeletonStreamManager* manager, int id);  // the load status of a stream; 1: loaded
+int IsLoaded__42TResourceManager_Q24Anim15CSkeletonStream_CFUi(CSkeletonStreamManager* manager, int id);  // the load status of a stream; 1: loaded
 ResourceEntry* GetResourceEntry__27TResourceManagerCFUi(CSkeletonStreamManager* manager, unsigned int id);
 void AddReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(CSkeletonStreamManager* manager, int id);
 void DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(CSkeletonStreamManager* manager, int id);
@@ -92,11 +92,11 @@ void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q2
 void __ct__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRCQ25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream__(MorphHandles*, const VectorAllocator&);
 void __dt__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___Fv(MorphHandles*, int flags);
 void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(MorphHandles*, const MorphHandle&);
-void fn_80245D2C(MorphIndices*, const VectorAllocator&);
-void fn_80245B58(MorphIndices*, int flags);
+void __ct__Q25x_std32vector_s_Q25x_std12allocator_s__FRCQ25x_std12allocator_s_(MorphIndices*, const VectorAllocator&);
+void __dt__Q25x_std32vector_s_Q25x_std12allocator_s__Fv(MorphIndices*, int flags);
 void reserve__Q25x_std32vector_s_Q25x_std12allocator_s__FUi(MorphIndices*, int count);
 void push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(MorphIndices*, const short& index);
-void fn_80246228(CMesh::CAnimations*);  // clears the three vectors
+void clear__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv(CMesh::CAnimations*);  // clears the three vectors
 }
 
 inline CMesh::CTimers::CTimers() { __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCQ25x_std24allocator_P10CAnimTimer_(this, VectorAllocator()); }
@@ -115,7 +115,7 @@ struct SkeletonHandle {
     }
     ~SkeletonHandle() { DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(manager, id); }
     bool operator==(const SkeletonHandle& other) const { return manager == other.manager && id == other.id; }
-    int IsLoaded() const { return fn_80246160(manager, id); }
+    int IsLoaded() const { return IsLoaded__42TResourceManager_Q24Anim15CSkeletonStream_CFUi(manager, id); }
 };
 struct MorphHandle {
     int id;
@@ -156,18 +156,18 @@ struct MorphHandles {
 struct MorphIndices {
     int words[4];
 
-    MorphIndices() { fn_80245D2C(this, VectorAllocator()); }
-    ~MorphIndices() { fn_80245B58(this, 2); }
+    MorphIndices() { __ct__Q25x_std32vector_s_Q25x_std12allocator_s__FRCQ25x_std12allocator_s_(this, VectorAllocator()); }
+    ~MorphIndices() { __dt__Q25x_std32vector_s_Q25x_std12allocator_s__Fv(this, 2); }
 };
 
-extern "C" void fn_800FB45C(CMesh::CAnimations* self);
+extern "C" void Clear__Q25CMesh11CAnimationsFv(CMesh::CAnimations* self);
 
 class CMesh::CAnimations {
 public:
-    CAnimations() { fn_800FB45C(this); }
+    CAnimations() { Clear__Q25CMesh11CAnimationsFv(this); }
     ~CAnimations() {
         m_count = 0;
-        fn_800FB45C(this);
+        Clear__Q25CMesh11CAnimationsFv(this);
     }
     int Load(const CStreamFileNamesList* names, CMesh* mesh);
     int AreLoaded() const {
@@ -219,8 +219,8 @@ struct MorphRequest {
 extern "C" {
 void LoadedMeshAnimation__5CMeshFPv(AnimationRequest* request);
 void LoadedAnAnimation__5CMeshF41TResourceHandle_Q24Anim15CSkeletonStream_(CMesh* mesh, SkeletonHandle handle);
-void fn_800FB78C(MorphRequest* request);
-void fn_800FB7C8(CMesh* mesh, int index);
+void LoadedMeshMorph__5CMeshFPv(MorphRequest* request);
+void LoadedAMorph__5CMeshF39TResourceHandle_Q25Morph12CMorphStream_(CMesh* mesh, int index);
 SkeletonHandle LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(CSkeletonStreamManager* manager, const char* name);
 void SetResourceCallback__42TResourceManager_Q24Anim15CSkeletonStream_F41TResourceHandle_Q24Anim15CSkeletonStream_PFPv_vPv(CSkeletonStreamManager* manager, SkeletonHandle handle, void (*loaded)(AnimationRequest*), void* context);
 int FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(CMorphStreamManager* manager, const char* name);
@@ -272,7 +272,7 @@ int CMesh::CAnimations::Load(const CStreamFileNamesList* names, CMesh* mesh) {
                     push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&m_morphs, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc(gMorphResourceManager, path));
                     push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&m_morphIndices, m_morphs.Size() - 1);
                     MorphRequest* request = new MorphRequest(mesh, i);
-                    SetResourceCallback__40TResourceManager_Q25Morph12CMorphStream_F39TResourceHandle_Q25Morph12CMorphStream_PFPv_vPv(gMorphResourceManager, m_morphs.Back(), fn_800FB78C, request);
+                    SetResourceCallback__40TResourceManager_Q25Morph12CMorphStream_F39TResourceHandle_Q25Morph12CMorphStream_PFPv_vPv(gMorphResourceManager, m_morphs.Back(), LoadedMeshMorph__5CMeshFPv, request);
                 } else {
                     LogWarning__5CGameFPCce(_g_Game, "Could not load MorphStream: '%s' [%d]\n", path, i);
                     push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&m_morphIndices, -1);
@@ -323,9 +323,10 @@ void CMesh::SetBounds(const vector3* bounds) {
 }
 
 // 0x800FB45C (40 bytes)
-extern "C" void fn_800FB45C(CMesh::CAnimations* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" void Clear__Q25CMesh11CAnimationsFv(CMesh::CAnimations* self) {
     self->m_count = 0;
-    fn_80246228(self);
+    clear__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv(self);
 }
 
 // 0x800FB484 (88 bytes)
@@ -373,23 +374,23 @@ void LoadedMeshAnimation__5CMeshFPv(AnimationRequest* request) {
 void LoadedAnAnimation__5CMeshF41TResourceHandle_Q24Anim15CSkeletonStream_(CMesh* mesh, SkeletonHandle) {
     if (mesh->m_animations && mesh->m_animations->AreLoaded()) {
         mesh->m_isReady = 1;
-        if (mesh->m_geometry) fn_800FA840(mesh->m_geometry);
+        if (mesh->m_geometry) AnimationsLoadedCallback__9CGeometryFv(mesh->m_geometry);
     }
 }
 
 // 0x800FB78C (60 bytes): called when a morph file has arrived
-void fn_800FB78C(MorphRequest* request) {
-    fn_800FB7C8(request->mesh, request->index);
+void LoadedMeshMorph__5CMeshFPv(MorphRequest* request) {
+    LoadedAMorph__5CMeshF39TResourceHandle_Q25Morph12CMorphStream_(request->mesh, request->index);
     delete request;
 }
 
 // 0x800FB7C8 (40 bytes)
-void fn_800FB7C8(CMesh*, int index) { UNREF__FRCi(index); }
+void LoadedAMorph__5CMeshF39TResourceHandle_Q25Morph12CMorphStream_(CMesh*, int index) { UNREF__FRCi(index); }
 
 // 0x800FB7F0 (172 bytes): the geometry learns at once when all animations are there already.
-void fn_800FB7F0(CMesh* mesh, CGeometry* geometry) {
+void SetOwner__5CMeshFP9CGeometry(CMesh* mesh, CGeometry* geometry) {
     mesh->m_geometry = geometry;
-    if (mesh->m_animations && mesh->m_animations->AreLoaded()) fn_800FA840(mesh->m_geometry);
+    if (mesh->m_animations && mesh->m_animations->AreLoaded()) AnimationsLoadedCallback__9CGeometryFv(mesh->m_geometry);
 }
 }
 
@@ -404,7 +405,8 @@ int CMesh::GetFace(int, vector3* bounds) {
 }
 int CMesh::GetMaterialCount() const { return 0; }
 int CMesh::GetMaterial(int) const { return -1; }
-int CMesh::fn_800FB8F4(int) { return -1; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int CMesh::GetPartMaterial(int) { return -1; }
 
 // 0x800FB8FC (116 bytes)
 void CMesh::SetAnimation(const CAnimData& animation) {

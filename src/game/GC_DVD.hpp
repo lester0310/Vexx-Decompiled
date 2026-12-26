@@ -166,13 +166,13 @@ template <> class list<owner_ptr<CBufferedFile>, allocator<owner_ptr<CBufferedFi
     struct link { link *next; link *previous; };
 public:
     struct iterator { void *position; };
-    list(const allocator<owner_ptr<CBufferedFile> > &) __asm__("fn_80221168");
+    list(const allocator<owner_ptr<CBufferedFile> > &) __asm__("__ct__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___FRCQ25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile__");
     ~list();
-    void push_back(const owner_ptr<CBufferedFile> &) __asm__("fn_80220E64");
-    iterator rbegin() __asm__("fn_80220EFC");
-    iterator begin() __asm__("fn_802212A4");
-    iterator end() const __asm__("fn_802212B4");
-    iterator erase(iterator) __asm__("fn_802212C0");
+    void push_back(const owner_ptr<CBufferedFile> &) __asm__("push_back__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___FRCQ25x_std26owner_ptr_13CBufferedFile_");
+    iterator rbegin() __asm__("rbegin__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___Fv");
+    iterator begin() __asm__("begin__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___Fv");
+    iterator end() const __asm__("end__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___Fv");
+    iterator erase(iterator) __asm__("erase__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___FQ35x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___8iterator");
 private:
     allocator<owner_ptr<CBufferedFile> > allocator_0;
     struct root_storage { allocator<owner_ptr<CBufferedFile> > allocator_4; link links; } root;
@@ -182,12 +182,12 @@ template <> class list<CAsyncRequest, allocator<CAsyncRequest> > : public CGameC
     struct link { link *next; link *previous; };
 public:
     struct iterator { void *position; };
-    list(const allocator<CAsyncRequest> &) __asm__("fn_8022126C");
+    list(const allocator<CAsyncRequest> &) __asm__("__ct__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__FRCQ25x_std26allocator_13CAsyncRequest_");
     ~list();
-    void push_back(const CAsyncRequest &) __asm__("fn_80220F0C");
-    iterator begin() __asm__("fn_80220FC0");
-    iterator end() const __asm__("fn_80221080");
-    iterator erase(iterator) __asm__("fn_80220FD0");
+    void push_back(const CAsyncRequest &) __asm__("push_back__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__FRC13CAsyncRequest");
+    iterator begin() __asm__("begin__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__Fv");
+    iterator end() const __asm__("end__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__Fv");
+    iterator erase(iterator) __asm__("erase__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__FQ35x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__8iterator");
     bool empty() const __asm__("fn_8022108C");
 private:
     allocator<CAsyncRequest> allocator_0;
@@ -198,8 +198,8 @@ private:
 
 typedef x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<CBufferedFile> > > DVDFileList;
 typedef x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> > DVDRequestList;
-extern "C" void DVDDeleteFileList(DVDFileList *, int) __asm__("fn_8022109C");
-extern "C" void DVDDeleteRequestList(DVDRequestList *, int) __asm__("fn_802211A0");
+extern "C" void DVDDeleteFileList(DVDFileList *, int) __asm__("__dt__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___Fv");
+extern "C" void DVDDeleteRequestList(DVDRequestList *, int) __asm__("__dt__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__Fv");
 // ProDG deleting-destructor entry points include the observed flag argument.
 template <> inline void DVDDelete(DVDFileList *p) { if (p) DVDDeleteFileList(p, 3); }
 template <> inline void DVDDelete(DVDRequestList *p) { if (p) DVDDeleteRequestList(p, 3); }

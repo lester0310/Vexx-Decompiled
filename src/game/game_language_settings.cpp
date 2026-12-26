@@ -14,7 +14,7 @@ extern const unsigned int lbl_8026E66C[] = {
 }
 
 extern "C" {
-extern void fn_80231544(void*);
+extern void ClampToUnit__7vector3Fv(void*);
 // The names of the languages
 extern const char lbl_8026E69C[], lbl_8026E6A4[], lbl_8026E6B0[], lbl_8026E6B8[], lbl_8026E6C0[], lbl_8026E6C8[], lbl_8026E6D4[], lbl_8026E6DC[];
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
@@ -222,7 +222,7 @@ struct OptionsA04 {
 
 struct Direction {
     float x, y, z;
-    Direction(float x_, float y_, float z_) : x(x_), y(y_), z(z_) { fn_80231544(this); }
+    Direction(float x_, float y_, float z_) : x(x_), y(y_), z(z_) { ClampToUnit__7vector3Fv(this); }
 };
 
 struct CameraOptions {

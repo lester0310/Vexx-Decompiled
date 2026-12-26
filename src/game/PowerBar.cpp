@@ -26,7 +26,7 @@ public:
 
 // An item of a history: a number with a highest value
 struct CHistoryValue {
-    int LimitTo(int limit);  // fn_80223C08
+    int LimitTo(int limit);  // LimitTo__13CHistoryValueFi
     void Set(int value) {
         m_value = value;
         LimitTo(m_limit);
@@ -82,9 +82,9 @@ unsigned int ActorCount(const ActorList*) __asm__("size__CQ25x_stdt4list2Zt8safe
 // Functions of the standard templates
 void Fill(float* first, float* last, const float& value) __asm__("fill_Pf_f___5x_stdFPfPfRCf");
 const int& Smallest(const int& a, const int& b) __asm__("min_i___5x_stdFRCiRCi");
-const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
-CPowerBar::CGain* CopyGains(const CPowerBar::CGain* first, const CPowerBar::CGain* last, CPowerBar::CGain* to) __asm__("fn_8024FB5C");
-CPowerBar::CGain* CopyGainsBackward(const CPowerBar::CGain* first, const CPowerBar::CGain* last, CPowerBar::CGain* end) __asm__("fn_8024FB8C");
+const float& SmallestFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
+CPowerBar::CGain* CopyGains(const CPowerBar::CGain* first, const CPowerBar::CGain* last, CPowerBar::CGain* to) __asm__("copy_PCQ29CPowerBar5CGain_PQ29CPowerBar5CGain___5x_stdFPCQ29CPowerBar5CGainPCQ29CPowerBar5CGainPQ29CPowerBar5CGain");
+CPowerBar::CGain* CopyGainsBackward(const CPowerBar::CGain* first, const CPowerBar::CGain* last, CPowerBar::CGain* end) __asm__("copy_backward_PCQ29CPowerBar5CGain_PQ29CPowerBar5CGain___5x_stdFPCQ29CPowerBar5CGainPCQ29CPowerBar5CGainPQ29CPowerBar5CGain");
 }
 
 // INFERRED: the function. Retail loads the 0 late, as an inline function does.
@@ -159,10 +159,10 @@ void CPowerBar::Update(float time) {
         m_totalAlpha -= time;
     }
     if (gain > 0) {
-        fn_8015EDB0(gain);
+        AddGain(gain);
         game->SetVexxPowerLevel(game->VexxPowerLevel() + gain);
     }
-    fn_8015ECD8(time);
+    UpdateGains(time);
 
     int lastBar = LastBar(m_maximum);
     int newLastBar = LastBar(maximum);
@@ -299,18 +299,19 @@ void CPowerBar::Render() {
         float gainAlpha = 1.0f - it->m_time;
         char text[24];
         x_sprintf__FPcPCce(text, "+%i", it->m_amount);
-        fn_8015E98C(text, _g_Game->m_camera, gainX, gainY, scaleX, scaleY, gainAlpha);
+        RenderCounterValueAsText(text, _g_Game->m_camera, gainX, gainY, scaleX, scaleY, gainAlpha);
     }
     if (m_totalAlpha > 0.0f && m_total > 0) {
         float totalAlpha = Clamp(m_totalAlpha, 0.0f, 1.0f);
         char text[24];
         x_sprintf__FPcPCce(text, "%i", m_total);
-        fn_8015E98C(text, _g_Game->m_camera, 1.7f, 1.5f, 0.88f, 0.12f, totalAlpha);
+        RenderCounterValueAsText(text, _g_Game->m_camera, 1.7f, 1.5f, 0.88f, 0.12f, totalAlpha);
     }
 }
 
 // 0x8015E98C (696 bytes): RenderCounterValueAsText of another part of the screen is the same.
-void CPowerBar::fn_8015E98C(const char* string, const CCamera* camera, float scaleX, float scaleY, float x, float y, float alpha) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CPowerBar::RenderCounterValueAsText(const char* string, const CCamera* camera, float scaleX, float scaleY, float x, float y, float alpha) {
     CFont* font = _g_Game->m_text->m_large->m_font;
     int length = x_strlen__FPCc(string);
     const char* end = string + length;
@@ -373,7 +374,8 @@ static StaticObject staticObject;  // its constructor call is 0x8015EC44, and 0x
 // 0x8015EC6C - 0x8015EE54: small functions. Retail has them behind the static initializer, as inline functions.
 inline CPowerBar::~CPowerBar() { delete m_fill; }
 
-inline void CPowerBar::fn_8015ECD8(float time) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline void CPowerBar::UpdateGains(float time) {
     for (CGain* gain = m_gains; gain != m_gains + m_gainCount; ++gain) {
         gain->m_time += time / 0.7f;
         if (gain->m_time >= 1.0f) {
@@ -385,7 +387,8 @@ inline void CPowerBar::fn_8015ECD8(float time) {
     }
 }
 
-inline void CPowerBar::fn_8015EDB0(int amount) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline void CPowerBar::AddGain(int amount) {
     if (m_gainCount < 3) {
         CopyGainsBackward(m_gains, m_gains + m_gainCount, m_gains + m_gainCount + 1);
         m_gains[0].m_amount = amount;

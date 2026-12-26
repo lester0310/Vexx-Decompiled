@@ -63,7 +63,7 @@ void __ct__3IffFi(IffStub*, int);
 int open__3IffFPCci(IffStub*, const char*, int);
 void close__3IffFv(IffStub*);
 void __dt__3IffFv(IffStub*, int);
-int fn_8013A210(int, int, const char*, ...);
+int x_printfxy__FiiPCce(int, int, const char*, ...);
 
 int LoadData__11CVisibilityFPCc(CVisibilityData*, const char*);
 
@@ -171,10 +171,10 @@ int LoadData__11CVisibilityFPCc(CVisibilityData* self, const char* filename) {
 void CVisibility_DrawPVSStats(CVisibilityData* self) {
     if (Show__13DebugSettings[8] != 0) {
         int y = 13;
-        fn_8013A210(2, y++, "(%3.2f,%3.2f,%3.2f)", self->m_camX, self->m_camY, self->m_camZ);
-        fn_8013A210(2, y++, "Camera position is %s", self->m_camValid ? "valid" : "invalid");
-        fn_8013A210(2, y++, "%i of %i drawn", self->m_drawn, self->m_drawn + self->m_culled);
-        fn_8013A210(2, y++, "location had %i samples", lbl_802A4B3C);
+        x_printfxy__FiiPCce(2, y++, "(%3.2f,%3.2f,%3.2f)", self->m_camX, self->m_camY, self->m_camZ);
+        x_printfxy__FiiPCce(2, y++, "Camera position is %s", self->m_camValid ? "valid" : "invalid");
+        x_printfxy__FiiPCce(2, y++, "%i of %i drawn", self->m_drawn, self->m_drawn + self->m_culled);
+        x_printfxy__FiiPCce(2, y++, "location had %i samples", lbl_802A4B3C);
     }
     self->m_drawn = 0;
     self->m_culled = 0;

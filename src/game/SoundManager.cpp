@@ -104,7 +104,7 @@ void CleanupAfterLevelDeletion__13CSoundManagerFv(CSoundManager* self) {
 // 0x8007EDEC
 AudioInstance* LoadAudioObject__13CSoundManagerFi(CSoundManager* self, int id, int now) {
     UseHeap(self->heap);
-    if (fn_8013B910(id) == 0 && now == 0)
+    if (AAA_CheckStream__Fi(id) == 0 && now == 0)
         AAA_SetDiskConfidence(1);
     else
         AAA_SetDiskConfidence(0);

@@ -6,7 +6,7 @@ extern void *_vexx_allocator;
 extern void (*lbl_802A6674)();
 extern "C" {
 void BuildGameAllocator__Fv();
-void fn_8015971C();
+void InstallVexxAllocators__Fv();
 void BeginGameAllocators__Fv();
 void debug_print(const char *);
 void EndGameAllocators();

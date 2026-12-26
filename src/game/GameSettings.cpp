@@ -40,7 +40,7 @@ CGameSettings::CGameSettings() {
     unknown64 = 40.0f;
     unknown68 = 8.94f;
     unknown72 = 1.0f;
-    fn_80222C20(values, values + 8, 0);
+    fill_Pi_i___5x_stdFPiPiRCi(values, values + 8, 0);
 }
 
 extern "C" {

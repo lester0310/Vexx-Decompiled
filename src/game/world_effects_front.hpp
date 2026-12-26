@@ -451,8 +451,8 @@ void __ct__25CSuckHoleFullscreenEffectFff(Argument0_fn_801F47F0*, float);
 void __dt__25CSuckHoleFullscreenEffectFv(Argument0_fn_801F482C*, int);
 void __dt__7CPortalFv(Enemy*, int);
 void __ct__7CPortalFPCcPCcPCcP14CPortalManager(Result___nw__FUi*, int, int, int, int);
-void fn_800E73B8(int, int, int);
-void fn_800E7514(Argument0_fn_801F7768_140*, int, int);
+void PreRenderEnd__7CPortalFR7CCameraUc(int, int, int);
+void PostPostRender__7CPortalFR7CCameraUc(Argument0_fn_801F7768_140*, int, int);
 int GetWorldDepth__14CPortalManagerFv(int);
 void RenderCrossPortalActors__14CPortalManagerFv(int);
 void __ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel(Argument0_fn_801F7660*, int, int);
@@ -460,13 +460,13 @@ void __dt__20CPortalManagerHelperFv(Argument0_fn_801F76AC*, int);
 void __dt__5CMeshFv(Argument0_fn_801FA7FC*, int);
 void __dt__13CMeshResourceFv(void*, int);
 int __ct__28CSuckHoleFullscreenEffectPS2Fff(Argument0_fn_801F47F0*, float, float);
-int fn_801F5930(Result___nw__FUi*);
-void fn_801F6D08();
-void fn_801F6D4C(Argument0_fn_801F6D4C*);
+int FrameStore_Construct__FPv(Result___nw__FUi*);
+void FrameStore_Create__Fv();
+void FrameStore_AddUser__FPv(Argument0_fn_801F6D4C*);
 
 void fn_801FB040();
 int __ct__10CWaterMeshFv(void*);
-void fn_801FEF00(Enemy*, Local8_fn_80200B18*, int, int);
+void BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(Enemy*, Local8_fn_80200B18*, int, int);
 int __ct__12CDynamicMeshFP13CMeshResource(void*, Argument0_fn_801F7B18*);
 void __ct__15CSnapshotEffectFP8x_bitmap(Argument0_fn_801F4698*, int);
 void __dt__15CSnapshotEffectFv(Argument0_fn_801F46D4*, int);
@@ -566,8 +566,8 @@ public:
     }
     void Delete() __asm__("Delete__Q25x_std6stringFv");
     string& format(const char* text, ...) __asm__("x_format__Q25x_std6stringFPCce");
-    string Left(int count) const __asm__("fn_8001542C");
-    string Right(int count) const __asm__("fn_80015648");
+    string Left(int count) const __asm__("x_left__Q25x_std6stringCFUi");
+    string Right(int count) const __asm__("x_right__Q25x_std6stringCFUi");
     const char* c_str() const { return data; }
     int length() const { return reinterpret_cast<const int*>(data)[-2]; }
 };
@@ -1231,11 +1231,11 @@ void GXInitTexObjLOD(void*, int, int, float, float, float, unsigned char, unsign
 void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
 void GXLoadPosMtxImm(const void*, int);
 void GXSetCurrentMtx(int);
-void fn_801F59DC(FrameStore*);
-void fn_801F5AEC(FrameStore*);
-void fn_801F5BC8(FrameStore*);
-void fn_801F5D8C(FrameStore*);
-void fn_801F5EE4(FrameStore*);
+void FrameStore_Release__FPv(FrameStore*);
+void FrameStore_ReleaseAux__FPv(FrameStore*);
+void FrameStore_AllocateColor__FPv(FrameStore*);
+void FrameStore_AllocateDepth__FPv(FrameStore*);
+void FrameStore_AllocateAlphaMask__FPv(FrameStore*);
 struct Iff { const char* name; };
 extern GameState* _g_Game;
 extern CacheManager* m_MemoryManager__11CMeshLoader;
@@ -1253,7 +1253,7 @@ extern int lbl_802A7F5C[];
 void PSMTXIdentity(float (*)[4]);
 void GXSetTevDirect(int);
 void GXSetNumIndStages(int);
-void fn_800711DC(struct UvModifier*);
+void Update__11CUVModifierFf(struct UvModifier*);
 void VRAM_SetStageWrapMode__Fiii(int, int, int);
 void PSMTXScale(float (*)[4], float, float, float);
 void PSMTXTrans(float (*)[4], float, float, float);
@@ -1268,33 +1268,33 @@ void GXSetIndTexOrder(int, int, int);
 void GXSetIndTexCoordScale(int, int, int);
 void GXSetTevIndWarp(int, int, int, int, int);
 void GXSetIndTexMtx(int, const float (*)[3], int);
-void fn_800142B8(int);
+void ENG_SendConstantColors__Fi(int);
 void GetCurrentCameraMatrix(void*, float (*)[4]);
 void fn_801FC4FC(int, int, int, int, int, int, int, float, int, int);
 extern int lbl_802A7E74[];
 int ENG_GetAlphaBlendEnable();
-void fn_80013FC4(int, float);
-void fn_800147E4(int, int);
-void fn_80014860(int, int);
+void ENG_SetConstantColor__Fif(int, float);
+void ENG_SetStageConstantColor__Fii(int, int);
+void ENG_SetStageConstantAlpha__Fii(int, int);
 void GXSetTevColorIn(int, int, int, int, int);
 void GXSetTevAlphaIn(int, int, int, int, int);
 void GXSetTevColorOp(int, int, int, int, unsigned char, int);
 void GXSetTevAlphaOp(int, int, int, int, unsigned char, int);
 extern int lbl_802A7E38;
-int fn_801F6988(FrameStore*, int, int, int, int, int);
+int FrameStore_Capture__FPviiiii(FrameStore*, int, int, int, int, int);
 void GetViewport__C4viewRiN31(const void*, int&, int&, int&, int&);
 void reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(struct SortObjects*, int);
 void push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRC10SortObject(struct SortObjects*, const struct SortObject&);
-void fn_80244404(struct SortObjects*);
+void clear__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__Fv(struct SortObjects*);
 void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(void*, struct SortObjects&);
 void IncrementWorldDepth__14CPortalManagerFv(int);
 void DecrementWorldDepth__14CPortalManagerFv(int);
-int fn_800E75C4(SceneActor*);
-int fn_800E7664(SceneActor*);
+int WillRender__7CPortalFv(SceneActor*);
+int IsSnapshot__7CPortalCFv(SceneActor*);
 int fn_800E3998(SceneActor*, SceneActor*);
-void fn_800E3468(SceneActor*, SceneActor*, int);
+void PreRender__7CPortalFR7CCameraUc(SceneActor*, SceneActor*, int);
 void fn_800E35E8(SceneActor*, SceneActor*, int);
-void fn_800E7464(SceneActor*, SceneActor*, int);
+void PostRender__7CPortalFR7CCameraUc(SceneActor*, SceneActor*, int);
 void GXSetNumTevStages(unsigned char);
 void GXLoadTexObj(const void*, int);
 void GXSetNumTexGens(unsigned char);
@@ -1316,14 +1316,14 @@ void VRAM_ActivateTextureOnly__FP8x_bitmapi(void*, int);
 void* Bitmap__12CBaseTextureFi(struct AnimatedTexture*, int);
 float GetFrame__10CAnimTimerCFf(const struct TextureTimer*, float);
 float GetPrevFrame__10CAnimTimerCFf(const struct TextureTimer*, float);
-double fn_801363D8(double);
+double x_floor__Fd(double);
 extern int lbl_8031ED6C;
 void SetMaterialAlpha__19CPS2MaterialManagerFif(MaterialManagerBase*, int, float);
 void GXSetChanAmbColor(int, Color);
 void GXSetChanMatColor(int, Color);
 void GXSetChanCtrl(int, unsigned char, int, int, unsigned int, int, int);
 void GXSetArray(int, void*, unsigned char);
-void fn_8021922C(void*, int);
+void GXCallDisplayList(void*, int);
 void readString__3IffFPci(struct Iff*, void*, int);
 int seekNextChunk__3IffFPCci(struct Iff*, const char*, int);
 int seekForm__3IffFPCci(struct Iff*, const char*, int);
@@ -1331,7 +1331,7 @@ int seekFirstForm__3IffFPCci(struct Iff*, const char*, int);
 int seekNextForm__3IffFPCci(struct Iff*, const char*, int);
 void exitForm__3IffPointer(struct Iff*);
 int x_sprintf__FPcPCce(char*, const char*, ...);
-void fn_80216ABC(void*);
+void __ct__11ShadowLightFv(void*);
 extern void* g_pAlphaManager;
 extern const float lbl_8028A100;
 extern const float lbl_8028A104;
@@ -1344,10 +1344,10 @@ int sym_CLoadParticle_FindTexSetNumList(void*, const x_std::string&);
 int DeferredAllocMatrices__16CMaterialManagerFi(MaterialManagerBase*, int);
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MaterialManagerBase*, const void*, int);
 void DeferredEnd__16CMaterialManagerFv(MaterialManagerBase*);
-void fn_801FF7B8(MaterialManagerBase*, const WorldMatrix&, WorldMatrix&);
+void GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(MaterialManagerBase*, const WorldMatrix&, WorldMatrix&);
 int RegisterMatrixForUse__13CAlphaManagerFPC7matrix4(void*, const WorldMatrix&);
 void AddAlphaTris__13CAlphaManagerFP8AlphaTriiiif(void*, void*, int, int, int, float);
-void fn_802088D4(const WorldMatrix&, Vector3&, Vector3&);
+void TransformBox__FRC7matrix4R7vector3R7vector3(const WorldMatrix&, Vector3&, Vector3&);
 int BBoxInView__4viewFRC7vector3RC7vector3(const void*, const Vector3&, const Vector3&);
 void GetXFOV__C4viewRf(const view*, float&);
 float x_tan__Ff(float);
@@ -1379,26 +1379,26 @@ void readU32__3IffFPUii(Iff*, int*, int);
 void DCFlushRange(void*, int);
 void RenderSimples__11CEmitSimpleFv(void*);
 void UpdateAnimation__9CParticleFv(void*);
-void fn_801F7BA0(const WorldMatrix&, int);
-void fn_801F8138(struct PortalQuad*);
-void fn_801FA9A0();
+void LoadViewMatrix__FRC7matrix4i(const WorldMatrix&, int);
+void RenderParticleList__FPv(struct PortalQuad*);
+void LoadSwooshViewMatrix__Fv();
 void* __ct__20CDynamicMeshResourceFv(void*);
 int __ct__19CStaticMeshResourceFv(Argument0_fn_801FA5A4*);
 int __ct__11CStaticMeshFP13CMeshResource(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
 void RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2(const WorldMatrix&, const unsigned int&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&, const Vector2&);
-int fn_801FAC5C(RibbonBatch*);
-void fn_801FAE14(RibbonBatch*);
-void fn_801FAFF0(RibbonBatch*);
-void fn_801FB044(RibbonBatch*);
-void fn_801F6370(FrameStore*);
-void fn_801F6594(FrameStore*);
-void fn_801F66C8(FrameStore*, void*, void*, void*, int, int, int, int, int, int, int);
-void fn_801F6D5C(Argument0_fn_801F6D5C*);
-void fn_801F6D6C(Argument0_fn_801F6D6C*, int);
-void fn_801F6DA4(FrameStore*);
-void fn_801F856C(MeshNode*, int);
-void fn_801FA4E4(MeshBucket*);
-void fn_801FA51C(MeshSubset*);
+int SwooshTextureIsReady__FPv(RibbonBatch*);
+void RenderSwooshStrip__FPv(RibbonBatch*);
+void RenderSwooshEntry__FPv(RibbonBatch*);
+void RenderSwooshIfReady__FPv(RibbonBatch*);
+void FrameStore_AllocateAuxColor__FPv(FrameStore*);
+void FrameStore_AllocateAuxDepth__FPv(FrameStore*);
+void FrameStore_CopyScreen__FPvPvPvPviiiiiii(FrameStore*, void*, void*, void*, int, int, int, int, int, int, int);
+void FrameStore_AddAuxUser__FPv(Argument0_fn_801F6D5C*);
+void FrameTexture_Destroy__FPvi(Argument0_fn_801F6D6C*, int);
+void FrameStore_HandleFailure__FPv(FrameStore*);
+void __dt__Q219CStaticMeshResource11OctTreeNodeFv(MeshNode*, int);
+void InitializeBucket__FPv(MeshBucket*);
+void InitializeSubset__FPv(MeshSubset*);
 void Initialize__Q219CStaticMeshResource11OctTreeNodeFv(MeshNode*);
 int vsprintf(char*, const char*, struct PlatformVaState*);
 void OSReport(const char*, ...);
@@ -1407,7 +1407,7 @@ void fn_80219344(const char*, ...);
 }
 
 inline MeshNode::MeshNode() {
-    fn_80216ABC(&sphere);
+    __ct__11ShadowLightFv(&sphere);
     Initialize__Q219CStaticMeshResource11OctTreeNodeFv(this);
 }
 
@@ -1416,15 +1416,15 @@ inline MeshBucket::~MeshBucket() {
     if (triangles) __builtin_vec_delete(triangles);
     if (centers) __builtin_vec_delete(centers);
     field32 = 0;
-    fn_801FA4E4(this);
+    InitializeBucket__FPv(this);
 }
 
 inline SubsetTriangle::SubsetTriangle() { fn_80255D04(this); }
-inline MeshSubset::MeshSubset() { fn_801FA51C(this); }
-inline MeshBucket::MeshBucket() { fn_801FA4E4(this); }
+inline MeshSubset::MeshSubset() { InitializeSubset__FPv(this); }
+inline MeshBucket::MeshBucket() { InitializeBucket__FPv(this); }
 inline MeshSubset::~MeshSubset() {
     if (triangles) __builtin_vec_delete(triangles);
-    fn_801FA51C(this);
+    InitializeSubset__FPv(this);
 }
 
 inline MeshLod::~MeshLod() {
@@ -1549,13 +1549,13 @@ inline void WriteWaterVertex(const WaterVertex* vertices, unsigned short index) 
 
 inline FrameStore* GetFrameStore() {
     if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
+        FrameStore_Create__Fv();
     }
     return reinterpret_cast<FrameStore*>(lbl_802A7E40);
 }
 
 inline void DeleteFrameTexture(FrameTexture* texture) {
-    fn_801F6D6C(reinterpret_cast<Argument0_fn_801F6D6C*>(texture), 3);
+    FrameTexture_Destroy__FPvi(reinterpret_cast<Argument0_fn_801F6D6C*>(texture), 3);
 }
 
 inline void FreeFrameTexture(FrameTexture*& texture) {
@@ -1570,44 +1570,44 @@ inline void FreeFrameTexture(FrameTexture*& texture) {
 }
 
 inline void* GetColorPixels(FrameStore* self) {
-    if (!self->color) fn_801F5BC8(self);
+    if (!self->color) FrameStore_AllocateColor__FPv(self);
     if (self->color) return self->color->pixels;
     return 0;
 }
 
 inline void* GetColorTexture(FrameStore* self) {
-    if (!self->color) fn_801F5BC8(self);
+    if (!self->color) FrameStore_AllocateColor__FPv(self);
     if (self->color) return self->color->object;
     return 0;
 }
 
 // The second texture object, for a frame of half the size.
 inline void* GetHalfColorTexture(FrameStore* self) {
-    if (!self->color) fn_801F5BC8(self);
+    if (!self->color) FrameStore_AllocateColor__FPv(self);
     if (self->color) return self->color->halfObject;
     return 0;
 }
 
 inline void* GetDepthPixels(FrameStore* self) {
-    if (!self->depth) fn_801F5D8C(self);
+    if (!self->depth) FrameStore_AllocateDepth__FPv(self);
     if (self->depth) return self->depth->pixels;
     return 0;
 }
 
 inline void* GetAlphaMaskPixels(FrameStore* self) {
-    if (!self->alphaMask) fn_801F5EE4(self);
+    if (!self->alphaMask) FrameStore_AllocateAlphaMask__FPv(self);
     if (self->alphaMask) return self->alphaMask->pixels;
     return 0;
 }
 
 inline void* GetAuxColorPixels(FrameStore* self) {
-    if (!self->auxColor) fn_801F6370(self);
+    if (!self->auxColor) FrameStore_AllocateAuxColor__FPv(self);
     if (self->auxColor) return self->auxColor->pixels;
     return 0;
 }
 
 inline void* GetAuxDepthPixels(FrameStore* self) {
-    if (!self->auxDepth) fn_801F6594(self);
+    if (!self->auxDepth) FrameStore_AllocateAuxDepth__FPv(self);
     if (self->auxDepth) return self->auxDepth->pixels;
     return 0;
 }

@@ -97,7 +97,8 @@ static inline void renderBuffer(char* buffer, int columns, int lines, int large)
     }
 }
 
-extern "C" void fn_8000DFA0() {
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void TEXT_Render() {
     int offset = (_s_Width + 1) * (_s_Height - SCROLL_LINES);
     int characters = (_s_Width + 1) * SCROLL_LINES;
     char* source = s_ScrollText;

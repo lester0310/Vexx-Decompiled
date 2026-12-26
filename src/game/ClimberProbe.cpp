@@ -101,7 +101,7 @@ int Validate__12CShimmyProbeFv(LedgeHands* self) {
 }
 
 // 0x801EA1A4 (3288 bytes)
-int fn_801EA1A4(LedgeHands* self, int side, float distance) {
+int Move__12CShimmyProbeFif(LedgeHands* self, int side, float distance) {
     const float turnLimit = 1.3962634f;
     const float shortest = 0.4f;
     vector3 step;
@@ -162,7 +162,7 @@ int fn_801EA1A4(LedgeHands* self, int side, float distance) {
 }
 
 // 0x801EAE7C (748 bytes)
-int fn_801EAE7C(LedgeHands* self, const vector3& left, const vector3& right) {
+int EstablishHandPositions__12CShimmyProbeFRC7vector3RC7vector3(LedgeHands* self, const vector3& left, const vector3& right) {
     self->actors[1] = self->actors[0] = self->player;
     vector3 way;
     way.z = right.z - left.z;
@@ -209,7 +209,7 @@ int Reestablish__12CShimmyProbeFi(LedgeHands* self, int side) {
 }
 
 // 0x801EB87C (40 bytes)
-void fn_801EB87C(int isStart, int priority) {
+void __sinit_ClimberProbe_cpp(int isStart, int priority) {
     if (priority != 65535)
         return;
     if (isStart == 0)
@@ -223,7 +223,7 @@ int GrabTest__12CShimmyProbeFv(LedgeHands* self) {
 }
 
 // 0x801EB8FC (32 bytes)
-void fn_801EB8FC() {
-    fn_801EB87C(1, 65535);
+void _GLOBAL__I_ClimberProbe_cpp() {
+    __sinit_ClimberProbe_cpp(1, 65535);
 }
 }

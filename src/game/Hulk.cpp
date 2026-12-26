@@ -91,7 +91,7 @@ int CHulk::ChooseEvadeAnimationOverlay() {
 
 // 0x801D5DE0 (144 bytes)
 void CHulk::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         if (ModeId() != 8) {
             MoveTowardsTarget(time);
             TurnTowardsTarget(time);

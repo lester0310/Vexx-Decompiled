@@ -27,7 +27,8 @@ int fn_802454E8(const Vector8* self) {
 extern "C" {
 // 0x802454F4 (12 bytes)
 struct FloatPair { float a; float b; };
-void fn_802454F4(FloatPair* self, float a, float b) {
+// Name INFERRED (not recovered): describes what the code does.
+void Set__7vector2Fff(FloatPair* self, float a, float b) {
     self->a = a;
     self->b = b;
 }

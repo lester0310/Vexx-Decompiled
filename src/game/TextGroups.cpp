@@ -96,7 +96,7 @@ extern const char text_8026277C[] __asm__("lbl_8026277C");
 extern const CProperty m_MemberProperties__17CTextSubstitution[];
 
 void LogWarning__5CGameFPCce(void*, const char*, ...);
-void fn_802314BC(unsigned char*, unsigned char*, const unsigned char*);
+void fill_Pc_c___5x_stdFPcPcRCc(unsigned char*, unsigned char*, const unsigned char*);
 void Clear__19CIndexedStringGroupFv(CIndexedStringGroupStub*);
 void Compact__12CStringGroupFUi(CIndexedStringGroupStub*, unsigned int, unsigned int);
 void __ct__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCQ25x_std24allocator_P10CTextGroup_(CTextGroupVec*, void*);
@@ -105,8 +105,8 @@ void push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup
 void __dt__19CIndexedStringGroupFv(CIndexedStringGroupStub*, int);
 void Delete__Q25x_std6stringFv(XString*);
 void __builtin_delete(void*);
-void fn_80231504(CTextGroupVec*);
-void fn_8023128C(CTextGroupVec*, int);
+void pop_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__Fv(CTextGroupVec*);
+void __dt__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__Fv(CTextGroupVec*, int);
 int x_stricmp__FPCcT0(const char*, const char*);
 int Load__10CTextGroupFPCc(CTextGroupData*, const char*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
@@ -487,11 +487,12 @@ void SetNumber__7CTextIdFUs(CTextId* self, unsigned short idx) {
     self->fullId = ((int)self->groupId << 16) | idx;
 }
 
-int fn_80082E80(int ch) {
+// Name INFERRED (not recovered): describes what the code does.
+int NormalizeCharacter__Fi(int ch) {
     if (lbl_802A4B30 == 0) {
         lbl_802A4B30 = 1;
         unsigned char space = 32;
-        fn_802314BC(NormalCharacters, NormalCharacters + 255, &space);
+        fill_Pc_c___5x_stdFPcPcRCc(NormalCharacters, NormalCharacters + 255, &space);
         for (int i = 32; i < 127; ++i)
             NormalCharacters[i] = (unsigned char)i;
         const TextEntityEntry* entity = SymbolEntities__18_unnamed_Text_cpp_;
@@ -533,9 +534,9 @@ void __dt__11CTextGroupsFv(CTextManagerData* self, int flags) {
             g->name.Destroy();
             __builtin_delete(g);
         }
-        fn_80231504(&self->groups);
+        pop_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__Fv(&self->groups);
     }
-    fn_8023128C(&self->groups, 2);
+    __dt__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__Fv(&self->groups, 2);
     if (flags & 1)
         __builtin_delete(self);
 }
@@ -562,7 +563,8 @@ void LoadAllGroups__11CTextGroupsFv(CTextManagerData* self) {
     }
 }
 
-void fn_800831D8(CTextManagerData* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CompactAllGroups__11CTextGroupsFv(CTextManagerData* self) {
     for (CTextGroupData** it = self->groups.m_begin; it != self->groups.m_end; ++it) {
         if (*it != 0) {
             CIndexedStringGroupStub* sg = &(*it)->strings;

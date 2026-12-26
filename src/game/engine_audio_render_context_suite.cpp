@@ -174,8 +174,8 @@ void reserve__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std
 }
 
 extern "C" {
-// 0x802473E8 (40 bytes): fn_802473E8
-IntVector* fn_802473E8(IntVector* self) { return self->init(); }
+// 0x802473E8 (40 bytes): __ct__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__FRCQ25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint_
+IntVector* __ct__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__FRCQ25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint_(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -275,7 +275,7 @@ void fn_802477C8(int* first, int* last, const int& value) {
 }
 
 extern "C" {
-// 0x802477E8 (84 bytes): fn_802477E8
+// 0x802477E8 (84 bytes): __ct__37COneWayOctree_20CCollisionOctreeNode_Fv
 }
 OctreeNode::OctreeNode() {
     childCount = 0;
@@ -305,7 +305,7 @@ void ChangeChild__37COneWayOctree_20CCollisionOctreeNode_F7COctantP37COneWayOctr
 }
 
 extern "C" {
-// 0x80247928 (112 bytes): fn_80247928
+// 0x80247928 (112 bytes): DeleteChildren__37COneWayOctree_20CCollisionOctreeNode_Fv
 }
 void OctreeNode::DeleteChildren() {
     for (int i = 0; i < 8; ++i) {
@@ -322,8 +322,9 @@ extern "C" {
 }
 
 extern "C" {
-// 0x80247998 (44 bytes): fn_80247998
-VectorPair* fn_80247998(VectorPair* self) { return new (reinterpret_cast<InPlace*>(self)) VectorPair; }
+// 0x80247998 (44 bytes): __ct__20CCollisionOctreeNodeFv
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+VectorPair* __ct__20CCollisionOctreeNodeFv(VectorPair* self) { return new (reinterpret_cast<InPlace*>(self)) VectorPair; }
 }
 
 extern "C" {
@@ -441,7 +442,7 @@ void fn_80247F00(x_std::vector<char>* self, unsigned int count) {
 }
 
 extern "C" {
-// 0x80248020 (772 bytes): fn_80248020
+// 0x80248020 (772 bytes): insert__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUiRCUc
 // Construct or move characters from the last to the first.
 inline void CopyBackward(char* to, const char* from, unsigned int count) {
     for (; count != 0; --count) {
@@ -467,7 +468,7 @@ inline void AppendRest(char* to, const char* from, unsigned int count) {
         ++from;
     }
 }
-void fn_80248020(x_std::vector<char>* self, unsigned int index, unsigned int count, const char& value) {
+void insert__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUiRCUc(x_std::vector<char>* self, unsigned int index, unsigned int count, const char& value) {
     if (count == 0)
         return;
     char* oldFirst = self->first;
@@ -510,13 +511,13 @@ void fn_80248020(x_std::vector<char>* self, unsigned int index, unsigned int cou
 
 extern "C" {
 // 0x80248324 (152 bytes): resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc
-void fn_80248020(x_std::vector<char>* self, unsigned int index, unsigned int count, const char& value);
+void insert__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUiRCUc(x_std::vector<char>* self, unsigned int index, unsigned int count, const char& value);
 void resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(x_std::vector<char>* self, unsigned int count, char value) {
     unsigned int length = self->size();
     if (count == 0)
         self->clear();
     else if (count > length)
-        fn_80248020(self, length, count - length, value);
+        insert__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUiRCUc(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -554,8 +555,8 @@ IntVector* __ct__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FRCQ25x_std13alloca
 }
 
 extern "C" {
-// 0x80248504 (48 bytes): fn_80248504
-void fn_80248504(x_std::vector<char>* self) { self->clear(); }
+// 0x80248504 (48 bytes): clear__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv
+void clear__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv(x_std::vector<char>* self) { self->clear(); }
 }
 
 extern "C" {
@@ -589,12 +590,12 @@ void insert__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi
 
 extern "C" {
 // 0x802489BC (124 bytes): resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry
-void fn_0x80222D50(x_std::vector<Item16>* self);
+void clear__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__Fv(x_std::vector<Item16>* self);
 void insert__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUiUiRC10CFileEntry(x_std::vector<Item16>* self, unsigned int index, unsigned int count, const Item16& value);
 void resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(x_std::vector<Item16>* self, unsigned int count, const Item16& value) {
     unsigned int length = self->size();
     if (count == 0)
-        fn_0x80222D50(self);
+        clear__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__Fv(self);
     else if (count > length)
         insert__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUiUiRC10CFileEntry(self, length, count - length, value);
     else if (count < length)
@@ -671,9 +672,9 @@ int __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc(Argument0_fn_8024
 }
 
 extern "C" {
-// 0x80248BD8 (32 bytes): fn_80248BD8
+// 0x80248BD8 (32 bytes): __dt__34CNamedTypedItemSearchTree_6CActor_Fv
 void* __dt__20CNamedItemSearchTreeFv(void* self, const char* name);
-void* fn_80248BD8(void* self, const char* name) { return __dt__20CNamedItemSearchTreeFv(self, name); }
+void* __dt__34CNamedTypedItemSearchTree_6CActor_Fv(void* self, const char* name) { return __dt__20CNamedItemSearchTreeFv(self, name); }
 }
 
 extern "C" {
@@ -728,8 +729,8 @@ IntVector* __ct__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__F
 }
 
 extern "C" {
-// 0x80248E74 (16 bytes): fn_80248E74
-void fn_80248E74(IntVector* self) { self->pop_back(); }
+// 0x80248E74 (16 bytes): pop_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv
+void pop_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv(IntVector* self) { self->pop_back(); }
 }
 
 extern "C" {

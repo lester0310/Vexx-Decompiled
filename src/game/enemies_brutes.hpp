@@ -38,9 +38,9 @@ void EnterApproachMode__9CCreatureFv(Creature*);
 void ExitAlertMode__9CCreatureFv(Creature*);
 void AdvanceApproachMode__9CCreatureFf(Creature*, float);
 void ExitStunFarMode__9CCreatureFv(Creature*);
-void fn_801D5494(int, unsigned short);
+void __sinit_HobbleTrod_cpp(int, unsigned short);
 BruteTable* __ct__5CHulkFPCcPCcPCc(BruteTable*, int, int, int);
-void fn_801D68E8(int, int);
+void __sinit_Krunk_cpp(int, int);
 }
 
 // INFERRED: what this flag means.

@@ -24,8 +24,8 @@ struct Vector3 {
     Vector3& operator+=(const Vector3& b) { x += b.x; y += b.y; z += b.z; return *this; }
     void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
 extern "C" {
-void fn_802458B4(void*);
-void fn_80245974(void*);
+void __ct__29AnimPtr_Q24Anim11CQuaternion_Fv(void*);
+void __ct__11AnimPtr_Uc_Fv(void*);
 void __dt__11AnimPtr_Uc_Fv(void*, int);
 void __dt__29AnimPtr_Q24Anim11CQuaternion_Fv(void*, int);
 int GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(int);
@@ -33,7 +33,7 @@ void GCNFreeSPUMemory__FP6VAGMEM(void*);
 void SMEM_StackPushMarker__Fv();
 void* SMEM_StackAlloc__Fi(int);
 void SMEM_StackPopToMarker__Fv();
-void fn_80143AA4(void*, const void*, int);
+void GCNCopyFromSPUMemory__FPvPvUi(void*, const void*, int);
 void Log__FPCce(const char*, ...);
 int x_printf__FPCce(const char*, ...);
 void x_memcpy_pointer(void*, const void*, int);
@@ -42,7 +42,7 @@ struct Matrix16;
 struct Quaternion {
     float x, y, z, w;
     Quaternion(const Matrix16& m) { setMatrix(m); }
-    void setMatrix(const Matrix16& m) __asm__("fn_802455A8");
+    void setMatrix(const Matrix16& m) __asm__("SetMatrix__10quaternionFRC7matrix4");
     void set(const Matrix16& m) { setMatrix(m); }
     Quaternion() {}
     Quaternion(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
@@ -157,8 +157,8 @@ void readU32__3IffFPUii(IffChunk&, unsigned*, int);
 void readS16__3IffFPsi(IffChunk&, short*, int);
 int CPrecisePathFollower__IsEmpty(const MemoryPool*);
 unsigned* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(MemoryPool*);
-void* fn_80143708(int size, int, const char* name, int);
-void fn_801439DC(const void* from, void* to, int size, int);
+void* GCNAllocateSPUMemory__Fii(int size, int, const char* name, int);
+void GCNCopyToSPUMemory__FPvPvUii(const void* from, void* to, int size, int);
 BitInStream* __ct__12CBitInStreamFPCUci(BitInStream*, const void*, int bits);
 }
 inline void* operator new(unsigned, void* at) { return at; }
@@ -397,7 +397,7 @@ inline void readCompressed(void* const to, const char* from, const int size) {
     const char* aligned = alignedSource(from);
     int offset = from - aligned;
     char* buffer = new char[alignUp(size + offset)];
-    fn_80143AA4(buffer, aligned, 32);
+    GCNCopyFromSPUMemory__FPvPvUi(buffer, aligned, 32);
     x_memcpy_pointer(to, buffer + offset, size);
     delete[] buffer;
 }
@@ -831,17 +831,17 @@ int LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffCh
     seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
     int row = self->frames * sizeof(ShortQuaternion);
     int size = self->bones * row;
-    self->rotations = fn_80143708(alignUp(size), 0, "", 0);
+    self->rotations = GCNAllocateSPUMemory__Fii(alignUp(size), 0, "", 0);
     ShortQuaternion* rotations = new ShortQuaternion[self->bones * self->frames + 2];
     ShortQuaternion* rotation = rotations;
     for (int i = 0; i < self->frames; ++i) {
         readMisc__3IffFPvi(file, rotation, self->bones * sizeof(ShortQuaternion));
         rotation += self->bones;
     }
-    fn_801439DC(rotations, self->rotations, alignUp(size), 0);
+    GCNCopyToSPUMemory__FPvPvUii(rotations, self->rotations, alignUp(size), 0);
     delete[] rotations;
     size = self->frames * self->translated * sizeof(Vector3);
-    self->translations = fn_80143708(alignUp(size), 0, "", 0);
+    self->translations = GCNAllocateSPUMemory__Fii(alignUp(size), 0, "", 0);
     Vector3* translations = new Vector3[self->frames * self->translated + 2];
     Vector3* translation = translations;
     for (int i = 0; i < self->bones; ++i) {
@@ -850,7 +850,7 @@ int LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffCh
             translation += self->frames;
         }
     }
-    fn_801439DC(translations, self->translations, alignUp(size), 0);
+    GCNCopyToSPUMemory__FPvPvUii(translations, self->translations, alignUp(size), 0);
     delete[] translations;
     exitChunk__3IffFv(file);
     return 1;
@@ -877,10 +877,10 @@ int LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, If
         return 0;
     }
     SMEM_StackPushMarker__Fv();
-    self->blocks = fn_80143708(alignUp(self->blockSize), 0, "", 0);
+    self->blocks = GCNAllocateSPUMemory__Fii(alignUp(self->blockSize), 0, "", 0);
     void* buffer = SMEM_StackAlloc__Fi(alignUp(self->blockSize));
     readU8__3IffFPUci(file, buffer, self->blockSize);
-    fn_801439DC(buffer, self->blocks, alignUp(self->blockSize), 0);
+    GCNCopyToSPUMemory__FPvPvUii(buffer, self->blocks, alignUp(self->blockSize), 0);
     SMEM_StackPopToMarker__Fv();
     exitChunk__3IffFv(file);
     return 1;
@@ -901,7 +901,7 @@ void UncompressBlock__Q24Anim15CSkeletonStreamCFiP10quaternionP7vector3(const Sk
     offset = source - aligned;
     int bytes = alignUp(size + offset);
     char* buffer = (char*)SMEM_StackAlloc__Fi(bytes);
-    fn_80143AA4(buffer, aligned, bytes);
+    GCNCopyFromSPUMemory__FPvPvUi(buffer, aligned, bytes);
     BitInStream stream;
     __ct__12CBitInStreamFPCUci(&stream, buffer + offset, bits);
     DecompressBlock__19AnimationCompressorFR12CBitInStreamiiiffPCUcP10quaternionP7vector3(stream, self->bones, self->translated, frames, self->rotationScale, self->translationScale, self->tracks, rotations, translations);
@@ -973,7 +973,7 @@ void GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(const SkeletonStrea
         const char* aligned = alignedSource(from);
         int offset = from - aligned;
         char* buffer = new char[alignUp(sizeof(key) + offset)];
-        fn_80143AA4(buffer, aligned, 32);
+        GCNCopyFromSPUMemory__FPvPvUi(buffer, aligned, 32);
         x_memcpy_pointer(&key, buffer + offset, sizeof(key));
         delete[] buffer;
         float x = key.x * 0.00003051851f, y = key.y * 0.00003051851f, z = key.z * 0.00003051851f, w = key.w * 0.00003051851f;
@@ -1000,7 +1000,7 @@ Quaternion* GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* 
     const char* aligned = (const char*)alignDown(source - 1);
     char* buffer = (char*)alignUp(SMEM_StackAlloc__Fi((bones + 8) * 8));
     int offset = source - aligned;
-    fn_80143AA4(buffer, aligned, alignUp(size + offset));
+    GCNCopyFromSPUMemory__FPvPvUi(buffer, aligned, alignUp(size + offset));
     x_memcpy_pointer(keys, buffer + offset, self->bones * 8);
     SMEM_StackPopToMarker__Fv();
     Quaternion* result = (Quaternion*)SMEM_StackAlloc__Fi(self->bones * sizeof(Quaternion));
@@ -1054,7 +1054,7 @@ Vector3 TransformByBindMatrix__Q24Anim9CSkeletonCFiRC7vector3(const Skeleton* se
     return matrix.transform(position);
 }
 
-// Constants that no function here reads. The first four belong to fn_802455A8 (quaternion from a matrix), an inline function whose code the linker
+// Constants that no function here reads. The first four belong to SetMatrix__10quaternionFRC7matrix4 (quaternion from a matrix), an inline function whose code the linker
 // placed after all files; the last two belong to a function that the original linker removed.
 extern const float lbl_8026A9C4 = 1.0f;
 extern const float lbl_8026A9C8 = 0.25f;
@@ -1072,9 +1072,9 @@ SkeletonStream* __ct__Q24Anim15CSkeletonStreamFv(SkeletonStream* self) {
     self->blocks = 0;
     self->ownsData = 1;
     self->translations = 0;
-    fn_802458B4(&self->translationIndex);
+    __ct__29AnimPtr_Q24Anim11CQuaternion_Fv(&self->translationIndex);
     self->translated = 0;
-    fn_80245974(&self->blockOffsets);
+    __ct__11AnimPtr_Uc_Fv(&self->blockOffsets);
     self->tracks = 0;
     self->rotationScale = 0.0f;
     self->translationScale = 0.0f;
@@ -1089,7 +1089,7 @@ SkeletonStream* __ct__Q24Anim15CSkeletonStreamFv(SkeletonStream* self) {
     return self;
 }
 
-// Read by fn_80245818 (Quaternion::Normalize), an inline function whose code the linker placed after all files.
+// Read by Normalize__10quaternionFv (Quaternion::Normalize), an inline function whose code the linker placed after all files.
 extern const float lbl_8026A9E0 = 1.0f;
 
 // 0x800F90F4 Anim::CSkeletonStream::~CSkeletonStream
@@ -1120,7 +1120,7 @@ int SetData__Q24Anim15CSkeletonStreamFPv(SkeletonStream* self, char* data) {
     case 1:
         SMEM_StackPushMarker__Fv();
         at = (char*)SMEM_StackAlloc__Fi(32);
-        fn_80143AA4(at, data, 32);
+        GCNCopyFromSPUMemory__FPvPvUi(at, data, 32);
         self->blockFrames = *(short*)at;
         at += 2;
         self->compressed = *(short*)at;

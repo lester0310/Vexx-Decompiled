@@ -654,7 +654,7 @@ public:
     bool InstanceWillLoopForever();
     int IsNOTPrecacheCandidate();
     AudioInstance* GetProxyInstance();
-    int fn_80143180(void* status);
+    int GetStreamPosition(void* status);
     int RampModulatorValue(AAA_PARM_NAME parm, float value, float time, bool now);
     int GetObjectStauts(AAA_OBJECTSTATUS* status);
     void ResetListVariance();

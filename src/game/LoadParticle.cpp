@@ -31,8 +31,8 @@ struct NumberNode {
     NumberNode* parent;             // 8
     Entry entry;                    // 12
     int color;                      // 20
-    NumberNode(const Entry& source) __asm__("fn_80236398");
-    ~NumberNode();                  // fn_8023619C
+    NumberNode(const Entry& source) __asm__("__ct__Q213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__FRCQ25x_std22pair_C11CStringHash_i_");
+    ~NumberNode();                  // __dt__Q213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__Fv
 };
 
 struct MeshNode {
@@ -42,8 +42,8 @@ struct MeshNode {
     MeshNode* parent;               // 8
     Entry entry;                    // 12
     int color;                      // 20
-    MeshNode(const Entry& source) __asm__("fn_80236548");
-    ~MeshNode();                    // fn_802361C4
+    MeshNode(const Entry& source) __asm__("__ct__Q213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__FRCQ25x_std32pair_C11CStringHash_P9CGeometry_");
+    ~MeshNode();                    // __dt__Q213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__Fv
 };
 
 template <class Node> struct HashTree;
@@ -111,28 +111,28 @@ struct MeshResult {
 };
 
 struct NumberMap : HashTree<NumberNode> {
-    NumberMap(const TreeLess& = TreeLess(), const TreeAllocator& = TreeAllocator()) __asm__("fn_802365C8");
+    NumberMap(const TreeLess& = TreeLess(), const TreeAllocator& = TreeAllocator()) __asm__("__ct__Q25x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FRCQ25x_std19less_11CStringHash_RCQ25x_std12allocator_i_");
     ~NumberMap();                   // __dt__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__Fv
-    NumberIterator treeFind(const CStringHash& key) __asm__("fn_802360C8");
+    NumberIterator treeFind(const CStringHash& key) __asm__("find__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__CFRC11CStringHash");
     NumberIterator find(const CStringHash& key) { return treeFind(key); }
-    NumberIterator treeEnd() __asm__("fn_80236594");
+    NumberIterator treeEnd() __asm__("end__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__CFv");
     NumberIterator end() { return treeEnd(); }
-    NumberIterator findNearest(const CStringHash& key, bool& exists) __asm__("fn_802362A8");
-    void link(NumberNode* entry, NumberNode* above) __asm__("fn_80235918");
+    NumberIterator findNearest(const CStringHash& key, bool& exists) __asm__("find_nearest__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FRC11CStringHashRb");
+    void link(NumberNode* entry, NumberNode* above) __asm__("insertNode__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__PQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__");
     NumberResult insert(const NumberNode::Entry& entry);
 };
 struct MeshMap : HashTree<MeshNode> {
-    MeshMap(const TreeLess& = TreeLess(), const TreeAllocator& = TreeAllocator()) __asm__("fn_80236660");
+    MeshMap(const TreeLess& = TreeLess(), const TreeAllocator& = TreeAllocator()) __asm__("__ct__Q25x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRCQ25x_std19less_11CStringHash_RCQ25x_std22allocator_P9CGeometry_");
     ~MeshMap();                     // __dt__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv
-    MeshIterator treeFind(const CStringHash& key) __asm__("fn_802363E4");
+    MeshIterator treeFind(const CStringHash& key) __asm__("find__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRC11CStringHash");
     MeshIterator find(const CStringHash& key) { return treeFind(key); }
     MeshIterator treeBegin() __asm__("GetPhyRandVelocity__8CPartDef");
     MeshIterator begin() { return treeBegin(); }
-    MeshIterator treeEnd() __asm__("fn_80236290");
+    MeshIterator treeEnd() __asm__("end__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv");
     MeshIterator end() { return treeEnd(); }
-    MeshIterator findNearest(const CStringHash& key, bool& exists) __asm__("fn_80236458");
-    void link(MeshNode* entry, MeshNode* above) __asm__("fn_80235CF0");
-    void clear() __asm__("fn_802361EC");
+    MeshIterator findNearest(const CStringHash& key, bool& exists) __asm__("find_nearest__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRC11CStringHashRb");
+    void link(MeshNode* entry, MeshNode* above) __asm__("insertNode__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__PQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__");
+    void clear() __asm__("erase__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FQ313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iterator");
     MeshResult insert(const MeshNode::Entry& entry);
 };
 
@@ -324,10 +324,10 @@ extern const char* EFFECT_EXT;
 void SMEM_StackPushMarker__Fv();
 void SMEM_StackPopToMarker__Fv();
 char* SMEM_StackAlloc__Fi(int size);
-void* fn_80236358(TreeAllocator* self, unsigned int size);
-void* fn_80236508(TreeAllocator* self, unsigned int size);
-NumberResult fn_802363C4(const NumberIterator& where, const bool& added);
-MeshResult fn_80236574(const MeshIterator& where, const bool& added);
+void* allocate_node__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FUi(TreeAllocator* self, unsigned int size);
+void* allocate_node__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FUi(TreeAllocator* self, unsigned int size);
+NumberResult make_pair_Q313x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__8iteratorRCb(const NumberIterator& where, const bool& added);
+MeshResult make_pair_Q313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iterator_b___5x_stdFRCQ313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iteratorRCb(const MeshIterator& where, const bool& added);
 char* fs__FPCce(const char* format, ...);
 void LogWarning__5CGameFPCce(CGame* self, const char* format, ...);
 void GetDataFileName__5CGameCFPCcPc(const CGame* self, const char* name, char* fullName);
@@ -350,10 +350,10 @@ inline NumberResult NumberMap::insert(const NumberNode::Entry& entry) {
     if (exists)
         return NumberResult(nearest, false);
     ++count;
-    NumberNode* node = static_cast<NumberNode*>(fn_80236358(&allocator, sizeof(NumberNode)));
+    NumberNode* node = static_cast<NumberNode*>(allocate_node__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FUi(&allocator, sizeof(NumberNode)));
     ConstructNode(node, entry);
     link(node, nearest.position);
-    return fn_802363C4(NumberIterator(node, this), true);
+    return make_pair_Q313x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__8iteratorRCb(NumberIterator(node, this), true);
 }
 
 inline MeshResult MeshMap::insert(const MeshNode::Entry& entry) {
@@ -363,10 +363,10 @@ inline MeshResult MeshMap::insert(const MeshNode::Entry& entry) {
     if (exists)
         return MeshResult(nearest, false);
     ++count;
-    MeshNode* node = static_cast<MeshNode*>(fn_80236508(&allocator, sizeof(MeshNode)));
+    MeshNode* node = static_cast<MeshNode*>(allocate_node__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FUi(&allocator, sizeof(MeshNode)));
     ConstructNode(node, entry);
     link(node, nearest.position);
-    return fn_80236574(MeshIterator(node, this), true);
+    return make_pair_Q313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iterator_b___5x_stdFRCQ313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iteratorRCb(MeshIterator(node, this), true);
 }
 
 CLoadParticle::~CLoadParticle() {

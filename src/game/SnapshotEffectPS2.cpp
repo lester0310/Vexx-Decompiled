@@ -24,7 +24,7 @@ public:
     virtual void Unknown13();                              // 13: empty
     virtual void SetTextureForRender(EffectBitmap* bitmap) = 0;  // 14
     static CSnapshotEffect* Alloc(EffectBitmap* bitmap);
-    static void CSnapshotEffect::fn_801F467C(int* width, int* height);
+    static void CSnapshotEffect::GetPictureSize(int* width, int* height);
     static int InTextureRender();
 
     ScreenCamera* Source() {
@@ -90,7 +90,7 @@ void CSnapshotEffectPS2::Snap() {
     ScreenLevel* level = Onto();
     if (level && source)
         level->Render(source);
-    fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0);
+    FrameStore_Capture__FPviiiii(ScreenCopies::Get(), 1, 0, 0, 1, 0);
     ScreenCopies::Get()->isCurrent = 1;
 }
 
@@ -98,7 +98,8 @@ void CSnapshotEffectPS2::Snap() {
 CSnapshotEffect* CSnapshotEffect::Alloc(EffectBitmap* bitmap) { return new CSnapshotEffectPS2(bitmap); }
 
 // 0x801F467C (20 bytes): the size of the picture
-void CSnapshotEffect::fn_801F467C(int* width, int* height) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CSnapshotEffect::GetPictureSize(int* width, int* height) {
     *width = 640;
     *height = 480;
 }

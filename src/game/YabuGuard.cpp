@@ -40,7 +40,7 @@ static StaticObject staticObject;
 
 // 0x801E3218 (312 bytes)
 void CYabuGuard::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         if (!IsDead(this) && Mode(this) != 5 && Mode(this) != 20 && Mode(this) != 19 && Mode(this) != 8 && Mode(this) != 7) {
             MoveTowardsTarget(time);
             TurnTowardsTarget(time);
@@ -333,7 +333,7 @@ inline void CYabuGuard::ExitRecoverMode() {
 
 // 0x801E409C (112 bytes)
 inline void CYabuGuard::AdvanceIdleMode(float time) {
-    if (fn_801C7760() > 0.0f)
+    if (HowWellPlayerIsSeen() > 0.0f)
         m_turnTarget.Set(Player(this));
     CCreature::AdvanceIdleMode(time);
 }

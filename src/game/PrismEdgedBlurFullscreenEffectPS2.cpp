@@ -45,7 +45,7 @@ void CPrismEdgedBlurFullscreenEffectPS2::Display() {
     beginMaterials();
     updateFog();
     DRAW_SetMode__FUi(0x05555333);
-    if (fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0)) {
+    if (FrameStore_Capture__FPviiiii(ScreenCopies::Get(), 1, 0, 0, 1, 0)) {
         beginMaterials();
         GXSetNumTevStages(1);
         GXLoadTexObj(ScreenCopies::Get()->Screen(), 0);
@@ -181,12 +181,12 @@ extern const char lbl_80287D70[] = "Blocking on an async load for CRC=%x.\n";
 CPrismEdgedBlurFullscreenEffectPS2::CPrismEdgedBlurFullscreenEffectPS2() : m_camera(0) {
     x_printf__FPCce(lbl_80287CE8);
     m_target = getRenderTarget();
-    fn_801F6D4C(ScreenCopies::Get());
+    FrameStore_AddUser__FPv(ScreenCopies::Get());
 }
 
 // 0x801F24E0 (112 bytes)
 CPrismEdgedBlurFullscreenEffectPS2::~CPrismEdgedBlurFullscreenEffectPS2() {
-    fn_801F59DC(ScreenCopies::Get());
+    FrameStore_Release__FPv(ScreenCopies::Get());
     x_printf__FPCce(lbl_80287D08);
 }
 

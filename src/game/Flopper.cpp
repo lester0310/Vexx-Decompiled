@@ -272,7 +272,7 @@ void CFlopper::Setup() {
 
 // 0x801D15CC (116 bytes)
 void CFlopper::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         MoveTowardsTarget(time);
         TurnTowardsTarget(time);
         CCreature::Update(time);

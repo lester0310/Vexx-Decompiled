@@ -80,14 +80,14 @@ struct ActorChainIterator {
 // A node of the collision octree: what it holds, then its eight children.
 struct OctreeBase {
     int words[8];
-    OctreeBase();  // fn_80247998
+    OctreeBase();  // __ct__20CCollisionOctreeNodeFv
 };
 struct OctreeNode : OctreeBase {
     int childCount;           // 32
     OctreeNode* children[8];  // 36
-    OctreeNode();  // fn_802477E8
+    OctreeNode();  // __ct__37COneWayOctree_20CCollisionOctreeNode_Fv
     ~OctreeNode();  // __dt__37COneWayOctree_20CCollisionOctreeNode_Fv
-    void DeleteChildren();  // fn_80247928
+    void DeleteChildren();  // DeleteChildren__37COneWayOctree_20CCollisionOctreeNode_Fv
     // Takes a child out of the node and gives it to the caller.
     OctreeNode* Detach(int octant) {
         OctreeNode* child = children[octant];

@@ -32,8 +32,8 @@ struct CEmitDef {
     int points;                     // 184
     float randomAngle;              // 188
     CEmitDef();
-    int getFlag(unsigned int mask) const __asm__("fn_80234880");
-    void setFlag(unsigned int mask, int on) __asm__("fn_80236174");
+    int getFlag(unsigned int mask) const __asm__("IsSet__8CEmitDefCFi");
+    void setFlag(unsigned int mask, int on) __asm__("SetFlag__8CEmitDefFii");
     int GetFlag(unsigned int mask) const { return getFlag(mask); }
     void SetFlag(unsigned int mask, int on) { setFlag(mask, on); }
     void SetScale(const Vector3& v) { scale = v; }

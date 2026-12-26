@@ -23,7 +23,7 @@ char* lbl_803201C8 SDATA = (char*)-1;  // __malloc_sbrk_base
 unsigned long lbl_803201CC SDATA = 0;  // __malloc_max_sbrked_mem
 unsigned long lbl_803201D0 SDATA = 0;  // __malloc_max_total_mem
 extern int lbl_80320830 SBSS;  // errno
-void* fn_80152BDC(unsigned int);
+void* malloc(unsigned int);
 void* _malloc_r(_reent*, unsigned int);
 void malloc_extend_top(_reent*, INTERNAL_SIZE_T);
 char* _sbrk_r(_reent*, int);
@@ -108,11 +108,12 @@ struct mallinfo lbl_802A78B0 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};  // __malloc_curr
 #define malloc_getpagesize 4096
 
 // 0x80152B44 (152 bytes): atexit
-int fn_80152B44(void (*fn)(void)) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int atexit(void (*fn)(void)) {
     register struct _atexit* p;
     if ((p = _impure_ptr->_atexit) == 0) _impure_ptr->_atexit = p = &_impure_ptr->_atexit0;
     if (p->_ind >= 32) {
-        if ((p = (struct _atexit*)fn_80152BDC(sizeof *p)) == 0) return -1;
+        if ((p = (struct _atexit*)malloc(sizeof *p)) == 0) return -1;
         p->_ind = 0;
         p->_next = _impure_ptr->_atexit;
         _impure_ptr->_atexit = p;
@@ -122,7 +123,7 @@ int fn_80152B44(void (*fn)(void)) {
 }
 
 // 0x80152BDC (40 bytes): malloc
-void* fn_80152BDC(unsigned int nbytes) { return _malloc_r(_impure_ptr, nbytes); }
+void* malloc(unsigned int nbytes) { return _malloc_r(_impure_ptr, nbytes); }
 
 // 0x80152C04 (456 bytes): malloc_extend_top
 void malloc_extend_top(_reent* reent_ptr, INTERNAL_SIZE_T nb) {

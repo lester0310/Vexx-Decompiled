@@ -343,10 +343,10 @@ void Print__7CDebugIFiPCce(void* debug, int, const char* format, ...);
 void sym_CWallClimber_SetCollision(CWallClimber*, const CCollision&);
 int CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(const CWallClimber*, const CCollision&, const vector3* normal, const vector3* direction);
 int CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(const CWallClimber*, CCollision& found, const vector3& position, const vector3& normal, const vector3& direction);
-void fn_801E92B8(int, int);
+void __sinit_WallClimber_cpp(int, int);
 int DoProbe__12CShimmyProbeFi(LedgeHands*, int side);
 int TestThisPosition__12CShimmyProbeFi7vector37vector3(LedgeHands*, int side, vector3 start, vector3 step);
-void fn_801EB87C(int, int);
+void __sinit_ClimberProbe_cpp(int, int);
 int Reestablish__12CShimmyProbeFi(LedgeHands*, int side);
 }
 

@@ -265,7 +265,7 @@ public:
 };
 
 namespace x_std {
-const float& min(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& min(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 const float& max(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
 
 class string {

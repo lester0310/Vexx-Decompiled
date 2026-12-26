@@ -6,9 +6,10 @@
 extern "C" {
 // 0x802455A8 (624 bytes)
 float x_sqrt__Ff(float);
-void fn_80245818(quaternion* self);
+void Normalize__10quaternionFv(quaternion* self);
 // The rotation of a matrix. The largest of the four squares is the root that is divided by.
-void fn_802455A8(quaternion* self, const float (*m)[4]) {
+// Name INFERRED (not recovered): describes what the code does.
+void SetMatrix__10quaternionFRC7matrix4(quaternion* self, const float (*m)[4]) {
     float w = (m[0][0] + m[1][1] + m[2][2] + lbl_8026A9C4) * lbl_8026A9C8;
     float x = w - (m[1][1] + m[2][2]) * lbl_8026A9CC;
     float y = w - (m[2][2] + m[0][0]) * lbl_8026A9CC;
@@ -51,14 +52,15 @@ void fn_802455A8(quaternion* self, const float (*m)[4]) {
     }
     if (self->w < lbl_8026A9D0)
         self->Negate();
-    fn_80245818(self);
+    Normalize__10quaternionFv(self);
 }
 }
 
 extern "C" {
 // 0x80245818 (104 bytes)
 float Length__10quaternionCFv(const quaternion* self);
-void fn_80245818(quaternion* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void Normalize__10quaternionFv(quaternion* self) {
     float scale = lbl_8026A9E0 / Length__10quaternionCFv(self);
     self->x *= scale;
     self->y *= scale;
@@ -78,7 +80,7 @@ void quaternion::Negate() {
 extern "C" {
 // 0x802458B4 (20 bytes)
 struct TwoInts { int b; int a; TwoInts* zero() { b = 0; a = 0; return this; } };
-TwoInts* fn_802458B4(TwoInts* self) { return self->zero(); }
+TwoInts* __ct__29AnimPtr_Q24Anim11CQuaternion_Fv(TwoInts* self) { return self->zero(); }
 }
 
 extern "C" {
@@ -118,7 +120,7 @@ void __dt__29AnimPtr_Q24Anim11CQuaternion_Fv(AnimResource* self, int flags) {
 
 extern "C" {
 // 0x80245974 (20 bytes)
-TwoInts* fn_80245974(TwoInts* self) { return self->zero(); }
+TwoInts* __ct__11AnimPtr_Uc_Fv(TwoInts* self) { return self->zero(); }
 }
 
 extern "C" {

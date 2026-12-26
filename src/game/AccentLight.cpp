@@ -40,7 +40,7 @@ public:
     // ordinary constructor. A port should use that: CAccentLight(const char* name, const char* className, const char* geometryFileName).
     template <class Name>
     CAccentLight(Name name, Name className, Name geometryFileName) : CLight(name, className, geometryFileName) {
-        fn_8015F238();
+        Initialize();
         m_flags = kStatic | kAccent;
     }
     virtual void Update(float time);
@@ -49,7 +49,7 @@ public:
     virtual ~CAccentLight();
 
     static CActor* Make(const char* name, const char* className, const char* geometryFileName);
-    void fn_8015F238();  // sets the members to 0
+    void Initialize();  // sets the members to 0
 
     static const CProperty MemberProperties[];
 
@@ -118,7 +118,7 @@ const CProperty CAccentLight::MemberProperties[] = {
 extern "C" const char lbl_80275A54[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x8015F238 (28 bytes)
-void CAccentLight::fn_8015F238() {
+void CAccentLight::Initialize() {
     vector3& direction = m_direction;
     direction.x = direction.y = direction.z = 0.0f;
 }

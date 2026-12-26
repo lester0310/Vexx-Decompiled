@@ -165,7 +165,7 @@ float x_atan2__Fff(float, float);
 float x_MinAngleDiff__Fff(float, float);
 
 // Functions of the standard templates
-const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& SmallestFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 const float& LargestFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
 CActor** FindVictim(CActor** first, CActor** last, CActor* const& actor) __asm__("fn_80250748");
 CActor** FindActor(CActor** first, CActor** last, CActor* const& actor) __asm__("findActor");
@@ -892,7 +892,7 @@ void CVexxFireBallMode::LaunchFireBall() {
 extern "C" const char lbl_80277028[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x80166F18 (76 bytes): the compiler made it in the original, for the static variables
-extern "C" void fn_80166F18(int construct, int priority) {
+extern "C" void __sinit_PlayerAttack_cpp(int construct, int priority) {
     if (priority != 0xFFFF) return;
     if (construct == 0) return;
     lbl_8031D0C8 = 0;
@@ -1046,4 +1046,4 @@ int CVexxFireBallMode::CFireballTargetSearchPolicy::EvaluateTarget(const CActor*
 }
 
 // 0x80167614 (44 bytes): the compiler made it in the original, for the static variables
-extern "C" void fn_80167614() { fn_80166F18(1, 0xFFFF); }
+extern "C" void _GLOBAL__I_PlayerAttack_cpp() { __sinit_PlayerAttack_cpp(1, 0xFFFF); }

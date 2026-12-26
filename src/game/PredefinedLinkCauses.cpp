@@ -168,6 +168,7 @@ const CProperty CActorKindLinkCause::m_MemberProperties[] = {
     {"Types", 1, 20, 0},
     {0, 0, 0, 0},
 };
+// Name INFERRED (not recovered): describes what the code does.
 inline int CActorKindLinkCause::ParseProperty(CTextFileParser& parser) {
     int result = 0;
     if (parser.GetProperty(this, m_MemberProperties)) {
@@ -177,6 +178,7 @@ inline int CActorKindLinkCause::ParseProperty(CTextFileParser& parser) {
     }
     return result;
 }
+// Name INFERRED (not recovered): describes what the code does.
 inline int CActorKindLinkCause::ConditionIsTrue(const CActor* first, const CActor*, const void*) const {
     int result = 0;
     if (first) {

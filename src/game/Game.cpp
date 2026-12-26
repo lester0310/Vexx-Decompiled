@@ -139,7 +139,7 @@ void x_resize__Q25x_std6stringFUi(void*, unsigned int);
 }
 extern "C" {
 void ENG_GetResolution__FRiRi(int&, int&);
-void fn_800831D8(void*);
+void CompactAllGroups__11CTextGroupsFv(void*);
 void LoadAllGroups__11CTextGroupsFv(void*);
 }
 extern "C" {
@@ -182,13 +182,13 @@ extern "C" {
 void* __ct__17CActorModeDetailsFv(void*);
 }
 extern "C" {
-void fn_8015971C();
+void InstallVexxAllocators__Fv();
 }
 extern "C" {
 void CreatePredefinedCause__10CLinkCauseFPCc(void*);
 void CreatePredefinedEvent__10CLinkEventFPCc(void*);
 void CreatePredefinedConditional__16CLinkConditionalFPCc(void*);
-void fn_80050268(void*, int);
+void SetStandby__6CLevelFi(void*, int);
 void clear__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(void*);
 }
 
@@ -310,7 +310,7 @@ char* MakeGame();
 void Install__15CPostProcessingFii(int, int);
 void Install__5CFontFv();
 void Install__21UncompressedAnimationFUiUi(unsigned, unsigned);
-void fn_8013877C(int*, int*);
+void x_GetHeapLimits__FPPvPPv(int*, int*);
 void fn_801387C8();
 void fn_8013882C();
 void fn_800AD6B8(void*, void (*)(), void (*)());
@@ -323,17 +323,17 @@ void Render__5CFontFPC6CLeveli(void*, int);
 void ENG_SetActiveView__FRC4view(void*);
 int ENG_GetPageFlipCount();
 void fn_800ABACC(void*, int);
-void fn_800AB7F8(void*, int);
+void MoveOldBlocks__16CMemoryHierarchyFi(void*, int);
 void platform_post_remove();
 void Remove__5CFontFv();
 void platform_profiler_remove();
 void Remove__13CInputManagerFv();
 void Remove__7CSystemFv();
 void Remove__21CResourceCacheManagerFv();
-void fn_800AA330();
-void fn_800ABD10();
-void fn_800ACEA4();
-void fn_800AA918();
+void Remove__25CAnimationResourceManagerFv();
+void Remove__21CMorphResourceManagerFv();
+void Remove__23CTextureResourceManagerFv();
+void Remove__24CGeometryResourceManagerFv();
 void Remove__21UncompressedAnimationFv();
 void ENG_Deactivate__Fv();
 void __dt__4viewFv(void*, int);
@@ -366,7 +366,7 @@ int QuagMain__FiPPc(int, char**) {
     Install__5CFontFv();
     Install__21UncompressedAnimationFUiUi(32, 65536);
     int first, second;
-    fn_8013877C(&first, &second);
+    x_GetHeapLimits__FPPvPPv(&first, &second);
     fn_800AD6B8(&lbl_803038D8, fn_801387C8, fn_8013882C);
     fn_800AD6B4(&lbl_803038D8, 1, 0);
     while (!lbl_802A4A10) {
@@ -386,7 +386,7 @@ int QuagMain__FiPPc(int, char**) {
         ENG_SetActiveView__FRC4view(view);
         ENG_PageFlip__Fv();
         fn_800ABACC(lbl_802A629C, ENG_GetPageFlipCount());
-        fn_800AB7F8(lbl_802A629C, 0);
+        MoveOldBlocks__16CMemoryHierarchyFi(lbl_802A629C, 0);
     }
     if (_g_Game) {
         IntSlot* destroy = (IntSlot*)((GameLayout*)_g_Game)->vtable;
@@ -399,10 +399,10 @@ int QuagMain__FiPPc(int, char**) {
     Remove__13CInputManagerFv();
     Remove__7CSystemFv();
     Remove__21CResourceCacheManagerFv();
-    fn_800AA330();
-    fn_800ABD10();
-    fn_800ACEA4();
-    fn_800AA918();
+    Remove__25CAnimationResourceManagerFv();
+    Remove__21CMorphResourceManagerFv();
+    Remove__23CTextureResourceManagerFv();
+    Remove__24CGeometryResourceManagerFv();
     Remove__21UncompressedAnimationFv();
     ENG_Deactivate__Fv();
     __dt__4viewFv(view, 2);
@@ -419,7 +419,7 @@ extern "C" {
 // 0x8003FDE4 (32 bytes): InstallGameAllocator__Fv
 // Name INFERRED (not recovered): describes what the code does.
 void InstallGameAllocator__Fv() {
-    fn_8015971C();
+    InstallVexxAllocators__Fv();
 }
 }
 
@@ -640,7 +640,7 @@ extern "C" {
 // 0x80040440 (412 bytes): PrepareStandbyLevel__5CGameFPCciiP6CActor
 void* FindStandbyLevelByFileName__5CGameCFPCc(RecoveryGamePending*, const char*);
 char* FindLevelByFileName__5CGameCFPCc(RecoveryGameLevels*, const char*);
-void fn_800525D0(void*, int);
+void SetParentId__6CLevelFi(void*, int);
 void Load__6CLevelFPCc(void*, const char*);
 inline void notifyLevelActor(char* actor) {
     if (actor) {
@@ -669,7 +669,7 @@ char* PrepareStandbyLevel__5CGameFPCciiP6CActor(char* self, const char* name, in
         struct Slot { short offset, pad; void (*call)(void*); };
         Factory* factory = (Factory*)((GameLayout*)self)->vtable;
         level = factory[20].create(self + factory[20].offset, name);
-        fn_800525D0(level, flags);
+        SetParentId__6CLevelFi(level, flags);
         if (!((GameConfigLayout*)((GameLayout*)self)->config)->mode) {
             if (callbacks) {
                 Slot* table = (Slot*)((GameLayout*)self)->vtable;
@@ -772,7 +772,7 @@ extern "C" {
 void FlushMemory__5CGameFv(void*);
 int x_TotalAllocatedBlocks__Fv();
 void fn_8005263C(void*, int);
-char** fn_80222ABC(char**, char**, char**);
+char** find_PP6CLevel_P6CLevel___5x_stdFPP6CLevelPP6CLevelRCP6CLevel(char**, char**, char**);
 void platform_level_set_rendered(void*, int);
 void platform_level_moved(void*, int);
 void platform_level_portal(void*, int);
@@ -818,12 +818,12 @@ char* PushLevel__5CGameFRCQ25CGame18CLevelCreationInfo(char* self, const LevelCr
             Factory* factory = (Factory*)((GameLayout*)self)->vtable;
             level = factory[20].call(self + factory[20].offset, copy.name);
             fn_8005263C(level, blocks);
-            fn_800525D0(level, info->flags);
+            SetParentId__6CLevelFi(level, info->flags);
             created = 1;
         } else {
             RecoveryLevelArray* active = game->levels();
             push = 0;
-            char** it = fn_80222ABC(active->begin, active->end, &level);
+            char** it = find_PP6CLevel_P6CLevel___5x_stdFPP6CLevelPP6CLevelRCP6CLevel(active->begin, active->end, &level);
             if (it != active->end) {
                 erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(active, it);
                 push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(active, &level);
@@ -1072,7 +1072,7 @@ extern const char lbl_80259618[] = "Failed to load game.txt.\n";
 
 extern "C" {
 // 0x800414CC (236 bytes): MovePendingLevelsToStandby__5CGameFv
-void fn_80050484(void*);
+void StopSounds__6CLevelFv(void*);
 int Flags__6CLevelCFv(void*);
 void platform_level_set_rendered(void*, int);
 void MovePendingLevelsToStandby__5CGameFv(RecoveryGameLevels* self) {
@@ -1083,7 +1083,7 @@ void MovePendingLevelsToStandby__5CGameFv(RecoveryGameLevels* self) {
             platform_level_standby(level, 0);
             it = erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(self->levels(), it);
             push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(((RecoveryGamePending*)self)->levels(), &level);
-            fn_80050484(level);
+            StopSounds__6CLevelFv(level);
             if ((Flags__6CLevelCFv(level) & 2) &&
                 !level[849] && !(((LevelLayout*)level)->flags & 2048)) {
                 platform_level_set_rendered(level, 0);
@@ -1185,7 +1185,7 @@ int* Joystick__6CActorFv(void*);
 struct GameListeners;
 void TriggerCausesForLevelsFinishedLoading__5CGameFv(GameListeners*);
 void Tick__13CSoundManagerFv(void*);
-void fn_80044618(void*, float);
+void Update__16CGameControllersFf(void*, float);
 int fn_801387C0();
 void fn_800AD6BC(void*, int);
 void Update__18CMemoryUnitManagerFv(void*);
@@ -1232,7 +1232,7 @@ void Update__5CGameFf(char* self, float delta) {
     if (tick) {
             ((GameLayout*)self)->elapsed += delta;
             Tick__13CSoundManagerFv(((GameLayout*)self)->sound);
-            fn_80044618(((GameLayout*)self)->input, delta);
+            Update__16CGameControllersFf(((GameLayout*)self)->input, delta);
         if (IsLevelPushScheduled__5CGameFv(self)) {
             fn_800AD6BC(&lbl_803038D8, fn_801387C0());
             LevelCreationInfo info(((GameLayout*)self)->creation);
@@ -1268,7 +1268,7 @@ extern void (*_STDIO_Synchronize)();
 const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
 void Update__16CMaterialManagerFv(void*);
 void VRAM_NewVramChain(void*, float);
-void fn_80084444(void*);
+void UpdateVideo__22CStreamingVideoManagerFv(void*);
 int PrelistedLevelCount__5CGameCFv(void**);
 char* PrelistedLevelName__5CGameCFi(void**, int);
 void ReportSeriousError__5CGameFPCce(void*, ...);
@@ -1300,7 +1300,7 @@ void DoUpdate__5CGameFv(char* self) {
         Change* changes = (Change*)((GameLayout*)self)->vtable;
         changes[36].call(self + changes[36].offset, previous, current);
     }
-    if (g_pStreamingVideoManager) fn_80084444(g_pStreamingVideoManager);
+    if (g_pStreamingVideoManager) UpdateVideo__22CStreamingVideoManagerFv(g_pStreamingVideoManager);
     if (!((RecoveryGameLevels*)self)->levels()->size() && !IsLevelPushScheduled__5CGameFv(self)) {
         if (PrelistedLevelCount__5CGameCFv((void**)self) <= 0)
             ReportSeriousError__5CGameFPCce(self, "Game.txt did not list any levels.");
@@ -1664,7 +1664,7 @@ extern "C" {
 // 0x80043114 (76 bytes): FlushMemory__5CGameFv
 extern char* _g_GameAllocator;
 void fn_800FECCC();
-void fn_800FDD00();
+void Flush__21UncompressedAnimationFv();
 void FlushMemory__5CGameFv(void*) {
     struct Slot { short offset, pad; void (*call)(void*); };
     char* allocator = _g_GameAllocator;
@@ -1673,7 +1673,7 @@ void FlushMemory__5CGameFv(void*) {
         table[5].call(allocator + table[5].offset);
     }
     fn_800FECCC();
-    fn_800FDD00();
+    Flush__21UncompressedAnimationFv();
 }
 }
 
@@ -1741,7 +1741,7 @@ void ChangeToDataFileName__5CGameCFRQ25x_std6string(void* self, char** str) { ch
 }
 
 // 0x8004332C (172 bytes): CGame::PushLevel
-void* CGame::PushLevel(void* level, int dead, int others) { char* self=(char*)this; if (!level) { struct VSlot { short offset; short pad; void* (*call)(void*,int); }; VSlot* table=(VSlot*)((GameLayout*)self)->vtable; level=table[20].call(self+table[20].offset,0); } push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(self+8,&level); platform_level_set_dead(level,dead); SetAllowsOthersToUpdate__6CLevelFi(level,others); fn_80050268(level,0); platform_level_standby(level,0); GameLayout::Timer empty={0,0}; ((GameLayout*)self)->timer=empty; return level; }
+void* CGame::PushLevel(void* level, int dead, int others) { char* self=(char*)this; if (!level) { struct VSlot { short offset; short pad; void* (*call)(void*,int); }; VSlot* table=(VSlot*)((GameLayout*)self)->vtable; level=table[20].call(self+table[20].offset,0); } push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(self+8,&level); platform_level_set_dead(level,dead); SetAllowsOthersToUpdate__6CLevelFi(level,others); SetStandby__6CLevelFi(level,0); platform_level_standby(level,0); GameLayout::Timer empty={0,0}; ((GameLayout*)self)->timer=empty; return level; }
 
 extern "C" {
 // 0x800433D8 (4 bytes): HandleNewLevel__5CGameFR6CLeveli
@@ -1750,21 +1750,21 @@ void HandleNewLevel__5CGameFR6CLeveli() {
 }
 
 // 0x800433DC (60 bytes): CGame::PopLevel
-void CGame::PopLevel() { void*** p = (void***)((GameLayout*)this)->active; if (p[2] > p[1]) fn_80050268(p[2][-1], 1); }
+void CGame::PopLevel() { void*** p = (void***)((GameLayout*)this)->active; if (p[2] > p[1]) SetStandby__6CLevelFi(p[2][-1], 1); }
 
 extern "C" {
 // 0x80043418 (120 bytes): PopLevels__5CGameFv
-void PopLevels__5CGameFv(RecoveryGameLevels* self) { for (unsigned int i=0; i<(unsigned int)self->levels()->size(); ++i) fn_80050268(self->levels()->at(i),1); }
+void PopLevels__5CGameFv(RecoveryGameLevels* self) { for (unsigned int i=0; i<(unsigned int)self->levels()->size(); ++i) SetStandby__6CLevelFi(self->levels()->at(i),1); }
 }
 
 extern "C" {
 // 0x80043490 (44 bytes): RemoveLevel__5CGameFP6CLevel
-void RemoveLevel__5CGameFP6CLevel(void*, void* p) { if (p) fn_80050268(p, 1); }
+void RemoveLevel__5CGameFP6CLevel(void*, void* p) { if (p) SetStandby__6CLevelFi(p, 1); }
 }
 
 extern "C" {
 // 0x800434BC (132 bytes): RemoveLevelsExcept__5CGameFP6CLevel
-void RemoveLevelsExcept__5CGameFP6CLevel(RecoveryGameLevels* self, void* skip) { for (unsigned int i=0; i<(unsigned int)self->levels()->size(); ++i) { char* p=self->levels()->at(i); if (p!=skip) fn_80050268(p,1); } }
+void RemoveLevelsExcept__5CGameFP6CLevel(RecoveryGameLevels* self, void* skip) { for (unsigned int i=0; i<(unsigned int)self->levels()->size(); ++i) { char* p=self->levels()->at(i); if (p!=skip) SetStandby__6CLevelFi(p,1); } }
 }
 
 extern "C" {
@@ -2132,7 +2132,7 @@ void DestroyLoadingScreen__5CGameFv(char* p) {
 }
 
 // 0x8004418C (84 bytes): CGame::SetLanguage
-void CGame::SetLanguage(int language) { char* p = (char*)this; if (((GameLayout*)p)->locale != language && language) { fn_800831D8(((GameLayout*)p)->language); ((GameLayout*)p)->locale = language; LoadAllGroups__11CTextGroupsFv(((GameLayout*)p)->language); } }
+void CGame::SetLanguage(int language) { char* p = (char*)this; if (((GameLayout*)p)->locale != language && language) { CompactAllGroups__11CTextGroupsFv(((GameLayout*)p)->language); ((GameLayout*)p)->locale = language; LoadAllGroups__11CTextGroupsFv(((GameLayout*)p)->language); } }
 
 extern "C" {
 // 0x800441E0 (8 bytes): StartupLevelFileName__5CGameCFv
@@ -2198,7 +2198,7 @@ void CleanLevels__5CGameFv(RecoveryGameLevels* self) {
         char* level = self->levels()->at(i);
         unsigned flags = ((LevelLayout*)level)->flags;
         if (flags & 128) {
-            if (level) fn_80050268(level, 1);
+            if (level) SetStandby__6CLevelFi(level, 1);
         } else if ((flags & 768) && !level[849] && !level[850]) {
             platform_level_standby(level, 1);
             int event = 128;

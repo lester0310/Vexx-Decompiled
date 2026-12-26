@@ -10,7 +10,7 @@ void reserve__Q25x_std32vector_s_Q25x_std12allocator_s__FUi(ShortVector* self, u
 
 extern "C" {
 // 0x80245B58 (156 bytes)
-void fn_80245B58(Vector2* self, int flags) {
+void __dt__Q25x_std32vector_s_Q25x_std12allocator_s__Fv(Vector2* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);

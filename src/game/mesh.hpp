@@ -81,7 +81,7 @@ public:
     virtual int GetFace(int part, vector3* bounds);                    // 5: the bounds of a part
     virtual int GetMaterialCount() const;                                             // 6
     virtual int GetMaterial(int part) const;                                     // 7: a material
-    virtual int fn_800FB8F4(int part);                                     // 8: the index of a material, -1 for none
+    virtual int GetPartMaterial(int part);                                     // 8: the index of a material, -1 for none
     virtual void ShowSubspaces(int count, const int* subspaces);           // 9
     virtual void HideSubspaces(int count, const int* subspaces);           // 10
     virtual void SetMaterialVisibility(int material, float visibility);    // 11

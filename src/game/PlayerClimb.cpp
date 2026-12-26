@@ -589,7 +589,7 @@ int CPlayerClimb::CheckHandsAreNotTooFarApartReleaseIfTheyAre() {
 extern "C" const char lbl_802878E4[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x801EF3EC (40 bytes): the compiler made it in the original, for a static object that many files have
-extern "C" void fn_801EF3EC(int construct, int priority) {
+extern "C" void __sinit_PlayerClimb_cpp(int construct, int priority) {
     if (priority != 65535)
         return;
     if (construct == 0)
@@ -692,6 +692,6 @@ void CPlayerClimb::MonkeyBarForwardAdvance() {
 }
 
 // 0x801EF80C (44 bytes)
-extern "C" void fn_801EF80C() {
-    fn_801EF3EC(1, 65535);
+extern "C" void _GLOBAL__I_PlayerClimb_cpp() {
+    __sinit_PlayerClimb_cpp(1, 65535);
 }

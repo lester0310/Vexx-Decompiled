@@ -361,7 +361,8 @@ void CMaterialManager__DeferredPreRender(CMaterialManager*);
 extern const float lbl_8028AD00[] = {0.25f, 10000.0f, 1e9f, -1e9f};
 
 // 0x80218088: draws the shadows of the first player into the shadow texture
-void fn_80218088(CShadowManager* self, int fromCamera) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void RenderPlayerShadow__14CShadowManagerFi(CShadowManager* self, int fromCamera) {
     if (Rendering__13DebugSettings[8]) {
         CCamera* camera = 0;
         view saved;

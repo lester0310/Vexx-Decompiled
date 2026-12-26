@@ -332,15 +332,15 @@ float x_pow__Fff(float x, float y) {
     }
     return z;
 }
-extern double fn_80136470(double, int*);
+extern double x_frexp__FdPi(double, int*);
 
-// 0x80135428 (284 bytes): fn_80135428 — double-precision natural logarithm.
-double fn_80135428(double x) {
+// 0x80135428 (284 bytes): x_log__Fd — double-precision natural logarithm.
+double x_log__Fd(double x) {
     if (x <= 0.0) {
         return s_PosInf64;
     }
     int n;
-    double m = fn_80136470(x, &n);
+    double m = x_frexp__FdPi(x, &n);
     double znum;
     if (m > 0.7071067811865476) {
         znum = m - 0.5;
@@ -359,10 +359,10 @@ double fn_80135428(double x) {
     double dn = (double)n;
     return (dn * -0.00021219444005469057 + r) + dn * 0.693359375;
 }
-extern double fn_801358E8(double, int);
+extern double x_ldexp__Fdi(double, int);
 
-// 0x80135544 (304 bytes): fn_80135544 — double-precision exp(x).
-double fn_80135544(double x) {
+// 0x80135544 (304 bytes): x_exp__Fd — double-precision exp(x).
+double x_exp__Fd(double x) {
     double g;
     double y;
     if (x > -2.710505e-20 && x < 2.710505e-20) {
@@ -380,11 +380,11 @@ double fn_80135544(double x) {
     g = (x - g * 0.693359375) + g * 0.00021219444005469057;
     y = g * g;
     double p = ((y * 1.6520330026827912e-05 + 0.006943600015117929) * y + 0.25) * g;
-    return fn_801358E8(p / (((y * 0.0004958628849054413 + 0.05555386669690012) * y + 0.5) - p) + 0.5, n + 1);
+    return x_ldexp__Fdi(p / (((y * 0.0004958628849054413 + 0.05555386669690012) * y + 0.5) - p) + 0.5, n + 1);
 }
 
-// 0x80135674 (324 bytes): fn_80135674 — double-precision pow(x, y).
-double fn_80135674(double x, double y) {
+// 0x80135674 (324 bytes): x_pow__Fdd — double-precision pow(x, y).
+double x_pow__Fdd(double x, double y) {
     if (y == 0.0) {
         return 1.0;
     }
@@ -397,11 +397,11 @@ double fn_80135674(double x, double y) {
     if (x < 0.0) {
         int iy = (int)y;
         if ((double)iy == y) {
-            double r = fn_80135428(-x) * y;
+            double r = x_log__Fd(-x) * y;
             if (iy & 1) {
-                return -fn_80135544(r);
+                return -x_exp__Fd(r);
             }
-            return fn_80135544(r);
+            return x_exp__Fd(r);
         }
         iy = (int)(1.0 / y);
         double diff = y - (double)iy * y;
@@ -410,9 +410,9 @@ double fn_80135674(double x, double y) {
         }
         return s_PosInf64;
     neg_pow:
-        return -fn_80135544(fn_80135428(-x) * y);
+        return -x_exp__Fd(x_log__Fd(-x) * y);
     }
-    return fn_80135544(fn_80135428(x) * y);
+    return x_exp__Fd(x_log__Fd(x) * y);
 }
 
 static inline double modf_floor_pos(double x) {
@@ -468,8 +468,8 @@ extern const double lbl_80271340 = 0.0;
 extern const double lbl_80271348 = 4503599627370496.0;
 extern const double lbl_80271350 = 1.0;
 
-// 0x801357B8 (304 bytes): fn_801357B8 — double modf(x, iptr).
-double fn_801357B8(double x, double* iptr) {
+// 0x801357B8 (304 bytes): x_modf__FdPd — double modf(x, iptr).
+double x_modf__FdPd(double x, double* iptr) {
     if (x > 0.0) {
         *iptr = modf_floor_pos(x);
     } else {
@@ -485,8 +485,8 @@ struct DoubleBits {
     unsigned int mant_lo;
 };
 
-// 0x801358E8 (328 bytes): fn_801358E8 — double-precision ldexp(x, exp).
-double fn_801358E8(double x, int exp) {
+// 0x801358E8 (328 bytes): x_ldexp__Fdi — double-precision ldexp(x, exp).
+double x_ldexp__Fdi(double x, int exp) {
     DoubleBits* bits = (DoubleBits*)&x;
     int e = bits->exp;
     if (e != 0) {
@@ -512,7 +512,7 @@ double fn_801358E8(double x, int exp) {
                 }
             }
             bits->exp = 1;
-            x *= fn_801358E8(1.0, e - 1);
+            x *= x_ldexp__Fdi(1.0, e - 1);
             return x;
         }
         if (bits->mant_hi == 0 && bits->mant_lo == 0) {
@@ -524,7 +524,7 @@ double fn_801358E8(double x, int exp) {
         return x;
     }
     if (bits->mant_hi != 0 || bits->mant_lo != 0) {
-        return fn_801358E8(x * fn_801358E8(1.0, 53), exp - 53);
+        return x_ldexp__Fdi(x * x_ldexp__Fdi(1.0, 53), exp - 53);
     }
     return x;
 }
@@ -793,9 +793,9 @@ float s_PosInf32Bits = 1e39f;   // infinity
 float SignArray_750[] = {0.0f, 3.1415927f, 0.0f, -3.1415927f};
 }
 
-// 0x8013624C (60 bytes): fn_8013624C — static initializer guarded by a2==0xFFFF
+// 0x8013624C (60 bytes): __sinit_x_math_cpp — static initializer guarded by a2==0xFFFF
 // and a1!=0: copy s_PosInf64Bits (double) and s_PosInf32Bits (float) to .bss.
-void fn_8013624C(int a1, int a2) {
+void __sinit_x_math_cpp(int a1, int a2) {
     if (a2 == 0xFFFF) {
         if (a1 != 0) {
             double d = s_PosInf64Bits;
@@ -856,8 +856,8 @@ float x_log10__Ff(float x) {
 // Constants of a float log2 that the original linker dropped as unused.
 extern const float lbl_802714A8 = 1.442695f;
 
-// 0x801363D8 (152 bytes): fn_801363D8 — double floor via 2^52 rounding trick.
-double fn_801363D8(double x) {
+// 0x801363D8 (152 bytes): x_floor__Fd — double floor via 2^52 rounding trick.
+double x_floor__Fd(double x) {
     if (x != x) {
         return x;
     }
@@ -902,8 +902,8 @@ extern const double lbl_802714E8 = 1.442695041;
 extern const double lbl_802714F0 = 0.0;
 extern const double lbl_802714F8 = 4503599627370496.0;
 
-// 0x80136470 (92 bytes): fn_80136470 — double frexp(x, exp).
-double fn_80136470(double x, int* exp) {
+// 0x80136470 (92 bytes): x_frexp__FdPi — double frexp(x, exp).
+double x_frexp__FdPi(double x, int* exp) {
     if (x != 0.0) {
         FrexpBits b;
         b.d = x;
@@ -1025,9 +1025,9 @@ float x_MinAngleDiff__Fff(float a, float b) {
     return v - 3.1415927f;
 }
 
-// 0x801368C0 (44 bytes): fn_801368C0 — wrapper: fn_8013624C(1, 0xFFFF).
-void fn_801368C0() {
-    fn_8013624C(1, 0xFFFF);
+// 0x801368C0 (44 bytes): _GLOBAL__I_x_math_cpp — wrapper: __sinit_x_math_cpp(1, 0xFFFF).
+void _GLOBAL__I_x_math_cpp() {
+    __sinit_x_math_cpp(1, 0xFFFF);
 }
 }
 

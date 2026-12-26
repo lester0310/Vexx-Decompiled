@@ -42,7 +42,7 @@ extern void* (*lbl_803201B8)(u32 size); // allocate
 extern void (*lbl_803201BC)(void*);     // free
 
 void* memset(void* destination, int value, u32 length);
-float fn_80153704(float base, float exponent);
+float powf(float base, float exponent);
 
 static inline void SetDelay(DelayLine* line, s32 lag) {
     line->outPoint = line->inPoint - lag * 4;
@@ -63,7 +63,8 @@ static inline void CreateDelay(DelayLine* line, s32 length) {
 static inline void DeleteDelay(DelayLine* line) { lbl_803201BC(line->inputs); }
 
 // 0x8014FC68: allocate the delay lines
-int fn_8014FC68(Reverb* reverb, float coloration, float time, float mix, float damping, float preDelay) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int ReverbSTDCreate(Reverb* reverb, float coloration, float time, float mix, float damping, float preDelay) {
     u8 i;
     u8 k;
     if (coloration < 0.0f || coloration > 1.0f || time < 0.01f || time > 10.0f || mix < 0.0f || mix > 1.0f ||
@@ -74,7 +75,7 @@ int fn_8014FC68(Reverb* reverb, float coloration, float time, float mix, float d
         for (i = 0; i < 2; i++) {
             CreateDelay(&reverb->comb[i + k * 2], lbl_802A68D8[i] + 2);
             SetDelay(&reverb->comb[i + k * 2], lbl_802A68D8[i]);
-            reverb->combCoefficients[i + k * 2] = fn_80153704(10.0f, (float)(lbl_802A68D8[i] * -3) / (32000.0f * time));
+            reverb->combCoefficients[i + k * 2] = powf(10.0f, (float)(lbl_802A68D8[i] * -3) / (32000.0f * time));
         }
         for (i = 0; i < 2; i++) {
             CreateDelay(&reverb->allPass[i + k * 2], lbl_802A68D8[i + 2] + 2);
@@ -106,7 +107,8 @@ int fn_8014FC68(Reverb* reverb, float coloration, float time, float mix, float d
 }
 
 // 0x80150074: change the settings
-int fn_80150074(Reverb* reverb, float coloration, float time, float mix, float damping, float preDelay) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int ReverbSTDModify(Reverb* reverb, float coloration, float time, float mix, float damping, float preDelay) {
     u8 i;
     if (coloration < 0.0f || coloration > 1.0f || time < 0.01f || time > 10.0f || mix < 0.0f || mix > 1.0f ||
         damping < 0.0f || damping > 1.0f || preDelay < 0.0f || preDelay > 100.0f)
@@ -125,7 +127,7 @@ int fn_80150074(Reverb* reverb, float coloration, float time, float mix, float d
         for (i = 0; i < 3; i++)
             lbl_803201BC(reverb->preDelayLine[i]);
     }
-    return fn_8014FC68(reverb, coloration, time, mix, damping, preDelay);
+    return ReverbSTDCreate(reverb, coloration, time, mix, damping, preDelay);
 }
 
 static const float lowPassFactor = 0.3f;
@@ -134,7 +136,8 @@ static const double integerBias = 4503601774854144.0;
 
 // 0x8015025C: process a buffer
 // ASM EXCEPTION (docs/asm-exceptions.md): register-scheduled filter loop: saves f14-f20 itself, `stfiwx`, `bdnz`, predicted branches.
-asm void fn_8015025C(s32*, Reverb*) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void HandleReverb(s32*, Reverb*) {
     nofralloc
     stwu r1, -0x90(r1)
     stmw r17, 0x8(r1)
@@ -396,7 +399,8 @@ at_8015058C:
 }
 
 // 0x80150610: free the delay lines
-void fn_80150610(Reverb* reverb) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void ReverbSTDFree(Reverb* reverb) {
     u8 i;
     for (i = 0; i < 6; i++)
         DeleteDelay(&reverb->allPass[i]);
@@ -409,37 +413,41 @@ void fn_80150610(Reverb* reverb) {
 }
 
 // 0x8015070C: create the effect
-int fn_8015070C(ReverbEffect* effect) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int AXFXReverbStdInit(ReverbEffect* effect) {
     int result;
     int enabled = OSDisableInterrupts();
     effect->disabled = 0;
-    result = fn_8014FC68(&effect->reverb, effect->coloration, effect->time, effect->mix, effect->damping,
+    result = ReverbSTDCreate(&effect->reverb, effect->coloration, effect->time, effect->mix, effect->damping,
                              effect->preDelay);
     OSRestoreInterrupts(enabled);
     return result;
 }
 
 // 0x80150778: remove the effect
-int fn_80150778(ReverbEffect* effect) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int AXFXReverbStdShutdown(ReverbEffect* effect) {
     int enabled = OSDisableInterrupts();
-    fn_80150610(&effect->reverb);
+    ReverbSTDFree(&effect->reverb);
     OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x801507C4: apply changed settings
-int fn_801507C4(ReverbEffect* effect) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int AXFXReverbStdSettings(ReverbEffect* effect) {
     int enabled = OSDisableInterrupts();
     effect->disabled = 1;
-    fn_80150074(&effect->reverb, effect->coloration, effect->time, effect->mix, effect->damping, effect->preDelay);
+    ReverbSTDModify(&effect->reverb, effect->coloration, effect->time, effect->mix, effect->damping, effect->preDelay);
     effect->disabled = 0;
     OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x80150834: auxiliary bus callback
-void fn_80150834(EffectBuffers* buffers, ReverbEffect* effect) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXFXReverbStdCallback(EffectBuffers* buffers, ReverbEffect* effect) {
     if (effect->disabled == 0)
-        fn_8015025C(buffers->samples, &effect->reverb);
+        HandleReverb(buffers->samples, &effect->reverb);
 }
 }

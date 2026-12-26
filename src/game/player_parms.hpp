@@ -274,7 +274,7 @@ struct CPlayerSlowParameters {
 };
 
 struct CPlayerParameters {
-    CPlayerParameters() __asm__("fn_80251558");
+    CPlayerParameters() __asm__("__ct__17CPlayerParametersFv");
 
     CPlayerRunParameters m_run;                         // 656
     CPlayerJumpParameters m_jump;                       // 692

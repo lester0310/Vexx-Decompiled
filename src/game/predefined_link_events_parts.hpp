@@ -121,9 +121,9 @@ public:
     int DeleteData(CMemoryUnitData& data, Callback callback, const void* context);
     int CheckAvailableSpace(CMemoryUnitData& data, Callback callback, const void* context);
     int FormatUnit(CMemoryUnitData& data, Callback callback, const void* context);
-    int Function5(CMemoryUnitData& data, Callback callback, const void* context) __asm__("fn_80085B8C");  // INFERRED: that they belong to the class
-    int Function6(CMemoryUnitData& data, Callback callback, const void* context) __asm__("fn_80085C68");
-    int Function7(CMemoryUnitData& data, Callback callback, const void* context) __asm__("fn_80085D00");
+    int Function5(CMemoryUnitData& data, Callback callback, const void* context) __asm__("CheckFileExist__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv");  // INFERRED: that they belong to the class
+    int Function6(CMemoryUnitData& data, Callback callback, const void* context) __asm__("EnableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv");
+    int Function7(CMemoryUnitData& data, Callback callback, const void* context) __asm__("DisableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv");
 
     char unknown0[260];
     int m_isPending;           // 260
@@ -367,7 +367,7 @@ public:
 class CSpawnParticleVars {
 public:
     CSpawnParticleVars() { Construct(); }
-    void Construct() __asm__("fn_80226AA8");  // INFERRED: the name
+    void Construct() __asm__("Clear__18CSpawnParticleVarsFv");  // INFERRED: the name
     void Clear() {
         m_isPositionOnly = 0;
         unknown4 = 0;

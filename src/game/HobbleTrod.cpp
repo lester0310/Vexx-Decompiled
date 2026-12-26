@@ -57,7 +57,7 @@ const float kLastDistanceSquared = Square(10.0f);  // 0x8031EC10
 
 // 0x801D4A14 (1044 bytes): holds on to the player when it is near enough, and lets go when the two get apart
 void CHobbleTrod::Update(float time) {
-    if (!fn_801CD7E8())
+    if (!HasReachablePlayer())
         return;
     if (!m_waits)
         m_ignorePlayerTimeLeft = 0.0f;

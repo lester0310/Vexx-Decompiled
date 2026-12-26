@@ -15,7 +15,7 @@ void ParticleTellActorWeDied(CEmit* particle, CActor* actor);
 // A static record of CEmit::EmitOne. The original has it inside the function; the compiler would then write its cleanup, fn_8008DC94, at another place.
 int lbl_803081FC[8];    // its memory, without a constructor
 int lbl_8030821C;       // 1 when it is ready
-void fn_80152B44(void (*function)());   // registers a function for the end of the game
+void atexit(void (*function)());   // registers a function for the end of the game
 void fn_8008DC94();
 CParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars(
     CEffect* effect, CParticleSystem* system, float time, int hasMatrix, const matrix4& matrix, CParticle* parent, unsigned int index, const CSpawnParticleVars* vars);
@@ -331,7 +331,7 @@ int CEmit::EmitOne(float time, int hasMatrix, const matrix4& matrix) {
     if (lbl_8030821C == 0) {
         new (lbl_803081FC) CSpawnParticleVars;
         lbl_8030821C = 1;
-        fn_80152B44(fn_8008DC94);
+        atexit(fn_8008DC94);
     }
 
     if (m_pEmitDef->m_Chance > 0.0f) {
@@ -1385,6 +1385,7 @@ inline void CEmit::Delete() {
 inline void CEmit::DePro_UpdateDebugAndProfileInfo() {}
 inline int CEmit::DePro_GetTypeOfParticle() { return 2; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CEmit::Virtual64(int* simpleParticles, int* particles, int* emitters, int* simpleEmitters) {
     ++*emitters;
     for (CParticle* child = m_pChildren; child; child = child->m_pNextRoot)

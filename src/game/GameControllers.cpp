@@ -73,7 +73,8 @@ public:
 
 extern "C" {
 // CGameControllers::Update
-void fn_80044618(CGameControllers* self, float elapsed) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void Update__16CGameControllersFf(CGameControllers* self, float elapsed) {
     int otherInput = 0;
     int usedInput = 0;
     self->connected = 0;

@@ -364,7 +364,7 @@ struct PadGameLevel {
 // An action that starts after a time.
 struct TimedAction {
     int words[4];
-    TimedAction(int action, float time) __asm__("fn_802524CC");
+    TimedAction(int action, float time) __asm__("__ct__Q211CBaseVexxAI14AIPlayerActionFif");
 };
 struct TimedActions {
     int allocator;
@@ -374,7 +374,7 @@ struct TimedActions {
 
     unsigned Count() const { return last - first; }
     bool IsEmpty() const { return last <= first; }
-    void Add(const TimedAction& action) __asm__("fn_802524F0");
+    void Add(const TimedAction& action) __asm__("push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction");
     void Clear() __asm__("clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
 };
 struct ListAllocator {
@@ -486,7 +486,7 @@ PadGame* sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(PadOpponent*);
 void MoveTo__11CBaseVexxAIFRC7vector3(PadOpponent*, const Vec3& place);
 float YawTo__6CActorCFRC6CActor(const MascotActor*, const MascotActor*);
 int IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor(void* player, ClimbingPlayer*);
-IntList* createList(IntList*, unsigned count, const int& value, const ListAllocator& allocator) __asm__("fn_80255CBC");
+IntList* createList(IntList*, unsigned count, const int& value, const ListAllocator& allocator) __asm__("__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FUiRCiRCQ25x_std12allocator_i_");
 void destroyList(IntList*, int) __asm__("__dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv");
 ActorPtr* link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, void*);
 void __ct__Q28MiniGame17CJinxedMiniGameAIFUi(PadOpponent*, int);
@@ -499,8 +499,8 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(PadOpponent*, int);
 
 int FindPath__Q28MiniGame15CFallAwayGameAIFRi(PadOpponent*, int& jumps);
 void JumpOffOfFallingPlatform__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetCFPQ28MiniGame15CFallAwayGameAI(PadWait*, PadOpponent*);
-void fn_801F04F8(PadWait*);
-void fn_801F01FC(int, int);
+void Reset__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetFv(PadWait*);
+void __sinit_FallAwayGameAI_cpp(int, int);
 void __dt__Q28MiniGame17CJinxedMiniGameAIFv(PadOpponent*, int);
 void __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(PadWait*, int);
 }

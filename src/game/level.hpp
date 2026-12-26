@@ -180,7 +180,7 @@ public:
     virtual void EnableParticleSystem();                                    // 5
     virtual void Update(float time);                                        // 6
     virtual void PrepareForPlayerEntry(int isEntering);                     // 7
-    virtual void fn_80052638(CActor* portal, const char* targetFileName);   // 8: a portal starts to open; not in the PS2 build
+    virtual void PrepareForLevelLoad(CActor* portal, const char* targetFileName);   // 8: a portal starts to open; not in the PS2 build
     virtual void Render();                                                  // 9
     virtual void Render(CCamera* camera);                                   // 10
     virtual void RenderOverlays(CCamera* camera);                           // 11
@@ -233,7 +233,7 @@ public:
                              const vector3& position, const CCamera* camera);
     void ActivateRumble(const CActor* source, float intensity, float time, float radius, float edgeFactor) __asm__("ActivateRumble__6CLevelFffffP6CActor");
     void ActivateRumble(float intensity, float time, float radius, float edgeFactor, const vector3& position);
-    void ActivateRumble(int player, float intensity, float time) __asm__("fn_80051CC4");
+    void ActivateRumble(int player, float intensity, float time) __asm__("ActivateRumble__6CLevelFiff");
     void DamageActors(const CActor* source, const float& damage, const int& types, int skipsSource, int skipsTarget, int kind, const CActor* only);
     void DamageActorsWithinRadiusOfActor(const CActor* source, const float& radius, const float& damage, const float& edgeDamage, const int& types,
                                          int skipsSource, int skipsTarget, int hotPoint, int kind, const CActor* only);

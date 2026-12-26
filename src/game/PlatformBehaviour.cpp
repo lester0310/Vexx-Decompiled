@@ -42,9 +42,9 @@ struct CBox {
 extern "C" {
 void ExternalFunctionCallToCircumventPossibleCompilerOptimizationBug__Fv();
 const CBounds* Bounds__6CActorCFv(const CActor& actor);
-int fn_800B6434(const CBox& box, const CSphere& sphere);
+int AreColliding__12IntersectionFRCQ212Intersection4CBoxRC6sphere(const CBox& box, const CSphere& sphere);
 int FirstNode__13CPathFollowerCFv(const CPathFollower* self);
-int fn_80112290(CActor& actor);
+int ThereIsRoomForActor__18CPlatformBehaviourFR6CActor(CActor& actor);
 }
 
 inline float Limited(float value, float low, float high) {
@@ -374,7 +374,8 @@ inline int HasCollision(const CActor& actor) { return actor.m_collision != 0; }
 inline int CanCollide(const CActor& actor) { return actor.HasPublicSetting(0x80) && actor.m_isSolid && HasCollision(actor); }
 
 // Is there room for the actor, or is a player in its place?
-extern "C" int fn_80112290(CActor& actor) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" int ThereIsRoomForActor__18CPlatformBehaviourFR6CActor(CActor& actor) {
     int isFree = 1;
     CLevel* level = actor.m_level;
     const CBounds* bounds = Bounds__6CActorCFv(actor);
@@ -391,7 +392,7 @@ extern "C" int fn_80112290(CActor& actor) {
             if (player->m_isSolid && CanCollide(actor)) {
                 CSphere sphere = *reinterpret_cast<const CSphere*>(&player->m_position);
                 sphere.Set(actor.LocalPosition(sphere.m_center), sphere.m_radius / actor.m_scale.x);
-                if (fn_800B6434(box, sphere))
+                if (AreColliding__12IntersectionFRCQ212Intersection4CBoxRC6sphere(box, sphere))
                     isFree = 0;
             }
         }
@@ -419,7 +420,7 @@ void CPlatformBehaviour::DoEmbarkationResponse(CActor& actor) {
             actor.AddPublicSetting(0x80000);
         break;
     case kEmbarkAppear:
-        if (fn_80112290(actor)) {
+        if (ThereIsRoomForActor__18CPlatformBehaviourFR6CActor(actor)) {
             if (m_isHidden) {
                 actor.RemovePublicSetting(0x80000);
                 m_isHidden = 0;
@@ -454,7 +455,7 @@ void CPlatformBehaviour::DoDisembarkationResponse(CActor& actor) {
             actor.AddPublicSetting(0x80000);
         break;
     case kLeaveAppear:
-        if (fn_80112290(actor)) {
+        if (ThereIsRoomForActor__18CPlatformBehaviourFR6CActor(actor)) {
             if (m_isHidden) {
                 actor.RemovePublicSetting(0x80000);
                 m_isHidden = 0;

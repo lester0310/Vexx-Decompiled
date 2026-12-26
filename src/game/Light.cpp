@@ -18,7 +18,7 @@ void SMEM_StackPopToMarker__Fv();
 void UNREF__FRCi(const int&);
 float x_1oversqrt__Ff(float);
 int x_printf__FPCce(const char*, ...);
-void fn_802428C4(bool* first, bool* last, const bool& value);
+void fill_Pb_b___5x_stdFPbPbRCb(bool* first, bool* last, const bool& value);
 void resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(Array<bool>*, unsigned, bool);
 void fn_802239A4(Array<int>*, unsigned, int);
 void resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(Array<float>*, unsigned, float);
@@ -298,7 +298,7 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const vector3& point, 
         SMEM_StackPopToMarker__Fv();
         return 0;
     }
-    fn_802428C4(field18.first(), field18.last(), false);
+    fill_Pb_b___5x_stdFPbPbRCb(field18.first(), field18.last(), false);
     resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(&field18, count, false);
     // INFERRED, NOT RECOVERED CODE: nothing reads this counter, and a port can drop it. Retail keeps two traces of a deleted
     // variable: a zero of its own before `count = 0`, and the registers of `weighted` and `sum`. Its name and purpose are guesses.

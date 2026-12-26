@@ -9,7 +9,7 @@ extern const char lbl_80287AAC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80287AD8[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80287AF4[] = "Filename not saved in release builds.";
 
-void fn_801F0E10(int initialize, int priority);
+void __sinit_RingsGameAI_cpp(int initialize, int priority);
 }
 
 static inline unsigned int CountOf(const VectorOf<CBaseVexxAI::CStep>& steps) { return steps.m_last - steps.m_first; }
@@ -37,7 +37,7 @@ CState* CRingsGameAI::CStateCollect::Update(float, CStateMachine* machine) {
     if (IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(ai->m_body)) {
         ClearIfAny(ai->m_steps);
         AddStep(&ai->m_steps, CBaseVexxAI::CStep(0, 0.1f));
-    } else if (!ai->fn_801F0538() && !game->IsPlayerStunned(ai->m_body)) {
+    } else if (!ai->GetUpFromStun() && !game->IsPlayerStunned(ai->m_body)) {
         CActor* body = ai->m_body;
         if (!IsIt(body))
             return 0;
@@ -64,7 +64,7 @@ CState* CRingsGameAI::CStateCollect::Update(float, CStateMachine* machine) {
             return ai->m_states[1];
         UpdateRingTarget(ai);
         if (target) {
-            ai->fn_8019A6A0(target->m_position);
+            ai->NavigateToTarget(target->m_position);
             ai->m_speed = lbl_8027D4E4;
         }
     }
@@ -121,7 +121,7 @@ CState* CRingsGameAI::CStateAttack::Update(float, CStateMachine* machine) {
 
 extern "C" {
 // 0x801F0E10 (40 bytes)
-void fn_801F0E10(int initialize, int priority) {
+void __sinit_RingsGameAI_cpp(int initialize, int priority) {
     if (priority != 65535) {
         return;
     }
@@ -161,6 +161,7 @@ void CRingsGameAI::Setup() {
 }
 
 // 0x801F0F4C (20 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 CRingsGameAI::CStateCollect::CStateCollect() {}
 
 // 0x801F0F60 (48 bytes)
@@ -173,12 +174,12 @@ void CRingsGameAI::CStateCollect::Setup(CStateMachine*) {}
 void CRingsGameAI::CStateCollect::UpdateRingTarget(CJinxedMiniGameAI* ai) {
     CActor* body = ai->m_body;
     CRingsGameReferee* game = aiGetMinigame(ai);
-    CActor* found = game->fn_801A043C(body);
+    CActor* found = game->GetRingClosestToPlayer(body);
     if (found) {
         ai->m_target.Link(found);
-        game->fn_801A0484(ai, 0);
+        game->SetGoal(ai, 0);
     } else {
-        CActor* next = game->fn_8019FE00(ai);
+        CActor* next = game->ChooseGoal(ai);
         ai->m_target.Link(next);
     }
 }
@@ -207,4 +208,4 @@ void CRingsGameAI::CStateAttack::Exit(CStateMachine*) {}
 }
 
 // 0x801F10A8 (44 bytes)
-extern "C" void fn_801F10A8() { fn_801F0E10(1, 65535); }
+extern "C" void _GLOBAL__I_RingsGameAI_cpp() { __sinit_RingsGameAI_cpp(1, 65535); }

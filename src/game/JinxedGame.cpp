@@ -201,8 +201,8 @@ const int& min_i___5x_stdFRCiRCi(const int&, const int&);        // x_min
 void fn_8024EF04(CGeometry** first, CGeometry** last, CGeometry* const& value);  // x_std::fill
 void fn_8024EF24(int* first, int* last, const int& value);                      // x_std::fill
 void Print__7CDebugIFiPCce(CDebug*, int, const char*, ...);
-void* fn_800A4668(int, int, int, int);
-void fn_800A470C(CParticleSystemMemory*, void*, float);
+void* GetMemoryBufferRequirement__21CParticleSystemMemoryFiiii(int, int, int, int);
+void SetBufferSize__21CParticleSystemMemoryFi(CParticleSystemMemory*, void*, float);
 int LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void SetGlobalRenderFlags__5CGameFUi(CGame*, int);                         // CGame::SetGlobalRenderFlags
 void MountTree__16CTreeFileManagerFPCcbUi(CTreeFileManager*, const char*, int, int, int);  // CTreeFileManager::MountTree
@@ -237,15 +237,15 @@ unsigned int FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*
 void SetRumbleIntensity__16CGameControllersFf(CControllers*, float);           // CGameControllers::SetRumbleIntensity
 int LoadImageFile__16CMaterialManagerFPCcPiPi(CMaterialManager*, const char*, int, int);
 void CMaterialManager__DeleteMaterial(CMaterialManager*, int);
-void fn_80085678(void*, const char*);
-void fn_801A0F64();
-void fn_801A2C04();
+void SetBrowserTitleText__18CMemoryUnitManagerFPc(void*, const char*);
+void LoadButtons__19CTextMessageHandlerFv();
+void DeleteButtons__19CTextMessageHandlerFv();
 int OSGetSoundMode();
 void OSSetSoundMode(int);
 int AAA_SetSpeakerConfiguration(int, int);  // sets the speaker configuration
 void CSoundManager__PauseAll(CSoundManager*);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short, CActor*, const void*);  // CLevel::TriggerLinks
-void fn_80050484(CLevel*);
+void StopSounds__6CLevelFv(CLevel*);
 void Clear__16CLevelEntryTasksFv(CLevelEntryTasks*);              // CLevelEntryTasks::Clear
 void FillSavedGameBuffer__16CMascotSavedGameFv(CMascotSavedGame*);              // CMascotSavedGame::FillSavedGameBuffer
 void ProcessSavedGameBuffer__16CMascotSavedGameFv(CMascotSavedGame*);              // CMascotSavedGame::ProcessSavedGameBuffer
@@ -331,7 +331,7 @@ CActor* Make__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatformFPCcPCcPCc(con
 CActor* Make__Q28MiniGame20CFallAwayGameRefereeFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q28MiniGame11CRingPickupFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q28MiniGame17CRingsGameRefereeFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_8019C80C(const char*, const char*, const char*);
+CActor* Make__Q28MiniGame18CTriggeredPlatformFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__12COuterIslandFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__7CPlanetFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CPlayerObjectFPCcPCcPCc(const char*, const char*, const char*);
@@ -377,9 +377,9 @@ extern const int lbl_802736F4[10];
 extern const int lbl_8027371C[11];
 
 int CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(CJinxedGame*);
-void fn_8015580C(CJinxedGame*);
-void fn_80155BC8(void);
-void fn_80155D18(int, int);
+void HandleChangeInTopMostGameLevel__11CJinxedGameFv(CJinxedGame*);
+void ResetAllGameLevelsExceptHub__11CJinxedGameFv(void);
+void __sinit_JinxedGame_cpp(int, int);
 void fn_80155F54(CJinxedGame*);
 void DoAnyControllerInputSubstitutions__11CJinxedGameFv();
 void ExecutePreUpdateTasks__11CJinxedGameFv(CJinxedGame*);
@@ -478,12 +478,12 @@ CJinxedGame::CJinxedGame() : CGame("Jinxed") {
     for (int i = 1; i >= 0; --i) CJinxedGame::m_ShadowMaterials[i] = -1;
     fn_8024EF04(CJinxedGame::m_ShadowMeshes, CJinxedGame::m_ShadowMeshes + 2, 0);
     if (_g_pMaterialManager && _g_pMaterialManager->settings) _g_pMaterialManager->settings->unknown1060 = 75.0f;
-    fn_800A470C(&particleMemory, fn_800A4668(0, 800, 0, 0), 1.0f);
+    SetBufferSize__21CParticleSystemMemoryFi(&particleMemory, GetMemoryBufferRequirement__21CParticleSystemMemoryFiiii(0, 800, 0, 0), 1.0f);
 }
 
 // 0x801541E0
 CJinxedGame::~CJinxedGame() {
-    fn_801A2C04();
+    DeleteButtons__19CTextMessageHandlerFv();
     for (int i = 0; i < 2; ++i) {
         CMaterialManager__DeleteMaterial(_g_pMaterialManager, CJinxedGame::m_ShadowMaterials[i]);
         CJinxedGame::m_ShadowMaterials[i] = -1;
@@ -566,14 +566,14 @@ void CJinxedGame::Begin(CGameSettings* unused) {
         lbl_8031CFD8[i].geometry = MakeGeometry(lbl_802A79C4[i]);
         lbl_8031CFD8[i].LoadId();
     }
-    fn_80085678(unknown204, "Vexx");
+    SetBrowserTitleText__18CMemoryUnitManagerFPc(unknown204, "Vexx");
     GameHistory__11CJinxedGameCFv(this);
     CheatHistory__11CJinxedGameCFv(this);
     InventoryHistory__11CJinxedGameCFv(this);
     HeartHistory__11CJinxedGameCFv(this);
     OptionsHistory__11CJinxedGameCFv(this);
     FrontEndHistory__11CJinxedGameCFv(this);
-    fn_801A0F64();
+    LoadButtons__19CTextMessageHandlerFv();
     unsigned char speakers = OSGetSoundMode();
     switch (speakers) {
     case 0:
@@ -854,7 +854,7 @@ extern "C" {
 extern const char lbl_80272F9C[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x8015580C: tells the other world levels that a new level is on top
-void fn_8015580C(CJinxedGame* self) {
+void HandleChangeInTopMostGameLevel__11CJinxedGameFv(CJinxedGame* self) {
     CLevel* top = TopmostLevel__5CGameCFUiii(self, 1, 0, 0);
     int trigger = 2048;
     for (int i = 0; i < int(self->activeLevels.size()); ++i) {
@@ -868,7 +868,8 @@ void fn_8015580C(CJinxedGame* self) {
 }
 
 // 0x80155974: removes the world levels
-void fn_80155974(CJinxedGame* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void RemoveAllGameLevelsExceptHub__11CJinxedGameFv(CJinxedGame* self) {
     for (int i = 0; i < int(self->activeLevels.size()); ++i) {
         CLevel* level = self->activeLevels[i];
         if ((level->Flags() & LEVEL_WORLD) && !level->m_isStandby && (level->m_properties.m_state & 1) == 0) RemoveLevel__5CGameFP6CLevel(self, level);
@@ -880,24 +881,24 @@ void fn_80155974(CJinxedGame* self) {
 }
 
 // 0x80155AA0: reloads the world levels before the next update
-void fn_80155AA0(CJinxedGame* self) {
+void NextFrameResetAllGameLevelsExceptHub__11CJinxedGameFv(CJinxedGame* self) {
     CJinxedGame* game = _g_JinxedGame;
     int trigger = 2048;
     for (int i = 0; i < int(game->activeLevels.size()); ++i) {
         CLevel* level = game->activeLevels[i];
         TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &trigger);
-        fn_80050484(level);
+        StopSounds__6CLevelFv(level);
     }
     for (int i = 0; i < int(game->standbyLevels.size()); ++i) {
         CLevel* level = game->standbyLevels[i];
         TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &trigger);
-        fn_80050484(level);
+        StopSounds__6CLevelFv(level);
     }
-    self->preUpdateTasks.push_back(fn_80155BC8);
+    self->preUpdateTasks.push_back(ResetAllGameLevelsExceptHub__11CJinxedGameFv);
 }
 
-// 0x80155BC8: the task of fn_80155AA0
-void fn_80155BC8(void) {
+// 0x80155BC8: the task of NextFrameResetAllGameLevelsExceptHub__11CJinxedGameFv
+void ResetAllGameLevelsExceptHub__11CJinxedGameFv(void) {
     CJinxedGame* game = _g_JinxedGame;
     for (int i = 0; i < int(game->activeLevels.size()); ++i) {
         CLevel* level = game->activeLevels[i];
@@ -910,7 +911,7 @@ void fn_80155BC8(void) {
 }
 
 // 0x80155D18: the static initializers and destructors of this unit
-void fn_80155D18(int initialize, int priority) {
+void __sinit_JinxedGame_cpp(int initialize, int priority) {
     if (priority == 65535) {
         if (initialize) {
             lbl_8031CFBC = 0;
@@ -973,7 +974,7 @@ void CJinxedGame::Update(float dt) {
     if (top) id = top->m_id;
     if (id != topmostLevel) {
         topmostLevel = id;
-        fn_8015580C(this);
+        HandleChangeInTopMostGameLevel__11CJinxedGameFv(this);
     }
     fn_80155F54(this);
 }
@@ -1263,13 +1264,14 @@ void ExecutePreUpdateTasks__11CJinxedGameFv(CJinxedGame* self) {
 }
 
 // 0x80156E24
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 CParticleSystemMemory* CJinxedGame::slot52() { return &particleMemory; }
 
 extern "C" {
 // 0x80156E2C
-void fn_80156E2C() { fn_80155D18(1, 65535); }
+void _GLOBAL__I_JinxedGame_cpp() { __sinit_JinxedGame_cpp(1, 65535); }
 // 0x80156E58
-void fn_80156E58() { fn_80155D18(0, 65535); }
+void _GLOBAL__D_JinxedGame_cpp() { __sinit_JinxedGame_cpp(0, 65535); }
 
 // The actor types that the game can create by name.
 CActor* Make__22CAstaniTranslatingTextFPCcPCcPCc(const char*, const char*, const char*);
@@ -1326,7 +1328,7 @@ CActor* Make__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatformFPCcPCcPCc(con
 CActor* Make__Q28MiniGame20CFallAwayGameRefereeFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q28MiniGame11CRingPickupFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q28MiniGame17CRingsGameRefereeFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_8019C80C(const char*, const char*, const char*);
+CActor* Make__Q28MiniGame18CTriggeredPlatformFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__12COuterIslandFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__7CPlanetFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CPlayerObjectFPCcPCcPCc(const char*, const char*, const char*);
@@ -1398,7 +1400,7 @@ extern const CreationInfo lbl_802734BC[] = {
     {"MiniGame: FallAwayReferee", Make__Q28MiniGame20CFallAwayGameRefereeFPCcPCcPCc},
     {"MiniGame: RingPickup", Make__Q28MiniGame11CRingPickupFPCcPCcPCc},
     {"MiniGame: RingsReferee", Make__Q28MiniGame17CRingsGameRefereeFPCcPCcPCc},
-    {"MiniGame: TriggeredPlatform", fn_8019C80C},
+    {"MiniGame: TriggeredPlatform", Make__Q28MiniGame18CTriggeredPlatformFPCcPCcPCc},
     {"OuterIsland", Make__12COuterIslandFPCcPCcPCc},
     {"Planet", Make__7CPlanetFPCcPCcPCc},
     {"PLAYER", Make__13CPlayerObjectFPCcPCcPCc},

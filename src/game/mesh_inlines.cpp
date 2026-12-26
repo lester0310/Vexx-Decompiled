@@ -16,7 +16,7 @@ void push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(ShortVector* self
 
 extern "C" {
 // 0x80245D2C (40 bytes)
-PointerVector* fn_80245D2C(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std32vector_s_Q25x_std12allocator_s__FRCQ25x_std12allocator_s_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -38,7 +38,7 @@ void SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHa
 
 extern "C" {
 // 0x80245E58 (100 bytes)
-int fn_80245E58(const ModeTable* self, unsigned int index) {
+int IsLoaded__38TResourceManager_18CGeometryResources_CFUi(const ModeTable* self, unsigned int index) {
     unsigned int unused = index;
     ignore_arena_count__FRCUi(unused);
     UNREF__FRCUi(self);
@@ -91,7 +91,7 @@ void __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(
 
 extern "C" {
 // 0x80246160 (100 bytes)
-int fn_80246160(const ModeTable* self, unsigned int index) {
+int IsLoaded__42TResourceManager_Q24Anim15CSkeletonStream_CFUi(const ModeTable* self, unsigned int index) {
     unsigned int unused = index;
     ignore_arena_count__FRCUi(unused);
     UNREF__FRCUi(self);
@@ -117,7 +117,7 @@ PointerVector* __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnim
 extern "C" {
 // 0x80246228 (56 bytes)
 void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(VecPtr*, unsigned int, unsigned int);
-void fn_80246228(AllocatorVecPtr* self) {
+void clear__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv(AllocatorVecPtr* self) {
     erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(reinterpret_cast<VecPtr*>(self), 0, static_cast<unsigned int>(((char*)self->last - (char*)self->first) >> 3));
 }
 }

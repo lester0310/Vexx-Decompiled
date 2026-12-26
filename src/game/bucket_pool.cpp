@@ -10,10 +10,10 @@ extern "C" void *New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi(void *op
     void *result = 0;
     if (size <= pool->maximum) {
         unsigned int index = (size - 1) >> 3;
-        if (!fn_802083C8(pool->buckets[index])) {
+        if (!HasFreeChunk__13CMemoryBucketCFv(pool->buckets[index])) {
             unsigned int candidate = index + 1;
             for (; candidate < pool->bucket_count && candidate <= index + 5 && !result; ++candidate) {
-                if (fn_802083C8(pool->buckets[candidate])) result = New__13CMemoryBucketFv(pool->buckets[candidate]);
+                if (HasFreeChunk__13CMemoryBucketCFv(pool->buckets[candidate])) result = New__13CMemoryBucketFv(pool->buckets[candidate]);
             }
             if (!result) result = New__13CMemoryBucketFv(pool->buckets[index]);
         } else {

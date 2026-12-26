@@ -466,8 +466,8 @@ extern unsigned int HighMemHead;
 extern unsigned int lbl_8030AD54;
 extern int NumFrees;
 
-// 0x801378C4 (812 bytes): fn_801378C4 — free and coalesce s_mem_block.
-void fn_801378C4(void* blkVoid) {
+// 0x801378C4 (812 bytes): FreeBlock__FP11s_mem_block — free and coalesce s_mem_block.
+void FreeBlock__FP11s_mem_block(void* blkVoid) {
     s_mem_block_hdr* blk = (s_mem_block_hdr*)blkVoid;
     unsigned int cnt1 = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&cnt1);
@@ -774,7 +774,7 @@ void* x_fn_hmalloc_top__FiPCci(int size, int alignShift, const char* file, int l
 extern int Free__20CSmallBlockAllocatorPv(void*, void*);
 
 // 0x8013829C (192 bytes): x_free__FPv — x_free: ignore -16 and 0, try
-// tiny/small/medium/large block allocators, fallback to fn_801378C4(ptr - 32).
+// tiny/small/medium/large block allocators, fallback to FreeBlock__FP11s_mem_block(ptr - 32).
 void x_free__FPv(void* ptr) {
     if (ptr == (void*)-16 || ptr == 0) {
         return;
@@ -791,7 +791,7 @@ void x_free__FPv(void* ptr) {
     if (_gkLargeBlockAllocator != 0 && Free__20CSmallBlockAllocatorPv(_gkLargeBlockAllocator, ptr) != 0) {
         return;
     }
-    fn_801378C4((char*)ptr - 32);
+    FreeBlock__FP11s_mem_block((char*)ptr - 32);
 }
 // 0x8013835C (48 bytes): DefaultAllocateFunction(unsigned int) —
 // x_fn_hmalloc(size, 5, "", 0); lbl_80271610 is a four-byte zero word.
@@ -833,9 +833,10 @@ void x_MemoryKill__Fv() {
 }
 extern void* __20CSmallBlockAllocatorPvUiUi(void*, void*, unsigned int, unsigned int);
 
-// 0x80138448 (240 bytes): fn_80138448 — x_SmallBlockInit: allocate backing
+// 0x80138448 (240 bytes): x_SmallBlockInit__FUiUiUiUi — x_SmallBlockInit: allocate backing
 // buffers and construct the four CSmallBlockAllocator pools (32/64/96/128 B).
-void fn_80138448(unsigned int nTiny, unsigned int nSmall, unsigned int nMed, unsigned int nLarge) {
+// Name INFERRED (not recovered): describes what the code does.
+void x_SmallBlockInit__FUiUiUiUi(unsigned int nTiny, unsigned int nSmall, unsigned int nMed, unsigned int nLarge) {
     void** tinyPool = &_gkTinyBlockAllocator;
     unsigned int szTiny = nTiny << 5;
     void* bufTiny = __nwa__FUi(szTiny);
@@ -962,10 +963,11 @@ struct ArenaLink {
     ArenaLink*& Next() { return next; }
 };
 
-// 0x8013877C (68 bytes): fn_8013877C — walk the _GlobalHead list to its last
+// 0x8013877C (68 bytes): x_GetHeapLimits__FPPvPPv — walk the _GlobalHead list to its last
 // node (node->next == 0), then store the head at out1 and tail + tail[0x14]
 // (the tail's size field) at out2.
-void fn_8013877C(void** out1, void** out2) {
+// Name INFERRED (not recovered): describes what the code does.
+void x_GetHeapLimits__FPPvPPv(void** out1, void** out2) {
     ArenaLink* cur = (ArenaLink*)_GlobalHead;
     while (cur != 0) {
         ArenaLink* next = cur->next;

@@ -93,31 +93,31 @@ void __ct__7CPortalFPCcPCcPCcP14CPortalManager(CPortal*, const char* type, const
 extern CFogManager* _g_pFogManager;
 extern CMaterialManager* _g_pMaterialManager;
 extern FrameStore* lbl_802A7E40;
-void fn_801F6D08();  // makes it
+void FrameStore_Create__Fv();  // makes it
 void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
 void GXSetColorUpdate(unsigned char);
 void x_printf__FPCce(const char*, ...);
 void reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(CSortObjects*, int count);
 void push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRC10SortObject(CSortObjects*, const SortObject&);
-void fn_80244404(CSortObjects*);
+void clear__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__Fv(CSortObjects*);
 unsigned char GetWorldDepth__14CPortalManagerFv(CPortalManager*);
 void IncrementWorldDepth__14CPortalManagerFv(CPortalManager*);
 void DecrementWorldDepth__14CPortalManagerFv(CPortalManager*);
 void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager*);
 void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(CPortalManagerHelper*, CSortObjects&);  // sorts them
-void fn_800E3468(CPortal*, CCamera&, unsigned char pass);
+void PreRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
 void fn_800E35E8(CPortal*, CCamera&, unsigned char pass);
 int fn_800E3998(const CPortal*, const CCamera&);
-void fn_800E73B8(CPortal*, CCamera&, unsigned char pass);
-void fn_800E7464(CPortal*, CCamera&, unsigned char pass);
-void fn_800E7514(CPortal*, CCamera&, unsigned char pass);
-int fn_800E75C4(CPortal*);
-int fn_800E7664(const CPortal*);
+void PreRenderEnd__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
+void PostRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
+void PostPostRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
+int WillRender__7CPortalFv(CPortal*);
+int IsSnapshot__7CPortalCFv(const CPortal*);
 }
 
 inline FrameStore* GetFrameStore() {
     if (!lbl_802A7E40)
-        fn_801F6D08();
+        FrameStore_Create__Fv();
     return lbl_802A7E40;
 }
 
@@ -137,6 +137,7 @@ void CPS2Portal::PostProcess(unsigned char) {
 }
 
 // 0x801F6F68
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
     m_active = 0;
     if (GetFrameStore()->m_isColorValid == 1) return 1;
@@ -159,7 +160,7 @@ int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
     IncrementWorldDepth__14CPortalManagerFv(manager);
     for (i = objects.size(); i != 0; i--) {
         CPortal* portal = (*portals)[objects[i - 1].m_portal];
-        if (fn_800E75C4(portal)) {
+        if (WillRender__7CPortalFv(portal)) {
             if (numOpen > 0) {
                 x_printf__FPCce("**************************\n");
                 x_printf__FPCce("*** WARNING *** PORTAL ***\n");
@@ -168,29 +169,29 @@ int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
                 x_printf__FPCce("Active portals are:\n");
                 for (int j = objects.size(); j > 0; j--) {
                     CPortal* other = (*portals)[objects[j - 1].m_portal];
-                    if (fn_800E75C4(other)) x_printf__FPCce(" '%s'\n", other->m_name);
+                    if (WillRender__7CPortalFv(other)) x_printf__FPCce(" '%s'\n", other->m_name);
                 }
                 x_printf__FPCce("**************************\n");
             }
-            if (!fn_800E7664(portal)) numOpen++;
+            if (!IsSnapshot__7CPortalCFv(portal)) numOpen++;
             if (fn_800E3998(portal, camera) == 1) {
-                if (!fn_800E7664(portal)) {
-                    fn_800E3468(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
+                if (!IsSnapshot__7CPortalCFv(portal)) {
+                    PreRender__7CPortalFR7CCameraUc(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
                     fn_800E35E8(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
                 }
                 portal->Render(camera, GetWorldDepth__14CPortalManagerFv(manager));
-                if (!fn_800E7664(portal)) {
+                if (!IsSnapshot__7CPortalCFv(portal)) {
                     portal->RigForCrossPortalActors();
                     RenderCrossPortalActors__14CPortalManagerFv(manager);
                     portal->UnRigForCrossPortalActors();
-                    fn_800E7464(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
+                    PostRender__7CPortalFR7CCameraUc(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
                     m_active = portal;
                 }
             }
         }
     }
     DecrementWorldDepth__14CPortalManagerFv(manager);
-    fn_80244404(&objects);
+    clear__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__Fv(&objects);
     return 0;
 }
 
@@ -209,7 +210,9 @@ void CPS2Portal::PreProcess(matrix4*, unsigned char) {
 // 0x801F7650 - 0x801F765C
 void CPS2Portal::RigForCrossPortalActors() {}
 void CPS2Portal::UnRigForCrossPortalActors() {}
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2Portal::V100(CCamera&, unsigned char) {}
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2Portal::V103(unsigned char) {}
 
 // 0x801F7660
@@ -220,10 +223,11 @@ CPS2PortalManagerHelper::CPS2PortalManagerHelper(CPortalManager* manager, CLevel
 CPS2PortalManagerHelper::~CPS2PortalManagerHelper() {}
 
 // 0x801F76FC
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPS2PortalManagerHelper::PreRenderEnd(CCamera& camera) {
     if (GetWorldDepth__14CPortalManagerFv(manager) == 0) {
         if (m_active != 0)
-            fn_800E73B8(m_active, camera, GetWorldDepth__14CPortalManagerFv(manager));
+            PreRenderEnd__7CPortalFR7CCameraUc(m_active, camera, GetWorldDepth__14CPortalManagerFv(manager));
     }
     return 0;
 }
@@ -236,7 +240,7 @@ int CPS2PortalManagerHelper::Render(CCamera&) { return 0; }
 int CPS2PortalManagerHelper::PostPostRender(CCamera& camera) {
     if (GetWorldDepth__14CPortalManagerFv(manager) == 0) {
         if (m_active != 0) {
-            fn_800E7514(m_active, camera, GetWorldDepth__14CPortalManagerFv(manager));
+            PostPostRender__7CPortalFR7CCameraUc(m_active, camera, GetWorldDepth__14CPortalManagerFv(manager));
             m_active->RigForCrossPortalActors();
             RenderCrossPortalActors__14CPortalManagerFv(manager);
             m_active->UnRigForCrossPortalActors();

@@ -32,7 +32,7 @@ int sym_CPerformanceGroup_Load(PerformanceGroup* self, const char* name) {
             if (words.Is("Performance")) {
                 Performance* performance = sym_CreatePerformance(&words);
                 if (performance)
-                    fn_80230630(self, performance);
+                    push_back__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FRCP12CPerformance(self, performance);
             } else {
                 isGood = 0;
                 Print__7CDebugIFiPCce(lbl_80309C00, 0, "***ERROR*** Invalid performance group file, found '%s' expected 'Performance'\n", Name__23CCompiledTextFileParserCFv(&words));

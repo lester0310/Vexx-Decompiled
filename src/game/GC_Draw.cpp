@@ -124,9 +124,9 @@ extern "C" {
     void ENG_GetProjection__FR7matrix4(matrix4*);
     void ENG_GetRenderTarget__Fv(void);
 
-    void fn_80013FC4(int, float);
-    void fn_800142B8(int);
-    void fn_800147E4(int, int);
+    void ENG_SetConstantColor__Fif(int, float);
+    void ENG_SendConstantColors__Fi(int);
+    void ENG_SetStageConstantColor__Fii(int, int);
 
     void GXSetVtxDesc(int, int);
     void GXClearVtxDesc(void);
@@ -220,7 +220,7 @@ static inline void SetPt(vector3& v, float x, float y, float z) {
 
 extern "C" {
 
-int fn_80011A48(void)
+int DRAW_Init__Fv(void)
 {
     s_DrawMode = 0;
     lbl_802E7AE8.Identity();
@@ -309,9 +309,9 @@ void DRAW_SetMode__FUi(unsigned int flags)
             GXSetTevAlphaIn(0, 7, 5, 4, 7);
             GXSetTevColorOp(1, 0, 0, 0, 1, 0);
             GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
-            fn_800147E4(1, 0);
-            fn_80013FC4(0, 0.75f);
-            fn_800142B8(1);
+            ENG_SetStageConstantColor__Fii(1, 0);
+            ENG_SetConstantColor__Fif(0, 0.75f);
+            ENG_SendConstantColors__Fi(1);
             GXSetTevColorIn(1, 15, 0, 14, 15);
             GXSetTevAlphaIn(1, 7, 7, 7, 0);
         }
@@ -341,7 +341,8 @@ extern const Dead11F2CRodata dead_11F2C_rodata = {
 
 extern "C" {
 
-void fn_80012200(int primType, int count, const vector3* verts, const Color* colors)
+// Name INFERRED (not recovered): describes what the code does.
+void DRAW_Primitives__FiiPC7vector3PC5color(int primType, int count, const vector3* verts, const Color* colors)
 {
     matrix4 savedProj;
 
@@ -420,7 +421,8 @@ void fn_80012200(int primType, int count, const vector3* verts, const Color* col
     }
 }
 
-void fn_80012624(int primType, int count, const vector3* verts, const Color* colors, const vector2* uvs, int unused)
+// Name INFERRED (not recovered): describes what the code does.
+void DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i(int primType, int count, const vector3* verts, const Color* colors, const vector2* uvs, int unused)
 {
     matrix4 savedProj;
 
@@ -796,7 +798,7 @@ void fn_800137F8(int p0, int p1, int p2, float z, float alpha, int p3, int p4, i
     ENG_Set2DClipArea__Fiiii(0, 0, w, h);
     unsigned int savedFlags = s_DrawMode;
     s_DrawMode = (savedFlags & ~4U) | 3;
-    fn_80012624(144, 6, verts, (const Color*)colors, uvs, 0);
+    DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i(144, 6, verts, (const Color*)colors, uvs, 0);
     s_DrawMode = savedFlags;
 
     DRAW_SetMode__FUi(0x05533335U);

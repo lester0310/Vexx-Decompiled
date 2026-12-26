@@ -24,7 +24,7 @@ void SetListenerProperties(ItemObject*);
 int PlatformIsSamplePlaying__FP13AudioInstance(AudioInstance*);  // does the sound play?
 int PlatformHasSampleStarted__FP13AudioInstance(AudioInstance*);
 int PlatformIsStreamReady__FP13AudioInstance(AudioInstance*);
-void fn_8014D9A0(AudioInstance*);
+void PlatformResetStreamSegments__FP13AudioInstance(AudioInstance*);
 int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance*);
 void PlatformEndStream__FP13AudioInstance(AudioInstance*);
 void PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
@@ -32,7 +32,7 @@ void PlatformFreeStreamCaches__FP13AudioInstance(AudioInstance*);
 void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioInstance*, AAA_PARM_NAME, float, bool);
 void PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(AudioInstance*, int, void*);
 void PlatformGetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEPf(AudioInstance*, AAA_PARM_NAME, float*);  // PlatformGetSampleModulatorValue
-int fn_8014D05C(AudioInstance*, void*);
+int PlatformGetStreamPosition__FP13AudioInstancePv(AudioInstance*, void*);
 int PlatformSetVoiceInterface__FP13AudioInstance(AudioInstance*);
 void PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
 }
@@ -1385,7 +1385,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
                 AudioInstance* instance = *entry;
                 if (!instance->UpdateInstancePlayStatus()) {
                     if (instance->flags & INSTANCE_FLAG_8) {
-                        fn_8014D9A0(instance);
+                        PlatformResetStreamSegments__FP13AudioInstance(instance);
                         instance->StartPlayback(false);
                         instance->flags &= ~INSTANCE_FLAG_8;
                     } else {
@@ -2421,7 +2421,8 @@ AudioInstance* AudioInstance::GetProxyInstance() {
 }
 
 // 0x80143180 (420 bytes): the position of the first stream that plays in this instance
-int AudioInstance::fn_80143180(void* status) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int AudioInstance::GetStreamPosition(void* status) {
     int result = AUDIO_NOT_FOUND;
     x_memset__FPvii(status, 0, 12);
     if (playState == PLAY_STOPPED || playState == PLAY_STATE_8) return AUDIO_NOT_PLAYING;
@@ -2445,12 +2446,12 @@ int AudioInstance::fn_80143180(void* status) {
         stride *= sizeof(int);
         for (int i = 0; i < items && result == AUDIO_NOT_FOUND; i++) {
             AudioInstance* instance = *reinterpret_cast<AudioInstance**>(numbers + offset);
-            if (instance && instance->fn_80143180(status) == AUDIO_OK) result = AUDIO_OK;
+            if (instance && instance->GetStreamPosition(status) == AUDIO_OK) result = AUDIO_OK;
             offset += stride;
         }
         break;
     }
-    case ITEM_STREAM: return fn_8014D05C(this, status);
+    case ITEM_STREAM: return PlatformGetStreamPosition__FP13AudioInstancePv(this, status);
     }
     return result;
 }

@@ -106,7 +106,7 @@ void ENG_GetResolution__FRiRi(int& width, int& height);
 const view& ENG_GetActiveView__Fv();
 void ENG_SetActiveView__FRC4view(const view&);
 void DRAW_SetMode__FUi(unsigned int mode);
-char fn_80082E80(char c);               // CTextId::NormalCharacter
+char NormalizeCharacter__Fi(char c);               // CTextId::NormalCharacter
 void TranslateEscapeSequences__7CTextIdFRQ25x_std6string(MessageText& text);
 unsigned int x_strlen__FPCc(const char* text);
 CVexxTextMessage** find_PP16CVexxTextMessage_P16CVexxTextMessage___5x_stdFPP16CVexxTextMessagePP16CVexxTextMessageRCP16CVexxTextMessage(CVexxTextMessage** first, CVexxTextMessage** last, CVexxTextMessage* const& value);  // find
@@ -181,6 +181,7 @@ CTextMessageHandler::CTextMessageHandler() {
 }
 
 // 0x801A0D74 (188 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CTextMessageHandler::DeleteMessages() {
     if (m_Messages != 0) {
         for (int i = m_Messages->size(); i != 0; i--) {
@@ -226,6 +227,7 @@ void CTextMessageHandler::Reset() {
 }
 
 // 0x801A0F64 (196 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CTextMessageHandler::LoadButtons() {
     if (lbl_802A7B90 != 0) return;
     for (int i = 0; i < 11; i++) {
@@ -582,7 +584,7 @@ void CVexxTextMessage::Render() {
                 normal = c;
                 width = 38.399998f;  // retail has 0x42199999, one step below 38.4f
             } else {
-                normal = fn_80082E80(c);
+                normal = NormalizeCharacter__Fi(c);
                 width = _g_Game->m_fonts->Font(font)->CharacterWidth(normal);
             }
             column += (int)(width * 0.75f);
@@ -709,7 +711,7 @@ int CVexxTextMessage::AssignAndFormatText(const char* text) {
                     lastSpace = index;
                 }
                 if (c != 7) {
-                    int glyph = fn_80082E80((int)c);
+                    int glyph = NormalizeCharacter__Fi((int)c);
                     float w;
                     if ((unsigned char)glyph < font->m_numCharacters) {
                         w = font->m_characters[glyph].m_width;
@@ -752,6 +754,7 @@ extern "C" const float lbl_8027DF7C[] = {0.0f, 0.0f};
 inline CTextMessageHandler::~CTextMessageHandler() { DeleteMessages(); }
 
 // 0x801A2C04
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CTextMessageHandler::DeleteButtons() {
     if (lbl_802A7B90 != 0) {
         for (int i = 0; i < 11; i++) {

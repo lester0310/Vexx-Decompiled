@@ -168,8 +168,8 @@ CLinkCause* CreatePredefinedCause__10CLinkCauseFPCc(const char* name) {
     return result;
 }
 
-// 0x80057564 (48 bytes): fn_80057564
-void fn_80057564(int initialize, int priority) {
+// 0x80057564 (48 bytes): __sinit_LinkCause_cpp
+void __sinit_LinkCause_cpp(int initialize, int priority) {
     if (priority != 0xFFFF) {
         return;
     }
@@ -219,8 +219,8 @@ inline int CRechargingLinkCauses::HasCause(const CLinkCause* cause) const {
 }
 
 extern "C" {
-// 0x800578BC (44 bytes): fn_800578BC
-inline void fn_800578BC() {
-    fn_80057564(1, 0xFFFF);
+// 0x800578BC (44 bytes): _GLOBAL__I_LinkCause_cpp
+inline void _GLOBAL__I_LinkCause_cpp() {
+    __sinit_LinkCause_cpp(1, 0xFFFF);
 }
 }

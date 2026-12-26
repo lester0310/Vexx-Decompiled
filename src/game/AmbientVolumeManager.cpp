@@ -106,6 +106,7 @@ extern "C" int GetRawVoxel__FPC21CAmbientVolumeManagerPUiUiUiUi(CAmbientVolumeMa
 }
 
 // 0x80070C20 (120 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 CVolumeNode::~CVolumeNode() {
     for (uint i = 0; i < 8; ++i)
         delete children[i];

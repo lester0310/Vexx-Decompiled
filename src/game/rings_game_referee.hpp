@@ -29,10 +29,10 @@ public:
     void HandleRingCollision(CPlayerObject* player, CActor* ring);
     void ScatterPlayerRings(CPlayerObject* player, float percent);
     void PlayerLosesRings(CPlayerObject* player, int count);
-    CActor* fn_8019FE00(CStateMachine* opponent);         // where the opponent goes when it finds no ring
-    CActor* fn_801A043C(CActor* player);                  // the closest ring
-    CActor* fn_801A046C(CStateMachine* opponent);         // the point that the opponent goes to
-    void fn_801A0484(CStateMachine* opponent, CActor* point);
+    CActor* ChooseGoal(CStateMachine* opponent);         // where the opponent goes when it finds no ring
+    CActor* GetRingClosestToPlayer(CActor* player);                  // the closest ring
+    CActor* GetGoal(CStateMachine* opponent);         // the point that the opponent goes to
+    void SetGoal(CStateMachine* opponent, CActor* point);
 
     // An x_std::string that goes away with its owner
     struct Name {

@@ -85,7 +85,7 @@ const float MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED = Square(1.5f);
 
 // 0x801C11B0 (1392 bytes)
 void CBlastBug::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         if (m_AllCreaturesAreBrainDead__9CCreature) {
             CActor::Update(time);
             SetMode(1);

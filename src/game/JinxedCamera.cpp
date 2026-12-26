@@ -241,7 +241,7 @@ static inline CJoystickNumber JoystickOf(const CActor* actor) {
 void CJinxedCamera::Update(float time) {
     if (!m_wasUpdated) {
         m_wasUpdated = 1;
-        fn_801ABF44();
+        KeepOutOfWalls();
     }
     if (FollowBehavior()) {
         FollowBehavior()->m_isShown = _g_JinxedGame->m_showsFollowBehavior;
@@ -291,7 +291,8 @@ void CJinxedCamera::UseUnderwaterSwimCam(int isUsed) {
 }
 
 // 0x801ABF44 (256 bytes)
-void CJinxedCamera::fn_801ABF44() {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CJinxedCamera::KeepOutOfWalls() {
     if (m_focusActor.Get()) {
         vector3 start = m_focusActor.Get()->CameraTrackingPosition();
         vector3 movement = m_position - start;
@@ -318,23 +319,23 @@ struct LineSegments {
 extern "C" {
 void* __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(LineSegments* self);                  // constructor
 void __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(LineSegments* self, int flags);
-void* fn_8020860C(BlockPool* self, int size, int count); // constructor
-void fn_80208640(BlockPool* self, int flags);           // destructor
-void* fn_802086A8(BlockPool* self);                     // a new block
-void fn_802087C0(BlockPool* self, void* block);         // gives a block back
+void* __ct__9BlockPoolFii(BlockPool* self, int size, int count); // constructor
+void __dt__9BlockPoolFv(BlockPool* self, int flags);           // destructor
+void* Allocate__9BlockPoolFv(BlockPool* self);                     // a new block
+void Free__9BlockPoolFPv(BlockPool* self, void* block);         // gives a block back
 int lbl_8031E784;
 LineSegments lbl_8031E788;
 BlockPool lbl_8031EAB0;
 
 // 0x801AC044 (132 bytes): the initializer of the static objects. The compiler would write it at the end of the file
-void fn_801AC044(int isStart, unsigned int priority) {
+void __sinit_JinxedCamera_cpp(int isStart, unsigned int priority) {
     if (priority == 0xFFFF) {
         if (isStart) {
             lbl_8031E784 = 0;
             __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(&lbl_8031E788);
-            fn_8020860C(&lbl_8031EAB0, sizeof(CJinxedCamera), 3);
+            __ct__9BlockPoolFii(&lbl_8031EAB0, sizeof(CJinxedCamera), 3);
         } else {
-            fn_80208640(&lbl_8031EAB0, 2);
+            __dt__9BlockPoolFv(&lbl_8031EAB0, 2);
             __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(&lbl_8031E788, 2);
         }
     }
@@ -437,7 +438,8 @@ void CJinxedCamera::AddFollowAdditionalMovement(const vector3& movement) {
 }
 
 // 0x801AC6D0 (80 bytes)
-void CJinxedCamera::fn_801AC6D0(float value) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CJinxedCamera::SetLookatYBlendOverride(float value) {
     if (FollowBehavior())
         SetLookatYBlendOverride__25CFreeFollowCameraBehaviorFf(FollowBehavior(), value);
 }
@@ -556,16 +558,17 @@ void CJinxedCamera::fn_801ACC84(float value) {
 
 // 0x801ACCD4 (40 bytes)
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-void* CJinxedCamera::operator new(unsigned int) { return fn_802086A8(&lbl_8031EAB0); }
+void* CJinxedCamera::operator new(unsigned int) { return Allocate__9BlockPoolFv(&lbl_8031EAB0); }
 
 // 0x801ACCFC (44 bytes)
-void CJinxedCamera::operator delete(void* memory) { fn_802087C0(&lbl_8031EAB0, memory); }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CJinxedCamera::operator delete(void* memory) { Free__9BlockPoolFPv(&lbl_8031EAB0, memory); }
 
 // 0x801ACD28 (44 bytes)
-extern "C" void fn_801ACD28() { fn_801AC044(1, 0xFFFF); }
+extern "C" void _GLOBAL__I_JinxedCamera_cpp() { __sinit_JinxedCamera_cpp(1, 0xFFFF); }
 
 // 0x801ACD54 (44 bytes)
-extern "C" void fn_801ACD54() { fn_801AC044(0, 0xFFFF); }
+extern "C" void _GLOBAL__D_JinxedCamera_cpp() { __sinit_JinxedCamera_cpp(0, 0xFFFF); }
 
 // Not read by any code of this file. The last one is for the copy of CJoystickHandler::SetActions in minigame_container_copies
 extern "C" const float lbl_80280FFC[] = {0.0f, -0.3f, 1.0f, 0.1f, 90.0f};

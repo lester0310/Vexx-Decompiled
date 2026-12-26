@@ -153,7 +153,7 @@ void CPodling::Update(float time) {
     if (m_AllCreaturesAreBrainDead__9CCreature != 0) {
         SetMode(1);
         CActor::Update(time);
-    } else if (fn_801CD7E8()) {
+    } else if (HasReachablePlayer()) {
         if (MovesOnlyWhenSet(this))
             MoveTowardsTarget(time);
         if (ModeId() != 5)

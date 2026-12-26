@@ -5,7 +5,7 @@
 #endif
 extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUi");
 
-extern "C" void fn_80159810(void *pointer)
+extern "C" void vexx_deallocate__FPv(void *pointer)
 {
     if (pointer) {
         char *block = static_cast<char *>(pointer) - allocator_header_size;

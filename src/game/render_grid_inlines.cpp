@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x80244CB4 (156 bytes)
-void fn_80244CB4(PointerVector* self, int flags) {
+void __dt__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);

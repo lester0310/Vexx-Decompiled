@@ -65,7 +65,7 @@ void RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(QuadRenderer* sel
                 GXSetCullMode(0);
                 GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
                 GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
-                fn_801F8138(quad);
+                RenderParticleList__FPv(quad);
                 FOG->SetColor(saved);
             }
         }
@@ -75,7 +75,8 @@ void RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(QuadRenderer* sel
     }
 }
 
-void fn_801F8138(PortalQuad* first) {
+// Name INFERRED (not recovered): describes what the code does.
+void RenderParticleList__FPv(PortalQuad* first) {
     int count = 0;
     int blend = -1;
     PortalVertex vertices[4];
@@ -88,7 +89,7 @@ void fn_801F8138(PortalQuad* first) {
             if (quad->flags & 8) {
                 RenderSimples__11CEmitSimpleFv(quad->texture);
             } else if (quad->matrix.m[3][3] == 1.0f) {
-                fn_801F7BA0(quad->matrix, 0);
+                LoadViewMatrix__FRC7matrix4i(quad->matrix, 0);
                 GXBegin(128, 7, 4);
                 QuadTexture* texture = static_cast<QuadTexture*>(quad->texture);
                 FrameSheet* sheet = texture->sheet;
@@ -140,7 +141,7 @@ void RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7v
     positions[3].z = 0.0f;
     uvs[3] = uvMin;
     unsigned int value = color;
-    fn_801F7BA0(matrix, 0);
+    LoadViewMatrix__FRC7matrix4i(matrix, 0);
     GXBegin(128, 7, 4);
     for (int i = 0; i < 4; i++) {
         WritePosition(positions[i].x, positions[i].y, positions[i].z);

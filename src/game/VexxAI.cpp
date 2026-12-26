@@ -37,7 +37,7 @@ extern const float lbl_8027D588;  // 0: at the end of the file
 extern const float lbl_8027D58C;  // 1e-25: the shortest vector with a direction
 extern ActorRef m_pYabu__Q26Bosses12CNormalYabu1;
 float x_1oversqrt__Ff(float);
-void fn_801936B4(CPlayerObject*, CActor* ai);  // sets m_miniGameAI
+void SetMiniGameAI__13CPlayerObjectFP6CActor(CPlayerObject*, CActor* ai);  // sets m_miniGameAI
 int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(CPlayerObject*);               // is its mode one of 38 to 40?
 int GetClosestNode__8CNavDataCFRC7vector3(CNavData*, const vector3&);
 CNavNode* CNavData_GetNode(CNavData*, int);
@@ -53,15 +53,15 @@ void* __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213
 DeleteState fn_802525E8(CState** first, CState** last, const DeleteState&);  // x_std::for_each
 void __dt__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__Fv(CStateList*, int flags);
 void* __ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_(CBaseVexxAI::CSteps*, const Allocator&);
-void fn_802524F0(CBaseVexxAI::CSteps*, const CBaseVexxAI::CStep&);           // push_back
-void fn_80251C3C(CBaseVexxAI::CSteps*, CBaseVexxAI::CStep*);                 // erase
+void push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction(CBaseVexxAI::CSteps*, const CBaseVexxAI::CStep&);           // push_back
+void erase__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FPQ211CBaseVexxAI14AIPlayerAction(CBaseVexxAI::CSteps*, CBaseVexxAI::CStep*);                 // erase
 void* __ct__17safe_ptr_6CActor_FP6CActor(CBaseVexxAI::CTarget*, CActor*);
 
 // For the destructors that are written out
 extern const char __vt__11CBaseVexxAI[];
 extern const char __vt__13CStateMachine[];
 DeleteState ForEachState(CState** first, CState** last, DeleteState action) __asm__("fn_802525E8");
-void DestroySteps(CBaseVexxAI::CSteps*, int mode) __asm__("fn_80252660");
+void DestroySteps(CBaseVexxAI::CSteps*, int mode) __asm__("__dt__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
 void DestroyTarget(CBaseVexxAI::CTarget*, int mode) __asm__("_._t8safe_ptr1Z6CActor");
 void DestroyActor(CActor*, int mode) __asm__("__dt__6CActorFv");
 
@@ -257,7 +257,7 @@ inline CVexxCinemaAI* CVexxCinemaAI::MakeAI(CPlayerObject* player, CActor* targe
     CVexxCinemaAI* ai = new CVexxCinemaAI;
     ai->m_body = player;
     ai->m_target.Link(target);
-    fn_801936B4(player, ai);
+    SetMiniGameAI__13CPlayerObjectFP6CActor(player, ai);
     player->m_level->SpawnActor(ai, 0);
     player->RemovePublicSetting(static_cast<PublicSettingType>(0x40000));
     ai->SetPosition(player->m_position);
@@ -269,7 +269,7 @@ inline CVexxCinemaAI* CVexxCinemaAI::MakeAI(CPlayerObject* player, const vector3
     ai->m_body = player;
     ai->m_target.Link(0);
     ai->m_place = place;
-    fn_801936B4(player, ai);
+    SetMiniGameAI__13CPlayerObjectFP6CActor(player, ai);
     player->m_level->SpawnActor(ai, 0);
     ai->SetPosition(player->m_position);
     return ai;
@@ -281,7 +281,7 @@ inline CVexxJumpingCinemaAI* CVexxJumpingCinemaAI::MakeAI(CPlayerObject* player,
     CVexxJumpingCinemaAI* ai = new CVexxJumpingCinemaAI;
     ai->m_body = player;
     ai->m_target.Link(target);
-    fn_801936B4(player, ai);
+    SetMiniGameAI__13CPlayerObjectFP6CActor(player, ai);
     player->m_level->SpawnActor(ai, 0);
     player->RemovePublicSetting(static_cast<PublicSettingType>(0x40000));
     ai->SetPosition(player->m_position);
@@ -297,7 +297,7 @@ inline CVexxYabuCinemaAI* CVexxYabuCinemaAI::MakeAI(CPlayerObject* player, CActo
     CVexxYabuCinemaAI* ai = new CVexxYabuCinemaAI;
     ai->m_body = player;
     ai->m_target.Link(target);
-    fn_801936B4(player, ai);
+    SetMiniGameAI__13CPlayerObjectFP6CActor(player, ai);
     player->m_level->SpawnActor(ai, 0);
     ai->SetPosition(player->m_position);
     ai->m_lookAt = *reinterpret_cast<const vector3*>(reinterpret_cast<const char*>(m_pYabu__Q26Bosses12CNormalYabu1()) + 1444);
@@ -322,18 +322,18 @@ void CBaseVexxAI::Update(float time) {
                 Front(m_steps).m_isDone = 1;
         }
         if (IsOver(Front(m_steps)))
-            fn_80251C3C(&m_steps, &Front(m_steps));
+            erase__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FPQ211CBaseVexxAI14AIPlayerAction(&m_steps, &Front(m_steps));
     }
 }
 
 // 0x8019A6A0 (240 bytes)
-int CBaseVexxAI::fn_8019A6A0(const vector3& point) {
+int CBaseVexxAI::NavigateToTarget(const vector3& point) {
     CNavData* nav = NavDataOf(this);
     if (nav) {
         m_pathNode = m_targetNode;
         m_targetNode = GetClosestNode__8CNavDataCFRC7vector3(nav, point);
         if (m_targetNode != -1)
-            fn_8019A790(point);
+            Pathfind(point);
     } else {
         SetFlat(m_direction, point, Position(m_body));
     }
@@ -347,7 +347,7 @@ static inline float FlatDistanceSquared(const CActor* actor, const vector3& poin
 }
 
 // 0x8019A790 (724 bytes)
-void CBaseVexxAI::fn_8019A790(const vector3& point) {
+void CBaseVexxAI::Pathfind(const vector3& point) {
     CNavData* nav = NavDataOf(this);
     int node = GetClosestNode__8CNavDataCFRC7vector3(nav, Position(m_body));
     if (node == m_targetNode) {
@@ -393,7 +393,7 @@ void CVexxCinemaAI::Update(float time) {
     static float reach = Square(0.5f);
     float distance = DistanceToGoal(m_body, goal);
     if ((m_timeLimit >= 0.0f && (m_time += time) > m_timeLimit) || distance < reach) {
-        fn_801936B4(player, 0);
+        SetMiniGameAI__13CPlayerObjectFP6CActor(player, 0);
         player->AddPublicSetting(static_cast<PublicSettingType>(0x40000));
         End();
         return;
@@ -411,6 +411,7 @@ static inline float Absolute(float value) {
 }
 
 // 0x8019AD44 (600 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void CVexxJumpingCinemaAI::Update(float time) {
     SetPosition(m_body->m_position);
     CBaseVexxAI::Update(time);
@@ -420,14 +421,14 @@ void CVexxJumpingCinemaAI::Update(float time) {
     float distance = DistanceToGoal(m_body, goal);
     if (m_time > 0.25f) {
         if (Absolute(m_lastDistance - distance) < 0.1f)
-            fn_802524F0(&m_steps, CStep(0, 0.2f));
+            push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction(&m_steps, CStep(0, 0.2f));
         m_time = 0.0f;
         m_lastDistance = distance;
     } else {
         m_time += time;
     }
     if (distance < reach) {
-        fn_801936B4(player, 0);
+        SetMiniGameAI__13CPlayerObjectFP6CActor(player, 0);
         player->AddPublicSetting(static_cast<PublicSettingType>(0x40000));
         End();
         return;
@@ -437,6 +438,7 @@ void CVexxJumpingCinemaAI::Update(float time) {
 }
 
 // 0x8019AF9C (212 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 CVexxJumpingCinemaAI::CVexxJumpingCinemaAI() : CBaseVexxAI(0), m_time(0.0f), m_lastDistance(0.0f) {}
 
 static inline float FlatDistanceSquared(const CActor* a, const CActor* b) {
@@ -451,6 +453,7 @@ static inline radian3& Angles(CActor* actor) {
 }
 
 // 0x8019B070 (1280 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void CVexxYabuCinemaAI::Update(float time) {
     CPlayerObject* player = static_cast<CPlayerObject*>(m_body);
     SetPosition(Position(player));
@@ -460,19 +463,19 @@ void CVexxYabuCinemaAI::Update(float time) {
         player->SetPosition(vector3(0.0f, Position(player).y, 0.0f));
         SetMode(0);
         SetMode(1);
-        fn_801936B4(player, 0);
+        SetMiniGameAI__13CPlayerObjectFP6CActor(player, 0);
         End();
     } else if (m_arrivedTime >= 0.0f) {
         m_arrivedTime += time;
         if (m_arrivedTime > 18.5f) {
-            fn_801936B4(player, 0);
+            SetMiniGameAI__13CPlayerObjectFP6CActor(player, 0);
             player->SetPosition(vector3(0.0f, Position(player).y, 0.0f));
             Angles(player).y += player->YawTo(m_lookAt);
             End();
         }
     } else if (!HasAnySteps(m_steps) && !IsDead(player) && ModeOf(player) != 30) {
         if (IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(player)) {
-            fn_802524F0(&m_steps, CStep(0, 0.25f));
+            push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction(&m_steps, CStep(0, 0.25f));
         } else {
             static const float reach = Square(0.2f);
             if (FlatDistanceSquared(PlayerOf(this), m_target()) < reach) {
@@ -491,6 +494,7 @@ void CVexxYabuCinemaAI::Update(float time) {
 }
 
 // 0x8019B570 (216 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 CVexxYabuCinemaAI::CVexxYabuCinemaAI() : CBaseVexxAI(0), m_arrivedTime(-1.0f), m_timeLimit(-1.0f), m_time(-1.0f) {}
 
 extern "C" {

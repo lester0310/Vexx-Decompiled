@@ -44,21 +44,21 @@ char* x_strcpy__FPcPCc(char*, const char*);
 int x_strcmp__FPCcT0(const char*, const char*);
 
 
-TextureIndexMap* fn_80238E84(TextureIndexMap*, const LevelLess&, const LevelAllocator&);
+TextureIndexMap* __ct__Q25x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCQ25x_std14less_P6CLevel_RCQ25x_std12allocator_i_(TextureIndexMap*, const LevelLess&, const LevelAllocator&);
 void __dt__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv(TextureIndexMap*, int flags);
-TextureIndexIterator fn_80238FC8(TextureIndexMap*, CLevel* const& level);
-TextureIndexIterator fn_8023903C(TextureIndexMap*);
-TextureIndexIterator fn_80239054(TextureIndexMap*, CLevel* const& level, bool& exists);
-void* fn_80236358(char* allocator, unsigned int size);
-void fn_80238A84(TextureIndexMap*, TextureIndexNode* entry, TextureIndexNode* above);
-InsertResult fn_80239130(const TextureIndexIterator&, const bool& added);
+TextureIndexIterator find__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCP6CLevel(TextureIndexMap*, CLevel* const& level);
+TextureIndexIterator end__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv(TextureIndexMap*);
+TextureIndexIterator find_nearest__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCP6CLevelRb(TextureIndexMap*, CLevel* const& level, bool& exists);
+void* allocate_node__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FUi(char* allocator, unsigned int size);
+void insertNode__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__PQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__(TextureIndexMap*, TextureIndexNode* entry, TextureIndexNode* above);
+InsertResult make_pair_Q313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iteratorRCb(const TextureIndexIterator&, const bool& added);
 
 void __ct__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCQ25x_std31allocator_P17CSwooshDefinition_(DefinitionList*, const char& allocator);
 void __dt__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*, int flags);
 bool IsEmptyDefinitions(const DefinitionList*);
 CSwooshDefinition** fn_802392B4(DefinitionList*);
 void pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
-void fn_80238F38(DefinitionList*, CSwooshDefinition* const&);
+void push_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCP17CSwooshDefinition(DefinitionList*, CSwooshDefinition* const&);
 DefinitionList::iterator begin__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
 DefinitionList::iterator end__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
 
@@ -72,7 +72,7 @@ int LoadTextFile__9CTextFileFPCc(CTextFile*, const char*, int);
 
 // 0x800A58DC (256 bytes): __ct__17CSwooshDefinitionFv
 CSwooshDefinition* __ct__17CSwooshDefinitionFv(CSwooshDefinition* self) {
-    fn_80238E84(&self->textures, LevelLess(), LevelAllocator());
+    __ct__Q25x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCQ25x_std14less_P6CLevel_RCQ25x_std12allocator_i_(&self->textures, LevelLess(), LevelAllocator());
     self->name[0] = 0;
     self->verts = 3;
     x_strcpy__FPcPCc(self->textureName, "num.tga");
@@ -113,20 +113,20 @@ static inline CLevel* const& KeyOf(const TextureIndex& value) { return value.lev
 static inline InsertResult insertTexture(TextureIndexMap* map, const TextureIndex& value) {
     TextureIndexIterator where;
     bool exists;
-    where = fn_80239054(map, KeyOf(value), exists);
+    where = find_nearest__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCP6CLevelRb(map, KeyOf(value), exists);
     if (exists)
         return InsertResult(where, false);
     ++map->count;
-    TextureIndexNode* entry = static_cast<TextureIndexNode*>(fn_80236358(&map->compare, sizeof(TextureIndexNode)));
+    TextureIndexNode* entry = static_cast<TextureIndexNode*>(allocate_node__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FUi(&map->compare, sizeof(TextureIndexNode)));
     constructNode(entry, TextureIndexNode(value));
-    fn_80238A84(map, entry, where.node);
-    return fn_80239130(TextureIndexIterator(entry, map), true);
+    insertNode__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__PQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__(map, entry, where.node);
+    return make_pair_Q313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iteratorRCb(TextureIndexIterator(entry, map), true);
 }
 
 // 0x800A59DC (376 bytes): SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli
 void SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(CSwooshDefinition* self, CLevel* level, int index) {
-    TextureIndexIterator found = fn_80238FC8(&self->textures, level);
-    if (fn_8023903C(&self->textures) != found) {
+    TextureIndexIterator found = find__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCP6CLevel(&self->textures, level);
+    if (end__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv(&self->textures) != found) {
         found.node->value.index = index;
     } else {
         TextureIndex value;
@@ -140,7 +140,7 @@ void SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(CSwooshDefinit
 inline CSwooshDefinition* CSwooshManager::AddSwooshDefinition() {
     CSwooshDefinition* definition = 0;
     definition = __ct__17CSwooshDefinitionFv(static_cast<CSwooshDefinition*>(__nw__FUi(sizeof(CSwooshDefinition))));
-    fn_80238F38(&definitions, definition);
+    push_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCP17CSwooshDefinition(&definitions, definition);
     ++count;
     return definition;
 }

@@ -44,11 +44,11 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void*
 int x_strcmp__FPCcT0(const char*, const char*);
 void fn_802256C0(CActorTree::CIterator*);          // the next actor
 void clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(VectorOf<CBaseVexxAI::CStep>*);   // clear
-void fn_801F039C(CActor* ai);                      // a function of CFallAwayGameAI: starts again
+void ForgetPlatforms__Q28MiniGame15CFallAwayGameAIFv(CActor* ai);                      // a function of CFallAwayGameAI: starts again
 void* __ct__Q28MiniGame15CFallAwayGameAIFv(void*);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(const CLevel*, CCollision&, const CActor*, int kinds,
                                                                                                   const vector3& start, const vector3& movement, float radius);
-void fn_8019C774(int construct, int priority);
+void __sinit_FallAwayGameReferee_cpp(int construct, int priority);
 }
 
 static const char* PLATFORM_NAME __attribute__((aligned(8))) = "Game2_Fallaways";
@@ -106,23 +106,24 @@ void CFallAwayGameReferee::Update(float time) {
                     VectorOf<CBaseVexxAI::CStep>* steps = &static_cast<CJinxedMiniGameAI*>(player->GetMiniGameAI())->m_steps;
                     if (steps->HasItems())
                         clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(steps);
-                    fn_801F039C(player->m_miniGameAI);
+                    ForgetPlatforms__Q28MiniGame15CFallAwayGameAIFv(player->m_miniGameAI);
                 }
                 if (player == m_vexx)
                     m_shadow->SetRendered(0);
             }
             m_timeOut[number] += time;
-            if (m_timeOut[number] >= lbl_8027D730 && fn_8019EAC8(player)) {
+            if (m_timeOut[number] >= lbl_8027D730 && RespawnPlayer(player)) {
                 if (player == m_vexx)
                     m_shadow->SetRendered(1);
-                fn_8019EC60(player);
+                TakeAwayControlWhileFalling(player);
             }
         }
     }
 }
 
 // 0x8019C2AC (284 bytes): puts the player above a free platform.
-int CFallAwayGameReferee::fn_8019EAC8(CPlayerObject* player) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int CFallAwayGameReferee::RespawnPlayer(CPlayerObject* player) {
     int count = m_platformArena->m_platforms.size();
     for (int i = 0; i < count; i++) {
         ArenaPlatform& place = m_platformArena->m_platforms[i];
@@ -221,7 +222,7 @@ extern "C" {
 extern const char lbl_8027D670[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x8019C774 (40 bytes)
-void fn_8019C774(int construct, int priority) {
+void __sinit_FallAwayGameReferee_cpp(int construct, int priority) {
     if (priority == 65535 && construct)
         staticObject.m_value = 0;
 }
@@ -235,7 +236,8 @@ CActor* Make__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatformFPCcPCcPCc(con
 }
 
 // 0x8019C80C (72 bytes)
-CActor* fn_8019C80C(const char* name, const char* className, const char* geometry) { return new CTriggeredPlatform(name, className, geometry); }
+// Name INFERRED (not recovered): describes what the code does.
+CActor* Make__Q28MiniGame18CTriggeredPlatformFPCcPCcPCc(const char* name, const char* className, const char* geometry) { return new CTriggeredPlatform(name, className, geometry); }
 }
 
 // 0x8019C854 (128 bytes)
@@ -322,7 +324,7 @@ void CFallAwayPlatform::HandlePassengerDisembarks(CActor* passenger) {
         return;
     CActor::HandlePassengerDisembarks(passenger);
     if (passenger && passenger->HasKind(kCanPickUp) && m_givesPoint)
-        referee->fn_8019ED04(static_cast<CPlayerObject*>(passenger), 1);
+        referee->AddToScore(static_cast<CPlayerObject*>(passenger), 1);
 }
 
 // 0x8019CC80 (60 bytes)
@@ -334,12 +336,15 @@ void CFallAwayPlatform::HandlePassengerEmbarks(CActor* passenger) {
 }
 
 // 0x8019CCBC (60 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 CTriggeredPlatform::CTriggeredPlatform(const char* name, const char* className, const char* geometry) : CActor(name, className, geometry) {}
 
 // 0x8019CCF8 (48 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 CTriggeredPlatform::~CTriggeredPlatform() {}
 
 // 0x8019CD28 (120 bytes): after a player has touched it, players pass through it.
+// Name INFERRED (not recovered): describes what the code does.
 int CTriggeredPlatform::HandleCollisionFromActor(CActor& other, const CCollision& collision) {
     if (other.HasKind(kCanPickUp)) {
         if (Absolute(m_position.y - other.m_position.y) < 0.3f)
@@ -351,4 +356,4 @@ int CTriggeredPlatform::HandleCollisionFromActor(CActor& other, const CCollision
 }
 
 // 0x8019CDA0 (44 bytes): the static initializer
-extern "C" void fn_8019CDA0() { fn_8019C774(1, 65535); }
+extern "C" void _GLOBAL__I_FallAwayGameReferee_cpp() { __sinit_FallAwayGameReferee_cpp(1, 65535); }

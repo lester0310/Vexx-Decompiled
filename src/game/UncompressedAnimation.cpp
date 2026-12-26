@@ -33,7 +33,7 @@ static inline int reserveEntry(AnimationCache* cache) {
     }
     if (slot == -1) {
         if (cache->count < cache->capacity) slot = cache->count++;
-        else slot = fn_800FDA48(cache);
+        else slot = ReleaseOldestBlock__Q221UncompressedAnimation6CCacheFv(cache);
     }
     return slot;
 }
@@ -106,7 +106,8 @@ CacheManager* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(
 AnimationCache* __ct__Q221UncompressedAnimation6CCacheFUiUi(AnimationCache*, unsigned, unsigned);
 void __dt__Q221UncompressedAnimation6CCacheFv(AnimationCache*, int);
 
-int fn_800FDA48(AnimationCache* cache) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int ReleaseOldestBlock__Q221UncompressedAnimation6CCacheFv(AnimationCache* cache) {
     // Retail assumes there is an occupied entry with a stamp below the limit.
     CacheEntry* entry = cache->entries;
     unsigned oldest = 0x40000000;
@@ -125,7 +126,8 @@ int fn_800FDA48(AnimationCache* cache) {
     return victim;
 }
 
-void fn_800FDB70(AnimationCache* cache) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void Flush__Q221UncompressedAnimation6CCacheFv(AnimationCache* cache) {
     cache->releaseBlocks();
     for (unsigned i = 0; i < cache->capacity; ++i)
         cache->entries[i] = CacheEntry();
@@ -145,8 +147,9 @@ void Install__21UncompressedAnimationFUiUi(unsigned capacity, unsigned bytes) {
         static_cast<AnimationCache*>(__nw__FUi(sizeof(AnimationCache))), capacity, bytes);
 }
 
-void fn_800FDD00() {
-    fn_800FDB70(lbl_802A6348);
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void Flush__21UncompressedAnimationFv() {
+    Flush__Q221UncompressedAnimation6CCacheFv(lbl_802A6348);
 }
 
 void Remove__21UncompressedAnimationFv() {
@@ -154,8 +157,9 @@ void Remove__21UncompressedAnimationFv() {
     lbl_802A6348 = 0;
 }
 
-void fn_800FDD6C(void*, AnimationCache* cache, unsigned) {
-    fn_800FDA48(cache);
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void FreeSomeMemoryCallback__21UncompressedAnimationFPvPvUi(void*, AnimationCache* cache, unsigned) {
+    ReleaseOldestBlock__Q221UncompressedAnimation6CCacheFv(cache);
 }
 
 AnimationCache* __ct__Q221UncompressedAnimation6CCacheFUiUi(
@@ -182,7 +186,7 @@ AnimationCache* __ct__Q221UncompressedAnimation6CCacheFUiUi(
     cache->entries = entries;
     cache->recent = entries;
     cache->manager = __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(
-        __nw__FUi(68), bytes, fn_800FDD6C, cache, false);
+        __nw__FUi(68), bytes, FreeSomeMemoryCallback__21UncompressedAnimationFPvPvUi, cache, false);
     return cache;
 }
 

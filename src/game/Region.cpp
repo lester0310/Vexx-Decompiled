@@ -18,7 +18,7 @@ vector3 UnitTangent__9CBasePathCFf(const CPath*, float);
 int GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3(const CPath*, float, vector3*, quaternion*, vector3*);
 int DoesDamageTo__16CDamageBehaviourCFRC6CActor(const CDamageBehaviour*, const CActor&);
 void Apply__16CDamageBehaviourFR6CActorR6CActorf(CDamageBehaviour*, CActor&, CActor&, float);
-const float& fn_0x8022DBB4(const float&, const float&);
+const float& min_f___5x_stdFRCfRCf(const float&, const float&);
 extern void* _g_Game;
 extern RegionStatistics RegionPointTests__18DebugEventCounters;
 
@@ -255,7 +255,7 @@ int CRegion::ApplyTo(CActor& actor, float seconds, vector3& gravity, float gravi
                 Clear(gravity);
             }
             if (m_drag > 0.0f && AreaOf(target) > 0.0f && HasFiniteMass(target)) {
-                float step = fn_0x8022DBB4(seconds, 1.0f / 60.0f);
+                float step = min_f___5x_stdFRCfRCf(seconds, 1.0f / 60.0f);
                 float speed = VelocityOf(target).Length();
                 float base = m_drag * 10.0f;
                 float slowing = AreaOf(target) * base * speed * speed;

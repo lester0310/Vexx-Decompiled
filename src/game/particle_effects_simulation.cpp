@@ -29,12 +29,12 @@ extern "C" {
 // Result check of the disc reads, empty in this build
 void fn_80220E60(const int&) {}
 
-void fn_80220E64(FileList* self, const OwnedFile& value) { self->push_back(value); }
+void push_back__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___FRCQ25x_std26owner_ptr_13CBufferedFile_(FileList* self, const OwnedFile& value) { self->push_back(value); }
 
-FileList::iterator fn_80220EFC(FileList* self) { return FileList::iterator(self->root.previous); }
+FileList::iterator rbegin__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___Fv(FileList* self) { return FileList::iterator(self->root.previous); }
 
 // Written out, because the inline push_back() orders the new links after the copy.
-void fn_80220F0C(RequestList* self, const ReadRequest& value) {
+void push_back__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__FRC13CAsyncRequest(RequestList* self, const ReadRequest& value) {
     RequestList::node* entry = RequestList::newNode();
     ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) ReadRequest(value);
     RequestList::link* position = &self->root;
@@ -46,11 +46,11 @@ void fn_80220F0C(RequestList* self, const ReadRequest& value) {
     ++self->count;
 }
 
-RequestList::iterator fn_80220FC0(RequestList* self) { return self->begin(); }
+RequestList::iterator begin__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__Fv(RequestList* self) { return self->begin(); }
 
-RequestList::iterator fn_80220FD0(RequestList* self, RequestList::iterator position) {
+RequestList::iterator erase__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__FQ35x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__8iterator(RequestList* self, RequestList::iterator position) {
     return self->eraseLink(position.position);
 }
 
-RequestList::iterator fn_80221080(RequestList* self) { return self->end(); }
+RequestList::iterator end__Q25x_std58list_13CAsyncRequest_Q25x_std26allocator_13CAsyncRequest__Fv(RequestList* self) { return self->end(); }
 }

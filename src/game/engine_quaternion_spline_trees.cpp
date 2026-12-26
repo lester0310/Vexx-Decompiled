@@ -378,12 +378,12 @@ void clear__Q25x_std6stringFv(void*);
 void x_free__FPv(void*);
 void UNREF__FRCi(const int&);
 void UNREF__FRCPCc(const char* const&);
-void fn_802330B4(WordTree*, WordTree::node*, WordTree::node*);
-void fn_8023348C(ShapeTree*, ShapeTree::node*, ShapeTree::node*);
-void fn_0x80233968(EffectTree*, EffectTree::node*, EffectTree::node*);
-void fn_80235918(WordTree*, WordTree::node*, WordTree::node*);
-void fn_80235CF0(WordTree*, WordTree::node*, WordTree::node*);
-void fn_80238A84(WordTree*, WordTree::node*, WordTree::node*);
+void insertNode__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__PQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__(WordTree*, WordTree::node*, WordTree::node*);
+void insertNode__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__PQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__(ShapeTree*, ShapeTree::node*, ShapeTree::node*);
+void insertNode__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__PQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__(EffectTree*, EffectTree::node*, EffectTree::node*);
+void insertNode__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__PQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__(WordTree*, WordTree::node*, WordTree::node*);
+void insertNode__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__PQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__(WordTree*, WordTree::node*, WordTree::node*);
+void insertNode__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__PQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__(WordTree*, WordTree::node*, WordTree::node*);
 void fn_8022696C(x_std::vector<Bytes392>*);
 void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(x_std::vector<Pair>*, unsigned int, unsigned int);
 void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<Pair>*, unsigned int, unsigned int);
@@ -398,15 +398,15 @@ Quaternion __ml__FRC10quaternionRC10quaternion(const Quaternion&, const Quaterni
 extern const char lbl_80266400[];
 int FindBuffer__24CParticleSystemMemoryMapFi(int*, int*);
 
-void fn_8022FFB0(x_std::vector<int>* self, int flags);
-void fn_8023004C(x_std::vector<int>* self, unsigned int count);
+void __dt__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(x_std::vector<int>* self, int flags);
+void reserve__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FUi(x_std::vector<int>* self, unsigned int count);
 void __dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(x_std::vector<int>* self, int flags);
 void insert__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FUiUiRCP17CPerformanceGroup(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value);
 void resize__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FUiP17CPerformanceGroup(x_std::vector<int>* self, unsigned int count, int value);
-x_std::vector<int>* fn_802305F8(x_std::vector<int>* self);
+x_std::vector<int>* __ct__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FRCQ25x_std26allocator_P12CPerformance_(x_std::vector<int>* self);
 void pop_back__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(x_std::vector<int>* self);
-void fn_80230630(x_std::vector<int>* self, const int& value);
-void fn_0x802306A0(x_std::vector<int>* self);
+void push_back__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FRCP12CPerformance(x_std::vector<int>* self, const int& value);
+void pop_back__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(x_std::vector<int>* self);
 int* find_Pi_i___5x_stdFPiPiRCi(int* first, int* last, const int& value);
 x_std::vector<int>* __ct__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FRCQ25x_std31allocator_P17CPerformanceGroup_(x_std::vector<int>* self);
 int* erase__Q25x_std32vector_i_Q25x_std12allocator_i__FPi(x_std::vector<int>* self, int* position);
@@ -424,93 +424,93 @@ void clear__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50
 x_std::vector<int>* __ct__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FRCQ25x_std39allocator_PQ215CPostProcessing7CEffect_(x_std::vector<int>* self);
 void clear__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__Fv(x_std::vector<float>* self);
 void push_back__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FRCPQ215CPostProcessing7CEffect(x_std::vector<int>* self, const int& value);
-int* fn_80230DCC(x_std::vector<int>* self, int* position);
+int* erase__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FPPQ215CPostProcessing7CEffect(x_std::vector<int>* self, int* position);
 void clear__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(x_std::vector<Bytes52>* self);
 void reserve__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FUi(x_std::vector<Bytes52>* self, unsigned int count);
 Bytes52* erase__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FPQ27CSounds10CSoundList(x_std::vector<Bytes52>* self, Bytes52* position);
 void push_back__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FRCQ27CSounds10CSoundList(x_std::vector<Bytes52>* self, const Bytes52& value);
-x_std::vector<int>* fn_802311F8(x_std::vector<int>* self);
+x_std::vector<int>* __ct__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FRCQ25x_std33allocator_Q27CSounds10CSoundList_(x_std::vector<int>* self);
 void __dt__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(x_std::vector<Bytes52>* self, int flags);
-void fn_8023128C(x_std::vector<int>* self, int flags);
+void __dt__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__Fv(x_std::vector<int>* self, int flags);
 void reserve__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FUi(x_std::vector<int>* self, unsigned int count);
 void push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCP10CTextGroup(x_std::vector<int>* self, const int& value);
-void fn_802314BC(char* first, char* last, const char& value);
+void fill_Pc_c___5x_stdFPcPcRCc(char* first, char* last, const char& value);
 x_std::vector<int>* __ct__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCQ25x_std24allocator_P10CTextGroup_(x_std::vector<int>* self);
-void fn_80231504(x_std::vector<int>* self);
+void pop_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__Fv(x_std::vector<int>* self);
 void __dt__12CScreenProxyFv(char* self, int flags);
 inline void raise(float& value, float low);
 PartShape* fn_802315B8(PartShape* self, const PartShape& other);
 void fn_80231700(TaskCounter* self);
-void fn_8023174C(Counters* self);
-void fn_802317CC(WordTree* self, WordTree::node* at);
-void fn_8023200C(ShapeTree* self, ShapeTree::node* at);
-void fn_8023284C(EffectTree* self, EffectTree::node* at);
-void fn_0x80233864(x_std::list<Bytes120>* self, x_std::list<Bytes120>::iterator position,
+void Reset__18CMemoryUnitManagerFv(Counters* self);
+void deleteFixup__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__(WordTree* self, WordTree::node* at);
+void deleteFixup__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__(ShapeTree* self, ShapeTree::node* at);
+void deleteFixup__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__(EffectTree* self, EffectTree::node* at);
+void insert__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FQ35x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__8iteratorQ35x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__14const_iteratorQ35x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__14const_iterator(x_std::list<Bytes120>* self, x_std::list<Bytes120>::iterator position,
         x_std::list<Bytes120>::iterator first, x_std::list<Bytes120>::iterator last);
-void fn_80233D40(void* self, int flags);
-void fn_80233DF4(void* self, int flags);
+void __dt__Q213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__Fv(void* self, int flags);
+void __dt__Q213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__Fv(void* self, int flags);
 void fn_0x80233EA8(EffectTree::node* self, int flags);
 WordTree::iterator begin__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(WordTree* self);
-WordTree::iterator fn_0x80233FA4(WordTree* self);
+WordTree::iterator end__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(WordTree* self);
 ShapeTree::iterator end__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv(ShapeTree* self);
-WordTree::iterator fn_80233FD4(WordTree* self, const x_std::StringHash& key, bool& exists);
-void* fn_80234084(void*, unsigned int size);
-WordTree::node* fn_802340C4(WordTree::node* self, const WordEntry& value);
-InsertResult* fn_802340F0(InsertResult* self, const WordTree::iterator& where, const bool& added);
-ShapeTree::iterator fn_80234110(ShapeTree* self, const x_std::StringHash& key, bool& exists);
-void* fn_802341C0(void*, unsigned int size);
-ShapeTree::node* fn_80234200(ShapeTree::node* self, const ShapeEntry& value);
-InsertResult* fn_80234278(InsertResult* self, const WordTree::iterator& where, const bool& added);
+WordTree::iterator find_nearest__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRC11CStringHashRb(WordTree* self, const x_std::StringHash& key, bool& exists);
+void* allocate_node__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FUi(void*, unsigned int size);
+WordTree::node* __ct__Q213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__FRCQ25x_std31pair_C11CStringHash_P8CPartDef_(WordTree::node* self, const WordEntry& value);
+InsertResult* make_pair_Q313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iterator_b___5x_stdFRCQ313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added);
+ShapeTree::iterator find_nearest__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHashRb(ShapeTree* self, const x_std::StringHash& key, bool& exists);
+void* allocate_node__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FUi(void*, unsigned int size);
+ShapeTree::node* __ct__Q213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__FRCQ25x_std30pair_C11CStringHash_8CEmitDef_(ShapeTree::node* self, const ShapeEntry& value);
+InsertResult* make_pair_Q313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iterator_b___5x_stdFRCQ313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added);
 void* __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__(void* data, void* source);
 void __dt__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(void* data, int flags);
 EffectTree::iterator find_nearest__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRC11CStringHashRb(EffectTree* self, const x_std::StringHash& key, bool& exists);
 void* x_allocate_char__Q25x_std19allocator_7CEffect_FUi(void*, unsigned int size);
 EffectTree::node* __ct__Q213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__FRCQ25x_std29pair_C11CStringHash_7CEffect_(EffectTree::node* self, const EffectEntry& value);
 InsertResult* make_pair_Q313x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__8iterator_b___5x_stdFRCQ313x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added);
-WordTree* fn_80234544(WordTree* self, const x_std::tree_allocator& source);
-ShapeTree* fn_802345DC(ShapeTree* self, const x_std::tree_allocator& source);
-EffectTree* fn_80234674(EffectTree* self, const x_std::tree_allocator& source);
+WordTree* __ct__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRCQ25x_std19less_11CStringHash_RCQ25x_std21allocator_P8CPartDef_(WordTree* self, const x_std::tree_allocator& source);
+ShapeTree* __ct__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRCQ25x_std19less_11CStringHash_RCQ25x_std20allocator_8CEmitDef_(ShapeTree* self, const x_std::tree_allocator& source);
+EffectTree* __ct__Q25x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRCQ25x_std19less_11CStringHash_RCQ25x_std19allocator_7CEffect_(EffectTree* self, const x_std::tree_allocator& source);
 WordTree::iterator find__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRC11CStringHash(WordTree* self, const x_std::StringHash& key);
-ShapeTree::iterator fn_80234780(ShapeTree* self, const x_std::StringHash& key);
+ShapeTree::iterator find__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHash(ShapeTree* self, const x_std::StringHash& key);
 EffectTree::iterator find__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRC11CStringHash(EffectTree* self, const x_std::StringHash& key);
 EffectTree::iterator end__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv(EffectTree* self);
-bool fn_80234880(const int* self, int mask);
-void fn_80234898(WordTree* self, WordTree::node* at);
-void fn_802350D8(WordTree* self, WordTree::node* at);
-WordTree::iterator fn_802360C8(WordTree* self, const x_std::StringHash& key);
-void fn_8023614C(int* self, int mask, int on);
-void fn_80236174(int* self, int mask, int on);
-void fn_8023619C(void* self, int flags);
-void fn_802361C4(void* self, int flags);
+bool IsSet__8CEmitDefCFi(const int* self, int mask);
+void deleteFixup__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__(WordTree* self, WordTree::node* at);
+void deleteFixup__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__(WordTree* self, WordTree::node* at);
+WordTree::iterator find__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__CFRC11CStringHash(WordTree* self, const x_std::StringHash& key);
+void SetFlag__8CPartDefFii(int* self, int mask, int on);
+void SetFlag__8CEmitDefFii(int* self, int mask, int on);
+void __dt__Q213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__Fv(void* self, int flags);
+void __dt__Q213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__Fv(void* self, int flags);
 WordTree::iterator CPartDef__GetPhyRandVelocity(WordTree* self);
-WordTree::iterator fn_80236290(WordTree* self);
-WordTree::iterator fn_802362A8(WordTree* self, const x_std::StringHash& key, bool& exists);
-void* fn_80236358(void*, unsigned int size);
-WordTree::node* fn_80236398(WordTree::node* self, const WordEntry& value);
-InsertResult* fn_802363C4(InsertResult* self, const WordTree::iterator& where, const bool& added);
-WordTree::iterator fn_802363E4(WordTree* self, const x_std::StringHash& key);
-WordTree::iterator fn_80236458(WordTree* self, const x_std::StringHash& key, bool& exists);
-void* fn_80236508(void*, unsigned int size);
-WordTree::node* fn_80236548(WordTree::node* self, const WordEntry& value);
-InsertResult* fn_80236574(InsertResult* self, const WordTree::iterator& where, const bool& added);
-WordTree::iterator fn_80236594(WordTree* self);
-WordTree* fn_802365C8(WordTree* self, const x_std::tree_allocator& source);
-WordTree* fn_80236660(WordTree* self, const x_std::tree_allocator& source);
+WordTree::iterator end__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv(WordTree* self);
+WordTree::iterator find_nearest__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FRC11CStringHashRb(WordTree* self, const x_std::StringHash& key, bool& exists);
+void* allocate_node__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FUi(void*, unsigned int size);
+WordTree::node* __ct__Q213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__FRCQ25x_std22pair_C11CStringHash_i_(WordTree::node* self, const WordEntry& value);
+InsertResult* make_pair_Q313x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added);
+WordTree::iterator find__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRC11CStringHash(WordTree* self, const x_std::StringHash& key);
+WordTree::iterator find_nearest__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRC11CStringHashRb(WordTree* self, const x_std::StringHash& key, bool& exists);
+void* allocate_node__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FUi(void*, unsigned int size);
+WordTree::node* __ct__Q213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__FRCQ25x_std32pair_C11CStringHash_P9CGeometry_(WordTree::node* self, const WordEntry& value);
+InsertResult* make_pair_Q313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iterator_b___5x_stdFRCQ313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added);
+WordTree::iterator end__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__CFv(WordTree* self);
+WordTree* __ct__Q25x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FRCQ25x_std19less_11CStringHash_RCQ25x_std12allocator_i_(WordTree* self, const x_std::tree_allocator& source);
+WordTree* __ct__Q25x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRCQ25x_std19less_11CStringHash_RCQ25x_std22allocator_P9CGeometry_(WordTree* self, const x_std::tree_allocator& source);
 void __dt__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(void* data, int flags);
 unsigned int CPartDef__GetAlign(const x_std::list<int>* self);
-void fn_802367A8(x_std::list<int>* self);
-void fn_8023681C(x_std::list<Bytes64>* self, const Bytes64& value);
+void pop_back__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(x_std::list<int>* self);
+void push_front__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__FRC7matrix4(x_std::list<Bytes64>* self, const Bytes64& value);
 ListHeader* __ct__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__FRCQ25x_std19allocator_7matrix4_(ListHeader* self);
-x_std::list<int>::iterator fn_80236944(x_std::list<int>* self);
-x_std::list<int>::iterator fn_80236954(x_std::list<int>* self);
-void fn_80236960(x_std::list<int>* self, const int& value);
+x_std::list<int>::iterator begin__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(x_std::list<int>* self);
+x_std::list<int>::iterator end__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(x_std::list<int>* self);
+void push_back__Q25x_std30list_i_Q25x_std12allocator_i__FRCi(x_std::list<int>* self, const int& value);
 x_std::list<int>::iterator begin__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(x_std::list<int>* self);
 void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(MemoryMap* self);
 void clear__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(x_std::vector<Bytes120>* self);
 void __dt__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__Fv(x_std::vector<Pair>* self, int flags);
-void fn_80236CBC(x_std::vector<Bytes120>* self, unsigned int index, unsigned int count, const Bytes120& value);
-void fn_802372A8(x_std::vector<Bytes120>* self, unsigned int count, const Bytes120& value);
-void fn_80237330(x_std::vector<Pair>* self, unsigned int count);
+void insert__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FUiUiRC15CRenderParticle(x_std::vector<Bytes120>* self, unsigned int index, unsigned int count, const Bytes120& value);
+void resize__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FUi15CRenderParticle(x_std::vector<Bytes120>* self, unsigned int count, const Bytes120& value);
+void reserve__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUi(x_std::vector<Pair>* self, unsigned int count);
 void insert__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiUiRCQ220CRenderParticleTable14IndexTableType(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value);
 void resize__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiQ220CRenderParticleTable14IndexTableType(x_std::vector<Pair>* self, unsigned int count, const Pair& source);
 Pair* CRenderParticleTable__SearchForAlternateHashPosition(RenderTable* self, Pair* down);
@@ -524,17 +524,17 @@ void __dt__Q25x_std30list_i_Q25x_std12allocator_i__Fv(x_std::list<int>* self, in
 x_std::vector<int>* __ct__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FRCQ25x_std51allocator_Q220CRenderParticleTable14IndexTableType_(x_std::vector<int>* self);
 void fn_80237B50(x_std::vector<Bytes392>* self, unsigned int index, unsigned int count, const Bytes392& value);
 void fn_802381BC(x_std::vector<Bytes392>* self, unsigned int count, const Bytes392& value);
-void fn_80238244(WordTree* self, WordTree::node* at);
-void fn_80238E5C(void* self, int flags);
-WordTree* fn_80238E84(WordTree* self, const x_std::tree_allocator& source);
+void deleteFixup__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__(WordTree* self, WordTree::node* at);
+void __dt__Q213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__Fv(void* self, int flags);
+WordTree* __ct__Q25x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCQ25x_std14less_P6CLevel_RCQ25x_std12allocator_i_(WordTree* self, const x_std::tree_allocator& source);
 x_std::list<int>::iterator begin__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(x_std::list<int>* self);
 x_std::list<int>::iterator end__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(x_std::list<int>* self);
-void fn_80238F38(x_std::list<int>* self, const int& value);
-WordTree::iterator fn_80238FC8(WordTree* self, const x_std::StringHash& key);
-WordTree::iterator fn_8023903C(WordTree* self);
-WordTree::iterator fn_80239054(WordTree* self, const x_std::StringHash& key, bool& exists);
-WordTree::node* fn_80239104(WordTree::node* self, const WordEntry& value);
-InsertResult* fn_80239130(InsertResult* self, const WordTree::iterator& where, const bool& added);
+void push_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCP17CSwooshDefinition(x_std::list<int>* self, const int& value);
+WordTree::iterator find__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCP6CLevel(WordTree* self, const x_std::StringHash& key);
+WordTree::iterator end__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv(WordTree* self);
+WordTree::iterator find_nearest__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCP6CLevelRb(WordTree* self, const x_std::StringHash& key, bool& exists);
+WordTree::node* __ct__Q213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__FRCQ25x_std17pair_CP6CLevel_i_(WordTree::node* self, const WordEntry& value);
+InsertResult* make_pair_Q313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added);
 ListHeader* __ct__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCQ25x_std31allocator_P17CSwooshDefinition_(ListHeader* self);
 bool empty__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__CFv(const x_std::list<int>* self);
 void pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(x_std::list<int>* self);
@@ -560,12 +560,12 @@ void __dt__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::lis
 int* front__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self);
 void push_back__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FRCP7CSwoosh(x_std::list<int>* self, const int& value);
 bool GetCallback__42TResourceManager_Q24Anim15CSkeletonStream_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
-void fn_802398E4(x_std::vector<ResourceEntry>* self);
-TableParts* fn_80239928(TableParts* self, void* loader, unsigned int count, void* receive);
+void clear__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__Fv(x_std::vector<ResourceEntry>* self);
+TableParts* __ct__42TResourceManager_Q24Anim15CSkeletonStream_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive);
 void __dt__42TResourceManager_Q24Anim15CSkeletonStream_Fv(TableParts* self, int flags);
 bool CPrecisePathFollower__IsEmpty(const x_std::list<int>* self);
-void fn_80239DF8(x_std::list<int>* self);
-void fn_80239E6C(x_std::list<int>* self, const int& value);
+void pop_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(x_std::list<int>* self);
+void push_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__FRCUi(x_std::list<int>* self, const int& value);
 int* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(x_std::list<int>* self);
 void SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
 void HandleObjectDeletion__42TResourceManager_Q24Anim15CSkeletonStream_FUi();
@@ -599,19 +599,19 @@ void FreeMemory__15CMainHeapMemMgrFUi(void*, void* block);
 int Defragment__15CMainHeapMemMgrFv();
 int LookUp__15CMainHeapMemMgrCFUi(void*, int size);
 void CMainHeapMemMgr__Report();
-void fn_8023B31C(BlockList* self, int flags);
+void __dt__17CAuxMemoryManagerFv(BlockList* self, int flags);
 void fn_8023B374(void*, void* to, const void* from, int size);
 void fn_8023B3A0(void*, void* to, const void* from, int size);
 void fn_8023B3CC(BlockPool* self, int flags);
-void fn_8023B468(void*, void* block);
-int fn_8023B48C();
-int fn_8023B494(void*, int size);
-void fn_8023B49C();
-int fn_8023B4C8(char* self, int size, const char* name, int line);
+void FreeMemory__25CMainHeapAuxMemoryManagerFUi(void*, void* block);
+int Defragment__25CMainHeapAuxMemoryManagerFv();
+int LookUp__25CMainHeapAuxMemoryManagerCFUi(void*, int size);
+void Report__25CMainHeapAuxMemoryManagerCFv();
+int AllocateMemory__25CMainHeapAuxMemoryManagerFUiPCci(char* self, int size, const char* name, int line);
 void fn_8023B54C(ResourceLoader* self);
 void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(x_std::list<int>* self, int flags);
 ListHeader* __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(ListHeader* self);
-void fn_8023B660(x_std::list<int>* self);
+void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(x_std::list<int>* self);
 x_std::vector<int>* fn_8023B6F4(x_std::vector<int>* self);
 void fn_8023B71C(x_std::vector<Pair>* self);
 void fn_8023B72C(x_std::vector<Pair>* self, const Pair& value);
@@ -619,18 +619,18 @@ LinkedList* fn_8023B7A4(LinkedList* self);
 void fn_8023B7BC(LinkedList* self, LinkedNode* node);
 void fn_8023B7F0(LinkedList* self, LinkedNode* node);
 void UNREF__FRC14CMemoryManager();
-void fn_8023B878();
+void UNREF__FRCPv();
 bool GetCallback__40TResourceManager_Q25Morph12CMorphStream_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
 TableParts* __ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive);
 void __dt__40TResourceManager_Q25Morph12CMorphStream_Fv(TableParts* self, int flags);
-void fn_8023BE10(SlotOwner* self, int flags);
-int* fn_8023BEDC(int* self);
-int* fn_8023BEE8(int* self);
+void __dt__Q25Morph12CMorphStreamFv(SlotOwner* self, int flags);
+int* __ct__11MorphPtr_i_Fv(int* self);
+int* __ct__12MorphPtr_Uc_Fv(int* self);
 void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
 void HandleObjectDeletion__40TResourceManager_Q25Morph12CMorphStream_FUi();
 int LoadAndParsePAKFile__40TResourceManager_Q25Morph12CMorphStream_FPcUiUi();
-void fn_8023BFB8(char** self, int flags);
-void fn_8023C004(char** self, int flags);
+void __dt__11MorphPtr_i_Fv(char** self, int flags);
+void __dt__12MorphPtr_Uc_Fv(char** self, int flags);
 void UNREF__FRCPc();
 Pair* erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FP26TResourceHandle_8x_bitmap_(x_std::vector<Pair>* self, Pair* position);
 Pair* erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(x_std::vector<Pair>* self, Pair* position);
@@ -668,16 +668,16 @@ void reserve__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMac
 void fn_8023E158(x_std::vector<ActorLink>* self, unsigned int count);
 ActorLink* erase__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FP17safe_ptr_6CActor_(x_std::vector<ActorLink>* self, ActorLink* position);
 void erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count);
-void fn_8023E4CC(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count, const TwoNames& value);
+void insert__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUiRC25CAnimationStreamFileNames(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count, const TwoNames& value);
 void __ct__10quaternionFRC7radian3(Quaternion* self, const Radian3& angles);
 
-void fn_8022FFB0(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8023004C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void __dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
@@ -699,17 +699,17 @@ void resize__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerfo
         self->erase(count, length - count);
 }
 
-x_std::vector<int>* fn_802305F8(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FRCQ25x_std26allocator_P12CPerformance_(x_std::vector<int>* self) { return self->init(); }
 
 void pop_back__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
-void fn_80230630(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FRCP12CPerformance(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_8023004C(self, self->size() + 1);
+        reserve__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FUi(self, self->size() + 1);
     self->append(value);
 }
 
-void fn_0x802306A0(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 int* find_Pi_i___5x_stdFPiPiRCi(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
@@ -779,7 +779,7 @@ void push_back__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocato
     self->append(value);
 }
 
-int* fn_80230DCC(x_std::vector<int>* self, int* position) { return self->erase(position); }
+int* erase__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FPPQ215CPostProcessing7CEffect(x_std::vector<int>* self, int* position) { return self->erase(position); }
 
 void clear__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(x_std::vector<Bytes52>* self) { self->clear(); }
 
@@ -793,7 +793,7 @@ void push_back__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27C
     self->append(value);
 }
 
-x_std::vector<int>* fn_802311F8(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FRCQ25x_std33allocator_Q27CSounds10CSoundList_(x_std::vector<int>* self) { return self->init(); }
 
 void __dt__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(x_std::vector<Bytes52>* self, int flags) {
     clear__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(self);
@@ -802,7 +802,7 @@ void __dt__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSound
         __builtin_delete(self);
 }
 
-void fn_8023128C(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -816,14 +816,15 @@ void push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup
     self->append(value);
 }
 
-void fn_802314BC(char* first, char* last, const char& value) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void fill_Pc_c___5x_stdFPcPcRCc(char* first, char* last, const char& value) {
     for (; first != last; ++first)
         *first = value;
 }
 
 x_std::vector<int>* __ct__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCQ25x_std24allocator_P10CTextGroup_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_80231504(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 void __dt__12CScreenProxyFv(char* self, int flags) {
     *reinterpret_cast<const char**>(self + 608) = __vt__12CScreenProxy;
@@ -838,7 +839,8 @@ inline void lower(float& value, float high) {
     if (value > high)
         value = high;
 }
-void fn_80231544(Vec3* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void ClampToUnit__7vector3Fv(Vec3* self) {
     float low = lbl_80262B14;
     raise(self->x, low);
     raise(self->y, low);
@@ -863,7 +865,8 @@ void fn_80231700(TaskCounter* self) {
     self->word20 = 0;
 }
 
-void fn_8023174C(Counters* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void Reset__18CMemoryUnitManagerFv(Counters* self) {
     self->word0 = 0;
     self->word260 = 0;
     self->word264 = 0;
@@ -877,55 +880,55 @@ void fn_8023174C(Counters* self) {
     self->names = 0;
 }
 
-void fn_802317CC(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
+void deleteFixup__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
 
-DEFINE_TREE_UNLINK(WordTree, fn_80231B84, fn_802317CC)
+DEFINE_TREE_UNLINK(WordTree, remove__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__RPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__, deleteFixup__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__)
 
-DEFINE_TREE_ERASE(WordTree, clear__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv, fn_80231B84)
+DEFINE_TREE_ERASE(WordTree, clear__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv, remove__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__RPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__)
 
 DEFINE_TREE_DESTROY(WordTree, __dt__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv, clear__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv)
 
-void fn_8023200C(ShapeTree* self, ShapeTree::node* at) { self->balanceErase(at); }
+void deleteFixup__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__(ShapeTree* self, ShapeTree::node* at) { self->balanceErase(at); }
 
-DEFINE_TREE_UNLINK(ShapeTree, fn_802323C4, fn_8023200C)
+DEFINE_TREE_UNLINK(ShapeTree, remove__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__RPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__, deleteFixup__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__)
 
-DEFINE_TREE_ERASE(ShapeTree, clear__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv, fn_802323C4)
+DEFINE_TREE_ERASE(ShapeTree, clear__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv, remove__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__RPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__)
 
 DEFINE_TREE_DESTROY(ShapeTree, __dt__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv, clear__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv)
 
-void fn_8023284C(EffectTree* self, EffectTree::node* at) { self->balanceErase(at); }
+void deleteFixup__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__(EffectTree* self, EffectTree::node* at) { self->balanceErase(at); }
 
-DEFINE_TREE_UNLINK(EffectTree, fn_80232C04, fn_8023284C)
+DEFINE_TREE_UNLINK(EffectTree, remove__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__RPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__, deleteFixup__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__)
 
-DEFINE_TREE_ERASE(EffectTree, fn_80232F24, fn_80232C04)
+DEFINE_TREE_ERASE(EffectTree, clear__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv, remove__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__RPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__)
 
-DEFINE_TREE_DESTROY(EffectTree, __dt__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv, fn_80232F24)
+DEFINE_TREE_DESTROY(EffectTree, __dt__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv, clear__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv)
 
-DEFINE_TREE_INSERT(WordTree, const x_std::StringHash, fn_802330B4)
+DEFINE_TREE_INSERT(WordTree, const x_std::StringHash, insertNode__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FPQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__PQ213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__)
 
-DEFINE_TREE_INSERT(ShapeTree, const x_std::StringHash, fn_8023348C)
+DEFINE_TREE_INSERT(ShapeTree, const x_std::StringHash, insertNode__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FPQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__PQ213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__)
 
-void fn_0x80233864(x_std::list<Bytes120>* self, x_std::list<Bytes120>::iterator position,
+void insert__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FQ35x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__8iteratorQ35x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__14const_iteratorQ35x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__14const_iterator(x_std::list<Bytes120>* self, x_std::list<Bytes120>::iterator position,
         x_std::list<Bytes120>::iterator first, x_std::list<Bytes120>::iterator last) {
     for (; first != last; ++first)
         self->insert(position, *first);
 }
 
-DEFINE_TREE_INSERT(EffectTree, const x_std::StringHash, fn_0x80233968)
+DEFINE_TREE_INSERT(EffectTree, const x_std::StringHash, insertNode__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FPQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__PQ213x_std_private50x_rb_node_Q25x_std29pair_C11CStringHash_7CEffect__)
 
-void fn_80233D40(void* self, int flags) {
+void __dt__Q213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__Fv(void* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }
 
-DEFINE_TREE_CLEAR(WordTree, fn_80233D68, clear__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv)
+DEFINE_TREE_CLEAR(WordTree, erase__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FQ313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iterator, clear__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv)
 
-void fn_80233DF4(void* self, int flags) {
+void __dt__Q213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__Fv(void* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }
 
-DEFINE_TREE_CLEAR(ShapeTree, fn_80233E1C, clear__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv)
+DEFINE_TREE_CLEAR(ShapeTree, erase__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FQ313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iterator, clear__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv)
 
 void fn_0x80233EA8(EffectTree::node* self, int flags) {
     self->~node();
@@ -933,47 +936,51 @@ void fn_0x80233EA8(EffectTree::node* self, int flags) {
         __builtin_delete(self);
 }
 
-DEFINE_TREE_CLEAR(EffectTree, fn_80233F00, fn_80232F24)
+DEFINE_TREE_CLEAR(EffectTree, erase__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FQ313x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__8iterator, clear__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv)
 
 WordTree::iterator begin__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(WordTree* self) { return self->begin(); }
 
-WordTree::iterator fn_0x80233FA4(WordTree* self) { return self->end(); }
+WordTree::iterator end__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(WordTree* self) { return self->end(); }
 
 ShapeTree::iterator end__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv(ShapeTree* self) { return self->end(); }
 
-WordTree::iterator fn_80233FD4(WordTree* self, const x_std::StringHash& key, bool& exists) {
+WordTree::iterator find_nearest__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRC11CStringHashRb(WordTree* self, const x_std::StringHash& key, bool& exists) {
     return self->findNearest(key, exists);
 }
 
-void* fn_80234084(void*, unsigned int size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* allocate_node__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FUi(void*, unsigned int size) {
     if (!x_std::x_std_allocator_function)
         return x_std_allocate(size);
     return x_std::x_std_allocator_function(size);
 }
 
-WordTree::node* fn_802340C4(WordTree::node* self, const WordEntry& value) {
+WordTree::node* __ct__Q213x_std_private52x_rb_node_Q25x_std31pair_C11CStringHash_P8CPartDef__FRCQ25x_std31pair_C11CStringHash_P8CPartDef_(WordTree::node* self, const WordEntry& value) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree::node(value);
 }
 
-InsertResult* fn_802340F0(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+InsertResult* make_pair_Q313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iterator_b___5x_stdFRCQ313x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
 
-ShapeTree::iterator fn_80234110(ShapeTree* self, const x_std::StringHash& key, bool& exists) {
+ShapeTree::iterator find_nearest__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHashRb(ShapeTree* self, const x_std::StringHash& key, bool& exists) {
     return self->findNearest(key, exists);
 }
 
-void* fn_802341C0(void*, unsigned int size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* allocate_node__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FUi(void*, unsigned int size) {
     if (!x_std::x_std_allocator_function)
         return x_std_allocate(size);
     return x_std::x_std_allocator_function(size);
 }
 
-ShapeTree::node* fn_80234200(ShapeTree::node* self, const ShapeEntry& value) {
+ShapeTree::node* __ct__Q213x_std_private51x_rb_node_Q25x_std30pair_C11CStringHash_8CEmitDef__FRCQ25x_std30pair_C11CStringHash_8CEmitDef_(ShapeTree::node* self, const ShapeEntry& value) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) ShapeTree::node(value);
 }
 
-InsertResult* fn_80234278(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+InsertResult* make_pair_Q313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iterator_b___5x_stdFRCQ313x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
 
@@ -981,7 +988,7 @@ void* __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ
     ListHeader* self = static_cast<ListHeader*>(data);
     x_std::list<Bytes120>* other = static_cast<x_std::list<Bytes120>*>(source);
     self->init();
-    fn_0x80233864(reinterpret_cast<x_std::list<Bytes120>*>(self),
+    insert__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FQ35x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__8iteratorQ35x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__14const_iteratorQ35x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__14const_iterator(reinterpret_cast<x_std::list<Bytes120>*>(self),
             reinterpret_cast<x_std::list<Bytes120>*>(self)->end(), other->begin(), other->end());
     return self;
 }
@@ -1011,15 +1018,15 @@ InsertResult* make_pair_Q313x_std_private225x_tree_11CStringHash_Q25x_std29pair_
     return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
 
-WordTree* fn_80234544(WordTree* self, const x_std::tree_allocator& source) {
+WordTree* __ct__Q25x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__FRCQ25x_std19less_11CStringHash_RCQ25x_std21allocator_P8CPartDef_(WordTree* self, const x_std::tree_allocator& source) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree(source);
 }
 
-ShapeTree* fn_802345DC(ShapeTree* self, const x_std::tree_allocator& source) {
+ShapeTree* __ct__Q25x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRCQ25x_std19less_11CStringHash_RCQ25x_std20allocator_8CEmitDef_(ShapeTree* self, const x_std::tree_allocator& source) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) ShapeTree(source);
 }
 
-EffectTree* fn_80234674(EffectTree* self, const x_std::tree_allocator& source) {
+EffectTree* __ct__Q25x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRCQ25x_std19less_11CStringHash_RCQ25x_std19allocator_7CEffect_(EffectTree* self, const x_std::tree_allocator& source) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) EffectTree(source);
 }
 
@@ -1027,7 +1034,7 @@ WordTree::iterator find__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair
     return self->find(key);
 }
 
-ShapeTree::iterator fn_80234780(ShapeTree* self, const x_std::StringHash& key) { return self->find(key); }
+ShapeTree::iterator find__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__FRC11CStringHash(ShapeTree* self, const x_std::StringHash& key) { return self->find(key); }
 
 EffectTree::iterator find__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__FRC11CStringHash(EffectTree* self, const x_std::StringHash& key) {
     return self->find(key);
@@ -1037,111 +1044,118 @@ EffectTree::iterator end__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pai
     return self->end();
 }
 
-bool fn_80234880(const int* self, int mask) { return (self[2] & mask) != 0; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+bool IsSet__8CEmitDefCFi(const int* self, int mask) { return (self[2] & mask) != 0; }
 
-void fn_80234898(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
+void deleteFixup__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
 
-DEFINE_TREE_UNLINK(WordTree, fn_80234C50, fn_80234898)
+DEFINE_TREE_UNLINK(WordTree, remove__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FRPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__RPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__, deleteFixup__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__)
 
-DEFINE_TREE_ERASE(WordTree, clear__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__Fv, fn_80234C50)
+DEFINE_TREE_ERASE(WordTree, clear__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__Fv, remove__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FRPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__RPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__)
 
 DEFINE_TREE_DESTROY(WordTree, __dt__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__Fv, clear__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__Fv)
 
-void fn_802350D8(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
+void deleteFixup__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
 
-DEFINE_TREE_UNLINK(WordTree, fn_80235490, fn_802350D8)
+DEFINE_TREE_UNLINK(WordTree, remove__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__RPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__, deleteFixup__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__)
 
-DEFINE_TREE_ERASE(WordTree, clear__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv, fn_80235490)
+DEFINE_TREE_ERASE(WordTree, clear__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv, remove__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__RPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__)
 
 DEFINE_TREE_DESTROY(WordTree, __dt__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv, clear__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv)
 
-DEFINE_TREE_INSERT(WordTree, const x_std::StringHash, fn_80235918)
+DEFINE_TREE_INSERT(WordTree, const x_std::StringHash, insertNode__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FPQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__PQ213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__)
 
-DEFINE_TREE_INSERT(WordTree, const x_std::StringHash, fn_80235CF0)
+DEFINE_TREE_INSERT(WordTree, const x_std::StringHash, insertNode__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FPQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__PQ213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__)
 
-WordTree::iterator fn_802360C8(WordTree* self, const x_std::StringHash& key) {
+WordTree::iterator find__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__CFRC11CStringHash(WordTree* self, const x_std::StringHash& key) {
     WordTree::outer_iterator found(self->lookUp(key));
     return found;
 }
 
-void fn_8023614C(int* self, int mask, int on) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetFlag__8CPartDefFii(int* self, int mask, int on) {
     if (on)
         self[0] |= mask;
     else
         self[0] &= ~mask;
 }
 
-void fn_80236174(int* self, int mask, int on) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetFlag__8CEmitDefFii(int* self, int mask, int on) {
     if (on)
         self[2] |= mask;
     else
         self[2] &= ~mask;
 }
 
-void fn_8023619C(void* self, int flags) {
+void __dt__Q213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__Fv(void* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_802361C4(void* self, int flags) {
+void __dt__Q213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__Fv(void* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }
 
-DEFINE_TREE_CLEAR(WordTree, fn_802361EC, clear__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv)
+DEFINE_TREE_CLEAR(WordTree, erase__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FQ313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iterator, clear__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv)
 
 WordTree::iterator CPartDef__GetPhyRandVelocity(WordTree* self) { return self->begin(); }
 
-WordTree::iterator fn_80236290(WordTree* self) { return self->end(); }
+WordTree::iterator end__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv(WordTree* self) { return self->end(); }
 
-WordTree::iterator fn_802362A8(WordTree* self, const x_std::StringHash& key, bool& exists) {
+WordTree::iterator find_nearest__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FRC11CStringHashRb(WordTree* self, const x_std::StringHash& key, bool& exists) {
     return self->findNearest(key, exists);
 }
 
-void* fn_80236358(void*, unsigned int size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* allocate_node__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FUi(void*, unsigned int size) {
     if (!x_std::x_std_allocator_function)
         return x_std_allocate(size);
     return x_std::x_std_allocator_function(size);
 }
 
-WordTree::node* fn_80236398(WordTree::node* self, const WordEntry& value) {
+WordTree::node* __ct__Q213x_std_private43x_rb_node_Q25x_std22pair_C11CStringHash_i__FRCQ25x_std22pair_C11CStringHash_i_(WordTree::node* self, const WordEntry& value) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree::node(value);
 }
 
-InsertResult* fn_802363C4(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+InsertResult* make_pair_Q313x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
 
-WordTree::iterator fn_802363E4(WordTree* self, const x_std::StringHash& key) { return self->find(key); }
+WordTree::iterator find__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRC11CStringHash(WordTree* self, const x_std::StringHash& key) { return self->find(key); }
 
-WordTree::iterator fn_80236458(WordTree* self, const x_std::StringHash& key, bool& exists) {
+WordTree::iterator find_nearest__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRC11CStringHashRb(WordTree* self, const x_std::StringHash& key, bool& exists) {
     return self->findNearest(key, exists);
 }
 
-void* fn_80236508(void*, unsigned int size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* allocate_node__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FUi(void*, unsigned int size) {
     if (!x_std::x_std_allocator_function)
         return x_std_allocate(size);
     return x_std::x_std_allocator_function(size);
 }
 
-WordTree::node* fn_80236548(WordTree::node* self, const WordEntry& value) {
+WordTree::node* __ct__Q213x_std_private53x_rb_node_Q25x_std32pair_C11CStringHash_P9CGeometry__FRCQ25x_std32pair_C11CStringHash_P9CGeometry_(WordTree::node* self, const WordEntry& value) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree::node(value);
 }
 
-InsertResult* fn_80236574(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+InsertResult* make_pair_Q313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iterator_b___5x_stdFRCQ313x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
 
-WordTree::iterator fn_80236594(WordTree* self) {
+WordTree::iterator end__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__CFv(WordTree* self) {
     WordTree::outer_iterator found = WordTree::iterator(self->past);
     return found;
 }
 
-WordTree* fn_802365C8(WordTree* self, const x_std::tree_allocator& source) {
+WordTree* __ct__Q25x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__FRCQ25x_std19less_11CStringHash_RCQ25x_std12allocator_i_(WordTree* self, const x_std::tree_allocator& source) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree(source);
 }
 
-WordTree* fn_80236660(WordTree* self, const x_std::tree_allocator& source) {
+WordTree* __ct__Q25x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__FRCQ25x_std19less_11CStringHash_RCQ25x_std22allocator_P9CGeometry_(WordTree* self, const x_std::tree_allocator& source) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree(source);
 }
 
@@ -1154,19 +1168,19 @@ void __dt__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(void* data, 
 
 unsigned int CPartDef__GetAlign(const x_std::list<int>* self) { return self->count; }
 
-void fn_802367A8(x_std::list<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(x_std::list<int>* self) { self->pop_back(); }
 
-void fn_8023681C(x_std::list<Bytes64>* self, const Bytes64& value) { self->push_front(value); }
+void push_front__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__FRC7matrix4(x_std::list<Bytes64>* self, const Bytes64& value) { self->push_front(value); }
 
 ListHeader* __ct__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__FRCQ25x_std19allocator_7matrix4_(ListHeader* self) {
     return self->init();
 }
 
-x_std::list<int>::iterator fn_80236944(x_std::list<int>* self) { return self->begin(); }
+x_std::list<int>::iterator begin__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(x_std::list<int>* self) { return self->begin(); }
 
-x_std::list<int>::iterator fn_80236954(x_std::list<int>* self) { return self->end(); }
+x_std::list<int>::iterator end__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv(x_std::list<int>* self) { return self->end(); }
 
-void fn_80236960(x_std::list<int>* self, const int& value) { self->push_back(value); }
+void push_back__Q25x_std30list_i_Q25x_std12allocator_i__FRCi(x_std::list<int>* self, const int& value) { self->push_back(value); }
 
 x_std::list<int>::iterator begin__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(x_std::list<int>* self) {
     return self->begin();
@@ -1202,21 +1216,22 @@ void __dt__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51
         __builtin_delete(self);
 }
 
-void fn_80236CBC(x_std::vector<Bytes120>* self, unsigned int index, unsigned int count, const Bytes120& value) {
+void insert__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FUiUiRC15CRenderParticle(x_std::vector<Bytes120>* self, unsigned int index, unsigned int count, const Bytes120& value) {
     self->insert(index, count, value);
 }
 
-void fn_802372A8(x_std::vector<Bytes120>* self, unsigned int count, const Bytes120& value) {
+void resize__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FUi15CRenderParticle(x_std::vector<Bytes120>* self, unsigned int count, const Bytes120& value) {
     unsigned int length = self->size();
     if (count == 0)
         clear__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(self);
     else if (count > length)
-        fn_80236CBC(self, length, count - length, value);
+        insert__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FUiUiRC15CRenderParticle(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
 
-void fn_80237330(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void reserve__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUi(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
 
 void insert__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiUiRCQ220CRenderParticleTable14IndexTableType(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value) {
     self->insert(index, count, value);
@@ -1294,22 +1309,22 @@ void fn_802381BC(x_std::vector<Bytes392>* self, unsigned int count, const Bytes3
         self->erase(count, length - count);
 }
 
-void fn_80238244(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
+void deleteFixup__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__(WordTree* self, WordTree::node* at) { self->balanceErase(at); }
 
-DEFINE_TREE_UNLINK(WordTree, fn_802385FC, fn_80238244)
+DEFINE_TREE_UNLINK(WordTree, remove__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__RPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__, deleteFixup__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__)
 
-DEFINE_TREE_ERASE(WordTree, clear__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv, fn_802385FC)
+DEFINE_TREE_ERASE(WordTree, clear__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv, remove__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__RPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__)
 
 DEFINE_TREE_DESTROY(WordTree, __dt__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv, clear__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv)
 
-DEFINE_TREE_INSERT(WordTree, const x_std::StringHash&, fn_80238A84)
+DEFINE_TREE_INSERT(WordTree, const x_std::StringHash&, insertNode__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FPQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__PQ213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__)
 
-void fn_80238E5C(void* self, int flags) {
+void __dt__Q213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__Fv(void* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }
 
-WordTree* fn_80238E84(WordTree* self, const x_std::tree_allocator& source) {
+WordTree* __ct__Q25x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCQ25x_std14less_P6CLevel_RCQ25x_std12allocator_i_(WordTree* self, const x_std::tree_allocator& source) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree(source);
 }
 
@@ -1317,21 +1332,22 @@ x_std::list<int>::iterator begin__Q25x_std68list_P17CSwooshDefinition_Q25x_std31
 
 x_std::list<int>::iterator end__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(x_std::list<int>* self) { return self->end(); }
 
-void fn_80238F38(x_std::list<int>* self, const int& value) { self->push_front(value); }
+void push_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCP17CSwooshDefinition(x_std::list<int>* self, const int& value) { self->push_front(value); }
 
-WordTree::iterator fn_80238FC8(WordTree* self, const x_std::StringHash& key) { return self->find(key); }
+WordTree::iterator find__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCP6CLevel(WordTree* self, const x_std::StringHash& key) { return self->find(key); }
 
-WordTree::iterator fn_8023903C(WordTree* self) { return self->end(); }
+WordTree::iterator end__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv(WordTree* self) { return self->end(); }
 
-WordTree::iterator fn_80239054(WordTree* self, const x_std::StringHash& key, bool& exists) {
+WordTree::iterator find_nearest__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__FRCP6CLevelRb(WordTree* self, const x_std::StringHash& key, bool& exists) {
     return self->findNearest(key, exists);
 }
 
-WordTree::node* fn_80239104(WordTree::node* self, const WordEntry& value) {
+WordTree::node* __ct__Q213x_std_private38x_rb_node_Q25x_std17pair_CP6CLevel_i__FRCQ25x_std17pair_CP6CLevel_i_(WordTree::node* self, const WordEntry& value) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) WordTree::node(value);
 }
 
-InsertResult* fn_80239130(InsertResult* self, const WordTree::iterator& where, const bool& added) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+InsertResult* make_pair_Q313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iterator_b___5x_stdFRCQ313x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__8iteratorRCb(InsertResult* self, const WordTree::iterator& where, const bool& added) {
     return new (reinterpret_cast<x_std::InPlace*>(self)) InsertResult(where, added);
 }
 
@@ -1424,12 +1440,12 @@ bool GetCallback__42TResourceManager_Q24Anim15CSkeletonStream_FUiPPFPv_vPPv(Reso
     return true;
 }
 
-void fn_802398E4(x_std::vector<ResourceEntry>* self) { self->clear(); }
+void clear__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__Fv(x_std::vector<ResourceEntry>* self) { self->clear(); }
 
-TableParts* fn_80239928(TableParts* self, void* loader, unsigned int count, void* receive) {
+TableParts* __ct__42TResourceManager_Q24Anim15CSkeletonStream_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive) {
     self->table = __vt__42TResourceManager_Q24Anim15CSkeletonStream_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
-    fn_80228648(&self->entries, count);
+    reserve__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__FUi(&self->entries, count);
     emptyFront(&self->requests);
     self->word48 = 0;
     emptyFront(&self->paks);
@@ -1454,7 +1470,7 @@ void __dt__42TResourceManager_Q24Anim15CSkeletonStream_Fv(TableParts* self, int 
     }
     self->requests.clear();
     self->paks.clear();
-    fn_802398E4(&self->entries);
+    clear__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__Fv(&self->entries);
     x_std::deallocate(self->entries.first);
     if (flags & 1)
         __builtin_delete(self);
@@ -1462,9 +1478,9 @@ void __dt__42TResourceManager_Q24Anim15CSkeletonStream_Fv(TableParts* self, int 
 
 bool CPrecisePathFollower__IsEmpty(const x_std::list<int>* self) { return self->count == 0; }
 
-void fn_80239DF8(x_std::list<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(x_std::list<int>* self) { self->pop_back(); }
 
-void fn_80239E6C(x_std::list<int>* self, const int& value) { self->push_back(value); }
+void push_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__FRCUi(x_std::list<int>* self, const int& value) { self->push_back(value); }
 
 int* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(x_std::list<int>* self) {
     return &static_cast<x_std::list<int>::node*>(static_cast<void*>(self->root.previous))->value;
@@ -1497,7 +1513,7 @@ void _RegisterPAKResource__42TResourceManager_Q24Anim15CSkeletonStream_FUiPQ24An
     entry.pak = pak;
     if (index == -1) {
         if (self->entries.capacity <= self->entries.last)
-            fn_80228648(&self->entries, self->entries.size() + 1);
+            reserve__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__FUi(&self->entries, self->entries.size() + 1);
         self->entries.append(entry);
     } else {
         self->At(index) = entry;
@@ -1525,7 +1541,7 @@ bool GetCallback__38TResourceManager_18CGeometryResources_FUiPPFPv_vPPv(Resource
 TableParts* __ct__38TResourceManager_18CGeometryResources_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive) {
     self->table = __vt__38TResourceManager_18CGeometryResources_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
-    fn_80228648(&self->entries, count);
+    reserve__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__FUi(&self->entries, count);
     emptyFront(&self->requests);
     self->word48 = 0;
     emptyFront(&self->paks);
@@ -1550,7 +1566,7 @@ void __dt__38TResourceManager_18CGeometryResources_Fv(TableParts* self, int flag
     }
     self->requests.clear();
     self->paks.clear();
-    fn_802398E4(&self->entries);
+    clear__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__Fv(&self->entries);
     x_std::deallocate(self->entries.first);
     if (flags & 1)
         __builtin_delete(self);
@@ -1648,7 +1664,7 @@ void fn_8023B050(x_std::vector<Pair>* self, unsigned int count) { self->reserve(
 
 void __dt__14CMemoryManagerFv(BlockList* self, int flags) {
     self->table = reinterpret_cast<int>(__vt__14CMemoryManager);
-    fn_8023B660(self);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1)
         __builtin_delete(self);
@@ -1658,7 +1674,7 @@ void __dt__15CMainHeapMemMgrFv(BlockList* self, int flags) {
     self->table = reinterpret_cast<int>(__vt__14CMemoryManager);
     self->retry = 0;
     self->argument = 0;
-    fn_8023B660(self);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1)
         __builtin_delete(self);
@@ -1685,9 +1701,9 @@ int LookUp__15CMainHeapMemMgrCFUi(void*, int size) { return size; }
 
 void CMainHeapMemMgr__Report() { x_printf__FPCce(lbl_8026644C); }
 
-void fn_8023B31C(BlockList* self, int flags) {
+void __dt__17CAuxMemoryManagerFv(BlockList* self, int flags) {
     self->table = reinterpret_cast<int>(__vt__14CMemoryManager);
-    fn_8023B660(self);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1)
         __builtin_delete(self);
@@ -1704,24 +1720,29 @@ void fn_8023B3CC(BlockPool* self, int flags) {
     large->table = reinterpret_cast<int>(__vt__14CMemoryManager);
     large->retry = 0;
     large->argument = 0;
-    fn_8023B660(large);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(large);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(large, 2);
     self->table = reinterpret_cast<int>(__vt__14CMemoryManager);
-    fn_8023B660(self);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8023B468(void*, void* block) { x_free__FPv(block); }
+// Name INFERRED (not recovered): describes what the code does.
+void FreeMemory__25CMainHeapAuxMemoryManagerFUi(void*, void* block) { x_free__FPv(block); }
 
-int fn_8023B48C() { return 0; }
+// Name INFERRED (not recovered): describes what the code does.
+int Defragment__25CMainHeapAuxMemoryManagerFv() { return 0; }
 
-int fn_8023B494(void*, int size) { return size; }
+// Name INFERRED (not recovered): describes what the code does.
+int LookUp__25CMainHeapAuxMemoryManagerCFUi(void*, int size) { return size; }
 
-void fn_8023B49C() { x_printf__FPCce(lbl_8026644C); }
+// Name INFERRED (not recovered): describes what the code does.
+void Report__25CMainHeapAuxMemoryManagerCFv() { x_printf__FPCce(lbl_8026644C); }
 
-int fn_8023B4C8(char* self, int size, const char* name, int line) {
+// Name INFERRED (not recovered): describes what the code does.
+int AllocateMemory__25CMainHeapAuxMemoryManagerFUiPCci(char* self, int size, const char* name, int line) {
     BlockList* list = reinterpret_cast<BlockList*>(self + 24);
     UNREF__FRCi(line);
     UNREF__FRCPCc(name);
@@ -1745,7 +1766,7 @@ void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(x_std::list<int>* self, 
 
 ListHeader* __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(ListHeader* self) { return self->init(); }
 
-void fn_8023B660(x_std::list<int>* self) {
+void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(x_std::list<int>* self) {
     while (self->count != 0)
         self->pop_back();
 }
@@ -1798,7 +1819,8 @@ void fn_8023B7F0(LinkedList* self, LinkedNode* node) {
 
 void UNREF__FRC14CMemoryManager() {}
 
-void fn_8023B878() {}
+// Name INFERRED (not recovered): describes what the code does.
+void UNREF__FRCPv() {}
 
 bool GetCallback__40TResourceManager_Q25Morph12CMorphStream_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
     RequestIterator it = findRequest(self->requests.root.next, &self->requests.root, index);
@@ -1813,7 +1835,7 @@ bool GetCallback__40TResourceManager_Q25Morph12CMorphStream_FUiPPFPv_vPPv(Resour
 TableParts* __ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive) {
     self->table = __vt__40TResourceManager_Q25Morph12CMorphStream_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
-    fn_80228648(&self->entries, count);
+    reserve__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__FUi(&self->entries, count);
     emptyFront(&self->requests);
     self->word48 = 0;
     emptyFront(&self->paks);
@@ -1838,30 +1860,31 @@ void __dt__40TResourceManager_Q25Morph12CMorphStream_Fv(TableParts* self, int fl
     }
     self->requests.clear();
     self->paks.clear();
-    fn_802398E4(&self->entries);
+    clear__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__Fv(&self->entries);
     x_std::deallocate(self->entries.first);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8023BE10(SlotOwner* self, int flags) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void __dt__Q25Morph12CMorphStreamFv(SlotOwner* self, int flags) {
     self->table = lbl_802AA9C8;
     delete[] self->data;
     self->data = 0;
     delete[] self->slots;
     self->slots = 0;
-    fn_8023C004(&self->array32, 2);
-    fn_8023BFB8(&self->array28, 2);
+    __dt__12MorphPtr_Uc_Fv(&self->array32, 2);
+    __dt__11MorphPtr_i_Fv(&self->array28, 2);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-int* fn_8023BEDC(int* self) {
+int* __ct__11MorphPtr_i_Fv(int* self) {
     *self = 0;
     return self;
 }
 
-int* fn_8023BEE8(int* self) {
+int* __ct__12MorphPtr_Uc_Fv(int* self) {
     *self = 0;
     return self;
 }
@@ -1882,13 +1905,13 @@ void HandleObjectDeletion__40TResourceManager_Q25Morph12CMorphStream_FUi() {}
 
 int LoadAndParsePAKFile__40TResourceManager_Q25Morph12CMorphStream_FPcUiUi() { return 0; }
 
-void fn_8023BFB8(char** self, int flags) {
+void __dt__11MorphPtr_i_Fv(char** self, int flags) {
     delete[] *self;
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8023C004(char** self, int flags) {
+void __dt__12MorphPtr_Uc_Fv(char** self, int flags) {
     delete[] *self;
     if (flags & 1)
         __builtin_delete(self);
@@ -1924,7 +1947,7 @@ bool GetCallback__27TResourceManager_8x_bitmap_FUiPPFPv_vPPv(ResourceTable* self
 TableParts* __ct__27TResourceManager_8x_bitmap_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive) {
     self->table = __vt__27TResourceManager_8x_bitmap_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
-    fn_80228648(&self->entries, count);
+    reserve__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__FUi(&self->entries, count);
     emptyFront(&self->requests);
     self->word48 = 0;
     emptyFront(&self->paks);
@@ -1949,7 +1972,7 @@ void __dt__27TResourceManager_8x_bitmap_Fv(TableParts* self, int flags) {
     }
     self->requests.clear();
     self->paks.clear();
-    fn_802398E4(&self->entries);
+    clear__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__Fv(&self->entries);
     x_std::deallocate(self->entries.first);
     if (flags & 1)
         __builtin_delete(self);
@@ -1982,7 +2005,7 @@ void _RegisterPAKResource__27TResourceManager_8x_bitmap_FUiP8x_bitmapP12CPAKFile
     entry.pak = pak;
     if (index == -1) {
         if (self->entries.capacity <= self->entries.last)
-            fn_80228648(&self->entries, self->entries.size() + 1);
+            reserve__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__FUi(&self->entries, self->entries.size() + 1);
         self->entries.append(entry);
     } else {
         self->At(index) = entry;
@@ -2151,7 +2174,7 @@ ActorLink* erase__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17saf
 
 void erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-void fn_8023E4CC(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count, const TwoNames& value) {
+void insert__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUiRC25CAnimationStreamFileNames(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count, const TwoNames& value) {
     self->insert(index, count, value);
 }
 

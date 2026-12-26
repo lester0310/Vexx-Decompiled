@@ -56,7 +56,7 @@ void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(Vec3* velocity, const
 void HandleSpawnedActor__6CActorFR6CActor(ActorBase*, ActorBase*);
 float WorldYawTo__6CActorCFff(const ActorBase*, float x, float z);
 void AdvanceAttackMode__9CCreatureFf(Creature*, float);
-void fn_801CC948(int, unsigned short);
+void __sinit_Creature_cpp(int, unsigned short);
 void EnterDieMode__9CCreatureFv(Creature*);
 CSimpleAnimations* __ct__17CSimpleAnimationsFv(void*);
 void __dt__17CSimpleAnimationsFv(CSimpleAnimations*, int);

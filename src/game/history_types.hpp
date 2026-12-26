@@ -7,14 +7,14 @@
 #include "game/level_front_types.hpp"
 
 struct CHistoryValue;
-extern "C" bool fn_80223C08(CHistoryValue* value, int limit);   // clamps the value to its limit
+extern "C" bool LimitTo__13CHistoryValueFi(CHistoryValue* value, int limit);   // clamps the value to its limit
 
 struct CHistoryValue {
     int value;
     int limit;
     void Set(int newValue) {
         value = newValue;
-        fn_80223C08(this, limit);
+        LimitTo__13CHistoryValueFi(this, limit);
     }
 };
 

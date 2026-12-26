@@ -475,6 +475,7 @@ extern const char lbl_802611EC[] = "More than one path has name: %s";
 
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CBasePath::Reset() {
     type = 2;
     length = 0.0f;
@@ -483,7 +484,7 @@ void CBasePath::Reset() {
 void CBasePath::ClearNodes() {
     while (nodes.End() > nodes.Begin()) {
         delete nodes.Back();
-        fn_8022FE70(&nodes);
+        pop_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__Fv(&nodes);
     }
 }
 

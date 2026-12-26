@@ -8,7 +8,7 @@ template <> void x_std::vector<CLightning::CBranch::CBranchNode, x_std::allocato
 
 extern "C" {
 // 0x80242AE8 (376 bytes)
-void fn_80242AE8(Items48* self, unsigned int count) {
+void reserve__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUi(Items48* self, unsigned int count) {
     // As `reserve` of x_vector.hpp, with the new size in its own variable: that decides the order of the saved registers.
     Item48* oldFirst = self->first;
     unsigned int space = self->capacity - oldFirst;
@@ -34,7 +34,7 @@ void fn_80242AE8(Items48* self, unsigned int count) {
 
 extern "C" {
 // 0x80242C60 (1560 bytes)
-void fn_80242C60(Items48* self, unsigned int index, unsigned int count, const Item48* values) {
+void insert__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUiUiPCQ310CLightning7CBranch11CBranchNode(Items48* self, unsigned int index, unsigned int count, const Item48* values) {
     // As `insertRange` of x_vector.hpp, but it copies through plain pointers.
     Item48* oldLast = self->last;
     Item48* oldFirst = self->first;
@@ -75,12 +75,12 @@ ItemGroup* __ct__Q210CLightning7CBranchFRCQ210CLightning7CBranch(ItemGroup* self
     self->items.first = 0;
     self->items.last = 0;
     self->items.capacity = 0;
-    fn_80242AE8(&self->items, other->items.size());
+    reserve__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUi(&self->items, other->items.size());
     const Item48* first = other->items.first;
     const Item48* last = other->items.last;
     clear__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__Fv(&self->items);
     if (last > first)
-        fn_80242C60(&self->items, 0, last - first, first);
+        insert__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUiUiPCQ310CLightning7CBranch11CBranchNode(&self->items, 0, last - first, first);
     self->center = other->center;
     self->words[0] = other->words[0];
     self->words[1] = other->words[1];
@@ -104,10 +104,10 @@ extern "C" {
 Items48* fn_8024342C(Items48* self, unsigned int count, const Item48& value) {
     self->init();
     clear__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__Fv(self);
-    fn_80242AE8(self, count);
+    reserve__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUi(self, count);
     for (; count != 0; --count) {
         if (!(self->capacity > self->last))
-            fn_80242AE8(self, self->size() + 1);
+            reserve__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUi(self, self->size() + 1);
         self->append(value);
     }
     return self;
@@ -174,7 +174,8 @@ void __dt__Q25x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightn
 extern "C" {
 // 0x80243870 (108 bytes)
 typedef void (*NodeFunction)(void*);
-NodeFunction fn_80243870(NodeIterator first, NodeIterator last, NodeFunction function) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+NodeFunction for_each_Q35x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__8iterator_PFRQ210CLightning7CBranch_v___5x_stdFQ35x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__8iteratorQ35x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__8iteratorPFRQ210CLightning7CBranch_v(NodeIterator first, NodeIterator last, NodeFunction function) {
     for (; first != last; ++first)
         function(*first);
     return function;
@@ -184,7 +185,8 @@ NodeFunction fn_80243870(NodeIterator first, NodeIterator last, NodeFunction fun
 extern "C" {
 // 0x802438DC (160 bytes)
 // The first connection in a list that starts or ends at an actor.
-ConnectionIterator fn_802438DC(ConnectionIterator first, ConnectionIterator last, IsConnectedTo isWanted) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+ConnectionIterator find_if_Q35x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__8iterator_Q210CLightning9CConnects___5x_stdFQ35x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__8iteratorQ35x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__8iteratorQ210CLightning9CConnects(ConnectionIterator first, ConnectionIterator last, IsConnectedTo isWanted) {
     for (; first != last; ++first) {
         if (isWanted(*first))
             break;

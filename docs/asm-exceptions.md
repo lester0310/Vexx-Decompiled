@@ -17,10 +17,10 @@ any other function, still fails the gate.
 | `x_asin__Ff` | `0x80135B40` | `src/game/x_math.cpp` | 11 of 59 | The same square root, inlined |
 | `x_1oversqrt__Ff` | `0x801364CC` | `src/game/x_math.cpp` | 6 of 19 | Paired-single reciprocal square root |
 | `x_MemoryInit` | `0x801368EC` | `src/game/x_memory_heap.cpp` | 1 of 101 | `.long 1` trap when no memory is left |
-| `fn_80203208` | `0x80203208` | `src/game/DynamicMesh.cpp` | 2 of 15 | Writes GQR6 and GQR7, the number formats of the skinning |
-| `fn_80203244` | `0x80203244` | `src/game/DynamicMesh.cpp` | 70 of 165 | Paired-single skinning, one bone for each vertex |
-| `fn_802034D8` | `0x802034D8` | `src/game/DynamicMesh.cpp` | 130 of 251 | The same with two bones |
-| `fn_802038C4` | `0x802038C4` | `src/game/DynamicMesh.cpp` | 205 of 331 | The same with three bones |
+| `SetSkinningFormats__12CDynamicMeshFv` | `0x80203208` | `src/game/DynamicMesh.cpp` | 2 of 15 | Writes GQR6 and GQR7, the number formats of the skinning |
+| `SkinOneBone__12CDynamicMeshFi` | `0x80203244` | `src/game/DynamicMesh.cpp` | 70 of 165 | Paired-single skinning, one bone for each vertex |
+| `SkinTwoBones__12CDynamicMeshFi` | `0x802034D8` | `src/game/DynamicMesh.cpp` | 130 of 251 | The same with two bones |
+| `SkinThreeBones__12CDynamicMeshFi` | `0x802038C4` | `src/game/DynamicMesh.cpp` | 205 of 331 | The same with three bones |
 | `Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride` | `0x800F5454` | `src/game/Anim.cpp` | 150 of 1749 | Paired-single matrix product, one inline helper of 50 instructions used three times |
 
 Everything else in these functions is C++. The square roots live in two inline
@@ -47,10 +47,10 @@ Game code still needs approval function by function.
 
 | File | Function | Asm instructions | Evidence in the retail code |
 |---|---|---:|---|
-| `fn_8021929C` | `fn_8021929C` | 21 of 21 | `psq_l`, `ps_madd`, `ps_sum0`, `psq_st` |
-| `fn_8021929C` | `fn_802192F0` | 21 of 21 | `psq_l`, `ps_mul`, `ps_sum0`, `ps_madd`, `psq_st` |
-| `sdk_ai` | `fn_8014EB0C` | 22 of 22 | saves `r1` and loads another stack pointer into it |
-| `sdk_axfx_reverb` | `fn_8015025C` | 237 of 237 | `stfiwx`; saves `f14`-`f20` upwards below the saved GPRs' normal place; one compare result kept in `cr7` across the loop |
+| `PSMTXMultVec` | `PSMTXMultVec` | 21 of 21 | `psq_l`, `ps_madd`, `ps_sum0`, `psq_st` |
+| `PSMTXMultVec` | `PSMTXMultVecSR` | 21 of 21 | `psq_l`, `ps_mul`, `ps_sum0`, `ps_madd`, `psq_st` |
+| `sdk_ai` | `__AICallbackStackSwitch` | 22 of 22 | saves `r1` and loads another stack pointer into it |
+| `sdk_axfx_reverb` | `HandleReverb` | 237 of 237 | `stfiwx`; saves `f14`-`f20` upwards below the saved GPRs' normal place; one compare result kept in `cr7` across the loop |
 | `sdk_db` | `__DBExceptionDestination` | 4 of 4 | `mfmsr`, `mtmsr` |
 | `sdk_gx_transform` | `WriteMTXPS4x3` | 13 of 13 | `psq_l`, `psq_st` |
 | `sdk_gx_transform` | `WriteMTXPS3x3from3x4` | 13 of 13 | `psq_l`, `psq_st` |
@@ -115,9 +115,9 @@ Game code still needs approval function by function.
 | `sdk_ppc` | `PPCMfwpar` | 3 of 3 | `sync`, `mfspr` |
 | `sdk_ppc` | `PPCMtwpar` | 2 of 2 | `mtspr` |
 | `sdk_ppc` | `PPCSetFpNonIEEEMode` | 2 of 2 | `mtfsb1` |
-| `sdk_thp_dec` | `fn_8021A420` | 10 of 67 | `mfspr`, `mtspr` (graphics quantization registers) |
-| `sdk_thp_dec` | `fn_802208B8` | 12 of 30 | `mtspr` (graphics quantization registers) |
-| `sdk_thp_dec` | `InverseDCTTopLuma`, `InverseDCTTopChroma`, `InverseDCTBottom` (inline helpers in `fn_8021A52C`, `fn_8021BFB4` and `fn_8021DA40`) | 253, 253, 254 | `psq_l`, `ps_mul`, `ps_madd`, `ps_nmsub`, `ps_merge10`, `psq_st` ... Also 57, 57 and 58 ordinary instructions (`lwz`, `lhz`, `addi`, `add`, `or`, `cmpwi`, `bne`, `mtctr`, `bdnz`): the row and column loops, their pointers and the tests for empty rows. They stand between the paired-single instructions, whose values stay in registers over the whole loop, so they cannot move to C. The rest of the three functions is C. |
+| `sdk_thp_dec` | `__THPDecompressYUV` | 10 of 67 | `mfspr`, `mtspr` (graphics quantization registers) |
+| `sdk_thp_dec` | `THPInit` | 12 of 30 | `mtspr` (graphics quantization registers) |
+| `sdk_thp_dec` | `InverseDCTTopLuma`, `InverseDCTTopChroma`, `InverseDCTBottom` (inline helpers in `__THPDecompressiMCURow512x448`, `__THPDecompressiMCURow640x480` and `__THPDecompressiMCURowNxN`) | 253, 253, 254 | `psq_l`, `ps_mul`, `ps_madd`, `ps_nmsub`, `ps_merge10`, `psq_st` ... Also 57, 57 and 58 ordinary instructions (`lwz`, `lhz`, `addi`, `add`, `or`, `cmpwi`, `bne`, `mtctr`, `bdnz`): the row and column loops, their pointers and the tests for empty rows. They stand between the paired-single instructions, whose values stay in registers over the whole loop, so they cannot move to C. The rest of the three functions is C. |
 
 ### THP Huffman decoder: approved one by one, double check open
 
@@ -127,9 +127,9 @@ block map and checklist: [review note](../analysis-notes/units/sdk_thp_dec/2026-
 
 | File | Function | Asm instructions | Evidence in the retail code |
 |---|---|---:|---|
-| `sdk_thp_dec` | `fn_8021F4EC` | 415 of 415 | dead `li r0,20` and three more dead loads of 20; `subfc.` with an unused carry; `andi.` where the compiler gives `clrlwi.` |
-| `sdk_thp_dec` | `fn_8021FB68` | 426 of 426 | the same dead loads; `subfc.` with an unused carry |
-| `sdk_thp_dec` | `fn_80220210` | 426 of 426 | the same dead loads; otherwise the code of `fn_8021FB68` |
+| `sdk_thp_dec` | `__THPHuffDecodeDCTCompY` | 415 of 415 | dead `li r0,20` and three more dead loads of 20; `subfc.` with an unused carry; `andi.` where the compiler gives `clrlwi.` |
+| `sdk_thp_dec` | `__THPHuffDecodeDCTCompU` | 426 of 426 | the same dead loads; `subfc.` with an unused carry |
+| `sdk_thp_dec` | `__THPHuffDecodeDCTCompV` | 426 of 426 | the same dead loads; otherwise the code of `__THPHuffDecodeDCTCompU` |
 
 ## SN Systems debugger stub
 
@@ -232,13 +232,13 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 - The block does not name `r0` or memory as changed: with `r0` named, 10 instructions differ. Evidence and tests: `analysis-notes/units/anim/2026-12-24-evaluate-asm-request.md`.
 - **Port:** replace the helper `multiply` with a C++ loop; the comment above it gives the formula. It is an ordinary product of affine matrices.
 
-### Vertex skinning (`fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`)
+### Vertex skinning (`SetSkinningFormats__12CDynamicMeshFv`, `SkinOneBone__12CDynamicMeshFi`, `SkinTwoBones__12CDynamicMeshFi`, `SkinThreeBones__12CDynamicMeshFi`)
 
-- `fn_80203208` writes two graphics quantization registers. No C++ statement does that. The values are ordinary bit fields in C++.
+- `SetSkinningFormats__12CDynamicMeshFv` writes two graphics quantization registers. No C++ statement does that. The values are ordinary bit fields in C++.
 - The other three use `psq_l`, `psq_lu`, `psq_st` (the vertices with the formats in GQR6 and GQR7) and `ps_madds0`, `ps_madds1`, `ps_muls1`. That
   alone does not prove assembly: the compiler emits all of them through its built-ins. The evidence is the **fixed registers**. All
-  three functions use `r14`-`r20` for the same roles and `f24`-`f31` for the vertex and the results, although `f8`-`f13` are free in `fn_80203244`.
-- Built-ins (`__builtin_ps_*`, `__builtin_psq_*`), measured on 2026-12-24 in `fn_80203244`. Instructions different of 165:
+  three functions use `r14`-`r20` for the same roles and `f24`-`f31` for the vertex and the results, although `f8`-`f13` are free in `SkinOneBone__12CDynamicMeshFi`.
+- Built-ins (`__builtin_ps_*`, `__builtin_psq_*`), measured on 2026-12-24 in `SkinOneBone__12CDynamicMeshFi`. Instructions different of 165:
 
   | Form | Different | Ours has |
   |---|---:|---|
@@ -256,9 +256,9 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 - The original was C++ with GCC asm blocks, not whole assembly functions. The blocks use the same registers in all
   three functions, and the code around them has a compiled prologue and compiled register choices. With three blocks in each function
   (first morph target, further morph targets, the vertices) and C++ for the rest, all three match exactly.
-- The blocks name no `"memory"` change, and the last one in `fn_802038C4` does not name `r19`. Both follow from retail: `morphs->sets` is
+- The blocks name no `"memory"` change, and the last one in `SkinThreeBones__12CDynamicMeshFi` does not name `r19`. Both follow from retail: `morphs->sets` is
   loaded once before a loop that contains a block, and `count` is in `r18`, not `r19`. Both are harmless with this compiler.
-- **Port:** replace all four. `fn_80203208` only sets formats (floats in, `s16` out with `vertexShift` and 14 bits of fraction), and
+- **Port:** replace all four. `SetSkinningFormats__12CDynamicMeshFv` only sets formats (floats in, `s16` out with `vertexShift` and 14 bits of fraction), and
   the others become plain C++ loops. The comment above each block gives the formula.
 
 ## Adding an exception

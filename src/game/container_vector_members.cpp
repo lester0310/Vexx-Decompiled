@@ -33,7 +33,8 @@ void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLe
 
 int* erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(x_std::vector<int>* self, int* position) { return self->erase(position); }
 
-int* fn_80222ABC(int* first, int* last, const int& value) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int* find_PP6CLevel_P6CLevel___5x_stdFPP6CLevelPP6CLevelRCP6CLevel(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
         if (*first == value)
             break;
@@ -58,7 +59,8 @@ void push_back__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25
     self->append(value);
 }
 
-void fn_80222C20(int* first, int* last, const int& value) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void fill_Pi_i___5x_stdFPiPiRCi(int* first, int* last, const int& value) {
     for (; first != last; ++first)
         *first = value;
 }
@@ -67,7 +69,7 @@ void clear__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv(x_std::list
 
 void clear__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__Fv(x_std::vector<ResourceEntry>* self) { self->clear(); }
 
-void fn_0x80222D50(x_std::vector<Item16>* self) { self->clear(); }
+void clear__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__Fv(x_std::vector<Item16>* self) { self->clear(); }
 
 void reserve__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FUi(x_std::vector<ResourceEntry>* self, unsigned int count) { self->reserve(count); }
 
@@ -102,10 +104,11 @@ x_std::list<int>::iterator begin__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7T
 
 unsigned int size__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__CFv(const x_std::list<int>* self) { return self->count; }
 
-int* fn_802230E4(x_std::list<int>* self) { return &*self->begin(); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int* front__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv(x_std::list<int>* self) { return &*self->begin(); }
 
-void fn_0x802230F0(x_std::vector<Item16>* self, int flags) {
-    fn_0x80222D50(self);
+void __dt__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__Fv(x_std::vector<Item16>* self, int flags) {
+    clear__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -119,7 +122,7 @@ x_std::list<int >::iterator erase__Q25x_std48list_9CTreeFile_Q25x_std21allocator
 
 x_std::list<int>::iterator end__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv(x_std::list<int>* self) { return self->end(); }
 
-ResourceEntry* fn_0x80223204(x_std::vector<ResourceEntry>* self, ResourceEntry* position) { return self->erase(position); }
+ResourceEntry* erase__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FP16CLookAheadBuffer(x_std::vector<ResourceEntry>* self, ResourceEntry* position) { return self->erase(position); }
 
 void UNREF__FRCi() {}
 }

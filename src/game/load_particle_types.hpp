@@ -58,8 +58,8 @@ public:
 class Flags {
 public:
     unsigned int bits;
-    int Get(unsigned int mask) const __asm__("fn_802269FC");
-    void Set(unsigned int mask, int on) __asm__("fn_8023614C");
+    int Get(unsigned int mask) const __asm__("IsSet__8CPartDefCFi");
+    void Set(unsigned int mask, int on) __asm__("SetFlag__8CPartDefFii");
 };
 
 inline float Abs(float value) {

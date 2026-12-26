@@ -1184,7 +1184,7 @@ extern CActorBody lbl_80309ED8 __asm__("lbl_80309ED8");
 extern int lbl_80309EF4;
 extern CActorSpin lbl_80309EF8 __asm__("lbl_80309EF8");
 extern int lbl_80309F74;
-int fn_80152B44(void (*)());  // atexit
+int atexit(void (*)());  // atexit
 void fn_800D3AE0();           // destroys NoMotion_12675
 int AddCounters__6CActorFi(CActor*, int);  // CActor::AddCounters
 void AddTimers__6CActorFv(CActor*);
@@ -1334,7 +1334,7 @@ int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& fil
                 if (!lbl_80309E90) {
                     NoMotion_12675.Construct();
                     lbl_80309E90 = 1;
-                    fn_80152B44(fn_800D3AE0);
+                    atexit(fn_800D3AE0);
                 }
                 CAutoSpin spin;
                 if (spin.ParseProperty(file) && x_memcmp__FPCvT0i(&spin, &NoMotion_12675, sizeof(spin)))

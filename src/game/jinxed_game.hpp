@@ -18,14 +18,14 @@ class CMemoryUnitData;
 struct CHistoryValue;
 extern "C" {
 bool ItemSaveFlagSet__8CHistoryCFi(const void* history, int item);          // CHistory::ItemSaveFlagSet, items count from 1
-void fn_80223C08(CHistoryValue* value, int limit);         // clamps the value to its limit
+void LimitTo__13CHistoryValueFi(CHistoryValue* value, int limit);         // clamps the value to its limit
 }
 struct CHistoryValue {
     int value;
     int limit;
     void Set(int newValue) {
         value = newValue;
-        fn_80223C08(this, limit);
+        LimitTo__13CHistoryValueFi(this, limit);
     }
 };
 

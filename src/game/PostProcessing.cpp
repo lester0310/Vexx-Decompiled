@@ -149,6 +149,7 @@ void CEffect::PostRender() {}
 void CEffect::PostRenderAfterOverlays() {}
 
 // 0x8007BCB0
+// Name INFERRED (not recovered): describes what the code does.
 CEffectUser::~CEffectUser() {}
 
 extern "C" {

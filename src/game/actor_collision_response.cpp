@@ -984,9 +984,10 @@ void UpdateGeometry__6CActorFR6CActorf(CActor& self, float) {
 }
 
 extern "C" {
-// 0x800C00D4 (232 bytes): fn_800C00D4
+// 0x800C00D4 (232 bytes): UpdateHideTime__6CActorFf
 // Shows a hidden actor when its time is over.
-void fn_800C00D4(CActor& self, float time) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void UpdateHideTime__6CActorFf(CActor& self, float time) {
     if (self.m_timers.IsSet() && self.m_timers->m_hide > 0.0f) {
         self.m_timers->m_hide -= time;
         if (self.m_timers->m_hide <= 0.0f)

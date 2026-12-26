@@ -31,18 +31,18 @@ void __dt__18CActorJoystickInfoFv(JoystickInfo* self, int flags) {
     if (flags & 1) __builtin_delete(self);
 }
 
-void fn_800D9120(JoystickAim* self, void* actor) {
+void SetJoystick__18CActorJoystickInfoFQ212CPs2Joystick6Number(JoystickAim* self, void* actor) {
     self->owner = JoystickOwner(actor);
     self->held = 0;
     self->released = 0;
 }
 
-void fn_800D914C(JoystickInfo* self) {
+void UseAll__18CActorJoystickInfoFv(JoystickInfo* self) {
     self->held = 1;
     self->released = 0;
 }
 
-void fn_800D9160(JoystickInfo* self) {
+void UseAllInUse__18CActorJoystickInfoFv(JoystickInfo* self) {
     self->held = 0;
     self->released = 1;
 }

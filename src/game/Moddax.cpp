@@ -62,7 +62,7 @@ STRIPPED_BY_LINKER CModdax::CModdax(const char* name, const char* className, con
 
 // 0x801D6F20 (116 bytes)
 void CModdax::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         MoveTowardsTarget(time);
         TurnTowardsTarget(time);
         CCreature::Update(time);

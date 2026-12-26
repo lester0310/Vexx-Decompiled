@@ -78,7 +78,8 @@ void RenderOneSimple__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2(cons
                  const vector2& rightTop, const vector2& leftTop);
 
 // Starts one particle.
-void fn_80249334(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, float time, int hasMatrix, const matrix4* spawnMatrix) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void InitializeSimpleParticle__11CEmitSimpleFP15CSimpleParticleP8CPartDeffiPC7matrix4(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, float time, int hasMatrix, const matrix4* spawnMatrix) {
     particle->m_SpawnTime = time;
     particle->m_Float64 = time;
     bool isMoved = false;

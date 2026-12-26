@@ -8,7 +8,8 @@ struct Vec3 {
 extern "C" {
 // 0x8021929C: rotates and moves a point
 // ASM EXCEPTION (docs/asm-exceptions.md): paired singles
-asm void fn_8021929C(const float matrix[3][4], const Vec3* from, Vec3* to) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PSMTXMultVec(const float matrix[3][4], const Vec3* from, Vec3* to) {
     nofralloc
     psq_l   f0,0(r4),0,0
     psq_l   f2,0(r3),0,0
@@ -35,7 +36,8 @@ asm void fn_8021929C(const float matrix[3][4], const Vec3* from, Vec3* to) {
 
 // 0x802192F0: rotates a direction, without the translation
 // ASM EXCEPTION (docs/asm-exceptions.md): paired singles
-asm void fn_802192F0(const float matrix[3][4], const Vec3* from, Vec3* to) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PSMTXMultVecSR(const float matrix[3][4], const Vec3* from, Vec3* to) {
     nofralloc
     psq_l   f0,0(r3),0,0
     psq_l   f6,0(r4),0,0

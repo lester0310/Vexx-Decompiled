@@ -26,7 +26,7 @@ template <> void x_std::vector<CLight*, x_std::allocator<CLight*> >::reserve(uns
 
 extern "C" {
 // 0x802424D8 (840 bytes)
-void fn_802424D8(PointerVector* self, unsigned int index, unsigned int count, void* const& value) { self->insertItems(index, count, value); }
+void insert__Q25x_std32vector_b_Q25x_std12allocator_b__FUiUiRCb(PointerVector* self, unsigned int index, unsigned int count, void* const& value) { self->insertItems(index, count, value); }
 }
 
 extern "C" {
@@ -36,7 +36,7 @@ void resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(PointerVector* self,
     if (count == 0)
         self->clearItems();
     else if (count > length)
-        fn_802424D8(self, length, count - length, value);
+        insert__Q25x_std32vector_b_Q25x_std12allocator_b__FUiUiRCb(self, length, count - length, value);
     else if (count < length)
         self->eraseItems(count, length - count);
 }
@@ -44,7 +44,8 @@ void resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(PointerVector* self,
 
 extern "C" {
 // 0x802428C4 (32 bytes)
-void fn_802428C4(int* dst, int* end, const int* src) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void fill_Pb_b___5x_stdFPbPbRCb(int* dst, int* end, const int* src) {
     while (dst != end) {
         *dst = *src;
         ++dst;

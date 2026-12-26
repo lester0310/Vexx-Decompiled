@@ -288,7 +288,7 @@ struct CPathNode : public CGameClassAllocator {
 static inline quaternion Orientation(const CPathNode* node) { return node->orientation; }
 // The nodes of a path. The constructor and the destructor are in engine_quaternion_spline_trees.cpp.
 struct PathNodes : Items<CPathNode*> {
-    PathNodes(const Empty& allocator = Empty()) __asm__("fn_8022FE48");
+    PathNodes(const Empty& allocator = Empty()) __asm__("__ct__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCQ25x_std22allocator_P9CPathNode_");
     ~PathNodes();
 };
 #include "game/base_path.hpp"
@@ -428,7 +428,7 @@ void GetNext__23CCompiledTextFileParserFv(Parser*);
 int IsDone__23CCompiledTextFileParserCFv(const CompiledParser*);
 const char* Name__23CCompiledTextFileParserCFv(const Parser*);
 Performance* sym_CreatePerformance(Parser*);
-void fn_80230630(PerformanceGroup*, Performance* const&);
+void push_back__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FRCP12CPerformance(PerformanceGroup*, Performance* const&);
 const char* DataFileName__5CGameCFPCc(const void*, const char*);
 void NormalizePath__5CGameFRQ25x_std6string(String&);
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
@@ -461,7 +461,7 @@ void resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(Items<float>*, unsig
 int ReadKeyValuePairs__13TextKeyValuesFPCcRQ25x_std7stringsRQ25x_std7stringsi(const char*, Items<String*>*, Items<String*>*, int);
 void resize__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FUiP17CPerformanceGroup(PerformanceGroups*, unsigned int, PerformanceGroup*);
 int x_stricmp__FPCcT0(const char*, const char*);
-void fn_8022FE70(PathNodes*);
+void pop_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__Fv(PathNodes*);
 void pop_back__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv(Items<Path*>*);
 void __dt__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv(Items<Path*>*, int);
 const vector3* Position__9CPathNodeCFv(const CPathNode*);
@@ -475,8 +475,8 @@ void __ct__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerform
 void __ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_(Items<String*>*, const Empty&);
 void __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(Items<int>*, const Empty&);
 void clear__Q25x_std7stringsFv(Items<String*>*);
-void fn_0x802306A0(PerformanceGroups*);
-void fn_8022FFB0(Items<Performance*>*, int);
+void pop_back__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(PerformanceGroups*);
+void __dt__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(Items<Performance*>*, int);
 void Clear__17CPerformanceGroupFv(PerformanceGroup*);
 void RestorePerformerSettings__12CPerformanceFv(Performance*);
 void fn_80129A40(Performance*);
@@ -487,13 +487,13 @@ void Trigger__26CPerformanceEndedLinkCauseFR17CPerformanceGroupR6CActor(Performa
 int* erase__Q25x_std32vector_i_Q25x_std12allocator_i__FPi(Items<int>*, int*);
 int* find_Pi_i___5x_stdFPiPiRCi(int*, int*, const int&);
 void push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(Items<int>*, const int&);
-void fn_802305F8(Items<Performance*>*, const Empty&);
+void __ct__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__FRCQ25x_std26allocator_P12CPerformance_(Items<Performance*>*, const Empty&);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void Update__17CPerformanceGroupFf(PerformanceGroup*, float);
 int LoadGroup__18CPerformanceGroupsFi(PerformanceGroups*, int);
 int sym_CPerformanceGroup_Load(PerformanceGroup*, const char*);
 }
-inline PerformanceItems::~PerformanceItems() { fn_8022FFB0(this, 2); }
+inline PerformanceItems::~PerformanceItems() { __dt__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(this, 2); }
 inline PerformanceGroup::PerformanceGroup(const char* newName) {
     isPlaying = 0;
     time = 0.0f;
@@ -626,7 +626,7 @@ inline void Clear(PerformanceGroups* self) {
     clear__Q25x_std7stringsFv(&self->files);
     while (!self->IsEmpty()) {
         delete self->Back();
-        fn_0x802306A0(self);
+        pop_back__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(self);
     }
 }
 

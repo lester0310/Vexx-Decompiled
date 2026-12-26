@@ -114,7 +114,7 @@ void __dt__Q24Anim9CSkeletonFv(DummySkeleton*, int);
 void pop_back__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__Fv(AnimationInfos*);
 void __dt__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__Fv(AnimationInfos*, int);
 void resize__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FUiPQ217CSimpleAnimations14CAnimationInfo(AnimationInfos*, unsigned int, CAnimationInfo*);
-void fn_802564B0(AnimationInfos*, unsigned int);
+void reserve__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FUi(AnimationInfos*, unsigned int);
 
 // 0x8020CEB0: Start
 int Start__17CSimpleAnimationsFiR16CSimpleAnimationfQ24Anim9ePlayMode(CSimpleAnimations* self, int index, CSimpleAnimation& animation, float speed, int mode) {
@@ -139,7 +139,7 @@ extern const char lbl_80289FB8[] = "Blocking on an async load for CRC=%x.\n";
 extern const char lbl_80289FE0[] = "rb";
 
 // 0x8020CFC8: sets the constant quaternion below
-void fn_8020CFC8(int initialize, int priority) {
+void __sinit_SimpleAnimations_cpp(int initialize, int priority) {
     if (priority == 65535 && initialize)
         lbl_8031F484.Set(-0.5f, 0.5f, 0.5f, 0.5f);
 }
@@ -186,7 +186,7 @@ void Add__17CSimpleAnimationsFiPCc(CSimpleAnimations* self, unsigned int index, 
 }
 
 // 0x8020D248: makes room
-void fn_8020D248(CSimpleAnimations* self, int count) { fn_802564B0(&self->animations, count + 1); }
+void fn_8020D248(CSimpleAnimations* self, int count) { reserve__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FUi(&self->animations, count + 1); }
 
 // 0x8020D270: constructor of CAnimationInfo
 CAnimationInfo* __ct__Q217CSimpleAnimations14CAnimationInfoFPCc(CAnimationInfo* self, const char* name) {
@@ -196,5 +196,5 @@ CAnimationInfo* __ct__Q217CSimpleAnimations14CAnimationInfoFPCc(CAnimationInfo* 
 }
 
 // 0x8020D2B8
-void fn_8020D2B8() { fn_8020CFC8(1, 65535); }
+void _GLOBAL__I_SimpleAnimations_cpp() { __sinit_SimpleAnimations_cpp(1, 65535); }
 }

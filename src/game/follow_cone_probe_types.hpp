@@ -257,7 +257,7 @@ struct BlockPool {
 extern "C" {
 void FloatBlend__FffRffi(float current, float target, float& result, float rate, int ticks);    // FloatBlend__FffRffi
 
-void fn_8020860C(BlockPool*, int size, int count);
+void __ct__9BlockPoolFii(BlockPool*, int size, int count);
 }
 
 

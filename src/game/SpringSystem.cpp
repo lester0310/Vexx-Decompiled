@@ -102,7 +102,7 @@ void BuildChain__13CSpringSystemFi(SpringSystem* self, int count) {
     }
 }
 
-// 0x800EE864 fn_800EE864
+// 0x800EE864 CreateSpringsForChain__13CSpringSystemFv
 static inline void addSpring(SpringSystem* self, int first, int second, float strength, float damping, int type) {
     Spring* spring = ::new Spring[self->springCount + 1];
     if (self->springs) {
@@ -119,7 +119,7 @@ static inline void addSpring(SpringSystem* self, int first, int second, float st
     Vector3 away = self->current[first].position - self->current[second].position;
     spring->length = x_sqrt__Ff(away.x * away.x + away.y * away.y + away.z * away.z);
 }
-void fn_800EE864(SpringSystem* self) {
+void CreateSpringsForChain__13CSpringSystemFv(SpringSystem* self) {
     self->current = self->first;
     self->next = self->second;
     for (int i = 0; i < self->count - 1; ++i) addSpring(self, i, i + 1, 8.4f, *(float*)&self->first[i].field28, 1);

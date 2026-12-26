@@ -64,7 +64,7 @@ CActor* __rf__17safe_ptrCFv(const ActorPtr*);
 
 // CActorInfoList<CActor, CPortal::CNearbyActorInfo>
 void clear__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__Q25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo___Fv(CNearbyActors*);                               // clear
-void fn_80243C80(CNearbyActors*, CActor*);                      // INFERRED: Erase
+void Erase__52CActorInfoList_6CActor_Q27CPortal16CNearbyActorInfo_FPC6CActor(CNearbyActors*, CActor*);                      // INFERRED: Erase
 void infoListReduce(CNearbyActors*);                            // Reduce
 
 // x_std::vector<CPortal*>
@@ -390,7 +390,7 @@ extern "C" void UpdateAutomaticPortal__7CPortalFf(CPortal* self, float) {
                     self->OpenAutomaticPortal(target);
                 }
             } else {
-                level->fn_80052638(self, self->targetLevel.data);
+                level->PrepareForLevelLoad(self, self->targetLevel.data);
                 PushTargetLevel(self->targetLevel);
                 state.Set(CAutomaticPortalState::kLoading);
             }
@@ -557,7 +557,7 @@ void CPortal::Setup() {
     }
 }
 
-extern "C" void fn_800E3468(CPortal* self, CActor* camera, unsigned char pass) {
+extern "C" void PreRender__7CPortalFR7CCameraUc(CPortal* self, CActor* camera, unsigned char pass) {
     const vector3& scale = self->m_scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
@@ -735,12 +735,12 @@ extern CFogManager* _g_pFogManager;
 int CSnapshotEffect_InTextureRender();
 void* GetMaterial__9CGeometryFv(CGeometry*);                                  // CGeometry::GetMaterial
 CSnapshotTexture* GetTextureFromMaterial__16CMaterialManagerCFiii(CMaterialManager*, void* material, int, int);     // INFERRED: the texture of a material
-void fn_801F467C(int* width, int* height);
+void GetPictureSize__15CSnapshotEffectFPiPi(int* width, int* height);
 int VRAM_GetRenderTargetBitmapFormat__Fv();
 void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(CSnapshotTexture*, int format, int width, int height);
 void VRAM_RegisterRenderTarget__FR8x_bitmapi(CSnapshotTexture*, int);
 CSnapshotEffect* Alloc__15CSnapshotEffectFP8x_bitmap(CSnapshotTexture*);                // CSnapshotEffect::Alloc
-void fn_800145E8(int);
+void ENG_SetFogStateLocked__Fi(int);
 void BeginRender__6CLevelFP7CCamera(CLevel*, CCamera*);                            // INFERRED: CLevel::BeginRender
 int ENG_GetBackfaceWinding__Fv();
 void ENG_SetBackfaceWinding__F16qbackfacewinding(int);
@@ -815,7 +815,7 @@ void CPortal::Render(CCamera& camera) {
                     }
                     x_printf__FPCce("Portal: Snapshot portal will render to texture (%ix%i)\n", XResolution, YResolution);
                 }
-                fn_801F467C(&XResolution, &YResolution);
+                GetPictureSize__15CSnapshotEffectFPiPi(&XResolution, &YResolution);
                 snapshotTexture = new CSnapshotTexture;
                 SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(snapshotTexture, VRAM_GetRenderTargetBitmapFormat__Fv(), XResolution, YResolution);
                 x_printf__FPCce("Portal: Snapshot portal being created (%ix%i)\n", XResolution, YResolution);
@@ -856,7 +856,7 @@ void CPortal::Render(CCamera& camera) {
                 Rotate(targetMatrix, angles);
                 if (_g_pFogManager) {
                     _g_pFogManager->Update();
-                    fn_800145E8(1);
+                    ENG_SetFogStateLocked__Fi(1);
                 }
                 CView snapshotView;
                 CCamera* snapshotCamera = &snapshot->camera;
@@ -876,13 +876,13 @@ void CPortal::Render(CCamera& camera) {
                 m_level->EndRender(snapshotCamera);
                 snapshotCamera->m_renderKind = 0;
                 if (_g_pFogManager)
-                    fn_800145E8(0);
+                    ENG_SetFogStateLocked__Fi(0);
                 m_level->m_renderCamera = savedCamera;
                 BeginRender__6CLevelFP7CCamera(m_level, &camera);
             }
             if (_g_pFogManager) {
                 _g_pFogManager->Update();
-                fn_800145E8(1);
+                ENG_SetFogStateLocked__Fi(1);
             }
             SetRendered(1);
             if (_g_pMaterialManager)
@@ -894,7 +894,7 @@ void CPortal::Render(CCamera& camera) {
             snapshot->EndGeometry();
             SetRendered(0);
             if (_g_pFogManager)
-                fn_800145E8(0);
+                ENG_SetFogStateLocked__Fi(0);
             snapshot->EndSnapshot();
         }
     } else if (Mirror) {
@@ -1291,13 +1291,16 @@ inline void CPortal::HandleFingeredActor(CActor* actor) {
 
 inline void CPortal::V98(matrix4*, unsigned char) {}
 inline void CPortal::PreProcess(matrix4*, unsigned char) {}
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CPortal::V100(CCamera&, unsigned char) {}
 inline void CPortal::PostProcess(unsigned char) {}
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CPortal::V103(unsigned char) {}
 
 extern "C" {
 
-inline void fn_800E73B8(CPortal* self, CCamera& camera, unsigned char pass) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline void PreRenderEnd__7CPortalFR7CCameraUc(CPortal* self, CCamera& camera, unsigned char pass) {
     const vector3& scale = self->m_scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
@@ -1305,7 +1308,7 @@ inline void fn_800E73B8(CPortal* self, CCamera& camera, unsigned char pass) {
         self->V100(camera, pass);
 }
 
-inline void fn_800E7464(CPortal* self, CCamera*, unsigned char pass) {
+inline void PostRender__7CPortalFR7CCameraUc(CPortal* self, CCamera*, unsigned char pass) {
     const vector3& scale = self->m_scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
@@ -1313,7 +1316,8 @@ inline void fn_800E7464(CPortal* self, CCamera*, unsigned char pass) {
         self->PostProcess(pass);
 }
 
-inline void fn_800E7514(CPortal* self, CCamera*, unsigned char pass) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline void PostPostRender__7CPortalFR7CCameraUc(CPortal* self, CCamera*, unsigned char pass) {
     const vector3& scale = self->m_scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
@@ -1321,13 +1325,15 @@ inline void fn_800E7514(CPortal* self, CCamera*, unsigned char pass) {
         self->V103(pass);
 }
 
-inline int fn_800E75C4(CPortal* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline int WillRender__7CPortalFv(CPortal* self) {
     if (self->targets.size() && ((self->targets.front().Exists() && self->Target() != self) || self->Snapshot || self->Mirror) && self->m_isActive)
         return 1;
     return 0;
 }
 
-inline int fn_800E7664(const CPortal* self) { return self->Snapshot; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline int IsSnapshot__7CPortalCFv(const CPortal* self) { return self->Snapshot; }
 }
 
 inline void CPortal::RigForCrossPortalActors() {}
@@ -1351,7 +1357,7 @@ inline void CalculateRotationThroughPortal__7CPortalFv(CPortal* self) {
     self->CalculateRotationThroughPortal();
 }
 
-inline void RemoveActorToMonitor__7CPortalFP6CActor(CPortal* self, CActor* actor) { fn_80243C80(&self->nearbyActors, actor); }
+inline void RemoveActorToMonitor__7CPortalFP6CActor(CPortal* self, CActor* actor) { Erase__52CActorInfoList_6CActor_Q27CPortal16CNearbyActorInfo_FPC6CActor(&self->nearbyActors, actor); }
 
 inline void ReceiveActor__7CPortalFP6CActorRC7CPortal(CPortal*, CActor*, const CPortal&) {}
 
@@ -1408,7 +1414,8 @@ inline int fn_800E7994(CPortalManager* self, CCamera& camera) {
 
 inline void PreRender__14CPortalManagerFR7CCamera(CPortalManager*) {}
 
-inline int fn_800E7A60(CPortalManager* self, CCamera& camera) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline int PreRenderEnd__14CPortalManagerFR7CCamera(CPortalManager* self, CCamera& camera) {
     int result = 0;
     if (self->helper)
         result = self->helper->PreRenderEnd(camera);
@@ -1512,7 +1519,9 @@ inline int Remove__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper* self, 
 
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline int CPortalManagerHelper::PreRender(CCamera&) { return 0; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline int CPortalManagerHelper::PreRenderEnd(CCamera&) { return 0; }
 inline int CPortalManagerHelper::PostPostRender(CCamera&) { return 0; }
 

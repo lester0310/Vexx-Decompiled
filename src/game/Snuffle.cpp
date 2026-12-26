@@ -51,7 +51,7 @@ struct RisingRate {
 
 // 0x801E0944 (196 bytes)
 void CSnuffle::Update(float time) {
-    if (!fn_801CD7E8())
+    if (!HasReachablePlayer())
         return;
     if (Mode(this) != 16) {
         if (Mode(this) != 19 && Mode(this) != 20)

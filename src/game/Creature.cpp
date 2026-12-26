@@ -132,7 +132,7 @@ void fn_802553F0(int* first, int* last, const int& value);        // x_std::fill
 void Erase__22CActorList_9CCreature_FPC9CCreature(ActorList*, CCreature*);                         // takes the creature out of the list
 void Add__22CActorList_9CCreature_FP9CCreature(ActorList*, CCreature*);                         // puts it in
 int PointIsInFluid__6CLevelCFRC7vector3(CLevel*, const vector3*);
-float IncreaseScaleOf(const CCreature*) __asm__("fn_801CC9C4");
+float IncreaseScaleOf(const CCreature*) __asm__("IncreaseScale__9CCreatureCFv");
 int targetIsSet(const CGeneralAi::CTarget*) __asm__("sym_CGeneralAi_CTarget_operator");
 
 int IsFlinching__13CPlayerObjectFv(const CActor*);
@@ -309,10 +309,10 @@ inline float TargetHeight(const CCreature* creature, const CActor* actor, float 
     return actor->BasePosition().y + height;
 }
 inline float PatrolDistance(const CCreature* creature) {
-    return creature->m_leash.m_patrolDistanceIncrease * creature->fn_801CC9C4() + creature->m_leash.m_patrolDistance;
+    return creature->m_leash.m_patrolDistanceIncrease * creature->IncreaseScale() + creature->m_leash.m_patrolDistance;
 }
 inline float PatrolHeight(const CCreature* creature) {
-    return creature->m_leash.m_patrolHeightIncrease * creature->fn_801CC9C4() + creature->m_leash.m_patrolHeight;
+    return creature->m_leash.m_patrolHeightIncrease * creature->IncreaseScale() + creature->m_leash.m_patrolHeight;
 }
 inline bool IsOutsideHome(const CCreature* creature) {
     bool isOutside = false;
@@ -420,18 +420,18 @@ static const float kBounceBack = 1.0f;
 static const float kBounceUp = 1.0f;
 
 // What the creature does in each frame of a mode
-static const CActor::ModeTask IdleTasks[] = {CCreature::fn_801CCAB4, 0};
-static const CActor::ModeTask PatrolTasks[] = {CCreature::fn_801CCAB4, CCreature::CheckPatrolTarget, 0};
-static const CActor::ModeTask AlertTasks[] = {CCreature::fn_801CCB04, 0};
-static const CActor::ModeTask ApproachTasks[] = {CCreature::fn_801CCAB4, CCreature::fn_801CCB04, 0};
-static const CActor::ModeTask AttackTasks[] = {CCreature::fn_801CCAB4, 0};
+static const CActor::ModeTask IdleTasks[] = {&CCreature::DetectAndTargetPlayer, 0};
+static const CActor::ModeTask PatrolTasks[] = {&CCreature::DetectAndTargetPlayer, CCreature::CheckPatrolTarget, 0};
+static const CActor::ModeTask AlertTasks[] = {&CCreature::DetectPlayerAttack, 0};
+static const CActor::ModeTask ApproachTasks[] = {&CCreature::DetectAndTargetPlayer, &CCreature::DetectPlayerAttack, 0};
+static const CActor::ModeTask AttackTasks[] = {&CCreature::DetectAndTargetPlayer, 0};
 static const CActor::ModeTask EvadeTasks[] = {0};
-static const CActor::ModeTask FlankTasks[] = {CCreature::fn_801CCB04, 0};
+static const CActor::ModeTask FlankTasks[] = {&CCreature::DetectPlayerAttack, 0};
 static const CActor::ModeTask StunnedTasks[] = {0};
 static const CActor::ModeTask RecoverTasks[] = {0};
 static const CActor::ModeTask TauntTasks[] = {0};
 static const CActor::ModeTask RetreatTasks[] = {CCreature::CheckRetreatTarget, 0};
-static const CActor::ModeTask ReturnTasks[] = {CCreature::fn_801CCAB4, CCreature::CheckPatrolTarget, 0};
+static const CActor::ModeTask ReturnTasks[] = {&CCreature::DetectAndTargetPlayer, CCreature::CheckPatrolTarget, 0};
 
 // 0x801C3410
 static float GetDefaultNudgeBackMultiplier(CPlayerAttack::PlayerAttackType attack) {
@@ -1316,7 +1316,7 @@ int CCreature::DetectPlayer() {
     if (!m_AllCreaturesAreBrainDead) {
         CActor* player = Player(this);
         if (player && !IgnoreThisTarget(*player))
-            seen = fn_801C7760() > 0.0f;
+            seen = HowWellPlayerIsSeen() > 0.0f;
     }
     if (!seen && HasCreatureSetting(8) && ModeId() != 15) {
         m_moveTarget.Set(m_startPosition);
@@ -1432,7 +1432,7 @@ int CCreature::MoveTowardsTarget(float time) {
                 m_lastNode = m_node;
                 m_node = nav->GetClosestNode(point);
                 if (m_node != -1) {
-                    fn_801C75D8();
+                    NavigateToTarget();
                     point = m_pathPoint;
                 }
             }
@@ -1477,7 +1477,7 @@ int CCreature::MoveTowardsTarget(float time) {
 
 // 0x801C75D8
 // Picks the point to walk to: the target itself, or the next node of a path to it.
-void CCreature::fn_801C75D8() {
+void CCreature::NavigateToTarget() {
     CNavData* nav = m_level->m_navData;
     int node = nav->GetClosestNode(m_position);
     if (node == m_node)
@@ -1504,14 +1504,15 @@ void CCreature::fn_801C75D8() {
 
 // 0x801C7760
 // 1 when the creature can see the player, else 0.
-float CCreature::fn_801C7760() {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+float CCreature::HowWellPlayerIsSeen() {
     float seen = 0.0f;
     CAttackingPlayer* player = PlayerOf(this);
     bool waiting = m_ignorePlayerTimeLeft > 0.0f;
     float sight = waiting ? 0.0f : 1.0f;
     if (player && sight > 0.0f) {
         float away = DistanceSquared(this, player);
-        float angle = m_viewAngle.m_increase * fn_801CC9C4() + m_viewAngle.m_angle;
+        float angle = m_viewAngle.m_increase * IncreaseScale() + m_viewAngle.m_angle;
         float reach = 20.0f;
         if (IsPlayerInSneakMode__13CPlayerObjectCFv(player))
             reach *= 0.5f;
@@ -1549,7 +1550,7 @@ int CCreature::IsOutsidePatrolRange(const vector3& position) const {
     vector3 place = position;
     vector3 home = m_startPosition;
     int outside = 0;
-    if ((reach <= 0.0f && !fn_801CF9AC(0.5f))
+    if ((reach <= 0.0f && !IsNearStart(0.5f))
         || (PatrolHeight(this) > 0.0f && !IsBetween(position.y, home.y - PatrolHeight(this), home.y + PatrolHeight(this)))
         || (reach > 0.0f && walks && FlatDistanceSquared(home, place) >= reach * reach)
         || (reach > 0.0f && !walks && DistanceTo(place, home) >= reach * reach)
@@ -2359,7 +2360,7 @@ const CActorModeInfo CSimpleCreature::m_ModeTable[] = {{0, 0, 0, 0, 0, 0, 0, 0}}
 
 // 0x801CC49C
 void CSimpleCreature::Update(float time) {
-    if (HasReachablePlayer(this)) {
+    if (::HasReachablePlayer(this)) {
         MoveTowardsTarget(time);
         TurnTowardsTarget(time);
         if (Motion() && Motion()->m_turnSpeeds.x > 0.0f) PitchTowardsTarget(time);
@@ -2438,7 +2439,8 @@ inline const CActor::dynamic_cast_info_type* CCreature::dynamic_cast_info() cons
 inline CActor* CSimpleCreature::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CSimpleCreature(name, className, geometryFileName);
 }
-inline float CCreature::fn_801CC9C4() const { return m_increaseScale; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline float CCreature::IncreaseScale() const { return m_increaseScale; }
 
 inline float CCreature::NudgeBackMultiplier(CPlayerAttack::PlayerAttackType attack) const {
     float multiplier;
@@ -2458,13 +2460,14 @@ inline float CCreature::NudgeUpMultiplier(CPlayerAttack::PlayerAttackType attack
 }
 
 // The tasks and the functions of the modes: each runs one virtual function.
-inline int CCreature::fn_801CCAB4(CActor& actor) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline int CCreature::DetectAndTargetPlayer(CActor& actor) {
     static_cast<CCreature&>(actor).DetectAndTargetPlayer();
     return 1;
 }
 inline const CActorModeInfo* CCreature::ModeTable() const { return m_ModeTable; }
 inline const CActorModeInfoList* CCreature::ModeHierarchy() const { return &m_ModeHierarchy; }
-inline int CCreature::fn_801CCB04(CActor& actor) {
+inline int CCreature::DetectPlayerAttack(CActor& actor) {
     static_cast<CCreature&>(actor).DetectPlayerAttack();
     return 1;
 }
@@ -2524,7 +2527,7 @@ inline void CCreature::ExitTurnAwayFromObstacle(CActor& actor) { static_cast<CCr
 inline void CCreature::HandleAllResourcesLoaded(CGeometry* geometry) {
     CActor::HandleAllResourcesLoaded(geometry);
     if (ModeId() == 0) EnterIdleOrNextBestMode();
-    int index = Mesh()->fn_800FB8F4(0);
+    int index = Mesh()->GetPartMaterial(0);
     if (index != -1)
         m_lastSkinFrame = _g_pMaterialManager->GetBaseRenderStageFromMaterial(index, 0)->m_frameCount - 1;
     else
@@ -2553,7 +2556,8 @@ inline void CCreature::HandleChangeInUpdateStatus(int isUpdated) {
     else
         Add__22CActorList_9CCreature_FP9CCreature(&ChasersOf(level), this);
 }
-inline int CCreature::fn_801CD7E8() { return HasReachablePlayer(this); }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline int CCreature::HasReachablePlayer() { return ::HasReachablePlayer(this); }
 inline void CCreature::HandleEndOfAnimationOverlayPlayList() { SetAnimationOverlayPlayListNext(0); }
 inline void CCreature::UpdateMode(float time) {
     if (!m_AllCreaturesAreBrainDead) CActor::UpdateMode(time);
@@ -3022,7 +3026,7 @@ inline CBossCreature::CBossCreature(const char* name, const char* className, con
     : CCreature(name, className, geometryFileName), m_drawsShadow(1) {}
 inline CBossCreature::~CBossCreature() {}
 
-inline CActor* CCreature::fn_801CF880() const { return unknown1196.GetTarget(); }
+inline CActor* CCreature::Generator() const { return unknown1196.GetTarget(); }
 inline void CCreature::SetGenerator(CActor* actor) { unknown1196.Link(actor); }
 
 inline void CCreature::SetTargets(const vector3& point) {
@@ -3049,7 +3053,8 @@ inline const CProperty* UnreadProperties() { return &kUnreadProperties; }
 #endif
 
 // 0x801CF9AC: is it near its start?
-inline int CCreature::fn_801CF9AC(float distance) const {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline int CCreature::IsNearStart(float distance) const {
     const vector3& position = m_position;
     const vector3& start = m_startPosition;
     vector3 way;

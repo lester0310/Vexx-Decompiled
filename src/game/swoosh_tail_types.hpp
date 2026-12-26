@@ -6,10 +6,10 @@
 
 class CMemoryManager;
 extern "C" {
-void fn_80239E6C(CMemoryManager*, const int&);
+void push_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__FRCUi(CMemoryManager*, const int&);
 int IsEmptySizes(CMemoryManager*);                  // CPrecisePathFollower::IsEmpty, the same code
 int* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(CMemoryManager*);
-void fn_80239DF8(CMemoryManager*);
+void pop_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(CMemoryManager*);
 }
 
 // Manager of relocatable memory. It starts with a stack of the bytes that nested loads have used.
@@ -23,10 +23,10 @@ public:
     virtual void* LookUp(void* handle);
     virtual void Report();
     virtual void Slot56();          // purpose unknown
-    void BeginCount() { fn_80239E6C(this, 0); }
+    void BeginCount() { push_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__FRCUi(this, 0); }
     int EndCount() {
         int bytes = *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this);
-        fn_80239DF8(this);
+        pop_back__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(this);
         return bytes;
     }
     void* Allocate(unsigned int size) {

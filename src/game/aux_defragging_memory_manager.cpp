@@ -26,7 +26,7 @@ extern void __builtin_vec_delete(void*);
 extern void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(void*, int);
 extern void begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(void*, void*, ...);
 extern void fn_8024ADB8(void*, void*, ...);
-extern void fn_8023B660(void*);
+extern void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(void*);
 void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void*, void*);
 struct DefragIter;
 extern void ignore_arena_count__FRCUi(const unsigned int*);
@@ -129,8 +129,8 @@ extern "C" {
     extern DefragListIter defrag_erase(void*, DefragListIter, ...) __asm__("CombineNodes__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
     extern void defrag_push(void*, DefragBlock* const&) __asm__("push_back__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCP10CAllocNode");
     extern void defrag_check(void*) __asm__("UNREF_10CAllocNode___FRC10CAllocNode");
-    extern DefragListIter defrag_merge_b(void*, DefragListIter, ...) __asm__("fn_8012D0B0");
-    extern void* defrag_alloc_pool(int, int, const char*, int) __asm__("fn_80143708");
+    extern DefragListIter defrag_merge_b(void*, DefragListIter, ...) __asm__("MakeBlockFree__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
+    extern void* defrag_alloc_pool(int, int, const char*, int) __asm__("GCNAllocateSPUMemory__Fii");
 }
 
 // Grow `into` by the size of `from`, then delete `from`.
@@ -158,17 +158,19 @@ struct AllocNodes {
 inline CMemoryManager::CMemoryManager() {
     AllocNodesAllocator allocator;
     __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(this, &allocator);
-    fn_8023B660(this);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this);
 }
 inline CMemoryManager::~CMemoryManager() {
-    fn_8023B660(this);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(this, 2);
 }
+// Name INFERRED (not recovered): describes what the code does.
 inline CAuxilliaryMemoryManager::~CAuxilliaryMemoryManager() {}
 #pragma interface
 
-// 0x8012CC34 (244 bytes): fn_8012CC34 — identical to __dt__24CDefraggingMemoryManagerFv with
-// vtable lbl_802B1688 and fn_8012CF3C.
+// 0x8012CC34 (244 bytes): __dt__27CAuxDefraggingMemoryManagerFv — identical to __dt__24CDefraggingMemoryManagerFv with
+// vtable lbl_802B1688 and Report__27CAuxDefraggingMemoryManagerCFv.
+// Name INFERRED (not recovered): describes what the code does.
 CGCAuxilliaryMemoryManager::~CGCAuxilliaryMemoryManager() {
     CGCAuxilliaryMemoryManager::Report();
     void* it;
@@ -206,8 +208,9 @@ void* fn_8012CD28(void* out, void* self, void** iterPtr, unsigned int size, void
     return out;
 }
 
-// 0x8012CE94 (168 bytes): fn_8012CE94 — identical to CheckHeap__24CDefraggingMemoryManagerCFv.
-void fn_8012CE94(void* self) {
+// 0x8012CE94 (168 bytes): CheckHeap__27CAuxDefraggingMemoryManagerCFv — identical to CheckHeap__24CDefraggingMemoryManagerCFv.
+// Name INFERRED (not recovered): describes what the code does.
+void CheckHeap__27CAuxDefraggingMemoryManagerCFv(void* self) {
     char* list = (char*)self + 24;
     void* tmp;
     void* it;
@@ -225,9 +228,10 @@ void fn_8012CE94(void* self) {
 
 }
 
-// 0x8012CF3C (372 bytes): fn_8012CF3C — identical to Report__24CDefraggingMemoryManagerCFv.
+// 0x8012CF3C (372 bytes): Report__27CAuxDefraggingMemoryManagerCFv — identical to Report__24CDefraggingMemoryManagerCFv.
+// Name INFERRED (not recovered): describes what the code does.
 void CGCAuxilliaryMemoryManager::Report() const {
-    fn_8012CE94(const_cast<CGCAuxilliaryMemoryManager*>(this));
+    CheckHeap__27CAuxDefraggingMemoryManagerCFv(const_cast<CGCAuxilliaryMemoryManager*>(this));
     x_printf__FPCce("-----HEAP DUMP BEGIN-----\n");
     DefragUsage* usage = (DefragUsage*)this;
     print_defrag_usage("Heap status: %d/%d or %5.3f full.\n", usage->total - usage->used, usage->total,
@@ -247,8 +251,9 @@ void CGCAuxilliaryMemoryManager::Report() const {
 
 extern "C" {
 
-// 0x8012D0B0 (500 bytes): fn_8012D0B0 — identical to MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator.
-DefragListIter fn_8012D0B0(DefragManager* self, DefragListIter cur) {
+// 0x8012D0B0 (500 bytes): MakeBlockFree__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator — identical to MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator.
+// Name INFERRED (not recovered): describes what the code does.
+DefragListIter MakeBlockFree__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator(DefragManager* self, DefragListIter cur) {
     defrag_check(*cur);
     if (cur != defrag_begin(self->list)) {
         DefragListIter prev = cur;
@@ -284,8 +289,8 @@ CGCAuxilliaryMemoryManager::CGCAuxilliaryMemoryManager(int size, FreeSome freeSo
 }
 
 
-// 0x8012D338 (192 bytes): fn_8012D338 — allocate aligned pool via fn_80143708,
-// create 24-byte free-block descriptor, push to list at +24, and call fn_8012D0B0.
+// 0x8012D338 (192 bytes): fn_8012D338 — allocate aligned pool via GCNAllocateSPUMemory__Fii,
+// create 24-byte free-block descriptor, push to list at +24, and call MakeBlockFree__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator.
 void CGCAuxilliaryMemoryManager::AllocatePool() {
     void* pool = defrag_alloc_pool((m_size + 31) & ~31, 0, lbl_8026FE58, 0);
     m_pool = (char*)pool;
@@ -294,14 +299,15 @@ void CGCAuxilliaryMemoryManager::AllocatePool() {
 }
 
 extern "C" {
-extern void fn_8012D754_var(void*, void*, int, ...) __asm__("fn_8012D754");
+extern void fn_8012D754_var(void*, void*, int, ...) __asm__("FindBestFit__27CAuxDefraggingMemoryManagerFUi");
 extern void fn_8012CD28_val(void*, void*, DefragIter, int, const char*, int, ...) __asm__("fn_8012CD28");
-extern void* fn_8012D838_val(void*, DefragIter) __asm__("fn_8012D838");
+extern void* fn_8012D838_val(void*, DefragIter) __asm__("ConvertToHandle__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
 
 }
 
-// 0x8012D3F8 (260 bytes): fn_8012D3F8 — allocate aligned size from free list,
+// 0x8012D3F8 (260 bytes): AllocateMemory__27CAuxDefraggingMemoryManagerFUiPCci — allocate aligned size from free list,
 // looping with callback at self+52 until a fit is found, then split and return.
+// Name INFERRED (not recovered): describes what the code does.
 unsigned int CGCAuxilliaryMemoryManager::AllocateMemory(unsigned int size, const char* a3, int a4) {
     void* self = this;
     int aligned = (size + 31) & ~31;
@@ -331,13 +337,13 @@ unsigned int CGCAuxilliaryMemoryManager::AllocateMemory(unsigned int size, const
 }
 
 extern "C" {
-extern void* fn_8012D838(void*, void*);
+extern void* ConvertToHandle__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator(void*, void*);
 
 }
 
 // 0x8012D4FC (212 bytes): fn_8012D4FC — allocate aligned size from free list:
-// find fit via fn_8012D754, split via fn_8012CD28, add to used bytes at +60,
-// return block pointer via fn_8012D838 (or 0 if not found).
+// find fit via FindBestFit__27CAuxDefraggingMemoryManagerFUi, split via fn_8012CD28, add to used bytes at +60,
+// return block pointer via ConvertToHandle__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator (or 0 if not found).
 unsigned int CGCAuxilliaryMemoryManager::TryAllocate(unsigned int size, const char* a3, int a4) {
     void* self = this;
     int aligned = (size + 31) & ~31;
@@ -359,15 +365,16 @@ unsigned int CGCAuxilliaryMemoryManager::TryAllocate(unsigned int size, const ch
 }
 
 extern "C" {
-extern void* fn_8012D690(void*, void*);
-extern DefragIter fn_8012D6A0_sret(void*, void*, ...) __asm__("fn_8012D6A0");
-extern DefragIter fn_8012D0B0_sret(void*, DefragIter, ...) __asm__("fn_8012D0B0");
+extern void* ConvertToNode__27CAuxDefraggingMemoryManagerCFUi(void*, void*);
+extern DefragIter fn_8012D6A0_sret(void*, void*, ...) __asm__("ConvertToIterator__27CAuxDefraggingMemoryManagerFUi");
+extern DefragIter fn_8012D0B0_sret(void*, DefragIter, ...) __asm__("MakeBlockFree__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
 
 }
 
-// 0x8012D5D0 (192 bytes): fn_8012D5D0 — identical to FreeMemory__24CDefraggingMemoryManagerFUi.
+// 0x8012D5D0 (192 bytes): FreeMemory__27CAuxDefraggingMemoryManagerFUi — identical to FreeMemory__24CDefraggingMemoryManagerFUi.
+// Name INFERRED (not recovered): describes what the code does.
 void CGCAuxilliaryMemoryManager::FreeMemory(unsigned int key) {
-    DefragBlockInfo* blk = (DefragBlockInfo*)fn_8012D690(this, (void*)key);
+    DefragBlockInfo* blk = (DefragBlockInfo*)ConvertToNode__27CAuxDefraggingMemoryManagerCFUi(this, (void*)key);
     *(unsigned int*)((char*)this + 60) -= blk->size;
     *blk = DefragBlockInfo(blk->size, blk->ptr, 0, 0, 0, 0);
     fn_8012D0B0_sret(this, fn_8012D6A0_sret(this, (void*)key));
@@ -375,22 +382,25 @@ void CGCAuxilliaryMemoryManager::FreeMemory(unsigned int key) {
 
 extern "C" {
 
-// 0x8012D690 (8 bytes): fn_8012D690 — mr r3, r4: returns the second argument
-void* fn_8012D690(void* first, void* second) {
+// 0x8012D690 (8 bytes): ConvertToNode__27CAuxDefraggingMemoryManagerCFUi — mr r3, r4: returns the second argument
+// Name INFERRED (not recovered): describes what the code does.
+void* ConvertToNode__27CAuxDefraggingMemoryManagerCFUi(void* first, void* second) {
     return second;
 }
 
 }
 
-// 0x8012D698 (8 bytes): fn_8012D698 — lwz r3, 0x4(r4): reads offset 4 of the second argument
+// 0x8012D698 (8 bytes): LookUp__27CAuxDefraggingMemoryManagerCFUi — lwz r3, 0x4(r4): reads offset 4 of the second argument
+// Name INFERRED (not recovered): describes what the code does.
 void* CGCAuxilliaryMemoryManager::LookUp(unsigned int key) const {
     return *(void**)(key + 4);
 }
 
 extern "C" {
 
-// 0x8012D6A0 (180 bytes): fn_8012D6A0 — identical to ConvertToIterator__24CDefraggingMemoryManagerFUi.
-void* fn_8012D6A0(void* out, void* self, void* key) {
+// 0x8012D6A0 (180 bytes): ConvertToIterator__27CAuxDefraggingMemoryManagerFUi — identical to ConvertToIterator__24CDefraggingMemoryManagerFUi.
+// Name INFERRED (not recovered): describes what the code does.
+void* ConvertToIterator__27CAuxDefraggingMemoryManagerFUi(void* out, void* self, void* key) {
     void* it;
     void* end;
     void* end2;
@@ -408,8 +418,9 @@ done:
     return out;
 }
 
-// 0x8012D754 (228 bytes): fn_8012D754 — identical to CDefraggingMemoryManager::FindBestFit.
-void* fn_8012D754(void* out, void* self, unsigned int reqSize) {
+// 0x8012D754 (228 bytes): FindBestFit__27CAuxDefraggingMemoryManagerFUi — identical to CDefraggingMemoryManager::FindBestFit.
+// Name INFERRED (not recovered): describes what the code does.
+void* FindBestFit__27CAuxDefraggingMemoryManagerFUi(void* out, void* self, unsigned int reqSize) {
     char* list = (char*)self + 24;
     void* best;
     void* it;
@@ -433,15 +444,17 @@ void* fn_8012D754(void* out, void* self, unsigned int reqSize) {
     return out;
 }
 
-// 0x8012D838 (12 bytes): fn_8012D838 — lwz r9, 0(r4); lwz r3, 0x8(r9)
-void* fn_8012D838(void* first, void* second) {
+// 0x8012D838 (12 bytes): ConvertToHandle__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator — lwz r9, 0(r4); lwz r3, 0x8(r9)
+// Name INFERRED (not recovered): describes what the code does.
+void* ConvertToHandle__27CAuxDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator(void* first, void* second) {
     void* node = *(void**)second;
     return *(void**)((char*)node + 8);
 }
 
 }
 
-// 0x8012D844 (8 bytes): fn_8012D844 — li r3, 0: returns null/zero
+// 0x8012D844 (8 bytes): Defragment__27CAuxDefraggingMemoryManagerFv — li r3, 0: returns null/zero
+// Name INFERRED (not recovered): describes what the code does.
 int CGCAuxilliaryMemoryManager::Defragment() {
     return 0;
 }
@@ -450,43 +463,45 @@ extern "C" {
 extern void SMEM_StackPushMarker__Fv();
 extern void* SMEM_StackAlloc__Fi(int);
 extern void SMEM_StackPopToMarker__Fv();
-extern void fn_801439DC(const void*, void*, int, int);
+extern void GCNCopyToSPUMemory__FPvPvUii(const void*, void*, int, int);
 
 }
 
-// 0x8012D84C (156 bytes): fn_8012D84C — aligned write helper: if src or size
+// 0x8012D84C (156 bytes): CopyIn__27CAuxDefraggingMemoryManagerFPvPCvi — aligned write helper: if src or size
 // is not 32-byte aligned, copy into aligned SMEM buffer and write via
-// fn_801439DC; else write directly.
+// GCNCopyToSPUMemory__FPvPvUii; else write directly.
+// Name INFERRED (not recovered): describes what the code does.
 void CGCAuxilliaryMemoryManager::CopyIn(void* dst, const void* src, int size) {
     if (((unsigned int)src & 31) != 0 || (size & 31) != 0) {
         SMEM_StackPushMarker__Fv();
         unsigned int raw = (unsigned int)SMEM_StackAlloc__Fi((size + 63) & ~31);
         void* aligned = (void*)((raw + 31) & ~31);
         x_memcpy_pointer(aligned, src, size);
-        fn_801439DC(aligned, dst, (size + 31) & ~31, 0);
+        GCNCopyToSPUMemory__FPvPvUii(aligned, dst, (size + 31) & ~31, 0);
         SMEM_StackPopToMarker__Fv();
     } else {
-        fn_801439DC(src, dst, size, 0);
+        GCNCopyToSPUMemory__FPvPvUii(src, dst, size, 0);
     }
 }
 
 extern "C" {
-extern void fn_80143AA4(void*, const void*, int);
+extern void GCNCopyFromSPUMemory__FPvPvUi(void*, const void*, int);
 
 }
 
-// 0x8012D8E8 (148 bytes): fn_8012D8E8 — if dst or size is not 32-byte aligned,
+// 0x8012D8E8 (148 bytes): CopyOut__27CAuxDefraggingMemoryManagerFPvPCvi — if dst or size is not 32-byte aligned,
 // read into aligned SMEM temp buffer and memcpy; else read directly.
+// Name INFERRED (not recovered): describes what the code does.
 void CGCAuxilliaryMemoryManager::CopyOut(void* dst, const void* src, int size) {
     if (((unsigned int)dst & 31) != 0 || (size & 31) != 0) {
         SMEM_StackPushMarker__Fv();
         int allocSize = (size + 63) & ~31;
         void* aligned = (void*)(((unsigned int)SMEM_StackAlloc__Fi(allocSize) + 31) & ~31);
-        fn_80143AA4(aligned, src, (size + 31) & ~31);
+        GCNCopyFromSPUMemory__FPvPvUi(aligned, src, (size + 31) & ~31);
         x_memcpy_pointer(dst, aligned, size);
         SMEM_StackPopToMarker__Fv();
     } else {
-        fn_80143AA4(dst, src, size);
+        GCNCopyFromSPUMemory__FPvPvUi(dst, src, size);
     }
 }
 

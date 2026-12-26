@@ -39,7 +39,7 @@ struct Pair {
 
     Pair() {}
     Pair(float newX, float newY) { Set(newX, newY); }
-    void Set(float newX, float newY) __asm__("fn_802454F4");
+    void Set(float newX, float newY) __asm__("Set__7vector2Fff");
 };
 static inline Pair& PairAt(float& first) { return reinterpret_cast<Pair&>(first); }
 static inline void SetPair(float& first, float x, float y) {

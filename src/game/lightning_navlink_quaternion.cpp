@@ -76,19 +76,21 @@ void DelReference__27TResourceManager_8x_bitmap_FUi(ResourceTable*, unsigned int
 int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(const char*, const void*);
 void __builtin_delete(void*);
 void reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(x_std::vector<int>*, unsigned int);
-void fn_0x8022F440(x_std::vector<int>*, unsigned int);
-void fn_8022F564(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std50vector_P8CNavLink_Q25x_std21allocator_P8CNavLink__FUi(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__FUi(x_std::vector<int>*, unsigned int);
 void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(x_std::vector<int>*, unsigned int);
 
 int* front__Q25x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__Fv(char* self) { return reinterpret_cast<int*>(*reinterpret_cast<char**>(self + 8) + 8); }
 
-const float& fn_0x8022DBB4(const float& a, const float& b) { return b < a ? b : a; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+const float& min_f___5x_stdFRCfRCf(const float& a, const float& b) { return b < a ? b : a; }
 
 Handle begin__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(const Link* source) { return Handle(source->next); }
 
 void end__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(int** self, char* list) { *self = reinterpret_cast<int*>(list + 8); }
 
-void fn_0x8022DBF0() {}
+// Name INFERRED (not recovered): describes what the code does.
+void UNREF__FRCPi() {}
 
 void __dt__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
@@ -180,13 +182,13 @@ Item60* fn_8022F07C(const Item60* from, const Item60* end, Item60* to) {
     return to;
 }
 
-x_std::vector<int>* fn_8022F100(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std58vector_P11CBaseShader_Q25x_std25allocator_P11CBaseShader__FRCQ25x_std25allocator_P11CBaseShader_(x_std::vector<int>* self) { return self->init(); }
 
-x_std::vector<int>* fn_8022F128(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__FRCQ25x_std19allocator_7matrix4_(x_std::vector<int>* self) { return self->init(); }
 
-x_std::vector<int>* fn_8022F150(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__FRCQ25x_std28allocator_15CDeferredClient_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_8022F178(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std58vector_P11CBaseShader_Q25x_std25allocator_P11CBaseShader__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 void push_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCP10CAnimTimer(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
@@ -227,19 +229,19 @@ void __dt__Q25x_std50vector_P8CNavLink_Q25x_std21allocator_P8CNavLink__Fv(x_std:
         __builtin_delete(self);
 }
 
-void fn_0x8022F440(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std50vector_P8CNavLink_Q25x_std21allocator_P8CNavLink__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_8022F564(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void AddLink__8CNavDataFP8CNavLink(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_0x8022F440(self, self->size() + 1);
+        reserve__Q25x_std50vector_P8CNavLink_Q25x_std21allocator_P8CNavLink__FUi(self, self->size() + 1);
     self->append(value);
 }
 
-void fn_8022F6F8(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__FRCP8CNavNode(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_8022F564(self, self->size() + 1);
+        reserve__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -247,9 +249,9 @@ x_std::vector<int>* __ct__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNav
 
 x_std::vector<int>* __ct__Q25x_std50vector_P8CNavLink_Q25x_std21allocator_P8CNavLink__FRCQ25x_std21allocator_P8CNavLink_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_8022F7B8(x_std::vector<float>* self) { self->clear(); }
+void clear__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__Fv(x_std::vector<float>* self) { self->clear(); }
 
-void fn_8022F7F0(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -289,9 +291,9 @@ void push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FR
 
 x_std::vector<int>* __ct__Q25x_std32vector_f_Q25x_std12allocator_f__FRCQ25x_std12allocator_f_(x_std::vector<int>* self) { return self->init(); }
 
-x_std::vector<int>* fn_8022FE48(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCQ25x_std22allocator_P9CPathNode_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_8022FE70(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 x_std::vector<int>* __ct__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCQ25x_std18allocator_P5CPath_(x_std::vector<int>* self) { return self->init(); }
 

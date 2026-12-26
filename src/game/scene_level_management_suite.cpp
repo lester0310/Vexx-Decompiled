@@ -137,7 +137,7 @@ struct Collision {
     int words0[2];
     vector3 motion;                 // 8: of the actor that moved
     int words20[21];
-    float Distance() const __asm__("fn_802256B8");
+    float Distance() const __asm__("Distance__10CCollisionCFv");
 };
 inline bool operator<(const Collision& a, const Collision& b) { return a.Distance() < b.Distance(); }
 // What the actors that take part in a collision answer.
@@ -367,7 +367,7 @@ void fn_80224BCC(CLevelList<CActor*>*, unsigned int);                       // r
 void fn_80225038(CLevelList<CActor*>*, unsigned int, ActorSlot);             // resize
 void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(CLevelList<CActor*>*);                                     // clear
 void erase__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActor(CLevelList<CActor*>*, CActor**);                           // erase
-void fn_80225FB4(CLevelList<CActor*>*, CActor**, CActor* const&);           // insert
+void insert__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActorRCP6CActor(CLevelList<CActor*>*, CActor**, CActor* const&);           // insert
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(CLevelList<CActor*>*, CActor* const&);
 void swapActors(CLevelList<CActor*>&, CLevelList<CActor*>&);
 const unsigned int& max_i___5x_stdFRCiRCi(const unsigned int&, const unsigned int&);      // max
@@ -388,7 +388,7 @@ void DetachChild__6CActorFP6CActor(CActor*, CActor*);
 void RemoveLight__13CLightManagerFP6CLight(void*, CActor*);
 int LastJoystickId__6CActorCFv(const CActor*);             // the number of the player's controller
 void DeleteSounds__6CActorFv(CActor*);
-void fn_800C00D4(CActor*, float seconds);   // CActor::UpdateDelay
+void UpdateHideTime__6CActorFf(CActor*, float seconds);   // CActor::UpdateDelay
 
 int FindFileName__18CPerformanceGroupsCFPCc(CPerformanceGroups*, const char*);   // CPerformanceGroups::FindFileName
 int PlayGroup__18CPerformanceGroupsFiR6CLevel(CPerformanceGroups*, int, CLevel*);   // CPerformanceGroups::Play
@@ -410,7 +410,7 @@ void fn_800E7994(CPortalManager*, CCamera*);
 void PreRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void PostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void PostPostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
-void fn_80084650(void*, CLevel*);
+void Apply__9CLightingCFR6CLevel(void*, CLevel*);
 
 void AddMinutes__13CGeneralClockFi(CGeneralClock*, int minutes);       // CGeneralClock::AddMinutes
 int AddSeconds__13CGeneralClockFf(CGeneralClock*, float seconds);      // CGeneralClock::AddSeconds
@@ -425,7 +425,7 @@ int MicrophoneCount__6CLevelCFv(const CLevel*);
 void RemoveChildren__6CLevelFP6CActor(CLevel*, CActor*);
 CActor* SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor* parent);
 void CLevel_UpdateIncrementalLoad(CLevel*);
-void fn_80050F94(CLevel*, CActor*);          // CLevel::DoNotUpdateActor
+void DoNotUpdateActor__6CLevelFR6CActor(CLevel*, CActor*);          // CLevel::DoNotUpdateActor
 void UpdateSounds__6CLevelFf(CLevel*, float);            // CLevel::UpdateSounds
 void UpdateNavigationData__6CLevelFf(CLevel*, float);            // CLevel::UpdateNavigationData
 void UpdateFog__6CLevelFf(CLevel*, float);            // CLevel::UpdateFog
@@ -445,7 +445,7 @@ void CLevel_FinishPostRenderSpecialEffects(CLevel*);
 void CLevel_FinishPostRenderSpecialEffectsAfterOverlays(CLevel*);
 void EndRender__6CLevelFP7CCamera(CLevel*, CCamera*);          // CLevel::EndRender
 int RenderProps__6CLevelFP7CCamera(CLevel*, CCamera*);           // CLevel::RenderProps
-void fn_8005124C(CLevel*, CActor*);
+void DoNotRenderActor__6CLevelFR6CActor(CLevel*, CActor*);
 int RenderInPortalFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, const QuickVector<CActor*>&);
 int RenderInPortalActors__6CLevelFR22CQuickVector_P6CActor_(CLevel*, const QuickVector<CActor*>&);
 int RenderInPortalLastActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, const QuickVector<CActor*>&);
@@ -453,7 +453,7 @@ void StartNewDeferredRenderPhase__6CLevelFRi(CLevel*, int& pending);
 void CLevel_GetCurrentCameraMatrix(CLevel*, Matrix4&);
 void CAlphaManager_SetBlinkingStatus(AlphaManager*, int);
 void Render__13CAlphaManagerFRC7matrix4(AlphaManager*, const Matrix4&);
-void fn_800E7A60(CPortalManager*, CCamera*);
+void PreRenderEnd__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void CMaterialManager_DeferredPreRender(MaterialManager*);
 void CVisibility_DrawPVSStats(CVisibility*);
 void ENG_SetActiveView__FRC4view(const View*);
@@ -481,8 +481,8 @@ int CGame_ScreenWidth(Game*);
 int CGame_ScreenHeight(Game*);
 CMicrophone* __ct__11CMicrophoneFPCcPCcPCc(void*, const char*, const char*, const char*);
 void clear__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv(CLevelList<CMicrophone*>*);     // clear
-void fn_80225C88(CLevelList<CMicrophone*>*, CMicrophone* const&);     // push_back
-CMicrophone** fn_80225C54(CMicrophone** first, CMicrophone** last, CMicrophone* const&);    // find
+void push_back__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FRCP11CMicrophone(CLevelList<CMicrophone*>*, CMicrophone* const&);     // push_back
+CMicrophone** find_PP11CMicrophone_P11CMicrophone___5x_stdFPP11CMicrophonePP11CMicrophoneRCP11CMicrophone(CMicrophone** first, CMicrophone** last, CMicrophone* const&);    // find
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void SetRotations__6CActorFRC7radian3(CActor*, const Angles&);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short link, CActor* sender, const void* data);     // CLevel::TriggerLinks
@@ -530,9 +530,9 @@ CMicrophone* AddMenuMicrophone__6CLevelFv(CLevel*);
 int FindRenderReferencePoint__6CLevelCFR7vector3P7CCamera(const CLevel*, vector3&, const CCamera*);
 void ListAllRenderingActors__6CLevelCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_(const CLevel*, QuickVector<CActor*>& normal, QuickVector<CActor*>& special);
 int RenderFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, const QuickVector<CActor*>&);
-int fn_8004BE60(CLevel*, const QuickVector<CActor*>&);
-int fn_8004BF88(CLevel*, CActor**& it, const QuickVector<CActor*>&);
-int fn_8004C264(CLevel*, CActor**& it, const QuickVector<CActor*>&);
+int RenderActors__6CLevelFR22CQuickVector_P6CActor_(CLevel*, const QuickVector<CActor*>&);
+int RenderFirstActorsWithoutFog__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, const QuickVector<CActor*>&);
+int RenderLastActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel*, CActor**& it, const QuickVector<CActor*>&);
 void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(const CLevel*, QuickVector<CActor*>&, const Box&, int kinds);
 }
 
@@ -613,7 +613,7 @@ inline void InsertByOrder(CLevelList<CActor*>& actors, CActor* actor) {
         for (CActor** it = actors.first; !inserted && it != actors.last; ++it) {
             if (UpdatesBefore(actor, *it)) {
                 inserted = 1;
-                fn_80225FB4(&actors, it, actor);
+                insert__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActorRCP6CActor(&actors, it, actor);
             }
         }
         if (!inserted)
@@ -660,7 +660,7 @@ inline void UpdateSortedActors(CLevel* level, CLevelList<CActor*>& actors, const
         for (CActor** it = actors.first; it != actors.last; ++it) {
             CActor* actor = *it;
             if (actor->DelayTime() > 0.0f)
-                fn_800C00D4(actor, times[actor->timeKind]);
+                UpdateHideTime__6CActorFf(actor, times[actor->timeKind]);
             else if (IsUpdating(actor))
                 UpdateActor(level, actor, times[actor->timeKind]);
         }
@@ -740,8 +740,8 @@ inline void AddPlayers(const CLevel* level, QuickVector<CActor*>& actors, const 
 }
 inline void AddMicrophone(CLevelList<CMicrophone*>& microphones, CMicrophone* microphone) {
     if (microphone) {
-        if (fn_80225C54(microphones.first, microphones.last, microphone) == microphones.last)
-            fn_80225C88(&microphones, microphone);
+        if (find_PP11CMicrophone_P11CMicrophone___5x_stdFPP11CMicrophonePP11CMicrophoneRCP11CMicrophone(microphones.first, microphones.last, microphone) == microphones.last)
+            push_back__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FRCP11CMicrophone(&microphones, microphone);
     }
 }
 
@@ -871,9 +871,9 @@ struct LevelObject {
     virtual ~LevelObject();
 };
 extern "C" {
-void fn_80225B54(ActorPtr* first, ActorPtr* last, CActor* const& value);    // x_std::fill
+void fill_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(ActorPtr* first, ActorPtr* last, CActor* const& value);    // x_std::fill
 }
-template <int N> inline void Fill(ActorPtr (&links)[N], CActor* value) { fn_80225B54(links, links + N, value); }
+template <int N> inline void Fill(ActorPtr (&links)[N], CActor* value) { fill_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(links, links + N, value); }
 extern "C" {
 void CleanUp__Q26CLevel9CTaskInfoFv(CExpensiveTask*);                                           // CExpensiveTask::Delete
 void Initialize__6CLevelFv(CLevel*);
@@ -975,9 +975,9 @@ void Reset__6CLevelFv(LevelObject* level) {
     }
     DeleteProps__6CLevelFv(reinterpret_cast<CLevel*>(level));
     level->m_propTree.reset(0);
-    fn_80225B54(level->m_focus, level->m_focus + 9, 0);
-    fn_80225B54(level->m_previousFocus, level->m_previousFocus + 9, 0);
-    fn_80225B54(level->m_fingeredActors, level->m_fingeredActors + 5, 0);
+    fill_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(level->m_focus, level->m_focus + 9, 0);
+    fill_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(level->m_previousFocus, level->m_previousFocus + 9, 0);
+    fill_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(level->m_fingeredActors, level->m_fingeredActors + 5, 0);
     level->unknown360 = 0;
     level->m_performances.reset(new PerformanceObject);
     level->m_lightManager.reset(new LightObject(reinterpret_cast<CLevel*>(level)));
@@ -1702,7 +1702,7 @@ void ListUpdatingActors__6CLevelCFv(CLevel* level, const float* times) {
     CActor** end = level->m_updatedActors.End();
     for (CActor** it = level->m_updatedActors.Begin(); it != end; ++it) {
         if (*it)
-            fn_80050F94(level, *it);
+            DoNotUpdateActor__6CLevelFR6CActor(level, *it);
     }
     swapActors(level->m_updatingActors, level->m_updatedActors);
 }
@@ -1716,7 +1716,7 @@ void UpdateRegularActors__6CLevelFPfRC22CQuickVector_P6CActor_(CLevel* level, co
     for (CActor** it = actors.first; it != end; ++it) {
         CActor* actor = *it;
         if (actor->DelayTime() > 0.0f) {
-            fn_800C00D4(actor, times[actor->timeKind]);
+            UpdateHideTime__6CActorFf(actor, times[actor->timeKind]);
         } else if (actor->active) {
             if (actor->updateOrder) {
                 if (UpdatesEarly(actor))
@@ -1808,7 +1808,7 @@ void Render__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
         const CFog& fog = level->m_properties.m_fog;
         fn_800E7994(level->m_portalManager, camera);
         _g_pMaterialManager->level = level;
-        fn_80084650(level->m_tuning, level);
+        Apply__9CLightingCFR6CLevel(level->m_tuning, level);
         Apply__4CFogCFv(&fog);
         PreRender__14CPortalManagerFR7CCamera(level->m_portalManager, camera);
         TurnOnFog__6CLevelFv(level);
@@ -1841,22 +1841,22 @@ void RenderActorsAndProps__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
         int pending = 0;
         pending = RenderFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(level, next, *lists.special);
         StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
-        fn_800E7A60(level->m_portalManager, camera);
+        PreRenderEnd__14CPortalManagerFR7CCamera(level->m_portalManager, camera);
         pending = 0;
         StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
         StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
-        if (fn_8004BE60(level, *lists.normal))
+        if (RenderActors__6CLevelFR22CQuickVector_P6CActor_(level, *lists.normal))
             pending = 1;
         if (RenderProps__6CLevelFP7CCamera(level, camera))
             pending = 1;
         _g_pMaterialManager->DeferredRender(1, 0);
-        pending = fn_8004BF88(level, next, *lists.special);
+        pending = RenderFirstActorsWithoutFog__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(level, next, *lists.special);
         StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
-        pending = fn_8004C264(level, next, *lists.special);
+        pending = RenderLastActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(level, next, *lists.special);
         CActor** end = level->m_renderedActors.End();
         for (CActor** it = level->m_renderedActors.Begin(); it != end; ++it) {
             if (*it)
-                fn_8005124C(level, *it);
+                DoNotRenderActor__6CLevelFR6CActor(level, *it);
         }
         swapActors(level->m_renderingActors, level->m_renderedActors);
     } else {
@@ -1865,7 +1865,7 @@ void RenderActorsAndProps__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
         int pending = 0;
         pending = RenderInPortalFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(level, next, *lists.special);
         StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
-        fn_800E7A60(level->m_portalManager, camera);
+        PreRenderEnd__14CPortalManagerFR7CCamera(level->m_portalManager, camera);
         pending = 0;
         StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
         StartNewDeferredRenderPhase__6CLevelFRi(level, pending);
@@ -1893,7 +1893,7 @@ int RenderFirstActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel* level
 }
 
 // CLevel::RenderNormalActors
-int fn_8004BE60(CLevel* level, const QuickVector<CActor*>& actors) {
+int RenderActors__6CLevelFR22CQuickVector_P6CActor_(CLevel* level, const QuickVector<CActor*>& actors) {
     CActor** end = actors.last;
     int rendered = 0;
     for (CActor** it = actors.first; it != end; ++it) {
@@ -1904,7 +1904,8 @@ int fn_8004BE60(CLevel* level, const QuickVector<CActor*>& actors) {
 }
 
 // CLevel::Render the actors with an order up to 9; those up to 4 without fog
-int fn_8004BF88(CLevel* level, CActor**& it, const QuickVector<CActor*>& actors) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int RenderFirstActorsWithoutFog__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel* level, CActor**& it, const QuickVector<CActor*>& actors) {
     int rendered = 0;
     TurnOffFog__6CLevelFv(level);
     _g_pMaterialManager->word12568 = 1;
@@ -1930,7 +1931,7 @@ int fn_8004BF88(CLevel* level, CActor**& it, const QuickVector<CActor*>& actors)
 }
 
 // CLevel::Render the rest of the actors
-int fn_8004C264(CLevel* level, CActor**& it, const QuickVector<CActor*>& actors) {
+int RenderLastActors__6CLevelFRPP6CActorR22CQuickVector_P6CActor_(CLevel* level, CActor**& it, const QuickVector<CActor*>& actors) {
     CActor** end = actors.last;
     int rendered = 0;
     while (it != end) {
@@ -2582,7 +2583,8 @@ void HandleEndOfVideoStream__6CLevelFv(CLevel* level) {
 }
 
 // CLevel::SetStandby, also for the levels that belong to it
-void fn_80050268(CLevel* level, int standby) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetStandby__6CLevelFi(CLevel* level, int standby) {
     if (!level->m_isStandby && standby) {
         Game* game = _g_Game;
         if (level->m_properties.m_flags & 512) {
@@ -2595,7 +2597,7 @@ void fn_80050268(CLevel* level, int standby) {
             for (int* it = children.first; it != children.last; ++it) {
                 CLevel* child = FindLevelById__5CGameFi(game, *it);
                 if (child)
-                    fn_80050268(child, 1);
+                    SetStandby__6CLevelFi(child, 1);
             }
         }
     }
@@ -2619,7 +2621,8 @@ void SuppressSounds__6CLevelFi(CLevel* level, int suppress) {
 }
 
 // CLevel::StopSounds
-void fn_80050484(CLevel* level) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void StopSounds__6CLevelFv(CLevel* level) {
     if (Exists(level->m_sounds))
         RemoveAllSounds__7CSoundsFv(level->m_sounds);
     for (DeepIterator it(level->m_actors->First()); it.HasMore(); ++it) {

@@ -169,10 +169,10 @@ const Vec3& Position__Q210CGeneralAi7CTargetCFv(ActorTarget*);
 void Set__Q210CGeneralAi7CTargetFP6CActor(ActorTarget*, ActorBase*);
 void Set__Q210CGeneralAi7CTargetFRC7vector3(ActorTarget*, const Vec3&);
 int HasReachedMoveTarget__10CGeneralAiCFf(CreatureCore*, float);
-float fn_801CC9C4(CreatureCore*);
+float IncreaseScale__9CCreatureCFv(CreatureCore*);
 float PitchingSpeed__9CCreatureCFv(CreatureCore*);
 void SetTargets__10CGeneralAiFRC7vector3(CreatureCore*, const Vec3&);
-int fn_801CF9AC(CreatureCore*, float);
+int IsNearStart__9CCreatureCFf(CreatureCore*, float);
 float YawTo__6CActorCFRC7vector3(const ActorBase*, const Vec3&);
 float PitchTo__6CActorCFRC7vector3(const ActorBase*, const Vec3&);
 float YawTo__6CActorCFRC6CActor(const ActorBase*, const ActorBase*);
@@ -212,8 +212,8 @@ int ChecksForCliffs__9CCreatureCFv(CreatureCore*);
 int CheckForCliff__9CCreatureFRC7vector3iiPC10CCollisionP7vector3(CreatureCore*, Vec3&, int, int, Contact*, int);
 void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(CreatureCore*, const Vec3&, Vec3&);
 Vec3 ForwardInWorld__6CActorCFv(const ActorBase*);
-void fn_801C75D8(CreatureCore*);
-float fn_801C7760(CreatureCore*);
+void NavigateToTarget__9CCreatureFv(CreatureCore*);
+float HowWellPlayerIsSeen__9CCreatureFv(CreatureCore*);
 int IsOutsidePatrolRange__9CCreatureCFRC7vector3(CreatureCore*, const Vec3&);
 int IgnoreThisTarget__9CCreatureCFRC6CActor(CreatureCore*, ActorBase*);
 }
@@ -414,8 +414,8 @@ inline float TargetHeight(CreatureCore* self, const ActorBase* actor, float heig
 }
 
 extern "C" {
-inline float HomeReach(CreatureCore* self) { return self->range.scale660 * fn_801CC9C4(self) + self->range.reach656; }
-inline float HomeHeight(CreatureCore* self) { return self->range.heightScale * fn_801CC9C4(self) + self->range.height; }
+inline float HomeReach(CreatureCore* self) { return self->range.scale660 * IncreaseScale__9CCreatureCFv(self) + self->range.reach656; }
+inline float HomeHeight(CreatureCore* self) { return self->range.heightScale * IncreaseScale__9CCreatureCFv(self) + self->range.height; }
 inline bool IsBetween(float value, float low, float high) { return value >= low && value <= high; }
 inline float SquaredDistance(const Vec3& a, const Vec3& b) {
     float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;

@@ -72,8 +72,8 @@ inline void ApplyAlpha(CPS2MaterialManager* self, int material, float value) {
         self->alphaChanged = 1;
         self->alpha = value;
         u8 test = (u8)(int)(g_Materials->alpha * scale);
-        fn_80013FC4(13, value);
-        fn_800142B8(0);
+        ENG_SetConstantColor__Fif(13, value);
+        ENG_SendConstantColors__Fi(0);
         CPS2Material* m = (CPS2Material*)self->materials[material];
         if (m)
             ApplyAlphaTest(m, test);
@@ -105,7 +105,8 @@ extern const char lbl_80288D08[] = "GCMaterialManager: Diswater accepted\n";
 extern const char lbl_80288D30[] = "GCMaterialManager: Diswater texture accepted\n";
 
 // 0x801FEF00 (1356 bytes): BuildLights
-void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* world, int type) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(CPS2MaterialManager* self, LightSet* lights, const Matrix* world, int type) {
     vector4 positions[4];
     vector4 colors[4];
     LightLevel* level = Level(self);
@@ -117,7 +118,7 @@ void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* worl
     Matrix toView;
     vector3 center(x, y, z);
     toView.Identity();
-    fn_801FF7B8(self, &toView, &toView);
+    GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(self, &toView, &toView);
     lights->count = 0;
     lights->mask = 0;
     if (scene) {
@@ -180,7 +181,8 @@ void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* worl
 }
 
 // 0x801FF44C (876 bytes): ActivateLights
-void fn_801FF44C(CPS2MaterialManager* self, int, LightSet* lights, int, int type) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void ActivateLights__19CPS2MaterialManagerFiPvii(CPS2MaterialManager* self, int, LightSet* lights, int, int type) {
     int masks[4] = { 1, 2, 4, 8 };
     if (lights && self->currentLights != lights) {
         self->currentLights = lights;
@@ -252,7 +254,8 @@ void fn_801FF44C(CPS2MaterialManager* self, int, LightSet* lights, int, int type
 }
 
 // 0x801FF7B8 (564 bytes)
-void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(CPS2MaterialManager*, const Matrix* world, Matrix* result) {
     Matrix worldToView;
     ENG_GetActiveView()->GetW2VMatrix(worldToView);
     Matrix m;
@@ -386,7 +389,7 @@ void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager* self
                 const Matrix* world = (const Matrix*)&self->matrices[client->matrix];
                 if (self->shadowed && shadows && *mesh != 2 &&
                     (lastWorld != world || (previousShadowed != lastShadowed && lastShadowed))) {
-                    fn_80201000(shadows, world);
+                    SetShadowTextureMatrix__17CPS2ShadowManagerFPC7matrix4(shadows, world);
                     GXLoadTexMtxImm(shadows->worldToTexture, lbl_802A7F34[9], 0);
                 }
                 if (lastWorld != world) {
@@ -405,7 +408,7 @@ void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager* self
                         break;
                     case 0x100001: {
                         Matrix toView;
-                        fn_801FF7B8(self, world, &toView);
+                        GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(self, world, &toView);
                         PSMTXInverse(&toView, inverse);
                         GXLoadNrmMtxImm(inverse, lbl_80288E08);
                         GXLoadPosMtxImm(&toView, lbl_80288E08);
@@ -419,7 +422,7 @@ void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager* self
                     Lights(self)->SetMeshType(*client->mesh, client->lightType);
                     if (*client->mesh != 4 && (!Lights(self)->unknown48 || (int)Level(self) == Lights(self)->unknown48))
                         Lights(self)->SetLights(client->lightArguments[0], client->lightArguments[1]);
-                    fn_801FF44C(self, client->lightCount, client->lights, client->unknown80, *mesh);
+                    ActivateLights__19CPS2MaterialManagerFiPvii(self, client->lightCount, client->lights, client->unknown80, *mesh);
                 }
                 if (client->fog && !_g_pFogManager->IsEnabled() && !Shadows(self)->IsDrawing())
                     _g_pFogManager->Activate();
@@ -431,11 +434,11 @@ void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager* self
                     break;
                 case 1:
                 case 4:
-                    fn_801F9B74(mesh);
+                    RenderDeferredBucket__FPv(mesh);
                     break;
                 case 0x100001:
                     GXSetChanCtrl(0, 1, 0, 0, 0, 0, 1);
-                    fn_801FB750(mesh);
+                    RenderWaterSurface__FPv(mesh);
                     break;
                 }
             }
@@ -593,8 +596,8 @@ void CPS2MaterialManager::ActivateMaterial(int material, int stage, float time, 
 void CPS2MaterialManager::SetupLights(const Matrix* world, int type) {
     LightSet lights;
     currentLights = 0;
-    fn_801FEF00(this, &lights, world, type);
-    fn_801FF44C(this, lights.count, &lights, 0, type);
+    BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(this, &lights, world, type);
+    ActivateLights__19CPS2MaterialManagerFiPvii(this, lights.count, &lights, 0, type);
     currentLights = 0;
 }
 
@@ -606,8 +609,8 @@ void CPS2MaterialManager::SetMaterialAlpha(int material, float value) {
     alphaChanged = 1;
     alpha = value;
     u8 test = (u8)(int)(g_Materials->alpha * 160.0f);
-    fn_80013FC4(13, value);
-    fn_800142B8(0);
+    ENG_SetConstantColor__Fif(13, value);
+    ENG_SendConstantColors__Fi(0);
     CPS2Material* m = (CPS2Material*)materials[material];
     if (m)
         ApplyAlphaTest(m, test);

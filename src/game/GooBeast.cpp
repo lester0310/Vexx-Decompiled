@@ -153,7 +153,7 @@ extern "C" const CActorModeInfo m_ModeTable__13CMiniGooBeast[] = {
 // 0x801D40BC (316 bytes): the small one lives for a limited time; then a big one takes its place
 void CMiniGooBeast::Update(float time) {
     static const char* SPAWN_GOOBEAST_CAUSE = "SpawnGooBeast";
-    if (!fn_801CD7E8())
+    if (!HasReachablePlayer())
         return;
     if (Player(this)) {
         ActivateOverrideBone__6CActorCFi(this, 9);
@@ -275,7 +275,7 @@ CActor* CGooBeast::Make(const char* name, const char* className, const char* geo
 // 0x801D454C (180 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 void CGooBeast::Update(float time) {
-    if (!fn_801CD7E8() || !Player(this))
+    if (!HasReachablePlayer() || !Player(this))
         return;
     ActivateOverrideBone__6CActorCFi(this, 9);
     if (m_AllCreaturesAreBrainDead__9CCreature) {

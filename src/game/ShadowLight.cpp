@@ -14,6 +14,7 @@ public:
 extern const float lbl_8028ABCC[] = {0.0f, 0.70710677f, -0.70710677f, 0.1f, -1.0f, 15000.0f, 1.0f, 0.0f, 1.414f};
 
 // 0x80216ABC
+// Name INFERRED (not recovered): describes what the code does.
 ShadowLight::ShadowLight() { strength = 0.0f; }
 
 extern const float lbl_8028ABF4 = 0.0f;

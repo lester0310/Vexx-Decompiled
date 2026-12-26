@@ -133,7 +133,7 @@ struct TreeFiles {
     iterator begin() __asm__("begin__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv");
     iterator end() __asm__("end__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv");
     int size() const __asm__("size__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__CFv");
-    CTreeFile*& front() __asm__("fn_802230E4");
+    CTreeFile*& front() __asm__("front__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv");
     iterator erase(iterator position) __asm__("erase__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FQ35x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__8iterator");
     iterator insert(iterator position, CTreeFile* const& file) __asm__("insert__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FQ35x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__8iteratorRC9CTreeFile");
 };
@@ -149,10 +149,10 @@ struct OpenFiles {
     ~OpenFiles();
     iterator begin() __asm__("begin__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv");
     iterator end() __asm__("end__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv");
-    iterator last_position() __asm__("fn_8022339C");
+    iterator last_position() __asm__("rbegin__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv");
     int size() const __asm__("sym_CGame_PreviousLevelName");
     iterator erase(iterator position) __asm__("erase__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__FQ35x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__8iterator");
-    void push_back(const CTreeFileHandle& file) __asm__("fn_802232CC");
+    void push_back(const CTreeFileHandle& file) __asm__("push_back__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__FRC7TF_FILE");
 };
 
 struct LookAheadBuffers {
@@ -167,7 +167,7 @@ struct LookAheadBuffers {
     CLookAheadBuffer* end() { return last; }
     CLookAheadBuffer& operator[](unsigned int index) { return first[index]; }
     void push_back(const CLookAheadBuffer& buffer) __asm__("push_back__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FRC16CLookAheadBuffer");
-    void erase(CLookAheadBuffer* position) __asm__("fn_0x80223204");
+    void erase(CLookAheadBuffer* position) __asm__("erase__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FP16CLookAheadBuffer");
 };
 
 typedef void (*ReadCallback)(const void* data, unsigned int size, void* user);
@@ -205,7 +205,7 @@ extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_Read)(void* file, void* buffer, int size);     // read
 unsigned int x_strlen__FPCc(const char*);
 unsigned int x_crc32__FPCUcUiUi(const char*, unsigned int length, unsigned int start);
-void fn_80222C20(int* first, int* last, const int& value);          // fill
+void fill_Pi_i___5x_stdFPiPiRCi(int* first, int* last, const int& value);          // fill
 void x_GetIOHandlers(void* (**)(const char*, const char*), void (**)(void*), int (**)(void*, void*, int),
                      int (**)(void*, const void*, int), void (**)(void*), int (**)(void*, int, int), int (**)(void*), int (**)(void*),
                      int (**)(void*), void (**)(const char*, ReadCallback, void*, int, int), void (**)(void),

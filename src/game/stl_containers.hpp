@@ -170,17 +170,17 @@ extern "C" {
 extern const char lbl_802592AC[];
 void __dl__19CGameClassAllocatorPv(void*);
 void clear__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__Fv(x_std::vector<ResourceEntry>*);
-void fn_0x80222D50(x_std::vector<Item16>*);
+void clear__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__Fv(x_std::vector<Item16>*);
 void reserve__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUi(x_std::vector<ActorRecord>*, unsigned int);
 void __builtin_delete(void*);
 void reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(x_std::vector<int>*, unsigned int);
 void reserve__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FUi(x_std::vector<FlaggedName>*, unsigned int);
-void fn_80223AE4(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__FUi(x_std::vector<int>*, unsigned int);
 void reserve__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FUi(x_std::vector<int>*, unsigned int);
 void clear__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(x_std::vector<FlaggedName>*);
 void erase__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FUiUi(x_std::vector<LinkRecord>*, unsigned int, unsigned int);
 void reserve__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FUi(x_std::vector<ResourceEntry>*, unsigned int);
-void fn_802219D0(ResourceTable*, unsigned int);
+void WaitForCompletion__40TResourceManager_Q25Morph12CMorphStream_FUi(ResourceTable*, unsigned int);
 }
 
 #endif

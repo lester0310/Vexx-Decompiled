@@ -86,7 +86,7 @@ void AdvanceJumpMode__8CFlopperFf(Creature*);
 void ConstantBlend__8BlendingFR7vector3RC7vector3ff(Vec3& point, const Vec3& center, float radius, float time);
 
 void AdvanceHoldPositionMode__8CFlopperFf(Creature*);
-void fn_801D12C8(int, int);
+void __sinit_Flopper_cpp(int, int);
 void EnterBumpMode__8CFlopperFv(Creature*);
 void AdvanceBumpMode__8CFlopperFf(Creature*);
 void ExitBumpMode__8CFlopperFv(Creature*);
@@ -97,7 +97,7 @@ void EnterJumpMode__8CFlopperFv(Creature*);
 void ExitJumpMode__8CFlopperFv(Creature*);
 void EnterHoldPositionMode__8CFlopperFv(Creature*);
 void ExitHoldPositionMode__8CFlopperFv(Creature*);
-void fn_801D2A14(int, int);
+void __sinit_Flymbee_cpp(int, int);
 FlymbeeTable* __ct__8CFlymbeeFPCcPCcPCc(FlymbeeTable*, int, int, int);
 CarrierTable* __ct__6CFlinkFPCcPCcPCc(CarrierTable*, int, int, int);
 void ReleasePlayer__6CFlinkFv(Creature*);

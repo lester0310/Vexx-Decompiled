@@ -127,7 +127,7 @@ int Move__12CWallClimberFffRC7vector3(CWallClimber* self, float right, float up,
 extern const char lbl_80287564[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x801E92B8 (64 bytes)
-void fn_801E92B8(int isStart, int priority) {
+void __sinit_WallClimber_cpp(int isStart, int priority) {
     if (priority != 65535)
         return;
     if (isStart == 0)
@@ -162,7 +162,7 @@ vector3 sym_CWallClimber_Position(const CWallClimber* self) {
 }
 
 // 0x801E94B4 (472 bytes)
-CWallClimber* fn_801E94B4(CWallClimber* self, const CLevel* level, float radius, float a, float b, float forward, float backward, int mask, int materialKinds, int faceKinds) {
+CWallClimber* __ct__12CWallClimberFPC6CLevelfiUiUcffff(CWallClimber* self, const CLevel* level, float radius, float a, float b, float forward, float backward, int mask, int materialKinds, int faceKinds) {
     self->level = level;
     __t8safe_ptr1Z6CActor(&self->actor);
     self->radius = radius;
@@ -188,7 +188,7 @@ int Start__12CWallClimberFRC10CCollision(CWallClimber* self, const CCollision& h
 }
 
 // 0x801E96EC (44 bytes)
-void fn_801E96EC() {
-    fn_801E92B8(1, 65535);
+void _GLOBAL__I_WallClimber_cpp() {
+    __sinit_WallClimber_cpp(1, 65535);
 }
 }

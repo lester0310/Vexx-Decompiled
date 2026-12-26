@@ -77,7 +77,8 @@ int CreateFromResource__11CMeshLoaderFP13CMeshResource(Argument0_fn_801F7B18* ar
     return value74r3;
 }
 
-void fn_801F7BA0(const WorldMatrix& world, int) {
+// Name INFERRED (not recovered): describes what the code does.
+void LoadViewMatrix__FRC7matrix4i(const WorldMatrix& world, int) {
     WorldMatrix viewMatrix, m;
     float out[12];
     GetW2VMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), viewMatrix);

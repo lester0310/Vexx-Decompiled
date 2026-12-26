@@ -72,10 +72,10 @@ float x_pow__Fff(float, float);
 int OSDisableInterrupts();         // OSDisableInterrupts
 int OSEnableInterrupts();         // OSEnableInterrupts
 void OSRestoreInterrupts(int);     // OSRestoreInterrupts
-void fn_8014E89C(int);     // the audio interface
+void AIInit(int);     // the audio interface
 void AXInit();        // AXInit
-void fn_8015097C();        // MIXInit
-void fn_801508B4(void* (*allocate)(int), void (*release)(void*));
+void MIXInit();        // MIXInit
+void AXFXSetHooks(void* (*allocate)(int), void (*release)(void*));
 void AXRegisterCallback(void (*callback)());
 HardwareVoice* AXAcquireVoice(int priority, void (*callback)(HardwareVoice*), Voice* owner);  // AXAcquireVoice
 void AXFreeVoice(HardwareVoice*);                                                          // AXFreeVoice
@@ -87,21 +87,21 @@ void AXSetVoiceAdpcm(HardwareVoice*, VoiceAdpcm*);                              
 void AXSetVoiceSrc(HardwareVoice*, VoiceRate*);                                              // AXSetVoiceSrc
 void AXSetVoiceSrcRatio(HardwareVoice*, float);                                                   // AXSetVoiceSrcRatio
 void AXSetVoiceAdpcmLoop(HardwareVoice*, VoiceAdpcmLoop*);                                         // AXSetVoiceAdpcmLoop
-void fn_80150A50(HardwareVoice*, int mode, int input, int auxA, int auxB, int pan, int surround, int fader);  // MIXInitChannel
-void fn_801518C4(HardwareVoice*);       // MIXReleaseChannel
-void fn_801518E4(HardwareVoice*, int);  // MIXSetInput
-void fn_8015190C(HardwareVoice*);       // MIXAuxAPostFader
-void fn_8015193C(HardwareVoice*, int);  // MIXSetAuxA
-void fn_80151964(HardwareVoice*);       // MIXAuxBPostFader
-void fn_80151994(HardwareVoice*, int);  // MIXSetAuxB
-void fn_801519C8(HardwareVoice*, int);  // MIXSetPan
-void fn_80151A34(HardwareVoice*, int);  // MIXSetSPan
-void fn_80151AA0(HardwareVoice*, int);  // MIXSetFader
+void MIXInitChannel(HardwareVoice*, int mode, int input, int auxA, int auxB, int pan, int surround, int fader);  // MIXInitChannel
+void MIXReleaseChannel(HardwareVoice*);       // MIXReleaseChannel
+void MIXSetInput(HardwareVoice*, int);  // MIXSetInput
+void MIXAuxAPostFader(HardwareVoice*);       // MIXAuxAPostFader
+void MIXSetAuxA(HardwareVoice*, int);  // MIXSetAuxA
+void MIXAuxBPostFader(HardwareVoice*);       // MIXAuxBPostFader
+void MIXSetAuxB(HardwareVoice*, int);  // MIXSetAuxB
+void MIXSetPan(HardwareVoice*, int);  // MIXSetPan
+void MIXSetSPan(HardwareVoice*, int);  // MIXSetSPan
+void MIXSetFader(HardwareVoice*, int);  // MIXSetFader
 
-void fn_8014358C(int);
-unsigned int fn_80143708(unsigned int size, int, const char* file, int line);
-void fn_801439DC(const void* source, unsigned int address, unsigned int size, int wait);  // copies to sound memory
-void* fn_80143B34(unsigned int address, int value, unsigned int size);                     // fills sound memory
+void GCNInitSPUMemory__FPv(int);
+unsigned int GCNAllocateSPUMemory__Fii(unsigned int size, int, const char* file, int line);
+void GCNCopyToSPUMemory__FPvPvUii(const void* source, unsigned int address, unsigned int size, int wait);  // copies to sound memory
+void* GCNFillSPUMemory__FPviUi(unsigned int address, int value, unsigned int size);                     // fills sound memory
 void GCNFreeSPUMemory__FP6VAGMEM(unsigned int);
 
 int PS2_GetWritePointers(ChannelData*, unsigned int offset, unsigned int size, unsigned int* first, unsigned int* firstSize, unsigned int* second,
@@ -110,16 +110,16 @@ void PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(Aud
 void PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
 void PlatformStreamFreeBuffer__FPv(unsigned int);
 void PlatformFreeStreamCaches__FP13AudioInstance(AudioInstance*);
-int fn_8014CB94(AudioInstance*);  // the volume
-int fn_8014CC9C(AudioInstance*);  // the pan
-int fn_8014CD38(AudioInstance*);  // the surround pan
-void* fn_8014D284(int);
-void fn_8014D2EC(void*);
-void fn_8014D318(HardwareVoice*);
-void fn_8014D36C();
+int InstanceVolume__FP13AudioInstance(AudioInstance*);  // the volume
+int InstancePan__FP13AudioInstance(AudioInstance*);  // the pan
+int InstanceSurroundPan__FP13AudioInstance(AudioInstance*);  // the surround pan
+void* AllocateReverbMemory__Fi(int);
+void FreeReverbMemory__FPv(void*);
+void VoiceDropCallback__FPv(HardwareVoice*);
+void AudioFrameCallback__Fv();
 unsigned int PlatformStreamAllocateMemory__FiPv(int, int);
 void fn_8014E0F0(AudioInstance*);
-int fn_8014E0F4(AudioInstance*);  // the first auxiliary channel
+int ModulatedInstanceVolume__FP13AudioInstance(AudioInstance*);  // the first auxiliary channel
 void fn_8014E174(AudioInstance*);
 
 int WriteStreamBuffer__FPv(void*);
@@ -151,10 +151,10 @@ inline int HardwarePan(float pan) {
 inline HardwareVoice* AcquireVoice(AudioInstance* instance, Voice* voice) {
     int priority = static_cast<unsigned int>(instance->object->parms->priority) * 31 / 99;
     if (priority > 31) priority = 31;
-    return AXAcquireVoice(priority, fn_8014D318, voice);
+    return AXAcquireVoice(priority, VoiceDropCallback__FPv, voice);
 }
 inline void ReleaseVoice(Voice* voice) {
-    fn_801518C4(voice->hardware);
+    MIXReleaseChannel(voice->hardware);
     AXFreeVoice(voice->hardware);
     AudioDriver::DriverPointer->voicesUsed--;
     voice->hardware = 0;
@@ -191,7 +191,7 @@ struct StreamHeader {
 
 enum StreamStatus { STREAM_STATUS_10 = 10, STREAM_STATUS_12 = 12, STREAM_NOT_READY = 14 };
 
-// What fn_8014D05C reports about a stream.
+// What PlatformGetStreamPosition__FP13AudioInstancePv reports about a stream.
 struct StreamPosition {
     unsigned int size;
     int position;
@@ -260,15 +260,15 @@ void OSFreeToHeap(int, void*);            // OSFreeToHeap
 void AXQuit();
 void AXRegisterAuxACallback(void (*)(void*, void*), void*);  // AXRegisterAuxACallback
 void AXSetMode(int);                   // AXSetMode
-int fn_8015070C(Reverb*);        // starts the reverb
-int fn_80150778(Reverb*);        // stops the reverb
-int fn_801507C4(Reverb*);        // changes the reverb
-void fn_80150834(void*, void*);          // the reverb callback
-void fn_80150A44();                      // MIXQuit
-void fn_80150A48(int);                   // MIXSetSoundMode
-void fn_80151AC8();
+int AXFXReverbStdInit(Reverb*);        // starts the reverb
+int AXFXReverbStdShutdown(Reverb*);        // stops the reverb
+int AXFXReverbStdSettings(Reverb*);        // changes the reverb
+void AXFXReverbStdCallback(void*, void*);          // the reverb callback
+void MIXQuit();                      // MIXQuit
+void MIXSetSoundMode(int);                   // MIXSetSoundMode
+void MIXUpdateSettings();
 
-int fn_8013A210(int, int, const char*, ...);  // text on the screen
+int x_printfxy__FiiPCce(int, int, const char*, ...);  // text on the screen
 int x_sprintf__FPcPCce(char*, const char*, ...);
 char* x_strncpy__FPcPCcUi(char*, const char*, unsigned int);
 double x_GetTime__Fv();
@@ -324,7 +324,8 @@ extern const char lbl_802728A0[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hp
 static inline void* SystemAllocate(int size) { return x_fn_malloc__FiPCci(size, "", 0); }
 
 // 0x80147D84 (828 bytes): takes a free stream buffer for an object
-char* fn_80147D84(int size, int channels, int id) {
+// Name INFERRED (not recovered): describes what the code does.
+char* GetFreeStreamBuffer__Fiii(int size, int channels, int id) {
     char* buffer = 0;
     unsigned int i;
     if (size > LARGEST_STREAM_HALF) return 0;
@@ -365,7 +366,8 @@ char* fn_80147D84(int size, int channels, int id) {
 }
 
 // 0x801480C0 (332 bytes): gives a stream buffer back
-void fn_801480C0(char* buffer) {
+// Name INFERRED (not recovered): describes what the code does.
+void ReleaseStreamBuffer__FPc(char* buffer) {
     if (buffer >= lbl_802A68A0 && buffer < lbl_802A68A0 + lbl_802A68B0 * STEREO_BUFFER_SIZE) {
         for (unsigned int i = 0; i < lbl_802A68B0; i++) {
             if (buffer >= lbl_802A68A0 + i * STEREO_BUFFER_SIZE && buffer < lbl_802A68A0 + (i + 1) * STEREO_BUFFER_SIZE) {
@@ -384,7 +386,8 @@ void fn_801480C0(char* buffer) {
 }
 
 // 0x8014820C (272 bytes): the first copy of an instance that does not play, or else the oldest one
-int fn_8014820C(AudioInstance* instance) {
+// Name INFERRED (not recovered): describes what the code does.
+int ChooseInstanceCopy__FP13AudioInstance(AudioInstance* instance) {
     int found = -1;
     int copies = instance->copies;
     ItemHeader* header = &instance->object->header;
@@ -416,7 +419,8 @@ int fn_8014820C(AudioInstance* instance) {
 }
 
 // 0x8014D284: memory of the operating system heap for the reverb
-inline void* fn_8014D284(int size) {
+// Name INFERRED (not recovered): describes what the code does.
+inline void* AllocateReverbMemory__Fi(int size) {
     void* memory = OSAllocFromHeap(lbl_8031FF80, size);
     if (!memory) {
         x_printf__FPCce("Sound memory overrun on alloc of %i bytes. Please shrink the size of x_memory's heap.\n", size);
@@ -426,27 +430,31 @@ inline void* fn_8014D284(int size) {
 }
 
 // 0x8014D2EC
-inline void fn_8014D2EC(void* memory) { OSFreeToHeap(lbl_8031FF80, memory); }
+// Name INFERRED (not recovered): describes what the code does.
+inline void FreeReverbMemory__FPv(void* memory) { OSFreeToHeap(lbl_8031FF80, memory); }
 
 // 0x8014D318: the hardware took the voice away
-inline void fn_8014D318(HardwareVoice* hardware) {
+// Name INFERRED (not recovered): describes what the code does.
+inline void VoiceDropCallback__FPv(HardwareVoice* hardware) {
     Voice* voice = hardware->owner;
     if (voice) {
-        fn_801518C4(voice->hardware);
+        MIXReleaseChannel(voice->hardware);
         voice->hardware = 0;
     }
     AudioDriver::DriverPointer->voicesUsed--;
 }
 
 // 0x8014D36C
-inline void fn_8014D36C() {
+// Name INFERRED (not recovered): describes what the code does.
+inline void AudioFrameCallback__Fv() {
     int enabled = OSEnableInterrupts();
-    fn_80151AC8();
+    MIXUpdateSettings();
     OSRestoreInterrupts(enabled);
 }
 
 // 0x8014D3A4: the end of an asynchronous read
-inline int fn_8014D3A4(void* data, int size, int number) {
+// Name INFERRED (not recovered): describes what the code does.
+inline int AsyncReadCallback__FPvii(void* data, int size, int number) {
     if (lbl_802A6890 == number) {
         AudioDriver::DriverPointer->reply.done = 1;
         AudioDriver::DriverPointer->reply.size = size;
@@ -458,7 +466,8 @@ inline int fn_8014D3A4(void* data, int size, int number) {
 }
 
 // 0x8014831C (388 bytes): sets the volume of the voices of a sound
-void fn_8014831C(AudioInstance* instance, Voice* voice, VoiceInterface* voices, int, float volume) {
+// Name INFERRED (not recovered): describes what the code does.
+void UpdateVoiceVolume__FP13AudioInstancePvPvif(AudioInstance* instance, Voice* voice, VoiceInterface* voices, int, float volume) {
     ItemHeader* header = &instance->object->header;
     int channels = header->NumberOfChannels();
     if (voice->state) {
@@ -470,7 +479,7 @@ void fn_8014831C(AudioInstance* instance, Voice* voice, VoiceInterface* voices, 
         float decibels = VolumeToDecibels(volume);
         bool enabled = OSDisableInterrupts();
         for (int i = 0; i < channels; i++) {
-            if (voice[i].hardware) fn_80151AA0(voice[i].hardware, static_cast<int>(decibels));
+            if (voice[i].hardware) MIXSetFader(voice[i].hardware, static_cast<int>(decibels));
         }
         OSRestoreInterrupts(enabled);
     }
@@ -573,7 +582,7 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
                     unsigned int filled = length;
                     if (length < stream->halfSize / 4) filled = OSRoundUp32B(stream->halfSize / 4);
                     if (filled > stream->buffered) x_memset__FPvii(stream->buffer + stream->buffered, 0, filled - stream->buffered);
-                    fn_801439DC(stream->buffer, first, filled, 1);
+                    GCNCopyToSPUMemory__FPvPvUii(stream->buffer, first, filled, 1);
                     stream->chunkReady = 0;
                     bool enabled = OSDisableInterrupts();
                     RestartDecoder(stream, 0, stream->buffer[0]);
@@ -598,7 +607,7 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
                     data = i & 1 ? lbl_80313740 : lbl_8030B720;
                     length = OSRoundUp32B(firstSize);
                     if (length > stream->buffered / count) x_memset__FPvii(data + stream->buffered / count, 0, length - stream->buffered / count);
-                    fn_801439DC(data, first, length, 1);
+                    GCNCopyToSPUMemory__FPvPvUii(data, first, length, 1);
                     stream->chunkReady = 0;
                     bool enabled = OSDisableInterrupts();
                     RestartDecoder(stream, i, data[0]);
@@ -624,12 +633,12 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
             PS2_GetWritePointers(&channels[i], start, size, &first, &firstSize, &second, &secondSize);
             if (stream->mode == STREAM_ENDING) {
                 length = OSRoundUp32B(firstSize);
-                fn_80143B34(first, 0, length);
+                GCNFillSPUMemory__FPviUi(first, 0, length);
                 if (!second) {
                     stream->segments[segment].end = start + length;
                 } else {
                     length = OSRoundUp32B(secondSize);
-                    fn_80143B34(second, 0, length);
+                    GCNFillSPUMemory__FPviUi(second, 0, length);
                     stream->segments[segment].end = length;
                 }
                 stream->mode = STREAM_ENDED;
@@ -637,7 +646,7 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
             } else if (count == 1) {
                 length = OSRoundUp32B(firstSize);
                 if (length > firstSize) x_memset__FPvii(stream->buffer + firstSize, 0, length - firstSize);
-                fn_801439DC(stream->buffer, first, length, 1);
+                GCNCopyToSPUMemory__FPvPvUii(stream->buffer, first, length, 1);
                 stream->chunkReady = 0;
                 stream->segments[segment].offset = stream->readPosition - stream->buffered;
                 if (!second) {
@@ -653,7 +662,7 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
                     unsigned int offset = firstSize;
                     char* data = buffer + offset;
                     if (length > secondSize) x_memset__FPvii(data + secondSize, 0, length - secondSize);
-                    fn_801439DC(data, second, length, 1);
+                    GCNCopyToSPUMemory__FPvPvUii(data, second, length, 1);
                     bool enabled = OSDisableInterrupts();
                     RestartDecoder(stream, 0, buffer[offset]);
                     OSRestoreInterrupts(enabled);
@@ -672,7 +681,7 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
                 data = i & 1 ? lbl_80313740 : lbl_8030B720;
                 length = OSRoundUp32B(firstSize);
                 if (length > stream->buffered / count) x_memset__FPvii(data + stream->buffered / count, 0, length - stream->buffered / count);
-                fn_801439DC(data, first, length, 1);
+                GCNCopyToSPUMemory__FPvPvUii(data, first, length, 1);
                 stream->chunkReady = 0;
                 stream->segments[segment].offset = stream->readPosition - stream->buffered;
                 if (!second) {
@@ -688,7 +697,7 @@ int WriteStreamBuffer__FPv(void* streamInterface) {
                     length = OSRoundUp32B(secondSize);
                     stream->segments[segment].end = length;
                     if (length > secondSize) x_memset__FPvii(rest + secondSize, 0, length - secondSize);
-                    fn_801439DC(rest, second, length, 1);
+                    GCNCopyToSPUMemory__FPvPvUii(rest, second, length, 1);
                     bool enabled = OSDisableInterrupts();
                     RestartDecoder(stream, i, data[offset]);
                     OSRestoreInterrupts(enabled);
@@ -709,14 +718,14 @@ int PlatformInitializeSound__FiPv(int, const char*) {
     lbl_802A68AC = 0;
     lbl_802A68A0 = static_cast<char*>(SystemAllocate(lbl_802A68B0 * STEREO_BUFFER_SIZE));
     lbl_802A68A4 = static_cast<char*>(SystemAllocate(lbl_802A68B4 * MONO_BUFFER_SIZE));
-    fn_8014E89C(0);
+    AIInit(0);
     AXInit();
-    fn_8015097C();
-    fn_8014358C(0);
-    lbl_8030B5A4 = fn_80143708(1280, 0, "", 0);
-    fn_80143B34(lbl_8030B5A4, 0, 1280);
-    fn_801508B4(fn_8014D284, fn_8014D2EC);
-    AXRegisterCallback(fn_8014D36C);
+    MIXInit();
+    GCNInitSPUMemory__FPv(0);
+    lbl_8030B5A4 = GCNAllocateSPUMemory__Fii(1280, 0, "", 0);
+    GCNFillSPUMemory__FPviUi(lbl_8030B5A4, 0, 1280);
+    AXFXSetHooks(AllocateReverbMemory__Fi, FreeReverbMemory__FPv);
+    AXRegisterCallback(AudioFrameCallback__Fv);
     lbl_8030B5C0.disabled = 0;
     lbl_8030B5C0.coloration = 0.0f;
     lbl_8030B5C0.mix = 0.0f;
@@ -737,11 +746,11 @@ inline int PlatformAbortSound__FPv(int) {
         if (lbl_802A68A4) x_free__FPv(lbl_802A68A4);
         lbl_802A68A4 = 0;
         if (lbl_802A68C8) {
-            fn_80150778(&lbl_8030B5C0);
+            AXFXReverbStdShutdown(&lbl_8030B5C0);
             AXRegisterAuxACallback(0, 0);
             lbl_802A68C8 = 0;
         }
-        fn_80150A44();
+        MIXQuit();
         AXQuit();
     }
     return result;
@@ -752,11 +761,11 @@ inline void PlatformPumpSoundHardware__Fv() {
     gbListenerChanged = 0;
     _STDIO_Synchronize();
     if (lbl_8030AA00 > 0) {
-        fn_8013A210(1, 19, "Stereo Stream [1]: %i", lbl_8030B500[0]);
-        fn_8013A210(1, 20, "Stereo Stream [2]: %i", lbl_8030B500[1]);
-        fn_8013A210(1, 21, "Mono Stream [1]: %i", lbl_8030B500[2]);
-        fn_8013A210(1, 22, "Mono Stream [2]: %i", lbl_8030B500[3]);
-        fn_8013A210(1, 23, "Mono Stream [3]: %i", lbl_8030B500[4]);
+        x_printfxy__FiiPCce(1, 19, "Stereo Stream [1]: %i", lbl_8030B500[0]);
+        x_printfxy__FiiPCce(1, 20, "Stereo Stream [2]: %i", lbl_8030B500[1]);
+        x_printfxy__FiiPCce(1, 21, "Mono Stream [1]: %i", lbl_8030B500[2]);
+        x_printfxy__FiiPCce(1, 22, "Mono Stream [2]: %i", lbl_8030B500[3]);
+        x_printfxy__FiiPCce(1, 23, "Mono Stream [3]: %i", lbl_8030B500[4]);
     }
 }
 
@@ -765,7 +774,7 @@ static inline void* OpenForReading(const char* name) { return _STDIO_Open(name, 
 
 // PLAY_ANY_COPY asks for a copy that is free.
 static inline void SelectCopy(AudioInstance* instance, int* copy) {
-    if (*copy == PLAY_ANY_COPY) *copy = fn_8014820C(instance);
+    if (*copy == PLAY_ANY_COPY) *copy = ChooseInstanceCopy__FP13AudioInstance(instance);
 }
 
 // 0x80149028 (2144 bytes): starts the voices of one copy of a sound. PLAY_ANY_COPY uses the best copy.
@@ -799,7 +808,7 @@ int PlatformPlaySound__FP13AudioInstancei(AudioInstance* instance, int copy) {
                 voice->hardware = AcquireVoice(instance, voice);
                 if (!voice->hardware) {
                     if (i > 0) {
-                        fn_801518C4(voices->hardware);
+                        MIXReleaseChannel(voices->hardware);
                         AXFreeVoice(voices->hardware);
                         AudioDriver::DriverPointer->voicesUsed--;
                         voices->hardware = 0;
@@ -811,9 +820,9 @@ int PlatformPlaySound__FP13AudioInstancei(AudioInstance* instance, int copy) {
             }
             AXSetVoiceType(voice->hardware, 0);
             if (voice->hardware->state == 1) AXSetVoiceState(voice->hardware, 0);
-            fn_80150A50(voice->hardware, 0, 0, fn_8014E0F4(instance), SILENCE, fn_8014CC9C(instance), fn_8014CD38(instance), fn_8014CB94(instance));
-            fn_8015190C(voice->hardware);
-            fn_80151964(voice->hardware);
+            MIXInitChannel(voice->hardware, 0, 0, ModulatedInstanceVolume__FP13AudioInstance(instance), SILENCE, InstancePan__FP13AudioInstance(instance), InstanceSurroundPan__FP13AudioInstance(instance), InstanceVolume__FP13AudioInstance(instance));
+            MIXAuxAPostFader(voice->hardware);
+            MIXAuxBPostFader(voice->hardware);
         }
         OSRestoreInterrupts(enabled);
         for (i = 0; i < count; i++) {
@@ -903,9 +912,9 @@ int PlatformPlaySound__FP13AudioInstancei(AudioInstance* instance, int copy) {
             channel++;
             AXSetVoiceAddr(voices[i].hardware, &address);
             AXSetVoiceAdpcm(voices[i].hardware, &adpcm);
-            fn_80150A50(voices[i].hardware, 0, 0, fn_8014E0F4(instance), SILENCE, fn_8014CC9C(instance), fn_8014CD38(instance), fn_8014CB94(instance));
-            fn_8015190C(voices[i].hardware);
-            fn_80151964(voices[i].hardware);
+            MIXInitChannel(voices[i].hardware, 0, 0, ModulatedInstanceVolume__FP13AudioInstance(instance), SILENCE, InstancePan__FP13AudioInstance(instance), InstanceSurroundPan__FP13AudioInstance(instance), InstanceVolume__FP13AudioInstance(instance));
+            MIXAuxAPostFader(voices[i].hardware);
+            MIXAuxBPostFader(voices[i].hardware);
             voices[i].state = VOICE_PLAYING;
         }
         OSRestoreInterrupts(enabled);
@@ -983,7 +992,7 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
                 if (count == 1) {
                     decibels = VolumeToDecibels(volume);
                     bool enabled = OSDisableInterrupts();
-                    if (voice->hardware) fn_80151AA0(voice->hardware, static_cast<int>(decibels));
+                    if (voice->hardware) MIXSetFader(voice->hardware, static_cast<int>(decibels));
                     OSRestoreInterrupts(enabled);
                 } else {
                     float left;
@@ -994,9 +1003,9 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
                     for (j = 0; j < count; j += 2) {
                         if (voice[j].hardware) {
                             decibels = VolumeToDecibels(left);
-                            fn_80151AA0(voice[j].hardware, static_cast<int>(decibels));
+                            MIXSetFader(voice[j].hardware, static_cast<int>(decibels));
                             decibels = VolumeToDecibels(right);
-                            fn_80151AA0(voice[j + 1].hardware, static_cast<int>(decibels));
+                            MIXSetFader(voice[j + 1].hardware, static_cast<int>(decibels));
                         }
                     }
                     OSRestoreInterrupts(enabled);
@@ -1010,7 +1019,7 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
                     if (header->Is3D()) value += voices->pan->side;
                     int position = HardwarePan(value);
                     bool enabled = OSDisableInterrupts();
-                    if (voice->hardware) fn_801519C8(voice->hardware, position);
+                    if (voice->hardware) MIXSetPan(voice->hardware, position);
                     OSRestoreInterrupts(enabled);
                 } else {
                     float left;
@@ -1022,14 +1031,14 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
                     bool enabled = OSDisableInterrupts();
                     for (j = 0; j < count; j += 2) {
                         if (voice[j].hardware) {
-                            fn_801519C8(voice[j].hardware, 0);
+                            MIXSetPan(voice[j].hardware, 0);
                             decibels = VolumeToDecibels(left);
-                            fn_80151AA0(voice[j].hardware, static_cast<int>(decibels));
+                            MIXSetFader(voice[j].hardware, static_cast<int>(decibels));
                         }
                         if (voice[j + 1].hardware) {
-                            fn_801519C8(voice[j + 1].hardware, 127);
+                            MIXSetPan(voice[j + 1].hardware, 127);
                             decibels = VolumeToDecibels(right);
-                            fn_80151AA0(voice[j + 1].hardware, static_cast<int>(decibels));
+                            MIXSetFader(voice[j + 1].hardware, static_cast<int>(decibels));
                         }
                     }
                     OSRestoreInterrupts(enabled);
@@ -1047,7 +1056,7 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
                 if (AudioDriver::DriverPointer->speakers <= 1) position = lbl_802A68C0;
                 bool enabled = OSDisableInterrupts();
                 for (j = 0; j < count; j++) {
-                    if (voice[j].hardware) fn_80151A34(voice[j].hardware, position);
+                    if (voice[j].hardware) MIXSetSPan(voice[j].hardware, position);
                 }
                 OSRestoreInterrupts(enabled);
             }
@@ -1135,10 +1144,10 @@ int PlatformIsSamplePlaying__FP13AudioInstance(AudioInstance* instance) {
                         } else if (stream->segments[(stream->segment + 1) % 2].state == SEGMENT_PLAYED) {
                             for (j = 0; j < count; j++) {
                                 if (voice[j].hardware) {
-                                    fn_80151AA0(voice[j].hardware, SILENCE);
-                                    fn_801518E4(voice[j].hardware, SILENCE);
-                                    fn_8015193C(voice[j].hardware, SILENCE);
-                                    fn_80151994(voice[j].hardware, SILENCE);
+                                    MIXSetFader(voice[j].hardware, SILENCE);
+                                    MIXSetInput(voice[j].hardware, SILENCE);
+                                    MIXSetAuxA(voice[j].hardware, SILENCE);
+                                    MIXSetAuxB(voice[j].hardware, SILENCE);
                                 }
                                 voice[j].state = VOICE_FREE;
                             }
@@ -1152,7 +1161,7 @@ int PlatformIsSamplePlaying__FP13AudioInstance(AudioInstance* instance) {
                 }
             }
             if (voice->state == VOICE_RESTART) {
-                fn_8014831C(instance, voice, voices, 0, 0.0f);
+                UpdateVoiceVolume__FP13AudioInstancePvPvif(instance, voice, voices, 0, 0.0f);
                 voice->state = VOICE_FADED;
             } else if (voice->state == VOICE_FADED) {
                 voice->state = VOICE_FREE;
@@ -1233,7 +1242,7 @@ int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance* instance, const
     stream->voices = voices;
     stream->halfSize = halfSize;
     if (!proxy || proxy == instance) {
-        stream->buffer = fn_80147D84(halfSize, count, instance->object->id);
+        stream->buffer = GetFreeStreamBuffer__Fiii(halfSize, count, instance->object->id);
         if (!stream->buffer) {
             GAME_DELETE_BYTES(stream);
             SetStream(instance, 0);
@@ -1259,7 +1268,7 @@ int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance* instance, const
             if (i > 0) PlatformStreamFreeBuffer__FPv(channels->address);
             GAME_DELETE_BYTES(channels);
             GAME_DELETE_BYTES(voices->voices);
-            fn_801480C0(stream->buffer);
+            ReleaseStreamBuffer__FPc(stream->buffer);
             GAME_DELETE_BYTES(stream);
             SetStream(instance, 0);
             return 0;
@@ -1283,7 +1292,7 @@ inline int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiU
                                                                          unsigned int size, unsigned int offset, unsigned int origin) {
     const char* fileName = BuildFileName__FiPc(id, name);
     if (fileName) {
-        int (*callback)(void*, int, int) = fn_8014D3A4;
+        int (*callback)(void*, int, int) = AsyncReadCallback__FPvii;
         reply->done = 0;
         reply->size = 0;
         _STDIO_AsyncLoad(fileName, callback, ++lbl_802A6890, offset, size);
@@ -1596,7 +1605,7 @@ int PlatformAbortPlayBack__FP13AudioInstance(AudioInstance* instance) {
                 for (int j = 0; j < count; j++, voice++) {
                     if (voice->hardware) {
                         if (voice->hardware->state == 1) {
-                            fn_80151AA0(voice->hardware, SILENCE);
+                            MIXSetFader(voice->hardware, SILENCE);
                             AXSetVoiceState(voice->hardware, 0);
                         }
                         ReleaseVoice(voice);
@@ -1666,7 +1675,7 @@ int PlatformReleaseInstanceInterface__FP13AudioInstance(AudioInstance* instance,
                 GAME_DELETE_BYTES(voices);
                 stream->voices = 0;
             }
-            if (stream->buffer) fn_801480C0(stream->buffer);
+            if (stream->buffer) ReleaseStreamBuffer__FPc(stream->buffer);
             stream->buffer = 0;
         }
         break;
@@ -1717,14 +1726,14 @@ int PlatformGetSoundMemHeader__FP10ItemObjectPvi(ItemObject* object) {
                 int size = (object->header.size + 63) & ~31;
                 source += 96;
                 x_memcpy_pointer(&channels->header, object->data, 96);
-                channels->address = fn_80143708(size, 0, "", 0);
+                channels->address = GCNAllocateSPUMemory__Fii(size, 0, "", 0);
                 if (!channels->address) {
                     GameRelease(channels);
                     result = -1;
                     goto done;
                 }
                 channels->size = size;
-                fn_801439DC(source, channels->address, size, 0);
+                GCNCopyToSPUMemory__FPvPvUii(source, channels->address, size, 0);
                 channels->nibbleAddress = channels->address * 2;
             } else {
                 source += 4;
@@ -1748,9 +1757,9 @@ int PlatformGetSoundMemHeader__FP10ItemObjectPvi(ItemObject* object) {
                         from += interleave * count;
                     } while (done < size);
                     if (roundedSize > size) x_memset__FPvii(buffer + size, 0, roundedSize - size);
-                    channel->address = fn_80143708(roundedSize, 0, "", 0);
+                    channel->address = GCNAllocateSPUMemory__Fii(roundedSize, 0, "", 0);
                     channel->size = roundedSize;
-                    fn_801439DC(buffer, channel->address, roundedSize, 0);
+                    GCNCopyToSPUMemory__FPvPvUii(buffer, channel->address, roundedSize, 0);
                     channel->nibbleAddress = channel->address * 2;
                 }
                 delete[] buffer;
@@ -1828,15 +1837,15 @@ void PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER(unsigned int mask, A
         if (reverb->coloration == 0.0f && reverb->mix == 0.0f && reverb->time == 0.01f && reverb->damping == 0.0f &&
             reverb->preDelay == 0.0f) {
             if (lbl_802A68C8) {
-                fn_80150778(reverb);
+                AXFXReverbStdShutdown(reverb);
                 AXRegisterAuxACallback(0, 0);
                 lbl_802A68C8 = 0;
             }
         } else if (lbl_802A68C8) {
-            fn_801507C4(&lbl_8030B5C0);
+            AXFXReverbStdSettings(&lbl_8030B5C0);
         } else {
-            fn_8015070C(&lbl_8030B5C0);
-            AXRegisterAuxACallback(fn_80150834, &lbl_8030B5C0);
+            AXFXReverbStdInit(&lbl_8030B5C0);
+            AXRegisterAuxACallback(AXFXReverbStdCallback, &lbl_8030B5C0);
             lbl_802A68C8 = 1;
         }
         OSRestoreInterrupts(enabled);
@@ -1866,7 +1875,7 @@ void PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(Aud
                     case 3: instance->flags |= INSTANCE_3D_CHANGED; break;
                     case 5: {
                         bool enabled = DisableInterrupts();
-                        if (voice->hardware) fn_8015193C(voice->hardware, int((static_cast<float*>(values)[2] - 0.5f) * 2000.0f));
+                        if (voice->hardware) MIXSetAuxA(voice->hardware, int((static_cast<float*>(values)[2] - 0.5f) * 2000.0f));
                         OSRestoreInterrupts(enabled);
                         break;
                     }
@@ -1974,7 +1983,7 @@ void PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance(AudioInstan
             }
         }
         if (stream->buffer) {
-            fn_801480C0(stream->buffer);
+            ReleaseStreamBuffer__FPc(stream->buffer);
             stream->buffer = 0;
         }
         stream->status = STREAM_STATUS_10;
@@ -2050,7 +2059,7 @@ int PlatformStreamReserve__Fi(int streams) {
         _gStreamPool->count = count;
         for (int i = 0; i < count; ++i) {
             _gStreamPool->buffers[i].used = 0;
-            _gStreamPool->buffers[i].address = fn_80143708(STREAM_BUFFER_SIZE, 0, "", 0);
+            _gStreamPool->buffers[i].address = GCNAllocateSPUMemory__Fii(STREAM_BUFFER_SIZE, 0, "", 0);
             if (!_gStreamPool->buffers[i].address) {
                 result = -500;
                 _gStreamPool->buffers[i].used = 1;
@@ -2083,7 +2092,8 @@ void SetListenerProperties(ListenerSource* source) {
 }
 
 // 0x8014D9A0
-inline void fn_8014D9A0(AudioInstance* instance) {
+// Name INFERRED (not recovered): describes what the code does.
+inline void PlatformResetStreamSegments__FP13AudioInstance(AudioInstance* instance) {
     StreamInterface* stream = instance->stream;
     x_memset__FPvii(&stream->segments[0], 0, sizeof(StreamSegment));
     x_memset__FPvii(&stream->segments[1], 0, sizeof(StreamSegment));
@@ -2236,7 +2246,7 @@ inline unsigned int PlatformStreamAllocateMemory__FiPv(int size, int) {
             }
         }
     }
-    if (!address) address = fn_80143708(size, 0, "", 0);
+    if (!address) address = GCNAllocateSPUMemory__Fii(size, 0, "", 0);
     return address;
 }
 
@@ -2262,15 +2272,15 @@ inline void PlatformSetMSS__F13SPEAKERCONFIG(int configuration) {
     switch (configuration) {
     case 0:
         AXSetMode(0);
-        fn_80150A48(0);
+        MIXSetSoundMode(0);
         break;
     case 1:
         AXSetMode(0);
-        fn_80150A48(1);
+        MIXSetSoundMode(1);
         break;
     case 2:
         AXSetMode(2);
-        fn_80150A48(3);
+        MIXSetSoundMode(3);
         break;
     }
 }
@@ -2279,7 +2289,8 @@ inline void PlatformSetMSS__F13SPEAKERCONFIG(int configuration) {
 inline void fn_8014E0F0(AudioInstance*) {}
 
 // 0x8014E0F4: the volume of an instance that has one of the volume controllers
-inline int fn_8014E0F4(AudioInstance* instance) {
+// Name INFERRED (not recovered): describes what the code does.
+inline int ModulatedInstanceVolume__FP13AudioInstance(AudioInstance* instance) {
     int volume = -960;
     ItemModulations* modulations = instance->object->modulations;
     if (modulations) {
@@ -2289,7 +2300,7 @@ inline int fn_8014E0F4(AudioInstance* instance) {
             case 11:
             case 12:
             case 13:
-            case 16: volume = fn_8014CB94(instance); break;
+            case 16: volume = InstanceVolume__FP13AudioInstance(instance); break;
             }
         }
     }
@@ -2303,7 +2314,8 @@ inline void fn_8014E174(AudioInstance*) {}
 extern const float lbl_80272C88 = 32767.0f;
 
 // 0x8014CB94: the volume of an instance in tenths of a decibel
-int fn_8014CB94(AudioInstance* instance) {
+// Name INFERRED (not recovered): describes what the code does.
+int InstanceVolume__FP13AudioInstance(AudioInstance* instance) {
     VoiceInterface* voices = 0;
     float category;
     AudioDriver::DriverPointer->CategoryGetModulatorValue(instance->object->header.category, PARM_VOLUME, &category);
@@ -2317,7 +2329,8 @@ int fn_8014CB94(AudioInstance* instance) {
 }
 
 // 0x8014CC9C: the pan of an instance for the mixer
-int fn_8014CC9C(AudioInstance* instance) {
+// Name INFERRED (not recovered): describes what the code does.
+int InstancePan__FP13AudioInstance(AudioInstance* instance) {
     float pan = instance->pan;
     VoiceInterface* voices = Voices(instance);
     if (instance->object->header.Is3D()) pan += voices->pan->side;
@@ -2328,7 +2341,8 @@ int fn_8014CC9C(AudioInstance* instance) {
 }
 
 // 0x8014CD38: the front to back pan of an instance for the mixer
-int fn_8014CD38(AudioInstance* instance) {
+// Name INFERRED (not recovered): describes what the code does.
+int InstanceSurroundPan__FP13AudioInstance(AudioInstance* instance) {
     float front = 1.0f;
     VoiceInterface* voices = Voices(instance);
     unsigned int flags = instance->object->header.flags;
@@ -2379,7 +2393,8 @@ void PlatformDupSIForSharedStream__FP13AudioInstanceP13AudioInstance(AudioInstan
 }
 
 // 0x8014D05C: the size, position and sample rate of a stream
-int fn_8014D05C(AudioInstance* instance, StreamPosition* result) {
+// Name INFERRED (not recovered): describes what the code does.
+int PlatformGetStreamPosition__FP13AudioInstancePv(AudioInstance* instance, StreamPosition* result) {
     int channels = instance->object->header.NumberOfChannels();
     int found = -1;
     x_memset__FPvii(result, 0, sizeof(StreamPosition));
@@ -2414,6 +2429,6 @@ int fn_8014D05C(AudioInstance* instance, StreamPosition* result) {
     return 0;
 }
 
-// Constants of a function that the original linker dropped as unused: a volume in decibels, as in fn_8014CB94.
+// Constants of a function that the original linker dropped as unused: a volume in decibels, as in InstanceVolume__FP13AudioInstance.
 extern const float lbl_80272CB8[4] = { 0.00001f, 1.0f, 20.0f, 10.0f };
 }

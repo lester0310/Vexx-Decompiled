@@ -13,7 +13,7 @@ extern const char lbl_8026A000[] = "Blocking on an async load for CRC=%x.\n";
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 CTextMessage::CMessages* CTextMessage::m_Messages __attribute__((aligned(8))) = 0;
-CWidget** FindMessage(CWidget** first, CWidget** last, CTextMessage* const& message) __asm__("fn_80245260");  // x_std::find
+CWidget** FindMessage(CWidget** first, CWidget** last, CTextMessage* const& message) __asm__("find_PP7CWidget_P7CWidget___5x_stdFPP7CWidgetPP7CWidgetRCP7CWidget");  // x_std::find
 
 // 0x800EEB20
 CTextMessage::CTextMessage(const char* text, float time, float scale, int font, float x, float y, int horizontal, int vertical)

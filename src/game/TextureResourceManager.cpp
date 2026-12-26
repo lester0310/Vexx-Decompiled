@@ -36,11 +36,11 @@ void* __nw__FUi(unsigned int);
 void Reset__8x_bitmapFv(x_bitmap*);
 void* x_memcpy_pointer(void* to, const void* from, int size);
 void Load__8x_bitmapFPv(x_bitmap*, x_bitmap*);
-void fn_80134578(x_bitmap*, char* pixels);
+void SetPixelPointer__8x_bitmapFPv(x_bitmap*, char* pixels);
 void VRAM_Register__FR8x_bitmap(x_bitmap*);  // makes the texture known to the graphics chip
 void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);
 void* fn_8012D2A4(void*, int size, int, int, int);
-CMemoryManager* fn_800AB3D4(void*, CMemoryManager*, void*, int size);
+CMemoryManager* __ct__16CMemoryHierarchyFP14CMemoryManagerP14CMemoryManageri(void*, CMemoryManager*, void*, int size);
 void RegisterTextureResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* gResourceMemoryHeap;
 CTextureResourceManager* _gTextureResourceManager = 0;
@@ -48,7 +48,7 @@ CMemoryManager* lbl_802A629C = 0;  // the memory for textures
 void* lbl_802A62A0 = 0;            // and the part of it in the main memory. INFERRED
 extern char* m_EmptyData__Q25x_std6string;
 void Delete__Q25x_std6stringFv(void*);
-void fn_0x802230F0(void*, int);
+void __dt__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__Fv(void*, int);
 }
 void Unused(const int& value) __asm__("UNREF__FRCi");
 
@@ -63,7 +63,7 @@ struct TreeEntries {
     TreeEntry* first;
     TreeEntry* last;
     TreeEntry* limit;
-    ~TreeEntries() { fn_0x802230F0(this, 2); }
+    ~TreeEntries() { __dt__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__Fv(this, 2); }
     unsigned int size() const { return last - first; }
     TreeEntry& operator[](unsigned int i) { return first[i]; }
 };
@@ -83,6 +83,7 @@ public:
 };
 
 // Loads one texture file.
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CTextureResourceManager::Load(unsigned int index, const char* path) {
     void* file = _STDIO_Open(path, "rb");
     int size = _STDIO_FileLength(file);
@@ -122,7 +123,7 @@ CPAKFileData* CTextureResourceManager::LoadAndParsePAKFile(char* path, unsigned 
             padding &= 15;
             if (padding)
                 padding = 16 - padding;
-            fn_80134578(bitmap, reinterpret_cast<char*>(bitmap) + (padding + 32));
+            SetPixelPointer__8x_bitmapFPv(bitmap, reinterpret_cast<char*>(bitmap) + (padding + 32));
             bitmap->flags |= kInPak;
             VRAM_Register__FR8x_bitmap(bitmap);
             _RegisterPAKResource(entry.hash, bitmap, pak);
@@ -140,7 +141,7 @@ void fn_800AD304() { lbl_802A629C->Slot56(); }
 
 void CTextureResourceManager::Install() {
     lbl_802A62A0 = fn_8012D2A4(__nw__FUi(68), 0x700000, 0, 0, 0);
-    lbl_802A629C = fn_800AB3D4(__nw__FUi(68), gResourceMemoryHeap, lbl_802A62A0, 0x6C0000);
+    lbl_802A629C = __ct__16CMemoryHierarchyFP14CMemoryManagerP14CMemoryManageri(__nw__FUi(68), gResourceMemoryHeap, lbl_802A62A0, 0x6C0000);
     _gTextureResourceManager = new CTextureResourceManager(*lbl_802A629C);
     _gTextureResourceManager->m_release = RegisterTextureResource__21CResourceCacheManagerFUi;
 }

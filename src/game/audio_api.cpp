@@ -30,7 +30,7 @@ public:
     int GetModulatorValue(int name, float* value) __asm__("GetModulatorValue__13AudioInstanceF13AAA_PARM_NAMEPf");
     int Set3DParameterModulatorValue(int name, void* value, bool flag) __asm__("Set3DParameterModulatorValue__13AudioInstanceF15AAA_3DPARM_NAMEPvb");
     int Get3DParameterModulatorValue(int name, void* value) __asm__("Get3DParameterModulatorValue__13AudioInstanceF15AAA_3DPARM_NAMEPv");
-    int fn_80143180() __asm__("fn_80143180");
+    int GetStreamPosition() __asm__("GetStreamPosition__13AudioInstanceFPv");
 };
 
 class ItemInstancePairManager {
@@ -58,7 +58,7 @@ public:
     int Get3dListenerValue(AAA_THREE_D_LISTENER* listener) __asm__("Get3dListenerValue__11AudioDriverFP20AAA_THREE_D_LISTENER");
     int SpeakerConfig(int config, bool flag) __asm__("SpeakerConfig__11AudioDriverF13SPEAKERCONFIGb");
     int IsNOTPrecacheCandidate(int id) __asm__("IsNOTPrecacheCandidate__11AudioDriverFi");
-    int fn_801474B0() __asm__("fn_801474B0");
+    int AbortAtOnce__11AudioDriverFv() __asm__("AbortAtOnce__11AudioDriverFv");
     void PauseAll() __asm__("PauseAll__11AudioDriverFv");
     void ResumeAll() __asm__("ResumeAll__11AudioDriverFv");
     int GIL_PreInsert__11AudioDriverFv() __asm__("GIL_PreInsert__11AudioDriverFv");
@@ -87,7 +87,7 @@ int AAA_Initialize(char* path, int a, float b, unsigned int c, VECTORBehavior* b
 int AAA_ShutDown() {
     int result = -2;
     if (DriverPointer)
-        result = DriverPointer->fn_801474B0();
+        result = DriverPointer->AbortAtOnce__11AudioDriverFv();
     DriverPointer = 0;
     return result;
 }
@@ -253,16 +253,18 @@ int AAA_IsNotPrecacheCandidate(int id) {
     return DriverPointer->IsNOTPrecacheCandidate(id);
 }
 
-int fn_8013B910(int a) {
+// Name INFERRED (not recovered): describes what the code does.
+int AAA_CheckStream__Fi(int a) {
     if (!HasDriver())
         return -2;
     return DriverPointer->CheckStream__11AudioDriverFi(a);
 }
 
-int fn_8013B95C(AudioInstance* instance) {
+// Name INFERRED (not recovered): describes what the code does.
+int AAA_GetStreamPosition__FP13AudioInstance(AudioInstance* instance) {
     if (!HasDriver())
         return -2;
-    return instance->fn_80143180();
+    return instance->GetStreamPosition();
 }
 }
 

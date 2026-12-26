@@ -30,7 +30,8 @@ CPS2ShadowManager::CPS2ShadowManager() {
 
 extern "C" {
 // 0x80200D58 (680 bytes): clears the bitmap of the shadow with a black and a grey rectangle
-void fn_80200D58(CPS2ShadowManager* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void ClearShadowBitmap__17CPS2ShadowManagerFv(CPS2ShadowManager* self) {
     int left, top, right, bottom;
     self->light.GetViewport(left, top, right, bottom);
     ENG_Set2DClipArea__Fiiii(left + 4, top + 4, right - 4, bottom - 4);
@@ -73,7 +74,8 @@ void fn_80200D58(CPS2ShadowManager* self) {
 }
 
 // 0x80201000 (492 bytes): the texture matrix of a mesh that receives the shadow
-void fn_80201000(CPS2ShadowManager* self, const Matrix* world) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetShadowTextureMatrix__17CPS2ShadowManagerFPC7matrix4(CPS2ShadowManager* self, const Matrix* world) {
     Matrix m;
     Mtx34 toLight;
     m = self->worldToLight * *world;
@@ -97,7 +99,7 @@ void InitRenderToTexture__17CPS2ShadowManagerFv(CPS2ShadowManager* self) {
     ENG_ClearRenderTarget__Fii(1, 1);
     if (!self->disabled) {
         self->active = 1;
-        fn_80200D58(self);
+        ClearShadowBitmap__17CPS2ShadowManagerFv(self);
         float fov;
         self->light.GetYFOV(fov);
         fov *= 57.295776f;
@@ -116,7 +118,7 @@ void fn_802013F8(CPS2ShadowManager* self) {
     vector3 lightPosition, lightDirection;
     Matrix toView;
     toView.Identity();
-    fn_801FF7B8(g_Materials, &toView, &toView);
+    GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(g_Materials, &toView, &toView);
     float reach;
     vector3 position = self->position - self->target;
     if (self->unknown4) {

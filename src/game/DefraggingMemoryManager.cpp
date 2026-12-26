@@ -23,7 +23,7 @@ extern void __builtin_vec_delete(void*);
 extern void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(void*, int);
 extern void begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(void*, void*, ...);
 extern void fn_8024ADB8(void*, void*, ...);
-extern void fn_8023B660(void*);
+extern void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(void*);
 void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void*, void*);
 
 }
@@ -41,10 +41,10 @@ struct AllocNodes {
 inline CMemoryManager::CMemoryManager() {
     AllocNodesAllocator allocator;
     __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(this, &allocator);
-    fn_8023B660(this);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this);
 }
 inline CMemoryManager::~CMemoryManager() {
-    fn_8023B660(this);
+    x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(this, 2);
 }
 #pragma interface
@@ -69,7 +69,7 @@ extern "C" {
 struct DefragIter;
 extern void safe_find_best_fit_var(void*, void*, unsigned int, ...) __asm__("safe_find_best_fit");
 extern void fn_8012C0B4_val(void*, void*, DefragIter, unsigned int, void*, void*, ...) __asm__("SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci");
-extern void* fn_8012CC28_val(void*, DefragIter) __asm__("fn_8012CC28");
+extern void* fn_8012CC28_val(void*, DefragIter) __asm__("ConvertToHandle__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
 extern void ignore_arena_count__FRCUi(const unsigned int*);
 
 }
@@ -484,8 +484,9 @@ void* safe_find_best_fit(void* out, void* self, unsigned int reqSize) {
     return out;
 }
 
-// 0x8012CC28 (12 bytes): fn_8012CC28 — lwz r9, 0(r4); lwz r3, 0x8(r9)
-void* fn_8012CC28(void* first, void* second) {
+// 0x8012CC28 (12 bytes): ConvertToHandle__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator — lwz r9, 0(r4); lwz r3, 0x8(r9)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void* ConvertToHandle__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator(void* first, void* second) {
     void* node = *(void**)second;
     return *(void**)((char*)node + 8);
 }

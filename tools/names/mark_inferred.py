@@ -9,7 +9,8 @@ the function definition, always with the same words, so that a search finds them
     // Name from the official library, identified by use; not in the PS2 symbols.
 
 Do not write or edit these lines by hand. rename.py updates them after each rename: the line
-goes away when a function gets its recovered name.
+goes away when a function gets its recovered name. The start-up code of a file (`__sinit_*`,
+`_GLOBAL_*`) gets no line: the compiler makes it, so the source has no function for it.
 
     python3 tools/names/mark_inferred.py            # report what is missing or out of date
     python3 tools/names/mark_inferred.py --write
@@ -26,6 +27,7 @@ import rename  # noqa: E402
 
 LIBRARY = "// Name from the official library, identified by use; not in the PS2 symbols."
 INFERRED = "// Name INFERRED (not recovered): "
+STARTUP = re.compile(r"__sinit_\w+_cpp$|_GLOBAL__[ID]_\w+_cpp$")  # made by the compiler, no function in the source
 MARK = re.compile(r"[ \t]*(?:%s[^\n]*|%s)\n" % (re.escape(INFERRED), re.escape(LIBRARY)))
 # The head of a function definition: its name, parameters, and what may stand before the body.
 HEAD = re.compile(
@@ -122,7 +124,7 @@ def update(rows, texts, fixups):
     found = definitions(clean)
     lines, lost, groups = {}, [], {}
     for row in sorted(rows, key=lambda r: r["address"]):
-        if row["evidence"] == "INFERRED":
+        if row["evidence"] == "INFERRED" and not STARTUP.match(row["name"]):
             groups.setdefault(tuple(place(row, found, clean, objects, spelled)), []).append(row)
     for spots, group in groups.items():
         if len(spots) == len(group):  # as many overloads as definitions: they stand in the order of the addresses

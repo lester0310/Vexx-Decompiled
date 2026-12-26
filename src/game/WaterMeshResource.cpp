@@ -130,7 +130,8 @@ int CWaterMeshResource::SnapPointToSurface(vector3& point) const {
 }
 
 // 0x801FB750
-extern "C" void fn_801FB750(WaterRenderer* self) {
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void RenderWaterSurface__FPv(WaterRenderer* self) {
     if (reinterpret_cast<RenderFlags*>(&lbl_8030AA38)->isWaterEnabled) {
         int format = 4;
         WaterVertex* vertices = self->vertices;
@@ -235,7 +236,7 @@ const void* CWaterMeshResource::GetDeferredRender() { return &m_meshType; }
 // 0x801FBFBC
 // Name INFERRED (not recovered): describes what the code does.
 void CWaterMesh::Render(const matrix4& matrix, float alpha) {
-    fn_801FEF00(reinterpret_cast<Enemy*>(_g_pMaterialManager), reinterpret_cast<Local8_fn_80200B18*>(m_lights), reinterpret_cast<int>(&matrix), 0x100001);
+    BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(reinterpret_cast<Enemy*>(_g_pMaterialManager), reinterpret_cast<Local8_fn_80200B18*>(m_lights), reinterpret_cast<int>(&matrix), 0x100001);
     m_resource->m_mesh = this;
     m_resource->Render(matrix, alpha, &m_timers);
 }

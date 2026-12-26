@@ -133,7 +133,7 @@ void CInventoryCounter::Update(float time) {
         m_changeTime += time / 0.4f;
 }
 
-// 0x8015C890 (764 bytes): like fn_8015E98C of the power bar, but the text is in the middle
+// 0x8015C890 (764 bytes): like RenderCounterValueAsText__9CPowerBarFPCcPC7CCamerafffff of the power bar, but the text is in the middle
 // Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 void CInventoryCounter::RenderCounterValueAsText(const char* string, const CCamera* camera, float scaleX, float scaleY, float x, float y, float alpha) {
     CFont* font = _g_Game->m_text->m_large->m_font;

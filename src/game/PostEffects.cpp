@@ -35,8 +35,8 @@ struct CPostEffects {
 extern "C" {
 CFullscreenEffect** destroy_up_n__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FPPQ215CPostProcessing17CFullscreenEffectUi(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
 CFullscreenEffect** find_PPQ215CPostProcessing17CFullscreenEffect_PQ215CPostProcessing17CFullscreenEffect___5x_stdFPPQ215CPostProcessing17CFullscreenEffectPPQ215CPostProcessing17CFullscreenEffectRCPQ215CPostProcessing17CFullscreenEffect(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
-int fn_8007B628(CPostEffects* self, CFullscreenEffect* effect);
-int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect);
+int HasEffect__12CPostEffectsCFPQ215CPostProcessing17CFullscreenEffect(CPostEffects* self, CFullscreenEffect* effect);
+int RemoveEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(CPostEffects* self, CFullscreenEffect* effect);
 
 // 0x8007B340: adds an effect here and takes it from every other level
 void AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(CPostEffects* self, CFullscreenEffect* effect) {
@@ -45,14 +45,14 @@ void AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(CPostEffe
         for (int i = 0; i < game->levels.size(); ++i) {
             CPostEffects* other = game->levels[i]->effects;
             if (other != self)
-                fn_8007B67C(other, effect);
+                RemoveEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(other, effect);
         }
         for (int j = 0; j < game->hiddenLevels.size(); ++j) {
             CPostEffects* other = game->hiddenLevels[j]->effects;
             if (other != self)
-                fn_8007B67C(other, effect);
+                RemoveEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(other, effect);
         }
-        if (!fn_8007B628(self, effect))
+        if (!HasEffect__12CPostEffectsCFPQ215CPostProcessing17CFullscreenEffect(self, effect))
             self->effects.push_back(effect);
     }
 }
@@ -88,17 +88,18 @@ void DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEff
             delete effect;
         }
     }
-    if (!fn_8007B628(self, kept))
+    if (!HasEffect__12CPostEffectsCFPQ215CPostProcessing17CFullscreenEffect(self, kept))
         AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(self, kept);
 }
 
 // 0x8007B628: whether the effect is in the list
-int fn_8007B628(CPostEffects* self, CFullscreenEffect* effect) {
+int HasEffect__12CPostEffectsCFPQ215CPostProcessing17CFullscreenEffect(CPostEffects* self, CFullscreenEffect* effect) {
     return destroy_up_n__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FPPQ215CPostProcessing17CFullscreenEffectUi(self->effects.begin(), self->effects.end(), effect) != self->effects.end();
 }
 
 // 0x8007B67C: takes an effect from the list without deleting it
-int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+int RemoveEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(CPostEffects* self, CFullscreenEffect* effect) {
     CFullscreenEffect** item = find_PPQ215CPostProcessing17CFullscreenEffect_PQ215CPostProcessing17CFullscreenEffect___5x_stdFPPQ215CPostProcessing17CFullscreenEffectPPQ215CPostProcessing17CFullscreenEffectRCPQ215CPostProcessing17CFullscreenEffect(self->effects.begin(), self->effects.end(), effect);
     int found = item != self->effects.end();
     if (found)

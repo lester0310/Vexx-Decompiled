@@ -95,7 +95,7 @@ struct GridVector {
     CSquareRenderGrid** capacity;
 
     GridVector(const GridAllocator&);         // __ct__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FRCQ25x_std31allocator_P17CSquareRenderGrid_ (tools/sym_fixups.json)
-    ~GridVector();                             // fn_80244CB4 (tools/sym_fixups.json)
+    ~GridVector();                             // __dt__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__Fv (tools/sym_fixups.json)
     void push_back(CSquareRenderGrid* const&) __asm__("push_back__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FRCP17CSquareRenderGrid");
     void pop_back() __asm__("pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv");
     CSquareRenderGrid** const& begin() const { return first; }
@@ -117,7 +117,7 @@ struct CSquareRenderGrids {
         for (CSquareRenderGrid** it = grids.begin(); it != grids.end(); ++it) total += (*it)->memorySize();
         return total;
     }
-    CSquareRenderGrid* gridForRadius(float radius) const;  // fn_800EC828 (tools/sym_fixups.json)
+    CSquareRenderGrid* gridForRadius(float radius) const;  // GridForRadius__18CSquareRenderGridsCFf (tools/sym_fixups.json)
     GridSquare* cell(unsigned key) { return grids.at((key >> 24) - 1)->cells + (key & 0xffffff); }
 };
 // INFERRED: an owning pointer, as x_std::auto_ptr.
@@ -133,7 +133,7 @@ class CRenderOptimizer {
 public:
     CRenderOptimizer();
     ~CRenderOptimizer();          // __dt__16CRenderOptimizerFv
-    void fn_800EC3FC(CLevel* newLevel);  // makes the grids for a level, or for none
+    void SetLevel(CLevel* newLevel);  // makes the grids for a level, or for none
     void AddProp(CProp& prop, int& entry);
     void RemoveProp(CProp& prop, int& entry);
     void RenderProps(const CCamera& camera) const;
@@ -213,7 +213,8 @@ CRenderOptimizer::~CRenderOptimizer() {
 }
 
 // 0x800EC3FC (708 bytes)
-void CRenderOptimizer::fn_800EC3FC(CLevel* newLevel) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CRenderOptimizer::SetLevel(CLevel* newLevel) {
     level = newLevel;
     if (grids.isSet()) lbl_802A6320 -= grids->memorySize();
     grids.reset(0);

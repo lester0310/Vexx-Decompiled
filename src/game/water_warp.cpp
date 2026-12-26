@@ -80,15 +80,15 @@ void CWaterWarpFullscreenEffectPS2::Display() {
         DRAW_SetMode__FUi(0x5333333);
         if (!m_cameras.empty()) {
             if (lbl_802A7E38 == 1) {
-                if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 0, 1)) return;
+                if (!FrameStore_Capture__FPviiiii(GetFrameStore(), 1, 0, 0, 0, 1)) return;
             } else {
-                if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 0, 0)) return;
+                if (!FrameStore_Capture__FPviiiii(GetFrameStore(), 1, 0, 0, 0, 0)) return;
             }
         } else {
             if (lbl_802A7E38 == 1) {
-                if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 1, 1)) return;
+                if (!FrameStore_Capture__FPviiiii(GetFrameStore(), 1, 0, 0, 1, 1)) return;
             } else {
-                if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 1, 0)) return;
+                if (!FrameStore_Capture__FPviiiii(GetFrameStore(), 1, 0, 0, 1, 0)) return;
             }
         }
         {
@@ -236,12 +236,12 @@ CWaterWarpFullscreenEffect* CWaterWarpFullscreenEffect::Alloc() { return new CWa
 CWaterWarpFullscreenEffectPS2::CWaterWarpFullscreenEffectPS2() {
     x_printf__FPCce(lbl_80288168);
     m_target = reinterpret_cast<EffectBitmap*>(ENG_GetRenderTarget__Fv());
-    fn_801F6D4C(reinterpret_cast<Argument0_fn_801F6D4C*>(GetFrameStore()));
+    FrameStore_AddUser__FPv(reinterpret_cast<Argument0_fn_801F6D4C*>(GetFrameStore()));
 }
 
 // 0x801F5874
 CWaterWarpFullscreenEffectPS2::~CWaterWarpFullscreenEffectPS2() {
-    fn_801F59DC(GetFrameStore());
+    FrameStore_Release__FPv(GetFrameStore());
     x_printf__FPCce(lbl_80288184);
 }
 

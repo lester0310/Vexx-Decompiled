@@ -14,7 +14,7 @@ extern const char lbl_80259210[] = "***** Heap report requested, but not support
 extern void* (*_STDIO_Open)(char*, const char*);
 extern void (*_STDIO_Close)(void*);
 void Reset__8x_bitmapFv(void*);
-void fn_801346F8(void*, void*);
+void Load__8x_bitmapFPUi(void*, void*);
 void VRAM_Register__FR8x_bitmap(void*);
 void ENG_PageFlip__Fv();
 void ENG_BeginRenderMode__Fv();
@@ -22,7 +22,7 @@ void DRAW_SetMode__FUi(unsigned);
 void ENG_SetFogLocked__Fi(int);
 void VRAM_Activate__FRC8x_bitmap(void*);
 struct Color { unsigned char r, g, b, a; };
-void fn_80013E24(const Color&, float, float, float, float, float);
+void DRAW_Sprite__FRC5colorfffff(const Color&, float, float, float, float, float);
 void ENG_EndRenderMode__Fv();
 void __dt__8x_bitmapFv(void*, int);
 inline void setWhite(Color* color, int channel) {
@@ -39,7 +39,7 @@ inline void drawSplash(void* bitmap, Color& white) {
     ENG_SetFogLocked__Fi((int)bitmap);
     VRAM_Activate__FRC8x_bitmap(bitmap);
     setWhite(color, -1);
-    fn_80013E24(*color, 0.0f, 0.0f, 0.0f, 640.0f, 480.0f);
+    DRAW_Sprite__FRC5colorfffff(*color, 0.0f, 0.0f, 0.0f, 640.0f, 480.0f);
     ENG_EndRenderMode__Fv();
 }
 
@@ -52,7 +52,7 @@ void ShowSplashScreen__Fv() {
     if (file) {
         if (bitmap) {
             Color white;
-            fn_801346F8(bitmap, file);
+            Load__8x_bitmapFPUi(bitmap, file);
             VRAM_Register__FR8x_bitmap(bitmap);
             ENG_PageFlip__Fv();
             drawSplash(bitmap, white);

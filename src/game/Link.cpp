@@ -12,7 +12,7 @@ extern const char lbl_8025B108[] = "OS HALTED in DebugHalt()\n";
 
 extern "C" {
 extern const char lbl_8025B124[] = "";   // the first string of the file in retail
-int fn_8005605C(x_std::strings& list, const char* text);
+int ExpandChoices__FRQ25x_std7stringsPCc(x_std::strings& list, const char* text);
 }
 
 enum { kMaxCauses = 10, kMaxEvents = 2000 };
@@ -39,7 +39,7 @@ int CLink::ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& par
         while (!parser.IsDone() && parser.Indentation() >= indentation + 1) {
             if (parser == "Cause") {
                 if (causes.empty()) {
-                    if (fn_8005605C(names, parser.Value())) {
+                    if (ExpandChoices__FRQ25x_std7stringsPCc(names, parser.Value())) {
                         Print__7CDebugIFiPCce(lbl_80309C16, 0, "  Permuting cause: '%s'\n", parser.Value());
                         for (int i = 0; i < int(names.size()); ++i) {
                             const char* name = names[i]->data;
@@ -222,8 +222,8 @@ CLinkCauseIterator& CLinkCauseIterator::operator++() {
 }
 
 extern "C" {
-// 0x80057148 (48 bytes): fn_80057148
-void fn_80057148(int initialize, int priority) {
+// 0x80057148 (48 bytes): __sinit_Link_cpp
+void __sinit_Link_cpp(int initialize, int priority) {
     if (priority != 0xFFFF) {
         return;
     }
@@ -298,8 +298,8 @@ inline int CLinkCauseIterator::Begin(const CLinks* links_, short type_) {
 }
 
 extern "C" {
-// 0x8005740C (44 bytes): fn_8005740C
-inline void fn_8005740C() {
-    fn_80057148(1, 0xFFFF);
+// 0x8005740C (44 bytes): _GLOBAL__I_Link_cpp
+inline void _GLOBAL__I_Link_cpp() {
+    __sinit_Link_cpp(1, 0xFFFF);
 }
 }

@@ -2,7 +2,7 @@
 // Range: 0x800D7084 - 0x800D90D4 (8272 bytes, 25 functions). INFERRED: the file name, from the class CActorGrid.
 // Built with -mps-float. Owns .rodata 0x80267CD0-0x80267F18, so the constants must stay literals.
 // The last constants of Actor.cpp. They are here because the first needs a multiple of 8, and actor_constants.cpp starts between two.
-// Read by the copy of an inline function that the linker kept (fn_8023F274 in actor_inlines.cpp).
+// Read by the copy of an inline function that the linker kept (__ct__7fcolor3F5color in actor_inlines.cpp).
 extern "C" {
 extern const double lbl_80267CD0 = 4503599627370496.0;  // converts a whole number
 extern const float lbl_80267CD8 = 255.0f;

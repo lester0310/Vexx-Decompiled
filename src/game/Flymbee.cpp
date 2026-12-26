@@ -259,7 +259,7 @@ void CFlink::AdvanceAttackMode(float time) {
 extern const char lbl_80284A20[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x801D2A14 (92 bytes): the compiler made it in the original, for the static variables
-extern "C" void fn_801D2A14(int construct, int priority) {
+extern "C" void __sinit_Flymbee_cpp(int construct, int priority) {
     if (priority == 0xFFFF && construct != 0) {
         staticObject.m_value = 0;
         float& cosine = MIN_FACING_ANGLE_COSINE;
@@ -322,7 +322,7 @@ void CFlymbee::Setup() {
 
 // 0x801D2C5C (116 bytes)
 void CFlymbee::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         MoveTowardsTarget(time);
         TurnTowardsTarget(time);
         CCreature::Update(time);
@@ -422,7 +422,7 @@ void CFlink::Setup() {
 
 // 0x801D2F98 (156 bytes)
 void CFlink::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         if (ModeId() != 5)
             m_increaseScale = 0.0f;
         MoveTowardsTarget(time);
@@ -485,8 +485,8 @@ void CFlink::ReleasePlayer() {
 }
 
 // 0x801D325C (44 bytes)
-extern "C" void fn_801D325C() {
-    fn_801D2A14(1, 0xFFFF);
+extern "C" void _GLOBAL__I_Flymbee_cpp() {
+    __sinit_Flymbee_cpp(1, 0xFFFF);
 }
 
 extern const int ApproachAnimationOverlays[3] = {1, 18, 19};

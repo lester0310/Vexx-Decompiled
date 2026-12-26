@@ -19,34 +19,39 @@ typedef struct eh_context {
     void* table_index;  // address of the exception table entry to rethrow from
 } eh_context;
 
-void fn_80153F60(void) __attribute__((__noreturn__));
-void fn_80153F70(void);
-eh_context* fn_80153F98(void);
-eh_context* fn_80153FC8(void);
+void __default_terminate(void) __attribute__((__noreturn__));
+void __terminate(void);
+eh_context* eh_context_initialize(void);
+eh_context* eh_context_static(void);
 
 // 0x80153F40 (32 bytes): __pure_virtual, the virtual table entry of a pure virtual function
-void fn_80153F40(void) { fn_80153F70(); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __pure_virtual(void) { __terminate(); }
 
 // 0x80153F60 (16 bytes): __default_terminate
-void fn_80153F60(void) { abort(); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __default_terminate(void) { abort(); }
 
 // __terminate_func
-void (*lbl_80320268)(void) SMALL_DATA = fn_80153F60;
+void (*lbl_80320268)(void) SMALL_DATA = __default_terminate;
 
 // 0x80153F70 (40 bytes): __terminate
-void fn_80153F70(void) { (*lbl_80320268)(); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __terminate(void) { (*lbl_80320268)(); }
 
 // get_eh_context: returns the current exception context
-eh_context* (*lbl_8032026C)(void) SMALL_DATA = &fn_80153F98;
+eh_context* (*lbl_8032026C)(void) SMALL_DATA = &eh_context_initialize;
 
 // 0x80153F98 (48 bytes): eh_context_initialize. Called once: it replaces itself in the function pointer.
-eh_context* fn_80153F98(void) {
-    lbl_8032026C = &fn_80153FC8;
+// Name from the official library, identified by use; not in the PS2 symbols.
+eh_context* eh_context_initialize(void) {
+    lbl_8032026C = &eh_context_static;
     return (*lbl_8032026C)();
 }
 
 // 0x80153FC8 (100 bytes): eh_context_static
-eh_context* fn_80153FC8(void) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+eh_context* eh_context_static(void) {
     static eh_context eh;
     static int initialized SMALL_BSS;
     static void* top_elt[2] SMALL_BSS;

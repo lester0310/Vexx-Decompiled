@@ -8,7 +8,7 @@ class CSound;
 extern "C" {
 CLevel* TopmostLevel__5CGameCFUiii(CGame*, unsigned int, int, int);
 CSound* FindLoadedSound__7CSoundsCFi(CSounds*, int kind);
-int fn_8013B95C(void*, void*);
+int AAA_GetStreamPosition__FP13AudioInstance(void*, void*);
 extern CGame* _g_Game;
 void __t8safe_ptr1Z6CActor(ActorRef*);
 // The method tables that the compiler makes in this file. The makers have the constructors written out: a constructor in the class leaves a copy of
@@ -84,7 +84,7 @@ void CSynchronized::Update(float time) {
     if (m_isPlaying) {
         void* stream = sound ? sound->m_stream : 0;
         unsigned int state[4];
-        if (stream && !fn_8013B95C(stream, state)) {
+        if (stream && !AAA_GetStreamPosition__FP13AudioInstance(stream, state)) {
             m_isPlaying = 0;
             advances = 1;
         }
@@ -119,7 +119,7 @@ void CCinemaDarby::Update(float time) {
     if (m_isPlaying) {
         void* stream = StreamOf(m_sounds.Get(), 5);
         unsigned int state[4];
-        if (stream && !fn_8013B95C(stream, state)) {
+        if (stream && !AAA_GetStreamPosition__FP13AudioInstance(stream, state)) {
             m_isPlaying = 0;
             advances = 1;
         }

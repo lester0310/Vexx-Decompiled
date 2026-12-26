@@ -84,7 +84,7 @@ void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(CFont*, const char*, c
 
 // Functions of the standard templates
 const int& Smallest(const int& a, const int& b) __asm__("min_i___5x_stdFRCiRCi");
-const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& SmallestFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 const float& LargestFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
 }
 

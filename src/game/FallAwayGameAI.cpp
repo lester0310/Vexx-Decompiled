@@ -13,8 +13,8 @@ extern const char lbl_80287970[] = "Filename not saved in release builds.";
 extern const float lbl_8027D4E0, lbl_8027D4E4;  // 0 and 0.95: how fast it goes
 float x_acos__Ff(float);
 float x_1oversqrt__Ff(float);
-void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("fn_802524F0");
-void fn_801F01FC(int construct, int priority);
+void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction");
+void __sinit_FallAwayGameAI_cpp(int construct, int priority);
 }
 
 static inline float Square(float x) { return x * x; }
@@ -286,7 +286,7 @@ extern "C" {
 extern const char lbl_802879C8[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x801F01FC (60 bytes)
-void fn_801F01FC(int construct, int priority) {
+void __sinit_FallAwayGameAI_cpp(int construct, int priority) {
     if (priority != 65535)
         return;
     if (construct == 0)
@@ -327,6 +327,7 @@ void CFallAwayGameAI::Setup() {
 }
 
 // 0x801F039C (112 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CFallAwayGameAI::ForgetPlatforms() {
     CFallAwayGameReferee* game = RefereeOf(this);
     game->m_platformOf[static_cast<CPlayerObject*>(m_body)->m_playerIndex] = -1;
@@ -362,6 +363,7 @@ void CFallAwayGameAI::CStateChaseTarget::Setup(CStateMachine* machine) {
 void CFallAwayGameAI::CStateChaseTarget::Exit(CStateMachine*) {}
 
 // 0x801F04F8 (20 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CFallAwayGameAI::CStateChaseTarget::Reset() {
     m_time = -1.0f;
     unknown8 = -1.0f;
@@ -370,4 +372,4 @@ void CFallAwayGameAI::CStateChaseTarget::Reset() {
 }
 
 // 0x801F050C (44 bytes)
-extern "C" void fn_801F050C() { fn_801F01FC(1, 65535); }
+extern "C" void _GLOBAL__I_FallAwayGameAI_cpp() { __sinit_FallAwayGameAI_cpp(1, 65535); }

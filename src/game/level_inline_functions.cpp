@@ -92,9 +92,9 @@ void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, CActor*);
 CActor* __rf__17safe_ptrCFv(const ActorPtr*);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorPtr*);
 void __as__11CStringHashFPCc(StringHash*, const char*);
-CActor** fn_802262E4(CActor** first, CActor** last, CActor* const* value);
+CActor** find_PUi_Ui___5x_stdFPUiPUiRCUi(CActor** first, CActor** last, CActor* const* value);
 void push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(ActorList*, CActor* const*);
-void fn_80050530(int, int);
+void __sinit_scene_level_management_suite_cpp(int, int);
 
 int ResourcesHaveBeenLoaded__6CLevelCFv(const CLevel*);
 
@@ -173,20 +173,22 @@ void RemoveFromRenderList__6CLevelFR6CActor(CLevel* self, CActor* actor) {
     }
 }
 
-void fn_800525D0(CLevel* self, int value) { self->m_parentId = value; }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void SetParentId__6CLevelFi(CLevel* self, int value) { self->m_parentId = value; }
 
 void fn_800525D8(CLevel* self, CActor* actor) {
     ActorList& list = reinterpret_cast<ActorList&>(self->m_standbyChildren);
-    if (fn_802262E4(list.first, list.last, &actor) == list.last)
+    if (find_PUi_Ui___5x_stdFPUiPUiRCUi(list.first, list.last, &actor) == list.last)
         push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(&list, &actor);
 }
 
 // Name INFERRED (not recovered): describes what the code does.
 void CLevel_SetState(char* self, int locked) { *reinterpret_cast<int*>(self + 76) = locked; }
 
-void fn_80052638() {}
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void PrepareForLevelLoad__6CLevelFP6CActorPCc() {}
 
 void fn_8005263C(CLevel* self, int value) { self->unknown824 = value; }
 
-void fn_80052644() { fn_80050530(1, 65535); }
+void _GLOBAL__I_scene_level_management_suite_cpp() { __sinit_scene_level_management_suite_cpp(1, 65535); }
 }

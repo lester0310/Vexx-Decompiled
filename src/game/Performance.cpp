@@ -60,7 +60,7 @@ float x_MinAngleDiff__Fff(float, float);
 void FirstActorByName__10CActorTreeCFPCc(CActor** found, CActorTree*, const char* name, ...);
 }
 const float& LargestFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
-const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& SmallestFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 
 // 0x80127848 (1216 bytes)
 // Reads one snapshot from the stream: the changes as scaled bytes, or the new values as floats. The bits of the first two bytes tell which values
@@ -605,6 +605,7 @@ CPropertyEntry lbl_8030AB48[14] = {
 #pragma interface
 
 // 0x801299D4 (16 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline int CPerformance::StreamLength() const { return m_stream->m_data.length(); }
 
 // 0x801299E4 (12 bytes)

@@ -45,9 +45,9 @@ ResourcePak* LoadResourcePakFile__42TResourceManager_Q24Anim15CSkeletonStream_FP
 
 void reserve__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80228648(x_std::vector<ResourceEntry>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__FUi(x_std::vector<ResourceEntry>* self, unsigned int count) { self->reserve(count); }
 
-DEFINE_RESOURCE_TYPE(HandleA, fn_80228798, fn_8022897C, LoadResource__27TResourceManager_8x_bitmap_FPCc)
+DEFINE_RESOURCE_TYPE(HandleA, ReserveResource__27TResourceManager_8x_bitmap_FPCc, fn_8022897C, LoadResource__27TResourceManager_8x_bitmap_FPCc)
 
 void reserve__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUi(x_std::vector<HandleA>* self, unsigned int count) { self->reserve(count); }
 

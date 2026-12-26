@@ -56,7 +56,7 @@ public:
     int unknown136;
 };
 
-vector3 color_to_rgb(CEffectColor color) __asm__("fn_8022B8E0");
+vector3 color_to_rgb(CEffectColor color) __asm__("ColorToVector__FRC5color");
 const float& maxFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
 
 static inline CPostProcessing::CFullscreenEffect* ExistingFullScreenEffect(const char* name) {

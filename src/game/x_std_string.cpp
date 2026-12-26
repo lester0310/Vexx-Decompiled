@@ -10,8 +10,8 @@ extern const char lbl_80258D98[] = "../x_files/x_debug.hpp";
 extern const char lbl_80258DB0[] = "OS HALTED in DebugHalt()\n";
 
 extern "C" {
-const int& fn_802214D4(const int& a, const int& b);      // x_std::max<int>
-const uint& fn_80221504(const uint& a, const uint& b);   // x_std::min<unsigned>
+const int& maximum_int__FRCiRCi(const int& a, const int& b);      // x_std::max<int>
+const uint& minimum_unsigned__FRCUiRCUi(const uint& a, const uint& b);   // x_std::min<unsigned>
 const uint& maximum_unsigned__FRCUiRCUi(const uint& a, const uint& b);
 int vsprintf(char* buffer, const char* format, PlatformVaList arguments);
 }
@@ -79,7 +79,7 @@ inline string::string(const char* text) {
 // Removes `removed` characters and makes room for `count`. Copies `text` there, if there is one. Returns the place.
 char* string::Replace(uint position, uint removed, const char* text, uint count) {
     int oldLength = length();
-    int cut = fn_802214D4(0, fn_802214BC(static_cast<const int&>(removed), oldLength - static_cast<int>(position)));
+    int cut = maximum_int__FRCiRCi(0, minimum_int__FRCiRCi(static_cast<const int&>(removed), oldLength - static_cast<int>(position)));
     int difference = count - cut;
     int newLength = oldLength + difference;
     char* place = 0;
@@ -215,8 +215,9 @@ void string::x_remove_end(uint count) {
 }
 
 // 0x8001542C: the first characters
+// Name INFERRED (not recovered): describes what the code does.
 string string::x_left(uint length) const {
-    length = fn_80221504(length, this->length());
+    length = minimum_unsigned__FRCUiRCUi(length, this->length());
     if (length == 0)
         return string("");
     if (length < 100) {
@@ -229,8 +230,9 @@ string string::x_left(uint length) const {
 }
 
 // 0x80015648: the last characters
+// Name INFERRED (not recovered): describes what the code does.
 string string::x_right(uint length) const {
-    length = fn_80221504(length, this->length());
+    length = minimum_unsigned__FRCUiRCUi(length, this->length());
     if (length == 0)
         return string("");
     if (length < 100) {

@@ -1,4 +1,4 @@
-/* fn_80153E34: __ieee754_sqrtf. Built from newlib 1.8.2, libm/math/ef_sqrt.c. */
+/* sqrtf: __ieee754_sqrtf. Built from newlib 1.8.2, libm/math/ef_sqrt.c. */
 
 /* ef_sqrtf.c -- float version of e_sqrt.c.
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -19,6 +19,7 @@
 
 static	const float	one	= 1.0, tiny=1.0e-30;
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float __ieee754_sqrtf(float x)
 {
 	float z;

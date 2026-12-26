@@ -11,7 +11,7 @@
 class CGame;
 
 struct fcolor3 {
-    fcolor3(unsigned int color) __asm__("fn_8023F274");  // a byte for each part
+    fcolor3(unsigned int color) __asm__("__ct__7fcolor3F5color");  // a byte for each part
 
     float r, g, b;
 };
@@ -256,7 +256,7 @@ public:
 // What a new particle gets from the actor that makes it
 struct CSpawnParticleVars {
     CSpawnParticleVars() { Reset(); }
-    void Reset() __asm__("fn_80226AA8");
+    void Reset() __asm__("Clear__18CSpawnParticleVarsFv");
 
     int m_isPositionOnly;     // 0
     int m_follows;            // 4
@@ -322,7 +322,7 @@ ParticlePlace lastParticle(void*, ...) __asm__("endParticles");
 void clearParticles(void*);
 void fn_8023EDA0(void*);
 void RumblePlay__13CInputManagerFiiff(int player, int motor, float intensity);  // CInputManager::RumblePlay
-float fn_802256B8(const CCollision&);
+float Distance__10CCollisionCFv(const CCollision&);
 float x_frand__Fff(float low, float high);
 extern int lbl_80309C00;
 extern const char lbl_80267608[];  // ""
@@ -733,8 +733,8 @@ static inline quaternion operator*(const quaternion& a, const quaternion& b) {
 // ---- Collision with the parts of other actors
 
 static inline int IsCloser(const CCollision& a, const CCollision& b) {
-    float distance = fn_802256B8(a);
-    bool isCloser = distance < fn_802256B8(b);
+    float distance = Distance__10CCollisionCFv(a);
+    bool isCloser = distance < Distance__10CCollisionCFv(b);
     return isCloser;
 }
 static inline float LocalRadius(const CActor* actor, float radius) {

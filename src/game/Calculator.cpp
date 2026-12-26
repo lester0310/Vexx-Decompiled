@@ -27,7 +27,7 @@ public:
     string& append(unsigned int count, char c) __asm__("append__Q25x_std6stringFUic");
     const char* data() const __asm__("x_data__Q25x_std6stringFv");
 };
-const float& min(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& min(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 const float& max(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
 void fill(float* first, float* last, const float& value) __asm__("fill_Pf_f___5x_stdFPfPfRCf");
 }

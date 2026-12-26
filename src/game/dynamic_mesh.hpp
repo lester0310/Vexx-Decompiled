@@ -112,7 +112,7 @@ public:
     virtual void Render(const matrix4& matrix, float alpha);  // 3
     virtual int GetMaterialCount() const;                     // 6: of the chunks
     virtual int GetMaterial(int part) const;                  // 7: of a chunk, its place in the list of the mesh
-    virtual int fn_800FB8F4(int part);                        // 8: the same, its number in the material manager
+    virtual int GetPartMaterial(int part);                        // 8: the same, its number in the material manager
 
     static char* s_pSkinFifo;  // work memory of the skinning code
 

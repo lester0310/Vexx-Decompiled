@@ -822,7 +822,7 @@ void RumbleResume__13CInputManagerFi(int);
 void GetViewToWorldMatrix__7CCameraCFR7matrix4(int, int);
 void Render__14CPortalManagerFR7CCamera(int, int);
 int FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(void*);
-void fn_800EC3FC(int, Enemy*);
+void SetLevel__16CRenderOptimizerFP6CLevel(int, Enemy*);
 void Push__13CAlphaManagerFv(int);
 void Pop__13CAlphaManagerFv(int);
 void Clear__10CInventoryFii(Argument0_fn_80046A5C*, int, int);

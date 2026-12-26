@@ -145,7 +145,7 @@ int CProp::ParseProperty(CTextFileParser& parser) {
     return found;
 }
 
-static void fn_800E8754(int initialize, int priority) {
+static void __sinit_Prop_cpp(int initialize, int priority) {
     if (priority == 65535 && initialize) Clear(m_TotalCount__5CProp);
 }
 
@@ -196,4 +196,4 @@ void CProp::RemoveRenderPlacement(CLevel& level) {
 
 void CProp::SetRenderPlacement(CLevel& level) { AddProp__16CRenderOptimizerFR5CPropRPCv(level.m_propTree, this, &m_placement); }
 
-extern "C" void fn_800E8A30() { fn_800E8754(1, 65535); }
+extern "C" void _GLOBAL__I_Prop_cpp() { __sinit_Prop_cpp(1, 65535); }

@@ -78,7 +78,7 @@ extern "C" const CActorModeInfo m_ModeTable__13CFlemblossom2[] = {
 
 // 0x801CFDD4 (244 bytes)
 void CFlemblossom2::Update(float time) {
-    if (fn_801CD7E8()) {
+    if (HasReachablePlayer()) {
         float x = Player(this)->Position().x;
         float z = Player(this)->Position().z;
         if (Absolute(x_MinAngleDiff__Fff(WorldYawTo(x, z), m_startAngles.y)) < m_maximumAngle) {
@@ -148,7 +148,7 @@ int CFlemblossom1::ParseProperty(CTextFileParser& parser) {
 // 0x801D0184 (76 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 void CFlemblossom1::Update(float time) {
-    if (fn_801CD7E8())
+    if (HasReachablePlayer())
         CCreature::Update(time);
 }
 

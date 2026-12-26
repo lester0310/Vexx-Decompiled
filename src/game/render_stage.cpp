@@ -41,13 +41,13 @@ void Activate__11CPS2TextureFifPC10CAnimTimeri(AnimatedTexture* self, int stage,
                 position = GetFrame__10CAnimTimerCFf(timer, time);
                 if (isBlended) nextPosition = GetPrevFrame__10CAnimTimerCFf(timer, time);
                 fraction = self->bitmapCount * nextPosition;
-                fraction -= static_cast<float>(fn_801363D8(fraction));
+                fraction -= static_cast<float>(x_floor__Fd(fraction));
             } else if (self->timer) {
                 flags = self->timer->flags;
                 position = GetFrame__10CAnimTimerCFf(self->timer, time);
                 if (isBlended) nextPosition = GetPrevFrame__10CAnimTimerCFf(self->timer, time);
                 fraction = self->bitmapCount * nextPosition;
-                fraction -= static_cast<float>(fn_801363D8(fraction));
+                fraction -= static_cast<float>(x_floor__Fd(fraction));
             }
             frame = static_cast<int>(self->bitmapCount * position);
             next = static_cast<int>(self->bitmapCount * nextPosition);
@@ -97,10 +97,10 @@ void fn_801FC4FC(int stage, int mode, int isDetailed, int, int isAdded, int isMo
     int color = 10;
     int alpha = 5;
     if (mode != 20 && mode != 21 && static_cast<unsigned int>(stage) <= 10) {
-        fn_80013FC4(stage, opacity);
-        fn_800147E4(stage, stage);
-        if (!isChained && opacity < 1.0f) fn_80014860(stage, stage);
-        else fn_80014860(stage, 17);
+        ENG_SetConstantColor__Fif(stage, opacity);
+        ENG_SetStageConstantColor__Fii(stage, stage);
+        if (!isChained && opacity < 1.0f) ENG_SetStageConstantAlpha__Fii(stage, stage);
+        else ENG_SetStageConstantAlpha__Fii(stage, 17);
     }
     if (stage != 0) {
         color = 0;
@@ -108,14 +108,14 @@ void fn_801FC4FC(int stage, int mode, int isDetailed, int, int isAdded, int isMo
     }
     switch (mode) {
         case 20:
-            fn_80014860(stage, 13);
+            ENG_SetStageConstantAlpha__Fii(stage, 13);
             GXSetTevColorIn(stage, 15, 15, 12, 0);
             GXSetTevAlphaIn(stage, 7, 6, 0, 7);
             GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
             GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 21:
-            fn_80014860(stage, 14);
+            ENG_SetStageConstantAlpha__Fii(stage, 14);
             GXSetTevColorIn(stage, 15, 15, 12, 0);
             GXSetTevAlphaIn(stage, 7, 6, 0, 7);
             GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
@@ -272,14 +272,14 @@ void fn_801FC4FC(int stage, int mode, int isDetailed, int, int isAdded, int isMo
             GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 18:
-            fn_800147E4(stage, 12);
+            ENG_SetStageConstantColor__Fii(stage, 12);
             GXSetTevColorIn(stage, 15, 14, 8, 15);
             GXSetTevAlphaIn(stage, 7, 6, 4, 7);
             GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
             GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 19:
-            fn_800147E4(stage, 12);
+            ENG_SetStageConstantColor__Fii(stage, 12);
             GXSetTevColorIn(stage, 8, 14, 15, 0);
             GXSetTevAlphaIn(stage, 7, 4, 6, 0);
             GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
@@ -324,10 +324,10 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
     }
     for (i = 0; i < self->stageCount; i++) {
         TextureStage& stage = self->stages[i];
-        if (stage.uv.type) fn_800711DC(&stage.uv);
+        if (stage.uv.type) Update__11CUVModifierFf(&stage.uv);
     }
     if (lbl_802A7E6C) {
-        fn_80013FC4(12, lbl_802A7E68);
+        ENG_SetConstantColor__Fif(12, lbl_802A7E68);
         if (!ENG_GetAlphaBlendEnable()) {
             GXSetTexCoordGen2(lbl_802A7F14[0], 0, 4, 60, 0, 125);
             GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[0], lbl_802A7EF4[0], 4);
@@ -700,7 +700,7 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
         }
         if (opacity < 1.0f && MATERIALS->isFogged) {
             if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
-            fn_80013FC4(14, opacity);
+            ENG_SetConstantColor__Fif(14, opacity);
             fn_801FC4FC(lbl_802A7EB4[numTev], 21, 0, 0, 0, 0, 0, 1.0f, 0, 1);
             numTev++;
         } else if (MATERIALS->isFogged) {
@@ -709,7 +709,7 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
             numTev++;
         } else if (opacity < 1.0f) {
             if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
-            fn_80013FC4(14, opacity);
+            ENG_SetConstantColor__Fif(14, opacity);
             fn_801FC4FC(lbl_802A7EB4[numTev], 21, 0, 0, 0, 0, 0, 1.0f, 0, 1);
             numTev++;
         }
@@ -728,8 +728,8 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
         GXSetNumTexGens(lastMap + 1);
     }
     if (self->isShadowed) {
-        fn_80013FC4(0, 0.8980392f);
-        fn_80014860(lbl_802A7EB4[0], 0);
+        ENG_SetConstantColor__Fif(0, 0.8980392f);
+        ENG_SetStageConstantAlpha__Fii(lbl_802A7EB4[0], 0);
         GXSetTevAlphaIn(lbl_802A7EB4[0], 7, 6, 5, 7);
         GXSetTevAlphaOp(lbl_802A7EB4[0], 0, 0, 0, 1, 0);
         GXSetNumTexGens(2);
@@ -749,7 +749,7 @@ void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mo
         GXSetIndTexMtx(1, matrix, 1);
         lbl_802A7E70 = 1;
     }
-    fn_800142B8(0);
+    ENG_SendConstantColors__Fi(0);
     lbl_802A7E6C = 0;
     const int* debug = reinterpret_cast<const int*>(&lbl_8030AA38);
     if (debug[10]) {

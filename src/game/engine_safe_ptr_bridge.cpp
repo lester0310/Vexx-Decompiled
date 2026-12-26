@@ -55,7 +55,7 @@ int JustStarted__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAc
 
 static inline int remaining(unsigned n, int zero) { return n > zero; }
 
-void* fn_80251C3C(void* container, void* pos) {
+void* erase__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FPQ211CBaseVexxAI14AIPlayerAction(void* container, void* pos) {
     StateVector* vector = (StateVector*)container;
     unsigned index = (ActionState*)pos - vector->first;
     unsigned size = vector->last - vector->first;
@@ -101,12 +101,12 @@ static inline void erase_pairs(PairVector* v, PairEntry* pos, PairEntry* end) {
     }
 }
 
-void fn_80251CE8(void* container) {
+void clear__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__Fv(void* container) {
     PairVector* v = (PairVector*)container;
     erase_pairs(v, v->first, v->last);
 }
 
-void fn_80251D20(void* self) {
+void Reset__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_Fv(void* self) {
     ActionHandler* handler = (ActionHandler*)self;
     for (int i = 0; i < handler->count; ++i) {
         ActionState* state = &handler->states[i];

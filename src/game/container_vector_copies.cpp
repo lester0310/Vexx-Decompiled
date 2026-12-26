@@ -34,10 +34,10 @@ template <class T> static inline void Swap(T& a, T& b) {
 
 extern "C" {
 void erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUiUi(x_std::vector<ActorRecord>* self, unsigned int index, unsigned int count);
-void fn_80224984(Vector* self, unsigned int count);
+void reserve__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FUi(Vector* self, unsigned int count);
 void reserve__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FUi(Vector* self, unsigned int count);
 void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(Vector* self, unsigned int count);
-void fn_802250E0(Vector* self, unsigned int index, unsigned int count, const int& value);
+void insert__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUiUiRCP6CActor(Vector* self, unsigned int index, unsigned int count, const int& value);
 
 Vector* __ct__Q25x_std68vector_Q26CLevel9CMenuInfo_Q25x_std30allocator_Q26CLevel9CMenuInfo__FRCQ25x_std30allocator_Q26CLevel9CMenuInfo_(Vector* self) { return self->init(); }
 
@@ -63,9 +63,9 @@ void clear__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(Vector* s
 
 Vector* ConstructUnsigned(Vector* self) { return self->init(); }
 
-Vector* fn_80225A34(Vector* self) { return self->init(); }
+Vector* __ct__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FRCQ25x_std30allocator_Q26CLevel9CTaskInfo_(Vector* self) { return self->init(); }
 
-void fn_80225A5C(x_std::vector<ActorRecord>* self, int flags) {
+void __dt__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__Fv(x_std::vector<ActorRecord>* self, int flags) {
     erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUiUi(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
@@ -80,7 +80,8 @@ void SwapVectors(Vector* self, Vector* other) {
     Swap(self->capacity, other->capacity);
 }
 
-void fn_80225B54(ActorLink* first, ActorLink* last, ActorLink* const& value) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void fill_P17safe_ptr_6CActor__P6CActor___5x_stdFP17safe_ptr_6CActor_P17safe_ptr_6CActor_RCP6CActor(ActorLink* first, ActorLink* last, ActorLink* const& value) {
     for (; first != last; ++first)
         Assign(*first, value);
 }
@@ -89,11 +90,12 @@ void PopBackProp(Vector* self) { self->pop_back(); }
 
 int* EraseCamera(Vector* self, int* position) { return self->erase(position); }
 
-int* fn_80225C54(int* first, int* last, const int& value) { return Find(first, last, value); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int* find_PP11CMicrophone_P11CMicrophone___5x_stdFPP11CMicrophonePP11CMicrophoneRCP11CMicrophone(int* first, int* last, const int& value) { return Find(first, last, value); }
 
-void fn_80225C88(Vector* self, const int& value) {
+void push_back__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FRCP11CMicrophone(Vector* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_80224984(self, self->size() + 1);
+        reserve__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -121,9 +123,9 @@ int* FindCamera(int* first, int* last, const int& value) { return Find(first, la
 
 int* FindMicrophone(int* first, int* last, const int& value) { return Find(first, last, value); }
 
-int* fn_80225FB4(Vector* self, int* position, const int& value) {
+int* insert__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActorRCP6CActor(Vector* self, int* position, const int& value) {
     int index = position - self->first;
-    fn_802250E0(self, index, 1, value);
+    insert__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUiUiRCP6CActor(self, index, 1, value);
     return self->first + index;
 }
 

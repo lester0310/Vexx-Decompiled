@@ -23,7 +23,7 @@ extern const char lbl_80271BEC[] = "OS HALTED in DebugHalt()\n";
 
 extern "C" {
 extern const unsigned int crc_table[256];
-double fn_80135674(double base, double exponent);  // x_pow
+double x_pow__Fdd(double base, double exponent);  // x_pow
 void* x_fn_malloc__FiPCci(int size, const char* file, int line);  // x_malloc
 void x_free(void* memory) __asm__("x_free__FPv");
 }
@@ -122,7 +122,7 @@ int x_atof_2(const char* text, double& value, int& length) {
             power *= 10.0;
         }
     } else {
-        power = fn_80135674(10.0, exponent);
+        power = x_pow__Fdd(10.0, exponent);
     }
     result = signPart * (wholePart + fractionPart / scalePart);
     if (exponentSign < 0.0)

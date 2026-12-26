@@ -14,7 +14,7 @@
 struct NodeList : List<CNavNode*> {
     NodeList(const ListAllocator& a = ListAllocator()) __asm__("__ct__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__FRCQ25x_std21allocator_P8CNavNode_");
     ~NodeList();
-    void push_back(CNavNode* const& node) __asm__("fn_8022F6F8");
+    void push_back(CNavNode* const& node) __asm__("push_back__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__FRCP8CNavNode");
 };
 
 struct LinkList : List<CNavLink*> {

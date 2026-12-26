@@ -17,7 +17,7 @@ void x_InitTime() {
     g_sOneOverTimerTicksPerSecond = 1.0 / lbl_802A6768;
 }
 
-void fn_8013ACB4() {}
+void x_KillTime__Fv() {}
 }
 
 extern "C" long long OSGetTime();

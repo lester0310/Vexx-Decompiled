@@ -219,7 +219,7 @@ static StaticObject staticObject;
 // 0x801DE720 (644 bytes)
 void CSliph::Update(float time) {
     static const char* ATTACH_PLAYER_CAUSE_NAME = "AttachPlayer";
-    if (!fn_801CD7E8())
+    if (!HasReachablePlayer())
         return;
     DetectAndTargetPlayer();
     ActivateOverrideBone__6CActorCFi(this, 12);

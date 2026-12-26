@@ -33,7 +33,7 @@ static StaticObject staticObject;  // the compiler makes the two functions of it
 
 // 0x801E10D0 (256 bytes)
 void CTikTok::Update(float time) {
-    if (!fn_801CD7E8())
+    if (!HasReachablePlayer())
         return;
     if (Mode(this) != 5) {
         float scale = Mode(this) == 12 || Mode(this) == 8 || Mode(this) == 10 ? 1.0f : 0.0f;

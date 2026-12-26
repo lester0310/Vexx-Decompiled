@@ -50,7 +50,7 @@ public:
 extern "C" {
 void resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(CActorInstanceValues::CValues*, unsigned int count, int value);
 void fn_80247F00(CActorInstanceValues::CValues*, unsigned int count);  // reserve
-void fn_80248504(CActorInstanceValues::CValues*);                      // clear
+void clear__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv(CActorInstanceValues::CValues*);                      // clear
 // x_std::find: the first lookup of the level, or `last`
 const CActorInstanceValues::CLevelLookup* find_PCQ220CActorInstanceValues12CLevelLookup_Ui___5x_stdFPCQ220CActorInstanceValues12CLevelLookupPCQ220CActorInstanceValues12CLevelLookupRCUi(const CActorInstanceValues::CLevelLookup* first, const CActorInstanceValues::CLevelLookup* last,
                                                       const int& level);
@@ -131,7 +131,7 @@ void CActorInstanceValues::SetValue(unsigned int id, const CLevel& level, unsign
 // 0x8012692C (52 bytes)
 void CActorInstanceValues::ResetValues() {
     m_levels.clear();
-    fn_80248504(&m_values);
+    clear__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv(&m_values);
 }
 
 // Strings of the inline functions in x_debug.hpp, emitted by this file

@@ -97,7 +97,7 @@ Bosses::CMonsterYabu::Range MakeRange(const float& first, const float& second) _
 
 // x_std::find
 Bosses::CNormalYabu2::Pillar* FindPillar(Bosses::CNormalYabu2::Pillar* first, Bosses::CNormalYabu2::Pillar* last,
-                                         const Bosses::CNormalYabu2::Pillar& value) __asm__("fn_80254E48");
+                                         const Bosses::CNormalYabu2::Pillar& value) __asm__("find_PQ25x_std23pair_P6CActor_P6CActor__Q25x_std23pair_P6CActor_P6CActor____5x_stdFPQ25x_std23pair_P6CActor_P6CActor_PQ25x_std23pair_P6CActor_P6CActor_RCQ25x_std23pair_P6CActor_P6CActor_");
 
 static inline matrix4 operator*(const matrix4& a, const matrix4& b) { return multiply(a, b); }
 static inline void RotateY(matrix4& matrix, float angle) {
@@ -490,7 +490,7 @@ void CBaseNormalYabu::CYabuShadowWraith::Update(float time) {
 // 0x801B5FE0: a random point around the middle of the citadel
 void CBaseNormalYabu::CYabuShadowWraith::PickNewPatrolTarget(const vector3*) {
     const float farthest = 0.99f;
-    float distance = m_leash.m_patrolDistance + m_leash.m_patrolDistanceIncrease * fn_801CC9C4();
+    float distance = m_leash.m_patrolDistance + m_leash.m_patrolDistanceIncrease * IncreaseScale();
     distance *= x_frand__Fff(0.0f, farthest);
     vector3 point(0.0f, 0.0f, 0.0f);
     float sine, cosine;

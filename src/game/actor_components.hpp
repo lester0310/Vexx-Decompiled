@@ -459,9 +459,9 @@ public:
 class CActorJoystickInfo {
 public:
     CActorJoystickInfo();
-    void SetNumber(int number) __asm__("fn_800D9120");  // INFERRED: the names of the three functions
-    void SetMultiple() __asm__("fn_800D914C");
-    void SetInUse() __asm__("fn_800D9160");
+    void SetNumber(int number) __asm__("SetJoystick__18CActorJoystickInfoFQ212CPs2Joystick6Number");  // INFERRED: the names of the three functions
+    void SetMultiple() __asm__("UseAll__18CActorJoystickInfoFv");
+    void SetInUse() __asm__("UseAllInUse__18CActorJoystickInfoFv");
 
     unsigned char m_isActive;    // 0
     unsigned char m_isMultiple;  // 1

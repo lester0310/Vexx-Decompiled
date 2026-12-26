@@ -75,9 +75,9 @@ struct vector3 {
 };
 
 extern "C" {
-void fn_80231544(vector3*);
+void ClampToUnit__7vector3Fv(vector3*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
-vector3 color_to_rgb(const color_arg&) __asm__("fn_8022B8E0");
+vector3 color_to_rgb(const color_arg&) __asm__("ColorToVector__FRC5color");
 }
 
 static inline float absolute(float value) {
@@ -137,7 +137,7 @@ private:
     }
     // Takes the color back from m_RGB after a channel changed.
     void SetColorFromRGB() {
-        fn_80231544(&m_RGB);
+        ClampToUnit__7vector3Fv(&m_RGB);
         clamped_color packed = ColorFromRGB();
         m_DesiredColor = m_Color = *(color*)&packed;
     }

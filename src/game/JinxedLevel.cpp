@@ -116,7 +116,7 @@ public:
     virtual void EnableParticleSystem();
     virtual void Update(float time);
     virtual void PrepareForPlayerEntry(int isEntering);
-    virtual void fn_80052638(CActor* portal, const char* targetFileName);
+    virtual void PrepareForLevelLoad(CActor* portal, const char* targetFileName);
     virtual void Render();
 };
 
@@ -174,17 +174,17 @@ void CLevelEntryTask__Execute(CLevelEntryTasks*, CLevel*);
 void* GameHistory__11CJinxedGameCFv(CJinxedGame*);  // CJinxedGame::GameHistory
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, int item, int value, int, int, int, void*);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short link, CActor*, const void*);  // CLevel::TriggerLinks
-void fn_801591F0(CWorldActor*, CLevel*);
-CActor* fn_8015936C(CWorldActor*);
+void WorldActor_MoveToLevel__FPvP6CLevel(CWorldActor*, CLevel*);
+CActor* WorldActor_Get__FPv(CWorldActor*);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void RemoveAllSounds__7CSoundsFv(void*);
-void fn_80050268(CLevel*, int);  // CGame::MoveLevelToStandby
+void SetStandby__6CLevelFi(CLevel*, int);  // CGame::MoveLevelToStandby
 void KillAllRumbles__16CGameControllersFv(CControllers*);
 int FindController__16CGameControllersFUi(CControllers*);
 void SetJoystick__6CActorFRC9CJoystick(CActor*, const ControllerMessage&);
-void fn_80218088(ShadowManager*, int);
+void RenderPlayerShadow__14CShadowManagerFi(ShadowManager*, int);
 void CJinxedLevel__PrepareForPlayerEntry(CJinxedLevel*);
-void fn_80157D98(int, int);
+void __sinit_JinxedLevel_cpp(int, int);
 void Initialize__12CJinxedLevelFv(CJinxedLevel*);
 void Reset__12CJinxedLevelFv(CJinxedLevel*);
 extern MaterialManager* _g_pMaterialManager;
@@ -409,7 +409,7 @@ void CJinxedLevel::Update(float dt) {
             TriggerLinks__6CLevelFsP6CActorPCv(this, 28, 0, &trigger);
             playerEntered = 1;
             if ((Flags() & LEVEL_WORLD) && !(Flags() & LEVEL_FREE_CAMERA))
-                fn_801591F0(_g_JinxedGame->worldActor, this);
+                WorldActor_MoveToLevel__FPvP6CLevel(_g_JinxedGame->worldActor, this);
         }
     } else if (!cameraEntered && m_frame > 2 && Player__6CLevelCFi(this, 0) && Camera__6CLevelCFi(this, 0)) {
         int trigger = 1024;
@@ -444,7 +444,8 @@ extern const char lbl_80273970[] = "Blocking on an async load for CRC=%x.\n";
 
 
 // Called before another level is loaded: a world that is not in memory needs the memory of the other worlds.
-void CJinxedLevel::fn_80052638(CActor*, const char* fileName) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CJinxedLevel::PrepareForLevelLoad(CActor*, const char* fileName) {
     if (IsWorldLevel(fileName)) {
         CJinxedGame* game = _g_JinxedGame;
         if (!FindLevelByFileName__5CGameCFPCc(game, fileName)) {
@@ -453,11 +454,11 @@ void CJinxedLevel::fn_80052638(CActor*, const char* fileName) {
                 RemoveAllSounds__7CSoundsFv(reinterpret_cast<PlayerFields*>(Player__6CLevelCFi(this, 0))->unknown504);
             for (int i = 0; i < int(game->activeLevels.size()); ++i) {
                 CLevel* level = game->activeLevels[i];
-                if (CanMoveToStandby(level)) fn_80050268(level, 1);
+                if (CanMoveToStandby(level)) SetStandby__6CLevelFi(level, 1);
             }
             for (int i = 0; i < int(game->standbyLevels.size()); ++i) {
                 CLevel* level = game->standbyLevels[i];
-                if (CanMoveToStandby(level)) fn_80050268(level, 1);
+                if (CanMoveToStandby(level)) SetStandby__6CLevelFi(level, 1);
             }
         }
     }
@@ -465,7 +466,7 @@ void CJinxedLevel::fn_80052638(CActor*, const char* fileName) {
 extern "C" {
 
 // The static initializers of this unit.
-void fn_80157D98(int initialize, int priority) {
+void __sinit_JinxedLevel_cpp(int initialize, int priority) {
     if (priority == 65535 && initialize) lbl_8031D00C = 0;
 }
 }
@@ -475,7 +476,7 @@ CJinxedLevel::CJinxedLevel(const char* name) : CLevel(name) { Initialize__12CJin
 
 // 0x80157E3C
 CJinxedLevel::~CJinxedLevel() {
-    CActor* actor = fn_8015936C(_g_JinxedGame->worldActor);
+    CActor* actor = WorldActor_Get__FPv(_g_JinxedGame->worldActor);
     if (actor && actor->level == this) RemoveActor__6CLevelFP6CActor(this, actor);
 }
 
@@ -520,7 +521,7 @@ static inline void ResetState(CJinxedLevel* self) {
 }
 // CJinxedLevel::Reload
 void CJinxedLevel::Reload(int argument) {
-    CActor* actor = fn_8015936C(_g_JinxedGame->worldActor);
+    CActor* actor = WorldActor_Get__FPv(_g_JinxedGame->worldActor);
     if (actor && actor->level == this) RemoveActor__6CLevelFP6CActor(this, actor);
     ResetState(this);
     Reload__6CLevelFv(this, argument);
@@ -536,7 +537,7 @@ void CJinxedLevel::Render() {
     if (m_frame > 1) {
         if (_g_pMaterialManager->shadows && (Flags() & LEVEL_WORLD)) {
             _g_pMaterialManager->shadows->enabled = 0;
-            fn_80218088(_g_pMaterialManager->shadows, 0);
+            RenderPlayerShadow__14CShadowManagerFi(_g_pMaterialManager->shadows, 0);
         } else {
             _g_pMaterialManager->shadows->enabled = 1;
         }
@@ -579,7 +580,7 @@ void CJinxedLevel__IncreaseSpawnedGooBeastCount(CJinxedLevel* self) { ++self->sp
 void CJinxedLevel__DecreaseSpawnedGooBeastCount(CJinxedLevel* self) { --self->spawnedGooBeasts; }
 
 // Runs the static initializers of this unit.
-void fn_801582C0() { fn_80157D98(1, 65535); }
+void _GLOBAL__I_JinxedLevel_cpp() { __sinit_JinxedLevel_cpp(1, 65535); }
 }
 
 extern "C" {

@@ -34,12 +34,12 @@ inline void RenderSubset(CStaticMeshResource* self, MeshSubset* subset) {
 
 
 extern "C" {
-void fn_801F88FC(CStaticMeshResource*, struct Iff*, MeshLod*);
-void fn_801F9028(CStaticMeshResource*, struct Iff*, MeshBucket*);
+void LoadVertexGroup__19CStaticMeshResourceFP3IffPv(CStaticMeshResource*, struct Iff*, MeshLod*);
+void LoadBucket__19CStaticMeshResourceFP3IffPv(CStaticMeshResource*, struct Iff*, MeshBucket*);
 void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(CStaticMeshResource*, struct Iff*, MeshNode*);
-void fn_801F9E04(CStaticMeshResource*, MeshBucket*, const WorldMatrix&, float, const AnimTimers*, int);
+void RenderBucket__19CStaticMeshResourceFPvRC7matrix4fPCvi(CStaticMeshResource*, MeshBucket*, const WorldMatrix&, float, const AnimTimers*, int);
 void RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(CStaticMeshResource*, MeshNode*, const WorldMatrix&, float, const AnimTimers*);
-void fn_801F8798(CStaticMeshResource*, MeshNode*);
+void DeleteNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(CStaticMeshResource*, MeshNode*);
 void AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeiiPCi(void*, MeshNode*, int, int, const int*);
 void SetOctTreeDeferred__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeSc(CStaticMeshResource*, MeshNode*, int);
 void fn_801FA71C(CStaticMeshResource*, MeshNode*);
@@ -61,9 +61,9 @@ inline void LoadSubset(Iff* iff, MeshSubset* subset) {
     subset->hidden = 0;
 }
 
-void fn_801F856C(MeshNode* self, int flags) {
+void __dt__Q219CStaticMeshResource11OctTreeNodeFv(MeshNode* self, int flags) {
     for (int i = 0; i < 8; i++) {
-        if (self->children[i]) fn_801F856C(self->children[i], 3);
+        if (self->children[i]) __dt__Q219CStaticMeshResource11OctTreeNodeFv(self->children[i], 3);
     }
     if (self->buckets) delete[] self->buckets;
     if (self->subsets) delete[] self->subsets;
@@ -77,7 +77,7 @@ void CStaticMeshResource::Destroy() {
     CStaticMeshResource* self = this;
     fn_801FA71C(self, self->root);
     if (self->lods) delete[] self->lods;
-    fn_801F8798(self, self->root);
+    DeleteNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(self, self->root);
     self->matrix = -1;
     self->numDetails = 0;
     self->field188 = 0;
@@ -85,21 +85,23 @@ void CStaticMeshResource::Destroy() {
     self->lods = 0;
 }
 
-void fn_801F8798(CStaticMeshResource* self, MeshNode* node) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void DeleteNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(CStaticMeshResource* self, MeshNode* node) {
     if (node) {
         if (node->buckets) delete[] node->buckets;
         if (node->subsets) delete[] node->subsets;
         node->buckets = 0;
         node->subsets = 0;
         for (unsigned int i = 0; i < 8; i++) {
-            if (node->children[i]) fn_801F8798(self, node->children[i]);
+            if (node->children[i]) DeleteNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(self, node->children[i]);
             node->children[i] = 0;
         }
-        if (node) fn_801F856C(node, 3);
+        if (node) __dt__Q219CStaticMeshResource11OctTreeNodeFv(node, 3);
     }
 }
 
-void fn_801F88FC(CStaticMeshResource* self, Iff* iff, MeshLod* lod) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void LoadVertexGroup__19CStaticMeshResourceFP3IffPv(CStaticMeshResource* self, Iff* iff, MeshLod* lod) {
     int isShared = 0;
     if (seekChunk__3IffFPCci(iff, "ID", 1)) {
         readU32__3IffFPUii(iff, &lod->id, 1);
@@ -199,7 +201,8 @@ void fn_801F88FC(CStaticMeshResource* self, Iff* iff, MeshLod* lod) {
     }
 }
 
-void fn_801F9028(CStaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void LoadBucket__19CStaticMeshResourceFP3IffPv(CStaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
     int id = 0;
     if (seekChunk__3IffFPCci(iff, "MTRL", 1)) {
         readU32__3IffFPUii(iff, &bucket->materialIndex, 1);
@@ -277,7 +280,7 @@ void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(
             node->buckets = new MeshBucket[count];
             int i = 0;
             for (isFound = seekFirstForm__3IffFPCci(iff, "GEOM", 0); isFound; isFound = seekNextForm__3IffFPCci(iff, "GEOM", 0)) {
-                fn_801F9028(self, iff, &node->buckets[i]);
+                LoadBucket__19CStaticMeshResourceFP3IffPv(self, iff, &node->buckets[i]);
                 i++;
                 exitForm__3IffPointer(iff);
             }
@@ -336,7 +339,7 @@ void CStaticMeshResource::Load(Iff* iff, int isSkybox, signed char argument3) {
         if (seekFirstForm__3IffFPCci(iff, "VARY", 0)) {
             int i = 0;
             do {
-                fn_801F88FC(self, iff, &self->lods[i]);
+                LoadVertexGroup__19CStaticMeshResourceFP3IffPv(self, iff, &self->lods[i]);
                 i++;
                 exitForm__3IffPointer(iff);
             } while (seekNextForm__3IffFPCci(iff, "VARY", 0));
@@ -373,7 +376,8 @@ void CStaticMeshResource::Load(Iff* iff, int isSkybox, signed char argument3) {
     SetOctTreeDeferred__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeSc(self, self->root, argument3);
 }
 
-void fn_801F9B74(BucketRenderer* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void RenderDeferredBucket__FPv(BucketRenderer* self) {
     MeshBucket* bucket = self->bucket;
     if (bucket->hidden >= 0) {
         int isShortPosition = bucket->lod->isShortPosition;
@@ -408,12 +412,13 @@ void fn_801F9B74(BucketRenderer* self) {
         else GXSetArray(13, bucket->lod->textures, 8);
         if (isShortTexture2) GXSetArray(14, bucket->lod->textures2, 4);
         else GXSetArray(14, bucket->lod->textures2, 8);
-        if (bucket->strips) fn_8021922C(bucket->strips, bucket->stripLength);
-        if (bucket->triangles) fn_8021922C(bucket->triangles, bucket->triangleLength);
+        if (bucket->strips) GXCallDisplayList(bucket->strips, bucket->stripLength);
+        if (bucket->triangles) GXCallDisplayList(bucket->triangles, bucket->triangleLength);
     }
 }
 
-void fn_801F9E04(CStaticMeshResource* self, MeshBucket* bucket, const WorldMatrix&, float alpha, const AnimTimers* timers, int isShadowed) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void RenderBucket__19CStaticMeshResourceFPvRC7matrix4fPCvi(CStaticMeshResource* self, MeshBucket* bucket, const WorldMatrix&, float alpha, const AnimTimers* timers, int isShadowed) {
     if (bucket && bucket->hidden >= 0) {
         int material = MaterialAt(self, bucket->materialIndex);
         int index = bucket->materialIndex;
@@ -444,11 +449,11 @@ void RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7m
     view* active = ENG_GetActiveView__Fv();
     Vector3 low(node->low.x, node->low.y, node->low.z);
     Vector3 high(node->high.x, node->high.y, node->high.z);
-    fn_802088D4(world, low, high);
+    TransformBox__FRC7matrix4R7vector3R7vector3(world, low, high);
     if (IsBoxVisible(active, low, high)) {
         int isShadowed = BBoxInView__4viewFRC7vector3RC7vector3(MATERIALS->shadowView + 16, low, high);
         for (unsigned int i = 0; i < node->numBuckets; i++) {
-            fn_801F9E04(self, &node->buckets[i], world, alpha, timers, isShadowed);
+            RenderBucket__19CStaticMeshResourceFPvRC7matrix4fPCvi(self, &node->buckets[i], world, alpha, timers, isShadowed);
         }
         for (unsigned int i = 0; i < node->numSubsets; i++) {
             RenderSubset(self, &node->subsets[i]);
@@ -466,7 +471,7 @@ void CStaticMeshResource::Render(const matrix4& matrix_, float alpha, const CMes
     self->matrix = DeferredAllocMatrices__16CMaterialManagerFi(MATERIALS, 2);
     WorldMatrix* matrices = &MATERIALS->matrices[self->matrix];
     matrices[0] = world;
-    fn_801FF7B8(MATERIALS, world, matrices[1]);
+    GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4(MATERIALS, world, matrices[1]);
     self->shadow = RegisterMatrixForUse__13CAlphaManagerFPC7matrix4(g_pAlphaManager, world);
     float angle;
     GetXFOV__C4viewRf(ENG_GetActiveView__Fv(), angle);
@@ -510,7 +515,8 @@ void AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResou
     }
 }
 
-void fn_801FA4E4(MeshBucket* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void InitializeBucket__FPv(MeshBucket* self) {
     self->materialIndex = -1;
     self->stripLength = -1;
     self->triangleLength = -1;
@@ -524,7 +530,8 @@ void fn_801FA4E4(MeshBucket* self) {
     self->hidden = 0;
 }
 
-void fn_801FA51C(MeshSubset* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void InitializeSubset__FPv(MeshSubset* self) {
     self->numTriangles = 0;
     self->triangles = 0;
     self->materialIndex = -1;
@@ -612,7 +619,7 @@ void CStaticMesh::fn_801FA850() {}
 // 0x801FA854
 void CStaticMesh::Render(const matrix4& matrix, float alpha) {
     if (m_resource && reinterpret_cast<RenderFlags*>(&lbl_8030AA38)->isMeshEnabled) {
-        fn_801FEF00(reinterpret_cast<Enemy*>(_g_pMaterialManager), reinterpret_cast<Local8_fn_80200B18*>(m_lights), reinterpret_cast<int>(&matrix), m_resource->m_meshType);
+        BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(reinterpret_cast<Enemy*>(_g_pMaterialManager), reinterpret_cast<Local8_fn_80200B18*>(m_lights), reinterpret_cast<int>(&matrix), m_resource->m_meshType);
         if (m_resource) {
             m_resource->mesh = this;
             m_resource->Render(matrix, alpha, &m_timers);

@@ -25,7 +25,7 @@ void* AAA_GetDefaultAudioInstance(int soundId);
 int AAA_SetInstanceVariance(void* instance, int variable, int value);
 void AAA_SetSpeakerConfiguration(int configuration, int headphones);
 void OSSetSoundMode(int stereo);
-void fn_8006AFA8(int initialize, int priority);
+void __sinit_PredefinedLinkEvents_cpp(int initialize, int priority);
 extern struct {
     char unknown0[32];
     int m_showsShadows;  // 32
@@ -251,7 +251,7 @@ static inline void Clear(vector3& v) { v.x = v.y = v.z = 0.0f; }
 static inline void SetAll(vector3& v, float value) { v.x = v.y = v.z = value; }
 
 const float& LargestFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
-const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
+const float& SmallestFloat(const float& a, const float& b) __asm__("min_f___5x_stdFRCfRCf");
 
 static inline float LargerOf(const float& a, const float& b) { return a >= b ? a : b; }
 
@@ -4353,9 +4353,9 @@ inline void CLinkEventRegisterToSpringManager::Apply(CActor*, CActor* source, CA
 // 0x80069864 (360 bytes)
 extern CStreamingVideoManager* g_pStreamingVideoManager;
 
-void fn_80084508(CStreamingVideoManager*);
+void Pause__22CStreamingVideoManagerFv(CStreamingVideoManager*);
 
-void fn_80084544(CStreamingVideoManager*);
+void Resume__22CStreamingVideoManagerFv(CStreamingVideoManager*);
 
 // CVideoStreamLinkEvent::Apply
 void CVideoStreamLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
@@ -4368,7 +4368,7 @@ void CVideoStreamLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     case 0: {
         float volume = m_volume.Get(target);
         if (m_fileName.empty()) {
-            fn_80084544(videos);
+            Resume__22CStreamingVideoManagerFv(videos);
         } else {
             videos->m_stream = _g_Game->m_files->OpenStream(_g_Game->m_language, m_fileName.c_str());
             if (videos->Play(m_fileName.c_str(), volume)) {
@@ -4383,7 +4383,7 @@ void CVideoStreamLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
         videos->Stop();
         break;
     case 2:
-        fn_80084508(videos);
+        Pause__22CStreamingVideoManagerFv(videos);
         break;
     }
 }

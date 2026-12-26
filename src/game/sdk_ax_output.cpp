@@ -16,10 +16,10 @@ u32 DSPGetDMAStatus();
 DspTask* DSPAddTask(DspTask* task);
 DspTask* DSPAssertTask(DspTask* task);
 s64 __OSGetSystemTime();
-void* fn_8014E46C(void (*callback)());
-void fn_8014E4B0(u32 address, u32 length);
-void fn_8014E538();
-void fn_8014E550();
+void* AIRegisterDMACallback(void (*callback)());
+void AIInitDMA(u32 address, u32 length);
+void AIStartDMA();
+void AIStopDMA();
 
 enum { DSP_WAITS = 0, DSP_FINISHED = 1, DSP_LATE = 2 };
 
@@ -64,7 +64,7 @@ void __AXOutNewFrame(u32 lostCycles) {
     __AXNextFrame(surround, stereo[frame]);
     frame++;
     frame &= 1;
-    fn_8014E4B0((u32)stereo[frame], sizeof(stereo[0]));
+    AIInitDMA((u32)stereo[frame], sizeof(stereo[0]));
     times.frameEnd = OSGetTime();
     times.voiceCount = __AXGetNumVoices();
     to = (u8*)__AXGetCurrentProfile();
@@ -146,12 +146,12 @@ void __AXOutInit() {
         surround[i] = 0;
     DCFlushRange(surround, sizeof(surround));
     __AXOutInitDSP();
-    fn_8014E46C(__AXOutAiCallback);
+    AIRegisterDMACallback(__AXOutAiCallback);
     __AXNextFrame(surround, stereo[1]);
     dspState = DSP_FINISHED;
     userCallback = 0;
-    fn_8014E4B0((u32)stereo[frame], sizeof(stereo[0]));
-    fn_8014E538();
+    AIInitDMA((u32)stereo[frame], sizeof(stereo[0]));
+    AIStartDMA();
 }
 
 // 0x80018C84
@@ -160,7 +160,7 @@ void __AXOutQuit() {
     int enabled;
     enabled = OSDisableInterrupts();
     userCallback = 0;
-    fn_8014E550();
+    AIStopDMA();
     DSPHalt();
     while (DSPGetDMAStatus())
         ;

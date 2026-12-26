@@ -141,12 +141,12 @@ struct ScreenTexture {
 struct ScreenCopies;
 extern "C" {
 extern ScreenCopies* sharedCopies __asm__("lbl_802A7E40");
-void ScreenCopies_Create() __asm__("fn_801F6D08");
-void fn_801F5BC8(ScreenCopies*);
-void fn_801F6370(ScreenCopies*);
-void fn_801F603C(ScreenCopies*, int width, int height, int, int);
-int fn_801F6988(ScreenCopies*, int, int, int, int, int);
-int fn_801F6B88(ScreenCopies*, int, int, int, int);
+void ScreenCopies_Create() __asm__("FrameStore_Create__Fv");
+void FrameStore_AllocateColor__FPv(ScreenCopies*);
+void FrameStore_AllocateAuxColor__FPv(ScreenCopies*);
+void FrameStore_ReallocateAux__FPviiii(ScreenCopies*, int width, int height, int, int);
+int FrameStore_Capture__FPviiiii(ScreenCopies*, int, int, int, int, int);
+int FrameStore_CaptureAux__FPviiii(ScreenCopies*, int, int, int, int);
 }
 struct ScreenCopies {
     ScreenTexture* screen;          // 0
@@ -161,12 +161,12 @@ struct ScreenCopies {
     }
     int* Screen() {
         if (screen == 0)
-            fn_801F5BC8(this);
+            FrameStore_AllocateColor__FPv(this);
         return screen ? screen->texture : 0;
     }
     int* Bumps() {
         if (bumps == 0)
-            fn_801F6370(this);
+            FrameStore_AllocateAuxColor__FPv(this);
         return bumps ? bumps->texture : 0;
     }
 };

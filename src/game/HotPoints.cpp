@@ -31,7 +31,7 @@ private:
 
     CHotPointVector m_points;
 };
-extern "C" void fn_80248E74(CHotPointVector*);  // pop_back
+extern "C" void pop_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv(CHotPointVector*);  // pop_back
 
 static inline void Zero(vector3& v) { v.x = v.y = v.z = 0.0f; }
 
@@ -77,7 +77,7 @@ CHotPoints::~CHotPoints() { Clear(); }
 void CHotPoints::Clear() {
     while (m_points.end() > m_points.begin()) {
         delete m_points.back();
-        fn_80248E74(&m_points);
+        pop_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv(&m_points);
     }
 }
 
