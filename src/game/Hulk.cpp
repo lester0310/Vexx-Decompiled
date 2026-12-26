@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - Hulk: walks faster and faster to the player
 // Range: 0x801D59EC - 0x801D603C (1616 bytes, 15 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x80284E6C-0x80284F80 and .bss 0x8031EC14-0x8031EC1C, so the constants must stay literals.
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,12 +11,10 @@ extern const char lbl_80284EB4[] = "Filename not saved in release builds.";
 extern const char lbl_80284EDC[] = "";
 
 extern "C" {
-extern const void* const __vt__5CHulk[];  // the method table of CHulk
 extern const CActorModeInfo m_ModeTable__5CHulk[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 // CActor::SetAnimationMultiplier. The shared class does not have the first number.
 void sym_CActor_SetAnimationMultiplier(CActor*, int, float);
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 // The animations to evade. At the end of the constants, behind those of the functions.
@@ -82,11 +81,8 @@ CHulk::CHulk(const char* name, const char* className, const char* geometryFileNa
     unknown924 = 0.2f;
 }
 
-// 0x801D5D70 (48 bytes): the destructor
-extern "C" void __dt__5CHulkFv(CHulk* self) {
-    SetMethodTable(self, __vt__5CHulk);
-    __dt__9CCreatureFv(self);
-}
+// 0x801D5D70 (48 bytes)
+CHulk::~CHulk() {}
 
 // 0x801D5DA0 (64 bytes)
 int CHulk::ChooseEvadeAnimationOverlay() {

@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - Flymbee: attacks from behind; Flink: carries the player to its drop point
 // Range: 0x801D1B88 - 0x801D3288 (5888 bytes, 41 functions). The file name is from the PS2 build.
 // Built with -mps-float. Owns .rodata 0x80284884-0x80284A84 and .bss 0x8031EBDC-0x8031EBE8, so the constants must stay literals.
+// The compiler makes the method tables here. The build compares them with retail and links them from a unit of their own (link order).
 #include "game/creature_species.hpp"
 
 class CGame;
@@ -12,17 +13,14 @@ extern const char lbl_802848CC[] = "Filename not saved in release builds.";
 extern const char lbl_802848F4[] = "";
 
 extern "C" {
-extern const void* const __vt__8CFlymbee[];  // the method table of CFlymbee
 extern const CActorModeInfo m_ModeTable__8CFlymbee[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern const void* const __vt__6CFlink[];  // the method table of CFlink
 extern const CActorModeInfo m_ModeTable__6CFlink[];
 extern const float lbl_802831A4;  // 0.5
 extern CGame* _g_JinxedGame;
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void BeginDangling__13CPlayerObjectFP6CActori(CActor* player, CActor* from, int);
 void ConstantBlend__8BlendingFR7vector3RC7vector3ff(vector3& point, const vector3& center, float radius, float time);
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 // At the end of the constants, behind those of the functions
@@ -276,7 +274,7 @@ CActor* CFlymbee::Make(const char* name, const char* className, const char* geom
 
 // 0x801D2AB8 (8 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-extern "C" int MovesTowardsTargetDuringAttack__8CFlymbeeCFv() {
+int CFlymbee::MovesTowardsTargetDuringAttack() const {
     return 0;
 }
 
@@ -313,11 +311,8 @@ CFlymbee::CFlymbee(const char* name, const char* className, const char* geometry
     m_chargesAgain = 0;
 }
 
-// 0x801D2BF8 (48 bytes): the destructor
-extern "C" void __dt__8CFlymbeeFv(CFlymbee* self) {
-    SetMethodTable(self, __vt__8CFlymbee);
-    __dt__9CCreatureFv(self);
-}
+// 0x801D2BF8 (48 bytes)
+CFlymbee::~CFlymbee() {}
 
 // 0x801D2C28 (52 bytes)
 void CFlymbee::Setup() {
@@ -416,11 +411,8 @@ CFlink::CFlink(const char* name, const char* className, const char* geometryFile
     m_speed = 0.0f;
 }
 
-// 0x801D2F34 (48 bytes): the destructor
-extern "C" void __dt__6CFlinkFv(CFlink* self) {
-    SetMethodTable(self, __vt__6CFlink);
-    __dt__9CCreatureFv(self);
-}
+// 0x801D2F34 (48 bytes)
+CFlink::~CFlink() {}
 
 // 0x801D2F64 (52 bytes)
 void CFlink::Setup() {

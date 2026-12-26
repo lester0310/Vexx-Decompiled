@@ -2211,6 +2211,12 @@ game/Flemblossom_Flemblossom1_table.cpp:
 game/Flopper_table.cpp:
 	.data       start:0x802C3C28 end:0x802C42D0
 
+game/Flymbee_Flink_table.cpp:
+	.data       start:0x802C42D0 end:0x802C4978
+
+game/Flymbee_Flymbee_table.cpp:
+	.data       start:0x802C4978 end:0x802C5020
+
 game/GooBeast_MiniGooBeast_table.cpp:
 	.data       start:0x802C5020 end:0x802C56C8
 
@@ -2222,6 +2228,15 @@ game/GooBeast_BaseGooBeast_table.cpp:
 
 game/HobbleTrod_table.cpp:
 	.data       start:0x802C6418 end:0x802C6AC0
+
+game/Hulk_table.cpp:
+	.data       start:0x802C6AC0 end:0x802C7168
+
+game/Podling_table.cpp:
+	.data       start:0x802C7EB8 end:0x802C8560
+
+game/Rex_table.cpp:
+	.data       start:0x802C8C08 end:0x802C92B0
 
 game/ShadowCreep_ShadowCreep_table.cpp:
 	.data       start:0x802C92B0 end:0x802C9960

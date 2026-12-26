@@ -8,3 +8,4 @@
 
 - 2026-12-25: joined from `enemies_predator_types` and `enemies_predator_path_start` on the shared class of `creature_species.hpp`. No exception.
   - The two lists of animation overlays (evade and flank) have one entry each and stand at the end of the constants.
+- 2026-12-26: the destructor is ordinary C++ and the compiler makes the method table, which is linked from our source (a unit of its own, link order). No exception: retail keeps the constructor. All functions, `.text` and `.rodata` exact.
