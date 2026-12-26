@@ -1022,7 +1022,7 @@ inline int CMaterialManager::DeferredAllocMatrices(int count) {
 }
 
 // 0x80075168 (4 bytes)
-inline void CMaterialManager::DeferredRender() {}
+inline void CMaterialManager::DeferredRender(int, int) {}
 
 // 0x8007516C (156 bytes)
 inline CBaseTexture* CMaterialManager::GetBaseTextureFromMaterial(int material, int stage, int i) const {
@@ -1124,7 +1124,7 @@ inline int CMaterialManager::LoadCasterShader(uint64, mesh_type) { return -1; }
 inline int CMaterialManager::LoadShadowedShader(uint64, mesh_type) { return -1; }
 
 // 0x800756DC (8 bytes)
-inline int CMaterialManager::Light(const matrix4*, mesh_type) { return 0; }
+inline int CMaterialManager::Light(const matrix4*, mesh_type, vector4*, vector4*) { return 0; }
 
 // 0x800756E4 (4 bytes)
 inline void CMaterialManager::PreActivate() {}

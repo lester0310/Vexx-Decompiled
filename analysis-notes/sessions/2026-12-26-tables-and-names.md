@@ -32,4 +32,6 @@ About 65 slots of method tables are left without a name, mostly copies of `TReso
 `DynamicMesh` is done too (tables 0x802D2178 and 0x802D2300). Its types are out of `enemies_world_combat_tail_types.hpp`; that header now serves the material, shadow, fog and alpha managers, `System` and the movies only.
 Wrong names corrected with it: 0x800B3A78 is `Iff::readMisc` (it had `readS32`), 0x800B4008 `readS32`, 0x800B3F80 `readS8` (INFERRED), 0x800B3FA0 `readU8`. Open: 0x800B3F04 and 0x8023D9D0 could both be `Iff::exitForm`.
 
-Next: `GC_MaterialManager` (0x802D1FC0, 0x802D2068, 0x802D20A8, 0x802D20E0), `ps2_alpha_manager` (0x802D23C0), then `x_memory` (4 units), `x_bitmap` with `x_init`, `SampleManager`.
+`GC_MaterialManager` (four tables) and `ps2_alpha_manager` (one) are done.
+
+Next: `x_memory` (4 units), `x_bitmap` with `x_init`, `SampleManager`.

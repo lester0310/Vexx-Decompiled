@@ -1592,6 +1592,7 @@ address	name	evidence	confidence	date	note
 0x80071464	__dt__12CBaseTextureFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 2 callees, 1 of 1 callers, 35% of 17 constants
 0x800715D4	GetFrameInfo__12CBaseTextureCFfPC10CAnimTimerRiRiRf	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 55% of 18 constants
 0x800717C0	Load__12CBaseTextureFPPci	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 4 of 4 callees, 57% of 14 constants
+0x80071920	Load__12CBaseTextureFPCci	PS2	high	2026-12-26	slot 2 of the method table; takes a path and a mode; the callers agree
 0x80071C70	LoadedCallback__12CBaseTextureFPv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 81% of 16 constants
 0x80071D64	Activate__12CBaseTextureFifPC10CAnimTimeri	PS2	high	2026-12-25	source and matcher agree; code differs in 1 of 1 callees, 0% of 3 constants
 0x80071FCC	__ct__17CBaseTextureStageFv	PS2	medium	2026-12-25	source name, read; the matcher suggested x_strstr__FPCcPCc
@@ -6423,6 +6424,7 @@ address	name	evidence	confidence	date	note
 0x801FC1FC	Activate__11CPS2TextureFifPC10CAnimTimeri	PS2	high	2026-12-26	slot 3 of the method table; Activate in the other textures
 0x801FD0C8	Activate__15CPS2RenderStageFfPC10CAnimTimeri	PS2	medium	2026-12-26	slot 5 of the method table; the largest function of the class in both builds after Load
 0x801FF9EC	DeferredRender__19CPS2MaterialManagerFv	PS2	high	2026-12-25	matcher (vtable), strong; code: 1 of 1 callees, 40% of 25 constants
+0x801FFBF0	RenderDeferredMaterial__19CPS2MaterialManagerFiii	INFERRED	medium	2026-12-26	class and method are in the PS2 build, where DeferredRender calls it too; the argument types are ours
 0x802003B0	__dt__11CPS2TextureFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80200400	__dt__15CPS2RenderStageFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
 0x80200454	CreateRenderStage__12CPS2MaterialFv	PS2	medium	2026-12-25	source name, read; the matcher suggested __ct__15CPS2RenderStageFv
@@ -6439,6 +6441,7 @@ address	name	evidence	confidence	date	note
 0x80200A9C	ActivateMaterial__19CPS2MaterialManagerFiifPC10CAnimTimer	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x80200B18	SetupLights__19CPS2MaterialManagerFPC6Matrixi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80200B78	SetMaterialAlpha__19CPS2MaterialManagerFif	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80200C74	GetStaticDistortionWaterSUID__19CPS2MaterialManagerFv	PS2	high	2026-12-26	slot 19 of the method table, where the base class has the function of this name
 0x80200C80	__ct__17CPS2ShadowManagerFv	PS2	medium	2026-12-25	source name, read; the matcher suggested PS2_RegisterMicroCode__FPCcPvPvPv
 0x802011EC	InitRenderToTexture__17CPS2ShadowManagerFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 12% of 8 constants
 0x80201714	SetupFrustumShadowCamera__17CPS2ShadowManagerFP13CLightManagerP7CCamera	INFERRED	high	2026-12-25	override: the slot in the method table gives the method, but the PS2 build has it only in the base class
@@ -6448,6 +6451,7 @@ address	name	evidence	confidence	date	note
 0x80201DDC	ReleaseShadowRenderTarget__17CPS2ShadowManagerFv	PS2	high	2026-12-25	method from the slot in the method table; the PS2 build has this function for this class; replaces our own name DestroyBitmap__17CPS2ShadowManagerFv
 0x80201E54	WasVisible__17CPS2ShadowManagerFP5CMeshP6CActor	PS2	medium	2026-12-25	class and method from the source, argument types from the matcher; code differs in 16% of 6 constants
 0x80201FD8	CreateMaterialManager__7CSystemFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
+0x80202000	CreateAlphaManager__7CSystemFv	PS2	high	2026-12-26	makes a CPS2AlphaManager; between the functions that make the other managers
 0x8020204C	CreateFogManager__7CSystemFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
 0x80202074	CreateStreamingVideoManager__7CSystemFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees, 1 of 1 callers
 0x802020CC	__dt__20CDynamicMeshResourceFv	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callees, 46% of 26 constants

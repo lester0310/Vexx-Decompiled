@@ -1,9 +1,84 @@
 // Vexx (GJXP51) - CPS2MaterialManager on the GameCube: textures, render stages, materials and lights
 // INFERRED: the file name, from the texts of the file ("GCMaterialManager") and the names of the other GC_ files.
-// Range: 0x801FEF00 - 0x80200C80.
+// Range: 0x801FEF00 - 0x80200C80. Owns the four method tables 0x802D1FC0-0x802D2108, which the compiler makes.
 #include "game/gc_material_types.hpp"
 
 // ================================================================ CPS2MaterialManager
+
+extern const void* const kTextureTable[] __asm__("_vt.11CPS2Texture");
+extern const void* const kMaterialTable[] __asm__("_vt.12CPS2Material");
+extern "C" {
+void __ct__12CBaseTextureFP13CMeshResource(CPS2Texture* self, CMeshResource* resource);
+void __ct__12CBaseTextureFP8x_bitmap(CPS2Texture* self, x_bitmap* bitmap);
+void __ct__13CBaseMaterialFi(CPS2Material* self, int id);
+}
+
+// The bodies of the constructors. The pointer to the method table follows the last field of the base class.
+// Port: make these three constructors of CPS2Texture and CPS2Material, and use `new`. Here those would leave copies, which the original linker removed.
+inline void Construct(CPS2Texture* texture, CMeshResource* resource) {
+    __ct__12CBaseTextureFP13CMeshResource(texture, resource);
+    *(const void**)(&texture->meshResource + 1) = kTextureTable;
+    texture->distortion = 0;
+}
+inline void Construct(CPS2Texture* texture, x_bitmap* bitmap) {
+    __ct__12CBaseTextureFP8x_bitmap(texture, bitmap);
+    *(const void**)(&texture->meshResource + 1) = kTextureTable;
+    texture->distortion = 0;
+}
+inline void Construct(CPS2Material* material, int id) {
+    __ct__13CBaseMaterialFi(material, id);
+    *(const void**)(&material->transparentClients + 1) = kMaterialTable;
+    material->alpha = 1.0f;
+}
+
+// Free functions, because the compiler would write out inline members (gc_material_manager.hpp).
+inline CPS2LightManager*& Lights(CPS2MaterialManager* self) { return *(CPS2LightManager**)&self->unknown0; }
+inline LightLevel*& Level(CPS2MaterialManager* self) { return *(LightLevel**)&self->unknown8; }
+inline CPS2ShadowManager*& Shadows(CPS2MaterialManager* self) { return *(CPS2ShadowManager**)&self->unknown4; }
+inline CBaseTexture* TextureAt(const CPS2MaterialManager* self, int i) { return i >= 0 && i < self->textureCount ? self->textures[i] : 0; }
+inline CBaseMaterial* MaterialAt(const CPS2MaterialManager* self, int i) { return i >= 0 ? self->materials[i] : self->materials[self->defaultMaterial]; }
+inline int IsUsable(const CPS2MaterialManager* self, int i) {
+    int usable = 0;
+    if (i < 0 || (self->materials[i] && self->materials[i]->HasFlag(2048)))
+        usable = 1;
+    return usable;
+}
+inline int IsOverlay(const CPS2MaterialManager* self, int i) {
+    int overlay = 0;
+    if (i >= 0 && self->materials[i] && self->materials[i]->HasFlag(64))
+        overlay = 1;
+    return overlay;
+}
+inline int BlendModeAt(const CPS2MaterialManager* self, int i) { return i >= 0 && self->materials[i] ? self->materials[i]->blendMode : 0; }
+inline CBaseTextureStage* StageAt(const CPS2RenderStage* self, int i) {
+    if (i < self->stageCount && self->stages)
+        return &self->stages[i];
+    return 0;
+}
+inline void ApplyAlphaTest(const CPS2Material* self, u8 alpha) {
+    if (self->blendMode == 1) {
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, alpha, 0, 3, 255);
+        VRAM_SetLODBias__Ff(-2.5f);
+    } else {
+        GXSetZCompLoc(1);
+        GXSetAlphaCompare(6, 0, 0, 3, 255);
+        VRAM_SetLODBias__Ff(0.0f);
+    }
+}
+inline void ApplyAlpha(CPS2MaterialManager* self, int material, float value) {
+    if (material >= 0 && material <= self->materialCount) {
+        float scale = 160.0f;
+        self->alphaChanged = 1;
+        self->alpha = value;
+        u8 test = (u8)(int)(g_Materials->alpha * scale);
+        fn_80013FC4(13, value);
+        fn_800142B8(0);
+        CPS2Material* m = (CPS2Material*)self->materials[material];
+        if (m)
+            ApplyAlphaTest(m, test);
+    }
+}
 
 // Makes the largest part 1 when a part is above 1. The result is the scale.
 static inline float LimitColor(vector4& c) {
@@ -33,7 +108,7 @@ extern const char lbl_80288D30[] = "GCMaterialManager: Diswater texture accepted
 void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* world, int type) {
     vector4 positions[4];
     vector4 colors[4];
-    LightLevel* level = self->Level();
+    LightLevel* level = Level(self);
     float x = world->m[3][0];
     float y = world->m[3][1];
     float z = world->m[3][2];
@@ -61,8 +136,8 @@ void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* worl
         }
         case 4:
         case 0x100001: {
-            if (g_Materials->Level()->player)
-                g_Materials->Level()->player->GetPosition(center);
+            if (Level(g_Materials)->player)
+                Level(g_Materials)->player->GetPosition(center);
             lights->count = GetLightsNearPoint__13CLightManagerFUiRC7Vector3P7Vector4P7Vector4P7Vector4(scene, 1, center, positions, colors, unknown);
             for (int i = 0; i < lights->count; ++i)
                 colors[i] *= lbl_8030AA38.lightScale1;
@@ -115,7 +190,7 @@ void fn_801FF44C(CPS2MaterialManager* self, int, LightSet* lights, int, int type
         int colorSource = type == 2 ? 0 : 1;
         GXColor white = { 255, 255, 255, 255 };
         vector4 ambient;
-        const vector3& level = self->Lights()->ambient;
+        const vector3& level = Lights(self)->ambient;
         ambient.x = level.x;
         ambient.y = level.y;
         ambient.z = level.z;
@@ -201,60 +276,63 @@ void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result) {
 }
 
 // 0x801FF9EC (516 bytes): DeferredRender
-void DeferredRender__19CPS2MaterialManagerFv(CPS2MaterialManager* self, int opaque, int transparent) {
+}  // extern "C"
+void CPS2MaterialManager::DeferredRender(int opaque, int transparent) {
     ++lbl_802A7E60;
-    if (!self->opaqueMaterials && !self->transparentMaterials)
+    if (!opaqueMaterials && !transparentMaterials)
         return;
-    CPS2ShadowManager* shadows = self->Shadows();
+    CPS2ShadowManager* shadows = Shadows(this);
     if (shadows && Rendering__13DebugSettings.useShadows) {
         if (shadows->HasTarget()) {
             fn_802013F8(shadows);
-            self->shadowed = 1;
+            shadowed = 1;
         } else {
-            self->shadowed = 0;
+            shadowed = 0;
         }
     } else {
-        self->shadowed = 0;
+        shadowed = 0;
     }
-    self->currentLights = 0;
-    self->vertexFormat = 0;
-    self->deferred = 0;
+    currentLights = 0;
+    vertexFormat = 0;
+    deferred = 0;
     for (int pass = 1; pass >= 0; --pass) {
         if (opaque) {
-            for (CBaseMaterial* m = self->opaqueMaterials; m; m = m->nextOpaque) {
+            for (CBaseMaterial* m = opaqueMaterials; m; m = m->nextOpaque) {
                 if (m->opaqueClients) {
-                    fn_801FFBF0(self, m->id, 0, pass);
+                    RenderDeferredMaterial__19CPS2MaterialManagerFiii(this, m->id, 0, pass);
                     if (!pass)
                         m->opaqueClients = 0;
                 }
             }
         }
-        self->deferred = 1;
+        deferred = 1;
         int draw = Rendering__13DebugSettings.drawTransparent ? (uint)x_GetTime() & 1 : 1;
         if (transparent) {
-            for (CBaseMaterial* m = self->transparentMaterials; m; m = m->nextTransparent) {
+            for (CBaseMaterial* m = transparentMaterials; m; m = m->nextTransparent) {
                 if (m->transparentClients) {
                     if (draw)
-                        fn_801FFBF0(self, m->id, 1, pass);
+                        RenderDeferredMaterial__19CPS2MaterialManagerFiii(this, m->id, 1, pass);
                     if (!pass)
                         m->transparentClients = 0;
                 }
             }
         }
-        self->deferred = 0;
+        deferred = 0;
     }
-    self->currentLights = 0;
-    self->shadowed = 0;
+    currentLights = 0;
+    shadowed = 0;
 }
+extern "C" {
 
 // 0x801FFBF0 (1984 bytes): draws the meshes that wait for one material
-void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int pass) {
-    CPS2ShadowManager* shadows = self->Shadows();
-    CBaseMaterial* m = self->GetMaterial(material);
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
+void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager* self, int material, int transparent, int pass) {
+    CPS2ShadowManager* shadows = Shadows(self);
+    CBaseMaterial* m = MaterialAt(self, material);
     CDeferredClient* clients = transparent ? m->transparentClients : m->opaqueClients;
     if (!clients)
         return;
-    if (!self->IsUsable(material))
+    if (!IsUsable(self, material))
         return;
     float lastTime = -999.0f;
     const CAnimTimer* lastTimer = 0;
@@ -267,7 +345,7 @@ void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int p
     int keepDepth = 0;
     int drawingShadow = 0;
     int previousShadowed = -1;
-    if ((self->IsOverlay(material) || self->GetBlendMode(material) == 2) && transparent)
+    if ((IsOverlay(self, material) || BlendModeAt(self, material) == 2) && transparent)
         keepDepth = 1;
     if (shadows && shadows->IsDrawing())
         drawingShadow = 1;
@@ -287,12 +365,12 @@ void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int p
                     lastTime = client->time;
                     self->UpdateMaterial(material, 0, lastTime, lastTimer);
                 }
-                self->ApplyAlpha(material, client->alpha);
+                ApplyAlpha(self, material, client->alpha);
             } else {
                 previousShadowed = lastShadowed;
                 lastShadowed = self->shadowed;
                 ((CMaterialManager*)self)->ActivateMaterial(material, 0, lastTime = client->time, lastTimer = client->timer);
-                self->ApplyAlpha(material, client->alpha);
+                ApplyAlpha(self, material, client->alpha);
             }
             if (mesh) {
                 int through = (client->flags & WaitingMesh::SHOW_THROUGH) != 0;
@@ -338,14 +416,14 @@ void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int p
                     lastWorld = world;
                 }
                 if (!drawingShadow) {
-                    self->Lights()->SetMeshType(*client->mesh, client->lightType);
-                    if (*client->mesh != 4 && (!self->Lights()->unknown48 || (int)self->Level() == self->Lights()->unknown48))
-                        self->Lights()->SetLights(client->lightArguments[0], client->lightArguments[1]);
+                    Lights(self)->SetMeshType(*client->mesh, client->lightType);
+                    if (*client->mesh != 4 && (!Lights(self)->unknown48 || (int)Level(self) == Lights(self)->unknown48))
+                        Lights(self)->SetLights(client->lightArguments[0], client->lightArguments[1]);
                     fn_801FF44C(self, client->lightCount, client->lights, client->unknown80, *mesh);
                 }
-                if (client->fog && !_g_pFogManager->IsEnabled() && !self->Shadows()->IsDrawing())
+                if (client->fog && !_g_pFogManager->IsEnabled() && !Shadows(self)->IsDrawing())
                     _g_pFogManager->Enable();
-                if (!client->fog && _g_pFogManager->IsEnabled() && !self->Shadows()->IsDrawing())
+                if (!client->fog && _g_pFogManager->IsEnabled() && !Shadows(self)->IsDrawing())
                     _g_pFogManager->Disable();
                 switch (*mesh) {
                 case 2:
@@ -383,7 +461,11 @@ CPS2RenderStage::~CPS2RenderStage() {}
 void CPS2RenderStage::unused4() {}
 
 // 0x80200454 (76 bytes)
-CBaseRenderStage* CPS2Material::CreateRenderStage() { return new CPS2RenderStage; }
+CBaseRenderStage* CPS2Material::CreateRenderStage() {
+    CPS2RenderStage* stage = new CPS2RenderStage;
+    stage->distortion = 0;
+    return stage;
+}
 
 // 0x802004A0 (284 bytes)
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
@@ -398,7 +480,7 @@ void CPS2Material::Load(Iff& iff, int index, int textureCount, const int* textur
             CPS2RenderStage* stage = (CPS2RenderStage*)stages[0];
             if (stage->stageCount > 2) {
                 x_printf(&lbl_80288D08[0]);
-                CPS2Texture* texture = (CPS2Texture*)g_Materials->GetTexture(stage->GetStage(1)->texture);
+                CPS2Texture* texture = (CPS2Texture*)TextureAt(g_Materials, StageAt(stage, 1)->texture);
                 if (texture) {
                     x_printf(&lbl_80288D30[0]);
                     texture->distortion = 1;
@@ -424,14 +506,14 @@ void CPS2Material::Activate(int, float time, const CAnimTimer* timer) {
 
 // 0x8020069C (144 bytes)
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-void CPS2Material::SetAlphaTest(u8 alpha) { ApplyAlphaTest(alpha); }
+void CPS2Material::SetAlphaTest(u8 alpha) { ApplyAlphaTest(this, alpha); }
 
 // 0x8020072C (128 bytes)
 CPS2MaterialManager::CPS2MaterialManager() {
     matrix4 empty;
     matrices.resize(2048, empty);
-    Lights() = new CGameLightManager;
-    Shadows() = new CPS2ShadowManager;
+    Lights(this) = new CGameLightManager;
+    Shadows(this) = new CPS2ShadowManager;
     shadowed = 0;
     deferred = 0;
     currentLights = 0;
@@ -440,14 +522,18 @@ CPS2MaterialManager::CPS2MaterialManager() {
 
 // 0x802007AC (160 bytes)
 CPS2MaterialManager::~CPS2MaterialManager() {
-    delete Lights();
-    Lights() = 0;
-    delete Shadows();
-    Shadows() = 0;
+    delete Lights(this);
+    Lights(this) = 0;
+    delete Shadows(this);
+    Shadows(this) = 0;
 }
 
 // 0x8020084C (84 bytes)
-CBaseTexture* CPS2MaterialManager::CreateNewTexture(CMeshResource* resource) { return new CPS2Texture(resource); }
+CBaseTexture* CPS2MaterialManager::CreateNewTexture(CMeshResource* resource) {
+    CPS2Texture* texture = static_cast<CPS2Texture*>(CGameClassAllocator::operator new(sizeof(CPS2Texture)));
+    Construct(texture, resource);
+    return texture;
+}
 
 // 0x802008A0 (184 bytes)
 int CPS2MaterialManager::CreateNewMaterial() {
@@ -459,43 +545,45 @@ int CPS2MaterialManager::CreateNewMaterial() {
     }
     if (i == materialCount)
         materialCount = i + 1;
-    materials[i] = new CPS2Material(i);
+    CPS2Material* const material = static_cast<CPS2Material*>(CGameClassAllocator::operator new(sizeof(CPS2Material)));
+    materials[i] = (Construct(material, i), material);  // in one expression, as with `new`
     return i;
 }
 
 // 0x80200958 (220 bytes): NewMaterialFromBitmap
-extern "C" int NewMaterialFromBitmap__19CPS2MaterialManagerFP8x_bitmapP8x_bitmap22MaterialFromBitmapType(CPS2MaterialManager* self, x_bitmap* bitmap) {
-    int texture = self->FindTextureSlot();
+int CPS2MaterialManager::NewMaterialFromBitmap(x_bitmap* bitmap, x_bitmap*, MaterialFromBitmapType) {
+    int texture = FindTextureSlot();
     if (texture != -1) {
-        self->textures[texture] = new CPS2Texture(bitmap);
-        self->ReferenceTexture(texture);
-        int material = self->CreateNewMaterial();
+        CPS2Texture* const object = static_cast<CPS2Texture*>(CGameClassAllocator::operator new(sizeof(CPS2Texture)));
+        textures[texture] = (Construct(object, bitmap), object);
+        ReferenceTexture(texture);
+        int material = CreateNewMaterial();
         if (material == -1) {
-            self->DeleteTexture(texture);
-            return self->defaultMaterial;
+            DeleteTexture(texture);
+            return defaultMaterial;
         }
-        self->materials[material]->SetDefault();
-        self->materials[material]->SetTextureIndex(0, 0, texture);
+        materials[material]->SetDefault();
+        materials[material]->SetTextureIndex(0, 0, texture);
         return material;
     }
-    return self->defaultMaterial;
+    return defaultMaterial;
 }
 
 // 0x80200A34 (104 bytes): Light
-extern "C" int Light__19CPS2MaterialManagerFPC7matrix49mesh_typeP7vector4P7vector4(CPS2MaterialManager* self, const Matrix* world, int type) {
+int CPS2MaterialManager::Light(const matrix4* world, mesh_type type, vector4*, vector4*) {
     int visible = 1;
-    if (self->Shadows())
-        visible = self->Shadows()->IsDrawing() == 0;
+    if (Shadows(this))
+        visible = Shadows(this)->IsDrawing() == 0;
     if (visible)
-        self->SetupLights(world, type);
+        SetupLights(reinterpret_cast<const Matrix*>(world), type);
     return 0;
 }
 
 // 0x80200A9C (124 bytes)
 void CPS2MaterialManager::ActivateMaterial(int material, int stage, float time, const CAnimTimer* timer) {
     int visible = 1;
-    if (Shadows())
-        visible = Shadows()->IsDrawing() == 0;
+    if (Shadows(this))
+        visible = Shadows(this)->IsDrawing() == 0;
     if (visible)
         CMaterialManager::ActivateMaterial(material, stage, time, timer);
 }
@@ -522,7 +610,7 @@ void CPS2MaterialManager::SetMaterialAlpha(int material, float value) {
     fn_800142B8(0);
     CPS2Material* m = (CPS2Material*)materials[material];
     if (m)
-        m->ApplyAlphaTest(test);
+        ApplyAlphaTest(m, test);
 }
 
 // 0x80200C74 (12 bytes)

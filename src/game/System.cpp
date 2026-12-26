@@ -14,7 +14,7 @@ extern const char lbl_80288FC4[] = "Blocking on an async load for CRC=%x.\n";
 extern CAlphaManager* g_pAlphaManager;
 extern CStreamingVideoManager* g_pStreamingVideoManager;
 CMaterialManager* CreateMaterialManager__7CSystemFv();
-CAlphaManager* fn_80202000();
+CAlphaManager* CreateAlphaManager__7CSystemFv();
 CFogManager* CreateFogManager__7CSystemFv();
 CStreamingVideoManager* CreateStreamingVideoManager__7CSystemFv();
 void InstallSkinFifo__12CDynamicMeshFUiUi(uint, uint);
@@ -24,7 +24,7 @@ void RemoveSkinFifo__12CDynamicMeshFv();
 void sym_CSystem_Install() {
     CMaterialManager* materials = CreateMaterialManager__7CSystemFv();
     _g_pMaterialManager = materials;
-    CAlphaManager* faces = fn_80202000();
+    CAlphaManager* faces = CreateAlphaManager__7CSystemFv();
     g_pAlphaManager = faces;
     CFogManager* fog = CreateFogManager__7CSystemFv();
     _g_pFogManager = fog;
@@ -50,7 +50,7 @@ void fn_80201F9C() {
 CMaterialManager* CreateMaterialManager__7CSystemFv() { return new CPS2MaterialManager; }
 
 // 0x80202000 (76 bytes): CreateAlphaManager
-CAlphaManager* fn_80202000() { return new CPS2AlphaManager; }
+CAlphaManager* CreateAlphaManager__7CSystemFv() { return new CPS2AlphaManager; }
 
 // 0x8020204C (40 bytes): CreateFogManager
 CFogManager* CreateFogManager__7CSystemFv() { return new CPS2FogManager; }

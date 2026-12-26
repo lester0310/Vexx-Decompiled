@@ -33,3 +33,8 @@ Materials, lights and shadows on the GameCube, 0x801FEF00-0x80201EE8.
 - 2026-12-25: `CPS2Material` cannot make its own method table (0x802D2068) for now. Tried once: the class in a header of its own without `#pragma interface`. The table comes out, but also separate copies of the inline constructor and of `ApplyAlphaTest`
   (38 functions against 36). By decision of the coordinating session there is no exception request for it; try again when the header of the class is shared.
 - 2026-12-26: `ps2_material_and_shadow_managers` was split into its original files: `GC_MaterialManager` and `GC_ShadowManager`. The string block of each file gives the borders. All functions stay exact.
+- 2026-12-26: the four classes are in `gc_material_manager.hpp` without `#pragma interface`, 23/23, own method tables (0x802D1FC0, 0x802D2068, 0x802D20A8, 0x802D20E0). This solves the blocker of 2026-12-25 without an exception:
+  - inline members are free functions in the source file, so no copies are written out;
+  - `CPS2RenderStage` has no constructor of its own (an implicit one leaves no copy), and its field is set after `new`;
+  - the texture and the material are built by `operator new` and an inline `Construct`. For a store into a list, `list[i] = (Construct(object, i), object)` gives the order of retail. About 25 forms measured: a maker that returns the object
+    gives 27 of 46 (`CreateNewMaterial`) and 18 of 55 (`NewMaterialFromBitmap`) different, a reference to the place in the list matches only the first one.

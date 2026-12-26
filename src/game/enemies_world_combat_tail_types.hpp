@@ -379,51 +379,6 @@ struct GameOptions {
 extern "C" GameOptions Rendering__13DebugSettings;
 
 // ---------------------------------------------------------------- Materials
-class CPS2Texture : public CBaseTexture {
-public:
-    int distortion;                         // 44: the texture of the water distortion
-
-    CPS2Texture(CMeshResource* resource) : CBaseTexture(resource) { distortion = 0; }
-    CPS2Texture(x_bitmap* bitmap) : CBaseTexture(bitmap) { distortion = 0; }
-    virtual ~CPS2Texture();
-    virtual void Activate(int stage, float time, const CAnimTimer*, int);
-};
-class CPS2RenderStage : public CBaseRenderStage {
-public:
-    int distortion;                         // 20
-
-    CPS2RenderStage() { distortion = 0; }
-    virtual ~CPS2RenderStage();
-    virtual void unused4();
-    virtual void Activate(float time, const CAnimTimer*, int blendMode, float alpha);       // 5
-
-    CBaseTextureStage* GetStage(int i) const {
-        if (i < stageCount && stages)
-            return &stages[i];
-        return 0;
-    }
-};
-class CPS2Material : public CBaseMaterial {
-public:
-    CPS2Material(int id) : CBaseMaterial(id) { alpha = 1.0f; }
-    virtual ~CPS2Material();
-    virtual void Activate(int stage, float time, const CAnimTimer*);
-    virtual void Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type);
-    virtual CBaseRenderStage* CreateRenderStage();
-    void SetAlphaTest(u8 alpha);
-    void ApplyAlphaTest(u8 alpha) {
-        if (blendMode == 1) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, alpha, 0, 3, 255);
-            VRAM_SetLODBias__Ff(-2.5f);
-        } else {
-            GXSetZCompLoc(1);
-            GXSetAlphaCompare(6, 0, 0, 3, 255);
-            VRAM_SetLODBias__Ff(0.0f);
-        }
-    }
-};
-
 struct LightTarget;
 class CPS2LightManager {
 public:
@@ -490,70 +445,7 @@ struct LightLevel {
     char unknown368[96];
     int lights;                             // 464
 };
-class CPS2MaterialManager : public CMaterialManager {
-public:
-    float alpha;                            // 12624
-    int alphaChanged;                       // 12628
-    int shadowed;                           // 12632
-    int unknown12636;
-    LightSet* currentLights;                // 12640
-    int deferred;                           // 12644
-    int vertexFormat;                       // 12648
-    int unknown12652;
-
-    CPS2MaterialManager();
-    virtual ~CPS2MaterialManager();
-    virtual void unused4() __asm__("NewMaterialFromBitmap__19CPS2MaterialManagerFP8x_bitmapP8x_bitmap22MaterialFromBitmapType");          // NewMaterialFromBitmap: the .cpp file has the real arguments
-    virtual void ActivateMaterial(int material, int stage, float time, const CAnimTimer*);
-    virtual void DeferredRender();   // the .cpp file has the real arguments
-    virtual int CreateNewMaterial();
-    virtual CBaseTexture* CreateNewTexture(CMeshResource*);
-    virtual uint64 GetStaticDistortionWaterSUID();
-    void DeferredRender(int material, int transparent, int pass);
-    void SetMaterialAlpha(int material, float value);
-    void SetNormalMatrix(const Matrix* world, Matrix* result);
-    void SetupLights(const Matrix* world, int type);
-    void BuildLights(LightSet* lights, const Matrix* world, int type);
-    void ActivateLights(int unused, LightSet* lights, int, int type);
-
-    CPS2LightManager*& Lights() { return *(CPS2LightManager**)&unknown0; }
-    LightLevel*& Level() { return *(LightLevel**)&unknown8; }
-    CPS2ShadowManager*& Shadows() { return *(CPS2ShadowManager**)&unknown4; }
-    CBaseTexture* GetTexture(int i) const { return i >= 0 && i < textureCount ? textures[i] : 0; }
-    CBaseMaterial* GetMaterial(int i) const { return i >= 0 ? materials[i] : materials[defaultMaterial]; }
-    int IsUsable(int i) const {
-        int usable = 0;
-        if (i < 0 || (materials[i] && materials[i]->HasFlag(2048)))
-            usable = 1;
-        return usable;
-    }
-    int IsOverlay(int i) const {
-        int overlay = 0;
-        if (i >= 0 && materials[i] && materials[i]->HasFlag(64))
-            overlay = 1;
-        return overlay;
-    }
-    void SetClientLights(int count, LightSet* lights, int unknown80, int unknown84) {
-        client->unknown75 = count;
-        client->unknown76[0] = (int)lights;
-        client->unknown76[1] = unknown80;
-        client->unknown76[2] = unknown84;
-    }
-    int GetBlendMode(int i) const { return i >= 0 && materials[i] ? materials[i]->blendMode : 0; }
-    void ApplyAlpha(int material, float value) {
-        if (material >= 0 && material <= materialCount) {
-            float scale = 160.0f;
-            alphaChanged = 1;
-            alpha = value;
-            u8 test = (u8)(int)(((CPS2MaterialManager*)_g_pMaterialManager)->alpha * scale);
-            fn_80013FC4(13, value);
-            fn_800142B8(0);
-            CPS2Material* m = (CPS2Material*)materials[material];
-            if (m)
-                m->ApplyAlphaTest(test);
-        }
-    }
-};
+#include "game/gc_material_manager.hpp"
 #define g_Materials ((CPS2MaterialManager*)_g_pMaterialManager)
 
 // ---------------------------------------------------------------- Shadows
@@ -731,15 +623,11 @@ public:
     int savedMatrixCount[2];                // 49196
     // 49204: table of virtual functions
     CAlphaManager() __asm__("fn_800F3958");
-    virtual void Flush(const Matrix* world);
-    virtual void unused2();
+    virtual void SystemDraw(const matrix4& world);  // 1
+    virtual ~CAlphaManager();                       // 2
     int Remaining() const { return count - savedCount[level]; }
 };
-class CPS2AlphaManager : public CAlphaManager {
-public:
-    CPS2AlphaManager() {}
-    virtual void Flush(const Matrix* world);
-};
+#include "game/ps2_alpha_manager.hpp"
 
 // ---------------------------------------------------------------- Movies
 class CStreamingVideoManager {
@@ -920,7 +808,7 @@ void DeferredEnd__16CMaterialManagerFv(CPS2MaterialManager*);                   
 void fn_801FEF00(CPS2MaterialManager*, LightSet* lights, const Matrix* world, int type);
 void fn_801FF44C(CPS2MaterialManager*, int unused, LightSet* lights, int, int type);
 void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result);
-void fn_801FFBF0(CPS2MaterialManager*, int material, int transparent, int pass);
+void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager*, int material, int transparent, int pass);
 void fn_801F9B74(const void* mesh);
 void fn_801FB750(const void* mesh);
 extern uint lbl_80288E08;                 // the number of the position matrix: the first of kPositionMatrices

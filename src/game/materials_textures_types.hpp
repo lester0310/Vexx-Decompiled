@@ -265,6 +265,8 @@ public:
 };
 
 enum mesh_type { mesh_type0 };
+enum MaterialFromBitmapType { MaterialFromBitmapType0 };
+struct vector4;
 
 class CBaseTexture : public CGameClassAllocator {
 public:
@@ -636,7 +638,7 @@ public:
     virtual ~CMaterialManager();                                            // 1
     virtual void Load(Iff& iff, int** materials, int* count, const x_std::strings* names, CMeshResource*, mesh_type);   // 2
     virtual void Load(Iff& iff, CMaterialList* list, const x_std::strings* names, CMeshResource*, mesh_type, CAnimTimers* timers);  // 3
-    virtual void unused4() = 0;                                             // 4
+    virtual int NewMaterialFromBitmap(x_bitmap* bitmap, x_bitmap* second, MaterialFromBitmapType type) = 0;  // 4
     virtual int LoadShader(uint64 id, mesh_type);                           // 5
     virtual int LoadCasterShader(uint64 id, mesh_type);                     // 6
     virtual int LoadShadowedShader(uint64 id, mesh_type);                   // 7
@@ -645,8 +647,8 @@ public:
     virtual void ActivateMaterial(int material, int stage, float time, const CAnimTimer*);  // 10
     virtual void UpdateMaterial(int material, int stage, float time, const CAnimTimer*);    // 11
     virtual void PostActivate();                                            // 12
-    virtual void DeferredRender();                                          // 13
-    virtual int Light(const matrix4*, mesh_type);                           // 14
+    virtual void DeferredRender(int opaque, int transparent);               // 13
+    virtual int Light(const matrix4* world, mesh_type type, vector4* positions, vector4* colors);  // 14
     virtual int AllocRenderTargetTexture();                                 // 15
     virtual void HandleEndOfFrame();                                        // 16
     virtual int CreateNewMaterial() = 0;                                    // 17
