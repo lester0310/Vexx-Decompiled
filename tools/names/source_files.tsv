@@ -212,7 +212,7 @@ StarField.cpp	class	0x100950	0x801aaa58	0x801aab50	1	4	done	1 either	StarField.c
 Sun.cpp	class	0x100a10	0x801aab50	0x801ab340	1	8	done	1 needs	Sun.cpp
 JinxedCamera.cpp	PS2	0x101060	0x801ab340	0x801acd80	1	50	done	1 needs	JinxedCamera.cpp
 JinxedCameraParameters.cpp	class	0x103790	0x801acd80	0x801acdbc	1	1	rename	1 either	fn_801acd80.cpp
-MiniGameCameraBehavior.cpp	class	0x1037c0	0x801acdbc	0x801ae064	3	18	join	12 either, 5 needs, 1 refuses	MiniGameCameraBehavior.cpp fn_801ade40.cpp mini_game_camera_setup.cpp
+MiniGameCameraBehavior.cpp	class	0x1037c0	0x801acdbc	0x801ae064	1	18	done	1 needs	MiniGameCameraBehavior.cpp
 Mummy.cpp	class	0x1050a0	0x801ae064	0x801b0c6c	1	84	done	1 needs	Mummy.cpp
 Sumo.cpp	PS2	0x107c80	0x801b0c6c	0x801b5d88	1	181	done	1 needs	Sumo.cpp
 Yabu.cpp	PS2	0x10c330	0x801b5d88	0x801c11b0	1	365	done	1 needs	Yabu.cpp

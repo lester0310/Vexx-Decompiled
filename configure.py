@@ -922,8 +922,6 @@ config.libs = [
         Object(Matching, "game/JinxedCamera.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/fn_801acd80.cpp"),
         Object(Matching, "game/MiniGameCameraBehavior.cpp", extra_cflags=["-mps-float"]),
-        Object(Matching, "game/fn_801ade40.cpp"),
-        Object(Matching, "game/mini_game_camera_setup.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/Mummy.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/Sumo.cpp", extra_cflags=["-mps-float"]),
         Object(Matching, "game/Yabu.cpp", extra_cflags=["-mps-float"]),

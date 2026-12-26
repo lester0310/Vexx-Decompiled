@@ -120,6 +120,9 @@ apply the same bar here.
   - Exception, by delegated decision on 2026-12-25: `PlayerObject` alone keeps two **inferred blocks that run once** (`do { } while (0)`), in `UpdateAirControlLockout` (0x80193624) and `AttemptToHandleFlareKick`
     (0x80197920). Only they give retail's registers and order; without them 7 of 36 and 2 of 24 instructions differ. They change nothing at run time, and a port can drop them. `lint_fakes.py` still reports them.
     Evidence: `analysis-notes/units/playerobject/index.md`. Another function needs the same evidence and the project owner's approval.
+  - Exception, by decision on 2026-12-26, **to be reviewed again later**: `MiniGameCameraBehavior` alone keeps a constructor (0x801ADE40) with two **inferred blocks that run once** (`do { } while (0)`), an unread pointer, a second name
+    without `const` for one constant, and a table of virtual functions that it stores itself. Only this gives retail's order (28/28); the ordinary constructor gives 19 of 28, and about 370 other forms at most 23. Nothing of it changes what the
+    code does. A port must use the ordinary constructor from the comment. Evidence, and what to try at the review: `analysis-notes/units/minigamecamerabehavior/index.md`. Another function needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-23: `light_manager` alone has an **inferred counter** (`pairs` in `fn_800DE324`) that nothing reads. Retail keeps two
     traces of a deleted variable there, but not its name or purpose. The comment in the source explains it, and a port can drop it. Another unit
     needs the project owner's approval.
