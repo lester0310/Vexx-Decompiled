@@ -1207,15 +1207,9 @@ game/anim_geometry.cpp:
 	.text       start:0x800FA318 end:0x800FADE0
 	.rodata     start:0x8026ABF0 end:0x8026AC24
 
-game/mesh.cpp:
-	.text       start:0x800FADE0 end:0x800FB89C
-	.rodata     start:0x8026AC94 end:0x8026ACF0
-
-game/mesh_animation_defaults.cpp:
-	.text       start:0x800FB89C end:0x800FBB90
-
-game/mesh_resource_time_events.cpp:
-	.text       start:0x800FBB90 end:0x800FBDA0
+game/Mesh.cpp:
+	.text       start:0x800FADE0 end:0x800FBDA0
+	.rodata     start:0x8026AC24 end:0x8026AD14
 
 game/morph_targets.cpp:
 	.text       start:0x800FBDA0 end:0x800FC198

@@ -99,7 +99,7 @@ Anim.cpp	PS2	0x226c10	0x800f413c	0x800f9464	1	27	rename	1 needs	skeleton.cpp
 AnimationCompressor.cpp	class	0x22c4f0	0x800f9464	0x800f9d24	1	3	rename	1 needs	skeleton_stream.cpp
 AnimTimer.cpp	class	0x22de50	0x800f9d24	0x800fa318	1	10	rename	1 needs	anim_timer.cpp
 Geometry.cpp	class	0x22e4d0	0x800fa318	0x800fade0	1	27	rename	1 needs	anim_geometry.cpp
-Mesh.cpp	read	0x233e30	0x800fade0	0x800fbda0	3	66	join	2 either, 1 needs	mesh.cpp mesh_animation_defaults.cpp mesh_resource_time_events.cpp
+Mesh.cpp	read	0x233e30	0x800fade0	0x800fbda0	1	66	done	1 needs	Mesh.cpp
 Morph.cpp	PS2	0x2369b0	0x800fbda0	0x800fcd38	5	15	join	3 either, 2 needs	morph_targets.cpp morph_stream.cpp morph_decode.cpp morph_evaluate.cpp animation_frame_blocks.cpp
 SplittingPlanes.cpp	class	0x238a40	0x800fcd38	0x800fd218	1	4	rename	1 either	splitting_planes.cpp
 TimeEvents.cpp	class	0x2391a0	0x800fd218	0x800fd594	1	8	rename	1 needs	actor_time_events.cpp
