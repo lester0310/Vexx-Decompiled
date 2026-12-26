@@ -58,7 +58,7 @@ SuckHoleFullscreenEffect.cpp	class	0x2d1540	0x8007d2ec	0x8007de70	1	9	done	1 nee
 WaterWarpFullscreenEffect.cpp	class	0x2d2d20	0x8007de70	0x8007e83c	1	6	done	1 needs	WaterWarpFullscreenEffect.cpp
 SoundInfo.cpp	class	0x2d4320	0x8007e83c	0x8007eabc	1	4	done	1 needs	SoundInfo.cpp
 SoundManager.cpp	class	0x2d4590	0x8007eabc	0x8007f0f4	1	17	done	1 needs	SoundManager.cpp
-Sounds.cpp	class	0x2d4c00	0x8007f0f4	0x80082434	2	65	join	1 needs	SoundsA.cpp sounds_tail.cpp
+Sounds.cpp	class	0x2d4c00	0x8007f0f4	0x80082434	1	65	done	1 needs	Sounds.cpp
 TextGroups.cpp	class	0x2d85c0	0x80082434	0x80083c48	1	30	done	1 either	TextGroups.cpp
 Visibility.cpp	class	0x2da540	0x80083c48	0x8008417c	1	7	done	1 either	Visibility.cpp
 StreamingVideoManager.cpp	class	0x2daf40	0x800842c8	0x8008459c	1	12	done	1 needs	StreamingVideoManager.cpp

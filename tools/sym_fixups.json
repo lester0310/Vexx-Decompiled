@@ -5325,24 +5325,6 @@
    "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
   ]
  ],
- "sounds_tail.o": [
-  [
-   "CSoundMgr_StopAudioObject",
-   "CSoundManager::StopAudioObject"
-  ],
-  [
-   "CSounds_SetOffset",
-   "CSounds::SetOffset"
-  ],
-  [
-   "CSounds_SetPosition",
-   "CSounds::SetPosition"
-  ],
-  [
-   "UnSuppressSound__7CSounds",
-   "CSounds::UnSuppressSound"
-  ]
- ],
  "TextGroups.o": [
   [
    "CTextGroup_Unload",
@@ -48762,19 +48744,19 @@
    "Display__31CPrismEdgedBlurFullscreenEffectFv"
   ],
   [
-   "_.tmp_0.205",
+   "_.tmp_0.157",
    "lbl_8030790C"
   ],
   [
-   "_.tmp_1.207",
+   "_.tmp_1.159",
    "lbl_8030791C"
   ],
   [
-   "lastPosition.204",
+   "lastPosition.156",
    "lbl_80307900"
   ],
   [
-   "lastRotation.206",
+   "lastRotation.158",
    "lbl_80307910"
   ]
  ],
@@ -48942,12 +48924,6 @@
   [
    "sym_nw__19CGameClassAllocatorUi",
    "__nw__19CGameClassAllocatorUi"
-  ]
- ],
- "SoundsA.o": [
-  [
-   "sym_CSoundManager_StopAudioObject",
-   "CSoundManager::StopAudioObject"
   ]
  ],
  "Generator.o": [
@@ -52118,18 +52094,6 @@
    "RemoveSound__7CSoundsFRC10CSoundInfof"
   ],
   [
-   "ChangeVolume__7CSoundsRC10CSoundInfoffi",
-   "ChangeVolume__7CSoundsFRC10CSoundInfofif"
-  ],
-  [
-   "ChangePan__7CSoundsRC10CSoundInfoffi",
-   "ChangePan__7CSoundsFRC10CSoundInfofif"
-  ],
-  [
-   "ChangePitch__7CSoundsRC10CSoundInfoiff",
-   "ChangePitch__7CSoundsFRC10CSoundInfofif"
-  ],
-  [
    "PlayASound__7CSoundsRC10CSoundInfoP6CLevel",
    "PlayASound__7CSoundsFRC10CSoundInfoP6CLevel"
   ],
@@ -52148,18 +52112,6 @@
   [
    "RemoveSound__7CSoundsif",
    "RemoveSound__7CSoundsFif"
-  ],
-  [
-   "ChangeVolume__7CSoundsiffi",
-   "ChangeVolume__7CSoundsFifif"
-  ],
-  [
-   "ChangePan__7CSoundsiffi",
-   "ChangePan__7CSoundsFifif"
-  ],
-  [
-   "ChangePitch__7CSoundsiiff",
-   "ChangePitch__7CSoundsFifif"
   ],
   [
    "PlayASound__7CSoundsiP6CLevel",
@@ -54833,6 +54785,30 @@
   [
    "Initialize__24CLinkEventToCallFunction",
    "Initialize__24CLinkEventToCallFunctionFv"
+  ],
+  [
+   "ChangeVolume__7CSoundsRC10CSoundInfofif",
+   "ChangeVolume__7CSoundsFRC10CSoundInfofif"
+  ],
+  [
+   "ChangePan__7CSoundsRC10CSoundInfofif",
+   "ChangePan__7CSoundsFRC10CSoundInfofif"
+  ],
+  [
+   "ChangePitch__7CSoundsRC10CSoundInfofif",
+   "ChangePitch__7CSoundsFRC10CSoundInfofif"
+  ],
+  [
+   "ChangeVolume__7CSoundsifif",
+   "ChangeVolume__7CSoundsFifif"
+  ],
+  [
+   "ChangePan__7CSoundsifif",
+   "ChangePan__7CSoundsFifif"
+  ],
+  [
+   "ChangePitch__7CSoundsifif",
+   "ChangePitch__7CSoundsFifif"
   ]
  ],
  "fn_80167640.o": [
@@ -57096,6 +57072,344 @@
   [
    "Has__Q225CFreeFollowCameraBehavior15CActorsToFollowPC6CActor",
    "fn_80256E74"
+  ]
+ ],
+ "Sounds.o": [
+  [
+   "LoadSound__7CSoundsRC10CSoundInfoRPQ27CSounds10CSoundListii",
+   "LoadSound__7CSoundsFRC10CSoundInfoRPQ27CSounds10CSoundListii"
+  ],
+  [
+   "LoadSound__7CSoundsRC10CSoundInfoii",
+   "LoadSound__7CSoundsFRC10CSoundInfoii"
+  ],
+  [
+   "StopAudioObject__13CSoundManagerPvf",
+   "CSoundManager::StopAudioObject"
+  ],
+  [
+   "FreeAudioObject__13CSoundManagerPv",
+   "FreeAudioObject__13CSoundManagerFPv"
+  ],
+  [
+   "erase__Q27CSounds12CSoundVectorPQ27CSounds10CSoundList",
+   "fn_80231024"
+  ],
+  [
+   "PlayASound__7CSoundsRPQ27CSounds10CSoundListP6CLevel",
+   "PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel"
+  ],
+  [
+   "PlayAudioObject__13CSoundManagerPvi",
+   "PlayAudioObject__13CSoundManagerFPvi"
+  ],
+  [
+   "SetMaterialType__7CSoundsPQ27CSounds10CSoundListUi",
+   "SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi"
+  ],
+  [
+   "Update__7CSoundsP5CGameP6CLevel",
+   "Update__7CSoundsFP5CGameP6CLevel"
+  ],
+  [
+   "MicrophoneCount__C6CLevel",
+   "MicrophoneCount__6CLevelCFv"
+  ],
+  [
+   "Update__7CSoundsP6CLevel",
+   "Update__7CSoundsFP6CLevel"
+  ],
+  [
+   "Update__7CSoundsPC11CMicrophoneP6CActor",
+   "Update__7CSoundsFPC11CMicrophoneP6CActor"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ],
+  [
+   "GetHotPoint__C6CActoriR7matrix4",
+   "GetHotPoint__6CActorCFiR7matrix4"
+  ],
+  [
+   "Update__7CSoundsPC11CMicrophonePC9CParticle",
+   "Update__7CSoundsFPC11CMicrophonePC9CParticle"
+  ],
+  [
+   "Volume__7CSoundsPQ27CSounds10CSoundListfif",
+   "Volume__7CSoundsFPQ27CSounds10CSoundListfif"
+  ],
+  [
+   "Pan__7CSoundsPQ27CSounds10CSoundListfif",
+   "Pan__7CSoundsFPQ27CSounds10CSoundListfif"
+  ],
+  [
+   "Pitch__7CSoundsPQ27CSounds10CSoundListfif",
+   "Pitch__7CSoundsFPQ27CSounds10CSoundListfif"
+  ],
+  [
+   "LoadAudioObject__13CSoundManagerii",
+   "LoadAudioObject__13CSoundManagerFi"
+  ],
+  [
+   "FindSoundVirtualMicrophone__7CSoundsPC6CLevelR18AAA_SOURCE_3D_INFO",
+   "FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO"
+  ],
+  [
+   "Microphone__C6CLeveli",
+   "Microphone__6CLevelCFi"
+  ],
+  [
+   "Refresh__C6CActor",
+   "Refresh__6CActorCFv"
+  ],
+  [
+   "IsSoundWithinDistance__7CSoundsRPQ27CSounds10CSoundListP6CLevel",
+   "IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel"
+  ],
+  [
+   "SuppressSound__7CSoundsQ27CSounds19eSoundSuppressState",
+   "SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState"
+  ],
+  [
+   "__7CSounds",
+   "__ct__7CSoundsFv"
+  ],
+  [
+   "__Q27CSounds12CSoundVectorRCQ37CSounds12CSoundVector9Allocator",
+   "fn_802311F8"
+  ],
+  [
+   "reserve__Q27CSounds12CSoundVectorUi",
+   "fn_80230EA4"
+  ],
+  [
+   "_._7CSounds",
+   "__dt__7CSoundsFv"
+  ],
+  [
+   "_._Q27CSounds12CSoundVector",
+   "fn_80231220"
+  ],
+  [
+   "RemoveAllSounds__7CSounds",
+   "fn_80080DC0"
+  ],
+  [
+   "PlayASound__7CSoundsRC10CSoundInfoP6CLevel",
+   "PlayASound__7CSoundsFRC10CSoundInfoP6CLevel"
+  ],
+  [
+   "PlayASound__7CSoundsiP6CLevel",
+   "PlayASound__7CSoundsFiP6CLevel"
+  ],
+  [
+   "SetMaterialType__7CSoundsPUiUi",
+   "SetMaterialType__7CSoundsFPUiUi"
+  ],
+  [
+   "SetMaterialType__7CSoundsRC10CSoundInfoUi",
+   "SetMaterialType__7CSoundsFRC10CSoundInfoUi"
+  ],
+  [
+   "SetMaterialType__7CSoundsiUi",
+   "SetMaterialType__7CSoundsFiUi"
+  ],
+  [
+   "GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsUiRiT2",
+   "GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsFUiRiRi"
+  ],
+  [
+   "FindLoadedSound__C7CSoundsi",
+   "fn_80081104"
+  ],
+  [
+   "FindSound__7CSoundsPUi",
+   "FindSound__7CSoundsFPUi"
+  ],
+  [
+   "FindSound__7CSoundsRC10CSoundInfo",
+   "FindSound__7CSoundsFRC10CSoundInfo"
+  ],
+  [
+   "FindSound__7CSoundsi",
+   "FindSound__7CSoundsFi"
+  ],
+  [
+   "FindSound__C7CSoundsi",
+   "FindSound__7CSoundsCFi"
+  ],
+  [
+   "RemoveSound__7CSoundsRC10CSoundInfof",
+   "RemoveSound__7CSoundsFRC10CSoundInfof"
+  ],
+  [
+   "RemoveSound__7CSoundsif",
+   "RemoveSound__7CSoundsFif"
+  ],
+  [
+   "StopAndFreeSound__7CSoundsRPQ27CSounds10CSoundListf",
+   "StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf"
+  ],
+  [
+   "StopSound__7CSoundsRC10CSoundInfof",
+   "StopSound__7CSoundsFRC10CSoundInfof"
+  ],
+  [
+   "StopSound__7CSoundsif",
+   "StopSound__7CSoundsFif"
+  ],
+  [
+   "PauseSound__7CSoundsRC10CSoundInfo",
+   "PauseSound__7CSoundsFRC10CSoundInfo"
+  ],
+  [
+   "PauseSound__7CSoundsi",
+   "PauseSound__7CSoundsFi"
+  ],
+  [
+   "ResumeSound__7CSoundsRC10CSoundInfo",
+   "ResumeSound__7CSoundsFRC10CSoundInfo"
+  ],
+  [
+   "ResumeSound__7CSoundsi",
+   "ResumeSound__7CSoundsFi"
+  ],
+  [
+   "ChangeVolume__7CSoundsRC10CSoundInfofif",
+   "ChangeVolume__7CSoundsFRC10CSoundInfofif"
+  ],
+  [
+   "ChangeVolume__7CSoundsifif",
+   "ChangeVolume__7CSoundsFifif"
+  ],
+  [
+   "ChangePan__7CSoundsRC10CSoundInfofif",
+   "ChangePan__7CSoundsFRC10CSoundInfofif"
+  ],
+  [
+   "ChangePan__7CSoundsifif",
+   "ChangePan__7CSoundsFifif"
+  ],
+  [
+   "ChangePitch__7CSoundsRC10CSoundInfofif",
+   "ChangePitch__7CSoundsFRC10CSoundInfofif"
+  ],
+  [
+   "ChangePitch__7CSoundsifif",
+   "ChangePitch__7CSoundsFifif"
+  ],
+  [
+   "GetVolume__C7CSoundsi",
+   "GetVolume__7CSoundsCFi"
+  ],
+  [
+   "GetPitch__C7CSoundsi",
+   "GetPitch__7CSoundsCFi"
+  ],
+  [
+   "SetHotPoint__7CSoundsRC10CSoundInfoi",
+   "SetHotPoint__7CSoundsFRC10CSoundInfoi"
+  ],
+  [
+   "SetHotPoint__7CSoundsii",
+   "SetHotPoint__7CSoundsFii"
+  ],
+  [
+   "SetHotPoint__7CSoundsPQ27CSounds10CSoundListi",
+   "SetHotPoint__7CSoundsFPQ27CSounds10CSoundListi"
+  ],
+  [
+   "SetOffset__7CSoundsPUiRC7vector3",
+   "SetOffset__7CSoundsFPUiRC7vector3"
+  ],
+  [
+   "SetOffset__7CSoundsRC10CSoundInfoRC7vector3",
+   "SetOffset__7CSoundsFRC10CSoundInfoRC7vector3"
+  ],
+  [
+   "SetOffset__7CSoundsiRC7vector3",
+   "SetOffset__7CSoundsFiRC7vector3"
+  ],
+  [
+   "SetOffset__7CSoundsPQ27CSounds10CSoundListRC7vector3",
+   "CSounds::SetOffset"
+  ],
+  [
+   "SetPosition__7CSoundsPUiRC7vector3",
+   "SetPosition__7CSoundsFPUiRC7vector3"
+  ],
+  [
+   "SetPosition__7CSoundsRC10CSoundInfoRC7vector3",
+   "SetPosition__7CSoundsFRC10CSoundInfoRC7vector3"
+  ],
+  [
+   "SetPosition__7CSoundsiRC7vector3",
+   "SetPosition__7CSoundsFiRC7vector3"
+  ],
+  [
+   "SetPosition__7CSoundsPQ27CSounds10CSoundListRC7vector3",
+   "CSounds::SetPosition"
+  ],
+  [
+   "SetPosition__10CSoundInfoRC7vector3",
+   "SetPosition__10CSoundInfoFRC7vector3"
+  ],
+  [
+   "SetSoundDistance__7CSoundsRC10CSoundInfoii",
+   "SetSoundDistance__7CSoundsFRC10CSoundInfoii"
+  ],
+  [
+   "SetSoundDistance__7CSoundsiii",
+   "SetSoundDistance__7CSoundsFiii"
+  ],
+  [
+   "SetSoundDistance__7CSoundsPQ27CSounds10CSoundListii",
+   "SetSoundDistance__7CSoundsFPQ27CSounds10CSoundListii"
+  ],
+  [
+   "FreeStoppedSound__7CSoundsPQ27CSounds10CSoundList",
+   "fn_800822C8"
+  ],
+  [
+   "SetCategoryValue__7CSoundsQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf",
+   "SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf"
+  ],
+  [
+   "GetListenerPosition__7CSounds",
+   "GetListenerPosition__7CSoundsFv"
+  ],
+  [
+   "IsSoundSuppressed__7CSounds",
+   "IsSoundSuppressed__7CSoundsFv"
+  ],
+  [
+   "UnSuppressSound__7CSounds",
+   "CSounds::UnSuppressSound"
+  ],
+  [
+   "PauseAudioObject__13CSoundManagerPv",
+   "PauseAudioObject__13CSoundManagerFPv"
+  ],
+  [
+   "ResumeAudioObject__13CSoundManagerPv",
+   "ResumeAudioObject__13CSoundManagerFPv"
+  ],
+  [
+   "__10CSoundInfo",
+   "__ct__10CSoundInfoFv"
+  ],
+  [
+   "Copy__10CSoundInfoRC10CSoundInfo",
+   "Copy__10CSoundInfoFRC10CSoundInfo"
+  ],
+  [
+   "push_back__Q27CSounds12CSoundVectorRCQ27CSounds10CSoundList",
+   "fn_80231134"
+  ],
+  [
+   "SetModulatorValues__7CSoundsRC10CSoundInfo",
+   "SetModulatorValues__7CSoundsFRC10CSoundInfoPUi"
   ]
  ]
 }

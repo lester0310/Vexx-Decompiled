@@ -1,17 +1,15 @@
 #ifndef GAME_POST_EFFECT_AND_SOUND_TYPES_HPP
 #define GAME_POST_EFFECT_AND_SOUND_TYPES_HPP
-// Declarations that PrismEdgedBlurFullscreenEffect.cpp, RadialBlurFullscreenEffect.cpp, SuckHoleFullscreenEffect.cpp, WaterWarpFullscreenEffect.cpp, SoundInfo.cpp, SoundManager.cpp, SoundsA.cpp share.
-// Vexx (GJXP51) - more full-screen effects, CSoundInfo, CSoundManager and the front of CSounds: 0x8007C52C - 0x80080610
+// Declarations that PrismEdgedBlurFullscreenEffect.cpp, RadialBlurFullscreenEffect.cpp, SuckHoleFullscreenEffect.cpp, WaterWarpFullscreenEffect.cpp, SoundInfo.cpp, SoundManager.cpp share.
+// Vexx (GJXP51) - more full-screen effects, CSoundInfo, CSoundManager: 0x8007C52C - 0x8007F0F4
 //
 // INFERRED: a name such as unknown132 only tells the byte offset of a field. The other names come from the PS2 names of the functions, from the
 // messages of the game and from how the code uses the values.
 #include "game/materials_effects_types.hpp"
 
 struct CSoundsData;
-struct CSoundList;
 struct CLevel;
 struct CActor;
-struct CMicrophone;
 struct AudioInstance;
 struct matrix4 {
     float m[4][4];
@@ -56,20 +54,6 @@ struct x_bitmap {
     int Height() const { return hasHeader ? header->height : height; }
 };
 
-// Values of AAA_Set3DParameterModulatorValue: 0 is the place of the sound, 1 its velocity.
-struct AAA_SOURCE_3D_INFO {
-    Vec3 position;
-    Vec3 velocity;
-    char unknown24[80];
-};
-// Same as in audio_driver.hpp
-struct AAA_OBJECTSTATUS {
-    int isStopped;
-    int flags;
-    int type;
-    int category;
-};
-
 struct CSoundManager {
     CSoundsData* sounds;        // 0
     signed char frame;          // 4: counts from 0 to 3
@@ -110,47 +94,6 @@ struct CSoundInfo {
     signed char varianceCount;  // 26
     CSoundInfo();
 };
-// CSounds::CSoundList: one loaded sound
-struct CSoundList {
-    enum { StatePlaying = 1, StateStopped = 2, StateWaiting = 3, StateTooFar = 4 };
-    Vec3 offset;                // 0
-    short hotPoint;             // 12
-    short distance;             // 14
-    signed char slot;           // 16
-    unsigned char state;        // 17
-    unsigned char looped;       // 18, INFERRED
-    AudioInstance* audio;       // 20
-    CSoundInfo info;            // 24
-    CSoundList();
-    bool isLooped() const { return looped == 1; }
-};
-struct SoundVector {
-    allocator alloc;
-    CSoundList* first;
-    CSoundList* last;
-    CSoundList* capacity;
-    CSoundList* begin() { return first; }
-    CSoundList* end() { return last; }
-    bool atEnd(CSoundList* item) const { return item == last; }
-    unsigned int size() const { return static_cast<unsigned int>(last - first); }
-};
-struct CSoundsData {
-    int unknown0;
-    SoundVector sounds;         // 4
-    int suppressed;             // 20
-};
-
-// The data of a message to an actor. INFERRED: the base class; the loops of CSounds::Update need its nested constructor.
-struct Message {
-    int type;
-    Message(int type_) : type(type_) {}
-};
-struct SoundMessage : Message {
-    int slot;
-    int kind;
-    SoundMessage(int type_, int slot_, int kind_) : Message(type_), slot(slot_), kind(kind_) {}
-};
-
 struct CActorPhysics {
     char unknown0[28];
     Vec3 velocity;              // 28
@@ -207,24 +150,6 @@ struct CActorTree {
 };
 #include "game/vector3_fields.hpp"
 #include "game/level.hpp"
-// CActorTree::CConstDeepIterator
-extern "C" void __pp__Q210CActorTree18CConstDeepIteratorFv(void*);
-struct ActorIterator {
-    CActor* actor;
-    ActorIterator(const CActorTree* tree) : actor(tree->count ? tree->first : 0) {}
-    int valid() const { return actor != 0; }
-    CActor* operator*() const { return actor; }
-    void operator++() { __pp__Q210CActorTree18CConstDeepIteratorFv(this); }
-};
-struct CParticle {
-    char unknown0[16];
-    Vec3 position;              // 16
-    char unknown28[8];
-    Vec3 velocity;              // 36
-    Vec3 Position() const { return position; }
-    const Vec3& Velocity() const { return velocity; }
-};
-
 struct MaterialManagerData { char unknown0[12496]; int defaultMaterial; char unknown12500[120]; };
 struct CMaterialManager : MaterialManagerData {
     UNUSED4(a) UNUSED4(b) virtual void c0();
@@ -248,7 +173,6 @@ extern const char* s_pClassname__25CSuckHoleFullscreenEffect;
 extern const char* s_pClassname__26CWaterWarpFullscreenEffect;
 extern float lbl_802A4B04;              // how strong the edges are blurred
 extern int lbl_802A4B08;                // set while the camera moves
-extern int lbl_802A4B28;                // how many more failed sounds are reported
 extern void* m_EmptyData__Q25x_std6string;
 extern const unsigned int npos__Q25x_std6string;
 
@@ -276,63 +200,30 @@ int AAA_StopAudioObject(AudioInstance*, float time);
 int AAA_FreeAudioObject(AudioInstance*);
 void AAA_PauseAll();
 void AAA_ResumeAll();
-int AAA_GetAudioObjectStatus(AudioInstance*, AAA_OBJECTSTATUS*);
-int AAA_Set3DParameterModulatorValue(AudioInstance*, int name, void* value);
 int AAA_ShutDown();
 AudioInstance* AAA_LoadAudioObject(int id);
 int AAA_PauseAudioObject(AudioInstance*);
 int AAA_ResumeAudioObject(AudioInstance*);
-int AAA_SetInstanceVariance(AudioInstance*, int name, int value);
-int AAA_SetParameterModulatorValue(AudioInstance*, int name, float value, float time);
-int AAA_GetParameterModulatorValue(AudioInstance*, int name, float* value);
 int AAA_ReserveStreamBuffers(int);
 int fn_8013B83C(int);
 int fn_8013B910(int id);
 
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void TriggerAllUniversalSoundLinks__5CGameFv(CGame*);
-int MicrophoneCount__6CLevelCFv(const CLevel*);
-void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
 int x_sscanf__FPCcPCce(const char* text, const char* format, ...);     // sscanf
 
 void* sym_nw__19CGameClassAllocatorUi(unsigned int);
 CSoundsData* __ct__7CSoundsFv(void*);
 void __dt__7CSoundsFv(CSoundsData*, int);
-AudioInstance* SetModulatorValues__7CSoundsFRC10CSoundInfoPUi(CSoundsData*, const CSoundInfo&);
-void GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsFUiRiRi(CSoundsData*, unsigned int material, int& low, int& high);
-CSoundList* FindSound__7CSoundsFRC10CSoundInfo(CSoundsData*, const CSoundInfo&);
-CSoundList* FindSound__7CSoundsFi(CSoundsData*, int slot);
-int StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(CSoundsData*, CSoundList*&, float);
-void fn_800822C8(CSoundsData*, CSoundList*);
-CSoundList* fn_80231024(SoundVector*, CSoundList*);
-void fn_80231134(SoundVector*, const CSoundList&);
-int IsSoundSuppressed__7CSoundsFv(CSoundsData*);
-int IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundList*&, CLevel*);
-void FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(CSoundsData*, const CLevel*, AAA_SOURCE_3D_INFO&);
 
 CSoundInfo* __ct__10CSoundInfoFv(CSoundInfo*);
-void Copy__10CSoundInfoFRC10CSoundInfo(CSoundInfo*, const CSoundInfo&);
 void Update__7CSoundsFP5CGameP6CLevel(CSoundsData*, CGame*, CLevel*);
 int PlayAudioObject__13CSoundManagerFPvi(CSoundManager*, AudioInstance*, int);
 void sym_CSoundManager_StopAudioObject(CSoundManager*, AudioInstance*, float);
 void FreeAudioObject__13CSoundManagerFPv(CSoundManager*, AudioInstance*);
-AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoRPQ27CSounds10CSoundListii(CSoundsData*, const CSoundInfo&, CSoundList*& sound, int slot, int always);
-int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundList*&, CLevel*);
 }
 
 inline CSoundInfo::CSoundInfo() { __ct__10CSoundInfoFv(this); }
-inline CSoundList::CSoundList() {
-    slot = -1;
-    hotPoint = -1;
-    audio = 0;
-    state = 0;
-    offset.x = 0.0f;
-    offset.y = 0.0f;
-    offset.z = 0.0f;
-    distance = 20;
-    looped = 0;
-}
-
 // The class tables are linked from the retail data section, not emitted here.
 #pragma interface
 struct CPrismEdgedBlurFullscreenEffect : CFullscreenEffect {
@@ -420,16 +311,5 @@ struct String {
     String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const __asm__("substr__Q25x_std6stringCFUiUi");
     const char* c_str() const { return data; }
 };
-
-inline void SetVariance(CSoundList* sound, int index, int value) { AAA_SetInstanceVariance(sound->audio, sound->info.variances[index].id, value); }
-
-
-inline void StopAndErase(CSoundsData* self, CSoundList*& sound, float time) {
-    if (sound != self->sounds.end()) {
-        sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, time);
-        FreeAudioObject__13CSoundManagerFPv(_g_Game->soundManager, sound->audio);
-        sound = fn_80231024(&self->sounds, sound);
-    }
-}
 
 #endif

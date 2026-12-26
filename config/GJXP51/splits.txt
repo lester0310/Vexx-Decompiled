@@ -691,13 +691,9 @@ game/SoundManager.cpp:
 	.text       start:0x8007EABC end:0x8007F0F4
 	.rodata     start:0x80261D90 end:0x80261DE0
 
-game/SoundsA.cpp:
-	.text       start:0x8007F0F4 end:0x80080610
-	.rodata     start:0x80261DE0 end:0x80262020
-
-game/sounds_tail.cpp:
-	.text       start:0x80080610 end:0x80082434
-	.rodata     start:0x802620B0 end:0x80262148
+game/Sounds.cpp:
+	.text       start:0x8007F0F4 end:0x80082434
+	.rodata     start:0x80261DE0 end:0x80262148
 
 game/TextGroups.cpp:
 	.text       start:0x80082434 end:0x80083C48
