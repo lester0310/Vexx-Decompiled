@@ -51,7 +51,7 @@ int x_printf(const char* format, ...);
 extern "C" {
 x_bitmap* ENG_GetRenderTarget(void) __asm__("ENG_GetRenderTarget__Fv");
 s64 GetTicks(void) __asm__("fn_8013ACB8");
-void VideoFreeAllocation(void *) __asm__("__dt__8CPosTypeFv");
+void VideoFreeAllocation(void *) __asm__("x_free__FPv");
 
 void VIInit(void) __asm__("VIInit");
 void VIConfigure(GXRenderModeObj*) __asm__("VIConfigure");

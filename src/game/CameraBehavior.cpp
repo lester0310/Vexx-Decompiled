@@ -209,7 +209,44 @@ void CCameraBehavior::Update(float dt) {
 }
 
 extern "C" const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
-CActor::dynamic_cast_info_type CCameraBehavior::m_dynamic_cast_info = {&m_dynamic_cast_info__6CActor};
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CActor::dynamic_cast_info_type CCameraBehavior::m_dynamic_cast_info __attribute__((aligned(8))) = {&m_dynamic_cast_info__6CActor};
+
+// The settings of the cameras. The other cameras read two of them; nothing reads the others, whose names are unknown.
+extern "C" {
+unsigned char lbl_802A63C4 = 0;
+float lbl_802A63C8 = 0.25f;
+float lbl_802A63CC = 80.0f;
+float lbl_802A63D0 = -60.0f;
+float fCAMERA_VIRTUAL_COLL_RADIUS = 0.15f;
+float lbl_802A63D8 = 0.23f;
+float lbl_802A63DC = 0.004f;
+float lbl_802A63E0 = 10.0f;
+float lbl_802A63E4 = 10.0f;
+float lbl_802A63E8 = 0.5f;
+float lbl_802A63EC = 1.25f;
+float lbl_802A63F0 = 1.0f;
+float lbl_802A63F4 = 0.1f;
+float lbl_802A63F8 = 0.025f;
+float lbl_802A63FC = 0.0f;
+float lbl_802A6400 = 1.0f;
+float lbl_802A6404 = -0.75f;
+float lbl_802A6408 = -2.5f;
+float lbl_802A640C = 1.0f;
+float lbl_802A6410 = 0.8f;
+float lbl_802A6414 = 0.05f;
+float lbl_802A6418 = 1.75f;
+float lbl_802A641C = 180.0f;
+float lbl_802A6420 = 180.0f;
+float lbl_802A6424 = 0.05f;
+float lbl_802A6428 = 0.05f;
+float lbl_802A642C = 0.5f;
+float lbl_802A6430 = 1.4f;
+float lbl_802A6434 = 1.5f;
+float fCAMERA_INPUT_DRIVEN_SPIN_YAW_DELTA_PER_SECOND = 160.0f;
+float lbl_802A643C = 45.0f;
+float lbl_802A6440 = 0.1f;
+}
 
 const CActor::dynamic_cast_info_type* CCameraBehavior::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 

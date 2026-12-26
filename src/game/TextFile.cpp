@@ -23,7 +23,7 @@ extern int (*_STDIO_FileLength)(void* file);
 extern int (*_STDIO_Close)(void* file);
 extern int (*_STDIO_Read)(void* file, void* to, int size);  // read
 void* fn_80138710(int size, const char* file, int line);     // allocates
-void Free(void* memory) __asm__("__dt__8CPosTypeFv");
+void Free(void* memory) __asm__("x_free__FPv");
 }
 int x_strlen(const char* text) __asm__("x_strlen__FPCc");
 char* x_strcpy(char* to, const char* from) __asm__("x_strcpy__FPcPCc");

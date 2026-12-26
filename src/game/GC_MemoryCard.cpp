@@ -438,7 +438,7 @@ int MC_LoadResourceFile__FP19GCMemoryUnitManagerPc(GCMemoryUnitManager* pManager
 void MC_Update__FP19GCMemoryUnitManager(GCMemoryUnitManager* pManager);
 s32 CARDUnmount(s32 chan);
 s32 CARDGetSerialNo(s32 chan, s64* pSerialNumber);
-void __dt__8CPosTypeFv(void* pMemory);
+void x_free__FPv(void* pMemory);
 void __builtin_delete(void* pMemory);
 void* x_memset__FPvii(void* pMemory, int value, int size);
 
@@ -1544,7 +1544,7 @@ void MC_DestroyManager__FPvi(GCMemoryUnitManager* pManager, int flags)
 {
     MC_PRINT__FUcPce(lbl_80258270);
     if (pManager->pWork) {
-        __dt__8CPosTypeFv(pManager->pWork);
+        x_free__FPv(pManager->pWork);
         pManager->pWork = 0;
     }
     if (pManager->pTypes) {
@@ -1558,7 +1558,7 @@ void MC_DestroyManager__FPvi(GCMemoryUnitManager* pManager, int flags)
     }
     MC_ReleaseIconData__FPv(&pManager->icon);
     if (pManager->io.pSector) {
-        __dt__8CPosTypeFv(pManager->io.pSector);
+        x_free__FPv(pManager->io.pSector);
         pManager->io.pSector = 0;
     }
     if (flags & 1) {

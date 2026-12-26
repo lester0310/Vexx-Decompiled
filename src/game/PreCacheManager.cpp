@@ -17,7 +17,7 @@ unsigned int x_crc32(const char* data, unsigned int length, unsigned int start) 
 int x_TotalMemoryFree() __asm__("x_TotalMemoryFree__Fv");
 int x_TotalAllocatedBlocks() __asm__("x_TotalAllocatedBlocks__Fv");
 void* Allocate(unsigned int size, const char* file, int line) __asm__("fn_80138710");
-void Free(void* memory) __asm__("__dt__8CPosTypeFv");
+void Free(void* memory) __asm__("x_free__FPv");
 
 extern const unsigned int npos__Q25x_std6string;
 

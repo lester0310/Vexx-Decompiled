@@ -357,3 +357,4 @@
 0x800447DC	the PS2 build names the method; the PS2 type of its first argument does not exist here
 0x80044830	the PS2 build names the method; the PS2 type of its first argument does not exist here
 0x80044868	the PS2 build names the method; the PS2 type of its first argument does not exist here
+0x8013829C	the earlier name __dt__8CPosTypeFv was wrong: the table MemoryHandlers of the PS2 build has x_free at this place

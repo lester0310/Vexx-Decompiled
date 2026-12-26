@@ -50,7 +50,7 @@ char* _s_StackTop;
 
 extern "C" {
 void* fn_801386E4(unsigned int size, const char* file, int line);  // operator new[]
-void __dt__8CPosTypeFv(void* memory);                              // operator delete[]
+void x_free__FPv(void* memory);                              // operator delete[]
 void ENG_WaitForGraphicsSynch();
 }
 
@@ -99,8 +99,8 @@ void SMEM_InitModule(int size) {
 
 extern "C" void SMEM_KillModule__Fv() {
     if (lbl_8029CAF8) {
-        __dt__8CPosTypeFv(s_Storage[0]);
-        __dt__8CPosTypeFv(s_Storage[1]);
+        x_free__FPv(s_Storage[0]);
+        x_free__FPv(s_Storage[1]);
         s_Storage[0] = 0;
         s_Storage[1] = 0;
         lbl_8029CAF8 = 0;
@@ -111,8 +111,8 @@ void SMEM_Toggle() {
     if (s_DesiredStorageSize != lbl_802E7928) {
         ENG_WaitForGraphicsSynch();
         ENG_WaitForGraphicsSynch();
-        __dt__8CPosTypeFv(s_Storage[0]);
-        __dt__8CPosTypeFv(s_Storage[1]);
+        x_free__FPv(s_Storage[0]);
+        x_free__FPv(s_Storage[1]);
         s_Storage[0] = allocate(s_DesiredStorageSize);
         s_Storage[1] = allocate(s_DesiredStorageSize);
         lbl_802E7928 = s_DesiredStorageSize;

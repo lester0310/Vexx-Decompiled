@@ -37,7 +37,7 @@ extern "C" {
 void ShowIntro__13CMemoryBucketFiPFPCc_v(int, void (*)(const char*));
 void CMemoryBucket_ShowStats(CMemoryBucket*, int, void (*)(const char*));
 void __dt__20CSmallBlockAllocator(CSmallBlockAllocator*, int);
-void __dt__8CPosTypeFv(void*);
+void x_free__FPv(void*);
 void __dt__13CMemoryBucketFv(CMemoryBucket*, int);
 void __dt__4CFogFv(void*, int);
 void __dt__6CActorFv(void*, int);
@@ -69,7 +69,7 @@ void __dt__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_Fv(BucketPool* self, in
         __dt__20CSmallBlockAllocator(self->small, 3);
         self->small = 0;
         if (block)
-            __dt__8CPosTypeFv(block);
+            x_free__FPv(block);
     }
     for (unsigned int i = 0; i < self->count; ++i) {
         if (self->buckets[i])

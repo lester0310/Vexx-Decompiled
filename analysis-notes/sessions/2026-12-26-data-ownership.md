@@ -80,3 +80,13 @@ these pairs were in the table already, from other evidence, and all nine were th
 
 **Two older names were wrong** and are corrected: 0x8013B7F0 is `AAA_InitializePS2Treefile` and 0x80147B4C is `AudioDriver::InitializePS2Treefile` (both had `ReserveStreamBuffers`). The game passes
 the path of the tree file, and the GameCube driver answers "not supported".
+
+## Round six: settings of the cameras, particle folders, heap
+
+- `BlendedCamera` (0x802A6388-0x802A63C0) and `CameraBehavior` (0x802A63C0-0x802A6448) own their settings. Ten names come from the PS2 build: the same values in the same order.
+- `particle_paths` is a new file without code (its name is INFERRED): the folders and extensions of the particle files, with its own copy of the header strings.
+- `PPStatBuffer` owns its constants. The last 8 bytes (0x8026FC08) are 0 and nothing reads them; that they are a `double` is INFERRED.
+- `x_memory_heap` owns its `.data`: the table of allocation functions, the four block allocators and the list of system blocks (`SysMemPtr`).
+
+**A third wrong name is corrected:** 0x8013829C is `x_free(void*)`, not `CPosType::~CPosType()`. The table `MemoryHandlers` of the PS2 build has `x_free` at the same place, and the code frees a block.
+The second entry of the table, 0x8013838C, is `DefaultDebugAllocateFunction(unsigned int, const char*, int)`.

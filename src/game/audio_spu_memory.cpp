@@ -155,7 +155,7 @@ void GCNFreeSPUMemory__FP6VAGMEM(unsigned int address) {
                 if (block->previous && !block->next) block->previous->next = 0;
                 if (region->first == block) region->first = block->next;
                 if (region->last == block) region->last = block->previous;
-                __dt__8CPosTypeFv(block);
+                x_free__FPv(block);
             }
         }
     }
@@ -200,7 +200,7 @@ void* fn_80143B34(void* destination, int value, unsigned int length) {
     DCStoreRange(buffer, length);
     fn_8014FB0C(&lbl_8030B3AC, 0, 0, 1, buffer, destination, length, fn_80143C4C);
     WaitForTransfers();
-    __dt__8CPosTypeFv(buffer);
+    x_free__FPv(buffer);
     return destination;
 }
 

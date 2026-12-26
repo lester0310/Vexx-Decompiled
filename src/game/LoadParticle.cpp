@@ -315,12 +315,12 @@ extern const unsigned long long lbl_80260B00[2];     // number of the default sh
 extern int (*_STDIO_FileExists)(const char* name);
 extern const char* TEX_DIR;    // folder of the textures
 extern const char* MESH_DIR;    // folder of the meshes
-extern const char* lbl_802A65EC;    // folder and extension of the particles
-extern const char* lbl_802A65FC;
-extern const char* lbl_802A65F0;    // folder and extension of the emitters
-extern const char* lbl_802A6600;
-extern const char* lbl_802A65F4;    // folder and extension of the effects
-extern const char* lbl_802A6604;
+extern const char* PARTDEF_DIR;    // folder and extension of the particles
+extern const char* PARTDEF_EXT;
+extern const char* EMITDEF_DIR;    // folder and extension of the emitters
+extern const char* EMITDEF_EXT;
+extern const char* EFFECT_DIR;    // folder and extension of the effects
+extern const char* EFFECT_EXT;
 void SMEM_StackPushMarker__Fv();
 void SMEM_StackPopToMarker__Fv();
 char* SMEM_StackAlloc__Fi(int size);
@@ -492,7 +492,7 @@ int CLoadParticle::LoadEffectData(CEffectSys& system, char* text, int size, x_st
         }
         CPartDef* partDef = system.FindPartDef(CStringHash(word.c_str()));
         if (!partDef) {
-            x_sprintf__FPcPCce(path, "%s%s%s", lbl_802A65EC, word.c_str(), lbl_802A65FC);
+            x_sprintf__FPcPCce(path, "%s%s%s", PARTDEF_DIR, word.c_str(), PARTDEF_EXT);
             GetDataFileName__5CGameCFPCcPc(_g_Game, path, fullPath);
             fileName = fullPath;
             if (!readPartDef(system, fileName, word))
@@ -507,7 +507,7 @@ int CLoadParticle::LoadEffectData(CEffectSys& system, char* text, int size, x_st
         if (!word.empty()) {
             emitDef = system.FindEmitDef(CStringHash(word.c_str()));
             if (!emitDef) {
-                x_sprintf__FPcPCce(path, "%s%s%s", lbl_802A65F0, word.c_str(), lbl_802A6600);
+                x_sprintf__FPcPCce(path, "%s%s%s", EMITDEF_DIR, word.c_str(), EMITDEF_EXT);
                 GetDataFileName__5CGameCFPCcPc(_g_Game, path, fullPath);
                 fileName = fullPath;
                 if (!readEmitDef(system, fileName, word))
@@ -673,7 +673,7 @@ int CLoadParticle::LoadEmitDefData(CEffectSys& system, char* text, int size, x_s
                 if (!partDef) {
                     char path[256];
                     char fullPath[256];
-                    x_sprintf__FPcPCce(path, "%s%s%s", lbl_802A65EC, effectName.c_str(), lbl_802A65FC);
+                    x_sprintf__FPcPCce(path, "%s%s%s", PARTDEF_DIR, effectName.c_str(), PARTDEF_EXT);
                     GetDataFileName__5CGameCFPCcPc(_g_Game, path, fullPath);
                     x_std::string fileName(fullPath);
                     if (!readPartDef(system, fileName, effectName)) {
@@ -690,7 +690,7 @@ int CLoadParticle::LoadEmitDefData(CEffectSys& system, char* text, int size, x_s
             if (!system.FindEffect(CStringHash(effectName.c_str()))) {
                 char path[256];
                 char fullPath[256];
-                x_sprintf__FPcPCce(path, "%s%s%s", lbl_802A65F4, effectName.c_str(), lbl_802A6604);
+                x_sprintf__FPcPCce(path, "%s%s%s", EFFECT_DIR, effectName.c_str(), EFFECT_EXT);
                 GetDataFileName__5CGameCFPCcPc(_g_Game, path, fullPath);
                 x_std::string fileName(fullPath);
                 if (!readEffect(system, fileName, effectName)) {

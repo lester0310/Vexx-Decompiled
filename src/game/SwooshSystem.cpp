@@ -151,7 +151,7 @@ private:
 
 extern "C" {
 vector3* fn_801386E4(int size, const char* name, int);
-void __dt__8CPosTypeFv(vector3*);
+void x_free__FPv(vector3*);
 }
 
 // Where the source of a swoosh was.
@@ -182,7 +182,7 @@ public:
     CPosType(int count) { verts = count <= 2 ? buffer : fn_801386E4(count * sizeof(vector3), "", 0); }
     ~CPosType() {
         if (verts != buffer)
-            __dt__8CPosTypeFv(verts);
+            x_free__FPv(verts);
     }
 };
 typedef x_std::list<CPosType> PointList;
