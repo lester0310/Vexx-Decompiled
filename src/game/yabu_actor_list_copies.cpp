@@ -5,13 +5,13 @@
 #include "game/engine_runtime_tail_types.hpp"
 
 extern "C" {
-// 0.0f; they stand with the files of the first callers.
-extern const float lbl_80282CE4, lbl_80282CF8;
+// 0.0f: constants of Yabu.cpp, which has the first callers. The first and the last (0x80282CE4 and 0x80282CF8) belong to functions of this file.
+extern const float lbl_80282CE4[6];
 
 float* AddActorFloat(ActorFloatList* self, ActorLink* actor) {
     float* info = 0;
     if (actor) {
-        const float info0 = lbl_80282CE4;
+        const float info0 = lbl_80282CE4[0];
         Append(self, ActorFloatList::Item(ActorLink(actor), info0));
         info = &self->back().info;
     }
@@ -39,9 +39,9 @@ void __dt__Q25x_std96vector_Q25x_std23pair_P6CActor_P6CActor__Q25x_std44allocato
 
 void fn_80254C58(RandomTimer* self) {
     self->left = self->base + x_frand(-self->spread, self->spread);
-    const float least = lbl_80282CF8;
+    const float least = lbl_80282CE4[5];
     self->left = x_std::max(self->left, least);
-    self->elapsed = lbl_80282CF8;
+    self->elapsed = lbl_80282CE4[5];
 }
 
 ListHeader* fn_80254CC8(ListHeader* self) { return self->init(); }

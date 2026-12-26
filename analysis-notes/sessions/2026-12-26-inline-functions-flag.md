@@ -81,7 +81,7 @@ place while the small functions are written by the compiler. Earlier approvals o
 
 The project owner approved the five removed copies. Both files are built as in the trials: 84/84 and 181/181, constants and `main.dol` identical, and their six method tables are linked from our source. 15 files use the flag now.
 
-## Trial of `Yabu` (2026-12-26, taken out again)
+## Trial of `Yabu` (2026-12-26)
 
 Exact with the flag: 365/365, all constants, `main.dol` identical, ten method tables compared, all gates passed. Patch: `analysis-notes/runs/joins-tools/trial_flag_yabu.patch` (git-ignored).
 
@@ -93,7 +93,7 @@ Exact with the flag: 365/365, all constants, `main.dol` identical, ten method ta
 - `CRandomRange::Pick` (shared header) reads the variation through an accessor. The other creature files stay exact with it.
 - `yabu_actor_list_copies` reads 0x80282CF8 as the sixth element behind 0x80282CE4, because a constant that the compiler makes has no name for another file.
 
-**Request (open).** Nine removed copies more than the three approved (the constructors of `CYabuShadowWraith`, `CBaseNormalYabu` and `CYabuBigFireball`):
+**Request (approved by the project owner).** Nine removed copies more than the three approved (the constructors of `CYabuShadowWraith`, `CBaseNormalYabu` and `CYabuBigFireball`):
 
 | Copy | Evidence |
 |---|---|
@@ -107,3 +107,7 @@ Exact with the flag: 365/365, all constants, `main.dol` identical, ten method ta
 2. **Earlier approvals.** The same kinds: `CBaseMummy` (constructor and destructor without a trace), `Sumo` (functions with a trace). New: `RestartPeriod` is a second copy of a function that retail keeps in another file.
 3. **What it does, and a port.** Nothing of it runs; the game uses the expanded copies, and the two constructors call `Restart` at 0x80254C58. A port keeps all as ordinary functions and drops `RestartPeriod`.
 
+## `Yabu` is in (2026-12-26)
+
+The project owner approved the nine copies. The file is built as in the trial: 365/365, constants and `main.dol` identical, and its ten method tables are linked from our source. With it all 14 files of the list in `units/tiktok/index.md` are done, and
+16 files use the flag.

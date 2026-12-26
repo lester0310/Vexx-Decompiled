@@ -1876,7 +1876,7 @@ game/Yabu.cpp:
 	.text       start:0x801B5D88 end:0x801C11B0
 	.rodata     start:0x80281F50 end:0x80282E28
 	.data       start:0x802A7C38 end:0x802A7CF0
-	.bss        start:0x8031EB08 end:0x8031EB48
+	.bss        start:0x8031EB08 end:0x8031EB78
 
 game/BlastBug.cpp:
 	.text       start:0x801C11B0 end:0x801C27F4
@@ -2291,6 +2291,36 @@ game/Sumo_Sumo1_table.cpp:
 
 game/Sumo_Sumo_table.cpp:
 	.data       start:0x802BC4E8 end:0x802BCBD8
+
+game/Yabu_NormalYabu2_table.cpp:
+	.data       start:0x802BCBD8 end:0x802BD360
+
+game/Yabu_YabuBigFireball_table.cpp:
+	.data       start:0x802BD360 end:0x802BDA08
+
+game/Yabu_MonsterYabu_table.cpp:
+	.data       start:0x802BDA08 end:0x802BE0B0
+
+game/Yabu_NormalYabu1_table.cpp:
+	.data       start:0x802BE0B0 end:0x802BE838
+
+game/Yabu_YabuSmallFireball_table.cpp:
+	.data       start:0x802BE838 end:0x802BEB50
+
+game/Yabu_YabuShadowWraith2_table.cpp:
+	.data       start:0x802BEB50 end:0x802BF200
+
+game/Yabu_BaseNormalYabu_table.cpp:
+	.data       start:0x802BF200 end:0x802BF988
+
+game/Yabu_YabuShadowWraith_table.cpp:
+	.data       start:0x802BF988 end:0x802C0038
+
+game/Yabu_BaseYabuShadowWraith_table.cpp:
+	.data       start:0x802C0038 end:0x802C06E8
+
+game/Yabu_BaseYabu_table.cpp:
+	.data       start:0x802C06E8 end:0x802C0D90
 
 game/BlastBug_table.cpp:
 	.data       start:0x802C0D90 end:0x802C1438

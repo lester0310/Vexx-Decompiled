@@ -351,7 +351,6 @@ public:
     void EndRound(int sumoWins, int isLastRound);
     int IgnorePlayerOutsideOfRing() const;
 
-    // Inline functions. INFERRED: the names
     int PlayerIsBehind() const;
 
     // Three values each: for the first round, after one knockout, after two
@@ -386,14 +385,14 @@ public:
 };
 
 // A reference to an actor whose constructor and destructor are expanded. INFERRED: the name
-class CSumoReference : public ActorRef {
+class CStaticActorRef : public ActorRef {
 public:
-    CSumoReference() {
+    CStaticActorRef() {
         m_links[1] = 0;
         m_links[0] = 0;
         m_target = 0;
     }
-    ~CSumoReference() {
+    ~CStaticActorRef() {
         if (!m_target) return;
         ActorRef* next = static_cast<ActorRef*>(m_links[0]);
         ActorRef* previous = static_cast<ActorRef*>(m_links[1]);
@@ -478,7 +477,7 @@ public:
     float m_summonForce;             // 1652: property "sf"
     int m_roundHasEnded;             // 1656
 
-    static CSumoReference m_pSumo;
+    static CStaticActorRef m_pSumo;
 };
 
 // The second form: makes rocks and throws them.
@@ -532,12 +531,8 @@ public:
 // What all forms of Yabu share
 class CBaseYabu : public CBossCreature {
 public:
-    CBaseYabu(const char* name, const char* className, const char* geometryFileName)
-        : CBossCreature(name, className, geometryFileName), m_point(0) {
-        m_collidesWithPlayer = 0;
-        SetFixedNudges(this, 1);
-    }
-    virtual ~CBaseYabu();
+    CBaseYabu(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CBaseYabu() = 0;
     virtual int ParseProperty(CTextFileParser& parser);
     virtual void Begin();
     virtual void HandleDamage(CDamageInfo& damage, int option);
@@ -548,14 +543,12 @@ public:
     virtual void DetectAndTargetPlayer();
     virtual int ShouldIgnoreObstacleHandling() const;
 
-    int ParseBaseYabuProperty(CTextFileParser& parser);  // INFERRED: inline
 
-    const vector3& Point(int number) const { return m_points[number]; }  // INFERRED: the name
 
     vector3 m_points[6];  // 1408: where it can stand; Begin takes them from actors of the level
     int m_point;          // 1480: number of the point where it is
 
-    static ActorRef m_pCitadelRegion;  // the region "CitadelBounds", where the fight takes place
+    static CStaticActorRef m_pCitadelRegion;  // the region "CitadelBounds", where the fight takes place
 };
 
 // Yabu in the shape of a man. He makes shadow wraiths, and disappears and comes back at another point.
@@ -564,9 +557,8 @@ public:
     // A shadow wraith that Yabu makes. It waits until Yabu sends it.
     class CBaseYabuShadowWraith : public CBaseShadowWraith {
     public:
-        CBaseYabuShadowWraith(const char* name, const char* className, const char* geometryFileName)
-            : CBaseShadowWraith(name, className, geometryFileName), m_yabu(0), m_waits(1) {}
-        virtual ~CBaseYabuShadowWraith();
+        CBaseYabuShadowWraith(const char* name, const char* className, const char* geometryFileName);
+        virtual ~CBaseYabuShadowWraith() = 0;
         virtual int ParseProperty(CTextFileParser& parser);
         virtual const CActorModeInfo* ModeTable() const;
         virtual const CActorModeInfoList* ModeHierarchy() const;
@@ -581,12 +573,6 @@ public:
         virtual void ExitApproachMode();
         virtual void HandleSuccessfulAttack();
 
-        // Inline functions. INFERRED: the names
-    int ParseBaseShadowProperty(CTextFileParser& parser);
-    void SetYabu(CActor* yabu, float ignorePlayerTime) {
-        m_ignorePlayerTimeLeft = ignorePlayerTime;
-        m_yabu.Link(yabu);
-    }
 
         CLinkedActorRef m_yabu;  // 1432: Yabu, who made it
         int m_waits;             // 1444
@@ -595,11 +581,7 @@ public:
     // The shadow wraith that attacks the player
     class CYabuShadowWraith : public CBaseYabuShadowWraith {
     public:
-        CYabuShadowWraith(const char* name, const char* className, const char* geometryFileName)
-            : CBaseYabuShadowWraith(name, className, geometryFileName) {
-            m_nudgeScale = 0.0f;
-            m_nudgeScaleRate = 0.0f;
-        }
+        CYabuShadowWraith(const char* name, const char* className, const char* geometryFileName);
         virtual ~CYabuShadowWraith();
         virtual void Update(float time);
         virtual int ParseProperty(CTextFileParser& parser);
@@ -624,7 +606,15 @@ public:
 
     // The wraiths, with a time for each: how long it still waits after Yabu sent it; negative when it does not count.
     // The library has its functions.
-    class CWraithList {
+    // The x_std::list below CActorInfoList<CActor, float>. The library has its destructor.
+    class CWraithListBase {
+    public:
+        ~CWraithListBase() __asm__("_._destroy_yabu_list");
+        void operator delete(void* memory) { CGameClassAllocator::operator delete(memory); }
+
+        int words[5];
+    };
+    class CWraithList : public CWraithListBase {
     public:
         struct Allocator {
             Allocator() {}
@@ -647,6 +637,7 @@ public:
         };
 
         CWraithList(const Allocator& allocator = Allocator()) __asm__("fn_80254CC8");
+        ~CWraithList() {}
         Position Begin() __asm__("begin_yabu_list");
         Position End() __asm__("end_yabu_list");
         Position Erase(Position position) __asm__("erase_yabu_list");
@@ -656,15 +647,9 @@ public:
         static const ActorRef& Ref(const Position& position) { return position.m_node->m_actor; }  // INFERRED: the name
         static CActor* Actor(const Position& position) __asm__("Actor_safe");
         static float* Info(const Position& position) __asm__("Info_safe");
-
-        int words[5];
     };
 
-    CBaseNormalYabu(const char* name, const char* className, const char* geometryFileName)
-        : CBaseYabu(name, className, geometryFileName), m_hiddenTime(-1.0f), m_summonsLeft(-1), m_wraithCount(0), m_roundsDone(0), m_rounds(0),
-          m_summonCount(0), m_canTaunt(1), m_wraithsCanBeHurt(0), m_wraithsAreSent(0), m_willDisappear(0), m_isLowered(0) {
-        m_privateSettings |= kParticlesAreIndependent;
-    }
+    CBaseNormalYabu(const char* name, const char* className, const char* geometryFileName);
     virtual ~CBaseNormalYabu();
     virtual void Update(float time);
     virtual void HandleHey(CActor& caller, CActor* other, const char* message, float range);
@@ -741,13 +726,6 @@ public:
     void SpawnShadowLegion(const vector3& direction);
     void StartSpawnApproachTimers();
 
-    // Inline functions. INFERRED: the names
-    int ParseNormalYabuProperty(CTextFileParser& parser);
-    void SendWraiths();
-    void HideInGround(float time);
-    void HideNow();
-    bool HasNoWraiths() const { return m_wraiths.IsEmpty() && m_summonsLeft <= 0; }
-    void WatchWraiths();
 
     float m_hiddenTime;       // 1488: until it comes back; negative when it is not picked
     CWraithList m_wraiths;    // 1492
@@ -769,11 +747,7 @@ public:
     // The shadow wraith that goes to the medallion
     class CYabuShadowWraith2 : public CBaseYabuShadowWraith {
     public:
-        CYabuShadowWraith2(const char* name, const char* className, const char* geometryFileName)
-            : CBaseYabuShadowWraith(name, className, geometryFileName) {
-            SetTouchesPlayer(this, 0);
-            m_climbs = 0;
-        }
+        CYabuShadowWraith2(const char* name, const char* className, const char* geometryFileName);
         virtual ~CYabuShadowWraith2();
         virtual int ParseProperty(CTextFileParser& parser);
         virtual const CActorModeInfo* ModeTable() const;
@@ -789,8 +763,7 @@ public:
     // Falls from the sky near the player.
     class CYabuSmallFireball : public CActor {
     public:
-        CYabuSmallFireball(const char* name, const char* className, const char* geometryFileName)
-            : CActor(name, className, geometryFileName) {}
+        CYabuSmallFireball(const char* name, const char* className, const char* geometryFileName);
         virtual ~CYabuSmallFireball();
         virtual void Update(float time);
         virtual void Begin();
@@ -868,7 +841,7 @@ public:
     unsigned char unknown1637;
     unsigned char m_fightIsInHistory;  // 1638
 
-    static ActorRef m_pYabu;
+    static CStaticActorRef m_pYabu;
 };
 
 // The last form: stands on pillars and throws big fireballs, which the player must hit back.
@@ -877,9 +850,7 @@ public:
     // Follows the player.
     class CYabuBigFireball : public CCreature {
     public:
-        CYabuBigFireball(const char* name, const char* className, const char* geometryFileName)
-            : CCreature(name, className, geometryFileName), m_player(0), m_goal(0.0f, 0.0f, 0.0f), m_yabu(0), m_isHitAway(0), m_isHitBack(0),
-              m_isPastPlayer(0) {}
+        CYabuBigFireball(const char* name, const char* className, const char* geometryFileName);
         virtual ~CYabuBigFireball();
         virtual void Update(float time);
         virtual void HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response);
@@ -903,6 +874,7 @@ public:
     class CPillars {
     public:
         CPillars(unsigned int count, Pillar value = Pillar(), const CWraithList::Allocator& allocator = CWraithList::Allocator()) __asm__("fn_80254E00");
+        ~CPillars() __asm__("_._destroy_yabu_pillars");
         int IsEmpty() const { return m_last <= m_first; }
         int Size() const { return m_last - m_first; }
         Pillar& operator[](int number) { return m_first[number]; }
@@ -967,7 +939,6 @@ public:
     void ExitDeathReactionMode();
 
     void PushPlayerFromPillar();  // INFERRED: the name
-    void WatchPlayer();           // INFERRED: inline
 
     CPillars m_pillars;           // 1552: those that still stand
     Pillar* m_pillar;             // 1568: the one of now
@@ -1131,19 +1102,8 @@ public:
     int AttemptSlapAttack(float maximumAngle);
     int AttemptStabAttack();
 
-    // Inline functions. INFERRED: the names
-    void PickPeriods();
     const Range& RangeNow(const Range* ranges) const;
-    int HealthIndex() const;
     float ValueNow(const CHealthTable<5>& table) const;
-    float FlatDistanceSquaredToPlayer() const {
-        CActor* player = Player__6CLevelCFi(m_level, 0);
-        float x = m_position.x - player->m_position.x;
-        float z = m_position.z - player->m_position.z;
-        return x * x + z * z;
-    }
-    int TryRangedAttack(float maximumAngle);
-    int TryCloseAttack();
 
     matrix4 m_headMatrix;          // 1488: HeadTrackCallBack returns it
     CHeadTurn m_headTurn;          // 1552
@@ -1171,6 +1131,11 @@ public:
     unsigned char m_isAlmostDead;  // 1882
     unsigned char m_isCharging;    // 1883
 };
+inline int HealthIndexOf(const CActor* actor) { return (int)HealthOf(actor) - 1; }  // INFERRED: the name
+// INFERRED: both functions with their names. Yabu.cpp has two constants 0 that nothing reads (0x80282CFC and 0x80282D00), at the place of functions of a class
+// definition whose separate copies the original linker removed. These two fit; the game runs their expanded copies.
+inline STRIPPED_BY_LINKER float CMonsterYabu::ValueNow(const CHealthTable<5>& table) const { return table.At(HealthIndexOf(this)); }
+inline STRIPPED_BY_LINKER const CMonsterYabu::Range& CMonsterYabu::RangeNow(const Range* ranges) const { return ranges[HealthIndexOf(this)]; }
 
 }
 
