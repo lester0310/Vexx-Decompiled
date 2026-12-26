@@ -624,6 +624,9 @@ game/History.cpp:
 	.rodata     start:0x80259C80 end:0x80259DFC
 	.data       start:0x802A4A50 end:0x802A4A60
 
+game/level_constants.cpp:
+	.rodata     start:0x8025A48C end:0x8025A530
+
 game/scene_level_management_suite.cpp:
 	.text       start:0x80046F80 end:0x80050620
 	.data       start:0x802A4A60 end:0x802A4A6C

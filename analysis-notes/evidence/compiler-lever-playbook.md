@@ -2550,7 +2550,10 @@ Evidence: [font](../units/font/index.md), `fn_800B1CA0`, 62 differences to 0.
 
 ## A dead store that retail keeps (`stw rA,N(r1)` directly before `stw rB,N(r1)`; `CLevel::Render`, 2026-12-24)
 
-No form matches yet; these are the rules that a form must meet (SN `flow.c`, `mem_set_list`, and `toplev.c`; measured on `scene_level_management_suite`).
+**Solved on 2026-12-26:** read through a pointer variable that is set twice. `CLevelList<CCamera*>* cameras = 0;` before the `if`, `cameras = &level->m_cameras;` in it, then `it.position = cameras->last`: alias.c does not know the base of
+`cameras`, so the read may alias the stack slot and flow keeps the first store. Each loop also needs its own local `CCamera* camera = *it;`. 194 of 194 instructions (the stack offsets are another question).
+
+These are the rules that a form must meet (SN `flow.c`, `mem_set_list`, and `toplev.c`; measured on `scene_level_management_suite`).
 
 - flow deletes the first store when a later store of the same basic block has an `rtx_equal_p` address. Between the two, only these keep it: a call, a label, a store that may alias, or a read that may alias.
   A read through an argument (`level->x`, a reference to a member) never aliases a stack slot. A read through a pointer that was loaded from memory (`cameras[0]`, a member of `*it`, a variable that is set twice) does.
