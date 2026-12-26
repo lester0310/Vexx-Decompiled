@@ -3147,7 +3147,7 @@ extern "C" void __dt__Q36Bosses12CNormalYabu216CYabuBigFireballFv(CNormalYabu2::
 }
 
 // Of the separate copy of the constructor of CYabuBigFireball, which the original linker removed
-extern "C" const float lbl_80282DFC = 0.0f;
+extern "C" const float lbl_80282DF8 = 0.0f;
 
 // 0x801C05CC (148 bytes)
 CActor* CNormalYabu2::CYabuBigFireball::Make(const char* name, const char* className, const char* geometryFileName) {

@@ -14,7 +14,8 @@ extern const char lbl_80275918[] = "Blocking on an async load for CRC=%x.\n";
 
 class CScreenSlash : public CActor {
 public:
-    // A template, because GCC would keep a separate copy of a plain inline constructor next to the method table, and retail has none.
+    // INFERRED: the template. GCC would keep a separate copy of a plain inline constructor next to the method table, and retail has none. The PS2 build has the
+    // ordinary constructor. A port should use that: CScreenSlash(const char* name, const char* className, const char* geometryFileName).
     template <class Name>
     CScreenSlash(Name name, Name className, Name geometryFileName) : CActor(name, className, geometryFileName) {}
     virtual void Update(float time);
