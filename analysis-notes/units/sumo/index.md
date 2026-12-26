@@ -1,7 +1,7 @@
 # Sumo
 
 - **Source:** `src/game/Sumo.cpp`; the original file name, from the PS2 build. Classes in `src/game/creature_bosses.hpp`.
-- **Range:** 0x801B0C6C-0x801B5D88, 181 functions; `.rodata` 0x8028164C-0x80281F4C (2,304 bytes), `.data` 0x802A7BD8-0x802A7C38, `.bss` 0x8031EADC-0x8031EAF4
+- **Range:** 0x801B0C6C-0x801B5D88, 181 functions; `.rodata` 0x8028164C-0x80281F48 (2,300 bytes), `.data` 0x802A7BD8-0x802A7C38, `.bss` 0x8031EADC-0x8031EAF4
 - **Status:** Matching, 181/181, without an exception
 - **Older notes:** [`bosses_csumo`](../bosses_csumo/index.md)
 
@@ -19,3 +19,4 @@
   - `SUMO_SCORE` is the name in the PS2 build for the text "RoundStarted".
   - What the file does: the sumo must be pushed out of the ring. Only a hit from behind moves it; a hit from the front makes it bounce the player away. With each round that the player wins it moves, turns and dashes faster.
     `CSumo1` pulls the player near, picks them up, punches and throws them, and has won after three rounds. `CSumo2` throws three to five rocks in a row (one more than `m_rockCount`) and has won after one round. The rounds are counted in the file `Game.hst`.
+- 2026-12-25: the last constant (0x80281F48, degrees to radians) moved to `Yabu`. The bias of the integer conversions needs 8 bytes of alignment, and in `Yabu` that fits only when the file starts there. Still 181/181.

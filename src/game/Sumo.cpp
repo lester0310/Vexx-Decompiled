@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - The boss Sumo: a wrestler to push out of the ring, in two forms
 // Range: 0x801B0C6C - 0x801B5D88 (20764 bytes, 181 functions). The original file is Sumo.cpp; its name and the classes are from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x8028164C-0x80281F4C, .data 0x802A7BD8-0x802A7C38 and .bss 0x8031EADC-0x8031EAF4.
+// Built with -mps-float. Owns .rodata 0x8028164C-0x80281F48, .data 0x802A7BD8-0x802A7C38 and .bss 0x8031EADC-0x8031EAF4.
 //
 // The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
 #include "game/creature_bosses.hpp"
@@ -1725,8 +1725,6 @@ void CSumo2::ExitThrowRockMode() {
     if (m_rocksThrown >= m_rockCount) m_summonPeriod.Restart();
     SetMass(this, m_savedMass);
 }
-
-extern "C" const float lbl_80281F48 = 0.017453292f;  // from degrees to radians
 
 }
 

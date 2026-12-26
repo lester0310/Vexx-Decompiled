@@ -4785,7 +4785,7 @@ address	name	evidence	confidence	date	note
 0x801B6F00	GetReappearPoint__Q26Bosses15CBaseNormalYabuFR7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 3 of 3 callees, 1 of 2 callers, 15% of 40 constants
 0x801B77A0	EnterTauntMode__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 37% of 8 constants
 0x801B7874	ExitSummonWraithsMode__Q26Bosses15CBaseNormalYabuFv	PS2	medium	2026-12-25	matcher (table), fair; code: 0% of 5 constants, size 3.1
-0x801B7C10	__ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 7% of 13 constants
+0x801B7C10	__ct__Q26Bosses12CNormalYabu1FPCcPCcPCc	PS2	high	2026-12-25	read: sets the method table of CNormalYabu1; the constructor of CBaseNormalYabu is an inline part of it
 0x801B7E9C	Update__Q26Bosses12CNormalYabu1Ff	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 6% of 15 constants
 0x801B81B0	TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv	PS2	medium	2026-12-25	matcher (callee), fair; code: 6 of 7 callees, 2 of 2 callers, 4% of 21 constants
 0x801B8354	AdvanceReappearMode__Q26Bosses12CNormalYabu1Ff	PS2	high	2026-12-25	matcher (table), strong; code: 19% of 21 constants
@@ -4929,7 +4929,7 @@ address	name	evidence	confidence	date	note
 0x801BE920	ExitBattleIntroMode__Q26Bosses12CNormalYabu1Fv	PS2	high	2026-12-25	the only call of ExitBattleIntro__Q26Bosses12CNormalYabu1FR6CActor, which a table of names and functions identifies; same call in both builds
 0x801BE924	AdvanceIdleMode__Q26Bosses12CNormalYabu1Ff	PS2	high	2026-12-25	matcher (table), strong; code: 22% of 9 constants
 0x801BE9A0	AdvanceDieMode__Q26Bosses12CNormalYabu1Ff	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.2
-0x801BE9D4	EnterDisappearMode__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 3 constants
+0x801BE9D4	EnterDisappearMode__Q26Bosses12CNormalYabu1Fv	INFERRED	high	2026-12-25	slot 215 of the method table of CNormalYabu1 only, EnterDisappearMode in CBaseNormalYabu (0x801BDB50)
 0x801BEA80	AdvanceDisappearMode__Q26Bosses12CNormalYabu1Ff	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 5% of 18 constants
 0x801BEB98	EnterReappearMode__Q26Bosses12CNormalYabu1Fv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 0% of 15 constants
 0x801BEC6C	ExitReappearMode__Q26Bosses12CNormalYabu1Fv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -7044,3 +7044,29 @@ address	name	evidence	confidence	date	note
 0x801B5790	SelectKnockoutAnim__Q26Bosses6CSumo2Fi	PS2	high	2026-12-25	read: the code does what the name says; slot 217 of the method table
 0x801B5808	DoSummonAttack__Q26Bosses6CSumo2Fv	PS2	high	2026-12-25	read: the code does what the name says; slot 218 of the method table
 0x801B5884	IsSummoning__Q26Bosses6CSumo2CFv	PS2	high	2026-12-25	read: the code does what the name says; slot 219 of the method table
+0x801B6978	Update__Q26Bosses15CBaseNormalYabuFf	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801B7978	Begin__Q36Bosses12CNormalYabu118CYabuSmallFireballFv	INFERRED	high	2026-12-25	slot 50 of the method table, Begin in CActor; calls the function of CActor
+0x801B7D4C	Begin__Q26Bosses12CNormalYabu1Fv	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801B7FC0	HandleHey__Q26Bosses12CNormalYabu1FR6CActorP6CActorPCcf	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801B9D48	HandleDamage__Q26Bosses12CMonsterYabuFR11CDamageInfoi	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801BC018	__ct__Q26Bosses12CNormalYabu2FPCcPCcPCc	PS2	high	2026-12-25	read: sets the method table of CNormalYabu2 and makes its pillars
+0x801BC134	Begin__Q26Bosses12CNormalYabu2Fv	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801BC54C	PushPlayerFromPillar__Q26Bosses12CNormalYabu2Fv	INFERRED	high	2026-12-25	read: pushes the player away from the pillar, more when nearer
+0x801BCB74	ParseProperty__Q26Bosses9CBaseYabuFR15CTextFileParser	PS2	high	2026-12-25	read: the code does what the name says; slot 46 of the method table
+0x801BCBE0	HandleDamage__Q26Bosses9CBaseYabuFR11CDamageInfoi	INFERRED	high	2026-12-25	slot 59 of the method table, HandleDamage in CActor and CCreature; calls the function of CCreature
+0x801BCC38	HandleSuccessfulAttack__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithFv	PS2	high	2026-12-25	read: the code does what the name says; slot 212 of the method table
+0x801BCEA8	HandleSuccessfulAttack__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv	PS2	high	2026-12-25	read: the code does what the name says; slot 212 of the method table
+0x801BCF54	HandleDeath__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv	INFERRED	high	2026-12-25	slot 60 of the method table, HandleDeath in CActor and CCreature; calls the function of CActor
+0x801BDB50	EnterDisappearMode__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	read: the code does what the name says; slot 215 of the method table
+0x801BDF34	ExitPointMode__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	read: the code does what the name says; slot 232 of the method table
+0x801BE3AC	__dt__Q36Bosses12CNormalYabu118CYabuSmallFireballFv	PS2	high	2026-12-25	slot 91 of the method table, the destructor
+0x801BE438	Update__Q36Bosses12CNormalYabu118CYabuSmallFireballFf	PS2	high	2026-12-25	read: the code does what the name says; slot 2 of the method table
+0x801BE8B8	HandleEndOfSummonAttack__Q26Bosses12CNormalYabu1Fv	PS2	high	2026-12-25	read: the code does what the name says; slot 239 of the method table; the PS2 build has it after HandleSummonDefeat
+0x801BEE7C	AdvanceSummonWraithsToSelf2Mode__Q26Bosses12CNormalYabu1Ff	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801BF64C	HandleAllResourcesLoaded__Q26Bosses12CMonsterYabuFP9CGeometry	PS2	high	2026-12-25	the same name in the PS2 spelling; read: the code does what the name says
+0x801BF99C	MovingSpeed__Q26Bosses12CMonsterYabuCFv	INFERRED	high	2026-12-25	slot 124 of the method table, MovingSpeed in CCreature
+0x801C0B04	CanInhibitPlayer__Q26Bosses12CNormalYabu2CFv	PS2	high	2026-12-25	read: the code does what the name says; slot 237 of the method table
+0x801C0B44	HandleSummonDefeat__Q26Bosses12CNormalYabu2Fv	PS2	high	2026-12-25	read: the code does what the name says; slot 238 of the method table
+0x801C0B5C	HandleEndOfSummonAttack__Q26Bosses12CNormalYabu2Fv	PS2	high	2026-12-25	read: the code does what the name says; slot 239 of the method table; the PS2 build has it after HandleSummonDefeat
+0x801C0B60	AllYabuSpawnDead__Q26Bosses12CNormalYabu2CFv	PS2	high	2026-12-25	read: the code does what the name says; slot 236 of the method table
+0x801C0E5C	AdvanceDisappearMode__Q26Bosses12CNormalYabu2Ff	INFERRED	high	2026-12-25	slot 216 of the method table of CNormalYabu2, AdvanceDisappearMode in CBaseNormalYabu

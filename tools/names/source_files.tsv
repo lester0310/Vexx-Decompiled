@@ -201,7 +201,7 @@ JinxedCameraParameters.cpp	class	0x103790	0x801acd80	0x801acdbc	1	1	rename	1 eit
 MiniGameCameraBehavior.cpp	class	0x1037c0	0x801acdbc	0x801ae064	3	18	join	12 either, 5 needs, 1 refuses	MiniGameCameraBehavior.cpp fn_801ade40.cpp mini_game_camera_setup.cpp
 Mummy.cpp	class	0x1050a0	0x801ae064	0x801b0c6c	1	84	done	1 needs	Mummy.cpp
 Sumo.cpp	PS2	0x107c80	0x801b0c6c	0x801b5d88	1	181	done	1 needs	Sumo.cpp
-Yabu.cpp	PS2	0x10c330	0x801b5d88	0x801c11b0	112	365	join	74 either, 23 needs, 15 refuses	fn_801b5d88.cpp fn_801b5fe0.cpp fn_801b60e4.cpp fn_801b6234.cpp fn_801b630c.cpp fn_801b63fc.cpp ...
+Yabu.cpp	PS2	0x10c330	0x801b5d88	0x801c11b0	1	365	done	1 needs	Yabu.cpp
 BlastBug.cpp	PS2	0x117330	0x801c11b0	0x801c27f4	1	27	done	1 needs	BlastBug.cpp
 BoulderDasher.cpp	class	0x118b90	0x801c27f4	0x801c3410	1	42	done	1 needs	BoulderDasher.cpp
 Creature.cpp	PS2	0x119820	0x801c3410	0x801cf960	13	253	join	11 needs, 1 refuses, 1 either	enemies_creature_mode_speeds.cpp enemies_creature_mode_times.cpp enemies_creature_update.cpp enemies_creature_mode_choice.cpp enemies_creature_turning.cpp enemies_creature_movement.cpp ...

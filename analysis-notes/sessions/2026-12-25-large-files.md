@@ -43,4 +43,5 @@ A measurement for the decision about step 6 of the [source file plan](2026-12-25
 2. `Mummy`: **done** on the same day, 84 functions in `Mummy.cpp`, written again on the shared creature classes ([notes](../units/mummy/index.md)).
    `Sumo`: **done** on the same day, 181 functions in `Sumo.cpp`, in the same way ([notes](../units/sumo/index.md)).
 3. `PlayerObject`: **done** on the same day, 569 functions in `PlayerObject.cpp`, in steps: shared declarations first, then the units without `player.hpp`, then the join with its constants ([notes](../units/playerobject/index.md)).
-4. `GameEvents`, `Yabu`, `PlayerAttack` and `Actor` need their own classes shared first.
+4. `Yabu`: **done** on the same day, 365 functions in `Yabu.cpp`, written again on the shared creature classes ([notes](../units/yabu/index.md)).
+5. `GameEvents` and `Actor` need their own classes shared first.
