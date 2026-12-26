@@ -4,8 +4,12 @@
 // CRecentPlayerAttacks: the attacks of the player that still count, and the actors that they hit. CVexxFireBallMode: the fire balls of the gauntlets.
 // CPlayerObject has one of each. Class and function names are from the PS2 build. Member names are descriptive.
 #include "game/attack_lists.hpp"
-#include "game/player.hpp"
+#include "game/collision_record.hpp"
+#include "game/player_attack.hpp"
 #pragma interface
+
+class CLevel;
+class CPlayerObject;
 
 class CRecentPlayerAttacks {
 public:
@@ -19,10 +23,10 @@ public:
     const CPlayerAttackDamageInfo* FindAttack(CCollision& collision, const CActor& player, const vector3& position, const CActor& victim) const;
     CPlayerAttackDamageInfo* Find(int index) const;
     CPlayerAttackDamageInfo* FindLastObstacleCheck() const;
-    void BuildBoundingBox(CBox& box) const;
+    void BuildBoundingBox(CAttackBox& box) const;
 
     CAttackInfos m_attacks;  // 0
-    CVictims m_victims;      // 16
+    CVictimList m_victims;      // 16
 };
 
 class CVexxFireBallMode {

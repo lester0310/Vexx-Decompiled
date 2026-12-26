@@ -3,7 +3,7 @@
 // Built with -mps-float. Owns .rodata 0x80276DC8-0x80277078, so the strings and constants must stay literals.
 #pragma implementation "player_attack.hpp"
 #pragma implementation "recent_player_attacks.hpp"
-#include "game/recent_player_attacks.hpp"
+#include "game/player.hpp"
 #include "game/creature_class.hpp"
 
 extern "C" {
@@ -118,9 +118,9 @@ struct SubspaceActors {
 class CCollisionSubspace {
 public:
     void SetActors(const CLevel& level, int kinds);
-    CBox& Box() { return m_box; }
+    CAttackBox& Box() { return m_box; }
 
-    CBox m_box;                // 0
+    CAttackBox m_box;                // 0
     SubspaceActors m_actors;   // 24
 };
 
@@ -153,7 +153,7 @@ unsigned char NonCollidingFaceFlags__15CollisionOctreev();
 void SetNonCollidingFaceFlags__15CollisionOctreeUc(unsigned char flags);
 unsigned int Next__6CActorCFv(const CActor*);
 CActor* CreateActor__6CLevelCFPCcPCc(CLevel*, const char* className, const char* name);
-void ListCollidingActors(const CLevel*, CQuickVector&, const CBox&, int kinds) __asm__("ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi");
+void ListCollidingActors(const CLevel*, CQuickVector&, const CAttackBox&, int kinds) __asm__("ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi");
 void x_memcpy__FPvPCvi(void* to, const void* from, int size);
 float x_1oversqrt__Ff(float);
 float x_atan2__Fff(float, float);
@@ -196,7 +196,7 @@ static inline bool CanCollide(CActor* a, CActor* b) {
     return result;
 }
 
-static inline CRecentPlayerAttacks& RecentAttacksOf(CPlayerObject* player) { return *reinterpret_cast<CRecentPlayerAttacks*>(player->m_recentAttacks); }
+static inline CRecentPlayerAttacks& RecentAttacksOf(CPlayerObject* player) { return player->m_recentAttacks; }
 static inline bool IsDebugOn() { return lbl_8030A908.m_isEnabled && lbl_8030A908.m_isOn; }
 
 template <const TypeInfo* Type>
@@ -221,7 +221,7 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
     CPlayerObject* player = &playerRef;
     CLevel* level = player->m_level;
     float radius = m_radius != 0.0f ? m_radius : 0.5f;
-    CBox box;
+    CAttackBox box;
     CQuickVector actors;
     actors.m_first = actors.m_items;
     actors.m_last = actors.m_items;
@@ -626,7 +626,7 @@ void CPlayerAttack::BouncePlayerBack(CPlayerObject& player, const vector3& from)
 }
 
 // 0x80166104 (332 bytes)
-void CRecentPlayerAttacks::BuildBoundingBox(CBox& box) const {
+void CRecentPlayerAttacks::BuildBoundingBox(CAttackBox& box) const {
     box.m_low.Set(1e30f, 1e30f, 1e30f);
     box.m_high.Set(-1e30f, -1e30f, -1e30f);
     for (CPlayerAttackDamageInfo* it = m_attacks.begin(); it != m_attacks.end(); ++it) {
@@ -643,11 +643,11 @@ void CRecentPlayerAttacks::BuildBoundingBox(CBox& box) const {
     }
 }
 
-static inline bool Contains(const CVictims& victims, CActor* const& actor) { return FindVictim(victims.begin(), victims.end(), actor) != victims.end(); }
+static inline bool Contains(const CVictimList& victims, CActor* const& actor) { return FindVictim(victims.begin(), victims.end(), actor) != victims.end(); }
 
 // 0x80166250 (1260 bytes): the attacks at a point hit until their time is over
 void CRecentPlayerAttacks::Update(float time, CLevel& level) {
-    CBox box;
+    CAttackBox box;
     CQuickVector actors;
     actors.m_first = actors.m_items;
     actors.m_last = actors.m_items;

@@ -16,3 +16,4 @@
   - `EvaluateTarget`: a copy of the actor for `find`; `FindLastObstacleCheck`: a reverse iterator object.
   - `CPlayerAttack` left `player.hpp` for a header of its own; `creature_class.hpp` uses it instead of its own short form. `SetMethodTable` is in `method_table.hpp`.
   - INFERRED: the names of the members from the letters of the properties ("pbb": player bounce back).
+- 2026-12-25 (later): merged with the join of `PlayerObject`, which has both classes as members. 28/28 and `PlayerObject` unchanged.

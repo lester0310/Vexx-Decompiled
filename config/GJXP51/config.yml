@@ -195,6 +195,18 @@ add_relocations:
   - source: .text:0x800D784C
     type: ha
     target: lbl_80267DD8
+  - source: .text:0x8018D930
+    type: ha
+    target: lbl_8027C480
+  - source: .text:0x8018F5C0
+    type: ha
+    target: lbl_8027C4E4
+  - source: .text:0x8018F5C4
+    type: ha
+    target: lbl_8027C4E8
+  - source: .text:0x8018F5D8
+    type: ha
+    target: lbl_8027C4E8
 # Our table is complete. Without this, dtk recognises SDK functions by their names and then renames and resizes their variables
 # in symbols.txt, but not in the sources.
 symbols_known: true

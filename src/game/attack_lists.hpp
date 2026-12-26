@@ -9,7 +9,7 @@
 class CPlayerAttack;
 class CPlayerObject;
 
-struct CBox {
+struct CAttackBox {
     vector3 m_low;
     vector3 m_high;
 
@@ -33,13 +33,13 @@ struct CPlayerAttackDamageInfo {
     float m_time;                   // 36: that is left
 };
 
-struct Allocator {
-    Allocator() {}
+struct CAttackAllocator {
+    CAttackAllocator() {}
 };
 // The vectors of the library, with the functions that are used here
 class CAttackInfos {
 public:
-    CAttackInfos(const Allocator& allocator = Allocator());
+    CAttackInfos(const CAttackAllocator& allocator = CAttackAllocator());
     ~CAttackInfos();
     void clear();
     void push_back(const CPlayerAttackDamageInfo& info);
@@ -53,10 +53,10 @@ public:
     CPlayerAttackDamageInfo* m_last;
     CPlayerAttackDamageInfo* m_end;
 };
-class CVictims {
+class CVictimList {
 public:
-    CVictims(const Allocator& allocator = Allocator());
-    ~CVictims();
+    CVictimList(const CAttackAllocator& allocator = CAttackAllocator());
+    ~CVictimList();
     void clear();
     void reserve(unsigned int count);
     void push_back(CActor* const& victim);

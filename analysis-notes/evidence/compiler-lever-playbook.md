@@ -2559,3 +2559,24 @@ block. Cause: the PRE of gcse (`-dG`, lines `PRE/HOIST: end of bb N, copying exp
 test is in block 0, together with the parameter copies, nothing can be placed there. Retail had a block boundary after the parameter copies that still existed at gcse time: a loop that never runs
 (start value and test, folded later). `do { } while (0)`, an empty `if` and `goto` vanish in jump1 and do nothing. Reference locals in the source give the `addi` too, but then the first field is read as
 `0(r30)`: that tells the two causes apart. Open: which real statement stood there (see the unit's `index.md`, Fable pass 2).
+
+## Joining a large file: constants, labels and late functions (`Sumo`, `PlayerObject`, 2026-12-25)
+
+- **Functions after the static initializer, without `-finline-functions`:** put `#pragma implementation` and `#pragma interface` (in this order) before them and define them
+  `inline`. The compiler then emits them late. Example: `PlayerObject.cpp`.
+- **An inline function with a `static const` local** is not delayed: it is emitted at its place.
+- **`static const float` locals are emitted in the order of first use**, not of declaration. A wrong pool order can be fixed by a named constant that is used earlier.
+- **A missing 0 before a double** in the pool is often only the padding to 8 bytes.
+- **Constants that nothing reads, after the pool of the initializer:** the file cannot own them. Give it `.rodata` up to there, read the rest by label, and put them in a unit with data only.
+- **A label instead of a literal changes the code.** What brings retail's code back:
+
+| Retail | Form |
+|---|---|
+| One load, used several times | `const float& none = lbl_X;` or a named local |
+| The value belongs to the caller | the helper takes `const float& zero` |
+| `fmr` in a late branch | `float none = lbl_X; float& r = none; return r;` in an inline helper |
+| Loads stay in the order of the source | declare the label without `const` (`extern "C" float lbl_X;`) |
+
+- **Unread `int` in `.bss`:** a global `int` comes last; an object with an empty constructor keeps its place in the source.
+- **`lis rN,-32728` without a relocation in the retail object:** dtk did not find it. Add it under `add_relocations` in `config.yml`; do not search for a source form.
+- **The linker stops with code 99 and no message:** an undefined name. Compare `nm` of our object with the retail object and look for `U` names that `symbols.txt` knows under another name.

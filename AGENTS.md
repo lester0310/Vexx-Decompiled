@@ -112,11 +112,14 @@ apply the same bar here.
     comment that says why, and `symfix.py` removes their code (`"stripped"` entry). Another unit needs the project owner's approval.
   - Exception, by decision on 2026-12-22: `GC_Input` alone has a **stand-in debug call** (`ReportPadError`, an empty inline function). Retail keeps the
     trace of a removed call there, but not its name or which of two errors it handled. Another unit needs the project owner's approval.
-  - Exception, by decision on 2026-12-22: `HandleFootSphereCollision` alone has a **stand-in block** for code of the original that left no
+  - Exception, by decision on 2026-12-22: `HandleFootSphereCollision` of `PlayerObject` alone has a **stand-in block** for code of the original that left no
     instructions. It sits behind `MATCHING_BUILD` with a comment that says why, never runs, and a port does not compile it. Another unit needs
     the project owner's approval.
   - Exception, by decision on 2026-12-22: `GC_VRAM` alone keeps two **inferred `do { } while (0)` blocks** in `fn_8000CB58`. Only they give retail's register
     order in pure C++; the comment in the source explains them. `lint_fakes.py` still reports them. Another unit needs the project owner's approval.
+  - Exception, by delegated decision on 2026-12-25: `PlayerObject` alone keeps two **inferred blocks that run once** (`do { } while (0)`), in `UpdateAirControlLockout` (0x80193624) and `AttemptToHandleFlareKick`
+    (0x80197920). Only they give retail's registers and order; without them 7 of 36 and 2 of 24 instructions differ. They change nothing at run time, and a port can drop them. `lint_fakes.py` still reports them.
+    Evidence: `analysis-notes/units/playerobject/index.md`. Another function needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-23: `light_manager` alone has an **inferred counter** (`pairs` in `fn_800DE324`) that nothing reads. Retail keeps two
     traces of a deleted variable there, but not its name or purpose. The comment in the source explains it, and a port can drop it. Another unit
     needs the project owner's approval.
@@ -126,7 +129,7 @@ apply the same bar here.
   - Exception, by decision on 2026-12-23: `swoosh` alone has an **inferred block without effect** (`if (self->useHotpoint)` before the loop of `fn_800A8834`). Retail shows that a condition stood
     there and was compiled away, but not its body. The block only moves a local iterator that nothing reads. The comment in the source explains it, and a port can drop it. Another unit
     needs the project owner's approval.
-  - Exception, by delegated decision on 2026-12-24: `player_claw_slash` alone has an **inferred value** (`phase` in case 85 of `fn_80180660`) that nothing reads. Retail shows a second read of the animation there that
+  - Exception, by delegated decision on 2026-12-24: `fn_80180660` of `PlayerObject` alone has an **inferred value** (`phase` in case 85; the unit was `player_claw_slash`) that nothing reads. Retail shows a second read of the animation there that
     left no instructions, but not its purpose. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `snapshot_filter_reset` alone has an **inferred value** (`level` in `fn_801F43CC`) that nothing reads. Retail keeps `self` in a saved register after the only
     call there, a trace of code that left no instructions. What stood there is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
@@ -134,7 +137,7 @@ apply the same bar here.
     of code that left no instructions. What stood there is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `enemies_creature_contact` alone has an **unused vector** (`unused` in `fn_801C9D88`). Retail reserves 16 bytes of the stack for something that left no
     instructions. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
-  - Exception, by delegated decision on 2026-12-24: `player_respawn_point` alone has an **unused collision record** (`unusedCollision` in `fn_80187A78`). Retail reserves 104 bytes of the stack there for
+  - Exception, by delegated decision on 2026-12-24: `fn_80187A78` of `PlayerObject` alone has an **unused collision record** (`unusedCollision`; the unit was `player_respawn_point`). Retail reserves 104 bytes of the stack there for
     something that left no instructions. The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `enemies_creature_update` alone has an **unused array** (`unused[96]` in `fn_801C4A18`). Retail reserves 96 bytes of the stack there for something
     that left no instructions (92 to 96 bytes give an exact match, 100 do not). The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
