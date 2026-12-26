@@ -180,9 +180,7 @@ extern float lbl_802A7ACC;
 extern float lbl_802A7AD0;
 extern float lbl_802A7AD4;
 extern vector3 lbl_8031E3A8;
-extern float lbl_8031E3AC;
 extern vector3 lbl_8031E3C0;
-extern float lbl_8031E3C4;
 extern float lbl_802A7A40;
 extern float lbl_802A7A50;
 extern float lbl_802A7A9C;
@@ -803,8 +801,8 @@ void CPlayerObject::Setup() {
     AddPublicSetting(static_cast<PublicSettingType>(0x40000));
     CTargetFinder& finder = m_targetFinder;
     finder.m_owner = this;
-    finder.m_maxAngle = m_parameters.fRange * 0.017453292f;
-    finder.m_range = m_parameters.fMaxTargetRadius * m_parameters.fMaxTargetRadius;
+    finder.m_maxAngle = m_parameters.m_target.fRange * 0.017453292f;
+    finder.m_range = m_parameters.m_target.fMaxTargetRadius * m_parameters.m_target.fMaxTargetRadius;
     Initialize__16CInterestManagerFP6CActori7vector2i(&m_interests, this, 1, fPLAYER_INTEREST_FOV, 0);
     unknown14404 = 0;
     unknown14412 = 0;
@@ -1270,7 +1268,7 @@ void CPlayerObject::Update(float time) {
     }
     float fullTime = time;
     if (empty__Q25x_std66list_17safe_ptr_Q25x_std30allocator_17safe_ptr__CFv(&m_inhibitors) != 1) {
-        time *= m_parameters.fInhibitedTimeScale;
+        time *= m_parameters.m_break.fInhibitedTimeScale;
     }
     unknown2100 -= time;
     if (unknown3484 > 0.0f) {
@@ -1334,7 +1332,7 @@ void CPlayerObject::Update(float time) {
     }
     ManageInhibitedState(fullTime);
     if (HasTarget(m_targetFinder.m_best)) {
-        if (unknown2880 > m_parameters.fMaxTimeUntilTargetsCleared) {
+        if (unknown2880 > m_parameters.m_target.fMaxTimeUntilTargetsCleared) {
             m_targetFinder.m_best.Reset();
         } else {
             unknown2880 += time;
@@ -1489,7 +1487,7 @@ void CPlayerObject::AccelerateToDesiredHorizontalVelocity(float elapsed, float s
     int slides = SlidesOnSurface(Ground(this));
     float desired = slides ? 0.0f : m_desiredSpeed;
     float change = desired - current;
-    float acceleration = m_powerup == 2 ? m_parameters.fStoneAccelerateToFullRunTime : m_parameters.fAccelerateToFullRunTime;
+    float acceleration = m_powerup == 2 ? m_parameters.m_stoneAndGlide.fStoneAccelerateToFullRunTime : m_parameters.m_run.fAccelerateToFullRunTime;
     float deceleration = CurrentRateOfDeceleration();
     float rate = change > 0.0f ? deceleration / acceleration : deceleration / CurrentMaxHorizontalVelocity();
     float gain = rate * Min(traction, 1.0f);
@@ -1526,7 +1524,7 @@ float CPlayerObject::CurrentMaxHorizontalVelocity() const {
         }
     }
 
-    float result = m_parameters.fDecelerateFromFullRunTime;
+    float result = m_parameters.m_run.fDecelerateFromFullRunTime;
     if (m_timeSinceLanding < lbl_802A7A50)
     {
         bool bothZero =
@@ -1544,7 +1542,7 @@ float CPlayerObject::CurrentMaxHorizontalVelocity() const {
     {
         float limit = m_horizontalSpeed;
         result = lbl_802A7B0C;
-        float speed = m_parameters.fMaxHVelocityRun;
+        float speed = m_parameters.m_run.fMaxHVelocityRun;
         if (limit > speed)
             result = result * 0.25f;
     }
@@ -1628,7 +1626,7 @@ void CPlayerObject::CalculateUnitForwardAlongGround(int useFacing, const vector3
 
 // 0x8016A490 (424 bytes)
 void CPlayerObject::TurnPlayerWhileMonkeybarClimbing(float dt) {
-    float step = m_parameters.fTurnSpeed * 0.017453292f * dt;
+    float step = m_parameters.m_run.fTurnSpeed * 0.017453292f * dt;
     radian3 rot = m_rotation.Angles();
     float yaw = rot.y;
     float* remaining = &m_yawStep;
@@ -1774,7 +1772,7 @@ extern "C" float fn_8016A95C(CPlayerObject* player) {
     Frame frame;
     frame.scale = player->AirControlSideAttenuation();
     if (player->m_powerup == 2)
-        frame.scale = player->m_parameters.fStoneSideAirContAttenuate;
+        frame.scale = player->m_parameters.m_stoneAndGlide.fStoneSideAirContAttenuate;
 
     int current = ModeOf(player);
     switch (current) {
@@ -1823,9 +1821,9 @@ static inline vector3& Stretch(vector3& v, float target) {
 void CPlayerObject::CalculateGlidingVelocity(float elapsed) {
     float zero = 0.0f;
     if (m_stickY < zero) {
-        m_glideSpeed += -m_stickY * m_parameters.fGlidingForwardAcceleration * elapsed;
+        m_glideSpeed += -m_stickY * m_parameters.m_stoneAndGlide.fGlidingForwardAcceleration * elapsed;
     } else if (m_stickY > zero) {
-        m_glideSpeed -= Abs(m_stickY) * m_parameters.fGlidingForwardAcceleration * elapsed;
+        m_glideSpeed -= Abs(m_stickY) * m_parameters.m_stoneAndGlide.fGlidingForwardAcceleration * elapsed;
     } else if (m_glideSpeed < 10.0f) {
         float speed = m_glideSpeed + elapsed;
         elapsed = speed;
@@ -1833,7 +1831,7 @@ void CPlayerObject::CalculateGlidingVelocity(float elapsed) {
         m_glideSpeed = Min(elapsed, 10.0f);
     }
     m_glideSpeed = Max(m_glideSpeed, zero);
-    m_glideSpeed = Min(m_glideSpeed, m_parameters.fGlidingMaximumForwardSpeed);
+    m_glideSpeed = Min(m_glideSpeed, m_parameters.m_stoneAndGlide.fGlidingMaximumForwardSpeed);
     CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "GFS:%6.3f", 10.0f, 300.0f, m_glideSpeed);
 
     vector3 forward = ForwardInWorld();
@@ -1842,9 +1840,9 @@ void CPlayerObject::CalculateGlidingVelocity(float elapsed) {
 
     CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "Pitch : %6.3f", 10.0f, 320.0f, RotationsOfPlayer(this).x);
     if (RotationsOfPlayer(this).x <= 0.0f) {
-        velocity.y = Min(m_parameters.fGlidingMinFallSpeed, forward.y);
+        velocity.y = Min(m_parameters.m_stoneAndGlide.fGlidingMinFallSpeed, forward.y);
     } else if (m_glideSpeed <= 0.0f) {
-        velocity.y = Max(VelocityOfPlayer(this).y, m_parameters.fGlidingMinFallSpeed);
+        velocity.y = Max(VelocityOfPlayer(this).y, m_parameters.m_stoneAndGlide.fGlidingMinFallSpeed);
     }
     if (m_physics == 0) {
         AddPhysics();
@@ -1854,7 +1852,7 @@ void CPlayerObject::CalculateGlidingVelocity(float elapsed) {
 
 // 0x8016ADB8 (456 bytes)
 void CPlayerObject::CalculateGlidingTurning(float elapsed) {
-    float rate = m_parameters.fGlidingMaxTurnRate;
+    float rate = m_parameters.m_stoneAndGlide.fGlidingMaxTurnRate;
     if (m_stickX != 0.0f) {
         m_yawStep = rate * 0.017453292f * -m_stickX * elapsed;
     } else {
@@ -1865,7 +1863,7 @@ void CPlayerObject::CalculateGlidingTurning(float elapsed) {
     radian3 angles = RotationsOf(this);
     float pitch = x_ModAngle2__Ff(angles.x) * 57.295776f;
     if (pitch > 0.0f) {
-        bank *= 1.0f - pitch / m_parameters.fGlidingMaxPitch;
+        bank *= 1.0f - pitch / m_parameters.m_stoneAndGlide.fGlidingMaxPitch;
     }
     Bank(bank, 0.05f, elapsed);
 }
@@ -1880,16 +1878,16 @@ void CPlayerObject::LandFromGlide() {
     {
         ChangeMode(this, 1);
     }
-    else if (pitch < -(m_parameters.fGlidingMaxPitch * 0.8f))
+    else if (pitch < -(m_parameters.m_stoneAndGlide.fGlidingMaxPitch * 0.8f))
     {
-        if(m_glideSpeed>m_parameters.fGlidingMaximumForwardSpeed*0.85f)ChangeMode(this,0x73);else ChangeMode(this,0x59);
+        if(m_glideSpeed>m_parameters.m_stoneAndGlide.fGlidingMaximumForwardSpeed*0.85f)ChangeMode(this,0x73);else ChangeMode(this,0x59);
     }
     else
     {
         CBasicPhysics* physics = m_physics;
         vector3 velocity = physics != 0 ? physics->m_velocity : CActor::m_ZeroVector;
         velocity.y = 0.0f;
-        float threshold = m_parameters.fGlidingMaximumForwardSpeed * 0.5f;
+        float threshold = m_parameters.m_stoneAndGlide.fGlidingMaximumForwardSpeed * 0.5f;
         float speed = velocity.Length();
         if(speed>threshold) ChangeMode(this,0x59); else ChangeMode(this,1);
     }
@@ -1933,7 +1931,7 @@ void CPlayerObject::CalculateAirborneMovement(float dt, int useStick) {
         speed = CalculateDesiredHorizontalVelocityScale() * topSpeed;
     }
     vector3 velocity = VelocityOf(this);
-    float acceleration = topSpeed / m_parameters.fAirControlAccelerateToMaxTime;
+    float acceleration = topSpeed / m_parameters.m_airControl.fAirControlAccelerateToMaxTime;
     acceleration *= dt;
     velocity.y = 0.0f;
     vector3 direction = m_heading;
@@ -2029,11 +2027,11 @@ void CPlayerObject::IdleAdvance(CActor& actor, float dt) {
         float a = diff;
         if (diff < 0.0f) a = -diff;
         if (a < 0.17453292f) {
-            TurnByYawStep(self, self->m_parameters.fTurnSpeed * 0.017453292f * dt);
+            TurnByYawStep(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * dt);
         } else {
             int target = 228;
             if (x_ModAngle2__Ff(diff) < 0.0f) target = 227;
-            TurnByYawStep(self, self->m_parameters.fTurnSpeed * 0.017453292f * dt);
+            TurnByYawStep(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * dt);
 
             const float shortest = 0.25f;
             const float longest = 0.5f;
@@ -2129,7 +2127,7 @@ void CPlayerObject::SneakAdvance(CActor& actor, float dt) {
     }
 
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, (self->m_parameters.fTurnSpeed * 0.017453292f) * dt);
+    fn_801934FC(self, (self->m_parameters.m_run.fTurnSpeed * 0.017453292f) * dt);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
     float f31 = self->ReduceVelocity(dt);
     self->m_desiredSpeed = self->CalculateDesiredHorizontalVelocityScale();
@@ -2161,7 +2159,7 @@ void CPlayerObject::WalkAdvance(CActor& actor, float dt) {
     }
 
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, (self->m_parameters.fTurnSpeed * 0.017453292f) * dt);
+    fn_801934FC(self, (self->m_parameters.m_run.fTurnSpeed * 0.017453292f) * dt);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
 
     float f31 = self->ReduceVelocity(dt);
@@ -2201,7 +2199,7 @@ void CPlayerObject::JogAdvance(CActor& actor, float dt) {
         self->SetMode(224);
         return;
     }
-    TurnByYawStep(self, self->m_parameters.fTurnSpeed * 0.017453292f * dt);
+    TurnByYawStep(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * dt);
     self->CalculateUnitForwardAlongGround(1, self->m_groundForward);
     float speed = self->ReduceVelocity(dt);
     self->m_desiredSpeed = self->CalculateDesiredHorizontalVelocityScale();
@@ -2240,7 +2238,7 @@ void CPlayerObject::RunAdvance(CActor& actor, float dt) {
         }
         return;
     }
-    TurnByYawStep(self, self->m_parameters.fTurnSpeed * 0.017453292f * dt);
+    TurnByYawStep(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * dt);
     if (!self->unknown2632) {
         self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
     }
@@ -2269,17 +2267,17 @@ void CPlayerObject::StoneRunAdvance(CActor& actor, float elapsed) {
         return;
     }
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, self->m_parameters.fTurnSpeed * 0.017453292f * elapsed);
+    fn_801934FC(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * elapsed);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
     float speed = self->ReduceVelocity(elapsed);
     self->m_desiredSpeed = self->CalculateDesiredHorizontalVelocityScale();
     self->m_desiredSpeed *= self->CurrentRateOfDeceleration();
     self->AccelerateToDesiredHorizontalVelocity(elapsed, speed);
-    if (self->m_desiredSpeed <= self->m_parameters.fMaxHVelocityRun) {
+    if (self->m_desiredSpeed <= self->m_parameters.m_run.fMaxHVelocityRun) {
         self->SetMode(4);
         return;
     }
-    float part = (self->m_desiredSpeed - self->m_parameters.fMaxHVelocityJog) / (self->m_parameters.fMaxHVelocityRun - self->m_parameters.fMaxHVelocityJog) + 0.1f;
+    float part = (self->m_desiredSpeed - self->m_parameters.m_run.fMaxHVelocityJog) / (self->m_parameters.m_run.fMaxHVelocityRun - self->m_parameters.m_run.fMaxHVelocityJog) + 0.1f;
     self->SetAnimationMultiplier(Min(part, 1.0f), 1);
 }
 
@@ -2315,7 +2313,7 @@ void CPlayerObject::SkidAdvance(CActor& actor, float time) {
     fn_801986F0(self, time);
 
     CBasicPhysics* p = self->m_physics;
-    float limit = self->m_parameters.unknown688;
+    float limit = self->m_parameters.m_run.unknown688;
     const vector3* pos = p ? &p->m_velocity : &CActor::m_ZeroVector;
     float len = x_sqrt__Ff(pos->x * pos->x + pos->y * pos->y +
                            pos->z * pos->z);
@@ -2383,7 +2381,7 @@ void CPlayerObject::TurnBodyInFirstPersonMode(float dt) {
         const float faster = 2.8797934f;
         float part;
         if (!m_firstPersonIsOff) {
-            part = Abs(change) / (m_parameters.fYawOffsetMax * 0.017453292f);
+            part = Abs(change) / (m_parameters.m_look.fYawOffsetMax * 0.017453292f);
         } else {
             part = 1.0f;
         }
@@ -2423,14 +2421,14 @@ static inline int IsStickHeld(CPlayerObject* player) {
     return result;
 }
 static inline void Look(CPlayerObject* player, float elapsed) {
-    float yawRate = player->m_parameters.fYawRate;
+    float yawRate = player->m_parameters.m_look.fYawRate;
     if (player->m_stickX == 0.0f) {
         player->m_yawStep = 0.0f;
     } else {
         player->m_yawStep = yawRate * 0.017453292f * -player->m_stickX * elapsed;
     }
     player->m_lookYaw = x_ModAngle2__Ff(player->m_lookYaw + player->m_yawStep);
-    float pitchRate = player->m_parameters.fPitchRate;
+    float pitchRate = player->m_parameters.m_look.fPitchRate;
     if (player->m_stickY == 0.0f) {
         player->m_pitchStep = 0.0f;
     } else {
@@ -2452,7 +2450,7 @@ void CPlayerObject::FirstPersonAdvance(CActor& actor, float elapsed) {
         Look(self, elapsed);
     }
     float most = 1.4835298f;
-    float least = self->m_parameters.fPitchDownMax * 0.017453292f;
+    float least = self->m_parameters.m_look.fPitchDownMax * 0.017453292f;
     if (self->m_lookPitch > most) {
         self->m_lookPitch = most;
     } else if (self->m_lookPitch < least) {
@@ -2526,7 +2524,7 @@ void CPlayerObject::FirstPersonWaterAdvance(CActor& actor, float elapsed) {
     }
     const float forward = -1.0f;
     const float maxPitch = 1.4835298f;
-    float minPitch = self->m_parameters.fPitchDownMax * 0.017453292f;
+    float minPitch = self->m_parameters.m_look.fPitchDownMax * 0.017453292f;
     if (self->m_lookPitch > maxPitch) {
         self->m_lookPitch = maxPitch;
     } else if (self->m_lookPitch < minPitch) {
@@ -2618,7 +2616,7 @@ void CPlayerObject::FlyAdvance(CActor& actor, float time) {
 
     if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(&self->unknown1328, 5) != 0) {
         vector3* vel = EnsureVel(self);
-        float speed = self->m_parameters.fFlyVerticalVelocity;
+        float speed = self->m_parameters.m_fly.fFlyVerticalVelocity;
         float vy;
         if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(&self->unknown1328, 1) != 0) {
             vy = speed * 4.0f;
@@ -2628,7 +2626,7 @@ void CPlayerObject::FlyAdvance(CActor& actor, float time) {
         vel->y = vy;
     } else if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(&self->unknown1328, 6) != 0) {
         vector3* vel = EnsureVel(self);
-        float speed = -self->m_parameters.fFlyVerticalVelocity;
+        float speed = -self->m_parameters.m_fly.fFlyVerticalVelocity;
         float vy;
         if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(&self->unknown1328, 1) != 0) {
             vy = speed * 4.0f;
@@ -2641,7 +2639,7 @@ void CPlayerObject::FlyAdvance(CActor& actor, float time) {
     }
 
     float f1 = self->CalculateDesiredHorizontalVelocityScale();
-    float f31 = f1 * self->m_parameters.fMaxHVelocityFly;
+    float f31 = f1 * self->m_parameters.m_fly.fMaxHVelocityFly;
     if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(&self->unknown1328, 1) != 0) {
         f31 *= 4.0f;
     }
@@ -2654,7 +2652,7 @@ void CPlayerObject::FlyAdvance(CActor& actor, float time) {
         self->m_oldParts |= 2;
         self->m_rotation.EditAngles().y = 0.0f;
 
-        float f0 = self->m_parameters.fMaxHVelocityFly;
+        float f0 = self->m_parameters.m_fly.fMaxHVelocityFly;
         float f13 = self->m_stickX * f0;
         float f12 = self->m_stickY * f0;
         if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(&self->unknown1328, 1) != 0) {
@@ -2740,7 +2738,7 @@ void CPlayerObject::JumpAdvance(CActor& actor, float dt) {
     if ((self->unknown2668 & 32) != 0) {
         self->CalculateDesiredChangeInYawScreenRelative();
 
-        float turnStep = self->m_parameters.fTurnRateWhileJumping * 0.017453292f * dt;
+        float turnStep = self->m_parameters.m_jump.fTurnRateWhileJumping * 0.017453292f * dt;
         CActorMode* modeData = self->m_mode.Get();
         int initialMode = modeData ? modeData->m_current : 0;
 
@@ -2771,7 +2769,7 @@ void CPlayerObject::JumpAdvance(CActor& actor, float dt) {
                 }
                 CBasicPhysics* phys = self->m_physics;
                 vector3* velocity = &phys->m_velocity;
-                velocity->y *= self->m_parameters.fYVelocityScaleJumpButtReleased;
+                velocity->y *= self->m_parameters.m_jump.fYVelocityScaleJumpButtReleased;
             }
         }
 
@@ -2780,7 +2778,7 @@ void CPlayerObject::JumpAdvance(CActor& actor, float dt) {
         if (code != 10) {
             CBasicPhysics* phys = self->m_physics;
             const vector3* vel = phys ? &phys->m_velocity : &CActor::m_ZeroVector;
-            if (vel->y < self->m_parameters.fUpwardSpeedToStartSlowingTransition) {
+            if (vel->y < self->m_parameters.m_jump.fUpwardSpeedToStartSlowingTransition) {
                 if (self->m_animationMode != 172) {
                     CActorMode* mode = self->m_mode.Get();
                     int next;
@@ -2853,12 +2851,12 @@ extern "C" void fn_801979FC(CPlayerObject* self);
 void CPlayerObject::FallAdvance(CActor& actor, float f1) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     float f13 = self->unknown644;
-    float f0 = self->m_parameters.fTimeBeforePanicBegin;
+    float f0 = self->m_parameters.m_landing.fTimeBeforePanicBegin;
 
     if (f13 >= f0) {
         CBasicPhysics* v = self->m_physics;
         const vector3* vec = (v != 0) ? &v->m_velocity : &CActor::m_ZeroVector;
-        if (vec->y < self->m_parameters.fMinFallVelocityToTriggerDamage) {
+        if (vec->y < self->m_parameters.m_landing.fMinFallVelocityToTriggerDamage) {
             int state = self->m_animationMode;
             if (state == 0 || state == 86) {
                 self->m_animationMode = 110;
@@ -2870,7 +2868,7 @@ void CPlayerObject::FallAdvance(CActor& actor, float f1) {
     if (self->m_animationMode == 110) {
         CBasicPhysics* v = self->m_physics;
         const vector3* vec = (v != 0) ? &v->m_velocity : &CActor::m_ZeroVector;
-        if (vec->y > self->m_parameters.fMinFallVelocityToTriggerDamage) {
+        if (vec->y > self->m_parameters.m_landing.fMinFallVelocityToTriggerDamage) {
             self->m_animationMode = 30;
             self->PlayAnyModeAnimationFrom(30);
         }
@@ -2906,7 +2904,7 @@ extern "C" void fn_80117474(float& value, int ticks, float from, float to, float
 // 0x8016DF78 (540 bytes)
 void CPlayerObject::GlideAdvance(CActor& actor, float elapsed) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    float limit = self->m_parameters.fGlidingMaxPitch;
+    float limit = self->m_parameters.m_stoneAndGlide.fGlidingMaxPitch;
     float input = self->m_stickY;
     float negLimit = -limit;
     float target = (negLimit + (limit - negLimit) * ((input + 1.0f) * 0.5f)) * 0.017453292f;
@@ -2927,7 +2925,7 @@ void CPlayerObject::GlideAdvance(CActor& actor, float elapsed) {
         *(int*)&angles.z = src[2];
     }
     float degrees = x_ModAngle2__Ff(angles.x) * 57.295776f;
-    float halfLimit = self->m_parameters.fGlidingMaxPitch * 0.5f;
+    float halfLimit = self->m_parameters.m_stoneAndGlide.fGlidingMaxPitch * 0.5f;
     if (degrees < -halfLimit) {
         if (ModeOf(self) != 34) self->SetMode(34);
     } else if (degrees > halfLimit) {
@@ -2943,8 +2941,8 @@ void CPlayerObject::LongJumpSetup(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     vector3& velocity = PhysicsOf(self)->m_velocity;
     vector3 forward = self->ForwardInWorld();
-    velocity += forward * (self->m_parameters.fLongJumpInitialZVelocity - velocity.Dot(forward));
-    PhysicsOf(self)->m_velocity.y = self->m_parameters.fLongJumpInitialYVelocity;
+    velocity += forward * (self->m_parameters.m_jump.fLongJumpInitialZVelocity - velocity.Dot(forward));
+    PhysicsOf(self)->m_velocity.y = self->m_parameters.m_jump.fLongJumpInitialYVelocity;
     self->unknown2668 = 13;
     if (!IsStickCentered(self)) {
         self->CalculateDesiredChangeInYawScreenRelative();
@@ -2973,9 +2971,9 @@ void CPlayerObject::LedgePullupAdvance(CActor& actor, float) {
     if (ModeTime(self) > 0.2f && self->m_blockingTouches != 0) {
         self->SetMode(30);
         vector3 velocity = self->ForwardInWorld();
-        velocity.x = -velocity.x * self->m_parameters.unknown1076.x;
-        velocity.y = self->m_parameters.unknown1076.y;
-        velocity.z = -velocity.z * self->m_parameters.unknown1076.z;
+        velocity.x = -velocity.x * self->m_parameters.m_slow.unknown1076.x;
+        velocity.y = self->m_parameters.m_slow.unknown1076.y;
+        velocity.z = -velocity.z * self->m_parameters.m_slow.unknown1076.z;
         PhysicsOf(self)->m_velocity = velocity;
     } else if (self->unknown2612) {
         if (IsPressed(self, 7)) {
@@ -2989,9 +2987,9 @@ void CPlayerObject::LedgePullupAdvance(CActor& actor, float) {
 // 0x8016E6B8 (336 bytes)
 void CPlayerObject::GroundBlastAdvance(CActor& actor, float elapsed) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    if (ModeTime(self) < self->m_parameters.unknown872) {
-        float horizontal = self->m_parameters.fGroundBlastHorzVelocityScale;
-        float vertical = self->m_parameters.fGroundBlastYVelocityScale;
+    if (ModeTime(self) < self->m_parameters.m_attack.unknown872) {
+        float horizontal = self->m_parameters.m_attack.fGroundBlastHorzVelocityScale;
+        float vertical = self->m_parameters.m_attack.fGroundBlastYVelocityScale;
         int ticks = static_cast<int>(elapsed / lbl_8026D6B8);
         for (int i = 0; i < ticks; i++) {
             horizontal *= horizontal;
@@ -3041,7 +3039,7 @@ void CPlayerObject::PunchAttackSetup(CActor& actor) {
         TurnByYawStep(self, 0.0f);
     } else {
         self->CalculateDesiredChangeInYawScreenRelative();
-        TurnByYawStep(self, self->m_parameters.fMaxTurnBetweenSlashes * 0.017453292f);
+        TurnByYawStep(self, self->m_parameters.m_attack.fMaxTurnBetweenSlashes * 0.017453292f);
     }
     self->m_yawStep = 0.0f;
     self->SetStepping(1, fPLAYER_MAX_STEP_HEIGHT, fPLAYER_MAX_STEP_HEIGHT);
@@ -3060,13 +3058,13 @@ void CPlayerObject::PunchAttackAdvance(CActor& actor, float elapsed) {
         switch (CurrentMode(self)) {
         case 57:
         default:
-            wait = self->m_parameters.fSlash1NoCancelTime + wait;
+            wait = self->m_parameters.m_attack.fSlash1NoCancelTime + wait;
             break;
         case 58:
-            wait = self->m_parameters.fSlash2NoCancelTime + wait;
+            wait = self->m_parameters.m_attack.fSlash2NoCancelTime + wait;
             break;
         case 59:
-            wait = self->m_parameters.fSlash3NoCancelTime;
+            wait = self->m_parameters.m_attack.fSlash3NoCancelTime;
             break;
         }
         if (ModeTime(self) > wait && !IsStickCentered(self)) {
@@ -3094,7 +3092,7 @@ void CPlayerObject::FuryAttackAdvance(CActor& actor, float dt) {
         return;
     }
 
-    if (self->unknown2656 > self->m_parameters.fFuryButtonTimeout || self->m_furyPunches >= *reinterpret_cast<const int*>(&self->m_parameters.fFuryMaxPunches)) {
+    if (self->unknown2656 > self->m_parameters.m_attack.fFuryButtonTimeout || self->m_furyPunches >= self->m_parameters.m_attack.fFuryMaxPunches) {
         self->m_furyEnds = 1;
     }
 
@@ -3149,7 +3147,7 @@ void CPlayerObject::FuryAttackAdvance(CActor& actor, float dt) {
         anim = 222;
     }
     self->PlayAnyModeAnimationFrom(anim);
-    self->m_furyTimer = self->m_parameters.fFuryPunchEndHoldTime;
+    self->m_furyTimer = self->m_parameters.m_attack.fFuryPunchEndHoldTime;
     self->m_furyPunches += 1;
 }
 
@@ -3157,14 +3155,14 @@ void CPlayerObject::FuryAttackAdvance(CActor& actor, float dt) {
 void CPlayerObject::Punch3AltChargeHoldAdvance(CActor& actor, float) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     if (!IsPressed(self, 1)) {
-        if (ModeTime(self) < self->m_parameters.fPunch3AltMinChargeTime) {
+        if (ModeTime(self) < self->m_parameters.m_attack.fPunch3AltMinChargeTime) {
             self->SetMode(60);
         } else {
             self->SetMode(213);
         }
-    } else if (ModeTime(self) > self->m_parameters.fPunch3AltMaxChargeTime) {
+    } else if (ModeTime(self) > self->m_parameters.m_attack.fPunch3AltMaxChargeTime) {
         self->SetMode(213);
-    } else if (self->unknown1384[3] == 0 && ModeTime(self) >= self->m_parameters.fPunch3AltMinChargeTime) {
+    } else if (self->unknown1384[3] == 0 && ModeTime(self) >= self->m_parameters.m_attack.fPunch3AltMinChargeTime) {
         static const char* LINK_NAME = "Punch3AltFullCharge";
         self->HandleCause(6, self, LINK_NAME);
         self->unknown1384[3] = 1;
@@ -3176,11 +3174,11 @@ void CPlayerObject::DashUppercutAdvance(CActor& actor, float) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     vector3 velocity = VelocityOf(self);
     velocity.y = 0.0f;
-    if (ModeTime(self) > self->m_parameters.fDashUCInitialAccTime) {
+    if (ModeTime(self) > self->m_parameters.m_attack.fDashUCInitialAccTime) {
         if (self->unknown3460[1] == -1.0f) {
             self->unknown3460[1] = velocity.Length();
         }
-        float rest = 1.0f - Clamp((ModeTime(self) - self->m_parameters.fDashUCInitialAccTime) / self->m_parameters.fDashUCDecelTime, 0.0f, 1.0f);
+        float rest = 1.0f - Clamp((ModeTime(self) - self->m_parameters.m_attack.fDashUCInitialAccTime) / self->m_parameters.m_attack.fDashUCDecelTime, 0.0f, 1.0f);
         float speed = self->unknown3460[1] * (rest * rest);
         vector3 forward = self->ForwardInWorld();
         float scale = forward.Length();
@@ -3194,8 +3192,8 @@ void CPlayerObject::DashUppercutAdvance(CActor& actor, float) {
         forward.z *= scale;
         SetVelocity(self, forward);
     } else {
-        float part = ModeTime(self) / self->m_parameters.fDashUCInitialAccTime;
-        float speed = self->unknown3460[0] + part * part * (self->m_parameters.fDashUCInitialForward - self->unknown3460[0]);
+        float part = ModeTime(self) / self->m_parameters.m_attack.fDashUCInitialAccTime;
+        float speed = self->unknown3460[0] + part * part * (self->m_parameters.m_attack.fDashUCInitialForward - self->unknown3460[0]);
         vector3 forward = self->ForwardInWorld();
         float scale = forward.Length();
         if (scale > 0.0f) {
@@ -3258,7 +3256,7 @@ static inline void AddForce(CBasicPhysics* physics, const vector3& force) { phys
 void CPlayerObject::WaterSurfaceIdleAdvance(CActor& actor, float elapsed) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     self->CalculateDesiredChangeInYawScreenRelative();
-    TurnByYawStep(self, self->m_parameters.fSurfaceTurnSpeed * 0.017453292f * elapsed);
+    TurnByYawStep(self, self->m_parameters.m_swim.fSurfaceTurnSpeed * 0.017453292f * elapsed);
     if (self->m_yawStep != 0.0f) {
         if (self->m_animationMode != 64) {
             self->m_animationMode = 64;
@@ -3324,7 +3322,7 @@ void CPlayerObject::WaterSurfaceSwimAdvance(CActor& actor, float dt) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     self->CalculateDesiredChangeInYawScreenRelative();
 
-    float turnStep = self->m_parameters.fSurfaceTurnSpeed * 0.017453292f * dt;
+    float turnStep = self->m_parameters.m_swim.fSurfaceTurnSpeed * 0.017453292f * dt;
     ApplyTurn(self, turnStep);
     self->UpdateSwimStrokes(dt);
 
@@ -3372,13 +3370,13 @@ static inline void BlendPitch(CPlayerObject* self, float pitch, float dt) {
     float current = rotations.x;
     float x = current;
     bool suited = self->m_powerup == 3;
-    float low = self->m_parameters.fUnderwaterPitchBlend;
+    float low = self->m_parameters.m_swim.fUnderwaterPitchBlend;
     if (suited) {
-        low = self->m_parameters.fPowerupUnderwaterPitchBlend;
+        low = self->m_parameters.m_swim.fPowerupUnderwaterPitchBlend;
     }
-    float high = self->m_parameters.fUnderwaterMaxPitchBlend;
+    float high = self->m_parameters.m_swim.fUnderwaterMaxPitchBlend;
     if (suited) {
-        high = self->m_parameters.fPowerupUnderwaterMaxPitchBlend;
+        high = self->m_parameters.m_swim.fPowerupUnderwaterMaxPitchBlend;
     }
     float range = high - low;
     range = low + range * self->SwimForceScale();
@@ -3405,7 +3403,7 @@ void CPlayerObject::UnderwaterIdleAdvance(CActor& actor, float dt) {
         self->m_yawStep = 0.0f;
     }
     TurnByYawStep(self, 0.0f);
-    self->Bank(self->m_parameters.fUnderwaterTurnMaxBank, 0.03f, dt);
+    self->Bank(self->m_parameters.m_swim.fUnderwaterTurnMaxBank, 0.03f, dt);
     if (fn_80196C74(self) && ModeTime(self) > 0.5f) {
         radian3 rotations = RotationsOf(self);
         rotations.x = 0.0f;
@@ -3421,7 +3419,7 @@ void CPlayerObject::UnderwaterIdleAdvance(CActor& actor, float dt) {
     }
     if (!self->GoFromSwimmingToStanding()) {
         float speed = VelocityOf(self).Length();
-        self->SetAnimationMultiplier(Min(speed / self->m_parameters.fMaxHVelocityUnderwaterSwim + 0.4f, 1.0f), 1);
+        self->SetAnimationMultiplier(Min(speed / self->m_parameters.m_swim.fMaxHVelocityUnderwaterSwim + 0.4f, 1.0f), 1);
     }
 }
 
@@ -3461,7 +3459,7 @@ void CPlayerObject::UnderwaterSwimAdvance(CActor& actor, float dt) {
         self->m_yawStep = 0.0f;
     }
     TurnByYawStep(self, 0.0f);
-    self->Bank(self->m_parameters.fUnderwaterTurnMaxBank, 0.03f, dt);
+    self->Bank(self->m_parameters.m_swim.fUnderwaterTurnMaxBank, 0.03f, dt);
     self->UpdateSwimForce();
     if (self->m_swimForce != 0.0f) {
         CBasicPhysics* physics = self->m_physics;
@@ -3502,7 +3500,7 @@ void CPlayerObject::WaterBurstLeapSetup(CActor& actor) {
 
     if (self->m_physics == 0)
         self->AddPhysics();
-    self->m_physics->m_velocity.y = self->m_parameters.fWaterBurstLeapInitialYVelocity * mult;
+    self->m_physics->m_velocity.y = self->m_parameters.m_swim.fWaterBurstLeapInitialYVelocity * mult;
     LockAirControl(self, 0.25f);
 
     CFloatingPhysics* fp = self->m_floatingPhysics.Get();
@@ -3520,7 +3518,7 @@ void CPlayerObject::WaterBurstLeapSetup(CActor& actor) {
         *(int*)&rot.z = src[2];
     }
 
-    int steep = (rot.x > self->m_parameters.fBurstLeapNoHorzVelocityPitch * 0.017453292f);
+    int steep = (rot.x > self->m_parameters.m_swim.fBurstLeapNoHorzVelocityPitch * 0.017453292f);
     if (steep != 0) {
         CBasicPhysics* phys = self->m_physics;
         const vector3* vel = (phys != 0) ? &phys->m_velocity : &CActor::m_ZeroVector;
@@ -4011,8 +4009,8 @@ void CPlayerObject::PoleSitLeapSetup(CActor& actor) {
     self->CalculateDesiredChangeInYawScreenRelative();
     TurnByYawStep(self, 0.0f);
     direction.x = 0.0f;
-    direction.y = self->m_parameters.fPoleSitLeapInitialYVelocity;
-    direction.z = -self->m_parameters.fPoleSitLeapInitialZVelocity;
+    direction.y = self->m_parameters.m_poleLeap.fPoleSitLeapInitialYVelocity;
+    direction.z = -self->m_parameters.m_poleLeap.fPoleSitLeapInitialZVelocity;
     direction.z *= self->CalculateDesiredHorizontalVelocityScale();
     vector3& velocity = PhysicsOf(self)->m_velocity;
     velocity = self->WorldDirection(direction);
@@ -4024,7 +4022,7 @@ void CPlayerObject::PoleSitLeapSetup(CActor& actor) {
 void CPlayerObject::WallJumpFallAdvance(CActor& actor, float elapsed) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     self->CalculateDesiredChangeInYawScreenRelative();
-    TurnByYawStep(self, self->m_parameters.fTurnRateWhileJumping * 0.017453292f * elapsed);
+    TurnByYawStep(self, self->m_parameters.m_jump.fTurnRateWhileJumping * 0.017453292f * elapsed);
     if (self->unknown2824 == 0.0f) {
         vector3 velocity = VelocityOf(self);
     velocity.y = 0.0f;
@@ -4042,13 +4040,13 @@ void CPlayerObject::FlareKickSetup(CActor& actor) {
     float speed;
     switch (ModeOf(self)) {
     case 91:
-        speed = self->m_parameters.fFlareKickInitialYVelocity;
+        speed = self->m_parameters.m_attack.fFlareKickInitialYVelocity;
         break;
     case 211:
         speed = 10.0f;
         break;
     default:
-        speed = self->m_parameters.fFlareKickInitialYVelocity;
+        speed = self->m_parameters.m_attack.fFlareKickInitialYVelocity;
         break;
     }
     PhysicsOf(self)->m_velocity = vector3(0.0f, speed, 0.0f);
@@ -4115,13 +4113,13 @@ void CPlayerObject::IdleCarryingActorAdvance(CActor& actor, float dt) {
     }
 
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, self->m_parameters.fTurnSpeed * 0.017453292f * dt);
+    fn_801934FC(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * dt);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
     float a = self->ReduceVelocity(dt);
     self->m_desiredSpeed = self->CalculateDesiredHorizontalVelocityScale();
     self->m_desiredSpeed *= self->CurrentRateOfDeceleration();
     self->AccelerateToDesiredHorizontalVelocity(dt, a);
-    if (self->m_desiredSpeed > self->m_parameters.unknown1112) {
+    if (self->m_desiredSpeed > self->m_parameters.m_carry.unknown1112) {
         self->SetMode(9);
     }
     if (self->unknown2124 == 0) {
@@ -4141,7 +4139,7 @@ void CPlayerObject::WalkCarryingActorAdvance(CActor& actor, float dt) {
     }
 
     self->CalculateDesiredChangeInYawScreenRelative();
-    fn_801934FC(self, (self->m_parameters.fTurnSpeed * 0.017453292f) * dt);
+    fn_801934FC(self, (self->m_parameters.m_run.fTurnSpeed * 0.017453292f) * dt);
     self->CalculateUnitForwardAlongGround(0, self->m_groundForward);
     float f31 = self->ReduceVelocity(dt);
     self->m_desiredSpeed = self->CalculateDesiredHorizontalVelocityScale();
@@ -4154,13 +4152,13 @@ void CPlayerObject::WalkCarryingActorAdvance(CActor& actor, float dt) {
     }
 
     float speed = self->m_desiredSpeed;
-    float minSpeed = self->m_parameters.unknown1112;
+    float minSpeed = self->m_parameters.m_carry.unknown1112;
     if (speed < minSpeed) {
         self->SetMode(8);
         return;
     }
 
-    float ratio = (speed - minSpeed) / (self->m_parameters.fMaxHVelocityWalkingCarryingActor - minSpeed);
+    float ratio = (speed - minSpeed) / (self->m_parameters.m_carry.fMaxHVelocityWalkingCarryingActor - minSpeed);
     float mult = Min(ratio, 1.0f);
     ((CActor*)self)->SetAnimationMultiplier(mult, 1);
     self->SetCarriedActorPositionRotation();
@@ -4351,8 +4349,8 @@ void CPlayerObject::SetupFireBounce() {
 
     vector3 pos;
     vector3* p_pos = &pos;
-    float f30 = x_frand__Fff(m_parameters.fMinInitVerticalSpeed, m_parameters.fMaxInitVerticalSpeed);
-    float f31 = x_frand__Fff(m_parameters.fMinInitHorizontalSpeed, m_parameters.fMaxInitHorizontalSpeed);
+    float f30 = x_frand__Fff(m_parameters.m_throw.fMinInitVerticalSpeed, m_parameters.m_throw.fMaxInitVerticalSpeed);
+    float f31 = x_frand__Fff(m_parameters.m_throw.fMinInitHorizontalSpeed, m_parameters.m_throw.fMaxInitHorizontalSpeed);
     float rand_angle = x_frand__Fff(0.0f, 6.2831855f);
     float zero_val = 0.0f;
     float angles_0, angles_1;
@@ -4412,7 +4410,7 @@ static inline void UnlockMode(CActor* actor) {
 // 0x80172B90 (280 bytes)
 void CPlayerObject::ShockedAdvance(CActor& actor, float) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    if (ModeTime(self) > self->m_parameters.fShockedTime) {
+    if (ModeTime(self) > self->m_parameters.m_shock.fShockedTime) {
         int isDead = 0;
         if (self->m_health.Get() == 0 || self->m_health->m_health <= 0.0f) {
             isDead = 1;
@@ -4454,7 +4452,7 @@ void CPlayerObject::SumoGrabAdvance(CActor& actor, float time) {
     self->UpdateInhibitorBreakValue(time, 0);
 
     float f13 = self->m_inhibitorBreakValue;
-    float f12 = self->m_parameters.fBreakValue;
+    float f12 = self->m_parameters.m_break.fBreakValue;
     float f0 = 1.0f - (f13 / f12);
     int val = (int)(f0 * 100.0f);
 
@@ -4462,7 +4460,7 @@ void CPlayerObject::SumoGrabAdvance(CActor& actor, float time) {
     int item = self->unknown2804;
     SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, item, val, 0, 0, 1, 0);
 
-    if (self->m_inhibitorBreakValue > self->m_parameters.fBreakValue || holder.m_target == 0) {
+    if (self->m_inhibitorBreakValue > self->m_parameters.m_break.fBreakValue || holder.m_target == 0) {
         SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, self->unknown2804, -10, 0, 0, 1, 0);
 
         bool hasPtr = holder.m_target != 0;
@@ -4483,10 +4481,10 @@ void CPlayerObject::DangleAdvance(CActor& actor, float time) {
         return;
 
     self->UpdateInhibitorBreakValue(time, 0);
-    int pct = (int)((1.0f - (self->m_inhibitorBreakValue / self->m_parameters.fBreakValue)) * 100.0f);
+    int pct = (int)((1.0f - (self->m_inhibitorBreakValue / self->m_parameters.m_break.fBreakValue)) * 100.0f);
     SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, self->unknown2804, pct, 0, 0, 1, 0);
 
-    if (self->m_inhibitorBreakValue > self->m_parameters.fBreakValueToBeginShakeMode) {
+    if (self->m_inhibitorBreakValue > self->m_parameters.m_break.fBreakValueToBeginShakeMode) {
         if (self->m_animationMode != 55) {
             self->PlayAnyModeAnimationFrom(55);
             self->m_animationMode = 55;
@@ -4499,7 +4497,7 @@ void CPlayerObject::DangleAdvance(CActor& actor, float time) {
     }
 
     const ActorRef& holder = self->unknown2788;
-    if (self->m_inhibitorBreakValue > self->m_parameters.fBreakValue || holder.m_target == 0) {
+    if (self->m_inhibitorBreakValue > self->m_parameters.m_break.fBreakValue || holder.m_target == 0) {
         SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, self->unknown2804, -10, 0, 0, 1, 0);
         if (HasTarget(self->unknown2788)) {
             self->unknown2788->HandleMessage(self, 8, 0, 0);
@@ -4593,9 +4591,9 @@ extern "C" int fn_801733D8(CPlayerObject* self, const CCollision& wall) {
         vector3 facing = self->m_heading;
         Normalize(facing);
         float angle = x_acos__Ff(facing.Dot(into));
-        if (Abs(angle) < self->m_parameters.unknown1316[0] * 0.017453292f) {
+        if (Abs(angle) < self->m_parameters.m_last.unknown1316[0] * 0.017453292f) {
             state = 230;
-        } else if (Abs(angle) <= self->m_parameters.unknown1316[1] * 0.017453292f) {
+        } else if (Abs(angle) <= self->m_parameters.m_last.unknown1316[1] * 0.017453292f) {
             state = self->m_heading.Dot(self->RightwardInWorld()) < 0.0f ? 231 : 232;
         }
     }
@@ -4699,7 +4697,7 @@ void CPlayerObject::WallSneakMoveAdvance(CActor& actor, float elapsed) {
     }
     float yaw = Yaw(self->m_wall.m_contact.m_normal) + 3.1415927f;
     self->m_yawStep = x_ModAngle2__Ff(yaw - RotationsOf(self).y);
-    TurnByYawStep(self, self->m_parameters.fTurnSpeed * 0.017453292f * elapsed);
+    TurnByYawStep(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * elapsed);
     int mode = fn_801733D8(self, self->m_wall);
     if (mode != ModeOf(self)) {
         self->SetMode(mode);
@@ -5360,7 +5358,7 @@ void CPlayerObject::HandleFlinch(const vector3& source) {
     Normalize(direction);
     bool fromBehind = ForwardInWorld().Dot(direction) > 0.0f;
     SetToZero(EditVelocity(this));
-    vector3 push = direction * m_parameters.fFlinchInitialZVelocity;
+    vector3 push = direction * m_parameters.m_flinch.fFlinchInitialZVelocity;
     int mode;
     if (fromBehind) {
         radian3 rotations = RotationsOf(this);
@@ -5373,7 +5371,7 @@ void CPlayerObject::HandleFlinch(const vector3& source) {
         SetRotations(rotations);
         mode = 106;
     }
-    SetVelocityOverride(push, m_parameters.fFlinchTimeToDecelerate, 1);
+    SetVelocityOverride(push, m_parameters.m_flinch.fFlinchTimeToDecelerate, 1);
     m_pole = 0;
     unknown2708 = 0.5f;
     SetMode(mode);
@@ -5629,7 +5627,7 @@ int CPlayerObject::AttemptToHandleCrouchButtonPress() {
             if (m_powerup == 2) {
                 break;
             }
-            if (TimeOfMode(this) <= m_parameters.fSuppressGroundPoundTime) {
+            if (TimeOfMode(this) <= m_parameters.m_jump.fSuppressGroundPoundTime) {
                 int mode = 85;
                 vector3 velocity = VelocityOf(this);
                 velocity.y = 0.0f;
@@ -5648,7 +5646,7 @@ int CPlayerObject::AttemptToHandleCrouchButtonPress() {
             }
             break;
         case 91:
-            if (TimeOfMode(this) > m_parameters.unknown884 && fn_801982B8(this)) {
+            if (TimeOfMode(this) > m_parameters.m_attack.unknown884 && fn_801982B8(this)) {
                 SetMode(56);
             }
             break;
@@ -5928,7 +5926,7 @@ extern "C" void fn_80178398(CPlayerObject* self, CWaterForce& force, float elaps
     force.m_time += elapsed;
     switch (force.m_state) {
     case 1: {
-        float most = self->m_parameters.fMaxWaterSurfaceSwimForce;
+        float most = self->m_parameters.m_swim.fMaxWaterSurfaceSwimForce;
         const float& growTime = Value(growTimeValue);
         const float& threshold = Value(thresholdValue);
         float pressure = Measure__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(&self->unknown1328, 11);
@@ -6079,9 +6077,9 @@ float CPlayerObject::UpdateSwimForce() {
         input -= deadZone;
         input *= full / (full - deadZone);
         int mode = m_powerup;
-        maximum = m_parameters.fMaxUnderwaterSwimForce;
+        maximum = m_parameters.m_swim.fMaxUnderwaterSwimForce;
         if (mode == 3)
-            maximum = m_parameters.fPowerupMaxUnderwaterSwimForce;
+            maximum = m_parameters.m_swim.fPowerupMaxUnderwaterSwimForce;
 
         desired = Min(full, input * input * 2.0f) * maximum;
     }
@@ -6171,7 +6169,7 @@ int CPlayerObject::CheckForLeapingFromWaterToShore(const CCollision& collision) 
     vector3* v = &back;
     float dot = back.x * collision.m_contact.m_normal.x + v->y * n->y + v->z * n->z;
     float angle = x_acos__Ff(dot);
-    if (!(1.5707964f - angle < m_parameters.unknown976[0] * 0.017453292f)) {
+    if (!(1.5707964f - angle < m_parameters.m_swim.unknown976[0] * 0.017453292f)) {
         vector3 dir;
         vector3* d = &dir;
         dir.x = 0.0f;
@@ -6545,7 +6543,7 @@ extern "C" int fn_8017A3E4(CPlayerObject* self) {
             self->SetMode(10);
         } else if (self->unknown14404) {
             self->SetMode(31);
-        } else if (self->m_timeSinceLanding < self->m_parameters.fDoubleJumpTimeThresholdTime && self->m_powerup != 2) {
+        } else if (self->m_timeSinceLanding < self->m_parameters.m_jump.fDoubleJumpTimeThresholdTime && self->m_powerup != 2) {
             self->SetMode(29);
         } else {
             self->SetMode(28);
@@ -6573,7 +6571,7 @@ extern "C" int fn_8017A524(CPlayerObject* self) {
             self->SetMode(10);
         } else if (self->unknown14404) {
             self->SetMode(31);
-        } else if (self->m_timeSinceLanding < self->m_parameters.fDoubleJumpTimeThresholdTime && self->m_powerup != 2) {
+        } else if (self->m_timeSinceLanding < self->m_parameters.m_jump.fDoubleJumpTimeThresholdTime && self->m_powerup != 2) {
             self->SetMode(29);
         } else {
             self->SetMode(28);
@@ -6589,9 +6587,9 @@ int CPlayerObject::GroundClearanceToGlide() {
     vector3 a;
     const float zero = 0.0f;
     a.x = zero;
-    a.y = -m_parameters.fGlidingMinGroundClearance;
+    a.y = -m_parameters.m_stoneAndGlide.fGlidingMinGroundClearance;
     vector3* pa = &a;
-        float f12 = lbl_8031E3AC;
+        float f12 = lbl_8031E3A8.y;
     const float* pDir = &m_position.x;
     CCollision* pCol = &col;
     pa->z = zero;
@@ -6689,12 +6687,12 @@ void CPlayerObject::LandFromFallMode() {
     if ((Flags__6CLevelCFv(cam) & 16) == 0) {
         float v644 = unknown644;
         double v644_d = v644;
-        float v800 = m_parameters.fTimeToProduceHardLanding;
+        float v800 = m_parameters.m_landing.fTimeToProduceHardLanding;
         if (v644 >= v800) {
             CActorMode* obj324 = m_mode.Get();
             int code324 = obj324 ? obj324->m_current : 0;
             if (code324 != 92) {
-                set114(state, v644_d, m_parameters.fTimeToProduceSplatLanding);
+                set114(state, v644_d, m_parameters.m_landing.fTimeToProduceSplatLanding);
             } else {
                 state = 115;
             }
@@ -6721,15 +6719,15 @@ void CPlayerObject::LandFromFallMode() {
             state = 25;
         } else {
             float spd = CalculateDesiredHorizontalVelocityScale() * CurrentRateOfDeceleration();
-            if (!(spd < m_parameters.unknown656)) {
-                if (spd < m_parameters.fMaxHVelocitySneak) {
+            if (!(spd < m_parameters.m_run.unknown656)) {
+                if (spd < m_parameters.m_run.fMaxHVelocitySneak) {
                     state = 2;
-                } else if (spd < m_parameters.fMaxHVelocityWalk) {
+                } else if (spd < m_parameters.m_run.fMaxHVelocityWalk) {
                     state = 3;
-                } else if (spd < m_parameters.fMaxHVelocityJog) {
+                } else if (spd < m_parameters.m_run.fMaxHVelocityJog) {
                     state = 4;
                 } else if (m_powerup == 2) {
-                    if (spd > m_parameters.fMaxHVelocityRun) {
+                    if (spd > m_parameters.m_run.fMaxHVelocityRun) {
                         state = 36;
                     }
                 } else {
@@ -6764,7 +6762,7 @@ static inline const vector3& PositionOf(const CCollision* part) { return part->m
 int CPlayerObject::CheckForFeetHangingOverEdge(const CCollision& collision) const {
     float height = PositionOf(this).y - PositionOf(&collision).y;
     if (collision.m_targetEdge >= 0) {
-        if (height > Abs(lbl_8031E3AC)) {
+        if (height > Abs(lbl_8031E3A8.y)) {
             vector3 difference = collision.m_contact.m_touchPoint;
             difference -= m_position;
             difference.y = 0.0f;
@@ -6862,7 +6860,7 @@ int CPlayerObject::CheckForGroundJustBelowFeet(CCollision& collision) {
             bool steep = IsSteep(ground.FaceNormal());
             if (!steep) {
                 vector3 position = SourcePosition__10CCollisionCFv(&ground);
-                position.y += Abs(lbl_8031E3AC);
+                position.y += Abs(lbl_8031E3A8.y);
                 SetPosition(position);
                 collision = ground;
                 found = 1;
@@ -6892,7 +6890,7 @@ int CPlayerObject::WallInFrontOfPlayer(const CCollision& col) const {
     CCollision hit;
     const vector3& pos = m_position;
     vector3 start = pos;
-    float val = Abs(lbl_8031E3AC);
+    float val = Abs(lbl_8031E3A8.y);
     float radius = fPLAYER_COLL_SPHERE_FEET_RADIUS;
     start.y = (start.y - (val + radius)) + (fPLAYER_MAX_STEP_HEIGHT + 0.05f);
 
@@ -7010,7 +7008,7 @@ int CPlayerObject::HandleFootSphereCollision(const CCollision& collision, float 
     if (ModeOf(this) == 33 || ModeOf(this) == 34 || ModeOf(this) == 35) {
         ZeroPitchAndRoll();
         vector3 position = collision.m_contact.m_touchPoint;
-        position.y += Abs(lbl_8031E3AC) + fPLAYER_COLL_SPHERE_FEET_RADIUS;
+        position.y += Abs(lbl_8031E3A8.y) + fPLAYER_COLL_SPHERE_FEET_RADIUS;
         SetPosition(position);
         SetMode(129);
         m_powerup = 0;
@@ -7105,7 +7103,7 @@ int CPlayerObject::HandleFootSphereCollision(const CCollision& collision, float 
         stops = 0;
     }
 #endif
-    if (unknown2124 && unknown644 > 0.0f && IsVulnerable(this) && unknown14444.y < m_parameters.fMinFallVelocityToTriggerDamage && unknown644 >= 1.0f) {
+    if (unknown2124 && unknown644 > 0.0f && IsVulnerable(this) && unknown14444.y < m_parameters.m_landing.fMinFallVelocityToTriggerDamage && unknown644 >= 1.0f) {
         TakeHeat(this, Overheat(unknown644));
     }
     return stops;
@@ -7289,11 +7287,11 @@ int CPlayerObject::ShouldGrabWall(const CCollision& col, const CActor& other) co
 
     if (HasCategory(&other, 0x20)
         || unknown2124 != 0
-        || (InFallingMode() && ModeTime(this) > m_parameters.unknown748)
+        || (InFallingMode() && ModeTime(this) > m_parameters.m_jump.unknown748)
         || IsStickCentered(this)
-        || velocity.Length() < m_parameters.fWallJumpMinVelocityToExecute
+        || velocity.Length() < m_parameters.m_jump.fWallJumpMinVelocityToExecute
         || IsCarrying(this)
-        || Abs(VelocityOf(this).y) > m_parameters.fWallJumpMaxYVelocity
+        || Abs(VelocityOf(this).y) > m_parameters.m_jump.fWallJumpMaxYVelocity
         || Abs(col.FaceNormal().y) < fPLAYER_MIN_GRAB_WALL_SLOPE_NORMAL_Y
         || !CanInteract(const_cast<CPlayerObject*>(this), const_cast<CActor*>(&other))
         || unknown2464 <= 9
@@ -7314,7 +7312,7 @@ int CPlayerObject::ShouldGrabWall(const CCollision& col, const CActor& other) co
     if (velocity.Dot(normal) >= 0.0f) {
         return 0;
     }
-    float angle = m_parameters.fWallJumpMaxAllowedAngleFromWallNormal * 0.017453292f;
+    float angle = m_parameters.m_jump.fWallJumpMaxAllowedAngleFromWallNormal * 0.017453292f;
     if (!PlayerFacingWall(normal, angle)) {
         return 0;
     }
@@ -7351,11 +7349,11 @@ int CPlayerObject::ShouldGoToWallSneak(CCollision& collision, const CActor& othe
         (HasCategory(&other, 2) || HasCategory(&other, 256)) && !HasOtherKind(&other, 4) && unknown1980 == 0) {
         if (PlayerFacingWall(Normal(&collision), 0.17453292f)) {
             vector3 start = PositionOf(this);
-            start.y += lbl_8031E3C4;
+            start.y += lbl_8031E3C0.y;
             vector3 forward = ForwardInWorld();
             Resize(forward, 0.75f);
             if (FindWall(this, collision, start, forward, 0.0f)) {
-                if (PlayerFacingWall(Normal(&collision), m_parameters.unknown1316[1] * 0.017453292f)) {
+                if (PlayerFacingWall(Normal(&collision), m_parameters.m_last.unknown1316[1] * 0.017453292f)) {
                     result = true;
                 }
             }
@@ -7393,11 +7391,11 @@ int CPlayerObject::ShouldDoWallKnockback(const CCollision& col, const CActor& ot
 
     int success = 0;
     if (polyOk) {
-        float angleLimit = m_parameters.fWallFacingAngle * 0.017453292f;
+        float angleLimit = m_parameters.m_wall.fWallFacingAngle * 0.017453292f;
         if (PlayerFacingWall(col.m_contact.m_normal, angleLimit)) {
             const vector3& vel = VelocityOf(this);
             float speed = x_sqrt__Ff(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
-            if (speed >= m_parameters.fMinVelocity && unknown2464 > 10) {
+            if (speed >= m_parameters.m_wall.fMinVelocity && unknown2464 > 10) {
                 int canInteract = 0;
                 if (IsCollidable(&other)
                     && IsCollidable(this)
@@ -7432,7 +7430,7 @@ int CPlayerObject::ShouldDoWallKnockback(const CCollision& col, const CActor& ot
 // 0x8017D990 (228 bytes)
 int CPlayerObject::ShouldBeginPushing(const CCollision& arg1, const CActor& arg2) const {
   int new_var;
-  float f = (*(&m_parameters.fWallFacingAngle)) * 0.017453292f;
+  float f = (*(&m_parameters.m_wall.fWallFacingAngle)) * 0.017453292f;
   float f_buf = f;
   int r28 = 0;
   int r29 = 0;
@@ -7866,7 +7864,7 @@ void CPlayerObject::ActivateAutoTargetSystem() {
 extern "C" const float lbl_8027A754[] = {0.5235988f, 0.08726646f};
 static inline void SetMeter(CPlayerObject* self, int value) { SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, self->unknown2804, value, 0, 0, 1, 0); }
 static inline void DecayBreak(CPlayerObject* player) {
-    player->m_inhibitorBreakValue -= player->m_parameters.fBreakDecrease;
+    player->m_inhibitorBreakValue -= player->m_parameters.m_break.fBreakDecrease;
     player->m_inhibitorBreakValue = Max(player->m_inhibitorBreakValue, 0.0f);
 }
 static inline void ResetDecay(CPlayerObject* player) { player->m_inhibitorDecayTime = 0.0f; }
@@ -7881,20 +7879,20 @@ void CPlayerObject::ManageInhibitedState(float elapsed) {
             }
         }
         if (!m_carried && TestForJoystickDirectionSnap()) {
-            m_inhibitorBreakValue += m_parameters.fBreakIncrease;
+            m_inhibitorBreakValue += m_parameters.m_break.fBreakIncrease;
             ResetDecay(this);
         } else {
             m_inhibitorDecayTime += elapsed;
-            if (m_inhibitorDecayTime > m_parameters.fBreakDecreaseTimeout) {
+            if (m_inhibitorDecayTime > m_parameters.m_break.fBreakDecreaseTimeout) {
                 DecayBreak(this);
                 ResetDecay(this);
             }
         }
-        SetMeter(this, (int)((1.0f - m_inhibitorBreakValue / m_parameters.fBreakValue) * 100.0f));
-        if (m_inhibitorBreakValue > m_parameters.fBreakValueToBeginShakeMode) {
+        SetMeter(this, (int)((1.0f - m_inhibitorBreakValue / m_parameters.m_break.fBreakValue) * 100.0f));
+        if (m_inhibitorBreakValue > m_parameters.m_break.fBreakValueToBeginShakeMode) {
             SetMode(161);
         }
-        if (m_inhibitorBreakValue > m_parameters.fBreakValue || Inhibitors(this).empty() || IsDead(this)) {
+        if (m_inhibitorBreakValue > m_parameters.m_break.fBreakValue || Inhibitors(this).empty() || IsDead(this)) {
             SetMeter(this, -10);
             for (CActorIterator it = Inhibitors(this).begin(), end = Inhibitors(this).end(); it != end; ++it) {
                 __rf__17safe_ptrCFv(&*it)->HandleMessage(this, 6, 0, 0);
@@ -8006,16 +8004,16 @@ float CPlayerObject::CurrentRateOfDeceleration() const {
     case 47:
     case 48:
     case 49:
-        speed = m_parameters.fClimbLeapLeftRightInitialXVelocity;
+        speed = m_parameters.m_climbLeap.fClimbLeapLeftRightInitialXVelocity;
         break;
     case 33:
     case 34:
     case 35:
-        speed = m_parameters.fGlidingMaximumForwardSpeed;
+        speed = m_parameters.m_stoneAndGlide.fGlidingMaximumForwardSpeed;
         break;
     case 30:
         if (m_powerup == 2) {
-            speed = m_parameters.fStoneMaxHVelocity;
+            speed = m_parameters.m_stoneAndGlide.fStoneMaxHVelocity;
         } else {
             int prevId = 0;
             if (!isNull)
@@ -8030,10 +8028,10 @@ float CPlayerObject::CurrentRateOfDeceleration() const {
     case 5:
     case 36:
         if (m_powerup == 2) {
-            speed = m_parameters.fStoneMaxHVelocity;
+            speed = m_parameters.m_stoneAndGlide.fStoneMaxHVelocity;
         }
         if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame) != 0) {
-            speed *= m_parameters.unknown1224;
+            speed *= m_parameters.m_stoneAndGlide.unknown1224;
         }
         break;
     }
@@ -8390,12 +8388,12 @@ int CPlayerObject::AttemptToHandleUppercut() {
             break;
         }
         case 57:
-            if (ReadModeTime(pMode, isNull) > m_parameters.fSlash1NoCancelTime) {
+            if (ReadModeTime(pMode, isNull) > m_parameters.m_attack.fSlash1NoCancelTime) {
                 SetMode(61);
             }
             break;
         case 58:
-            if (ReadModeTime(pMode, isNull) > m_parameters.fSlash2NoCancelTime) {
+            if (ReadModeTime(pMode, isNull) > m_parameters.m_attack.fSlash2NoCancelTime) {
                 SetMode(61);
             }
             break;
@@ -8603,7 +8601,7 @@ int CPlayerObject::AttemptToHandleActionButtonPress() {
             }
             break;
         case 57:
-            if (AnimationPhase(this) > m_parameters.fSlash1NoCancelTime) {
+            if (AnimationPhase(this) > m_parameters.m_attack.fSlash1NoCancelTime) {
                 SetMode(58);
             } else if (HasLivingTarget(this) && IsSet(&m_target)) {
                 static const float rangeSquared = Square(1.75f);
@@ -8614,19 +8612,19 @@ int CPlayerObject::AttemptToHandleActionButtonPress() {
             }
             break;
         case 58:
-            if (AnimationPhase(this) > m_parameters.fSlash2NoCancelTime) {
-                if (AnimationPhase(this) < m_parameters.fSlash2ToRegularSlash3Window) SetMode(59);
+            if (AnimationPhase(this) > m_parameters.m_attack.fSlash2NoCancelTime) {
+                if (AnimationPhase(this) < m_parameters.m_attack.fSlash2ToRegularSlash3Window) SetMode(59);
                 else SetMode(212);
             }
             break;
         case 59:
-            if (AnimationPhase(this) > m_parameters.fSlash3NoCancelTime) SetMode(57);
+            if (AnimationPhase(this) > m_parameters.m_attack.fSlash3NoCancelTime) SetMode(57);
             break;
         case 213:
-            if (AnimationPhase(this) > m_parameters.fSlash3AltNoCancelTime) SetMode(61);
+            if (AnimationPhase(this) > m_parameters.m_attack.fSlash3AltNoCancelTime) SetMode(61);
             break;
         case 60:
-            if (AnimationPhase(this) > m_parameters.fSlash3AltNoCancelTime) SetMode(62);
+            if (AnimationPhase(this) > m_parameters.m_attack.fSlash3AltNoCancelTime) SetMode(62);
             break;
         case 8: case 9:
             SetMode(12);
@@ -8638,7 +8636,7 @@ int CPlayerObject::AttemptToHandleActionButtonPress() {
         case 48: case 70: case 83: case 84: case 100: {
             int state = 0;
             if (unknown14336 > 0.0f) break;
-            if (unknown644 >= m_parameters.fMinTimeBeforeSwanDiveAllowed) {
+            if (unknown644 >= m_parameters.m_landing.fMinTimeBeforeSwanDiveAllowed) {
                 state = 92;
             } else if (unknown2836 && m_powerup != 2) {
                 if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame)) {
@@ -8716,7 +8714,7 @@ static inline void Face(CPlayerObject* self, const vector3& direction) { Angles(
 static inline void Jump(CPlayerObject* self) {
     if (IsCarrying(self)) self->SetMode(10);
     else if (self->unknown14404) self->SetMode(31);
-    else if (self->m_timeSinceLanding < self->m_parameters.fDoubleJumpTimeThresholdTime && self->m_powerup != 2) self->SetMode(29);
+    else if (self->m_timeSinceLanding < self->m_parameters.m_jump.fDoubleJumpTimeThresholdTime && self->m_powerup != 2) self->SetMode(29);
     else self->SetMode(28);
 }
 
@@ -8748,7 +8746,7 @@ int CPlayerObject::AttemptToHandleJumpButtonPress() {
             SetMode(28);
             break;
         case 61: case 191:
-            if (unknown2136.y < m_parameters.fMaxYVelToCancelUppercut && ModeTime(this) > 0.5f) SetMode(98);
+            if (unknown2136.y < m_parameters.m_attack.fMaxYVelToCancelUppercut && ModeTime(this) > 0.5f) SetMode(98);
             break;
         case 70:
             SetMode(98);
@@ -8845,12 +8843,12 @@ void CPlayerObject::GivePowerup(CPlayerObject::PlayerPowerupType arg) {
         if (m_floatingPhysics.Get() == 0) {
             AddFloatingPhysics();
         }
-        m_floatingPhysics->m_density = m_parameters.fStoneDensity;
+        m_floatingPhysics->m_density = m_parameters.m_stoneAndGlide.fStoneDensity;
 
         if (m_floatingPhysics.Get() == 0) {
             AddFloatingPhysics();
         }
-        m_floatingPhysics->m_area = m_parameters.fStoneDrag;
+        m_floatingPhysics->m_area = m_parameters.m_stoneAndGlide.fStoneDrag;
     }
 }
 // Texts that nothing reads in this build
@@ -8888,7 +8886,7 @@ static inline void PlayTwo(CPlayerObject* self, int first, int second, bool blen
     CAnimData b(two.m_file, two.m_animation, flags, time);
     self->Mesh()->SetAnimationPair(a, b);
 }
-static inline float WalkRate(const CPlayerObject* self) { return Min(Fraction(0.0f, self->m_parameters.fMaxHVelocitySneak, self->m_desiredSpeed) + 0.1f, 1.0f); }
+static inline float WalkRate(const CPlayerObject* self) { return Min(Fraction(0.0f, self->m_parameters.m_run.fMaxHVelocitySneak, self->m_desiredSpeed) + 0.1f, 1.0f); }
 
 // 0x8018173C (1632 bytes)
 void CPlayerObject::UpdateWalkAnimPair() {
@@ -9073,7 +9071,7 @@ void CPlayerObject::UpdateCameraTrackingPosition(float dt) {
         float speed = VelocityOf(this).Length();
         float amount = 0.0f;
         if (unknown2460 == 0) {
-            amount = speed > m_parameters.fMaxHVelocityRun ? 1.0f : speed / m_parameters.fMaxHVelocityRun;
+            amount = speed > m_parameters.m_run.fMaxHVelocityRun ? 1.0f : speed / m_parameters.m_run.fMaxHVelocityRun;
         }
         if (RunningUphill() > 0.1f) {
             amount *= 1.0f - RunningUphill();
@@ -9530,7 +9528,7 @@ int CPlayerObject::GetRandomIdleTwitchAnimMode() {
     int result = 0xB1;
     int selected = 0;
 
-    if (x_frand__Fff(0.0f, 100.0f) < m_parameters.fWorldSpecificTwitchPercentChance)
+    if (x_frand__Fff(0.0f, 100.0f) < m_parameters.m_twitch.fWorldSpecificTwitchPercentChance)
         selected = 1;
 
     if (selected != 0) {
@@ -9549,7 +9547,7 @@ int CPlayerObject::GetRandomIdleTwitchAnimMode() {
 
     return result;
 }
-static inline float BottomOffset() { return Abs(lbl_8031E3AC) + fPLAYER_COLL_SPHERE_FEET_RADIUS; }
+static inline float BottomOffset() { return Abs(lbl_8031E3A8.y) + fPLAYER_COLL_SPHERE_FEET_RADIUS; }
 static inline bool MayTouch(const CActor* a, const CActor* b) {
     return IsCollidable(a) && IsCollidable(b) && (HasCategory(a, b->m_ignores) || HasCategory(b, a->m_ignores)) && !HasCategory(a, b->m_alsoIgnores) && !HasCategory(b, a->m_alsoIgnores);
 }
@@ -9762,7 +9760,7 @@ void CPlayerObject::SnapToNearbyGround() {
     CLevel* level = m_level;
     if (level->FindClosestBlockingCollisionFromSphere(*col, this, 3, m_position, *pDir, radius) != 0) {
         posFrame.pos = col->m_contact.m_touchPoint;
-        const float* pA = &lbl_8031E3AC;
+        const float* pA = &lbl_8031E3A8.y;
         float a = *pA;
         if (a < radius) {
             a = -a;
@@ -9810,7 +9808,7 @@ void CPlayerObject::DiveFromWaterSurface() {
     SetRotations(rot);
 
     CBasicPhysics* physics = m_physics;
-    physics->m_force += ForwardInWorld() * m_parameters.fMaxUnderwaterSwimForce;
+    physics->m_force += ForwardInWorld() * m_parameters.m_swim.fMaxUnderwaterSwimForce;
 
     vector3 vec = ForwardInWorld();
     float targetLen = 5.0f;
@@ -10564,9 +10562,9 @@ void CPlayerObject::LedgeShimmyCommonAdvance(vector3& arg) {
 
     vector3 v = ForwardInWorld();
     vector3* pv = &v;
-    v.x = -v.x * m_parameters.unknown1076.x;
-    v.y = m_parameters.unknown1076.y;
-    v.z = -v.z * m_parameters.unknown1076.z;
+    v.x = -v.x * m_parameters.m_slow.unknown1076.x;
+    v.y = m_parameters.m_slow.unknown1076.y;
+    v.z = -v.z * m_parameters.m_slow.unknown1076.z;
 
     if (m_physics == 0)
         AddPhysics();
@@ -10621,9 +10619,9 @@ void CPlayerObject::LedgeHangAdvance(CActor& actor, float) {
     if (self->JinxCanStandHere(0.0f) || !UpdateGrip(self)) {
         self->SetMode(30);
         vector3 velocity = self->ForwardInWorld();
-        velocity.x = -velocity.x * self->m_parameters.unknown1076.x;
-        velocity.y = self->m_parameters.unknown1076.y;
-        velocity.z = -velocity.z * self->m_parameters.unknown1076.z;
+        velocity.x = -velocity.x * self->m_parameters.m_slow.unknown1076.x;
+        velocity.y = self->m_parameters.m_slow.unknown1076.y;
+        velocity.z = -velocity.z * self->m_parameters.m_slow.unknown1076.z;
         SetVelocity(self, velocity);
         return;
     }
@@ -11040,14 +11038,14 @@ void CPlayerObject::SlideDownSlope() {
         velocity = VelocityOf(this);
         vector2 flat(velocity.x, velocity.z);
         float length = flat.Length();
-        if (length < m_parameters.fMinSpeed) {
+        if (length < m_parameters.m_slide.fMinSpeed) {
             if (length > 0.01f) {
                 flat.Normalize();
-                flat *= m_parameters.fMinSpeed;
+                flat *= m_parameters.m_slide.fMinSpeed;
                 velocity.x = flat.x;
                 velocity.z = flat.y;
             } else {
-                velocity.Set(0.0f, 0.0f, -m_parameters.fMinSpeed);
+                velocity.Set(0.0f, 0.0f, -m_parameters.m_slide.fMinSpeed);
                 velocity = Rotate(WorldMatrix(this), velocity);
             }
             SetVelocity(this, velocity);
@@ -11075,8 +11073,8 @@ void CPlayerObject::SlopeSlideAdvance(CActor& actor, float dt) {
         if (self->unknown14416[1] == zero) {
             float limit = (GetSpeed(self) * 0.7f) / 50.0f;
             self->unknown14416[0] = limit;
-            if (limit < self->m_parameters.unknown1164[1]) {
-                self->unknown14416[0] = self->m_parameters.unknown1164[1];
+            if (limit < self->m_parameters.m_slide.unknown1164[1]) {
+                self->unknown14416[0] = self->m_parameters.m_slide.unknown1164[1];
             }
         }
         self->unknown14416[1] += dt;
@@ -11086,7 +11084,7 @@ void CPlayerObject::SlopeSlideAdvance(CActor& actor, float dt) {
 
     if (self->unknown14416[1] >= self->unknown14416[0]) {
         if (self->m_blockingTouches == 0) {
-            if (self->unknown14460 > self->m_parameters.unknown1164[0]) {
+            if (self->unknown14460 > self->m_parameters.m_slide.unknown1164[0]) {
                 self->SetMode(32);
             }
         } else {
@@ -11145,7 +11143,7 @@ void CPlayerObject::SlopeSlideAdvanceNormal(float time) {
     int isBackwards = Abs(m_yawStep) > 2.3561945f;
     int steps = static_cast<int>(time / 0.017f) + 1;
     for (int i = 0; i < steps; i++) {
-        float turn = m_yawStep * m_parameters.fSlidingTurnSpeed;
+        float turn = m_yawStep * m_parameters.m_slide.fSlidingTurnSpeed;
         vector3 velocity = VelocityOf(this);
         float speed = velocity.Length();
         radian3 rotations;
@@ -11173,14 +11171,14 @@ void CPlayerObject::SlopeSlideAdvanceNormal(float time) {
         float heading = x_atan2__Fff(velocity.x, velocity.z);
         float difference = x_MinAngleDiff__Fff(heading + 3.1415927f, rotations.y);
         if (g_NoControlDelay <= 0.0f && slope * 57.295776f > 2.0f) {
-            rotations.y += difference * m_parameters.fSlidingAutoTurnRate;
+            rotations.y += difference * m_parameters.m_slide.fSlidingAutoTurnRate;
         }
         float sideways = Abs(difference);
         if (sideways > 1.5707964f) {
             sideways = 1.5707964f - (sideways - 1.5707964f);
         }
-        float kept = 1.0f - sideways / (m_parameters.fCarvingScaleA * 1.5707964f);
-        float carved = sideways / (m_parameters.fCarvingScaleB * 1.5707964f);
+        float kept = 1.0f - sideways / (m_parameters.m_slide.fCarvingScaleA * 1.5707964f);
+        float carved = sideways / (m_parameters.m_slide.fCarvingScaleB * 1.5707964f);
         if (sideways > 1.5707964f) {
             kept *= kept;
         }
@@ -11203,11 +11201,11 @@ void CPlayerObject::SlopeSlideAdvanceNormal(float time) {
             scale = 1.0f;
         }
         push *= scale;
-        velocity += push * m_parameters.fSlidingForceScale;
+        velocity += push * m_parameters.m_slide.fSlidingForceScale;
         if (isBackwards) {
-            velocity *= m_parameters.fBrakingScale;
+            velocity *= m_parameters.m_slide.fBrakingScale;
         }
-        velocity += downhill * m_parameters.fSlidingSlopeForceScale;
+        velocity += downhill * m_parameters.m_slide.fSlidingSlopeForceScale;
         SetVelocity(this, velocity);
         SetRotations(rotations);
     }
@@ -11528,7 +11526,7 @@ void CPlayerObject::UpdateLeaning(float) {
 // 0x8018F064 (232 bytes)
 int CPlayerObject::CheckForDropFromWall() {
     if (JustStarted__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(&unknown1328, 1)) {
-        float f = m_parameters.unknown808;
+        float f = m_parameters.m_landing.unknown808;
         unknown14336 = f;
         unknown644 = 0.0f;
 
@@ -11593,8 +11591,8 @@ const matrix4& CPlayerObject::RenderMatrix(matrix4& out) const {
     matrix4 mat;
     out = CActor::RenderMatrix(mat);
     if (unknown3484 > 0.0f) {
-        float wave = (x_cos__Ff(unknown3484 / m_parameters.unknown816[1] * 6.2831855f) + 1.0f) * 0.5f;
-        float height = wave * (1.0f - m_parameters.unknown816[0]) + m_parameters.unknown816[0];
+        float wave = (x_cos__Ff(unknown3484 / m_parameters.m_landing.unknown816[1] * 6.2831855f) + 1.0f) * 0.5f;
+        float height = wave * (1.0f - m_parameters.m_landing.unknown816[0]) + m_parameters.m_landing.unknown816[0];
         Scale(out, vector3(1.0f, height, 1.0f));
     } else if (CurrentMode(this) == 64 || CurrentMode(this) == 63) {
         Translate(out, vector3(0.0f, Bob(m_swimBobAngle), 0.0f));
@@ -11704,9 +11702,6 @@ struct LineSet {                    // 808 bytes
     LineSet();
     ~LineSet();
 };
-extern const float lbl_8031E4B0[];
-#define WalkSpeed lbl_802A7A40
-#define Kinds lbl_8031E4B0
 // INFERRED: the type. Nothing reads this object, but its place shows that it has a constructor, which does nothing.
 struct Unread {
     int value;
@@ -11715,202 +11710,206 @@ struct Unread {
 Unread lbl_8031D140;
 Counter lbl_8031D144;
 LineSet lbl_8031D148;
+// The mode, the gravity, the friction, an unknown value, and the setting with the highest speed
+#define Gravity lbl_802A7A40
+#define SPEED(setting) &g_PlayerParameters.setting
 PlayerModeDataStruct lbl_8031D470[194] = {
-    { 1, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 2, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 3, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 4, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 5, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 36, WalkSpeed, 1.0f, 1.0f, Kinds + 127 },
-    { 6, WalkSpeed, 1.0f, 0.0f, Kinds + 99 },
-    { 7, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
-    { 8, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
-    { 9, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
-    { 10, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
-    { 11, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
-    { 12, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
-    { 13, WalkSpeed, 1.0f, 0.0f, Kinds + 111 },
-    { 24, WalkSpeed, 1.0f, 0.0f, Kinds + 98 },
-    { 25, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 224, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 26, WalkSpeed, 1.0f, 0.0f, Kinds + 98 },
-    { 215, 0.0f, 1.0f, 0.0f, Kinds },
-    { 27, 0.0f, 0.0f, 0.0f, Kinds + 96 },
-    { 28, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 29, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 37, WalkSpeed, 1.0f, 0.0f, Kinds + 7 },
-    { 30, WalkSpeed, 0.0f, 0.0f, Kinds },
-    { 31, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 32, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 33, WalkSpeed * 0.5f, 1.0f, 0.0f, Kinds },
-    { 34, WalkSpeed * 0.5f, 1.0f, 0.0f, Kinds },
-    { 35, WalkSpeed * 0.5f, 1.0f, 0.0f, Kinds },
-    { 38, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 39, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 40, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 41, 0.0f, 1.0f, 0.0f, Kinds },
-    { 46, 0.0f, 1.0f, 0.0f, Kinds },
-    { 42, 0.0f, 1.0f, 0.0f, Kinds },
-    { 43, 0.0f, 1.0f, 0.0f, Kinds },
-    { 44, 0.0f, 1.0f, 0.0f, Kinds },
-    { 45, 0.0f, 1.0f, 0.0f, Kinds },
-    { 47, 0.0f, 1.0f, 0.0f, Kinds },
-    { 48, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 49, 0.0f, 1.0f, 0.0f, Kinds },
-    { 50, 0.0f, 1.0f, 0.0f, Kinds },
-    { 51, 0.0f, 1.0f, 0.0f, Kinds },
-    { 52, 0.0f, 1.0f, 0.0f, Kinds },
-    { 53, 0.0f, 1.0f, 0.0f, Kinds },
-    { 54, 0.0f, 1.0f, 0.0f, Kinds },
-    { 55, 0.0f, 1.0f, 0.0f, Kinds },
-    { 56, WalkSpeed, 1.0f, 1.0f, Kinds },
-    { 57, WalkSpeed, 0.25f, 1.0f, Kinds },
-    { 58, WalkSpeed, 0.25f, 1.0f, Kinds },
-    { 59, WalkSpeed, 0.25f, 1.0f, Kinds },
-    { 60, WalkSpeed, 0.25f, 1.0f, Kinds },
-    { 220, WalkSpeed, 0.25f, 1.0f, Kinds },
-    { 223, WalkSpeed, 0.25f, 1.0f, Kinds },
-    { 61, WalkSpeed, 1.0f, 2.0f, Kinds },
-    { 191, WalkSpeed, 1.0f, 2.0f, Kinds },
-    { 62, WalkSpeed * 0.0f, 1.0f, 1.0f, Kinds },
-    { 63, 0.0f, 1.0f, 0.0f, Kinds },
-    { 64, 0.0f, 1.0f, 0.0f, Kinds + 62 },
-    { 65, 0.0f, 1.0f, 0.0f, Kinds + 62 },
-    { 66, 0.0f, 1.0f, 0.0f, Kinds + 62 },
-    { 68, 0.0f, 1.0f, 0.0f, Kinds + 62 },
-    { 67, 0.0f, 1.0f, 0.0f, Kinds + 62 },
-    { 216, 0.0f, 1.0f, 0.0f, Kinds + 62 },
-    { 217, 0.0f, 1.0f, 0.0f, Kinds + 62 },
-    { 218, 0.0f, 1.0f, 0.0f, Kinds + 62 },
-    { 219, 0.0f, 1.0f, 0.0f, Kinds + 62 },
-    { 70, WalkSpeed, 1.0f, 0.0f, Kinds + 62 },
-    { 71, WalkSpeed, 1.0f, 0.0f, Kinds + 62 },
-    { 72, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 73, 0.0f, 0.0f, 0.0f, Kinds },
-    { 74, 0.0f, 0.0f, 0.0f, Kinds },
-    { 75, 0.0f, 0.0f, 0.0f, Kinds },
-    { 76, 0.0f, 0.0f, 0.0f, Kinds },
-    { 77, 0.0f, 0.0f, 0.0f, Kinds },
-    { 78, 0.0f, 0.0f, 0.0f, Kinds },
-    { 80, 0.0f, 0.0f, 0.0f, Kinds },
-    { 81, WalkSpeed, 1.0f, 0.0f, Kinds + 92 },
-    { 79, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 82, 0.0f, 1.0f, 0.0f, Kinds },
-    { 83, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 84, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 85, WalkSpeed, 1.0f, 1.0f, Kinds },
-    { 88, WalkSpeed, 0.2f, 0.0f, Kinds },
-    { 86, WalkSpeed, 0.2f, 0.0f, Kinds },
-    { 87, WalkSpeed, 0.2f, 0.0f, Kinds },
-    { 89, WalkSpeed, 0.75f, 0.0f, Kinds },
-    { 90, WalkSpeed, 0.75f, 0.0f, Kinds },
-    { 91, WalkSpeed * 3.0f, 1.0f, 1.0f, Kinds },
-    { 92, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 100, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 101, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 107, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 102, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 103, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 104, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 105, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 106, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 96, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 97, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 98, WalkSpeed * 1.5f, 1.0f, 0.0f, Kinds },
-    { 99, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 108, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 110, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 111, WalkSpeed * 0.5f, 0.0f, 0.0f, Kinds },
-    { 109, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 112, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 114, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 115, 0.0f, 1.0f, 0.0f, Kinds },
-    { 116, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 117, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 118, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 119, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 120, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 121, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 122, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 123, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 124, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 125, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 189, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 190, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 130, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 126, 0.0f, 1.0f, 0.0f, Kinds },
-    { 127, 0.0f, 1.0f, 0.0f, Kinds },
-    { 128, 0.0f, 1.0f, 0.0f, Kinds },
-    { 129, 0.0f, 1.0f, 0.0f, Kinds },
-    { 206, 0.0f, 1.0f, 0.0f, Kinds },
-    { 207, 0.0f, 1.0f, 0.0f, Kinds },
-    { 208, 0.0f, 1.0f, 0.0f, Kinds },
-    { 151, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 152, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 153, WalkSpeed, 1.0f, 0.0f, Kinds },
-    { 154, 0.0f, 1.0f, 0.0f, Kinds },
-    { 155, 0.0f, 1.0f, 0.0f, Kinds },
-    { 156, 0.0f, 1.0f, 0.0f, Kinds },
-    { 157, 0.0f, 1.0f, 0.0f, Kinds },
-    { 158, 0.0f, 1.0f, 0.0f, Kinds },
-    { 159, 0.0f, 1.0f, 0.0f, Kinds },
-    { 160, 0.0f, 1.0f, 0.0f, Kinds },
-    { 131, 0.0f, 1.0f, 0.0f, Kinds },
-    { 132, 0.0f, 1.0f, 0.0f, Kinds },
-    { 133, 0.0f, 1.0f, 0.0f, Kinds },
-    { 134, 0.0f, 1.0f, 0.0f, Kinds },
-    { 135, 0.0f, 1.0f, 0.0f, Kinds },
-    { 136, 0.0f, 1.0f, 0.0f, Kinds },
-    { 137, 0.0f, 1.0f, 0.0f, Kinds },
-    { 138, 0.0f, 1.0f, 0.0f, Kinds },
-    { 139, 0.0f, 1.0f, 0.0f, Kinds },
-    { 140, 0.0f, 1.0f, 0.0f, Kinds },
-    { 141, 0.0f, 1.0f, 0.0f, Kinds },
-    { 142, 0.0f, 1.0f, 0.0f, Kinds },
-    { 143, 0.0f, 1.0f, 0.0f, Kinds },
-    { 144, 0.0f, 1.0f, 0.0f, Kinds },
-    { 145, 0.0f, 1.0f, 0.0f, Kinds },
-    { 146, 0.0f, 1.0f, 0.0f, Kinds },
-    { 147, 0.0f, 1.0f, 0.0f, Kinds },
-    { 148, 0.0f, 1.0f, 0.0f, Kinds },
-    { 149, 0.0f, 1.0f, 0.0f, Kinds },
-    { 150, 0.0f, 1.0f, 0.0f, Kinds },
-    { 161, 0.0f, 1.0f, 0.0f, Kinds },
-    { 162, 0.0f, 1.0f, 0.0f, Kinds },
-    { 187, 0.0f, 1.0f, 0.0f, Kinds },
-    { 188, 0.0f, 1.0f, 0.0f, Kinds },
-    { 192, 0.0f, 1.0f, 0.0f, Kinds },
-    { 193, 0.0f, 1.0f, 0.0f, Kinds },
-    { 194, 0.0f, 0.0f, 0.0f, Kinds },
-    { 195, 0.0f, 0.0f, 0.0f, Kinds },
-    { 196, 0.0f, 0.0f, 0.0f, Kinds },
-    { 197, 0.0f, 0.0f, 0.0f, Kinds },
-    { 198, 0.0f, 0.0f, 0.0f, Kinds },
-    { 199, 0.0f, 0.0f, 0.0f, Kinds },
-    { 200, 0.0f, 0.0f, 0.0f, Kinds },
-    { 201, 0.0f, 0.0f, 0.0f, Kinds },
-    { 202, 0.0f, 0.0f, 0.0f, Kinds },
-    { 203, 0.0f, 0.0f, 0.0f, Kinds },
-    { 204, 0.0f, 0.0f, 0.0f, Kinds },
-    { 205, 0.0f, 0.0f, 0.0f, Kinds },
-    { 209, WalkSpeed, 0.0f, 0.0f, Kinds },
-    { 210, WalkSpeed, 0.75f, 1.0f, Kinds },
-    { 211, WalkSpeed * 1.5f, 1.0f, 1.0f, Kinds },
-    { 212, WalkSpeed, 0.25f, 1.0f, Kinds },
-    { 213, WalkSpeed, 0.25f, 1.0f, Kinds },
-    { 214, WalkSpeed, 0.25f, 1.0f, Kinds },
-    { 229, WalkSpeed, 1.0f, 1.0f, Kinds },
-    { 241, 0.0f, 1.0f, 1.0f, Kinds },
-    { 230, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
-    { 231, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
-    { 232, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
-    { 233, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
-    { 234, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
-    { 240, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
-    { 242, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
-    { 113, WalkSpeed, 1.0f, 1.0f, Kinds + 163 },
-    { 0, WalkSpeed, 1.0f, 0.0f, Kinds },
+    { 1, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 2, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 3, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 4, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 5, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 36, Gravity, 1.0f, 1.0f, SPEED(m_stoneAndGlide.fStoneMaxHVelocity) },
+    { 6, Gravity, 1.0f, 0.0f, SPEED(m_slow.fMaxHVelocityPushing) },
+    { 7, Gravity, 1.0f, 0.0f, SPEED(m_carry.fMaxHVelocityWalkingCarryingActor) },
+    { 8, Gravity, 1.0f, 0.0f, SPEED(m_carry.fMaxHVelocityWalkingCarryingActor) },
+    { 9, Gravity, 1.0f, 0.0f, SPEED(m_carry.fMaxHVelocityWalkingCarryingActor) },
+    { 10, Gravity, 1.0f, 0.0f, SPEED(m_carry.fMaxHVelocityWalkingCarryingActor) },
+    { 11, Gravity, 1.0f, 0.0f, SPEED(m_carry.fMaxHVelocityWalkingCarryingActor) },
+    { 12, Gravity, 1.0f, 0.0f, SPEED(m_carry.fMaxHVelocityWalkingCarryingActor) },
+    { 13, Gravity, 1.0f, 0.0f, SPEED(m_carry.fMaxHVelocityWalkingCarryingActor) },
+    { 24, Gravity, 1.0f, 0.0f, SPEED(m_slow.fMaxHVelocityCrouchedCrawling) },
+    { 25, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 224, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 26, Gravity, 1.0f, 0.0f, SPEED(m_slow.fMaxHVelocityCrouchedCrawling) },
+    { 215, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 27, 0.0f, 0.0f, 0.0f, SPEED(m_fly.fMaxHVelocityFly) },
+    { 28, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 29, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 37, Gravity, 1.0f, 0.0f, SPEED(m_jump.fLongJumpInitialZVelocity) },
+    { 30, Gravity, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 31, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 32, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 33, Gravity * 0.5f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 34, Gravity * 0.5f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 35, Gravity * 0.5f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 38, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 39, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 40, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 41, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 46, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 42, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 43, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 44, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 45, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 47, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 48, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 49, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 50, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 51, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 52, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 53, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 54, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 55, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 56, Gravity, 1.0f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 57, Gravity, 0.25f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 58, Gravity, 0.25f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 59, Gravity, 0.25f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 60, Gravity, 0.25f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 220, Gravity, 0.25f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 223, Gravity, 0.25f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 61, Gravity, 1.0f, 2.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 191, Gravity, 1.0f, 2.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 62, Gravity * 0.0f, 1.0f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 63, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 64, 0.0f, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 65, 0.0f, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 66, 0.0f, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 68, 0.0f, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 67, 0.0f, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 216, 0.0f, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 217, 0.0f, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 218, 0.0f, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 219, 0.0f, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 70, Gravity, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 71, Gravity, 1.0f, 0.0f, SPEED(m_swim.fMaxHVelocityUnderwaterSwim) },
+    { 72, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 73, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 74, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 75, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 76, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 77, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 78, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 80, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 81, Gravity, 1.0f, 0.0f, SPEED(m_poleLeap.fPoleSitLeapInitialZVelocity) },
+    { 79, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 82, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 83, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 84, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 85, Gravity, 1.0f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 88, Gravity, 0.2f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 86, Gravity, 0.2f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 87, Gravity, 0.2f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 89, Gravity, 0.75f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 90, Gravity, 0.75f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 91, Gravity * 3.0f, 1.0f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 92, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 100, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 101, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 107, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 102, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 103, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 104, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 105, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 106, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 96, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 97, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 98, Gravity * 1.5f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 99, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 108, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 110, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 111, Gravity * 0.5f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 109, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 112, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 114, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 115, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 116, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 117, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 118, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 119, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 120, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 121, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 122, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 123, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 124, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 125, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 189, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 190, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 130, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 126, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 127, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 128, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 129, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 206, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 207, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 208, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 151, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 152, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 153, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 154, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 155, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 156, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 157, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 158, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 159, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 160, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 131, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 132, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 133, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 134, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 135, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 136, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 137, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 138, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 139, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 140, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 141, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 142, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 143, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 144, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 145, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 146, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 147, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 148, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 149, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 150, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 161, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 162, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 187, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 188, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 192, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 193, 0.0f, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 194, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 195, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 196, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 197, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 198, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 199, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 200, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 201, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 202, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 203, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 204, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 205, 0.0f, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 209, Gravity, 0.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 210, Gravity, 0.75f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 211, Gravity * 1.5f, 1.0f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 212, Gravity, 0.25f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 213, Gravity, 0.25f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 214, Gravity, 0.25f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 229, Gravity, 1.0f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 241, 0.0f, 1.0f, 1.0f, SPEED(m_run.fMaxHVelocityRun) },
+    { 230, Gravity, 1.0f, 1.0f, SPEED(m_last.unknown1316[2]) },
+    { 231, Gravity, 1.0f, 1.0f, SPEED(m_last.unknown1316[2]) },
+    { 232, Gravity, 1.0f, 1.0f, SPEED(m_last.unknown1316[2]) },
+    { 233, Gravity, 1.0f, 1.0f, SPEED(m_last.unknown1316[2]) },
+    { 234, Gravity, 1.0f, 1.0f, SPEED(m_last.unknown1316[2]) },
+    { 240, Gravity, 1.0f, 1.0f, SPEED(m_last.unknown1316[2]) },
+    { 242, Gravity, 1.0f, 1.0f, SPEED(m_last.unknown1316[2]) },
+    { 113, Gravity, 1.0f, 1.0f, SPEED(m_last.unknown1316[2]) },
+    { 0, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
 };
+#undef SPEED
 #pragma implementation
 #pragma interface
 
@@ -12328,7 +12327,7 @@ extern "C" void fn_80251C3C(void* list, void* first);
 inline void CPlayerObject::JumpSetup(CActor& actor) {
     CPlayerObject* player = static_cast<CPlayerObject*>(&actor);
     player->ZeroPitchAndRoll();
-    float verticalSpeed = player->m_parameters.fJumpInitialYVelocity;
+    float verticalSpeed = player->m_parameters.m_jump.fJumpInitialYVelocity;
     if (player->m_physics == 0)
         player->AddPhysics();
     CBasicPhysics* physics = player->m_physics;
@@ -12362,7 +12361,7 @@ inline void CPlayerObject::JumpExit(CActor& actor) {
 // 0x80193E64 (164 bytes)
 inline void CPlayerObject::DoubleJumpSetup(CActor& actor) {
     CPlayerObject* player = static_cast<CPlayerObject*>(&actor);
-    float verticalSpeed = player->m_parameters.fDoubleJumpInitialYVelocity;
+    float verticalSpeed = player->m_parameters.m_jump.fDoubleJumpInitialYVelocity;
     if (player->m_physics == 0)
         player->AddPhysics();
 
@@ -12452,7 +12451,7 @@ inline void CPlayerObject::FuryAttackSetup(CActor& actor) {
     self->m_furyEnds = 0;
     self->PlayAnyModeAnimationFrom(221);
     self->m_furyPunches = 1;
-    self->m_furyTimer = self->m_parameters.fFuryPunchEndHoldTime;
+    self->m_furyTimer = self->m_parameters.m_attack.fFuryPunchEndHoldTime;
 }
 
 // 0x80194140 (84 bytes)
@@ -12676,8 +12675,8 @@ static inline void SetPushLength(vector3& push, float length) {
 inline void CPlayerObject::WaterLeapToShoreExit(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     vector3 push = self->ForwardInWorld();
-    SetPushLength(push, self->m_parameters.fShoreLeapFinalVelocityPush);
-    self->SetVelocityOverride(push, self->m_parameters.fShoreLeapFinalVelocityDecelerateTime, 1);
+    SetPushLength(push, self->m_parameters.m_swim.fShoreLeapFinalVelocityPush);
+    self->SetVelocityOverride(push, self->m_parameters.m_swim.fShoreLeapFinalVelocityDecelerateTime, 1);
 }
 extern "C" const float lbl_8027CD58;
 
@@ -12774,7 +12773,7 @@ extern "C" const float lbl_8027CD7C;
 inline void CPlayerObject::PoleClimbLeapSetup(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     self->TurnPlayerByRadians(lbl_8027CD74);
-    vector3 direction(lbl_8027CD78, self->m_parameters.fPoleClimbLeapInitialYVelocity, -self->m_parameters.fPoleClimbLeapInitialZVelocity);
+    vector3 direction(lbl_8027CD78, self->m_parameters.m_poleLeap.fPoleClimbLeapInitialYVelocity, -self->m_parameters.m_poleLeap.fPoleClimbLeapInitialZVelocity);
     CBasicPhysics* physics = PhysicsOf(self);
     vector3& velocity = physics->m_velocity;
     velocity = self->WorldDirection(direction);
@@ -12790,7 +12789,7 @@ extern "C" const float lbl_8027CD80;
   // 0
 inline void CPlayerObject::WallGrabAdvance(CActor& actor, float) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    if (ModeTime(self, lbl_8027CD80) >= self->m_parameters.fWallGrabTime) {
+    if (ModeTime(self, lbl_8027CD80) >= self->m_parameters.m_jump.fWallGrabTime) {
         self->Fall(1);
     }
 }
@@ -12806,7 +12805,7 @@ extern "C" const float lbl_8027CD84;
   // 0
 inline void CPlayerObject::WallJumpSetup(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    vector3 direction(lbl_8027CD84, self->m_parameters.fWallJumpInitialYVelocity, -self->m_parameters.fWallJumpInitialZVelocity);
+    vector3 direction(lbl_8027CD84, self->m_parameters.m_jump.fWallJumpInitialYVelocity, -self->m_parameters.m_jump.fWallJumpInitialZVelocity);
     CBasicPhysics* physics = PhysicsOf(self);
     vector3& velocity = physics->m_velocity;
     velocity = self->WorldDirection(direction);
@@ -12819,7 +12818,7 @@ inline void CPlayerObject::WallJumpFallSetup(CActor&) {}
 // 0x80194D3C (76 bytes)
 inline void CPlayerObject::PulseJumpSetup(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    PhysicsOf(self)->m_velocity.y = self->m_parameters.fPulseJumpInitialYVelocity;
+    PhysicsOf(self)->m_velocity.y = self->m_parameters.m_jump.fPulseJumpInitialYVelocity;
     self->unknown2668 = 5;
 }
 
@@ -13045,7 +13044,7 @@ inline void CPlayerObject::JumpCarryingActorSetup(CActor& actor) {
     if (physics == 0) {
         self->AddPhysics();
     }
-    self->m_physics->m_velocity.y = self->m_parameters.fJumpCarryingActorInitialYVelocity;
+    self->m_physics->m_velocity.y = self->m_parameters.m_carry.fJumpCarryingActorInitialYVelocity;
 }
 
 // 0x80195428 (112 bytes)
@@ -13107,11 +13106,11 @@ inline void CPlayerObject::WallKnockbackSetup(CActor& actor) {
     phys[0] = z;
     vector3 scaled;
     vector3 back = p->BackwardInWorld();
-    float factor = p->m_parameters.fWallKnockbackInitialZVelocity;
+    float factor = p->m_parameters.m_wall.fWallKnockbackInitialZVelocity;
     scaled.x = back.x * factor;
     scaled.y = back.y * factor;
     scaled.z = back.z * factor;
-    p->SetVelocityOverride(scaled, p->m_parameters.fWallKnockbackTimeToDecelerate, 1);
+    p->SetVelocityOverride(scaled, p->m_parameters.m_wall.fWallKnockbackTimeToDecelerate, 1);
 }
 extern "C" const float lbl_8027CDA4;
   // 0
@@ -13130,7 +13129,7 @@ inline void CPlayerObject::WallKnockbackAdvance(CActor& actor, float) {
         return;
     }
 
-    if (self->GetVelocityOverrideRemaining() <= lbl_8027CDA4 || TimeInMode(self) > self->m_parameters.fWallKnockbackTimeToDecelerate) {
+    if (self->GetVelocityOverrideRemaining() <= lbl_8027CDA4 || TimeInMode(self) > self->m_parameters.m_wall.fWallKnockbackTimeToDecelerate) {
         self->SetMode(1);
     }
 }
@@ -13321,7 +13320,7 @@ inline void CPlayerObject::HardLandingExit(CActor& actor) {
 // 0x80195B60 (76 bytes)
 inline void CPlayerObject::CancelJumpSetup(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    PhysicsOf(self)->m_velocity.y = self->m_parameters.fCancelJumpInitialYVelocity;
+    PhysicsOf(self)->m_velocity.y = self->m_parameters.m_jump.fCancelJumpInitialYVelocity;
     self->unknown2668 = 1;
 }
 
@@ -13356,7 +13355,7 @@ inline void CPlayerObject::ShockedExit(CActor&) {}
 // 0x80195CAC (100 bytes)
 inline void CPlayerObject::InhibitorShakeAdvance(CActor& actor, float) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    if (self->m_inhibitorBreakValue < self->m_parameters.fBreakValueToBeginShakeMode || reinterpret_cast<CActorList*>(&self->m_inhibitors)->empty() == true) {
+    if (self->m_inhibitorBreakValue < self->m_parameters.m_break.fBreakValueToBeginShakeMode || reinterpret_cast<CActorList*>(&self->m_inhibitors)->empty() == true) {
         self->SetMode(1);
     }
 }
@@ -13882,9 +13881,9 @@ inline void CPlayerObject::UpdateSwimStrokes(float strength) {
 // 0x80196C08 (32 bytes)
 inline float CPlayerObject::SwimForceScale() {
     int mode = m_powerup;
-    float divisor = m_parameters.fMaxUnderwaterSwimForce;
+    float divisor = m_parameters.m_swim.fMaxUnderwaterSwimForce;
     if (mode == 3)
-        divisor = m_parameters.fPowerupMaxUnderwaterSwimForce;
+        divisor = m_parameters.m_swim.fPowerupMaxUnderwaterSwimForce;
     return m_swimForce / divisor;
 }
 
@@ -13892,16 +13891,16 @@ inline float CPlayerObject::SwimForceScale() {
 inline float CPlayerObject::SwimmingTurnRate() {
     int mode = m_powerup;
     bool isMode3 = (mode == 3);
-    float lower = m_parameters.fUnderwaterTurnRate;
+    float lower = m_parameters.m_swim.fUnderwaterTurnRate;
     if (isMode3)
-        lower = m_parameters.fPowerupUnderwaterTurnRate;
-    float upper = m_parameters.fUnderwaterMaxTurnRate;
+        lower = m_parameters.m_swim.fPowerupUnderwaterTurnRate;
+    float upper = m_parameters.m_swim.fUnderwaterMaxTurnRate;
     if (isMode3)
-        upper = m_parameters.fPowerupUnderwaterMaxTurnRate;
+        upper = m_parameters.m_swim.fPowerupUnderwaterMaxTurnRate;
     float diff = upper - lower;
-    float divisor = m_parameters.fMaxUnderwaterSwimForce;
+    float divisor = m_parameters.m_swim.fMaxUnderwaterSwimForce;
     if (isMode3)
-        divisor = m_parameters.fPowerupMaxUnderwaterSwimForce;
+        divisor = m_parameters.m_swim.fPowerupMaxUnderwaterSwimForce;
     float scale = m_swimForce / divisor;
     return lower + scale * diff;
 }
@@ -13949,7 +13948,7 @@ extern "C" const float lbl_8027CE9C;
 // 0x80196D34 (44 bytes)
   // 0
 inline float CPlayerObject::DistanceFromRootToBottomOfFeet() const {
-    float f = lbl_8031E3AC;
+    float f = lbl_8031E3A8.y;
     if (f < lbl_8027CE9C) {
         f = -f;
     }
@@ -13996,7 +13995,7 @@ inline const PlayerModeDataStruct* CPlayerObject::GetModeData(eMascotAIMode id) 
 // 0x80196F14 (104 bytes)
 inline void CPlayerObject::SetModeData(const PlayerModeDataStruct* param) {
     if (m_powerup == 2) {
-        fn_80197548(this, lbl_802A7A40 * m_parameters.fStoneGravityScale);
+        fn_80197548(this, lbl_802A7A40 * m_parameters.m_stoneAndGlide.fStoneGravityScale);
     } else {
         fn_80197548(this, param->m_gravity);
     }
@@ -14070,16 +14069,16 @@ inline int CPlayerObject::SurfaceIsWall(vector3 entry) const {
 inline int CPlayerObject::DetermineCurrentWalkMode() const {
 
     float value = CalculateDesiredHorizontalVelocityScale() * CurrentRateOfDeceleration();
-    if (value < m_parameters.unknown656)
+    if (value < m_parameters.m_run.unknown656)
         goto ret1;
-    if (value < m_parameters.fMaxHVelocitySneak)
+    if (value < m_parameters.m_run.fMaxHVelocitySneak)
         return 2;
-    if (value < m_parameters.fMaxHVelocityWalk)
+    if (value < m_parameters.m_run.fMaxHVelocityWalk)
         return 3;
-    if (value < m_parameters.fMaxHVelocityJog)
+    if (value < m_parameters.m_run.fMaxHVelocityJog)
         return 4;
     if (m_powerup == 2) {
-        if (value > m_parameters.fMaxHVelocityRun)
+        if (value > m_parameters.m_run.fMaxHVelocityRun)
             return 36;
         goto ret1;
     }
@@ -14248,13 +14247,13 @@ extern "C" const float lbl_8027CEB0;
 inline void CPlayerObject::UpdateInhibitorBreakValue(float step, int) {
     if (m_carried == 0 && TestForJoystickDirectionSnap() != 0) {
         float z = lbl_8027CEB0;
-        m_inhibitorBreakValue = m_inhibitorBreakValue + m_parameters.fBreakIncrease;
+        m_inhibitorBreakValue = m_inhibitorBreakValue + m_parameters.m_break.fBreakIncrease;
         m_inhibitorDecayTime = z;
     } else {
         float val = m_inhibitorDecayTime + step;
         m_inhibitorDecayTime = val;
-        if (val > m_parameters.fBreakDecreaseTimeout) {
-            float sub = m_inhibitorBreakValue - m_parameters.fBreakDecrease;
+        if (val > m_parameters.m_break.fBreakDecreaseTimeout) {
+            float sub = m_inhibitorBreakValue - m_parameters.m_break.fBreakDecrease;
             m_inhibitorBreakValue = sub;
             float z = lbl_8027CEB0;
             float clamped = z;
@@ -14687,7 +14686,7 @@ inline void CPlayerObject::TwitchIdleAnimsOff() {
 
 // 0x801981A4 (56 bytes)
 inline void CPlayerObject::SetTwitchAnimTimer() {
-    m_twitchAnimTimer = x_frand__Fff(m_parameters.fMinTimeBetweenIdleTwitches, m_parameters.fMaxTimeBetweenIdleTwitches);
+    m_twitchAnimTimer = x_frand__Fff(m_parameters.m_twitch.fMinTimeBetweenIdleTwitches, m_parameters.m_twitch.fMaxTimeBetweenIdleTwitches);
 }
 extern "C" const float lbl_8027CF34;
 
@@ -14703,7 +14702,7 @@ inline int CPlayerObject::BeginIdleTwitchAnim(float dt) {
             PlayAnyModeAnimationFrom(m_animationMode);
             m_interests.m_isActive = 0;
             m_twitchAnimTimer =
-                x_frand__Fff(m_parameters.fMinTimeBetweenIdleTwitches, m_parameters.fMaxTimeBetweenIdleTwitches);
+                x_frand__Fff(m_parameters.m_twitch.fMinTimeBetweenIdleTwitches, m_parameters.m_twitch.fMaxTimeBetweenIdleTwitches);
         }
     }
     return 0;
@@ -15238,11 +15237,11 @@ inline void CPlayerObject::SlopeSlideSetup(CActor& actor) {
     self->unknown3368 = len;
     self->unknown3364 = zero;
     CBasicPhysics* p276 = self->m_physics;
-    p276->m_maximumSpeed = self->m_parameters.fMaxSpeed;
+    p276->m_maximumSpeed = self->m_parameters.m_slide.fMaxSpeed;
     self->unknown14456 = zero;
     self->unknown14412 = 1;
     self->unknown14404 = 1;
-    self->unknown14416[0] = self->m_parameters.unknown1164[1];
+    self->unknown14416[0] = self->m_parameters.m_slide.unknown1164[1];
 }
 extern "C" const float lbl_8027CFA0;
   // 12

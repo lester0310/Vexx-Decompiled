@@ -1592,75 +1592,10 @@ game/PlayerObject.cpp:
 game/player_object_constants.cpp:
 	.rodata     start:0x8027CC30 end:0x8027CFC8
 
-game/fn_80199674.cpp:
-	.text       start:0x80199674 end:0x80199780
-
-game/fn_80199780.cpp:
-	.text       start:0x80199780 end:0x80199878
-
-game/fn_80199878.cpp:
-	.text       start:0x80199878 end:0x80199978
-
-game/fn_80199978.cpp:
-	.text       start:0x80199978 end:0x80199CA8
-	.rodata     start:0x8027D17C end:0x8027D1F0
-
-game/fn_80199ca8.cpp:
-	.text       start:0x80199CA8 end:0x80199CE0
-
-game/fn_80199ce0.cpp:
-	.text       start:0x80199CE0 end:0x80199D0C
-
-game/fn_80199d0c.cpp:
-	.text       start:0x80199D0C end:0x80199D2C
-
-game/fn_80199d2c.cpp:
-	.text       start:0x80199D2C end:0x80199D70
-
-game/fn_80199d70.cpp:
-	.text       start:0x80199D70 end:0x80199DA8
-
-game/fn_80199da8.cpp:
-	.text       start:0x80199DA8 end:0x80199DD8
-
-game/fn_80199dd8.cpp:
-	.text       start:0x80199DD8 end:0x80199DF8
-
-game/fn_80199df8.cpp:
-	.text       start:0x80199DF8 end:0x80199E7C
-
-game/fn_80199e7c.cpp:
-	.text       start:0x80199E7C end:0x80199F04
-
-game/fn_80199f04.cpp:
-	.text       start:0x80199F04 end:0x80199FBC
-
-game/fn_80199fbc.cpp:
-	.text       start:0x80199FBC end:0x8019A048
-
-game/fn_8019a048.cpp:
-	.text       start:0x8019A048 end:0x8019A074
-
-game/fn_8019a074.cpp:
-	.text       start:0x8019A074 end:0x8019A0B0
-
-game/fn_8019a0b0.cpp:
-	.text       start:0x8019A0B0 end:0x8019A0DC
-
-game/fn_8019a0dc.cpp:
-	.text       start:0x8019A0DC end:0x8019A10C
-
-game/fn_8019a10c.cpp:
-	.text       start:0x8019A10C end:0x8019A138
-
-game/fn_8019a138.cpp:
-	.text       start:0x8019A138 end:0x8019A14C
-
-game/fn_8019a14c.cpp:
-	.text       start:0x8019A14C end:0x8019A194
-
-game/fn_8019a194.cpp:
-	.text       start:0x8019A194 end:0x8019A1C0
+game/PlayerParms.cpp:
+	.text       start:0x80199674 end:0x8019A1C0
+	.rodata     start:0x8027D010 end:0x8027D340
+	.bss        start:0x8031E39C end:0x8031E740
 
 game/PlayerProxy.cpp:
 	.text       start:0x8019A1C0 end:0x8019A480

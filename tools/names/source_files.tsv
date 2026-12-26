@@ -229,6 +229,7 @@ JinxedNavLink.cpp	class		0x80164050	0x80164074	1	2	done	1 either	JinxedNavLink.c
 ShardPickup.cpp	class		0x80164074	0x80164168	1	5	done	1 either	ShardPickup.cpp
 PlayerAttack.cpp	PS2	0x157700	0x80164168	0x80167640	1	28	done	1 needs	PlayerAttack.cpp
 PlayerObject.cpp	PS2	0x15f560	0x80167640	0x80199674	1	568	done	1 needs	PlayerObject.cpp
+PlayerParms.cpp	PS2	0x3b6290	0x80199674	0x8019a1c0	1	23	done	1 needs	PlayerParms.cpp
 PlayerProxy.cpp	PS2	0x1902b0	0x8019a1c0	0x8019a480	1	10	done	1 needs	PlayerProxy.cpp
 RecentVictims.cpp	class	0x190520	0x8019a4dc	0x8019a530	1	1	done	1 either	RecentVictims.cpp
 JinxedMiniGameAI.cpp	PS2	0x194e10	0x801f0538	0x801f08d8	1	15	done	1 needs	JinxedMiniGameAI.cpp
