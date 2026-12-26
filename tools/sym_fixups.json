@@ -21016,16 +21016,6 @@
    "fn_80243F2C"
   ]
  ],
- "link_event_parameters.o": [
-  [
-   "CActor_IdText",
-   "CActor::IdText"
-  ],
-  [
-   "CControllerLinkCause_ConditionIsTrue",
-   "CControllerLinkCause::ConditionIsTrue"
-  ]
- ],
  "predefined_link_conditionals.o": [
   [
    "CLinkConditional_IsTrue",
@@ -28744,12 +28734,6 @@
   [
    "_6CActor.m_ZeroVector",
    "m_ZeroVector__6CActor"
-  ]
- ],
- "predefined_link_causes.o": [
-  [
-   "ConditionsSatisfiedLookup_882",
-   "ConditionsSatisfiedLookup$882"
   ]
  ],
  "enemies_cghost_cyabuguard_combat.o": [
@@ -37123,6 +37107,20 @@
   [
    "Setup__15CSkyColorSphere",
    "CSkyColorSphere::Setup"
+  ]
+ ],
+ "PredefinedLinkCauses.o": [
+  [
+   "ConditionsSatisfiedLookup_882",
+   "ConditionsSatisfiedLookup$882"
+  ],
+  [
+   "CActor_IdText",
+   "CActor::IdText"
+  ],
+  [
+   "CControllerLinkCause_ConditionIsTrue",
+   "CControllerLinkCause::ConditionIsTrue"
   ]
  ]
 }

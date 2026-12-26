@@ -25,7 +25,7 @@ Not decided by this test: `VexxDeity`, `RingPickup`, `StarField`, `RenderOptimiz
 
 ## Joined with it
 
-`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) `PlainTextFileParser` (two), `StarField` (four), `SkyColorSphere` (five), `VexxDeity` (four), `Materials` (two), `UncompressedAnimation` (two) and `LoadingScreen` (four): all exact, no exception.
+`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) `PlainTextFileParser` (two), `StarField` (four), `SkyColorSphere` (five), `VexxDeity` (four), `Materials` (two), `UncompressedAnimation` (two) `LoadingScreen` (four) and `PredefinedLinkCauses` (two): all exact, no exception.
 
 The three blur effects, six units with 25 functions: all exact, no exception.
 

@@ -1,6 +1,236 @@
-// Vexx (GJXP51) - link causes
-// Range: 0x8005BD80 - 0x8005F2A0 (107 functions)
+// Vexx (GJXP51) - the causes of link events that the engine knows
+// Range: 0x8005B6F0 - 0x8005F2A0 (15280 bytes, 116 functions). INFERRED: the file name, from the classes.
+// Built with -mps-float. Owns .rodata 0x8025C6C8-0x8025CEF0: the property tables with the names in the level files, at the end of the file.
+#include "game/x_vector.hpp"
 #include "game/link_event_parameters_types.hpp"
+
+// Compares two numbers in the way that a designer chose. An unknown type leaves the result alone.
+#define COMPARE(result, type, left, right) \
+    switch (type) { \
+    case kEqual: \
+        result = left == right; \
+        break; \
+    case kNotEqual: \
+        result = left != right; \
+        break; \
+    case kLess: \
+        result = left < right; \
+        break; \
+    case kLessOrEqual: \
+        result = left <= right; \
+        break; \
+    case kGreater: \
+        result = left > right; \
+        break; \
+    case kGreaterOrEqual: \
+        result = left >= right; \
+        break; \
+    }
+
+struct Comparison {
+    int type;
+    int value;
+};
+
+struct CounterChange {
+    int counter;
+    int previous;
+    int current;
+};
+struct CCounterValueLinkCause {
+    int words00[5];
+    int counter;                    // 0x14
+    Comparison current;             // 0x18
+    Comparison previous;            // 0x20
+};
+
+struct CauseLevel {
+    int words000[105];
+    DayClock* clock;               // 0x1A4
+};
+struct CauseHistory {
+    int words00[6];
+    int item;                       // 0x18
+    int words1C[7];
+    struct CausePath* path;         // 0x38
+};
+struct CausePath {
+    int words00[2];
+    x_std::vector<void*> nodes;     // 0x08
+    int words18[7];
+    const char* name;               // 0x34
+};
+class CauseActor {
+public:
+    int words000[22];
+    CauseLevel* level;              // 0x58
+    int words05C[108];
+    CauseHistory* history;          // 0x20C
+    int words210[20];
+    int HistoryItem() const {
+        int item = 0;
+        if (history)
+            item = history->item;
+        return item;
+    }
+    virtual void Slot01();          // 0x260: table of virtual functions
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual int CurrentPathNode();
+    virtual int NextPathNode();
+};
+
+struct CTimeOfDayRangeLinkCause {
+    int words00[5];
+    unsigned int transitions;       // 0x14
+    int day;                        // 0x18
+    int hour;                       // 0x1C
+    int minute;                     // 0x20
+    int days;                       // 0x24
+    int hours;                      // 0x28
+    int minutes;                    // 0x2C
+};
+
+struct HistoryChange {
+    int item;
+    int value;
+    int repeated;
+};
+struct CHistoryItemValueLinkCause {
+    int words00[5];
+    int item;                       // 0x14
+    int word18;
+    Comparison value;               // 0x1C
+    int onlyChanges;                // 0x24
+};
+struct CPathNodeLinkCause {
+    int words00[5];
+    int arriving;                   // 0x14
+    int node;                       // 0x18
+    const char* path;               // 0x1C
+    int PathLength() const { return reinterpret_cast<const int*>(path)[-2]; }
+};
+
+extern "C" {
+extern const char lbl_8025C9F8[];  // "B"
+extern const char lbl_8025C9FC[];  // "Any"
+extern const char lbl_8025CA00[];  // "APs"
+extern const char lbl_8025CA04[];  // "AGc"
+extern const char lbl_8025CA08[];  // "Up"
+extern const char lbl_8025CA0C[];  // "Down"
+extern const char lbl_8025CA14[];  // "Link cause: controller button %s\n"
+extern const float lbl_8025CC0C;   // 0
+extern const unsigned int ControllerButtonCauseButtonToJoystickButtonMappings[];   // the button of each number that a designer can write
+extern const unsigned int ConditionsSatisfiedLookup_882[2][2][2][2];
+
+// 0x8005B6F0 (424 bytes): CCounterValueLinkCause::ConditionIsTrue
+bool ConditionIsTrue__22CCounterValueLinkCauseCFPC6CActorPC6CActorPCv(const CCounterValueLinkCause* self, const CauseActor*, const CauseActor*, const CounterChange* change) {
+    bool result = change->counter == self->counter;
+    if (result) {
+        int current = change->current;
+        int previous = change->previous;
+        COMPARE(result, self->current.type, current, self->current.value)
+        if (result)
+            COMPARE(result, self->previous.type, previous, self->previous.value)
+    }
+    return result;
+}
+
+// 0x8005B898 (712 bytes): CTimeOfDayRangeLinkCause::ConditionIsTrue
+bool ConditionIsTrue__24CTimeOfDayRangeLinkCauseCFPC6CActorPC6CActorPCv(const CTimeOfDayRangeLinkCause* self, const CauseActor*, const CauseActor* actor, const DayTime* previous) {
+    const DayClock* clock = actor->level->clock;
+    bool first = previous == 0;
+    int now = clock->Minutes(clock->time);
+    int before = previous ? clock->Minutes(*previous) : -1;
+    bool isInside = false;
+    bool wasInside = false;
+    bool everyHour = self->hour < 0;
+    bool everyDay = self->day < 0;
+    if (everyDay && !everyHour) {
+        {
+            int start = self->minute + clock->minutesPerHour * self->hour;
+            int end = (start + self->minutes + clock->minutesPerHour * self->hours) %
+                      (clock->minutesPerHour * clock->hoursPerDay);
+            int old = previous ? clock->DayMinutes(*previous) : -1;
+            int current = clock->DayMinutes(clock->time);
+            if (end < start) {
+                isInside = current < end || current >= start;
+                wasInside = previous && (old < end || old >= start);
+            } else {
+                isInside = current >= start && current < end;
+                wasInside = old >= start && old < end;
+            }
+        }
+    } else if (everyDay && everyHour) {
+        {
+            int start = self->minute;
+            int end = (start + self->minutes) % clock->minutesPerHour;
+            int old = previous ? previous->minute : -1;
+            int current = clock->time.minute;
+            if (end < start) {
+                isInside = current < end || current >= start;
+                wasInside = previous && (old < end || old >= start);
+            } else {
+                isInside = current >= start && current < end;
+                wasInside = old >= start && old < end;
+            }
+        }
+    } else if (everyDay || !everyHour) {
+        int start = self->minute + clock->minutesPerHour * (self->hour + clock->hoursPerDay * self->day);
+        int end = start + self->minutes + clock->minutesPerHour * (self->hours + clock->hoursPerDay * self->days);
+        isInside = now >= start && now < end;
+        wasInside = before >= start && before < end;
+    }
+    return (self->transitions & ConditionsSatisfiedLookup_882[first][before > now][wasInside][isInside]) != 0;
+}
+
+// 0x8005BB60 (304 bytes): CHistoryItemValueLinkCause::ConditionIsTrue
+bool ConditionIsTrue__26CHistoryItemValueLinkCauseCFPC6CActorPC6CActorPCv(const CHistoryItemValueLinkCause* self, const CauseActor*, const CauseActor* actor, const HistoryChange* change) {
+    int item = self->item;
+    bool result = true;
+    if (item == 0)
+        item = actor->HistoryItem();
+    if (change->repeated && self->onlyChanges)
+        result = false;
+    result = result && change->item == item;
+    if (result) {
+        int value = change->value;
+        COMPARE(result, self->value.type, value, self->value.value)
+    }
+    return result;
+}
+
+// 0x8005BC90 (240 bytes): CPathNodeLinkCause::ConditionIsTrue
+bool ConditionIsTrue__18CPathNodeLinkCauseCFPC6CActorPC6CActorPCv(const CPathNodeLinkCause* self, const CauseActor*, CauseActor* actor, const void*) {
+    bool result = false;
+    const CausePath* path = 0;
+    if (actor->history)
+        path = actor->history->path;
+    if (path) {
+        int node = self->node;
+        if (node == 0) {
+            result = true;
+        } else {
+            int index = (node < 0 ? path->nodes.size() : node) - 1;
+            int current;
+            if (self->arriving)
+                current = actor->CurrentPathNode();
+            else
+                current = actor->NextPathNode();
+            result = index == current;
+        }
+        if (result && self->PathLength())
+            result = x_stricmp__FPCcT0(self->path, path->name) == 0;
+    }
+    return result;
+}
+}
 
 extern "C" {
 // 0x8005BD80 (892 bytes): ParseProperty__26CControllerButtonLinkCauseFR15CTextFileParser
@@ -27,17 +257,6 @@ struct CControllerButtonLinkCause {
     unsigned int heldButtons;       // 0x20
     unsigned int upButtons;         // 0x24
 };
-// The constants of this file lie between the property tables, which are still data of the game image.
-extern const char lbl_8025C9F8[];  // "B"
-extern const char lbl_8025C9FC[];  // "Any"
-extern const char lbl_8025CA00[];  // "APs"
-extern const char lbl_8025CA04[];  // "AGc"
-extern const char lbl_8025CA08[];  // "Up"
-extern const char lbl_8025CA0C[];  // "Down"
-extern const char lbl_8025CA14[];  // "Link cause: controller button %s\n"
-extern const float lbl_8025CC0C;   // 0
-extern const unsigned int ControllerButtonCauseButtonToJoystickButtonMappings[];   // the button of each number that a designer can write
-
 static inline unsigned int ButtonBit(int number) { return number ? 1 << (number - 1) : 0; }
 static inline unsigned int ButtonMask(unsigned int numbers) {
     unsigned int mask = 0;
@@ -54,7 +273,7 @@ static inline unsigned int ButtonMask(unsigned int numbers) {
 int ParseProperty__26CControllerButtonLinkCauseFR15CTextFileParser(CControllerButtonLinkCause* self, CTextFileParser* parser) {
     int result = 0;
     int value = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C9D8)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C9D8)) {
         result = 1;
     } else if (parser->GetInteger(lbl_8025C9F8, &value)) {
         result = 1;
@@ -633,7 +852,7 @@ extern "C" {
 // 0x8005DAB0 (104 bytes): ParseProperty__22CCounterValueLinkCauseFR15CTextFileParser
 int ParseProperty__22CCounterValueLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__22CCounterValueLinkCause) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__22CCounterValueLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -646,7 +865,7 @@ extern "C" {
 // 0x8005DB18 (104 bytes): fn_8005DB18
 int fn_8005DB18(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C7B8) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C7B8) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -689,7 +908,7 @@ extern "C" {
 // 0x8005DC08 (104 bytes): ParseProperty__14CTimeLinkCauseFR15CTextFileParser
 int ParseProperty__14CTimeLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C7E0) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C7E0) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -748,7 +967,7 @@ extern "C" {
 // 0x8005DD78 (104 bytes): ParseProperty__19CTimeOfDayLinkCauseFR15CTextFileParser
 int ParseProperty__19CTimeOfDayLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__19CTimeOfDayLinkCause) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__19CTimeOfDayLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -797,7 +1016,7 @@ void* __ct__24CTimeOfDayRangeLinkCauseFv(void* memory) {
 extern "C" {
 // 0x8005DEA4 (132 bytes): ParseProperty__24CTimeOfDayRangeLinkCauseFR15CTextFileParser
 int ParseProperty__24CTimeOfDayRangeLinkCauseFR15CTextFileParser(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__24CTimeOfDayRangeLinkCause);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__24CTimeOfDayRangeLinkCause);
     int result = 0;
     if (found != 0) {
         result = 1;
@@ -829,7 +1048,7 @@ void* __ct__26CHistoryItemValueLinkCauseFv(void* memory) {
 extern "C" {
 // 0x8005DF80 (140 bytes): ParseProperty__26CHistoryItemValueLinkCauseFR15CTextFileParser
 int ParseProperty__26CHistoryItemValueLinkCauseFR15CTextFileParser(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__26CHistoryItemValueLinkCause);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__26CHistoryItemValueLinkCause);
     int result = 0;
     if (found != 0 || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(self + 0x14, parser, lbl_8025C968, lbl_8025C970) != 0 ||
         ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
@@ -857,7 +1076,7 @@ extern "C" {
 // 0x8005E064 (104 bytes): ParseProperty__18CPathNodeLinkCauseFR15CTextFileParser
 int ParseProperty__18CPathNodeLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CPathNodeLinkCause) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__18CPathNodeLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -881,7 +1100,7 @@ void* __ct__26CPerformanceEndedLinkCauseFv(void* memory) {
 extern "C" {
 // 0x8005E114 (204 bytes): ParseProperty__26CPerformanceEndedLinkCauseFR15CTextFileParser
 int ParseProperty__26CPerformanceEndedLinkCauseFR15CTextFileParser(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C9B8);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C9B8);
     int result = 0;
     if (found != 0) {
         result = 1;
@@ -973,7 +1192,7 @@ extern "C" {
 // 0x8005E34C (104 bytes): ParseProperty__20CControllerLinkCauseFR15CTextFileParser
 int ParseProperty__20CControllerLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__20CControllerLinkCause) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__20CControllerLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1041,7 +1260,7 @@ extern "C" {
 // 0x8005E48C (104 bytes): ParseProperty__15CLevelLinkCauseFR15CTextFileParser
 int ParseProperty__15CLevelLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__15CLevelLinkCause) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__15CLevelLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1090,7 +1309,7 @@ extern "C" {
 // 0x8005E59C (104 bytes): ParseProperty__20CModeChangeLinkCauseFR15CTextFileParser
 int ParseProperty__20CModeChangeLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__20CModeChangeLinkCause) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__20CModeChangeLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1185,7 +1404,7 @@ extern "C" {
 // 0x8005E7BC (104 bytes): ParseProperty__14CNameLinkCauseFR15CTextFileParser
 int ParseProperty__14CNameLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CB68) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CB68) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1221,7 +1440,7 @@ extern "C" {
 // 0x8005E8B0 (104 bytes): fn_8005E8B0
 int fn_8005E8B0(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__17CDamagedLinkCause) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__17CDamagedLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1273,7 +1492,7 @@ extern "C" {
 // 0x8005EA04 (104 bytes): fn_8005EA04
 int fn_8005EA04(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CC90) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CC90) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1345,7 +1564,7 @@ void* fn_8005EB74(void* memory) {
 extern "C" {
 // 0x8005EBB8 (128 bytes): fn_8005EBB8
 int fn_8005EBB8(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CD34);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CD34);
     int result = 0;
     if (found != 0) {
         result = 1;
@@ -1382,7 +1601,7 @@ extern "C" {
 // 0x8005EC84 (104 bytes): fn_8005EC84
 int fn_8005EC84(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CD54) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CD54) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1420,7 +1639,7 @@ void* fn_8005ED0C(void* memory) {
 extern "C" {
 // 0x8005ED5C (164 bytes): fn_8005ED5C
 int fn_8005ED5C(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__15CSoundLinkCause);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__15CSoundLinkCause);
     int result = 0;
     if (found != 0) {
         result = 1;
@@ -1461,7 +1680,7 @@ void* fn_8005EE48(void* memory) {
 extern "C" {
 // 0x8005EE90 (204 bytes): ParseProperty__21CVideoStreamLinkCauseFR15CTextFileParser
 int ParseProperty__21CVideoStreamLinkCauseFR15CTextFileParser(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__21CVideoStreamLinkCause);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__21CVideoStreamLinkCause);
     int result = 0;
     if (found != 0) {
         result = 1;
@@ -1512,7 +1731,7 @@ extern "C" {
 // 0x8005F004 (104 bytes): fn_8005F004
 int fn_8005F004(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__16CMemoryUnitCause) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__16CMemoryUnitCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1563,7 +1782,7 @@ extern "C" {
 // 0x8005F10C (104 bytes): fn_8005F10C
 int fn_8005F10C(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CE14) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CE14) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1601,7 +1820,7 @@ extern "C" {
 // 0x8005F1DC (104 bytes): ParseProperty__18CTestPathLinkCauseFR15CTextFileParser
 int ParseProperty__18CTestPathLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CTestPathLinkCause) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__18CTestPathLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1623,4 +1842,187 @@ int ConditionIsTrue__18CTestPathLinkCauseCFPC6CActorPC6CActorPCv(const char* sel
     }
     return result;
 }
+}
+
+// The tables and strings, in the order of the retail file. A row: name in the file, kind, place in the object, scale.
+extern "C" {
+// The first three and "Blocking ...": strings of the inline functions in x_debug.hpp and of the resources, not used in this build
+extern const char lbl_8025C6C8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025C6F4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8025C710[] = "Filename not saved in release builds.";
+extern const char lbl_8025C738[] = "";
+extern const CProperty m_MemberProperties__22CCounterValueLinkCause[] = {
+    {"N", 1, 20, 0},
+    {"V", 1, 28, 0},
+    {"C", 14, 24, 0},
+    {"OV", 1, 36, 0},
+    {"OC", 14, 32, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025C7B8[] = {
+    {"Types", 1, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025C7E0[] = {
+    {"Time", 13, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty m_MemberProperties__19CTimeOfDayLinkCause[] = {
+    {"D", 4, 20, 0},
+    {"H", 4, 24, 0},
+    {"M", 4, 28, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty m_MemberProperties__24CTimeOfDayRangeLinkCause[] = {
+    {"C", 4, 20, 0},
+    {"D", 4, 24, 0},
+    {"H", 4, 28, 0},
+    {"M", 4, 32, 0},
+    {"DC", 4, 36, 0},
+    {"HC", 4, 40, 0},
+    {"MC", 4, 44, 0},
+    {0, 0, 0, 0},
+};
+// Which changes of a time range are wanted. Index: first test, the day went back, was inside before, is inside now.
+extern const unsigned int ConditionsSatisfiedLookup_882[2][2][2][2] = {
+    { { { 0, 5 }, { 10, 0 } }, { { 0, 17 }, { 34, 0 } } },
+    { { { 130, 65 }, { 130, 65 } }, { { 130, 65 }, { 130, 65 } } },
+};
+extern const CProperty m_MemberProperties__26CHistoryItemValueLinkCause[] = {
+    {"Val", 1, 32, 0},
+    {"Comp", 14, 28, 0},
+    {"IoS", 8, 36, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025C968[] = "HstF";
+extern const char lbl_8025C970[] = "Itm";
+extern const CProperty m_MemberProperties__18CPathNodeLinkCause[] = {
+    {"Node", 4, 24, 0},
+    {"PN", 15, 28, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025C9B0[] = "Name";
+extern const CProperty lbl_8025C9B8[] = {
+    {lbl_8025C9B0, 15, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025C9D8[] = {
+    {"C", 14, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025C9F8[] = "B";
+extern const char lbl_8025C9FC[] = "Any";
+extern const char lbl_8025CA00[] = "APs";
+extern const char lbl_8025CA04[] = "AGc";
+extern const char lbl_8025CA08[] = "Up";
+extern const char lbl_8025CA0C[] = "Down";
+extern const char lbl_8025CA14[] = "Link cause: controller button %s\n";
+extern const CProperty m_MemberProperties__20CControllerLinkCause[] = {
+    {"C", 4, 20, 0},
+    {"Co", 4, 24, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025CA6C[] = "S";
+extern const CProperty m_MemberProperties__19CCollisionLinkCause[] = {
+    {"Types", 4, 20, 0},
+    {lbl_8025CA6C, 15, 24, 0},
+    {"N", 15, 28, 0},
+    {"MAny", 4, 32, 0},
+    {"MOnly", 4, 36, 0},
+    {"MNever", 4, 40, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty m_MemberProperties__15CLevelLinkCause[] = {
+    {"An", 4, 20, 0},
+    {"On", 4, 24, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty m_MemberProperties__20CModeChangeLinkCause[] = {
+    {"Old", 15, 20, 0},
+    {"New", 15, 24, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025CB68[] = {
+    {lbl_8025C9B0, 15, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty m_MemberProperties__17CDamagedLinkCause[] = {
+    {"Types", 1, 28, 0},
+    {"HealthValue", 13, 24, 0},
+    {"HealthCondition", 14, 20, 0},
+    {"K", 4, 32, 0},
+    {"nK", 4, 36, 0},
+    {0, 0, 0, 0},
+};
+extern const float lbl_8025CC0C = 0.0f;
+extern const CProperty lbl_8025CC10[] = {
+    {"Types", 1, 20, 0},
+    {lbl_8025CA6C, 15, 24, 0},
+    {"N", 15, 28, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025CC50[] = {
+    {"Types", 1, 20, 0},
+    {lbl_8025CA6C, 15, 24, 0},
+    {"N", 15, 28, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025CC90[] = {
+    {"C", 4, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025CCB0[] = {
+    {"Types", 1, 20, 0},
+    {lbl_8025CA6C, 15, 24, 0},
+    {"N", 15, 28, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty m_MemberProperties__14CDropLinkCause[] = {
+    {"T", 1, 24, 0},
+    {lbl_8025CA6C, 15, 28, 0},
+    {"N", 15, 32, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025CD34[] = {
+    {"C", 4, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025CD54[] = {
+    {"C", 4, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025CD74[] = "A";  // named, so that it stays before the next one
+extern const char lbl_8025CD78[] = "SC";
+extern const CProperty m_MemberProperties__15CSoundLinkCause[] = {
+    {lbl_8025CD74, 4, 20, 0},
+    {lbl_8025CD78, 4, 24, 0},
+    {"LG", 4, 28, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025CDC0[] = "VN";
+extern const CProperty m_MemberProperties__21CVideoStreamLinkCause[] = {
+    {lbl_8025CDC0, 15, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty m_MemberProperties__16CMemoryUnitCause[] = {
+    {"C", 4, 20, 0},
+    {lbl_8025CA6C, 4, 24, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025CE14[] = {
+    {"C", 4, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty m_MemberProperties__18CTestPathLinkCause[] = {
+    {"P", 15, 20, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025CE58[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_8025CE80 = 0.0f;
+extern const float lbl_8025CE84 = 0.0f;
+// The button of each number that a designer can write
+extern const unsigned int ControllerButtonCauseButtonToJoystickButtonMappings[26] = {
+    0, 0x8, 0x2, 0x1, 0x4, 0x400, 0x800, 0x1000, 0x2000, 0x10, 0x20, 0x40, 0x80, 0x4000,
+    0x10000, 0x20000, 0x40000, 0x80000, 0x8000, 0x100000, 0x200000, 0x400000, 0x800000, 0x100, 0x200, 0,
+};
 }

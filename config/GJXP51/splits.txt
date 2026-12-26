@@ -695,12 +695,9 @@ game/post_effect_link_events.cpp:
 	.text       start:0x8005A3BC end:0x8005B6F0
 	.rodata     start:0x8025C458 end:0x8025C6A8
 
-game/predefined_link_causes.cpp:
-	.text       start:0x8005B6F0 end:0x8005BD80
-	.rodata     start:0x8025C738 end:0x8025C918
-
-game/link_event_parameters.cpp:
-	.text       start:0x8005BD80 end:0x8005F2A0
+game/PredefinedLinkCauses.cpp:
+	.text       start:0x8005B6F0 end:0x8005F2A0
+	.rodata     start:0x8025C6C8 end:0x8025CEF0
 
 game/predefined_link_conditionals.cpp:
 	.text       start:0x8005F2A0 end:0x800614B8
