@@ -111,3 +111,28 @@ Exact with the flag: 365/365, all constants, `main.dol` identical, ten method ta
 
 The project owner approved the nine copies. The file is built as in the trial: 365/365, constants and `main.dol` identical, and its ten method tables are linked from our source. With it all 14 files of the list in `units/tiktok/index.md` are done, and
 16 files use the flag.
+
+## Trial of the last five creature files (2026-12-26, taken out again)
+
+| File | Functions | Method tables | `.text` without the exception / retail |
+|---|---|---|---|
+| `BoulderDasher` | 42/42 | 1 | 0xC58 / 0xC1C |
+| `Krunk` | 22/22 | 1 | 0xDD8 / 0xD9C |
+| `Moddax` | 9/9 | 1 | 0x2C8 / 0x28C |
+| `Puggle` | 18/18 | 1 | 0x9E0 / 0x9A4 |
+| `Whisper` | 53/53 | 3 | 0x1B54 / 0x1A54 |
+
+All constants and `main.dol` are identical, the tables are compared, and all gates passed. Patch: `analysis-notes/runs/joins-tools/trial_flag_five.patch` (git-ignored). All five use `-finline-functions`; it is approved for these files.
+
+- `BoulderDasher`: `AdvanceApproachMode` measures the distance through `Position()`, which makes it a large function, as in retail. The 0 at 0x80283104 is padding, not a constant: the next file starts at a multiple of 8.
+- `CGhost` has a pure virtual destructor.
+
+**Request (open).** Eight removed copies: the constructors of `CBoulderDasher`, `CKrunk`, `CModdax`, `CPuggle`, `CGhost`, `CWhisper` and `CSnicker`, and the destructor of `CGhost`.
+
+1. **Levers and results.** Without the exception each file has the copies that retail does not have (table above). The `#pragma` forms were tested on `Krunk`: each form with the table has the copy too (`units/tiktok/index.md`). The present
+   form in the source (a destructor that is written out and stores the retail table) needs no exception, but the table stays retail's.
+2. **Earlier approvals.** The same kind without a trace: `CBaseMummy` and six copies of `Yabu`. With a trace: 20 constructors of the 14 files. The coordinating session refused these five files on 2026-12-26, before those approvals, because they
+   show no trace.
+   **Evidence here:** retail has no trace, but none can be expected: these constructors use no constant (checked in the source of each), and only a constant could stay behind. The PS2 build has all eight. That is weaker than a trace, and the same as for `CBaseMummy`.
+3. **What it does, and a port.** Nothing of it runs; the game uses the expanded copies. A port has ordinary constructors and an ordinary destructor.
+
