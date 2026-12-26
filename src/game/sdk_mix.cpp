@@ -126,7 +126,7 @@ static u8 streamVolumeTable[50] = {
 };
 
 extern "C" {
-extern Channel lbl_8031B790[64];
+Channel lbl_8031B790[64];
 extern int lbl_803206C0;                // stream volume
 extern int lbl_803206C4;                // stream volume to reach
 extern u32 lbl_803206C8;                // sound mode

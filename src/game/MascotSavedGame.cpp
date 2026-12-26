@@ -21,6 +21,13 @@ struct CMascotSavedGame {
     CLinkEvent* loadEvent;  // 44
 };
 
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031D014).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
+
 extern "C" {
 void x_memset__FPvii(void*, int, int);
 int x_sprintf__FPcPCce(char*, const char*, ...);
@@ -39,7 +46,6 @@ extern const char emptyText80273B0C[] __asm__("lbl_80273B0C");
 extern const char text_80273B10[] __asm__("lbl_80273B10");
 extern const char OptionsHistory__13ResourceNames[];  // "$\\Data\\History\\Options.hst"
 extern const char MemoryUnitHistory__13ResourceNames[];  // "$\\Data\\History\\MemoryUnit.hst"
-extern int lbl_8031D014;
 
 void SaveHistory__16CMascotSavedGameFv(CMascotSavedGame*);
 void LoadHistory__16CMascotSavedGameFv(CMascotSavedGame*);
@@ -166,7 +172,7 @@ void CMascotSavedGame__RequestLoadForSavedGame(CMascotSavedGame* self, int slot)
 
 // 0x80158BF4 (40 bytes): static initialisation of the event list
 void fn_80158BF4(int initialize, int priority) {
-    if (priority == 0xFFFF && initialize) lbl_8031D014 = 0;
+    if (priority == 0xFFFF && initialize) staticObject.m_value = 0;
 }
 
 // 0x80158C1C (132 bytes): CMascotSavedGame::CMascotSavedGame

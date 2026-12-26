@@ -177,7 +177,7 @@ int x_vsprintf_pointer(char* p, const char* format, void* args) { return x_vspri
 
 extern "C" {
 extern unsigned lbl_8031FFD8 __attribute__((section(".sdata")));
-extern char lbl_80303858[128];
+char lbl_80303858[128];
 void* memchr(const void*, int, unsigned);
 // memcpy under another name: retail always calls it, but the compiler expands copies of a few bytes when it knows the name.
 void* CopyBytes(void*, const void*, unsigned) __asm__("memcpy");

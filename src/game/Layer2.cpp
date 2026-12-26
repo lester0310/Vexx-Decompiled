@@ -17,8 +17,8 @@ extern const char lbl_8027288C[];   // ".DSP"
 extern const float lbl_80272894;    // 0.0
 extern const float lbl_80272898;    // 0.5
 extern const float lbl_8027289C;    // 0.0
-extern int lbl_8030B3D8;            // is _NewItem constructed?
-extern ItemInstancePair _NewItem;   // static object of LoadAudioObject
+int _NewItem[3];                    // static object of LoadAudioObject: the memory of an ItemInstancePair, without its constructor
+int lbl_8030B3D8;                   // is _NewItem constructed?
 int fn_80152B44(void (*)());        // atexit
 void fn_80147814();
 void fn_801473B8(int, int);
@@ -289,13 +289,13 @@ int AudioDriver::LoadAudioObject(unsigned int id, AudioInstance** result, AudioI
     int error = AUDIO_FAILED;
     // The first call constructs the static object. Its destructor is empty.
     if (!lbl_8030B3D8) {
-        _NewItem.Set(AUDIO_FAILED, 0, 0);
+        reinterpret_cast<ItemInstancePair*>(_NewItem)->Set(AUDIO_FAILED, 0, 0);
         lbl_8030B3D8 = 1;
         fn_80152B44(fn_80147814);
     }
     const char* table = cache;
     *result = 0;
-    ItemInstancePair* newItem = &_NewItem;
+    ItemInstancePair* newItem = reinterpret_cast<ItemInstancePair*>(_NewItem);
     if (id >= static_cast<unsigned int>(numberOfItems)) return AUDIO_FAILED;
     ItemCacheEntry entry;
     x_memcpy_pointer(&entry, table + id * ITEM_CACHE_ENTRY_SIZE, ITEM_CACHE_ENTRY_SIZE);

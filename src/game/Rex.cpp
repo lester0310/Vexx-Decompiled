@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Rex: guards a room, walks from node to node of the navigation graph, and hunts the player
 // Range: 0x801D80F0 - 0x801DA3E4 (8948 bytes, 42 functions). The file name is from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x802853F8-0x802856B4, .data 0x802A7DD8-0x802A7E00 and .bss 0x8031EC4C-0x8031EC54, so the constants must
+// Built with -mps-float. Owns .rodata 0x802853F8-0x802856B4, .data 0x802A7DD8-0x802A7E00 and .bss 0x8031EC4C-0x8031EC5C, so the constants must
 // stay literals.
 #include "game/paired_matrix.hpp"
 
@@ -17,7 +17,6 @@ extern const void* const __vt__4CRex[];  // the method table of CRex
 extern const CActorModeInfo m_ModeTable__4CRex[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern int m_AllCreaturesAreBrainDead__9CCreature;
-extern int lbl_8031EC58;
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
 matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("fn_80244798");
 int x_strcmp__FPCcT0(const char*, const char*);
@@ -80,6 +79,13 @@ static inline void SetLookLimits(CLook& look) {
     look.m_highest.Set(0.87266463f, 1.0471976f, 0.0f);
     look.m_current.Set(0.0f, 0.0f, 0.0f);
 }
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EC58).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 // 0x801D80F0 (496 bytes)
 CRex::CRex(const char* name, const char* className, const char* geometryFileName) : CBossCreature(name, className, geometryFileName) {
@@ -513,7 +519,7 @@ extern "C" void fn_801D9D84(int initialize, int priority) {
         return;
     if (initialize == 0)
         return;
-    lbl_8031EC58 = 0;
+    staticObject.m_value = 0;
 }
 
 // 0x801D9DAC (72 bytes)

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Blast Bug: joins another one of its kind; the lightning between the two hurts the player
 // Range: 0x801C11B0 - 0x801C27F4 (5700 bytes, 27 functions). The file name is from the PS2 build (names of static variables).
-// Built with -mps-float. Owns .rodata 0x80282E28-0x80282F7C, .data 0x802A7CF0-0x802A7CF4 and .bss 0x8031EB78-0x8031EB80, so the constants must
+// Built with -mps-float. Owns .rodata 0x80282E28-0x80282F7C, .data 0x802A7CF0-0x802A7CF4 and .bss 0x8031EB78-0x8031EB94, so the constants must
 // stay literals.
 #include "game/creature_species.hpp"
 
@@ -15,9 +15,6 @@ extern const void* const __vt__9CBlastBug[];  // the method table of CBlastBug
 extern const CActorModeInfo m_ModeTable__9CBlastBug[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern int m_bPlayerIsInvincible__13CPlayerObject, m_AllCreaturesAreBrainDead__9CCreature;
-extern int lbl_8031EB84;
-// Squares of distances: 5, 9, 9, 7 and 1.5. fn_801C204C sets them.
-extern const float LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_, lbl_8031EB8C, lbl_8031EB90, lbl_8031EB94, MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_;
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
 void sym_CActor_SetAnimationMultiplier(CActor*, int, float);  // the shared class does not have the first number
 bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(CCreature*, int animation, float blend, int flags);
@@ -67,6 +64,20 @@ extern "C" const CActorModeInfoList m_ModeHierarchy__9CBlastBug = {m_ModeTable__
 extern "C" const CActorModeInfo m_ModeTable__9CBlastBug[] = {
     {0, 0, 0, 0, 0, 0, 0, 0},
 };
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EB84).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
+extern "C" {
+// Squares of distances: 5, 9, 9, 7 and 1.5. fn_801C204C sets them.
+float LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_, lbl_8031EB8C, lbl_8031EB90;
+// The last two belong to this file too, but it does not define them: AttemptToFormCircuit only matches while lbl_8031EB94 is const (retail reads it
+// once in front of the loop), and a const variable needs its value here, which would make the compiler write a second static initializer.
+extern const float lbl_8031EB94, MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_;
+}
 
 // 0x801C11B0 (1392 bytes)
 void CBlastBug::Update(float time) {
@@ -252,10 +263,10 @@ extern const char lbl_80282F18[] = "Blocking on an async load for CRC=%x.\n";
 // 0x801C204C (128 bytes): the compiler made it in the original, for the static variables
 extern "C" void fn_801C204C(int construct, int priority) {
     if (priority == 0xFFFF && construct != 0) {
-        lbl_8031EB84 = 0;
-        const_cast<float&>(LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_) = Square(5.0f);
-        const_cast<float&>(lbl_8031EB8C) = Square(9.0f);
-        const_cast<float&>(lbl_8031EB90) = lbl_8031EB8C;
+        staticObject.m_value = 0;
+        LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_ = Square(5.0f);
+        lbl_8031EB8C = Square(9.0f);
+        lbl_8031EB90 = lbl_8031EB8C;
         const_cast<float&>(lbl_8031EB94) = Square(7.0f);
         const_cast<float&>(MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_) = Square(1.5f);
     }

@@ -26,7 +26,7 @@ public:
 };
 
 extern "C" {
-extern PrintFunction print_function;  // where the statistics go; 0 is the debug output
+PrintFunction print_function;  // where the statistics go; 0 is the debug output
 extern CDebugI lbl_80309C00;
 #ifdef TARGET_GC
 int vsprintf(char* buffer, const char* format, PlatformVaState* arguments);

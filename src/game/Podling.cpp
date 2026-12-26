@@ -14,7 +14,6 @@ extern const void* const __vt__8CPodling[];  // the method table of CPodling
 extern const CActorModeInfo m_ModeTable__8CPodling[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern int m_AllCreaturesAreBrainDead__9CCreature;
-extern int lbl_8031EC30;
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
 void __dt__9CCreatureFv(CCreature* self);
 }
@@ -53,6 +52,13 @@ static inline bool HasTarget(const CGeneralAi::CTarget& target) {
         has = false;
     return has;
 }
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EC30).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 // 0x801D7064 (268 bytes)
 int CPodling::TargetIsWithinAttackRange(float factor) const {
@@ -99,7 +105,7 @@ extern "C" void fn_801D7314(int initialize, int priority) {
         return;
     if (initialize == 0)
         return;
-    lbl_8031EC30 = 0;
+    staticObject.m_value = 0;
 }
 
 // 0x801D733C (72 bytes)

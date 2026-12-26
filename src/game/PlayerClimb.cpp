@@ -18,6 +18,13 @@ extern const char lbl_80287728[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80287744[] = "Filename not saved in release builds.";
 }
 
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031ED0C).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
+
 // 0x801EB9D8 (92 bytes)
 int CPlayerClimb::ShimmyNotClimbing() {
     return m_player->ModeId() == kHang39 || m_player->ModeId() == kHang40 || m_player->ModeId() == kHang38;
@@ -587,7 +594,7 @@ extern "C" void fn_801EF3EC(int construct, int priority) {
         return;
     if (construct == 0)
         return;
-    lbl_8031ED0C = 0;
+    staticObject.m_value = 0;
 }
 
 // 0x801EF414 (64 bytes)

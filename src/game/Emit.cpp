@@ -13,8 +13,8 @@ extern const char lbl_80263118[] = "Filename not saved in release builds.";
 
 void ParticleTellActorWeDied(CEmit* particle, CActor* actor);
 // A static record of CEmit::EmitOne. The original has it inside the function; the compiler would then write its cleanup, fn_8008DC94, at another place.
-extern CSpawnParticleVars lbl_803081FC;
-extern int lbl_8030821C;    // 1 when it is ready
+int lbl_803081FC[8];    // its memory, without a constructor
+int lbl_8030821C;       // 1 when it is ready
 void fn_80152B44(void (*function)());   // registers a function for the end of the game
 void fn_8008DC94();
 CParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars(
@@ -31,6 +31,7 @@ struct CLevelView {
 };
 
 inline void* operator new(unsigned int, void* place) { return place; }
+static inline CSpawnParticleVars& EmitVars() { return *reinterpret_cast<CSpawnParticleVars*>(lbl_803081FC); }
 static inline int HasFlag(const CParticle* particle, unsigned int flag) { return (particle->m_Flags.bits & flag) ? 1 : 0; }
 static inline float AbsoluteValue(float x) { return (x < 0.0f) ? -x : x; }
 static inline float ClampValue(float value, float low, float high) { return (value <= low) ? low : ((value >= high) ? high : value); }
@@ -328,7 +329,7 @@ void CEmit::SetEmitAngle(matrix4& matrix) {
 // 0x80088288
 int CEmit::EmitOne(float time, int hasMatrix, const matrix4& matrix) {
     if (lbl_8030821C == 0) {
-        new (&lbl_803081FC) CSpawnParticleVars;
+        new (lbl_803081FC) CSpawnParticleVars;
         lbl_8030821C = 1;
         fn_80152B44(fn_8008DC94);
     }
@@ -351,9 +352,9 @@ int CEmit::EmitOne(float time, int hasMatrix, const matrix4& matrix) {
         hasPlace = 1;
     }
 
-    lbl_803081FC.m_GameSpecificData = m_GameSpecificData;
+    EmitVars().m_GameSpecificData = m_GameSpecificData;
     CParticle* particle = Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars(
-        m_pEmitDef->m_pEffect, m_pSystem, time, hasPlace, place, this, Virtual128(), &lbl_803081FC);
+        m_pEmitDef->m_pEffect, m_pSystem, time, hasPlace, place, this, Virtual128(), &EmitVars());
     if (particle == 0)
         return 0;
 
@@ -1433,7 +1434,7 @@ inline void CEmit::DelayEmission(float time) {
 #pragma implementation
 #pragma interface
 // 0x8008DC94: the cleanup of the static record of EmitOne
-extern "C" inline void fn_8008DC94() { lbl_803081FC.~CSpawnParticleVars(); }
+extern "C" inline void fn_8008DC94() { EmitVars().~CSpawnParticleVars(); }
 
 inline void CEmit::Remove() {
     while (m_pChildren)

@@ -15,7 +15,7 @@ extern volatile u32 PI_REGS[16] : 0xCC003000;
 extern volatile u32 EXI_REGS[16] : 0xCC006800;
 enum { EXI2_STATUS = 10, EXI2_CONTROL = 13, EXI2_DATA = 14 };
 
-extern u8 lbl_8031FE48;                 // packet counter
+u8 lbl_8031FE48 = 0x80;               // packet counter
 extern DebuggerCallback lbl_80320280;   // called when a packet arrives
 extern InterruptHandler lbl_80320284;   // called by the interrupt handler
 extern u32 lbl_80320288;                // last mail received

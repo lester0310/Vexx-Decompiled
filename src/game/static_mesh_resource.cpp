@@ -3,6 +3,8 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+int lbl_8031ED6C;  // the value that field196 got last
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_80288800[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

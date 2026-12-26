@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Flopper: dives at the player, then looks around and jumps back
 // Range: 0x801D0618 - 0x801D1B88 (5488 bytes, 51 functions). INFERRED: the file name, from the class.
-// Built with -mps-float. Owns .rodata 0x80284630-0x80284884, .data 0x802A7DC0-0x802A7DC4 and .bss 0x8031EBB4-0x8031EBD4, so the constants must
+// Built with -mps-float. Owns .rodata 0x80284630-0x80284884, .data 0x802A7DC0-0x802A7DC4 and .bss 0x8031EBB4-0x8031EBDC, so the constants must
 // stay literals.
 #include "game/creature_species.hpp"
 
@@ -14,7 +14,6 @@ extern "C" {
 extern const void* const __vt__8CFlopper[];  // the method table of CFlopper
 extern const CActorModeInfo m_ModeTable__8CFlopper[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern int lbl_8031EBD8;
 void UseGroundInfo__6CActorFi(CActor*, int);
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
 void __dt__9CCreatureFv(CCreature* self);
@@ -36,6 +35,13 @@ extern "C" const CActorModeInfo m_ModeTable__8CFlopper[] = {
 extern "C" const CProperty MemberProperties__8CFlopper[] = {
     {0, 0, 0, 0},
 };
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EBD8).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 // 0x801D0618 (232 bytes)
 void CFlopper::HandleCollisionWithPlayer(CActor& player, const CCollision&) {
@@ -163,7 +169,7 @@ extern "C" void fn_801D12C8(int initialize, int priority) {
         return;
     if (initialize == 0)
         return;
-    lbl_8031EBD8 = 0;
+    staticObject.m_value = 0;
 }
 
 // 0x801D12F0 (12 bytes)

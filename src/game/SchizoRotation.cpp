@@ -23,7 +23,7 @@ struct quaternion {
 
 // Only the shell of the profiler is left in the release.
 class CRealTimeProfiler {};
-extern "C" CRealTimeProfiler* lbl_80309DE0;
+extern "C" { CRealTimeProfiler* lbl_80309DE0; }
 
 inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
 
