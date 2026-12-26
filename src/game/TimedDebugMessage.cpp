@@ -69,9 +69,9 @@ void CTimedDebugMessage::Update(float time) {
                 if (!isFound) before += height;
             }
         }
-        float* offset = &m_offsetX;
-        offset[0] = (0.9f - total) + before;
-        offset[1] = 0.0f;
+        float* place = &m_y;
+        place[0] = (0.9f - total) + before;
+        place[1] = 0.0f;  // m_offsetY
     }
     CWidget::Update(time);
 }
@@ -82,8 +82,8 @@ extern "C" const char lbl_8026E8B8[] = "Blocking on an async load for CRC=%x.\n"
 CTimedDebugMessage::CTimedDebugMessage(const char* text, float time) : CWidget(0x400000, text) {
     SetTimer(time);
     m_x = 0.5f;
-    m_y = -0.5f;
-    m_offsetX = 1.0f;
+    m_offsetX = -0.5f;
+    m_y = 1.0f;
     m_offsetY = -2.0f;
     m_shownX = 0.01f;
     m_shownY = 0.01f;

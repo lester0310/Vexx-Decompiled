@@ -52,8 +52,8 @@ public:
     unsigned int m_state;     // 632
     char unknown636[20];
     float m_width, m_height;  // 656
-    float m_x, m_y;           // 664: in the parent, in parts of its size
-    float m_offsetX, m_offsetY;  // 672: is added, in parts of the size of this widget
+    float m_x, m_offsetX;     // 664: in the parent, in parts of its size; and what is added, in parts of the size of this widget
+    float m_y, m_offsetY;     // 672: the same from top to bottom
     const char* m_text;       // 680: an x_std::string
     CTextId m_textId;         // 684
     char unknown692[28];

@@ -2019,6 +2019,9 @@ game/MotionBlurFullscreenEffect_table.cpp:
 game/SuckHoleFullscreenEffect_table.cpp:
 	.data       start:0x802AA050 end:0x802AA0A0
 
+game/StreamingVideoManager_table.cpp:
+	.data       start:0x802AA408 end:0x802AA470
+
 game/Emit_table.cpp:
 	.data       start:0x802AA470 end:0x802AA530
 
@@ -2045,6 +2048,12 @@ game/ScreenShake_table.cpp:
 
 game/SpringManager_table.cpp:
 	.data       start:0x802AE318 end:0x802AE630
+
+game/CommonSelectMenu_table.cpp:
+	.data       start:0x802AE630 end:0x802AE9B8
+
+game/VideoActor_table.cpp:
+	.data       start:0x802AE9B8 end:0x802AECD0
 
 game/WaterActor_table.cpp:
 	.data       start:0x802AECD0 end:0x802AEFE8
