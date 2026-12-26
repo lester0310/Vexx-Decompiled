@@ -7019,3 +7019,4 @@ address	name	evidence	confidence	date	note
 0x801A8AB8	Formula_75TsinBtT360CA1__Fv	INFERRED	high	2026-12-25	the text of its table row, "75*sin(t*360)+1", in the letter code that gives the PS2 name of all 286 other formulas
 0x801A8C28	Formula_6__Fv	INFERRED	high	2026-12-25	the text of its table row, "6", in the letter code that gives the PS2 name of all 286 other formulas
 0x801A99A4	Formula_sinBtT720C__Fv	INFERRED	high	2026-12-25	the text of its table row, "sin(t*720)", in the letter code that gives the PS2 name of all 286 other formulas
+0x801B01D0	HandleDamage__Q26Bosses6CMummyFR11CDamageInfoi	INFERRED	high	2026-12-25	slot 59 of the method table, HandleDamage in CActor and CCreature; calls the function of CCreature
