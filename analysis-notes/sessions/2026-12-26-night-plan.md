@@ -33,7 +33,6 @@ Written as the night goes on.
 - 52 functions that were finished, but sat in an unfinished unit, are in the build now (post effects and sounds).
 
 **Not done**
-- PredefinedLinkEvents (308 functions): its four pieces have four forms of the same classes. It belongs to step 5a.
 - Three classes are still in two halves: `DynamicMeshBase` (A, B), `FreeFollowCameraBehavior` (A, B), `Sounds` (`SoundsA`, `sounds_tail`). Their halves have different forms of the class, so they join in step 5a.
 - Joins still open: `x_memory` (4 units, not clear if they are one file), `x_bitmap` with `x_init`. Split still open: `SampleManager` (26 units, most of them with another compiler).
 
@@ -69,3 +68,17 @@ Scripts for this step: `survey.py` (what is free, who reads it), `own.py` (dry r
 
 Next in 5b: 57 KB of `.data` that are neither method tables (143 KB) nor the three large objects that stay out. The method tables follow the advice of the trial: one class at a time, only for real classes.
 
+### PredefinedLinkEvents
+
+Done: one file, 308 of 308 exact, on 71 real event classes (`predefined_link_events.hpp`). No text is a label any more: each inline function stands where its first text is in retail. 194 functions and 20 tables got names from it.
+
+### Method tables
+
+Files own 12,640 bytes of tables in 18 files; 15 of these files are new tonight (small actors, `YabuGuard`, `CountdownDisplay`, the shadow, fog and video managers, two effects). Data in the build: 44.4%.
+A class makes its table by itself when its functions stand in the order of retail. New tools: `vtown.py` (pairs and ownership), `vtsurvey.py`, and `symfix.py` accepts more than one own table in a file.
+
+Wrong names corrected: `CTracker` was another class; it is `CCinemaDarby`, by the game's table of actor types. Also `CSynchronized`, `CAutoAdmin`, `CBossCreature`, `CCreature`, `CCompiledTextPart`, two of `CPerformance`, one of the player.
+
+**Decisions for the owner**
+- Spare copies of inline functions (known kind): [`2026-12-26-request-spare-copies.md`](2026-12-26-request-spare-copies.md), sent to the coordinating session.
+- The tables of files before `YabuGuard` cannot be owned: 17 files own 684 bytes of `.data` in front of the table block, and dtk needs one order for both. A way around it would be a new kind of build step, so it was not tried.
