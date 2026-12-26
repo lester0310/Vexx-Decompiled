@@ -794,11 +794,13 @@ address	name	evidence	confidence	date	note
 0x802B54E0	__vt__Q213CStateMachine6CState	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802B5510	__vt__13CStateMachine	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 98 here, 96 there
 0x802B5E60	__vt__Q28MiniGame20CFallAwayGameReferee	PS2	medium	2026-12-25	read: table with methods of its own class; 96 texts and functions the same, 5 missing, 109 here, 114 there
-0x802B61D8	__vt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 99 here, 98 there
-0x802B6500	__vt__Q28MiniGame12CRingsGameAI	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 99 here, 98 there
+0x802B61D8	__vt__Q28MiniGame95CTakeAwayUserControlAI<Q28MiniGame22WaitForRespawnBehavior,Q28MiniGame22DefaultOnReleasePolicy>	INFERRED	medium	2026-12-26	a third copy of the template, not in the PS2 build: puts a dead player back at its place and waits until it lives
+0x802B6500	__vt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>	PS2	high	2026-12-26	read: the state has an empty Setup and waits for one flag of the referee, as in the PS2 build; CMiniGameReferee::Setup makes it
 0x802B68B8	__vt__Q28MiniGame16CMiniGameReferee	PS2	medium	2026-12-25	read: table with methods of its own class; 97 texts and functions the same, 2 missing, 109 here, 112 there
-0x802B6C78	__vt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
-0x802B6CC0	__vt__Q28MiniGame13CRumbleGameAI	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 99 here, 98 there
+0x802B6C30	__vt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold	PS2	high	2026-12-26	read: the state has an empty Setup and waits for one flag of the referee, as in the PS2 build; CMiniGameReferee::Setup makes it; its state
+0x802B6C78	__vt__Q38MiniGame95CTakeAwayUserControlAI<Q28MiniGame22WaitForRespawnBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold	INFERRED	medium	2026-12-26	a third copy of the template, not in the PS2 build: puts a dead player back at its place and waits until it lives; its state
+0x802B6CC0	__vt__Q28MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>	PS2	high	2026-12-26	read: the state keeps the opponent of the player and gives it back, step by step as in the PS2 build
+0x802B6FE8	__vt__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHold	PS2	high	2026-12-26	read: the state keeps the opponent of the player and gives it back, step by step as in the PS2 build; its state
 0x802B7030	__vt__Q28MiniGame19CSubtractRingPickup	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 97 here, 96 there
 0x802B7348	__vt__Q28MiniGame17CRingsGameReferee	PS2	medium	2026-12-25	read: table with methods of its own class; 96 texts and functions the same, 5 missing, 109 here, 114 there
 0x802B76C0	__vt__13CTextIterator	PS2	medium	2026-12-25	read: table with methods of its own class; 87 texts and functions the same, 5 missing, 97 here, 96 there
@@ -880,17 +882,18 @@ address	name	evidence	confidence	date	note
 0x802D0B98	__vt__Q28MiniGame15CFallAwayGameAI	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 99 here, 98 there
 0x802D0EC0	__vt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameState	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 7 here, 4 there
 0x802D0F08	__vt__Q28MiniGame17CJinxedMiniGameAI	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 99 here, 97 there
-0x802D1230	__vt__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHold	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
-0x802D12C0	__vt__Q28MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 99 here, 98 there
+0x802D1230	__vt__Q38MiniGame12CRingsGameAI12CStateAttack	INFERRED	medium	2026-12-26	method table of the second state of CRingsGameAI
+0x802D1278	__vt__Q38MiniGame12CRingsGameAI13CStateCollect	PS2	medium	2026-12-26	method table of the first state of CRingsGameAI
+0x802D12C0	__vt__Q28MiniGame12CRingsGameAI	PS2	high	2026-12-26	the constructor __ct__Q28MiniGame12CRingsGameAIFv stores it
 0x802D15E8	__vt__30CMotionBlurFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x802D1638	__vt__34CPrismEdgedBlurFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 8 here, 8 there
 0x802D1688	__vt__30CRadialBlurFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 8 here, 8 there
 0x802D16D8	__vt__17CShimmerEffectPS2	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 5 here, 5 there
-0x802D1710	__vt__18CSnapshotEffectPS2	PS2	high	2026-12-26	its destructor belongs to this class; same place in the order of the PS2 build
+0x802D1710	__vt__18CSnapshotEffectPS2	PS2	high	2026-12-26	the constructor and the destructor of the class store it
 0x802D1790	__vt__28CSuckHoleFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x802D17E0	__vt__29CWaterWarpFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 8 here, 8 there
 0x802D1830	__vt__10CPS2Portal	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 3 missing, 106 here, 102 there
-0x802D1B90	__vt__23CPS2PortalManagerHelper	PS2	high	2026-12-26	its destructor belongs to this class; same place in the order of the PS2 build
+0x802D1B90	__vt__23CPS2PortalManagerHelper	PS2	high	2026-12-26	the constructor and the destructor of the class store it
 0x802D1BD0	__vt__11CStaticMesh	PS2	medium	2026-12-25	read: table with methods of its own class; 38 texts and functions the same, 3 missing, 47 here, 46 there
 0x802D1D58	__vt__19CStaticMeshResource	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 3 here, 2 there
 0x802D1D80	__vt__10CWaterMesh	PS2	medium	2026-12-25	read: table with methods of its own class; 42 texts and functions the same, 1 missing, 53 here, 52 there
@@ -900,6 +903,7 @@ address	name	evidence	confidence	date	note
 0x802D20A8	__vt__15CPS2RenderStage	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802D20E0	__vt__11CPS2Texture	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802D2108	__vt__17CPS2ShadowManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802D2178	__vt__12CDynamicMesh	PS2	high	2026-12-26	the constructor of CDynamicMesh stores it
 0x802D2300	__vt__20CDynamicMeshResource	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802D2320	__vt__24CDynamicMeshResourceBase	PS2	high	2026-12-25	data survey: method table: 0 of 0 known methods are in the PS2 table, 1 constructors/destructors use both
 0x802D2340	__vt__14CPS2FogManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build

@@ -111,7 +111,8 @@ inline float Strength__7CRegionCFv(const CRegion* self) { return self->strength;
 inline void SetStrength__7CRegionFf(CRegion* self, float strength) { self->strength = strength; }
 
 // CRegion::End
-inline void fn_800EB320(CRegion* self) {
+// Name INFERRED (not recovered): describes what the code does.
+inline void End__7CRegionFv(CRegion* self) {
     if (self->mergedInto) LogWarning__5CGameFPCce(_g_Game, "Cannot remove merged region '%s'", self->m_name);
     else if (!self->negative.empty() || !self->positive.empty())
         LogWarning__5CGameFPCce(_g_Game, "Cannot remove region '%s' with positive/negative merged regions", self->m_name);

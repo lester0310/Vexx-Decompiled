@@ -67,7 +67,7 @@ public:
     virtual void Setup();              // 49
     virtual ~CFallAwayGameAI();        // 91
     virtual int ShouldUpdate() const;  // 98
-    virtual void Activate();           // 99
+    virtual void StartAI();           // 99
     int FindPath(int& jumps);          // the next platform, or -1
     void ForgetPlatforms();            // INFERRED: the name
 
@@ -299,7 +299,8 @@ void fn_801F01FC(int construct, int priority) {
 namespace MiniGame {
 
 // 0x801F0238 (40 bytes)
-void CFallAwayGameAI::Activate() { SetState(*m_states.m_first); }
+// Name INFERRED (not recovered): describes what the code does.
+void CFallAwayGameAI::StartAI() { SetState(*m_states.m_first); }
 
 // 0x801F0260 (128 bytes)
 CFallAwayGameAI::CFallAwayGameAI() : CJinxedMiniGameAI(1), m_free(64), m_used(64) {
@@ -343,7 +344,7 @@ int CFallAwayGameAI::ShouldUpdate() const {
         CFallAwayGameReferee* game = RefereeOf(this);
         should = 0;
         if (game->fn_8019E9F4() == 0)
-            should = RefereeOf(this)->fn_8019E950(m_body) == 0;
+            should = RefereeOf(this)->HasActorFallenOutOfArena(m_body) == 0;
     }
     return should;
 }

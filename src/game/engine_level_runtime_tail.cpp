@@ -49,7 +49,8 @@ void fn_802553F0(int* first, int* last, const int& value) { Fill(first, last, va
 
 void fn_80255410(int* first, int* last, const int& value) { Fill(first, last, value); }
 
-void fn_80255430(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__11CAttachmentFv(TableActor* self, int flags) {
     self->table = __vt__11CAttachment;
     __dt__6CActorFv(self, flags);
 }
@@ -80,6 +81,7 @@ bool fn_80255644(LinkList* self, const ActorLink* actor) {
 }
 
 }
+// Name INFERRED (not recovered): describes what the code does.
 NamedGroups::~NamedGroups() { table = __vt__10CGenerator; }
 extern "C" {
 
@@ -92,12 +94,14 @@ bool fn_802557C0(TargetList* self, const void* actor) {
     return found;
 }
 
-void fn_80255828(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__9CWindShipFv(TableActor* self, int flags) {
     self->table = __vt__9CWindShip;
     __dt__6CActorFv(self, flags);
 }
 
-void fn_80255858(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__6CWingsFv(TableActor* self, int flags) {
     self->table = __vt__6CWings;
     __dt__6CActorFv(self, flags);
 }
@@ -143,7 +147,8 @@ IntVector* fn_80255CBC(IntVector* self, unsigned int count, const IntVector::Ite
 
 VectorGroup* fn_80255D04(VectorGroup* self) { return new (reinterpret_cast<InPlace*>(self)) VectorGroup; }
 
-void fn_80255D44(OwnerPart* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__24CDynamicMeshResourceBaseFv(OwnerPart* self, int flags) {
     self->table = __vt__24CDynamicMeshResourceBase;
     delete self->owned;
     self->owned = 0;
@@ -152,7 +157,7 @@ void fn_80255D44(OwnerPart* self, int flags) {
     __dt__13CMeshResourceFv(self, flags);
 }
 
-void fn_80255DD0(void* self) { fn_800F3E3C(self); }
+void __dt__16CPS2AlphaManagerFv(void* self) { __dt__13CAlphaManagerFv(self); }
 
 void fn_80255DF0(char* first, char* last, const int& value) {
     for (; first != last; ++first)
@@ -200,7 +205,8 @@ x_std::vector<int>* fn_802565D4(IntVector* self) { return self->init(); }
 
 void pop_back__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__Fv(IntVector* self) { self->pop_back(); }
 
-void fn_8025660C(void* self) { __dt__5CMeshFv(self); }
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__15CStaticMeshBaseFv(void* self) { __dt__5CMeshFv(self); }
 
 const unsigned char& fn_8025662C(const unsigned char& a, const unsigned char& b) { return a < b ? b : a; }
 
@@ -271,7 +277,8 @@ bool fn_80256E74(TargetList* self, const void* actor) {
     return found;
 }
 
-void fn_80256EDC(TwoLinks* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__18CCollisionTestTaskFv(TwoLinks* self, int flags) {
     self->second.Unlink();
     self->first.Unlink();
     __dt__11CSimpleTaskFv(self, flags);

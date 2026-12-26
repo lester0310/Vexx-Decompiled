@@ -62,10 +62,10 @@ class CMiniGameReferee;
 class CJinxedMiniGameAI : public CBaseVexxAI {
 public:
     CJinxedMiniGameAI(unsigned int states);
-    virtual void Setup();                                 // 49: fn_801F068C
+    virtual void Setup();                                 // 49: Setup__Q28MiniGame17CJinxedMiniGameAIFv
     virtual ~CJinxedMiniGameAI();                         // 91
     virtual int ShouldUpdate() const;                     // 98: ShouldUpdate__Q28MiniGame17CJinxedMiniGameAICFv
-    virtual void Activate() = 0;                          // 99. INFERRED: the name. Called when it gets its player, and at the start
+    virtual void StartAI() = 0;                          // 99. Called when it gets its player, and at the start
 
     CMiniGameReferee* GetMiniGameRef() const;
     int fn_801F0538();                                    // a player who is stunned gets up again
@@ -84,13 +84,13 @@ public:
     virtual void Render();                                // 5
     virtual void HandleHey(CActor& caller, CActor* other, const char* message, float range);  // 43
     virtual int ParseProperty(CTextFileParser& parser);   // 46
-    virtual void HandleBeingRemovedFromLevel();           // 48: fn_8019E86C
+    virtual void HandleBeingRemovedFromLevel();           // 48: HandleBeingRemovedFromLevel__Q28MiniGame16CMiniGameRefereeFv
     virtual void Setup();                                 // 49
     virtual void Begin();                                 // 50
-    virtual void End();                                   // 55: fn_8019E930
+    virtual void End();                                   // 55: End__Q28MiniGame16CMiniGameRefereeFv
     virtual ~CMiniGameReferee() = 0;                      // 91
     // Has the actor left the arena? INFERRED: the meaning, from the referee of the rings game
-    virtual int fn_8019E950(CActor* actor);               // 99
+    virtual int HasActorFallenOutOfArena(CActor* actor) const;               // 99
     virtual void NotifyOfPlayerCollision(CPlayerObject* player, CActor* other);  // 100
     virtual int NotifyOfActionButtonPress(CPlayerObject* player);                // 101
     virtual int NoCollisionWith(const CPlayerObject* player, const CActor* other) const;  // 102

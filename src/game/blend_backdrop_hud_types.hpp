@@ -1,8 +1,8 @@
 #ifndef GAME_BLEND_BACKDROP_HUD_TYPES_HPP
 #define GAME_BLEND_BACKDROP_HUD_TYPES_HPP
-// Declarations that Blending.cpp, Backdrop.cpp, HUD.cpp share.
-// Vexx (GJXP51) - block pool, box transform, backdrop and HUD
-// Range: 0x8020860C - 0x80209018
+// Declarations that Blending.cpp uses.
+// Vexx (GJXP51) - block pool and box transform
+// Range: 0x8020860C - 0x80208A08
 #include "game/resource_table.hpp"
 
 typedef float ps_pair __attribute__((mode(PS)));
@@ -117,103 +117,5 @@ inline float StepTowards(float current, float target, float limit) {
         return current + limit;
     return target;
 }
-
-
-class CActor;
-class CCamera;
-#include "game/level.hpp"
-class CActor {
-public:
-    char unknown0[46];
-    unsigned char active;           // 46
-    char unknown47[17];
-    unsigned int flags;             // 64
-    unsigned int renderFlags;       // 68
-    vector3 position;               // 72
-    int unknown84;
-    CLevel* level;                  // 88
-    char unknown92[23];
-    unsigned char updateMode;       // 115
-    char unknown116[492];
-    // 608: table of virtual functions
-#define SLOT(n) virtual void Slot##n();
-#define SLOTS(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3) SLOT(n##4) SLOT(n##5) SLOT(n##6) SLOT(n##7) SLOT(n##8) SLOT(n##9)
-    SLOTS(1) SLOTS(2) SLOTS(3) SLOTS(4) SLOTS(5) SLOTS(6) SLOTS(7) SLOTS(8) SLOTS(9)
-    SLOT(100) SLOT(101) SLOT(102) SLOT(103) SLOT(104) SLOT(105) SLOT(106)
-    virtual void PlaceAtCamera();   // 98
-#undef SLOTS
-#undef SLOT
-};
-class CCamera : public CActor {
-public:
-    char unknown612[460];
-    int following;                  // 1072
-    vector3 followPosition;         // 1076
-    void GetViewPosition(vector3& out) const {
-        if (following)
-            out = level->m_renderCamera->followPosition;
-        else
-            out = position;
-    }
-};
-struct CGame {
-    char unknown0[184];
-    unsigned int renderFlags;       // 184
-};
-
-extern "C" {
-extern CGame* _g_Game;
-extern const float lbl_80289CCC;
-CActor* __ct__6CActorFPCcPCcPCc_800BA2D4(CActor*, const char*, const char*, const char*);
-void __dt__6CActorFv(CActor*, int);
-void SetRenderOrder__6CActorFSc(CActor*, int);
-}
-
-inline void SetTable(CActor* self, void** table) { *reinterpret_cast<void***>(&self->unknown116[492]) = table; }
-
-
-// Both functions below have their own zero in retail. The first one is just before the 8-byte aligned constants of this unit.
-struct EarlierZero {
-    static float Get() { return lbl_80289CCC; }
-};
-struct Zero {
-    static float Get() { return 0.0f; }
-};
-template <class ZeroSource> inline void CameraPosition(const CActor* self, vector3& out) {
-    if (self->level && self->level->m_renderCamera)
-        self->level->m_renderCamera->GetViewPosition(out);
-    else
-        out.x = out.y = out.z = ZeroSource::Get();
-}
-
-class CScreenSprite {
-public:
-    char unknown0[76];
-    // 76: table of virtual functions
-    virtual void Slot1();
-    virtual void Update(float time);
-    virtual void Render();
-};
-typedef x_std::list<CScreenSprite*> SpriteList;
-inline bool Differs(const SpriteList::link* a, const SpriteList::link* b) { return a != b; }
-
-
-class CHUD : public CActor {
-public:
-    int unknown612;
-    char sprites[20];               // 616
-    CCamera* camera;                // 636
-
-    SpriteList* Sprites() { return reinterpret_cast<SpriteList*>(sprites); }
-    bool IsShown() const {
-        bool shown = true;
-        if (!(flags & 64))
-            shown = false;
-        return shown;
-    }
-    bool IsVisible() const { return IsShown() && active; }
-    void Update(float time);
-    void AddSprite(void* sprite);
-};
 
 #endif

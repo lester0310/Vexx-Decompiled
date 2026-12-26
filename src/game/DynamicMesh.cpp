@@ -155,7 +155,7 @@ extern "C" {
 // 0x802028C4 (532 bytes): CDynamicMesh::CDynamicMesh
 CDynamicMesh* __ct__12CDynamicMeshFP13CMeshResource(CDynamicMesh* self) {
     __ct__16CDynamicMeshBaseFP13CMeshResource(self);
-    self->methods = lbl_802D2178;
+    self->methods = __vt__12CDynamicMesh;
     InitBlendStream__16CDynamicMeshBaseFv(self);
     int count = self->resource->skeleton.count;
     self->matrices = new Matrix[count];
@@ -174,7 +174,7 @@ CDynamicMesh* __ct__12CDynamicMeshFP13CMeshResource(CDynamicMesh* self) {
 }
 
 // 0x80202AD8 (420 bytes): moves the bones. The offset keeps the vertices of a mesh that is far from its origin exact.
-void fn_80202AD8(CDynamicMesh* self) {
+void Update__12CDynamicMeshFfPfPf(CDynamicMesh* self) {
     Update__16CDynamicMeshBaseFf(self);
     Matrix identity;
     identity.Identity();
@@ -207,7 +207,7 @@ extern const float lbl_80289178[] = {0.0f, 1.0f, -3.1415927f, 3.1415927f, -100.0
 extern const char lbl_802891B4[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x80202C7C (1420 bytes): Render: hands each chunk to the sorted render pass
-void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
+void Render__12CDynamicMeshFPC7matrix4f(CDynamicMesh* self, const Matrix* world, float time) {
     if (!lbl_8030AA38.unknown24)
         return;
     CDynamicMeshResource* resource = self->resource;
@@ -935,8 +935,9 @@ CDynamicMeshResource::CDynamicMeshResource()
 
 extern "C" {
 // 0x80203EA0 (92 bytes): CDynamicMesh::~CDynamicMesh
-void fn_80203EA0(CDynamicMesh* self, int flags) {
-    self->methods = lbl_802D2178;
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__12CDynamicMeshFv(CDynamicMesh* self, int flags) {
+    self->methods = __vt__12CDynamicMesh;
     delete[] (char*)self->clients;
     self->clients = 0;
     __dt__16CDynamicMeshBaseFv(self, flags);
@@ -993,10 +994,12 @@ void fn_80204090(CDynamicMesh* self, void* vertices) {
 }
 
 // 0x8020411C (12 bytes)
-int fn_8020411C(CDynamicMesh* self) { return self->resource->chunkCount; }
+// Name INFERRED (not recovered): describes what the code does.
+int GetMaterialCount__12CDynamicMeshCFv(CDynamicMesh* self) { return self->resource->chunkCount; }
 
 // 0x80204128 (20 bytes)
-int fn_80204128(CDynamicMesh* self, int chunk) { return self->resource->chunks[chunk].material; }
+// Name INFERRED (not recovered): describes what the code does.
+int GetMaterial__12CDynamicMeshCFi(CDynamicMesh* self, int chunk) { return self->resource->chunks[chunk].material; }
 
 // 0x8020413C (52 bytes)
 int fn_8020413C(CDynamicMesh* self, int chunk) {

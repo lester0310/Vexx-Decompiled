@@ -119,7 +119,7 @@ extern const char lbl_80274260[];  // the large picture
 void __ct__4CHUDFPC7CCamera(CHUD*, const CCamera*);
 void __dt__4CHUDFv(CHUD*, int mode);
 void Render__4CHUDFv(CHUD*);
-void AddSprite__4CHUDPv(CHUD*, CScreenSprite*);
+void AddSprite__4CHUDFP13CScreenSprite(CHUD*, CScreenSprite*);
 void* __nw__FUi(unsigned int);
 CScreenSprite* __ct__13CScreenSpriteFi(void*, int);
 void SetAlpha__13CScreenSpriteFf(CScreenSprite*, float);
@@ -144,7 +144,7 @@ CLoadingScreen* __ct__14CLoadingScreenFv(CLoadingScreen* self) {
         self->m_dots[i]->m_flags = 0;
         self->m_dots[i]->SetSize(1.3f, 1.3f);
         SetAlpha__13CScreenSpriteFf(self->m_dots[i], (float)(i + 1) * (1.0f / 9.0f));
-        AddSprite__4CHUDPv(self, self->m_dots[i]);
+        AddSprite__4CHUDFP13CScreenSprite(self, self->m_dots[i]);
     }
 
     self->m_logo = __ct__13CScreenSpriteFi(__nw__FUi(sizeof(CScreenSprite)), 1);
@@ -152,7 +152,7 @@ CLoadingScreen* __ct__14CLoadingScreenFv(CLoadingScreen* self) {
     self->m_logo->m_flags = 0;
     self->m_logo->SetPosition(0.4f, 0.45f);
     self->m_logo->SetSize(1.0f, 1.0f);
-    AddSprite__4CHUDPv(self, self->m_logo);
+    AddSprite__4CHUDFP13CScreenSprite(self, self->m_logo);
 
     int width, height;
     ENG_GetResolution__FRiRi(width, height);

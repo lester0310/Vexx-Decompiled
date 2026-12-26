@@ -8,3 +8,4 @@
 
 - 2026-12-25: joined from `snapshot_filter` and `snapshot_effect_base`. No exception.
   - The second piece uses the types of `minigame_effects.hpp` now, instead of generated ones.
+- 2026-12-26: on the real class `CSnapshotEffectPS2`, from the base classes in `fullscreen_effect_classes.hpp`. 11/11, `.rodata` identical, and the file makes its method table.

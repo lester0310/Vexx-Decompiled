@@ -360,8 +360,9 @@ void __dt__17CCommonSelectMenuFv(Widget* self, int flags) {
     __dt__7CWidgetFv(self, flags);
 }
 
-// 0x800EECF4 fn_800EECF4
-void fn_800EECF4(Widget* self) { self->call()->refresh(); }
+// 0x800EECF4 HandleTimer__17CCommonSelectMenuFv
+// Name INFERRED (not recovered): describes what the code does.
+void HandleTimer__17CCommonSelectMenuFv(Widget* self) { self->call()->refresh(); }
 
 // 0x800EED28 Update__17CCommonSelectMenuFf
 void Update__7CWidgetFf(Widget* self, float seconds);

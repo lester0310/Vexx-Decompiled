@@ -2,6 +2,52 @@
 // Range: 0x801F4860 - 0x801F5930 (4304 bytes, 8 functions). Owns .rodata 0x80288168-0x802881F0.
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
+typedef SceneActor EffectCamera;
+struct EffectCameras : Portals {
+    SceneActor** m_end;
+};
+typedef CameraFilter EffectFilter;
+typedef ScreenBitmap EffectBitmap;
+#include "game/fullscreen_effect_classes.hpp"
+
+class CWaterWarpFullscreenEffect : public CPostProcessing::CFullscreenEffect {
+public:
+    CWaterWarpFullscreenEffect();
+    virtual ~CWaterWarpFullscreenEffect();
+    virtual void PreRender();
+    virtual void PostRender();
+    virtual void Display();
+    virtual void Clear();
+    static CWaterWarpFullscreenEffect* Alloc();
+    void Simulation();
+
+    int m_columns, m_rows;             // 36: of squares
+    int m_pointColumns, m_pointRows;   // 44
+    int m_pointCount;                  // 52
+    float m_margin;                    // 56: how far a wave can reach, as a part of the picture
+    int m_squareCount;                 // 60
+    WarpWave* m_waves;                 // 64: one for each point
+    int m_users;                       // 68
+    EffectBitmap* m_target;            // 72
+    Vector3* m_points;                 // 76
+    TexCoord* m_texCoords;             // 80
+    WarpColor* m_colors;               // 84
+    Vector3* m_vertices;               // 88: six for each square
+    TexCoord* m_vertexTexCoords;       // 92
+    WarpColor* m_vertexColors;         // 96
+    unsigned char m_red, m_green, m_blue;  // 100
+    float unknown104, unknown108;
+};
+class CWaterWarpFullscreenEffectPS2 : public CWaterWarpFullscreenEffect {
+public:
+    CWaterWarpFullscreenEffectPS2();
+    virtual ~CWaterWarpFullscreenEffectPS2();
+    virtual void PreRender();
+    virtual void PostRender();
+    virtual void Display();
+    virtual void Clear();
+    void Display(float u0, float v0, float u1, float v1, float width, float height, float left, float top);
+};
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
@@ -13,21 +59,23 @@ extern const char lbl_80288140[] = "Filename not saved in release builds.";
 extern "C" {
 extern const char lbl_80288168[] = "Post: Waterwarp created\n";
 extern const char lbl_80288184[] = "Post: Waterwarp destroyed\n";
+}
 
-void Display__29CWaterWarpFullscreenEffectPS2Fv(WaterWarp* self) {
+// 0x801F4860
+void CWaterWarpFullscreenEffectPS2::Display() {
     int count = 0;
-    if (!self->cameras.empty()) {
-        for (SceneActor** it = self->cameras.begin(); it != self->cameras.end(); ++it) {
+    if (!m_cameras.empty()) {
+        for (SceneActor** it = m_cameras.begin(); it != m_cameras.end(); ++it) {
             SceneActor* camera = *it;
-            if (!self->filter || self->filter->Accepts(camera) == 1) count++;
+            if (!m_filter || m_filter->Accepts(camera) == 1) count++;
         }
     }
-    if (self->state - 1 <= 1 || (!self->cameras.empty() && count > 0)) {
-        Simulation__26CWaterWarpFullscreenEffectFv(self);
+    if (IsActive() || (!m_cameras.empty() && count > 0)) {
+        Simulation();
         const ScreenBitmap* bitmap = reinterpret_cast<const ScreenBitmap*>(ENG_GetRenderTarget__Fv());
         MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
         DRAW_SetMode__FUi(0x5333333);
-        if (!self->cameras.empty()) {
+        if (!m_cameras.empty()) {
             if (lbl_802A7E38 == 1) {
                 if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 0, 1)) return;
             } else {
@@ -54,10 +102,10 @@ void Display__29CWaterWarpFullscreenEffectPS2Fv(WaterWarp* self) {
             GXSetBlendMode(1, 1, 0, 3);
             GXSetCullMode(0);
             float u, v;
-            if (!self->cameras.empty()) {
-                for (SceneActor** it = self->cameras.begin(); it != self->cameras.end(); ++it) {
+            if (!m_cameras.empty()) {
+                for (SceneActor** it = m_cameras.begin(); it != m_cameras.end(); ++it) {
                     SceneActor* camera = *it;
-                    if (!self->filter || self->filter->Accepts(camera)) {
+                    if (!m_filter || m_filter->Accepts(camera)) {
                         View view;
                         static_cast<ViewCopy&>(view) = camera->View();
                         int left, top, right, bottom;
@@ -72,7 +120,7 @@ void Display__29CWaterWarpFullscreenEffectPS2Fv(WaterWarp* self) {
                         float scaleY = 1.0f / bitmap->Height();
                         u = x;
                         v = y;
-                        fn_801F4F64(self, u * scaleX, v * scaleY, x2 * scaleX, y2 * scaleY, width, height, x, y);
+                        Display(u * scaleX, v * scaleY, x2 * scaleX, y2 * scaleY, width, height, x, y);
                     }
                 }
             } else {
@@ -80,7 +128,7 @@ void Display__29CWaterWarpFullscreenEffectPS2Fv(WaterWarp* self) {
                 float height = bitmap->Height();
                 u = 0.0f;
                 v = 0.0f;
-                fn_801F4F64(self, u, v, 1.0f, 1.0f, width, height, 0.0f, 0.0f);
+                Display(u, v, 1.0f, 1.0f, width, height, 0.0f, 0.0f);
             }
             GXSetZMode(1, 3, 1);
             GXSetBlendMode(1, 4, 5, 0);
@@ -90,15 +138,16 @@ void Display__29CWaterWarpFullscreenEffectPS2Fv(WaterWarp* self) {
     }
 }
 
-void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float width, float height, float left, float top) {
-    u0 += self->margin;
-    v0 += self->margin;
-    u1 -= self->margin;
-    v1 -= self->margin;
-    float stepX = width / self->columns;
-    float stepY = height / self->rows;
-    float stepU = (u1 - u0) / self->columns;
-    float stepV = (v1 - v0) / self->rows;
+// 0x801F4F64
+void CWaterWarpFullscreenEffectPS2::Display(float u0, float v0, float u1, float v1, float width, float height, float left, float top) {
+    u0 += m_margin;
+    v0 += m_margin;
+    u1 -= m_margin;
+    v1 -= m_margin;
+    float stepX = width / m_columns;
+    float stepY = height / m_rows;
+    float stepU = (u1 - u0) / m_columns;
+    float stepV = (v1 - v0) / m_rows;
     int row, column;
     WorldMatrix matrix;
     Vector3 angles;
@@ -107,26 +156,26 @@ void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float 
     angles.y = 0.0f;
     float y = top;
     float v = v0;
-    for (row = 0; row < self->pointRows; row++) {
+    for (row = 0; row < m_pointRows; row++) {
         float x = left;
         float u = u0;
-        for (column = 0; column < self->pointColumns; column++) {
-            self->points[row * self->pointColumns + column].x = x;
-            self->points[row * self->pointColumns + column].y = y;
-            self->points[row * self->pointColumns + column].z = 1.0f;
-            angles.z = self->waves[row * self->pointColumns + column].angle;
+        for (column = 0; column < m_pointColumns; column++) {
+            m_points[row * m_pointColumns + column].x = x;
+            m_points[row * m_pointColumns + column].y = y;
+            m_points[row * m_pointColumns + column].z = 1.0f;
+            angles.z = m_waves[row * m_pointColumns + column].angle;
             matrix.Identity();
             matrix.Rotate(angles);
-            offset.x = self->waves[row * self->pointColumns + column].offset;
+            offset.x = m_waves[row * m_pointColumns + column].offset;
             offset.y = 0.0f;
             offset.z = 0.0f;
             matrix.Transform(&offset, 1);
-            self->uvs[row * self->pointColumns + column].u = u + offset.x;
-            self->uvs[row * self->pointColumns + column].v = v + offset.y;
-            self->colors[row * self->pointColumns + column].r = self->r;
-            self->colors[row * self->pointColumns + column].g = self->g;
-            self->colors[row * self->pointColumns + column].b = self->b;
-            self->colors[row * self->pointColumns + column].a = 255;
+            m_texCoords[row * m_pointColumns + column].u = u + offset.x;
+            m_texCoords[row * m_pointColumns + column].v = v + offset.y;
+            m_colors[row * m_pointColumns + column].r = m_red;
+            m_colors[row * m_pointColumns + column].g = m_green;
+            m_colors[row * m_pointColumns + column].b = m_blue;
+            m_colors[row * m_pointColumns + column].a = 255;
             x += stepX;
             u += stepU;
         }
@@ -134,38 +183,38 @@ void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float 
         v += stepV;
     }
     int quad = 0;
-    for (row = 0; row < self->rows; row++) {
-        for (column = 0; column < self->columns; column++) {
+    for (row = 0; row < m_rows; row++) {
+        for (column = 0; column < m_columns; column++) {
             int a = 0;
-            a += row * self->pointColumns;
+            a += row * m_pointColumns;
             a += column;
             int b = 0;
-            b += row * self->pointColumns;
+            b += row * m_pointColumns;
             b += 1;
             b += column;
             int c = 0;
-            c += (row + 1) * self->pointColumns;
+            c += (row + 1) * m_pointColumns;
             c += 1;
             c += column;
-            int d = (row + 1) * self->pointColumns + column;
-            self->vertices[quad * 6 + 0] = self->points[a];
-            self->vertexUvs[quad * 6 + 0] = self->uvs[a];
-            self->vertexColors[quad * 6 + 0] = self->colors[a];
-            self->vertices[quad * 6 + 1] = self->points[b];
-            self->vertexUvs[quad * 6 + 1] = self->uvs[b];
-            self->vertexColors[quad * 6 + 1] = self->colors[b];
-            self->vertices[quad * 6 + 2] = self->points[c];
-            self->vertexUvs[quad * 6 + 2] = self->uvs[c];
-            self->vertexColors[quad * 6 + 2] = self->colors[c];
-            self->vertices[quad * 6 + 3] = self->points[a];
-            self->vertexUvs[quad * 6 + 3] = self->uvs[a];
-            self->vertexColors[quad * 6 + 3] = self->colors[a];
-            self->vertices[quad * 6 + 4] = self->points[c];
-            self->vertexUvs[quad * 6 + 4] = self->uvs[c];
-            self->vertexColors[quad * 6 + 4] = self->colors[c];
-            self->vertices[quad * 6 + 5] = self->points[d];
-            self->vertexUvs[quad * 6 + 5] = self->uvs[d];
-            self->vertexColors[quad * 6 + 5] = self->colors[d];
+            int d = (row + 1) * m_pointColumns + column;
+            m_vertices[quad * 6 + 0] = m_points[a];
+            m_vertexTexCoords[quad * 6 + 0] = m_texCoords[a];
+            m_vertexColors[quad * 6 + 0] = m_colors[a];
+            m_vertices[quad * 6 + 1] = m_points[b];
+            m_vertexTexCoords[quad * 6 + 1] = m_texCoords[b];
+            m_vertexColors[quad * 6 + 1] = m_colors[b];
+            m_vertices[quad * 6 + 2] = m_points[c];
+            m_vertexTexCoords[quad * 6 + 2] = m_texCoords[c];
+            m_vertexColors[quad * 6 + 2] = m_colors[c];
+            m_vertices[quad * 6 + 3] = m_points[a];
+            m_vertexTexCoords[quad * 6 + 3] = m_texCoords[a];
+            m_vertexColors[quad * 6 + 3] = m_colors[a];
+            m_vertices[quad * 6 + 4] = m_points[c];
+            m_vertexTexCoords[quad * 6 + 4] = m_texCoords[c];
+            m_vertexColors[quad * 6 + 4] = m_colors[c];
+            m_vertices[quad * 6 + 5] = m_points[d];
+            m_vertexTexCoords[quad * 6 + 5] = m_texCoords[d];
+            m_vertexColors[quad * 6 + 5] = m_colors[d];
             quad++;
         }
     }
@@ -173,57 +222,44 @@ void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float 
     ENG_Get2DClipArea(clipLeft, clipTop, clipRight, clipBottom);
     ENG_GetResolution__FRiRi(screenWidth, screenHeight);
     ENG_Set2DClipArea__Fiiii(0, 0, screenWidth, screenHeight);
-    fn_80013DC0(self->numTriangles * 6, self->vertices, self->vertexColors, self->vertexUvs, 0, 0);
+    fn_80013DC0(m_squareCount * 6, m_vertices, m_vertexColors, m_vertexTexCoords, 0, 0);
     ENG_Set2DClipArea__Fiiii(clipLeft, clipTop, clipRight, clipBottom);
 }
 
-int Alloc__26CWaterWarpFullscreenEffectFv() {
-    Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(112));
-    return __ct__29CWaterWarpFullscreenEffectPS2Fv(reinterpret_cast<Argument0_fn_801F5804*>(value10));
+// 0x801F57DC
+CWaterWarpFullscreenEffect* CWaterWarpFullscreenEffect::Alloc() { return new CWaterWarpFullscreenEffectPS2; }
+
+// 0x801F5804
+CWaterWarpFullscreenEffectPS2::CWaterWarpFullscreenEffectPS2() {
+    x_printf__FPCce(lbl_80288168);
+    m_target = reinterpret_cast<EffectBitmap*>(ENG_GetRenderTarget__Fv());
+    fn_801F6D4C(reinterpret_cast<Argument0_fn_801F6D4C*>(GetFrameStore()));
 }
 
-int __ct__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5804* argument0) {
-    __ct__26CWaterWarpFullscreenEffectFv(argument0);
-    argument0->field32 = reinterpret_cast<int>(&__vt__29CWaterWarpFullscreenEffectPS2);
-    x_printf__FPCce(&lbl_80288168[0]);
-    argument0->field72 = ENG_GetRenderTarget__Fv();
-    if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
-    }
-    fn_801F6D4C(reinterpret_cast<Argument0_fn_801F6D4C*>(lbl_802A7E40));
-    return reinterpret_cast<int>(argument0);
+// 0x801F5874
+CWaterWarpFullscreenEffectPS2::~CWaterWarpFullscreenEffectPS2() {
+    fn_801F59DC(GetFrameStore());
+    x_printf__FPCce(lbl_80288184);
 }
 
-void __dt__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5804* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&__vt__29CWaterWarpFullscreenEffectPS2);
-    if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
-    }
-    fn_801F59DC(reinterpret_cast<FrameStore*>(lbl_802A7E40));
-    x_printf__FPCce(&lbl_80288184[0]);
-    __dt__26CWaterWarpFullscreenEffectFv(argument0, argument1);
-}
-
-void PreRender__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F58E4* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+// 0x801F58E4
+void CWaterWarpFullscreenEffectPS2::PreRender() {
+    if (!IsActive())
         return;
-    }
-    argument0->field68 = argument0->field68 + 1;
+    ++m_users;
 }
 
-void PostRender__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5904* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+// 0x801F5904
+void CWaterWarpFullscreenEffectPS2::PostRender() {
+    if (!IsActive())
         return;
-    }
-    if (argument0->field68 <= 0) {
+    if (m_users <= 0)
         return;
-    }
-    argument0->field68 = argument0->field68 - 1;
+    --m_users;
 }
 
-void fn_801F592C() {
-}
+// 0x801F592C
+void CWaterWarpFullscreenEffectPS2::Clear() {}
 
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
 extern const char lbl_802881C8[] = "Blocking on an async load for CRC=%x.\n";
-}

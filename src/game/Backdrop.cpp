@@ -1,51 +1,60 @@
-// Vexx (GJXP51) - Backdrop
-// Range: 0x80208A08 - 0x80208C54.
-#include "game/blend_backdrop_hud_types.hpp"
+// Vexx (GJXP51) - CBackdrop: an actor that stays around the camera, such as the sky
+// Range: 0x80208A08 - 0x80208C54 (588 bytes, 6 functions). Owns .rodata 0x80289CCC-0x80289CD4 (two zeros), so they must stay literals.
+#include "game/backdrop_actor.hpp"
+#include "game/camera.hpp"
 
-extern "C" {
-extern void* __vt__9CBackdrop[];
-void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
-void Render__6CActorFv(CActor*);
-void SetGlobalRenderFlags__5CGameFUi(CGame*, unsigned int);
-void Initialize__9CBackdropFv(CActor*);
+class CGame {
+public:
+    void SetGlobalRenderFlags(unsigned int flags);
 
-// 0x80208A08: constructor of CBackdrop
-CActor* __ct__9CBackdropFPCcPCcPCc(CActor* self, const char* name, const char* type, const char* path) {
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, path);
-    SetTable(self, __vt__9CBackdrop);
-    Initialize__9CBackdropFv(self);
-    return self;
+    char unknown0[184];
+    unsigned int m_globalRenderFlags;  // 184
+};
+extern CGame* _g_Game;
+
+// The place of the camera that renders now. Through a portal the view stands somewhere else.
+inline void GetViewPosition(const CCamera& camera, vector3& position) {
+    if (camera.m_renderKind)
+        position = camera.m_level->m_renderCamera->m_portalPosition;
+    else
+        position = camera.m_position;
+}
+inline void GetCameraPosition(const CBackdrop& backdrop, vector3& position) {
+    if (backdrop.m_level && backdrop.m_level->m_renderCamera)
+        GetViewPosition(*backdrop.m_level->m_renderCamera, position);
+    else
+        position.x = position.y = position.z = 0.0f;
 }
 
-// 0x80208A4C: destructor
-void __dt__9CBackdropFv(CActor* self, int flags) {
-    SetTable(self, __vt__9CBackdrop);
-    Initialize__9CBackdropFv(self);
-    __dt__6CActorFv(self, flags);
+// 0x80208A08
+CBackdrop::CBackdrop(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) {
+    Initialize();
 }
 
-// 0x80208A94: Initialize
-void Initialize__9CBackdropFv(CActor* self) {
-    SetRenderOrder__6CActorFSc(self, -100);
-    self->renderFlags |= 0x2000;
+// 0x80208A4C
+CBackdrop::~CBackdrop() { Initialize(); }
+
+// 0x80208A94
+void CBackdrop::Initialize() {
+    SetRenderOrder(-100);
+    m_privateSettings |= 0x2000;
 }
 
-// 0x80208AD0: GetCurrentCameraPosition
-void GetCurrentCameraPosition__9CBackdropFR7vector3(const CActor* self, vector3& out) { CameraPosition<EarlierZero>(self, out); }
+// 0x80208AD0
+void CBackdrop::GetCurrentCameraPosition(vector3& position) { GetCameraPosition(*this, position); }
 
-// 0x80208B54: keeps the backdrop around the camera
-void fn_80208B54(CActor* self) {
+// 0x80208B54
+void CBackdrop::UpdatePosition() {
     vector3 position;
-    CameraPosition<Zero>(self, position);
-    SetPosition__6CActorFRC7vector3(self, position);
+    GetCameraPosition(*this, position);
+    SetPosition(position);
 }
 
-// 0x80208BE8: Render
-void Render__9CBackdropFv(CActor* self) {
-    self->PlaceAtCamera();
-    unsigned int flags = _g_Game->renderFlags;
-    SetGlobalRenderFlags__5CGameFUi(_g_Game, 0x35000000);
-    Render__6CActorFv(self);
-    SetGlobalRenderFlags__5CGameFUi(_g_Game, flags);
-}
+// 0x80208BE8
+void CBackdrop::Render() {
+    UpdatePosition();
+    unsigned int flags = _g_Game->m_globalRenderFlags;
+    _g_Game->SetGlobalRenderFlags(0x35000000);
+    CActor::Render();
+    _g_Game->SetGlobalRenderFlags(flags);
 }

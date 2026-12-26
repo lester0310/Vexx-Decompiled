@@ -32,11 +32,11 @@ extern "C" {
 extern const float lbl_8027D584, lbl_8027D93C, lbl_8027D940, lbl_80280FD4, lbl_80281010;    // all 0.0f
 extern const float noLevel __asm__("lbl_80280FD4");      // the same 0.0f; with one name the compiler joins two loads that retail keeps apart
 extern const char lbl_8027D734[];       // "MinigameShadowVexx"
+extern char __vt__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_[];
 extern char __vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_[];
-extern char __vt__Q28MiniGame12CRingsGameAI[];
-extern char lbl_802B6C30[];
-extern char __vt__Q28MiniGame13CRumbleGameAI[];
-extern char lbl_802B6FE8[];
+extern char __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold[];
+extern char __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_[];
+extern char __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold[];
 extern char __vt__13CTextIterator[];
 extern char lbl_802B8968[];
 extern char __vt__15CSkyColorSphere[];
@@ -133,9 +133,29 @@ void __dt__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13
         __builtin_delete(self);
 }
 
-void Setup__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
-    fn_801F068C(self);
+// Name INFERRED (not recovered): describes what the code does.
+void Setup__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
+    Setup__Q28MiniGame17CJinxedMiniGameAIFv(self);
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, reinterpret_cast<StateOwner*>(new CStateHold));
+}
+
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(TableActor* self, int flags) {
+    self->table = __vt__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_;
+    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
+}
+
+// Name INFERRED (not recovered): describes what the code does.
+int ShouldUpdate__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_CFv() { return 1; }
+
+// Name INFERRED (not recovered): describes what the code does.
+void StartAI__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
+
+void Setup__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
+    Setup__Q28MiniGame17CJinxedMiniGameAIFv(self);
+    StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
+    state->table = __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold;
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
 }
 
 void __dt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(TableActor* self, int flags) {
@@ -143,34 +163,19 @@ void __dt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBeh
     __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
 }
 
-int fn_80252B6C() { return 1; }
+// Name INFERRED (not recovered): describes what the code does.
+int ShouldUpdate__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_CFv() { return 1; }
 
-void fn_80252B74(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
+void StartAI__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
 
-void Setup__Q28MiniGame12CRingsGameAIFv(WaitingActor* self) {
-    fn_801F068C(self);
-    StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
-    state->table = lbl_802B6C30;
-    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
-}
-
-void __dt__Q28MiniGame12CRingsGameAIFv(TableActor* self, int flags) {
-    self->table = __vt__Q28MiniGame12CRingsGameAI;
-    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
-}
-
-int fn_80252C1C() { return 1; }
-
-void fn_80252C24(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
-
-void fn_80252C4C(StateTable* self, int flags) {
-    self->table = lbl_802B6C30;
+void __dt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFv(StateTable* self, int flags) {
+    self->table = __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold;
     __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
 }
 
-void fn_80252C7C() {}
+void Setup__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine() {}
 
-int fn_80252C80(void*, StageActor* actor) {
+int Update__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFfP13CStateMachine(void*, StageActor* actor) {
     if (actor->level->player->word708) {
         fn_801936B4(actor->held, 0);
         actor->V55();
@@ -179,12 +184,14 @@ int fn_80252C80(void*, StageActor* actor) {
     return 0;
 }
 
-void fn_80252CEC() {}
+void Exit__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine() {}
 
 }
 
+// Name INFERRED (not recovered): describes what the code does.
 CStateHold::~CStateHold() {}
 
+// Name INFERRED (not recovered): describes what the code does.
 void CStateHold::Setup(StageActor* actor) {
     StageActor* held = actor->held;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(held, 8192);
@@ -216,6 +223,7 @@ static inline bool IsFinished(StageActor* held, StageActor* player) {
     return false;
 }
 
+// Name INFERRED (not recovered): describes what the code does.
 int CStateHold::Update(float, StageActor* actor) {
     StageActor* held = actor->held;
     StageActor* player = actor->level->player;
@@ -229,32 +237,34 @@ int CStateHold::Update(float, StageActor* actor) {
     return 0;
 }
 
+// Name INFERRED (not recovered): describes what the code does.
 void CStateHold::Exit(StageActor*) {}
 
 extern "C" {
 
-void Setup__Q28MiniGame13CRumbleGameAIFv(WaitingActor* self) {
-    fn_801F068C(self);
+void Setup__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(WaitingActor* self) {
+    Setup__Q28MiniGame17CJinxedMiniGameAIFv(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
-    state->table = lbl_802B6FE8;
+    state->table = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
 }
 
-void __dt__Q28MiniGame13CRumbleGameAIFv(TableActor* self, int flags) {
-    self->table = __vt__Q28MiniGame13CRumbleGameAI;
+void __dt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(TableActor* self, int flags) {
+    self->table = __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_;
     __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
 }
 
-int fn_80253024() { return 1; }
+// Name INFERRED (not recovered): describes what the code does.
+int ShouldUpdate__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_CFv() { return 1; }
 
-void fn_8025302C(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
+void StartAI__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
 
-void fn_80253054(StateTable* self, int flags) {
-    self->table = lbl_802B6FE8;
+void __dt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFv(StateTable* self, int flags) {
+    self->table = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
     __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
 }
 
-void fn_80253084(void*, StageActor* actor) {
+void Setup__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine(void*, StageActor* actor) {
     StageActor* held = actor->held;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(held, 8192);
     bool placed = held->spot != 0;
@@ -267,7 +277,7 @@ void fn_80253084(void*, StageActor* actor) {
     fn_801936B4(held, actor);
 }
 
-int fn_80253114(void*, StageActor* actor) {
+int Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFfP13CStateMachine(void*, StageActor* actor) {
     StageActor* held = actor->held;
     held->GetPhysics()->velocity.x = lbl_8027D940;
     held->GetPhysics()->velocity.z = lbl_8027D940;
@@ -290,11 +300,12 @@ int fn_80253114(void*, StageActor* actor) {
     return 0;
 }
 
-void fn_80253244() {}
+void Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine() {}
 
 void fn_80253248(int* first, int* last, const int& value) { Fill(first, last, value); }
 
-void fn_80253268(RouteActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__13CTextIteratorFv(RouteActor* self, int flags) {
     self->table = __vt__13CTextIterator;
     __dt__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(self->route, 2);
     __dt__6CActorFv(self, flags);
@@ -326,17 +337,20 @@ void PushBackMessage(IntVector* self, const IntVector::Item& value) {
     self->append(value);
 }
 
-void fn_802535F4(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__13CAsteroidBeltFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_80253624(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__14CCentralIslandFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_80253654(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__7CCloudsFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
@@ -346,17 +360,20 @@ void fn_80253684(TableActor* self, int flags) {
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_802536B4(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__7CMeteorFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_802536E4(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__12COuterIslandFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_80253714(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__15CSkyColorSphereFv(TableActor* self, int flags) {
     self->table = __vt__15CSkyColorSphere;
     __dt__9CBackdropFv(self, flags);
 }

@@ -470,8 +470,8 @@ int ParseProperty__19CCollisionLinkCauseFR15CTextFileParser(CActorContactCause* 
 }
 
 extern "C" {
-// 0x8005CA28 (380 bytes): fn_8005CA28
-bool fn_8005CA28(const CActorContactCause* self, const CauseTarget* actor, const CauseTarget*, const CauseContact* contact) {
+// 0x8005CA28 (380 bytes): ConditionIsTrue__19CCollisionLinkCauseCFPC6CActorPC6CActorPCv
+bool ConditionIsTrue__19CCollisionLinkCauseCFPC6CActorPC6CActorPCv(const CActorContactCause* self, const CauseTarget* actor, const CauseTarget*, const CauseContact* contact) {
     MATCH_FILTER(result, self->actor, actor, actor->type)
     if (result) {
         bool matches = true;
@@ -489,8 +489,8 @@ bool fn_8005CA28(const CActorContactCause* self, const CauseTarget* actor, const
 }
 
 extern "C" {
-// 0x8005CBA4 (388 bytes): fn_8005CBA4
-bool fn_8005CBA4(const CActorContactCause* self, const void*, const CauseContact* contact) {
+// 0x8005CBA4 (388 bytes): ConditionIsTrue__19CCollisionLinkCauseCFPC9CParticlePCv
+bool ConditionIsTrue__19CCollisionLinkCauseCFPC9CParticlePCv(const CActorContactCause* self, const void*, const CauseContact* contact) {
     MATCH_FILTER(result, self->actor, contact->actor, contact->actor->type)
     if (result) {
         bool matches = true;

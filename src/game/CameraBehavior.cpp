@@ -375,6 +375,7 @@ void CCameraBehavior::EnableNoCameraCollisionFaceFlags() {
 
 void CCameraBehavior::DisableNoCameraCollisionFaceFlags() { SetNonCollidingFaceFlags__15CollisionOctreeUc(lbl_802A63C4); }
 
+// Name INFERRED (not recovered): describes what the code does.
 void CCameraBehavior::End() { CActor::End(); }
 
 // Not read by any code

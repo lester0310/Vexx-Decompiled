@@ -38,7 +38,7 @@ int IsTrue__28CActorChannelLinkConditionalCFR6CActorP6CActorP6CActor(const Chann
 }
 
 extern "C" {
-// 0x8005F410 (612 bytes): fn_8005F410
+// 0x8005F410 (612 bytes): IsTrue__28CActorCounterLinkConditionalCFR6CActorP6CActorP6CActor
 struct CounterConditional {
     char unknown00[0x1C];
     int test;                       // 0x1C
@@ -47,7 +47,7 @@ struct CounterConditional {
     int counter;                    // 0x28
 };
 
-int fn_8005F410(const CounterConditional* self, CActor* target) {
+int IsTrue__28CActorCounterLinkConditionalCFR6CActorP6CActorP6CActor(const CounterConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         const LinkTimerCounters* counters = target->Counters();
@@ -71,7 +71,7 @@ extern const char lbl_8025D12C[] = "H";     // the history of the conditional be
 }
 
 extern "C" {
-// 0x8005F674 (964 bytes): fn_8005F674
+// 0x8005F674 (964 bytes): IsTrue__23CHistoryLinkConditionalCFR6CActorP6CActorP6CActor
 struct HistoryConditional {
     char unknown00[0x1C];
     int test;                       // 0x1C
@@ -92,7 +92,7 @@ static inline int ReadCounter(CActor* target, int& value) {
     return found;
 }
 
-int fn_8005F674(const HistoryConditional* self, CActor* target) {
+int IsTrue__23CHistoryLinkConditionalCFR6CActorP6CActorP6CActor(const HistoryConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         unsigned int history = self->history;
@@ -129,8 +129,8 @@ extern const CProperty lbl_8025D210[] = {{"C", 14, 28, 0}, {"V1", 13, 32, 0}, {"
 }
 
 extern "C" {
-// 0x8005FA38 (612 bytes): fn_8005FA38
-int fn_8005FA38(const CounterConditional* self, CActor* target) {
+// 0x8005FA38 (612 bytes): IsTrue__26CCalculatorLinkConditionalCFR6CActorP6CActorP6CActor
+int IsTrue__26CCalculatorLinkConditionalCFR6CActorP6CActorP6CActor(const CounterConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         const LinkTimerCounters* counters = target->Counters();
@@ -363,7 +363,7 @@ int IsTrue__29CInstanceValueLinkConditionalCFR6CActorP6CActorP6CActor(const Inst
 }
 
 extern "C" {
-// 0x800605A0 (556 bytes): fn_800605A0
+// 0x800605A0 (556 bytes): IsTrue__21CLevelLinkConditionalCFR6CActorP6CActorP6CActor
 struct LevelConditional {
     char unknown00[0x1C];
     unsigned int tests;             // 0x1C
@@ -390,7 +390,7 @@ static inline const char* LevelName(const char* name) {
     }
     return name;
 }
-int fn_800605A0(const LevelConditional* self, CActor* target) {
+int IsTrue__21CLevelLinkConditionalCFR6CActorP6CActorP6CActor(const LevelConditional* self, CActor* target) {
     int result = 0;
     if (CLinkConditional_IsTrue(self, target) && self->tests) {
         CLevel* own = target->level;

@@ -414,7 +414,7 @@ void SetProperties__14CWaterMeshBaseFPC6CActorii(CWaterMeshBase* self, CWaterAct
 }
 
 // 0x8020E638: Render
-void fn_8020E638(CWaterMeshBase* self, const matrix4& world, float alpha) {
+void Render__14CWaterMeshBaseFPC7matrix4f(CWaterMeshBase* self, const matrix4& world, float alpha) {
     self->resource->mesh = self;
     self->resource->Render(world, self->timers, alpha);
 }
@@ -426,32 +426,32 @@ void Update__14CWaterMeshBaseFfPfPf(CWaterMeshBase* self) {
 }
 
 // 0x8020E6BC: SetMaterial
-void fn_8020E6BC(CWaterMeshBase* self, int material) {
+void SetMaterial__14CWaterMeshBaseFi(CWaterMeshBase* self, int material) {
     if (self->resource)
         self->resource->material = material;
 }
 
 // 0x8020E6D0: GetMaterial
-int fn_8020E6D0(const CWaterMeshBase* self) {
+int GetMaterial__14CWaterMeshBaseCFi(const CWaterMeshBase* self) {
     if (self->resource)
         return self->resource->material;
     return -1;
 }
 
 // 0x8020E6EC: GetMaterialCount
-int fn_8020E6EC(const CWaterMeshBase* self) { return self->resource ? 1 : 0; }
+int GetMaterialCount__14CWaterMeshBaseCFv(const CWaterMeshBase* self) { return self->resource ? 1 : 0; }
 
 // 0x8020E704: CollideVertex
-int fn_8020E704(CWaterMeshBase* self, Contact& contact, const vector3& from, const vector3& to, float radius) {
+int CollideVertex__14CWaterMeshBaseCFRQ212Intersection8CContactRC7vector3RC7vector3f(CWaterMeshBase* self, Contact& contact, const vector3& from, const vector3& to, float radius) {
     int vertex;
     return self->resource->CollideVertex(vertex, contact, from, to, radius);
 }
 
 // 0x8020E750: SnapPointToSurface
-int fn_8020E750(CWaterMeshBase* self, vector3& point) { return self->resource->SnapPointToSurface(point); }
+int SnapPointToSurface__14CWaterMeshBaseCFR7vector3(CWaterMeshBase* self, vector3& point) { return self->resource->SnapPointToSurface(point); }
 
 // 0x8020E788: PerturbSurface
-void fn_8020E788(CWaterMeshBase* self, const vector3& point) { self->resource->PerturbSurface(point); }
+void PerturbSurface__14CWaterMeshBaseFRC7vector3f(CWaterMeshBase* self, const vector3& point) { self->resource->PerturbSurface(point); }
 }
 
 // 0x8020E7C0

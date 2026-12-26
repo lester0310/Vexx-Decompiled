@@ -13,7 +13,7 @@ extern const char lbl_80288C50[] = "Filename not saved in release builds.";
 extern "C" {
 extern const float lbl_80288CE0;   // 0.05; outside of the .rodata range of this file, which must end at a multiple of 8
 
-void fn_801FC1FC(AnimatedTexture* self, int stage, float time, const TextureTimer* timer, int isBlended) {
+void Activate__11CPS2TextureFifPC10CAnimTimeri(AnimatedTexture* self, int stage, float time, const TextureTimer* timer, int isBlended) {
     int flags = 0;
     lbl_802A7E6C = isBlended;
     if (self->bitmapCount) {
@@ -293,7 +293,7 @@ void fn_801FC4FC(int stage, int mode, int isDetailed, int, int isAdded, int isMo
     }
 }
 
-void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
+void Activate__15CPS2RenderStageFfPC10CAnimTimeri(RenderStage* self, int, int mode, float, float opacity) {
     int lastMap = 0;
     int numTev = 0;
     int hasDetail = 0;

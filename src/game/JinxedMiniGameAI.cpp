@@ -65,6 +65,7 @@ void fn_801F0634(int construct, int priority) {
 CJinxedMiniGameAI::~CJinxedMiniGameAI() {}
 
 // 0x801F068C (56 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void CJinxedMiniGameAI::Setup() {
     CActor::Setup();
     AddPublicSetting(static_cast<PublicSettingType>(524288));

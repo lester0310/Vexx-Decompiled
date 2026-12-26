@@ -1,52 +1,164 @@
-// Vexx (GJXP51) - Portal renderer
-// Range: 0x801F6E0C - 0x801F787C (2672 bytes, 14 functions). Owns .rodata 0x80288584-0x80288670.
-#include "game/world_effects_front.hpp"
-#include "game/platform_game_varargs.hpp"
+// Vexx (GJXP51) - CPS2Portal and CPS2PortalManagerHelper: the portals on this platform. Only one can be active at a time
+// Range: 0x801F6E0C - 0x801F787C (2672 bytes, 14 functions). Built with -mps-float.
+// Owns .rodata 0x80288514-0x80288670 and the two method tables 0x802D1830-0x802D1BD0, which the compiler makes.
+#include "game/paired_matrix.hpp"
+#include "game/portal_types.hpp"
+#include "game/method_table.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
-extern "C" {
 extern const char lbl_80288514[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80288540[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8028855C[] = "Filename not saved in release builds.";
-}
+
+class CPS2PortalManagerHelper : public CPortalManagerHelper {
+public:
+    CPS2PortalManagerHelper(CPortalManager* manager, CLevel* level);
+    virtual ~CPS2PortalManagerHelper();                                 // 1
+    virtual int PreRender(CCamera& camera);                             // 2: finds the portal and draws the level behind it
+    virtual int PreRenderEnd(CCamera& camera);                          // 3
+    virtual int Render(CCamera& camera);                                // 4
+    virtual int PostPostRender(CCamera& camera);                        // 5
+    virtual CPortal* CreatePortalActor(const char* type, const char* name, const char* values);  // 6
+
+    int unknown20[9];
+    int unknown56;
+    int unknown60[9];
+    int unknown96;
+    int unknown100[9];
+    int unknown136;
+    CPortal* m_active;                                                  // 140
+};
+class CPS2Portal : public CPortal {
+public:
+    CPS2Portal();  // see CreatePortalActor
+    virtual ~CPS2Portal();                                              // 91
+    virtual void V99(const matrix4& matrix, unsigned char pass);
+    virtual void V100(CCamera& camera, unsigned char pass);
+    virtual void PostProcess(unsigned char pass);                       // 102
+    virtual void V103(unsigned char pass);
+    virtual void RigForCrossPortalActors();                             // 105
+    virtual void UnRigForCrossPortalActors();                           // 106
+
+    char unknown872[16];
+    int unknown888, unknown892;
+    CPS2PortalManagerHelper* m_helper;                                  // 896
+    int unknown900;
+};
+
+// A portal to draw: its depth as the key, and its place in the list of portals
+struct SortObject {
+    int m_key;
+    int m_portal;
+};
+struct CSortObjects {  // an x_std::vector
+    CSortObjects(const Allocator& allocator) __asm__("fn_8024443C");
+    ~CSortObjects();
+    unsigned int size() const { return m_last - m_first; }
+    SortObject& operator[](int i) const { return m_first[i]; }
+
+    int m_allocator;
+    SortObject *m_first, *m_last, *m_end;
+};
+
+class CMaterialManager {
+public:
+    void DeferredPreRender();
+
+    char unknown0[12496];
+    int m_defaultMaterial;  // 12496
+    char unknown12500[120];
+    VIRTUALS8(A)
+    virtual void V9();
+    virtual void ActivateMaterial(int material, int stage, int timer, float time);  // 10
+    virtual void V11();
+    virtual void V12();
+    virtual void DeferredRender(int, int);                                          // 13
+};
+class CFogManager {
+public:
+    char unknown0[68];
+    virtual void V1();
+    virtual void V2();
+    virtual void Disable();  // 3. INFERRED
+};
+// Copies of the picture that effects read
+struct FrameStore {
+    int unknown0[9];
+    int m_isColorValid;  // 36
+};
 
 extern "C" {
-void fn_801F6E0C(void* actor) {
-    if (FOG) FOG->Slot3();
+extern const void* const kPortalTable[] __asm__("_vt.10CPS2Portal");
+void __ct__7CPortalFPCcPCcPCcP14CPortalManager(CPortal*, const char* type, const char* name, const char* values, CPortalManager* manager);
+extern CFogManager* _g_pFogManager;
+extern CMaterialManager* _g_pMaterialManager;
+extern FrameStore* lbl_802A7E40;
+void fn_801F6D08();  // makes it
+void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
+void GXSetColorUpdate(unsigned char);
+void x_printf__FPCce(const char*, ...);
+void fn_80243FC8(CSortObjects*, int count);
+void fn_80244464(CSortObjects*, const SortObject&);
+void fn_80244404(CSortObjects*);
+unsigned char GetWorldDepth__14CPortalManagerFv(CPortalManager*);
+void IncrementWorldDepth__14CPortalManagerFv(CPortalManager*);
+void DecrementWorldDepth__14CPortalManagerFv(CPortalManager*);
+void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager*);
+void fn_800E6FFC(CPortalManagerHelper*, CSortObjects&);  // sorts them
+void fn_800E3468(CPortal*, CCamera&, unsigned char pass);
+void fn_800E35E8(CPortal*, CCamera&, unsigned char pass);
+int fn_800E3998(const CPortal*, const CCamera&);
+void fn_800E73B8(CPortal*, CCamera&, unsigned char pass);
+void fn_800E7464(CPortal*, CCamera&, unsigned char pass);
+void fn_800E7514(CPortal*, CCamera&, unsigned char pass);
+int fn_800E75C4(CPortal*);
+int fn_800E7664(const CPortal*);
+}
+
+inline FrameStore* GetFrameStore() {
+    if (!lbl_802A7E40)
+        fn_801F6D08();
+    return lbl_802A7E40;
+}
+
+// 0x801F6E0C
+void CPS2Portal::PostProcess(unsigned char) {
+    if (_g_pFogManager) _g_pFogManager->Disable();
     fn_800137F8(0, 1, 0, 1.0f, 1.0f, 0, 0, 0, 0, 0, 1);
     GXSetColorUpdate(0);
-    if (MATERIALS) MATERIALS->DeferredRender(1, 1);
-    if (MATERIALS) sym_CMaterialManager_DeferredPreRender(MATERIALS);
-    SetRendered__6CActorFi(actor, 1);
-    Render__6CActorFv(actor);
-    if (MATERIALS) MATERIALS->DeferredRender(1, 1);
-    SetRendered__6CActorFi(actor, 0);
-    MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
+    if (_g_pMaterialManager) _g_pMaterialManager->DeferredRender(1, 1);
+    if (_g_pMaterialManager) _g_pMaterialManager->DeferredPreRender();
+    SetRendered(1);
+    CActor::Render();
+    if (_g_pMaterialManager) _g_pMaterialManager->DeferredRender(1, 1);
+    SetRendered(0);
+    _g_pMaterialManager->ActivateMaterial(_g_pMaterialManager->m_defaultMaterial, 0, 0, 0.0f);
     GXSetColorUpdate(1);
 }
 
-int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
-    self->active = 0;
-    if (GetFrameStore()->isColorValid == 1) return 1;
-    if (GetWorldDepth__14CPortalManagerFv(self->manager) || self->portals->size() == 0) return 1;
-    SortObjects objects = EmptyAllocator();
-    fn_80243FC8(&objects, self->portals->last - self->portals->first);
+// 0x801F6F68
+int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
+    m_active = 0;
+    if (GetFrameStore()->m_isColorValid == 1) return 1;
+    if (GetWorldDepth__14CPortalManagerFv(manager) || portals->size() == 0) return 1;
+    CSortObjects objects = Allocator();
+    fn_80243FC8(&objects, portals->last - portals->first);
     int i;
-    for (i = 0; i < self->portals->size(); i++) {
-        WorldMatrix matrix;
-        Vector3 position;
-        matrix = MulAffine(camera->Inverse(), (*self->portals)[i]->Inverse());
-        position = matrix.Transform(*reinterpret_cast<Vector3*>((*self->portals)[i]->position));
+    for (i = 0; i < portals->size(); i++) {
+        matrix4 matrix;
+        vector3 position;
+        matrix = MultiplyAffine(ObjectToWorldOf(&camera), ObjectToWorldOf((*portals)[i]));
+        position = matrix * (*portals)[i]->m_position;
         SortObject object;
-        object.portal = i;
-        object.key = static_cast<int>(position.z * 10000.0f + 10000000.0f);
+        object.m_portal = i;
+        object.m_key = static_cast<int>(position.z * 10000.0f + 10000000.0f);
         fn_80244464(&objects, object);
     }
-    fn_800E6FFC(self, objects);
+    fn_800E6FFC(this, objects);
     int numOpen = 0;
-    IncrementWorldDepth__14CPortalManagerFv(self->manager);
+    IncrementWorldDepth__14CPortalManagerFv(manager);
     for (i = objects.size(); i != 0; i--) {
-        SceneActor* portal = (*self->portals)[objects[i - 1].portal];
+        CPortal* portal = (*portals)[objects[i - 1].m_portal];
         if (fn_800E75C4(portal)) {
             if (numOpen > 0) {
                 x_printf__FPCce("**************************\n");
@@ -55,112 +167,91 @@ int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
                 x_printf__FPCce("More than one portal WillRender(). Only one may be active at a time on this platform.\n");
                 x_printf__FPCce("Active portals are:\n");
                 for (int j = objects.size(); j > 0; j--) {
-                    SceneActor* other = (*self->portals)[objects[j - 1].portal];
-                    if (fn_800E75C4(other)) x_printf__FPCce(" '%s'\n", other->name);
+                    CPortal* other = (*portals)[objects[j - 1].m_portal];
+                    if (fn_800E75C4(other)) x_printf__FPCce(" '%s'\n", other->m_name);
                 }
                 x_printf__FPCce("**************************\n");
             }
             if (!fn_800E7664(portal)) numOpen++;
             if (fn_800E3998(portal, camera) == 1) {
                 if (!fn_800E7664(portal)) {
-                    fn_800E3468(portal, camera, GetWorldDepth__14CPortalManagerFv(self->manager));
-                    fn_800E35E8(portal, camera, GetWorldDepth__14CPortalManagerFv(self->manager));
+                    fn_800E3468(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
+                    fn_800E35E8(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
                 }
-                portal->RenderPass(camera, GetWorldDepth__14CPortalManagerFv(self->manager));
+                portal->RenderPass(camera, GetWorldDepth__14CPortalManagerFv(manager));
                 if (!fn_800E7664(portal)) {
-                    portal->Slot105();
-                    RenderCrossPortalActors__14CPortalManagerFv(self->manager);
-                    portal->Slot106();
-                    fn_800E7464(portal, camera, GetWorldDepth__14CPortalManagerFv(self->manager));
-                    self->active = portal;
+                    portal->RigForCrossPortalActors();
+                    RenderCrossPortalActors__14CPortalManagerFv(manager);
+                    portal->UnRigForCrossPortalActors();
+                    fn_800E7464(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
+                    m_active = portal;
                 }
             }
         }
     }
-    DecrementWorldDepth__14CPortalManagerFv(self->manager);
+    DecrementWorldDepth__14CPortalManagerFv(manager);
     fn_80244404(&objects);
     return 0;
 }
 
-void __dt__10CPS2PortalFv(Enemy* self, int argument1) {
-    self->field608 = reinterpret_cast<int>(&__vt__10CPS2Portal);
-    __dt__7CPortalFv(self, argument1);
-}
+// 0x801F7448
+CPS2Portal::~CPS2Portal() {}
 
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
 extern const char lbl_80288644[] = "Blocking on an async load for CRC=%x.\n";
 
-void fn_801F75D4() {
-    if (_g_pFogManager) FOG->Slot3();
+// 0x801F75D4
+void CPS2Portal::V99(const matrix4&, unsigned char) {
+    if (_g_pFogManager) _g_pFogManager->Disable();
     fn_800137F8(1, 1, 0, 1.0f, 1.0f, 0, 1, 0, 0, 0, 1);
 }
 
-void fn_801F7650() {
-}
+// 0x801F7650 - 0x801F765C
+void CPS2Portal::RigForCrossPortalActors() {}
+void CPS2Portal::UnRigForCrossPortalActors() {}
+void CPS2Portal::V100(CCamera&, unsigned char) {}
+void CPS2Portal::V103(unsigned char) {}
 
-void RigForCrossPortalActors__10CPS2PortalFv() {
-}
+// 0x801F7660
+CPS2PortalManagerHelper::CPS2PortalManagerHelper(CPortalManager* manager, CLevel* level)
+    : CPortalManagerHelper(manager, level), unknown56(0), unknown96(0), unknown136(0) {}
 
-void fn_801F7658() {
-}
+// 0x801F76AC
+CPS2PortalManagerHelper::~CPS2PortalManagerHelper() {}
 
-void fn_801F765C() {
-}
-
-int __ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel(Argument0_fn_801F7660* argument0, int argument1, int argument2) {
-    __ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel(argument0, argument1, argument2);
-    argument0->field56 = 0;
-    argument0->field96 = 0;
-    argument0->field136 = 0;
-    argument0->field16 = reinterpret_cast<int>(&__vt__23CPS2PortalManagerHelper);
-    return reinterpret_cast<int>(argument0);
-}
-
-void __dt__23CPS2PortalManagerHelperFv(Argument0_fn_801F76AC* argument0, int argument1) {
-    argument0->field16 = reinterpret_cast<int>(&__vt__23CPS2PortalManagerHelper);
-    __dt__20CPortalManagerHelperFv(argument0, 0);
-    if ((argument1 & 1) != 0) {
-        sym_dl__19CGameClassAllocatorPv(argument0);
+// 0x801F76FC
+int CPS2PortalManagerHelper::PreRenderEnd(CCamera& camera) {
+    if (GetWorldDepth__14CPortalManagerFv(manager) == 0) {
+        if (m_active != 0)
+            fn_800E73B8(m_active, camera, GetWorldDepth__14CPortalManagerFv(manager));
     }
+    return 0;
 }
 
-int fn_801F76FC(Argument0_fn_801F76FC* argument0, int argument1) {
-    int value18 = argument0->field12;
-    if (GetWorldDepth__14CPortalManagerFv(value18) == 0) {
-        int value28 = argument0->field140;
-        if (value28 != 0) {
-            int value34 = argument0->field12;
-            fn_800E73B8(value28, argument1, GetWorldDepth__14CPortalManagerFv(value34));
+// 0x801F7760
+int CPS2PortalManagerHelper::Render(CCamera&) { return 0; }
+
+// 0x801F7768
+int CPS2PortalManagerHelper::PostPostRender(CCamera& camera) {
+    if (GetWorldDepth__14CPortalManagerFv(manager) == 0) {
+        if (m_active != 0) {
+            fn_800E7514(m_active, camera, GetWorldDepth__14CPortalManagerFv(manager));
+            m_active->RigForCrossPortalActors();
+            RenderCrossPortalActors__14CPortalManagerFv(manager);
+            m_active->UnRigForCrossPortalActors();
         }
     }
     return 0;
 }
 
-int fn_801F7760() {
-    return 0;
-}
-
-int fn_801F7768(Argument0_fn_801F7768* argument0, int argument1) {
-    int value18 = argument0->field12;
-    if (GetWorldDepth__14CPortalManagerFv(value18) == 0) {
-        Argument0_fn_801F7768_140* value28 = argument0->field140;
-        if (value28 != 0) {
-            int value34 = argument0->field12;
-            fn_800E7514(value28, argument1, GetWorldDepth__14CPortalManagerFv(value34));
-            argument0->field140->Slot105();
-            RenderCrossPortalActors__14CPortalManagerFv(argument0->field12);
-            argument0->field140->Slot106();
-        }
-    }
-    return 0;
-}
-
-int CreatePortalActor__20CPortalManagerHelperFPCcPCcPCc(Argument0_fn_801F780C* argument0, int argument1, int argument2, int argument3) {
-    Result___nw__FUi* value24 = static_cast<Result___nw__FUi*>(operator new(904));
-    __ct__7CPortalFPCcPCcPCcP14CPortalManager(value24, argument1, argument2, argument3, argument0->field12);
-    value24->field888 = 0;
-    value24->field608 = reinterpret_cast<int>(&__vt__10CPS2Portal);
-    value24->field896 = reinterpret_cast<int>(argument0);
-    return reinterpret_cast<int>(value24);
-}
+// 0x801F780C
+// Port: use `return new CPS2Portal(type, name, values, manager, this);` with the constructor : CPortal(type, name, values, manager), unknown888(0),
+// m_helper(helper). Here it would leave a copy of itself, which the original linker removed.
+CPortal* CPS2PortalManagerHelper::CreatePortalActor(const char* type, const char* name, const char* values) {
+    CPS2Portal* portal = static_cast<CPS2Portal*>(operator new(sizeof(CPS2Portal)));
+    __ct__7CPortalFPCcPCcPCcP14CPortalManager(portal, type, name, values, manager);
+    portal->unknown888 = 0;
+    SetMethodTable(portal, kPortalTable);
+    portal->m_helper = this;
+    return portal;
 }

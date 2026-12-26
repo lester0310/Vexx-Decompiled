@@ -494,7 +494,7 @@ extern "C" {
 void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(PairVector* self, unsigned int count);
 void fn_8024EAC8(ItemVector* self, unsigned int count);
 void fn_8024EC04(ItemVector* self);
-void fn_801F068C(void* self);
+void Setup__Q28MiniGame17CJinxedMiniGameAIFv(void* self);
 void __dt__Q28MiniGame17CJinxedMiniGameAIFv(void* self, int flags);
 void __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(void* self, int flags);
 void AddState__13CStateMachineFUiPQ213CStateMachine6CState(void* self, int index, StateOwner* state);
@@ -519,7 +519,7 @@ void __dt__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(void* self, int flags)
 void __dt__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___Fv(void* self, int flags);
 void __dt__Q24Anim9CSkeletonFv(void* self, int flags);
 void __dt__13CMeshResourceFv(void* self, int flags);
-void fn_800F3E3C(void* self);
+void __dt__13CAlphaManagerFv(void* self);
 void __dt__5CMeshFv(void* self);
 void __dt__11CSimpleTaskFv(void* self, int flags);
 void __dt__6CActorFv(void* self, int flags);

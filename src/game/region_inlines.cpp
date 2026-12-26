@@ -20,7 +20,8 @@ void reserve__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FUi(Poin
 
 extern "C" {
 // 0x80244A00 (108 bytes)
-void fn_80244A00(OwnerActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__13CSphereRegionFv(OwnerActor* self, int flags) {
     self->vptr = __vt__7CRegion;
     --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);
@@ -42,7 +43,8 @@ void fn_80244A6C(OwnerActor* self, int flags) {
 
 extern "C" {
 // 0x80244AD8 (108 bytes)
-void fn_80244AD8(OwnerActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__15CCylinderRegionFv(OwnerActor* self, int flags) {
     self->vptr = __vt__7CRegion;
     --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);

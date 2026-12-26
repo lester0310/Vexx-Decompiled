@@ -80,7 +80,8 @@ void HandleCause__6CActorFsP6CActorPCv(void*, int, void*, const char*);
 void __ct__6CDeityFPCcPCc(CVexxDeity* self);
 
 // 0x80159BE0 (284 bytes)
-void fn_80159BE0(void* self, int cause, void* sender, const char* text) {
+// Name INFERRED (not recovered): describes what the code does.
+void HandleCause__10CVexxDeityFsP6CActorPCv(void* self, int cause, void* sender, const char* text) {
     if (cause == 6) {
         if (text != 0 && x_stricmp__FPCcT0(text, lbl_80274FA8) == 0) {
             int item = FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->m_histories, FrontEndHistory__13ResourceNames, 9);
@@ -99,7 +100,8 @@ void fn_80159BE0(void* self, int cause, void* sender, const char* text) {
 }
 
 // 0x80159CFC (12 bytes)
-void* fn_80159CFC() { return &m_dynamic_cast_info__10CVexxDeity; }
+// Name INFERRED (not recovered): describes what the code does.
+void* dynamic_cast_info__10CVexxDeityCFv() { return &m_dynamic_cast_info__10CVexxDeity; }
 
 // 0x80159D08 (88 bytes)
 CVexxDeity* __ct__10CVexxDeityFPCcPCc(CVexxDeity* self) {

@@ -1130,6 +1130,6 @@ void fn_80203208(CDynamicMesh*);
 void fn_80203244(CDynamicMesh*, int);
 void fn_802034D8(CDynamicMesh*, int);
 void fn_802038C4(CDynamicMesh*, int);
-extern int lbl_802D2178[];
+extern int __vt__12CDynamicMesh[];
 }
 #endif

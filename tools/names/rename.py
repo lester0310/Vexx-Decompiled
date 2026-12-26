@@ -38,6 +38,9 @@ Everything is checked before the first file is written. Without --write nothing 
     python3 tools/names/rename.py --write
     python3 tools/names/rename.py --limit 20      # only the first 20 open rows
     python3 tools/names/rename.py --correct       # a changed row also replaces an earlier name
+
+--retract takes wrong names back to `fn_` or `lbl_` where --correct cannot replace them (a template name). It takes only the
+rows that reviewed.tsv lists and whose name differs from the one in symbols.txt. Build after it, then rename as usual.
     python3 tools/names/rename.py --data          # data; also with --write
 """
 import argparse
@@ -382,11 +385,53 @@ def run(root, rows, write=False, limit=None, exclude=(), correct=False, reviewed
     return mapping, changed, total
 
 
+def retract(root, rows, reviewed, write=False, kind="function"):
+    """Give wrong names their address back. Return (names, changed files)."""
+    symbols, fixups = read(root / SYMBOLS), json.loads(read(root / FIXUPS))
+    current, stem = functions(symbols, kind), {"function": "fn_", "object": "lbl_"}[kind]
+    back = {}
+    for row in rows:
+        old = current.get(row["address"])
+        if old and row["address"] in reviewed and old != row["name"] and not PLACEHOLDER[kind].fullmatch(old):
+            back[old] = stem + row["address"][2:]
+    spelled = {safe(old): new for old, new in back.items()}
+    if len(spelled) != len(back):
+        raise NameErrors("two of the names have the same spelling")
+    for entries in fixups.values():
+        for entry in entries:
+            if entry[0] in spelled and entry[1] not in back:
+                raise NameErrors("sym_fixups.json also uses the spelling %s for %s" % (entry[0], entry[1]))
+    changed = {}
+    for path in [p for p in sorted((root / "src").rglob("*")) if p.suffix in SUFFIXES] + [root / f for f in OTHER_FILES]:
+        text = read(path)
+        new = TOKEN.sub(lambda m: spelled.get(m[0], m[0]), text)
+        if new != text:
+            changed[path] = new
+    new = re.sub(r"^(\S+)(?= = )", lambda m: back.get(m[1], m[1]), symbols, flags=re.M)
+    if new != symbols:
+        changed[root / SYMBOLS] = new
+    table = {}
+    for obj, entries in fixups.items():
+        kept = []
+        for entry in entries:
+            entry = [spelled.get(entry[0], entry[0]), back.get(entry[1], entry[1])] + entry[2:]
+            if entry[0] != entry[1] or len(entry) > 2:
+                kept.append(entry)
+        table[obj] = kept
+    if table != fixups:
+        changed[root / FIXUPS] = json.dumps(table, indent=1) + "\n"
+    if write:
+        for path, text in changed.items():
+            path.write_bytes(text.encode("utf-8", "surrogateescape"))
+    return back, changed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--write", action="store_true", help="change the files (default: dry run)")
     ap.add_argument("--limit", type=int, help="rename only the first N open rows")
     ap.add_argument("--correct", action="store_true", help="also replace a method name that symbols.txt has now by the one in the table")
+    ap.add_argument("--retract", action="store_true", help="take wrong names of reviewed rows back to the address")
     ap.add_argument("--data", action="store_true", help="rename data instead of functions")
     ap.add_argument("--exclude", action="append", default=[], metavar="FILE", help="source file to leave alone")
     ap.add_argument("--reviewed", type=Path, help="addresses that may have a name that the sources use already, or replace any old name; default: " + REVIEWED)
@@ -396,6 +441,10 @@ def main():
     root = a.root.resolve()
     try:
         rows = read_names(a.table or root / (DATA_NAMES if a.data else NAMES))
+        if a.retract:
+            back, changed = retract(root, rows, read_reviewed(a.reviewed or root / REVIEWED), a.write, "object" if a.data else "function")
+            print("%s%d names taken back in %d files" % ("" if a.write else "dry run: ", len(back), len(changed)))
+            return 0
         mapping, changed, total = run(root, rows, a.write, a.limit, a.exclude, a.correct,
                                       read_reviewed(a.reviewed or root / REVIEWED),
                                       "object" if a.data else "function")

@@ -146,7 +146,7 @@ void fn_800F3E14(AlphaState* self) {
 }
 
 // 0x800F3E3C CAlphaManager::~CAlphaManager
-void fn_800F3E3C(AlphaState* self, int flags) {
+void __dt__13CAlphaManagerFv(AlphaState* self, int flags) {
     self->methods = __vt__13CAlphaManager;
     if (self->depths) __builtin_vec_delete(self->depths);
     if (self->order) __builtin_vec_delete(self->order);

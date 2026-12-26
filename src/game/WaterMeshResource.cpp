@@ -12,7 +12,7 @@ extern const char lbl_80288AE8[] = "Filename not saved in release builds.";
 }
 
 extern "C" {
-void fn_801FB080(WaterResource* self) {
+void CreatePlatformWaterSurfaces__18CWaterMeshResourceFPCs(WaterResource* self) {
     float stepU = lbl_8028A100 / (self->width - 1);
     float stepV = lbl_8028A100 / (self->height - 1);
     x_printf__FPCce("watersize = %3.2f x %3.2f\n", stepU, stepV);
@@ -38,7 +38,7 @@ void fn_801FB080(WaterResource* self) {
     }
 }
 
-int fn_801FB1E8(WaterResource* self, unsigned int* index, WaterHit* hit, const Vector3& start, const Vector3& direction, float radius) {
+int CollideVertex__18CWaterMeshResourceCFRiRQ212Intersection8CContactRC7vector3RC7vector3f(WaterResource* self, unsigned int* index, WaterHit* hit, const Vector3& start, const Vector3& direction, float radius) {
     float stepX = lbl_8028A100 / (self->width - 1);
     float stepZ = lbl_8028A100 / (self->height - 1);
     float step = stepX <= stepZ ? stepX : stepZ;
@@ -73,7 +73,7 @@ int fn_801FB1E8(WaterResource* self, unsigned int* index, WaterHit* hit, const V
     return 0;
 }
 
-int fn_801FB5A4(WaterResource* self, Vector3* point) {
+int SnapPointToSurface__18CWaterMeshResourceCFR7vector3(WaterResource* self, Vector3* point) {
     float stepX = lbl_8028A100 / (self->width - 1);
     float stepZ = lbl_8028A100 / (self->height - 1);
     int row = static_cast<int>((point->z + lbl_8028A104 - stepZ) * self->height);
@@ -192,7 +192,7 @@ void Destroy__18CWaterMeshResourceFv(int argument0) {
 void Load__18CWaterMeshResourceFP3IffSc(WaterResource*, int, int) {
 }
 
-void fn_801FBF4C(WaterResource* self, const FloatVector* source) {
+void UpdatePlatformWaterSurfaces__18CWaterMeshResourceFPC7vector4(WaterResource* self, const FloatVector* source) {
     for (int i = 0; i < 289; i++) {
         self->vertices[i].height = source->w * self->scale;
         self->vertices[i].x = source->x;
@@ -209,7 +209,8 @@ int GetDeferredRender__18CWaterMeshResourceFv(int argument0) {
     return argument0 + 320;
 }
 
-void fn_801FBFBC(WaterMesh* self, int argument1, float argument2) {
+// Name INFERRED (not recovered): describes what the code does.
+void Render__10CWaterMeshFPC7matrix4f(WaterMesh* self, int argument1, float argument2) {
     fn_801FEF00(reinterpret_cast<Enemy*>(_g_pMaterialManager), reinterpret_cast<Local8_fn_80200B18*>(self->field96), argument1, 0x100001);
     self->resource->mesh = self;
     self->resource->Slot5(argument1, argument2, self->field68);

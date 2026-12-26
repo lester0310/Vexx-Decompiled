@@ -17,7 +17,7 @@ public:
     virtual int ParseProperty(CTextFileParser& parser);   // 46
     virtual void Setup();                                 // 49
     virtual ~CRingsGameReferee();                         // 91
-    virtual int fn_8019E950(CActor* actor);               // 99: fn_801A0114
+    virtual int HasActorFallenOutOfArena(CActor* actor) const;               // 99: HasActorFallenOutOfArena__Q28MiniGame17CRingsGameRefereeCFP6CActor
     virtual void NotifyOfPlayerCollision(CPlayerObject* player, CActor* other);  // 100
     virtual int NotifyOfPlayerDamage(CPlayerObject* player, float damage, int kind, CActor* source);  // 103
     virtual void ResetHistoryToStartOfGame() const;       // 107

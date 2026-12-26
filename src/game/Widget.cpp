@@ -1270,8 +1270,9 @@ ByteColor lbl_8030A0B0(Byte(0), Byte(0), Byte(0), Byte(255));
 
 extern "C" {
 
-// 0x800F3160 fn_800F3160
-inline const void* fn_800F3160() { return &m_dynamic_cast_info__7CWidget; }
+// 0x800F3160 dynamic_cast_info__7CWidgetCFv
+// Name INFERRED (not recovered): describes what the code does.
+inline const void* dynamic_cast_info__7CWidgetCFv() { return &m_dynamic_cast_info__7CWidget; }
 
 // 0x800F316C CWidget::Make
 void* __ct__7CWidgetFPCcPCcPCc(void* self, const char* name, const char* a, const char* b);

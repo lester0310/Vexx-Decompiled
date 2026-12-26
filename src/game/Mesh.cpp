@@ -395,15 +395,15 @@ void fn_800FB7F0(CMesh* mesh, CGeometry* geometry) {
 
 // 0x800FB89C - 0x800FBB04: the virtual functions of a mesh that has no such feature
 void CMesh::Update(float, float*, float*) {}
-int CMesh::fn_800FB8A0() { return 0; }
+int CMesh::HasGeometry() const { return 0; }
 int CMesh::fn_800FB8A8(int, vector3* bounds) {
     bounds[0].x = bounds[0].y = bounds[0].z = 0.0f;
     bounds[1].x = bounds[1].y = bounds[1].z = 0.0f;
     bounds[2].x = bounds[2].y = bounds[2].z = 0.0f;
     return 1;
 }
-int CMesh::fn_800FB8E4() { return 0; }
-int CMesh::fn_800FB8EC(int) { return -1; }
+int CMesh::GetMaterialCount() const { return 0; }
+int CMesh::GetMaterial(int) const { return -1; }
 int CMesh::fn_800FB8F4(int) { return -1; }
 
 // 0x800FB8FC (116 bytes)

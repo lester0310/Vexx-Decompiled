@@ -444,6 +444,7 @@ CCountdownDisplay::~CCountdownDisplay() {
 }
 
 // 0x801E80F0 (80 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void CCountdownDisplay::Setup() { m_isInGhostShip = x_strstr__FPCcT0(m_level->m_name, lbl_80287354.m_text) != 0; }
 
 // Of separate copies of the inline functions of the slide, which the original linker removed

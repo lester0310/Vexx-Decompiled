@@ -111,7 +111,7 @@ public:
     virtual int ParseProperty(CTextFileParser& parser);  // 46
     virtual void Begin();                                // 50
     virtual ~CFallAwayGameReferee();                     // 91
-    virtual int fn_8019E950(CActor* actor);              // 99: fn_8019C9F8
+    virtual int HasActorFallenOutOfArena(CActor* actor) const;              // 99: HasActorFallenOutOfArena__Q28MiniGame20CFallAwayGameRefereeCFP6CActor
     virtual int fn_8019EAC8(CPlayerObject* player);      // 106: fn_8019C2AC
     virtual void* SpawnAI() const;                       // 109
 

@@ -2016,20 +2016,24 @@ game/JinxedMiniGameAI.cpp:
 game/RingsGameAI.cpp:
 	.text       start:0x801F08D8 end:0x801F10D4
 	.rodata     start:0x80287AAC end:0x80287B88
+	.data       start:0x802D1230 end:0x802D15E8
 	.bss        start:0x8031ED24 end:0x8031ED34
 
 game/MotionBlurFullscreenEffectPS2.cpp:
 	.text       start:0x801F10D4 end:0x801F1A6C
 	.rodata     start:0x80287B88 end:0x80287C78
+	.data       start:0x802D15E8 end:0x802D1638
 
 game/PrismEdgedBlurFullscreenEffectPS2.cpp:
 	.text       start:0x801F1A6C end:0x801F259C
 	.rodata     start:0x80287C78 end:0x80287D98
+	.data       start:0x802D1638 end:0x802D1688
 	.bss        start:0x8031ED34 end:0x8031ED54
 
 game/RadialBlurFullscreenEffectPS2.cpp:
 	.text       start:0x801F259C end:0x801F3208
 	.rodata     start:0x80287D98 end:0x80287EA8
+	.data       start:0x802D1688 end:0x802D16D8
 
 game/shimmer_effect_draw.cpp:
 	.text       start:0x801F3208 end:0x801F4284
@@ -2043,6 +2047,7 @@ game/snapshot_filter_reset.cpp:
 game/SnapshotEffectPS2.cpp:
 	.text       start:0x801F43F8 end:0x801F47A8
 	.rodata     start:0x80287FB8 end:0x802880F8
+	.data       start:0x802D1710 end:0x802D1790
 
 game/suck_hole_effect.cpp:
 	.text       start:0x801F47A8 end:0x801F4860
@@ -2051,6 +2056,7 @@ game/suck_hole_effect.cpp:
 game/water_warp.cpp:
 	.text       start:0x801F4860 end:0x801F5930
 	.rodata     start:0x802880F8 end:0x802881F0
+	.data       start:0x802D17E0 end:0x802D1830
 
 game/frame_store.cpp:
 	.text       start:0x801F5930 end:0x801F6E0C
@@ -2059,6 +2065,7 @@ game/frame_store.cpp:
 game/portal_renderer.cpp:
 	.text       start:0x801F6E0C end:0x801F787C
 	.rodata     start:0x80288514 end:0x80288670
+	.data       start:0x802D1830 end:0x802D1BD0
 
 game/MeshLoader.cpp:
 	.text       start:0x801F787C end:0x801F7DBC
@@ -2147,11 +2154,13 @@ game/Blending.cpp:
 
 game/Backdrop.cpp:
 	.text       start:0x80208A08 end:0x80208C54
-	.rodata     start:0x80289CD0 end:0x80289CD4
+	.rodata     start:0x80289CCC end:0x80289CD4
+	.data       start:0x802D2448 end:0x802D2768
 
 game/HUD.cpp:
 	.text       start:0x80208C54 end:0x80209018
 	.rodata     start:0x80289CD4 end:0x80289D80
+	.data       start:0x802D2768 end:0x802D2A80
 
 game/DynamicMeshBase.cpp:
 	.text       start:0x80209018 end:0x8020C94C

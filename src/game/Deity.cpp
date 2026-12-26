@@ -21,7 +21,8 @@ extern const char __vt__6CDeity[], m_dynamic_cast_info__6CActor[];
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 const void* lbl_802A6300 __attribute__((aligned(8))) = m_dynamic_cast_info__6CActor;  // the type information: the base class
 
-const void* fn_800DDBA4() { return &lbl_802A6300; }
+// Name INFERRED (not recovered): describes what the code does.
+const void* dynamic_cast_info__6CDeityCFv() { return &lbl_802A6300; }
 
 Deity* __ct__6CDeityFPCcPCc(Deity* self, const char* name, const char* type) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, 0);
