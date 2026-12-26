@@ -7169,3 +7169,5 @@ address	name	evidence	confidence	date	note
 0x802502D0	__dt__28CLinkEventToCheckSavedHeartsFv	INFERRED	high	2026-12-26	destructor slot of the method table of the class, which the build compares with retail; the class and its table are in the PS2 build, a symbol for the destructor is not
 0x80250314	__dt__17CCommandLinkEventFv	INFERRED	high	2026-12-26	destructor slot of the method table of the class, which the build compares with retail; the class and its table are in the PS2 build, a symbol for the destructor is not
 0x80250378	__dt__15CVexxLevelEventFv	INFERRED	high	2026-12-26	destructor slot of the method table of the class, which the build compares with retail; the class and its table are in the PS2 build, a symbol for the destructor is not
+0x801A0C3C	__ct__19CTextMessageHandlerFv	PS2	high	2026-12-26	sets the method table and all fields; stands before the destructor in both builds
+0x801A0E30	Reset__19CTextMessageHandlerFv	INFERRED	high	2026-12-26	slot 66 of the method table, which the build compares with retail; the PS2 build has no symbol for it

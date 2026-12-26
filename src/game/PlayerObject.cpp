@@ -743,7 +743,7 @@ extern "C" int fn_8015936C(void*);
 extern "C" void fn_8015938C(void*, void*);
 extern "C" void* __nw__FUi(unsigned int);
 extern "C" void* __ct__8CGameHUDFPC7CCamera(void*, int);
-extern "C" CActor* fn_801A0C3C(void*);
+extern "C" CActor* __ct__19CTextMessageHandlerFv(void*);
 extern "C" void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(CActor*, const char*, color, CActor*, int, int, int, float, const color*, int);
 extern "C" const int& fn_80225DFC(const int&, const int&);
 extern "C" void SetHealth__6CActorFfii(CActor*, int, int, float);
@@ -827,7 +827,7 @@ void CPlayerObject::Setup() {
         fn_8015938C(world, __ct__8CGameHUDFPC7CCamera(__nw__FUi(680), 0));
     }
     if (m_level->m_properties.m_flags & 1) {
-        CActor* message = fn_801A0C3C(__nw__FUi(696));
+        CActor* message = __ct__19CTextMessageHandlerFv(__nw__FUi(696));
         m_message.Link(message);
         SpawnActor__6CLevelFP6CActorP6CActor(level, message, 0);
         Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(message, lbl_802770E8, color(0), 0, 0, 0, 0, -1.0f, 0, 0);
@@ -9465,7 +9465,7 @@ void CPlayerObject::HandlePortalCrossed(CPortal* portal, CActor* target) {
     }
     CActor* message = get__17safe_ptrCFv(&m_message);
     if (!message) {
-        message = fn_801A0C3C(__nw__FUi(696));
+        message = __ct__19CTextMessageHandlerFv(__nw__FUi(696));
         m_message.Link(message);
     } else {
         message->Reset();

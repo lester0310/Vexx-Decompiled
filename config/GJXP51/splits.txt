@@ -1747,83 +1747,9 @@ game/TextIterator.cpp:
 	.text       start:0x801A0618 end:0x801A0C3C
 	.rodata     start:0x8027DC10 end:0x8027DDC8
 
-game/text_iterator_advance.cpp:
-	.text       start:0x801A0C3C end:0x801A0D74
-
-game/text_iterator_seek.cpp:
-	.text       start:0x801A0D74 end:0x801A0E30
-
-game/text_iterator_format.cpp:
-	.text       start:0x801A0E30 end:0x801A0F64
-
-game/text_iterator_render.cpp:
-	.text       start:0x801A0F64 end:0x801A1028
-
-game/fn_801a1028.cpp:
-	.text       start:0x801A1028 end:0x801A18CC
-	.rodata     start:0x8027DE80 end:0x8027DEA0
-
-game/fn_801a18cc.cpp:
-	.text       start:0x801A18CC end:0x801A20C0
-	.rodata     start:0x8027DEA0 end:0x8027DEC0
-
-game/cvexxtextmessage_render.cpp:
-	.text       start:0x801A20C0 end:0x801A2724
-	.rodata     start:0x8027DEC0 end:0x8027DEF8
-
-game/cvexxtextmessage_assignandformattext.cpp:
-	.text       start:0x801A2724 end:0x801A2BBC
-
-game/fn_801a2bbc.cpp:
-	.text       start:0x801A2BBC end:0x801A2C04
-
-game/fn_801a2c04.cpp:
-	.text       start:0x801A2C04 end:0x801A2C84
-
-game/spawn_19ctextmessagehandlerfpcc5colorp6cactoriiifpc5color.cpp:
-	.text       start:0x801A2C84 end:0x801A2DF0
-
-game/fn_801a2df0.cpp:
-	.text       start:0x801A2DF0 end:0x801A2E40
-
-game/fn_801a2e40.cpp:
-	.text       start:0x801A2E40 end:0x801A2EEC
-
-game/fn_801a2eec.cpp:
-	.text       start:0x801A2EEC end:0x801A2EF8
-
-game/fn_801a2ef8.cpp:
-	.text       start:0x801A2EF8 end:0x801A2F10
-
-game/fn_801a2f10.cpp:
-	.text       start:0x801A2F10 end:0x801A2F28
-
-game/cvexxtextmessage_ct.cpp:
-	.text       start:0x801A2F28 end:0x801A30E4
-
-game/cvexxtextmessage_setup.cpp:
-	.text       start:0x801A30E4 end:0x801A3124
-
-game/fn_801a3124.cpp:
-	.text       start:0x801A3124 end:0x801A31E8
-
-game/fn_801a31e8.cpp:
-	.text       start:0x801A31E8 end:0x801A3278
-
-game/fn_801a3278.cpp:
-	.text       start:0x801A3278 end:0x801A3284
-
-game/fn_801a3284.cpp:
-	.text       start:0x801A3284 end:0x801A32C8
-
-game/fn_801a32c8.cpp:
-	.text       start:0x801A32C8 end:0x801A32E0
-
-game/fn_801a32e0.cpp:
-	.text       start:0x801A32E0 end:0x801A32F8
-
-game/fn_801a32f8.cpp:
-	.text       start:0x801A32F8 end:0x801A330C
+game/VexxTextMessage.cpp:
+	.text       start:0x801A0C3C end:0x801A330C
+	.rodata     start:0x8027DDC8 end:0x8027DFA0
 
 game/particle_formula_table.cpp:
 	.text       start:0x801A330C end:0x801AA3C0

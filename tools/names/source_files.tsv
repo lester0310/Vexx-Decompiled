@@ -1,5 +1,5 @@
 file	evidence	ps2_start	gc_start	gc_end	units	functions	action	mps_float	our_units
-VexxTextMessage.cpp	class	0x19d140	0x801a0e30	0x801a330c	23	23	join	18 either, 5 needs	text_iterator_format.cpp text_iterator_render.cpp fn_801a1028.cpp fn_801a18cc.cpp cvexxtextmessage_render.cpp cvexxtextmessage_assignandformattext.cpp ...
+VexxTextMessage.cpp	class	0x19d140	0x801a0c3c	0x801a330c	1	25	done	1 needs	VexxTextMessage.cpp
 GC_Engine.cpp	PS2	0x340c10	0x800049f8	0x800063a8	1	30	done	?	GC_Engine.cpp
 GC_Font.cpp	PS2		0x800063a8	0x80006dd4	1	10	done	?	GC_Font.cpp
 GC_Input.cpp	read	0x344660	0x80006dd4	0x800084bc	1	22	done	?	GC_Input.cpp
