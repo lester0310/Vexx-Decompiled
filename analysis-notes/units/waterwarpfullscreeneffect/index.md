@@ -1,9 +1,9 @@
 ---
-unit: game/scene_post_processing_sounds_suite
-symbol: scene_post_processing_sounds_suite
-status: near-match
-score: 57/58
-updated: 2026-12-24
+unit: game/WaterWarpFullscreenEffect
+symbol: WaterWarpFullscreenEffect
+status: matched
+score: 6/6
+updated: 2026-12-26
 levers: []
 ---
 
@@ -82,10 +82,15 @@ Further full-screen effects and the sound manager. Range 0x8007C52C-0x80080610. 
     `-dS` of the 26 form (`a2`) and the 27 form (`f4`): the vtable chain has priority 17/16/15 and 13/12/11, and its store is issued before the load of 0.03 in both. A member struct with a constructor was not compiled
     (it renames members that other functions use).
 - 2026-12-26: The compiler writes the method table of CWaterWarpFullscreenEffect; the table unit owns the bytes and symfix compares them with retail. The unit stays NonMatching: the constructor (160/198) and Simulation (89/97) differ, as before. `verify_unit.py --all`: 4 of 6 functions exact.
+- 2026-12-26 (work/open2): **constructor 198/198, 6 of 6 functions, `Matching`.** The grid members (`columns`, `rows`, `pointColumns`, `pointRows`, `pointCount`), `amount` and `quadCount` are **`const` members**, all members set in the
+  initializer list in the PS2 order. The first scheduler then has other dependences for these stores, which gives retail's order. Measured with `const` on groups of members (93 forms): grid + amount + quadCount 0 (also with the two speed scales
+  `const`); with depth before oldTarget in the body 0, the reverse 2; plus the colours 23; without quadCount 24; without amount 27; grid alone 25. That the members were `const` is INFERRED, but nothing ever changes them.
+  Before that, also measured: references or pointers in inline `Init` functions over every start and end point in three orders (819 forms) 26 at best, store helpers for each type (810 forms) 36 to 38.
+  The rest was data: the strings of `x_debug.hpp`, 255 and the pi of the constructor (`3.1415927f`, not `3.141593f`).
 
 ## Blockers
 
-- `fn_8007DE70` only, see the last attempt. `CEffect` and `CFullscreenEffect` are in `src/game/materials_effects_types.hpp`.
+None.
 
 ## Sources
 

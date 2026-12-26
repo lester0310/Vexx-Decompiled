@@ -703,7 +703,7 @@ config.libs = [
             Object(Matching, "game/RadialBlurFullscreenEffect_table.cpp", source="game/RadialBlurFullscreenEffect.cpp", is_table=True),
             Object(Matching, "game/SuckHoleFullscreenEffect.cpp", extra_cflags=["-mps-float"], table_units=["game/SuckHoleFullscreenEffect_table.cpp"]),
             Object(Matching, "game/SuckHoleFullscreenEffect_table.cpp", source="game/SuckHoleFullscreenEffect.cpp", is_table=True),
-            Object(NonMatching, "game/WaterWarpFullscreenEffect.cpp", extra_cflags=["-mps-float"], table_units=["game/WaterWarpFullscreenEffect_table.cpp"]),
+            Object(Matching, "game/WaterWarpFullscreenEffect.cpp", extra_cflags=["-mps-float"], table_units=["game/WaterWarpFullscreenEffect_table.cpp"]),
             Object(Matching, "game/WaterWarpFullscreenEffect_table.cpp", source="game/WaterWarpFullscreenEffect.cpp", is_table=True),
             Object(Matching, "game/SoundInfo.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/SoundManager.cpp", extra_cflags=["-mps-float"]),

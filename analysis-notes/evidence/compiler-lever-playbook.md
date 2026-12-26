@@ -2661,3 +2661,13 @@ Evidence: `Render__7CPortalFR7CCamera` of [Portal](../units/portal/index.md), 26
 
 The pointer is then an address-taken temporary until after `cse`, so the address is one instruction and one register more when the first scheduler and the allocator count. It is the lever of `PositionOf(const CActor* const&)`
 and of "Two parameters have each other's saved register": **pass an address or a parameter to an inline function by `const&`** when only registers differ. It is cheap to try with `tools/search/variants.py`: one variant for each argument.
+
+## A constructor stores its members in an order that no order of the source gives (2026-12-26)
+
+Evidence: the constructor of [WaterWarpFullscreenEffect](../units/waterwarpfullscreeneffect/index.md), 36 different to 0 of 198, after more than 4,000 forms that only changed the order.
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| A constructor sets many members to constants. Retail stores some of them (the sizes and limits that nothing changes later) first, before it loads the next constants and before the method table store; ours has another order of stores and loads | Make the members that never change **`const`** and set them in the initializer list. Look for members that only the constructor writes; try whole groups, because one member too many or too few gives 23 to 27 | 36 to 0 |
+
+A store to a `const` member and a load of a constant carry the "unchanging" flag, so the scheduler sees other dependences between them than between ordinary stores and loads. Before you search over store orders, list the members that only the constructor writes.
