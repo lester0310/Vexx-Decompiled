@@ -9088,6 +9088,10 @@
    ".rodata",
    "0x8026FA20",
    "rodata"
+  ],
+  [
+   "UpdateAlphaFadeOut__5CEmit",
+   "UpdateAlphaFadeOut__5CEmitFv"
   ]
  ],
  "fn_8022b8e0.o": [
@@ -16549,36 +16553,6 @@
    "Preload__38TResourceManager<18CGeometryResources>FUiPCcb"
   ]
  ],
- "emit_shape_tri.o": [
-  [
-   "AddParticleVelocity",
-   "CParticle::AddVelocity"
-  ],
-  [
-   "RemoveParticleReferences",
-   "CParticle::RemoveParticleReferences"
-  ],
-  [
-   "SetParticleTrackingId",
-   "CParticle::SetTrackingId"
-  ],
-  [
-   "TellActorWeDied",
-   "CEmit::TellActorWeDied"
-  ],
-  [
-   "__5CEmit",
-   "__ct__5CEmitFv"
-  ],
-  [
-   "_vt.5CEmit",
-   "_5CEmit_virtual_table"
-  ],
-  [
-   "__9CParticle",
-   "__ct__9CParticleFv"
-  ]
- ],
  "particle.o": [
   [
    "__9CParticle",
@@ -16729,11 +16703,11 @@
    "DePro_GetTypeOfParticle__9CParticleFv"
   ],
   [
-   "Virtual64__9CParticlePvPi",
+   "Virtual64__9CParticlePvPiT2T1",
    "fn_8009DD90"
   ],
   [
-   "Virtual48__9CParticle",
+   "Validate__9CParticle",
    "fn_8009DDA0"
   ],
   [
@@ -16941,6 +16915,10 @@
   [
    "Microphone__C6CLeveli",
    "Microphone__6CLevelCFi"
+  ],
+  [
+   "UpdateAlphaFadeOut__5CEmit",
+   "UpdateAlphaFadeOut__5CEmitFv"
   ]
  ],
  "swoosh_definition.o": [
@@ -43549,6 +43527,249 @@
    "_vt.16CCollisionOctree",
    "_vt.16CCollisionOctree",
    "vtable"
+  ]
+ ],
+ "Emit.o": [
+  [
+   "Spawn__5CEmitRC14CSpawnParticle",
+   "Spawn__5CEmitFRC14CSpawnParticle"
+  ],
+  [
+   "UpdateAlphaFadeOut__5CEmit",
+   "UpdateAlphaFadeOut__5CEmitFv"
+  ],
+  [
+   "Advance__5CEmitf",
+   "Advance__5CEmitFf"
+  ],
+  [
+   "CheckEmit__5CEmitf",
+   "CheckEmit__5CEmitFf"
+  ],
+  [
+   "EmitSome__5CEmitUiff",
+   "EmitSome__5CEmitFUiff"
+  ],
+  [
+   "GetPosFromShape__5CEmitR7matrix4",
+   "GetPosFromShape__5CEmitFR7matrix4"
+  ],
+  [
+   "SetEmitAngle__5CEmitR7matrix4",
+   "SetEmitAngle__5CEmitFR7matrix4"
+  ],
+  [
+   "EmitOne__5CEmitfiRC7matrix4",
+   "EmitOne__5CEmitFfiR7matrix4"
+  ],
+  [
+   "CameraDistanceAcceptable__5CEmit",
+   "CameraDistanceAcceptable__5CEmitFv"
+  ],
+  [
+   "ShapeLine__5CEmitR7matrix4",
+   "ShapeLine__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeRect__5CEmitR7matrix4",
+   "ShapeRect__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeRectEdge__5CEmitR7matrix4",
+   "ShapeRectEdge__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeCircle__5CEmitR7matrix4",
+   "ShapeCircle__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeCylinder__5CEmitR7matrix4",
+   "ShapeCylinder__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeCone__5CEmitR7matrix4",
+   "ShapeCone__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeConic__5CEmitR7matrix4",
+   "ShapeConic__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapePyramid__5CEmitR7matrix4",
+   "ShapePyramid__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeEnagon__5CEmitR7matrix4",
+   "ShapeEnagon__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeBox__5CEmitR7matrix4",
+   "ShapeBox__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeBoxEdge__5CEmitR7matrix4",
+   "ShapeBoxEdge__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeSphere__5CEmitR7matrix4",
+   "ShapeSphere__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeSphereEdge__5CEmitR7matrix4",
+   "ShapeSphereEdge__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeTriEdge__5CEmitR7matrix4",
+   "ShapeTriEdge__5CEmitFR7matrix4"
+  ],
+  [
+   "_._5CEmit",
+   "fn_8008D904"
+  ],
+  [
+   "ChildCount__5CEmit",
+   "fn_8008D95C"
+  ],
+  [
+   "Virtual128__5CEmit",
+   "fn_8008D964"
+  ],
+  [
+   "ShapeData__5CEmit",
+   "fn_8008D96C"
+  ],
+  [
+   "Virtual144__5CEmit",
+   "fn_8008D974"
+  ],
+  [
+   "Virtual152__5CEmit",
+   "fn_8008D998"
+  ],
+  [
+   "__5CEmit",
+   "__ct__5CEmitFv"
+  ],
+  [
+   "Delete__5CEmit",
+   "Delete__5CEmitFv"
+  ],
+  [
+   "DePro_UpdateDebugAndProfileInfo__5CEmit",
+   "fn_8008DA70"
+  ],
+  [
+   "DePro_GetTypeOfParticle__5CEmit",
+   "fn_8008DA74"
+  ],
+  [
+   "Virtual64__5CEmitPvPiT2T1",
+   "fn_8008DA7C"
+  ],
+  [
+   "Validate__5CEmit",
+   "fn_8008DAFC"
+  ],
+  [
+   "AddVelocity__5CEmitRC7vector3",
+   "AddVelocity__5CEmitFRC7vector3"
+  ],
+  [
+   "Place__5CEmitRC7vector3RC8radian3ff",
+   "Place__5CEmitFRC7vector3RC7radian3f"
+  ],
+  [
+   "SetGameSpecificData__5CEmitUi",
+   "SetGameSpecificData__5CEmitFUi"
+  ],
+  [
+   "DelayEmission__5CEmitf",
+   "fn_8008DC20"
+  ],
+  [
+   "Remove__5CEmit",
+   "Remove__5CEmitFv"
+  ],
+  [
+   "CheckRemove__5CEmit",
+   "CheckRemove__5CEmitFv"
+  ],
+  [
+   "AddChild__5CEmitP9CParticle",
+   "AddChild__5CEmitFP9CParticle"
+  ],
+  [
+   "ShapeTri__5CEmitR7matrix4",
+   "ShapeTri__5CEmitFR7matrix4"
+  ],
+  [
+   "ShapeTriCenter__5CEmitR7matrix4",
+   "ShapeTriCenter__5CEmitFR7matrix4"
+  ],
+  [
+   "GetActorFromRoot__C5CEmit",
+   "GetActorFromRoot__5CEmitCFv"
+  ],
+  [
+   "SetRenderDisabled__5CEmiti",
+   "SetRenderDisabled__5CEmitFi"
+  ],
+  [
+   "TellActorWeDied__5CEmit",
+   "CEmit::TellActorWeDied"
+  ],
+  [
+   "Spawn__9CParticleRC14CSpawnParticle",
+   "Spawn__9CParticleFRC14CSpawnParticle"
+  ],
+  [
+   "Advance__9CParticlef",
+   "Advance__9CParticleFf"
+  ],
+  [
+   "_._9CParticle",
+   "__dt__9CParticleFv"
+  ],
+  [
+   "__9CParticle",
+   "__ct__9CParticleFv"
+  ],
+  [
+   "SetTrackingId__9CParticlei",
+   "CParticle::SetTrackingId"
+  ],
+  [
+   "RemoveParticleReferences__9CParticle",
+   "CParticle::RemoveParticleReferences"
+  ],
+  [
+   "AddVelocity__9CParticleRC7vector3",
+   "CParticle::AddVelocity"
+  ],
+  [
+   "Place__9CParticleRC7vector3RC8radian3ff",
+   "Place__9CParticleFRC7vector3RC7radian3f"
+  ],
+  [
+   "Remove__9CParticle",
+   "Remove__9CParticleFv"
+  ],
+  [
+   "_vt.5CEmit",
+   "_5CEmit_virtual_table",
+   "vtable"
+  ],
+  [
+   "LoadSound__9CParticlePCvi",
+   "LoadSound__9CParticleFRC10CSoundInfoi"
+  ],
+  [
+   "Render__9CParticle",
+   "Render__9CParticleFv"
+  ],
+  [
+   "SetSounds__9CParticleP7CSounds",
+   "SetSounds__9CParticleFP7CSounds"
   ]
  ]
 }

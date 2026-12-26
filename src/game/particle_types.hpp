@@ -3,6 +3,7 @@
 
 // The class table is linked from the retail data section, not emitted here.
 #pragma interface
+#include "game/safe_ptr.hpp"
 
 // CParticle (0x800955A4 - 0x8009FFDC) and the parts of its neighbours that it uses.
 // Class and method names come from the PS2 build's symbols; most member names are guesses from their use.
@@ -456,22 +457,37 @@ struct CParentAlign {
 };
 
 struct CPartDef;
+struct CEmitDef;
+
+// What an emitter gives to its particles: the actor that they follow.
+struct CSpawnParticleVars {
+    int m_PositionOnly;
+    int m_Word4;
+    safe_ptr<CActor> m_Actor;   // 8
+    int m_HotPoint;             // 20
+    int m_TrackingId;           // 24
+    unsigned int m_GameSpecificData;    // 28
+
+    CSpawnParticleVars() { Reset(); }
+    void Reset() __asm__("fn_80226AA8");
+    // Gives the place to follow. Returns 1 if it is a complete matrix.
+    int Follow(vector3& position, matrix4& matrix) const __asm__("ParticleFollow__FPC18CSpawnParticleVarsR7vector3R7matrix4");
+};
 
 // All that is needed to make a particle.
 struct CSpawnParticle {
     CPartDef* m_pDef;           // 0
-    int m_Word4;
+    CEmitDef* m_pEmitDef;       // 4
     CEmit* m_pParent;           // 8
     CParticleSystem* m_pSystem; // 12
     float m_Time;               // 16
-    int m_Word20;
+    float m_Delay;              // 20: before an emitter starts
     unsigned int m_EmitIndex;   // 24
     int m_HasMatrix;            // 28
     matrix4 m_Matrix;           // 32
     int m_Words96[2];
     int m_Bounces;              // 104
-    int m_Words108[7];
-    unsigned int m_GameSpecificData;    // 136
+    CSpawnParticleVars m_Vars;  // 108
 
     matrix4 Matrix() const { return m_Matrix; }
 };
@@ -626,6 +642,7 @@ public:
 class CParticleSystemMemory {
 public:
     void Delete(CParticle* particle) __asm__("Delete__21CParticleSystemMemoryFP9CParticle");
+    void Delete(CEmit* emitter) __asm__("Delete__21CParticleSystemMemoryFP5CEmit");
 };
 
 #include "game/collision_record.hpp"
@@ -711,14 +728,19 @@ public:
     int m_Word0;
     float m_TimeStep;           // 4
     float m_Time;               // 8
-    char m_Bytes12[28];
+    int m_Words12[2];
+    unsigned int m_MaxParticles;        // 20
+    int m_Words24[2];
+    unsigned int m_Particles;   // 32
+    int m_Word36;
     int m_SimpleParticles;      // 40: particles without an object of their own
     int m_Word44;
     int m_Overflows;            // 48
     char m_Bytes52[12];
     float m_Gravity;            // 64
     int m_HidesParticles;       // 68: particles that cannot be seen are not updated
-    char m_Bytes72[12];
+    int m_CullsEmitters;        // 72: emitters that cannot be seen do not emit
+    int m_Words76[2];
     float m_MinAlpha;           // 84
     char m_Bytes88[16];
     void* m_pSwooshes;          // 104
@@ -871,9 +893,9 @@ public:
     virtual void SetRenderDisabled(int disabled);
     virtual void TellActorWeDied();
     virtual void DePro_UpdateDebugAndProfileInfo();
-    virtual void Virtual48();
+    virtual void Validate();
     virtual int DePro_GetTypeOfParticle();
-    virtual void Virtual64(void*, int* count);
+    virtual void Virtual64(void*, int* particles, int* emitters, void*);
     virtual void Render();
     virtual void Advance(float time);
     virtual void Remove();
@@ -1008,58 +1030,6 @@ public:
     EVALUATE_FORMULA(Y)
     EVALUATE_FORMULA(Z)
 #undef EVALUATE_FORMULA
-};
-
-struct CEmitDef {
-    char m_Bytes0[12];
-    unsigned int m_Count;       // 12
-    char m_Bytes16[104];
-    matrix4 m_Matrix;           // 120
-
-    int IsSet(int flag) const __asm__("fn_80234880");
-};
-
-template <class T> class safe_ptr {
-public:
-    safe_ptr* m_pNext;
-    safe_ptr* m_pPrevious;
-    T* m_p;                     // 8
-
-    operator T*() const;
-};
-template <> safe_ptr<CActor>::operator CActor*() const;
-
-struct CSpawnParticleVars {
-    int m_PositionOnly;
-    int m_Word4;
-    safe_ptr<CActor> m_Actor;   // 8
-    int m_HotPoint;             // 20
-
-    // Gives the place to follow. Returns 1 if it is a complete matrix.
-    int Follow(vector3& position, matrix4& matrix) const __asm__("ParticleFollow__FPC18CSpawnParticleVarsR7vector3R7matrix4");
-};
-
-class CEmit : public CParticle {
-public:
-    CSpawnParticleVars m_SpawnVars;     // 456
-    int m_TrackingId;           // 480
-    char m_Bytes484[4];
-    CEmitDef* m_pEmitDef;       // 488
-    float m_AlphaFadeOut;       // 492: -1 when it must be made again
-    char m_Bytes496[4];
-    int m_ChildCount;           // 500
-    int m_Word504;
-    int m_ParticleCount;        // 508
-    char m_Bytes512[8];
-    CParticle* m_pChildren;     // 520
-
-    void AddChild(CParticle* particle);
-    void UpdateAlphaFadeOut() __asm__("UpdateAlphaFadeOut__5CEmitFv");
-    float AlphaFadeOut() {
-        if (m_AlphaFadeOut < 0.0f)
-            UpdateAlphaFadeOut();
-        return m_AlphaFadeOut;
-    }
 };
 
 class CGame {

@@ -44,7 +44,7 @@ StreamingVideoManager.cpp	class	0x2daf40	0x800842c8	0x8008459c	1	12	rename	1 nee
 MemoryUnitManager.cpp	class	0x2db2d0	0x800846d0	0x80085f78	1	25	rename	1 either	memory_unit_manager.cpp
 InputManager.cpp	class	0x2dd0d0	0x80085f78	0x800865e4	1	13	rename	1 needs	input_manager.cpp
 EffectSys.cpp	class	0x2de3f0	0x800865e4	0x800870e8	1	11	rename	1 needs	effect_sys.cpp
-Emit.cpp	class	0x2e1dd0	0x800870e8	0x8008e0c0	8	48	join	8 needs	emit_spawn_update.cpp emit_emit_step.cpp emit_spawn_particle.cpp emit_shape_positions.cpp emit_shape_pyramid.cpp emit_shape_prism_box.cpp ...
+Emit.cpp	class	0x2e1dd0	0x800870e8	0x8008e0c0	1	48	done	1 needs	Emit.cpp
 LoadParticle.cpp	class	0x2ed440	0x8008e0c0	0x800946f4	1	19	rename	1 needs	load_particle.cpp
 PartDef.cpp	PS2	0x2f5f90	0x800946f4	0x800955a4	1	17	rename	1 needs	part_def.cpp
 Particle.cpp	PS2	0x2f71e0	0x800955a4	0x8009ffdc	1	72	rename	1 needs	particle.cpp

@@ -2,7 +2,8 @@
 // Address: 0x80249334 - 0x8024ACFC, 4 functions.
 // The constants follow those of emit_simple.cpp in retail, so these are its separate copies of inline functions.
 
-#include "game/particle_types.hpp"
+#include "game/emit.hpp"
+#include "game/particle_matrix.hpp"
 
 int x_rand2(int, int);
 
@@ -22,7 +23,7 @@ extern "C" void KillSimpleParticle(CEmitSimple* emitter, CSimpleParticle* partic
 // Draws many particles without an object for each. INFERRED: the member names.
 class CEmitSimple : public CEmit {
 public:
-    char m_Bytes524[12];
+    int m_Word532;
     int m_ChunkCount;               // 536
     SimpleParticleChunk* m_pChunks; // 540
     float m_LastTime;               // 544
@@ -89,29 +90,6 @@ inline x_color WithAlpha(x_color color, unsigned char alpha) {
     return result;
 }
 
-typedef float ps_pair __attribute__((mode(PS)));
-// The product of two matrices, written with paired singles. INFERRED: the names.
-static inline const ps_pair* Pairs(const matrix4& m) { return reinterpret_cast<const ps_pair*>(&m); }
-struct PsMatrix : matrix4 {
-    PsMatrix() {}
-    PsMatrix(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3, ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
-        ps_pair* ps = reinterpret_cast<ps_pair*>(this);
-        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3; ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
-    }
-};
-static inline PsMatrix Product(const matrix4& ma, const matrix4& mb) {
-    const ps_pair* a = Pairs(ma); const ps_pair* b = Pairs(mb);
-    return PsMatrix(
-        __builtin_ps_madds0(a[4], b[1], __builtin_ps_madds1(a[2], b[0], __builtin_ps_muls0(a[0], b[0]))),
-        __builtin_ps_madds0(a[5], b[1], __builtin_ps_madds1(a[3], b[0], __builtin_ps_muls0(a[1], b[0]))),
-        __builtin_ps_madds0(a[4], b[3], __builtin_ps_madds1(a[2], b[2], __builtin_ps_muls0(a[0], b[2]))),
-        __builtin_ps_madds0(a[5], b[3], __builtin_ps_madds1(a[3], b[2], __builtin_ps_muls0(a[1], b[2]))),
-        __builtin_ps_madds0(a[4], b[5], __builtin_ps_madds1(a[2], b[4], __builtin_ps_muls0(a[0], b[4]))),
-        __builtin_ps_madds0(a[5], b[5], __builtin_ps_madds1(a[3], b[4], __builtin_ps_muls0(a[1], b[4]))),
-        __builtin_ps_madds0(a[4], b[7], __builtin_ps_madds1(a[2], b[6], __builtin_ps_madds0(a[0], b[6], a[6]))),
-        __builtin_ps_madds0(a[5], b[7], __builtin_ps_madds1(a[3], b[6], __builtin_ps_madds0(a[1], b[6], a[7]))));
-}
-
 extern "C" {
 // Draw one quad, the first with a part of the texture and the second with all of it.
 void fn_801F8364(const matrix4& matrix, const x_color& color, const vector2& leftBottom, const vector2& rightBottom,
@@ -161,7 +139,7 @@ void fn_80249334(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, fl
     particle->m_RollSpeed = def->RotationSpeed().z + Random(def->RotationSpeedRandom().z);
     ++def->m_ParticleCount;
     ++self->m_pSystem->m_SimpleParticles;
-    self->m_Word504 = self->Virtual128() + 1;
+    self->m_EmittedCount = self->Virtual128() + 1;
     ++self->m_ParticleCount;
     particle->m_Color = WithAlpha(def->m_Colors[0], static_cast<unsigned char>(self->m_Alpha));
     if (def->m_TextureCount > 1) {
@@ -258,7 +236,7 @@ void fn_80249F18(CEmitSimple* self, CSimpleParticle* particle, CPartDef* def, fl
             fadeOut = 1.0f;
         }
         if (def->IsSet(0x400000))
-            fadeOut *= self->AlphaFadeOut();
+            fadeOut *= CurrentAlphaFadeOut(self);
         float alpha = self->m_Alpha * fadeIn * fadeOut;
         if (alpha < 0.0f)
             alpha = 0.0f;

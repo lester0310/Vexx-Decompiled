@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - CParticle: one particle, and the base class of the emitters
 // Address: 0x800955A4 - 0x8009FFDC
 
-#include "game/particle_types.hpp"
+#include "game/emit.hpp"
 
 // The inline functions belong to this file: normal globals in .text after the others, not linkonce copies.
 #pragma implementation
@@ -94,9 +94,9 @@ inline void CParticle::DePro_UpdateDebugAndProfileInfo() {}
 
 inline int CParticle::DePro_GetTypeOfParticle() { return 1; }
 
-inline void CParticle::Virtual64(void*, int* count) { ++*count; }
+inline void CParticle::Virtual64(void*, int* particles, int*, void*) { ++*particles; }
 
-inline void CParticle::Virtual48() {}
+inline void CParticle::Validate() {}
 
 int CParticle::ClipToCollisionSurface() {
     const CCollision* collision = Level()->m_collision;
@@ -169,7 +169,7 @@ void CParticle::UpdateAlpha() {
         fadeOut = 1.0f;
     }
     if (m_pDef->IsSet(0x400000) && m_pParent)
-        fadeOut *= m_pParent->AlphaFadeOut();
+        fadeOut *= CurrentAlphaFadeOut(m_pParent);
     alpha *= fadeIn * fadeOut;
     m_Color.a = static_cast<unsigned char>(Clamp(0.0f, alpha, 1.0f) * 255.0f);
     if (fadeOut <= m_pSystem->m_MinAlpha)
@@ -917,7 +917,7 @@ void CParticle::Spawn(const CSpawnParticle& spawn) {
     m_pDef = spawn.m_pDef;
     m_pSystem = spawn.m_pSystem;
     ++m_pDef->m_ParticleCount;
-    SetGameSpecificData(spawn.m_GameSpecificData);
+    SetGameSpecificData(spawn.m_Vars.m_GameSpecificData);
     m_pParent = spawn.m_pParent;
     if (m_pParent) {
         m_Generation = m_pParent->m_Generation + 1;
@@ -1265,7 +1265,7 @@ void CParticle::Advance(float time) {
                 AdvancePhysics(EffectiveTime(), &m_pParent->m_Base, 0);
             } else if (Is(FollowsActor)) {
                 CSpawnParticleVars* vars = &static_cast<CEmit*>(this)->m_SpawnVars;
-                if (!static_cast<CEmit*>(this)->m_SpawnVars.m_Actor.m_p) {
+                if (!static_cast<CEmit*>(this)->m_SpawnVars.m_Actor.target_8) {
                     m_Flags.Clear(FollowsActor);
                     AdvancePhysics(EffectiveTime(), 0, 0);
                 } else {
@@ -1909,9 +1909,9 @@ inline void CParticle::RotateY(matrix4& result, float angle) {
     result.m[2][2] = c;
 }
 
-inline int CParticle::GetTrackingId() const { return static_cast<CEmit*>(GetRoot())->m_TrackingId; }
+inline int CParticle::GetTrackingId() const { return static_cast<CEmit*>(GetRoot())->m_SpawnVars.m_TrackingId; }
 
-inline void CParticle::SetTrackingId(int id) { static_cast<CEmit*>(GetRoot())->m_TrackingId = id; }
+inline void CParticle::SetTrackingId(int id) { static_cast<CEmit*>(GetRoot())->m_SpawnVars.m_TrackingId = id; }
 
 inline CParticle* CParticle::GetRoot() const {
     CParticle* root = m_pParent;
