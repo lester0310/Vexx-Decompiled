@@ -325,6 +325,13 @@ static inline bool HasCategory(const CActor* actor, unsigned int mask) { return 
 static inline bool CollidesWith(const CActor* actor, const CActor* other) { return HasCategory(actor, other->m_collidesWith); }
 static inline ePlayerCurrentlyMovingHand HandOf(const CPlayerObject* player) { return static_cast<ePlayerCurrentlyMovingHand>(player->m_movingHand); }
 extern "C" int Flags__6CLevelCFv(const CLevel* level);
+// The data of a mode (CActorMode::m_details). INFERRED: the name.
+struct CModeDetails {
+    int unknown0[3];
+    int m_flags;
+};
+static inline const CModeDetails* DetailsOf(const CActor* actor) { return HasNoMode(actor) ? 0 : static_cast<CModeDetails*>(actor->m_mode->m_details); }
+static inline bool HasFlags(const CModeDetails* info, int flags) { return (info->m_flags & flags) != 0; }
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_80277078[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_802770A4[] = "OS HALTED in DebugHalt()\n";
@@ -1962,17 +1969,14 @@ void CPlayerObject::CalculateAirborneMovement(float dt, int useStick) {
         PhysicsRef(this).m_velocity = velocity;
     }
 }
-inline static int HasTarget(const void* p) {
-  return p != 0;
-}
+static inline int Exists(const CBaseVexxAI* ai) { return ai != 0; }
 
 // 0x8016B604 (188 bytes)
 float CPlayerObject::CalculateDesiredHorizontalVelocityScale() const {
-  const char *target = (const char*)m_miniGameAI;
-  const float *new_var;
-  if (HasTarget(target))
+  const CBaseVexxAI* target = static_cast<const CBaseVexxAI*>(m_miniGameAI);
+  if (Exists(target))
   {
-    return *((const float *) (target + 0x2A0));
+    return target->m_speed;
   }
   vector3 v;
   vector3 *pv = &v;
@@ -2146,14 +2150,12 @@ void CPlayerObject::SneakAdvance(CActor& actor, float dt) {
     self->AccelerateToDesiredHorizontalVelocity(dt, f31);
 
     if (self->m_desiredSpeed == 0.0f && self->m_horizontalSpeed > 3.0f) {
-        char* vt = *(char**)(self + 0x260);
         self->SetMode(224);
     } else {
         int nextMode = self->DetermineCurrentWalkMode();
         CActorMode* pMode = self->m_mode.Get();
         int curMode = pMode ? pMode->m_current : 0;
         if (nextMode != curMode) {
-            char* vt = *(char**)(self + 0x260);
             self->SetMode(nextMode);
         }
     }
@@ -2181,7 +2183,6 @@ void CPlayerObject::WalkAdvance(CActor& actor, float dt) {
     self->AccelerateToDesiredHorizontalVelocity(dt, f31);
 
     if (self->m_desiredSpeed == 0.0f && self->m_horizontalSpeed > 3.0f) {
-        char* vt = *(char**)(self + 0x260);
         self->SetMode(224);
         return;
     }
@@ -2190,7 +2191,6 @@ void CPlayerObject::WalkAdvance(CActor& actor, float dt) {
     CActorMode* pMode = self->m_mode.Get();
     int curState = (pMode != 0) ? pMode->m_current : 0;
     if (nextState != curState) {
-        char* vt = *(char**)(self + 0x260);
         self->SetMode(nextState);
     }
 }
@@ -4385,11 +4385,11 @@ void CPlayerObject::SetupFireBounce() {
     if (phys == 0) {
         AddPhysics();
     }
-    *(vector3*)((char*)m_physics + 28) = pos;
+    m_physics->m_velocity = pos;
     if (m_physics == 0) {
         AddPhysics();
     }
-    *(float*)((char*)m_physics + 32) = f30;
+    m_physics->m_velocity.y = f30;
 }
 
 // 0x80172944 (588 bytes)
@@ -4471,33 +4471,22 @@ void CPlayerObject::SumoGrabAdvance(CActor& actor, float time) {
     float f0 = 1.0f - (f13 / f12);
     int val = (int)(f0 * 100.0f);
 
-    void* safe_ptr = reinterpret_cast<char*>(self) + 0xAE4;
+    const ActorRef& holder = self->unknown2788;
     int item = self->unknown2804;
     SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, item, val, 0, 0, 1, 0);
 
-    if (self->m_inhibitorBreakValue > self->m_parameters.fBreakValue || *(void**)((char*)safe_ptr + 8) == 0) {
+    if (self->m_inhibitorBreakValue > self->m_parameters.fBreakValue || holder.m_target == 0) {
         SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, self->unknown2804, -10, 0, 0, 1, 0);
 
-        bool hasPtr = *(void**)((char*)safe_ptr + 8) != 0;
+        bool hasPtr = holder.m_target != 0;
         if (hasPtr) {
-            void* actor = __rf__17safe_ptrCFv(&self->unknown2788);
-            char* vtable = *(char**)((char*)actor + 0x260);
-            short offset = *(short*)(vtable + 0x1B0);
-            typedef void (*VFunc)(void*, void*, int, int, int);
-            VFunc vfunc = *(VFunc*)(vtable + 0x1B4);
-            vfunc((char*)actor + offset, self, 8, 0, 0);
+            self->unknown2788->HandleMessage(self, 8, 0, 0);
             self->unknown2788.Link(0);
         }
 
         typedef void (*VFunc)(void*, int);
         self->SetMode(0x55);
     }
-}
-static inline int HasSafePtr(const char* sp) {
-    int v = 1;
-    if (*(const void* const*)(sp + 8) == 0)
-        v = 0;
-    return v;
 }
 
 // 0x80172ED8 (404 bytes)
@@ -4522,14 +4511,11 @@ void CPlayerObject::DangleAdvance(CActor& actor, float time) {
         }
     }
 
-    char* sp = reinterpret_cast<char*>(self) + 0xAE4;
-    if (self->m_inhibitorBreakValue > self->m_parameters.fBreakValue || *(void**)(sp + 8) == 0) {
+    const ActorRef& holder = self->unknown2788;
+    if (self->m_inhibitorBreakValue > self->m_parameters.fBreakValue || holder.m_target == 0) {
         SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, self->unknown2804, -10, 0, 0, 1, 0);
-        if (HasSafePtr(reinterpret_cast<char*>(self) + 0xAE4)) {
-            char* target = (char*)__rf__17safe_ptrCFv(&self->unknown2788);
-            typedef void (*VFn5)(void*, void*, int, int, int);
-            char* vt = *(char**)(target + 0x260);
-            ((VFn5)*(void**)(vt + 0x1B4))(target + *(short*)(vt + 0x1B0), self, 8, 0, 0);
+        if (HasTarget(self->unknown2788)) {
+            self->unknown2788->HandleMessage(self, 8, 0, 0);
             self->unknown2788.Link(0);
         }
         self->SetMode(98);
@@ -5542,23 +5528,11 @@ int CPlayerObject::NonFootSphereHittingGround(const CCollision& collision) const
     }
     return result;
 }
-static inline void VCall260(CPlayerObject* player, int arg) {
-    player->SetMode(arg);
-}
-static inline void VCall320(void* target, CPlayerObject* player, CActor* arg2) {
-    char* vtable = *(char**)((char*)target + 0x260);
-    short offset = *(short*)(vtable + 0x320);
-    typedef void (*Func)(void*, void*, void*);
-    Func func = *(Func*)(vtable + 0x324);
-    func((char*)target + offset, player, arg2);
-}
 
 // 0x80177104 (296 bytes)
 int CPlayerObject::HandleCollisionFromActor(CActor& arg2, const CCollision& arg3) {
     if ((Flags__6CLevelCFv(m_level) & 0x10) != 0) {
-        CLevel* cam = m_level;
-        void* target = *(void**)((char*)reinterpret_cast<char*>(cam) + 0x3AC);
-        VCall320(target, this, &arg2);
+        static_cast<MiniGame::CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->NotifyOfPlayerCollision(this, &arg2);
     } else {
         int cond = 0;
         int r28 = arg3.m_targetPart;
@@ -5582,7 +5556,7 @@ int CPlayerObject::HandleCollisionFromActor(CActor& arg2, const CCollision& arg3
         }
         if (cond != 0) {
             unknown2124 = 1;
-            VCall260(this, 1);
+            SetMode(1);
         }
     }
     CActor::HandleCollisionFromActor(arg2, arg3);
@@ -6176,10 +6150,10 @@ extern "C" void FaceNormal__10CCollisionCFv(vector3*, const CCollision*);
 
 // 0x80178C30 (464 bytes)
 int CPlayerObject::CheckForLeapingFromWaterToShore(const CCollision& collision) {
-    char* object = *(char**)&collision;
+    const CCollision::CFace* object = collision.m_face;
     int allowed = 1;
     if (object) {
-        int flags = *(unsigned char*)(object + 25);
+        int flags = object->m_flags;
         int mask = flags & 32;
         allowed = !mask;
     }
@@ -6226,7 +6200,7 @@ int CPlayerObject::CheckForLeapingFromWaterToShore(const CCollision& collision) 
     return 0;
 }
 struct Actors {
-    CActor* at(unsigned int offset) { return *(CActor**)((char*)begin + offset); }
+    CActor* at(unsigned int offset) { return *reinterpret_cast<CActor**>(reinterpret_cast<unsigned int>(begin) + offset); }
     unsigned int size() { return end - begin; }
     int capacity;
     CActor** begin;
@@ -6550,8 +6524,7 @@ int CPlayerObject::SetMode(int attackId) {
         SetModeData(GetModeData(static_cast<eMascotAIMode>(attackId)));
         SetCollisionForMode();
 
-        char* game = *(char**)&_g_JinxedGame;
-        if (*(int*)(game + 0x110) != 0) {
+        if (_g_JinxedGame->unknown272 != 0) {
             CActorMode* actor = m_mode.Get();
             int actorKind = 0;
             if (actor != 0) {
@@ -8398,9 +8371,9 @@ extern "C" const CProperty MemberProperties__13CPlayerObject[] = {
     {0, 0, 0, 0},
 };
 extern "C" const float lbl_8027BEB0[] = {10.0f, 0.0f};
-static inline float ReadModeTime(const char* m, int isNull) {
+static inline float ReadModeTime(const CActorMode* m, int isNull) {
     if (!isNull)
-        return *(const float*)(m + 0x10);
+        return m->m_time;
     return 0.0f;
 }
 
@@ -8430,12 +8403,12 @@ int CPlayerObject::AttemptToHandleUppercut() {
             break;
         }
         case 57:
-            if (ReadModeTime((const char*)pMode, isNull) > m_parameters.fSlash1NoCancelTime) {
+            if (ReadModeTime(pMode, isNull) > m_parameters.fSlash1NoCancelTime) {
                 SetMode(61);
             }
             break;
         case 58:
-            if (ReadModeTime((const char*)pMode, isNull) > m_parameters.fSlash2NoCancelTime) {
+            if (ReadModeTime(pMode, isNull) > m_parameters.fSlash2NoCancelTime) {
                 SetMode(61);
             }
             break;
@@ -8499,8 +8472,8 @@ int CPlayerObject::AttemptToHandlePulseJump() {
         case 232:
         case 233:
         case 234: {
-            const char* phys = *(const char* const*)(&m_physics);
-            const vector3* vel = (phys != 0) ? (const vector3*)(phys + 0x1C) : &CActor::m_ZeroVector;
+            const CBasicPhysics* phys = m_physics;
+            const vector3* vel = (phys != 0) ? &phys->m_velocity : &CActor::m_ZeroVector;
             vector3 v = *vel;
             float zero = fPLAYER_SKID_TO_LONGJUMP_VELOCITY_THRESHOLD;
             v.y = zero;
@@ -9950,38 +9923,10 @@ void CPlayerObject::UpdateHeadTracking(float) {
         fn_800D62F0(this, 2);
     }
 
-    CActorMode* p = m_mode.Get();
-    void* node1 = 0;
-    void* p11 = 0;
-    p11 = p;
-    bool isNull = (p == 0);
-    if (!isNull) {
-        node1 = *(void**)((char*)p11 + 0xC);
-    }
-    if (node1 != 0) {
-        void* node2 = 0;
-        p11 = node2;
-        if (!isNull) {
-            node2 = *(void**)((char*)p + 0xC);
-        }
-        p11 = node1;
-        int flag1 = 1;
-        if ((*(int*)((char*)node2 + 0xC) & 8) == 0) {
-            flag1 = 0;
-        }
-        if (flag1) {
-            if (m_interests.m_isActive != 0) {
-                int flag2 = 1;
-                if ((m_settings & 0x02000000) == 0) {
-                    flag2 = 0;
-                }
-                if (flag2) {
-                    fn_800D6328(this, 9);
-                    fn_800D6328(this, 0xA);
-                    return;
-                }
-            }
-        }
+    if (DetailsOf(this) && HasFlags(DetailsOf(this), 8) && m_interests.m_isActive != 0 && ::HasSetting(this, 0x2000000)) {
+        fn_800D6328(this, 9);
+        fn_800D6328(this, 0xA);
+        return;
     }
     fn_800D62F0(this, 9);
     fn_800D62F0(this, 0xA);
@@ -10052,12 +9997,6 @@ static inline void ClearTranslation(matrix4& m) {
     m.M[3][1] = 0.0f;
     m.M[3][2] = 0.0f;
 }
-struct CModeDetails {
-    int unknown0[3];
-    int m_flags;
-};
-static inline const CModeDetails* DetailsOf(const CActor* actor) { return HasNoMode(actor) ? 0 : static_cast<CModeDetails*>(actor->m_mode->m_details); }
-static inline bool HasFlags(const CModeDetails* info, int flags) { return (info->m_flags & flags) != 0; }
 static inline CInterestManager& InterestsOf(CPlayerObject* player) { return player->m_interests; }
 struct CRotationOf : quaternion {
     CRotationOf(const matrix4& m) { fn_802455A8(this, m); }
@@ -11135,8 +11074,8 @@ void CPlayerObject::SlideDownSlope() {
     }
 }
 static inline float GetSpeed(const CPlayerObject* self) {
-    const char* phys = *(const char* const*)(&self->m_physics);
-    const vector3* v = (phys != 0) ? (const vector3*)(phys + 0x1C) : &CActor::m_ZeroVector;
+    const CBasicPhysics* phys = self->m_physics;
+    const vector3* v = (phys != 0) ? &phys->m_velocity : &CActor::m_ZeroVector;
     return x_sqrt__Ff(v->x * v->x + v->y * v->y + v->z * v->z);
 }
 
@@ -11162,15 +11101,12 @@ void CPlayerObject::SlopeSlideAdvance(CActor& actor, float dt) {
     if (self->unknown14416[1] >= self->unknown14416[0]) {
         if (self->m_blockingTouches == 0) {
             if (self->unknown14460 > self->m_parameters.unknown1164[0]) {
-                char* vt = *(char**)(self + 0x260);
                 self->SetMode(32);
             }
         } else {
             if (GetSpeed(self) > 2.0f) {
-                char* vt = *(char**)(self + 0x260);
                 self->SetMode(89);
             } else {
-                char* vt = *(char**)(self + 0x260);
                 self->SetMode(1);
             }
         }
@@ -11556,8 +11492,8 @@ const matrix4* CPlayerObject::FootTrackingBoneCallBack(const matrix4* input, con
     return &player->m_boneMatrix;
 }
 static inline const vector3* GetVelocity(const CPlayerObject* self) {
-    const char* phys = *(const char* const*)(&self->m_physics);
-    return (phys != 0) ? (const vector3*)(phys + 0x1C) : &CActor::m_ZeroVector;
+    const CBasicPhysics* phys = self->m_physics;
+    return (phys != 0) ? &phys->m_velocity : &CActor::m_ZeroVector;
 }
 
 // 0x8018EEA0 (452 bytes)
@@ -12095,9 +12031,9 @@ extern "C" const float lbl_8027CC74;
 // 0x80193490 (108 bytes)
   // 0
 inline void CPlayerObject::HandleEntryIntoRegion(CRegion& source) {
-    void *physics = *(void **)((char *)&source + 0x118);
+    const CFloatingPhysics* physics = reinterpret_cast<const CActor&>(source).m_floatingPhysics.Get();
     float value = physics != 0
-        ? *(float *)((char *)physics + 0x18)
+        ? physics->m_density
         : lbl_8027CC74;
 
     if (value > lbl_8027CC74 && IsOnWaterSurface() == 0)
@@ -12145,9 +12081,7 @@ inline void CPlayerObject::LockoutAirControl(float value) {
     m_airControlLockoutTime = value;
     m_airControl = value == lbl_8027CCA0 ?
         lbl_8027CCA4 : lbl_8027CCA0;
-    CLevel* linked = m_level;
-    m_touchFrame =
-        *(unsigned int *)((char *)linked + 0x188);
+    m_touchFrame = m_level->m_frame;
 }
 extern "C" const float lbl_8027CCA8;
   // -1
@@ -12377,26 +12311,20 @@ extern "C" const float lbl_8027CD08;
   // 0
 inline void CPlayerObject::FlyExit(CActor& owner) {
     CPlayerObject* actor = static_cast<CPlayerObject*>(&owner);
-    float *physics;
-    void *camera;
-
     if (actor->m_physics == 0)
         actor->AddPhysics();
 
-    physics = (float *)actor->m_physics;
     {
-        float *v = (float *)((char *)physics + 0x1C);
-        v[2] = lbl_8027CD08;
-        v[1] = lbl_8027CD08;
-        *(float *)((char *)physics + 0x1C) = lbl_8027CD08;
+        vector3& velocity = actor->m_physics->m_velocity;
+        velocity.z = lbl_8027CD08;
+        velocity.y = lbl_8027CD08;
+        velocity.x = lbl_8027CD08;
     }
     actor->SetCollides(1);
     actor->m_settings |= 0x20;
 
-    camera = actor->GetBlendedCamera();
-    if (camera != 0) {
-        camera = actor->GetBlendedCamera();
-        *(unsigned int *)((char *)camera + 0x5C4) &= ~0x2;
+    if (actor->GetBlendedCamera() != 0) {
+        actor->GetBlendedCamera()->m_flags &= ~2;
     }
 }
 extern "C" const float lbl_8027CD0C;
@@ -12644,12 +12572,7 @@ extern "C" const float lbl_8027CD34;
 inline void CPlayerObject::WaterSurfaceIdleExit(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     const float& none = lbl_8027CD34;
-    char* obj = (char*)self->GetJinxedCamera();
-    char* vtable = *(char**)(obj + 0x260);
-    short offset = *(short*)(vtable + 0x368);
-    void (*method)(void*, float, float) =
-        *(void (**)(void*, float, float))(vtable + 0x36C);
-    method(obj + offset, none, none);
+    self->GetJinxedCamera()->SetFollowVerticalDifferenceRange(none, none);
     self->GetJinxedCamera()->SetDistanceBelowToBeginVerticalBlendSpeedRampUp(lbl_8027CD34);
 }
 extern "C" const float lbl_8027CD38;
@@ -12672,12 +12595,7 @@ extern "C" const float lbl_8027CD44;
 inline void CPlayerObject::WaterSurfaceSwimExit(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     const float& none = lbl_8027CD44;
-    char* obj = (char*)self->GetJinxedCamera();
-    char* vtable = *(char**)(obj + 0x260);
-    short offset = *(short*)(vtable + 0x368);
-    void (*method)(void*, float, float) =
-        *(void (**)(void*, float, float))(vtable + 0x36C);
-    method(obj + offset, none, none);
+    self->GetJinxedCamera()->SetFollowVerticalDifferenceRange(none, none);
     self->GetJinxedCamera()->SetDistanceBelowToBeginVerticalBlendSpeedRampUp(lbl_8027CD44);
 }
 
@@ -13283,8 +13201,7 @@ inline void CPlayerObject::OnFireSetup(CActor& actor) {
     float *result = fn_8022DBB4(&frame_arg0, &frame_arg1);
     float value = *result;
 
-    void *linked = object->fn_800D231C();
-    *(float *)((char *)linked + 0x18) = value;
+    object->fn_800D231C()->m_hitStunLeft = value;
 
     object->m_fireCount = 1;
     reinterpret_cast<int&>(object->m_pole) = 0;
@@ -13322,7 +13239,7 @@ inline void CPlayerObject::PutHeartInGateAdvance(CActor& actor, float) {
     CActorMode* physics = self->m_mode.Get();
     int hasPhys = (physics != 0);
     if (hasPhys) {
-        *(int*)((char*)physics + 0x24) = 0;
+        physics->m_isLocked = 0;
     }
 
     self->SetMode(1);
@@ -14463,7 +14380,7 @@ inline void CPlayerObject::AddPendingButtonPress(CPlayerObject::ePlayerAction id
 
 // 0x80197920 (96 bytes)
 inline int CPlayerObject::AttemptToHandleFlareKick() {
-    // INFERRED: the block that runs once, as a macro of the original could have made it. Only it gives the order of the first
+    // INFERRED, approved exception (see AGENTS.md): the block that runs once, as a macro of the original could have made it. Only it gives the order of the first
     // two instructions of retail. It has no effect, and a port can drop it.
     do {
         int mode = VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame) ? 211 : 91;
@@ -14764,8 +14681,8 @@ extern "C" const float lbl_8027CF20;
   // 0.001
 inline float CPlayerObject::RunningUphill() const {
     float ret = lbl_8027CF18;
-    const char* phys = *(const char* const*)(&m_physics);
-    vector3 vel = phys ? *(const vector3*)(phys + 0x1C) : CActor::m_ZeroVector;
+    const CBasicPhysics* phys = m_physics;
+    vector3 vel = phys ? phys->m_velocity : CActor::m_ZeroVector;
     vel.y = lbl_8027CF18;
 
     if (unknown2124 != 0 && vel.LengthSquared() > lbl_8027CF1C)
@@ -15155,8 +15072,7 @@ inline void CPlayerObject::ClimbDownSetup(CActor& actor) {
     CPlayerObject* player = static_cast<CPlayerObject*>(&actor);
     SetVelocity(player, vector3(lbl_8027CF7C, fPLAYER_CLIMB_DOWN_VELOCITY, lbl_8027CF7C));
     player->unknown14328[0] = 0;
-    char* base = reinterpret_cast<char*>(player) + 0xF68;
-    *(int*)(base + 0x54) = 0;
+    player->m_climb.StopClimbing();
     player->unknown14304[0] = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP;
 }
 extern "C" const float lbl_8027CF80;
@@ -15306,15 +15222,15 @@ inline int CPlayerObject::SlidesOnSurface(const CCollision& col) const {
         r0 = 1;
     }
     if (r0 == 0) {
-        const char* p0 = *(const char* const*)(&col.m_face);
-        if (p0 != 0 && (*(const unsigned char*)(p0 + 25) & 16) != 0) {
+        const CCollision::CFace* p0 = col.m_face;
+        if (p0 != 0 && (p0->m_flags & 16) != 0) {
             r8 = 1;
         }
 
-        const char* p80 = *(const char* const*)(&col.m_material);
+        const CMaterial* p80 = col.m_material;
         if (p80 != 0) {
             int r9 = 1;
-            if ((*(const unsigned int*)(p80 + 12) & 8) == 0) {
+            if ((p80->m_flags & 8) == 0) {
                 r9 = 0;
             }
             if (r9 != 0) {
@@ -15420,11 +15336,11 @@ inline int CPlayerObject::ShouldBeCarriedBy(const CActor& p2, const CCollision& 
         {
             CCollisionGeometry* a4 = m_collision.Get();
             CCollisionPart** c = a4->m_parts.m_first;
-            char* node = *(char**)c;
+            const CCollisionPart* node = *c;
             float f13 = m_position.y;
             float f10 = obj.m_contact.m_touchPoint.y;
-            float prod = *(float*)(node + 0x2C) * lbl_8027CFB0;
-            float f12 = *(float*)(node + 0x8);
+            float prod = node->m_radius * lbl_8027CFB0;
+            float f12 = node->m_info.m_position.y;
             if (f10 < (f13 + f12) - prod)
             {
                 ret = 1;
