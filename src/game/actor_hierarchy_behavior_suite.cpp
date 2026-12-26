@@ -422,6 +422,9 @@ void Move__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspace& space
 // 0x800C4654 (2408 bytes)
 int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(
     CActor* self, const vector3& move, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* space) {
+    // INFERRED: a block that runs once and does nothing, as in Scale. Retail loads the counter only after all parameters are copied.
+    // What stood there is a guess; a port can drop it.
+    do { } while (0);
     int hit = 0;
     if (RecursionCount_9430 > 5) {
         response.active = 0;
