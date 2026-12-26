@@ -81,6 +81,7 @@ Further full-screen effects and the sound manager. Range 0x8007C52C-0x80080610. 
     constants); `SetColor(64, 128, 255)` and `SetSpeedScale(0.5f, 0.5f)` after an inline integer part 27 with the scales first and 35 with the colours first, in a plain body 38. Best 26, the value known before.
     `-dS` of the 26 form (`a2`) and the 27 form (`f4`): the vtable chain has priority 17/16/15 and 13/12/11, and its store is issued before the load of 0.03 in both. A member struct with a constructor was not compiled
     (it renames members that other functions use).
+- 2026-12-26: The compiler writes the method table of CWaterWarpFullscreenEffect; the table unit owns the bytes and symfix compares them with retail. The unit stays NonMatching: the constructor (160/198) and Simulation (89/97) differ, as before. `verify_unit.py --all`: 4 of 6 functions exact.
 
 ## Blockers
 

@@ -21,6 +21,7 @@ levers: []
   member, `MaxParticles`, that `UpdateFrameRateCulling` uses. `.rodata` 0x80265680-0x80265918 is split and equal (664 bytes). Set back to `NonMatching`: see "Decision".
 - 2026-12-23: **Matched, 26/26, DOL SHA-1 OK, without an exception.** The unit owns `.rodata` 0x80265680-0x80265908 only. The double at 0x80265908 stays in the retail data, and
   `DetermineFrameRateCullDistance` reads the 0.0 at 0x80265910 through its label. `MaxParticles` and the `.stripped` entry are removed.
+- 2026-12-26: The compiler writes the method table of CParticleSystem; the table unit owns the bytes and symfix compares them with retail. `verify_unit.py --all`: 26 of 26 functions exact.
 
 ## Decision: no exception
 

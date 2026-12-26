@@ -21,6 +21,7 @@ Materials, lights and shadows on the GameCube, 0x801FEF00-0x80201EE8.
   stack and reload takes its -1 from the register of `lastThrough`. (2) `ActivateMaterial(material, 0, lastTime = client->time, lastTimer = client->timer)`: the timer is loaded after the
   `this` adjustment, as in retail. With only `lastTimer = ...` as argument it is exact too; only `lastTime = ...` gives 4. About 175 forms measured with `variants.py`.
   `verify_unit.py --all` still reports `FAIL` for 14 functions of this unit, also for ones that did not change; `check.py` and `constants.py` are the measure here, the coordinator should look at it.
+- 2026-12-26: lbl_802A7F58 was the tenth element of lbl_802A7F34 (GX_TEXMTX9), not a variable. The four tables moved to a table unit. `verify_unit.py --all`: 23 of 23 functions exact.
 
 ## Blockers
 

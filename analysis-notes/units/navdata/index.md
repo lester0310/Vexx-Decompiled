@@ -17,6 +17,7 @@ levers: [return-instead-of-break, inline-frame-spacer, static-initializer, share
 
 - 2026-12-23: `GetConnectedNodes` leaves its loop with `return count;` (`fn_800756FC`), `fn_80075C0C` shares one `int i` between two loops, and the distance test of `fn_80075FF0` is an inline function with its own vector.
   `lbl_803078FC` is a float with a run-time initializer, which gives the static initializer and its constructor stub. `verify_unit.py --all` → 29/29 OK, `asmcheck.py` 0, DOL SHA-1 OK.
+- 2026-12-26: The compiler writes the method table of CNavData; the table unit owns the bytes and symfix compares them with retail. `verify_unit.py --all`: 29 of 29 functions exact.
 
 ## Blockers
 

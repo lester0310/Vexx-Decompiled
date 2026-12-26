@@ -19,3 +19,4 @@ levers: []
   Details and levers: [note](../scene_effects_swoosh_runtime_suite/2026-12-23-swoosh.md).
 
 The source file was `animation_resource_manager.cpp` until 2026-12-26; it is `AnimationResourceManager.cpp` now.
+- 2026-12-26: The compiler writes the method tables of CAnimationResourceManager, TResourceManager and CPAKFileData; the table unit owns the bytes and symfix compares them with retail. Only this file has the pragma for `resource_manager.hpp`. `verify_unit.py --all`: 11 of 11 functions exact.

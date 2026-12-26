@@ -17,6 +17,7 @@ levers: [shared-iterator, counter-in-inline-function, class-under-pragma-interfa
 
 - 2026-12-23: `GetEffect` and `GetFullscreenEffect` use one iterator variable for both of their loops (56 → 60/60 and 58 → 62/62; fourteen other forms did not match). The effect id comes from an inline function
   (`fn_8007B84C`, `__ct__Q215CPostProcessing7CEffectFPCc`). `fn_8007BA64` uses the members directly, with no named references. `CEffectUser` moved to the header, so its table is not emitted here. `verify_unit.py --all` → 29/29 OK, `asmcheck.py` 0, DOL SHA-1 OK.
+- 2026-12-26: The compiler writes the method tables of CPostProcessing::CEffect, ::CFullscreenEffect and CEffectUser (lbl_802A9F88); the table unit owns the bytes and symfix compares them with retail. `verify_unit.py --all`: 29 of 29 functions exact.
 
 ## Blockers
 

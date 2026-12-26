@@ -12,8 +12,8 @@ extern const char lbl_80259A88[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80259AA4[] = "Filename not saved in release builds.";
 }
 
-// INFERRED: the name and the split. Retail loads these constants late, as in an inline function.
 #pragma interface "game_settings_inlines"
+// INFERRED: the name and the split. Retail loads these constants late, as in an inline function.
 inline void CGameSettings::ResetFirstPart() {
     unknown0 = 1.0f;
     unknown4 = 15;
@@ -51,5 +51,5 @@ extern const float lbl_80259B10[] = {1.0f, 15.0f, 25.0f, 20.0f, 25.0f, 1.0f};
 
 CGameSettings::~CGameSettings() {}
 
-// Name INFERRED (not recovered): describes what the code does.
+// 0x80044B58. INFERRED: the name; it is still fn_80044B58 in symbols.txt
 int CGameSettings::Value(int index) const { return values[index]; }

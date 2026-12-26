@@ -19,3 +19,4 @@ levers: []
   Details and levers: [note](../scene_effects_swoosh_runtime_suite/2026-12-23-swoosh.md).
 
 The source file was `geometry_resource_manager.cpp` until 2026-12-26; it is `GeometryResourceManager.cpp` now.
+- 2026-12-26: The compiler writes the method tables of CGeometryResourceManager and its TResourceManager; the table unit owns the bytes and symfix compares them with retail. `verify_unit.py --all`: 12 of 12 functions exact.

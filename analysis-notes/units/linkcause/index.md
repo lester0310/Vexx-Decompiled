@@ -16,6 +16,7 @@ Conditions that start a link.
 ## Attempts
 
 - 2026-12-24: 7/11 to 11/11.
+- 2026-12-26: The compiler writes the method tables of the link causes; the table unit owns the bytes and symfix compares them with retail. `verify_unit.py --all`: 11 of 11 functions exact.
 
 ## Blockers
 

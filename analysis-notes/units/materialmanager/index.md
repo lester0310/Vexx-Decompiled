@@ -21,6 +21,7 @@ Textures, render stages, materials and their manager. All 70 functions have a bo
 - 2026-12-24: 34/70 to 67/70 (`check.py`). New bodies: `CUVModifier::Update`, both `CMaterialManager::Load`, `LoadImageFile`, `DeferredBegin`, `DeferredEnd`, `GetTextureFromMaterial`, `LoadTexture`. The levers are in the playbook, "Links, pre-cache lists and materials".
 - 2026-12-24: 67/70 to 70/70 (`check.py`). `LoadImageFile` 3 to 0: `ReadyBitmap` is one inline function that tests its own local; with a helper for the registration the compiler tests a copy of the pointer again.
   `fn_800715D4` 29 to 0: nested `if`s with the two assignments repeated in each branch and a separate result. `fn_80074AB8` 10 to 0: the PS2 function has the store of `stageCount` twice; its order of the stores is exact.
+- 2026-12-26: The compiler writes the method tables of five classes (material manager, render stage, textures); the table unit owns the bytes and symfix compares them with retail. `verify_unit.py --all`: 70 of 70 functions exact.
 
 ## Blockers
 

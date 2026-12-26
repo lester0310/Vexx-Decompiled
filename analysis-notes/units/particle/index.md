@@ -69,6 +69,7 @@ levers: []
   from 0x2DC (written before all late functions); template static member that is only named: 0x378, not written.
   The exception with a `MATCHING_BUILD` guard and the unit linked: **72/72, DOL SHA-1 OK**. With only `RenderParticle` stripped, or `IsNotOne` itself in place of a second function: 40/72, `.rodata` 0x390.
 - 2026-12-23: **Matched, 72/72, DOL SHA-1 OK.** The project owner approved the exception for this unit only (recorded in `AGENTS.md`). The second function is named `DiffersFromOne` in the source.
+- 2026-12-26: The compiler writes the method table of CParticle; the table unit owns the bytes and symfix compares them with retail. `verify_unit.py --all`: 72 of 72 functions exact.
 
 ## Decision: `.stripped` (approved 2026-12-23)
 

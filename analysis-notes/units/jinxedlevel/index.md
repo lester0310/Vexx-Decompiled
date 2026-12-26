@@ -17,6 +17,7 @@ CJinxedLevel. ProDG game code.
 
 - 2026-12-22: Split from `jinxed_game_level_suite` along the PS2 class names.
 - 18/18, promoted with its own `.rodata` (0x80273748-0x802739F8) and `.data` lists (0x802A7910-0x802A796C). `-mps-float` explains the 8 extra frame bytes of `fn_801576BC` and `char path[256]` in `Setup`. `Setup` needed: `const float scale = 16.0f` before the clock call (keeps the `lis` before `x_rand2`), `const bool world` and `const bool popup = !world && x_strstr(...)` (keeps the second `cmpwi` of `world`), a color class with `Set(const RgbaColor&)`, `(rgba << 24) >> 24` for the channels, and `fn_80051B6C` declared as returning `int`. The two floats of SetupClock's stripped own copy are plain named data. The virtual table stays in the retail data (`#pragma interface`).
+- 2026-12-26: One cast, because CJinxedGame is a real class now. `verify_unit.py --all`: 18 of 18 functions exact.
 
 ## Blockers
 

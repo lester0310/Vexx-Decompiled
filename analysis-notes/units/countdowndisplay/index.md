@@ -13,3 +13,4 @@
   - The format, the slide and the string have constructors, so their members are set before the name (constructor 200/264 without).
   - `CWallClimber::SetCollision` (0x801E86D4) moved to `wall_climber`: it is a function of that class, and the first one of its file.
   - `screen_sprite.hpp`: the member at 40 is `m_isVisible` (`CScreenSprite::Render` draws only when it is set).
+- 2026-12-26: The file owns its early variables (0x802A7E28). Its tables (or those of its neighbours) sit in table units, because the link order has all early data before the tables. `verify_unit.py --all`: 19 of 19 functions exact.
