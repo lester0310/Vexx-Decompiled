@@ -217,9 +217,9 @@ public:
 
     int m_id;            // 0: 0 ends a list
     const char* m_name;  // 4
-    void* m_enter;       // 8
-    void* m_advance;     // 12
-    void* m_leave;       // 16
+    void (*m_enter)(CActor& actor);                // 8
+    void (*m_advance)(CActor& actor, float time);  // 12
+    void (*m_leave)(CActor& actor);                // 16
     int m_priority;      // 20
     int m_flags;         // 24
     int m_details;       // 28

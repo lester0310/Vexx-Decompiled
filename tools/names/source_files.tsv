@@ -217,8 +217,8 @@ Rex.cpp	PS2	0x12ebe0	0x801d80f0	0x801da364	5	40	join	5 needs	enemies_predator_cr
 ShadowCreep.cpp	PS2	0x131430	0x801da364	0x801dc458	6	78	join	6 needs	enemies_rex_jump.cpp enemies_rex_search.cpp enemies_rex_attack.cpp enemies_rex_modes.cpp enemies_rex_waiting.cpp enemies_rex_hidden.cpp
 ShadowMinion.cpp	class	0x1331d0	0x801dc458	0x801dd5fc	3	55	join	3 needs	enemies_minion_update.cpp enemies_minion_attack.cpp enemies_minion_modes.cpp
 Shark.cpp	class	0x1341f0	0x801dd5fc	0x801de720	3	17	join	3 needs	enemies_looker_create.cpp enemies_looker_head.cpp enemies_looker_modes.cpp
-Sliph.cpp	PS2	0x135580	0x801de720	0x801e0a08	4	94	join	4 needs	enemies_hider_update.cpp enemies_hider_attack.cpp enemies_hider_modes.cpp enemies_csliph_modes.cpp
-Snuffle.cpp	class	0x1378b0	0x801e0d1c	0x801e10d0	1	19	rename	1 needs	enemies_blower_modes.cpp
+Sliph.cpp	PS2	0x135580	0x801de720	0x801e0944	1	93	done	1 needs	Sliph.cpp
+Snuffle.cpp	class	0x1378b0	0x801e0944	0x801e10d0	2	21	join	2 needs	enemies_blower_push.cpp enemies_blower_modes.cpp
 TikTok.cpp	class	0x138100	0x801e10d0	0x801e17c4	3	23	join	3 needs	enemies_ctiktok_update.cpp enemies_ctiktok_contact.cpp enemies_ctiktok_modes.cpp
 Ghost.cpp	class	0x138830	0x801e17c4	0x801e31ec	5	52	join	5 needs	enemies_cghost_reappear.cpp enemies_cghost_fade_away.cpp enemies_lunge_target.cpp enemies_lunger_modes.cpp enemies_cghost_modes.cpp
 YabuGuard.cpp	PS2	0x13a140	0x801e31ec	0x801e4174	3	41	join	3 needs	enemies_flink_update.cpp enemies_cyabuguard_attack.cpp enemies_flink_modes.cpp

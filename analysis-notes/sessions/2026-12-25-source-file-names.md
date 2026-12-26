@@ -58,7 +58,7 @@ Why the original has both kinds in one file is not known. Before any of these is
 
 1. **Rename the 141 whole files.** 26 names are proven, 109 are guesses with the mark INFERRED, 6 are platform files that keep their name. No code changes. It touches `splits.txt`, `configure.py`, `sym_fixups.json`, the `units/` notes and the lists
    in `AGENTS.md`, so it needs a tool with a dry run, like `rename.py`, and nobody else may work at that time.
-2. **Trial: join one small file without a conflict**, for example `Sliph` (4 units, proven name). Measure the time, and see whether the order of the constants in `.rodata` stays right.
+2. **Trial: join one small file without a conflict**, for example `Sliph` (4 units, proven name). Measure the time, and see whether the order of the constants in `.rodata` stays right. **Done, it works:** [`2026-12-25-join-trial-sliph.md`](2026-12-25-join-trial-sliph.md).
 3. **Join the rest of the 80** if the trial is good, in batches, and split the 25 mixed ones on the way.
 4. **Look at the flag** with one refusing function of `HealthMeter` or `Mummy`. Join the 18 only if that is solved. Otherwise the pieces get names by their file: `PlayerObject_<topic>`.
 

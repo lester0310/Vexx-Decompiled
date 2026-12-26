@@ -7504,25 +7504,14 @@ game/enemies_looker_modes.cpp:
 	.text       start:0x801DE38C end:0x801DE720
 	.rodata     start:0x80285CE4 end:0x80285CF8
 
-game/enemies_hider_update.cpp:
-	.text       start:0x801DE720 end:0x801DE9A4
-	.rodata     start:0x80285F84 end:0x80285F94
-
-game/enemies_hider_attack.cpp:
-	.text       start:0x801DE9A4 end:0x801DFE1C
-	.rodata     start:0x80285FF0 end:0x80286058
+game/Sliph.cpp:
+	.text       start:0x801DE720 end:0x801E0944
+	.rodata     start:0x80285CF8 end:0x802860F8
+	.data       start:0x802A7E00 end:0x802A7E0C
 	.bss        start:0x8031EC9C end:0x8031ECA4
 
-game/enemies_hider_modes.cpp:
-	.text       start:0x801DFE1C end:0x801E0134
-	.rodata     start:0x80286098 end:0x802860B0
-
-game/enemies_csliph_modes.cpp:
-	.text       start:0x801E0134 end:0x801E0A08
-	.rodata     start:0x802860B0 end:0x802860F8
-
 game/enemies_blower_push.cpp:
-	.text       start:0x801E0A08 end:0x801E0D1C
+	.text       start:0x801E0944 end:0x801E0D1C
 	.rodata     start:0x80286284 end:0x80286294
 	.bss        start:0x8031ECAC end:0x8031ECBC
 
