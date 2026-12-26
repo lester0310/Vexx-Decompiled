@@ -1,7 +1,15 @@
 // Vexx (GJXP51) - CBackdrop: an actor that stays around the camera, such as the sky
-// Range: 0x80208A08 - 0x80208C54 (588 bytes, 6 functions). Owns .rodata 0x80289CCC-0x80289CD4 (two zeros), so they must stay literals.
+// Range: 0x80208A08 - 0x80208C54 (588 bytes, 6 functions). Owns .rodata 0x80289C34-0x80289CD4, so the two zeros at its end must stay literals.
 #include "game/backdrop_actor.hpp"
 #include "game/camera.hpp"
+
+// Strings of the inline functions in the shared headers, not used in this build
+extern "C" {
+extern const char lbl_80289C34[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80289C60[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80289C7C[] = "Filename not saved in release builds.";
+extern const char lbl_80289CA4[] = "Blocking on an async load for CRC=%x.\n";
+}
 
 class CGame {
 public:

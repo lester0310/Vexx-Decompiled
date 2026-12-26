@@ -112,8 +112,8 @@ Many files were on real classes already, but `#pragma interface` kept the compil
 51 files own about 16,000 more bytes: header texts, literals, small tables, the data of the SN debugger stub (its texts, driver tables, stack and state), the buffers of `Game`. Two new files without code, names INFERRED:
 `anim_file_ids.cpp` (names of the chunks in animation files) and `input_manager_tables.cpp` (tables of `CInputManager`; retail starts them 4 bytes off the alignment of `InputManager.cpp`).
 
-Left, with the reason: the constants of `CLevel` (0x80259DFC, 0x8025A408), `CActor` (0x80267734) and shimmer (0x80287EA8) belong to files with open functions; no proven owner for 0x80289AF8, 0x80259020, 0x80258FE4, 0x8026AAA0,
-`.bss` 0x80301140 (4,096 bytes that nothing reads by name) and 0x80309374; 0x8026D6F4 and the `.sdata2` of `sdk_mtx` were tried and put back; 0x8031F4A4 (1,372) and 0x8031ECF4 not tried again.
+Left, with the reason: the constants of `CLevel` (0x80259DFC, 0x8025A408), `CActor` (0x80267734) and shimmer (0x80287EA8) belong to files with open functions; no proven owner for 0x80259020, 0x80258FE4, 0x8026AAA0,
+`.bss` 0x80309374; 0x8026D6F4 and the `.sdata2` of `sdk_mtx` were tried and put back; 0x8031F4A4 (1,372) and 0x8031ECF4 not tried again.
 
 ## The engine classes (same day, in parallel)
 
@@ -135,3 +135,11 @@ Every method table in `.data` is written by the compiler now: the templates `CTa
 - A named `#pragma interface` around one class also works when the class has an inline virtual destructor whose separate copy stands elsewhere (`CDynamicMeshResourceBase`).
 
 Left: 0x802D34A8 (24) is padding at the end of `.data`, not an object. 0x802A4A88 (40 bytes of 0) and `lbl_802A8110` (128 bytes: 10000, then zeros) have no proven owner; nothing in the image refers to them.
+
+## The last constants and zero memory (same day, second round)
+
+4,888 more bytes have an owner: the stack of the SDK's debugger interface (`DBStack`, 0x80301140), the constants of `sqrtf` and `sqrt` of math.h in six SDK files (`sdk_math.hpp`), the header texts at 0x80289AF8
+(`BlockPool`, `Blending`, `TransformBox`: three copies of the texts and three unrelated parts of code; the borders and file names are INFERRED, `main.dol` cannot prove them), globals of `FreeFollowCameraBehavior`, `WallClimber` and `Layer2`.
+
+Left: about 1,300 bytes of `.bss` at 0x8031F4D8 and some small pieces that nothing refers to; padding; constants and texts of removed SDK functions (they would need stand-in functions); the SN library's texts at 0x80259020;
+the list of constructors and destructors (0x80256F40, made by the linker); the start-up data at 0x8028B1A0.

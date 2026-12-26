@@ -13,3 +13,4 @@
   - INFERRED names: `x_remove_end` (0x80015358), `x_left` (0x8001542C), `x_right` (0x80015648), and the private helpers.
   - The bare pair `#pragma implementation` / `#pragma interface` before the inline methods in the `.cpp` writes out only those. `#pragma implementation "x_std_string.hpp"` also wrote 16 helpers of the class that retail does not have.
 - 2026-12-26: the file owns more of its data: .rodata 0x80258D64-0x80258DE0 (was 0x80258DCC-0x80258DE0); .data 0x8029CB68-0x8029CB78. `verify_unit.py` -> 45/45 functions, `main.dol` identical.
+- 2026-12-26: the first two strings (0x80258D64-0x80258D98) moved to the new unit `x_std`: retail has the pair twice, so two source files.

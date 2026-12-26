@@ -19,6 +19,7 @@
 
 static	const float	one	= 1.0, tiny=1.0e-30;
 
+	// 0x80153E34
 	// Name from the official library, identified by use; not in the PS2 symbols.
 	float __ieee754_sqrtf(float x)
 {

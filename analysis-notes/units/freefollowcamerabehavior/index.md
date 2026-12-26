@@ -32,6 +32,7 @@ Built with `-mps-float`. The unit owns `.rodata` 0x8028A8F8-0x8028AD20 (1,064 by
   - `fn_80216BA4`: `Set(0, 0, 0)`, not `SetZero()`, for the sum of the edges.
   - `__14CShadowManager`: a hill climb over the statement order found the exact order.
 - 2026-12-26: owns its four variables 0x802A80F0-0x802A8100 (`.data`). 63/63.
+- 2026-12-26: owns `.data` 0x802A80F0-0x802A8100 and `.bss` 0x8031F4A4-0x8031F4D8. `lbl_8031F4C4` is 20 bytes, not 1340; the other 1320 bytes (0x8031F4D8) have no reference and no owner. Tried for the initializer: one that the compiler writes (wrong place: directly before `_GLOBAL_`), an inline accessor (1732 of 1736 bytes), `x_std::allocator` as a member (adds an initializer), plain stores of zero (44/57). The objects therefore have types without constructors.
 
 ## Intentional quirks
 

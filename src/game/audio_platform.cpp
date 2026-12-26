@@ -64,6 +64,11 @@ int lbl_802A68B8 = 0;           // is the sound hardware started?
 int gbListenerChanged = 0;
 int lbl_802A68C0 = 125;           // largest pan value of the hardware
 int lbl_802A68C4 = 2;           // smallest pan value
+int lbl_802A68C8 = 0;             // the reverb is running
+int lbl_802A68CC = 0;             // no code of the game uses this number and the next one
+int lbl_802A68D0 = 0;
+struct StreamPool;
+StreamPool* _gStreamPool = 0;     // the memory for the streams that PlatformStreamReserve sets aside
 
 void LogWarning__5CGameFPCce(void* game, const char* text, ...);
 float x_log10__Ff(float);
@@ -236,7 +241,6 @@ extern int (*_STDIO_AsyncLoad)(const char*, int (*)(void*, int, int), int, unsig
 extern int (*_STDIO_Synchronize)();                                                               // services the reads
 
 extern int lbl_802A6890;             // the number of the last asynchronous read
-extern int lbl_802A68C8;             // the reverb is running
 extern int lbl_8030AA00;             // shows the streams on the screen
 // The memory of the platform's part of the sound system
 static char fName[256];                   // the last name that BuildFileName made
@@ -249,7 +253,6 @@ static Reverb lbl_8030B5C0 __attribute__((aligned(32)));
 static char lbl_8030B720[0x8000 + 32] __attribute__((aligned(32)));  // the data of the even channels of a stream
 static char lbl_80313740[0x8000 + 32] __attribute__((aligned(32)));  // the data of the odd channels
 extern volatile int lbl_8031FF80;           // the heap of the operating system
-extern StreamPool* _gStreamPool;
 
 unsigned int PlatformReturnFreeAudioMem__Fv(int region);
 void fn_8024E544(AudioTime*, int seconds);

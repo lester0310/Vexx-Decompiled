@@ -1,5 +1,5 @@
 // Vexx (GJXP51): the folders and the extensions of the particle files
-// Owns .rodata 0x8026FA78-0x8026FB28 and .data 0x802A65E0-0x802A6608. A file of its own in the original: its constants begin with
+// Owns .rodata 0x8026FA78-0x8026FB28 .data 0x802A65E0-0x802A6608 and .bss 0x8030AC28-0x8030AC2C. A file of its own in the original: its constants begin with
 // the strings of the shared headers. It has no code. The file name is INFERRED.
 
 extern "C" {
@@ -17,4 +17,8 @@ const char* lbl_802A65F8 = ".par";  // nothing reads it
 const char* PARTDEF_EXT = ".parx";
 const char* EMITDEF_EXT = ".emi";
 const char* EFFECT_EXT = ".eff";
+
+// Not 0 while the size of an effect is measured: then particles leave no swooshes. Only CParticle::Advance reads it, and nothing in the game sets it.
+// INFERRED: that it belongs to this file. Its neighbours in the memory of both builds leave only this file, Effect, EmitDef and EmitSimple.
+int g_CalculatingAutoBounds;
 }

@@ -2674,3 +2674,9 @@ Evidence: the constructor of [WaterWarpFullscreenEffect](../units/waterwarpfulls
 | A constructor sets many members to constants. Retail stores some of them (the sizes and limits that nothing changes later) first, before it loads the next constants and before the method table store; ours has another order of stores and loads | Make the members that never change **`const`** and set them in the initializer list. Look for members that only the constructor writes; try whole groups, because one member too many or too few gives 23 to 27 | 36 to 0 |
 
 A store to a `const` member and a load of a constant carry the "unchanging" flag, so the scheduler sees other dependences between them than between ordinary stores and loads. Before you search over store orders, list the members that only the constructor writes.
+
+## CodeWarrior: an unread `0.5, 3.0` (doubles), once or twice, at the start of the `.sdata2` of an SDK file (2026-12-26)
+
+These are the `static const` locals `_half` and `_three` of the inline `sqrtf` and `sqrt` of the C library's math.h. GC/1.2.5n writes the static constants of an
+`extern inline` function into each file that includes it, also when nothing calls it. Include `game/sdk_math.hpp` first. Six files use it (`sdk_gx_light`, `sdk_gx_pixel`,
+`sdk_mtx`, `sdk_mtx44`, `sdk_axfx_reverb`, `sdk_thp_dec`).

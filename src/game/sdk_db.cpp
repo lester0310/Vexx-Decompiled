@@ -12,6 +12,10 @@ struct DebugInterface {
 };
 
 extern "C" {
+// Stack for the debugger and its first free place. Nothing in the game uses them: the linker removed the function that did.
+u8 DBStack[4096];
+u8* DBStackEnd = &DBStack[sizeof DBStack - 8];
+
 DebugInterface* lbl_80320358;
 int lbl_8032035C;
 void __DBExceptionDestination();
