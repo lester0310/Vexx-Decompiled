@@ -362,7 +362,6 @@ config.libs = [
             Object(Matching, "game/GC_Input.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/GC_MemoryCard.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/GC_MemoryUnit.cpp"),
-            Object(Matching, "game/VRAM_GetRenderTargetSuggestedHeight.cpp"),
             Object(Matching, "game/SetZLimits.cpp"),
             # Retail view TUs reserve paired-single FPR stack space with -mps-float.
             Object(Matching, "game/view.cpp", extra_cflags=["-mps-float"]),
@@ -387,8 +386,6 @@ config.libs = [
             Object(Matching, "game/platform_gc_dvd_subsystem_suite.cpp"),
             Object(Matching, "game/GC_Video.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/GC_VRAM.cpp"),
-            Object(Matching, "game/VRAM_GetRenderTargetSuggestedWidth.cpp"),
-            Object(Matching, "game/VRAM_UnRegisterRenderTarget.cpp"),
             Object(Matching, "game/accum_timer.cpp"),
             Object(Matching, "game/INPUTQ.cpp"),
             Object(Matching, "game/E_SMem.cpp"),

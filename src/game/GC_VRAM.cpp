@@ -1,4 +1,10 @@
-// GameCube texture memory: registers bitmaps and loads them as GX textures (0x8000CAA4 - 0x8000D37C)
+// GameCube texture memory: registers bitmaps and loads them as GX textures (0x8000CAA4 - 0x8000D390)
+
+extern "C" {
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_802586F8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80258724[] = "OS HALTED in DebugHalt()\n";
+}
 
 typedef int s32;
 typedef unsigned int u32;
@@ -404,4 +410,21 @@ extern "C" void UNREF__FRCQ25x_std84vector_(void)
 int VRAM_GetRenderTargetBitmapFormat(void)
 {
     return 42;
+}
+
+// 0x8000D37C
+int VRAM_GetRenderTargetSuggestedHeight()
+{
+    return 256;
+}
+
+// 0x8000D384
+int VRAM_GetRenderTargetSuggestedWidth()
+{
+    return 256;
+}
+
+// 0x8000D38C
+void VRAM_UnRegisterRenderTarget(x_bitmap& bitmap)
+{
 }

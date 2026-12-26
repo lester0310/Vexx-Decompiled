@@ -57,17 +57,8 @@ game/GC_Video.cpp:
 	.rodata     start:0x80258668 end:0x802586F8
 
 game/GC_VRAM.cpp:
-	.text       start:0x8000CAA4 end:0x8000D37C
-	.rodata     start:0x80258740 end:0x802587C0
-
-game/VRAM_GetRenderTargetSuggestedHeight.cpp:
-	.text       start:0x8000D37C end:0x8000D384
-
-game/VRAM_GetRenderTargetSuggestedWidth.cpp:
-	.text       start:0x8000D384 end:0x8000D38C
-
-game/VRAM_UnRegisterRenderTarget.cpp:
-	.text       start:0x8000D38C end:0x8000D390
+	.text       start:0x8000CAA4 end:0x8000D390
+	.rodata     start:0x802586F8 end:0x802587C0
 
 game/accum_timer.cpp:
 	.text       start:0x8000D390 end:0x8000D4DC
