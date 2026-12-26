@@ -2,7 +2,7 @@
 #define GAME_STATIC_MESH_HPP
 // CStaticMesh and CStaticMeshResource: a mesh without a skeleton, and its file data in a tree of boxes. Class and function names are from the
 // PS2 build. INFERRED: the names of the fields. Without #pragma interface: so the compiler makes the method tables in static_mesh_resource.cpp.
-#include "game/mesh_resource.hpp"
+#include "game/static_mesh_base.hpp"
 
 struct AnimTimers;
 struct MeshBucket;
@@ -43,14 +43,6 @@ public:
     int m_meshType;       // 196
 };
 
-class CStaticMeshBase : public CMesh {
-public:
-    CStaticMeshBase(CMeshResource* resource);
-    virtual void SetMaterialVisibility(int material, float visibility);      // 11
-    virtual int GetLocalMaterialIndexByName(const char* name) const;         // 12
-
-    CStaticMeshResource* m_resource;  // 92
-};
 class CStaticMesh : public CStaticMeshBase {
 public:
     CStaticMesh(CMeshResource* resource);

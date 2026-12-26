@@ -1,60 +1,47 @@
-// Actor subsystem: retail 0x8008417C..0x800842C8; class name unknown.
+// CScreenProxy: retail 0x8008417C..0x800842C8.
+#pragma implementation "screen_proxy.hpp"
+#include "game/screen_proxy.hpp"
+#include "game/property_parser.hpp"
+#include "game/level.hpp"
+
+// 0x8008417C
+CActor* CScreenProxy::Make(const char* name, const char* className, const char* geometryFileName) {
+    return new CScreenProxy(name, className, geometryFileName);
+}
+
+// 0x800841C4
+CScreenProxy::CScreenProxy(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) {
+    Initialize();
+}
+
+// 0x80084208: 0x80000 updates it at any distance
+void CScreenProxy::Initialize() { AddPublicSetting(static_cast<PublicSettingType>(0x80000)); }
+
 extern "C" {
-extern const void* __vt__12CScreenProxy[];
-
-void* __nw__FUi(unsigned int);
-void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
-void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
-int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
-int ParseProperty__6CActorFR15CTextFileParser(void*, void*);
-void Setup__6CActorFv(void*);
-
-void* __ct__12CScreenProxyFPCcPCcPCc(void*, const char*, const char*, const char*);
-void Initialize__12CScreenProxyFv(void*);
-
-void* Make__12CScreenProxyFPCcPCcPCc(const char* a, const char* b, const char* c) {
-    void* p = __nw__FUi(616);
-    return __ct__12CScreenProxyFPCcPCcPCc(p, a, b, c);
-}
-
-void* __ct__12CScreenProxyFPCcPCcPCc(void* self, const char* a, const char* b, const char* c) {
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *reinterpret_cast<const void**>(static_cast<char*>(self) + 0x260) = __vt__12CScreenProxy;
-    Initialize__12CScreenProxyFv(self);
-    return self;
-}
-
-void Initialize__12CScreenProxyFv(void* self) {
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
-}
-
 // Strings of the inline functions in x_debug.hpp, not used in this build
-extern "C" {
 extern const char lbl_80262914[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80262940[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8026295C[] = "Filename not saved in release builds.";
-extern const float lbl_80262984 = 0.0f;
+extern const float lbl_80262984 = 0.0f;  // INFERRED: probably only the space before the list
+// The class has no properties of its own.
+extern const CProperty MemberProperties__12CScreenProxy[] = {{0, 0, 0, 0}};
 }
 
-int ParseProperty__12CScreenProxyFR15CTextFileParser(void* self, void* parser) {
-    int ret=0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser,self,"") != 0) ret=1;
-    else if (ParseProperty__6CActorFR15CTextFileParser(self,parser) != 0) ret=1;
-    return ret;
+// 0x8008422C
+int CScreenProxy::ParseProperty(CTextFileParser& parser) {
+    int parsed = 0;
+    if (parser.GetProperty(this, MemberProperties__12CScreenProxy)) parsed = 1;
+    else if (CActor::ParseProperty(parser)) parsed = 1;
+    return parsed;
 }
 
-void Setup__12CScreenProxyFv(void* self) {
-    Setup__6CActorFv(self);
-    char* level = *reinterpret_cast<char**>(static_cast<char*>(self) + 0x58);
-    *reinterpret_cast<void**>(level + 0x1BC) = self;
+// 0x80084294
+void CScreenProxy::Setup() {
+    CActor::Setup();
+    m_level->m_screenProxy = this;
 }
 
-}
-
-// Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
-extern const float lbl_8026298C = 0.0f;
-extern const float lbl_80262990 = 0.0f;
-extern const float lbl_80262994 = 0.0f;
+// String of the inline functions that wait for a resource.
 extern const char lbl_80262998[] = "Blocking on an async load for CRC=%x.\n";
 }

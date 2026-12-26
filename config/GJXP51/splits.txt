@@ -2019,6 +2019,9 @@ game/MotionBlurFullscreenEffect_table.cpp:
 game/SuckHoleFullscreenEffect_table.cpp:
 	.data       start:0x802AA050 end:0x802AA0A0
 
+game/actor_8008417c_table.cpp:
+	.data       start:0x802AA0F0 end:0x802AA408
+
 game/StreamingVideoManager_table.cpp:
 	.data       start:0x802AA408 end:0x802AA470
 
@@ -2057,6 +2060,15 @@ game/VideoActor_table.cpp:
 
 game/WaterActor_table.cpp:
 	.data       start:0x802AECD0 end:0x802AEFE8
+
+game/AlphaManager_table.cpp:
+	.data       start:0x802AF370 end:0x802AF390
+
+game/AnimTimer_table.cpp:
+	.data       start:0x802AF390 end:0x802AF3B8
+
+game/Geometry_table.cpp:
+	.data       start:0x802AF3B8 end:0x802AF430
 
 game/Mesh_Mesh_table.cpp:
 	.data       start:0x802AF430 end:0x802AF5B8
@@ -2684,6 +2696,9 @@ game/DynamicMeshBase.cpp:
 	.text       start:0x80209018 end:0x8020C94C
 	.rodata     start:0x80289D80 end:0x80289F38
 	.data       start:0x802D2A80 end:0x802D2C08
+
+game/StaticMeshBase_table.cpp:
+	.data       start:0x802D2C08 end:0x802D2D90
 
 game/SimpleAnimations.cpp:
 	.text       start:0x8020C94C end:0x8020D2E4

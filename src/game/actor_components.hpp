@@ -132,19 +132,42 @@ enum ePlayMode { kDefaultPlayMode };
 
 class CGeometry : public CGameClassAllocator {
 public:
-    CMesh* Mesh() const { return m_mesh; }
+    // The loaded file, counted: a TResourceHandle<CGeometryResources>. Defined in Geometry.cpp, as all inline functions of this class.
+    struct CFile {
+        inline CFile(const CFile& other);
+        inline ~CFile();
+        inline int IsLoaded() const;
+        inline CMeshResource* Mesh() const;
+
+        int m_number;
+        class CGeometryResourceManager* m_manager;
+    };
+
+    CGeometry(const char* fileName, int unknown, signed char kind, const CStreamFileNamesList* animations);
+    CGeometry(CActor* actor, const char* fileName, const CStreamFileNamesList* animations);
+    void Initialize();
     float AnimationMultiplier() const;
     void ReplaceMesh(CMesh* mesh);
     void SetAnimationMultiplier(float multiplier) __asm__("SetAnimationMultiplier__9CGeometryFfi");
+    void SetAnimationMultiplier(float multiplier, int isForOneAnimation);
     void SetAnimation(const CAnimData& animation);
+    void ForceMaterial(int material);
+    int GetMaterial();
+    static void LoadIsDoneCallback(void* geometry);
+    void LoadFinished();
+    void AnimationsLoadedCallback();
 
     CMesh* m_mesh;      // 4: the base takes the first word
-    int unknown8;
-    int m_number;       // 12: of the geometry in the file
-    void* m_source;     // 16
-    char unknown20[16];
+    int m_material;     // 8: -1 for the ones of the mesh
+    CFile m_file;       // 12
+    const CStreamFileNamesList* m_animations;  // 20
+    CActor* m_actor;    // 24
+    float m_multiplier; // 28: of the speed of the animations
+    int m_isForOneAnimation;  // 32: SetAnimation sets the multiplier back to 1
     int m_isLoaded;     // 36: ResourcesAreLoaded returns it
-    char unknown40[12];
+    CAnimData* m_firstAnimation;       // 40: was set before the mesh was there
+    void (*m_loadedFunction)(void*);   // 44
+    void* m_loadedArgument;            // 48
 
     // 52: the virtual functions, in the order of the method table (0x802AF3B8)
     virtual ~CGeometry();                                                  // 1
