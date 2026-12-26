@@ -23,6 +23,8 @@ struct CProperty {
     int kind;
     int offset;
     const void* extra;          // scale, mask or enumerations, by kind
+
+    static const CEnumeration* FindEnumeration(const char* name, const CEnumeration* enumerations);
 };
 
 class CTextFileParser {

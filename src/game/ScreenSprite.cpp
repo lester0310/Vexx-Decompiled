@@ -2,11 +2,13 @@
 // INFERRED: the file name, from the class.
 // Range: 0x8012F758 - 0x8013031C (3012 bytes, 15 functions). Built with -mps-float.
 #include "game/camera.hpp"
+#include "game/render_counter.hpp"
 #include "game/screen_sprite.hpp"
+
+extern CRenderCounter lbl_8030AB0C;
 
 struct Color : CScreenSprite::CColor {};
 
-class CRenderCounter;
 struct SpriteGame {
     CLevel* m_level;
     char unknown4[136];
@@ -38,8 +40,6 @@ public:
 extern "C" {
 extern SpriteGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
-extern CRenderCounter lbl_8030AB0C;
-void platform_render_counter_plus_equal(CRenderCounter*, int);
 void Fatal__FPCce(const char*, ...);
 unsigned int DRAW_SetMode__FUi(unsigned int);
 void VRAM_SetWrapMode__Fii(int, int);  // 0: clamp, 1: repeat
@@ -134,7 +134,7 @@ void CScreenSprite::Draw(HotPoint point, float x, float y, int index, float alph
     ComputeHotPointOffset(point, &offset);
     x += offset.x * drawnWidth;
     y += offset.y * drawnHeight;
-    platform_render_counter_plus_equal(&lbl_8030AB0C, 2);
+    lbl_8030AB0C += 2;
     _g_pMaterialManager->ActivateMaterial(m_textures[index].m_material, _g_Game->m_time, 0, 0);
     DRAW_SetMode__FUi(usesActiveView ? 0x05353333 : 0x05553333);
     if (m_isClamped) {

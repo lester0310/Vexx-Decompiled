@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CEmitSimple: an emitter that draws many particles without an object for each
 // INFERRED: the file name, from the class.
-// Range: 0x8012B0B4 - 0x8012BD28 (3188 bytes, 13 functions). Built with -mps-float.
+// Range: 0x8012B0B4 - 0x8012BD28 (3188 bytes, 13 functions). Built with -mps-float. Owns .rodata
+// 0x8026F8D0-0x8026F958.
 #include "game/emit_simple.hpp"
 
 extern "C" {
@@ -8,12 +9,10 @@ extern "C" {
 void fn_801F84D4(int renderFlags, void* texture);
 void fn_801F84D8();
 
-extern const float lbl_8026F940;  // 1.0
-extern const float lbl_8026F944;
-extern const float lbl_8026F948;
-extern const float lbl_8026F94C;
-extern const float lbl_8026F950;
-extern const float lbl_8026F954;
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8026F8D0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026F8FC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026F918[] = "Filename not saved in release builds.";
 }
 void* operator new(unsigned int size, x_std_PlacementNewDummy* memory);
 
@@ -75,24 +74,24 @@ void CEmitSimple::Spawn(const CSpawnParticle& spawn) {
     if (def->IsSet(64)) {
         m_Gravity = m_pSystem->m_Gravity;
     } else {
-        m_Gravity = lbl_8026F940;
+        m_Gravity = -9.81f;
     }
     m_Gravity *= def->m_Gravity;
     m_Gravity *= def->m_GravityScale;
     const char* formula = def->m_AlphaFormula;
     if (formula[0] == 0) {
-        m_Alpha = lbl_8026F944;
+        m_Alpha = 1.0f;
     } else {
         int used;
         float alpha = CParticleFormulaHandler::Evaluate(formula, &used);
         m_Alpha = alpha;
-        if (alpha < lbl_8026F948) {
-            m_Alpha = lbl_8026F948;
-        } else if (alpha > lbl_8026F944) {
-            m_Alpha = lbl_8026F944;
+        if (alpha < 0.0f) {
+            m_Alpha = 0.0f;
+        } else if (alpha > 1.0f) {
+            m_Alpha = 1.0f;
         }
     }
-    m_Alpha *= lbl_8026F94C;
+    m_Alpha *= 255.0f;
     m_LastTime = m_SpawnTime;
 }
 
@@ -185,8 +184,8 @@ CSimpleParticle* CEmitSimple::NewParticle(int priority) {
 // 0x8012B6A8 (288 bytes)
 int CEmitSimple::EmitOne(float time, int hasMatrix, const matrix4& matrix) {
     CPartDef* def = m_pEmitDef->FirstParticle();
-    if (m_pEmitDef->m_Chance > lbl_8026F950) {
-        if (x_frand(lbl_8026F950, lbl_8026F954) > m_pEmitDef->m_Chance) return 1;
+    if (m_pEmitDef->m_Chance > 0.0f) {
+        if (x_frand(0.0f, 1.0f) > m_pEmitDef->m_Chance) return 1;
     }
     if (m_pSystem->CheckPriorityBlockSpawning(def->m_Priority, 1) != 0) return 1;
     CParticleSystem* system = m_pSystem;

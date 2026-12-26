@@ -3965,20 +3965,8 @@
  ],
  "Fonts.o": [
   [
-   "safe_cfonts_ctor",
-   "CFonts::__ct"
-  ],
-  [
-   "safe_cfont_ctor",
-   "CFont::__ct"
-  ],
-  [
    "push_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCP5CFont",
    "push_back__Q25x_std44vector<P5CFont,Q25x_std18allocator<P5CFont>>FRCP5CFont"
-  ],
-  [
-   "__dt__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv",
-   "__dt__Q25x_std44vector<P5CFont,Q25x_std18allocator<P5CFont>>Fv"
   ],
   [
    "__ct__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCQ25x_std18allocator_P5CFont_",
@@ -3987,6 +3975,62 @@
   [
    "pop_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv",
    "pop_back__Q25x_std44vector<P5CFont,Q25x_std18allocator<P5CFont>>Fv"
+  ],
+  [
+   "Add__6CFontsPCc",
+   "Add__6CFontsFPCc"
+  ],
+  [
+   "__Q25x_std6stringPCc",
+   "__ct__Q25x_std6stringFPCc"
+  ],
+  [
+   "NormalizePath__5CGameRQ25x_std6string",
+   "NormalizePath__5CGameFRQ25x_std6string"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__5CFontPCc",
+   "CFont::__ct"
+  ],
+  [
+   "AddListedFonts__6CFontsPCc",
+   "AddListedFonts__6CFontsFPCc"
+  ],
+  [
+   "DataFileName__C5CGamePCc",
+   "DataFileName__5CGameCFPCc"
+  ],
+  [
+   "__20CPlainTextFileParserPCc",
+   "__ct__20CPlainTextFileParserFPCc"
+  ],
+  [
+   "GetNext__20CPlainTextFileParserPQ25x_std6string",
+   "GetNext__20CPlainTextFileParserFPQ25x_std6string"
+  ],
+  [
+   "_._20CPlainTextFileParser",
+   "__dt__20CPlainTextFileParserFv"
+  ],
+  [
+   "__6CFonts",
+   "CFonts::__ct"
+  ],
+  [
+   "_._6CFonts",
+   "__dt__6CFontsFv"
+  ],
+  [
+   "_._11CFontVector",
+   "__dt__Q25x_std44vector<P5CFont,Q25x_std18allocator<P5CFont>>Fv"
+  ],
+  [
+   "FindFontId__C6CFontsPCc",
+   "FindFontId__6CFontsCFPCc"
   ]
  ],
  "Rendering.o": [
@@ -4296,6 +4340,18 @@
   [
    "__ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std24allocator_11CEffectItem_",
    "__ct__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>FRCQ25x_std24allocator<11CEffectItem>"
+  ],
+  [
+   "__7CEffect",
+   "__ct__7CEffectFv"
+  ],
+  [
+   "AddEffectItem__7CEffectRC11CEffectItem",
+   "AddEffectItem__7CEffectFRC11CEffectItem"
+  ],
+  [
+   "Clear__7CEffect",
+   "Clear__7CEffectFv"
   ]
  ],
  "EmitSimple.o": [
@@ -4578,17 +4634,7 @@
    "GetInteger__17CCompiledTextPartCFRii"
   ]
  ],
- "render_counter.o": [
-  [
-   "platform_render_counter_plus_equal",
-   "CRenderCounter::operatorplusequal"
-  ]
- ],
  "ScreenSprite.o": [
-  [
-   "platform_render_counter_plus_equal",
-   "CRenderCounter::operatorplusequal"
-  ],
   [
    "safe_delete_material",
    "CMaterialManager::DeleteMaterial"
@@ -4688,6 +4734,10 @@
   [
    "SetColor__13CScreenSpriteG5Color",
    "fn_80130310"
+  ],
+  [
+   "__apl__14CRenderCounteri",
+   "CRenderCounter::operatorplusequal"
   ]
  ],
  "x_bitmap.o": [
@@ -15098,6 +15148,26 @@
   [
    "__dt__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv",
    "__dt__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>Fv"
+  ],
+  [
+   "__7CEffect",
+   "__ct__7CEffectFv"
+  ],
+  [
+   "AddEffectItem__7CEffectRC11CEffectItem",
+   "AddEffectItem__7CEffectFRC11CEffectItem"
+  ],
+  [
+   "__8CEmitDef",
+   "__ct__8CEmitDefFv"
+  ],
+  [
+   "GetShapeType__8CEmitDefPc",
+   "GetShapeType__8CEmitDefFPc"
+  ],
+  [
+   "StreamlineData__8CEmitDef",
+   "StreamlineData__8CEmitDefFv"
   ]
  ],
  "SwooshSystem.o": [
@@ -48867,6 +48937,108 @@
   [
    "ParseProperty__6CActorR15CTextFileParser",
    "ParseProperty__6CActorFR15CTextFileParser"
+  ]
+ ],
+ "EventCounter.o": [
+  [
+   "__13CEventCounterPCcP13CEventCounter",
+   "__ct__13CEventCounterFPCcP13CEventCounter"
+  ],
+  [
+   "_13CEventCounter.m_GlobalList",
+   "m_GlobalList__13CEventCounter"
+  ],
+  [
+   "_._13CEventCounter",
+   "__dt__13CEventCounterFv"
+  ],
+  [
+   "RemoveFromGlobalList__13CEventCounterP13CEventCounter",
+   "RemoveFromGlobalList__13CEventCounterFP13CEventCounter"
+  ],
+  [
+   "Reset__13CEventCounter",
+   "Reset__13CEventCounterFv"
+  ],
+  [
+   "FindEnumeration__9CPropertyPCcPCQ29CProperty12CEnumeration",
+   "FindEnumeration__9CPropertyFPCcPCQ29CProperty12CEnumeration"
+  ],
+  [
+   "FindPropertyByName__FPC9CPropertyPCc",
+   "FindProperty__15CTextFileParserCFPC9CProperty"
+  ]
+ ],
+ "EmitDef.o": [
+  [
+   "Clear__8CEmitDef",
+   "Clear__8CEmitDefFv"
+  ],
+  [
+   "__8CEmitDef",
+   "__ct__8CEmitDefFv"
+  ],
+  [
+   "StreamlineData__8CEmitDef",
+   "StreamlineData__8CEmitDefFv"
+  ],
+  [
+   "GetShapeType__8CEmitDefPc",
+   "GetShapeType__8CEmitDefFPc"
+  ]
+ ],
+ "FloatingPhysics.o": [
+  [
+   "__16CFloatingPhysics",
+   "__ct__16CFloatingPhysicsFv"
+  ],
+  [
+   "ParseProperty__16CFloatingPhysicsR15CTextFileParser",
+   "ParseProperty__16CFloatingPhysicsFR15CTextFileParser"
+  ],
+  [
+   "GetProperty__15CTextFileParserPvPC9CProperty",
+   "GetProperty__15CTextFileParserFPvPC9CProperty"
+  ],
+  [
+   "IsProperty__16CFloatingPhysicsRC15CTextFileParser",
+   "IsProperty__16CFloatingPhysicsFRC15CTextFileParser"
+  ],
+  [
+   "FindProperty__15CTextFileParserPC9CProperty",
+   "FindProperty__15CTextFileParserFPC9CProperty"
+  ]
+ ],
+ "RenderCounter.o": [
+  [
+   "__14CRenderCounter",
+   "__ct__14CRenderCounterFv"
+  ],
+  [
+   "__apl__14CRenderCounteri",
+   "CRenderCounter::operatorplusequal"
+  ]
+ ],
+ "DebugRenderCounters.o": [
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_80124038"
+  ],
+  [
+   "__14CRenderCounter",
+   "__ct__14CRenderCounterFv"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8030AABC",
+   "fn_801240C0",
+   "ctor"
+  ]
+ ],
+ "Parser.o": [],
+ "SpawnParticle.o": [
+  [
+   "Clear__14CSpawnParticlef",
+   "Clear__14CSpawnParticleFf"
   ]
  ]
 }

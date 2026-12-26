@@ -18,6 +18,7 @@ levers: [plain-store-order]
 - 2026-12-21: split into its own unit, already matching. Earlier history is in
   [the old unit's notes](../fog_debug_fonts_spatial_trees_suite/index.md).
 - 2026-12-22: `fn_8012A600`: removed the `volatile` pointer that pinned the store order; plain stores in the order 4, 0xC, 8, 0x10, 0x14, 0x18. `verify_unit.py` -> `3/3`.
+- 2026-12-26: the shared `CFloatingPhysics`, which got five member names from its property table. No raw offsets are left.
 
 ## Blockers
 

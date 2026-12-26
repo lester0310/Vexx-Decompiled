@@ -1,143 +1,118 @@
-// Vexx (GJXP51) - text_fonts
+// Vexx (GJXP51) - CFonts: the fonts that are loaded. The number of a font is its place in the list; 0 stands for no font
 // INFERRED: the file name, from the class.
-// Address: 0x80124384 - 0x80124704, 5 functions.
+// Range: 0x80124384 - 0x80124704 (896 bytes, 5 functions). Built with -mps-float. Owns .rodata 0x8026E954-0x8026E9E8.
+#include "game/text_file_parser.hpp"
+#include "game/library_vector.hpp"
 
-#include "game/x_vector.hpp"
+class CFont {
+public:
+    CFont(const char* fileName);
+    const char* Name() const { return m_name; }
 
-extern "C" {
-extern void* _g_Game;
-extern void __ct__Q25x_std6stringFPCc(void*, const char*);
-extern void NormalizePath__5CGameFRQ25x_std6string(void*);
-extern void* __nw__FUi(unsigned int);
-extern int FindFontId__6CFontsCFPCc(void*, const char*);
-extern void* safe_cfont_ctor(void*, void*);
-extern void push_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCP5CFont(void*, void*);
-extern void Print__7CDebugIFiPCce(void*, int, const char*, ...);
-extern int m_EmptyData__Q25x_std6string;
-extern void Delete__Q25x_std6stringFv(void*);
-extern const char lbl_8026E954[];
-extern char lbl_80309C00[];
+    const char* m_name;  // 0: an x_std::string
+    int unknown4[6];
+    // 28: the method table
+    virtual ~CFont();
+};
+LIBRARY_VECTOR(CFontVector, CFont*, "Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__", "Q25x_std18allocator_P5CFont_", "P5CFont");
 
-// 0x80124384 (256 bytes): Add__6CFontsFPCc — look up or load a CFont by normalized
-// path into the font vector at self+4/+8, returning its index (or 0 on empty name).
-int Add__6CFontsFPCc(void* self, const char* name) {
-    int idx = 0;
-    if (name != 0 && name[0] != 0) {
-        char buf[0x108];
-        char* game = (char*)_g_Game;
-        char* vt = *(char**)(game + 0x104);
-        const char* fullPath = ((const char* (*)(void*, const char*, char*))(*(void**)(vt + 0x13c)))(
-            game + *(short*)(vt + 0x138), name, buf);
-        int str[2];
-        __ct__Q25x_std6stringFPCc(str, fullPath);
-        NormalizePath__5CGameFRQ25x_std6string(str);
-        idx = FindFontId__6CFontsCFPCc(self, (const char*)str[0]);
-        if (idx == 0) {
-            idx = (*(void***)((char*)self + 8) - *(void***)((char*)self + 4));
-            void* font = safe_cfont_ctor(__nw__FUi(0x20), (void*)str[0]);
-            void* pFont = font;
-            push_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCP5CFont(self, &pFont);
-            Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_8026E954, (void*)str[0]);
-        }
-        if (str[0] != m_EmptyData__Q25x_std6string) {
-            Delete__Q25x_std6stringFv(str);
-        }
-    }
-    return idx;
-}
-extern const char* DataFileName__5CGameCFPCc(void*, const char*);
-extern void __ct__20CPlainTextFileParserFPCc(void*, const char*);
-extern void __dt__20CPlainTextFileParserFv(void*, int);
-extern void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
-extern int GetNext__20CPlainTextFileParserFPQ25x_std6string(void*, void*);
-extern const char lbl_8026E968[];
-extern const char lbl_8026E98C[];
+class CFonts {
+public:
+    CFonts();
+    ~CFonts();
+    int Add(const char* fileName);
+    void AddListedFonts(const char* fileName);
+    int FindFontId(const char* fileName) const;
 
-static inline bool parser_is_open(void* p) {
-    return *(void**)((char*)p + 0x894) != 0;
-}
-
-// 0x80124484 (248 bytes): AddListedFonts__6CFontsFPCc — open text file via CPlainTextFileParser,
-// report error if file handle at +0x894 is null, else load each font line via Add__6CFontsFPCc.
-void AddListedFonts__6CFontsFPCc(void* self, const char* filename) {
-    char parser[0x14c0];
-    const char* path = DataFileName__5CGameCFPCc(_g_Game, filename);
-    __ct__20CPlainTextFileParserFPCc(parser, path);
-    if (!parser_is_open(parser)) {
-        ReportSeriousError__5CGameFPCce(_g_Game, lbl_8026E968, filename);
-    } else {
-        int str = m_EmptyData__Q25x_std6string;
-        while (GetNext__20CPlainTextFileParserFPQ25x_std6string(parser, &str) != 0) {
-            Add__6CFontsFPCc(self, (const char*)str);
-            Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_8026E98C, (void*)str);
-        }
-        if (str != m_EmptyData__Q25x_std6string) {
-            Delete__Q25x_std6stringFv(&str);
-        }
-    }
-    __dt__20CPlainTextFileParserFv(parser, 2);
-}
-extern void __ct__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCQ25x_std18allocator_P5CFont_(void*, void*);
-
-// 0x8012457C (72 bytes): CFonts::__ct — two container helpers with stack-slot
-// arguments (slot 1 at r1+8 passed uninitialized, slot 2 at r1+12 zeroed);
-// returns self. Retail :: name via safe-name wrapper + sym_fixups rename.
-void* safe_cfonts_ctor(void* self) {
-    char a;
-    __ct__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCQ25x_std18allocator_P5CFont_(self, &a);
-    int b = 0;
-    push_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCP5CFont(self, &b);
-    return self;
-}
-extern void pop_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(void*);
-extern void __dt__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(void*, int);
-extern void __builtin_delete(void*);
-
-// 0x801245C4 (144 bytes): __dt__6CFontsFv — CFonts dtor: delete each element via
-// virtual dtor at +28 (vtable +8/+12, arg 3), pop via pop_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv, destroy
-// vector via __dt__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(self, 2), and conditionally __builtin_delete(self).
-void __dt__6CFontsFv(void* self, int flags) {
-    x_std::vector<void*>* fonts = (x_std::vector<void*>*)self;
-    while (fonts->end() > fonts->begin()) {
-        void* item = fonts->back();
-        if (item != 0) {
-            char* vt = *(char**)((char*)item + 28);
-            short delta = *(short*)(vt + 8);
-            void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 12);
-            fn((char*)item + delta, 3);
-        }
-        pop_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(self);
-    }
-    __dt__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(self, 2);
-    if (flags & 1) {
-        __builtin_delete(self);
-    }
-}
-extern int x_stricmp__FPCcT0(const char*, const char*);
-
-struct PointerEntries {
-    int pad;
-    char** first;
-    char** last;
-
-    int Count() const { return last - first; }
-    char*& At(int i) { return first[i]; }
+    CFontVector m_fonts;
 };
 
-// 0x80124654 (176 bytes): FindFontId__6CFontsCFPCc — CFonts::FindFont: search entries
-// 1..N-1 for x_stricmp(entry->name, name) == 0; returns index or 0.
-int FindFontId__6CFontsCFPCc(void* self, const char* name) {
-    int result = 0;
-    if (name != 0 && name[0] != 0) {
+class CDebugIF;
+class CGame {
+public:
+    static void NormalizePath(x_std::string& path);
+    const char* DataFileName(const char* name) const;
+
+    char unknown0[260];
+    // 260: the method table
+#define SLOTS(a, b, c, d, e) virtual void Slot##a(); virtual void Slot##b(); virtual void Slot##c(); virtual void Slot##d(); virtual void Slot##e();
+    SLOTS(1, 2, 3, 4, 5) SLOTS(6, 7, 8, 9, 10) SLOTS(11, 12, 13, 14, 15) SLOTS(16, 17, 18, 19, 20) SLOTS(21, 22, 23, 24, 25)
+    SLOTS(26, 27, 28, 29, 30) SLOTS(31, 32, 33, 34, 35)
+#undef SLOTS
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual const char* ReplacementFont(const char* fileName, char* path) const;  // 39: for another language
+};
+extern "C" {
+extern CGame* _g_Game;
+extern CDebugIF lbl_80309C00;
+void Print__7CDebugIFiPCce(CDebugIF*, int, const char*, ...);
+void ReportSeriousError__5CGameFPCce(CGame*, const char*, ...);
+void pop_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(CFontVector*);
+}
+
+// 0x80124384 (256 bytes)
+// Loads the font, if it is not there already. Returns its number.
+int CFonts::Add(const char* fileName) {
+    int id = 0;
+    if (fileName != 0 && fileName[0] != 0) {
+        char buffer[260];
+        x_std::string path = _g_Game->ReplacementFont(fileName, buffer);
+        CGame::NormalizePath(path);
+        id = FindFontId(path.data);
+        if (id == 0) {
+            id = m_fonts.size();
+            CFont* font = new CFont(path.data);
+            m_fonts.push_back(font);
+            Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Loaded font: %s\n", path.data);
+        }
+    }
+    return id;
+}
+
+// 0x80124484 (248 bytes)
+// Loads every font that the text file names.
+void CFonts::AddListedFonts(const char* fileName) {
+    CPlainTextFileParser parser(_g_Game->DataFileName(fileName));
+    if (!parser.HasFile()) {
+        ReportSeriousError__5CGameFPCce(_g_Game, "Unable to load text fonts from '%s'", fileName);
+    } else {
+        x_std::string name;
+        while (parser.GetNext(&name) != 0) {
+            Add(name.data);
+            Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Added font: %s\n", name.data);
+        }
+    }
+}
+
+// 0x8012457C (72 bytes)
+CFonts::CFonts() { m_fonts.push_back(0); }
+
+// 0x801245C4 (144 bytes)
+CFonts::~CFonts() {
+    while (m_fonts.end() > m_fonts.begin()) {
+        delete m_fonts.back();
+        pop_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(&m_fonts);
+    }
+}
+
+// 0x80124654 (176 bytes)
+int CFonts::FindFontId(const char* fileName) const {
+    int id = 0;
+    if (fileName != 0 && fileName[0] != 0) {
         int i = 1;
-        while (result == 0 && i < ((PointerEntries*)self)->Count()) {
-            char* entry = ((PointerEntries*)self)->At(i);
-            if (x_stricmp__FPCcT0(*(const char**)entry, name) == 0) {
-                result = i;
-            }
+        while (id == 0 && i < m_fonts.size()) {
+            if (x_stricmp(m_fonts[i]->Name(), fileName) == 0) id = i;
             i++;
         }
     }
-    return result;
+    return id;
 }
+
+// Strings of the inline functions in x_debug.hpp, emitted by this file
+extern "C" {
+extern const char lbl_8026E99C[] = "";
+extern const char lbl_8026E9A0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026E9CC[] = "OS HALTED in DebugHalt()\n";
 }

@@ -3,7 +3,6 @@
 // Address: 0x8012E87C - 0x8012ECCC, 3 functions.
 
 extern "C" {
-extern void* __ct__14CRenderCounterFv(void*);
 
 static inline bool is_parse_ws(char c) {
     return (c == '\t' || c == '\n' || c == '\r' || c == ' ');
@@ -127,18 +126,5 @@ int GetFloat__7CParserFRPCcRf(char** pstr, float* out) {
         *pstr = p;
     }
     return ok;
-}
-
-// 0x8012ECAC (32 bytes): __ct__14CRenderCounterFv — zero five ints. The self-return keeps
-// the destination pseudo live, reproducing retail's mr r9,r3 base copy
-// (initializer-return lever, 2026-11-19).
-void* __ct__14CRenderCounterFv(void* self) {
-    int* p = (int*)self;
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
-    p[4] = 0;
-    return self;
 }
 }

@@ -4286,7 +4286,7 @@ void CPlayerObject::DeathAdvance(CActor& actor, float dt) {
                             if (self->m_floatingPhysics.Get() == 0) {
                                 self->AddFloatingPhysics();
                             }
-                            self->m_floatingPhysics->unknown8[1] = 0.0f;
+                            self->m_floatingPhysics->m_buoyancy = 0.0f;
                         }
                     }
                 }
@@ -5882,7 +5882,7 @@ void CPlayerObject::HandleDeath() {
             if (m_floatingPhysics.Get() == 0) AddFloatingPhysics();
             m_floatingPhysics->m_density = 0.95f;
             if (m_floatingPhysics.Get() == 0) AddFloatingPhysics();
-            m_floatingPhysics->unknown8[1] = 0.0f;
+            m_floatingPhysics->m_buoyancy = 0.0f;
         }
     }
     p = m_mode.Get();

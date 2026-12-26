@@ -1,13 +1,22 @@
 // Vexx (GJXP51) - effect
 // INFERRED: the file name, from the class.
-// Address: 0x8012A6E8 - 0x8012AEDC, 4 functions.
+// Range: 0x8012A6E8 - 0x8012AEDC (2036 bytes, 4 functions). Built with -mps-float. Owns .rodata 0x8026F698-0x8026F744.
+
+#include "game/emit_def.hpp"
 
 extern "C" {
-extern int m_EmptyData__Q25x_std6string;
-extern void Delete__Q25x_std6stringFv(void*);
 extern void __t8safe_ptr1Z6CActor(void*);
 extern void link__t8safe_ptr1Z6CActorP6CActor(void*, int);
 extern void safe_safe_ptr_actor_dtor(void*, int);
+}
+
+extern "C" {
+void fn_802491D0(CEffectItemList*);  // clear
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8026F698[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026F6C4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026F6E0[] = "Filename not saved in release builds.";
+extern const char lbl_8026F708[] = "_simpleadd";  // is added to the name of an emitter that uses simple particles
 }
 
 typedef float PairedFloat __attribute__((mode(PS)));
@@ -78,34 +87,32 @@ static inline SpawnMatrix MulAffine(const SpawnMatrix& a, const SpawnMatrix& b) 
     __builtin_ps_madds0(a.ps[5], b.ps[7], __builtin_ps_madds1(a.ps[3], b.ps[6], __builtin_ps_madds0(a.ps[1], b.ps[6], a.ps[7]))));
 }
 
-struct SpawnName {
-    int value;
-};
+// The parts of CParticle and CEmit that this file uses
+class SpawnedParticle {
+public:
+    int HasFlag(unsigned int mask) const { return (flags & mask) ? 1 : 0; }
 
-struct SpawnEmitDef {
-    char pad0[28];
-    float field1C;
-    char pad20[20];
-    SpawnName effectName;
-    SpawnName altEffectName;
-    void* effect;
-    void SetEffect(void* e) {
-        effect = e;
-    }
+    char unknown0[8];
+    unsigned int flags;    // 8
+    char unknown12[176];
+    int gameSpecificData;  // 188
+    char unknown192[260];
+    // 452: the method table
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Advance(float time);
 };
-
-struct SpawnedParticle {
-    char pad0[8];
-    unsigned int flags;
-    char padC[176];
-    int fieldBC;
-    char padC0[260];
-    char* vtable;
-    char pad1C8[56];
-    float field200;
-    int HasFlag(unsigned int mask) const {
-        return (flags & mask) ? 1 : 0;
-    }
+class SpawnedEmitter : public SpawnedParticle {
+public:
+    char unknown456[56];
+    float cullRadius;      // 512
 };
 
 struct SpawnSystem {
@@ -115,7 +122,7 @@ struct SpawnSystem {
 
 struct SpawnParams {
     int hash;
-    SpawnEmitDef* def;
+    CEmitDef* def;
     SpawnedParticle* parent;
     SpawnSystem* system;
     float time;
@@ -151,7 +158,7 @@ struct SpawnParams {
 
 struct SpawnItem {
     int hash;
-    SpawnEmitDef* def;
+    CEmitDef* def;
     int hasMatrix;
     int padC;
     SpawnMatrix matrix;
@@ -172,36 +179,23 @@ struct SpawnIter {
     SpawnItem& operator*() const { return node->item; }
 };
 
-struct SpawnEffect {
-    int field0;
-    unsigned int itemCount;
-    char items[20];
-    float field1C;
-};
-
-struct SpawnPlayCall {
-    short delta;
-    short pad;
-    void (*fn)(void*, float);
-};
-
 extern "C" {
     extern SpawnIter spawn_items_begin(void*, ...) __asm__("safe_list_effect_item_begin");
     extern SpawnIter spawn_items_end(void*, ...) __asm__("end__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv");
     extern int fn_802269FC(void*, int);
     extern int fn_80234880(void*, unsigned int);
-    extern void* find_effect(void*, SpawnName) __asm__("FindEffect__10CEffectSysF11CStringHash");
+    extern CEffect* find_effect(void*, CStringHash) __asm__("FindEffect__10CEffectSysF11CStringHash");
     extern SpawnedParticle* spawn_particle(SpawnSystem*, const SpawnParams&) __asm__("Spawn__15CParticleSystemFRC14CSpawnParticle");
 
 // 0x8012A6E8 (1784 bytes): CEffect::Spawn — spawn one particle per effect item.
 // The first one becomes the root (it takes the caller's parent, matrix and vars);
 // the others are parented to it. Returns the root, or 0.
-SpawnedParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars(SpawnEffect* self, SpawnSystem* system, float time, int hasMatrix, const SpawnMatrix& matrix, SpawnedParticle* parent, unsigned int count, const SpawnVars* vars) {
+SpawnedParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars(CEffect* self, SpawnSystem* system, float time, int hasMatrix, const SpawnMatrix& matrix, SpawnedParticle* parent, unsigned int count, const SpawnVars* vars) {
     SpawnParams root;
     int index = 0;
     int isFirst = 1;
     SpawnedParticle* result = 0;
-    SpawnIter it; for (it = spawn_items_begin(self->items); it != spawn_items_end(self->items); ++it) {
+    SpawnIter it; for (it = spawn_items_begin(&self->items); it != spawn_items_end(&self->items); ++it) {
         SpawnItem& item = *it;
         SpawnParams spawn;
         if (isFirst) {
@@ -228,7 +222,7 @@ SpawnedParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18
         } else {
             spawn.parent = result;
             spawn.count = index;
-            spawn.vars.field1C = result->fieldBC;
+            spawn.vars.field1C = result->gameSpecificData;
             if (item.hasMatrix) {
                 spawn.SetHasMatrix(1);
                 spawn.matrix = item.matrix;
@@ -247,15 +241,15 @@ SpawnedParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18
         spawn.field68 = fn_802269FC((void*)item.hash, 1);
         spawn.SetField8C(0);
         if (spawn.def != 0) {
-            spawn.field14 = spawn.def->field1C;
+            spawn.field14 = spawn.def->firstDelay;
             if (spawn.def->effect == 0) {
-                SpawnName name = spawn.def->effectName;
-                SpawnName altName = spawn.def->altEffectName;
+                CStringHash name = spawn.def->effectName;
+                CStringHash simpleName = spawn.def->simpleEffectName;
                 if (fn_80234880(spawn.def, 2)) {
-                    SpawnEmitDef* def = spawn.def;
-                    def->effect = find_effect(system->effects, altName);
+                    CEmitDef* def = spawn.def;
+                    def->effect = find_effect(system->effects, simpleName);
                 } else {
-                    SpawnEmitDef* def = spawn.def;
+                    CEmitDef* def = spawn.def;
                     def->effect = find_effect(system->effects, name);
                 }
             }
@@ -273,51 +267,29 @@ SpawnedParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18
         }
     }
     if (result != 0) {
-        SpawnPlayCall* call = (SpawnPlayCall*)(result->vtable + 80);
-        call->fn((char*)result + call->delta, root.Time());
-        if (result->HasFlag(1)) result->field200 = self->field1C;
+        result->Advance(root.Time());
+        if (result->HasFlag(1)) static_cast<SpawnedEmitter*>(result)->cullRadius = self->cullRadius;
     }
     return result;
 }
-extern void* __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std24allocator_11CEffectItem_(void*, void*);
-extern void Clear__7CEffectFv(void*);
-
-// 0x8012ADE0 (72 bytes): __ct__7CEffectFv — CEffect ctor: zero self[0], init
-// the list at self+8 via __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std24allocator_11CEffectItem_ (stack slot at r1+8 passed as the
-// allocator ref), then Clear__7CEffectFv(self); returns self.
-void* __ct__7CEffectFv(void* self) {
-    ((int*)self)[0] = 0;
-    char a;
-    __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std24allocator_11CEffectItem_((char*)self + 8, &a);
-    Clear__7CEffectFv(self);
-    return self;
 }
-extern void push_back__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRC11CEffectItem(void*, void*);
 
-// 0x8012AE28 (60 bytes): AddEffectItem — CEffect::AddEffectItem(const
-// CEffectItem&): push_back into the list at self+8 via the x_std
-// instantiation push_back__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRC11CEffectItem (list<CEffectItem>::push_back), then increment
-// the effect's item count at self[1].
-void AddEffectItem__7CEffectFRC11CEffectItem(void* self, void* item) {
-    push_back__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRC11CEffectItem((char*)self + 8, item);
-    ((unsigned int*)self)[1] = ((unsigned int*)self)[1] + 1;
-}
-extern void fn_802491D0(void*);
-extern void __as__11CStringHashFRCQ25x_std6string(void*, void*);
-extern float lbl_8026F740;
+// 0x8012ADE0 (72 bytes)
+CEffect::CEffect() : name(0) { Clear(); }
 
-// 0x8012AE64 (120 bytes): Clear__7CEffectFv — zero +4, clear the string at
-// +8, assign m_EmptyData into a stack temp and delete it if it changed,
-// then set the float at +28 from lbl_8026F740.
-void Clear__7CEffectFv(void* self) {
-    char* s = (char*)self;
-    *(int*)(s + 4) = 0;
-    fn_802491D0(s + 8);
-    int tmp = m_EmptyData__Q25x_std6string;
-    __as__11CStringHashFRCQ25x_std6string(self, &tmp);
-    if (tmp != m_EmptyData__Q25x_std6string) {
-        Delete__Q25x_std6stringFv(&tmp);
-    }
-    *(float*)(s + 28) = lbl_8026F740;
+// 0x8012AE28 (60 bytes)
+void CEffect::AddEffectItem(const CEffectItem& item) {
+    items.push_back(item);
+    itemCount++;
 }
+
+// String of the inline functions that wait for a resource; not used in this build
+extern "C" const char lbl_8026F718[] = "Blocking on an async load for CRC=%x.\n";
+
+// 0x8012AE64 (120 bytes)
+void CEffect::Clear() {
+    itemCount = 0;
+    fn_802491D0(&items);
+    name = x_std::string();
+    cullRadius = 0.0f;
 }

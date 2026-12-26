@@ -1,57 +1,43 @@
-// Vexx (GJXP51) - floating_physics
+// Vexx (GJXP51) - CFloatingPhysics: how an actor floats in water
 // INFERRED: the file name, from the class.
-// Address: 0x8012A600 - 0x8012A6E8, 3 functions.
+// Range: 0x8012A600 - 0x8012A6E8 (232 bytes, 3 functions). Owns .rodata 0x8026F5B8-0x8026F698.
+#include "game/actor_components.hpp"
+#include "game/property_parser.hpp"
 
 extern "C" {
-extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
-extern int FindProperty__15CTextFileParserFPC9CProperty(void*, void*);
-extern float lbl_8026F68C;
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8026F5B8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026F5E4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026F600[] = "";
+}
 
-struct FloatingPhysics {
-    void* owner;
-    float field4;
-    float field8;
-    float fieldC;
-    float field10;
-    float field14;
-    float field18;
+extern "C" const CProperty m_MemberProperties__16CFloatingPhysics[] = {
+    {"DragE", 13, 4, 0}, {"FlExF", 13, 12, 0}, {"a_fenm", 13, 8, 0}, {"a_fexs", 13, 16, 0}, {"Density", 13, 24, 0}, {0, 0, 0, 0},
 };
 
-// 0x8012A600 (40 bytes): __ct__16CFloatingPhysicsFv — CFloatingPhysics ctor: zero six floats
-// at offsets 4..0x18 from lbl_8026F68C (0.0); field 0 untouched.
-void* __ct__16CFloatingPhysicsFv(FloatingPhysics* self) {
-    self->field4 = lbl_8026F68C;
-    self->fieldC = lbl_8026F68C;
-    self->field8 = lbl_8026F68C;
-    self->field10 = lbl_8026F68C;
-    self->field14 = lbl_8026F68C;
-    self->field18 = lbl_8026F68C;
-    return self;
+// 0x8012A600 (40 bytes)
+CFloatingPhysics::CFloatingPhysics() {
+    m_area = 0.0f;
+    m_buoyancy = 0.0f;
+    m_splash = 0.0f;
+    m_jumpSpeed = 0.0f;
+    m_depth = 0.0f;
+    m_density = 0.0f;
 }
-extern int m_MemberProperties__16CFloatingPhysics[];
-extern float lbl_8026F690;
-extern float lbl_8026F694;
 
-// 0x8012A628 (136 bytes): ParseProperty__16CFloatingPhysicsFR15CTextFileParser — parse FloatingPhysics property; if
-// matched, replace sentinel lbl_8026F690 at +8/+12 with lbl_8026F694.
-int ParseProperty__16CFloatingPhysicsFR15CTextFileParser(void* self, void* parser) {
-    int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__16CFloatingPhysics) != 0) {
-        float sentinel = lbl_8026F690;
-        result = 1;
-        if (*(float*)((char*)self + 8) == sentinel) {
-            *(float*)((char*)self + 8) = lbl_8026F694;
-        }
-        if (*(float*)((char*)self + 12) == sentinel) {
-            *(float*)((char*)self + 12) = lbl_8026F694;
-        }
+// 0x8012A628 (136 bytes)
+int CFloatingPhysics::ParseProperty(CTextFileParser& parser) {
+    int isKnown = 0;
+    if (parser.GetProperty(this, m_MemberProperties__16CFloatingPhysics) != 0) {
+        float none = 0.0f;
+        isKnown = 1;
+        if (m_splash == none) m_splash = 1.0f;
+        if (m_buoyancy == none) m_buoyancy = 1.0f;
     }
-    return result;
+    return isKnown;
 }
 
-// 0x8012A6B0 (56 bytes): IsProperty__16CFloatingPhysicsFRC15CTextFileParser — IsProperty: same shape as IsProperty__15CAngularPhysicsFRC15CTextFileParser
-// with the FloatingPhysics property-table label.
-int IsProperty__16CFloatingPhysicsFRC15CTextFileParser(void* self, void* parser) {
-    return FindProperty__15CTextFileParserFPC9CProperty(self, m_MemberProperties__16CFloatingPhysics) != 0;
-}
+// 0x8012A6B0 (56 bytes)
+bool CFloatingPhysics::IsProperty(const CTextFileParser& parser) {
+    return const_cast<CTextFileParser&>(parser).FindProperty(m_MemberProperties__16CFloatingPhysics) != 0;
 }

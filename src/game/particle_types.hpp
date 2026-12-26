@@ -489,7 +489,9 @@ struct CSpawnParticle {
     int m_Words96[2];
     int m_Bounces;              // 104
     CSpawnParticleVars m_Vars;  // 108
+    int m_Word140;
 
+    void Clear(float time);
     matrix4 Matrix() const { return m_Matrix; }
 };
 

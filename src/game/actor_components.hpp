@@ -11,6 +11,7 @@ class CBounceBehaviour;
 class CEmit;
 class CLevel;
 class CPendingLinkEvents;
+class CTextFileParser;
 class CRechargingLinkCauses;
 
 class CGameClassAllocator {
@@ -371,9 +372,15 @@ public:
 class CFloatingPhysics : public CGameClassAllocator {
 public:
     CFloatingPhysics();
-    float m_area;       // 4: scales the drag of a region
-    float unknown8[4];
-    float m_density;    // 24
+    int ParseProperty(CTextFileParser& parser);
+    static bool IsProperty(const CTextFileParser& parser);
+
+    float m_area;       // 4: property "DragE", scales the drag of a region
+    float m_splash;     // 8: property "a_fenm", factor of the vertical speed at the entry. INFERRED: this name and the next ones
+    float m_buoyancy;   // 12: property "FlExF"
+    float m_jumpSpeed;  // 16: property "a_fexs"
+    float m_depth;      // 20
+    float m_density;    // 24: property "Density"
 };
 class CAngularPhysics {
 public:

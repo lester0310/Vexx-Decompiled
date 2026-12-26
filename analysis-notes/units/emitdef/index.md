@@ -18,6 +18,7 @@ levers: [plain-store-order]
 - 2026-12-21: split into its own unit, already matching. Earlier history is in
   [the old unit's notes](../fog_debug_fonts_spatial_trees_suite/index.md).
 - 2026-12-22: `fn_8012AFD0`: removed the `volatile` pointer that pinned the store order; plain stores in field order. `verify_unit.py` -> `4/4`.
+- 2026-12-26: real `CEmitDef` (`emit_def.hpp`), which `LoadParticle.cpp` shares. The table of the shapes is source now. No raw offsets are left.
 
 ## Blockers
 

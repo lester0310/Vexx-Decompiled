@@ -1,102 +1,104 @@
-// Vexx (GJXP51) - particle_emitter_base
+// Vexx (GJXP51) - CEmitDef: the definition of an emitter
 // INFERRED: the file name, from the class.
-// Address: 0x8012AEDC - 0x8012B0B4, 4 functions.
+// Range: 0x8012AEDC - 0x8012B0B4 (472 bytes, 4 functions). Built with -mps-float. Owns .rodata 0x8026F744-0x8026F8D0.
+#include "game/emit_def.hpp"
+
+struct GameSettings {
+    char unknown0[40];
+    float m_drawDistance;  // 40
+};
+struct ParticleGame {
+    char unknown0[156];
+    GameSettings* m_settings;  // 156
+};
+extern "C" ParticleGame* _g_Game;
 
 extern "C" {
-extern void* _g_Game;
-extern int m_EmptyData__Q25x_std6string;
-extern void Delete__Q25x_std6stringFv(void*);
-
-struct XStrMember {
-    int data;
-    XStrMember() : data(m_EmptyData__Q25x_std6string) {}
-    ~XStrMember() {
-        if (data != m_EmptyData__Q25x_std6string) {
-            Delete__Q25x_std6stringFv(this);
-        }
-    }
-};
-extern void __as__11CStringHashFRCQ25x_std6string(void*, void*);
-extern void fn_80236174(void*, int, int);
-extern const float lbl_8026F890;
-extern const float lbl_8026F894;
-extern const float lbl_8026F898;
-
-// 0x8012AEDC (244 bytes): Clear__8CEmitDefFv — reset string hash, float fields, and
-// four flag bits via fn_80236174.
-void Clear__8CEmitDefFv(void* self) {
-    int* ip = (int*)self;
-    float* fp = (float*)self;
-    ip[2] = 0;
-    {
-        XStrMember tmp;
-        __as__11CStringHashFRCQ25x_std6string(self, &tmp);
-    }
-    float f31 = lbl_8026F890;
-    float f0 = lbl_8026F894;
-    ip[3] = 0;
-    ip[4] = 0;
-    fp[5] = f31;
-    ip[1] = 0;
-    fp[7] = f31;
-    fp[8] = f31;
-    fp[6] = f0;
-    ip[46] = 1;
-    fn_80236174(self, 1, 0);
-    fn_80236174(self, 2, 0);
-    ip[15] = 0;
-    fp[11] = f31;
-    fp[12] = lbl_8026F898;
-    fn_80236174(self, 4, 1);
-    fp[47] = f31;
-    fn_80236174(self, 8, 1);
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8026F744[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026F770[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026F78C[] = "Filename not saved in release builds.";
 }
 
-struct EmitterBase {
-    int field0;
-    int fields4[12];
-    int field34;
-    int field38;
+// The names of the shapes in the text files. An unknown name gives the number of the first one.
+struct ShapeName {
+    const char* m_name;
+    int m_shape;
+};
+extern "C" ShapeName lbl_802A6530[] = {
+    {"POINT", 0},
+    {"LINE", 1},
+    {"RECT", 2},
+    {"RECT_EDGE", 3},
+    {"TRI", 4},
+    {"TRI_EDGE", 5},
+    {"TRI_CENTER", 6},
+    {"CIRCLE", 7},
+    {"SPHERE", 8},
+    {"SPHERE_EDGE", 9},
+    {"BOX", 10},
+    {"BOX_EDGE", 11},
+    {"CYLINDER", 12},
+    {"CYLINDER_EDGE", 13},
+    {"CONE", 14},
+    {"CONE_EDGE", 15},
+    {"CONIC", 16},
+    {"CONIC_EDGE", 17},
+    {"ENAGON", 18},
+    {"ENAGON_EDGE", 19},
+    {"PYRAMID", 20},
+    {"PYRAMID_EDGE", 21},
 };
 
-// 0x8012AFD0 (64 bytes): __ct__8CEmitDefFv — zero three fields, call the unit-local
-// helper Clear__8CEmitDefFv, return self.
-void* __ct__8CEmitDefFv(EmitterBase* self) {
-    self->field0 = 0;
-    self->field34 = 0;
-    self->field38 = 0;
-    Clear__8CEmitDefFv(self);
-    return self;
+// 0x8012AEDC (244 bytes)
+void CEmitDef::Clear() {
+    flags = 0;
+    name = x_std::string();
+    maxParticles = 0;
+    totalParticles = 0;
+    minDistance = 0.0f;
+    shape = 0;
+    firstDelay = 0.0f;
+    delay = 0.0f;
+    maxDistance = -1.0f;
+    points = 1;
+    SetFlag(1, 0);
+    SetFlag(2, 0);
+    effect = 0;
+    chanceToChange = 0.0f;
+    chanceToEmit = 1.0f;
+    SetFlag(4, 1);
+    randomAngle = 0.0f;
+    SetFlag(8, 1);
 }
-extern float lbl_8026F8C4;
-extern float lbl_8026F8C8;
 
-// 0x8012B010 (64 bytes): StreamlineData__8CEmitDefFv — if self->f[6] <= lbl_8026F8C4, compute
-// (g_Game->p9c->f28 * lbl_8026F8C8)^2 and store to self->f[6].
-void StreamlineData__8CEmitDefFv(void* self) {
-    if (*(float*)((char*)self + 24) <= lbl_8026F8C4) {
-        char* p = *(char**)((char*)_g_Game + 156);
-        float v = *(float*)(p + 40) * lbl_8026F8C8;
-        *(float*)((char*)self + 24) = v * v;
+// String of the inline functions that wait for a resource; not used in this build
+extern "C" const char lbl_8026F89C[] = "Blocking on an async load for CRC=%x.\n";
+
+// 0x8012AFD0 (64 bytes)
+CEmitDef::CEmitDef() : name(0), effectName(0), simpleEffectName(0) { Clear(); }
+
+// 0x8012B010 (64 bytes)
+// Without a distance of its own, an emitter stops a little behind the last things that are drawn.
+void CEmitDef::StreamlineData() {
+    if (maxDistance <= 0.0f) {
+        float distance = _g_Game->m_settings->m_drawDistance * 1.1f;
+        maxDistance = distance * distance;
     }
 }
-extern const char lbl_802A6530[];
-extern int shapeList__8CEmitDef[];
-extern int x_strcmp__FPCcT0(const char*, const char*);
 
-// 0x8012B050 (100 bytes): GetShapeType__8CEmitDefFPc — scan the 8-byte (name, value)
-// table at lbl_802A6530 for 168 bytes; return the matching value, else
-// the fallback word at shapeList__8CEmitDef.
-int GetShapeType__8CEmitDefFPc(const char* name) {
-    const char* const* entry = (const char* const*)lbl_802A6530;
-    const char* end = lbl_802A6530 + 168;
+// 0x8012B050 (100 bytes)
+int CEmitDef::GetShapeType(char* text) {
+    const ShapeName* at = lbl_802A6530;
+    const ShapeName* last = lbl_802A6530 + 21;
     do {
-        if (x_strcmp__FPCcT0(name, entry[0]) != 0) {
-            entry += 2;
+        if (x_strcmp__FPCcT0(text, at->m_name) != 0) {
+            at++;
         } else {
-            return (int)entry[1];
+            return at->m_shape;
         }
-    } while ((const char*)entry <= end);
-    return shapeList__8CEmitDef[0];
+    } while (at <= last);
+    return lbl_802A6530[0].m_shape;
 }
-}
+
+extern "C" const char lbl_8026F8CC[] = "";  // of another inline function of x_debug.hpp

@@ -3,6 +3,7 @@
 // Range: 0x8008E0C0 - 0x800946F4. CLoadParticle: reads particle, emitter and effect definitions from their
 // text files, and loads the textures and meshes that they name.
 #include "game/load_particle_types.hpp"
+#include "game/emit_def.hpp"
 
 struct x_std_PlacementNewDummy;
 void* operator new(unsigned int, x_std_PlacementNewDummy*);
@@ -228,88 +229,6 @@ extern "C" const char lbl_8026F708[];       // "_simpleadd", defined in the file
 struct CEffectSys;
 
 // Definition of an emitter, read from its text file.
-struct CEmitDef {
-    CStringHash name;               // 0
-    int shape;                      // 4
-    unsigned int flags;             // 8
-    int maxParticles;               // 12
-    int word16;                     // 16
-    float float20;                  // 20
-    float float24;                  // 24
-    float firstDelay;               // 28
-    float delay;                    // 32: time between two emissions
-    float randomDelay;              // 36
-    int word40;                     // 40
-    float chanceToChange;           // 44: chance that a particle changes into the effect
-    float chanceToEmit;             // 48
-    CStringHash effectName;         // 52
-    CStringHash simpleEffectName;   // 56
-    struct CEffect* effect;         // 60
-    Vector4 shapeSize;              // 64
-    Vector3 scale;                  // 80
-    Vector3 rotate;                 // 92
-    Vector3 translate;              // 104
-    int word116;
-    Matrix4 matrix;                 // 120
-    int points;                     // 184
-    float randomAngle;              // 188
-    CEmitDef() __asm__("__ct__8CEmitDefFv");
-    int getFlag(unsigned int mask) const __asm__("fn_80234880");
-    void setFlag(unsigned int mask, int on) __asm__("fn_80236174");
-    int GetFlag(unsigned int mask) const { return getFlag(mask); }
-    void SetFlag(unsigned int mask, int on) { setFlag(mask, on); }
-    void SetScale(const Vector3& v) { scale = v; }
-    float GetDelay() const { return delay; }
-    void SetNames(const x_std::string& name) {
-        effectName = name;
-        const x_std::string& simpleName = name + lbl_8026F708;
-        simpleEffectName = simpleName;
-    }
-    const Vector3& GetScale() const { return scale; }
-    const Vector3& GetRotate() const { return rotate; }
-    const Vector3& GetTranslate() const { return translate; }
-    void SetRotate(const Vector3& v) { rotate = v; }
-    void SetTranslate(const Vector3& v) { translate = v; }
-    void SetShapeSize(const Vector4& v) { shapeSize = v; }
-    void Streamline() __asm__("StreamlineData__8CEmitDefFv");
-    static int GetShapeType(char* name) __asm__("GetShapeType__8CEmitDefFPc");
-};
-
-// A particle definition with its emitter and place, as a part of an effect.
-struct CEffectItem {
-    CPartDef* partDef;              // 0
-    CEmitDef* emitDef;              // 4
-    int hasMatrix;                  // 8
-    int word12;
-    Matrix4 matrix;                 // 16
-    Vector3 scale;                  // 80
-    Vector3 rotate;                 // 92
-    Vector3 translate;              // 104
-    CEffectItem(CPartDef* partDef_, CEmitDef* emitDef_, int hasMatrix_, const Matrix4& matrix_, Vector3 scale_, Vector3 rotate_, Vector3 translate_) {
-        partDef = partDef_;
-        emitDef = emitDef_;
-        hasMatrix = hasMatrix_;
-        matrix = matrix_;
-        scale = scale_;
-        rotate = rotate_;
-        translate = translate_;
-    }
-};
-
-struct CEffectItemList {
-    int words[5];
-    ~CEffectItemList();             // the destructor of x_std::list<CEffectItem>
-};
-
-struct CEffect {
-    CStringHash name;               // 0
-    int word4;
-    CEffectItemList items;          // 8
-    float float28;                  // 28
-    CEffect() __asm__("__ct__7CEffectFv");
-    void AddEffectItem(const CEffectItem& item) __asm__("AddEffectItem__7CEffectFRC11CEffectItem");
-};
-
 struct CEffectSys {
     CPartDef* FindPartDef(CStringHash name) __asm__("FindPartDef__10CEffectSysF11CStringHash");
     CEmitDef* FindEmitDef(CStringHash name) __asm__("FindEmitDef__10CEffectSysF11CStringHash");
@@ -616,9 +535,9 @@ int CLoadParticle::LoadEffectData(CEffectSys& system, char* text, int size, x_st
         effect.AddEffectItem(CEffectItem(partDef, emitDef, hasMatrix, matrix, scale, rotate, translate));
     }
     if (!file.Get(&value))
-        effect.float28 = 0.0f;
+        effect.cullRadius = 0.0f;
     else
-        effect.float28 = value;
+        effect.cullRadius = value;
     system.AddEffect(effect);
     return 1;
 }
@@ -779,17 +698,17 @@ int CLoadParticle::LoadEmitDefData(CEffectSys& system, char* text, int size, x_s
         isOld = 1;
         value = 0.0f;
     }
-    definition.float20 = value;
+    definition.minDistance = value;
     if (!file.Get(&value) || value < -1.0f || isOld) {
         isOld = 1;
         value = 0.0f;
     }
-    definition.float24 = value;
+    definition.maxDistance = value;
     if (!file.Get(&number) || number < 0 || isOld) {
         isOld = 1;
         number = 0;
     }
-    definition.word16 = number;
+    definition.totalParticles = number;
     if (!file.Get(&number) || number < 0 || isOld) {
         isOld = 1;
         number = 1;
@@ -1734,7 +1653,7 @@ int CLoadParticle::LoadEmitDef(CEffectSys& system, char* text, int size, x_std::
         return 1;
     if (!LoadEmitDefData(system, text, size, name))
         return 0;
-    system.FindEmitDef(hash)->Streamline();
+    system.FindEmitDef(hash)->StreamlineData();
     return 1;
 }
 
