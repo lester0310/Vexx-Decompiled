@@ -22416,7 +22416,8 @@
   [
    "_vt.6CSliph",
    "__vt__6CSliph",
-   "vtable"
+   "unit_vtable",
+   "Sliph_table.o"
   ],
   [
    ".stripped",
@@ -24625,7 +24626,8 @@
   [
    "_vt.8CSnuffle",
    "__vt__8CSnuffle",
-   "vtable"
+   "unit_vtable",
+   "Snuffle_table.o"
   ],
   [
    ".stripped",
@@ -28046,7 +28048,8 @@
   [
    "_vt.8CFlopper",
    "__vt__8CFlopper",
-   "vtable"
+   "unit_vtable",
+   "Flopper_table.o"
   ],
   [
    ".stripped",
@@ -29345,7 +29348,8 @@
   [
    "_vt.13CFlemblossom1",
    "__vt__13CFlemblossom1",
-   "vtable"
+   "unit_vtable",
+   "Flemblossom_Flemblossom1_table.o"
   ],
   [
    "_._13CFlemblossom2",
@@ -29354,7 +29358,8 @@
   [
    "_vt.13CFlemblossom2",
    "__vt__13CFlemblossom2",
-   "vtable"
+   "unit_vtable",
+   "Flemblossom_Flemblossom2_table.o"
   ],
   [
    ".stripped",
@@ -30490,7 +30495,8 @@
   [
    "_vt.13CShadowMinion",
    "__vt__13CShadowMinion",
-   "vtable"
+   "unit_vtable",
+   "ShadowMinion_table.o"
   ],
   [
    ".stripped",
@@ -31434,7 +31440,8 @@
   [
    "_vt.6CShark",
    "__vt__6CShark",
-   "vtable"
+   "unit_vtable",
+   "Shark_table.o"
   ],
   [
    ".stripped",
@@ -32818,7 +32825,8 @@
   [
    "_vt.9CBlastBug",
    "__vt__9CBlastBug",
-   "vtable"
+   "unit_vtable",
+   "BlastBug_table.o"
   ],
   [
    ".stripped",
@@ -34553,7 +34561,8 @@
   [
    "_vt.13CBaseGooBeast",
    "__vt__13CBaseGooBeast",
-   "vtable"
+   "unit_vtable",
+   "GooBeast_BaseGooBeast_table.o"
   ],
   [
    "_._9CGooBeast",
@@ -34562,7 +34571,8 @@
   [
    "_vt.9CGooBeast",
    "__vt__9CGooBeast",
-   "vtable"
+   "unit_vtable",
+   "GooBeast_GooBeast_table.o"
   ],
   [
    "_._13CMiniGooBeast",
@@ -34571,7 +34581,8 @@
   [
    "_vt.13CMiniGooBeast",
    "__vt__13CMiniGooBeast",
-   "vtable"
+   "unit_vtable",
+   "GooBeast_MiniGooBeast_table.o"
   ],
   [
    ".stripped",
@@ -36167,7 +36178,8 @@
   [
    "_vt.17CBaseShadowWraith",
    "__vt__17CBaseShadowWraith",
-   "vtable"
+   "unit_vtable",
+   "ShadowCreep_BaseShadowWraith_table.o"
   ],
   [
    "_._13CShadowWraith",
@@ -36176,7 +36188,8 @@
   [
    "_vt.13CShadowWraith",
    "__vt__13CShadowWraith",
-   "vtable"
+   "unit_vtable",
+   "ShadowCreep_ShadowWraith_table.o"
   ],
   [
    "_._12CShadowCreep",
@@ -36185,7 +36198,8 @@
   [
    "_vt.12CShadowCreep",
    "__vt__12CShadowCreep",
-   "vtable"
+   "unit_vtable",
+   "ShadowCreep_ShadowCreep_table.o"
   ],
   [
    ".stripped",
@@ -37250,7 +37264,8 @@
   [
    "_vt.11CHobbleTrod",
    "__vt__11CHobbleTrod",
-   "vtable"
+   "unit_vtable",
+   "HobbleTrod_table.o"
   ],
   [
    ".stripped",

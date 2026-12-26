@@ -1988,6 +1988,51 @@ game/Whisper.cpp:
 	.data       start:0x802A7E10 end:0x802A7E20
 	.bss        start:0x8031ECC4 end:0x8031ECCC
 
+game/BlastBug_table.cpp:
+	.data       start:0x802C0D90 end:0x802C1438
+
+game/Flemblossom_Flemblossom2_table.cpp:
+	.data       start:0x802C2ED8 end:0x802C3580
+
+game/Flemblossom_Flemblossom1_table.cpp:
+	.data       start:0x802C3580 end:0x802C3C28
+
+game/Flopper_table.cpp:
+	.data       start:0x802C3C28 end:0x802C42D0
+
+game/GooBeast_MiniGooBeast_table.cpp:
+	.data       start:0x802C5020 end:0x802C56C8
+
+game/GooBeast_GooBeast_table.cpp:
+	.data       start:0x802C56C8 end:0x802C5D70
+
+game/GooBeast_BaseGooBeast_table.cpp:
+	.data       start:0x802C5D70 end:0x802C6418
+
+game/HobbleTrod_table.cpp:
+	.data       start:0x802C6418 end:0x802C6AC0
+
+game/ShadowCreep_ShadowCreep_table.cpp:
+	.data       start:0x802C92B0 end:0x802C9960
+
+game/ShadowCreep_ShadowWraith_table.cpp:
+	.data       start:0x802C9960 end:0x802CA010
+
+game/ShadowCreep_BaseShadowWraith_table.cpp:
+	.data       start:0x802CA010 end:0x802CA6C0
+
+game/ShadowMinion_table.cpp:
+	.data       start:0x802CA6C0 end:0x802CAD68
+
+game/Shark_table.cpp:
+	.data       start:0x802CAD68 end:0x802CB410
+
+game/Sliph_table.cpp:
+	.data       start:0x802CB410 end:0x802CBAB8
+
+game/Snuffle_table.cpp:
+	.data       start:0x802CBAB8 end:0x802CC160
+
 game/TikTok_table.cpp:
 	.data       start:0x802CC160 end:0x802CC808
 
