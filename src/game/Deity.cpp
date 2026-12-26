@@ -16,6 +16,7 @@ extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 CActor::dynamic_cast_info_type CDeity::m_dynamic_cast_info __attribute__((aligned(8))) = {&m_dynamic_cast_info__6CActor};
 
+// Name INFERRED (not recovered): describes what the code does.
 const CActor::dynamic_cast_info_type* CDeity::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
 CDeity::CDeity(const char* name, const char* className) : CActor(name, className, 0) { SetRendered(0); }
