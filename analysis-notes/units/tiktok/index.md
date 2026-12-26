@@ -13,9 +13,9 @@
 - 2026-12-26: trial for the method tables of the creatures. The compiler makes the table of `CTikTok` (all 211 slots agree with retail) and 23/23 stay exact, but the file cannot own it: link order. Recipe, results and options:
   [`2026-12-26-method-tables-and-link-order.md`](../../sessions/2026-12-26-method-tables-and-link-order.md). The source was put back.
 
-## Request: the spare copy of the constructor goes to `.stripped` (2026-12-26, approved for `TikTok` by delegation)
+## Request: the spare copy of the constructor goes to `.stripped` (2026-12-26, approved and landed for `TikTok`)
 
-Asked of the coordinating session, for `TikTok` first and then for the other creature files with the same trace. Not applied: the source is as before.
+Asked of the coordinating session, for `TikTok` first and then for the other creature files with the same trace. Approved for `TikTok` only, and landed on 2026-12-26.
 
 ### 1. Levers tested
 
@@ -68,7 +68,7 @@ So each form that makes the table and the inline functions writes the copy too, 
 - The other 14 files: the owner decides; the list is below.
 - Files without a trace: refused. The template form: no new use; the four places are marked INFERRED.
 
-State: the approved form is ready and all gates passed with it (23/23, constants identical, method table compared, `main.dol` identical). It is **not in the source yet**: the approval needs its row in `AGENTS.md` first. Patch: `analysis-notes/runs/joins-tools/tiktok_approved.patch`.
+State: **landed on 2026-12-26**, after the row was added to `AGENTS.md` (95be8202); the coordinating session reported the owner's agreement to it. Measured on the merged state: 23/23, `.text` 0x6F4 and `.rodata` 0x120 identical to retail outside relocations, all gates passed, `main.dol` identical. The method table is compared: a deliberately wrong pair stopped the build. Without `MATCHING_BUILD` the file compiles, has no `.stripped` section and has an ordinary constructor.
 
 ### For the owner: the 14 files with the same trace
 

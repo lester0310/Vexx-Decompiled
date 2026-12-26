@@ -5,7 +5,7 @@
 //
 // A comment "PS2: X" gives the PS2 name of a function that still has its address as its name; class, order and code agree.
 // Each class declares its destructor first and no file defines it: the compiler puts the method table into the file that defines the
-// first virtual function, and retail has the tables in another place (step 5b).
+// first virtual function, and retail has the tables in another place (step 5b). CTikTok is the exception: TikTok.cpp makes its table, and the build compares it.
 #include "game/creature_class.hpp"
 #include "game/recent_player_attacks.hpp"
 
@@ -605,7 +605,7 @@ public:
 class CTikTok : public CCreature {
 public:
     CTikTok(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CTikTok();
+    virtual inline ~CTikTok();
     virtual void Update(float time);
     virtual int ParseProperty(CTextFileParser& parser);
     virtual const CActorModeInfo* ModeTable() const;

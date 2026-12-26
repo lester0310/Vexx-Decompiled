@@ -23786,8 +23786,37 @@
  ],
  "TikTok.o": [
   [
-   "_vt.7CTikTok",
-   "__vt__7CTikTok"
+   ".stripped",
+   "",
+   "stripped"
+  ],
+  [
+   "AdvanceAlertMode__9CCreaturef",
+   "AdvanceAlertMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceApproachMode__9CCreaturef",
+   "AdvanceApproachMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceAttackMode__9CCreaturef",
+   "AdvanceAttackMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceDieMode__9CCreaturef",
+   "AdvanceDieMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceEvadeMode__9CCreaturef",
+   "AdvanceEvadeMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceFlankMode__9CCreaturef",
+   "AdvanceFlankMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceIdleMode__9CCreaturef",
+   "AdvanceIdleMode__9CCreatureFf"
   ],
   [
    "AdvanceIgniteMode__7CTikTokf",
@@ -23798,24 +23827,268 @@
    "AdvanceIgnite__7CTikTokFR6CActorf"
   ],
   [
+   "AdvancePatrolMode__9CCreaturef",
+   "AdvancePatrolMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceRecoverMode__9CCreaturef",
+   "AdvanceRecoverMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceRetreatMode__9CCreaturef",
+   "AdvanceRetreatMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceReturnMode__9CCreaturef",
+   "AdvanceReturnMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceStunFarMode__9CCreaturef",
+   "AdvanceStunFarMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceStunFuryMode__9CCreaturef",
+   "AdvanceStunFuryMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceStunHighMode__9CCreaturef",
+   "AdvanceStunHighMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceStunnedMode__9CCreaturef",
+   "AdvanceStunnedMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceTauntMode__9CCreaturef",
+   "AdvanceTauntMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceTumbleMode__9CCreaturef",
+   "AdvanceTumbleMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceTurnAwayFromObstacleMode__9CCreaturef",
+   "AdvanceTurnAwayFromObstacleMode__9CCreatureFf"
+  ],
+  [
    "ApplyTouchDamageToPlayer__9CCreatureR6CActori",
    "ApplyTouchDamageToPlayer__9CCreatureFR6CActori"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "Begin__9CCreature",
+   "Begin__9CCreatureFv"
+  ],
+  [
+   "BounceAndDamagePlayerOnCollision__C9CCreature",
+   "BounceAndDamagePlayerOnCollision__9CCreatureCFv"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
   ],
   [
    "BounceThisAndPlayer__9CCreatureR6CActor",
    "BounceThisAndPlayer__9CCreatureFR6CActor"
   ],
   [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanCrossNavigationLink__C9CCreatureRC8CNavLinki",
+   "CanCrossNavigationLink__9CCreatureCFRC8CNavLinki"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseApproachAnimationOverlay__9CCreature",
+   "ChooseApproachAnimationOverlay__9CCreatureFv"
+  ],
+  [
+   "ChooseEvadeAnimationOverlay__9CCreature",
+   "ChooseEvadeAnimationOverlay__9CCreatureFv"
+  ],
+  [
+   "ChooseFlankAnimationOverlay__9CCreature",
+   "ChooseFlankAnimationOverlay__9CCreatureFv"
+  ],
+  [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "CopyStateFrom__9CCreatureRC9CCreature",
+   "CCreature::CopyStateFrom"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "DetectAndTargetPlayer__9CCreature",
+   "DetectAndTargetPlayer__9CCreatureFv"
+  ],
+  [
+   "DetectPlayerAttack__9CCreature",
+   "DetectPlayerAttack__9CCreatureFv"
+  ],
+  [
+   "DetectPlayer__9CCreature",
+   "DetectPlayer__9CCreatureFv"
+  ],
+  [
+   "DoAlert__9CCreature",
+   "DoAlert__9CCreatureFv"
+  ],
+  [
+   "DoApproach__9CCreature",
+   "DoApproach__9CCreatureFv"
+  ],
+  [
+   "DoAttack__9CCreature",
+   "DoAttack__9CCreatureFv"
+  ],
+  [
+   "DoDie__9CCreature",
+   "DoDie__9CCreatureFv"
+  ],
+  [
+   "DoEvade__9CCreature",
+   "DoEvade__9CCreatureFv"
+  ],
+  [
+   "DoFlank__9CCreature",
+   "DoFlank__9CCreatureFv"
+  ],
+  [
+   "DoIdle__9CCreature",
+   "DoIdle__9CCreatureFv"
+  ],
+  [
+   "DoInfrequentUpdate__9CCreature",
+   "DoInfrequentUpdate__9CCreatureFv"
+  ],
+  [
+   "DoPatrol__9CCreature",
+   "DoPatrol__9CCreatureFv"
+  ],
+  [
+   "DoRecover__9CCreature",
+   "DoRecover__9CCreatureFv"
+  ],
+  [
+   "DoRetreat__9CCreature",
+   "DoRetreat__9CCreatureFv"
+  ],
+  [
+   "DoReturn__9CCreature",
+   "DoReturn__9CCreatureFv"
+  ],
+  [
+   "DoStunFar__9CCreature",
+   "DoStunFar__9CCreatureFv"
+  ],
+  [
+   "DoStunFury__9CCreature",
+   "DoStunFury__9CCreatureFv"
+  ],
+  [
+   "DoStunHigh__9CCreature",
+   "DoStunHigh__9CCreatureFv"
+  ],
+  [
+   "DoStunned__9CCreature",
+   "DoStunned__9CCreatureFv"
+  ],
+  [
+   "DoTaunt__9CCreature",
+   "DoTaunt__9CCreatureFv"
+  ],
+  [
    "EndFollowingParticles__6CActor",
    "EndFollowingParticles__6CActorFv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "EnterAlertMode__9CCreature",
+   "EnterAlertMode__9CCreatureFv"
   ],
   [
    "EnterAlertOrNextBestMode__7CTikTok",
    "EnterAlertOrNextBestMode__7CTikTokFv"
   ],
   [
+   "EnterApproachMode__9CCreature",
+   "EnterApproachMode__9CCreatureFv"
+  ],
+  [
    "EnterApproachOrNextBestMode__7CTikTok",
    "EnterApproachOrNextBestMode__7CTikTokFv"
+  ],
+  [
+   "EnterAttackMode__9CCreature",
+   "EnterAttackMode__9CCreatureFv"
+  ],
+  [
+   "EnterAttackOrNextBestMode__9CCreature",
+   "EnterAttackOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterDieMode__9CCreature",
+   "EnterDieMode__9CCreatureFv"
+  ],
+  [
+   "EnterEvadeMode__9CCreature",
+   "EnterEvadeMode__9CCreatureFv"
+  ],
+  [
+   "EnterEvadeOrNextBestMode__9CCreature",
+   "EnterEvadeOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterFlankMode__9CCreature",
+   "EnterFlankMode__9CCreatureFv"
+  ],
+  [
+   "EnterFlankOrNextBestMode__9CCreature",
+   "EnterFlankOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterIdleMode__9CCreature",
+   "EnterIdleMode__9CCreatureFv"
+  ],
+  [
+   "EnterIdleOrNextBestMode__9CCreature",
+   "EnterIdleOrNextBestMode__9CCreatureFv"
   ],
   [
    "EnterIgniteMode__7CTikTok",
@@ -23826,6 +24099,18 @@
    "EnterIgnite__7CTikTokFR6CActor"
   ],
   [
+   "EnterModeAfterCollisionWithPlayer__9CCreatureR6CActor",
+   "EnterModeAfterCollisionWithPlayer__9CCreatureFR6CActor"
+  ],
+  [
+   "EnterPatrolMode__9CCreature",
+   "EnterPatrolMode__9CCreatureFv"
+  ],
+  [
+   "EnterPatrolOrNextBestMode__9CCreature",
+   "EnterPatrolOrNextBestMode__9CCreatureFv"
+  ],
+  [
    "EnterRecoverMode__7CTikTok",
    "EnterRecoverMode__7CTikTokFv"
   ],
@@ -23834,8 +24119,88 @@
    "EnterRecoverMode__9CCreatureFv"
   ],
   [
+   "EnterRecoverOrNextBestMode__9CCreature",
+   "EnterRecoverOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterRetreatMode__9CCreature",
+   "EnterRetreatMode__9CCreatureFv"
+  ],
+  [
+   "EnterRetreatOrNextBestMode__9CCreature",
+   "EnterRetreatOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterReturnMode__9CCreature",
+   "CCreature::EnterReturnMode"
+  ],
+  [
+   "EnterReturnOrNextBestMode__9CCreature",
+   "EnterReturnOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunFarMode__9CCreature",
+   "EnterStunFarMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunFuryMode__9CCreature",
+   "EnterStunFuryMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunHighMode__9CCreature",
+   "EnterStunHighMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunnedMode__9CCreature",
+   "EnterStunnedMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunnedOrNextBestMode__9CCreature",
+   "EnterStunnedOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterTauntMode__9CCreature",
+   "EnterTauntMode__9CCreatureFv"
+  ],
+  [
+   "EnterTauntOrNextBestMode__9CCreature",
+   "EnterTauntOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterTumbleMode__9CCreature",
+   "EnterTumbleMode__9CCreatureFv"
+  ],
+  [
+   "EnterTurnAwayFromObstacleMode__9CCreature",
+   "EnterTurnAwayFromObstacleMode__9CCreatureFv"
+  ],
+  [
+   "ExitAlertMode__9CCreature",
+   "ExitAlertMode__9CCreatureFv"
+  ],
+  [
+   "ExitApproachMode__9CCreature",
+   "CCreature::ExitApproachMode"
+  ],
+  [
    "ExitAttackMode__7CTikTok",
    "ExitAttackMode__7CTikTokFv"
+  ],
+  [
+   "ExitDieMode__9CCreature",
+   "ExitDieMode__9CCreatureFv"
+  ],
+  [
+   "ExitEvadeMode__9CCreature",
+   "ExitEvadeMode__9CCreatureFv"
+  ],
+  [
+   "ExitFlankMode__9CCreature",
+   "ExitFlankMode__9CCreatureFv"
+  ],
+  [
+   "ExitIdleMode__9CCreature",
+   "ExitIdleMode__9CCreatureFv"
   ],
   [
    "ExitIgniteMode__7CTikTok",
@@ -23846,6 +24211,10 @@
    "ExitIgnite__7CTikTokFR6CActor"
   ],
   [
+   "ExitPatrolMode__9CCreature",
+   "ExitPatrolMode__9CCreatureFv"
+  ],
+  [
    "ExitRecoverMode__7CTikTok",
    "CTikTok::ExitRecoverMode"
   ],
@@ -23854,8 +24223,64 @@
    "CCreature::ExitRecoverMode"
   ],
   [
+   "ExitRetreatMode__9CCreature",
+   "ExitRetreatMode__9CCreatureFv"
+  ],
+  [
+   "ExitReturnMode__9CCreature",
+   "ExitReturnMode__9CCreatureFv"
+  ],
+  [
+   "ExitStunFarMode__9CCreature",
+   "ExitStunFarMode__9CCreatureFv"
+  ],
+  [
+   "ExitStunFuryMode__9CCreature",
+   "ExitStunFuryMode__9CCreatureFv"
+  ],
+  [
+   "ExitStunHighMode__9CCreature",
+   "ExitStunHighMode__9CCreatureFv"
+  ],
+  [
+   "ExitStunnedMode__9CCreature",
+   "ExitStunnedMode__9CCreatureFv"
+  ],
+  [
+   "ExitTauntMode__9CCreature",
+   "ExitTauntMode__9CCreatureFv"
+  ],
+  [
+   "ExitTumbleMode__9CCreature",
+   "ExitTumbleMode__9CCreatureFv"
+  ],
+  [
+   "ExitTurnAwayFromObstacleMode__9CCreature",
+   "ExitTurnAwayFromObstacleMode__9CCreatureFv"
+  ],
+  [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
    "GetProperty__15CTextFileParserPvPC9CProperty",
    "GetProperty__15CTextFileParserFPvPC9CProperty"
+  ],
+  [
+   "HandleAllResourcesLoaded__9CCreatureP9CGeometry",
+   "HandleAllResourcesLoaded__9CCreatureFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
   ],
   [
    "HandleAttackFromPlayer__7CTikTokR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf",
@@ -23866,12 +24291,192 @@
    "HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf"
   ],
   [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
    "HandleBeingHurt__7CTikTok",
    "HandleBeingHurt__7CTikTokFv"
   ],
   [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__9CCreature",
+   "HandleBeingRemovedFromLevel__9CCreatureFv"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInUpdateStatus__9CCreaturei",
+   "HandleChangeInUpdateStatus__9CCreatureFi"
+  ],
+  [
+   "HandleCollisionFromActor__9CCreatureR6CActorRC10CCollision",
+   "HandleCollisionFromActor__9CCreatureFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleCollisionToActor__9CCreatureR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
    "HandleCollisionWithPlayer__7CTikTokR6CActorRC10CCollision",
    "HandleCollisionWithPlayer__7CTikTokFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCreatureSpawn__9CCreatureP9CCreature",
+   "HandleCreatureSpawn__9CCreatureFP9CCreature"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
+   "HandleDamage__9CCreatureR11CDamageInfoi",
+   "HandleDamage__9CCreatureFR11CDamageInfoi"
+  ],
+  [
+   "HandleDeath__9CCreature",
+   "HandleDeath__9CCreatureFv"
+  ],
+  [
+   "HandleEndOfAnimationOverlayPlayList__9CCreature",
+   "HandleEndOfAnimationOverlayPlayList__9CCreatureFv"
+  ],
+  [
+   "HandleEndOfAnimationOverlay__9CCreature",
+   "HandleEndOfAnimationOverlay__9CCreatureFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleEntryIntoRegion__9CCreatureR7CRegion",
+   "HandleEntryIntoRegion__9CCreatureFR7CRegion"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleFailedStep__9CCreatureiRC10CCollisionR7vector3",
+   "CCreature::HandleFailedStep"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleRootTranslate__9CCreatureRC7vector3",
+   "HandleRootTranslate__9CCreatureFRC7vector3"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "IgnoreDeath__C9CCreatureQ213CPlayerAttack16PlayerAttackType",
+   "IgnoreDeath__9CCreatureCFQ213CPlayerAttack16PlayerAttackType"
   ],
   [
    "IgnoreThisTarget__C9CCreatureRC6CActor",
@@ -23886,6 +24491,22 @@
    "IgnoresTargetOutsideLeashRange__9CCreatureCFRC6CActor"
   ],
   [
+   "IsAbleToLeaveStunModeToEnter__C9CCreaturei",
+   "IsAbleToLeaveStunModeToEnter__9CCreatureCFi"
+  ],
+  [
+   "IsOutsideLeashRange__C9CCreature",
+   "IsOutsideLeashRange__9CCreatureCFv"
+  ],
+  [
+   "IsOutsideLeashRange__C9CCreatureRC7vector3",
+   "IsOutsideLeashRange__9CCreatureCFRC7vector3"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
+  ],
+  [
    "Make__7CTikTokPCcN21",
    "Make__7CTikTokFPCcPCcPCc"
   ],
@@ -23898,8 +24519,20 @@
    "ModeTable__7CTikTokCFv"
   ],
   [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
    "MoveTowardsTarget__9CCreaturef",
    "MoveTowardsTarget__9CCreatureFf"
+  ],
+  [
+   "MovesTowardsTargetDuringAttack__C9CCreature",
+   "MovesTowardsTargetDuringAttack__9CCreatureCFv"
+  ],
+  [
+   "MovingSpeed__C9CCreature",
+   "MovingSpeed__9CCreatureCFv"
   ],
   [
    "ParseProperty__7CTikTokR15CTextFileParser",
@@ -23910,8 +24543,164 @@
    "ParseProperty__9CCreatureFR15CTextFileParser"
   ],
   [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "PickNewPatrolTarget__9CCreaturePC7vector3",
+   "PickNewPatrolTarget__9CCreatureFPC7vector3"
+  ],
+  [
+   "PickNewRetreatTarget__9CCreaturePC7vector3",
+   "CCreature::PickNewRetreatTarget"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "PlayAnyModeAnimation__9CCreature",
+   "PlayAnyModeAnimation__9CCreatureFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
+  ],
+  [
+   "RenderMatrix__C9CCreatureR7matrix4",
+   "RenderMatrix__9CCreatureCFR7matrix4"
+  ],
+  [
+   "Render__13CBossCreature",
+   "Render__13CBossCreatureFv"
+  ],
+  [
+   "Render__9CCreature",
+   "Render__9CCreatureFv"
+  ],
+  [
    "ResetTargets__9CCreature",
    "ResetTargets__10CGeneralAiFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__9CCreaturei",
+   "CCreature::SetMode"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "Setup__9CCreature",
+   "Setup__9CCreatureFv"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
+   "ShouldIgnoreObstacleHandling__C9CCreature",
+   "ShouldIgnoreObstacleHandling__9CCreatureCFv"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
+  ],
+  [
+   "TargetIsWithinAttackRange__C9CCreaturef",
+   "TargetIsWithinAttackRange__9CCreatureCFf"
+  ],
+  [
+   "TargetPlayer__9CCreatureP6CActor",
+   "TargetPlayer__9CCreatureFP6CActor"
+  ],
+  [
+   "TurnOffCollisionWithPlayer__9CCreaturef",
+   "TurnOffCollisionWithPlayer__9CCreatureFf"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "TurnOnCollisionWithPlayer__9CCreature",
+   "TurnOnCollisionWithPlayer__9CCreatureFv"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "TurnTowardsTarget__9CCreaturef",
+   "TurnTowardsTarget__9CCreatureFf"
+  ],
+  [
+   "TurningSpeed__C9CCreature",
+   "TurningSpeed__9CCreatureCFv"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "UpdateMode__9CCreaturef",
+   "CCreature::UpdateMode"
   ],
   [
    "Update__7CTikTokf",
@@ -23922,24 +24711,46 @@
    "Update__9CCreatureFf"
   ],
   [
-   "__builtin_new",
-   "__nw__FUi"
+   "_._7CTikTok",
+   "__dt__7CTikTokFv"
   ],
   [
-   "fn_801CD7E8__9CCreature",
-   "fn_801CD7E8"
+   "_._9CCreature",
+   "__dt__9CCreatureFv"
   ],
   [
-   "__9CCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "_GLOBAL_.I.lbl_802862D4",
+   "fn_801E1798",
+   "ctor"
   ],
   [
    "__13CBossCreaturePCcN21",
    "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
-   "Render__13CBossCreature",
-   "Render__13CBossCreatureFv"
+   "__9CCreaturePCcN21",
+   "__ct__9CCreatureFPCcPCcPCc"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_801E13B0"
+  ],
+  [
+   "_vt.7CTikTok",
+   "__vt__7CTikTok",
+   "vtable"
+  ],
+  [
+   "dynamic_cast_info__C9CCreature",
+   "dynamic_cast_info__9CCreatureCFv"
+  ],
+  [
+   "fn_801CD7E8__9CCreature",
+   "fn_801CD7E8"
   ]
  ],
  "YabuGuard.o": [
