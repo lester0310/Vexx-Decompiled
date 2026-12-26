@@ -1,0 +1,929 @@
+address	name	evidence	confidence	date	note
+0x800032A0	WriteToConsole__FPCci	INFERRED	medium	2026-12-26	our name, describes what the code does
+0x800032FC	write	PS2	medium	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees; function of SN's libsn, next to read; files 1 and 2 go to the console, others to the debugger. rejected.tsv has PadBuffer for it, not this name
+0x80005B7C	__sinit_GC_Engine_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80006350	_GLOBAL__I_GC_Engine_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80005B7C to construct the global objects of the file
+0x8000637C	_GLOBAL__D_GC_Engine_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80005B7C to destroy the global objects of the file
+0x80006B2C	__sinit_GC_Font_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80006D7C	_GLOBAL__I_GC_Font_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80006B2C to construct the global objects of the file
+0x80006DA8	_GLOBAL__D_GC_Font_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80006B2C to destroy the global objects of the file
+0x8000ABDC	MC_HasCommandCompleted__FPv	INFERRED	low	2026-12-26	our name; returns a state word of the memory card manager
+0x8000DFA0	TEXT_Render	INFERRED	medium	2026-12-26	our source has this name; our source calls it TEXT_Render; draws both text buffers, called by ENG_PageFlip
+0x80011A48	DRAW_Init__Fv	PS2	high	2026-12-26	ENG_Activate calls it at the same place in both builds; resets the drawing state
+0x80012200	DRAW_Primitives__FiiPC7vector3PC5color	INFERRED	medium	2026-12-26	our name, describes what the code does
+0x80012624	DRAW_TexturedPrimitives__FiiPC7vector3PC5colorPC7vector2i	INFERRED	medium	2026-12-26	our name, describes what the code does
+0x800137F8	DRAW_BlendFullScreen__Fiiiffiiiiii	INFERRED	low	2026-12-26	our name, describes what the code does; the blend settings of the full screen effects
+0x80013D2C	DRAW_Kill__Fv	INFERRED	medium	2026-12-26	our source has this name; our source calls it DRAW_Kill; called by ENG_Deactivate, the counterpart of DRAW_Init
+0x80013D48	DRAW_Lines__FiPC7vector3PC5color	PS2	high	2026-12-26	Rendering::RenderLines calls it after DRAW_SetMode in both builds; draws lines
+0x80013E24	DRAW_Sprite__FRC5colorfffff	INFERRED	medium	2026-12-26	our name, describes what the code does; DRAW_SpriteUV with the whole picture
+0x80013E98	ENG_ApplyFog__Fv	INFERRED	high	2026-12-26	our name, describes what the code does; sends the fog settings to the graphics chip
+0x80013FC4	ENG_SetConstantColor__Fif	INFERRED	medium	2026-12-26	our name, describes what the code does; one component of the four constant colours of the texture stages
+0x800142B8	ENG_SendConstantColors__Fi	INFERRED	medium	2026-12-26	our name, describes what the code does; sends the changed constant colours
+0x800145E8	ENG_SetFogStateLocked__Fi	INFERRED	medium	2026-12-26	our name, describes what the code does; stops all changes of the fog settings while a portal is drawn
+0x80014604	ENG_SetFogEnable__Fi	INFERRED	high	2026-12-26	our name, describes what the code does; called by the fog manager
+0x80014668	ENG_SetFogMode__Fi	INFERRED	high	2026-12-26	our name, describes what the code does; called by the fog manager
+0x800146B8	ENG_SetFogColor__F5color	INFERRED	high	2026-12-26	our name, describes what the code does; called by CPS2FogManager::SetColor
+0x80014744	ENG_SetFogStart__Ff	INFERRED	high	2026-12-26	our name, describes what the code does; called by CPS2FogManager::SetRange
+0x80014794	ENG_SetFogEnd__Ff	INFERRED	high	2026-12-26	our name, describes what the code does; called by CPS2FogManager::SetRange
+0x800147E4	ENG_SetStageConstantColor__Fii	INFERRED	medium	2026-12-26	our name, describes what the code does; GXSetTevKColorSel for one component
+0x80014860	ENG_SetStageConstantAlpha__Fii	INFERRED	medium	2026-12-26	our name, describes what the code does; GXSetTevKAlphaSel for one component
+0x800148DC	__sinit_snapshot_effect_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80014A9C	_GLOBAL__I_snapshot_effect_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800148DC to construct the global objects of the file
+0x8001542C	x_left__Q25x_std6stringCFUi	INFERRED	medium	2026-12-26	our source has this name; the left or right part of a string
+0x80015648	x_right__Q25x_std6stringCFUi	INFERRED	medium	2026-12-26	our source has this name; the left or right part of a string
+0x80044618	Update__16CGameControllersFf	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; the PS2 build has the same method without an argument, here it gets the elapsed time
+0x8004BE60	RenderActors__6CLevelFR22CQuickVector<P6CActor>	PS2	high	2026-12-26	stands between the same neighbours as in the PS2 build, same size (296 and 292 bytes), called by RenderActorsAndProps
+0x8004BF88	RenderFirstActorsWithoutFog__6CLevelFRPP6CActorR22CQuickVector<P6CActor>	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; renders the actors with an order up to 9, those up to 4 without fog
+0x8004C264	RenderLastActors__6CLevelFRPP6CActorR22CQuickVector<P6CActor>	PS2	high	2026-12-26	renders the rest of the actors, same size (312 and 304 bytes), called by RenderActorsAndProps
+0x80050268	SetStandby__6CLevelFi	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; sets the standby state of the level and of the levels that belong to it
+0x80050484	StopSounds__6CLevelFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; removes the sounds of the level and of its actors
+0x80050530	__sinit_scene_level_management_suite_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80050F94	DoNotUpdateActor__6CLevelFR6CActor	PS2	high	2026-12-26	ListUpdatingActors calls it; clears the update index of the actor
+0x8005124C	DoNotRenderActor__6CLevelFR6CActor	PS2	high	2026-12-26	RenderActorsAndProps calls it; clears the render index of the actor
+0x80051CC4	ActivateRumble__6CLevelFiff	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; overload for one player; ActivateRumble stands before it
+0x800525D0	SetParentId__6CLevelFi	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; sets one field
+0x800525D8	AddStandbyChild__6CLevelFP6CActor	INFERRED	low	2026-12-26	class is in the PS2 build, the method name is ours; adds an entry to the list of levels that go to standby with this one; the argument type is not proved
+0x80052638	PrepareForLevelLoad__6CLevelFP6CActorPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; empty in the base class; CJinxedLevel uses it before another level is loaded
+0x80052644	_GLOBAL__I_scene_level_management_suite_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80050530 to construct the global objects of the file
+0x80052E90	__sinit_LevelFragments_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80052FBC	_GLOBAL__I_LevelFragments_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80052E90 to construct the global objects of the file
+0x8005605C	ExpandChoices__FRQ25x_std7stringsPCc	INFERRED	medium	2026-12-26	our name, describes what the code does; "a<b><c>" gives "ab" and "ac"
+0x80057148	__sinit_Link_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8005740C	_GLOBAL__I_Link_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80057148 to construct the global objects of the file
+0x80057564	__sinit_LinkCause_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800578BC	_GLOBAL__I_LinkCause_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80057564 to construct the global objects of the file
+0x80057E38	__sinit_LinkConditional_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80058108	_GLOBAL__I_LinkConditional_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80057E38 to construct the global objects of the file
+0x80058134	ExpandEventChoices__FRQ25x_std7stringsPCc	INFERRED	medium	2026-12-26	our name, describes what the code does; the same work as 0x8005605C, for link events
+0x80059C9C	__sinit_LinkEvent_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8005A390	_GLOBAL__I_LinkEvent_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80059C9C to construct the global objects of the file
+0x8005DB18	ParseProperty__19CActorKindLinkCauseFR15CTextFileParser	INFERRED	medium	2026-12-26	class and method names are ours; slot 2 of the table, ParseProperty of CLinkCause
+0x8005DB80	ConditionIsTrue__19CActorKindLinkCauseCFPC6CActorPC6CActorPCv	INFERRED	medium	2026-12-26	class and method names are ours; slot 3 of the table, ConditionIsTrue of CLinkCause
+0x8006AFA8	__sinit_PredefinedLinkEvents_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800708AC	_GLOBAL__I_PredefinedLinkEvents_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8006AFA8 to construct the global objects of the file
+0x80070C20	__dt__11CVolumeNodeFv	INFERRED	medium	2026-12-26	class and method names are ours; the destructor of the class
+0x800711DC	Update__11CUVModifierFf	INFERRED	medium	2026-12-26	class and method names are ours; moves the texture place with the time
+0x800761D0	__sinit_NavData_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80076980	_GLOBAL__I_NavData_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800761D0 to construct the global objects of the file
+0x80079110	Init__5CPathFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the constructor of CPath calls it; sets the type and the length
+0x80079128	ClearPath__9CBasePathFv	PS2	medium	2026-12-26	deletes all nodes; the destructor of CPath calls it, as the destructor of CBasePath does in the PS2 build
+0x8007B628	HasEffect__12CPostEffectsCFPQ215CPostProcessing17CFullscreenEffect	PS2	high	2026-12-26	tells whether the effect is in the list
+0x8007B67C	RemoveEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; takes the effect from the list without deleting it
+0x8007BCB0	__dt__11CEffectUserFv	INFERRED	medium	2026-12-26	class and method names are ours; the destructor of the class
+0x80082E80	NormalizeCharacter__Fi	INFERRED	medium	2026-12-26	our name, describes what the code does; gives the plain character for a special one, fills the table on the first call (InitializeNormalCharacters of the PS2 build)
+0x800831D8	CompactAllGroups__11CTextGroupsFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; clears and compacts the texts of all groups
+0x80084444	UpdateVideo__22CStreamingVideoManagerFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; updates the video that plays and stops it at the end; called by CGame::DoUpdate
+0x80084508	Pause__22CStreamingVideoManagerFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; sets the pause flag
+0x80084544	Resume__22CStreamingVideoManagerFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; clears the pause flag
+0x80084650	Apply__9CLightingCFR6CLevel	PS2	medium	2026-12-26	CLevel::Render calls it with the level; sends the ambient light and the render parameters
+0x80085678	SetBrowserTitleText__18CMemoryUnitManagerFPc	PS2	high	2026-12-26	calls MEMORY_UNIT_SetBrowserTitleText
+0x80085B8C	CheckFileExist__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv	PS2	high	2026-12-26	its text says "CHECK EXIST called", its arguments are those of the PS2 method
+0x80085C68	EnableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; calls MEMORY_UNIT_EnableSerialCheck
+0x80085D00	DisableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; calls MEMORY_UNIT_DisableSerialCheck
+0x8008D96C	ShapeData__5CEmitFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; returns the data of the shape
+0x8008D974	GetActor__5CEmitFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; returns the actor of the emitter
+0x8008DA70	DePro_UpdateDebugAndProfileInfo__5CEmitFv	PS2	high	2026-12-26	slot of the method table and the same place
+0x8008DA74	DePro_GetTypeOfParticle__5CEmitFv	PS2	high	2026-12-26	slot of the method table, next to it in the PS2 build
+0x8008DA7C	CountParticles__5CEmitFPiPiPiPi	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; counts the particles and emitters below this one
+0x8008DAFC	Validate__5CEmitFv	PS2	high	2026-12-26	slot of the method table and the same place
+0x8008DC20	DelayEmission__5CEmitFf	PS2	high	2026-12-26	calls itself for the emitters below; same place and size
+0x800950C8	__sinit_PartDef_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8009554C	_GLOBAL__I_PartDef_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800950C8 to construct the global objects of the file
+0x80095578	_GLOBAL__D_PartDef_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800950C8 to destroy the global objects of the file
+0x8009DD90	CountParticles__9CParticleFPiPiPiPi	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; the same slot; counts itself
+0x8009DDA0	Validate__9CParticleFv	PS2	high	2026-12-26	slot of the method table
+0x800A35FC	SetMemoryBuffer__21CParticleSystemMemoryFPcif	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; class and method are in the PS2 build, the argument types are ours
+0x800A4538	ClearMemoryMap__24CParticleSystemMemoryMapFv	PS2	high	2026-12-26	sets all words of the map to 0; same place and size
+0x800A4660	GetBuffer__21CParticleSystemMemoryFv	PS2	high	2026-12-26	returns the buffer; the destructor of CParticleSystem calls it
+0x800A4668	GetMemoryBufferRequirement__21CParticleSystemMemoryFiiii	PS2	high	2026-12-26	computes the bytes for the numbers of particles and emitters
+0x800A470C	SetBufferSize__21CParticleSystemMemoryFi	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; sets the size of a buffer that the class allocates itself
+0x800A4734	AddUser__21CParticleSystemMemoryFP15CParticleSystem	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; adds a system to the list of users, allocates the buffer for the first one
+0x800A4824	RemoveUser__21CParticleSystemMemoryFP15CParticleSystem	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; removes a system from the list of users, frees the buffer after the last one
+0x800A57A8	RenderTableQSortCompareFunction__FPCvPCv	PS2	high	2026-12-26	compares the distances of two entries for qsort; same place
+0x800A97A0	__sinit_SwooshSystem_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800A9EB0	_GLOBAL__I_SwooshSystem_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800A97A0 to construct the global objects of the file
+0x800AA330	Remove__25CAnimationResourceManagerFv	PS2	high	2026-12-26	deletes the manager; same place, after Install
+0x800AA434	LoadFile__25CAnimationResourceManagerFUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; loads one file
+0x800AA918	Remove__24CGeometryResourceManagerFv	PS2	high	2026-12-26	deletes the manager; the counterpart of Install before it
+0x800AA970	MeshIsLoaded__24CGeometryResourceManagerFUiPvi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the mesh of an entry is ready, sets its status
+0x800AADB0	AgeHeap_MoveDown__FPvi	INFERRED	medium	2026-12-26	our name; helper of the heap that orders blocks by age, in MemoryHierarchy.cpp
+0x800AAEB4	AgeHeap_Add__FPvPCv	INFERRED	medium	2026-12-26	our name; helper of the heap that orders blocks by age, in MemoryHierarchy.cpp
+0x800AAF80	FreeMemory__16CMemoryHierarchyFUi	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB08C	MoveToAuxMemory__16CMemoryHierarchyFPvPv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB1C4	Report__16CMemoryHierarchyCFv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB3C4	MainMemoryUsed__16CMemoryHierarchyCFv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB3CC	AuxMemoryUsed__16CMemoryHierarchyCFv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB3D4	__ct__16CMemoryHierarchyFP14CMemoryManagerP14CMemoryManageri	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB484	__dt__16CMemoryHierarchyFv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB53C	FillAuxMemory__16CMemoryHierarchyFv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB5F0	AllocateMemory__16CMemoryHierarchyFUiPCci	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB6F0	CheckHeap__16CMemoryHierarchyCFv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB770	LookUp__16CMemoryHierarchyFUi	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB7F8	MoveOldBlocks__16CMemoryHierarchyFi	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB820	MoveOldBlocksExcept__16CMemoryHierarchyFPvi	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800AB940	MoveToMainMemory__16CMemoryHierarchyFPv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800ABA44	HandleToBlock__16CMemoryHierarchyFUi	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800ABA4C	BlockToHandle__16CMemoryHierarchyFPv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800ABA54	FreeInMainMemory__16CMemoryHierarchyFPv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800ABA90	FreeInAuxMemory__16CMemoryHierarchyFPv	INFERRED	medium	2026-12-26	the class name follows the file name MemoryHierarchy.cpp in the texts of the game, the method name is ours
+0x800ABD10	Remove__21CMorphResourceManagerFv	PS2	high	2026-12-26	deletes the manager; same place, after Install
+0x800ACEA4	Remove__23CTextureResourceManagerFv	PS2	high	2026-12-26	deletes the manager and its two memory managers
+0x800ACF5C	LoadFile__23CTextureResourceManagerFUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; loads one file
+0x800AD304	MakeRoomInTextureMemory__Fv	INFERRED	low	2026-12-26	our name, describes what the code does; calls slot 7 of the memory hierarchy when an allocation fails
+0x800B17C8	__sinit_debug_channels_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800B17CC	_GLOBAL__I_debug_channels_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800B17C8 to construct the global objects of the file
+0x800B24C0	__sinit_Font_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800B2BD4	_GLOBAL__I_Font_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800B24C0 to construct the global objects of the file
+0x800B2C00	_GLOBAL__D_Font_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800B24C0 to destroy the global objects of the file
+0x800B3BB0	Clear__7IffNodeFv	INFERRED	medium	2026-12-26	class and method names are ours; clears the node
+0x800B6434	AreColliding__12IntersectionFRCQ212Intersection4CBoxRC6sphere	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; do a box and a sphere overlap
+0x800C00D4	UpdateHideTime__6CActorFf	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; shows a hidden actor when the time of SetHideTime is over
+0x800D20B0	__sinit_Actor_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800D6FC4	_GLOBAL__I_Actor_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800D20B0 to construct the global objects of the file
+0x800D9120	SetJoystick__18CActorJoystickInfoFQ212CPs2Joystick6Number	PS2	medium	2026-12-26	called by CActor::SetJoystick; stands before UseAll as in the PS2 build
+0x800D914C	UseAll__18CActorJoystickInfoFv	PS2	high	2026-12-26	called by CActor::SetJoysticks; same place
+0x800D9160	UseAllInUse__18CActorJoystickInfoFv	PS2	high	2026-12-26	called by CActor::SetInUseJoysticks; same place
+0x800DCA74	__sinit_ActorTypeList_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800DCD4C	_GLOBAL__I_ActorTypeList_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800DCA74 to construct the global objects of the file
+0x800E1A70	__sinit_LightningBolt_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800E1FBC	_GLOBAL__I_LightningBolt_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800E1A70 to construct the global objects of the file
+0x800E1FE8	_GLOBAL__D_LightningBolt_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800E1A70 to destroy the global objects of the file
+0x800E3468	PreRender__7CPortalFR7CCameraUc	PS2	high	2026-12-26	the portal manager helper calls it; it calls PreProcess with the matrix of the camera
+0x800E35E8	PreRenderMirror__7CPortalFR7CCameraUc	INFERRED	low	2026-12-26	class is in the PS2 build, the method name is ours; the second pass of PreRender, with the method after PreProcess
+0x800E3998	CameraIsBehind__7CPortalCFPC6CActor	INFERRED	low	2026-12-26	class is in the PS2 build, the method name is ours; tests the camera against the splitting plane with the name of the portal
+0x800E73A4	PreProcess__7CPortalFRC7matrix4Uc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; empty; the slot before PreProcess, used by PreRenderMirror
+0x800E73AC	PreProcessEnd__7CPortalFR7CCameraUc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; empty; PreRenderEnd calls the slot
+0x800E73B4	PostPostProcess__7CPortalFUc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; empty; PostPostRender calls the slot
+0x800E73B8	PreRenderEnd__7CPortalFR7CCameraUc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; PreRenderEnd of the portal manager helper calls it
+0x800E7464	PostRender__7CPortalFR7CCameraUc	PS2	high	2026-12-26	the portal manager helper calls it; it calls PostProcess
+0x800E7514	PostPostRender__7CPortalFR7CCameraUc	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; PostPostRender of the portal manager helper calls it
+0x800E75C4	WillRender__7CPortalFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; the game's text says "More than one portal WillRender()", printed when this returns 1 twice
+0x800E7664	IsSnapshot__7CPortalCFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; returns the snapshot effect
+0x800E7A60	PreRenderEnd__14CPortalManagerFR7CCamera	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; calls PreRenderEnd of the helper
+0x800E7FB4	PreRender__20CPortalManagerHelperFR7CCamera	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; slot 2, PreRender of CPS2PortalManagerHelper; does nothing
+0x800E7FBC	PreRenderEnd__20CPortalManagerHelperFR7CCamera	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; slot 3, PreRenderEnd of the subclass; does nothing
+0x800E8754	__sinit_Prop_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800E8A30	_GLOBAL__I_Prop_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800E8754 to construct the global objects of the file
+0x800EB094	__sinit_Region_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800EBD50	_GLOBAL__I_Region_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800EB094 to construct the global objects of the file
+0x800EC3FC	SetLevel__16CRenderOptimizerFP6CLevel	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; sets the level and makes the grids for its size
+0x800EC828	GridForRadius__18CSquareRenderGridsCFf	PS2	high	2026-12-26	chooses the grid for the radius
+0x800EE864	CreateSpringsForChain__13CSpringSystemFv	PS2	medium	2026-12-26	joins each point of the chain with the next one; same place, after BuildChain
+0x800F30F4	__sinit_Widget_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800F3494	Quit__7CWidgetFv	PS2	high	2026-12-26	HandleAccept calls only this function in both builds
+0x800F392C	_GLOBAL__I_Widget_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800F30F4 to construct the global objects of the file
+0x800F3A08	RadixSortTriangles__13CAlphaManagerFP7SortTrii	PS2	high	2026-12-26	sorts by three bits in each of eight passes; same place
+0x800F3B58	PreProcess__13CAlphaManagerFRC7matrix4	PS2	high	2026-12-26	called by Render, computes the depths and calls the sort; same size
+0x800FA318	LoadFinished__9CGeometryFv	PS2	medium	2026-12-26	LoadIsDoneCallback calls it; makes the mesh from the file
+0x800FA820	LoadIsDoneCallback__9CGeometryFPv	PS2	high	2026-12-26	only calls 0x800FA318; same place
+0x800FA840	AnimationsLoadedCallback__9CGeometryFv	PS2	high	2026-12-26	called by SetOwner and LoadedAnAnimation of CMesh; tells the actor
+0x800FB45C	Clear__Q25CMesh11CAnimationsFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; clears the list of the animations
+0x800FB78C	LoadedMeshMorph__5CMeshFPv	PS2	high	2026-12-26	called when a morph file has arrived; same place
+0x800FB7C8	LoadedAMorph__5CMeshF39TResourceHandle<Q25Morph12CMorphStream>	PS2	high	2026-12-26	LoadedMeshMorph calls it; it does nothing in both builds
+0x800FB7F0	SetOwner__5CMeshFP9CGeometry	PS2	high	2026-12-26	stores the geometry and tells it when all animations are there; same place
+0x800FB8F4	GetPartMaterial__5CMeshFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 8; the material of a part, -1 in the base class
+0x800FDA48	ReleaseOldestBlock__Q221UncompressedAnimation6CCacheFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; finds the entry with the oldest stamp and frees it
+0x800FDB70	Flush__Q221UncompressedAnimation6CCacheFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; frees all entries
+0x800FDD00	Flush__21UncompressedAnimationFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; frees all entries of the cache; called by CGame::FlushMemory
+0x800FDD6C	FreeSomeMemoryCallback__21UncompressedAnimationFPvPvUi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; called when memory is missing, frees the oldest entry
+0x800FECCC	DeleteReserves__17CActorSpecialtiesFv	INFERRED	low	2026-12-26	class is in the PS2 build, the method name is ours; frees the six reserve lists; called by CGame::FlushMemory
+0x800FF7EC	__sinit_ActorSpecialties_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x800FF824	_GLOBAL__I_ActorSpecialties_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x800FF7EC to construct the global objects of the file
+0x80112290	ThereIsRoomForActor__18CPlatformBehaviourFR6CActor	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; tests the players against the place of the actor
+0x80117064	__sinit_follow_camera_parameters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80117168	_GLOBAL__I_follow_camera_parameters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80117064 to construct the global objects of the file
+0x80117194	_GLOBAL__D_follow_camera_parameters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80117064 to destroy the global objects of the file
+0x80121D98	__sinit_CollisionOctree_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801221E4	_GLOBAL__I_CollisionOctree_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80121D98 to construct the global objects of the file
+0x80122210	_GLOBAL__D_CollisionOctree_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80121D98 to destroy the global objects of the file
+0x801236B8	__sinit_DebugEventCounters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80123AB8	_GLOBAL__I_DebugEventCounters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801236B8 to construct the global objects of the file
+0x80123AE4	_GLOBAL__D_DebugEventCounters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801236B8 to destroy the global objects of the file
+0x80123C10	__sinit_game_language_settings_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8012400C	_GLOBAL__I_game_language_settings_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80123C10 to construct the global objects of the file
+0x80124038	__sinit_DebugRenderCounters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801240C0	_GLOBAL__I_DebugRenderCounters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80124038 to construct the global objects of the file
+0x80125ACC	RenderLines__9RenderingFiPC7vector3PC5colori	PS2	high	2026-12-26	calls DRAW_SetMode and DRAW_Lines in both builds; five callers agree
+0x801270EC	ActorName__FPC6CActor	PS2	high	2026-12-26	same place in the file; gives the name of the actor for the search tree
+0x801270F4	ActorClassName__FPC6CActor	PS2	high	2026-12-26	same place, next to ActorName; calls ClassName
+0x80127768	Reserve__13CMaterialListFi	PS2	high	2026-12-26	makes room for a number of materials; same place
+0x80129590	__sinit_Performance_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801299D4	StreamLength__12CPerformanceCFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the length of the stream
+0x801299F0	GetByte__18CPerformanceStreamFv	PS2	high	2026-12-26	reads one byte and moves the place; same order as in the PS2 build
+0x80129BA4	_GLOBAL__I_Performance_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80129590 to construct the global objects of the file
+0x8012B40C	FreeRandom__11CEmitSimpleFi	INFERRED	medium	2026-12-26	our source has this name; our source calls it FreeRandom; removes a chunk or a particle, chosen by chance
+0x8012B560	FindUnusedParticle__11CEmitSimpleFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; class and method are in the PS2 build and EmitOne calls it, the argument is new
+0x8012BB34	CountParticles__11CEmitSimpleFPiPiPiPi	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; the same slot; counts the particles and emitters below this one
+0x8012CC28	ConvertToHandle__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iterator	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the handle of an entry
+0x8012CC34	__dt__27CAuxDefraggingMemoryManagerFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 1 of the table lbl_802B1688; the class is a second CDefraggingMemoryManager for the sound memory
+0x8012CD28	SplitNode__27CAuxDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci	INFERRED	low	2026-12-26	class and method names are ours; the counterpart of the method of CDefraggingMemoryManager
+0x8012CE94	CheckHeap__27CAuxDefraggingMemoryManagerCFv	INFERRED	medium	2026-12-26	class and method names are ours; the counterpart of the method of CDefraggingMemoryManager
+0x8012CF3C	Report__27CAuxDefraggingMemoryManagerCFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 6 of the table, Report of CMemoryManager
+0x8012D0B0	MakeBlockFree__27CAuxDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iterator	INFERRED	medium	2026-12-26	class and method names are ours; the counterpart of the method of CDefraggingMemoryManager
+0x8012D2A4	__ct__27CAuxDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb	INFERRED	low	2026-12-26	class and method names are ours; sets the table lbl_802B1688
+0x8012D338	Initialize__27CAuxDefraggingMemoryManagerFv	INFERRED	low	2026-12-26	class and method names are ours; slot 10 of the table
+0x8012D3F8	AllocateMemory__27CAuxDefraggingMemoryManagerFUiPCci	INFERRED	medium	2026-12-26	class and method names are ours; slot 2 of the table, AllocateMemory of CMemoryManager
+0x8012D4FC	TryAllocateMemory__27CAuxDefraggingMemoryManagerFUiPCci	INFERRED	low	2026-12-26	class and method names are ours; slot 7 of the table; allocates or gives up
+0x8012D5D0	FreeMemory__27CAuxDefraggingMemoryManagerFUi	INFERRED	medium	2026-12-26	class and method names are ours; slot 3 of the table, FreeMemory of CMemoryManager
+0x8012D690	ConvertToNode__27CAuxDefraggingMemoryManagerCFUi	INFERRED	medium	2026-12-26	class and method names are ours; the counterpart of the method of CDefraggingMemoryManager
+0x8012D698	LookUp__27CAuxDefraggingMemoryManagerCFUi	INFERRED	medium	2026-12-26	class and method names are ours; slot 5 of the table, LookUp of CMemoryManager
+0x8012D6A0	ConvertToIterator__27CAuxDefraggingMemoryManagerFUi	INFERRED	medium	2026-12-26	class and method names are ours; the counterpart of the method of CDefraggingMemoryManager
+0x8012D754	FindBestFit__27CAuxDefraggingMemoryManagerFUi	INFERRED	medium	2026-12-26	class and method names are ours; finds the smallest free block that is large enough
+0x8012D838	ConvertToHandle__27CAuxDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iterator	INFERRED	medium	2026-12-26	class and method names are ours; the handle of an entry
+0x8012D844	Defragment__27CAuxDefraggingMemoryManagerFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 4 of the table, Defragment of CMemoryManager; returns 0
+0x8012D84C	CopyIn__27CAuxDefraggingMemoryManagerFPvPCvi	INFERRED	medium	2026-12-26	class and method names are ours; slot 8 of the table; copies into the sound memory
+0x8012D8E8	CopyOut__27CAuxDefraggingMemoryManagerFPvPCvi	INFERRED	medium	2026-12-26	class and method names are ours; slot 9 of the table; copies out of the sound memory
+0x8012F42C	RemoveSmallest__Q220CNamedItemSearchTree5CNodeFv	PS2	medium	2026-12-26	takes the smallest entry out of a subtree
+0x80134578	SetPixelPointer__8x_bitmapFPv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; sets the picture address and the palette address behind it
+0x801346F8	Load__8x_bitmapFPUi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; reads the header, the picture and the palette from a file
+0x80135428	x_log__Fd	PS2	high	2026-12-26	natural logarithm of a double; same order as in the PS2 build
+0x80135544	x_exp__Fd	PS2	high	2026-12-26	e to the power of a double
+0x80135674	x_pow__Fdd	PS2	high	2026-12-26	calls x_log and x_exp; x_atof_2 calls it
+0x801357B8	x_modf__FdPd	PS2	high	2026-12-26	splits a double
+0x801358E8	x_ldexp__Fdi	PS2	high	2026-12-26	changes the exponent of a double
+0x8013624C	__sinit_x_math_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801363D8	x_floor__Fd	PS2	medium	2026-12-26	rounds a double; the body differs from the PS2 build
+0x80136470	x_frexp__FdPi	PS2	high	2026-12-26	gives the exponent and the fraction of a double
+0x801368C0	_GLOBAL__I_x_math_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8013624C to construct the global objects of the file
+0x801378C4	FreeBlock__FP11s_mem_block	PS2	high	2026-12-26	x_free calls it; joins free neighbours; same place
+0x80138448	x_SmallBlockInit__FUiUiUiUi	INFERRED	high	2026-12-26	our name, describes what the code does; the counterpart of x_SmallBlockKill of the PS2 build; makes the four allocators
+0x8013877C	x_GetHeapLimits__FPPvPPv	INFERRED	medium	2026-12-26	our name, describes what the code does; gives the first block and the end of the last one
+0x8013A210	x_printfxy__FiiPCce	INFERRED	high	2026-12-26	our name, describes what the code does; prints at a place on the screen
+0x8013A7EC	__sinit_x_stdio_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8013AA2C	DUMMY_Open__FPCcPCc	PS2	high	2026-12-26	stands between the other DUMMY_ functions; returns 0
+0x8013AA44	DUMMY_Seek__FPUiii	PS2	high	2026-12-26	stands between the other DUMMY_ functions; returns 0
+0x8013AA54	DUMMY_FnEOF__FPUi	PS2	high	2026-12-26	stands between the other DUMMY_ functions; returns 0
+0x8013ABF8	_GLOBAL__I_x_stdio_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8013A7EC to construct the global objects of the file
+0x8013AC24	_GLOBAL__D_x_stdio_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8013A7EC to destroy the global objects of the file
+0x8013ACB4	x_KillTime__Fv	PS2	high	2026-12-26	x_Kill calls it; same place, after x_InitTime
+0x8013B910	AAA_CheckStream__Fi	INFERRED	medium	2026-12-26	our name, describes what the code does; calls AudioDriver::CheckStream; AAA_ is the prefix of this file
+0x8013B95C	AAA_GetStreamPosition__FP13AudioInstance	INFERRED	medium	2026-12-26	our name, describes what the code does; calls the method of AudioInstance; AAA_ is the prefix of this file
+0x80143180	GetStreamPosition__13AudioInstanceFPv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; size and position of the first stream that plays
+0x8014358C	GCNInitSPUMemory__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does; sets up the sound memory; PS2InitSPUMemory in the PS2 build, GCN as in GCNFreeSPUMemory
+0x80143708	GCNAllocateSPUMemory__Fii	INFERRED	high	2026-12-26	our name, describes what the code does; allocates sound memory; PS2AllocateSPUMemory in the PS2 build, GCN as in GCNFreeSPUMemory
+0x801439DC	GCNCopyToSPUMemory__FPvPvUii	INFERRED	high	2026-12-26	our name, describes what the code does
+0x80143AA4	GCNCopyFromSPUMemory__FPvPvUi	INFERRED	high	2026-12-26	our name, describes what the code does
+0x80143B34	GCNFillSPUMemory__FPviUi	INFERRED	high	2026-12-26	our name, describes what the code does
+0x80143C4C	GCNTransferToSPUDone__FPv	INFERRED	high	2026-12-26	our name, describes what the code does; end of a transfer to the sound memory
+0x80143C60	GCNTransferFromSPUDone__FPv	INFERRED	high	2026-12-26	our name, describes what the code does; end of a transfer from the sound memory
+0x801473B8	__sinit_Layer2_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801474B0	AbortAtOnce__11AudioDriverFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; stops without waiting
+0x80147D2C	_GLOBAL__I_Layer2_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801473B8 to construct the global objects of the file
+0x80147D58	_GLOBAL__D_Layer2_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801473B8 to destroy the global objects of the file
+0x80147D84	GetFreeStreamBuffer__Fiii	INFERRED	medium	2026-12-26	our name, describes what the code does
+0x801480C0	ReleaseStreamBuffer__FPc	INFERRED	medium	2026-12-26	our name, describes what the code does
+0x8014820C	ChooseInstanceCopy__FP13AudioInstance	INFERRED	medium	2026-12-26	our name, describes what the code does; the first copy that does not play, or the oldest one
+0x8014831C	UpdateVoiceVolume__FP13AudioInstancePvPvif	INFERRED	medium	2026-12-26	our name, describes what the code does; sets the volume of the voices of a sound
+0x8014CB94	InstanceVolume__FP13AudioInstance	INFERRED	high	2026-12-26	our name, describes what the code does; the volume in tenths of a decibel
+0x8014CC9C	InstancePan__FP13AudioInstance	INFERRED	high	2026-12-26	our name, describes what the code does; the pan for the mixer
+0x8014CD38	InstanceSurroundPan__FP13AudioInstance	INFERRED	high	2026-12-26	our name, describes what the code does; the front to back pan for the mixer
+0x8014D05C	PlatformGetStreamPosition__FP13AudioInstancePv	INFERRED	medium	2026-12-26	our name, describes what the code does; size, position and sample rate of a stream
+0x8014D284	AllocateReverbMemory__Fi	INFERRED	high	2026-12-26	our name, describes what the code does
+0x8014D2EC	FreeReverbMemory__FPv	INFERRED	high	2026-12-26	our name, describes what the code does
+0x8014D318	VoiceDropCallback__FPv	INFERRED	high	2026-12-26	our name, describes what the code does; the hardware took the voice away
+0x8014D36C	AudioFrameCallback__Fv	INFERRED	high	2026-12-26	our name, describes what the code does; once per audio frame, updates the mixer
+0x8014D3A4	AsyncReadCallback__FPvii	INFERRED	medium	2026-12-26	our name, describes what the code does; end of an asynchronous read
+0x8014D9A0	PlatformResetStreamSegments__FP13AudioInstance	INFERRED	medium	2026-12-26	our name, describes what the code does
+0x8014E0F4	ModulatedInstanceVolume__FP13AudioInstance	INFERRED	medium	2026-12-26	our name, describes what the code does; the volume when the sound has a volume controller
+0x8014E46C	AIRegisterDMACallback	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E4B0	AIInitDMA	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E538	AIStartDMA	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E550	AIStopDMA	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E568	AIGetDMAStartAddr	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E584	AISetStreamPlayState	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E65C	AIGetStreamPlayState	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E66C	AISetDSPSampleRate	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E74C	AIGetDSPSampleRate	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E760	AISetStreamSampleRate	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E834	AIGetStreamSampleRate	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E844	AISetStreamVolLeft	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E860	AIGetStreamVolLeft	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E870	AISetStreamVolRight	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E88C	AIGetStreamVolRight	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014E89C	AIInit	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014EA00	__AISHandler	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014EA7C	__AIDHandler	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014EB0C	__AICallbackStackSwitch	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014EB64	__AI_SRC_INIT	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014ED48	ARRegisterDMACallback	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014ED8C	ARStartDMA	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014EE7C	ARInit	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014EF38	ARGetBaseAddress	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014EF40	ARGetSize	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014EF48	__ARHandler	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014EFC0	__ARChecksize	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014F8D4	__ARQServiceQueueLo	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014F9D4	__ARQCallbackHack	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014F9D8	__ARQInterruptServiceRoutine	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014FAA4	ARQInit	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014FB0C	ARQPostRequest	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8014FC68	ReverbSTDCreate	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80150074	ReverbSTDModify	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8015025C	HandleReverb	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80150610	ReverbSTDFree	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8015070C	AXFXReverbStdInit	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80150778	AXFXReverbStdShutdown	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x801507C4	AXFXReverbStdSettings	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80150834	AXFXReverbStdCallback	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80150864	__AXFXAlloc	INFERRED	medium	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8015088C	__AXFXFree	INFERRED	medium	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x801508B4	AXFXSetHooks	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x801508C0	__MIXSetPan	INFERRED	medium	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8015097C	MIXInit	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80150A44	MIXQuit	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80150A48	MIXSetSoundMode	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80150A50	MIXInitChannel	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x801518C4	MIXReleaseChannel	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x801518E4	MIXSetInput	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8015190C	MIXAuxAPostFader	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8015193C	MIXSetAuxA	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80151964	MIXAuxBPostFader	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80151994	MIXSetAuxB	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x801519C8	MIXSetPan	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80151A34	MIXSetSPan	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80151AA0	MIXSetFader	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80151AC8	MIXUpdateSettings	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80152B44	atexit	INFERRED	high	2026-12-26	library function of the C library, named by its use; the code agrees
+0x80152BDC	malloc	PS2	high	2026-12-26	library function of the C library, named by its use; the code agrees
+0x80153704	powf	INFERRED	high	2026-12-26	library function of the C library, named by its use; the code agrees
+0x80153E34	sqrtf	INFERRED	high	2026-12-26	library function of the C library, named by its use; the code agrees
+0x80153F40	__pure_virtual	INFERRED	high	2026-12-26	library function of libgcc, named by its use; the code agrees
+0x80153F60	__default_terminate	INFERRED	high	2026-12-26	library function of libgcc, named by its use; the code agrees
+0x80153F70	__terminate	INFERRED	high	2026-12-26	library function of libgcc, named by its use; the code agrees
+0x80153F98	eh_context_initialize	INFERRED	high	2026-12-26	library function of libgcc, named by its use; the code agrees
+0x80153FC8	eh_context_static	INFERRED	high	2026-12-26	library function of libgcc, named by its use; the code agrees
+0x8015580C	HandleChangeInTopMostGameLevel__11CJinxedGameFv	PS2	high	2026-12-26	Update calls it when another level is on top; tells the other levels; same size
+0x80155974	RemoveAllGameLevelsExceptHub__11CJinxedGameFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; removes the world levels; its neighbours reset them
+0x80155AA0	NextFrameResetAllGameLevelsExceptHub__11CJinxedGameFv	PS2	high	2026-12-26	adds the task that reloads the world levels before the next update; same place
+0x80155BC8	ResetAllGameLevelsExceptHub__11CJinxedGameFv	PS2	high	2026-12-26	reloads the world levels; the task of 0x80155AA0; same place and size
+0x80155D18	__sinit_JinxedGame_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80156E24	ParticleSystemMemory__11CJinxedGameFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; slot 52, ParticleSystemMemory of CGame
+0x80156E2C	_GLOBAL__I_JinxedGame_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80155D18 to construct the global objects of the file
+0x80156E58	_GLOBAL__D_JinxedGame_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80155D18 to destroy the global objects of the file
+0x80157B64	PrepareForLevelLoad__12CJinxedLevelFP6CActorPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the same slot; sends other worlds to standby when the new level is a world
+0x80157D98	__sinit_JinxedLevel_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801582C0	_GLOBAL__I_JinxedLevel_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80157D98 to construct the global objects of the file
+0x80158BF4	__sinit_MascotSavedGame_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801591C4	_GLOBAL__I_MascotSavedGame_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80158BF4 to construct the global objects of the file
+0x801591F0	WorldActor_MoveToLevel__FPvP6CLevel	INFERRED	medium	2026-12-26	our name, prefix of the source; helper for the actor of a world, the class is unknown
+0x801592F0	WorldActor_Construct__FPv	INFERRED	medium	2026-12-26	our name, prefix of the source; helper for the actor of a world, the class is unknown
+0x80159328	WorldActor_Destroy__FPvi	INFERRED	medium	2026-12-26	our name, prefix of the source; helper for the actor of a world, the class is unknown
+0x8015936C	WorldActor_Get__FPv	INFERRED	medium	2026-12-26	our name, prefix of the source; helper for the actor of a world, the class is unknown
+0x8015938C	WorldActor_Set__FPvP6CActor	INFERRED	medium	2026-12-26	our name, prefix of the source; helper for the actor of a world, the class is unknown
+0x8015971C	InstallVexxAllocators__Fv	INFERRED	medium	2026-12-26	our name, describes what the code does; installs the small block pools and the allocators of x_std
+0x801597B0	vexx_allocate__FUi	PS2	medium	2026-12-26	allocates for x_std from the pools; the string allocator 0x80159860 has the same body
+0x80159810	vexx_deallocate__FPv	PS2	medium	2026-12-26	the counterpart; the string allocator has the same body
+0x80159860	vexx_string_allocate__FUi	INFERRED	high	2026-12-26	our name, describes what the code does; the allocator of x_std::string
+0x801598C0	vexx_string_deallocate__FPv	INFERRED	high	2026-12-26	our name, describes what the code does; the counterpart
+0x8015A4EC	__sinit_GameHUD_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8015AB44	_GLOBAL__I_GameHUD_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8015A4EC to construct the global objects of the file
+0x8015C384	__sinit_HealthMeter_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8015C54C	_GLOBAL__I_HealthMeter_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8015C384 to construct the global objects of the file
+0x8015CD9C	__sinit_InventoryCounters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8015D0FC	_GLOBAL__I_InventoryCounters_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8015CD9C to construct the global objects of the file
+0x8015D49C	__sinit_LetterBoxBars_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8015D644	_GLOBAL__I_LetterBoxBars_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8015D49C to construct the global objects of the file
+0x8015E98C	RenderCounterValueAsText__9CPowerBarFPCcPC7CCamerafffff	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; the same body as RenderCounterValueAsText of CInventoryCounter
+0x8015EC44	__sinit_PowerBar_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8015ECD8	UpdateGains__9CPowerBarFf	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; moves the gains and adds the finished ones to the total
+0x8015EDB0	AddGain__9CPowerBarFi	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; adds one gain
+0x8015EE54	_GLOBAL__I_PowerBar_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8015EC44 to construct the global objects of the file
+0x8015F238	Initialize__12CAccentLightFv	PS2	high	2026-12-26	Make calls it after the constructor; sets the direction to 0; same place
+0x8015F858	__sinit_GameCauses_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8015FC90	_GLOBAL__I_GameCauses_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8015F858 to construct the global objects of the file
+0x80162F40	__sinit_GameEvents_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80163EA8	_GLOBAL__I_GameEvents_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80162F40 to construct the global objects of the file
+0x80163ED4	__sinit_GameMaterial_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80164024	_GLOBAL__I_GameMaterial_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80163ED4 to construct the global objects of the file
+0x8016673C	__ct__17CVexxFireBallModeFv	PS2	high	2026-12-26	constructor in the source, exact; the constructor of the player calls it
+0x80166F18	__sinit_PlayerAttack_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80167614	_GLOBAL__I_PlayerAttack_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80166F18 to construct the global objects of the file
+0x801683AC	InitializeWallClimbers__13CPlayerObjectFP6CLevel	PS2	high	2026-12-26	makes the two wall climbers; Setup calls it; same place
+0x80168524	SetCollisionPartsForMode__13CPlayerObjectFUcUc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; called by SetCollisionForMode
+0x8016A95C	AirControlAttenuation__13CPlayerObjectFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the attenuation for the mode, from AirControlSideAttenuation
+0x80177D00	BeginFirstPerson__13CPlayerObjectFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; called by FirstPersonOn, resets the view angles and the camera
+0x80177EDC	UpdateBattleCamDistance__13CPlayerObjectFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; called by ManageBattleCam, looks for creatures near the player
+0x8017A3E4	AttemptGroundJump__13CPlayerObjectFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; called by AttemptToHandleJumpButtonPress, chooses the jump mode
+0x8017A524	AttemptAirJump__13CPlayerObjectFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; called by AttemptToHandleJumpButtonPress after 0x8017A3E4
+0x80180E90	AttemptToHandleSwingAgain__13CPlayerObjectFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; called by AttemptToHandleButtonPress in the swing modes
+0x8018988C	MonkeyBarLook__13CPlayerObjectFf	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; turns the view while the player hangs still; called by MonkeyBarIdleAdvance
+0x8018F87C	__sinit_PlayerObject_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801933F0	SetPlayerNumber__13CPlayerObjectFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; sets the joystick and the number of the player
+0x801934FC	ApplyYawStep__13CPlayerObjectFf	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; turns the player by the yaw step, at most by the limit
+0x801936B4	SetMiniGameAI__13CPlayerObjectFP6CActor	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; clears the input and stores the computer opponent
+0x801966B8	PositionPlayerOnLedge__13CPlayerObjectFv	PS2	high	2026-12-26	both callers and both callees agree; puts the player between the hands
+0x80197160	IsBlockedByWall__13CPlayerObjectF7vector3RC7vector3R10CCollision	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; tests a movement for a wall
+0x8019961C	_GLOBAL__I_PlayerObject_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8018F87C to construct the global objects of the file
+0x80199648	_GLOBAL__D_PlayerObject_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8018F87C to destroy the global objects of the file
+0x80199674	__ct__23CPlayerAttackParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199780	__ct__25CPlayerSwimmingParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199878	__ct__24CPlayerJumpingParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199978	__sinit_PlayerParms_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x80199CA8	__ct__30CPlayerWallKnockbackParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199CE0	__ct__26CPlayerWallSneakParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199D0C	__ct__23CPlayerFlinchParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199D2C	__ct__25CPlayerClimbingParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199D70	__ct__30CPlayerCarryingActorParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199DA8	__ct__29CPlayerPoleClimbingParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199DD8	__ct__23CPlayerFlyingParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199DF8	__ct__31CPlayerGroundMovementParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199E7C	__ct__24CPlayerFallingParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x80199F04	__ct__24CPlayerPowerupParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x8019A048	__ct__27CPlayerAirControlParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x8019A074	__ct__28CPlayerFirstPersonParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x8019A0B0	__ct__30CPlayerAutoTargetingParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x8019A0DC	__ct__29CPlayerFireBouncingParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x8019A10C	__ct__27CPlayerIdleTwitchParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x8019A138	__ct__24CPlayerShockedParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x8019A14C	__ct__26CPlayerInhibitedParametersFv	PS2	high	2026-12-26	the constructor of the player's parameters calls it in the same order; constructor in the source
+0x8019A194	_GLOBAL__I_PlayerParms_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80199978 to construct the global objects of the file
+0x8019A2A0	__sinit_PlayerProxy_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8019A454	_GLOBAL__I_PlayerProxy_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8019A2A0 to construct the global objects of the file
+0x8019A6A0	NavigateToTarget__11CBaseVexxAIFRC7vector3	PS2	high	2026-12-26	finds the node of the target and calls Pathfind; same place
+0x8019A790	Pathfind__11CBaseVexxAIFRC7vector3	PS2	high	2026-12-26	follows the path to the target node; same place and callees
+0x8019AC68	__ct__13CVexxCinemaAIFv	PS2	high	2026-12-26	constructor in the source, exact; both MakeAI functions call it
+0x8019AD44	Update__20CVexxJumpingCinemaAIFf	INFERRED	medium	2026-12-26	class and method names are ours; slot of the method table
+0x8019AF9C	__ct__20CVexxJumpingCinemaAIFv	INFERRED	medium	2026-12-26	class and method names are ours; constructor in the source, exact
+0x8019B070	Update__17CVexxYabuCinemaAIFf	INFERRED	medium	2026-12-26	class and method names are ours; slot of the method table
+0x8019B570	__ct__17CVexxYabuCinemaAIFv	INFERRED	medium	2026-12-26	class and method names are ours; constructor in the source, exact
+0x8019B648	__sinit_VexxAI_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8019BD78	__dt__20CVexxJumpingCinemaAIFv	INFERRED	medium	2026-12-26	class and method names are ours; our source has them
+0x8019BE10	MakeAI__20CVexxJumpingCinemaAIFP13CPlayerObjectP6CActor	INFERRED	medium	2026-12-26	class and method names are ours; makes the object; MakeAI of CVexxCinemaAI is the pattern
+0x8019BEB8	__dt__17CVexxYabuCinemaAIFv	INFERRED	medium	2026-12-26	class and method names are ours; our source has them
+0x8019BF50	MakeAI__17CVexxYabuCinemaAIFP13CPlayerObjectP6CActor	INFERRED	medium	2026-12-26	class and method names are ours; makes the object; MakeAI of CVexxCinemaAI is the pattern
+0x8019BFF8	_GLOBAL__I_VexxAI_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8019B648 to construct the global objects of the file
+0x8019C2AC	RespawnPlayer__Q28MiniGame20CFallAwayGameRefereeFP13CPlayerObject	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; slot 106; puts the player above a free platform
+0x8019C774	__sinit_FallAwayGameReferee_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8019C80C	Make__Q28MiniGame18CTriggeredPlatformFPCcPCcPCc	INFERRED	medium	2026-12-26	class and method names are ours; our source has them
+0x8019CCBC	__ct__Q28MiniGame18CTriggeredPlatformFPCcPCcPCc	INFERRED	medium	2026-12-26	class and method names are ours; constructor
+0x8019CCF8	__dt__Q28MiniGame18CTriggeredPlatformFv	INFERRED	medium	2026-12-26	class and method names are ours; destructor
+0x8019CD28	HandleCollisionFromActor__Q28MiniGame18CTriggeredPlatformFR6CActorRC10CCollision	INFERRED	medium	2026-12-26	class and method names are ours; the slot of the method of CActor with this name
+0x8019CDA0	_GLOBAL__I_FallAwayGameReferee_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8019C774 to construct the global objects of the file
+0x8019D8D8	AssignRanks__Q28MiniGame16CMiniGameRefereeFv	PS2	medium	2026-12-26	compares the scores of the players at the end of a round; its body differs from the PS2 build
+0x8019E710	__sinit_Referee_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8019EA50	GameIsOver__Q28MiniGame16CMiniGameRefereeFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the round is over and at most two players are left
+0x8019EAC8	RespawnPlayer__Q28MiniGame16CMiniGameRefereeFP13CPlayerObject	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; slot 106; puts the player back into the arena, from above
+0x8019EC60	TakeAwayControlWhileFalling__Q28MiniGame16CMiniGameRefereeFP13CPlayerObject	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; gives the player the control class that waits for the landing
+0x8019ECF0	GetScore__Q28MiniGame16CMiniGameRefereeFP6CActor	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; returns the points of the player
+0x8019ED04	AddToScore__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjecti	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; adds points for the player
+0x8019EF5C	_GLOBAL__I_Referee_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8019E710 to construct the global objects of the file
+0x8019FE00	ChooseGoal__Q28MiniGame17CRingsGameRefereeFP13CStateMachine	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; keeps the goal of the opponent until it is there, then takes a near point ahead
+0x8019FF84	__sinit_RingsGameReferee_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801A043C	GetRingClosestToPlayer__Q28MiniGame17CRingsGameRefereeFP13CPlayerObject	PS2	high	2026-12-26	returns the closest ring from the list of the players; same callers and place
+0x801A046C	GetGoal__Q28MiniGame17CRingsGameRefereeFP13CStateMachine	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; returns the goal of the opponent
+0x801A0484	SetGoal__Q28MiniGame17CRingsGameRefereeFP13CStateMachineP6CActor	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; sets the goal of the opponent
+0x801A05EC	_GLOBAL__I_RingsGameReferee_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8019FF84 to construct the global objects of the file
+0x801A0D74	DeleteMessages__19CTextMessageHandlerFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; deletes the messages
+0x801A0F64	LoadButtons__19CTextMessageHandlerFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; loads the pictures of the buttons
+0x801A2C04	DeleteButtons__19CTextMessageHandlerFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; deletes the pictures of the buttons
+0x801ABF44	KeepOutOfWalls__13CJinxedCameraFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; moves the camera in front of a wall between it and its actor
+0x801AC044	__sinit_JinxedCamera_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801AC6D0	SetLookatYBlendOverride__13CJinxedCameraFf	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; calls the method of the same name of the follow behaviour
+0x801ACC84	SetFollowBattleDistance__13CJinxedCameraFf	INFERRED	low	2026-12-26	class is in the PS2 build, the method name is ours; sets a field of the follow behaviour; called by the battle camera
+0x801ACCFC	__dl__13CJinxedCameraFPv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; the counterpart of operator new before it; the destructor calls it
+0x801ACD28	_GLOBAL__I_JinxedCamera_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801AC044 to construct the global objects of the file
+0x801ACD54	_GLOBAL__D_JinxedCamera_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801AC044 to destroy the global objects of the file
+0x801AFC18	__sinit_Mummy_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801B0C40	_GLOBAL__I_Mummy_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801AFC18 to construct the global objects of the file
+0x801B3204	__sinit_Sumo_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801B5D30	_GLOBAL__I_Sumo_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801B3204 to construct the global objects of the file
+0x801B5D5C	_GLOBAL__D_Sumo_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801B3204 to destroy the global objects of the file
+0x801BCA50	__sinit_Yabu_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801C1158	_GLOBAL__I_Yabu_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801BCA50 to construct the global objects of the file
+0x801C1184	_GLOBAL__D_Yabu_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801BCA50 to destroy the global objects of the file
+0x801C204C	__sinit_BlastBug_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801C27C8	_GLOBAL__I_BlastBug_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801C204C to construct the global objects of the file
+0x801C75D8	NavigateToTarget__9CCreatureFv	PS2	high	2026-12-26	MoveTowardsTarget calls it; picks the next node to the target; same size
+0x801C7760	HowWellPlayerIsSeen__9CCreatureFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; tells whether the creature sees the player, by distance, angle and sneaking
+0x801CC948	__sinit_Creature_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801CC9C4	IncreaseScale__9CCreatureCFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; returns the scale of the view distance and angle
+0x801CCAB4	DetectAndTargetPlayer__9CCreatureFR6CActor	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; runs the method of the same name as a task
+0x801CCB04	DetectPlayerAttack__9CCreatureFR6CActor	PS2	high	2026-12-26	runs the method of the same name as a task; same place
+0x801CD7E8	HasReachablePlayer__9CCreatureFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; tells whether the player can be reached
+0x801CF880	Generator__9CCreatureCFv	PS2	high	2026-12-26	returns the generator; SetGenerator stands next to it
+0x801CF9AC	IsNearStart__9CCreatureCFf	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; tells whether the creature is within a distance of its start
+0x801CFA1C	_GLOBAL__I_Creature_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801CC948 to construct the global objects of the file
+0x801D12C8	__sinit_Flopper_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801D1B5C	_GLOBAL__I_Flopper_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801D12C8 to construct the global objects of the file
+0x801D2A14	__sinit_Flymbee_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801D325C	_GLOBAL__I_Flymbee_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801D2A14 to construct the global objects of the file
+0x801D5494	__sinit_HobbleTrod_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801D59C0	_GLOBAL__I_HobbleTrod_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801D5494 to construct the global objects of the file
+0x801D68E8	__sinit_Krunk_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801D6DAC	_GLOBAL__I_Krunk_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801D68E8 to construct the global objects of the file
+0x801D7314	__sinit_Podling_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801D7720	_GLOBAL__I_Podling_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801D7314 to construct the global objects of the file
+0x801D9D84	__sinit_Rex_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801DA3B8	_GLOBAL__I_Rex_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801D9D84 to construct the global objects of the file
+0x801DB414	__sinit_ShadowCreep_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801DC458	_GLOBAL__I_ShadowCreep_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801DB414 to construct the global objects of the file
+0x801DF92C	__sinit_Sliph_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801E0918	_GLOBAL__I_Sliph_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801DF92C to construct the global objects of the file
+0x801E13B0	__sinit_TikTok_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801E1798	_GLOBAL__I_TikTok_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801E13B0 to construct the global objects of the file
+0x801E25F4	__sinit_Whisper_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801E31EC	_GLOBAL__I_Whisper_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801E25F4 to construct the global objects of the file
+0x801E3794	__sinit_YabuGuard_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801E4174	_GLOBAL__I_YabuGuard_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801E3794 to construct the global objects of the file
+0x801E51F4	__sinit_PlayerLineMonitor_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801E5524	_GLOBAL__I_PlayerLineMonitor_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801E51F4 to construct the global objects of the file
+0x801E5810	__sinit_PlayerProximityMonitor_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801E5AF4	_GLOBAL__I_PlayerProximityMonitor_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801E5810 to construct the global objects of the file
+0x801E65D8	__sinit_WindShip_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801E66EC	_GLOBAL__I_WindShip_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801E65D8 to construct the global objects of the file
+0x801E92B8	__sinit_WallClimber_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801E94B4	__ct__12CWallClimberFPC6CLevelfiUiUcffff	PS2	high	2026-12-26	the arguments are the same (floats and integers use other registers); InitializeWallClimbers calls it
+0x801E96EC	_GLOBAL__I_WallClimber_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801E92B8 to construct the global objects of the file
+0x801EA1A4	Move__12CShimmyProbeFif	PS2	high	2026-12-26	moves one hand along the ledge and calls Reestablish; same place
+0x801EAE7C	EstablishHandPositions__12CShimmyProbeFRC7vector3RC7vector3	PS2	high	2026-12-26	sets both hands and calls Reestablish; GrabLedge calls it; same place
+0x801EB87C	__sinit_ClimberProbe_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801EB8FC	_GLOBAL__I_ClimberProbe_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801EB87C to construct the global objects of the file
+0x801EF3EC	__sinit_PlayerClimb_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801EF80C	_GLOBAL__I_PlayerClimb_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801EF3EC to construct the global objects of the file
+0x801F01FC	__sinit_FallAwayGameAI_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801F039C	ForgetPlatforms__Q28MiniGame15CFallAwayGameAIFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; clears the platforms that the opponent remembers
+0x801F04F8	Reset__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; clears the state
+0x801F050C	_GLOBAL__I_FallAwayGameAI_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801F01FC to construct the global objects of the file
+0x801F0538	GetUpFromStun__Q28MiniGame17CJinxedMiniGameAIFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; gets up after a while by pressing two buttons
+0x801F0634	__sinit_JinxedMiniGameAI_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801F0798	HandleDamage__Q28MiniGame17CJinxedMiniGameAIFP6CActor	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; calls the method of the same name of the state
+0x801F07E0	HandleSuccessfulAttack__Q28MiniGame17CJinxedMiniGameAIFP13CPlayerObject	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; calls the method of the same name of the state
+0x801F0828	HandleCollision__Q28MiniGame17CJinxedMiniGameAIFP6CActor	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; calls the method of the same name of the state
+0x801F08AC	_GLOBAL__I_JinxedMiniGameAI_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801F0634 to construct the global objects of the file
+0x801F0E10	__sinit_RingsGameAI_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x801F0F4C	__ct__Q38MiniGame12CRingsGameAI13CStateCollectFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; constructor in the source, exact
+0x801F10A8	_GLOBAL__I_RingsGameAI_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x801F0E10 to construct the global objects of the file
+0x801F467C	GetPictureSize__15CSnapshotEffectFPiPi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; gives 640 and 480
+0x801F5930	FrameStore_Construct__FPv	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F59DC	FrameStore_Release__FPv	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F5AEC	FrameStore_ReleaseAux__FPv	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F5BC8	FrameStore_AllocateColor__FPv	INFERRED	high	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F5D8C	FrameStore_AllocateDepth__FPv	INFERRED	high	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F5EE4	FrameStore_AllocateAlphaMask__FPv	INFERRED	high	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F603C	FrameStore_ReallocateAux__FPviiii	INFERRED	high	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6370	FrameStore_AllocateAuxColor__FPv	INFERRED	high	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6594	FrameStore_AllocateAuxDepth__FPv	INFERRED	high	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F66C8	FrameStore_CopyScreen__FPvPvPvPviiiiiii	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6988	FrameStore_Capture__FPviiiii	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6B88	FrameStore_CaptureAux__FPviiii	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6D08	FrameStore_Create__Fv	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6D4C	FrameStore_AddUser__FPv	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6D5C	FrameStore_AddAuxUser__FPv	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6D6C	FrameTexture_Destroy__FPvi	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6DA4	FrameStore_HandleFailure__FPv	INFERRED	medium	2026-12-26	our name, prefix of the source; the store for pictures of the screen, the class is unknown
+0x801F6F68	PreRender__23CPS2PortalManagerHelperFR7CCamera	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; slot 2; our source has the name
+0x801F7658	PreProcessEnd__10CPS2PortalFR7CCameraUc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; empty; the same slot
+0x801F765C	PostPostProcess__10CPS2PortalFUc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; empty; the same slot
+0x801F76FC	PreRenderEnd__23CPS2PortalManagerHelperFR7CCamera	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; slot 3; our source has the name
+0x801F7BA0	LoadViewMatrix__FRC7matrix4i	INFERRED	medium	2026-12-26	our name, describes what the code does; loads the matrix from the world to the view
+0x801F8138	RenderParticleList__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does; draws a chain of particles; called by RenderParticleTable
+0x801F856C	__dt__Q219CStaticMeshResource11OctTreeNodeFv	PS2	high	2026-12-26	deletes its eight children and its lists; same place, Destroy of the resource uses it
+0x801F8798	DeleteNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; deletes a node and all below it
+0x801F88FC	LoadVertexGroup__19CStaticMeshResourceFP3IffPv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; reads positions, colours, normals and texture places of one group
+0x801F9028	LoadBucket__19CStaticMeshResourceFP3IffPv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; reads the material, the subspaces, strips and triangles of one bucket
+0x801F9B74	RenderDeferredBucket__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does; draws one bucket; called by RenderDeferredMaterial
+0x801F9E04	RenderBucket__19CStaticMeshResourceFPvRC7matrix4fPCvi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; puts one bucket in the list for the deferred rendering
+0x801FA4E4	InitializeBucket__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does
+0x801FA51C	InitializeSubset__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does
+0x801FA9A0	LoadSwooshViewMatrix__Fv	INFERRED	medium	2026-12-26	our name, describes what the code does; loads the view matrix; called by RenderSwooshTable
+0x801FAC5C	SwooshTextureIsReady__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does; finds and activates the texture of a swoosh, tells whether it is ready
+0x801FAE14	RenderSwooshStrip__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does; sets the blend mode and draws the strip of a swoosh
+0x801FAFF0	RenderSwooshEntry__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does; draws one entry of the table; called by RenderSwooshTable
+0x801FB044	RenderSwooshIfReady__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does; draws a swoosh when its texture is ready
+0x801FB750	RenderWaterSurface__FPv	INFERRED	medium	2026-12-26	our name, describes what the code does; draws the vertices of the water; called by RenderDeferredMaterial
+0x801FC4FC	SetupTevStage__Fiiiiiiifii	INFERRED	low	2026-12-26	our name, describes what the code does; sets up one texture stage for a blend mode
+0x801FEF00	BuildLights__19CPS2MaterialManagerFPvPC7matrix4i	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; puts the lights of the level into the light objects of the graphics chip
+0x801FF44C	ActivateLights__19CPS2MaterialManagerFiPvii	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; loads the light objects into the graphics chip
+0x801FF7B8	GetLightViewMatrix__19CPS2MaterialManagerFPC7matrix4P7matrix4	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the matrix from the model to the view, with mirrored axes for the lights
+0x80200D58	ClearShadowBitmap__17CPS2ShadowManagerFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; draws a black and a grey rectangle over the picture of the shadow
+0x80201000	SetShadowTextureMatrix__17CPS2ShadowManagerFPC7matrix4	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the matrix from the model to the picture of the shadow
+0x802013F8	SetupShadowLight__17CPS2ShadowManagerFv	INFERRED	low	2026-12-26	class is in the PS2 build, the method name is ours; sets up the light of the shadow
+0x80201E30	SetShadowRenderTarget__17CPS2ShadowManagerFv	PS2	high	2026-12-26	slot 9 of the method table, slot 10 of the PS2 table; the slots before and after have the same methods
+0x80201E34	ResetShadowRenderTarget__17CPS2ShadowManagerFv	PS2	high	2026-12-26	slot 10 of the method table, slot 11 of the PS2 table; the slots before and after have the same methods
+0x80203208	SetSkinningFormats__12CDynamicMeshFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; sets the number formats of the graphics quantization registers for the skinning
+0x80203244	SkinOneBone__12CDynamicMeshFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; moves the vertices that have one bone
+0x802034D8	SkinTwoBones__12CDynamicMeshFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; moves the vertices that have two bones
+0x802038C4	SkinThreeBones__12CDynamicMeshFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; moves the vertices that have three bones
+0x80203F88	Render__17DynamicMeshClientCFi	INFERRED	medium	2026-12-26	class and method names are ours; draws one part of the mesh
+0x80204090	SkinVertices__12CDynamicMeshFPv	INFERRED	low	2026-12-26	class is in the PS2 build, the method name is ours; moves the vertices with the bones
+0x8020413C	GetPartMaterial__12CDynamicMeshFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 8; the material of a part
+0x80205900	MPEG_SetAudioTrack__Fi	INFERRED	medium	2026-12-26	our name, describes what the code does; stores the audio track of the film; CPS2StreamingVideoManager::PlatformPlay calls it
+0x802083C8	HasFreeChunk__13CMemoryBucketCFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; is a chunk free in this bucket
+0x8020860C	__ct__9BlockPoolFii	INFERRED	medium	2026-12-26	class and method names are ours; makes a pool of blocks of one size
+0x80208640	__dt__9BlockPoolFv	INFERRED	medium	2026-12-26	class and method names are ours; the counterpart of the constructor
+0x802086A8	Allocate__9BlockPoolFv	INFERRED	medium	2026-12-26	class and method names are ours; takes a block from the pool
+0x802086D0	Allocate__9BlockPoolFPCci	INFERRED	medium	2026-12-26	class and method names are ours; takes a block from the pool, with a text and a line for the heap
+0x802087C0	Free__9BlockPoolFPv	INFERRED	medium	2026-12-26	class and method names are ours; gives a block back
+0x802088D4	TransformBox__FRC7matrix4R7vector3R7vector3	INFERRED	medium	2026-12-26	our name, describes what the code does; the box around a box that a matrix has moved
+0x8020CFC8	__sinit_SimpleAnimations_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x8020D2B8	_GLOBAL__I_SimpleAnimations_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x8020CFC8 to construct the global objects of the file
+0x80214F74	__sinit_FreeFollowCameraBehavior_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: constructs and destroys the global objects of the file
+0x802155AC	_GLOBAL__I_FreeFollowCameraBehavior_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80214F74 to construct the global objects of the file
+0x802155D8	_GLOBAL__D_FreeFollowCameraBehavior_cpp	INFERRED	medium	2026-12-26	start-up code made by the compiler: calls the initialiser 0x80214F74 to destroy the global objects of the file
+0x80216ABC	__ct__11ShadowLightFv	INFERRED	medium	2026-12-26	class and method names are ours; constructor in the source, exact
+0x80218088	RenderPlayerShadow__14CShadowManagerFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; draws the shadows of the first player into the picture of the shadow
+0x80218D28	SetTextureForRender__15CSnapshotEffectFP8x_bitmap	PS2	high	2026-12-26	slot 13 of the method table, slot 14 of the PS2 table, the last one in both; empty
+0x8021922C	GXCallDisplayList	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8021929C	PSMTXMultVec	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x802192F0	PSMTXMultVecSR	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x802193F0	THPVideoDecode	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80219634	__THPSetupBuffers	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80219678	__THPReadFrameHeader	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x802197B4	__THPReadScaneHeader	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x802198D0	__THPReadQuantizationTable	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80219C8C	__THPReadHuffmanTableSpecification	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80219E6C	__THPHuffGenerateSizeTable	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80219F5C	__THPHuffGenerateCodeTable	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80219FC4	__THPHuffGenerateDecoderTables	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8021A180	__THPRestartDefinition	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8021A1D4	__THPPrepBitStream	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8021A420	__THPDecompressYUV	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8021A52C	__THPDecompressiMCURow512x448	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8021BFB4	__THPDecompressiMCURow640x480	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8021DA40	__THPDecompressiMCURowNxN	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8021F4EC	__THPHuffDecodeDCTCompY	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x8021FB68	__THPHuffDecodeDCTCompU	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80220210	__THPHuffDecodeDCTCompV	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x802208B8	THPInit	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80220930	THPAudioDecode	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80220D94	__THPAudioGetNewSample	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80220E24	__THPAudioInitialize	INFERRED	high	2026-12-26	library function of the Dolphin SDK, named by its use and its place among the others; the code agrees
+0x80220E64	push_back__Q25x_std100list<Q25x_std26owner_ptr<13CBufferedFile>,Q25x_std47allocator<Q25x_std26owner_ptr<13CBufferedFile>>>FRCQ25x_std26owner_ptr<13CBufferedFile>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80220EFC	rbegin__Q25x_std100list<Q25x_std26owner_ptr<13CBufferedFile>,Q25x_std47allocator<Q25x_std26owner_ptr<13CBufferedFile>>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80220F0C	push_back__Q25x_std58list<13CAsyncRequest,Q25x_std26allocator<13CAsyncRequest>>FRC13CAsyncRequest	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80220FC0	begin__Q25x_std58list<13CAsyncRequest,Q25x_std26allocator<13CAsyncRequest>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80220FD0	erase__Q25x_std58list<13CAsyncRequest,Q25x_std26allocator<13CAsyncRequest>>FQ35x_std58list<13CAsyncRequest,Q25x_std26allocator<13CAsyncRequest>>8iterator	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80221080	end__Q25x_std58list<13CAsyncRequest,Q25x_std26allocator<13CAsyncRequest>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022108C	empty__Q25x_std58list<13CAsyncRequest,Q25x_std26allocator<13CAsyncRequest>>CFv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022109C	__dt__Q25x_std100list<Q25x_std26owner_ptr<13CBufferedFile>,Q25x_std47allocator<Q25x_std26owner_ptr<13CBufferedFile>>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80221168	__ct__Q25x_std100list<Q25x_std26owner_ptr<13CBufferedFile>,Q25x_std47allocator<Q25x_std26owner_ptr<13CBufferedFile>>>FRCQ25x_std47allocator<Q25x_std26owner_ptr<13CBufferedFile>>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802211A0	__dt__Q25x_std58list<13CAsyncRequest,Q25x_std26allocator<13CAsyncRequest>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022126C	__ct__Q25x_std58list<13CAsyncRequest,Q25x_std26allocator<13CAsyncRequest>>FRCQ25x_std26allocator<13CAsyncRequest>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802212A4	begin__Q25x_std100list<Q25x_std26owner_ptr<13CBufferedFile>,Q25x_std47allocator<Q25x_std26owner_ptr<13CBufferedFile>>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802212B4	end__Q25x_std100list<Q25x_std26owner_ptr<13CBufferedFile>,Q25x_std47allocator<Q25x_std26owner_ptr<13CBufferedFile>>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802212C0	erase__Q25x_std100list<Q25x_std26owner_ptr<13CBufferedFile>,Q25x_std47allocator<Q25x_std26owner_ptr<13CBufferedFile>>>FQ35x_std100list<Q25x_std26owner_ptr<13CBufferedFile>,Q25x_std47allocator<Q25x_std26owner_ptr<13CBufferedFile>>>8iterator	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80221370	SetColumns__7matrix4FRC7vector3RC7vector3RC7vector3	INFERRED	medium	2026-12-26	the class is an argument type in the PS2 build, the method name is ours; sets the three axes of a matrix
+0x802214BC	minimum_int__FRCiRCi	INFERRED	medium	2026-12-26	our name, describes what the code does; the smaller of two numbers, as maximum_unsigned beside it
+0x802214D4	maximum_int__FRCiRCi	INFERRED	medium	2026-12-26	our name, describes what the code does; the larger of two numbers, as maximum_unsigned beside it
+0x80221504	minimum_unsigned__FRCUiRCUi	INFERRED	medium	2026-12-26	our name, describes what the code does; the smaller of two numbers, stands next to maximum_unsigned
+0x802219D0	WaitForCompletion__40TResourceManager<Q25Morph12CMorphStream>FUi	PS2	high	2026-12-26	the same body as WaitForCompletion of the other managers
+0x80222ABC	find<PP6CLevel,P6CLevel>__5x_stdFPP6CLevelPP6CLevelRCP6CLevel	INFERRED	medium	2026-12-26	library function; finds a level in the list of levels
+0x80222C20	fill<Pi,i>__5x_stdFPiPiRCi	INFERRED	medium	2026-12-26	library function; used by the constructor of CGameSettings
+0x80222D50	clear__Q25x_std54vector<10CFileEntry,Q25x_std23allocator<10CFileEntry>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802230E4	front__Q25x_std48list<9CTreeFile,Q25x_std21allocator<9CTreeFile>>Fv	INFERRED	medium	2026-12-26	library function; the first entry; used by the destructor of CTreeFileManager
+0x802230F0	__dt__Q25x_std54vector<10CFileEntry,Q25x_std23allocator<10CFileEntry>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80223204	erase__Q25x_std66vector<16CLookAheadBuffer,Q25x_std29allocator<16CLookAheadBuffer>>FP16CLookAheadBuffer	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802232CC	push_back__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>FRC7TF_FILE	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022339C	rbegin__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022365C	insert__Q25x_std32vector<i,Q25x_std12allocator<i>>FUiUiRCi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80223AE4	reserve__Q25x_std50vector<P8CHistory,Q25x_std21allocator<P8CHistory>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80223C08	LimitTo__13CHistoryValueFi	INFERRED	medium	2026-12-26	class and method names are ours; lowers a value to a limit, tells whether it changed
+0x80223C78	push_back__Q25x_std50vector<P8CHistory,Q25x_std21allocator<P8CHistory>>FRCP8CHistory	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80223F20	erase__Q25x_std112vector<39TResourceHandle<Q25Morph12CMorphStream>,Q25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>>FUiUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80224984	reserve__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802250E0	insert__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FUiUiRCP6CActor	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802256B8	Distance__10CCollisionCFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; returns the distance of the collision
+0x80225A34	__ct__Q25x_std68vector<Q26CLevel9CTaskInfo,Q25x_std30allocator<Q26CLevel9CTaskInfo>>FRCQ25x_std30allocator<Q26CLevel9CTaskInfo>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80225A5C	__dt__Q25x_std68vector<Q26CLevel9CTaskInfo,Q25x_std30allocator<Q26CLevel9CTaskInfo>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80225B54	fill<P17safe_ptr<6CActor>,P6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCP6CActor	INFERRED	medium	2026-12-26	library function; used by CLevel::Reset
+0x80225C54	find<PP11CMicrophone,P11CMicrophone>__5x_stdFPP11CMicrophonePP11CMicrophoneRCP11CMicrophone	INFERRED	medium	2026-12-26	library function; finds a microphone in the list of the level
+0x80225C88	push_back__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>FRCP11CMicrophone	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80225FB4	insert__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FPP6CActorRCP6CActor	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802262E4	find<PUi,Ui>__5x_stdFPUiPUiRCUi	INFERRED	medium	2026-12-26	library function; used with push_back of vector<Ui> by 0x800525D8
+0x80226388	__dt__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80226548	insert__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>FUiUiRCP14CLevelFragment	PS2	high	2026-12-26	library function; same callers
+0x8022695C	pop_back__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802269FC	IsSet__8CPartDefCFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; tests a flag
+0x80226AA8	Clear__18CSpawnParticleVarsFv	INFERRED	medium	2026-12-26	the class is an argument type in the PS2 build, the method name is ours; clears all values
+0x80227640	insert__Q25x_std32vector<i,Q25x_std12allocator<i>>FUiUiPCi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80227E2C	clear__Q25x_std62vector<14CPreCacheEntry,Q25x_std27allocator<14CPreCacheEntry>>Fv	INFERRED	medium	2026-12-26	library function; the method from the code, the element type from its callers
+0x80228648	reserve__Q25x_std84vector<25CReferenceCountedResource,Q25x_std38allocator<25CReferenceCountedResource>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80228798	ReserveResource__27TResourceManager<8x_bitmap>FPCc	PS2	high	2026-12-26	finds or adds the entry for a name
+0x8022897C	LoadFile__27TResourceManager<8x_bitmap>FUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; loads one file
+0x80228FD0	LoadFile__42TResourceManager<Q24Anim15CSkeletonStream>FUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; loads one file
+0x80229300	ReserveResource__40TResourceManager<Q25Morph12CMorphStream>FPCc	PS2	high	2026-12-26	finds or adds the entry for a name
+0x802294E4	LoadFile__40TResourceManager<Q25Morph12CMorphStream>FUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; loads one file
+0x8022A0DC	__dt__Q25x_std62vector<14CPreCacheEntry,Q25x_std27allocator<14CPreCacheEntry>>Fv	INFERRED	medium	2026-12-26	library function; the method from the code, the element type from its callers
+0x8022A13C	__ct__Q25x_std62vector<14CPreCacheEntry,Q25x_std27allocator<14CPreCacheEntry>>FRCQ25x_std27allocator<14CPreCacheEntry>	INFERRED	medium	2026-12-26	library function; the method from the code, the element type from its callers
+0x8022A824	__dt__Q25x_std44vector<P5CLink,Q25x_std18allocator<P5CLink>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022AEF4	pop_back__Q25x_std44vector<P5CLink,Q25x_std18allocator<P5CLink>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022B8E0	ColorToVector__FRC5color	INFERRED	medium	2026-12-26	our name, describes what the code does; the three bytes of a colour as numbers from 0 to 1
+0x8022B978	__dt__30CFullScreenPostEffectLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BB98	__dt__19CActorKindLinkCauseFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 1 of the table
+0x8022DBB4	min<f>__5x_stdFRCfRCf	INFERRED	medium	2026-12-26	library function; the smaller of two floats
+0x8022DBF0	UNREF__FRCPi	INFERRED	medium	2026-12-26	our name, describes what the code does; does nothing with its argument, as the other UNREF functions
+0x8022F07C	copy_texture_stages__FPC16CBaseTextureStagePC16CBaseTextureStageP16CBaseTextureStage	INFERRED	low	2026-12-26	our name, describes what the code does; copies the texture stages of a material
+0x8022F100	__ct__Q25x_std58vector<P11CBaseShader,Q25x_std25allocator<P11CBaseShader>>FRCQ25x_std25allocator<P11CBaseShader>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022F128	__ct__Q25x_std46vector<7matrix4,Q25x_std19allocator<7matrix4>>FRCQ25x_std19allocator<7matrix4>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022F150	__ct__Q25x_std64vector<15CDeferredClient,Q25x_std28allocator<15CDeferredClient>>FRCQ25x_std28allocator<15CDeferredClient>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022F178	pop_back__Q25x_std58vector<P11CBaseShader,Q25x_std25allocator<P11CBaseShader>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022F440	reserve__Q25x_std50vector<P8CNavLink,Q25x_std21allocator<P8CNavLink>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022F564	reserve__Q25x_std50vector<P8CNavNode,Q25x_std21allocator<P8CNavNode>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022F6F8	push_back__Q25x_std50vector<P8CNavNode,Q25x_std21allocator<P8CNavNode>>FRCP8CNavNode	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022F7B8	clear__Q25x_std50vector<P8CNavNode,Q25x_std21allocator<P8CNavNode>>Fv	PS2	medium	2026-12-26	clears the list of the goals (nodes) of CNavData
+0x8022F7F0	__dt__Q25x_std52vector<P9CPathNode,Q25x_std22allocator<P9CPathNode>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022FE48	__ct__Q25x_std52vector<P9CPathNode,Q25x_std22allocator<P9CPathNode>>FRCQ25x_std22allocator<P9CPathNode>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022FE70	pop_back__Q25x_std52vector<P9CPathNode,Q25x_std22allocator<P9CPathNode>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8022FFB0	__dt__Q25x_std60vector<P12CPerformance,Q25x_std26allocator<P12CPerformance>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8023004C	reserve__Q25x_std60vector<P12CPerformance,Q25x_std26allocator<P12CPerformance>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802305F8	__ct__Q25x_std60vector<P12CPerformance,Q25x_std26allocator<P12CPerformance>>FRCQ25x_std26allocator<P12CPerformance>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80230630	push_back__Q25x_std60vector<P12CPerformance,Q25x_std26allocator<P12CPerformance>>FRCP12CPerformance	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802306A0	pop_back__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80230DCC	erase__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>FPPQ215CPostProcessing7CEffect	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802311F8	__ct__Q25x_std74vector<Q27CSounds10CSoundList,Q25x_std33allocator<Q27CSounds10CSoundList>>FRCQ25x_std33allocator<Q27CSounds10CSoundList>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8023128C	__dt__Q25x_std56vector<P10CTextGroup,Q25x_std24allocator<P10CTextGroup>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802314BC	fill<Pc,c>__5x_stdFPcPcRCc	INFERRED	medium	2026-12-26	library function; fills the table of characters
+0x80231504	pop_back__Q25x_std56vector<P10CTextGroup,Q25x_std24allocator<P10CTextGroup>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80231544	ClampToUnit__7vector3Fv	INFERRED	medium	2026-12-26	the class is an argument type in the PS2 build, the method name is ours; limits the three parts to 0 to 1
+0x80231700	Reset__Q218CMemoryUnitManager11CommandInfoFv	INFERRED	low	2026-12-26	class and method names are ours; clears the command of the manager
+0x8023174C	Reset__18CMemoryUnitManagerFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; clears the state; only the constructor calls it
+0x802317CC	deleteFixup__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>FPQ213x_std_private52x_rb_node<Q25x_std31pair<C11CStringHash,P8CPartDef>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80231B84	remove__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>FRPQ213x_std_private52x_rb_node<Q25x_std31pair<C11CStringHash,P8CPartDef>>RPQ213x_std_private52x_rb_node<Q25x_std31pair<C11CStringHash,P8CPartDef>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x8023200C	deleteFixup__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FPQ213x_std_private51x_rb_node<Q25x_std30pair<C11CStringHash,8CEmitDef>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802323C4	remove__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FRPQ213x_std_private51x_rb_node<Q25x_std30pair<C11CStringHash,8CEmitDef>>RPQ213x_std_private51x_rb_node<Q25x_std30pair<C11CStringHash,8CEmitDef>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x8023284C	deleteFixup__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>FPQ213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80232C04	remove__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>FRPQ213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>RPQ213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80232F24	clear__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>Fv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802330B4	insertNode__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>FPQ213x_std_private52x_rb_node<Q25x_std31pair<C11CStringHash,P8CPartDef>>PQ213x_std_private52x_rb_node<Q25x_std31pair<C11CStringHash,P8CPartDef>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x8023348C	insertNode__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FPQ213x_std_private51x_rb_node<Q25x_std30pair<C11CStringHash,8CEmitDef>>PQ213x_std_private51x_rb_node<Q25x_std30pair<C11CStringHash,8CEmitDef>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80233864	insert__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>FQ35x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>8iteratorQ35x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>14const_iteratorQ35x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>14const_iterator	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80233968	insertNode__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>FPQ213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>PQ213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80233D40	__dt__Q213x_std_private52x_rb_node<Q25x_std31pair<C11CStringHash,P8CPartDef>>Fv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80233D68	erase__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>FQ313x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>8iterator	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80233DF4	__dt__Q213x_std_private51x_rb_node<Q25x_std30pair<C11CStringHash,8CEmitDef>>Fv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80233E1C	erase__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FQ313x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>8iterator	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80233F00	erase__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>FQ313x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>8iterator	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80233FA4	end__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>Fv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80233FD4	find_nearest__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>FRC11CStringHashRb	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80234084	allocate_node__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>FUi	INFERRED	medium	2026-12-26	library function of the tree; the method name is ours
+0x802340C4	__ct__Q213x_std_private52x_rb_node<Q25x_std31pair<C11CStringHash,P8CPartDef>>FRCQ25x_std31pair<C11CStringHash,P8CPartDef>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802340F0	make_pair<Q313x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>8iterator,b>__5x_stdFRCQ313x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>8iteratorRCb	INFERRED	medium	2026-12-26	library function of the tree; the types from its callers
+0x80234110	find_nearest__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FRC11CStringHashRb	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802341C0	allocate_node__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FUi	INFERRED	medium	2026-12-26	library function of the tree; the method name is ours
+0x80234200	__ct__Q213x_std_private51x_rb_node<Q25x_std30pair<C11CStringHash,8CEmitDef>>FRCQ25x_std30pair<C11CStringHash,8CEmitDef>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80234278	make_pair<Q313x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>8iterator,b>__5x_stdFRCQ313x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>8iteratorRCb	INFERRED	medium	2026-12-26	library function of the tree; the types from its callers
+0x80234544	__ct__Q25x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>FRCQ25x_std19less<11CStringHash>RCQ25x_std21allocator<P8CPartDef>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802345DC	__ct__Q25x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FRCQ25x_std19less<11CStringHash>RCQ25x_std20allocator<8CEmitDef>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80234674	__ct__Q25x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>FRCQ25x_std19less<11CStringHash>RCQ25x_std19allocator<7CEffect>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80234780	find__Q213x_std_private229x_tree<11CStringHash,Q25x_std30pair<C11CStringHash,8CEmitDef>,Q35x_std89map<11CStringHash,8CEmitDef,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std20allocator<8CEmitDef>>FRC11CStringHash	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80234880	IsSet__8CEmitDefCFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; tests a flag
+0x80234898	deleteFixup__Q213x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>FPQ213x_std_private43x_rb_node<Q25x_std22pair<C11CStringHash,i>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80234C50	remove__Q213x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>FRPQ213x_std_private43x_rb_node<Q25x_std22pair<C11CStringHash,i>>RPQ213x_std_private43x_rb_node<Q25x_std22pair<C11CStringHash,i>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802350D8	deleteFixup__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>FPQ213x_std_private53x_rb_node<Q25x_std32pair<C11CStringHash,P9CGeometry>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80235490	remove__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>FRPQ213x_std_private53x_rb_node<Q25x_std32pair<C11CStringHash,P9CGeometry>>RPQ213x_std_private53x_rb_node<Q25x_std32pair<C11CStringHash,P9CGeometry>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80235918	insertNode__Q213x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>FPQ213x_std_private43x_rb_node<Q25x_std22pair<C11CStringHash,i>>PQ213x_std_private43x_rb_node<Q25x_std22pair<C11CStringHash,i>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80235CF0	insertNode__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>FPQ213x_std_private53x_rb_node<Q25x_std32pair<C11CStringHash,P9CGeometry>>PQ213x_std_private53x_rb_node<Q25x_std32pair<C11CStringHash,P9CGeometry>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802360C8	find__Q213x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>CFRC11CStringHash	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x8023614C	SetFlag__8CPartDefFii	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; sets or clears a flag
+0x80236174	SetFlag__8CEmitDefFii	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; sets or clears a flag
+0x8023619C	__dt__Q213x_std_private43x_rb_node<Q25x_std22pair<C11CStringHash,i>>Fv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802361C4	__dt__Q213x_std_private53x_rb_node<Q25x_std32pair<C11CStringHash,P9CGeometry>>Fv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802361EC	erase__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>FQ313x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>8iterator	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80236290	end__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>Fv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802362A8	find_nearest__Q213x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>FRC11CStringHashRb	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80236358	allocate_node__Q213x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>FUi	INFERRED	medium	2026-12-26	library function of the tree; the method name is ours
+0x80236398	__ct__Q213x_std_private43x_rb_node<Q25x_std22pair<C11CStringHash,i>>FRCQ25x_std22pair<C11CStringHash,i>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802363C4	make_pair<Q313x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>8iterator,b>__5x_stdFRCQ313x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>8iteratorRCb	INFERRED	medium	2026-12-26	library function of the tree; the types from its callers
+0x802363E4	find__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>FRC11CStringHash	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80236458	find_nearest__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>FRC11CStringHashRb	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80236508	allocate_node__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>FUi	INFERRED	medium	2026-12-26	library function of the tree; the method name is ours
+0x80236548	__ct__Q213x_std_private53x_rb_node<Q25x_std32pair<C11CStringHash,P9CGeometry>>FRCQ25x_std32pair<C11CStringHash,P9CGeometry>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80236574	make_pair<Q313x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>8iterator,b>__5x_stdFRCQ313x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>8iteratorRCb	INFERRED	medium	2026-12-26	library function of the tree; the types from its callers
+0x80236594	end__Q213x_std_private197x_tree<11CStringHash,Q25x_std22pair<C11CStringHash,i>,Q35x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>CFv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802365C8	__ct__Q25x_std73map<11CStringHash,i,Q25x_std19less<11CStringHash>,Q25x_std12allocator<i>>FRCQ25x_std19less<11CStringHash>RCQ25x_std12allocator<i>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80236660	__ct__Q25x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>FRCQ25x_std19less<11CStringHash>RCQ25x_std22allocator<P9CGeometry>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802367A8	pop_back__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8023681C	push_front__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>FRC7matrix4	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80236944	begin__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80236954	end__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80236960	push_back__Q25x_std30list<i,Q25x_std12allocator<i>>FRCi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80236CBC	insert__Q25x_std64vector<15CRenderParticle,Q25x_std28allocator<15CRenderParticle>>FUiUiRC15CRenderParticle	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802372A8	resize__Q25x_std64vector<15CRenderParticle,Q25x_std28allocator<15CRenderParticle>>FUi15CRenderParticle	PS2	high	2026-12-26	library function; same callers
+0x80237330	reserve__Q25x_std110vector<Q220CRenderParticleTable14IndexTableType,Q25x_std51allocator<Q220CRenderParticleTable14IndexTableType>>FUi	INFERRED	medium	2026-12-26	library function; the method from the code, the element type from its callers
+0x80238244	deleteFixup__Q213x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>FPQ213x_std_private38x_rb_node<Q25x_std17pair<CP6CLevel,i>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x802385FC	remove__Q213x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>FRPQ213x_std_private38x_rb_node<Q25x_std17pair<CP6CLevel,i>>RPQ213x_std_private38x_rb_node<Q25x_std17pair<CP6CLevel,i>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80238A84	insertNode__Q213x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>FPQ213x_std_private38x_rb_node<Q25x_std17pair<CP6CLevel,i>>PQ213x_std_private38x_rb_node<Q25x_std17pair<CP6CLevel,i>>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80238E5C	__dt__Q213x_std_private38x_rb_node<Q25x_std17pair<CP6CLevel,i>>Fv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80238E84	__ct__Q25x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>FRCQ25x_std14less<P6CLevel>RCQ25x_std12allocator<i>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80238F38	push_front__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>FRCP17CSwooshDefinition	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80238FC8	find__Q213x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>FRCP6CLevel	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x8023903C	end__Q213x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>Fv	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80239054	find_nearest__Q213x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>FRCP6CLevelRb	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80239104	__ct__Q213x_std_private38x_rb_node<Q25x_std17pair<CP6CLevel,i>>FRCQ25x_std17pair<CP6CLevel,i>	PS2	high	2026-12-26	library function of the tree; the method from the code, the types from its callers
+0x80239130	make_pair<Q313x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>8iterator,b>__5x_stdFRCQ313x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>8iteratorRCb	INFERRED	medium	2026-12-26	library function of the tree; the types from its callers
+0x802398E4	clear__Q25x_std84vector<25CReferenceCountedResource,Q25x_std38allocator<25CReferenceCountedResource>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80239928	__ct__42TResourceManager<Q24Anim15CSkeletonStream>FR14CMemoryManagerUiPFPCvUiPv_v	PS2	high	2026-12-26	the constructor of CAnimationResourceManager calls it
+0x80239DF8	pop_back__Q25x_std32list<Ui,Q25x_std13allocator<Ui>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80239E6C	push_back__Q25x_std32list<Ui,Q25x_std13allocator<Ui>>FRCUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8023A888	LoadFile__38TResourceManager<18CGeometryResources>FUiPCc	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; slot 6 of the table; loads one file
+0x8023B31C	__dt__17CAuxMemoryManagerFv	INFERRED	medium	2026-12-26	class and method names are ours; the destructor of the class above CMainHeapAuxMemoryManager, whose table has only pure virtual functions and the two copies
+0x8023B374	CopyIn__17CAuxMemoryManagerFPvPCvi	INFERRED	low	2026-12-26	class and method names are ours; slot 8 of the table lbl_802AA7F0
+0x8023B3A0	CopyOut__17CAuxMemoryManagerFPvPCvi	INFERRED	low	2026-12-26	class and method names are ours; slot 9 of the table lbl_802AA7F0
+0x8023B3CC	__dt__25CMainHeapAuxMemoryManagerFv	INFERRED	low	2026-12-26	class and method names are ours; slot 1 of the table lbl_802AA7F0
+0x8023B468	FreeMemory__25CMainHeapAuxMemoryManagerFUi	INFERRED	medium	2026-12-26	class and method names are ours; slot 3 of the table lbl_802AA7F0, FreeMemory of CMemoryManager
+0x8023B48C	Defragment__25CMainHeapAuxMemoryManagerFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 4 of the table lbl_802AA7F0, Defragment of CMemoryManager
+0x8023B494	LookUp__25CMainHeapAuxMemoryManagerCFUi	INFERRED	medium	2026-12-26	class and method names are ours; slot 5 of the table lbl_802AA7F0, LookUp of CMemoryManager
+0x8023B49C	Report__25CMainHeapAuxMemoryManagerCFv	INFERRED	medium	2026-12-26	class and method names are ours; slot 6 of the table lbl_802AA7F0, Report of CMemoryManager
+0x8023B4C8	AllocateMemory__25CMainHeapAuxMemoryManagerFUiPCci	INFERRED	medium	2026-12-26	class and method names are ours; slot 2 of the table lbl_802AA7F0, AllocateMemory of CMemoryManager
+0x8023B54C	TryAllocateMemory__25CMainHeapAuxMemoryManagerFUiPCci	INFERRED	low	2026-12-26	class and method names are ours; slot 7 of the table lbl_802AA7F0; allocates or gives up
+0x8023B660	x_clear__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv	PS2	high	2026-12-26	empties the stack of handles; the destructors of the memory managers call it
+0x8023B878	UNREF__FRCPv	INFERRED	high	2026-12-26	our name, describes what the code does; does nothing with its argument, as the other UNREF functions
+0x8023BE10	__dt__Q25Morph12CMorphStreamFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; slot 1 of the table lbl_802AA9C8; frees the arrays of the stream
+0x8023BEDC	__ct__11MorphPtr<i>Fv	PS2	medium	2026-12-26	clears the pointer; which of the two types stands first follows the order of the PS2 build
+0x8023BEE8	__ct__12MorphPtr<Uc>Fv	PS2	medium	2026-12-26	clears the pointer; which of the two types stands first follows the order of the PS2 build
+0x8023BFB8	__dt__11MorphPtr<i>Fv	PS2	medium	2026-12-26	frees the array; which of the two types stands first follows the order of the PS2 build
+0x8023C004	__dt__12MorphPtr<Uc>Fv	PS2	medium	2026-12-26	frees the array; which of the two types stands first follows the order of the PS2 build
+0x8023E4CC	insert__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FUiUiRC25CAnimationStreamFileNames	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8023F010	find<P17safe_ptr<6CActor>,P6CActor>__5x_stdFP17safe_ptr<6CActor>P17safe_ptr<6CActor>RCP6CActor	INFERRED	medium	2026-12-26	library function; finds an actor in a list of links
+0x8023F274	__ct__7fcolor3F5color	INFERRED	medium	2026-12-26	the class is an argument type in the PS2 build, the method name is ours; the three bytes of a colour as numbers from 0 to 1
+0x8023FBA8	erase__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>FUiUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8023FCF0	clear__Q25x_std72vector<19CAnimationVariation,Q25x_std32allocator<19CAnimationVariation>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8023FD28	erase__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>FUiUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8023FE54	__dt__Q25x_std66vector<P15CAnimationLinks,Q25x_std29allocator<P15CAnimationLinks>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802407BC	reserve__Q25x_std72vector<19CAnimationVariation,Q25x_std32allocator<19CAnimationVariation>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80241784	__ct__Q25x_std104vector<PQ214CActorTypeInfo16CModeInformation,Q25x_std48allocator<PQ214CActorTypeInfo16CModeInformation>>FRCQ25x_std48allocator<PQ214CActorTypeInfo16CModeInformation>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802417AC	__ct__Q25x_std94vector<PQ214CActorTypeInfo11CTransition,Q25x_std43allocator<PQ214CActorTypeInfo11CTransition>>FRCQ25x_std43allocator<PQ214CActorTypeInfo11CTransition>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802417D4	__ct__Q25x_std82vector<PQ214CActorTypeInfo6CMorph,Q25x_std37allocator<PQ214CActorTypeInfo6CMorph>>FRCQ25x_std37allocator<PQ214CActorTypeInfo6CMorph>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802417FC	__ct__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>FRCQ25x_std39allocator<Q214CCollisionPart9CPartInfo>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802418D8	__dt__Q25x_std72vector<19CAnimationVariation,Q25x_std32allocator<19CAnimationVariation>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80241944	pop_back__Q25x_std82vector<PQ214CActorTypeInfo6CMorph,Q25x_std37allocator<PQ214CActorTypeInfo6CMorph>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80241954	pop_back__Q25x_std104vector<PQ214CActorTypeInfo16CModeInformation,Q25x_std48allocator<PQ214CActorTypeInfo16CModeInformation>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802419F0	pop_back__Q25x_std94vector<PQ214CActorTypeInfo11CTransition,Q25x_std43allocator<PQ214CActorTypeInfo11CTransition>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80241A00	pop_back__Q25x_std66vector<P15CAnimationLinks,Q25x_std29allocator<P15CAnimationLinks>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80241B38	erase__Q25x_std48vector<PC6CLevel,Q25x_std20allocator<PC6CLevel>>FPPC6CLevel	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80241C4C	push_back__Q25x_std72vector<19CAnimationVariation,Q25x_std32allocator<19CAnimationVariation>>FRC19CAnimationVariation	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802424D8	insert__Q25x_std32vector<b,Q25x_std12allocator<b>>FUiUiRCb	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802428C4	fill<Pb,b>__5x_stdFPbPbRCb	INFERRED	medium	2026-12-26	library function; used by GetPointLightsNearPoint
+0x80242AE8	reserve__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80242C60	insert__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>FUiUiPCQ310CLightning7CBranch11CBranchNode	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80243870	for_each<Q35x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>8iterator,PFRQ210CLightning7CBranch_v>__5x_stdFQ35x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>8iteratorQ35x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>8iteratorPFRQ210CLightning7CBranch_v	INFERRED	medium	2026-12-26	library function; calls a function for each branch
+0x802438DC	find_if<Q35x_std54list<P10CLightning,Q25x_std24allocator<P10CLightning>>8iterator,Q210CLightning9CConnects>__5x_stdFQ35x_std54list<P10CLightning,Q25x_std24allocator<P10CLightning>>8iteratorQ35x_std54list<P10CLightning,Q25x_std24allocator<P10CLightning>>8iteratorQ210CLightning9CConnects	INFERRED	medium	2026-12-26	library function; finds the lightning that starts or ends at an actor
+0x80243C80	Erase__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>FPC6CActor	PS2	high	2026-12-26	takes the entry of an actor out
+0x80243D6C	__dt__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802440F4	assign__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUiRC10SortObject	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80244404	clear__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802444DC	__ct__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUiRC10SortObjectRCQ25x_std23allocator<10SortObject>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80244CB4	__dt__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80245260	find<PP7CWidget,P7CWidget>__5x_stdFPP7CWidgetPP7CWidgetRCP7CWidget	INFERRED	medium	2026-12-26	library function; finds a widget in a list
+0x802454E8	DefaultFont__12CFontManagerFv	INFERRED	low	2026-12-26	class and method names are ours; returns the default font
+0x802454F4	Set__7vector2Fff	INFERRED	medium	2026-12-26	the class is an argument type in the PS2 build, the method name is ours; sets both parts
+0x802455A8	SetMatrix__10quaternionFRC7matrix4	INFERRED	medium	2026-12-26	the class is an argument type in the PS2 build, the method name is ours; the rotation of a matrix
+0x80245818	Normalize__10quaternionFv	INFERRED	medium	2026-12-26	the class is an argument type in the PS2 build, the method name is ours; scales the quaternion to the length 1
+0x802458B4	__ct__29AnimPtr<Q24Anim11CQuaternion>Fv	PS2	medium	2026-12-26	stands before the destructor of the same type
+0x80245974	__ct__11AnimPtr<Uc>Fv	PS2	medium	2026-12-26	stands before the destructor of the same type
+0x80245B58	__dt__Q25x_std32vector<s,Q25x_std12allocator<s>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80245BF4	ReadS16__12CBitInStreamFi	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; reads some bits, lowest first; DecompressS16 calls it
+0x80245D2C	__ct__Q25x_std32vector<s,Q25x_std12allocator<s>>FRCQ25x_std12allocator<s>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80245E58	IsLoaded__38TResourceManager<18CGeometryResources>CFUi	PS2	high	2026-12-26	tells whether the entry is ready
+0x80246160	IsLoaded__42TResourceManager<Q24Anim15CSkeletonStream>CFUi	PS2	high	2026-12-26	tells whether the entry is ready
+0x80246228	clear__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802473E8	__ct__Q25x_std108vector<Q214CBlendedCamera19CCameraBlendedPoint,Q25x_std50allocator<Q214CBlendedCamera19CCameraBlendedPoint>>FRCQ25x_std50allocator<Q214CBlendedCamera19CCameraBlendedPoint>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802477E8	__ct__37COneWayOctree<20CCollisionOctreeNode>Fv	PS2	high	2026-12-26	SetBounds and the loader call it; clears the eight children
+0x80247928	DeleteChildren__37COneWayOctree<20CCollisionOctreeNode>Fv	PS2	high	2026-12-26	deletes the eight children
+0x80247998	__ct__20CCollisionOctreeNodeFv	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; the constructor of the octree calls it for its node
+0x80248020	insert__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FUiUiRCUc	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80248504	clear__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80248BD8	__dt__34CNamedTypedItemSearchTree<6CActor>Fv	PS2	high	2026-12-26	calls the destructor of its base class; the destructor of CActorTree calls it
+0x80248E74	pop_back__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80249334	InitializeSimpleParticle__11CEmitSimpleFP15CSimpleParticleP8CPartDeffiPC7matrix4	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; starts one particle; EmitOne calls it
+0x8024B818	SetupBitmap__8x_bitmapFiiiiPvPvii	INFERRED	medium	2026-12-26	class is in the PS2 build, the method name is ours; overload with fewer arguments; BuildMips calls it
+0x8024CB50	erase__Q25x_std66vector<16ItemInstancePair,Q25x_std29allocator<16ItemInstancePair>>FP16ItemInstancePair	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8024E92C	erase__Q25x_std54vector<10SampleInfo,Q25x_std23allocator<10SampleInfo>>FP10SampleInfo	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8024EAC8	reserve__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8024ECD8	reserve__Q25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8024EF44	push_back__Q25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>FRCPFv_v	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x8024FB5C	copy<PCQ29CPowerBar5CGain,PQ29CPowerBar5CGain>__5x_stdFPCQ29CPowerBar5CGainPCQ29CPowerBar5CGainPQ29CPowerBar5CGain	INFERRED	medium	2026-12-26	library function; copies gains of the power bar
+0x8024FB8C	copy_backward<PCQ29CPowerBar5CGain,PQ29CPowerBar5CGain>__5x_stdFPCQ29CPowerBar5CGainPCQ29CPowerBar5CGainPQ29CPowerBar5CGain	INFERRED	medium	2026-12-26	library function; copies gains of the power bar from the end
+0x802505B0	reserve__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80250810	push_back__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FRC23CPlayerAttackDamageInfo	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802509C0	insert__Q25x_std204vector<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus,Q25x_std98allocator<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus>>FUiUiRCQ268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus	PS2	high	2026-12-26	library function; called by resize of the same type
+0x80250DE0	resize__Q25x_std204vector<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus,Q25x_std98allocator<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus>>FUiQ268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus	PS2	high	2026-12-26	library function; used by the constructor of the joystick handler of the player
+0x80251558	__ct__17CPlayerParametersFv	INFERRED	medium	2026-12-26	class and method names are ours; calls the constructors of all groups of parameters
+0x80251670	__ct__12CPlayerClimbFv	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; constructor in the source; the constructor of the player calls it
+0x802516EC	NormalizeOrXAxis__FRC7vector3	INFERRED	medium	2026-12-26	our name, describes what the code does; the unit vector, or the x axis for a very short one
+0x80251878	__ct__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>Fv	PS2	high	2026-12-26	the constructor of the player calls it
+0x80251C3C	erase__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>FPQ211CBaseVexxAI14AIPlayerAction	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80251CE8	clear__Q25x_std104vector<Q213CPlayerObject18PendingButtonPress,Q25x_std48allocator<Q213CPlayerObject18PendingButtonPress>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80251D20	Reset__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>Fv	PS2	high	2026-12-26	clears the states of the actions
+0x80251FCC	reserve__Q25x_std92vector<Q214CRecentVictims11CVictimInfo,Q25x_std42allocator<Q214CRecentVictims11CVictimInfo>>FUi	INFERRED	medium	2026-12-26	library function; the method from the code, the element type from its callers
+0x80252150	__ct__Q25x_std92vector<Q214CRecentVictims11CVictimInfo,Q25x_std42allocator<Q214CRecentVictims11CVictimInfo>>FRCQ25x_std42allocator<Q214CRecentVictims11CVictimInfo>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802524CC	__ct__Q211CBaseVexxAI14AIPlayerActionFif	INFERRED	medium	2026-12-26	the class is an argument type in the PS2 build, the method name is ours; an action and its time; seven callers make lists of actions with it
+0x802524F0	push_back__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>FRCQ211CBaseVexxAI14AIPlayerAction	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80252660	__dt__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80253248	fill<PP6CActor,P6CActor>__5x_stdFPP6CActorPP6CActorRCP6CActor	INFERRED	medium	2026-12-26	library function; used by the constructor of CRingsGameReferee
+0x8025377C	insert__Q25x_std182vector<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus,Q25x_std87allocator<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus>>FUiUiRCQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus	PS2	high	2026-12-26	library function; called by resize of the same type
+0x80253B9C	resize__Q25x_std182vector<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus,Q25x_std87allocator<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus>>FUiQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus	PS2	high	2026-12-26	library function; used by the constructor of the joystick handler of the camera
+0x80253C18	UpdateObject__57CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>CFP13CJinxedCamera	PS2	high	2026-12-26	calls the handler of the camera
+0x80253ECC	Update__57CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>FfP13CJinxedCamera	PS2	high	2026-12-26	reads the joystick for the camera
+0x802549C0	reserve__Q25x_std96vector<Q25x_std23pair<P6CActor,P6CActor>,Q25x_std44allocator<Q25x_std23pair<P6CActor,P6CActor>>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80254AEC	assign__Q25x_std96vector<Q25x_std23pair<P6CActor,P6CActor>,Q25x_std44allocator<Q25x_std23pair<P6CActor,P6CActor>>>FUiRCQ25x_std23pair<P6CActor,P6CActor>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80254C58	Reset__13CRandomPeriodFv	INFERRED	medium	2026-12-26	class and method names are ours; chooses a new random time
+0x80254CC8	__ct__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>FRCQ25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80254E00	__ct__Q25x_std96vector<Q25x_std23pair<P6CActor,P6CActor>,Q25x_std44allocator<Q25x_std23pair<P6CActor,P6CActor>>>FUiRCQ25x_std23pair<P6CActor,P6CActor>RCQ25x_std44allocator<Q25x_std23pair<P6CActor,P6CActor>>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80254E48	find<PQ25x_std23pair<P6CActor,P6CActor>,Q25x_std23pair<P6CActor,P6CActor>>__5x_stdFPQ25x_std23pair<P6CActor,P6CActor>PQ25x_std23pair<P6CActor,P6CActor>RCQ25x_std23pair<P6CActor,P6CActor>	INFERRED	medium	2026-12-26	library function; finds a pair of actors
+0x80254E9C	__dt__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x80255BF4	assign__Q25x_std32vector<i,Q25x_std12allocator<i>>FUiRCi	INFERRED	medium	2026-12-26	library function; the method from the code, the element type from its callers
+0x80255CBC	__ct__Q25x_std32vector<i,Q25x_std12allocator<i>>FUiRCiRCQ25x_std12allocator<i>	INFERRED	medium	2026-12-26	library function; the method from the code, the element type from its callers
+0x802564B0	reserve__Q25x_std106vector<PQ217CSimpleAnimations14CAnimationInfo,Q25x_std49allocator<PQ217CSimpleAnimations14CAnimationInfo>>FUi	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802565D4	__ct__Q25x_std106vector<PQ217CSimpleAnimations14CAnimationInfo,Q25x_std49allocator<PQ217CSimpleAnimations14CAnimationInfo>>FRCQ25x_std49allocator<PQ217CSimpleAnimations14CAnimationInfo>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
+0x802568A8	push_back__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>FRCQ25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>	PS2	high	2026-12-26	library function; the method and the type of its callers and of our source
