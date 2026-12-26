@@ -1,21 +1,30 @@
 file	evidence	ps2_start	gc_start	gc_end	units	functions	action	mps_float	our_units
-VexxTextMessage.cpp	class	0x19d140	0x800032a0	0x801a330c	24	72	join	18 either, 5 needs, 1 refuses	sn_console_write.cpp sn_debugger_stub.cpp sn_heap_grow.cpp fn_801a1028.cpp fn_801a18cc.cpp cvexxtextmessage_render.cpp ...
-PS2_Engine.cpp	PS2	0x340c20	0x800049f8	0x800144d8	6	102	join	5 needs, 1 either	GC_Engine.cpp GC_Font.cpp GC_Input.cpp GC_MemoryCard.cpp GC_Video.cpp engine_states.cpp
-PS2MemoryUnitManager.cpp	platform	0x346780	0x80009f5c	0x8000acd4	1	47	rename	1 either	GC_MemoryUnit.cpp
-PS2_VRAM.cpp	PS2	0x34be20	0x8000caa4	0x8013b9a8	24	103	join	24 either	GC_VRAM.cpp VRAM_GetRenderTargetSuggestedHeight.cpp VRAM_GetRenderTargetSuggestedWidth.cpp VRAM_UnRegisterRenderTarget.cpp fn_80014ad0.cpp x_string_assign.cpp ...
+VexxTextMessage.cpp	class	0x19d140	0x801a0e30	0x801a330c	23	23	join	18 either, 5 needs	text_iterator_format.cpp text_iterator_render.cpp fn_801a1028.cpp fn_801a18cc.cpp cvexxtextmessage_render.cpp cvexxtextmessage_assignandformattext.cpp ...
+GC_Engine.cpp	PS2	0x340c10	0x800049f8	0x800063a8	1	30	done	?	GC_Engine.cpp
+GC_Font.cpp	PS2		0x800063a8	0x80006dd4	1	10	done	?	GC_Font.cpp
+GC_Input.cpp	read	0x344660	0x80006dd4	0x800084bc	1	22	done	?	GC_Input.cpp
+GC_MemoryCard.cpp	read	0x346750	0x800084bc	0x8000b318	3	77	join	?	GC_MemoryCard.cpp GC_MemoryUnit.cpp platform_dvd_memory_bridge.cpp
+GC_Video.cpp	read	0x3411d0	0x8000c14c	0x8000caa4	1	14	done	?	GC_Video.cpp
+engine states (name not known)	none	0x342f90	0x80013d28	0x800144d8	1	11	rename	?	engine_states.cpp
+GC_VRAM.cpp	PS2	0x34c1a0	0x8000caa4	0x8000d390	4	20	join	4 either	GC_VRAM.cpp VRAM_GetRenderTargetSuggestedHeight.cpp VRAM_GetRenderTargetSuggestedWidth.cpp VRAM_UnRegisterRenderTarget.cpp
+x_string.cpp	read	0x350e10	0x80014ac8	0x80017560	19	67	join	either	fn_80014ad0.cpp x_string_assign.cpp x_string_reserve.cpp x_string_ctors.cpp string_allocator.cpp x_string_delete.cpp ...
 accum_timer.cpp	class	0x331230	0x8000d390	0x8000d4dc	1	5	done	1 either	accum_timer.cpp
 INPUTQ.cpp	class	0x331470	0x8000d4dc	0x8000d6e4	1	5	done	1 either	INPUTQ.cpp
 E_SMem.cpp	PS2	0x331730	0x8000d6e4	0x8000dc6c	1	7	done	1 either	E_SMem.cpp
 _ThreadSMEMAllocations.cpp	platform	0x332260	0x8000dc6c	0x8000e384	1	4	rename	1 either	text_console.cpp
 view.cpp	class	0x332d10	0x8000e384	0x80011a48	1	32	done	1 needs	view.cpp
 GC_Draw.cpp	PS2	0x337900	0x80011a48	0x80013d28	1	8	done	1 needs	GC_Draw.cpp
-ShimmerEffectPS2.cpp	platform	0x31a530	0x800144d8	0x801f43f8	4	21	join	2 needs, 1 either, 1 other compiler	snapshot_effect.cpp shimmer_effect_draw.cpp shimmer_effect.cpp snapshot_filter_reset.cpp
+ShimmerEffectPS2.cpp	platform	0x31a4e0	0x801f3208	0x801f43f8	3	6	join	2 needs, 1 either	shimmer_effect_draw.cpp shimmer_effect.cpp snapshot_filter_reset.cpp
+snapshot effect (name not known)	none	0x31ad10	0x800144d8	0x80014ac8	1	15	rename	?	snapshot_effect.cpp
 SampleManager.cpp	class	0x36ab60	0x8003a638	0x8014e46c	26	52	split first	24 other compiler, 1 refuses, 1 either	crt_format.cpp libm_fmod.c libm_log10.c libm_floor.c libm_cosf.c libm_tanf.c ...
-Game.cpp	class	0x277e00	0x8003fac8	0x800e25e4	3	135	join	2 needs, 1 either	game_main_loop.cpp actor_8008417c.cpp pickup.cpp
+Game.cpp	class	0x277bb0	0x8003fac8	0x8004448c	1	126	split first	?	game_main_loop.cpp
+actor_8008417c (name not known)	none		0x8008417c	0x800842c8	1	5	rename	?	actor_8008417c.cpp
+pickup (name not known)	none		0x800e24d8	0x800e25e4	1	4	rename	?	pickup.cpp
 GameControllers.cpp	class	0x27dcc0	0x80044618	0x80044a4c	1	17	done	1 needs	GameControllers.cpp
 TreeFileManager.cpp	class	0x27e350	0x80044a4c	0x80126bec	2	35	split first	1 either, 1 needs	save_files_front.cpp tree_file.cpp
 History.cpp	read	0x281260	0x80045efc	0x80046f80	1	24	done	1 needs	History.cpp
-Level.cpp	PS2	0x2828d0	0x80046f80	0x80127114	3	161	join	2 needs, 1 other compiler	scene_level_management_suite.cpp level_tail.cpp actor_tree.cpp
+Level.cpp	PS2	0x2830a0	0x80046f80	0x80052340	2	150	join	2 needs	scene_level_management_suite.cpp level_tail.cpp
+actor tree (name not known)	none	0x2828b0	0x80126bec	0x80127114	1	11	rename	?	actor_tree.cpp
 LevelFragments.cpp	read	0x2918c0	0x80052340	0x80052fe8	2	41	split first	1 either, 1 needs	level_fragments_suite.cpp level_fragments.cpp
 ParticleContainer.cpp	class	0x292a10	0x80052fe8	0x80053c28	1	9	done	1 other compiler	ParticleContainer.cpp
 PreCacheManager.cpp	class	0x293770	0x80053c28	0x80056184	1	22	done	1 needs	PreCacheManager.cpp
@@ -175,11 +184,12 @@ x_math.cpp	PS2	0x1be440	0x80131610	0x80139f10	23	128	split first	18 either, 5 ne
 x_stdio.cpp	PS2	0x1c7120	0x8013a098	0x8013ac50	1	27	done	1 needs	x_stdio.cpp
 x_time.cpp	class		0x8013ac50	0x8013ad14	1	4	done	1 either	x_time.cpp
 AudioInstance.cpp	class	0x3538e0	0x8013b9a8	0x8014358c	1	35	done	1 needs	AudioInstance.cpp
-FrameTime.cpp	class	0x363180	0x8014358c	0x8014e178	2	89	join	1 either, 1 needs	audio_spu_memory.cpp audio_platform.cpp
+audio SPU memory (name not known)	none	0x369270	0x8014358c	0x80143c74	1	9	rename	?	audio_spu_memory.cpp
+audio platform (name not known)	none	0x364810	0x80147d84	0x8014e178	1	80	rename	?	audio_platform.cpp
 ItemInstancePairManager.cpp	class	0x35bae0	0x80143c74	0x80144098	1	8	done	1 either	ItemInstancePairManager.cpp
 ItemObject.cpp	class	0x35c8b0	0x80144098	0x80145330	1	9	done	1 either	ItemObject.cpp
 Layer2.cpp	PS2	0x35e7d0	0x80145330	0x80147d84	1	44	done	1 needs	Layer2.cpp
-JinxedGame.cpp	PS2	0x13fc40	0x8015402c	0x801aaaa0	10	86	join	9 either, 1 needs	jinxed_game.cpp fn_80164074.cpp fn_8019c79c.cpp fn_8019c7c4.cpp fn_8019ffac.cpp fn_8019ffd4.cpp ...
+JinxedGame.cpp	PS2	0x13fc40	0x8015402c	0x80156e84	1	77	done	1 needs	JinxedGame.cpp
 JinxedLevel.cpp	PS2	0x144220	0x80156e84	0x801582ec	1	18	done	1 needs	JinxedLevel.cpp
 LevelEntryTasks.cpp	class	0x1451a0	0x801582ec	0x80158588	1	7	split first	1 either	level_entry_tasks.cpp
 MascotSavedGame.cpp	PS2	0x145850	0x80158588	0x801591c4	1	22	done	1 either	MascotSavedGame.cpp

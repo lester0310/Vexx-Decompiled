@@ -714,7 +714,7 @@ config.libs = [
             Object(Matching, "game/libm_powf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
             Object(Matching, "game/libm_sqrtf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
             Object(Matching, "game/crt_exception.c"),
-            Object(Matching, "game/jinxed_game.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/JinxedGame.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/JinxedLevel.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/level_entry_tasks.cpp"),
             Object(Matching, "game/MascotSavedGame.cpp"),

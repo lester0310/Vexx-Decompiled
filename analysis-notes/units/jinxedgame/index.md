@@ -25,3 +25,5 @@ CJinxedGame. ProDG game code.
 ## Sources
 
 - [older library compiler](../../sessions/2026-12-22-older-library-compiler.md)
+
+The source file was `jinxed_game.cpp` until 2026-12-26; it is `JinxedGame.cpp` now.

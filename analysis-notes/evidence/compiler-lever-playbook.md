@@ -1687,7 +1687,7 @@ Evidence: [crt_format](../units/crt_format/index.md), [older library compiler](.
 
 ## Named constants, inline members and masks (2026-12-22)
 
-Evidence: [jinxed_game](../units/jinxed_game/index.md), [jinxed_level](../units/jinxedlevel/index.md), [mascot_saved_game](../units/mascotsavedgame/index.md),
+Evidence: [jinxed_game](../units/jinxedgame/index.md), [jinxed_level](../units/jinxedlevel/index.md), [mascot_saved_game](../units/mascotsavedgame/index.md),
 [level_entry_tasks](../units/level_entry_tasks/index.md).
 
 | Symptom | Cause | Lever |

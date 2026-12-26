@@ -1467,7 +1467,7 @@ game/crt_exception.c:
 	.sdata      start:0x80320268 end:0x80320270
 	.sbss       start:0x803206CC end:0x803206D8
 
-game/jinxed_game.cpp:
+game/JinxedGame.cpp:
 	.text       start:0x8015402C end:0x80156E84
 	.rodata     start:0x80272D78 end:0x80273748
 	.data       start:0x802A78D8 end:0x802A7910

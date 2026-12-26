@@ -87,3 +87,18 @@ Names from the class of a file have the comment "INFERRED: the file name, from t
 - Not renamed: the six files of one platform, two whose name is not known (`particle_glue`, `static_mesh_resource`), and `quad_renderer` (nothing in it supports `ParticleRenderHelper`).
 - On a Mac, `camera.cpp` and `Camera.cpp` are one file. After a merge, look with `ls` that the new name is there.
 
+## The unclear rows, read again (2026-12-26)
+
+Test for each unit: its block of x_debug strings, its neighbours, and the place of its functions in the PS2 build.
+
+| Old row | What it is |
+|---|---|
+| `VexxTextMessage` | **Real join**, 23 units: 0x801A0E30-0x801A330C, one block (0x8027DDC8). The three units of the SN library were there by mistake |
+| `PS2_VRAM` | **Two joins.** `GC_VRAM` with its three one-function neighbours, and the string library (0x80014AC8-0x80017560, 0x350E10-0x3524E0 in the PS2 build), here called `x_string` |
+| `PS2_Engine` | Separate files, each with its own block: `GC_Engine`, `GC_Font`, `GC_Input`, `GC_Video`, `engine_states`. **One join:** `GC_MemoryCard`, `GC_MemoryUnit` and `platform_dvd_memory_bridge` read one block (0x80258108) |
+| `Level` | **Real join** of two neighbours, `scene_level_management_suite` and `level_tail` (block 0x80259E00). It has two functions that do not match yet. `actor_tree` is another file |
+| `ShimmerEffectPS2` | **Real join** of three units, after `PostRender` matches. `snapshot_effect` is another file |
+| `Game` | Three separate files. `game_main_loop` reads two blocks of its own area (0x802591A0, 0x802592D4), so it is perhaps two files: split first |
+| `JinxedGame` | `jinxed_game` is the whole file. The small `fn_801640xx` units are elsewhere |
+| `FrameTime` | Two separate files. Their original names are not known |
+
