@@ -71,7 +71,7 @@ SchizoRotation.cpp	class	0x1d8000	0x800b680c	0x800b69fc	1	3	rename	1 needs	schiz
 PlainTextFileParser.cpp	class	0x1d9360	0x800b69fc	0x800ba00c	2	134	join	2 either	text_file_parser.cpp compiled_text_file_parser.cpp
 Trajectory.cpp	class	0x1dc240	0x800ba00c	0x800ba1c4	1	2	rename	1 needs	trajectory.cpp
 Actor.cpp	PS2	0x1dc470	0x800ba1c4	0x800d7084	41	371	join	29 either, 9 needs, 2 other compiler, 1 refuses	actor_collision_response.cpp actor_hierarchy_behavior_suite.cpp actor_grid_and_links.cpp actor_component_access.cpp actor_geometry_resources.cpp actor_children.cpp ...
-ActorGrid.cpp	class	0x1fc080	0x800d7084	0x800d90d4	2	25	join	1 needs, 1 either	actor_grid_setup.cpp actor_grid_traversal.cpp
+ActorGrid.cpp	class	0x1fc080	0x800d7084	0x800d90d4	1	25	done	1 needs	ActorGrid.cpp
 ActorJoystickInfo.cpp	class	0x1fe8c0	0x800d90d4	0x800d9174	1	5	rename	1 needs	joystick_info.cpp
 ActorModeDetails.cpp	class	0x1fe960	0x800d9174	0x800d94d0	1	9	split first	1 needs	actor_mode.cpp
 ActorTypeInfo.cpp	read	0x1fecd0	0x800d94d0	0x800dc15c	1	29	rename	1 needs	actor_type_data.cpp
@@ -126,7 +126,7 @@ CameraVectorBehavior.cpp	class	0x262810	0x8011a498	0x8011a958	1	10	rename	1 need
 Collision.cpp	class		0x8011a958	0x8011b3a8	1	12	rename	1 needs	collision.cpp
 CollisionGeometry.cpp	class	0x263a20	0x8011b3a8	0x8011d718	2	18	join	2 needs	collision_geometry.cpp collision_geometry_parts.cpp
 CollisionOctree.cpp	PS2	0x266ee0	0x8011d718	0x80121d98	13	20	join	9 either, 3 needs, 1 refuses	collision_octree_records.cpp collision_octree_might_touch.cpp collision_octree_leaf.cpp collision_octree_touches_ray.cpp collision_octree_load_faces.cpp collision_octree_load_face_lists.cpp ...
-CollisionPart.cpp	class	0x26c780	0x8012223c	0x80122848	4	9	join	4 either	collision_octree_part_info.cpp collision_part_info_new.cpp collision_part_ctor.cpp collision_part_test.cpp
+CollisionPart.cpp	class	0x26c780	0x8012223c	0x80122848	1	9	done	1 either	CollisionPart.cpp
 CollisionSubspace.cpp	class	0x26cd80	0x80122848	0x801229dc	1	2	rename	1 needs	collision_subspace.cpp
 CylinderCollisionPart.cpp	class	0x26cda0	0x801229dc	0x80122b8c	1	8	rename	1 either	cylinder_collision_part.cpp
 SphereCollisionPart.cpp	class	0x26dd20	0x80122b8c	0x80123678	1	22	split first	1 needs	collision_cylinder_damage_bridge.cpp

@@ -1,4 +1,6 @@
-// Actor grid queries and setup, 0x800D7084 - 0x800D8CD0.
+// Vexx (GJXP51) - the grids of the actors: for collisions, updates and drawing
+// Range: 0x800D7084 - 0x800D90D4 (8272 bytes, 25 functions). INFERRED: the file name, from the class CActorGrid.
+// Built with -mps-float. Owns .rodata 0x80267D28-0x80267F18, so the constants must stay literals.
 struct Vector3 { float x, y, z; };
 // Centre and radius.
 struct Sphere { float x, y, z, radius; };
@@ -510,6 +512,77 @@ void Setup__13CActorGridSetFP6CLevelffPCc(GridSet* grids, Level* level, float ra
         // Retail compares the X size with itself.
         float size = max__H1Zf_5x_stdRCX01T1_RCX01(high.x - low.x, high.x - low.x);
         Make__13CActorGridSetFRC7vector3RC7vector3ff(grids, &low, &high, radius * (float)((int)(size / 1000.0f) + 1), growth);
+    }
+}
+}
+
+// The functions of the three sets of grids
+extern "C" {
+
+void RemoveActor__20CActorCollisionGridsFR6CActorRPCv(GridSet* grids, GridActor* actor, void*& entry) {
+    if (entry && grids->level) {
+        eraseCollision(grids->cell(reinterpret_cast<unsigned>(entry)), actor);
+        entry = 0;
+    }
+}
+
+void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(GridSet* grids, GridResults* results, const Box* bounds, unsigned options) {
+    ActorGrid** end = grids->last;
+    for (ActorGrid** it = grids->first; it != end; ++it)
+        ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(*it, results, bounds, options);
+}
+
+void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(GridSet* grids, GridResults* results, const Vector3* bounds, unsigned options) {
+    ActorGrid** end = grids->last;
+    for (ActorGrid** it = grids->first; it != end; ++it)
+        ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3i(*it, results, bounds, options);
+}
+
+void RemoveActor__17CActorUpdateGridsFR6CActorRPCv(GridSet* grids, GridActor* actor, void*& entry) {
+    if (entry && grids->level) {
+        erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor(grids->cell(reinterpret_cast<unsigned>(entry)), actor);
+        entry = 0;
+    }
+}
+
+void ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector3(GridSet* grids, GridResults* results, const Vector3* bounds) {
+    ActorGrid** end = grids->last;
+    for (ActorGrid** it = grids->first; it != end; ++it)
+        ListUpdatingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3(*it, results, bounds);
+}
+
+GridSet* __ct__17CActorRenderGridsFP6CLevel(GridSet* grids, Level* context) {
+    fn_8023F99C(grids, GridAllocator());
+    grids->level = context;
+    grids->overflow = 0;
+    return grids;
+}
+
+void RemoveActor__17CActorRenderGridsFR6CActorRPCv(GridSet* grids, GridActor* actor, void*& entry) {
+    if (entry && grids->level) {
+        unsigned key = reinterpret_cast<unsigned>(entry);
+        if (key == 0x7fffffff) eraseRender(&grids->overflow, actor);
+        else eraseRender(grids->cell(key), actor);
+        entry = 0;
+    }
+}
+
+void ListNearPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(GridSet* grids, GridResults* results, GridResults* bounds, const Vector3* options) {
+    ActorGrid** end = grids->last;
+    for (ActorGrid** it = grids->first; it != end; ++it)
+        ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(*it, results, bounds, options);
+}
+
+void ListFarPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(GridSet* grids, GridResults* results, GridResults* bounds, const Vector3* options) {
+    ActorGrid** end = grids->last;
+    for (ActorGrid** it = grids->first; it != end; ++it)
+        ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(*it, results, bounds, options);
+}
+
+void ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_(GridSet* grids, GridResults* results) {
+    for (GridActor* actor = grids->overflow; actor; actor = *actor->renderLink()) {
+        if (results->last < results->limit) InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(results, actor);
+        else LogWarning__5CGameFPCce(_g_Game, lbl_80267EAC, results->limit - results->first);
     }
 }
 }
