@@ -1022,6 +1022,7 @@ ReverseColor lbl_8030A0B0(Byte(0), Byte(0), Byte(0), Byte(255));
 // The inline functions after this point belong to this file: the compiler writes them after the static initializer.
 
 // 0x800F3160
+// Name INFERRED (not recovered): describes what the code does.
 inline const CActor::dynamic_cast_info_type* CWidget::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
 // 0x800F316C
