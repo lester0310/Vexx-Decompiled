@@ -2063,13 +2063,9 @@ game/InterestManager.cpp:
 	.text       start:0x8020EA20 end:0x8020F0EC
 	.rodata     start:0x8028A578 end:0x8028A638
 
-game/FreeFollowCameraBehaviorA.cpp:
-	.text       start:0x8020F0EC end:0x80213BB0
-	.rodata     start:0x8028A638 end:0x8028A8F8
-
-game/FreeFollowCameraBehaviorB.cpp:
-	.text       start:0x80213BB0 end:0x80215604
-	.rodata     start:0x8028A8F8 end:0x8028AA08
+game/FreeFollowCameraBehavior.cpp:
+	.text       start:0x8020F0EC end:0x80215604
+	.rodata     start:0x8028A638 end:0x8028AA08
 
 game/TerrainAvoidanceCone.cpp:
 	.text       start:0x80215604 end:0x8021657C

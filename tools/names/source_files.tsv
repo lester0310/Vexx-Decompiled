@@ -316,7 +316,7 @@ SimpleAnimations.cpp	class	0x237910	0x8020c94c	0x8020d2e4	1	11	done	1 needs	Simp
 StaticMeshBase.cpp	class	0x238f90	0x8020d2e4	0x8020d48c	1	3	done	1 needs	StaticMeshBase.cpp
 WaterMeshBaseResource.cpp	class	0x239d30	0x8020d48c	0x8020ea20	1	23	done	1 needs	WaterMeshBaseResource.cpp
 InterestManager.cpp	class	0x240220	0x8020ea20	0x8020f0ec	1	6	done	1 needs	InterestManager.cpp
-FreeFollowCameraBehavior.cpp	class	0x2595f0	0x8020f0ec	0x80215604	2	69	join	1 needs	FreeFollowCameraBehaviorA.cpp FreeFollowCameraBehaviorB.cpp
+FreeFollowCameraBehavior.cpp	class	0x2595f0	0x8020f0ec	0x80215604	1	69	done	1 needs	FreeFollowCameraBehavior.cpp
 TerrainAvoidanceCone.cpp	class	0x260780	0x80215604	0x8021657c	1	8	done	1 needs	TerrainAvoidanceCone.cpp
 SpaceProbe.cpp	class	0x26d8c0	0x8021657c	0x80216abc	1	4	done	1 needs	SpaceProbe.cpp
 ShadowLight.cpp	class		0x80216abc	0x80216ad0	1	1	done	1 needs	ShadowLight.cpp
