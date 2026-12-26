@@ -384,6 +384,11 @@ class Comments(unittest.TestCase):
         self.assertEqual(self.update(source, "Go__1AFi", "Go__1AFf")[0].count(self.CLASS), 2)
         self.assertEqual(self.update(source, "Go__1AFi"), (source, ["0x80000010 Go__1AFi"]))
 
+    def test_a_member_of_a_template_copy(self):
+        source = "template <> void List<A::B, C>::Node::Go() {}\n"
+        text, lost = self.update(source, "Go__Q215List<Q21A1B,1C>4NodeFv", note="x")
+        self.assertEqual((text.count("// Name INFERRED"), lost), (1, []))
+
     def test_library_functions(self):
         text, _ = self.update("UDItype\n__udivdi3 (UDItype n, UDItype d)\n{\n}\n", "__udivdi3", note="library function; x")
         self.assertEqual(text.split("\n")[:2], [mark_inferred.LIBRARY, "UDItype"])

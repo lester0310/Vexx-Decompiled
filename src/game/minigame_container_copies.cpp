@@ -123,37 +123,48 @@ static inline CBasicPhysics* PhysicsOf(CActor* actor) {
     return actor->m_physics;
 }
 
+// 0x80252AEC
 // Name INFERRED (not recovered): describes what the code does.
 template <> void CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::Setup() {
     CJinxedMiniGameAI::Setup();
     AddState(0, new CStateHold);
 }
 
+// 0x80252B3C
 // Name INFERRED (not recovered): describes what the code does.
 template <> CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::~CTakeAwayUserControlAI() {}
 
+// 0x80252B6C
 // Name INFERRED (not recovered): describes what the code does.
 template <> int CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::ShouldUpdate() const { return 1; }
 
+// 0x80252B74
 // Name INFERRED (not recovered): describes what the code does.
 template <> void CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::StartAI() { SetState(m_states.m_first[0]); }
 
+// 0x80252B9C
 template <> void CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::Setup() {
     CJinxedMiniGameAI::Setup();
     AddState(0, new CStateHold);
 }
 
+// 0x80252BEC
 template <> CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::~CTakeAwayUserControlAI() {}
 
+// 0x80252C1C
 // Name INFERRED (not recovered): describes what the code does.
 template <> int CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::ShouldUpdate() const { return 1; }
 
+// 0x80252C24
 template <> void CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::StartAI() { SetState(m_states.m_first[0]); }
 
+// 0x80252C4C
 template <> CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold::~CStateHold() {}
 
+// 0x80252C7C
 template <> void CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold::Setup(CStateMachine*) {}
 
+// 0x80252C80
 template <> CState* CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold::Update(float, CStateMachine* machine) {
     if (RefereeOf(machine)->m_isPlaying) {
         static_cast<CPlayerObject*>(machine->m_body)->SetMiniGameAI(0);
@@ -163,11 +174,14 @@ template <> CState* CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnR
     return 0;
 }
 
+// 0x80252CEC
 template <> void CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold::Exit(CStateMachine*) {}
 
+// 0x80252CF0
 // Name INFERRED (not recovered): describes what the code does.
 template <> CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::CStateHold::~CStateHold() {}
 
+// 0x80252D20
 // Name INFERRED (not recovered): describes what the code does.
 template <> void CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::CStateHold::Setup(CStateMachine* machine) {
     CPlayerObject* player = static_cast<CPlayerObject*>(machine->m_body);
@@ -200,6 +214,7 @@ static inline bool IsFinished(CPlayerObject* player, CMiniGameReferee* referee) 
     return false;
 }
 
+// 0x80252DE4
 // Name INFERRED (not recovered): describes what the code does.
 template <> CState* CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::CStateHold::Update(float, CStateMachine* machine) {
     CPlayerObject* player = static_cast<CPlayerObject*>(machine->m_body);
@@ -214,24 +229,31 @@ template <> CState* CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnRele
     return 0;
 }
 
+// 0x80252FA0
 // Name INFERRED (not recovered): describes what the code does.
 template <> void CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::CStateHold::Exit(CStateMachine*) {}
 
+// 0x80252FA4
 template <> void CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::Setup() {
     CJinxedMiniGameAI::Setup();
     AddState(0, new CStateHold);
 }
 
+// 0x80252FF4
 template <> CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::~CTakeAwayUserControlAI() {}
 
+// 0x80253024
 // Name INFERRED (not recovered): describes what the code does.
 template <> int CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::ShouldUpdate() const { return 1; }
 
+// 0x8025302C
 template <> void CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::StartAI() { SetState(m_states.m_first[0]); }
 
+// 0x80253054
 template <> CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::CStateHold::~CStateHold() {}
 
 // The old opponent of the player waits in the referee.
+// 0x80253084
 template <> void CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::CStateHold::Setup(CStateMachine* machine) {
     CPlayerObject* player = static_cast<CPlayerObject*>(machine->m_body);
     player->AddPublicSetting(static_cast<CActor::PublicSettingType>(8192));
@@ -245,6 +267,7 @@ template <> void CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFall
     player->SetMiniGameAI(machine);
 }
 
+// 0x80253114
 template <> CState* CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::CStateHold::Update(float, CStateMachine* machine) {
     CPlayerObject* player = static_cast<CPlayerObject*>(machine->m_body);
     PhysicsOf(player)->m_velocity.x = lbl_8027D940;
@@ -268,6 +291,7 @@ template <> CState* CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileF
     return 0;
 }
 
+// 0x80253244
 template <> void CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::CStateHold::Exit(CStateMachine*) {}
 
 }

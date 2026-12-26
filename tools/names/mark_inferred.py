@@ -32,7 +32,7 @@ MARK = re.compile(r"[ \t]*(?:%s[^\n]*|%s)\n" % (re.escape(INFERRED), re.escape(L
 # The head of a function definition: its name, parameters, and what may stand before the body.
 HEAD = re.compile(
     r"^(?![ \t]*(?://|#|\*|return\b|else\b|if\b|for\b|while\b|switch\b))"
-    r"(?P<before>[^\n;{}()=]*?)(?P<name>(?:\w+::)*(?:~?\w+|operator[ ]*(?:new|delete|[^\s\w(]+)))"
+    r"(?P<before>[^\n;{}()=]*?)(?P<name>(?:\w+(?:<[^\n;{}()=]*>)?::)*(?:~?\w+|operator[ ]*(?:new|delete|[^\s\w(]+)))"
     r"[ ]*\((?P<params>[^;{}]*?)\)[ \t\n]*(?:const\b[ \t\n]*)?(?::[^;{}]*)?\{", re.M)
 
 ASSEMBLY = re.compile(r'^(?:__asm__|asm)\([ \t]*\n(?:[^\n]*\n){0,2}?[ \t]*"\.globl (?P<name>\w+)', re.M)
@@ -57,6 +57,13 @@ def comment(row):
     return INFERRED + "describes what the code does."
 
 
+def without_arguments(name):
+    """`List<A::B>::Node` -> `List::Node`"""
+    while re.search(r"<[^<>]*>", name):
+        name = re.sub(r"<[^<>]*>", "", name)
+    return name
+
+
 def source_names(name):
     """How a definition of this function can be written: the symbol itself or a C++ function."""
     names = {rename.safe(name)}
@@ -65,7 +72,7 @@ def source_names(name):
         return names | {"__ieee754_" + name}  # newlib's sources of log, log10 and fmod
     if not klass:
         return names | {method}
-    last = mangle.readable(klass).split("::")[-1].split("<")[0]
+    last = without_arguments(mangle.readable(klass)).split("::")[-1]
     special = {"__ct": last, "__dt": "~" + last, "__nw": "operator new", "__dl": "operator delete", "__vd": "operator delete[]",
                "__as": "operator=", "__eq": "operator==", "__ne": "operator!="}
     return names | {last + "::" + special.get(method, method)}
@@ -83,7 +90,7 @@ def definitions(texts):
             above = re.search(r"(?:^|\n)([A-Za-z_][\w *]*)\n$", text[max(0, start - 80):start])
             if above and not m["before"].strip():  # the return type has a line of its own
                 start -= len(above[1]) + 1
-            found.setdefault("::".join(name.split("::")[-2:]), []).append((path, start, count))
+            found.setdefault("::".join(without_arguments(name).split("::")[-2:]), []).append((path, start, count))
         for m in IN_CLASS_DESTRUCTOR.finditer(text):
             found.setdefault("%s::~%s" % (m["name"], m["name"]), []).append((path, m.start(), 0))
         for m in ASSEMBLY.finditer(text):
