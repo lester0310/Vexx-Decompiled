@@ -10,12 +10,18 @@ extern const char lbl_80287A04[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80287A30[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80287A4C[] = "Filename not saved in release builds.";
 
-extern int lbl_8031ED20;
 int x_rand2__Fii(int low, int high);
 void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("fn_802524F0");
 void ClearSteps(VectorOf<CBaseVexxAI::CStep>*) __asm__("fn_8024EC04");
 void fn_801F0634(int construct, int priority);
 }
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031ED20).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 namespace MiniGame {
 
@@ -51,7 +57,7 @@ extern const float lbl_80287AA4 = 0.0f;
 // 0x801F0634 (40 bytes)
 void fn_801F0634(int construct, int priority) {
     if (priority == 65535 && construct)
-        lbl_8031ED20 = 0;
+        staticObject.m_value = 0;
 }
 }
 

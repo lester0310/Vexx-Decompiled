@@ -36,7 +36,7 @@ extern "C" const CProperty MemberProperties__8CFlopper[] = {
     {0, 0, 0, 0},
 };
 
-// An object with a constructor that every file of the creatures and the mini games has. INFERRED: everything but the 0 in its second word (lbl_8031EBD8).
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EBD8).
 struct StaticObject {
     int unknown0;
     int m_value;

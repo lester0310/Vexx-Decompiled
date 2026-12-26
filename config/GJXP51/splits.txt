@@ -1464,6 +1464,7 @@ game/LevelEntryTasks.cpp:
 game/MascotSavedGame.cpp:
 	.text       start:0x80158588 end:0x801591C4
 	.rodata     start:0x80273A9C end:0x80273B5C
+	.bss        start:0x8031D010 end:0x8031D018
 
 game/ResourceNames.cpp:
 	.rodata     start:0x80273B5C end:0x80274DA4
@@ -1647,16 +1648,19 @@ game/FallAwayGameReferee.cpp:
 	.text       start:0x8019C024 end:0x8019CDCC
 	.rodata     start:0x8027D59C end:0x8027D6B8
 	.data       start:0x802A7B38 end:0x802A7B40
+	.bss        start:0x8031E768 end:0x8031E770
 
 game/Referee.cpp:
 	.text       start:0x8019CDCC end:0x8019EF88
 	.rodata     start:0x8027D6B8 end:0x8027D948
 	.data       start:0x802A7B40 end:0x802A7B68
+	.bss        start:0x8031E770 end:0x8031E778
 
 game/RingsGameReferee.cpp:
 	.text       start:0x8019EF88 end:0x801A0618
 	.rodata     start:0x8027D948 end:0x8027DC10
 	.data       start:0x802A7B68 end:0x802A7B90
+	.bss        start:0x8031E778 end:0x8031E780
 
 game/TextIterator.cpp:
 	.text       start:0x801A0618 end:0x801A0C3C
@@ -1719,7 +1723,7 @@ game/BlastBug.cpp:
 	.text       start:0x801C11B0 end:0x801C27F4
 	.rodata     start:0x80282E28 end:0x80282F7C
 	.data       start:0x802A7CF0 end:0x802A7CF4
-	.bss        start:0x8031EB78 end:0x8031EB80
+	.bss        start:0x8031EB78 end:0x8031EB94
 
 game/BoulderDasher.cpp:
 	.text       start:0x801C27F4 end:0x801C3410
@@ -1747,7 +1751,7 @@ game/Flopper.cpp:
 game/Flymbee.cpp:
 	.text       start:0x801D1B88 end:0x801D3288
 	.rodata     start:0x80284884 end:0x80284A84
-	.bss        start:0x8031EBE4 end:0x8031EBE8
+	.bss        start:0x8031EBDC end:0x8031EBE8
 
 game/GeneralAi.cpp:
 	.text       start:0x801D3288 end:0x801D35AC
@@ -1762,7 +1766,7 @@ game/HobbleTrod.cpp:
 	.text       start:0x801D4A14 end:0x801D59EC
 	.rodata     start:0x80284D28 end:0x80284E6C
 	.data       start:0x802A7DD0 end:0x802A7DD8
-	.bss        start:0x8031EBE8 end:0x8031EBF8
+	.bss        start:0x8031EBE8 end:0x8031EC14
 
 game/Hulk.cpp:
 	.text       start:0x801D59EC end:0x801D603C
@@ -1797,7 +1801,7 @@ game/Rex.cpp:
 game/ShadowCreep.cpp:
 	.text       start:0x801DA3E4 end:0x801DC484
 	.rodata     start:0x802856B4 end:0x80285980
-	.bss        start:0x8031EC5C end:0x8031EC84
+	.bss        start:0x8031EC5C end:0x8031EC94
 
 game/ShadowMinion.cpp:
 	.text       start:0x801DC484 end:0x801DD5FC
@@ -1890,6 +1894,7 @@ game/WallClimber.cpp:
 game/ClimberProbe.cpp:
 	.text       start:0x801E9718 end:0x801EB928
 	.rodata     start:0x802875B0 end:0x8028768C
+	.bss        start:0x8031ED00 end:0x8031ED08
 
 game/MascotInventory.cpp:
 	.text       start:0x801EB928 end:0x801EB9D8
@@ -1898,21 +1903,24 @@ game/MascotInventory.cpp:
 game/PlayerClimb.cpp:
 	.text       start:0x801EB9D8 end:0x801EF838
 	.rodata     start:0x8028768C end:0x80287928
+	.bss        start:0x8031ED08 end:0x8031ED10
 
 game/FallAwayGameAI.cpp:
 	.text       start:0x801EF838 end:0x801F0538
 	.rodata     start:0x80287928 end:0x80287A04
 	.data       start:0x802D0B50 end:0x802D0EC0
+	.bss        start:0x8031ED10 end:0x8031ED1C
 
 game/JinxedMiniGameAI.cpp:
 	.text       start:0x801F0538 end:0x801F08D8
 	.rodata     start:0x80287A04 end:0x80287AAC
 	.data       start:0x802D0EC0 end:0x802D1230
+	.bss        start:0x8031ED1C end:0x8031ED24
 
 game/RingsGameAI.cpp:
 	.text       start:0x801F08D8 end:0x801F10D4
 	.rodata     start:0x80287AAC end:0x80287B88
-	.bss        start:0x8031ED24 end:0x8031ED30
+	.bss        start:0x8031ED24 end:0x8031ED34
 
 game/MotionBlurFullscreenEffectPS2.cpp:
 	.text       start:0x801F10D4 end:0x801F1A6C

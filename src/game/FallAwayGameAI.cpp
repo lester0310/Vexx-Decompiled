@@ -11,8 +11,6 @@ extern const char lbl_80287954[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80287970[] = "Filename not saved in release builds.";
 
 extern const float lbl_8027D4E0, lbl_8027D4E4;  // 0 and 0.95: how fast it goes
-extern float lbl_8031ED18;                      // square of the distance at which it is there
-extern int lbl_8031ED14;
 float x_acos__Ff(float);
 float x_1oversqrt__Ff(float);
 void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("fn_802524F0");
@@ -49,6 +47,15 @@ struct CNumberIterator {
 
     int* p;
 };
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031ED14).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
+extern "C" float lbl_8031ED18;  // square of the distance at which it is there
+float lbl_8031ED18;
 
 namespace MiniGame {
 
@@ -284,7 +291,7 @@ void fn_801F01FC(int construct, int priority) {
         return;
     if (construct == 0)
         return;
-    lbl_8031ED14 = 0;
+    staticObject.m_value = 0;
     lbl_8031ED18 = Square(0.25f);
 }
 }

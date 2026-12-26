@@ -208,7 +208,7 @@ inline int PreviousMode(const CActor* actor) { return LacksMode(actor) ? 0 : act
     (ModeNumber(actor) == 5 || ModeNumber(actor) == 23 || ModeNumber(actor) == 24 || ModeNumber(actor) == 25 \
      || ModeNumber(actor) == 26 || ModeNumber(actor) == 27 || ModeNumber(actor) == 28 || ModeNumber(actor) == 29)
 
-// An object with a constructor that every file of the creatures and the mini games has. INFERRED: everything but the 0 in its second word (lbl_8031ECA8).
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031ECA8).
 struct StaticObject {
     int unknown0;
     int m_value;

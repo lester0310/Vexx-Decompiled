@@ -48,7 +48,6 @@ extern RingGame* _g_JinxedGame;
 extern const char* m_EmptyData__Q25x_std6string;
 extern const char MinigameHistory__13ResourceNames[];   // the file of the history items of the mini games
 extern const float lbl_8027D730;    // 3 seconds, until a player comes back. It belongs to Referee.cpp.
-extern int lbl_8031E77C;
 
 void Delete__Q25x_std6stringFv(void*);
 void* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char* file, unsigned short number);
@@ -68,6 +67,13 @@ void fn_8019FF84(int construct, int priority);
 // The causes of link events and the names of actors
 static const char* RING_EXPLODE_CAUSE_NAME __attribute__((aligned(8))) = "RingExplode";
 static const char* RING_PICKUP_ACTOR_NAME = "PickupRing";
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031E77C).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 namespace MiniGame {
 
@@ -430,7 +436,7 @@ extern const char lbl_8027DBCC[] = "Blocking on an async load for CRC=%x.\n";
 // 0x8019FF84 (40 bytes)
 void fn_8019FF84(int construct, int priority) {
     if (priority == 65535 && construct)
-        lbl_8031E77C = 0;
+        staticObject.m_value = 0;
 }
 
 // 0x8019FFAC (40 bytes)

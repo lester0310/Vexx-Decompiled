@@ -17,6 +17,13 @@ static inline void ClearIfAny(VectorOf<CBaseVexxAI::CStep>& steps) {
         ClearSteps(&steps);
 }
 
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031ED30).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
+
 namespace MiniGame {
 
 // 0x801F08D8 (620 bytes)
@@ -116,7 +123,7 @@ void fn_801F0E10(int initialize, int priority) {
     if (initialize == 0) {
         return;
     }
-    lbl_8031ED30 = 0;
+    staticObject.m_value = 0;
 }
 }
 

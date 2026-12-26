@@ -17,7 +17,6 @@ extern const CActorModeInfo m_ModeTable__8CFlymbee[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern const void* const __vt__6CFlink[];  // the method table of CFlink
 extern const CActorModeInfo m_ModeTable__6CFlink[];
-extern int lbl_8031EBE0;
 extern const float lbl_802831A4;  // 0.5
 extern CGame* _g_JinxedGame;
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
@@ -30,8 +29,6 @@ void __dt__9CCreatureFv(CCreature* self);
 extern const int ApproachAnimationOverlays[3];
 extern const int FlankAnimationOverlays[3];
 
-static float MIN_FACING_ANGLE_COSINE;  // cosine of 45 degrees
-
 extern "C" const CActorModeInfoList m_ModeHierarchy__8CFlymbee = {m_ModeTable__8CFlymbee, &m_ModeHierarchy__9CCreature};
 
 extern "C" const CActorModeInfo m_ModeTable__8CFlymbee[] = {
@@ -41,6 +38,14 @@ extern "C" const CActorModeInfo m_ModeTable__8CFlymbee[] = {
 extern "C" const CProperty MemberProperties__8CFlymbee[] = {
     {0, 0, 0, 0},
 };
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EBE0).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
+static float MIN_FACING_ANGLE_COSINE;  // cosine of 45 degrees
 
 // 0x801D1B88 (644 bytes)
 void CFlymbee::AdvanceApproachMode(float time) {
@@ -258,7 +263,7 @@ extern const char lbl_80284A20[] = "Blocking on an async load for CRC=%x.\n";
 // 0x801D2A14 (92 bytes): the compiler made it in the original, for the static variables
 extern "C" void fn_801D2A14(int construct, int priority) {
     if (priority == 0xFFFF && construct != 0) {
-        lbl_8031EBE0 = 0;
+        staticObject.m_value = 0;
         float& cosine = MIN_FACING_ANGLE_COSINE;
         cosine = x_cos__Ff(0.7853982f);
     }
