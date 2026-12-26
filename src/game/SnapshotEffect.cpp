@@ -3,9 +3,6 @@
 // Owns .rodata 0x8028AE04-0x8028AEAC.
 #include "game/post_effect_types.hpp"
 
-// The method tables are linked from the retail data section, not emitted here.
-#pragma interface
-
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_8028AE04[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_8028AE30[] = "OS HALTED in DebugHalt()\n";
@@ -57,17 +54,19 @@ struct CSnapshotEffect : Effect {
     virtual void Unknown11();
     virtual void Unknown12();
     virtual void Unknown13();
-    x_bitmap* Source() {
-        if (hasSource)
-            return reinterpret_cast<x_bitmap*>(&source);
-        return _s_pPostProcessing__15CPostProcessing->source;
-    }
-    Screen* Onto() {
-        if (screen)
-            return screen;
-        return _s_pPostProcessing__15CPostProcessing->screen;
-    }
 };
+
+// Both are functions of their own here: as methods the compiler would keep copies of them.
+static inline x_bitmap* SourceOf(CSnapshotEffect& effect) {
+    if (effect.hasSource)
+        return reinterpret_cast<x_bitmap*>(&effect.source);
+    return _s_pPostProcessing__15CPostProcessing->source;
+}
+static inline Screen* ScreenOf(const CSnapshotEffect& effect) {
+    if (effect.screen)
+        return effect.screen;
+    return _s_pPostProcessing__15CPostProcessing->screen;
+}
 
 CSnapshotEffect::CSnapshotEffect(x_bitmap* bitmap_) : Effect(lbl_802A8108), ownsBitmap(0), hasSource(0), screen(0) {
     if (bitmap_) {
@@ -102,8 +101,8 @@ void CSnapshotEffect::Snap() {
     x_bitmap* target = ENG_GetRenderTarget__Fv();
     ENG_SetRenderTarget__FP8x_bitmap(bitmap);
     ENG_ClearRenderTarget__Fii(1, 1);
-    x_bitmap* from = Source();
-    Screen* onto = Onto();
+    x_bitmap* from = SourceOf(*this);
+    Screen* onto = ScreenOf(*this);
     if (onto && from)
         VIRTUAL_CALL(DrawCall, onto, onto->table, 10), from);
     ENG_SetRenderTarget__FP8x_bitmap(target);

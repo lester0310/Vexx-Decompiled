@@ -659,23 +659,7 @@ public:
     void Finish() __asm__("ResetRenderToTexture__14CShadowManagerFv");
     int IsDrawing() const __asm__("fn_80218690");
 };
-class CPS2ShadowManager : public CShadowManager {
-public:
-    Mtx34 lightToTexture;                   // 1096
-    Mtx34 worldToTexture;                   // 1144
-    vector3 direction;                      // 1192
-
-    CPS2ShadowManager();
-    virtual ~CPS2ShadowManager();
-    virtual void Begin();
-    virtual void End();
-    virtual void SetTarget(int, ShadowTarget*);
-    virtual int WasVisible(void* mesh, const ShadowActor* target);
-    virtual void CreateBitmap();
-    virtual void DestroyBitmap();
-    virtual void unused9();
-    virtual void unused10();
-};
+#include "game/gc_shadow_manager.hpp"
 
 // ---------------------------------------------------------------- Fog
 class CFogManager {
@@ -706,21 +690,7 @@ public:
     bool IsEnabled() const { return enabled != 0; }
     bool IsActive() const { return unknown32 != 0; }
 };
-class CPS2FogManager : public CFogManager {
-public:
-    vector4 vectors[4];                     // 72
-
-    CPS2FogManager();
-    virtual ~CPS2FogManager();
-    virtual void Enable();
-    virtual void Disable();
-    virtual void unused4();
-    virtual void SetVector(int i, float x, float y, float z, float w);
-    virtual void unused6();
-    virtual void SetVector(int i, const vector4& value);
-    virtual void SetRange(float start, float end, float density);
-    virtual void SetColor(color c);
-};
+#include "game/ps2_fog_manager.hpp"
 extern CFogManager* _g_pFogManager;
 
 // ---------------------------------------------------------------- Sorted transparent faces
@@ -799,24 +769,7 @@ public:
     virtual int PlatformPause() = 0;                                                // 10
     virtual int PlatformResume() = 0;                                               // 11
 };
-class CPS2StreamingVideoManager : public CStreamingVideoManager {
-public:
-    int loaded;                             // 304
-    int paused;                             // 308
-    int ended;                              // 312
-
-    CPS2StreamingVideoManager();
-    virtual ~CPS2StreamingVideoManager();
-    virtual void SetPresentMode(int mode);
-    virtual void PreRender();
-    virtual void PostRender();
-    virtual void PreGameRender();
-    virtual int PlatformPlay();
-    virtual int PlatformStop();
-    virtual int PlatformUpdate();
-    virtual int PlatformPause();
-    virtual int PlatformResume();
-};
+#include "game/ps2_streaming_video.hpp"
 
 // The THP movie player (after the sample player of the Dolphin SDK).
 struct THPHeader {

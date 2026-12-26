@@ -10,11 +10,13 @@ extern const char lbl_80286680[] = "Filename not saved in release builds.";
 extern const char lbl_802866A8[] = "";
 
 extern "C" {
-extern const void* const __vt__10CYabuGuard[];  // the method table of CYabuGuard
+// The method table that the compiler makes in this file. The maker has the constructor written out: a constructor in the class leaves a copy of
+// itself here, which the original linker removed.
+void __ct__9CCreatureFPCcPCcPCc(CCreature* self, const char* name, const char* className, const char* geometryFileName);
+extern const void* const kTable[] __asm__("_vt.10CYabuGuard");
 extern const CActorModeInfo m_ModeTable__10CYabuGuard[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern int lbl_8031ECD8;
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 // At the end of the constants, behind those of the functions
@@ -140,21 +142,18 @@ void CYabuGuard::ExitPullAxe(CActor& actor) {
 }
 
 // 0x801E3894 (48 bytes): the destructor
-extern "C" void __dt__10CYabuGuardFv(CYabuGuard* self) {
-    SetMethodTable(self, __vt__10CYabuGuard);
-    __dt__9CCreatureFv(self);
-}
-
-inline CYabuGuard::CYabuGuard(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
-    m_swingElapsed = 0.0f;
-    m_swingTime = 0.0f;
-    m_swingProbability = 0.0f;
-    m_hasFixedNudges = 1;
-}
+CYabuGuard::~CYabuGuard() {}
 
 // 0x801E38C4 (120 bytes)
 CActor* CYabuGuard::Make(const char* name, const char* className, const char* geometryFileName) {
-    return new CYabuGuard(name, className, geometryFileName);
+    CYabuGuard* self = static_cast<CYabuGuard*>(operator new(sizeof(CYabuGuard)));
+    __ct__9CCreatureFPCcPCcPCc(self, name, className, geometryFileName);
+    SetMethodTable(self, kTable);
+    self->m_swingElapsed = 0.0f;
+    self->m_swingTime = 0.0f;
+    self->m_swingProbability = 0.0f;
+    self->m_hasFixedNudges = 1;
+    return self;
 }
 
 // 0x801E393C (52 bytes)

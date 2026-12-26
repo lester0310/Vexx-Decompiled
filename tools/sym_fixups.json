@@ -1432,56 +1432,61 @@
  ],
  "ps2_fog_manager.o": [
   [
-   "__14CPS2FogManager",
-   "__ct__14CPS2FogManagerFv"
-  ],
-  [
-   "SetColor__14CPS2FogManagerG5color",
-   "SetColor__14CPS2FogManagerF5color"
-  ],
-  [
-   "_._14CPS2FogManager",
-   "__dt__14CPS2FogManagerFv"
+   "Disable__14CPS2FogManager",
+   "Disable__14CPS2FogManagerFv"
   ],
   [
    "Enable__14CPS2FogManager",
    "Activate__14CPS2FogManagerFv"
   ],
   [
-   "Disable__14CPS2FogManager",
-   "Disable__14CPS2FogManagerFv"
+   "SetColor__14CPS2FogManagerG5color",
+   "SetColor__14CPS2FogManagerF5color"
   ],
   [
    "SetRange__14CPS2FogManagerfff",
    "SetRange__14CPS2FogManagerFfff"
   ],
   [
-   "unused4__14CPS2FogManager",
-   "SetSphere__14CPS2FogManagerFUiffff"
+   "SetVector__14CPS2FogManageriRC7vector4",
+   "SetVector__14CPS2FogManagerFiRC7vector4"
   ],
   [
    "SetVector__14CPS2FogManageriffff",
    "SetPlane__14CPS2FogManagerFUiffff"
   ],
   [
-   "unused6__14CPS2FogManager",
-   "SetSphere__14CPS2FogManagerFUiRC7vector4"
-  ],
-  [
-   "SetVector__14CPS2FogManageriRC7vector4",
-   "SetVector__14CPS2FogManagerFiRC7vector4"
-  ],
-  [
    "_._11CFogManager",
    "__dt__11CFogManagerFv"
+  ],
+  [
+   "_._14CPS2FogManager",
+   "__dt__14CPS2FogManagerFv"
   ],
   [
    "__11CFogManager",
    "__ct__11CFogManagerFv"
   ],
   [
+   "__14CPS2FogManager",
+   "__ct__14CPS2FogManagerFv"
+  ],
+  [
    "_vt.14CPS2FogManager",
-   "lbl_802D2340"
+   "lbl_802D2340",
+   "own_vtable"
+  ],
+  [
+   "unused10__11CFogManager",
+   "Post__11CFogManagerFv"
+  ],
+  [
+   "unused4__14CPS2FogManager",
+   "SetSphere__14CPS2FogManagerFUiffff"
+  ],
+  [
+   "unused6__14CPS2FogManager",
+   "SetSphere__14CPS2FogManagerFUiRC7vector4"
   ]
  ],
  "ps2_alpha_manager.o": [
@@ -1492,28 +1497,24 @@
  ],
  "ps2_streaming_video.o": [
   [
-   "SetPresentMode__25CPS2StreamingVideoManageri",
-   "CPS2StreamingVideoManager::SetPresentMode"
+   "MPEG_GetSize__FPiT0",
+   "MPEG_GetSize__FPiPi"
+  ],
+  [
+   "MPEG_SetOrigin__Fii",
+   "PS2_MPEG::SetOrigin"
+  ],
+  [
+   "PlatformPause__25CPS2StreamingVideoManager",
+   "PlatformPause__25CPS2StreamingVideoManagerFv"
   ],
   [
    "PlatformPlay__25CPS2StreamingVideoManager",
    "CPS2StreamingVideoManager::PlatformPlay"
   ],
   [
-   "__25CPS2StreamingVideoManager",
-   "__ct__25CPS2StreamingVideoManagerFv"
-  ],
-  [
-   "_._25CPS2StreamingVideoManager",
-   "__dt__25CPS2StreamingVideoManagerFv"
-  ],
-  [
-   "PreRender__25CPS2StreamingVideoManager",
-   "BeginRender__25CPS2StreamingVideoManagerFv"
-  ],
-  [
-   "PostRender__25CPS2StreamingVideoManager",
-   "EndRender__25CPS2StreamingVideoManagerFv"
+   "PlatformResume__25CPS2StreamingVideoManager",
+   "PlatformResume__25CPS2StreamingVideoManagerFv"
   ],
   [
    "PlatformStop__25CPS2StreamingVideoManager",
@@ -1524,40 +1525,44 @@
    "PlatformUpdate__25CPS2StreamingVideoManagerFv"
   ],
   [
-   "PlatformPause__25CPS2StreamingVideoManager",
-   "PlatformPause__25CPS2StreamingVideoManagerFv"
+   "PostRender__22CStreamingVideoManager",
+   "EndRender__22CStreamingVideoManagerFv"
   ],
   [
-   "PlatformResume__25CPS2StreamingVideoManager",
-   "PlatformResume__25CPS2StreamingVideoManagerFv"
+   "PostRender__25CPS2StreamingVideoManager",
+   "EndRender__25CPS2StreamingVideoManagerFv"
   ],
   [
    "PreGameRender__25CPS2StreamingVideoManager",
    "PreGameRender__25CPS2StreamingVideoManagerFv"
   ],
   [
-   "MPEG_GetSize__FPiT0",
-   "MPEG_GetSize__FPiPi"
-  ],
-  [
-   "MPEG_SetOrigin__Fii",
-   "PS2_MPEG::SetOrigin"
-  ],
-  [
-   "PostRender__22CStreamingVideoManager",
-   "EndRender__22CStreamingVideoManagerFv"
-  ],
-  [
    "PreRender__22CStreamingVideoManager",
    "BeginRender__22CStreamingVideoManagerFv"
+  ],
+  [
+   "PreRender__25CPS2StreamingVideoManager",
+   "BeginRender__25CPS2StreamingVideoManagerFv"
+  ],
+  [
+   "SetPresentMode__25CPS2StreamingVideoManageri",
+   "CPS2StreamingVideoManager::SetPresentMode"
   ],
   [
    "_._22CStreamingVideoManager",
    "__dt__22CStreamingVideoManagerFv"
   ],
   [
+   "_._25CPS2StreamingVideoManager",
+   "__dt__25CPS2StreamingVideoManagerFv"
+  ],
+  [
    "__22CStreamingVideoManager",
    "__ct__22CStreamingVideoManagerFv"
+  ],
+  [
+   "__25CPS2StreamingVideoManager",
+   "__ct__25CPS2StreamingVideoManagerFv"
   ],
   [
    "__builtin_vec_new",
@@ -1565,11 +1570,16 @@
   ],
   [
    "_vt.25CPS2StreamingVideoManager",
-   "lbl_802D23E0"
+   "lbl_802D23E0",
+   "own_vtable"
   ],
   [
    "sym_CStreamingVideoManager_SetPresentMode",
    "CStreamingVideoManager::SetPresentMode"
+  ],
+  [
+   "unused2__22CStreamingVideoManageri",
+   "SetPlaybackMode__22CStreamingVideoManagerFQ222CStreamingVideoManager13PlaybackModes"
   ]
  ],
  "thp_player.o": [
@@ -21175,12 +21185,20 @@
  ],
  "YabuGuard.o": [
   [
-   "_vt.10CYabuGuard",
-   "__vt__10CYabuGuard"
+   "AdvanceAlertMode__9CCreaturef",
+   "AdvanceAlertMode__9CCreatureFf"
   ],
   [
-   "FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_",
-   "FlankAnimationOverlays__23@unnamed@YabuGuard_cpp@"
+   "AdvanceApproachMode__9CCreaturef",
+   "AdvanceApproachMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceAttackMode__9CCreaturef",
+   "AdvanceAttackMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceDieMode__9CCreaturef",
+   "AdvanceDieMode__9CCreatureFf"
   ],
   [
    "AdvanceEvadeMode__10CYabuGuardf",
@@ -21199,6 +21217,10 @@
    "AdvanceIdleMode__9CCreatureFf"
   ],
   [
+   "AdvancePatrolMode__9CCreaturef",
+   "AdvancePatrolMode__9CCreatureFf"
+  ],
+  [
    "AdvancePullAxeMode__10CYabuGuardf",
    "AdvancePullAxeMode__10CYabuGuardFf"
   ],
@@ -21215,6 +21237,26 @@
    "AdvanceRecoverMode__9CCreatureFf"
   ],
   [
+   "AdvanceRetreatMode__9CCreaturef",
+   "AdvanceRetreatMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceReturnMode__9CCreaturef",
+   "AdvanceReturnMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceStunFarMode__9CCreaturef",
+   "AdvanceStunFarMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceStunFuryMode__9CCreaturef",
+   "AdvanceStunFuryMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceStunHighMode__9CCreaturef",
+   "AdvanceStunHighMode__9CCreatureFf"
+  ],
+  [
    "AdvanceStunnedMode__10CYabuGuardf",
    "AdvanceStunnedMode__10CYabuGuardFf"
   ],
@@ -21227,24 +21269,236 @@
    "AdvanceSwingAxe__10CYabuGuardFR6CActorf"
   ],
   [
+   "AdvanceTauntMode__9CCreaturef",
+   "AdvanceTauntMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceTumbleMode__9CCreaturef",
+   "AdvanceTumbleMode__9CCreatureFf"
+  ],
+  [
+   "AdvanceTurnAwayFromObstacleMode__9CCreaturef",
+   "AdvanceTurnAwayFromObstacleMode__9CCreatureFf"
+  ],
+  [
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
+  ],
+  [
+   "Begin__9CCreature",
+   "Begin__9CCreatureFv"
+  ],
+  [
    "BounceAndDamagePlayerOnCollision__C10CYabuGuard",
    "BounceAndDamagePlayerOnCollision__10CYabuGuardCFv"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "CameraTrackingPosition__6CActor",
+   "CameraTrackingPosition__6CActorFv"
+  ],
+  [
+   "CanBePickedUp__C6CActorRC6CActor",
+   "CanBePickedUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CanCrossNavigationLink__C9CCreatureRC8CNavLinki",
+   "CanCrossNavigationLink__9CCreatureCFRC8CNavLinki"
+  ],
+  [
+   "CanFacilitateNavigationLink__C6CActorRC6CActorRC8CNavLinki",
+   "CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ],
+  [
+   "CheckForSpecialCarrier__C6CActor",
+   "CheckForSpecialCarrier__6CActorCFv"
+  ],
+  [
+   "ChooseActorTypeName__6CActorPCc",
+   "ChooseActorTypeName__6CActorFPCc"
+  ],
+  [
+   "ChooseApproachAnimationOverlay__9CCreature",
+   "ChooseApproachAnimationOverlay__9CCreatureFv"
+  ],
+  [
+   "ChooseEvadeAnimationOverlay__9CCreature",
+   "ChooseEvadeAnimationOverlay__9CCreatureFv"
   ],
   [
    "ChooseFlankAnimationOverlay__10CYabuGuard",
    "ChooseFlankAnimationOverlay__10CYabuGuardFv"
   ],
   [
+   "ChooseParticleName__6CActorPCc",
+   "ChooseParticleName__6CActorFPCc"
+  ],
+  [
+   "Color__C6CActor",
+   "Color__6CActorCFv"
+  ],
+  [
+   "CopyStateFrom__9CCreatureRC9CCreature",
+   "CCreature::CopyStateFrom"
+  ],
+  [
+   "DepartureNode__C6CActor",
+   "DepartureNode__6CActorCFv"
+  ],
+  [
+   "DetectAndTargetPlayer__9CCreature",
+   "DetectAndTargetPlayer__9CCreatureFv"
+  ],
+  [
    "DetectPlayerAttack__10CYabuGuard",
    "DetectPlayerAttack__10CYabuGuardFv"
+  ],
+  [
+   "DetectPlayer__9CCreature",
+   "DetectPlayer__9CCreatureFv"
+  ],
+  [
+   "DoAlert__9CCreature",
+   "DoAlert__9CCreatureFv"
+  ],
+  [
+   "DoApproach__9CCreature",
+   "DoApproach__9CCreatureFv"
   ],
   [
    "DoAttack__10CYabuGuard",
    "DoAttack__10CYabuGuardFv"
   ],
   [
+   "DoDie__9CCreature",
+   "DoDie__9CCreatureFv"
+  ],
+  [
+   "DoEvade__9CCreature",
+   "DoEvade__9CCreatureFv"
+  ],
+  [
+   "DoFlank__9CCreature",
+   "DoFlank__9CCreatureFv"
+  ],
+  [
+   "DoIdle__9CCreature",
+   "DoIdle__9CCreatureFv"
+  ],
+  [
+   "DoInfrequentUpdate__9CCreature",
+   "DoInfrequentUpdate__9CCreatureFv"
+  ],
+  [
+   "DoPatrol__9CCreature",
+   "DoPatrol__9CCreatureFv"
+  ],
+  [
+   "DoRecover__9CCreature",
+   "DoRecover__9CCreatureFv"
+  ],
+  [
+   "DoRetreat__9CCreature",
+   "DoRetreat__9CCreatureFv"
+  ],
+  [
+   "DoReturn__9CCreature",
+   "DoReturn__9CCreatureFv"
+  ],
+  [
+   "DoStunFar__9CCreature",
+   "DoStunFar__9CCreatureFv"
+  ],
+  [
+   "DoStunFury__9CCreature",
+   "DoStunFury__9CCreatureFv"
+  ],
+  [
+   "DoStunHigh__9CCreature",
+   "DoStunHigh__9CCreatureFv"
+  ],
+  [
+   "DoStunned__9CCreature",
+   "DoStunned__9CCreatureFv"
+  ],
+  [
+   "DoTaunt__9CCreature",
+   "DoTaunt__9CCreatureFv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "EnterAlertMode__9CCreature",
+   "EnterAlertMode__9CCreatureFv"
+  ],
+  [
+   "EnterAlertOrNextBestMode__9CCreature",
+   "EnterAlertOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterApproachMode__9CCreature",
+   "EnterApproachMode__9CCreatureFv"
+  ],
+  [
+   "EnterApproachOrNextBestMode__9CCreature",
+   "EnterApproachOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterAttackMode__9CCreature",
+   "EnterAttackMode__9CCreatureFv"
+  ],
+  [
+   "EnterAttackOrNextBestMode__9CCreature",
+   "EnterAttackOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterDieMode__9CCreature",
+   "EnterDieMode__9CCreatureFv"
+  ],
+  [
    "EnterEvadeMode__10CYabuGuard",
    "EnterEvadeMode__10CYabuGuardFv"
+  ],
+  [
+   "EnterEvadeOrNextBestMode__9CCreature",
+   "EnterEvadeOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterFlankMode__9CCreature",
+   "EnterFlankMode__9CCreatureFv"
+  ],
+  [
+   "EnterFlankOrNextBestMode__9CCreature",
+   "EnterFlankOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterIdleMode__9CCreature",
+   "EnterIdleMode__9CCreatureFv"
+  ],
+  [
+   "EnterIdleOrNextBestMode__9CCreature",
+   "EnterIdleOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterModeAfterCollisionWithPlayer__9CCreatureR6CActor",
+   "EnterModeAfterCollisionWithPlayer__9CCreatureFR6CActor"
+  ],
+  [
+   "EnterPatrolMode__9CCreature",
+   "EnterPatrolMode__9CCreatureFv"
+  ],
+  [
+   "EnterPatrolOrNextBestMode__9CCreature",
+   "EnterPatrolOrNextBestMode__9CCreatureFv"
   ],
   [
    "EnterPullAxeMode__10CYabuGuard",
@@ -21267,8 +21521,40 @@
    "EnterRecoverOrNextBestMode__10CYabuGuardFv"
   ],
   [
+   "EnterRetreatMode__9CCreature",
+   "EnterRetreatMode__9CCreatureFv"
+  ],
+  [
    "EnterRetreatOrNextBestMode__10CYabuGuard",
    "EnterRetreatOrNextBestMode__10CYabuGuardFv"
+  ],
+  [
+   "EnterReturnMode__9CCreature",
+   "CCreature::EnterReturnMode"
+  ],
+  [
+   "EnterReturnOrNextBestMode__9CCreature",
+   "EnterReturnOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunFarMode__9CCreature",
+   "EnterStunFarMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunFuryMode__9CCreature",
+   "EnterStunFuryMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunHighMode__9CCreature",
+   "EnterStunHighMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunnedMode__9CCreature",
+   "EnterStunnedMode__9CCreatureFv"
+  ],
+  [
+   "EnterStunnedOrNextBestMode__9CCreature",
+   "EnterStunnedOrNextBestMode__9CCreatureFv"
   ],
   [
    "EnterSwingAxeMode__10CYabuGuard",
@@ -21277,6 +21563,54 @@
   [
    "EnterSwingAxe__10CYabuGuardR6CActor",
    "EnterSwingAxe__10CYabuGuardFR6CActor"
+  ],
+  [
+   "EnterTauntMode__9CCreature",
+   "EnterTauntMode__9CCreatureFv"
+  ],
+  [
+   "EnterTauntOrNextBestMode__9CCreature",
+   "EnterTauntOrNextBestMode__9CCreatureFv"
+  ],
+  [
+   "EnterTumbleMode__9CCreature",
+   "EnterTumbleMode__9CCreatureFv"
+  ],
+  [
+   "EnterTurnAwayFromObstacleMode__9CCreature",
+   "EnterTurnAwayFromObstacleMode__9CCreatureFv"
+  ],
+  [
+   "ExitAlertMode__9CCreature",
+   "ExitAlertMode__9CCreatureFv"
+  ],
+  [
+   "ExitApproachMode__9CCreature",
+   "CCreature::ExitApproachMode"
+  ],
+  [
+   "ExitAttackMode__9CCreature",
+   "ExitAttackMode__9CCreatureFv"
+  ],
+  [
+   "ExitDieMode__9CCreature",
+   "ExitDieMode__9CCreatureFv"
+  ],
+  [
+   "ExitEvadeMode__9CCreature",
+   "ExitEvadeMode__9CCreatureFv"
+  ],
+  [
+   "ExitFlankMode__9CCreature",
+   "ExitFlankMode__9CCreatureFv"
+  ],
+  [
+   "ExitIdleMode__9CCreature",
+   "ExitIdleMode__9CCreatureFv"
+  ],
+  [
+   "ExitPatrolMode__9CCreature",
+   "ExitPatrolMode__9CCreatureFv"
   ],
   [
    "ExitPullAxeMode__10CYabuGuard",
@@ -21295,12 +21629,48 @@
    "CCreature::ExitRecoverMode"
   ],
   [
+   "ExitRetreatMode__9CCreature",
+   "ExitRetreatMode__9CCreatureFv"
+  ],
+  [
+   "ExitReturnMode__9CCreature",
+   "ExitReturnMode__9CCreatureFv"
+  ],
+  [
+   "ExitStunFarMode__9CCreature",
+   "ExitStunFarMode__9CCreatureFv"
+  ],
+  [
+   "ExitStunFuryMode__9CCreature",
+   "ExitStunFuryMode__9CCreatureFv"
+  ],
+  [
+   "ExitStunHighMode__9CCreature",
+   "ExitStunHighMode__9CCreatureFv"
+  ],
+  [
    "ExitSwingAxeMode__10CYabuGuard",
    "ExitSwingAxeMode__10CYabuGuardFv"
   ],
   [
    "ExitSwingAxe__10CYabuGuardR6CActor",
    "ExitSwingAxe__10CYabuGuardFR6CActor"
+  ],
+  [
+   "ExitTauntMode__9CCreature",
+   "ExitTauntMode__9CCreatureFv"
+  ],
+  [
+   "ExitTumbleMode__9CCreature",
+   "ExitTumbleMode__9CCreatureFv"
+  ],
+  [
+   "ExitTurnAwayFromObstacleMode__9CCreature",
+   "ExitTurnAwayFromObstacleMode__9CCreatureFv"
+  ],
+  [
+   "FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_",
+   "FlankAnimationOverlays__23@unnamed@YabuGuard_cpp@"
   ],
   [
    "FlankTarget__9CCreature",
@@ -21311,8 +21681,84 @@
    "ForwardInWorld__6CActorCFv"
   ],
   [
+   "GainHealth__6CActorfiPC10CCollision",
+   "GainHealth__6CActorFfiPC10CCollision"
+  ],
+  [
+   "GetAnimationTransitionInfo__C6CActoriiRQ25CMesh10eBlendTypeRfRiT5",
+   "GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi"
+  ],
+  [
+   "GetInformationAboutSoundToBePlayed__C6CActorRUiR7vector3RC10CSoundInfo",
+   "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
+  ],
+  [
    "GetProperty__15CTextFileParserPvPC9CProperty",
    "GetProperty__15CTextFileParserFPvPC9CProperty"
+  ],
+  [
+   "HandleAllResourcesLoaded__9CCreatureP9CGeometry",
+   "HandleAllResourcesLoaded__9CCreatureFP9CGeometry"
+  ],
+  [
+   "HandleAnimationsLoaded__6CActorP9CGeometry",
+   "HandleAnimationsLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleAttackFromPlayer__9CCreatureR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf",
+   "HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf"
+  ],
+  [
+   "HandleBeingAddedToLevel__6CActor",
+   "HandleBeingAddedToLevel__6CActorFv"
+  ],
+  [
+   "HandleBeingCrushed__6CActorP6CActor",
+   "HandleBeingCrushed__6CActorFP6CActor"
+  ],
+  [
+   "HandleBeingHurt__9CCreature",
+   "HandleBeingHurt__9CCreatureFv"
+  ],
+  [
+   "HandleBeingPickedUp__6CActorR6CActor",
+   "HandleBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleBeingRemovedFromLevel__9CCreature",
+   "fn_801CD968"
+  ],
+  [
+   "HandleBeingSpawned__6CActorR6CActor",
+   "HandleBeingSpawned__6CActorFR6CActor"
+  ],
+  [
+   "HandleCarrierChange__6CActorP6CActorT1",
+   "HandleCarrierChange__6CActorFP6CActorP6CActor"
+  ],
+  [
+   "HandleCause__6CActorsP6CActorPCv",
+   "HandleCause__6CActorFsP6CActorPCv"
+  ],
+  [
+   "HandleChangeInRenderStatus__6CActori",
+   "HandleChangeInRenderStatus__6CActorFi"
+  ],
+  [
+   "HandleChangeInUpdateStatus__9CCreaturei",
+   "HandleChangeInUpdateStatus__9CCreatureFi"
+  ],
+  [
+   "HandleCollisionFromActor__9CCreatureR6CActorRC10CCollision",
+   "HandleCollisionFromActor__9CCreatureFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromParticle__6CActorR9CParticleRC10CCollision",
+   "HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision"
+  ],
+  [
+   "HandleCollisionToActor__9CCreatureR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse"
   ],
   [
    "HandleCollisionWithPlayer__10CYabuGuardR6CActorRC10CCollision",
@@ -21323,6 +21769,14 @@
    "HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision"
   ],
   [
+   "HandleCreatureSpawn__9CCreatureP9CCreature",
+   "HandleCreatureSpawn__9CCreatureFP9CCreature"
+  ],
+  [
+   "HandleCrushingOther__6CActorR6CActor",
+   "HandleCrushingOther__6CActorFR6CActor"
+  ],
+  [
    "HandleDamage__10CYabuGuardR11CDamageInfoi",
    "HandleDamage__10CYabuGuardFR11CDamageInfoi"
   ],
@@ -21331,12 +21785,144 @@
    "HandleDamage__9CCreatureFR11CDamageInfoi"
   ],
   [
+   "HandleDeath__9CCreature",
+   "HandleDeath__9CCreatureFv"
+  ],
+  [
+   "HandleEndOfAnimationOverlay__9CCreature",
+   "HandleEndOfAnimationOverlay__9CCreatureFv"
+  ],
+  [
+   "HandleEndOfAnimation__6CActor",
+   "HandleEndOfAnimation__6CActorFv"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleEntryIntoRegion__9CCreatureR7CRegion",
+   "HandleEntryIntoRegion__9CCreatureFR7CRegion"
+  ],
+  [
+   "HandleExitByActor__6CActorR6CActor",
+   "HandleExitByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ],
+  [
+   "HandleFailedStep__9CCreatureiRC10CCollisionR7vector3",
+   "CCreature::HandleFailedStep"
+  ],
+  [
+   "HandleFingeredActor__6CActorP6CActor",
+   "HandleFingeredActor__6CActorFP6CActor"
+  ],
+  [
+   "HandleForceEvent__6CActoriP6CActorRC7vector3",
+   "HandleForceEvent__6CActorFiP6CActorRC7vector3"
+  ],
+  [
+   "HandleHey__6CActorR6CActorP6CActorPCcf",
+   "HandleHey__6CActorFR6CActorP6CActorPCcf"
+  ],
+  [
+   "HandleImpendingPortalCrossing__6CActorP7CPortal",
+   "HandleImpendingPortalCrossing__6CActorFP7CPortal"
+  ],
+  [
+   "HandleMeshLoaded__6CActorP9CGeometry",
+   "HandleMeshLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
+  ],
+  [
+   "HandleModeChange__6CActorPCc",
+   "HandleModeChange__6CActorFPCc"
+  ],
+  [
+   "HandleNotBeingPickedUp__6CActorR6CActor",
+   "HandleNotBeingPickedUp__6CActorFR6CActor"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ],
+  [
+   "HandlePassengerDisembarks__6CActorP6CActor",
+   "HandlePassengerDisembarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePassengerEmbarks__6CActorP6CActor",
+   "HandlePassengerEmbarks__6CActorFP6CActor"
+  ],
+  [
+   "HandlePickUp__6CActorR6CActor",
+   "HandlePickUp__6CActorFR6CActor"
+  ],
+  [
+   "HandlePlayedSound__6CActorRC10CSoundInfoiii",
+   "HandlePlayedSound__6CActorFRC10CSoundInfoiii"
+  ],
+  [
+   "HandlePortalCrossed__6CActorP7CPortalP6CActor",
+   "HandlePortalCrossed__6CActorFP7CPortalP6CActor"
+  ],
+  [
+   "HandleRootTranslate__9CCreatureRC7vector3",
+   "HandleRootTranslate__9CCreatureFRC7vector3"
+  ],
+  [
+   "HandleSpawnedActor__6CActorR6CActor",
+   "HandleSpawnedActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleSpawnedParticle__6CActorR9CParticlePCc",
+   "HandleSpawnedParticle__6CActorFR9CParticlePCc"
+  ],
+  [
+   "HandleTimerN__6CActori",
+   "HandleTimerN__6CActorFi"
+  ],
+  [
+   "HandleTimer__6CActor",
+   "HandleTimer__6CActorFv"
+  ],
+  [
+   "HandleTriggeredLinkEvent__6CActorUcP6CActor",
+   "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "IgnoreDeath__C9CCreatureQ213CPlayerAttack16PlayerAttackType",
+   "IgnoreDeath__9CCreatureCFQ213CPlayerAttack16PlayerAttackType"
+  ],
+  [
    "IgnoreThisTarget__C9CCreatureRC6CActor",
    "IgnoreThisTarget__9CCreatureCFRC6CActor"
   ],
   [
+   "IgnoresTargetOutsideLeashRange__C9CCreatureRC6CActor",
+   "IgnoresTargetOutsideLeashRange__9CCreatureCFRC6CActor"
+  ],
+  [
    "IsAbleToLeaveStunModeToEnter__C10CYabuGuardi",
    "IsAbleToLeaveStunModeToEnter__10CYabuGuardCFi"
+  ],
+  [
+   "IsOutsideLeashRange__C9CCreature",
+   "IsOutsideLeashRange__9CCreatureCFv"
+  ],
+  [
+   "IsOutsideLeashRange__C9CCreatureRC7vector3",
+   "IsOutsideLeashRange__9CCreatureCFRC7vector3"
+  ],
+  [
+   "LoadGeometry__6CActorPCci",
+   "LoadGeometry__6CActorFPCci"
   ],
   [
    "Make__10CYabuGuardPCcN21",
@@ -21351,12 +21937,20 @@
    "ModeTable__10CYabuGuardCFv"
   ],
   [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
    "MoveTowardsTarget__9CCreaturef",
    "MoveTowardsTarget__9CCreatureFf"
   ],
   [
    "MovesTowardsTargetDuringAttack__C10CYabuGuard",
    "MovesTowardsTargetDuringAttack__10CYabuGuardCFv"
+  ],
+  [
+   "MovingSpeed__C9CCreature",
+   "MovingSpeed__9CCreatureCFv"
   ],
   [
    "ParseProperty__10CYabuGuardR15CTextFileParser",
@@ -21367,8 +21961,92 @@
    "ParseProperty__9CCreatureFR15CTextFileParser"
   ],
   [
+   "ParticleFollowingRemove__6CActorP5CEmit",
+   "ParticleFollowingRemove__6CActorFP5CEmit"
+  ],
+  [
+   "PickNewPatrolTarget__9CCreaturePC7vector3",
+   "PickNewPatrolTarget__9CCreatureFPC7vector3"
+  ],
+  [
+   "PickNewRetreatTarget__9CCreaturePC7vector3",
+   "CCreature::PickNewRetreatTarget"
+  ],
+  [
+   "PickUp__6CActorR6CActor",
+   "PickUp__6CActorFR6CActor"
+  ],
+  [
+   "PlayAnyModeAnimation__9CCreature",
+   "PlayAnyModeAnimation__9CCreatureFv"
+  ],
+  [
+   "RecentArrivalNode__C6CActor",
+   "RecentArrivalNode__6CActorCFv"
+  ],
+  [
+   "RecentDepartureNode__C6CActor",
+   "RecentDepartureNode__6CActorCFv"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
+  ],
+  [
+   "RenderMatrix__C9CCreatureR7matrix4",
+   "RenderMatrix__9CCreatureCFR7matrix4"
+  ],
+  [
+   "Render__9CCreature",
+   "Render__9CCreatureFv"
+  ],
+  [
+   "Reset__6CActor",
+   "Reset__6CActorFv"
+  ],
+  [
+   "RootOwner__C6CActor",
+   "RootOwner__6CActorCFv"
+  ],
+  [
+   "SetColor__6CActorRC7fcolor3",
+   "SetColor__6CActorFRC7fcolor3"
+  ],
+  [
+   "SetMode__6CActorPCc",
+   "SetMode__6CActorFPCc"
+  ],
+  [
+   "SetMode__6CActorPCci",
+   "SetMode__6CActorFPCci"
+  ],
+  [
+   "SetMode__6CActorii",
+   "SetMode__6CActorFii"
+  ],
+  [
+   "SetMode__9CCreaturei",
+   "CCreature::SetMode"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetStrength__6CActorf",
+   "SetStrength__6CActorFf"
+  ],
+  [
    "SetTargets__9CCreatureP6CActor",
    "SetTargets__10CGeneralAiFP6CActor"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
   ],
   [
    "Setup__10CYabuGuard",
@@ -21379,8 +22057,28 @@
    "Setup__9CCreatureFv"
   ],
   [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "ShouldCollideWith__C6CActorRC6CActor",
+   "ShouldCollideWith__6CActorCFRC6CActor"
+  ],
+  [
    "ShouldIgnoreObstacleHandling__C10CYabuGuard",
    "ShouldIgnoreObstacleHandling__10CYabuGuardCFv"
+  ],
+  [
+   "ShouldPlaySound__C6CActori",
+   "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "Strength__C6CActor",
+   "Strength__6CActorCFv"
+  ],
+  [
+   "Summarize__C6CActorPci",
+   "Summarize__6CActorCFPci"
   ],
   [
    "TargetIsWithinAttackRange__C10CYabuGuardf",
@@ -21391,6 +22089,42 @@
    "TargetIsWithinAttackRange__9CCreatureCFf"
   ],
   [
+   "TargetPlayer__9CCreatureP6CActor",
+   "TargetPlayer__9CCreatureFP6CActor"
+  ],
+  [
+   "TurnOffCollisionWithPlayer__9CCreaturef",
+   "TurnOffCollisionWithPlayer__9CCreatureFf"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "TurnOnCollisionWithPlayer__9CCreature",
+   "TurnOnCollisionWithPlayer__9CCreatureFv"
+  ],
+  [
+   "TurnOn__6CActor",
+   "TurnOn__6CActorFv"
+  ],
+  [
+   "TurnTowardsTarget__9CCreaturef",
+   "TurnTowardsTarget__9CCreatureFf"
+  ],
+  [
+   "TurningSpeed__C9CCreature",
+   "TurningSpeed__9CCreatureCFv"
+  ],
+  [
+   "UpdateDuringPerformance__6CActorf",
+   "UpdateDuringPerformance__6CActorFf"
+  ],
+  [
+   "UpdateMode__9CCreaturef",
+   "CCreature::UpdateMode"
+  ],
+  [
    "Update__10CYabuGuardf",
    "Update__10CYabuGuardFf"
   ],
@@ -21399,8 +22133,37 @@
    "Update__9CCreatureFf"
   ],
   [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
+  ],
+  [
+   "_._10CYabuGuard",
+   "__dt__10CYabuGuardFv"
+  ],
+  [
+   "_._9CCreature",
+   "__dt__9CCreatureFv"
+  ],
+  [
+   "_.tmp_0.538",
+   "lbl_8031ECD0"
+  ],
+  [
+   "__9CCreaturePCcN21",
+   "__ct__9CCreatureFPCcPCcPCc"
+  ],
+  [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "_vt.10CYabuGuard",
+   "__vt__10CYabuGuard",
+   "own_vtable"
+  ],
+  [
+   "dynamic_cast_info__C9CCreature",
+   "fn_801CC970"
   ],
   [
    "fn_801C7760__9CCreature",
@@ -21411,20 +22174,16 @@
    "fn_801CD7E8"
   ],
   [
+   "fn_801CD88C__9CCreature",
+   "fn_801CD88C"
+  ],
+  [
+   "fn_801CEBB8__9CCreature",
+   "fn_801CEBB8"
+  ],
+  [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
-  ],
-  [
-   "YawTo__C6CActorRC6CActor",
-   "YawTo__6CActorCFRC6CActor"
-  ],
-  [
-   "__9CCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
-  ],
-  [
-   "_.tmp_0.538",
-   "lbl_8031ECD0"
   ],
   [
    "minimumCosine.537",
@@ -37880,125 +38639,28 @@
  ],
  "CountdownDisplay.o": [
   [
-   "Update__Q217CCountdownDisplay17CSlideInBehaviourf",
-   "Update__Q217CCountdownDisplay17CSlideInBehaviourFf"
-  ],
-  [
-   "__17CCountdownDisplayfPCcP6CActorfT2PC10CSoundInfo",
-   "__ct__17CCountdownDisplayFfPCcP6CActorfPCcPC10CSoundInfo"
-  ],
-  [
-   "UpdateState__17CCountdownDisplayf",
-   "UpdateState__17CCountdownDisplayFf"
-  ],
-  [
-   "BuildText__17CCountdownDisplayPc",
-   "CCountdownDisplay::BuildText"
-  ],
-  [
-   "RenderText__17CCountdownDisplayPCc",
-   "RenderText__17CCountdownDisplayFPCc"
-  ],
-  [
-   "RenderSprite__17CCountdownDisplay",
-   "RenderSprite__17CCountdownDisplayFv"
-  ],
-  [
-   "fn_801E7E7C__17CCountdownDisplayf",
-   "fn_801E7E7C"
-  ],
-  [
-   "_._17CCountdownDisplay",
-   "__dt__17CCountdownDisplayFv"
-  ],
-  [
-   "Setup__17CCountdownDisplay",
-   "fn_801E80F0"
-  ],
-  [
-   "Update__17CCountdownDisplayf",
-   "Update__17CCountdownDisplayFf"
-  ],
-  [
-   "Render__17CCountdownDisplay",
-   "CCountdownDisplay::Render"
-  ],
-  [
-   "HandleCountdownExpiration__17CCountdownDisplay",
-   "HandleCountdownExpiration__17CCountdownDisplayFv"
-  ],
-  [
-   "HandleCountupExpiration__17CCountdownDisplay",
-   "HandleCountupExpiration__17CCountdownDisplayFv"
+   "AddPublicSetting__6CActorQ26CActor17PublicSettingType",
+   "AddPublicSetting__6CActorFQ26CActor17PublicSettingType"
   ],
   [
    "AddToGlobalList__17CCountdownDisplayP17CCountdownDisplay",
    "AddToGlobalList__17CCountdownDisplayFP17CCountdownDisplay"
   ],
   [
-   "Find__17CCountdownDisplayPCcPC6CLevel",
-   "Find__17CCountdownDisplayFPCcPC6CLevel"
-  ],
-  [
-   "Kill__17CCountdownDisplayPCcPC6CLevel",
-   "Kill__17CCountdownDisplayFPCcPC6CLevel"
-  ],
-  [
-   "RemoveFromGlobalList__17CCountdownDisplayP17CCountdownDisplay",
-   "RemoveFromGlobalList__17CCountdownDisplayFP17CCountdownDisplay"
-  ],
-  [
-   "SetStartTime__17CCountdownDisplayf",
-   "SetStartTime__17CCountdownDisplayFf"
-  ],
-  [
-   "Pause__17CCountdownDisplayi",
-   "Pause__17CCountdownDisplayFi"
-  ],
-  [
-   "_vt.17CCountdownDisplay",
-   "__vt__17CCountdownDisplay",
-   "vtable"
-  ],
-  [
-   "_17CCountdownDisplay.m_AllCountdowns",
-   "m_AllCountdowns__17CCountdownDisplay"
-  ],
-  [
-   "__14CCountdownListRC9Allocator",
-   "__ct__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>FRCQ25x_std31allocator<P17CCountdownDisplay>"
-  ],
-  [
-   "push_back__14CCountdownListRCP17CCountdownDisplay",
-   "push_back__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>FRCP17CCountdownDisplay"
-  ],
-  [
-   "erase__14CCountdownListPP17CCountdownDisplay",
-   "fn_80255A48"
-  ],
-  [
-   "_._14CCountdownList",
-   "fn_802559AC"
-  ],
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
-   "End__6CActor",
-   "End__6CActorFv"
+   "ArrivalNode__C6CActor",
+   "ArrivalNode__6CActorCFv"
   ],
   [
    "Begin__6CActor",
    "Begin__6CActorFv"
   ],
   [
-   "ArrivalNode__C6CActor",
-   "ArrivalNode__6CActorCFv"
-  ],
-  [
    "BounceBack__6CActorR6CActorRC10CCollision",
    "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "BuildText__17CCountdownDisplayPc",
+   "CCountdownDisplay::BuildText"
   ],
   [
    "CameraTrackingPosition__6CActor",
@@ -38039,6 +38701,18 @@
   [
    "DepartureNode__C6CActor",
    "DepartureNode__6CActorCFv"
+  ],
+  [
+   "DrawTexture__13CScreenSpritef",
+   "DrawTexture__13CScreenSpriteFf"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "Find__17CCountdownDisplayPCcPC6CLevel",
+   "Find__17CCountdownDisplayFPCcPC6CLevel"
   ],
   [
    "GainHealth__6CActorfiPC10CCollision",
@@ -38107,6 +38781,14 @@
   [
    "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
    "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleCountdownExpiration__17CCountdownDisplay",
+   "HandleCountdownExpiration__17CCountdownDisplayFv"
+  ],
+  [
+   "HandleCountupExpiration__17CCountdownDisplay",
+   "HandleCountupExpiration__17CCountdownDisplayFv"
   ],
   [
    "HandleCrushingOther__6CActorR6CActor",
@@ -38225,8 +38907,16 @@
    "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
   ],
   [
+   "Kill__17CCountdownDisplayPCcPC6CLevel",
+   "Kill__17CCountdownDisplayFPCcPC6CLevel"
+  ],
+  [
    "LoadGeometry__6CActorPCci",
    "LoadGeometry__6CActorFPCci"
+  ],
+  [
+   "LoadSound__6CActorRC10CSoundInfoi",
+   "LoadSound__6CActorFRC10CSoundInfoi"
   ],
   [
    "ModeHierarchy__C6CActor",
@@ -38249,6 +38939,10 @@
    "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
+   "Pause__17CCountdownDisplayi",
+   "Pause__17CCountdownDisplayFi"
+  ],
+  [
    "PickUp__6CActorR6CActor",
    "PickUp__6CActorFR6CActor"
   ],
@@ -38269,8 +38963,24 @@
    "RecomputeMatrices__6CActorCFPC7matrix4"
   ],
   [
+   "RemoveFromGlobalList__17CCountdownDisplayP17CCountdownDisplay",
+   "RemoveFromGlobalList__17CCountdownDisplayFP17CCountdownDisplay"
+  ],
+  [
    "RenderMatrix__C6CActorR7matrix4",
    "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "RenderSprite__17CCountdownDisplay",
+   "RenderSprite__17CCountdownDisplayFv"
+  ],
+  [
+   "RenderText__17CCountdownDisplayPCc",
+   "RenderText__17CCountdownDisplayFPCc"
+  ],
+  [
+   "Render__17CCountdownDisplay",
+   "CCountdownDisplay::Render"
   ],
   [
    "Reset__6CActor",
@@ -38279,6 +38989,14 @@
   [
    "RootOwner__C6CActor",
    "RootOwner__6CActorCFv"
+  ],
+  [
+   "ScreenHeight__C5CGame",
+   "CGame::ScreenHeight"
+  ],
+  [
+   "ScreenWidth__C5CGame",
+   "CGame::ScreenWidth"
   ],
   [
    "SetColor__6CActorRC7fcolor3",
@@ -38309,12 +39027,24 @@
    "SetPath__6CActorFPC5CPath"
   ],
   [
+   "SetRenderOrder__6CActorSc",
+   "SetRenderOrder__6CActorFSc"
+  ],
+  [
+   "SetStartTime__17CCountdownDisplayf",
+   "SetStartTime__17CCountdownDisplayFf"
+  ],
+  [
    "SetStrength__6CActorf",
    "SetStrength__6CActorFf"
   ],
   [
    "SetupPath__6CActorPC5CPath",
    "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "Setup__17CCountdownDisplay",
+   "fn_801E80F0"
   ],
   [
    "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
@@ -38353,48 +39083,77 @@
    "UpdateMode__6CActorFf"
   ],
   [
-   "dynamic_cast_info__C6CActor",
-   "dynamic_cast_info__6CActorCFv"
+   "UpdateState__17CCountdownDisplayf",
+   "UpdateState__17CCountdownDisplayFf"
   ],
   [
-   "AddPublicSetting__6CActorQ26CActor17PublicSettingType",
-   "AddPublicSetting__6CActorFQ26CActor17PublicSettingType"
+   "Update__17CCountdownDisplayf",
+   "Update__17CCountdownDisplayFf"
+  ],
+  [
+   "Update__Q217CCountdownDisplay17CSlideInBehaviourf",
+   "Update__Q217CCountdownDisplay17CSlideInBehaviourFf"
+  ],
+  [
+   "_._14CCountdownList",
+   "fn_802559AC"
+  ],
+  [
+   "_._17CCountdownDisplay",
+   "__dt__17CCountdownDisplayFv"
   ],
   [
    "_._6CActor",
    "__dt__6CActorFv"
   ],
   [
+   "_17CCountdownDisplay.m_AllCountdowns",
+   "m_AllCountdowns__17CCountdownDisplay"
+  ],
+  [
    "__13CScreenSpritei",
    "__ct__13CScreenSpriteFi"
   ],
   [
-   "DrawTexture__13CScreenSpritef",
-   "DrawTexture__13CScreenSpriteFf"
+   "__14CCountdownListRC9Allocator",
+   "__ct__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>FRCQ25x_std31allocator<P17CCountdownDisplay>"
   ],
   [
-   "ScreenWidth__C5CGame",
-   "CGame::ScreenWidth"
-  ],
-  [
-   "ScreenHeight__C5CGame",
-   "CGame::ScreenHeight"
-  ],
-  [
-   "LoadSound__6CActorRC10CSoundInfoi",
-   "LoadSound__6CActorFRC10CSoundInfoi"
-  ],
-  [
-   "__opP6CActor__Ct8safe_ptr1Z6CActor",
-   "__rf__17safe_ptrCFv"
+   "__17CCountdownDisplayfPCcP6CActorfT2PC10CSoundInfo",
+   "__ct__17CCountdownDisplayFfPCcP6CActorfPCcPC10CSoundInfo"
   ],
   [
    "__6CActor",
    "__ct__6CActorFv_800BA1C4"
   ],
   [
-   "SetRenderOrder__6CActorSc",
-   "SetRenderOrder__6CActorFSc"
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__opP6CActor__Ct8safe_ptr1Z6CActor",
+   "__rf__17safe_ptrCFv"
+  ],
+  [
+   "_vt.17CCountdownDisplay",
+   "__vt__17CCountdownDisplay",
+   "own_vtable"
+  ],
+  [
+   "dynamic_cast_info__C6CActor",
+   "dynamic_cast_info__6CActorCFv"
+  ],
+  [
+   "erase__14CCountdownListPP17CCountdownDisplay",
+   "fn_80255A48"
+  ],
+  [
+   "fn_801E7E7C__17CCountdownDisplayf",
+   "fn_801E7E7C"
+  ],
+  [
+   "push_back__14CCountdownListRCP17CCountdownDisplay",
+   "push_back__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>FRCP17CCountdownDisplay"
   ]
  ],
  "PlayerClimb.o": [
@@ -47088,32 +47847,16 @@
  ],
  "ShimmerEffect.o": [
   [
-   "__builtin_new",
-   "__nw__FUi"
+   "Begin__6Effect",
+   "fn_80153F40"
   ],
   [
-   "__14ParticleSystem",
-   "__ct__15CParticleSystemFv"
+   "End__6Effect",
+   "fn_80153F40"
   ],
   [
-   "__6EffectPCc",
-   "__ct__Q215CPostProcessing7CEffectFPCc"
-  ],
-  [
-   "__14CShimmerEffectP6CLevelP8x_bitmap",
-   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
-  ],
-  [
-   "_._8x_bitmap",
-   "__dt__8x_bitmapFv"
-  ],
-  [
-   "_._6Effect",
-   "__dt__Q215CPostProcessing7CEffectFv"
-  ],
-  [
-   "_._14CShimmerEffect",
-   "__dt__14CShimmerEffectFv"
+   "IsReady__6Effect",
+   "fn_8007BB98"
   ],
   [
    "UNREF__FRCQ25x_std84vector_",
@@ -47124,14 +47867,20 @@
    "PreRender__14CShimmerEffectFv"
   ],
   [
-   "_vt.14CShimmerEffect",
-   "__vt__14CShimmerEffect"
-  ]
- ],
- "SnapshotEffect.o": [
+   "_._14CShimmerEffect",
+   "__dt__14CShimmerEffectFv"
+  ],
   [
-   "__builtin_new",
-   "__nw__FUi"
+   "_._6Effect",
+   "__dt__Q215CPostProcessing7CEffectFv"
+  ],
+  [
+   "_._8x_bitmap",
+   "__dt__8x_bitmapFv"
+  ],
+  [
+   "__14CShimmerEffectP6CLevelP8x_bitmap",
+   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
   ],
   [
    "__14ParticleSystem",
@@ -47142,64 +47891,47 @@
    "__ct__Q215CPostProcessing7CEffectFPCc"
   ],
   [
-   "__14CShimmerEffectP6CLevelP8x_bitmap",
-   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
+   "__builtin_new",
+   "__nw__FUi"
   ],
   [
-   "__12SnapshotView",
-   "__ct__7CCameraFv"
-  ],
+   "_vt.14CShimmerEffect",
+   "__vt__14CShimmerEffect",
+   "own_vtable"
+  ]
+ ],
+ "SnapshotEffect.o": [
   [
-   "__15CSnapshotEffectP8x_bitmap",
-   "__ct__15CSnapshotEffectFP8x_bitmap"
-  ],
-  [
-   "_._8x_bitmap",
-   "__dt__8x_bitmapFv"
-  ],
-  [
-   "_._6Effect",
-   "__dt__Q215CPostProcessing7CEffectFv"
-  ],
-  [
-   "_._14CShimmerEffect",
-   "__dt__14CShimmerEffectFv"
-  ],
-  [
-   "_._12SnapshotView",
-   "__dt__7CCameraFv"
-  ],
-  [
-   "_._15CSnapshotEffect",
-   "__dt__15CSnapshotEffectFv"
-  ],
-  [
-   "UNREF__FRCQ25x_std84vector_",
-   "UNREF<>__FRCQ25x_std84vector<>"
+   "Begin__15CSnapshotEffect",
+   "PostRender__15CSnapshotEffectFv"
   ],
   [
    "CMaterialManager__DeleteMaterial",
    "CMaterialManager::DeleteMaterial"
   ],
   [
-   "SetShadowRenderTarget__14CShadowManager",
-   "CShadowManager::SetShadowRenderTarget"
+   "End__6Effect",
+   "PostRenderAfterOverlays__Q215CPostProcessing7CEffectFv"
   ],
   [
-   "Snap__15CSnapshotEffect",
-   "CSnapshotEffect::Snap"
-  ],
-  [
-   "Update__14CShimmerEffect",
-   "PreRender__14CShimmerEffectFv"
+   "GetBlended__15CSnapshotEffect",
+   "GetDynamicMaterialIndex__15CSnapshotEffectFv"
   ],
   [
    "GetOpaque__15CSnapshotEffect",
    "GetMaterialIndex__15CSnapshotEffectFv"
   ],
   [
-   "GetBlended__15CSnapshotEffect",
-   "GetDynamicMaterialIndex__15CSnapshotEffectFv"
+   "IsReady__6Effect",
+   "fn_8007BB98"
+  ],
+  [
+   "Snap__15CSnapshotEffect",
+   "CSnapshotEffect::Snap"
+  ],
+  [
+   "UNREF__FRCQ25x_std84vector_",
+   "UNREF<>__FRCQ25x_std84vector<>"
   ],
   [
    "Unknown11__15CSnapshotEffect",
@@ -47210,8 +47942,8 @@
    "FinishUsingMaterial__15CSnapshotEffectFv"
   ],
   [
-   "Update__15CSnapshotEffect",
-   "PreRender__15CSnapshotEffectFv"
+   "Unknown13__15CSnapshotEffect",
+   "fn_80218D28"
   ],
   [
    "Unknown6__15CSnapshotEffect",
@@ -47222,20 +47954,45 @@
    "PostSnap__15CSnapshotEffectFv"
   ],
   [
-   "Begin__15CSnapshotEffect",
-   "PostRender__15CSnapshotEffectFv"
+   "Update__15CSnapshotEffect",
+   "PreRender__15CSnapshotEffectFv"
   ],
   [
-   "Unknown13__15CSnapshotEffect",
-   "fn_80218D28"
+   "_._12SnapshotView",
+   "__dt__7CCameraFv"
   ],
   [
-   "_vt.14CShimmerEffect",
-   "__vt__14CShimmerEffect"
+   "_._15CSnapshotEffect",
+   "__dt__15CSnapshotEffectFv"
+  ],
+  [
+   "_._6Effect",
+   "__dt__Q215CPostProcessing7CEffectFv"
+  ],
+  [
+   "_._8x_bitmap",
+   "__dt__8x_bitmapFv"
+  ],
+  [
+   "__12SnapshotView",
+   "__ct__7CCameraFv"
+  ],
+  [
+   "__15CSnapshotEffectP8x_bitmap",
+   "__ct__15CSnapshotEffectFP8x_bitmap"
+  ],
+  [
+   "__6EffectPCc",
+   "__ct__Q215CPostProcessing7CEffectFPCc"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ],
   [
    "_vt.15CSnapshotEffect",
-   "__vt__15CSnapshotEffect"
+   "__vt__15CSnapshotEffect",
+   "own_vtable"
   ]
  ],
  "GameSettings.o": [
@@ -47560,20 +48317,8 @@
  ],
  "GC_ShadowManager.o": [
   [
-   "__17CPS2ShadowManager",
-   "__ct__17CPS2ShadowManagerFv"
-  ],
-  [
-   "SetTarget__17CPS2ShadowManageriP12ShadowTarget",
-   "SetupFrustumShadowCamera__17CPS2ShadowManagerFP13CLightManagerP7CCamera"
-  ],
-  [
-   "_._17CPS2ShadowManager",
-   "__dt__17CPS2ShadowManagerFv"
-  ],
-  [
-   "End__17CPS2ShadowManager",
-   "ResetRenderToTexture__17CPS2ShadowManagerFv"
+   "Begin__17CPS2ShadowManager",
+   "InitRenderToTexture__17CPS2ShadowManagerFv"
   ],
   [
    "CreateBitmap__17CPS2ShadowManager",
@@ -47584,12 +48329,12 @@
    "ReleaseShadowRenderTarget__17CPS2ShadowManagerFv"
   ],
   [
-   "unused9__17CPS2ShadowManager",
-   "fn_80201E30"
+   "End__17CPS2ShadowManager",
+   "ResetRenderToTexture__17CPS2ShadowManagerFv"
   ],
   [
-   "unused10__17CPS2ShadowManager",
-   "fn_80201E34"
+   "SetTarget__17CPS2ShadowManageriP12ShadowTarget",
+   "SetupFrustumShadowCamera__17CPS2ShadowManagerFP13CLightManagerP7CCamera"
   ],
   [
    "WasVisible__17CPS2ShadowManagerPvPC11ShadowActor",
@@ -47600,12 +48345,20 @@
    "__dt__14CShadowManagerFv"
   ],
   [
+   "_._17CPS2ShadowManager",
+   "__dt__17CPS2ShadowManagerFv"
+  ],
+  [
    "_._8x_bitmap",
    "__dt__8x_bitmapFv"
   ],
   [
    "__14CShadowManager",
    "__ct__14CShadowManagerFv"
+  ],
+  [
+   "__17CPS2ShadowManager",
+   "__ct__17CPS2ShadowManagerFv"
   ],
   [
    "__builtin_new",
@@ -47617,11 +48370,32 @@
   ],
   [
    "_vt.17CPS2ShadowManager",
-   "lbl_802D2108"
+   "lbl_802D2108",
+   "own_vtable"
   ],
   [
    "sym_x_bitmap_SetupBitmap",
    "x_bitmap::SetupBitmap"
+  ],
+  [
+   "unused10__17CPS2ShadowManager",
+   "fn_80201E34"
+  ],
+  [
+   "unused11__14CShadowManager",
+   "GarnerZBounds__14CShadowManagerFP6CActor"
+  ],
+  [
+   "unused12__14CShadowManager",
+   "fn_802187AC"
+  ],
+  [
+   "unused4__14CShadowManager",
+   "SetupShadowCamera__14CShadowManagerFP13CLightManagerP6CActorP7CCamerai"
+  ],
+  [
+   "unused9__17CPS2ShadowManager",
+   "fn_80201E30"
   ]
  ],
  "PrismEdgedBlurFullscreenEffect.o": [

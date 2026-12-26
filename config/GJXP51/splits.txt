@@ -1828,6 +1828,7 @@ game/Whisper.cpp:
 game/YabuGuard.cpp:
 	.text       start:0x801E3218 end:0x801E41A0
 	.rodata     start:0x80286638 end:0x8028689C
+	.data       start:0x802CDC48 end:0x802CE2F0
 	.bss        start:0x8031ECCC end:0x8031ECD4
 
 game/Attachment.cpp:
@@ -1875,6 +1876,7 @@ game/DialogBackground.cpp:
 game/CountdownDisplay.cpp:
 	.text       start:0x801E6E58 end:0x801E86D4
 	.rodata     start:0x80287298 end:0x802874B8
+	.data       start:0x802D0810 end:0x802D0B28
 
 game/WallClimber.cpp:
 	.text       start:0x801E86D4 end:0x801E9718
@@ -1982,6 +1984,7 @@ game/GC_MaterialManager.cpp:
 game/GC_ShadowManager.cpp:
 	.text       start:0x80200C80 end:0x80201EE8
 	.rodata     start:0x80288E30 end:0x80288F54
+	.data       start:0x802D2108 end:0x802D2178
 
 game/System.cpp:
 	.text       start:0x80201EE8 end:0x802020CC
@@ -1994,6 +1997,7 @@ game/DynamicMesh.cpp:
 game/ps2_fog_manager.cpp:
 	.text       start:0x80204170 end:0x802046AC
 	.rodata     start:0x802891E0 end:0x80289250
+	.data       start:0x802D2340 end:0x802D23A0
 
 game/MorphTargets.cpp:
 	.text       start:0x802046AC end:0x8020492C
@@ -2007,6 +2011,7 @@ game/ps2_alpha_manager.cpp:
 game/ps2_streaming_video.cpp:
 	.text       start:0x80204DF8 end:0x802059C8
 	.rodata     start:0x80289378 end:0x80289698
+	.data       start:0x802D23E0 end:0x802D2448
 
 game/thp_player.cpp:
 	.text       start:0x802059C8 end:0x80207100
@@ -2083,10 +2088,12 @@ game/ShadowManager.cpp:
 game/ShimmerEffect.cpp:
 	.text       start:0x802187F4 end:0x80218AA0
 	.rodata     start:0x8028AD58 end:0x8028AE04
+	.data       start:0x802D3388 end:0x802D33C0
 
 game/SnapshotEffect.cpp:
 	.text       start:0x80218AA0 end:0x80218D2C
 	.rodata     start:0x8028AE04 end:0x8028AEAC
+	.data       start:0x802D33C0 end:0x802D3438
 
 game/CollisionTestTask.cpp:
 	.text       start:0x80218D2C end:0x8021914C

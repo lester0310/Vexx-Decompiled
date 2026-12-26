@@ -3,9 +3,6 @@
 // Owns .rodata 0x8028AD58-0x8028AE04.
 #include "game/post_effect_types.hpp"
 
-// The method tables are linked from the retail data section, not emitted here.
-#pragma interface
-
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_8028AD58[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_8028AD84[] = "OS HALTED in DebugHalt()\n";
