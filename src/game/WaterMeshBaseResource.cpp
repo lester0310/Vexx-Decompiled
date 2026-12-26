@@ -325,7 +325,7 @@ void CWaterMeshBaseResource::CreateWaterSurfaces(const CLevel& level, const matr
         for (x = 0; x < width; ++x)
             IsRealVertex(grid, x, z);
 
-    m_rows = new short[height + 1];
+    m_rows = new unsigned short[height + 1];
     m_count = 0;
     for (z = 0; z < height - 1; ++z) {
         m_rows[z] = m_count;

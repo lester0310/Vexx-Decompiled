@@ -25,6 +25,6 @@ The project owner is out and told this session to follow the coordinating sessio
 
 About 65 slots of method tables are left without a name, mostly copies of `TResourceManager`, `CPortal`, `CNavLink` and `CGame`. The way: compare each table with the one of the base class; the slot gives the method, the PS2 list the spelling.
 
-## In progress
+## State
 
-- `WaterMeshBaseResource.cpp` is done (two tables). Next: `WaterMeshResource.cpp` on `water_mesh.hpp` (0x802D1D80, 0x802D1F38), and `CWaterMesh` in `WaterActor.cpp`.
+- `static_mesh_resource`, `WaterMeshBaseResource` and `WaterMeshResource` are done (two tables each). Next: `DynamicMesh` (0x802D2178) on `dynamic_mesh_base.hpp`, then `GC_MaterialManager`, `ps2_alpha_manager`.
