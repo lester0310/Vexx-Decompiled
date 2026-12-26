@@ -1,5 +1,9 @@
 // Animation timer, 0x800F9D24 - 0x800FA318.
 // INFERRED: the file name, from the class.
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8026AAA8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026AAD4[] = "OS HALTED in DebugHalt()\n";
+
 struct AnimLinkToken;
 // The animation timer.
 struct AnimTimer {

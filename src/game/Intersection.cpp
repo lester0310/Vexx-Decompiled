@@ -3,6 +3,10 @@
 // Owns .rodata 0x802672A4-0x80267340.
 // Function names follow the PS2 release; field and parameter names are guesses.
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8026725C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80267288[] = "OS HALTED in DebugHalt()\n";
+
 extern "C" float x_sqrt__Ff(float);
 
 struct vector3 {

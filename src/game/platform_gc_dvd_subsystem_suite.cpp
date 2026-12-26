@@ -15,7 +15,6 @@ typedef unsigned int uintptr_t;
 #endif
 
 extern "C" {
-extern const char lbl_80258618[];
 void  GC_CheckForReset(void);
 void  fn_80220E60(const s32 &);
 s32   DVDGetDriveStatus(void);
@@ -51,19 +50,23 @@ x_std::list<x_std::owner_ptr<CBufferedFile>, x_std::allocator<x_std::owner_ptr<C
 x_std::list<CAsyncRequest, x_std::allocator<CAsyncRequest> >* s_pAsyncRequestList __asm__("lbl_802E64C4");
 DVDFileInfo s_AsyncFileInfo __asm__("lbl_802E64C8");
 
-// Drive-status prompt strings (retail .rodata labels)
+// Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
-extern const char lbl_80258490[]; // "FATAL ERROR\n"
-extern const char lbl_802584A0[]; // "An error has occurred. Turn the power off and refer to the\n"
-extern const char lbl_802584DC[]; // "Nintendo GameCube TM Instruction Booklet for further instructions.\n"
-extern const char lbl_80258520[]; // "NO DISC\n"
-extern const char lbl_8025852C[]; // "Please insert the correct Game Disc.\n"
-extern const char lbl_80258554[]; // "DISC COVER OPEN\n"
-extern const char lbl_80258568[]; // "Please close the Disc Cover.\n"
-extern const char lbl_80258588[]; // "WRONG DISC\n"
-extern const char lbl_80258594[]; // "RETRY ERROR\n"
-extern const char lbl_802585A4[]; // "The Game Disc could not be read. Please read the\n"
-extern const char lbl_802585D8[]; // "Nintendo GameCube TM Instruction Booklet for more information.\n"
+extern const char lbl_80258448[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80258474[] = "OS HALTED in DebugHalt()\n";
+
+// The messages of GC_CheckDriveStatus. In retail they stand before the constants of the functions above it.
+extern const char lbl_80258490[] = "FATAL ERROR\n";
+extern const char lbl_802584A0[] = "An error has occurred. Turn the power off and refer to the\n";
+extern const char lbl_802584DC[] = "Nintendo GameCube TM Instruction Booklet for further instructions.\n";
+extern const char lbl_80258520[] = "NO DISC\n";
+extern const char lbl_8025852C[] = "Please insert the correct Game Disc.\n";
+extern const char lbl_80258554[] = "DISC COVER OPEN\n";
+extern const char lbl_80258568[] = "Please close the Disc Cover.\n";
+extern const char lbl_80258588[] = "WRONG DISC\n";
+extern const char lbl_80258594[] = "RETRY ERROR\n";
+extern const char lbl_802585A4[] = "The Game Disc could not be read. Please read the\n";
+extern const char lbl_802585D8[] = "Nintendo GameCube TM Instruction Booklet for more information.\n";
 }
 
 // A node of an x_std::list: two links, then the value
@@ -147,7 +150,7 @@ x_std::string ProcessFilename(const char *pFilename)
     }
     if (s[0] != '/')
     {
-        s = lbl_80258618 + s;
+        s = "/" + s;
     }
     return s;
 }

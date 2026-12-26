@@ -92,9 +92,12 @@ public:
     int m_word84;
 };
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8026B720[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026B74C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026B768[] = "";
+
 extern "C" {
-extern const float lbl_8026B76C; // 0.0
-extern const float lbl_8026B770; // 0.0
 
 // Parts in reserve
 vector3 *lbl_802A6350 = 0;
@@ -112,7 +115,7 @@ int lbl_802A6374 = 0;
 int lbl_802A6378 = 0;
 }
 
-vector3 lbl_8030A0B8(lbl_8026B770, lbl_8026B770, lbl_8026B770); // no spin
+vector3 lbl_8030A0B8(0.0f, 0.0f, 0.0f); // no spin
 
 inline bool operator==(const vector3& a, const vector3& b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
 
@@ -145,9 +148,9 @@ void CActorSpecialties::AddSpin() {
         m_spin.Set(lbl_802A6350);
         lbl_802A6350 = 0;
         if (!m_spin.Get())
-            m_spin.Set(new vector3(lbl_8026B76C, lbl_8026B76C, lbl_8026B76C));
+            m_spin.Set(new vector3(0.0f, 0.0f, 0.0f));
         else
-            m_spin->Set(lbl_8026B76C, lbl_8026B76C, lbl_8026B76C);
+            m_spin->Set(0.0f, 0.0f, 0.0f);
     }
 }
 

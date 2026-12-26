@@ -3,6 +3,10 @@
 
 #include "game/audio_driver.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8027278C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802727B8[] = "OS HALTED in DebugHalt()\n";
+
 extern "C" {
 extern const char lbl_80272840[];   // "cdrom0:"
 extern const float lbl_80272848;    // 1.0

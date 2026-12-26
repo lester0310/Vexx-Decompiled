@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - CEmitSimple: an emitter that draws many particles without an object for each
 // INFERRED: the file name, from the class.
 // Range: 0x8012B0B4 - 0x8012BD28 (3188 bytes, 13 functions). Built with -mps-float. Owns .rodata
-// 0x8026F8D0-0x8026F958.
+// 0x8026F8D0-0x8026FA78.
 #include "game/emit_simple.hpp"
 
 extern "C" {
@@ -312,4 +312,31 @@ void CEmitSimple::RenderSimples() {
         }
         RenderResetSimpleVars__Fv();
     }
+}
+
+// The constants of the inline functions of emit_simple.hpp that start, move and draw one particle. The original linker kept the constants of this
+// file and the functions of a later one: simple_particle.cpp (0x80249334). Those read them here.
+extern "C" {
+extern const char lbl_8026F958[] = "PLAY_ONCE animation mode cannot handle negative texture frame rate.";
+extern const char lbl_8026F99C[] = "Particle: PLAY_LIFE & PLAY_TOEND animation modes cannot handle negative texture frame rate";
+extern const char lbl_8026F9F8[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_8026FA20 = 0.0f;
+extern const float lbl_8026FA24 = 1.0f;
+extern const float lbl_8026FA28 = -1.0f;
+extern const float lbl_8026FA2C = 0.0001f;
+extern const float lbl_8026FA30 = -0.0001f;
+extern const double lbl_8026FA38 = 4503601774854144.0;
+extern const float lbl_8026FA40 = 4.656613e-10f;
+extern const float lbl_8026FA44 = 0.99999f;
+extern const float lbl_8026FA48 = 0.0f;
+extern const float lbl_8026FA4C = 0.5f;
+extern const double lbl_8026FA50 = 1e-05;
+extern const float lbl_8026FA58 = 1.0f;
+extern const float lbl_8026FA5C = 255.0f;
+extern const float lbl_8026FA60 = 1.4142f;
+extern const float lbl_8026FA64 = 0.0f;
+extern const float lbl_8026FA68 = 1.0f;
+extern const float lbl_8026FA6C = 0.5f;
+extern const float lbl_8026FA70 = -1e-05f;
+extern const float lbl_8026FA74 = 1e-05f;
 }

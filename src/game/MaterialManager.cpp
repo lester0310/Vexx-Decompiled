@@ -3,6 +3,16 @@
 // Range: 0x800711DC - 0x800756FC
 #include "game/materials_textures_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80260A90[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80260ABC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80260AD8[] = "Filename not saved in release builds.";
+
+// Numbers of two shaders. LoadParticle.cpp reads the first, which is PARTICLE_SHADER_SUID in the PS2 build. Nothing reads the second.
+extern const uint64 lbl_80260B00[2] = {0xDEADF00DULL, 0xDEADBEEFULL};
+
+extern "C" const float lbl_80260C60[];
+
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 CMaterialManager* _g_pMaterialManager __attribute__((aligned(8))) = 0;
 extern "C" {
@@ -39,15 +49,12 @@ public:
     void LoadedATexture() __asm__("LoadedATexture__13CMeshResourceFv");
 };
 
-// Parts of file and material names. They stand at the end of the constants in retail, after one (0x80260C64) that no code reads
-// and that the compiler cannot put there. This file therefore owns the range up to there and reads these by their labels.
-extern "C" {
-extern const char lbl_80260C68[];   // "_diswater"
-extern const char UV[];   // "_uv_"
-extern const char UVA[];   // "_uva_"
-extern const char lbl_80260C84[];   // "atl"
-extern const char lbl_80260C88[];   // "ttf"
-}
+// Parts of file and material names, and extensions. The names are from the PS2 build.
+const char DISWATER[] = "_diswater";
+const char UV[] = "_uv_";
+const char UVA[] = "_uva_";
+const char ATL[] = "atl";
+const char TTF[] = "ttf";
 
 // The inline functions after this point belong to this file: normal functions in the order of their definitions.
 #pragma implementation
@@ -608,10 +615,10 @@ void CMaterialManager::Load(Iff& iff, CMaterialList* list, const x_std::strings*
             int index = list->GetMaterial(i);
             if (index != defaultMaterial) {
                 CBaseMaterial* material = materials[index];
-                if (x_strstr(materialNames[i], lbl_80260C68))
+                if (x_strstr(materialNames[i], DISWATER))
                     staticDistortion = GetStaticDistortionWaterSUID();
                 material->Load(iff, i, textureTotal, textureNumbers, type);
-                if (x_strstr(materialNames[i], lbl_80260C68)) {
+                if (x_strstr(materialNames[i], DISWATER)) {
                     material->stages[0]->stages[1].wrapU = 1;
                     material->stages[0]->stages[1].wrapV = 1;
                 }
@@ -761,6 +768,8 @@ extern const double lbl_80260C18 = 4503601774854144.0;  // 0x4330000080000000: c
 extern const char lbl_80260C20[] = "Blocking on an async load for CRC=%x.\n";
 extern const char lbl_80260C48[] = "rb";
 extern const float lbl_80260C4C[5] = { 1.0f, 0.0f, 1.0f, 0.0f, 1.0f };
+// CBaseMaterial::Initialize reads the first of these. They have a name, because nothing reads the second and the compiler would leave it out.
+extern const float s_opaqueAlpha[2] __asm__("lbl_80260C60") = { 1.0f, 0.0f };
 
 // 0x80073E90 (292 bytes)
 x_bitmap* CMaterialManager::GetTextureFromMaterial(int material, int stage, int i) const {
@@ -783,9 +792,9 @@ int CMaterialManager::LoadTexture(const char* path, CMeshResource* resource, int
             int length = x_strlen(path);
             if (length > 4) {
                 const char* extension = &path[length - 3];
-                if (x_strcmp(extension, lbl_80260C84) == 0)
+                if (x_strcmp(extension, ATL) == 0)
                     kind = 2;
-                if (x_strcmp(extension, lbl_80260C88) == 0)
+                if (x_strcmp(extension, TTF) == 0)
                     kind = 2;
             }
             if (!textures[slot]->Load(path, kind)) {
@@ -909,7 +918,7 @@ inline void CBaseMaterial::Initialize() {
     type = 1;
     stageCount = 0;
     flags = 2048;
-    alpha = 1.0f;
+    alpha = lbl_80260C60[0];  // 1.0f
     blendMode = 0;
     stageCount = 0;
     nextOpaque = 0;

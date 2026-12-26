@@ -2,6 +2,11 @@
 // INFERRED: the file name, from the class.
 // Class names come from the retail symbols; most member names are guesses from their use.
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8025A6F8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025A724[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8025A740[] = "Filename not saved in release builds.";
+
 extern "C" void __builtin_delete(void*);
 class CActor;
 class CLevel;

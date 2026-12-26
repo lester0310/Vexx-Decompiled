@@ -2,6 +2,11 @@
 // INFERRED: the file name, from the class.
 // Address: 0x80129BD0 - 0x8012A600, 7 functions.
 
+// Nothing reads this one.
+extern "C" {
+extern const float lbl_8026F340 = 0.0f;
+}
+
 struct AngularVec {
     float x, y, z;
     void Zero() { x = y = z = 0.0f; }

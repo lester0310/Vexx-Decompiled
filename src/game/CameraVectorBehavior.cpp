@@ -2,9 +2,17 @@
 // INFERRED: the file name, from the class.
 // Range: 0x8011A498 - 0x8011A958 (1216 bytes, 10 functions). Built with -mps-float.
 //
-// Owns .rodata 0x8026DCC0-0x8026DCD0, so the name and the constants of Update() must stay literals. After them retail has a
+// Owns .rodata 0x8026DCB0-0x8026DD80, so the name and the constants of Update() must stay literals. After them retail has a
 // string that no function here reads, so the later constants are external.
 #include "game/camera_math.hpp"
+
+// A property that a level file can set: its name, the kind of value, and where it is in the object
+struct CProperty {
+    const char* m_name;
+    int m_kind;
+    int m_offset;
+    const float* m_scale;
+};
 
 class CCameraVectorBehavior : public CCameraBehavior {
 public:
@@ -26,7 +34,7 @@ public:
 };
 
 extern "C" {
-extern const char MemberProperties__21CCameraVectorBehavior[];         // properties
+extern const CProperty MemberProperties__21CCameraVectorBehavior[] = {{0, 0, 0, 0}};  // no properties of its own
 }
 
 static inline void SetOffset(CCameraVectorBehavior* self, vector3 offset) { self->m_offset = offset; }

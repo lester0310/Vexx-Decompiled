@@ -20,31 +20,6 @@ typedef int xbool;
 
 #define MAX_PADS 4
 
-enum input_gadget {
-    INPUT_MSG_DISCONNECT = 0x17F,
-    INPUT_MSG_CONNECT = 0x180,
-    INPUT_GCN_BTN_BEGIN = 0x185,
-    INPUT_GCN_BUTTONS = 0x186,          // the 14 button gadgets follow in the order of PADStatus::button
-    INPUT_GCN_BTN_LAST = 0x193,
-    INPUT_GCN_LEFT = 0x186,
-    INPUT_GCN_Z = 0x18A,
-    INPUT_GCN_R = 0x18B,
-    INPUT_GCN_L = 0x18C,
-    INPUT_GCN_A = 0x18E,
-    INPUT_GCN_B = 0x18F,
-    INPUT_GCN_X = 0x190,
-    INPUT_GCN_Y = 0x191,
-    INPUT_GCN_STICK = 0x196,
-    INPUT_GCN_CSTICK = 0x197,
-    INPUT_GCN_ANALOG_Z = 0x198,         // button state as an analog value
-    INPUT_GCN_ANALOG_R = 0x199,
-    INPUT_GCN_ANALOG_L = 0x19A,
-    INPUT_GCN_ANALOG_A = 0x19B,
-    INPUT_GCN_ANALOG_B = 0x19C,
-    INPUT_GCN_ANALOG_X = 0x19D,
-    INPUT_GCN_ANALOG_Y = 0x19E
-};
-
 enum event_type { EVENT_MESSAGE, EVENT_DIGITAL, EVENT_ANALOG, EVENT_ANALOG2 };
 
 #define DEVICE_GCN_PAD 6

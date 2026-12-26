@@ -21,7 +21,7 @@ extern ParticleCounters g_Counters __asm__("ParticleSystems__18DebugEventCounter
 // Constants that no function here reads: they belong to the inline functions in x_debug.hpp and to functions that the
 // original linker removed. The same holds for the other unused lbl_ constants below.
 // The linker of the original removed a function here but kept its constant, the double at 0x80265908. So this file owns .rodata only up to it, and
-// the 0.0 after it is read through its label.
+// ParticleSystemMemory.cpp has that one and the 0.0 after it, which is read here through its label.
 extern const float lbl_80265910; // 0.0
 extern const char lbl_80265680[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_802656AC[] = "OS HALTED in DebugHalt()\n";

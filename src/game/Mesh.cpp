@@ -531,3 +531,9 @@ void CMeshResource::SetReadyCallback(ReadyCallback callback, unsigned int first,
         callback(first, second, third);
     }
 }
+
+// Strings of the inline functions in x_debug.hpp, not used in this build. No code reads them: they are of a source file
+// between this one and Morph.cpp that left no code
+extern const char lbl_8026AD14[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026AD40[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026AD5C[] = "Filename not saved in release builds.";

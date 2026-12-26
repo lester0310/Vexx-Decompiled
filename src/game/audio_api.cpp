@@ -1,6 +1,10 @@
 // The C interface of the audio library (AAA, 0x8013B0B8-0x8013B9A8). Every call returns -2 while there is no driver.
 // The names of the functions without a symbol and the meaning of their arguments are unknown.
 
+// Strings of the inline functions in x_debug.hpp, not used in this build. The first two come from another source file, which has no code
+extern const char lbl_802722F8[] = "../x_files/x_debug.hpp";
+extern const char lbl_80272310[] = "OS HALTED in DebugHalt()\n";
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_8027232C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

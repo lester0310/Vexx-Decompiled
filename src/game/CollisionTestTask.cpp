@@ -73,3 +73,13 @@ void CCollisionTestTask::Restart() {
     hit = 0;
     CSimpleTask::Restart();
 }
+
+// Strings of the inline functions in x_debug.hpp, not used in this build, and the zero of the constructor. The compiler must not see its value
+// above: with the number itself two instructions of the constructor change places.
+extern "C" {
+extern const char lbl_8028AEAC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8028AED8[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8028AEF4[] = "Filename not saved in release builds.";
+extern const float s_zeroValue __asm__("lbl_8028AF1C") = 0.0f;
+extern const char lbl_8028AF20[] = "Blocking on an async load for CRC=%x.\n";
+}

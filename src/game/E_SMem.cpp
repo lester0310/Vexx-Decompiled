@@ -127,3 +127,10 @@ int SMEM_StackPushMarker() {
     s_Marker[_s_TopMarker] = _s_StackTop;
     return left;
 }
+
+// The constants of one more function that sets a statistic. The original linker removed the function; nothing reads them.
+extern "C" {
+extern const double lbl_802588D8 = 4503601774854144.0;
+extern const float lbl_802588E0 = -1e+08f;
+extern const float lbl_802588E4 = 1e+08f;
+}

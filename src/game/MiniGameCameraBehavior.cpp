@@ -339,3 +339,14 @@ void CMiniGameCameraBehavior::Setup() {
     CCameraBehavior::Setup();
     SetMass__13CBasicPhysicsFf(m_physics, 1.0f);
 }
+
+// Constants of functions that the original linker removed; nothing reads them.
+extern "C" {
+extern const float lbl_8028117C = 0.0f;
+extern const float lbl_80281180 = 1.0f;
+extern const float lbl_80281184 = 50.0f;
+extern const float lbl_80281188 = -50.0f;
+extern const float lbl_8028118C = 1.0f;
+extern const float lbl_80281190 = 0.0f;
+extern const float lbl_80281194 = -1.0f;
+}

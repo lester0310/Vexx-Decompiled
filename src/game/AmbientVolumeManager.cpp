@@ -4,6 +4,11 @@
 
 #include "game/scene_materials_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80260750[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026077C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80260798[] = "Filename not saved in release builds.";
+
 // 0x800708D8 (264 bytes)
 CLightManager::CLightManager()
     : isEnabled(1), unknown4(0.0f), ambient(0.0f, 0.0f, 0.0f), direction(0.0f, 0.0f, 0.0f), lightCount(0), scale(1.0f, 1.0f, 1.0f),

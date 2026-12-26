@@ -4,6 +4,11 @@
 // Built with -mps-float. Owns .rodata 0x80287290-0x80287298, so these constants must stay literals.
 #include "game/creature_helper_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80287194[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802871C0[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802871DC[] = "Filename not saved in release builds.";
+
 extern "C" {
 void GetHotPoint__6CActorCFiR7matrix4(CActor*, int, matrix4&);
 void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
@@ -12,7 +17,7 @@ void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
 extern const void* const kTable[] __asm__("_vt.17CDialogBackground");
 extern const void* const kWingsTable[] __asm__("_vt.6CWings");
 extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__17CDialogBackground;  // CDialogBackground
-extern const char lbl_80287224[];
+extern const char lbl_80287224[];  // "[DialogBackground]"
 extern const char DialogBox__13ResourceNames[];
 
 extern float lbl_80287204, lbl_80287208;
@@ -137,6 +142,33 @@ void CDialogBackground::Render() {
         VRAM_SetWrapMode__Fii(0, 0);
         DrawTexture__13CScreenSpriteFf(m_sprite.Get(), lbl_80287244);
     }
+}
+
+// The constants of the functions above. The compiler must not see their values before: with the numbers themselves seven functions differ.
+// Nothing reads the last seven, which repeat those of the constructor, and the debug message.
+extern "C" {
+extern const float s_startX __asm__("lbl_80287204") = 0.4f;
+extern const float s_startY __asm__("lbl_80287208") = 1.3f;
+extern const float s_endY __asm__("lbl_8028720C") = 0.863f;
+extern const float s_riseTime __asm__("lbl_80287210") = 0.5f;
+extern const float s_fallTime __asm__("lbl_80287214") = 1.0f;
+extern const float s_holdTime __asm__("lbl_80287218") = 3.0f;
+extern const float s_zero __asm__("lbl_8028721C") = 0.0f;
+extern const float s_height __asm__("lbl_80287220") = 0.8f;
+extern const char lbl_80287224[] = "[DialogBackground]";
+extern const float lbl_80287238 = 0.0f;
+extern const float lbl_8028723C = 1.0f;
+extern const float lbl_80287240 = 3.1415927f;
+extern const float lbl_80287244 = 1.0f;
+extern const float lbl_80287248 = 0.5f;
+extern const char lbl_8028724C[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_80287274 = 0.4f;
+extern const float lbl_80287278 = 1.3f;
+extern const float lbl_8028727C = 0.863f;
+extern const float lbl_80287280 = 0.5f;
+extern const float lbl_80287284 = 1.0f;
+extern const float lbl_80287288 = 3.0f;
+extern const float lbl_8028728C = 0.0f;
 }
 
 // Name INFERRED (not recovered): describes what the code does.

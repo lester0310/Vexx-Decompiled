@@ -2,56 +2,8 @@
 // INFERRED: the file name, from the class.
 #include "game/input_event.h"
 
-struct ButtonMapEntry {
-    short gadgetId;    // 0x00
-    short pad02;       // 0x02
-    unsigned int mask; // 0x04 -> sizeof == 0x08
-};
+#include "game/input_manager.hpp"
 
-struct StickMapEntry {
-    short gadgetId;                // 0x00
-    short pad02;                   // 0x02
-    float (*pollFn)(short, short); // 0x04 -> sizeof == 0x08
-};
-
-struct AnalogMapEntry {
-    short gadgetId;                // 0x00
-    short pad02;                   // 0x02
-    float (*pollFn)(short, short); // 0x04
-    unsigned int mask;             // 0x08
-    int triggerIdx;                // 0x0C -> sizeof == 0x10
-};
-
-struct InputDevice {
-    int connected;                   // 0x00
-    short deviceType;                // 0x04
-    short deviceNum;                 // 0x06
-    float sticks[4];                 // 0x08..0x17
-    unsigned int buttonsDown;        // 0x18
-    unsigned int buttonsUp;          // 0x1C
-    unsigned int buttonsPressed;     // 0x20
-    unsigned int buttonsReleased;    // 0x24
-    float triggers[8];               // 0x28..0x47
-    const ButtonMapEntry* buttonMap; // 0x48
-    const StickMapEntry* stickMap;   // 0x4C
-    const AnalogMapEntry* analogMap; // 0x50 -> sizeof == 0x54 (84)
-};
-
-typedef void (*InputUpdateCallback)(void);
-typedef void (*InputDeviceConnCallback)(int, int);
-
-struct CInputManager {
-    static InputDevice m_joystick[8];
-    static int m_numberOfJoysticks;
-    static InputUpdateCallback m_pUpdateCallback;
-    static int m_JoystickEmulatedByKeyboardButtonsDown;
-    static int m_JoystickEmulatedByKeyboardButtonsUp;
-    static int m_JoystickEmulatedByKeyboardButtonsJustDown;
-    static int m_JoystickEmulatedByKeyboardButtonsJustUp;
-    static void* m_pKybdHandler;
-    static InputDeviceConnCallback m_pDeviceConnectionCallback;
-    static int m_unread[4];  // INFERRED: nothing reads these 16 bytes; retail leaves room for them here
-};
 InputDevice CInputManager::m_joystick[8];
 int CInputManager::m_numberOfJoysticks;
 InputUpdateCallback CInputManager::m_pUpdateCallback;
@@ -64,14 +16,10 @@ InputDeviceConnCallback CInputManager::m_pDeviceConnectionCallback;
 int CInputManager::m_unread[4];
 
 extern "C" {
-extern const ButtonMapEntry lbl_80262D7C[];
-extern const StickMapEntry m_axisLookupTable1__13CInputManager[];
-extern const AnalogMapEntry lbl_80262E20[];
+// In input_manager_tables.cpp
 extern const float lbl_80262FC4;  // 0.6f
 extern const float lbl_80262FC8;  // -0.6f
 extern const float lbl_80263018;  // 0.0f
-extern const double lbl_80263020; // 4503601774854144.0 (0x4330000080000000)
-
 
 int INPUT_GetNextEvent__FR11input_event(input_event&);
 void* x_memset__FPvii(void*, int, int);
@@ -100,9 +48,9 @@ void CInputManager_ProcessInputEvents(void) {
                         x_memset__FPvii(dev, 0, sizeof(InputDevice));
                         CInputManager::m_numberOfJoysticks++;
                         dev->connected = 1;
-                        dev->buttonMap = lbl_80262D7C;
-                        dev->stickMap = m_axisLookupTable1__13CInputManager;
-                        dev->analogMap = lbl_80262E20;
+                        dev->buttonMap = CInputManager::m_buttonLookupTable1;
+                        dev->stickMap = CInputManager::m_axisLookupTable1;
+                        dev->analogMap = CInputManager::m_analogButtonLookupTable1;
                         dev->deviceType = ((signed char*)&ev)[6];
                         dev->deviceNum = ((short*)&ev)[0];
                         CInputManager_HandleDeviceConnection(devIdx, 1);

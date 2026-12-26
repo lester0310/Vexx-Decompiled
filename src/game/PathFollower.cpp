@@ -2,6 +2,12 @@
 // INFERRED: the file name, from the class.
 // Range: 0x8010F3C0 - 0x8011157C (8636 bytes, 40 functions). Built with -mps-float.
 #pragma implementation "path_followers.hpp"
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8026CA84[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026CAB0[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026CACC[] = "";
+extern const char lbl_8026CAD0[] = "Filename not saved in release builds.";
+
 #include "game/actor_parts.hpp"
 #include "game/camera_behaviors.hpp"
 #include "game/path_followers.hpp"

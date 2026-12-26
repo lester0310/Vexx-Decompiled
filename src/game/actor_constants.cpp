@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - The constants of the last small functions of Actor.cpp
-// Range: .rodata 0x80267C6C - 0x80267CC8 (92 bytes), no code. In the original they are a part of Actor.cpp.
+// Range: .rodata 0x80267C6C - 0x80267CCC (96 bytes), no code. In the original they are a part of Actor.cpp.
 //
 // The original linker removed functions that nothing calls, but it kept their constants. Those stand between the others, so
 // Actor.cpp reads its constants here by their labels. A label with a comment is one that nothing reads.
@@ -27,4 +27,5 @@ extern const float lbl_80267CB8 = 0.0f;
 extern const float lbl_80267CBC = 1.0f;
 extern const float lbl_80267CC0 = 1.0f;
 extern const float lbl_80267CC4 = 0.0f;
+extern const unsigned int lbl_80267CC8 = 0x100;  // the flag that the property "TurnOn" of CActor sets
 }

@@ -3,6 +3,12 @@
 #include "game/x_std_string.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build. The first two come from another source file, which has no code
+extern const char lbl_80258D64[] = "../x_files/x_debug.hpp";
+extern const char lbl_80258D7C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80258D98[] = "../x_files/x_debug.hpp";
+extern const char lbl_80258DB0[] = "OS HALTED in DebugHalt()\n";
+
 extern "C" {
 const int& fn_802214D4(const int& a, const int& b);      // x_std::max<int>
 const uint& fn_80221504(const uint& a, const uint& b);   // x_std::min<unsigned>
