@@ -51,7 +51,7 @@ What `Mummy` shows:
 2. **Earlier approvals.** The flag: `GC_Engine` alone (2026-12-22), with the same evidence, small functions behind the initializer. Removed copies: `Creature`, `PlayerLineMonitor`, `Particle`, `TikTok` and 14 creature files. For `Mummy` three more are needed: `GetMummyBallAttackTime` left a constant, as before; the constructor and the destructor of `CBaseMummy` left none, which is **weaker evidence** than in all earlier cases (the PS2 build has both).
 3. **What it does, and a port.** The flag changes no behaviour: the compiler may expand small functions by itself. A port needs neither the flag nor the removed copies; it gets plainer source, with ordinary functions in place of `inline` and of the helpers.
 
-`Sumo` and the other creature files were tested later, see below. `Yabu` is not tested.
+`Sumo` and the other creature files were tested later, see below. `Yabu` was tested later too.
 
 ## In use (2026-12-26)
 
@@ -75,8 +75,35 @@ Exact with the flag: 181/181, all constants, `main.dol` identical, three method 
 The PS2 build has `DoDashAttack` (0x00109100); it has no function named `PlayerIsBehind`, a name of ours. Without the exception: the constant of `DoDashAttack` stands between constants of the compiler, so no handwritten constant can take its
 place while the small functions are written by the compiler. Earlier approvals of the same kind, for ordinary functions: `Creature` (`DensityOf`, `LeaveStun`) and `Particle`. A port keeps both as ordinary functions; the game runs the expanded copies.
 
-`Yabu` is not started: ten classes, about ten helpers of ours, and at least four removed constructors without constants.
+`Yabu` was tried later, see below.
 
 ## `Mummy` and `Sumo` are in (2026-12-26)
 
 The project owner approved the five removed copies. Both files are built as in the trials: 84/84 and 181/181, constants and `main.dol` identical, and their six method tables are linked from our source. 15 files use the flag now.
+
+## Trial of `Yabu` (2026-12-26, taken out again)
+
+Exact with the flag: 365/365, all constants, `main.dol` identical, ten method tables compared, all gates passed. Patch: `analysis-notes/runs/joins-tools/trial_flag_yabu.patch` (git-ignored).
+
+- The large functions stand among the small ones as in the PS2 build. That order and retail's order never contradict each other.
+- Our helpers are real functions: `SendWraiths` is `StartSpawnApproachTimers`, `WatchWraiths` and `WatchPlayer` are `CBaseNormalYabu::AdvanceIdle2Mode`, `HideNow` is `EnterDisappearMode`, `HideInGround` is `AdvanceDisappearMode`,
+  `TryRangedAttack` is `AttemptSlapAttack`, `TryCloseAttack` is `AttemptStabAttack`, and the three `Parse...Property` helpers are the `ParseProperty` of the base classes.
+- `CBaseYabu` and `CBaseYabuShadowWraith` have a pure virtual destructor. The list of the wraiths is `CActorInfoList<CActor, float>`, derived from `x_std::list` (names from the PS2 build).
+- The file defines its static members and the squares of distances; the compiler makes the initializer. `.bss` ends at 0x8031EB78.
+- `CRandomRange::Pick` (shared header) reads the variation through an accessor. The other creature files stay exact with it.
+- `yabu_actor_list_copies` reads 0x80282CF8 as the sixth element behind 0x80282CE4, because a constant that the compiler makes has no name for another file.
+
+**Request (open).** Nine removed copies more than the three approved (the constructors of `CYabuShadowWraith`, `CBaseNormalYabu` and `CYabuBigFireball`):
+
+| Copy | Evidence |
+|---|---|
+| `CRandomPeriod::Restart` (our copy is `RestartPeriod`) | The function is in retail at 0x80254C58, and its constant is in `Yabu` (0x80282CF8). Strong |
+| `CMonsterYabu::ValueNow`, `CMonsterYabu::RangeNow` | Two constants 0 that nothing reads (0x80282CFC, 0x80282D00), at the place of functions in a class definition. **Which functions they belong to is a guess**; both names are ours |
+| constructors of `CBaseYabu`, `CBaseYabuShadowWraith`, `CYabuShadowWraith2`, `CYabuSmallFireball` | No trace in retail; the PS2 build has all four. Weaker, as with `CBaseMummy` |
+| destructors of `CBaseYabu`, `CBaseYabuShadowWraith` | The same |
+
+1. **Levers and results.** Without the flag: not possible, as with `CBaseMummy` (base classes with small functions only). Without the first three copies `.rodata` is 0xED0 against
+   0xED8, and 45 of the 81 constants behind the texts differ. Without the other six `.text` is 0xB5F8 against 0xB428: six functions that retail does not have.
+2. **Earlier approvals.** The same kinds: `CBaseMummy` (constructor and destructor without a trace), `Sumo` (functions with a trace). New: `RestartPeriod` is a second copy of a function that retail keeps in another file.
+3. **What it does, and a port.** Nothing of it runs; the game uses the expanded copies, and the two constructors call `Restart` at 0x80254C58. A port keeps all as ordinary functions and drops `RestartPeriod`.
+
