@@ -153,13 +153,20 @@ address	name	evidence	confidence	date	note
 0x80275F5C	m_MemberProperties__33CLinkEventToApplyJinxAttackDamage	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80275F70	m_MemberProperties__28CLinkEventToApplyJinxImpulse	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x80275FDC	m_MemberProperties__30CLinkEventToDisplayJinxMessage	PS2	medium	2026-12-25	read: property table that only this class reads; 6 texts and functions the same, 1 missing, 7 here, 6 there
+0x8027609C	m_MemberProperties__33CLinkEventToLockoutJinxAirControl	PS2	high	2026-12-25	property table that ParseProperty of the class reads
+0x802760C0	m_MemberProperties__26CJinxNotificationLinkEvent	PS2	high	2026-12-25	property table that ParseProperty of the class reads
 0x802760F4	m_MemberProperties__21CSpecialCaseLinkEvent	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
 0x80276540	m_MemberProperties__19CVexxTimerLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x802765FC	m_MemberProperties__23CVexxCountdownLinkEvent	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x80276750	m_MemberProperties__24CVexxConstraintLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x80276790	m_MemberProperties__22CVexxFeaturesLinkEvent	PS2	high	2026-12-25	property table that ParseProperty of the class reads
 0x802767C4	m_MemberProperties__21CRespawnGameLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x8027685C	m_MemberProperties__13CHudLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x802768E0	m_MemberProperties__23CLinkEventXBOXDashboard	PS2	high	2026-12-25	property table that ParseProperty of the class reads
+0x802768F0	m_MemberProperties__28CSpawnOnLevelReloadLinkEvent	PS2	high	2026-12-25	property table that ParseProperty of the class reads
+0x8027695C	m_MemberProperties__28CLinkEventToCheckSavedHearts	PS2	high	2026-12-25	property table that ParseProperty of the class reads
 0x80276980	m_MemberProperties__17CCommandLinkEvent	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
+0x80276A08	m_MemberProperties__15CVexxLevelEvent	PS2	high	2026-12-25	property table that ParseProperty of the class reads
 0x80276C2C	MemberProperties__13CGameMaterial	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x80276E84	MemberProperties__13CPlayerAttack	PS2	high	2026-12-25	pairing by content: 14 texts and functions the same, 0 missing, 14 here, 14 there
 0x80277FAC	m_ModeTable__13CPlayerObject	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; 653 texts and functions the same, 9 missing, 662 here, 680 there
@@ -613,9 +620,15 @@ address	name	evidence	confidence	date	note
 0x802B3AD8	__vt__19CHitByCreatureCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B3B08	__vt__15CHitByVexxCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B3B38	__vt__31CVexxSpecialCaseLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802B3B60	__vt__15CVexxLevelEvent	PS2	high	2026-12-25	method table that the constructor of the class sets; its slots are the methods of the class
 0x802B3B90	__vt__17CCommandLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3BC0	__vt__28CLinkEventToCheckSavedHearts	PS2	high	2026-12-25	method table that the constructor of the class sets; its slots are the methods of the class
+0x802B3BF0	__vt__28CSpawnOnLevelReloadLinkEvent	PS2	high	2026-12-25	method table that the constructor of the class sets; its slots are the methods of the class
+0x802B3C20	__vt__23CLinkEventXBOXDashboard	PS2	high	2026-12-25	method table that the constructor of the class sets; its slots are the methods of the class
+0x802B3C50	__vt__13CHudLinkEvent	PS2	high	2026-12-25	method table that the constructor of the class sets; its slots are the methods of the class
 0x802B3C80	__vt__21CRespawnGameLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B3CB0	__vt__23CVexxCountdownLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3CE0	__vt__22CVexxFeaturesLinkEvent	PS2	high	2026-12-25	method table that the constructor of the class sets; its slots are the methods of the class
 0x802B3D10	__vt__24CVexxConstraintLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B3D40	__vt__19CVexxTimerLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B3D70	__vt__21CSpecialCaseLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there

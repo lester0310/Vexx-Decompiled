@@ -338,7 +338,8 @@ extern const char lbl_802770A4[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_802770C0[] = "Filename not saved in release builds.";
 extern const char lbl_802770E8[] = "";
 extern "C" const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
-int CPlayerObject::m_bPlayerIsInvincible = 0;
+// Retail aligns the .data of this file to 8 bytes, but the compiler gives this object only 4.
+int CPlayerObject::m_bPlayerIsInvincible __attribute__((aligned(8))) = 0;
 extern "C" int lbl_802A7A04 = 0;
   // INFERRED: 1 lets the player fly, see fn_80196764
 extern "C" int lbl_802A7A08 = 1;

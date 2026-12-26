@@ -103,7 +103,7 @@ public:
     void DeterminePauseMenuHintText(CActor* source, CActor* target) const;
     void DetermineNextOrPreviousAvailableWorld(CActor& actor, int isNext) const;
     void FindHeart(CActor& actor, FindHeartType type) const;
-    void fn_80161C30() const;
+    void PutLevelsOnStandby() const;
     void AdjustCreditTextTimer(CActor& timer, CActor& text) const;
 
     static const CProperty m_MemberProperties[];

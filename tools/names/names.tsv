@@ -3531,10 +3531,17 @@ address	name	evidence	confidence	date	note
 0x801609DC	ParseProperty__30CLinkEventToDisplayJinxMessageFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 3 of 3 callees, 40% of 20 constants
 0x80160B68	Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 8 of 8 callees, 46% of 32 constants
 0x80161050	NotifyHeartActors__FR6CLevelPCcPCciif	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 3 of 3 callees, 1 of 1 callers, 30% of 13 constants
+0x801611E4	DeterminePauseMenuHintText__21CSpecialCaseLinkEventCFP6CActorP6CActor	PS2	high	2026-12-25	joined GameEvents.cpp: same place in the order of the PS2 file; texts of the pause menu hints
+0x8016169C	DetermineNextOrPreviousAvailableWorld__21CSpecialCaseLinkEventCFR6CActori	PS2	high	2026-12-25	joined GameEvents.cpp: same place in the order of the PS2 file; read: looks for the next world with hearts in the direction given; the earlier name was of a helper that is expanded here
+0x80161888	FindHeart__21CSpecialCaseLinkEventCFR6CActorQ221CSpecialCaseLinkEvent13FindHeartType	PS2	high	2026-12-25	joined GameEvents.cpp: same place in the order of the PS2 file; read: looks for the next, the previous or the first missing heart; the earlier name was of a helper that is expanded here
+0x80161C30	PutLevelsOnStandby__21CSpecialCaseLinkEventCFv	INFERRED	high	2026-12-25	our name: puts every level in play on standby; called by special case 13 only; the PS2 build does not have it
 0x80161D70	AdjustCreditTextTimer__21CSpecialCaseLinkEventCFR6CActorR6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 4 callees, 1 of 1 callers, 50% of 8 constants
 0x80161E88	Apply__19CVexxTimerLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 5 of 5 callees, 20% of 20 constants
 0x80162088	Apply__23CVexxCountdownLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 6 texts, 7 of 7 callees, 14% of 35 constants
+0x80162398	StartTimer__23CVexxCountdownLinkEventCFR6CLevelP6CActor	PS2	high	2026-12-25	joined GameEvents.cpp: same place in the order of the PS2 file; the only callee of this kind
 0x801624F8	Apply__21CRespawnGameLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 13 of 14 callees, 30% of 39 constants
+0x8016296C	Apply__13CHudLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
+0x80162B44	Apply__28CSpawnOnLevelReloadLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
 0x80162CDC	Apply__17CCommandLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 4 callees, 53% of 13 constants
 0x80162F68	__ct__33CLinkEventToApplyJinxAttackDamageFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 1 of 1 callers
 0x80162FAC	ParseProperty__33CLinkEventToApplyJinxAttackDamageFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 3 of 3 callees
@@ -3557,18 +3564,25 @@ address	name	evidence	confidence	date	note
 0x8016368C	Apply__24CVexxConstraintLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 20% of 5 constants
 0x80163738	ParseProperty__24CVexxConstraintLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x80163794	__ct__22CVexxFeaturesLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x801637D8	Apply__22CVexxFeaturesLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
 0x80163888	ParseProperty__22CVexxFeaturesLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x801638E4	__ct__21CRespawnGameLinkEventFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 75% of 4 constants
 0x80163938	ParseProperty__21CRespawnGameLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 4 of 4 callees, 66% of 3 constants
 0x801639EC	__ct__13CHudLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 66% of 3 constants
 0x80163A3C	ParseProperty__13CHudLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x80163A98	__ct__23CLinkEventXBOXDashboardFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x80163AD4	Apply__23CLinkEventXBOXDashboardCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
+0x80163B00	ParseProperty__23CLinkEventXBOXDashboardFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
 0x80163B5C	__ct__28CSpawnOnLevelReloadLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 1 of 1 callers
 0x80163BAC	ParseProperty__28CSpawnOnLevelReloadLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 3 of 3 callees
 0x80163C2C	__ct__28CLinkEventToCheckSavedHeartsFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x80163C68	Apply__28CLinkEventToCheckSavedHeartsCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
+0x80163C90	ParseProperty__28CLinkEventToCheckSavedHeartsFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
 0x80163CEC	__ct__17CCommandLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
 0x80163D34	ParseProperty__17CCommandLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees
 0x80163D90	__ct__15CVexxLevelEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x80163DCC	Apply__15CVexxLevelEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
+0x80163E4C	ParseProperty__15CVexxLevelEventFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table of the class; read: the code does what the name says
 0x80163EFC	__ct__13CGameMaterialFPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
 0x80163F44	ParseProperty__13CGameMaterialFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
 0x80164074	Make__12CShardPickupFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "ShardPickup", place 1)
