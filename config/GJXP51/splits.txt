@@ -1855,54 +1855,10 @@ game/fn_8015aa78.cpp:
 game/fn_8015ab44.cpp:
 	.text       start:0x8015AB44 end:0x8015AB70
 
-game/fn_8015ab70.cpp:
-	.text       start:0x8015AB70 end:0x8015ABE8
-
-game/fn_8015abe8.cpp:
-	.text       start:0x8015ABE8 end:0x8015AE28
-	.rodata     start:0x80275228 end:0x80275294
-
-game/fn_8015ae28.cpp:
-	.text       start:0x8015AE28 end:0x8015AF68
-
-game/fn_8015af68.cpp:
-	.text       start:0x8015AF68 end:0x8015B634
-
-game/fn_8015b634.cpp:
-	.text       start:0x8015B634 end:0x8015BC3C
-	.rodata     start:0x802752B8 end:0x80275300
-
-game/fn_8015bc3c.cpp:
-	.text       start:0x8015BC3C end:0x8015BE34
-
-game/fn_8015be34.cpp:
-	.text       start:0x8015BE34 end:0x8015C108
-	.rodata     start:0x80275310 end:0x80275364
-
-game/fn_8015c108.cpp:
-	.text       start:0x8015C108 end:0x8015C384
-	.rodata     start:0x80275368 end:0x802753B0
-
-game/fn_8015c384.cpp:
-	.text       start:0x8015C384 end:0x8015C3AC
-
-game/fn_8015c3ac.cpp:
-	.text       start:0x8015C3AC end:0x8015C440
-
-game/fn_8015c440.cpp:
-	.text       start:0x8015C440 end:0x8015C4D8
-
-game/fn_8015c4d8.cpp:
-	.text       start:0x8015C4D8 end:0x8015C4F4
-
-game/fn_8015c4f4.cpp:
-	.text       start:0x8015C4F4 end:0x8015C534
-
-game/fn_8015c534.cpp:
-	.text       start:0x8015C534 end:0x8015C54C
-
-game/fn_8015c54c.cpp:
-	.text       start:0x8015C54C end:0x8015C578
+game/HealthMeter.cpp:
+	.text       start:0x8015AB70 end:0x8015C578
+	.rodata     start:0x80275180 end:0x802753C0
+	.bss        start:0x8031D06C end:0x8031D074
 
 game/fn_8015c578.cpp:
 	.text       start:0x8015C578 end:0x8015C6A8
@@ -1981,42 +1937,13 @@ game/PowerBar.cpp:
 	.rodata     start:0x80275720 end:0x802758A8
 	.bss        start:0x8031D084 end:0x8031D08C
 
-game/fn_8015ee80.cpp:
-	.text       start:0x8015EE80 end:0x8015EEB8
+game/ScreenSlash.cpp:
+	.text       start:0x8015EE80 end:0x8015EFA4
+	.rodata     start:0x802758A8 end:0x80275940
 
-game/fn_8015eeb8.cpp:
-	.text       start:0x8015EEB8 end:0x8015EED8
-
-game/fn_8015eed8.cpp:
-	.text       start:0x8015EED8 end:0x8015EEF8
-
-game/fn_8015eef8.cpp:
-	.text       start:0x8015EEF8 end:0x8015EF18
-
-game/fn_8015ef18.cpp:
-	.text       start:0x8015EF18 end:0x8015EF48
-
-game/fn_8015ef48.cpp:
-	.text       start:0x8015EF48 end:0x8015EFA4
-
-game/fn_8015efa4.cpp:
-	.text       start:0x8015EFA4 end:0x8015F0BC
-
-game/fn_8015f0bc.cpp:
-	.text       start:0x8015F0BC end:0x8015F238
-	.rodata     start:0x802759DC end:0x802759E0
-
-game/fn_8015f238.cpp:
-	.text       start:0x8015F238 end:0x8015F254
-
-game/fn_8015f254.cpp:
-	.text       start:0x8015F254 end:0x8015F284
-
-game/fn_8015f284.cpp:
-	.text       start:0x8015F284 end:0x8015F2F0
-
-game/fn_8015f2f0.cpp:
-	.text       start:0x8015F2F0 end:0x8015F358
+game/AccentLight.cpp:
+	.text       start:0x8015EFA4 end:0x8015F358
+	.rodata     start:0x80275940 end:0x80275A80
 
 game/cgamecause_createcause.cpp:
 	.text       start:0x8015F358 end:0x8015F474

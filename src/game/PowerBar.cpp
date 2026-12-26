@@ -3,6 +3,7 @@
 // Built with -mps-float. Owns .rodata 0x80275720-0x802758A8, so the strings and float constants must stay literals.
 #pragma implementation "power_bar.hpp"
 #include "game/power_bar.hpp"
+#include "game/text_params.hpp"
 
 struct CFont;
 struct CFonts {
@@ -23,25 +24,24 @@ public:
     CTextResources* m_text;  // 164
 };
 
-// A number with a highest value
-struct CLimitedNumber {
-    int LimitTo(int maximum);
-    void Reset() {
-        m_value = 0;
-        LimitTo(m_maximum);
+// An item of a history: a number with a highest value
+struct CHistoryValue {
+    int LimitTo(int limit);  // fn_80223C08
+    void Set(int value) {
+        m_value = value;
+        LimitTo(m_limit);
     }
 
     int m_value;
-    int m_maximum;
+    int m_limit;
 };
-struct CPlayerHistory {
-    char unknown0[912];
-    CLimitedNumber m_powerToCollect;  // 912. INFERRED: the name
+struct CHistory {
+    CHistoryValue& Item(int item) { return m_first[item - 1]; }  // items count from 1
+
+    int m_allocator;
+    CHistoryValue* m_first;  // 4
 };
-struct CGameHistory {
-    int unknown0;
-    CPlayerHistory* m_player;  // 4
-};
+enum { kPowerToCollect = 115 };  // INFERRED: the name of the item
 struct ActorList {
     int m_words[3];
 };
@@ -54,52 +54,7 @@ public:
     int VexxPowerLevel() const;
     int VexxPowerLimit() const;
     void SetVexxPowerLevel(int level);
-    CGameHistory* GameHistory() const;
-};
-
-struct Color {
-    unsigned char r, g, b, a;
-    Color() {}
-    Color(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_ = 255) { a = a_; r = r_; g = g_; b = b_; }
-};
-
-struct CTextParams {
-    int m_flags;       // 0
-    float m_x;         // 4
-    float m_y;         // 8
-    int unknown12;
-    Color m_color;     // 16
-    float m_scaleX;    // 20
-    float m_scaleY;    // 24
-    char unknown28[48 - 28];
-    const CCamera* m_camera;  // 48
-    Color m_edge;      // 52
-    int m_hasEdge;     // 56
-    int unknown60;
-
-    CTextParams() { m_flags = 37; }
-    void SetScale(float x, float y) {
-        m_scaleX = x;
-        m_scaleY = y;
-        m_flags |= 4;
-    }
-    void SetCamera(const CCamera* camera) {
-        m_camera = camera;
-        m_flags |= 32;
-    }
-    void SetColor(const Color& color) {
-        m_color = color;
-        m_flags |= 1;
-    }
-    void SetEdge(const Color& color) {
-        m_edge = color;
-        m_hasEdge = 1;
-        m_flags |= 64;
-    }
-    void ClearEdge() {
-        m_hasEdge = 0;
-        m_flags &= ~64;
-    }
+    CHistory* GameHistory() const;
 };
 
 extern "C" {
@@ -189,7 +144,7 @@ void CPowerBar::Update(float time) {
     bool wasFull = m_flashTime > 0.0f;
     bool isFull = game->VexxPowerLevel() >= game->VexxPowerLimit();
 
-    int collected = game->GameHistory()->m_player->m_powerToCollect.m_value;
+    int collected = game->GameHistory()->Item(kPowerToCollect).m_value;
     int gain = collected - m_collected;
     int before = m_collected;
     m_collected = collected;
@@ -197,7 +152,7 @@ void CPowerBar::Update(float time) {
         if (before <= 0) m_total = 0;
         m_totalAlpha = 3.0f;
         if (ActorCount(&level->m_powerActors) == 0) {
-            game->GameHistory()->m_player->m_powerToCollect.Reset();
+            game->GameHistory()->Item(kPowerToCollect).Set(0);
             m_collected = 0;
         }
     } else {

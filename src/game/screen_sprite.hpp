@@ -5,9 +5,12 @@
 // the method table (0x802B16E8). Member names are descriptive; a member unknownN (N is its byte offset) has no evidence for a name yet.
 #pragma interface
 
+struct Color;
+
 struct vector2 {
     float x, y;
 
+    vector2() {}
     void Set(float newX, float newY) {
         x = newX;
         y = newY;
@@ -32,6 +35,7 @@ public:
     virtual void SetRectangle(float left, float top, float right, float bottom); // 7
 
     void SetAlpha(float alpha);
+    void SetColor(Color color);  // fn_80130310. INFERRED: the name
     void DrawTexture(float alpha);
 
     // The size of the picture, or 1 by 1 without one
@@ -52,7 +56,9 @@ public:
     CTexture* m_endTexture;   // 12
     int m_index;              // 16: of the texture
     int m_alignment;          // 20. INFERRED
-    char unknown24[52];
+    char unknown24[16];
+    int m_isInCamera;         // 40. INFERRED
+    char unknown44[32];
     // 76: the method table
 };
 

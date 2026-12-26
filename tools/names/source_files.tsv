@@ -171,13 +171,13 @@ VexxAllocator.cpp	PS2	0x146870	0x80159658	0x8015971c	1	2	rename	1 either	allocat
 VexxDeity.cpp	read	0x146fa0	0x80159be0	0x80159e28	1	4	done	1 either	VexxDeity.cpp
 AstaniTranslatingText.cpp	class	0x1472d0	0x80159e28	0x8015a148	6	6	join	5 either, 1 refuses	astani_decode_char.cpp astani_text_factory.cpp astani_text_ctor.cpp astani_char_spacing.cpp astani_line_wrap.cpp astani_scroll_offset.cpp
 GameHUD.cpp	PS2	0x1492e0	0x8015a148	0x8015ab44	18	18	join	17 either, 1 needs	astani_glyph_texture.cpp hud_meter_fill.cpp hud_meter_ticks.cpp hud_timer_digits.cpp hud_icon_render.cpp cgamehud_dt.cpp ...
-HealthMeter.cpp	PS2	0x149ed0	0x8015ab70	0x8015c534	13	13	join	8 either, 3 needs, 2 refuses	fn_8015ab70.cpp fn_8015abe8.cpp fn_8015ae28.cpp fn_8015af68.cpp fn_8015b634.cpp fn_8015bc3c.cpp ...
+HealthMeter.cpp	PS2	0x149ed0	0x8015ab70	0x8015c578	1	15	done	1 needs	HealthMeter.cpp
 InventoryCounters.cpp	PS2	0x14b900	0x8015c578	0x8015d0a4	17	17	join	14 either, 2 needs, 1 refuses	fn_8015c578.cpp fn_8015c6a8.cpp fn_8015c890.cpp fn_8015cb8c.cpp fn_8015cd9c.cpp fn_8015cdc4.cpp ...
 LetterBoxBars.cpp	PS2	0x14c5d0	0x8015d128	0x8015d670	1	9	done	1 needs	LetterBoxBars.cpp
 LoadingScreen.cpp	class	0x14cb40	0x8015d670	0x8015ddf8	1	4	done	1 needs	LoadingScreen.cpp
 PowerBar.cpp	PS2	0x14d0d0	0x8015ddf8	0x8015ee80	1	10	done	1 needs	PowerBar.cpp
-ScreenSlash.cpp	class	0x14d9c0	0x8015ee80	0x8015efa4	6	6	join	6 either	fn_8015ee80.cpp fn_8015eeb8.cpp fn_8015eed8.cpp fn_8015eef8.cpp fn_8015ef18.cpp fn_8015ef48.cpp
-AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	6	6	join	4 either, 1 refuses, 1 needs	fn_8015efa4.cpp fn_8015f0bc.cpp fn_8015f238.cpp fn_8015f254.cpp fn_8015f284.cpp fn_8015f2f0.cpp
+ScreenSlash.cpp	class	0x14d9c0	0x8015ee80	0x8015efa4	1	6	done	1 needs	ScreenSlash.cpp
+AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	1	6	done	1 needs	AccentLight.cpp
 GameCauses.cpp	PS2	0x14df40	0x8015f474	0x8015fbb0	14	14	join	14 either	fn_8015f474.cpp conditionistrue_19chitbycreaturecausecfpc6cactorpc6cactorpcv.cpp fn_8015f858.cpp fn_8015f880.cpp fn_8015f8cc.cpp fn_8015f928.cpp ...
 GameConditionals.cpp	read	0x14ec30	0x8015fd14	0x801600e0	1	3	done	1 needs	GameConditionals.cpp
 GameEvents.cpp	PS2	0x14f210	0x8016043c	0x80163dcc	58	58	join	52 either, 4 needs, 2 refuses	fn_8016043c.cpp fn_8016062c.cpp fn_801607fc.cpp apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp fn_801609dc.cpp fn_80160b68.cpp ...
