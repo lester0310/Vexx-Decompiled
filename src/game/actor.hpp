@@ -318,6 +318,7 @@ public:
     void SetUpdateDistance(float distance);  // INFERRED: the name
     void RenderShadow(float distance);
     float Alpha() const;
+    void RenderChildren();
     void SetAlpha(float alpha);
     void SetTimer(float time);
     void SetHideTime(float time);

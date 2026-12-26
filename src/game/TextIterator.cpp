@@ -64,8 +64,6 @@ public:
 extern "C" {
 extern CGame* _g_Game;
 void* __nw__FUi(unsigned int size);
-int x_stricmp__FPCcT0(const char*, const char*);
-int x_strnicmp__FPCcT0i(const char*, const char*, int);
 void LogWarning__5CGameFPCce(CGame*, const char* format, ...);
 extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__7CWidget;
 
@@ -171,11 +169,11 @@ static inline void SetText(const CTextIterator* self, CActor* actor, int offset)
 void CTextIterator::HandleCause(short cause, CActor* other, const void* data) {
     const char* name = static_cast<const char*>(data);
     if (cause == kNamedCause) {
-        if (x_stricmp__FPCcT0(name, "Next") == 0) {
+        if (x_stricmp(name, "Next") == 0) {
             Next(this, other);
-        } else if (x_stricmp__FPCcT0(name, "Set") == 0) {
+        } else if (x_stricmp(name, "Set") == 0) {
             SetText(this, other, 0);
-        } else if (x_strnicmp__FPCcT0i(name, "Set+", 4) == 0) {
+        } else if (x_strnicmp(name, "Set+", 4) == 0) {
             const char* p = name + 4;
             int offset = 0;
             while (IsBetween(*p, '0', '9')) {
@@ -183,11 +181,11 @@ void CTextIterator::HandleCause(short cause, CActor* other, const void* data) {
                 p++;
             }
             SetText(this, other, offset);
-        } else if (x_stricmp__FPCcT0(name, "Random") == 0) {
+        } else if (x_stricmp(name, "Random") == 0) {
             m_order = kRandom;
-        } else if (x_stricmp__FPCcT0(name, "Forward") == 0) {
+        } else if (x_stricmp(name, "Forward") == 0) {
             m_order = kForward;
-        } else if (x_strnicmp__FPCcT0i(name, "Reset:", 4) == 0) {
+        } else if (x_strnicmp(name, "Reset:", 4) == 0) {
             const char* p = name + 6;
             while (*p == ' ') p++;
             CTextGroup* group = _g_Game->m_textGroups->Find(p);
