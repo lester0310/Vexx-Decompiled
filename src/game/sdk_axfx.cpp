@@ -6,8 +6,10 @@
 
 extern "C" {
 extern int lbl_8031FF80;                // current heap
-extern void* (*lbl_803201B8)(u32 size); // allocate
-extern void (*lbl_803201BC)(void*);     // free
+void* fn_80150864(u32 size);
+void fn_8015088C(void* block);
+void* (*lbl_803201B8)(u32 size) = fn_80150864; // allocate
+void (*lbl_803201BC)(void*) = fn_8015088C;     // free
 
 void* OSAllocFromHeap(int heap, u32 size);
 void OSFreeToHeap(int heap, void* block);

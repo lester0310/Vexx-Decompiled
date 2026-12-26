@@ -17,11 +17,11 @@ typedef struct malloc_chunk* mbinptr;
 struct mallinfo { int arena, ordblks, smblks, hblks, hblkhd, usmblks, fsmblks, uordblks, fordblks, keepcost; };
 extern _reent* _impure_ptr SDATA;  // _impure_ptr
 extern mbinptr lbl_802A74A8[];  // __malloc_av_
-extern unsigned long lbl_803201C0 SDATA;  // __malloc_trim_threshold
-extern unsigned long lbl_803201C4 SDATA;  // __malloc_top_pad
-extern char* lbl_803201C8 SDATA;  // __malloc_sbrk_base
-extern unsigned long lbl_803201CC SDATA;  // __malloc_max_sbrked_mem
-extern unsigned long lbl_803201D0 SDATA;  // __malloc_max_total_mem
+unsigned long lbl_803201C0 SDATA = 0x20000;  // __malloc_trim_threshold
+unsigned long lbl_803201C4 SDATA = 0;  // __malloc_top_pad
+char* lbl_803201C8 SDATA = (char*)-1;  // __malloc_sbrk_base
+unsigned long lbl_803201CC SDATA = 0;  // __malloc_max_sbrked_mem
+unsigned long lbl_803201D0 SDATA = 0;  // __malloc_max_total_mem
 extern int lbl_80320830 SBSS;  // errno
 void* fn_80152BDC(unsigned int);
 void* _malloc_r(_reent*, unsigned int);

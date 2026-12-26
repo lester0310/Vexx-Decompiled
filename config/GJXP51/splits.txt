@@ -899,6 +899,7 @@ game/MorphResourceManager.cpp:
 game/ResourceCacheManager.cpp:
 	.text       start:0x800ABF2C end:0x800ACF5C
 	.rodata     start:0x802666A8 end:0x802667AC
+	.bss        start:0x803097F4 end:0x80309C00
 
 game/TextureResourceManager.cpp:
 	.text       start:0x800ACF5C end:0x800AD6C0
@@ -1562,6 +1563,7 @@ game/sdk_axfx_reverb.cpp:
 
 game/sdk_axfx.cpp:
 	.text       start:0x80150864 end:0x801508C0
+	.sdata      start:0x803201B8 end:0x803201C0
 
 game/sdk_mix.cpp:
 	.text       start:0x801508C0 end:0x80152B44
@@ -1572,6 +1574,7 @@ game/sdk_mix.cpp:
 game/crt_malloc.cpp:
 	.text       start:0x80152B44 end:0x80153704
 	.data       start:0x802A74A8 end:0x802A78D8
+	.sdata      start:0x803201C0 end:0x803201D4
 
 game/libm_powf.c:
 	.text       start:0x80153704 end:0x80153E34
@@ -1617,6 +1620,7 @@ game/jinxed_world_actor.cpp:
 	.text       start:0x801591C4 end:0x80159658
 	.rodata     start:0x80274DA4 end:0x80274ECC
 	.data       start:0x802A79D0 end:0x802A79D8
+	.bss        start:0x8031D018 end:0x8031D064
 
 game/VexxAllocator.cpp:
 	.text       start:0x80159658 end:0x8015971C
@@ -1845,6 +1849,7 @@ game/JinxedCamera.cpp:
 	.text       start:0x801AB340 end:0x801ACD80
 	.rodata     start:0x80280D80 end:0x80281014
 	.data       start:0x802A7BA4 end:0x802A7BA8
+	.bss        start:0x8031E784 end:0x8031EAC4
 
 game/JinxedCameraParameters.cpp:
 	.text       start:0x801ACD80 end:0x801ACDBC

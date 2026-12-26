@@ -108,11 +108,13 @@ void CleanFileName__16CTreeFileManagerFPCcPc(const char*, char*);
 void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void*, const EmptyAllocator&);
 void fn_8023B660(void*);
 int fn_800AB7F8(CMemoryManager*, int);
-extern CResourceCacheManager* _gResourceCacheManager;
+CMemoryManager* gResourceMemoryHeap;
+CResourceCacheManager* _gResourceCacheManager;
+// INFERRED: a buffer for texts. No code reads it
+char lbl_803097FC[1028];
 extern ResourceTable* _gTextureResourceManager;
 extern ResourceTable* gGeometryResourceManager;  // manager of the meshes
 extern ResourceTable* _gAnimResourceManager;
-extern CMemoryManager* gResourceMemoryHeap;
 extern CMemoryManager* lbl_802A629C;  // the memory for textures
 extern CMemoryManager* lbl_802A62A0;
 extern char __vt__14CMemoryManager[];

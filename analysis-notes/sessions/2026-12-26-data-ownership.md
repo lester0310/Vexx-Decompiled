@@ -98,3 +98,15 @@ The second entry of the table, 0x8013838C, is `DefaultDebugAllocateFunction(unsi
 - 0x80258FE4-0x80259008 stays without an owner. It ends in two `double` values, 2^-32 and 2^31, that nothing reads. They look like constants of libgcc, but no file is proven.
 - `TextGroups` owns `NormalCharacters` and its two text buffers. The next word, 0x803081F8, is given to `Visibility` (INFERRED: `g_NODESAMPLES` or `g_NODEPTR`; the PS2 build has both there).
 - Six functions of `CInputManager` have the name of the PS2 method, marked INFERRED, because their PS2 argument types (`CPs2Joystick`) do not exist here.
+
+## Round eight: constants and variables that were left
+
+- Constants: `CameraCircleBehavior` and `CameraPathBehavior` (with their property tables), `GeneralClock`, `Layer2`, `SplittingPlanes`, `Tracker`.
+- Variables: `ResourceCacheManager` (with 1,028 bytes that nothing reads, INFERRED as a text buffer), `JinxedCamera`, `jinxed_world_actor`, `crt_malloc` (the settings of `malloc`) and `sdk_axfx` (the two memory hooks).
+- A number that the code reads must stay a literal where the compiler can use one: a `const` definition in the same file can change the registers or swap two instructions. The size of the code stays equal, so
+  compare the instructions (`verify_unit.py`), not only the size. This happened in `CollisionTestTask` and `DialogBackground`.
+- Tried and put back:
+  - `CollisionTestTask` 0x8028AF1C-0x8028AF48: two instructions swap.
+  - `DialogBackground` 0x80287204-0x80287290: with literals the data is exact, but 7 functions differ. The file needs its real classes first.
+  - `FreeFollowCameraBehavior` 0x8031F4A4-0x8031F4D8: the lists have constructors, so the compiler writes a second initializer next to the hand-written `fn_80214F74`. Remove that function when the file is on real classes.
+  - `LinkConditional`, `MaterialManager`, `CameraVectorBehavior`: the free range stands before constants that the compiler writes, and an unread number stands between them.

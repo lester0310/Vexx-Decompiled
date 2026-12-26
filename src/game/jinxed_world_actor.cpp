@@ -38,9 +38,9 @@ extern const char text_80274E88[] __asm__("lbl_80274E88");
 extern const char lbl_80274E14[], lbl_80274E28[];
 const char* VersionText = lbl_80274E14;   // the version text with its placeholders
 const char* TracerText = lbl_80274E28;   // the debug version text
-extern char lbl_8031D018[];        // "mmdd"
-extern char lbl_8031D020[];        // "hh:mm"
-extern char lbl_8031D02C[];        // the finished version text
+char lbl_8031D018[8];        // "mmdd"
+char lbl_8031D020[12];        // "hh:mm"
+char lbl_8031D02C[56];        // the finished version text
 }
 
 extern "C" {

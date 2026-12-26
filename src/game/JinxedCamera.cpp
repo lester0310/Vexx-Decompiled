@@ -321,9 +321,9 @@ void* fn_8020860C(BlockPool* self, int size, int count); // constructor
 void fn_80208640(BlockPool* self, int flags);           // destructor
 void* fn_802086A8(BlockPool* self);                     // a new block
 void fn_802087C0(BlockPool* self, void* block);         // gives a block back
-extern int lbl_8031E784;
-extern LineSegments lbl_8031E788;
-extern BlockPool lbl_8031EAB0;
+int lbl_8031E784;
+LineSegments lbl_8031E788;
+BlockPool lbl_8031EAB0;
 
 // 0x801AC044 (132 bytes): the initializer of the static objects. The compiler would write it at the end of the file
 void fn_801AC044(int isStart, unsigned int priority) {
