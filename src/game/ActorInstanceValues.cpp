@@ -1,143 +1,134 @@
-// Vexx (GJXP51) - actor_instance_values
+// Vexx (GJXP51) - CActorInstanceValues: one byte for each actor of each level that the game remembers
 // INFERRED: the file name, from the class.
-// Address: 0x8012658C - 0x80126960, 8 functions.
+// Range: 0x8012658C - 0x80126960 (980 bytes, 8 functions). Built with -mps-float.
+#include "game/actor.hpp"
+#include "game/library_vector.hpp"
+
+class CGame;
+extern "C" {
+extern CGame* _g_Game;
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+void* memset(void*, int, int, ...);
+int LastActorId__6CLevelCFv(const CLevel*);
+}
+
+class CActorInstanceValues {
+public:
+    // The part of the values that belongs to one level
+    struct CLevelLookup {
+        CLevelLookup() { memset(this, 0, sizeof(*this)); }
+
+        int m_level;  // 0: the id of the level
+        int m_first;  // 4
+        int m_last;   // 8: behind the last one
+    };
+    LIBRARY_VECTOR(CLevelLookups, CLevelLookup, "Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__",
+                   "Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup_", "Q220CActorInstanceValues12CLevelLookup");
+    LIBRARY_VECTOR(CValues, unsigned char, "Q25x_std34vector_Uc_Q25x_std13allocator_Uc__", "Q25x_std13allocator_Uc_", "Uc");
+
+    CActorInstanceValues();
+    ~CActorInstanceValues();
+    CLevelLookup* AddLevel(const CLevel& level);
+    void Reserve(int levels, int values);
+    unsigned char FindValue(const CActor& actor) const;
+    void SetValue(const CActor& actor, unsigned char value);
+    void SetValue(unsigned int id, const CLevel& level, unsigned char value);
+    void ResetValues();
+
+    CLevelLookups m_levels;  // 0
+    CValues m_values;        // 16
+};
 
 extern "C" {
-void reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi(void*, void*, void*);
-void fn_80247F00(void*, void*);
-extern void* _g_Game;
-extern void __builtin_delete(void*);
-extern const char lbl_8026EC34[];
-extern const char lbl_8026EC9C[];
-extern void LogWarning__5CGameFPCce(void*, const char*, ...);
-extern void* memset(void*, int, int, ...);
-extern void push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ220CActorInstanceValues12CLevelLookup(void*, void*);
-extern int LastActorId__6CLevelCFv(void*);
-extern void resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(void*, unsigned int, int);
-
-// 0x8012658C (292 bytes): AddLevel__20CActorInstanceValuesFRC6CLevel — append actor definition entry to
-// CActorInstanceValues and resize byte value buffer.
-void* AddLevel__20CActorInstanceValuesFRC6CLevel(void* self, void* def) {
-    char* s = (char*)self;
-    struct ValueEntry { int id, begin, end; };
-    int size = (*(ValueEntry**)(s + 8) - *(ValueEntry**)(s + 4));
-    int cap = (*(ValueEntry**)(s + 12) - *(ValueEntry**)(s + 4));
-    if (size == cap) {
-        LogWarning__5CGameFPCce(_g_Game, lbl_8026EC34, size + 1);
-    }
-    ValueEntry entry;
-    ValueEntry* p = &entry;
-    memset(p, 0, sizeof(entry));
-    char* bufVec = s + 16;
-    push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ220CActorInstanceValues12CLevelLookup(self, p);
-    ValueEntry* item = *(ValueEntry**)(s + 8) - 1;
-    item->begin = *(char**)(bufVec + 8) - *(char**)(bufVec + 4);
-    int n = LastActorId__6CLevelCFv(def);
-    item->end = item->begin + n + 1;
-    item->id = *(int*)((char*)def + 48);
-    unsigned int needed = item->end;
-    if ((unsigned int)(*(char**)(bufVec + 12) - *(char**)(bufVec + 4)) < needed) {
-        LogWarning__5CGameFPCce(_g_Game, lbl_8026EC9C, needed);
-    }
-    resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(bufVec, needed, 0);
-    return item;
-}
-extern void __ct__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ25x_std49allocator_Q220CActorInstanceValues12CLevelLookup_(void*, void*);
-extern void __ct__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FRCQ25x_std13allocator_Uc_(void*, void*);
-
-// 0x801266B0 (64 bytes): CActorInstanceValues::__ct — constructs the two
-// member vectors (__ct__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ25x_std49allocator_Q220CActorInstanceValues12CLevelLookup_ at +0, __ct__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FRCQ25x_std13allocator_Uc_ at +0x10) with stack
-// allocator refs (adjacent byte slots r1+8/r1+9); returns this (the caller
-// chains on r3 after __nw).
-void* safe_actor_instance_values_ctor(void* self) {
-    char a;
-    char b;
-    __ct__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ25x_std49allocator_Q220CActorInstanceValues12CLevelLookup_(self, &a);
-    __ct__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FRCQ25x_std13allocator_Uc_((char*)self + 0x10, &b);
-    return self;
-}
- extern void __dt__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv(void*, int);
- extern void __dt__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(void*, int);
-
-// 0x801266F0 (84 bytes): __dt__20CActorInstanceValuesFv — tear down sub-objects, delete if flag&1.
-void __dt__20CActorInstanceValuesFv(void* self, int flag) {
-    __dt__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv((char*)self + 16, 2);
-    __dt__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(self, 2);
-    if (flag & 1) {
-        __builtin_delete(self);
-    }
+void resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(CActorInstanceValues::CValues*, unsigned int count, int value);
+void fn_80247F00(CActorInstanceValues::CValues*, unsigned int count);  // reserve
+void fn_80248504(CActorInstanceValues::CValues*);                      // clear
+// x_std::find: the first lookup of the level, or `last`
+const CActorInstanceValues::CLevelLookup* fn_80248534(const CActorInstanceValues::CLevelLookup* first, const CActorInstanceValues::CLevelLookup* last,
+                                                      const int& level);
+CActorInstanceValues::CLevelLookup* fn_80248568(CActorInstanceValues::CLevelLookup* first, CActorInstanceValues::CLevelLookup* last, const int& level);
 }
 
-// 0x80126744 (60 bytes): Reserve__20CActorInstanceValuesFii — two-call wrapper: reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi(this,
-// arg2, arg3) then fn_80247F00(this+0x10, arg3). ProDG saves arg3 in r29 and
-// self in r30 across the calls (stmw r29-r31 frame).
-void Reserve__20CActorInstanceValuesFii(void* self, void* arg2, void* arg3) {
-    reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi(self, arg2, arg3);
-    fn_80247F00((char*)self + 0x10, arg3);
+// 0x8012658C (292 bytes)
+CActorInstanceValues::CLevelLookup* CActorInstanceValues::AddLevel(const CLevel& level) {
+    int size = m_levels.size();
+    if (size == m_levels.capacity())
+        LogWarning__5CGameFPCce(_g_Game, "Reserved instance value level lookup table is too small - must be >= %i or memory will be fragmented.", size + 1);
+    m_levels.push_back(CLevelLookup());
+    CLevelLookup* lookup = &m_levels.back();
+    lookup->m_first = m_values.size();
+    int count = LastActorId__6CLevelCFv(&level);
+    lookup->m_last = lookup->m_first + count + 1;
+    lookup->m_level = level.m_id;
+    unsigned int needed = lookup->m_last;
+    if ((unsigned int)m_values.capacity() < needed)
+        LogWarning__5CGameFPCce(_g_Game, "Reserved instance values vector is too small - must be >= %i or memory will be fragmented.", needed);
+    resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(&m_values, needed, 0);
+    return lookup;
 }
-extern void* fn_80248534(void*, void*, int*);
 
-// 0x80126780 (144 bytes): FindValue__20CActorInstanceValuesCFRC6CActor — lookup actor instance byte value.
-unsigned char FindValue__20CActorInstanceValuesCFRC6CActor(void* self, void* actor) {
-    unsigned char result = 0;
-    void* def = *(void**)((char*)actor + 88);
-    if (def != 0 && *(int*)((char*)actor + 468) != 0) {
-        void* end = *(void**)((char*)self + 8);
-        int key = *(int*)((char*)def + 48);
-        void* it = fn_80248534(*(void**)((char*)self + 4), end, &key);
-        if (it != end) {
-            int idx = *(int*)((char*)it + 4) + *(int*)((char*)actor + 468);
-            if (idx < *(int*)((char*)it + 8)) {
-                result = (*(unsigned char**)((char*)self + 20))[idx];
-            }
+// 0x801266B0 (64 bytes)
+CActorInstanceValues::CActorInstanceValues() {}
+
+// 0x801266F0 (84 bytes)
+CActorInstanceValues::~CActorInstanceValues() {}
+
+// 0x80126744 (60 bytes)
+void CActorInstanceValues::Reserve(int levels, int values) {
+    m_levels.reserve(levels);
+    fn_80247F00(&m_values, values);
+}
+
+// 0x80126780 (144 bytes)
+unsigned char CActorInstanceValues::FindValue(const CActor& actor) const {
+    unsigned char value = 0;
+    const CLevel* level = actor.m_level;
+    if (level != 0 && actor.m_id != 0) {
+        const CLevelLookup* end = m_levels.end();
+        int id = level->m_id;
+        const CLevelLookup* lookup = fn_80248534(m_levels.begin(), end, id);
+        if (lookup != end) {
+            int index = lookup->m_first + actor.m_id;
+            if (index < lookup->m_last) value = m_values[index];
         }
     }
-    return result;
+    return value;
 }
-extern void* fn_80248568(void*, void*, int*);
 
-// 0x80126810 (152 bytes): CActorInstanceValues::SetValue — lookup/create
-// entry for actor->def and write byte value at base + actor->offset. Retail ::
-// name via safe-name wrapper + sym_fixups rename.
-void safe_actor_instance_values_set_value(void* self, void* actor, unsigned char val) {
-    void* def = *(void**)((char*)actor + 88);
-    if (def != 0 && *(int*)((char*)actor + 468) != 0) {
-        void* end = *(void**)((char*)self + 8);
-        int key = *(int*)((char*)def + 48);
-        void* it = fn_80248568(*(void**)((char*)self + 4), end, &key);
-        if (it == end) {
-            it = AddLevel__20CActorInstanceValuesFRC6CLevel(self, def);
-        }
-        int idx = *(int*)((char*)it + 4) + *(int*)((char*)actor + 468);
-        if (idx < *(int*)((char*)it + 8)) {
-            (*(unsigned char**)((char*)self + 20))[idx] = val;
-        }
+// 0x80126810 (152 bytes)
+void CActorInstanceValues::SetValue(const CActor& actor, unsigned char value) {
+    const CLevel* level = actor.m_level;
+    if (level != 0 && actor.m_id != 0) {
+        CLevelLookup* end = m_levels.end();
+        int id = level->m_id;
+        CLevelLookup* lookup = fn_80248568(m_levels.begin(), end, id);
+        if (lookup == end) lookup = AddLevel(*level);
+        int index = lookup->m_first + actor.m_id;
+        if (index < lookup->m_last) m_values[index] = value;
     }
 }
 
-// 0x801268A8 (132 bytes): SetValue__20CActorInstanceValuesFUiRC6CLevelUc — set actor instance byte value.
-void SetValue__20CActorInstanceValuesFUiRC6CLevelUc(void* self, int offset, void* def, unsigned char val) {
-    if (offset != 0) {
-        void* end = *(void**)((char*)self + 8);
-        int key = *(int*)((char*)def + 48);
-        void* it = fn_80248568(*(void**)((char*)self + 4), end, &key);
-        if (it == end) {
-            it = AddLevel__20CActorInstanceValuesFRC6CLevel(self, def);
-        }
-        int idx = *(int*)((char*)it + 4) + offset;
-        if (idx < *(int*)((char*)it + 8)) {
-            (*(unsigned char**)((char*)self + 20))[idx] = val;
-        }
+// 0x801268A8 (132 bytes)
+void CActorInstanceValues::SetValue(unsigned int id, const CLevel& level, unsigned char value) {
+    if (id != 0) {
+        CLevelLookup* end = m_levels.end();
+        int levelId = level.m_id;
+        CLevelLookup* lookup = fn_80248568(m_levels.begin(), end, levelId);
+        if (lookup == end) lookup = AddLevel(level);
+        int index = lookup->m_first + id;
+        if (index < lookup->m_last) m_values[index] = value;
     }
 }
-extern void clear__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(void*);
-extern void fn_80248504(void*);
 
-// 0x8012692C (52 bytes): CActorInstanceValues::ResetValues — clears both
-// member vectors: clear__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(self) then fn_80248504(self+0x10); self is
-// preserved in callee-saved r30 across the calls (stmw frame).
-void safe_actor_instance_values_reset(void* self) {
-    clear__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(self);
-    fn_80248504((char*)self + 0x10);
+// 0x8012692C (52 bytes)
+void CActorInstanceValues::ResetValues() {
+    m_levels.clear();
+    fn_80248504(&m_values);
 }
+
+// Strings of the inline functions in x_debug.hpp, emitted by this file
+extern "C" {
+extern const char lbl_8026ECF8[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_8026ED20[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026ED4C[] = "OS HALTED in DebugHalt()\n";
 }

@@ -3997,18 +3997,6 @@
  ],
  "ActorInstanceValues.o": [
   [
-   "safe_actor_instance_values_ctor",
-   "CActorInstanceValues::__ct"
-  ],
-  [
-   "safe_actor_instance_values_reset",
-   "CActorInstanceValues::ResetValues"
-  ],
-  [
-   "safe_actor_instance_values_set_value",
-   "CActorInstanceValues::SetValue"
-  ],
-  [
    "reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi",
    "reserve__Q25x_std106vector<Q220CActorInstanceValues12CLevelLookup,Q25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>>FUi"
   ],
@@ -4021,10 +4009,6 @@
    "clear__Q25x_std106vector<Q220CActorInstanceValues12CLevelLookup,Q25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>>Fv"
   ],
   [
-   "__dt__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv",
-   "__dt__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>Fv"
-  ],
-  [
    "resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc",
    "resize__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FUiUc"
   ],
@@ -4033,12 +4017,48 @@
    "__ct__Q25x_std106vector<Q220CActorInstanceValues12CLevelLookup,Q25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>>FRCQ25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>"
   ],
   [
-   "__dt__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv",
+   "__ct__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FRCQ25x_std13allocator_Uc_",
+   "__ct__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FRCQ25x_std13allocator<Uc>"
+  ],
+  [
+   "AddLevel__20CActorInstanceValuesRC6CLevel",
+   "AddLevel__20CActorInstanceValuesFRC6CLevel"
+  ],
+  [
+   "__20CActorInstanceValues",
+   "CActorInstanceValues::__ct"
+  ],
+  [
+   "_._20CActorInstanceValues",
+   "__dt__20CActorInstanceValuesFv"
+  ],
+  [
+   "_._Q220CActorInstanceValues7CValues",
+   "__dt__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>Fv"
+  ],
+  [
+   "_._Q220CActorInstanceValues13CLevelLookups",
    "__dt__Q25x_std106vector<Q220CActorInstanceValues12CLevelLookup,Q25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>>Fv"
   ],
   [
-   "__ct__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FRCQ25x_std13allocator_Uc_",
-   "__ct__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FRCQ25x_std13allocator<Uc>"
+   "Reserve__20CActorInstanceValuesii",
+   "Reserve__20CActorInstanceValuesFii"
+  ],
+  [
+   "FindValue__C20CActorInstanceValuesRC6CActor",
+   "FindValue__20CActorInstanceValuesCFRC6CActor"
+  ],
+  [
+   "SetValue__20CActorInstanceValuesRC6CActorUc",
+   "CActorInstanceValues::SetValue"
+  ],
+  [
+   "SetValue__20CActorInstanceValuesUiRC6CLevelUc",
+   "SetValue__20CActorInstanceValuesFUiRC6CLevelUc"
+  ],
+  [
+   "ResetValues__20CActorInstanceValues",
+   "CActorInstanceValues::ResetValues"
   ]
  ],
  "actor_tree.o": [
@@ -18827,16 +18847,68 @@
    "push_back__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>FRCP9CHotPoint"
   ],
   [
-   "__dt__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv",
-   "__dt__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>Fv"
-  ],
-  [
    "reserve__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FUi",
    "reserve__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>FUi"
   ],
   [
    "__ct__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FRCQ25x_std22allocator_P9CHotPoint_",
    "__ct__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>FRCQ25x_std22allocator<P9CHotPoint>"
+  ],
+  [
+   "CreateByParsing__9CHotPointR15CTextFileParser",
+   "CreateByParsing__9CHotPointFR15CTextFileParser"
+  ],
+  [
+   "_Q25x_std6string.m_EmptyData",
+   "m_EmptyData__Q25x_std6string"
+  ],
+  [
+   "__as__Q25x_std6stringPCc",
+   "__as__Q25x_std6stringFPCc"
+  ],
+  [
+   "GetProperty__15CTextFileParserPvPC9CProperty",
+   "GetProperty__15CTextFileParserFPvPC9CProperty"
+  ],
+  [
+   "__9CHotPointiRC7vector3",
+   "__ct__9CHotPointFiRC7vector3"
+  ],
+  [
+   "__10CHotPoints",
+   "__ct__10CHotPointsFv"
+  ],
+  [
+   "_._10CHotPoints",
+   "__dt__10CHotPointsFv"
+  ],
+  [
+   "Clear__10CHotPoints",
+   "Clear__10CHotPointsFv"
+  ],
+  [
+   "Delete__Q25x_std6string",
+   "Delete__Q25x_std6stringFv"
+  ],
+  [
+   "Reserve__10CHotPointsUi",
+   "Reserve__10CHotPointsFUi"
+  ],
+  [
+   "Add__10CHotPointsP9CHotPoint",
+   "Add__10CHotPointsFP9CHotPoint"
+  ],
+  [
+   "FindIndex__C10CHotPointsPCc",
+   "FindIndex__10CHotPointsCFPCc"
+  ],
+  [
+   "AddByParsing__10CHotPointsR15CTextFileParser",
+   "AddByParsing__10CHotPointsFR15CTextFileParser"
+  ],
+  [
+   "_._15CHotPointVector",
+   "__dt__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>Fv"
   ]
  ],
  "AnimLink.o": [

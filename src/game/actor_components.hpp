@@ -174,12 +174,7 @@ public:
     Anim::ePlayMode m_playMode;  // 8
     float m_speed;               // 12
 };
-class CHotPoint {
-public:
-    int unknown0[2];
-    int m_bone;          // 8: or less than 0
-    vector3 m_position;  // 12
-};
+#include "game/hot_points.hpp"
 class CModeProperties {
 public:
     int unknown0[3];
