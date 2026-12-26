@@ -204,6 +204,7 @@ public:
     static CLinkEvent* Make();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_flags;  // 44: property "F"
 };
@@ -223,6 +224,7 @@ public:
     void ClearCalls();  // INFERRED: the name
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     ActorCall m_call;                    // 44
     ActorCallWithValue m_callWithValue;  // 52
@@ -247,8 +249,9 @@ public:
     CTextLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
-    unsigned int m_actions;  // 44
+    unsigned int m_actions;  // 44: property "A"
     CTextId m_text;          // 48
 };
 
@@ -261,6 +264,7 @@ public:
     CTimerLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;     // 44: property "A"
     float m_seconds;  // 48: property "T"
@@ -272,6 +276,7 @@ public:
     CLinkEventToActivate(int isActive);
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_isActive;          // 44
     float m_seconds;         // 48: property "T"
@@ -338,6 +343,7 @@ public:
     virtual int ParseProperty(CTextFileParser& parser);
     void DoApply(CSounds* sounds, CLevel* level, CActor* actor) const;
     static CActor::CTotalCount m_TotalSoundEvents;
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_placement;  // 44: property "F"
     unsigned int m_actions;    // 48: property "A"
@@ -363,6 +369,7 @@ public:
     CLinkEventToChangeMode();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_who;                    // 44: property "SpTa"; 2 selects the first player
     x_std::string m_oldMode;      // 48: property "Old"
@@ -378,6 +385,7 @@ public:
     CLinkEventToTriggerName();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     x_std::string m_name;  // 44: property "Name"
 };
@@ -388,6 +396,7 @@ public:
     CLinkEventToSetShadowParameters();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;        // 44: property "A"
     float m_upperLimit;  // 48: property "UL"
@@ -401,6 +410,7 @@ public:
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     x_std::string m_text;  // 44: property "Text"
     float m_time;          // 48: property "Time"
@@ -428,6 +438,7 @@ public:
     CLinkEventToChangeCounter();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;   // 44: property "A"
     int m_counter;  // 48: property "N"; 0 selects all counters
@@ -440,6 +451,7 @@ public:
     CLinkEventToChangeTimeOfDay();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;     // 44: property "A"
     int m_days;       // 48: property "D"
@@ -465,6 +477,7 @@ public:
     CLinkEventToConnectChannels();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     CMachinePartFormula m_formula;  // 44
 };
@@ -475,6 +488,7 @@ public:
     CLinkEventToDisconnectChannels();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_actions;  // 44: property "Co"
     int m_channel;           // 48: property "Ch"; 0 for all
@@ -486,6 +500,7 @@ public:
     CLinkEventToAttach();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_type;                      // 44: property "Type", plus 1
     x_std::string m_sourceHotPoint;  // 48: property "Shp"
@@ -500,6 +515,7 @@ public:
     CLinkEventToChangeChannel();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     CChannelChangeBehaviour::CChangeInfo m_change;  // 44
     float m_random;                                 // 88: property "RV"; the value varies by this amount
@@ -516,6 +532,7 @@ public:
     void DoAdditionalSpawnedActorSetup(CActor* spawned, const CActor* source, const CActor* target) const;
     void ApplyVelocity(vector3& velocity, const CActor* source, const CActor* target, const CActor* spawned) const;
     void ApplyRotation(radian3& angles, const CActor* source, const CActor* target) const;
+    static const CProperty m_MemberProperties[];
 
     int m_offsetKind;        // 44: property "PKind"; 0 add, 1 add in the space of the source, 2 absolute
     vector3 m_offset;        // 48: properties "OffsetX", "OffsetY" and "OffsetZ"
@@ -535,6 +552,7 @@ public:
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_follows;                                    // 44: property "FollowActor"
     int m_hasOffset;                                  // 48: property "UseOffset"
@@ -559,6 +577,7 @@ public:
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     float m_normalFactor;   // 44: property "NormM"
     float m_tangentFactor;  // 48: property "TangM"
@@ -571,6 +590,7 @@ public:
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     float m_time;               // 44: property "Time"
     float m_inTime;             // 48: property "InTime"
@@ -591,6 +611,7 @@ public:
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     float m_time;        // 44: property "Time"
     float m_intensity;   // 48: property "Ints"
@@ -605,6 +626,7 @@ public:
     CLinkEventToActivateRumbles();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;  // 44: property "Actn"
 };
@@ -616,6 +638,7 @@ public:
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     float m_damage;                // 44: property "Damage"
     int m_types;                   // 48: property "Types"
@@ -633,6 +656,7 @@ public:
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     float m_time;             // 44: property "Time"
     float m_inTime;           // 48: property "FadeInTime"
@@ -653,6 +677,7 @@ public:
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
     void Apply(CActor* source, CLevel* level, const vector3& center) const;
+    static const CProperty m_MemberProperties[];
 
     vector3 m_force;        // 44: properties "FrcX", "FrcY" and "FrcZ"; along the line from the center, up and to the side
     unsigned int m_types;   // 56: property "Types"; 0 for every actor
@@ -671,6 +696,7 @@ public:
     CLinkEventToSetHotPoint();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_isOn;            // 44: property "State"
     x_std::string m_name;  // 48: property "Name"
@@ -682,6 +708,7 @@ public:
     CLinkEventToChangeTexture();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 };
 
 class CLinkEventToChangeHistoryItem : public CLinkEvent {
@@ -691,6 +718,7 @@ public:
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;             // 44: property "Fnc"; 0 set, 1 add, 2 clear, 3 to 12 copy, 13 set the default item, 14 reset
     CHistoryItem m_item;      // 48: properties "HstF" and "Itm"; 0 for the item of the target
@@ -704,6 +732,7 @@ public:
     CCopyHistoryLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     CHistoryItem m_first;  // 44: properties "SF" and "S1"
     unsigned int m_last;   // 52: property "S2"; the number in the same file
@@ -716,6 +745,7 @@ public:
     CLinkEventToGotoAnimationFrame();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     float m_time;  // 44: property "Time"
 };
@@ -727,6 +757,7 @@ public:
     virtual ~CPerformanceGroupLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     x_std::string m_name;  // 44: property "Name"
     int m_action;          // 48: property "A"
@@ -739,6 +770,7 @@ public:
     virtual ~CLinkEventToFinger();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_kind;              // 44: property "K"; 0 fingers the actor, 1 to 5 make it a special actor of the level
     unsigned int m_options;  // 48: property "F"; 1 the other way round
@@ -753,6 +785,7 @@ public:
     virtual ~CLinkEventToNotify();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_kind;               // 44: property "K"
     float m_range;            // 48: property "V"
@@ -766,6 +799,7 @@ public:
     virtual ~CLinkEventToChangePath();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_actions;  // 44: property "Do"; 2 changes the path, the rest moves the actor along it
     int m_node;              // 48: property "Node"; -1 for the last one
@@ -779,6 +813,7 @@ public:
     virtual ~CLinkEventToChangeCamera();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_actions;      // 44: property "Do"
     int m_priority;              // 48: property "Pri"
@@ -804,6 +839,7 @@ public:
     virtual ~CPortalLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_actions;  // 44: property "Do"
 };
@@ -815,6 +851,7 @@ public:
     virtual ~CLinkEventToChangeLevel();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_actions;  // 44: property "Do"
     x_std::string m_level;   // 48: property "LN"
@@ -831,6 +868,7 @@ public:
     virtual ~CActorGroupLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_actions;  // 44: property "A"; 1 and 4 update, 2 and 8 stop, 1 and 16 show, 2 and 32 hide, 64, 128
     x_std::string m_group;   // 48: property "G"; the name of the target when empty
@@ -843,6 +881,7 @@ public:
     virtual ~CTimeWarpLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     float m_duration;  // 44: property "D"
     float m_change;    // 48: property "C"
@@ -855,6 +894,7 @@ public:
     CLinkEventToChangeController();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;        // 44: property "TAct"
     int m_playerAction;  // 48: property "PAct"
@@ -867,6 +907,7 @@ public:
     CFocusLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;            // 44: property "A"; 0 focus, 1 no focus, 2-5 above, below, left, right, 6 and 7 the state
     unsigned int m_options;  // 48: property "F"; 1 keep the controller, 2 wrap, 4 a focus for each controller
@@ -881,6 +922,7 @@ public:
     virtual ~CLinkEventToMove();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     CMoveBehaviour::CMoveInfo m_move;  // 44
     x_std::string m_hotPoint;          // 88: property "HP"
@@ -893,6 +935,7 @@ public:
     virtual ~CVelocityLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_who;               // 44: property "Ac"; see SelectActor
     int m_target;            // 48: property "To"
@@ -911,6 +954,7 @@ public:
     virtual ~CLinkEventToTurn();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     CTurnBehaviour::CTurnInfo m_turn;  // 44
 };
@@ -922,6 +966,7 @@ public:
     virtual ~CPublicSettingsLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_on;   // 44: property "on"
     unsigned int m_off;  // 48: property "off"
@@ -933,6 +978,7 @@ public:
     CMaterialLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     x_std::string m_material;  // 44: property "MN"
     unsigned int m_actions;    // 48: property "A"
@@ -946,6 +992,7 @@ public:
     CLinkEventToChangeFog();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_changes;  // 44: property "A"
     CFog m_fog;              // 48
@@ -957,6 +1004,7 @@ public:
     CLinkEventToProcessSound();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_categories;  // 44: property "C"
     CEventValue m_volume;       // 48: properties "V" and "Fnc"
@@ -968,6 +1016,7 @@ public:
     CLinkEventToChangeSoundProperties();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_soundId;   // 44: property "Id"
     int m_variable;  // 48: property "Vr"
@@ -980,6 +1029,7 @@ public:
     CLinkEventToChangeKeySequence();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_changes;    // 44: property "A"
     x_std::string m_sequence;  // 48: property "S"
@@ -991,6 +1041,7 @@ public:
     CLinkEventRegisterToSpringManager();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_springId;   // 44: property "Id"
     float m_mass;     // 48: property "Mass"
@@ -1003,6 +1054,7 @@ public:
     CVideoStreamLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;              // 44: property "A"
     x_std::string m_fileName;  // 48: property "VN"
@@ -1015,6 +1067,7 @@ public:
     CCalculatorLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     CCalculator::CCompiledCalculation m_calculation;  // 44: property "F"
     int m_input;                                      // 52: property "x"
@@ -1029,6 +1082,7 @@ public:
     CWidgetLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     x_std::string m_text;    // 44: property "w_t"
     CTextId m_textId;        // 48: properties "w_tmf" and "w_tmn"
@@ -1048,6 +1102,7 @@ public:
     CWidgetSubstitutionLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_actions;            // 44: property "A"
     CTextSubstitution m_substitution;  // 48
@@ -1062,6 +1117,7 @@ public:
     void SetActions(int action, const char* fileName);
     static void RemoveMemoryUnitCallbacks(CLevel* level);
     static void MemoryUnitCallback(CMemoryUnitData& data, const void* call);
+    static const CProperty m_MemberProperties[];
 
     int m_source;              // 44: property "U"; 0 the unit below, 1 the value of a history
     int m_action;              // 48: property "A"
@@ -1076,6 +1132,7 @@ public:
     CLinkEventLightningStrike();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     x_std::string m_sourceHotPoint;  // 44: property "shpn"
     x_std::string m_targetHotPoint;  // 48: property "thpn"
@@ -1101,6 +1158,7 @@ public:
     virtual ~CLanguageLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     unsigned int m_actions;  // 44: property "A"
     int m_language;          // 48: property "L"
@@ -1112,6 +1170,7 @@ public:
     CInstanceValueLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_action;  // 44: property "A"; 1 set, 2 add, 3 toggle, 4 nothing, 5 reset all
     int m_value;   // 48: property "V"
@@ -1123,6 +1182,7 @@ public:
     CLinkEventToSetSoundMode();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     int m_mode;            // 44: property "M"
     int m_function;        // 48: property "Fnc"
@@ -1135,6 +1195,7 @@ public:
     CLinkEventMorphExpression();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
     mutable int m_isPrepared;              // 44: the index is known and the times are in seconds
     x_std::string m_name;                  // 48: property "N"
@@ -1148,8 +1209,9 @@ public:
     CFollowingParticlesLinkEvent();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
+    static const CProperty m_MemberProperties[];
 
-    int m_action;  // 44
+    int m_action;  // 44: property "A"
 };
 
 #endif

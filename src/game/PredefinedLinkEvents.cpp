@@ -1,96 +1,21 @@
 // Vexx (GJXP51) - PredefinedLinkEvents: the events that a link can start in every level
 // The file name is from the PS2 build. Range: 0x800614B8 - 0x800708D8 (308 functions).
-// The property tables and the strings that stand by themselves are in the order of retail; that order must stay.
+// The order of the functions, the property tables and their texts must stay: the compiler writes the texts in the order of the file.
 #include "game/predefined_link_events_parts.hpp"
+
+extern "C" {
+// Strings of the shared headers
+extern const char lbl_8025D470[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025D49C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8025D4B8[] = "Filename not saved in release builds.";
+extern const char lbl_8025D4E0[] = "";
+extern const char kEmptyText[] __asm__("lbl_8025D4E0");  // a second name: the compiler makes a copy of a text when it knows the value
+}
 
 static const char kFingeredLevel[] = "<finger>";  // the level name that stands for the one that was chosen before
 static const float kRadiansPerDegree = 0.017453292f;
 
 extern "C" {
-// The texts of this file have a second name for the functions: the compiler makes a copy of a text when it knows the value.
-extern const char lbl_8025D4E0x[] __asm__("lbl_8025D4E0");
-extern const char lbl_8025D4E4x[] __asm__("lbl_8025D4E4");
-extern const char lbl_8025D550x[] __asm__("lbl_8025D550");
-extern const char lbl_8025D574x[] __asm__("lbl_8025D574");
-extern const char lbl_8025D57Cx[] __asm__("lbl_8025D57C");
-extern const char lbl_8025D5C0x[] __asm__("lbl_8025D5C0");
-extern const char lbl_8025D5D4x[] __asm__("lbl_8025D5D4");
-extern const char lbl_8025D5E8x[] __asm__("lbl_8025D5E8");
-extern const char lbl_8025D5F4x[] __asm__("lbl_8025D5F4");
-extern const char lbl_8025D6E4x[] __asm__("lbl_8025D6E4");
-extern const char lbl_8025D738x[] __asm__("lbl_8025D738");
-extern const char lbl_8025D740x[] __asm__("lbl_8025D740");
-extern const char lbl_8025D748x[] __asm__("lbl_8025D748");
-extern const char lbl_8025D754x[] __asm__("lbl_8025D754");
-extern const char lbl_8025D760x[] __asm__("lbl_8025D760");
-extern const char lbl_8025D770x[] __asm__("lbl_8025D770");
-extern const char lbl_8025D780x[] __asm__("lbl_8025D780");
-extern const char lbl_8025D784x[] __asm__("lbl_8025D784");
-extern const char lbl_8025D788x[] __asm__("lbl_8025D788");
-extern const char lbl_8025D790x[] __asm__("lbl_8025D790");
-extern const char lbl_8025D7A4x[] __asm__("lbl_8025D7A4");
-extern const char lbl_8025D860x[] __asm__("lbl_8025D860");
-extern const char lbl_8025D88Cx[] __asm__("lbl_8025D88C");
-extern const char lbl_8025DB18x[] __asm__("lbl_8025DB18");
-extern const char lbl_8025DB4Cx[] __asm__("lbl_8025DB4C");
-extern const char lbl_8025DB60x[] __asm__("lbl_8025DB60");
-extern const char lbl_8025DB74x[] __asm__("lbl_8025DB74");
-extern const char lbl_8025DB80x[] __asm__("lbl_8025DB80");
-extern const char lbl_8025DBD4x[] __asm__("lbl_8025DBD4");
-extern const char lbl_8025DBF8x[] __asm__("lbl_8025DBF8");
-extern const char lbl_8025DCDCx[] __asm__("lbl_8025DCDC");
-extern const char lbl_8025DCE4x[] __asm__("lbl_8025DCE4");
-extern const char lbl_8025DCF8x[] __asm__("lbl_8025DCF8");
-extern const char lbl_8025DD28x[] __asm__("lbl_8025DD28");
-extern const char lbl_8025DE68x[] __asm__("lbl_8025DE68");
-extern const char lbl_8025DECCx[] __asm__("lbl_8025DECC");
-extern const char lbl_8025DEE4x[] __asm__("lbl_8025DEE4");
-extern const char lbl_8025DEFCx[] __asm__("lbl_8025DEFC");
-extern const char lbl_8025E548x[] __asm__("lbl_8025E548");
-extern const char lbl_8025E558x[] __asm__("lbl_8025E558");
-extern const char lbl_8025E5E8x[] __asm__("lbl_8025E5E8");
-extern const char lbl_8025E830x[] __asm__("lbl_8025E830");
-extern const char lbl_8025E840x[] __asm__("lbl_8025E840");
-extern const char lbl_8025E968x[] __asm__("lbl_8025E968");
-extern const char lbl_8025E970x[] __asm__("lbl_8025E970");
-extern const char lbl_8025E9BCx[] __asm__("lbl_8025E9BC");
-extern const char lbl_8025E9D0x[] __asm__("lbl_8025E9D0");
-extern const char lbl_8025E9D4x[] __asm__("lbl_8025E9D4");
-extern const char lbl_8025E9D8x[] __asm__("lbl_8025E9D8");
-extern const char lbl_8025E9F0x[] __asm__("lbl_8025E9F0");
-extern const char lbl_8025E9F4x[] __asm__("lbl_8025E9F4");
-extern const char lbl_8025EA08x[] __asm__("lbl_8025EA08");
-extern const char lbl_8025EA10x[] __asm__("lbl_8025EA10");
-extern const char lbl_8025EC98x[] __asm__("lbl_8025EC98");
-extern const char lbl_8025ECA0x[] __asm__("lbl_8025ECA0");
-extern const char lbl_8025ECE8x[] __asm__("lbl_8025ECE8");
-extern const char lbl_8025ECECx[] __asm__("lbl_8025ECEC");
-extern const char lbl_8025ECF0x[] __asm__("lbl_8025ECF0");
-extern const char lbl_8025ECF4x[] __asm__("lbl_8025ECF4");
-extern const char lbl_8025ED18x[] __asm__("lbl_8025ED18");
-extern const char lbl_8025ED30x[] __asm__("lbl_8025ED30");
-extern const char lbl_8025EE44x[] __asm__("lbl_8025EE44");
-extern const char lbl_8025EE98x[] __asm__("lbl_8025EE98");
-extern const char lbl_8025EF6Cx[] __asm__("lbl_8025EF6C");
-extern const char lbl_8025EFA4x[] __asm__("lbl_8025EFA4");
-extern const char lbl_8025EFDCx[] __asm__("lbl_8025EFDC");
-extern const char lbl_8025F5ACx[] __asm__("lbl_8025F5AC");
-extern const char lbl_8025F66Cx[] __asm__("lbl_8025F66C");
-extern const char lbl_8025FA64x[] __asm__("lbl_8025FA64");
-extern const char lbl_8025FB30x[] __asm__("lbl_8025FB30");
-extern const char lbl_8025FB48x[] __asm__("lbl_8025FB48");
-extern const char lbl_8025FBE0x[] __asm__("lbl_8025FBE0");
-extern const char lbl_8025FBECx[] __asm__("lbl_8025FBEC");
-extern const char lbl_8025FCC0x[] __asm__("lbl_8025FCC0");
-extern const char lbl_8025FDE0x[] __asm__("lbl_8025FDE0");
-extern const char lbl_8025FEF4x[] __asm__("lbl_8025FEF4");
-extern const char lbl_8025FF14x[] __asm__("lbl_8025FF14");
-extern const char lbl_8025FF18x[] __asm__("lbl_8025FF18");
-extern const char lbl_8025FFF4x[] __asm__("lbl_8025FFF4");
-extern const char lbl_8025FFFCx[] __asm__("lbl_8025FFFC");
-extern const char lbl_802600A4x[] __asm__("lbl_802600A4");
-extern const char lbl_802600DCx[] __asm__("lbl_802600DC");
-extern const char lbl_80260290x[] __asm__("lbl_80260290");
 extern const float lbl_80268ACC, lbl_80268AD0, lbl_80268AD4, lbl_80268AD8;                // of CLightning: the values of a new one
 extern const int lbl_80268ADC, lbl_80268AE0, lbl_80268AE4, lbl_80268AE8, lbl_80268AEC;
 
@@ -116,7 +41,7 @@ void fn_800E6308(CPortal*, CActor*, float);
 void fn_800E77EC(CPortal*, CActor*);
 }
 
-inline void operator+=(radian3& a, const radian3& b) {
+static inline void operator+=(radian3& a, const radian3& b) {
     a.x += b.x;
     a.y += b.y;
     a.z += b.z;
@@ -145,9 +70,11 @@ struct CEventMatrix : public matrix4 {
     void RotateY(float angle);
     void RotateZ(float angle);
 };
+
 extern "C" CEventMatrix fn_802213BC(const CEventMatrix&, const CEventMatrix&);  // the product
 
 inline void CEventMatrix::PreMultiply(const CEventMatrix& other) { *this = fn_802213BC(other, *this); }
+
 inline void CEventMatrix::SetRotation(const radian3& angles) {
     float sx, cx, sy, cy, sz, cz;
     x_sincos__FfRfRf(angles.x, sx, cx);
@@ -167,6 +94,7 @@ inline void CEventMatrix::SetRotation(const radian3& angles) {
     M[0][3] = M[1][3] = M[2][3] = M[3][0] = M[3][1] = M[3][2] = 0.0f;
     M[3][3] = 1.0f;
 }
+
 inline void CEventMatrix::RotateX(float angle) {
     if (angle != 0.0f) {
         float s, c;
@@ -182,6 +110,7 @@ inline void CEventMatrix::RotateX(float angle) {
         *this = fn_802213BC(turn, *this);
     }
 }
+
 inline void CEventMatrix::RotateY(float angle) {
     if (angle != 0.0f) {
         float s, c;
@@ -197,6 +126,7 @@ inline void CEventMatrix::RotateY(float angle) {
         *this = fn_802213BC(turn, *this);
     }
 }
+
 inline void CEventMatrix::RotateZ(float angle) {
     if (angle != 0.0f) {
         float s, c;
@@ -221,30 +151,40 @@ struct CDebugLines {
 
     bool IsOn() const { return m_isReady && m_isEnabled; }
 };
+
 extern "C" CDebugLines lbl_8030A908;
 
-inline bool HasAny(unsigned int bits, unsigned int mask) { return (bits & mask) != 0; }
-inline radian3 Angles(const CActor* actor) { return actor->m_rotation.Angles(); }
+static inline bool HasAny(unsigned int bits, unsigned int mask) { return (bits & mask) != 0; }
+
+static inline radian3 Angles(const CActor* actor) { return actor->m_rotation.Angles(); }
+
 // The angles of an actor, ready for a change
-inline radian3& EditAngles(CActor* actor) {
+static inline radian3& EditAngles(CActor* actor) {
     actor->m_oldParts |= CActor::kRotated;
     return actor->m_rotation.EditAngles();
 }
-inline const vector3& Velocity(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_velocity : CActor::m_ZeroVector; }
-inline bool IsLoose(const CParticle* particle) { return HasAny(particle->m_flags, 1); }
-inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
 
-inline bool HasNoSpecialties(const CActor* actor) { return actor->m_specialties.Get() == 0; }
-inline const void* SpawnedType(const CActor* actor) { return HasNoSpecialties(actor) ? 0 : actor->m_specialties->m_trackingId; }
-inline int HistoryOf(const CActor* actor) { return HasNoSpecialties(actor) ? 0 : actor->m_specialties->m_defaultHistory[0]; }
-inline CPathFollower* PathFollowerOf(const CActor* actor) { return HasNoSpecialties(actor) ? 0 : actor->m_specialties->m_pathFollower; }
+static inline const vector3& Velocity(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_velocity : CActor::m_ZeroVector; }
 
-inline void SetColor(color& value, int red, int green, int blue, int alpha) {
+static inline bool IsLoose(const CParticle* particle) { return HasAny(particle->m_flags, 1); }
+
+static inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
+
+static inline bool HasNoSpecialties(const CActor* actor) { return actor->m_specialties.Get() == 0; }
+
+static inline const void* SpawnedType(const CActor* actor) { return HasNoSpecialties(actor) ? 0 : actor->m_specialties->m_trackingId; }
+
+static inline int HistoryOf(const CActor* actor) { return HasNoSpecialties(actor) ? 0 : actor->m_specialties->m_defaultHistory[0]; }
+
+static inline CPathFollower* PathFollowerOf(const CActor* actor) { return HasNoSpecialties(actor) ? 0 : actor->m_specialties->m_pathFollower; }
+
+static inline void SetColor(color& value, int red, int green, int blue, int alpha) {
     value.a = alpha;
     value.r = red;
     value.g = green;
     value.b = blue;
 }
+
 struct CLetterSize {
     void Set(float width, float height) {
         m_width = width;
@@ -252,7 +192,8 @@ struct CLetterSize {
     }
     float m_width, m_height;
 };
-inline CLetterSize& LetterSizeOf(CWidget* widget) { return reinterpret_cast<CLetterSize&>(widget->m_letterWidth); }
+
+static inline CLetterSize& LetterSizeOf(CWidget* widget) { return reinterpret_cast<CLetterSize&>(widget->m_letterWidth); }
 
 // A history item as a number, or as its two parts
 union CHistoryNumber {
@@ -264,6 +205,7 @@ union CHistoryNumber {
 };
 
 extern "C" const CActor::dynamic_cast_info_type lbl_802A6310;  // of CPortal
+
 // Defines the test whether an actor is of a class, as the original wrote for each class.
 #define DEFINE_TYPE_TEST(Name, wanted) \
     inline bool Name(const CActor* actor) { \
@@ -274,64 +216,275 @@ extern "C" const CActor::dynamic_cast_info_type lbl_802A6310;  // of CPortal
             result = true; \
         return result; \
     }
+
 DEFINE_TYPE_TEST(IsThirdPersonCamera, CThirdPersonCamera::m_dynamic_cast_info)
+
 DEFINE_TYPE_TEST(IsPortal, lbl_802A6310)
+
 DEFINE_TYPE_TEST(IsWidget, CWidget::m_dynamic_cast_info)
 
 // Replaces the name kFingeredLevel by the level that was chosen before.
-inline const char* LevelName(const char* text) {
+static inline const char* LevelName(const char* text) {
     const char* name = text;
     if (x_stricmp(name, kFingeredLevel) == 0) {
         name = _g_Game->FingeredLevelFileName();
-        if (!*name) _g_Game->LogWarning(lbl_8025D4E4x, kFingeredLevel);
+        if (!*name) _g_Game->LogWarning("Special level name %s was specified but there was no fingered level.", kFingeredLevel);
     }
     return name;
 }
 
-inline void SetVector(vector3& v, float x, float y, float z) {
+static inline void SetVector(vector3& v, float x, float y, float z) {
     v.x = x;
     v.y = y;
     v.z = z;
 }
-inline void SetVector(radian3& v, float x, float y, float z) {
+
+static inline void SetVector(radian3& v, float x, float y, float z) {
     v.x = x;
     v.y = y;
     v.z = z;
 }
-inline void Clear(vector3& v) { v.x = v.y = v.z = 0.0f; }
-inline void SetAll(vector3& v, float value) { v.x = v.y = v.z = value; }
+
+static inline void Clear(vector3& v) { v.x = v.y = v.z = 0.0f; }
+
+static inline void SetAll(vector3& v, float value) { v.x = v.y = v.z = value; }
 
 const float& LargestFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
 const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
 
-extern "C" {
-// Strings and parameter tables of all link events, in the order of retail. Most of them are read by the later parts of the original file: scene_particles_link_events_suite,
-// link_events_tail and link_events_part2. The first three are strings of the shared headers.
-extern const char lbl_8025D470[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
-extern const char lbl_8025D49C[] = "OS HALTED in DebugHalt()\n";
-extern const char lbl_8025D4B8[] = "Filename not saved in release builds.";
-extern const char lbl_8025D4E0[] = "";
-extern const char lbl_8025D4E4[] = "Special level name %s was specified but there was no fingered level.";
-extern const char lbl_8025D52C[] = "P1F";
-extern const CProperty m_MemberProperties__24CLinkEventToCallFunction[] = {
-    {lbl_8025D52C, 13, 60, 0}, {0, 0, 0, 0},
-};
-extern const char lbl_8025D550[] = "F";
-extern const CProperty lbl_8025D554[] = {
-    {lbl_8025D550, 4, 44, 0}, {0, 0, 0, 0},
-};
-extern const char lbl_8025D574[] = "Remove";
-extern const char lbl_8025D57C[] = "You must not remove a portal from a level: %s";
-extern const char lbl_8025D5AC[] = "Remove (particle)";
-extern const char lbl_8025D5C0[] = "Introduce from %s";
-extern const char lbl_8025D5D4[] = "Start timer: %6.3fS";
-extern const char lbl_8025D5E8[] = "Stop timer";
-extern const char lbl_8025D5F4[] = "A";
-extern const char lbl_8025D5F8[] = "T";
-extern const CProperty m_MemberProperties__15CTimerLinkEvent[] = {
-    {lbl_8025D5F4, 14, 44, 0}, {lbl_8025D5F8, 13, 48, 0}, {0, 0, 0, 0},
-};
+static inline float LargerOf(const float& a, const float& b) { return a >= b ? a : b; }
+
+static inline void SetLimits(CShadowManager* shadows, float upper, float lower) {
+    shadows->m_upperLimit = upper;
+    shadows->m_lowerLimit = lower;
 }
+
+static inline bool HasMode(const CActor* actor) {
+    bool has = true;
+    if (!actor->m_mode.Get())
+        has = false;
+    return has;
+}
+
+static inline bool IsModeLocked(const CActor* actor) {
+    bool locked = false;
+    if (HasMode(actor) && actor->m_mode->m_isLocked)
+        locked = true;
+    return locked;
+}
+
+static inline bool CanMerge(const CActor* actor) {
+    bool can = true;
+    if (!(actor->m_kinds & 0x80))
+        can = false;
+    return can;
+}
+
+static inline const char* TextOrNull(const x_std::string& text) {
+    if (text.length() == 0) return 0;
+    return text.c_str();
+}
+
+static inline bool IsAWidget(CActor* actor) {
+    const CActor::dynamic_cast_info_type* type = actor->dynamic_cast_info();
+    const CActor::dynamic_cast_info_type* wanted = &CWidget::m_dynamic_cast_info;
+    return wanted == type || (type && CActor::dynamic_cast_type_is_in_hierarchy(wanted, type->m_parent));
+}
+
+extern "C" void __pp__Q210CActorTree18CConstDeepIteratorFv(CActor**);
+
+static inline CActor* FirstOf(const CActorSiblings& actors) {
+    CActor* first = 0;
+    if (actors.m_count) first = actors.m_first;
+    return first;
+}
+
+struct LinkActorIterator {
+    CActor* actor;
+    LinkActorIterator(const CLevel* level) { actor = FirstOf(level->m_actors->m_actors); }
+    bool HasMore() const { return actor != 0; }
+    CActor* operator*() const { return actor; }
+    void operator++() { fn_802256C0(&actor); }
+};
+
+struct LinkOffset : vector3 {
+    LinkOffset(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
+};
+
+// 0x8006A300 (892 bytes)
+// What the callback needs.
+struct MemoryUnitCall {
+    CLevel* level;
+    int action;
+
+    MemoryUnitCall() {
+        level = 0;
+        action = 0;
+    }
+};
+
+// Walks over all actors of a level, children included.
+struct ConstDeepIterator {
+    CActor* actor;
+
+    ConstDeepIterator(const CActorTree* actors) : actor(FirstOf(actors->m_actors)) {}
+    bool HasMore() const {
+        bool more = true;
+        if (!actor)
+            more = false;
+        return more;
+    }
+    void operator++() { __pp__Q210CActorTree18CConstDeepIteratorFv(&actor); }
+    CActor* operator->() const { return actor; }
+};
+
+// The compiler puts the inline functions of the classes behind the static initializer when their file implements the classes.
+#pragma implementation
+#pragma interface
+
+// The factory of the game calls these
+inline CLinkEvent* CLinkEventToDestroy::Make() { return new CLinkEventToDestroy; }
+inline CLinkEvent* CLinkEventToIntroduce::Make() { return new CLinkEventToIntroduce; }
+inline CLinkEvent* CTextLinkEvent::Make() { return new CTextLinkEvent; }
+inline CLinkEvent* CTimerLinkEvent::Make() { return new CTimerLinkEvent; }
+inline CLinkEvent* CLinkEventToReset::Make() { return new CLinkEventToReset; }
+inline CLinkEvent* CLinkEventToPlayAnimation::Make() { return new CLinkEventToPlayAnimation(-1); }
+inline CLinkEvent* CLinkEventToPlaySound::Make() { return new CLinkEventToPlaySound; }
+inline CLinkEvent* CLinkEventToChangeMode::Make() { return new CLinkEventToChangeMode; }
+inline CLinkEvent* CLinkEventToTriggerName::Make() { return new CLinkEventToTriggerName; }
+inline CLinkEvent* CLinkEventToSetShadowParameters::Make() { return new CLinkEventToSetShadowParameters; }
+inline CLinkEvent* CLinkEventToDisplayMessage::Make() { return new CLinkEventToDisplayMessage; }
+inline CLinkEvent* CLinkEventToChangeMesh::Make() { return new CLinkEventToChangeMesh(0); }
+inline CLinkEvent* CLinkEventToChangeCounter::Make() { return new CLinkEventToChangeCounter; }
+inline CLinkEvent* CInstanceValueLinkEvent::Make() { return new CInstanceValueLinkEvent; }
+inline CLinkEvent* CLinkEventToChangeTimeOfDay::Make() { return new CLinkEventToChangeTimeOfDay; }
+inline CLinkEvent* CLinkEventToMerge::Make() { return new CLinkEventToMerge; }
+inline CLinkEvent* CLinkEventToConnectChannels::Make() { return new CLinkEventToConnectChannels; }
+inline CLinkEvent* CLinkEventToDisconnectChannels::Make() { return new CLinkEventToDisconnectChannels; }
+inline CLinkEvent* CLinkEventToAttach::Make() { return new CLinkEventToAttach; }
+inline CLinkEvent* CLinkEventToChangeChannel::Make() { return new CLinkEventToChangeChannel; }
+inline CLinkEvent* CLinkEventToSpawnActor::Make() { return new CLinkEventToSpawnActor; }
+inline CLinkEvent* CLinkEventToSpawnParticle::Make() { return new CLinkEventToSpawnParticle; }
+inline CLinkEvent* CLinkEventToBounceParticle::Make() { return new CLinkEventToBounceParticle; }
+inline CLinkEvent* CLinkEventToShakeScreen::Make() { return new CLinkEventToShakeScreen; }
+inline CLinkEvent* CLinkEventToRumble::Make() { return new CLinkEventToRumble; }
+inline CLinkEvent* CLinkEventToActivateRumbles::Make() { return new CLinkEventToActivateRumbles; }
+inline CLinkEvent* CLinkEventToDamage::Make() { return new CLinkEventToDamage; }
+inline CLinkEvent* CLinkEventToFlashScreen::Make() { return new CLinkEventToFlashScreen; }
+inline CLinkEvent* CLinkEventToForceImpulse::Make() { return new CLinkEventToForceImpulse; }
+inline CLinkEvent* CLinkEventToSetHotPoint::Make() { return new CLinkEventToSetHotPoint; }
+inline CLinkEvent* CLinkEventToChangeTexture::Make() { return new CLinkEventToChangeTexture; }
+inline CLinkEvent* CCopyHistoryLinkEvent::Make() { return new CCopyHistoryLinkEvent; }
+inline CLinkEvent* CLinkEventToGotoAnimationFrame::Make() { return new CLinkEventToGotoAnimationFrame; }
+inline CLinkEvent* CPerformanceGroupLinkEvent::Make() { return new CPerformanceGroupLinkEvent; }
+inline CLinkEvent* CLinkEventToFinger::Make() { return new CLinkEventToFinger; }
+inline CLinkEvent* CLinkEventToNotify::Make() { return new CLinkEventToNotify; }
+inline CLinkEvent* CLinkEventToChangePath::Make() { return new CLinkEventToChangePath; }
+inline CLinkEvent* CLinkEventToChangeCamera::Make() { return new CLinkEventToChangeCamera; }
+inline CLinkEvent* CPortalLinkEvent::Make() { return new CPortalLinkEvent; }
+inline CLinkEvent* CLinkEventToChangeLevel::Make() { return new CLinkEventToChangeLevel; }
+inline CLinkEvent* CActorGroupLinkEvent::Make() { return new CActorGroupLinkEvent; }
+inline CLinkEvent* CTimeWarpLinkEvent::Make() { return new CTimeWarpLinkEvent; }
+inline CLinkEvent* CLinkEventToChangeController::Make() { return new CLinkEventToChangeController; }
+inline CLinkEvent* CFocusLinkEvent::Make() { return new CFocusLinkEvent; }
+inline CLinkEvent* CLinkEventToMove::Make() { return new CLinkEventToMove; }
+inline CLinkEvent* CLinkEventToTurn::Make() { return new CLinkEventToTurn; }
+inline CLinkEvent* CPublicSettingsLinkEvent::Make() { return new CPublicSettingsLinkEvent; }
+inline CLinkEvent* CMaterialLinkEvent::Make() { return new CMaterialLinkEvent; }
+inline CLinkEvent* CLinkEventToChangeFog::Make() { return new CLinkEventToChangeFog; }
+inline CLinkEvent* CLinkEventToProcessSound::Make() { return new CLinkEventToProcessSound; }
+inline CLinkEvent* CLinkEventToChangeSoundProperties::Make() { return new CLinkEventToChangeSoundProperties; }
+inline CLinkEvent* CLinkEventToChangeKeySequence::Make() { return new CLinkEventToChangeKeySequence; }
+inline CLinkEvent* CLinkEventRegisterToSpringManager::Make() { return new CLinkEventRegisterToSpringManager; }
+inline CLinkEvent* CVideoStreamLinkEvent::Make() { return new CVideoStreamLinkEvent; }
+inline CLinkEvent* CCalculatorLinkEvent::Make() { return new CCalculatorLinkEvent; }
+inline CLinkEvent* CVelocityLinkEvent::Make() { return new CVelocityLinkEvent; }
+inline CLinkEvent* CWidgetLinkEvent::Make() { return new CWidgetLinkEvent; }
+inline CLinkEvent* CWidgetSubstitutionLinkEvent::Make() { return new CWidgetSubstitutionLinkEvent; }
+inline CLinkEvent* CMemoryUnitLinkEvent::Make() { return new CMemoryUnitLinkEvent; }
+inline CLinkEvent* CLanguageLinkEvent::Make() { return new CLanguageLinkEvent; }
+inline CLinkEvent* CLinkEventToSetSoundMode::Make() { return new CLinkEventToSetSoundMode; }
+inline CLinkEvent* CLinkEventMorphExpression::Make() { return new CLinkEventMorphExpression; }
+inline CLinkEvent* CFollowingParticlesLinkEvent::Make() { return new CFollowingParticlesLinkEvent; }
+
+const CProperty CLinkEventToCallFunction::m_MemberProperties[] = {
+    {"P1F", 13, 60, 0}, {0, 0, 0, 0},
+};
+
+const CProperty CLinkEventToDestroy::m_MemberProperties[] = {
+    {"F", 4, 44, 0}, {0, 0, 0, 0},
+};
+
+inline CLinkEventToCallFunction::CLinkEventToCallFunction(ActorCall call) {
+    ClearCalls();
+    m_call = call;
+}
+
+inline CLinkEventToCallFunction::CLinkEventToCallFunction(ActorCallWithValue call) {
+    ClearCalls();
+    m_callWithValue = call;
+}
+
+inline void CLinkEventToCallFunction::ClearCalls() {
+    m_call = 0;
+    m_callWithValue = 0;
+}
+
+inline int CLinkEventToCallFunction::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline void CLinkEventToCallFunction::Apply(CActor*, CActor*, CActor* target) const {
+    if (m_call != 0) (target->*m_call)();
+    if (m_callWithValue != 0) (target->*m_callWithValue)(m_value);
+}
+
+inline void CLinkEventToDestroy::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, "Remove");
+    if (HasAny(target->m_kinds, 0x4000))
+        _g_Game->LogWarning("You must not remove a portal from a level: %s", target->m_name);
+    else
+        target->End();
+}
+
+extern const char lbl_8025D5AC[] = "Remove (particle)";
+
+inline void CLinkEventToDestroy::Apply(CParticle* particle) const {
+    if (m_flags & 1)
+        particle->SetIsAlive(0);
+    else
+        particle->KillButWaitForChildren();
+}
+
+inline void CLinkEventToIntroduce::Apply(CActor*, CActor* source, CActor* target) const {
+    _g_Game->NarrateLink(target, "Introduce from %s", source->m_name);
+    source->SendMessageTo(target, 2, 0, 0);
+}
+
+inline CLinkEventToStartOrStopTimer::CLinkEventToStartOrStopTimer(int starts) {
+    m_starts = starts;
+    m_seconds = 0.0f;
+}
+
+inline void CLinkEventToStartOrStopTimer::Apply(CActor*, CActor*, CActor* target) const {
+    float seconds = 0.0f;
+    if (m_starts) {
+        _g_Game->NarrateLink(target, "Start timer: %6.3fS", m_seconds);
+        seconds = LargerOf(m_seconds, 0.0001f);
+    } else {
+        _g_Game->NarrateLink(target, "Stop timer");
+    }
+    target->SetTimer(seconds);
+}
+
+const CProperty CTimerLinkEvent::m_MemberProperties[] = {
+    {"A", 14, 44, 0}, {"T", 13, 48, 0}, {0, 0, 0, 0},
+};
 
 static inline float RemainingTime(const CActor& actor) { return actor.m_timers.Get() ? actor.m_timers->m_time : 0.0f; }
 
@@ -369,22 +522,114 @@ void CTimerLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     target->SetTimer(seconds);
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__20CLinkEventToActivate[] = {
-    {lbl_8025D5F8, 13, 48, 0}, {lbl_8025D550, 4, 52, 0}, {0, 0, 0, 0},
+const CProperty CLinkEventToActivate::m_MemberProperties[] = {
+    {"T", 13, 48, 0}, {"F", 4, 52, 0}, {0, 0, 0, 0},
 };
-extern const char lbl_8025D6E4[] = "Hide event has 'continue with pending events' flag - this is no longer supported.";
-extern const char lbl_8025D738[] = "Unhide";
-extern const char lbl_8025D740[] = "Hide";
-extern const char lbl_8025D748[] = "Visible on";
-extern const char lbl_8025D754[] = "Visible off";
-extern const char lbl_8025D760[] = "Collision on";
-extern const char lbl_8025D770[] = "Collision off";
-extern const char lbl_8025D780[] = "On";
-extern const char lbl_8025D784[] = "Off";
-extern const char lbl_8025D788[] = "Reset";
-extern const char lbl_8025D790[] = "Play animation %i";
-extern const char lbl_8025D7A4[] = "Animation";
+
+inline int CLinkEventToStartOrStopTimer::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (CLinkEvent::ParseProperty(parser)) {
+        result = 1;
+        // The base class reads the time as the delay of the event.
+        if (delay != 0.0f) {
+            m_seconds = delay;
+            delay = 0.0f;
+        }
+    }
+    return result;
+}
+
+inline CTimerLinkEvent::CTimerLinkEvent() {
+    m_action = kSet;
+    m_seconds = 0.0f;
+}
+
+inline int CTimerLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToActivate::CLinkEventToActivate(int isActive) {
+    m_isActive = isActive;
+    m_seconds = 0.0f;
+    m_continuesPending = 0;
+}
+
+inline int CLinkEventToActivate::ParseProperty(CTextFileParser& parser) {
+    int result;
+    if (parser.GetProperty(this, m_MemberProperties)) {
+        result = 1;
+        if (parser == "F" && m_continuesPending) _g_Game->LogWarning("Hide event has 'continue with pending events' flag - this is no longer supported.");
+    } else {
+        result = CLinkEvent::ParseProperty(parser);
+    }
+    return result;
+}
+
+inline void CLinkEventToActivate::Apply(CActor*, CActor*, CActor* target) const {
+    if (m_isActive) {
+        _g_Game->NarrateLink(target, "Unhide");
+        target->SetActive(1);
+    } else {
+        _g_Game->NarrateLink(target, "Hide");
+        if (m_seconds > 0.0f)
+            target->SetHideTime(m_seconds);
+        else
+            target->SetHideTime(-1.0f);
+    }
+}
+
+inline CLinkEventToChangeVisibility::CLinkEventToChangeVisibility(int isVisible) { m_isVisible = isVisible; }
+
+inline void CLinkEventToChangeVisibility::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, m_isVisible ? "Visible on" : "Visible off");
+    target->SetRendered(m_isVisible);
+}
+
+inline CLinkEventToChangeCollision::CLinkEventToChangeCollision(int collides) { m_collides = collides; }
+
+inline void CLinkEventToChangeCollision::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, m_collides ? "Collision on" : "Collision off");
+    target->SetCollides(m_collides);
+}
+
+inline CLinkEventToTurnOnOrOff::CLinkEventToTurnOnOrOff(int isOn) { m_isOn = isOn; }
+
+inline void CLinkEventToTurnOnOrOff::Apply(CActor*, CActor*, CActor* target) const {
+    if (m_isOn) {
+        _g_Game->NarrateLink(target, "On");
+        target->TurnOn();
+    } else {
+        _g_Game->NarrateLink(target, "Off");
+        target->TurnOff();
+    }
+}
+
+inline CLinkEventToReset::CLinkEventToReset() {}
+
+inline void CLinkEventToReset::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, "Reset");
+    target->Reset();
+}
+
+inline CLinkEventToPlayAnimation::CLinkEventToPlayAnimation(int animation) { m_animation = animation; }
+
+inline void CLinkEventToPlayAnimation::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, "Play animation %i", m_animation);
+    target->SetAnimation(m_animation, 1.0f, Anim::kDefaultPlayMode, CMesh::kDefaultBlend, 0.0f, 0, 0);
+}
+
+inline int CLinkEventToPlayAnimation::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.Get("Animation", &m_animation))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
 }
 
 // 0x8006165C (212 bytes)
@@ -412,27 +657,15 @@ struct SoundSwitch {
     int unknown00;
     int disabled;
 };
+
 extern SoundSwitch SubsystemControl__13DebugSettings;
 
 void fn_80080DC0(CSounds* sounds);                                          // stops every sound
+
 void fn_802256C0(CActor**);                                              // CActorTree::CDeepIterator::operator++
 
 // Walks over all actors of a level, children included.
-static inline CActor* FirstOf(const CActorSiblings& actors) {
-    CActor* first = 0;
-    if (actors.m_count) first = actors.m_first;
-    return first;
-}
-struct LinkActorIterator {
-    CActor* actor;
-    LinkActorIterator(const CLevel* level) { actor = FirstOf(level->m_actors->m_actors); }
-    bool HasMore() const { return actor != 0; }
-    CActor* operator*() const { return actor; }
-    void operator++() { fn_802256C0(&actor); }
-};
-struct LinkOffset : vector3 {
-    LinkOffset(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-};
+
 static inline CSounds* GlobalSounds() { return _g_Game->m_sounds->m_sounds; }
 
 #define PLACE_SOUND(sounds, where) \
@@ -440,16 +673,19 @@ static inline CSounds* GlobalSounds() { return _g_Game->m_sounds->m_sounds; }
         sounds->SetPosition(m_sound, where); \
     else \
         sounds->SetPosition(m_slot, where);
+
 #define SET_SOUND_DISTANCE(sounds, special) \
     if (m_slot == 0) \
         sounds->SetSoundDistance(m_sound, m_distance, special); \
     else \
         sounds->SetSoundDistance(m_slot, m_distance, special);
+
 #define SET_SOUND_OFFSET(sounds, vector) \
     if (m_slot == 0) \
         sounds->SetOffset(m_sound, vector); \
     else \
         sounds->SetOffset(m_slot, vector);
+
 #define SET_SOUND_MATERIAL(sounds, value) \
     if (m_slot == 0) \
         sounds->SetMaterialType(m_sound, value); \
@@ -827,42 +1063,25 @@ void CLinkEventToPlaySound::DoApply(CSounds* sounds, CLevel* level, CActor* acto
     }
 }
 
-extern "C" {
-extern const char lbl_8025D854[] = "SC";
-extern const char lbl_8025D858[] = "LG";
-extern const char lbl_8025D85C[] = "FI";
-extern const char lbl_8025D860[] = "FO";
-extern const char lbl_8025D864[] = "VV";
-extern const char lbl_8025D868[] = "VT";
-extern const char lbl_8025D86C[] = "PiP";
-extern const char lbl_8025D870[] = "PiT";
-extern const char lbl_8025D874[] = "PaP";
-extern const char lbl_8025D878[] = "PaT";
-extern const char lbl_8025D87C[] = "HPN";
-extern const char lbl_8025D880[] = "OX";
-extern const char lbl_8025D884[] = "OY";
-extern const char lbl_8025D888[] = "OZ";
-extern const char lbl_8025D88C[] = "DV";
-extern const CProperty m_MemberProperties__21CLinkEventToPlaySound[] = {
-    {lbl_8025D550, 4, 44, 0}, {lbl_8025D5F4, 4, 48, 0}, {lbl_8025D854, 4, 52, 0}, {lbl_8025D858, 4, 56, 0},
-    {lbl_8025D85C, 13, 60, 0}, {lbl_8025D860, 13, 64, 0}, {lbl_8025D864, 13, 68, 0}, {lbl_8025D868, 4, 80, 0},
-    {lbl_8025D86C, 13, 72, 0}, {lbl_8025D870, 4, 84, 0}, {lbl_8025D874, 13, 76, 0}, {lbl_8025D878, 4, 88, 0},
-    {lbl_8025D87C, 15, 92, 0}, {lbl_8025D880, 13, 96, 0}, {lbl_8025D884, 13, 100, 0}, {lbl_8025D888, 13, 104, 0},
-    {lbl_8025D88C, 4, 108, 0}, {0, 0, 0, 0},
+const CProperty CLinkEventToPlaySound::m_MemberProperties[] = {
+    {"F", 4, 44, 0}, {"A", 4, 48, 0}, {"SC", 4, 52, 0}, {"LG", 4, 56, 0},
+    {"FI", 13, 60, 0}, {"FO", 13, 64, 0}, {"VV", 13, 68, 0}, {"VT", 4, 80, 0},
+    {"PiP", 13, 72, 0}, {"PiT", 4, 84, 0}, {"PaP", 13, 76, 0}, {"PaT", 4, 88, 0},
+    {"HPN", 15, 92, 0}, {"OX", 13, 96, 0}, {"OY", 13, 100, 0}, {"OZ", 13, 104, 0},
+    {"DV", 4, 108, 0}, {0, 0, 0, 0},
 };
-}
 
 // 0x80062D04 (380 bytes)
 int CLinkEventToPlaySound::ParseProperty(CTextFileParser& parser) {
     int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__21CLinkEventToPlaySound)) {
+    if (parser.GetProperty(this, CLinkEventToPlaySound::m_MemberProperties)) {
         result = 1;
-        if (parser == lbl_8025D88Cx) {
+        if (parser == "DV") {
             if (m_distance == 0)
                 m_distance = _g_Game->DefaultSoundUpdateDistance();
             else if (m_distance < 0)
                 m_distance = 0;
-        } else if (parser == lbl_8025D860x) {
+        } else if (parser == "FO") {
             if (m_fadeOut == 0.0f)
                 m_fadeOut = -1.0f;
         }
@@ -876,13 +1095,13 @@ int CLinkEventToPlaySound::ParseProperty(CTextFileParser& parser) {
 }
 
 extern "C" {
-// 0x80062E80 (568 bytes)
 extern int lbl_802A4AC0;            // how many more times each warning appears
 extern int lbl_802A4AC4;
 extern int lbl_802A4AC8;
 }
 
 static inline int ModeOf(const CActor* actor) { return actor->m_mode.Get() ? actor->m_mode->m_current : 0; }
+
 static inline bool HasMode(const CActor* actor, const char* name) { return actor->ModeInfo(name) != 0; }
 
 void CLinkEventToChangeMode::Apply(CActor*, CActor*, CActor* target) const {
@@ -930,51 +1149,160 @@ void CLinkEventToChangeMode::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const char lbl_8025DA98[] = "Old";
-extern const char lbl_8025DA9C[] = "New";
-extern const char lbl_8025DAA0[] = "SpTa";
-extern const char lbl_8025DAA8[] = "UseP";
-extern const char lbl_8025DAB0[] = "DefM";
-extern const CProperty m_MemberProperties__22CLinkEventToChangeMode[] = {
-    {lbl_8025DA98, 15, 48, 0}, {lbl_8025DA9C, 15, 52, 0}, {lbl_8025DAA0, 14, 44, 0}, {lbl_8025DAA8, 8, 56, 0},
-    {lbl_8025DAB0, 15, 60, 0}, {0, 0, 0, 0},
+const CProperty CLinkEventToChangeMode::m_MemberProperties[] = {
+    {"Old", 15, 48, 0}, {"New", 15, 52, 0}, {"SpTa", 14, 44, 0}, {"UseP", 8, 56, 0},
+    {"DefM", 15, 60, 0}, {0, 0, 0, 0},
 };
-extern const char lbl_8025DB18[] = "Name: '%s'";
-extern const char lbl_8025DB24[] = "Name";
-extern const CProperty lbl_8025DB2C[] = {
-    {lbl_8025DB24, 15, 44, 0}, {0, 0, 0, 0},
+
+inline CLinkEventToPlaySound::~CLinkEventToPlaySound() { --m_TotalSoundEvents.m_count; }
+
+inline CLinkEventToChangeMode::CLinkEventToChangeMode() {
+    m_who = 0;
+    m_usesParent = 0;
+    m_defaultMode = kEmptyText;
+}
+
+inline int CLinkEventToChangeMode::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToTriggerName::CLinkEventToTriggerName() {}
+
+inline void CLinkEventToTriggerName::Apply(CActor*, CActor* source, CActor* target) const {
+    const char* name = m_name.c_str();
+    _g_Game->NarrateLink(target, "Name: '%s'", name);
+    target->HandleCause(6, source, name);
+}
+
+const CProperty CLinkEventToTriggerName::m_MemberProperties[] = {
+    {"Name", 15, 44, 0}, {0, 0, 0, 0},
 };
-extern const char lbl_8025DB4C[] = "ShadowParams Set";
-extern const char lbl_8025DB60[] = "ShadowParams Reset";
-extern const char lbl_8025DB74[] = "Shadows On";
-extern const char lbl_8025DB80[] = "Shadows Off";
-extern const char lbl_8025DB8C[] = "UL";
-extern const char lbl_8025DB90[] = "LL";
-extern const CProperty m_MemberProperties__31CLinkEventToSetShadowParameters[] = {
-    {lbl_8025D5F4, 14, 44, 0}, {lbl_8025DB8C, 13, 48, 0}, {lbl_8025DB90, 13, 52, 0}, {0, 0, 0, 0},
+
+inline int CLinkEventToTriggerName::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToSetShadowParameters::CLinkEventToSetShadowParameters() {
+    m_action = 0;
+    m_upperLimit = 0.0f;
+    m_lowerLimit = 0.0f;
+}
+
+inline void CLinkEventToSetShadowParameters::Apply(CActor*, CActor*, CActor* target) const {
+    CShadowManager* shadows = _g_pMaterialManager->m_shadows;
+    if (!shadows)
+        return;
+    switch (m_action) {
+    case 0:
+        SetLimits(shadows, m_upperLimit, m_lowerLimit);
+        _g_Game->NarrateLink(target, "ShadowParams Set");
+        break;
+    case 1:
+        shadows->ResetLimits();
+        _g_Game->NarrateLink(target, "ShadowParams Reset");
+        break;
+    case 2:
+        Rendering__13DebugSettings.m_showsShadows = 1;
+        _g_Game->NarrateLink(target, "Shadows On");
+        break;
+    case 3:
+        Rendering__13DebugSettings.m_showsShadows = 0;
+        _g_Game->NarrateLink(target, "Shadows Off");
+        break;
+    }
+}
+
+const CProperty CLinkEventToSetShadowParameters::m_MemberProperties[] = {
+    {"A", 14, 44, 0}, {"UL", 13, 48, 0}, {"LL", 13, 52, 0}, {0, 0, 0, 0},
 };
-extern const char lbl_8025DBD4[] = "Display message for %5.2fS: '%s'";
-extern const char lbl_8025DBF8[] = "Display particle message for %5.2fS: '%s'";
-extern const char lbl_8025DC24[] = "Text";
-extern const char lbl_8025DC2C[] = "Time";
-extern const char lbl_8025DC34[] = "Scale";
-extern const char lbl_8025DC3C[] = "ScrX";
-extern const char lbl_8025DC44[] = "ScrY";
-extern const char lbl_8025DC4C[] = "Horz";
-extern const char lbl_8025DC54[] = "Vert";
-extern const CProperty m_MemberProperties__26CLinkEventToDisplayMessage[] = {
-    {lbl_8025DC24, 15, 44, 0}, {lbl_8025DC2C, 13, 48, 0}, {lbl_8025DC34, 13, 52, 0}, {lbl_8025DC3C, 13, 60, 0},
-    {lbl_8025DC44, 13, 64, 0}, {lbl_8025DC4C, 1, 68, 0}, {lbl_8025DC54, 1, 72, 0}, {0, 0, 0, 0},
+
+inline int CLinkEventToSetShadowParameters::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToDisplayMessage::CLinkEventToDisplayMessage() {
+    m_time = 5.0f;
+    m_scale = 1.0f;
+    m_screenX = 0.0f;
+    m_screenY = 0.0f;
+    m_horizontal = 0;
+    m_vertical = 0;
+}
+
+inline void CLinkEventToDisplayMessage::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, "Display message for %5.2fS: '%s'", m_time, m_text.c_str());
+    CLevel* level = target->m_level;
+    level->SpawnActor(new CTextMessage(m_text.c_str(), m_time, m_scale, m_font, m_horizontal,
+                    m_screenX, m_screenY, m_vertical), 0);
+}
+
+inline void CLinkEventToDisplayMessage::Apply(CParticle* particle) const {
+    _g_Game->NarrateLink(0, "Display particle message for %5.2fS: '%s'", m_time, m_text.c_str());
+    CLevel* level = particle->Level();
+    level->SpawnActor(new CTextMessage(m_text.c_str(), m_time, m_scale, m_font, m_horizontal, m_screenX, m_screenY, m_vertical), 0);
+}
+
+const CProperty CLinkEventToDisplayMessage::m_MemberProperties[] = {
+    {"Text", 15, 44, 0}, {"Time", 13, 48, 0}, {"Scale", 13, 52, 0}, {"ScrX", 13, 60, 0},
+    {"ScrY", 13, 64, 0}, {"Horz", 1, 68, 0}, {"Vert", 1, 72, 0}, {0, 0, 0, 0},
 };
-extern const char lbl_8025DCDC[] = "Font";
-extern const char lbl_8025DCE4[] = "Change mesh to %s";
-extern const char lbl_8025DCF8[] = "Mesh change to %s ignored, target mode locked.";
-extern const char lbl_8025DD28[] = "Fi";
+
+inline int CLinkEventToDisplayMessage::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties)) {
+        result = 1;
+    } else {
+        if (parser == "Font") {
+            result = 1;
+            CFonts* fonts = _g_Game->m_fonts;
+            m_font = fonts->Add(parser.Value());
+        } else {
+            result = CLinkEvent::ParseProperty(parser);
+        }
+    }
+    return result;
+}
+
+inline CLinkEventToChangeMesh::CLinkEventToChangeMesh(const char* fileName) {
+    m_fileName = fileName;
+}
+
+inline void CLinkEventToChangeMesh::Apply(CActor*, CActor*, CActor* target) const {
+    if (!IsModeLocked(target)) {
+        _g_Game->NarrateLink(target, "Change mesh to %s", m_fileName.c_str());
+        target->LoadGeometry(m_fileName.c_str(), 1);
+    } else {
+        _g_Game->NarrateLink(target, "Mesh change to %s ignored, target mode locked.", m_fileName.c_str());
+    }
+}
+
+inline int CLinkEventToChangeMesh::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.Get("Fi", &m_fileName))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
 }
 
 // 0x800630B8 (772 bytes)
 static inline CCounters* CountersOf(const CActor* actor) { return actor->m_specialties.IsNull() ? 0 : actor->m_specialties->m_counters; }
+
 static inline int RoundToInt(float value) { return static_cast<int>(value < 0.0f ? value - 0.5f : value + 0.5f); }
 
 void CLinkEventToChangeCounter::Apply(CActor*, CActor*, CActor* target) const {
@@ -1036,18 +1364,11 @@ void CLinkEventToChangeCounter::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const char lbl_8025DDE8[] = "N";
-extern const char lbl_8025DDEC[] = "V";
-extern const CProperty m_MemberProperties__25CLinkEventToChangeCounter[] = {
-    {lbl_8025D5F4, 14, 44, 0}, {lbl_8025DDE8, 4, 48, 0}, {lbl_8025DDEC, 4, 52, 0}, {0, 0, 0, 0},
+const CProperty CLinkEventToChangeCounter::m_MemberProperties[] = {
+    {"A", 14, 44, 0}, {"N", 4, 48, 0}, {"V", 4, 52, 0}, {0, 0, 0, 0},
 };
-}
 
-extern "C" {
 // 0x800633BC (372 bytes)
-}
-
 void CLinkEventToChangeTimeOfDay::Apply(CActor*, CActor* source, CActor*) const {
     CLevel* level = source->m_level;
     CGeneralClock* clock = level->m_clock;
@@ -1080,25 +1401,83 @@ void CLinkEventToChangeTimeOfDay::Apply(CActor*, CActor* source, CActor*) const 
     }
 }
 
-extern "C" {
-extern const char lbl_8025DE5C[] = "D";
-extern const char lbl_8025DE60[] = "H";
-extern const char lbl_8025DE64[] = "M";
-extern const char lbl_8025DE68[] = "S";
-extern const CProperty m_MemberProperties__27CLinkEventToChangeTimeOfDay[] = {
-    {lbl_8025D5F4, 14, 44, 0}, {lbl_8025DE5C, 4, 48, 0}, {lbl_8025DE60, 4, 52, 0}, {lbl_8025DE64, 4, 56, 0},
-    {lbl_8025DE68, 13, 60, 0}, {0, 0, 0, 0},
+const CProperty CLinkEventToChangeTimeOfDay::m_MemberProperties[] = {
+    {"A", 14, 44, 0}, {"D", 4, 48, 0}, {"H", 4, 52, 0}, {"M", 4, 56, 0},
+    {"S", 13, 60, 0}, {0, 0, 0, 0},
 };
-extern const char lbl_8025DECC[] = "Region merge into: %s";
-extern const char lbl_8025DEE4[] = "Type";
-extern const CProperty m_MemberProperties__27CLinkEventToConnectChannels[] = {{0, 0, 0, 0}};     // no parameters
-extern const char lbl_8025DEFC[] = "Channel connect from %s";
-extern const char lbl_8025DF14[] = "Co";
-extern const char lbl_8025DF18[] = "Ch";
-extern const CProperty m_MemberProperties__30CLinkEventToDisconnectChannels[] = {
-    {lbl_8025DF14, 4, 44, 0}, {lbl_8025DF18, 14, 48, 0}, {0, 0, 0, 0},
-};
+
+inline CLinkEventToChangeCounter::CLinkEventToChangeCounter() {
+    m_action = 0;
+    m_counter = 0;
+    m_value = 0;
 }
+
+inline int CLinkEventToChangeCounter::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties)) {
+        result = 1;
+        if (parser == "A")
+            m_action++;
+    } else {
+        result = CLinkEvent::ParseProperty(parser);
+    }
+    return result;
+}
+
+inline CLinkEventToChangeTimeOfDay::CLinkEventToChangeTimeOfDay() {
+    m_action = 0;
+    m_days = 0;
+    m_hours = 0;
+    m_minutes = 0;
+    m_seconds = 0.0f;
+}
+
+inline int CLinkEventToChangeTimeOfDay::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToMerge::CLinkEventToMerge() {
+    m_type = 0;
+}
+
+inline void CLinkEventToMerge::Apply(CActor*, CActor* source, CActor* target) const {
+    if (source && target && CanMerge(source)) {
+        _g_Game->NarrateLink(target, "Region merge into: %s", source->m_name);
+        static_cast<CRegion*>(source)->Merge(target, m_type == 0);
+    }
+}
+
+inline int CLinkEventToMerge::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    int type = 0;
+    if (parser.Get("Type", &type)) {
+        m_type = type;
+        result = 1;
+    } else {
+        result = CLinkEvent::ParseProperty(parser);
+    }
+    return result;
+}
+
+const CProperty CLinkEventToConnectChannels::m_MemberProperties[] = {{0, 0, 0, 0}};     // no parameters
+
+inline CLinkEventToConnectChannels::CLinkEventToConnectChannels() {}
+
+inline void CLinkEventToConnectChannels::Apply(CActor*, CActor* source, CActor* target) const {
+    if (source && target) {
+        _g_Game->NarrateLink(target, "Channel connect from %s", source->m_name);
+        CMachineConnection::ConnectMachineParts(*source, *target, -1, -1, CMachineConnection::kChannels, m_formula);
+    }
+}
+
+const CProperty CLinkEventToDisconnectChannels::m_MemberProperties[] = {
+    {"Co", 4, 44, 0}, {"Ch", 14, 48, 0}, {0, 0, 0, 0},
+};
 
 // 0x80063530 (608 bytes)
 static inline void RemoveConnections(CActor* from, CActor* to, int channel) {
@@ -1126,14 +1505,10 @@ void CLinkEventToDisconnectChannels::Apply(CActor*, CActor* source, CActor* targ
         RemoveConnections(target, 0, m_channel);
 }
 
-extern "C" {
-extern const char lbl_8025DF60[] = "Shp";
-extern const char lbl_8025DF64[] = "Thp";
-extern const CProperty m_MemberProperties__18CLinkEventToAttach[] = {
-    {lbl_8025DF60, 15, 48, 0}, {lbl_8025DF64, 15, 52, 0}, {lbl_8025D550, 4, 56, 0}, {lbl_8025D5F4, 14, 60, 0},
+const CProperty CLinkEventToAttach::m_MemberProperties[] = {
+    {"Shp", 15, 48, 0}, {"Thp", 15, 52, 0}, {"F", 4, 56, 0}, {"A", 14, 60, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80063790 (632 bytes)
 void CLinkEventToAttach::Apply(CActor*, CActor* source, CActor* target) const {
@@ -1186,13 +1561,11 @@ void CLinkEventToAttach::Apply(CActor*, CActor* source, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__25CLinkEventToChangeChannel[3] = {
+const CProperty CLinkEventToChangeChannel::m_MemberProperties[] = {
     {"RV", 13, 88, 0},
-    {lbl_8025DE64, 4, 92, 0},
+    {"M", 4, 92, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80063A08 (552 bytes)
 static inline float FromCalculator(const CLevel* level, float value, int channel) {
@@ -1240,8 +1613,7 @@ void CLinkEventToChangeChannel::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__22CLinkEventToSpawnActor[16] = {
+const CProperty CLinkEventToSpawnActor::m_MemberProperties[] = {
     {"PKind", 14, 44, 0},
     {"OffsetX", 13, 48, 0},
     {"OffsetY", 13, 52, 0},
@@ -1251,15 +1623,14 @@ extern const CProperty m_MemberProperties__22CLinkEventToSpawnActor[16] = {
     {"RotY", 13, 68, &kRadiansPerDegree},
     {"RotR", 13, 72, &kRadiansPerDegree},
     {"Actor", 15, 96, 0},
-    {lbl_8025DB24, 15, 92, 0},
+    {"Name", 15, 92, 0},
     {"VKind", 14, 76, 0},
     {"VX", 13, 80, 0},
     {"VY", 13, 84, 0},
     {"VZ", 13, 88, 0},
-    {lbl_8025D550, 4, 100, 0},
+    {"F", 4, 100, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80063C30 (304 bytes)
 // Turns a new actor and gives it its first velocity.
@@ -1403,6 +1774,7 @@ static inline void SetAngles(CActor* actor, float x, float y, float z) {
 }
 
 static inline void Assign(vector3& a, const vector3& b) { a = b; }
+
 // The spawn event for a particle
 void CLinkEventToSpawnActor::Apply(CParticle* particle) const {
     vector3 start = particle->Position();
@@ -1445,8 +1817,7 @@ void CLinkEventToSpawnActor::Apply(CParticle* particle) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__25CLinkEventToSpawnParticle[18] = {
+const CProperty CLinkEventToSpawnParticle::m_MemberProperties[] = {
     {"FollowActor", 8, 44, 0},
     {"UseOffset", 8, 48, 0},
     {"OffsetX", 13, 68, 0},
@@ -1457,16 +1828,15 @@ extern const CProperty m_MemberProperties__25CLinkEventToSpawnParticle[18] = {
     {"OffsetRoll", 13, 88, &kRadiansPerDegree},
     {"MimmicSource", 8, 60, 0},
     {"AddSourceVelocity", 8, 64, 0},
-    {lbl_8025DB24, 15, 92, 0},
+    {"Name", 15, 92, 0},
     {"OffsetRelative", 8, 56, 0},
     {"HPName", 15, 100, 0},
     {"KillAfter", 8, 104, 0},
-    {lbl_8025D550, 4, 108, 0},
+    {"F", 4, 108, 0},
     {"NN", 15, 96, 0},
     {"AR", 14, 112, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80064774 (172 bytes)
 
@@ -1531,6 +1901,7 @@ void CLinkEventToSpawnParticle::Apply(CActor*, CActor* source, CActor* target) c
 }
 
 static inline const char* ParticleNameFor(CActor* actor, const char* name) { return actor ? actor->ChooseParticleName(name) : name; }
+
 static inline void GetAngles(const vector3& way, float& x, float& y) {
     float distance = x_sqrt__Ff(way.x * way.x + way.z * way.z);
     float pitch = -x_atan2__Fff(way.y, distance);
@@ -1538,11 +1909,13 @@ static inline void GetAngles(const vector3& way, float& x, float& y) {
     x = pitch;
     y = yaw;
 }
+
 static inline void ScaleBy(vector3& v, float scale) {
     v.x *= scale;
     v.y *= scale;
     v.z *= scale;
 }
+
 static inline vector3 Way(const vector3& to, const vector3& from) { return vector3(to.x - from.x, to.y - from.y, to.z - from.z); }
 
 // The particle event for a particle
@@ -1621,14 +1994,14 @@ void CLinkEventToSpawnParticle::Apply(CParticle* particle) const {
         particle->SetIsAlive(0);
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__26CLinkEventToBounceParticle[3] = {
+const CProperty CLinkEventToBounceParticle::m_MemberProperties[] = {
     {"NormM", 13, 44, 0},
     {"TangM", 13, 48, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty m_MemberProperties__23CLinkEventToShakeScreen[11] = {
-    {lbl_8025DC2C, 13, 44, 0},
+
+const CProperty CLinkEventToShakeScreen::m_MemberProperties[] = {
+    {"Time", 13, 44, 0},
     {"InTime", 13, 48, 0},
     {"OutTime", 13, 52, 0},
     {"ShakeType", 1, 56, 0},
@@ -1640,23 +2013,155 @@ extern const CProperty m_MemberProperties__23CLinkEventToShakeScreen[11] = {
     {"Freq", 13, 80, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025E548[] = "Screen shake";
-extern const char lbl_8025E558[] = "Screen shake (particle)";
-extern const CProperty m_MemberProperties__18CLinkEventToRumble[6] = {
-    {lbl_8025DC2C, 13, 44, 0},
+
+inline int CLinkEventToConnectChannels::ParseProperty(CTextFileParser& parser) {
+    if (parser.GetProperty(this, m_MemberProperties)
+        || m_formula.ParseProperty(parser))
+        return 1;
+    return CLinkEvent::ParseProperty(parser);
+}
+
+inline CLinkEventToDisconnectChannels::CLinkEventToDisconnectChannels() {
+    m_actions = 0;
+    m_channel = 0;
+}
+
+inline int CLinkEventToDisconnectChannels::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties)) {
+        result = 1;
+        if (m_actions == 0)
+            m_actions = 4;
+    } else {
+        result = CLinkEvent::ParseProperty(parser);
+    }
+    return result;
+}
+
+inline CLinkEventToAttach::CLinkEventToAttach() {
+    m_action = 0;
+    m_type = 0;
+    m_options = 0;
+}
+
+inline int CLinkEventToAttach::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    int type = 0;
+    if (parser.GetProperty(this, m_MemberProperties)) {
+        result = 1;
+    } else {
+        if (parser.Get("Type", &type)) {
+            result = 1;
+            m_type = type + 1;
+        } else {
+            result = CLinkEvent::ParseProperty(parser);
+        }
+    }
+    return result;
+}
+
+inline CLinkEventToChangeChannel::CLinkEventToChangeChannel() {
+    m_random = 0.0f;
+    m_calculatorChannel = 0;
+}
+
+inline int CLinkEventToChangeChannel::ParseProperty(CTextFileParser& parser) {
+    if (parser.GetProperty(this, m_MemberProperties)
+        || m_change.ParseProperty(parser))
+        return 1;
+    return CLinkEvent::ParseProperty(parser);
+}
+
+inline CLinkEventToSpawnActor::CLinkEventToSpawnActor() {
+    m_offsetKind = 0;
+    Clear(m_offset);
+    m_angleKind = 0;
+    SetVector(m_angles, 0.0f, 0.0f, 0.0f);
+    m_velocityKind = 0;
+    Clear(m_velocity);
+    m_options = 0;
+}
+
+inline int CLinkEventToSpawnActor::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline int CLinkEventToSpawnParticle::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToBounceParticle::CLinkEventToBounceParticle() {
+    m_normalFactor = 0.0f;
+    m_tangentFactor = 0.0f;
+}
+
+// CLinkEventToBounceParticle::Apply: only particles bounce.
+inline void CLinkEventToBounceParticle::Apply(CActor*, CActor*, CActor*) const {}
+
+inline void CLinkEventToBounceParticle::Apply(CParticle* particle) const {
+    if (particle) {
+        const CCollision* collision = particle->Level()->m_collision;
+        if (collision)
+            particle->BounceEvent(collision, m_normalFactor, m_tangentFactor);
+    }
+}
+
+inline int CLinkEventToBounceParticle::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToShakeScreen::CLinkEventToShakeScreen() {
+    m_time = 1.0f;
+    m_inTime = 0.0f;
+    m_outTime = 0.0f;
+    m_magnitude = 0.5f;
+    m_radius = 0.0f;
+    m_edgeMagnitude = 0.0f;
+    m_frequency = 1.0f;
+}
+
+inline void CLinkEventToShakeScreen::Apply(CActor*, CActor* source, CActor* target) const {
+    _g_Game->NarrateLink(target, "Screen shake");
+    if (source)
+        source->m_level->ActivateScreenShake(m_time, m_kind, m_directions, m_magnitude, m_edgeMagnitude, m_radius, source->m_position, m_frequency, m_inTime, m_outTime);
+}
+
+inline void CLinkEventToShakeScreen::Apply(CParticle* particle) const {
+    _g_Game->NarrateLink(0, "Screen shake (particle)");
+    if (particle) {
+        CLevel* level = particle->Level();
+        level->ActivateScreenShake(m_time, m_kind, m_directions, m_magnitude, m_edgeMagnitude, m_radius, particle->Position(), m_frequency, m_inTime, m_outTime);
+    }
+}
+
+const CProperty CLinkEventToRumble::m_MemberProperties[] = {
+    {"Time", 13, 44, 0},
     {"Ints", 13, 48, 0},
     {"Rad", 13, 52, 0},
     {"EMlt", 13, 56, 0},
     {"Who", 1, 60, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025E5E8[] = "Rumble";
-}
 
 // 0x80065668 (256 bytes)
 // The rumble event for a particle
 void CLinkEventToRumble::Apply(CParticle* particle) const {
-    _g_Game->NarrateLink(0, lbl_8025E5E8x);
+    _g_Game->NarrateLink(0, "Rumble");
     if (!particle)
         return;
     switch (m_who) {
@@ -1678,12 +2183,10 @@ void CLinkEventToRumble::Apply(CParticle* particle) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__27CLinkEventToActivateRumbles[2] = {
+const CProperty CLinkEventToActivateRumbles::m_MemberProperties[] = {
     {"Actn", 1, 44, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80065768 (292 bytes)
 void CLinkEventToActivateRumbles::Apply(CActor*, CActor*, CActor* target) const {
@@ -1711,21 +2214,20 @@ void CLinkEventToActivateRumbles::Apply(CActor*, CActor*, CActor* target) const 
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__18CLinkEventToDamage[8] = {
+const CProperty CLinkEventToDamage::m_MemberProperties[] = {
     {"Damage", 13, 44, 0},
     {"Types", 1, 48, 0},
     {"Radius", 13, 52, 0},
     {"EdgeDamage", 13, 56, 0},
     {"Who", 1, 60, 0},
     {"Kind", 4, 64, 0},
-    {lbl_8025D87C, 15, 68, 0},
+    {"HPN", 15, 68, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x8006588C (960 bytes)
 static inline bool CanBeDamaged(const CActor* actor) { return (actor->m_settings & 0x2000) == 0; }
+
 static inline bool IsActive(const CActor* actor) { return HasAny(actor->m_settings, 2); }
 
 // The damage event
@@ -1853,9 +2355,8 @@ void CLinkEventToDamage::Apply(CParticle* particle) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__23CLinkEventToFlashScreen[10] = {
-    {lbl_8025DC2C, 13, 44, 0},
+const CProperty CLinkEventToFlashScreen::m_MemberProperties[] = {
+    {"Time", 13, 44, 0},
     {"Red", 13, 56, 0},
     {"Green", 13, 60, 0},
     {"Blue", 13, 64, 0},
@@ -1866,9 +2367,98 @@ extern const CProperty m_MemberProperties__23CLinkEventToFlashScreen[10] = {
     {"Affect", 1, 76, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025E830[] = "Screen flash";
-extern const char lbl_8025E840[] = "Screen flash (particle)";
-extern const CProperty m_MemberProperties__24CLinkEventToForceImpulse[12] = {
+
+inline int CLinkEventToShakeScreen::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToRumble::CLinkEventToRumble() {
+    m_time = 1.0f;
+    m_who = 0;
+}
+
+inline void CLinkEventToRumble::Apply(CActor*, CActor* source, CActor* target) const {
+    _g_Game->NarrateLink(target, "Rumble");
+    if (!source)
+        return;
+    switch (m_who) {
+    case 0:
+        source->m_level->ActivateRumble(source, m_intensity, m_time, m_radius, m_edgeFactor);
+        break;
+    case 1:
+        source->ActivateRumble(m_intensity, m_time);
+        break;
+    case 2:
+        if (CControllerButtonLinkCause::m_LastControllerNumberThatTriggeredCause > 0)
+            source->m_level->ActivateRumble(CControllerButtonLinkCause::m_LastControllerNumberThatTriggeredCause - 1, m_intensity, m_time);
+        break;
+    }
+}
+
+inline int CLinkEventToRumble::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToActivateRumbles::CLinkEventToActivateRumbles() {
+    m_action = 0;
+}
+
+inline int CLinkEventToActivateRumbles::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToDamage::CLinkEventToDamage() {
+    m_damage = 1.0f;
+    m_who = 0;
+    m_kind = 0;
+}
+
+inline int CLinkEventToDamage::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToFlashScreen::CLinkEventToFlashScreen() {
+    m_time = 1.0f;
+    m_inTime = 0.1f;
+    m_outTime = 0.1f;
+    m_radius = 0.0f;
+}
+
+inline void CLinkEventToFlashScreen::Apply(CActor*, CActor* source, CActor* target) const {
+    _g_Game->NarrateLink(target, "Screen flash");
+    if (source)
+        source->m_level->ActivateScreenFlash(m_red, m_green, m_blue, m_alpha, m_time, m_inTime, m_outTime, m_radius, source->m_position, 0);
+}
+
+inline void CLinkEventToFlashScreen::Apply(CParticle* particle) const {
+    _g_Game->NarrateLink(0, "Screen flash (particle)");
+    if (particle) {
+        CLevel* level = particle->Level();
+        level->ActivateScreenFlash(m_red, m_green, m_blue, m_alpha, m_time, m_inTime, m_outTime, m_radius, particle->Position(), 0);
+    }
+}
+
+const CProperty CLinkEventToForceImpulse::m_MemberProperties[] = {
     {"FrcX", 13, 44, 0},
     {"FrcY", 13, 48, 0},
     {"FrcZ", 13, 52, 0},
@@ -1882,14 +2472,15 @@ extern const CProperty m_MemberProperties__24CLinkEventToForceImpulse[12] = {
     {"NudP", 13, 84, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80065FE8 (1448 bytes)
 
 static inline vector3 Cross(const vector3& a, const vector3& b) {
     return vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
+
 static inline float LengthSquared(const vector3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
+
 static inline bool Normalize(vector3& v) {
     float squared = LengthSquared(v);
     bool valid = squared >= 1e-25f;
@@ -1946,32 +2537,90 @@ void CLinkEventToForceImpulse::Apply(CActor* source, CLevel* level, const vector
     }
 }
 
-extern "C" {
-extern const char lbl_8025E968[] = "Force";
-extern const char lbl_8025E970[] = "Force (particle)";
-extern const CProperty m_MemberProperties__23CLinkEventToSetHotPoint[3] = {
-    {lbl_8025DB24, 15, 48, 0},
+inline int CLinkEventToFlashScreen::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToForceImpulse::CLinkEventToForceImpulse() {
+    m_force.x = 10.0f;
+    m_force.y = 10.0f;
+    m_force.z = 0.0f;
+    m_radius = 0.0f;
+    m_centerFactor = 1.0f;
+    m_edgeFactor = 0.0f;
+    m_types = 0;
+    m_direction = 0;
+    m_nudge = 0;
+    m_nudgeStrength = 0.0f;
+}
+
+inline void CLinkEventToForceImpulse::Apply(CActor*, CActor* source, CActor* target) const {
+    _g_Game->NarrateLink(target, "Force");
+    if (source)
+        Apply(source, source->m_level, source->m_position);
+}
+
+inline void CLinkEventToForceImpulse::Apply(CParticle* particle) const {
+    _g_Game->NarrateLink(0, "Force (particle)");
+    if (particle)
+        Apply(0, particle->Level(), particle->Position());
+}
+
+const CProperty CLinkEventToSetHotPoint::m_MemberProperties[] = {
+    {"Name", 15, 48, 0},
     {"State", 1, 44, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025E9BC[] = "Hotpoint %s = %s";
-extern const char lbl_8025E9D0[] = "on";
-extern const char lbl_8025E9D4[] = "off";
-extern const char lbl_8025E9D8[] = "Hotpoint %s turned %s";
-extern const char lbl_8025E9F0[] = "ON";
-extern const char lbl_8025E9F4[] = "OFF";
-extern const CProperty m_MemberProperties__25CLinkEventToChangeTexture[1] = {
+
+inline int CLinkEventToForceImpulse::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToSetHotPoint::CLinkEventToSetHotPoint() {}
+
+inline void CLinkEventToSetHotPoint::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, "Hotpoint %s = %s", m_name.c_str(), m_isOn ? "on" : "off");
+    x_std::string message;
+    x_format__Q25x_std6stringFPCce(&message, "Hotpoint %s turned %s", m_name.c_str(), m_isOn ? "ON" : "OFF");
+    target->m_level->SpawnActor(new CTimedDebugMessage(message.c_str(), 2.0f), 0);
+}
+
+const CProperty CLinkEventToChangeTexture::m_MemberProperties[] = {
     {0, 0, 0, 0},
 };
-extern const char lbl_8025EA08[] = "Texture";
-extern const char lbl_8025EA10[] = "Texture change is not supported";
-extern const CProperty m_MemberProperties__29CLinkEventToChangeHistoryItem[4] = {
+
+inline int CLinkEventToSetHotPoint::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToChangeTexture::CLinkEventToChangeTexture() {}
+
+inline void CLinkEventToChangeTexture::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, "Texture");
+    _g_Game->LogWarning("Texture change is not supported");
+}
+
+const CProperty CLinkEventToChangeHistoryItem::m_MemberProperties[] = {
     {"Val", 1, 56, 0},
     {"Fnc", 1, 44, 0},
-    {lbl_8025D550, 5, 60, 0},
+    {"F", 5, 60, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80066590 (1004 bytes)
 
@@ -2076,14 +2725,32 @@ void CLinkEventToChangeHistoryItem::Apply(CParticle* particle) const {
     }
 }
 
-extern "C" {
-extern const char lbl_8025EC98[] = "HstF";
-extern const char lbl_8025ECA0[] = "Itm";
-extern const CProperty m_MemberProperties__21CCopyHistoryLinkEvent[2] = {
+inline int CLinkEventToChangeTexture::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToChangeHistoryItem::CLinkEventToChangeHistoryItem() {
+    m_action = 0;
+    m_value = 0;
+    m_options = 0;
+}
+
+inline int CLinkEventToChangeHistoryItem::ParseProperty(CTextFileParser& parser) {
+    if (parser.GetProperty(this, m_MemberProperties)
+        || m_item.ParseProperty(parser, "HstF", "Itm"))
+        return 1;
+    return CLinkEvent::ParseProperty(parser);
+}
+
+const CProperty CCopyHistoryLinkEvent::m_MemberProperties[] = {
     {"S2", 1, 52, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80066B00 (244 bytes)
 static inline unsigned short Next(unsigned short number) { return number + 1; }
@@ -2110,23 +2777,66 @@ void CCopyHistoryLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const char lbl_8025ECE8[] = "SF";
-extern const char lbl_8025ECEC[] = "S1";
-extern const char lbl_8025ECF0[] = "TF";
-extern const char lbl_8025ECF4[] = "T1";
-extern const CProperty lbl_8025ECF8[2] = {
-    {lbl_8025DC2C, 13, 44, 0},
-    {0, 0, 0, 0},
-};
-extern const char lbl_8025ED18[] = "Perf. group: play %s";
-extern const char lbl_8025ED30[] = "Perf. group: stop %s";
-extern const CProperty m_MemberProperties__26CPerformanceGroupLinkEvent[3] = {
-    {lbl_8025DB24, 15, 44, 0},
-    {lbl_8025D5F4, 14, 48, 0},
-    {0, 0, 0, 0},
-};
+inline CCopyHistoryLinkEvent::CCopyHistoryLinkEvent() {
+    m_last = 0;
 }
+
+inline int CCopyHistoryLinkEvent::ParseProperty(CTextFileParser& parser) {
+    if (parser.GetProperty(this, m_MemberProperties)
+        || m_first.ParseProperty(parser, "SF", "S1")
+        || m_to.ParseProperty(parser, "TF", "T1"))
+        return 1;
+    return CLinkEvent::ParseProperty(parser);
+}
+
+const CProperty CLinkEventToGotoAnimationFrame::m_MemberProperties[] = {
+    {"Time", 13, 44, 0},
+    {0, 0, 0, 0},
+};
+
+inline CLinkEventToGotoAnimationFrame::CLinkEventToGotoAnimationFrame() {
+    m_time = 0.0f;
+}
+
+inline void CLinkEventToGotoAnimationFrame::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, "Animation");
+}
+
+inline int CLinkEventToGotoAnimationFrame::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CPerformanceGroupLinkEvent::CPerformanceGroupLinkEvent() {
+    m_action = 0;
+}
+
+inline CPerformanceGroupLinkEvent::~CPerformanceGroupLinkEvent() {}
+
+inline void CPerformanceGroupLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
+    CLevel* level = target->m_level;
+    CGame* game = _g_Game;
+    switch (m_action) {
+    case 0:
+        game->NarrateLink(target, "Perf. group: play %s", m_name.c_str());
+        level->PlayPerformanceGroup(m_name.c_str());
+        break;
+    case 1:
+        game->NarrateLink(target, "Perf. group: stop %s", m_name.c_str());
+        level->StopPerformanceGroup(m_name.c_str());
+        break;
+    }
+}
+
+const CProperty CPerformanceGroupLinkEvent::m_MemberProperties[] = {
+    {"Name", 15, 44, 0},
+    {"A", 14, 48, 0},
+    {0, 0, 0, 0},
+};
 
 // 0x80066BF4 (496 bytes)
 // Fingers an actor, also one of another level.
@@ -2168,24 +2878,70 @@ void CLinkEventToFinger::Apply(CActor*, CActor* source, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const char lbl_8025EE40[] = "K";
-extern const char lbl_8025EE44[] = "L";
-extern const CProperty m_MemberProperties__18CLinkEventToFinger[5] = {
-    {lbl_8025EE40, 14, 44, 0},
-    {lbl_8025D550, 4, 48, 0},
-    {lbl_8025DDE8, 15, 52, 0},
-    {lbl_8025EE44, 15, 56, 0},
+const CProperty CLinkEventToFinger::m_MemberProperties[] = {
+    {"K", 14, 44, 0},
+    {"F", 4, 48, 0},
+    {"N", 15, 52, 0},
+    {"L", 15, 56, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025EE98[] = "Hey!";
-extern const CProperty m_MemberProperties__18CLinkEventToNotify[4] = {
-    {lbl_8025EE40, 14, 44, 0},
-    {lbl_8025DE64, 15, 52, 0},
-    {lbl_8025DDEC, 13, 48, 0},
-    {0, 0, 0, 0},
-};
+
+inline int CPerformanceGroupLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
 }
+
+inline CLinkEventToFinger::CLinkEventToFinger() {
+    m_options = 0;
+    m_kind = 0;
+}
+
+inline CLinkEventToFinger::~CLinkEventToFinger() {}
+
+inline int CLinkEventToFinger::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties)) {
+        result = 1;
+        if (parser == "L")
+            _g_Game->ChangeToDataFileName(m_level);
+    } else {
+        result = CLinkEvent::ParseProperty(parser);
+    }
+    return result;
+}
+
+inline CLinkEventToNotify::CLinkEventToNotify() {
+    m_kind = 0;
+    m_range = 0.0f;
+}
+
+inline CLinkEventToNotify::~CLinkEventToNotify() {}
+
+inline void CLinkEventToNotify::Apply(CActor* sender, CActor* source, CActor* target) const {
+    CActor* subject = 0;
+    switch (m_kind) {
+    case 0:
+        subject = sender;
+        break;
+    case 1:
+        if (source->m_associates.Get()) subject = source->m_associates->m_fingered.Get();
+        break;
+    }
+    _g_Game->NarrateLink(target, "Hey!");
+    const char* message = TextOrNull(m_message);
+    target->HandleHey(*source, subject, message, m_range);
+}
+
+const CProperty CLinkEventToNotify::m_MemberProperties[] = {
+    {"K", 14, 44, 0},
+    {"M", 15, 52, 0},
+    {"V", 13, 48, 0},
+    {0, 0, 0, 0},
+};
 
 // 0x80066DE4 (468 bytes)
 // The path event
@@ -2231,14 +2987,12 @@ void CLinkEventToChangePath::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__22CLinkEventToChangePath[4] = {
+const CProperty CLinkEventToChangePath::m_MemberProperties[] = {
     {"Do", 4, 44, 0},
     {"Node", 4, 48, 0},
-    {lbl_8025DA9C, 15, 52, 0},
+    {"New", 15, 52, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80066FB8 (196 bytes)
 CLinkEventToChangeCamera::CLinkEventToChangeCamera() {
@@ -2267,12 +3021,27 @@ CLinkEventToChangeCamera::CLinkEventToChangeCamera() {
 }
 
 extern "C" {
-extern const char lbl_8025EF6C[] = "Radius 2 < Radius 1 in Camera(Set Follow Radius) Event.";
-extern const char lbl_8025EFA4[] = "Radius 3 < Radius 2 in Camera(Set Follow Radius) Event.";
-extern const char lbl_8025EFDC[] = "Radius 4 < Radius 3 in Camera(Set Follow Radius) Event.";
 }
 
 // 0x8006707C (1112 bytes)
+// INFERRED: that this was a function: its texts stand before those of its caller
+static inline bool RadiiAreInOrder(float first, float second, float third, float fourth) {
+    bool valid = true;
+    if (second < first) {
+        _g_Game->LogWarning("Radius 2 < Radius 1 in Camera(Set Follow Radius) Event.");
+        valid = false;
+    }
+    if (third < second) {
+        _g_Game->LogWarning("Radius 3 < Radius 2 in Camera(Set Follow Radius) Event.");
+        valid = false;
+    }
+    if (fourth < third) {
+        _g_Game->LogWarning("Radius 4 < Radius 3 in Camera(Set Follow Radius) Event.");
+        valid = false;
+    }
+    return valid;
+}
+
 static inline CThirdPersonCamera* AsThirdPersonCamera(CActor* actor) {
     return actor && IsThirdPersonCamera(actor) ? static_cast<CThirdPersonCamera*>(actor) : 0;
 }
@@ -2293,27 +3062,8 @@ void CLinkEventToChangeCamera::Apply(CActor*, CActor*, CActor* target) const {
         camera->SetFocusActor(target, 0);
     else if (m_actions & 0x40)
         camera->SetFocusActor(0, 0);
-    if (m_actions & 4) {
-        bool valid = true;
-        float radius1 = m_radii[0];
-        float radius2 = m_radii[1];
-        float radius3 = m_radii[2];
-        float radius4 = m_radii[3];
-        if (radius2 < radius1) {
-            _g_Game->LogWarning(lbl_8025EF6Cx);
-            valid = false;
-        }
-        if (radius3 < radius2) {
-            _g_Game->LogWarning(lbl_8025EFA4x);
-            valid = false;
-        }
-        if (radius4 < radius3) {
-            _g_Game->LogWarning(lbl_8025EFDCx);
-            valid = false;
-        }
-        if (valid)
-            camera->SetFollowRadii(m_radii[0], m_radii[1], m_radii[2], m_radii[3]);
-    }
+    if ((m_actions & 4) && RadiiAreInOrder(m_radii[0], m_radii[1], m_radii[2], m_radii[3]))
+        camera->SetFollowRadii(m_radii[0], m_radii[1], m_radii[2], m_radii[3]);
     if (m_actions & 8)
         camera->SetFollowVerticalDifferenceRangeOverride(m_lowest, m_highest);
     if (m_actions & 0x10)
@@ -2346,8 +3096,7 @@ void CLinkEventToChangeCamera::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__24CLinkEventToChangeCamera[23] = {
+const CProperty CLinkEventToChangeCamera::m_MemberProperties[] = {
     {"Do", 4, 44, 0},
     {"Wt", 13, 52, 0},
     {"Pri", 4, 48, 0},
@@ -2372,14 +3121,15 @@ extern const CProperty m_MemberProperties__24CLinkEventToChangeCamera[23] = {
     {"FV3MYO", 13, 128, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty m_MemberProperties__16CPortalLinkEvent[2] = {
+
+const CProperty CPortalLinkEvent::m_MemberProperties[] = {
     {"Do", 4, 44, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x800674D4 (396 bytes)
 void fn_800E6308(CPortal*, CActor*, float);
+
 void fn_800E77EC(CPortal*, CActor*);
 
 static inline CPortal* AsPortal(CActor* actor) {
@@ -2591,18 +3341,15 @@ void CLinkEventToChangeLevel::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const char lbl_8025F5AC[] = "LN";
-extern const CProperty m_MemberProperties__23CLinkEventToChangeLevel[7] = {
+const CProperty CLinkEventToChangeLevel::m_MemberProperties[] = {
     {"Do", 4, 44, 0},
-    {lbl_8025F5AC, 15, 48, 0},
+    {"LN", 15, 48, 0},
     {"EN", 15, 52, 0},
-    {lbl_8025D550, 4, 56, 0},
+    {"F", 4, 56, 0},
     {"Ty", 4, 60, 0},
     {"Su", 4, 64, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x8006827C (292 bytes)
 class CLevelFragment;
@@ -2638,26 +3385,123 @@ void CActorGroupLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__20CActorGroupLinkEvent[3] = {
-    {lbl_8025D5F4, 4, 44, 0},
+const CProperty CActorGroupLinkEvent::m_MemberProperties[] = {
+    {"A", 4, 44, 0},
     {"G", 15, 48, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025F66C[] = "Time warp";
-extern const CProperty m_MemberProperties__18CTimeWarpLinkEvent[4] = {
-    {lbl_8025DE5C, 13, 44, 0},
+
+inline int CLinkEventToNotify::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToChangePath::CLinkEventToChangePath() {
+    m_actions = 0;
+    m_node = 0;
+}
+
+inline CLinkEventToChangePath::~CLinkEventToChangePath() {}
+
+inline int CLinkEventToChangePath::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToChangeCamera::~CLinkEventToChangeCamera() {}
+
+inline int CLinkEventToChangeCamera::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CPortalLinkEvent::CPortalLinkEvent() {
+    m_actions = 0;
+}
+
+inline CPortalLinkEvent::~CPortalLinkEvent() {}
+
+inline int CPortalLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToChangeLevel::CLinkEventToChangeLevel() {
+    m_actions = 0;
+    m_options = 0;
+}
+
+inline CLinkEventToChangeLevel::~CLinkEventToChangeLevel() {}
+
+inline int CLinkEventToChangeLevel::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties)) {
+        result = 1;
+        if (parser == "LN")
+            _g_Game->ChangeToDataFileName(m_level);
+    } else {
+        result = CLinkEvent::ParseProperty(parser);
+    }
+    return result;
+}
+
+inline CActorGroupLinkEvent::CActorGroupLinkEvent() {
+    m_actions = 0;
+}
+
+inline CActorGroupLinkEvent::~CActorGroupLinkEvent() {}
+
+inline int CActorGroupLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CTimeWarpLinkEvent::CTimeWarpLinkEvent() {
+    m_duration = 0.0f;
+    m_change = 0.0f;
+    m_offset = 0.0f;
+}
+
+inline CTimeWarpLinkEvent::~CTimeWarpLinkEvent() {}
+
+inline void CTimeWarpLinkEvent::Apply(CActor*, CActor* source, CActor*) const {
+    _g_Game->NarrateLink(0, "Time warp");
+    source->m_level->ActivateTimeWarp(m_duration, m_change, m_offset);
+}
+
+const CProperty CTimeWarpLinkEvent::m_MemberProperties[] = {
+    {"D", 13, 44, 0},
     {"C", 13, 48, 0},
     {"O", 13, 52, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty m_MemberProperties__28CLinkEventToChangeController[4] = {
+
+const CProperty CLinkEventToChangeController::m_MemberProperties[] = {
     {"TAct", 14, 44, 0},
     {"PAct", 14, 48, 0},
     {"CNum", 4, 52, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x800683A0 (1008 bytes)
 static inline bool UsesOneController(const CActor* actor) {
@@ -2759,15 +3603,13 @@ void CLinkEventToChangeController::Apply(CActor*, CActor*, CActor* target) const
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__15CFocusLinkEvent[5] = {
-    {lbl_8025D5F4, 14, 44, 0},
-    {lbl_8025D550, 4, 48, 0},
+const CProperty CFocusLinkEvent::m_MemberProperties[] = {
+    {"A", 14, 44, 0},
+    {"F", 4, 48, 0},
     {"mt", 13, 52, 0},
     {"CN", 4, 56, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80068790 (1360 bytes)
 static inline bool UsesAnyController(const CActor* actor) {
@@ -2776,12 +3618,14 @@ static inline bool UsesAnyController(const CActor* actor) {
         uses = true;
     return uses;
 }
+
 static inline bool UsesControllersInUse(const CActor* actor) {
     bool uses = false;
     if (actor->m_joystick && actor->InUseJoysticksAreActive())
         uses = true;
     return uses;
 }
+
 static inline CWidget* AsWidget(CActor* actor) { return actor && IsWidget(actor) ? static_cast<CWidget*>(actor) : 0; }
 
 void CFocusLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
@@ -2920,17 +3764,16 @@ void CLinkEventToMove::Apply(CActor* actor, CActor* source, CActor* receiver) co
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__16CLinkEventToMove[2] = {
+const CProperty CLinkEventToMove::m_MemberProperties[] = {
     {"HP", 15, 88, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80068E1C (1636 bytes)
 extern "C" vector3 FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(const vector3& way, float time, float gravity); // the speed for an arc
 
 static inline CActor* FingeredBy(const CActor* actor) { return actor->m_associates.Get() ? actor->m_associates->m_fingered.Get() : 0; }
+
 static inline CActor* SelectActor(int which, const CLevel* level, CActor* itself, CActor* source, CActor* target) {
     CActor* actor;
     switch (which) {
@@ -2961,17 +3804,22 @@ static inline CActor* SelectActor(int which, const CLevel* level, CActor* itself
     }
     return actor;
 }
+
 static inline float Length(const vector3& v) { return x_sqrt__Ff(LengthSquared(v)); }
+
 static inline float HorizontalDistance(const vector3& a, const vector3& b) {
     vector3 way = a - b;
     return x_sqrt__Ff(way.x * way.x + way.z * way.z);
 }
+
 static inline vector3& EditVelocity(CActor* actor) {
     if (!actor->m_physics)
         actor->AddPhysics();
     return actor->m_physics->m_velocity;
 }
+
 static inline float GravityEffect(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_gravity : 0.0f; }
+
 static inline const vector3& Gravity(const CLevel* level) { return level->m_properties.m_gravity; }
 
 void CVelocityLinkEvent::Apply(CActor* actor, CActor* source, CActor* target) const {
@@ -3040,40 +3888,183 @@ void CVelocityLinkEvent::Apply(CActor* actor, CActor* source, CActor* target) co
     }
 }
 
-extern "C" {
-extern const char lbl_8025FA64[] = "Ac";
-extern const CProperty m_MemberProperties__18CVelocityLinkEvent[11] = {
-    {lbl_8025FA64, 14, 44, 0},
+const CProperty CVelocityLinkEvent::m_MemberProperties[] = {
+    {"Ac", 14, 44, 0},
     {"To", 14, 48, 0},
     {"P", 14, 52, 0},
-    {lbl_8025D5F8, 13, 56, 0},
-    {lbl_8025DE68, 13, 60, 0},
+    {"T", 13, 56, 0},
+    {"S", 13, 60, 0},
     {"ok", 14, 64, 0},
-    {lbl_8025D550, 4, 80, 0},
+    {"F", 4, 80, 0},
     {"X", 13, 68, 0},
     {"Y", 13, 72, 0},
     {"Z", 13, 76, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025FB30[] = "Turn";
-extern const CProperty m_MemberProperties__16CLinkEventToTurn[1] = {
+
+inline int CTimeWarpLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToChangeController::CLinkEventToChangeController() {
+    m_action = 0;
+    m_playerAction = 0;
+    m_controller = 0;
+}
+
+inline int CLinkEventToChangeController::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties)) {
+        result = 1;
+        if (m_controller > 8)
+            m_controller = -1;
+    } else {
+        result = CLinkEvent::ParseProperty(parser);
+    }
+    return result;
+}
+
+inline CFocusLinkEvent::CFocusLinkEvent() {
+    m_action = 0;
+    m_options = 0;
+    m_tolerance = 0.0f;
+    m_controller = 0;
+}
+
+inline int CFocusLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToMove::CLinkEventToMove() {}
+
+inline CLinkEventToMove::~CLinkEventToMove() {}
+
+inline int CLinkEventToMove::ParseProperty(CTextFileParser& parser) {
+    if (m_move.ParseProperty(parser)
+        || parser.GetProperty(this, m_MemberProperties))
+        return 1;
+    return CLinkEvent::ParseProperty(parser);
+}
+
+inline CVelocityLinkEvent::CVelocityLinkEvent() {
+    m_who = 0;
+    m_target = 0;
+    m_kind = 0;
+    m_time = 0.0f;
+    m_speed = 0.0f;
+    m_space = 0;
+    SetAll(m_offset, 0.0f);
+    m_options = 0;
+}
+
+inline CVelocityLinkEvent::~CVelocityLinkEvent() {}
+
+inline int CVelocityLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties)) {
+        result = 1;
+        if (parser == "Ac")
+            m_who++;
+    } else {
+        result = CLinkEvent::ParseProperty(parser);
+    }
+    return result;
+}
+
+inline CLinkEventToTurn::CLinkEventToTurn() {}
+
+inline CLinkEventToTurn::~CLinkEventToTurn() {}
+
+inline void CLinkEventToTurn::Apply(CActor* sender, CActor* source, CActor* target) const {
+    CActor* actor;
+    CActor* towards;
+    _g_Game->NarrateLink(target, "Turn");
+    m_turn.GetActors(actor, towards, sender, source, target);
+    if (actor) {
+        if (m_turn.m_time <= 0.0f) {
+            m_turn.Turn(*actor, towards);
+        } else {
+            CTurnBehaviour* behaviour = new CTurnBehaviour(m_turn, actor, towards);
+            actor->AddBehaviour(behaviour, 1);
+        }
+    }
+}
+
+const CProperty CLinkEventToTurn::m_MemberProperties[] = {
     {0, 0, 0, 0},
 };
-extern const char lbl_8025FB48[] = "Settings";
-extern const CProperty m_MemberProperties__24CPublicSettingsLinkEvent[3] = {
-    {lbl_8025E9D0, 14, 44, 0},
-    {lbl_8025E9D4, 14, 48, 0},
+
+inline int CLinkEventToTurn::ParseProperty(CTextFileParser& parser) {
+    if (m_turn.ParseProperty(parser)
+        || parser.GetProperty(this, m_MemberProperties))
+        return 1;
+    return CLinkEvent::ParseProperty(parser);
+}
+
+inline CPublicSettingsLinkEvent::CPublicSettingsLinkEvent() {}
+
+inline CPublicSettingsLinkEvent::~CPublicSettingsLinkEvent() {}
+
+inline void CPublicSettingsLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
+    unsigned int settings = target->m_settings;
+    _g_Game->NarrateLink(target, "Settings");
+    if (m_on)
+        settings |= m_on;
+    if (m_off)
+        settings &= ~m_off;
+    target->SetPublicSettings(settings);
+}
+
+const CProperty CPublicSettingsLinkEvent::m_MemberProperties[] = {
+    {"on", 14, 44, 0},
+    {"off", 14, 48, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty m_MemberProperties__18CMaterialLinkEvent[5] = {
+
+const CProperty CMaterialLinkEvent::m_MemberProperties[] = {
     {"MN", 15, 44, 0},
-    {lbl_8025D5F4, 4, 48, 0},
+    {"A", 4, 48, 0},
     {"Al", 13, 52, 0},
     {"fn", 4, 56, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025FBE0[] = "Material %s";
-extern const char lbl_8025FBEC[] = "Material change: '%s' not found";
+
+inline int CPublicSettingsLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CMaterialLinkEvent::CMaterialLinkEvent() {
+    m_actions = 0;
+    m_alpha = 0.0f;
+    m_frame = 0;
+}
+
+inline void CMaterialLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
+    _g_Game->NarrateLink(target, "Material %s", m_material.c_str());
+    int material = target->MaterialIndex(m_material.c_str());
+    if (material < 0) {
+        _g_Game->LogWarning("Material change: '%s' not found", m_material.c_str());
+        return;
+    }
+    if (m_actions & 1)
+        target->SetMaterialVisibility(material, m_alpha);
+    if (m_actions & 2)
+        target->SetMaterialPlayAndHoldAtFrame(material, m_frame);
 }
 
 // 0x80069480 (276 bytes)
@@ -3106,18 +4097,17 @@ void CLinkEventToChangeFog::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty lbl_8025FC10[2] = {
-    {lbl_8025D5F4, 4, 44, 0},
+const CProperty CLinkEventToChangeFog::m_MemberProperties[] = {
+    {"A", 4, 44, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty m_MemberProperties__24CLinkEventToProcessSound[4] = {
+
+const CProperty CLinkEventToProcessSound::m_MemberProperties[] = {
     {"C", 4, 44, 0},
-    {lbl_8025DDEC, 13, 48, 0},
+    {"V", 13, 48, 0},
     {"Fnc", 1, 52, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x80069594 (372 bytes)
 void CLinkEventToProcessSound::Apply(CActor*, CActor*, CActor* target) const {
@@ -3149,14 +4139,61 @@ void CLinkEventToProcessSound::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__33CLinkEventToChangeSoundProperties[4] = {
+const CProperty CLinkEventToChangeSoundProperties::m_MemberProperties[] = {
     {"Id", 4, 44, 0},
     {"Vr", 4, 48, 0},
     {"Vl", 4, 52, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025FCC0[] = "Cound not Change sound property: ID=%d; Var=%d; Val=%d (return code = %d)";
+
+inline int CMaterialLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToChangeFog::CLinkEventToChangeFog() {
+    m_changes = 0;
+}
+
+inline int CLinkEventToChangeFog::ParseProperty(CTextFileParser& parser) {
+    if (parser.GetProperty(this, m_MemberProperties)
+        || m_fog.ParseProperty(parser))
+        return 1;
+    return CLinkEvent::ParseProperty(parser);
+}
+
+inline CLinkEventToProcessSound::CLinkEventToProcessSound() {
+    m_categories = 2;
+    m_volume.m_value = 0.0f;
+    m_volume.m_channel = 0;
+}
+
+inline int CLinkEventToProcessSound::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToChangeSoundProperties::CLinkEventToChangeSoundProperties() {
+    m_soundId = 0;
+    m_variable = 0;
+    m_value = 0;
+}
+
+inline void CLinkEventToChangeSoundProperties::Apply(CActor*, CActor*, CActor*) const {
+    void* instance = AAA_GetDefaultAudioInstance(m_soundId);
+    if (instance) {
+        int code = AAA_SetInstanceVariance(instance, m_variable, m_value);
+        if (code < 0)
+            _g_Game->LogWarning("Cound not Change sound property: ID=%d; Var=%d; Val=%d (return code = %d)", m_soundId, m_variable, m_value, code);
+    }
 }
 
 // 0x80069708 (348 bytes)
@@ -3204,24 +4241,55 @@ void CLinkEventToChangeKeySequence::Apply(CActor* source, CActor*, CActor* targe
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__29CLinkEventToChangeKeySequence[3] = {
-    {lbl_8025D5F4, 4, 44, 0},
-    {lbl_8025DE68, 15, 48, 0},
+const CProperty CLinkEventToChangeKeySequence::m_MemberProperties[] = {
+    {"A", 4, 44, 0},
+    {"S", 15, 48, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty m_MemberProperties__33CLinkEventRegisterToSpringManager[4] = {
+
+const CProperty CLinkEventRegisterToSpringManager::m_MemberProperties[] = {
     {"Id", 1, 44, 0},
     {"Mass", 13, 48, 0},
     {"Damping", 13, 52, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025FDE0[] = "Spring manager";
+
+inline int CLinkEventToChangeSoundProperties::ParseProperty(CTextFileParser& parser) {
+    int result = parser.GetProperty(this, m_MemberProperties);
+    if (!result)
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventToChangeKeySequence::CLinkEventToChangeKeySequence() {
+    m_changes = 0;
+}
+
+inline int CLinkEventToChangeKeySequence::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLinkEventRegisterToSpringManager::CLinkEventRegisterToSpringManager() {
+    m_mass = 1.0f;
+    m_damping = 0.4f;
+    m_springId = 0;
+}
+
+inline void CLinkEventRegisterToSpringManager::Apply(CActor*, CActor* source, CActor* target) const {
+    _g_Game->NarrateLink(target, "Spring manager");
+    CSpringManager::RegisterActor(target, source, m_springId, m_damping, m_mass);
 }
 
 // 0x80069864 (360 bytes)
 extern CStreamingVideoManager* g_pStreamingVideoManager;
+
 void fn_80084508(CStreamingVideoManager*);
+
 void fn_80084544(CStreamingVideoManager*);
 
 // CVideoStreamLinkEvent::Apply
@@ -3255,15 +4323,13 @@ void CVideoStreamLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__21CVideoStreamLinkEvent[5] = {
-    {lbl_8025D5F4, 14, 44, 0},
+const CProperty CVideoStreamLinkEvent::m_MemberProperties[] = {
+    {"A", 14, 44, 0},
     {"VN", 15, 48, 0},
-    {lbl_8025DDEC, 13, 52, 0},
+    {"V", 13, 52, 0},
     {"Fnc", 1, 56, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x800699CC (368 bytes)
 
@@ -3314,28 +4380,23 @@ void CCalculatorLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     calculator->Calculate(m_calculation, input);
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__20CCalculatorLinkEvent[4] = {
+const CProperty CCalculatorLinkEvent::m_MemberProperties[] = {
     {"x", 14, 52, 0},
     {"co", 4, 64, 0},
     {"ch", 14, 68, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025FEF4[] = "Cannot compile calculation: %s";
-extern const char lbl_8025FF14[] = "hf";
-extern const char lbl_8025FF18[] = "hi";
-}
 
 // 0x80069B3C (288 bytes)
 int CCalculatorLinkEvent::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, m_MemberProperties__20CCalculatorLinkEvent)) {
+    if (parser.GetProperty(this, CCalculatorLinkEvent::m_MemberProperties)) {
         parsed = 1;
-    } else if (parser == lbl_8025D550x) {
+    } else if (parser == "F") {
         if (!m_calculation.AddOpcodesAndConstants(parser.Value())) {
-            _g_Game->LogWarning(lbl_8025FEF4x, parser.Value());
+            _g_Game->LogWarning("Cannot compile calculation: %s", parser.Value());
         }
-    } else if (m_item.ParseProperty(parser, lbl_8025FF14x, lbl_8025FF18x)) {
+    } else if (m_item.ParseProperty(parser, "hf", "hi")) {
         parsed = 1;
     } else {
         parsed = CLinkEvent::ParseProperty(parser);
@@ -3401,8 +4462,7 @@ void CWidgetLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__16CWidgetLinkEvent[6] = {
+const CProperty CWidgetLinkEvent::m_MemberProperties[] = {
     {"w_t", 15, 44, 0},
     {"w_bm", 15, 84, 0},
     {"w_fsx", 13, 56, 0},
@@ -3410,9 +4470,6 @@ extern const CProperty m_MemberProperties__16CWidgetLinkEvent[6] = {
     {"w_ba", 13, 68, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_8025FFF4[] = "w_tmf";
-extern const char lbl_8025FFFC[] = "w_tmn";
-}
 
 // 0x80069FCC (820 bytes)
 static inline void ReadColor(CTextFileParser& parser, color& value) {
@@ -3425,11 +4482,11 @@ static inline void ReadColor(CTextFileParser& parser, color& value) {
 // CWidgetLinkEvent::ParseProperty
 int CWidgetLinkEvent::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, m_MemberProperties__16CWidgetLinkEvent)) {
+    if (parser.GetProperty(this, m_MemberProperties)) {
         parsed = 1;
         if (parser == "w_t")
             CTextId::TranslateEscapeSequences(m_text);
-    } else if (m_textId.ParseProperty(parser, lbl_8025FFF4x, lbl_8025FFFCx)) {
+    } else if (m_textId.ParseProperty(parser, "w_tmf", "w_tmn")) {
         parsed = 1;
     } else if (parser == "w_fon") {
         m_font = _g_Game->m_fonts->Add(parser.Value());
@@ -3452,17 +4509,6 @@ int CWidgetLinkEvent::ParseProperty(CTextFileParser& parser) {
     return parsed;
 }
 
-// 0x8006A300 (892 bytes)
-// What the callback needs.
-struct MemoryUnitCall {
-    CLevel* level;
-    int action;
-
-    MemoryUnitCall() {
-        level = 0;
-        action = 0;
-    }
-};
 void CMemoryUnitLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     if (_g_Game->m_memoryUnits->m_isReady) {
         int unit = 0;
@@ -3515,22 +4561,6 @@ struct MemoryUnitMessage {
     int action;
     int error;
 };
-void __pp__Q210CActorTree18CConstDeepIteratorFv(CActor**);
-
-// Walks over all actors of a level, children included.
-struct ConstDeepIterator {
-    CActor* actor;
-
-    ConstDeepIterator(const CActorTree* actors) : actor(FirstOf(actors->m_actors)) {}
-    bool HasMore() const {
-        bool more = true;
-        if (!actor)
-            more = false;
-        return more;
-    }
-    void operator++() { __pp__Q210CActorTree18CConstDeepIteratorFv(&actor); }
-    CActor* operator->() const { return actor; }
-};
 
 void CMemoryUnitLinkEvent::MemoryUnitCallback(CMemoryUnitData& request, const void* context) {
     MemoryUnitCall* call = static_cast<MemoryUnitCall*>(const_cast<void*>(context));
@@ -3577,21 +4607,93 @@ void CMemoryUnitLinkEvent::MemoryUnitCallback(CMemoryUnitData& request, const vo
     delete call;
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__20CMemoryUnitLinkEvent[5] = {
+const CProperty CMemoryUnitLinkEvent::m_MemberProperties[] = {
     {"U", 4, 44, 0},
-    {lbl_8025D5F4, 4, 48, 0},
-    {lbl_8025DDEC, 4, 52, 0},
+    {"A", 4, 48, 0},
+    {"V", 4, 52, 0},
     {"FNam", 15, 64, 0},
     {0, 0, 0, 0},
 };
-extern const char lbl_802600A4[] = "Target of widget substitution event was not a widget";
-extern const char lbl_802600DC[] = "Widget substitution";
-extern const CProperty lbl_802600F0[2] = {
-    {lbl_8025D5F4, 4, 44, 0},
+
+inline int CLinkEventRegisterToSpringManager::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CVideoStreamLinkEvent::CVideoStreamLinkEvent() {
+    m_action = 0;
+    m_volume.m_value = 1.0f;
+    m_volume.m_channel = 0;
+}
+
+inline int CVideoStreamLinkEvent::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CCalculatorLinkEvent::CCalculatorLinkEvent() {
+    m_input = 0;
+    m_counter = 0;
+    m_channel = 0;
+}
+
+inline CMemoryUnitLinkEvent::CMemoryUnitLinkEvent() {
+    m_source = 0;
+    m_action = 0;
+    m_unit = 0;
+}
+
+inline void CMemoryUnitLinkEvent::SetActions(int action, const char* fileName) {
+    m_action = action;
+    m_fileName = fileName;
+}
+
+// Forgets the action of the memory unit that is still running when the level that asked for it goes away
+inline void CMemoryUnitLinkEvent::RemoveMemoryUnitCallbacks(CLevel* level) {
+    CMemoryUnitManager* units = _g_Game->m_memoryUnits;
+    if (units->m_context && *units->m_context == level) units->m_isPending = 0;
+}
+
+inline int CMemoryUnitLinkEvent::ParseProperty(CTextFileParser& parser) {
+    if (parser.GetProperty(this, m_MemberProperties)
+        || m_item.ParseProperty(parser, "hf", "hi"))
+        return 1;
+    return CLinkEvent::ParseProperty(parser);
+}
+
+inline CWidgetSubstitutionLinkEvent::CWidgetSubstitutionLinkEvent() {
+    m_actions = 0;
+}
+
+inline void CWidgetSubstitutionLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
+    CWidget* widget = target && IsAWidget(target) ? static_cast<CWidget*>(target) : 0;
+    if (!widget) {
+        _g_Game->LogWarning("Target of widget substitution event was not a widget");
+        return;
+    }
+    _g_Game->NarrateLink(target, "Widget substitution");
+    if (m_actions & 2)
+        widget->ClearSubstitutions();
+    if (m_actions & 1) {
+        CTextSubstitution* copy = new CTextSubstitution(m_substitution);
+        widget->AddTextSubstitution(copy);
+    }
+}
+
+const CProperty CWidgetSubstitutionLinkEvent::m_MemberProperties[] = {
+    {"A", 4, 44, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty m_MemberProperties__25CLinkEventLightningStrike[16] = {
+
+const CProperty CLinkEventLightningStrike::m_MemberProperties[] = {
     {"shpn", 15, 44, 0},
     {"thpn", 15, 48, 0},
     {"pfn", 15, 52, 0},
@@ -3609,7 +4711,6 @@ extern const CProperty m_MemberProperties__25CLinkEventLightningStrike[16] = {
     {"turnon", 8, 100, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x8006A884 (524 bytes)
 void CLinkEventLightningStrike::Apply(CActor*, CActor* source, CActor* target) const {
@@ -3656,14 +4757,59 @@ void CLinkEventLightningStrike::Apply(CActor*, CActor* source, CActor* target) c
     }
 }
 
-extern "C" {
-extern const char lbl_80260290[] = "Language: %s";
-extern const CProperty m_MemberProperties__18CLanguageLinkEvent[3] = {
-    {lbl_8025D5F4, 4, 44, 0},
-    {lbl_8025EE44, 14, 48, 0},
+inline int CWidgetSubstitutionLinkEvent::ParseProperty(CTextFileParser& parser) {
+    if (parser.GetProperty(this, m_MemberProperties)
+        || m_substitution.ParseProperty(parser))
+        return 1;
+    return CLinkEvent::ParseProperty(parser);
+}
+
+inline CLinkEvent* CLinkEventLightningStrike::Make() { return new CLinkEventLightningStrike; }
+
+inline CLinkEventLightningStrike::CLinkEventLightningStrike() {
+    m_waveHeight = lbl_80268ACC;
+    m_spread = lbl_80268AD0;
+    m_length = lbl_80268AD4;
+    m_lengthSpread = lbl_80268AD8;
+    m_minimumSteps = lbl_80268ADC;
+    m_lifetime = -1;
+    m_minimumLifetime = lbl_80268AE0;
+    m_maximumLifetime = lbl_80268AE4;
+    m_minimumNodes = lbl_80268AE8;
+    m_maximumNodes = lbl_80268AEC;
+    m_hasBranches = 0;
+    m_starts = 1;
+}
+
+inline int CLinkEventLightningStrike::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, m_MemberProperties))
+        result = 1;
+    else
+        result = CLinkEvent::ParseProperty(parser);
+    return result;
+}
+
+inline CLanguageLinkEvent::CLanguageLinkEvent() {
+    m_actions = 0;
+    m_language = 0;
+}
+
+inline CLanguageLinkEvent::~CLanguageLinkEvent() {}
+
+inline void CLanguageLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
+    CGame* game = _g_Game;
+    if ((m_actions & 1) && m_language) {
+        game->NarrateLink(target, "Language: %s", Languages::Info(Languages::LanguageType(m_language))->m_name);
+        game->SetLanguage(m_language);
+    }
+}
+
+const CProperty CLanguageLinkEvent::m_MemberProperties[] = {
+    {"A", 4, 44, 0},
+    {"L", 14, 48, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x8006AA90 (312 bytes)
 void CInstanceValueLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
@@ -3691,33 +4837,31 @@ void CInstanceValueLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
-extern "C" {
-extern const CProperty m_MemberProperties__23CInstanceValueLinkEvent[3] = {
-    {lbl_8025D5F4, 14, 44, 0},
-    {lbl_8025DDEC, 4, 48, 0},
+const CProperty CInstanceValueLinkEvent::m_MemberProperties[] = {
+    {"A", 14, 44, 0},
+    {"V", 4, 48, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty m_MemberProperties__24CLinkEventToSetSoundMode[4] = {
-    {lbl_8025DE64, 4, 44, 0},
+
+const CProperty CLinkEventToSetSoundMode::m_MemberProperties[] = {
+    {"M", 4, 44, 0},
     {"Fnc", 1, 48, 0},
     {"HpA", 8, 52, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty m_MemberProperties__25CLinkEventMorphExpression[3] = {
-    {lbl_8025DDE8, 15, 48, 0},
-    {lbl_8025DE64, 13, 60, 0},
+
+const CProperty CLinkEventMorphExpression::m_MemberProperties[] = {
+    {"N", 15, 48, 0},
+    {"M", 13, 60, 0},
     {0, 0, 0, 0},
 };
-}
 
 // 0x8006ABC8 (508 bytes)
-extern const char lbl_8025D5F4[];
-extern const char lbl_8025DE68[];
 
 // CMorphLinkEvent::ParseProperty
 int CLinkEventMorphExpression::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, m_MemberProperties__25CLinkEventMorphExpression)) {
+    if (parser.GetProperty(this, CLinkEventMorphExpression::m_MemberProperties)) {
         parsed = 1;
     } else {
         int mode = 0;
@@ -3744,9 +4888,9 @@ int CLinkEventMorphExpression::ParseProperty(CTextFileParser& parser) {
                 break;
             }
             parsed = 1;
-        } else if (parser.Get(lbl_8025D5F4x, &frames)) {
+        } else if (parser.Get("A", &frames)) {
             m_morph.m_times[0] = frames;
-        } else if (parser.Get(lbl_8025DE68x, &frames)) {
+        } else if (parser.Get("S", &frames)) {
             m_morph.m_times[1] = frames;
         } else if (parser.Get("R", &frames)) {
             m_morph.m_times[2] = frames;
@@ -3793,1367 +4937,21 @@ void CLinkEventMorphExpression::Apply(CActor*, CActor*, CActor* target) const {
     }
 }
 
+const CProperty CTextLinkEvent::m_MemberProperties[] = {
+    {"A", 4, 44, 0}, {0, 0, 0, 0},
+};
+
+const CProperty CFollowingParticlesLinkEvent::m_MemberProperties[] = {
+    {"A", 14, 44, 0}, {0, 0, 0, 0},
+};
+
 extern "C" {
-extern const CProperty lbl_80260624[] = {
-    {lbl_8025D5F4, 4, 44, 0}, {0, 0, 0, 0},
-};
-extern const CProperty lbl_80260644[] = {
-    {lbl_8025D5F4, 14, 44, 0}, {0, 0, 0, 0},
-};
 extern const char lbl_80260664[] = "Blocking on an async load for CRC=%x.\n";  // of the shared header x_debug.hpp
-}
-
-// The functions below were written in the classes. The compiler puts such functions behind the static initializer.
-CActor::CTotalCount CLinkEventToPlaySound::m_TotalSoundEvents;
-
-inline float LargerOf(const float& a, const float& b) { return a >= b ? a : b; }
-
-inline void SetLimits(CShadowManager* shadows, float upper, float lower) {
-    shadows->m_upperLimit = upper;
-    shadows->m_lowerLimit = lower;
-}
-
-inline bool HasMode(const CActor* actor) {
-    bool has = true;
-    if (!actor->m_mode.Get())
-        has = false;
-    return has;
-}
-
-inline bool IsModeLocked(const CActor* actor) {
-    bool locked = false;
-    if (HasMode(actor) && actor->m_mode->m_isLocked)
-        locked = true;
-    return locked;
-}
-
-inline bool CanMerge(const CActor* actor) {
-    bool can = true;
-    if (!(actor->m_kinds & 0x80))
-        can = false;
-    return can;
-}
-
-inline const char* TextOrNull(const x_std::string& text) {
-    if (text.length() == 0) return 0;
-    return text.c_str();
-}
-
-inline bool IsAWidget(CActor* actor) {
-    const CActor::dynamic_cast_info_type* type = actor->dynamic_cast_info();
-    const CActor::dynamic_cast_info_type* wanted = &CWidget::m_dynamic_cast_info;
-    return wanted == type || (type && CActor::dynamic_cast_type_is_in_hierarchy(wanted, type->m_parent));
-}
-
-#pragma implementation
-#pragma interface
-
-inline CLinkEvent* CLinkEventToDestroy::Make() { return new CLinkEventToDestroy; }
-inline CLinkEvent* CLinkEventToIntroduce::Make() { return new CLinkEventToIntroduce; }
-inline CLinkEvent* CTextLinkEvent::Make() { return new CTextLinkEvent; }
-inline CLinkEvent* CTimerLinkEvent::Make() { return new CTimerLinkEvent; }
-inline CLinkEvent* CLinkEventToReset::Make() { return new CLinkEventToReset; }
-inline CLinkEvent* CLinkEventToPlayAnimation::Make() { return new CLinkEventToPlayAnimation(-1); }
-inline CLinkEvent* CLinkEventToPlaySound::Make() { return new CLinkEventToPlaySound; }
-inline CLinkEvent* CLinkEventToChangeMode::Make() { return new CLinkEventToChangeMode; }
-inline CLinkEvent* CLinkEventToTriggerName::Make() { return new CLinkEventToTriggerName; }
-inline CLinkEvent* CLinkEventToSetShadowParameters::Make() { return new CLinkEventToSetShadowParameters; }
-inline CLinkEvent* CLinkEventToDisplayMessage::Make() { return new CLinkEventToDisplayMessage; }
-inline CLinkEvent* CLinkEventToChangeMesh::Make() { return new CLinkEventToChangeMesh(0); }
-inline CLinkEvent* CLinkEventToChangeCounter::Make() { return new CLinkEventToChangeCounter; }
-inline CLinkEvent* CInstanceValueLinkEvent::Make() { return new CInstanceValueLinkEvent; }
-inline CLinkEvent* CLinkEventToChangeTimeOfDay::Make() { return new CLinkEventToChangeTimeOfDay; }
-inline CLinkEvent* CLinkEventToMerge::Make() { return new CLinkEventToMerge; }
-inline CLinkEvent* CLinkEventToConnectChannels::Make() { return new CLinkEventToConnectChannels; }
-inline CLinkEvent* CLinkEventToDisconnectChannels::Make() { return new CLinkEventToDisconnectChannels; }
-inline CLinkEvent* CLinkEventToAttach::Make() { return new CLinkEventToAttach; }
-inline CLinkEvent* CLinkEventToChangeChannel::Make() { return new CLinkEventToChangeChannel; }
-inline CLinkEvent* CLinkEventToSpawnActor::Make() { return new CLinkEventToSpawnActor; }
-inline CLinkEvent* CLinkEventToSpawnParticle::Make() { return new CLinkEventToSpawnParticle; }
-inline CLinkEvent* CLinkEventToBounceParticle::Make() { return new CLinkEventToBounceParticle; }
-inline CLinkEvent* CLinkEventToShakeScreen::Make() { return new CLinkEventToShakeScreen; }
-inline CLinkEvent* CLinkEventToRumble::Make() { return new CLinkEventToRumble; }
-inline CLinkEvent* CLinkEventToActivateRumbles::Make() { return new CLinkEventToActivateRumbles; }
-inline CLinkEvent* CLinkEventToDamage::Make() { return new CLinkEventToDamage; }
-inline CLinkEvent* CLinkEventToFlashScreen::Make() { return new CLinkEventToFlashScreen; }
-inline CLinkEvent* CLinkEventToForceImpulse::Make() { return new CLinkEventToForceImpulse; }
-inline CLinkEvent* CLinkEventToSetHotPoint::Make() { return new CLinkEventToSetHotPoint; }
-inline CLinkEvent* CLinkEventToChangeTexture::Make() { return new CLinkEventToChangeTexture; }
-inline CLinkEvent* CCopyHistoryLinkEvent::Make() { return new CCopyHistoryLinkEvent; }
-inline CLinkEvent* CLinkEventToGotoAnimationFrame::Make() { return new CLinkEventToGotoAnimationFrame; }
-inline CLinkEvent* CPerformanceGroupLinkEvent::Make() { return new CPerformanceGroupLinkEvent; }
-inline CLinkEvent* CLinkEventToFinger::Make() { return new CLinkEventToFinger; }
-inline CLinkEvent* CLinkEventToNotify::Make() { return new CLinkEventToNotify; }
-inline CLinkEvent* CLinkEventToChangePath::Make() { return new CLinkEventToChangePath; }
-inline CLinkEvent* CLinkEventToChangeCamera::Make() { return new CLinkEventToChangeCamera; }
-inline CLinkEvent* CPortalLinkEvent::Make() { return new CPortalLinkEvent; }
-inline CLinkEvent* CLinkEventToChangeLevel::Make() { return new CLinkEventToChangeLevel; }
-inline CLinkEvent* CActorGroupLinkEvent::Make() { return new CActorGroupLinkEvent; }
-inline CLinkEvent* CTimeWarpLinkEvent::Make() { return new CTimeWarpLinkEvent; }
-inline CLinkEvent* CLinkEventToChangeController::Make() { return new CLinkEventToChangeController; }
-inline CLinkEvent* CFocusLinkEvent::Make() { return new CFocusLinkEvent; }
-inline CLinkEvent* CLinkEventToMove::Make() { return new CLinkEventToMove; }
-inline CLinkEvent* CLinkEventToTurn::Make() { return new CLinkEventToTurn; }
-inline CLinkEvent* CPublicSettingsLinkEvent::Make() { return new CPublicSettingsLinkEvent; }
-inline CLinkEvent* CMaterialLinkEvent::Make() { return new CMaterialLinkEvent; }
-inline CLinkEvent* CLinkEventToChangeFog::Make() { return new CLinkEventToChangeFog; }
-inline CLinkEvent* CLinkEventToProcessSound::Make() { return new CLinkEventToProcessSound; }
-inline CLinkEvent* CLinkEventToChangeSoundProperties::Make() { return new CLinkEventToChangeSoundProperties; }
-inline CLinkEvent* CLinkEventToChangeKeySequence::Make() { return new CLinkEventToChangeKeySequence; }
-inline CLinkEvent* CLinkEventRegisterToSpringManager::Make() { return new CLinkEventRegisterToSpringManager; }
-inline CLinkEvent* CVideoStreamLinkEvent::Make() { return new CVideoStreamLinkEvent; }
-inline CLinkEvent* CCalculatorLinkEvent::Make() { return new CCalculatorLinkEvent; }
-inline CLinkEvent* CVelocityLinkEvent::Make() { return new CVelocityLinkEvent; }
-inline CLinkEvent* CWidgetLinkEvent::Make() { return new CWidgetLinkEvent; }
-inline CLinkEvent* CWidgetSubstitutionLinkEvent::Make() { return new CWidgetSubstitutionLinkEvent; }
-inline CLinkEvent* CMemoryUnitLinkEvent::Make() { return new CMemoryUnitLinkEvent; }
-inline CLinkEvent* CLanguageLinkEvent::Make() { return new CLanguageLinkEvent; }
-inline CLinkEvent* CLinkEventToSetSoundMode::Make() { return new CLinkEventToSetSoundMode; }
-inline CLinkEvent* CLinkEventMorphExpression::Make() { return new CLinkEventMorphExpression; }
-inline CLinkEvent* CFollowingParticlesLinkEvent::Make() { return new CFollowingParticlesLinkEvent; }
-
-inline CLinkEventToCallFunction::CLinkEventToCallFunction(ActorCall call) {
-    ClearCalls();
-    m_call = call;
-}
-
-inline CLinkEventToCallFunction::CLinkEventToCallFunction(ActorCallWithValue call) {
-    ClearCalls();
-    m_callWithValue = call;
-}
-
-inline void CLinkEventToCallFunction::ClearCalls() {
-    m_call = 0;
-    m_callWithValue = 0;
-}
-
-inline int CLinkEventToCallFunction::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__24CLinkEventToCallFunction))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline void CLinkEventToCallFunction::Apply(CActor*, CActor*, CActor* target) const {
-    if (m_call != 0) (target->*m_call)();
-    if (m_callWithValue != 0) (target->*m_callWithValue)(m_value);
-}
-
-inline void CLinkEventToDestroy::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025D574x);
-    if (HasAny(target->m_kinds, 0x4000))
-        _g_Game->LogWarning(lbl_8025D57Cx, target->m_name);
-    else
-        target->End();
-}
-
-inline void CLinkEventToDestroy::Apply(CParticle* particle) const {
-    if (m_flags & 1)
-        particle->SetIsAlive(0);
-    else
-        particle->KillButWaitForChildren();
-}
-
-inline void CLinkEventToIntroduce::Apply(CActor*, CActor* source, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025D5C0x, source->m_name);
-    source->SendMessageTo(target, 2, 0, 0);
-}
-
-inline CLinkEventToStartOrStopTimer::CLinkEventToStartOrStopTimer(int starts) {
-    m_starts = starts;
-    m_seconds = 0.0f;
-}
-
-inline void CLinkEventToStartOrStopTimer::Apply(CActor*, CActor*, CActor* target) const {
-    float seconds = 0.0f;
-    if (m_starts) {
-        _g_Game->NarrateLink(target, lbl_8025D5D4x, m_seconds);
-        seconds = LargerOf(m_seconds, 0.0001f);
-    } else {
-        _g_Game->NarrateLink(target, lbl_8025D5E8x);
-    }
-    target->SetTimer(seconds);
-}
-
-inline int CLinkEventToStartOrStopTimer::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (CLinkEvent::ParseProperty(parser)) {
-        result = 1;
-        // The base class reads the time as the delay of the event.
-        if (delay != 0.0f) {
-            m_seconds = delay;
-            delay = 0.0f;
-        }
-    }
-    return result;
-}
-
-inline CTimerLinkEvent::CTimerLinkEvent() {
-    m_action = kSet;
-    m_seconds = 0.0f;
-}
-
-inline int CTimerLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__15CTimerLinkEvent))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToActivate::CLinkEventToActivate(int isActive) {
-    m_isActive = isActive;
-    m_seconds = 0.0f;
-    m_continuesPending = 0;
-}
-
-inline int CLinkEventToActivate::ParseProperty(CTextFileParser& parser) {
-    int result;
-    if (parser.GetProperty(this, m_MemberProperties__20CLinkEventToActivate)) {
-        result = 1;
-        if (parser == lbl_8025D550x && m_continuesPending) _g_Game->LogWarning(lbl_8025D6E4x);
-    } else {
-        result = CLinkEvent::ParseProperty(parser);
-    }
-    return result;
-}
-
-inline void CLinkEventToActivate::Apply(CActor*, CActor*, CActor* target) const {
-    if (m_isActive) {
-        _g_Game->NarrateLink(target, lbl_8025D738x);
-        target->SetActive(1);
-    } else {
-        _g_Game->NarrateLink(target, lbl_8025D740x);
-        if (m_seconds > 0.0f)
-            target->SetHideTime(m_seconds);
-        else
-            target->SetHideTime(-1.0f);
-    }
-}
-
-inline CLinkEventToChangeVisibility::CLinkEventToChangeVisibility(int isVisible) { m_isVisible = isVisible; }
-
-inline void CLinkEventToChangeVisibility::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, m_isVisible ? lbl_8025D748x : lbl_8025D754x);
-    target->SetRendered(m_isVisible);
-}
-
-inline CLinkEventToChangeCollision::CLinkEventToChangeCollision(int collides) { m_collides = collides; }
-
-inline void CLinkEventToChangeCollision::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, m_collides ? lbl_8025D760x : lbl_8025D770x);
-    target->SetCollides(m_collides);
-}
-
-inline CLinkEventToTurnOnOrOff::CLinkEventToTurnOnOrOff(int isOn) { m_isOn = isOn; }
-
-inline void CLinkEventToTurnOnOrOff::Apply(CActor*, CActor*, CActor* target) const {
-    if (m_isOn) {
-        _g_Game->NarrateLink(target, lbl_8025D780x);
-        target->TurnOn();
-    } else {
-        _g_Game->NarrateLink(target, lbl_8025D784x);
-        target->TurnOff();
-    }
-}
-
-inline CLinkEventToReset::CLinkEventToReset() {}
-
-inline void CLinkEventToReset::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025D788x);
-    target->Reset();
-}
-
-inline CLinkEventToPlayAnimation::CLinkEventToPlayAnimation(int animation) { m_animation = animation; }
-
-inline void CLinkEventToPlayAnimation::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025D790x, m_animation);
-    target->SetAnimation(m_animation, 1.0f, Anim::kDefaultPlayMode, CMesh::kDefaultBlend, 0.0f, 0, 0);
-}
-
-inline int CLinkEventToPlayAnimation::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.Get(lbl_8025D7A4x, &m_animation))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToPlaySound::~CLinkEventToPlaySound() { --m_TotalSoundEvents.m_count; }
-
-inline CLinkEventToChangeMode::CLinkEventToChangeMode() {
-    m_who = 0;
-    m_usesParent = 0;
-    m_defaultMode = lbl_8025D4E0x;
-}
-
-inline int CLinkEventToChangeMode::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__22CLinkEventToChangeMode))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToTriggerName::CLinkEventToTriggerName() {}
-
-inline void CLinkEventToTriggerName::Apply(CActor*, CActor* source, CActor* target) const {
-    const char* name = m_name.c_str();
-    _g_Game->NarrateLink(target, lbl_8025DB18x, name);
-    target->HandleCause(6, source, name);
-}
-
-inline int CLinkEventToTriggerName::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, lbl_8025DB2C))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToSetShadowParameters::CLinkEventToSetShadowParameters() {
-    m_action = 0;
-    m_upperLimit = 0.0f;
-    m_lowerLimit = 0.0f;
-}
-
-// CLinkEventToSetShadowParameters::Apply
-
-inline void CLinkEventToSetShadowParameters::Apply(CActor*, CActor*, CActor* target) const {
-    CShadowManager* shadows = _g_pMaterialManager->m_shadows;
-    if (!shadows)
-        return;
-    switch (m_action) {
-    case 0:
-        SetLimits(shadows, m_upperLimit, m_lowerLimit);
-        _g_Game->NarrateLink(target, lbl_8025DB4Cx);
-        break;
-    case 1:
-        shadows->ResetLimits();
-        _g_Game->NarrateLink(target, lbl_8025DB60x);
-        break;
-    case 2:
-        Rendering__13DebugSettings.m_showsShadows = 1;
-        _g_Game->NarrateLink(target, lbl_8025DB74x);
-        break;
-    case 3:
-        Rendering__13DebugSettings.m_showsShadows = 0;
-        _g_Game->NarrateLink(target, lbl_8025DB80x);
-        break;
-    }
-}
-
-inline int CLinkEventToSetShadowParameters::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__31CLinkEventToSetShadowParameters))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToDisplayMessage::CLinkEventToDisplayMessage() {
-    m_time = 5.0f;
-    m_scale = 1.0f;
-    m_screenX = 0.0f;
-    m_screenY = 0.0f;
-    m_horizontal = 0;
-    m_vertical = 0;
-}
-
-inline void CLinkEventToDisplayMessage::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025DBD4x, m_time, m_text.c_str());
-    CLevel* level = target->m_level;
-    level->SpawnActor(new CTextMessage(m_text.c_str(), m_time, m_scale, m_font, m_horizontal,
-                    m_screenX, m_screenY, m_vertical), 0);
-}
-
-inline void CLinkEventToDisplayMessage::Apply(CParticle* particle) const {
-    _g_Game->NarrateLink(0, lbl_8025DBF8x, m_time, m_text.c_str());
-    CLevel* level = particle->Level();
-    level->SpawnActor(new CTextMessage(m_text.c_str(), m_time, m_scale, m_font, m_horizontal, m_screenX, m_screenY, m_vertical), 0);
-}
-
-inline int CLinkEventToDisplayMessage::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__26CLinkEventToDisplayMessage)) {
-        result = 1;
-    } else {
-        if (parser == lbl_8025DCDCx) {
-            result = 1;
-            CFonts* fonts = _g_Game->m_fonts;
-            m_font = fonts->Add(parser.Value());
-        } else {
-            result = CLinkEvent::ParseProperty(parser);
-        }
-    }
-    return result;
-}
-
-inline CLinkEventToChangeMesh::CLinkEventToChangeMesh(const char* fileName) {
-    m_fileName = fileName;
-}
-
-// CLinkEventToChangeMesh::Apply
-
-inline void CLinkEventToChangeMesh::Apply(CActor*, CActor*, CActor* target) const {
-    if (!IsModeLocked(target)) {
-        _g_Game->NarrateLink(target, lbl_8025DCE4x, m_fileName.c_str());
-        target->LoadGeometry(m_fileName.c_str(), 1);
-    } else {
-        _g_Game->NarrateLink(target, lbl_8025DCF8x, m_fileName.c_str());
-    }
-}
-
-inline int CLinkEventToChangeMesh::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.Get(lbl_8025DD28x, &m_fileName))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangeCounter::CLinkEventToChangeCounter() {
-    m_action = 0;
-    m_counter = 0;
-    m_value = 0;
-}
-
-inline int CLinkEventToChangeCounter::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__25CLinkEventToChangeCounter)) {
-        result = 1;
-        if (parser == lbl_8025D5F4x)
-            m_action++;
-    } else {
-        result = CLinkEvent::ParseProperty(parser);
-    }
-    return result;
-}
-
-inline CLinkEventToChangeTimeOfDay::CLinkEventToChangeTimeOfDay() {
-    m_action = 0;
-    m_days = 0;
-    m_hours = 0;
-    m_minutes = 0;
-    m_seconds = 0.0f;
-}
-
-inline int CLinkEventToChangeTimeOfDay::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__27CLinkEventToChangeTimeOfDay))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToMerge::CLinkEventToMerge() {
-    m_type = 0;
-}
-
-// CLinkEventToMerge::Apply
-
-inline void CLinkEventToMerge::Apply(CActor*, CActor* source, CActor* target) const {
-    if (source && target && CanMerge(source)) {
-        _g_Game->NarrateLink(target, lbl_8025DECCx, source->m_name);
-        static_cast<CRegion*>(source)->Merge(target, m_type == 0);
-    }
-}
-
-inline int CLinkEventToMerge::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    int type = 0;
-    if (parser.Get(lbl_8025DEE4x, &type)) {
-        m_type = type;
-        result = 1;
-    } else {
-        result = CLinkEvent::ParseProperty(parser);
-    }
-    return result;
-}
-
-inline CLinkEventToConnectChannels::CLinkEventToConnectChannels() {}
-
-inline void CLinkEventToConnectChannels::Apply(CActor*, CActor* source, CActor* target) const {
-    if (source && target) {
-        _g_Game->NarrateLink(target, lbl_8025DEFCx, source->m_name);
-        CMachineConnection::ConnectMachineParts(*source, *target, -1, -1, CMachineConnection::kChannels, m_formula);
-    }
-}
-
-inline int CLinkEventToConnectChannels::ParseProperty(CTextFileParser& parser) {
-    if (parser.GetProperty(this, m_MemberProperties__27CLinkEventToConnectChannels)
-        || m_formula.ParseProperty(parser))
-        return 1;
-    return CLinkEvent::ParseProperty(parser);
-}
-
-inline CLinkEventToDisconnectChannels::CLinkEventToDisconnectChannels() {
-    m_actions = 0;
-    m_channel = 0;
-}
-
-inline int CLinkEventToDisconnectChannels::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__30CLinkEventToDisconnectChannels)) {
-        result = 1;
-        if (m_actions == 0)
-            m_actions = 4;
-    } else {
-        result = CLinkEvent::ParseProperty(parser);
-    }
-    return result;
-}
-
-inline CLinkEventToAttach::CLinkEventToAttach() {
-    m_action = 0;
-    m_type = 0;
-    m_options = 0;
-}
-
-inline int CLinkEventToAttach::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    int type = 0;
-    if (parser.GetProperty(this, m_MemberProperties__18CLinkEventToAttach)) {
-        result = 1;
-    } else {
-        if (parser.Get(lbl_8025DEE4x, &type)) {
-            result = 1;
-            m_type = type + 1;
-        } else {
-            result = CLinkEvent::ParseProperty(parser);
-        }
-    }
-    return result;
-}
-
-inline CLinkEventToChangeChannel::CLinkEventToChangeChannel() {
-    m_random = 0.0f;
-    m_calculatorChannel = 0;
-}
-
-inline int CLinkEventToChangeChannel::ParseProperty(CTextFileParser& parser) {
-    if (parser.GetProperty(this, m_MemberProperties__25CLinkEventToChangeChannel)
-        || m_change.ParseProperty(parser))
-        return 1;
-    return CLinkEvent::ParseProperty(parser);
-}
-
-inline CLinkEventToSpawnActor::CLinkEventToSpawnActor() {
-    m_offsetKind = 0;
-    Clear(m_offset);
-    m_angleKind = 0;
-    SetVector(m_angles, 0.0f, 0.0f, 0.0f);
-    m_velocityKind = 0;
-    Clear(m_velocity);
-    m_options = 0;
-}
-
-inline int CLinkEventToSpawnActor::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__22CLinkEventToSpawnActor))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline int CLinkEventToSpawnParticle::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__25CLinkEventToSpawnParticle))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToBounceParticle::CLinkEventToBounceParticle() {
-    m_normalFactor = 0.0f;
-    m_tangentFactor = 0.0f;
-}
-
-// CLinkEventToBounceParticle::Apply: only particles bounce.
-inline void CLinkEventToBounceParticle::Apply(CActor*, CActor*, CActor*) const {}
-
-inline void CLinkEventToBounceParticle::Apply(CParticle* particle) const {
-    if (particle) {
-        const CCollision* collision = particle->Level()->m_collision;
-        if (collision)
-            particle->BounceEvent(collision, m_normalFactor, m_tangentFactor);
-    }
-}
-
-inline int CLinkEventToBounceParticle::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__26CLinkEventToBounceParticle))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToShakeScreen::CLinkEventToShakeScreen() {
-    m_time = 1.0f;
-    m_inTime = 0.0f;
-    m_outTime = 0.0f;
-    m_magnitude = 0.5f;
-    m_radius = 0.0f;
-    m_edgeMagnitude = 0.0f;
-    m_frequency = 1.0f;
-}
-
-inline void CLinkEventToShakeScreen::Apply(CActor*, CActor* source, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025E548x);
-    if (source)
-        source->m_level->ActivateScreenShake(m_time, m_kind, m_directions, m_magnitude, m_edgeMagnitude, m_radius, source->m_position, m_frequency, m_inTime, m_outTime);
-}
-
-inline void CLinkEventToShakeScreen::Apply(CParticle* particle) const {
-    _g_Game->NarrateLink(0, lbl_8025E558x);
-    if (particle) {
-        CLevel* level = particle->Level();
-        level->ActivateScreenShake(m_time, m_kind, m_directions, m_magnitude, m_edgeMagnitude, m_radius, particle->Position(), m_frequency, m_inTime, m_outTime);
-    }
-}
-
-inline int CLinkEventToShakeScreen::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__23CLinkEventToShakeScreen))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToRumble::CLinkEventToRumble() {
-    m_time = 1.0f;
-    m_who = 0;
-}
-
-inline void CLinkEventToRumble::Apply(CActor*, CActor* source, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025E5E8x);
-    if (!source)
-        return;
-    switch (m_who) {
-    case 0:
-        source->m_level->ActivateRumble(source, m_intensity, m_time, m_radius, m_edgeFactor);
-        break;
-    case 1:
-        source->ActivateRumble(m_intensity, m_time);
-        break;
-    case 2:
-        if (CControllerButtonLinkCause::m_LastControllerNumberThatTriggeredCause > 0)
-            source->m_level->ActivateRumble(CControllerButtonLinkCause::m_LastControllerNumberThatTriggeredCause - 1, m_intensity, m_time);
-        break;
-    }
-}
-
-inline int CLinkEventToRumble::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__18CLinkEventToRumble))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToActivateRumbles::CLinkEventToActivateRumbles() {
-    m_action = 0;
-}
-
-inline int CLinkEventToActivateRumbles::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__27CLinkEventToActivateRumbles))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToDamage::CLinkEventToDamage() {
-    m_damage = 1.0f;
-    m_who = 0;
-    m_kind = 0;
-}
-
-inline int CLinkEventToDamage::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__18CLinkEventToDamage))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToFlashScreen::CLinkEventToFlashScreen() {
-    m_time = 1.0f;
-    m_inTime = 0.1f;
-    m_outTime = 0.1f;
-    m_radius = 0.0f;
-}
-
-inline void CLinkEventToFlashScreen::Apply(CActor*, CActor* source, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025E830x);
-    if (source)
-        source->m_level->ActivateScreenFlash(m_red, m_green, m_blue, m_alpha, m_time, m_inTime, m_outTime, m_radius, source->m_position, 0);
-}
-
-inline void CLinkEventToFlashScreen::Apply(CParticle* particle) const {
-    _g_Game->NarrateLink(0, lbl_8025E840x);
-    if (particle) {
-        CLevel* level = particle->Level();
-        level->ActivateScreenFlash(m_red, m_green, m_blue, m_alpha, m_time, m_inTime, m_outTime, m_radius, particle->Position(), 0);
-    }
-}
-
-inline int CLinkEventToFlashScreen::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__23CLinkEventToFlashScreen))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToForceImpulse::CLinkEventToForceImpulse() {
-    m_force.x = 10.0f;
-    m_force.y = 10.0f;
-    m_force.z = 0.0f;
-    m_radius = 0.0f;
-    m_centerFactor = 1.0f;
-    m_edgeFactor = 0.0f;
-    m_types = 0;
-    m_direction = 0;
-    m_nudge = 0;
-    m_nudgeStrength = 0.0f;
-}
-
-inline void CLinkEventToForceImpulse::Apply(CActor*, CActor* source, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025E968x);
-    if (source)
-        Apply(source, source->m_level, source->m_position);
-}
-
-inline void CLinkEventToForceImpulse::Apply(CParticle* particle) const {
-    _g_Game->NarrateLink(0, lbl_8025E970x);
-    if (particle)
-        Apply(0, particle->Level(), particle->Position());
-}
-
-inline int CLinkEventToForceImpulse::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__24CLinkEventToForceImpulse))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToSetHotPoint::CLinkEventToSetHotPoint() {}
-
-inline void CLinkEventToSetHotPoint::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025E9BCx, m_name.c_str(), m_isOn ? lbl_8025E9D0x : lbl_8025E9D4x);
-    x_std::string message;
-    x_format__Q25x_std6stringFPCce(&message, lbl_8025E9D8x, m_name.c_str(), m_isOn ? lbl_8025E9F0x : lbl_8025E9F4x);
-    target->m_level->SpawnActor(new CTimedDebugMessage(message.c_str(), 2.0f), 0);
-}
-
-inline int CLinkEventToSetHotPoint::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__23CLinkEventToSetHotPoint))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangeTexture::CLinkEventToChangeTexture() {}
-
-inline void CLinkEventToChangeTexture::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025EA08x);
-    _g_Game->LogWarning(lbl_8025EA10x);
-}
-
-inline int CLinkEventToChangeTexture::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__25CLinkEventToChangeTexture))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangeHistoryItem::CLinkEventToChangeHistoryItem() {
-    m_action = 0;
-    m_value = 0;
-    m_options = 0;
-}
-
-inline int CLinkEventToChangeHistoryItem::ParseProperty(CTextFileParser& parser) {
-    if (parser.GetProperty(this, m_MemberProperties__29CLinkEventToChangeHistoryItem)
-        || m_item.ParseProperty(parser, lbl_8025EC98x, lbl_8025ECA0x))
-        return 1;
-    return CLinkEvent::ParseProperty(parser);
-}
-
-inline CCopyHistoryLinkEvent::CCopyHistoryLinkEvent() {
-    m_last = 0;
-}
-
-inline int CCopyHistoryLinkEvent::ParseProperty(CTextFileParser& parser) {
-    if (parser.GetProperty(this, m_MemberProperties__21CCopyHistoryLinkEvent)
-        || m_first.ParseProperty(parser, lbl_8025ECE8x, lbl_8025ECECx)
-        || m_to.ParseProperty(parser, lbl_8025ECF0x, lbl_8025ECF4x))
-        return 1;
-    return CLinkEvent::ParseProperty(parser);
-}
-
-inline CLinkEventToGotoAnimationFrame::CLinkEventToGotoAnimationFrame() {
-    m_time = 0.0f;
-}
-
-inline void CLinkEventToGotoAnimationFrame::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025D7A4x);
-}
-
-inline int CLinkEventToGotoAnimationFrame::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, lbl_8025ECF8))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CPerformanceGroupLinkEvent::CPerformanceGroupLinkEvent() {
-    m_action = 0;
-}
-
-inline CPerformanceGroupLinkEvent::~CPerformanceGroupLinkEvent() {}
-
-inline void CPerformanceGroupLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
-    CLevel* level = target->m_level;
-    CGame* game = _g_Game;
-    switch (m_action) {
-    case 0:
-        game->NarrateLink(target, lbl_8025ED18x, m_name.c_str());
-        level->PlayPerformanceGroup(m_name.c_str());
-        break;
-    case 1:
-        game->NarrateLink(target, lbl_8025ED30x, m_name.c_str());
-        level->StopPerformanceGroup(m_name.c_str());
-        break;
-    }
-}
-
-inline int CPerformanceGroupLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__26CPerformanceGroupLinkEvent))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToFinger::CLinkEventToFinger() {
-    m_options = 0;
-    m_kind = 0;
-}
-
-inline CLinkEventToFinger::~CLinkEventToFinger() {}
-
-inline int CLinkEventToFinger::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__18CLinkEventToFinger)) {
-        result = 1;
-        if (parser == lbl_8025EE44x)
-            _g_Game->ChangeToDataFileName(m_level);
-    } else {
-        result = CLinkEvent::ParseProperty(parser);
-    }
-    return result;
-}
-
-inline CLinkEventToNotify::CLinkEventToNotify() {
-    m_kind = 0;
-    m_range = 0.0f;
-}
-
-inline CLinkEventToNotify::~CLinkEventToNotify() {}
-
-inline void CLinkEventToNotify::Apply(CActor* sender, CActor* source, CActor* target) const {
-    CActor* subject = 0;
-    switch (m_kind) {
-    case 0:
-        subject = sender;
-        break;
-    case 1:
-        if (source->m_associates.Get()) subject = source->m_associates->m_fingered.Get();
-        break;
-    }
-    _g_Game->NarrateLink(target, lbl_8025EE98x);
-    const char* message = TextOrNull(m_message);
-    target->HandleHey(*source, subject, message, m_range);
-}
-
-inline int CLinkEventToNotify::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__18CLinkEventToNotify))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangePath::CLinkEventToChangePath() {
-    m_actions = 0;
-    m_node = 0;
-}
-
-inline CLinkEventToChangePath::~CLinkEventToChangePath() {}
-
-inline int CLinkEventToChangePath::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__22CLinkEventToChangePath))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangeCamera::~CLinkEventToChangeCamera() {}
-
-inline int CLinkEventToChangeCamera::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__24CLinkEventToChangeCamera))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CPortalLinkEvent::CPortalLinkEvent() {
-    m_actions = 0;
-}
-
-inline CPortalLinkEvent::~CPortalLinkEvent() {}
-
-inline int CPortalLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__16CPortalLinkEvent))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangeLevel::CLinkEventToChangeLevel() {
-    m_actions = 0;
-    m_options = 0;
-}
-
-inline CLinkEventToChangeLevel::~CLinkEventToChangeLevel() {}
-
-inline int CLinkEventToChangeLevel::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__23CLinkEventToChangeLevel)) {
-        result = 1;
-        if (parser == lbl_8025F5ACx)
-            _g_Game->ChangeToDataFileName(m_level);
-    } else {
-        result = CLinkEvent::ParseProperty(parser);
-    }
-    return result;
-}
-
-inline CActorGroupLinkEvent::CActorGroupLinkEvent() {
-    m_actions = 0;
-}
-
-inline CActorGroupLinkEvent::~CActorGroupLinkEvent() {}
-
-inline int CActorGroupLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__20CActorGroupLinkEvent))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CTimeWarpLinkEvent::CTimeWarpLinkEvent() {
-    m_duration = 0.0f;
-    m_change = 0.0f;
-    m_offset = 0.0f;
-}
-
-inline CTimeWarpLinkEvent::~CTimeWarpLinkEvent() {}
-
-inline void CTimeWarpLinkEvent::Apply(CActor*, CActor* source, CActor*) const {
-    _g_Game->NarrateLink(0, lbl_8025F66Cx);
-    source->m_level->ActivateTimeWarp(m_duration, m_change, m_offset);
-}
-
-inline int CTimeWarpLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__18CTimeWarpLinkEvent))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangeController::CLinkEventToChangeController() {
-    m_action = 0;
-    m_playerAction = 0;
-    m_controller = 0;
-}
-
-inline int CLinkEventToChangeController::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__28CLinkEventToChangeController)) {
-        result = 1;
-        if (m_controller > 8)
-            m_controller = -1;
-    } else {
-        result = CLinkEvent::ParseProperty(parser);
-    }
-    return result;
-}
-
-inline CFocusLinkEvent::CFocusLinkEvent() {
-    m_action = 0;
-    m_options = 0;
-    m_tolerance = 0.0f;
-    m_controller = 0;
-}
-
-inline int CFocusLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__15CFocusLinkEvent))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToMove::CLinkEventToMove() {}
-
-inline CLinkEventToMove::~CLinkEventToMove() {}
-
-inline int CLinkEventToMove::ParseProperty(CTextFileParser& parser) {
-    if (m_move.ParseProperty(parser)
-        || parser.GetProperty(this, m_MemberProperties__16CLinkEventToMove))
-        return 1;
-    return CLinkEvent::ParseProperty(parser);
-}
-
-inline CVelocityLinkEvent::CVelocityLinkEvent() {
-    m_who = 0;
-    m_target = 0;
-    m_kind = 0;
-    m_time = 0.0f;
-    m_speed = 0.0f;
-    m_space = 0;
-    SetAll(m_offset, 0.0f);
-    m_options = 0;
-}
-
-inline CVelocityLinkEvent::~CVelocityLinkEvent() {}
-
-inline int CVelocityLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__18CVelocityLinkEvent)) {
-        result = 1;
-        if (parser == lbl_8025FA64x)
-            m_who++;
-    } else {
-        result = CLinkEvent::ParseProperty(parser);
-    }
-    return result;
-}
-
-inline CLinkEventToTurn::CLinkEventToTurn() {}
-
-inline CLinkEventToTurn::~CLinkEventToTurn() {}
-
-inline void CLinkEventToTurn::Apply(CActor* sender, CActor* source, CActor* target) const {
-    CActor* actor;
-    CActor* towards;
-    _g_Game->NarrateLink(target, lbl_8025FB30x);
-    m_turn.GetActors(actor, towards, sender, source, target);
-    if (actor) {
-        if (m_turn.m_time <= 0.0f) {
-            m_turn.Turn(*actor, towards);
-        } else {
-            CTurnBehaviour* behaviour = new CTurnBehaviour(m_turn, actor, towards);
-            actor->AddBehaviour(behaviour, 1);
-        }
-    }
-}
-
-inline int CLinkEventToTurn::ParseProperty(CTextFileParser& parser) {
-    if (m_turn.ParseProperty(parser)
-        || parser.GetProperty(this, m_MemberProperties__16CLinkEventToTurn))
-        return 1;
-    return CLinkEvent::ParseProperty(parser);
-}
-
-inline CPublicSettingsLinkEvent::CPublicSettingsLinkEvent() {}
-
-inline CPublicSettingsLinkEvent::~CPublicSettingsLinkEvent() {}
-
-inline void CPublicSettingsLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
-    unsigned int settings = target->m_settings;
-    _g_Game->NarrateLink(target, lbl_8025FB48x);
-    if (m_on)
-        settings |= m_on;
-    if (m_off)
-        settings &= ~m_off;
-    target->SetPublicSettings(settings);
-}
-
-inline int CPublicSettingsLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__24CPublicSettingsLinkEvent))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CMaterialLinkEvent::CMaterialLinkEvent() {
-    m_actions = 0;
-    m_alpha = 0.0f;
-    m_frame = 0;
-}
-
-inline void CMaterialLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025FBE0x, m_material.c_str());
-    int material = target->MaterialIndex(m_material.c_str());
-    if (material < 0) {
-        _g_Game->LogWarning(lbl_8025FBECx, m_material.c_str());
-        return;
-    }
-    if (m_actions & 1)
-        target->SetMaterialVisibility(material, m_alpha);
-    if (m_actions & 2)
-        target->SetMaterialPlayAndHoldAtFrame(material, m_frame);
-}
-
-inline int CMaterialLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__18CMaterialLinkEvent))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangeFog::CLinkEventToChangeFog() {
-    m_changes = 0;
-}
-
-inline int CLinkEventToChangeFog::ParseProperty(CTextFileParser& parser) {
-    if (parser.GetProperty(this, lbl_8025FC10)
-        || m_fog.ParseProperty(parser))
-        return 1;
-    return CLinkEvent::ParseProperty(parser);
-}
-
-inline CLinkEventToProcessSound::CLinkEventToProcessSound() {
-    m_categories = 2;
-    m_volume.m_value = 0.0f;
-    m_volume.m_channel = 0;
-}
-
-inline int CLinkEventToProcessSound::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__24CLinkEventToProcessSound))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangeSoundProperties::CLinkEventToChangeSoundProperties() {
-    m_soundId = 0;
-    m_variable = 0;
-    m_value = 0;
-}
-
-inline void CLinkEventToChangeSoundProperties::Apply(CActor*, CActor*, CActor*) const {
-    void* instance = AAA_GetDefaultAudioInstance(m_soundId);
-    if (instance) {
-        int code = AAA_SetInstanceVariance(instance, m_variable, m_value);
-        if (code < 0)
-            _g_Game->LogWarning(lbl_8025FCC0x, m_soundId, m_variable, m_value, code);
-    }
-}
-
-inline int CLinkEventToChangeSoundProperties::ParseProperty(CTextFileParser& parser) {
-    int result = parser.GetProperty(this, m_MemberProperties__33CLinkEventToChangeSoundProperties);
-    if (!result)
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventToChangeKeySequence::CLinkEventToChangeKeySequence() {
-    m_changes = 0;
-}
-
-inline int CLinkEventToChangeKeySequence::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__29CLinkEventToChangeKeySequence))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLinkEventRegisterToSpringManager::CLinkEventRegisterToSpringManager() {
-    m_mass = 1.0f;
-    m_damping = 0.4f;
-    m_springId = 0;
-}
-
-inline void CLinkEventRegisterToSpringManager::Apply(CActor*, CActor* source, CActor* target) const {
-    _g_Game->NarrateLink(target, lbl_8025FDE0x);
-    CSpringManager::RegisterActor(target, source, m_springId, m_damping, m_mass);
-}
-
-inline int CLinkEventRegisterToSpringManager::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__33CLinkEventRegisterToSpringManager))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CVideoStreamLinkEvent::CVideoStreamLinkEvent() {
-    m_action = 0;
-    m_volume.m_value = 1.0f;
-    m_volume.m_channel = 0;
-}
-
-inline int CVideoStreamLinkEvent::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__21CVideoStreamLinkEvent))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CCalculatorLinkEvent::CCalculatorLinkEvent() {
-    m_input = 0;
-    m_counter = 0;
-    m_channel = 0;
-}
-
-inline CMemoryUnitLinkEvent::CMemoryUnitLinkEvent() {
-    m_source = 0;
-    m_action = 0;
-    m_unit = 0;
-}
-
-inline void CMemoryUnitLinkEvent::SetActions(int action, const char* fileName) {
-    m_action = action;
-    m_fileName = fileName;
-}
-
-// Forgets the action of the memory unit that is still running when the level that asked for it goes away
-inline void CMemoryUnitLinkEvent::RemoveMemoryUnitCallbacks(CLevel* level) {
-    CMemoryUnitManager* units = _g_Game->m_memoryUnits;
-    if (units->m_context && *units->m_context == level) units->m_isPending = 0;
-}
-
-inline int CMemoryUnitLinkEvent::ParseProperty(CTextFileParser& parser) {
-    if (parser.GetProperty(this, m_MemberProperties__20CMemoryUnitLinkEvent)
-        || m_item.ParseProperty(parser, lbl_8025FF14x, lbl_8025FF18x))
-        return 1;
-    return CLinkEvent::ParseProperty(parser);
-}
-
-inline CWidgetSubstitutionLinkEvent::CWidgetSubstitutionLinkEvent() {
-    m_actions = 0;
-}
-
-inline void CWidgetSubstitutionLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
-    CWidget* widget = target && IsAWidget(target) ? static_cast<CWidget*>(target) : 0;
-    if (!widget) {
-        _g_Game->LogWarning(lbl_802600A4x);
-        return;
-    }
-    _g_Game->NarrateLink(target, lbl_802600DCx);
-    if (m_actions & 2)
-        widget->ClearSubstitutions();
-    if (m_actions & 1) {
-        CTextSubstitution* copy = new CTextSubstitution(m_substitution);
-        widget->AddTextSubstitution(copy);
-    }
-}
-
-inline int CWidgetSubstitutionLinkEvent::ParseProperty(CTextFileParser& parser) {
-    if (parser.GetProperty(this, lbl_802600F0)
-        || m_substitution.ParseProperty(parser))
-        return 1;
-    return CLinkEvent::ParseProperty(parser);
-}
-
-inline CLinkEvent* CLinkEventLightningStrike::Make() { return new CLinkEventLightningStrike; }
-
-inline CLinkEventLightningStrike::CLinkEventLightningStrike() {
-    m_waveHeight = lbl_80268ACC;
-    m_spread = lbl_80268AD0;
-    m_length = lbl_80268AD4;
-    m_lengthSpread = lbl_80268AD8;
-    m_minimumSteps = lbl_80268ADC;
-    m_lifetime = -1;
-    m_minimumLifetime = lbl_80268AE0;
-    m_maximumLifetime = lbl_80268AE4;
-    m_minimumNodes = lbl_80268AE8;
-    m_maximumNodes = lbl_80268AEC;
-    m_hasBranches = 0;
-    m_starts = 1;
-}
-
-inline int CLinkEventLightningStrike::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__25CLinkEventLightningStrike))
-        result = 1;
-    else
-        result = CLinkEvent::ParseProperty(parser);
-    return result;
-}
-
-inline CLanguageLinkEvent::CLanguageLinkEvent() {
-    m_actions = 0;
-    m_language = 0;
-}
-
-inline CLanguageLinkEvent::~CLanguageLinkEvent() {}
-
-inline void CLanguageLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
-    CGame* game = _g_Game;
-    if ((m_actions & 1) && m_language) {
-        game->NarrateLink(target, lbl_80260290x, Languages::Info(Languages::LanguageType(m_language))->m_name);
-        game->SetLanguage(m_language);
-    }
 }
 
 inline int CLanguageLinkEvent::ParseProperty(CTextFileParser& parser) {
     int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__18CLanguageLinkEvent))
+    if (parser.GetProperty(this, m_MemberProperties))
         result = 1;
     else
         result = CLinkEvent::ParseProperty(parser);
@@ -5167,9 +4965,9 @@ inline CInstanceValueLinkEvent::CInstanceValueLinkEvent() {
 
 inline int CInstanceValueLinkEvent::ParseProperty(CTextFileParser& parser) {
     int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__23CInstanceValueLinkEvent)) {
+    if (parser.GetProperty(this, m_MemberProperties)) {
         result = 1;
-        if (parser == lbl_8025D5F4x)
+        if (parser == "A")
             m_action++;
     } else {
         result = CLinkEvent::ParseProperty(parser);
@@ -5218,7 +5016,7 @@ inline void CLinkEventToSetSoundMode::Apply(CActor*, CActor*, CActor* target) co
 
 inline int CLinkEventToSetSoundMode::ParseProperty(CTextFileParser& parser) {
     int result = 0;
-    if (parser.GetProperty(this, m_MemberProperties__24CLinkEventToSetSoundMode))
+    if (parser.GetProperty(this, m_MemberProperties))
         result = 1;
     else
         result = CLinkEvent::ParseProperty(parser);
@@ -5249,8 +5047,8 @@ inline void CTextLinkEvent::Apply(CActor*, CActor*, CActor*) const {
 }
 
 inline int CTextLinkEvent::ParseProperty(CTextFileParser& parser) {
-    if (parser.GetProperty(this, lbl_80260624)
-        || m_text.ParseProperty(parser, lbl_8025FFF4x, lbl_8025FFFCx))
+    if (parser.GetProperty(this, m_MemberProperties)
+        || m_text.ParseProperty(parser, "w_tmf", "w_tmn"))
         return 1;
     return CLinkEvent::ParseProperty(parser);
 }
@@ -5266,10 +5064,13 @@ inline void CFollowingParticlesLinkEvent::Apply(CActor*, CActor*, CActor* target
 
 inline int CFollowingParticlesLinkEvent::ParseProperty(CTextFileParser& parser) {
     int result = 0;
-    if (parser.GetProperty(this, lbl_80260644))
+    if (parser.GetProperty(this, m_MemberProperties))
         result = 1;
     else
         result = CLinkEvent::ParseProperty(parser);
     return result;
 }
+
+// The functions below were written in the classes. The compiler puts such functions behind the static initializer.
+CActor::CTotalCount CLinkEventToPlaySound::m_TotalSoundEvents;
 

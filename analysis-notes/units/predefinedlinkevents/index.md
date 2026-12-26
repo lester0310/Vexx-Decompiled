@@ -1,8 +1,7 @@
 # PredefinedLinkEvents
 
 - **State:** one file since 2026-12-26, 308/308 exact; 0x800614B8-0x800708D8, `.rodata` 0x8025D470-0x80260750, `.bss` 0x803078F4 (8 bytes)
-- **Open:** the texts are labels in the order of retail, each with a second name for the functions. In the original they were literals in the functions of the classes; a
-  form with the inline functions at their first place would need no labels
+- **Form:** plain texts, the property tables are static members, and every inline function stands where its first text is in `.rodata` (`runs/joins-tools/ple_natural.py`)
 
 ## How to do it
 
@@ -27,3 +26,5 @@
   vectors with `x = y = z = 0` in one function, not through a value argument. `RemoveMemoryUnitCallbacks` compares a level, not an event.
 - 2026-12-26: joined with `runs/joins-tools/ple_join.py`. `.text` and `.rodata` had the size of retail at once, except for texts that the compiler copied (known value, used in a function: second name with `__asm__`). `"<finger>"` and the degrees
   factor are `static const` values of the file (the compiler puts them last). `m_TotalSoundEvents` is a `CActor::CTotalCount`; its constructor gives fn_8006AFA8 and fn_800708AC.
+- 2026-12-26: labels gone. The texts of an inline function are written when the compiler reads it, its code and its numbers at the end of the file. So each of the 189 inline functions went to the place of its first new text, and `.rodata` came out
+  equal, word by word. The three warnings about radii stand before the text "Camera": the check was a function of its own (`RadiiAreInOrder`, INFERRED). Structs with inline methods must stand before the pragma.
