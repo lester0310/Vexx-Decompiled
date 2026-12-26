@@ -2007,6 +2007,8 @@ void BeginRender__6CLevelFP7CCamera(CLevel*, CCamera* camera) {
     }
 }
 
+extern const float lbl_8025A370 = 0.0f;    // not read: left by a function that the original linker removed
+
 int FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3(const CLevel* constLevel, Collision& closest, const CActor& actor,
                                                                          const vector3& motion) {
     CLevel* level = const_cast<CLevel*>(constLevel);
@@ -2539,7 +2541,7 @@ CCamera* AddMenuCamera__6CLevelFv(CLevel* level) {
 }
 
 CMicrophone* AddMenuMicrophone__6CLevelFv(CLevel* level) {
-    CMicrophone* microphone = __ct__11CMicrophoneFPCcPCcPCc(__nw__FUi(624), "[CMicrophone]", 0, 0);
+    CMicrophone* microphone = __ct__11CMicrophoneFPCcPCcPCc(__nw__FUi(624), "[Microphone]", 0, 0);
     clear__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv(&level->m_microphones);
     AddMicrophone(level->m_microphones, microphone);
     SpawnNow(level, microphone, 0);
