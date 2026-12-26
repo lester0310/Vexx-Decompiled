@@ -762,8 +762,9 @@ static inline vector3 Difference(const vector3& a, const vector3& b) { return ve
 static inline void CopyPosition(const CActor& a, vector3& to) { to = a.m_position; }
 // INFERRED: the name. The pointer is passed by reference: retail does not reuse the address of this first read for the later ones.
 static inline vector3 PositionOf(const CActor* const& actor) { return actor->m_position; }
+// INFERRED: the name. The pointer is passed by reference, as in PositionOf: only this gives retail's registers for the copy of the mirrored view.
+static inline void AssignTo(matrix4* const& to, const matrix4& from) { *to = from; }
 // Draws what is seen through the portal: into a texture (Snapshot), as a mirror, or from the target portal.
-// NEAR MATCH: 1797 of 1797 instructions, 26 differ: the two address registers of one matrix copy are swapped.
 void CPortal::Render(CCamera& camera) {
     void* targetPlanes = 0;
     CSceneRenderer* targetRenderer = 0;
@@ -919,7 +920,7 @@ void CPortal::Render(CCamera& camera) {
         vector3 mirrored;
         mirrored = mirror.Transform(position);
         Translate(matrix, savedPosition);
-        matrix = Product(mirror, matrix);
+        AssignTo(&matrix, Product(mirror, matrix));
         view.SetMatrix(matrix);
         view.SetMatrixLocked(1);
         ViewOf(camera) = view;
