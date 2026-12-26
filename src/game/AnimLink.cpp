@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CAnimLinkToken and CAnimLink: which animation follows another one
 // INFERRED: the file name, from the class.
 // Range: 0x8013031C - 0x80130958 (1596 bytes, 14 functions). Built with -mps-float. Owns .rodata 0x80270340-0x802703A0.
+#pragma implementation "anim_link.hpp"
 #include "game/anim_link.hpp"
 
 extern "C" int x_rand__Fv();

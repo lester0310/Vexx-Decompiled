@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CRadialBlurFullscreenEffect: the picture several times, each turned a little further
 // INFERRED: the file name, from the class.
 // Range: 0x8007CC5C - 0x8007D2EC.
+#pragma implementation "radial_blur_effect.hpp"
 #include "game/post_effect_and_sound_types.hpp"
 
 #pragma interface

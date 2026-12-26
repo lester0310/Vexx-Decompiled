@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - CPostProcessing and its effect base classes: 0x8007B84C - 0x8007C52C
 // INFERRED: the file name, from the class.
+#pragma implementation "post_processing_effect.hpp"
 #include "game/materials_effects_types.hpp"
 
 extern "C" {
@@ -45,6 +46,8 @@ inline void releaseSharedTarget() {
 
 inline int nextEffectId() { return lbl_802A4AF0++; }
 
+// The separate copies of these functions have their retail names below
+#pragma interface "post_processing_effect_inlines"
 inline CEffect::CEffect(const char* name_) : state(0), unknown28(0) {
     name = new char[x_strlen__FPCc(name_) + 1];
     x_strcpy__FPcPCc(name, name_);
@@ -59,6 +62,8 @@ inline CEffect::~CEffect() {
 }
 inline CFullscreenEffect::CFullscreenEffect(const char* name_) : CEffect(name_) { useSharedTarget(); }
 inline CFullscreenEffect::~CFullscreenEffect() { releaseSharedTarget(); }
+
+#pragma interface
 
 inline CPostProcessing::CPostProcessing() : camera(0), unknown68(0), unknown72(0) {
     effects.reserve(16);

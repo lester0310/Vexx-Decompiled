@@ -62,13 +62,7 @@ struct allocator {
     allocator() {}
 };
 
-// The interface of an object that uses an effect
-struct CEffectUser {
-    virtual ~CEffectUser();
-    virtual void unknown1() = 0;
-    virtual void unknown2() = 0;
-};
-
+struct CEffectUser;
 struct UserVector {
     allocator alloc;
     CEffectUser** first;
@@ -80,31 +74,8 @@ struct UserVector {
     int empty() const { return last <= first; }
 };
 
-// CPostProcessing::CEffect
-struct CEffect {
-    enum State { StateOff, StateOn, StateHeld };
-    int id;                     // 0
-    char* name;                 // 4
-    int state;                  // 8
-    UserVector users;           // 12
-    int unknown28;              // 28
-    CEffect(const char* name_);
-    virtual ~CEffect();         // table at 32
-    virtual void PreRender();
-    virtual void PostRender();
-    virtual void PostRenderAfterOverlays();
-    virtual void Set(int state_);
-    int isActive() const { return static_cast<unsigned int>(state - 1) <= 1; }
-};
-
-// CPostProcessing::CFullscreenEffect
-struct CFullscreenEffect : CEffect {
-    CFullscreenEffect(const char* name_);
-    virtual ~CFullscreenEffect();
-    virtual void Display();
-    virtual void DisplayAfterOverlays();
-    virtual void Clear();
-};
+#include "game/post_processing_effect.hpp"
+#pragma interface
 
 struct EffectVector {
     typedef CEffect* T;

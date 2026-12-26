@@ -262,14 +262,8 @@ inline int CLinkCause::IsForActor(const CActor* actor) const {
         result = 1;
     return result;
 }
+#include "game/simple_link_cause.hpp"
 #pragma interface
-
-// A cause that has only a type.
-class CSimpleLinkCause : public CLinkCause {
-public:
-    virtual ~CSimpleLinkCause();
-    virtual int ConditionIsTrue(const CActor* first, const CActor* second, const void* data) const;
-};
 
 struct CRechargingCause {
     float time;

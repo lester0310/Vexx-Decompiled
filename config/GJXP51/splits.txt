@@ -1995,6 +1995,12 @@ game/Whisper.cpp:
 	.data       start:0x802A7E10 end:0x802A7E20
 	.bss        start:0x8031ECC4 end:0x8031ECCC
 
+game/LinkCause_table.cpp:
+	.data       start:0x802A8440 end:0x802A84A0
+
+game/LinkConditional_table.cpp:
+	.data       start:0x802A84A0 end:0x802A84C8
+
 game/LinkEvent_table.cpp:
 	.data       start:0x802A84C8 end:0x802A84F8
 
@@ -2016,8 +2022,20 @@ game/PathNode_table.cpp:
 game/MotionBlurFullscreenEffect_table.cpp:
 	.data       start:0x802A9EB0 end:0x802A9F00
 
+game/PostProcessing_table.cpp:
+	.data       start:0x802A9F00 end:0x802A9FB0
+
+game/PrismEdgedBlurFullscreenEffect_table.cpp:
+	.data       start:0x802A9FB0 end:0x802AA000
+
+game/RadialBlurFullscreenEffect_table.cpp:
+	.data       start:0x802AA000 end:0x802AA050
+
 game/SuckHoleFullscreenEffect_table.cpp:
 	.data       start:0x802AA050 end:0x802AA0A0
+
+game/WaterWarpFullscreenEffect_table.cpp:
+	.data       start:0x802AA0A0 end:0x802AA0F0
 
 game/Emit_table.cpp:
 	.data       start:0x802AA470 end:0x802AA530
@@ -2093,6 +2111,9 @@ game/Fog_table.cpp:
 
 game/ScreenSprite_table.cpp:
 	.data       start:0x802B16E8 end:0x802B1730
+
+game/AnimLink_table.cpp:
+	.data       start:0x802B1730 end:0x802B1758
 
 game/JinxedLevel_table.cpp:
 	.data       start:0x802B2120 end:0x802B21A0

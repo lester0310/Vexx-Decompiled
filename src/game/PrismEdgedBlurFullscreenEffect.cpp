@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CPrismEdgedBlurFullscreenEffect: the picture several times, each a little smaller
 // INFERRED: the file name, from the class.
 // Range: 0x8007C52C - 0x8007CC5C.
+#pragma implementation "prism_edged_blur_effect.hpp"
 #include "game/post_effect_and_sound_types.hpp"
 
 #pragma interface

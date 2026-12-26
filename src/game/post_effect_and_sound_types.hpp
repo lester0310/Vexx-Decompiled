@@ -224,30 +224,8 @@ void FreeAudioObject__13CSoundManagerFPv(CSoundManager*, AudioInstance*);
 }
 
 inline CSoundInfo::CSoundInfo() { __ct__10CSoundInfoFv(this); }
-// The class tables are linked from the retail data section, not emitted here.
-#pragma interface
-struct CPrismEdgedBlurFullscreenEffect : CFullscreenEffect {
-    int depth;                  // 36
-    x_bitmap* oldTarget;        // 40
-    float red, green, blue;     // 44
-    CPrismEdgedBlurFullscreenEffect();
-    ~CPrismEdgedBlurFullscreenEffect();
-    void PreRender();
-    void PostRender();
-    void Display();
-    void Clear();
-};
-struct CRadialBlurFullscreenEffect : CFullscreenEffect {
-    int depth;                  // 36
-    x_bitmap* oldTarget;        // 40
-    float red, green, blue;     // 44
-    CRadialBlurFullscreenEffect();
-    ~CRadialBlurFullscreenEffect();
-    void PreRender();
-    void PostRender();
-    void Display();
-    void Clear();
-};
+#include "game/prism_edged_blur_effect.hpp"
+#include "game/radial_blur_effect.hpp"
 #include "game/suck_hole_effect.hpp"
 struct Ripple {
     float x, y;
@@ -257,31 +235,8 @@ struct Ripple {
     float limitY;               // 20
     float time;                 // 24
 };
-struct CWaterWarpFullscreenEffect : CFullscreenEffect {
-    int columns, rows;          // 36: squares
-    int pointColumns, pointRows; // 44
-    int pointCount;             // 52
-    float amount;               // 56
-    int quadCount;              // 60
-    Ripple* ripples;            // 64
-    int depth;                  // 68
-    x_bitmap* oldTarget;        // 72
-    Vec3* points;               // 76
-    TexCoord* texCoords;        // 80
-    Color* colors;              // 84
-    Vec3* stripPoints;          // 88
-    TexCoord* stripTexCoords;   // 92
-    Color* stripColors;         // 96
-    unsigned char red, green, blue; // 100
-    float speedScaleX;          // 104
-    float speedScaleY;          // 108
-    CWaterWarpFullscreenEffect();
-    ~CWaterWarpFullscreenEffect();
-    void PreRender();
-    void PostRender();
-    void Clear();
-    void Update();
-};
+#include "game/water_warp_effect.hpp"
+#pragma interface
 
 inline float Length(const Vec3& v) { return x_sqrt__Ff(v.dot(v)); }
 inline void Turn(Vec3& point, const float& sine, const float& cosine) {

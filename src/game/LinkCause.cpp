@@ -1,5 +1,7 @@
 // Vexx (GJXP51) - link_cause
 // Range: 0x80057438 - 0x800578E8. Owns .rodata 0x8025B304-0x8025B728.
+#pragma implementation "link_cause.hpp"
+#pragma implementation "simple_link_cause.hpp"
 #include "game/link_types.hpp"
 
 CTotalCount m_TotalCount__10CLinkCause;  // CLinkCause::m_TotalCount
@@ -109,6 +111,11 @@ inline CLinkCause::CLinkCause() {
 inline CLinkCause::~CLinkCause() {
     m_TotalCount__10CLinkCause.Remove();
 }
+
+// Retail has no separate copy of this function
+#pragma interface "simple_link_cause_inlines"
+inline CSimpleLinkCause::CSimpleLinkCause() {}
+#pragma interface
 
 // 0x80057668 (48 bytes): IsTriggeredOnThisHost__10CLinkCauseCFv
 inline int CLinkCause::IsTriggeredOnThisHost() const {

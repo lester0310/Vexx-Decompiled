@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - link_conditional
 // Range: 0x800578E8 - 0x80058134. Owns .rodata 0x8025B79C-0x8025B964.
+#pragma implementation "link_conditional.hpp"
 #include "game/link_types.hpp"
 
 CTotalCount m_TotalCount__16CLinkConditional;  // CLinkConditional::m_TotalCount

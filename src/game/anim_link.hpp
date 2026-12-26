@@ -11,8 +11,8 @@ class CAnimLinkToken {
 public:
     CAnimLinkToken();
     virtual ~CAnimLinkToken();
-    void Init();
-    void AddLink(CAnimLinkToken* next);
+    virtual void Init();                         // 2
+    virtual void AddLink(CAnimLinkToken* next);  // 3
     void CancelLink();
 
     CAnimLink* m_link;  // 0: what follows, or 0

@@ -13533,7 +13533,9 @@
   ],
   [
    "_vt.16CLinkConditional",
-   "__vt__16CLinkConditional"
+   "__vt__16CLinkConditional",
+   "unit_vtable",
+   "LinkConditional_table.o"
   ],
   [
    "pop_back__Q25x_stdt6vector2ZP16CLinkConditionalZQ25x_stdt9allocator1ZP16CLinkConditional",
@@ -14409,11 +14411,15 @@
   ],
   [
    "_vt.7CEffect",
-   "__vt__Q215CPostProcessing7CEffect"
+   "__vt__Q215CPostProcessing7CEffect",
+   "unit_vtable",
+   "PostProcessing_table.o"
   ],
   [
    "_vt.17CFullscreenEffect",
-   "__vt__Q215CPostProcessing17CFullscreenEffect"
+   "__vt__Q215CPostProcessing17CFullscreenEffect",
+   "unit_vtable",
+   "PostProcessing_table.o"
   ],
   [
    "Set__7CEffecti",
@@ -14456,60 +14462,26 @@
    "CGame::RemoveThreading"
   ],
   [
-   "_vt.11CEffectUser",
-   "lbl_802A9F88"
-  ],
-  [
    "_._11CEffectUser",
    "fn_8007BCB0"
   ],
   [
-   "reserve__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FUi",
-   "reserve__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FUi"
+   "_vt.11CEffectUser",
+   "lbl_802A9F88",
+   "unit_vtable",
+   "PostProcessing_table.o"
   ],
   [
-   "push_back__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FRCPQ215CPostProcessing17CFullscreenEffect",
-   "push_back__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FRCPQ215CPostProcessing17CFullscreenEffect"
+   "_._7CEffect",
+   "__dt__Q215CPostProcessing7CEffectFv"
   ],
   [
-   "push_back__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FRCPQ215CPostProcessing7CEffect",
-   "push_back__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>FRCPQ215CPostProcessing7CEffect"
+   "_._17CFullscreenEffect",
+   "__dt__Q215CPostProcessing17CFullscreenEffectFv"
   ],
   [
-   "__dt__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv",
-   "__dt__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>Fv"
-  ],
-  [
-   "clear__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv",
-   "clear__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>Fv"
-  ],
-  [
-   "__dt__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__Fv",
-   "__dt__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>Fv"
-  ],
-  [
-   "allocate_new__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FUi",
-   "allocate_new__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FUi"
-  ],
-  [
-   "__dt__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__Fv",
-   "__dt__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>Fv"
-  ],
-  [
-   "reserve__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FUi",
-   "reserve__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>FUi"
-  ],
-  [
-   "clear__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__Fv",
-   "clear__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>Fv"
-  ],
-  [
-   "clear__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__Fv",
-   "clear__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>Fv"
-  ],
-  [
-   "__ct__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FRCQ25x_std39allocator_PQ215CPostProcessing7CEffect_",
-   "__ct__Q25x_std86vector<PQ215CPostProcessing7CEffect,Q25x_std39allocator<PQ215CPostProcessing7CEffect>>FRCQ25x_std39allocator<PQ215CPostProcessing7CEffect>"
+   "__pure_virtual",
+   "fn_80153F40"
   ]
  ],
  "SpringManager.o": [
@@ -21562,15 +21534,31 @@
   ],
   [
    "_vt.10CLinkCause",
-   "__vt__10CLinkCause"
+   "__vt__10CLinkCause",
+   "unit_vtable",
+   "LinkCause_table.o"
   ],
   [
    "_vt.16CSimpleLinkCause",
-   "__vt__16CSimpleLinkCause"
+   "__vt__16CSimpleLinkCause",
+   "unit_vtable",
+   "LinkCause_table.o"
   ],
   [
    "erase__Q25x_stdt6vector2Z16CRechargingCauseZQ25x_stdt9allocator1Z16CRechargingCauseP16CRechargingCause",
    "erase__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>FP16CRechargingCause"
+  ],
+  [
+   "ConditionIsTrue__C16CSimpleLinkCausePC6CActorT1PCv",
+   "ConditionIsTrue__16CSimpleLinkCauseCFPC6CActorPC6CActorPCv"
+  ],
+  [
+   "_._16CSimpleLinkCause",
+   "__dt__16CSimpleLinkCauseFv"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
   ]
  ],
  "level_fragments.o": [
@@ -23734,7 +23722,9 @@
   ],
   [
    "_vt.14CAnimLinkToken",
-   "__vt__14CAnimLinkToken"
+   "__vt__14CAnimLinkToken",
+   "unit_vtable",
+   "AnimLink_table.o"
   ],
   [
    "_._14CAnimLinkToken",
@@ -78695,7 +78685,9 @@
   ],
   [
    "_vt.31CPrismEdgedBlurFullscreenEffect",
-   "__vt__31CPrismEdgedBlurFullscreenEffect"
+   "__vt__31CPrismEdgedBlurFullscreenEffect",
+   "unit_vtable",
+   "PrismEdgedBlurFullscreenEffect_table.o"
   ],
   [
    "PreRender__31CPrismEdgedBlurFullscreenEffect",
@@ -78728,6 +78720,18 @@
   [
    "lastRotation.158",
    "lbl_80307910"
+  ],
+  [
+   "PostRenderAfterOverlays__7CEffect",
+   "PostRenderAfterOverlays__Q215CPostProcessing7CEffectFv"
+  ],
+  [
+   "Set__7CEffecti",
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
+  ],
+  [
+   "DisplayAfterOverlays__17CFullscreenEffect",
+   "DisplayAfterOverlays__Q215CPostProcessing17CFullscreenEffectFv"
   ]
  ],
  "RadialBlurFullscreenEffect.o": [
@@ -78749,7 +78753,9 @@
   ],
   [
    "_vt.27CRadialBlurFullscreenEffect",
-   "__vt__27CRadialBlurFullscreenEffect"
+   "__vt__27CRadialBlurFullscreenEffect",
+   "unit_vtable",
+   "RadialBlurFullscreenEffect_table.o"
   ],
   [
    "PreRender__27CRadialBlurFullscreenEffect",
@@ -78766,6 +78772,18 @@
   [
    "Display__27CRadialBlurFullscreenEffect",
    "Display__27CRadialBlurFullscreenEffectFv"
+  ],
+  [
+   "PostRenderAfterOverlays__7CEffect",
+   "PostRenderAfterOverlays__Q215CPostProcessing7CEffectFv"
+  ],
+  [
+   "Set__7CEffecti",
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
+  ],
+  [
+   "DisplayAfterOverlays__17CFullscreenEffect",
+   "DisplayAfterOverlays__Q215CPostProcessing17CFullscreenEffectFv"
   ]
  ],
  "SuckHoleFullscreenEffect.o": [
@@ -78859,7 +78877,9 @@
   ],
   [
    "_vt.26CWaterWarpFullscreenEffect",
-   "__vt__26CWaterWarpFullscreenEffect"
+   "__vt__26CWaterWarpFullscreenEffect",
+   "unit_vtable",
+   "WaterWarpFullscreenEffect_table.o"
   ],
   [
    "PreRender__26CWaterWarpFullscreenEffect",
@@ -78880,6 +78900,22 @@
   [
    "_._4view",
    "__dt__4viewFv"
+  ],
+  [
+   "PostRenderAfterOverlays__7CEffect",
+   "PostRenderAfterOverlays__Q215CPostProcessing7CEffectFv"
+  ],
+  [
+   "Set__7CEffecti",
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
+  ],
+  [
+   "DisplayAfterOverlays__17CFullscreenEffect",
+   "DisplayAfterOverlays__Q215CPostProcessing17CFullscreenEffectFv"
+  ],
+  [
+   "Display__17CFullscreenEffect",
+   "Display__Q215CPostProcessing17CFullscreenEffectFv"
   ]
  ],
  "SoundInfo.o": [
