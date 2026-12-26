@@ -291,7 +291,7 @@ int RemoveCamera__6CLevelPv(CLevel* level, CCamera* camera) {
 }
 
 // CLevel::SetCamera by its PS2 position; the symbol table has another name
-void CLevel_AddMicrophone(CLevel* level, CCamera* camera) {
+void CLevel_SetCamera(CLevel* level, CCamera* camera) {
     clear__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv(&level->m_cameras);
     AddOneCamera(level, camera);
 }
@@ -303,7 +303,8 @@ CMicrophone* Microphone__6CLevelCFi(const CLevel* level, int index) {
 }
 
 // CLevel::RemoveMicrophone
-int fn_80050BD4(CLevel* level, CMicrophone* microphone) {
+// Name INFERRED (not recovered): describes what the code does.
+int RemoveMicrophone__6CLevelFP11CMicrophone(CLevel* level, CMicrophone* microphone) {
     int removed = 0;
     if (microphone) {
         CLevelList<CMicrophone*>& microphones = level->m_microphones;

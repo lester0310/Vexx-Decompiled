@@ -1,7 +1,7 @@
 ---
 unit: game/actor_collision_response
 symbol: CActor (42 functions, 0x800BA00C-0x800C23E4)
-status: near-match
+status: matched
 score: 40/40
 updated: 2026-12-25
 levers: [mps-float, constant-from-inline-function, inline-clear, cross-jump]
@@ -11,7 +11,7 @@ levers: [mps-float, constant-from-inline-function, inline-clear, cross-jump]
 
 ## Summary
 
-The core of `CActor`: construction, setup, the update of one frame, movement and the response to collisions. All 40 functions are exact. The unit still needs its constants (`.rodata`) for promotion.
+The core of `CActor`: construction, setup, the update of one frame, movement and the response to collisions. All 40 functions are exact, and the unit owns its constants. Promoted on 2026-12-25.
 The unit needs `-mps-float`. The types are in `src/game/actor_collision_response.hpp`; most member names are inferred from their use.
 
 ## Attempts
@@ -81,8 +81,12 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
   - It is still a guess: nothing reads `isTurned` after that, and PS2 does not keep the result of `Turn`. But the value is real, not an invented constant, and a port can keep or drop the line.
   - Measured with the `int` type: result unused, `isTurned = Turn(...)` or `|=` directly: 13. `if (turned) isTurned = 1;` after the restore: 2. An inline function that returns the result: 14, or 1 with `isTurned = ` in front.
   - Without effect in other open functions: `insert` (`fn_80225FB4`) returning its iterator in `UpdateRegularActors` (1; `it = insert(...)` 34 to 37), `AddSimpleEffect` returning `int` in `SpawnParticle` (4).
+- 2026-12-25: promoted. `.rodata` is 0x80267598-0x80267734 (412 bytes). Only 0.5 and 1e30 of `Update` were in the wrong order. Retail has 0.5 (half the angle of the rotor) before 1e30 (the mass test in the passenger loop), so the source
+  now names `const float half = 0.5f;` before the loop, and the axis constructor of `quaternion` takes half the angle. The code does not change. `verify_unit.py` 40/40, `main.dol` identical.
 
 ## Blockers
+
+None. Older text:
 
 - `Update__6CActorFf`: exact since 2026-12-25 (see Attempts). Older text: 34 instructions of real difference; `check.py` shows 213 because our frame is 16 bytes larger. What differs:
   - Frame 4536, retail 4520. A slot of 12 bytes too many: the temporary of the first `Angles()` in the platform block is at r1+4160, retail 4144.
@@ -94,7 +98,6 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
     and copies. Tried: a search over six spellings of the accessor at each of the 14 places (several hundred combinations, best 2 instructions less). Best idea: the
     copy at 493 (`mr r11,r9`, never used) shows that the first test differs in structure.
 - `fn_800C13C0`: exact since the Fable pass of 2026-12-24.
-- Promotion: the unit must own its constants (`.rodata`, about 0x8026756C to 0x80267738) in `splits.txt`.
 
 ## Sources
 

@@ -11016,8 +11016,8 @@
    "CGame::StartThreadedLevelLoad"
   ],
   [
-   "view_SetMatrixLocked",
-   "view::SetMatrixLocked"
+   "CLevel_SetState",
+   "SetState__6CLevelFi"
   ],
   [
    "push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi",
@@ -11393,10 +11393,6 @@
    "CLevel::SetIsPortalTarget"
   ],
   [
-   "SetState__6CLeveli",
-   "view::SetMatrixLocked"
-  ],
-  [
    "_._11PointVector",
    "__dt__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>Fv"
   ],
@@ -11457,8 +11453,12 @@
    "__vt__12CJinxedLevel"
   ],
   [
+   "SetState__6CLeveli",
+   "SetState__6CLevelFi"
+  ],
+  [
    "SetCamera__6CLevelPv",
-   "CLevel::AddMicrophone"
+   "SetCamera__6CLevelFP7CCamera"
   ]
  ],
  "jinxed_game.o": [
@@ -16202,8 +16202,8 @@
    "CLevel::AddCamera"
   ],
   [
-   "CLevel_AddMicrophone",
-   "CLevel::AddMicrophone"
+   "CLevel_SetCamera",
+   "SetCamera__6CLevelFP7CCamera"
   ],
   [
    "CLevel_UpdateIncrementalLoad",
@@ -22610,8 +22610,8 @@
    "CLevel::AddCamera"
   ],
   [
-   "sym_CLevel_AddMicrophone",
-   "CLevel::AddMicrophone"
+   "sym_CLevel_SetCamera",
+   "SetCamera__6CLevelFP7CCamera"
   ],
   [
    "sym_CLevel_UpdateIncrementalLoad",
@@ -32436,7 +32436,7 @@
   ],
   [
    "SetCamera__6CLevelPv",
-   "CLevel::AddMicrophone"
+   "SetCamera__6CLevelFP7CCamera"
   ],
   [
    "Update__20CCosineInterpolationf",

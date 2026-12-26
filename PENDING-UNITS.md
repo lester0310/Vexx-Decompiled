@@ -12,7 +12,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
-- [x] actor_collision_response | 100.0% | 40/40 fn | 32.5 KB | ready to promote
 - [ ] portal | 100.0% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.9% (7.0 KB)
 - [ ] scene_level_management_suite | 100.0% | 64/66 fn | 37.7 KB | next: `UpdateRegularActors__6CLevelFPfRC22CQuickVector<P6CActor>` 99.6% (1004 B)
 - [ ] particle_container | 100.0% | 8/9 fn | 3.1 KB | next: `SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars` 99.9% (980 B)

@@ -1233,11 +1233,11 @@ struct GameListeners {
     LevelListeners listeners;
     LevelListeners* list() { return &listeners; }
 };
-int fn_800524F0(char*);
+int WasJustLoaded__6CLevelFv(char*);
 char* __rf__17safe_ptrCFv(void*);
 LevelListener* fn_80222B18(LevelListeners*, LevelListener*);
 inline void notifyListeners(GameListeners* self, char* level) {
-    if (fn_800524F0(level)) {
+    if (WasJustLoaded__6CLevelFv(level)) {
         LevelListener* it = self->list()->begin;
         while (it != self->list()->end) {
             int remove;

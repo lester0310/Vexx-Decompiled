@@ -184,3 +184,5 @@
 0x80079B30	the sources used this name for the constructor of CPath until 2026-12-25
 0x80050624	wrong name corrected: it returns the flags of a level, see names.tsv
 0x801AC65C	the same name, now with its class and arguments
+0x80050B18	wrong name corrected, see names.tsv
+0x80052630	wrong name corrected, see names.tsv

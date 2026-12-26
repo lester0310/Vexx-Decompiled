@@ -716,6 +716,7 @@ void CActor::Update(float time) {
         angles.z = -CheckedPlatform()->TipZ() + CheckedPlatform()->m_angles.z - m_rotation.Angles().z;
         Turn(0, &angles, 0, 0, 0, 0);
     }
+    const float half = 0.5f;  // named here: retail has this constant before those of the loop below
     if (IsUpdated() && m_angularPhysics.IsSet()) {
         for (CActor* passenger = FirstPassenger(); passenger; passenger = passenger->NextPassenger()) {
             float weight = passenger->Weight();
@@ -748,7 +749,7 @@ void CActor::Update(float time) {
     }
     if (IsUpdated() && Rotor() && Rotor()->m_speed != 0.0f) {
         float angle = Rotor()->m_speed * time;
-        quaternion step(Rotor()->m_axis, angle);
+        quaternion step(Rotor()->m_axis, angle * half);
         quaternion rotation = step * m_rotation.Quaternion();
         rotation.Normalize();
         m_rotation.Set(rotation);

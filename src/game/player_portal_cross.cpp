@@ -31,7 +31,7 @@ CActor* fn_801A0C3C(void*);                      // CTextMessageHandler::CTextMe
 CActor* fn_800D2A54(CActor*, int);
 void SetGridPlacements__6CActorFv(CActor*);
 CMicrophone* Microphone__6CLevelCFi(const CLevel*, int);
-void fn_80050BD4(CLevel*, CMicrophone*);
+void RemoveMicrophone__6CLevelFP11CMicrophone(CLevel*, CMicrophone*);
 void SetupMicrophone__12CJinxedLevelFv(CLevel*);                       // CJinxedLevel::SetupMicrophone
 void Initialize__16CInterestManagerFP6CActori7vector2i(void*, CPlayerObject*, int, CRange, int);  // CInterestManager::Initialize
 const char* x_strstr__FPCcT0(const char*, const char*);
@@ -95,7 +95,7 @@ extern "C" void HandlePortalCrossed__13CPlayerObjectFP7CPortalP6CActor(CPlayerOb
     SetGridPlacements__6CActorFv(__rf__17safe_ptrCFv(&self->message));
     if (newLevel != portalLevel) {
         CMicrophone* microphone = Microphone__6CLevelCFi(portalLevel, 0);
-        if (microphone) fn_80050BD4(portalLevel, microphone);
+        if (microphone) RemoveMicrophone__6CLevelFP11CMicrophone(portalLevel, microphone);
         if (!Microphone__6CLevelCFi(newLevel, 0)) SetupMicrophone__12CJinxedLevelFv(newLevel);
     }
     Initialize__16CInterestManagerFP6CActori7vector2i(self->interest, self, 1, fPLAYER_INTEREST_FOV, 0);

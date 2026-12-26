@@ -24,6 +24,10 @@ object that uses it. The build must be up to date for this, because the objects 
 After --write, build and look at `git diff config/GJXP51/symbols.txt`: dtk knows some SDK
 functions by name and then renames their data and callees itself, but not in the sources.
 
+An old name with `::` (`CLevel::AddMicrophone`) comes from an early hand-made list. --correct replaces it when its
+address is in reviewed.tsv. The spelling that a source uses for it (`CLevel_AddMicrophone`, from its pair in
+sym_fixups.json) changes too. A real method `CLevel::AddMicrophone` in a source stays: change it by hand if it is wrong.
+
 With --data it does the same for data: the table is tools/names/data_names.tsv, with the same columns,
 the old names are `lbl_XXXXXXXX`, and an address counts only when symbols.txt has an object there.
 Two objects cannot get the same name (a `static` of two files): leave such rows out.
@@ -68,6 +72,7 @@ COLUMNS = ["address", "name", "evidence", "confidence", "date", "note"]
 EVIDENCE = ("PS2", "STRING", "INFERRED")
 CONFIDENCE = ("high", "medium", "low")
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
+SCOPED = re.compile(r"[A-Za-z_]\w*(?:::~?[A-Za-z_]\w*)+")
 UNNAMED = re.compile(r"fn_(?:0x)?[0-9A-F]{8}")
 UNNAMED_DATA = re.compile(r"lbl_[0-9A-F]{8}")
 PLACEHOLDER = {"function": UNNAMED, "object": UNNAMED_DATA}  # by the type in symbols.txt
@@ -192,8 +197,9 @@ def plan(rows, symbols, sources, fixups, limit=None, correct=False, reviewed=(),
             errors.append(where + "used for more than one %s" % kind)
         elif old == name:
             continue
-        elif not placeholder.fullmatch(old) and not (correct and IDENTIFIER.fullmatch(old)
-                                                 and (address in reviewed or mangled(old) and not paired[old])):
+        elif not placeholder.fullmatch(old) and not (
+                correct and (IDENTIFIER.fullmatch(old) and (address in reviewed or mangled(old) and not paired[old])
+                             or SCOPED.fullmatch(old) and address in reviewed)):
             errors.append(where + "symbols.txt already names it " + old)
         elif name in taken and name not in leaving:
             errors.append(where + "symbols.txt has this name at another address")
@@ -230,6 +236,44 @@ def correct_text(text, mapping, is_source):
         return safe(name) if quoted or comment is not None else plain(name)
 
     return TOKEN.sub(replace, text), count
+
+
+def scoped_spellings(fixups, scoped):
+    """Map the spelling that a source uses for an old `Class::Name` to the same spelling of the new name.
+
+    `CLevel_AddMicrophone` -> `CLevel_SetCamera`. A pair with the compiler's own spelling (`SetCamera__6CLevelPv`) is not touched.
+    """
+    found = {}
+    for entries in fixups.values():
+        for source, target, *_ in entries:
+            short = re.sub(r"\W+", "_", target)
+            if target in scoped and source.endswith(short):
+                klass, method = mangle.split(scoped[target])
+                new = "_".join([re.sub(r"\W+", "_", mangle.readable(klass)), method.split("__")[0]]) if klass else plain(scoped[target])
+                found[source] = source[:-len(short)] + new
+    return found
+
+
+def scoped_text(text, scoped, is_source):
+    """Replace old `Class::Name` names: in a source only in the comment that gives the address, elsewhere everywhere.
+
+    `scoped` is {old name: (new name, address)}.
+    """
+    count = 0
+    spans = [m.span() for m in COMMENT.finditer(text)] if is_source else []
+
+    def replace(m):
+        nonlocal count
+        if m[0] not in scoped:
+            return m[0]
+        name, address = scoped[m[0]]
+        comment = next((text[a:b] for a, b in spans if a <= m.start() < b), "")
+        if is_source and address.lower() not in comment.lower():
+            return m[0]
+        count += 1
+        return name
+
+    return SCOPED.sub(replace, text), count
 
 
 def rename_text(text, mapping, spell=safe):
@@ -299,23 +343,37 @@ def run(root, rows, write=False, limit=None, exclude=(), correct=False, reviewed
     fixups = json.loads(read(root / FIXUPS))
     mapping = plan(rows, symbols, sources.values(), fixups, limit, correct, reviewed, kind)
     at = {name: address for address, name in functions(symbols, kind).items()}
-    corrected = {old: (name, at[old]) for old, name in mapping.items() if not PLACEHOLDER[kind].fullmatch(old) and not mangled(old)}
-    direct = {old: name for old, name in mapping.items() if old not in corrected}
+    scoped = {old: (name, at[old]) for old, name in mapping.items() if SCOPED.fullmatch(old)}
+    corrected = {old: (name, at[old]) for old, name in mapping.items()
+                 if not PLACEHOLDER[kind].fullmatch(old) and not mangled(old) and old not in scoped}
+    direct = {old: name for old, name in mapping.items() if old not in corrected and old not in scoped}
+    spellings = scoped_spellings(fixups, {old: name for old, (name, _) in scoped.items()})
+    words = {w for text in sources.values() for w in IDENTIFIER.findall(COMMENT.sub(" ", text))}
+    used = sorted(new for new in set(spellings.values()) if new in words)
+    if used:
+        raise NameErrors("the sources already use the spelling " + ", ".join(used))
     uses = object_symbols(root, set(mapping)) if mapping else {}
     texts = dict(sources)
     texts.update({root / f: read(root / f) for f in OTHER_FILES})
     changed, total = {}, 0
     for path, text in texts.items():
         new, more = correct_text(text, corrected, path in sources) if corrected else (text, 0)
-        new, count = rename_text(new, direct)
+        new, count = rename_text(new, {**direct, **spellings})
+        if scoped:
+            new, again = scoped_text(new, scoped, path in sources)
+            more += again
         if count + more:
             changed[path], total = new, total + count + more
     # symbols.txt has the full name, also when it is not a C identifier.
     new, count = rename_text(symbols, mapping, spell=str)
+    if scoped:
+        new, more = scoped_text(new, scoped, False)
+        count += more
     if count:
         changed[root / SYMBOLS], total = new, total + count
     unread = set(mapping) - {w for text in sources.values() for w in TOKEN.findall(text)} if kind == "object" else ()
-    table = rename_fixups(fixups, mapping, uses, corrected, unread)
+    fixups_now = {obj: [[spellings.get(e[0], e[0])] + e[1:] for e in entries] for obj, entries in fixups.items()}
+    table = rename_fixups(fixups_now, mapping, uses, corrected, unread)
     if table != fixups:
         changed[root / FIXUPS] = json.dumps(table, indent=1) + "\n"
     if write:
