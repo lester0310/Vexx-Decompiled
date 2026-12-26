@@ -1202,24 +1202,9 @@ game/Mesh.cpp:
 	.text       start:0x800FADE0 end:0x800FBDA0
 	.rodata     start:0x8026AC24 end:0x8026AD14
 
-game/morph_targets.cpp:
-	.text       start:0x800FBDA0 end:0x800FC198
-	.rodata     start:0x8026AE34 end:0x8026AE44
-
-game/morph_stream.cpp:
-	.text       start:0x800FC198 end:0x800FC658
-	.rodata     start:0x8026AFD0 end:0x8026AFD8
-
-game/morph_decode.cpp:
-	.text       start:0x800FC658 end:0x800FC780
-	.rodata     start:0x8026AFD8 end:0x8026AFE0
-
-game/morph_evaluate.cpp:
-	.text       start:0x800FC780 end:0x800FCBC4
-	.rodata     start:0x8026B010 end:0x8026B018
-
-game/animation_frame_blocks.cpp:
-	.text       start:0x800FCBC4 end:0x800FCD38
+game/Morph.cpp:
+	.text       start:0x800FBDA0 end:0x800FCD38
+	.rodata     start:0x8026AD88 end:0x8026B028
 
 game/splitting_planes.cpp:
 	.text       start:0x800FCD38 end:0x800FD218

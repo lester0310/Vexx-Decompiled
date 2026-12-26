@@ -1718,16 +1718,6 @@
    "lbl_802D2340"
   ]
  ],
- "morph_targets.o": [
-  [
-   "CPrecisePathFollower__IsEmpty",
-   "CPrecisePathFollower::IsEmpty"
-  ],
-  [
-   "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
-   "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
-  ]
- ],
  "ps2_alpha_manager.o": [
   [
    "SetupLights__19CPS2MaterialManagerPC6Matrixi",
@@ -42055,6 +42045,133 @@
   [
    "RenderProps__C16CRenderOptimizerRC7CCamera",
    "RenderProps__16CRenderOptimizerCFR7CCamera"
+  ]
+ ],
+ "Morph.o": [
+  [
+   "Load__Q25Morph17CMorphTargetsBaseR3Iff",
+   "Load__Q25Morph17CMorphTargetsBaseFR3Iff"
+  ],
+  [
+   "Add__Q25Morph11CMorphTableRCQ25Morph15CMorphSubstreamRCQ25Morph17CMorphTargetsBasefi",
+   "Add__Q25Morph11CMorphTableFRCQ25Morph15CMorphSubstreamRCQ25Morph17CMorphTargetsBasefi"
+  ],
+  [
+   "Load__Q25Morph12CMorphStreamR3Iff",
+   "Load__Q25Morph12CMorphStreamFR3Iff"
+  ],
+  [
+   "UncompressBlock__CQ25Morph12CMorphStreamiPf",
+   "UncompressBlock__Q25Morph12CMorphStreamCFiPf"
+  ],
+  [
+   "Update__Q25Morph10CLayerDataf",
+   "Update__Q25Morph10CLayerDataFf"
+  ],
+  [
+   "_._Q25Morph17CMorphTargetsBase",
+   "__dt__Q25Morph17CMorphTargetsBaseFv"
+  ],
+  [
+   "Reset__Q25Morph11CMorphTable",
+   "Reset__Q25Morph11CMorphTableFv"
+  ],
+  [
+   "UpdateKeys__CQ25Morph12CMorphStreamRQ24Anim11CStreamDataf",
+   "UpdateKeys__Q25Morph12CMorphStreamCFRQ24Anim11CStreamDataf"
+  ],
+  [
+   "Evaluate__CQ25Morph12CMorphStreamRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBaseRCQ24Anim11CStreamDatai",
+   "Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBaseRCQ24Anim11CStreamDatai"
+  ],
+  [
+   "Evaluate__CQ25Morph12CMorphStreamRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBasefi",
+   "Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBasefi"
+  ],
+  [
+   "UncompressedCacheMiss__Q25Morph12CMorphStreamiR12CacheManagerR12LoadedBlocks",
+   "UncompressedCacheMiss__Q25Morph12CMorphStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo"
+  ],
+  [
+   "GetUncompressedFrame__CQ25Morph12CMorphStreami",
+   "GetUncompressedFrame__Q25Morph12CMorphStreamCFi"
+  ],
+  [
+   "GetCacheID__CQ25Morph12CMorphStream",
+   "GetCacheID__Q25Morph12CMorphStreamCFv"
+  ],
+  [
+   "GetBlockBufferSize__CQ25Morph12CMorphStreami",
+   "GetBlockBufferSize__Q25Morph12CMorphStreamCFi"
+  ],
+  [
+   "_vt.Q25Morph17CMorphTargetsBase",
+   "__vt__Q25Morph17CMorphTargetsBase",
+   "vtable"
+  ],
+  [
+   "exitForm__3Iff",
+   "exitForm__3IffPointer"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "CPrecisePathFollower__IsEmpty",
+   "CPrecisePathFollower::IsEmpty"
+  ],
+  [
+   "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
+   "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
+  ],
+  [
+   "seekForm__3IffPCci",
+   "seekForm__3IffFPCci"
+  ],
+  [
+   "seekChunk__3IffPCci",
+   "seekChunk__3IffFPCci"
+  ],
+  [
+   "readF32__3IffPfi",
+   "readF32_pointer"
+  ],
+  [
+   "readS32__3IffPii",
+   "readS32_pointer"
+  ],
+  [
+   "readS16__3IffPsi",
+   "readS16__3IffFPsi"
+  ],
+  [
+   "exitChunk__3Iff",
+   "exitChunk__3IffFv"
+  ],
+  [
+   "readU32__3IffPUii",
+   "readU32__3IffFPUii"
+  ],
+  [
+   "fn_800FDF5C",
+   "exitChunk__3IffFv"
+  ],
+  [
+   "readU16__3IffPUsi",
+   "readU16__3IffFPUsi"
+  ],
+  [
+   "readMisc__3IffPvi",
+   "readS32__3IffFPii"
+  ],
+  [
+   "readU8__3IffPUci",
+   "readU8_pointer"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
   ]
  ]
 }

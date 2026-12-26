@@ -491,11 +491,7 @@ config.libs = [
             Object(Matching, "game/anim_timer.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/anim_geometry.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/Mesh.cpp", extra_cflags=["-mps-float"]),
-            Object(Matching, "game/morph_targets.cpp", extra_cflags=["-mps-float"]),
-            Object(Matching, "game/morph_stream.cpp"),
-            Object(Matching, "game/morph_decode.cpp"),
-            Object(Matching, "game/morph_evaluate.cpp", extra_cflags=["-mps-float"]),
-            Object(Matching, "game/animation_frame_blocks.cpp"),
+            Object(Matching, "game/Morph.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/splitting_planes.cpp"),
             # Both update methods reserve eight extra bytes per saved FPR.
             Object(Matching, "game/actor_time_events.cpp", extra_cflags=["-mps-float"]),

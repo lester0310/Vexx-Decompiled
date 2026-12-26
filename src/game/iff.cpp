@@ -321,22 +321,22 @@ inline void Iff::exitChunk() {
     }
 }
 
-inline int Iff::readU8(unsigned char* to, int count) { return readMisc(to, count * sizeof(unsigned char)); }
+inline void Iff::readU8(unsigned char* to, int count) { readMisc(to, count * sizeof(unsigned char)); }
 
-inline int Iff::readS8(signed char* to, int count) { return readMisc(to, count * sizeof(signed char)); }
+inline void Iff::readS8(signed char* to, int count) { readMisc(to, count * sizeof(signed char)); }
 
-inline int Iff::readS16(short* to, int count) { return readMisc(to, count * sizeof(short)); }
+inline void Iff::readS16(short* to, int count) { readMisc(to, count * sizeof(short)); }
 
-inline int Iff::readU16(unsigned short* to, int count) { return readMisc(to, count * sizeof(unsigned short)); }
+inline void Iff::readU16(unsigned short* to, int count) { readMisc(to, count * sizeof(unsigned short)); }
 
-inline int Iff::readS32(int* to, int count) { return readMisc(to, count * sizeof(int)); }
+inline void Iff::readS32(int* to, int count) { readMisc(to, count * sizeof(int)); }
 
-inline int Iff::readU32(unsigned int* to, int count) { return readMisc(to, count * sizeof(unsigned int)); }
+inline void Iff::readU32(unsigned int* to, int count) { readMisc(to, count * sizeof(unsigned int)); }
 
 // Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
-inline int Iff::readU64(unsigned long long* to, int count) { return readMisc(to, count * sizeof(unsigned long long)); }
+inline void Iff::readU64(unsigned long long* to, int count) { readMisc(to, count * sizeof(unsigned long long)); }
 
-inline int Iff::readF32(float* to, int count) { return readMisc(to, count * sizeof(float)); }
+inline void Iff::readF32(float* to, int count) { readMisc(to, count * sizeof(float)); }
 
 inline int Iff::readString(char* to, int count) { return readMisc(to, count * sizeof(char)); }
 
