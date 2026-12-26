@@ -84,3 +84,11 @@ Wrong names corrected: `CTracker` was another class; it is `CCinemaDarby`, by th
 - **To review:** one exception was approved tonight, by the coordinating session: the spare copy of `ComputeLineEndPoints` in `PlayerLineMonitor`. It refused the same for six other files and wants a better test for `YabuGuard`.
   Request, results and decision: [`2026-12-26-request-spare-copies.md`](2026-12-26-request-spare-copies.md).
 - The tables of files before `YabuGuard` cannot be owned: 17 files own 684 bytes of `.data` in front of the table block, and dtk needs one order for both. A way around it would be a new kind of build step, so it was not tried.
+
+### Where it stopped (04:45)
+
+Not done, in the order that I suggest:
+1. The three classes in two halves (`DynamicMeshBase`, `FreeFollowCameraBehavior`, `Sounds`): 4,100 lines, each half on its own types. The way is the one of `PredefinedLinkEvents`: one header with the real class first, then half by half.
+2. Method tables that files could still own: `RingsGameAI`, the three blur effects, `water_warp`, `portal_renderer`, `static_mesh_resource`, `WaterMeshResource`, `GC_MaterialManager`, `HUD`, `Backdrop` and a few more. Most need real classes first.
+3. `x_memory`, `x_bitmap` with `x_init`, the split of `SampleManager`.
+4. About 15 KB of other `.data`, mostly of the Dolphin SDK and the sound library.
