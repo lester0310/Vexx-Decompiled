@@ -17,6 +17,9 @@ public:
 private:
     safe_ptr *link_0;
     safe_ptr *link_4;
+public:
+    // Public for files that read it without the library function. A method for that would add a copy of itself to each file that
+    // instantiates the whole template.
     T *target_8;
 };
 

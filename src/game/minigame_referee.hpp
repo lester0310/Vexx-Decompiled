@@ -1,0 +1,99 @@
+#ifndef GAME_MINIGAME_REFEREE_HPP
+#define GAME_MINIGAME_REFEREE_HPP
+
+// The state machine, and the referees that keep the rules of the mini games. Class and function names are from the PS2 build. The order of
+// the virtual functions: the method tables of the retail game. INFERRED: the names of the fields, except where a property is named.
+#include "game/actor.hpp"
+
+class CState;
+class CPlayerObject;
+
+// Method table: 0x802B5510
+class CStateMachine : public CActor {
+public:
+    virtual void Update(float time);                      // 2
+    virtual void End();                                   // 55
+    virtual ~CStateMachine() = 0;                         // 91
+    virtual int ShouldUpdate() const;                     // 98
+
+    CActor* m_body;              // 616: the actor that it moves
+    CState* m_state;             // 620
+    char unknown624[4];
+    VectorOf<CState*> m_states;  // 628
+};
+
+class CBaseVexxAI : public CStateMachine {
+public:
+    // What it does next, and for how long
+    struct CStep {
+        CStep(int kind, float seconds) __asm__("fn_802524CC");
+
+        int m_kind;
+        int unknown4[3];
+    };
+
+    void MoveTo(const vector3& point);
+    void fn_8019A6A0(const vector3& point);
+
+    char unknown648[24];
+    float m_speed;             // 672
+    ActorRef m_target;         // 676
+    VectorOf<CStep> m_steps;   // 688
+};
+
+namespace MiniGame {
+
+class CMiniGameEntry;
+
+// Method table: 0x802B68B8
+class CMiniGameReferee : public CStateMachine {
+public:
+    CMiniGameReferee(unsigned int states);
+
+    virtual void Update(float time);                      // 2
+    virtual void Render();                                // 5
+    virtual void HandleHey(CActor& caller, CActor* other, const char* message, float range);  // 43
+    virtual int ParseProperty(CTextFileParser& parser);   // 46
+    virtual void HandleBeingRemovedFromLevel();           // 48: fn_8019E86C
+    virtual void Setup();                                 // 49
+    virtual void Begin();                                 // 50
+    virtual void End();                                   // 55: fn_8019E930
+    virtual ~CMiniGameReferee() = 0;                      // 91
+    // Has the actor left the arena? INFERRED: the meaning, from the referee of the rings game
+    virtual int fn_8019E950(CActor* actor);               // 99
+    virtual void NotifyOfPlayerCollision(CPlayerObject* player, CActor* other);  // 100
+    virtual int NotifyOfActionButtonPress(CPlayerObject* player);                // 101
+    virtual int NoCollisionWith(const CPlayerObject* player, const CActor* other) const;  // 102
+    virtual int NotifyOfPlayerDamage(CPlayerObject* player, float damage, int kind, CActor* source);  // 103
+    virtual void NotifyOfAttackToOtherPlayer(CPlayerObject* player, float damage, int kind, CPlayerObject* other);  // 104
+    virtual float DamageMultiplier(const CActor* actor) const;                   // 105
+    virtual int fn_8019EAC8(CPlayerObject* player);       // 106: puts the player above its start
+    virtual void ResetHistoryToStartOfGame() const;       // 107
+    virtual void KnockPlayerBack(CPlayerObject* player, const CActor* source, int option) const;  // 108
+    virtual void* SpawnAI() const = 0;                    // 109
+
+    int fn_8019E9F4();                                    // is the game over?
+    void* fn_8019EC60(CPlayerObject* player);             // gives the player an opponent of the computer
+    int fn_8019ECF0(CPlayerObject* player);               // the score
+    void fn_8019ED04(CPlayerObject* player, int points);  // adds to the score
+    int IsPlayerStunned(CActor* actor) const;
+
+    char unknown648[16];
+    float unknown664;              // 664: above 0 when the game is over
+    int unknown668[2];
+    int m_entryCount;              // 676
+    int unknown680;
+    int m_lastPlayer;              // 684: the number of the last player
+    int unknown688;
+    int m_scores[4];               // 692
+    int m_isPlaying;               // 708
+    int unknown712[19];
+    CMiniGameEntry* m_entries[16]; // 788
+    CRegion* m_arena;              // 852
+    CActor* m_vexx;                // 856: the player at the controls
+    CActor* m_shadow;              // 860: drawn while m_vexx is alive
+};
+
+}
+
+#endif

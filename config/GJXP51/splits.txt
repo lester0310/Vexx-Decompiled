@@ -4614,88 +4614,10 @@ game/fn_8019ef58.cpp:
 game/fn_8019ef5c.cpp:
 	.text       start:0x8019EF5C end:0x8019EF88
 
-game/fn_8019ef88.cpp:
-	.text       start:0x8019EF88 end:0x8019F194
-	.rodata     start:0x8027D9D4 end:0x8027D9E8
-
-game/fn_8019f194.cpp:
-	.text       start:0x8019F194 end:0x8019F37C
-
-game/fn_8019f37c.cpp:
-	.text       start:0x8019F37C end:0x8019F724
-
-game/fn_8019f724.cpp:
-	.text       start:0x8019F724 end:0x8019F818
-
-game/fn_8019f818.cpp:
-	.text       start:0x8019F818 end:0x8019FA60
-
-game/fn_8019fa60.cpp:
-	.text       start:0x8019FA60 end:0x8019FBC0
-
-game/fn_8019fbc0.cpp:
-	.text       start:0x8019FBC0 end:0x8019FE00
-
-game/fn_8019fe00.cpp:
-	.text       start:0x8019FE00 end:0x8019FF84
-
-game/fn_8019ff84.cpp:
-	.text       start:0x8019FF84 end:0x8019FFAC
-
-game/fn_8019ffac.cpp:
-	.text       start:0x8019FFAC end:0x8019FFD4
-
-game/fn_8019ffd4.cpp:
-	.text       start:0x8019FFD4 end:0x801A001C
-
-game/fn_801a001c.cpp:
-	.text       start:0x801A001C end:0x801A00AC
-
-game/fn_801a00ac.cpp:
-	.text       start:0x801A00AC end:0x801A0114
-
-game/fn_801a0114.cpp:
-	.text       start:0x801A0114 end:0x801A01B0
-
-game/fn_801a01b0.cpp:
-	.text       start:0x801A01B0 end:0x801A0220
-
-game/fn_801a0220.cpp:
-	.text       start:0x801A0220 end:0x801A02D0
-
-game/fn_801a02d0.cpp:
-	.text       start:0x801A02D0 end:0x801A0390
-	.rodata     start:0x8027DBF8 end:0x8027DC10
-
-game/fn_801a0390.cpp:
-	.text       start:0x801A0390 end:0x801A043C
-
-game/fn_801a043c.cpp:
-	.text       start:0x801A043C end:0x801A046C
-
-game/fn_801a046c.cpp:
-	.text       start:0x801A046C end:0x801A0484
-
-game/fn_801a0484.cpp:
-	.text       start:0x801A0484 end:0x801A049C
-
-game/fn_801a049c.cpp:
-	.text       start:0x801A049C end:0x801A04C4
-
-game/minigame_ring_spawn.cpp:
-	.text       start:0x801A04C4 end:0x801A0528
-
-game/minigame_ring_radius.cpp:
-	.text       start:0x801A0528 end:0x801A0564
-
-game/minigame_ring_active.cpp:
-	.text       start:0x801A0564 end:0x801A0594
-
-game/minigame_ring_pickup.cpp:
-	.text       start:0x801A0594 end:0x801A05EC
-
-game/minigame_ring_score.cpp:
-	.text       start:0x801A05EC end:0x801A0618
+game/RingsGameReferee.cpp:
+	.text       start:0x8019EF88 end:0x801A0618
+	.rodata     start:0x8027D948 end:0x8027DC10
+	.data       start:0x802A7B68 end:0x802A7B90
 
 game/text_iterator_cause.cpp:
 	.text       start:0x801A0618 end:0x801A0998

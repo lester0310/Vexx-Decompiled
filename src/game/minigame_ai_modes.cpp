@@ -14,7 +14,7 @@ namespace MiniGame {
 
 // 0x801F08D8 (620 bytes)
 CState* CChaseState::fn_801F08D8(float, CRingsGameAI* ai) {
-    CMiniGameReferee* game = aiGetMinigame(ai);
+    CRingsGameReferee* game = aiGetMinigame(ai);
     if (HasSteps(ai->m_steps))
         return 0;
     if (fn_80198354(ai->m_body)) {
@@ -29,7 +29,7 @@ CState* CChaseState::fn_801F08D8(float, CRingsGameAI* ai) {
             float distance = FlatDistanceSquared(body, target);
             if (Square(3.5f) < distance && distance < Square(5.0f)) {
                 if (Absolute(body->fn_800D5650(*target)) < 0.20943952f) {
-                    CActor* rival = game->m_rival;
+                    CActor* rival = game->m_hole;
                     if (rival) {
                         float angle = Absolute(body->fn_800D5650(*rival));
                         if (angle > 1.527163f && angle < 1.6144296f) {
@@ -56,9 +56,9 @@ CState* CChaseState::fn_801F08D8(float, CRingsGameAI* ai) {
 
 // 0x801F0B44 (268 bytes)
 int CChaseState::fn_801F0B44(CRingsGameAI* ai) {
-    CMiniGameReferee* game = aiGetMinigame(ai);
+    CRingsGameReferee* game = aiGetMinigame(ai);
     CActor* body = ai->m_body;
-    CActor* chased = game->m_chased;
+    CActor* chased = game->m_vexx;
     static float reach = Square(0.85f);
     if (FlatDistanceSquared(body, chased) < reach) {
         int count = game->m_entryCount;
@@ -66,7 +66,7 @@ int CChaseState::fn_801F0B44(CRingsGameAI* ai) {
             CJinxedMiniGameAI* opponent = game->m_entries[i]->m_opponent;
             bool valid = opponent != 0;
             if (valid) {
-                CActor* chased = game->m_chased;
+                CActor* chased = game->m_vexx;
                 if (chased == opponent->m_target())
                     return 0;
             }
@@ -80,7 +80,7 @@ int CChaseState::fn_801F0B44(CRingsGameAI* ai) {
 extern "C" {
 // 0x801F0C50 (448 bytes)
 CState* Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFfP13CStateMachine(CHoldState*, CRingsGameAI* ai) {
-    CActor* chased = aiGetMinigame(ai)->m_chased;
+    CActor* chased = aiGetMinigame(ai)->m_vexx;
     CActor* body = ai->m_body;
     if (!IsIt(chased) || !IsIt(body)) {
         ai->m_speed = lbl_8027D4E0;

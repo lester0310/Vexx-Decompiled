@@ -39,7 +39,7 @@ void fn_801F0F90() {
 // 0x801F0F94 (128 bytes)
 void CChaseState::fn_801F0F94(CRingsGameAI* ai) {
     CActor* body = ai->m_body;
-    CMiniGameReferee* game = aiGetMinigame(ai);
+    CRingsGameReferee* game = aiGetMinigame(ai);
     CActor* found = game->fn_801A043C(body);
     if (found) {
         ai->m_target.Link(found);
@@ -63,7 +63,7 @@ void __dt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameRefere
 
 // 0x801F1048 (92 bytes)
 void Setup__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine(CHoldState* self, CRingsGameAI* ai) {
-    CActor* chased = aiGetMinigame(ai)->m_chased;
+    CActor* chased = aiGetMinigame(ai)->m_vexx;
     ai->m_target.Link(chased);
     ai->MoveTo(chased->m_position);
     self->m_elapsed = 0.0f;
