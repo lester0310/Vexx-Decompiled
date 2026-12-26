@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Electricute: creation and modes
-// Range: 0x801C20CC - 0x801C27C8 (1788 bytes, 18 functions)
+// Range: 0x801C20CC - 0x801C27F4 (1832 bytes, 19 functions)
 // Built with -mps-float. Owns .rodata 0x80282F54-0x80282F7C, so the constants must stay literals.
 #include "game/enemies_electricute.hpp"
 
@@ -163,5 +163,10 @@ void AdvanceFlankMode__9CBlastBugFf(Electricute* self, float time) {
 void EnterDieMode__9CBlastBugFv(Creature* self) {
     EnterDieMode__9CCreatureFv(self);
     removeActor(Electricutes(self->level), self);
+}
+
+// 0x801C27C8 (44 bytes)
+void fn_801C27C8() {
+    fn_801C204C(1, 0xFFFF);
 }
 }

@@ -1,14 +1,9 @@
 // Vexx (GJXP51) - Angle between an enemy and the player; targets
-// Range: 0x801D325C - 0x801D34C0 (612 bytes, 4 functions)
+// Range: 0x801D3288 - 0x801D34C0 (568 bytes, 3 functions)
 // Built with -mps-float. Owns .rodata 0x80284AF8-0x80284B00, so the constants must stay literals.
 #include "game/enemies_flymbee.hpp"
 
 extern "C" {
-// 0x801D325C (44 bytes)
-void fn_801D325C() {
-    fn_801D2A14(1, 0xFFFF);
-}
-
 // 0x801D3288 (392 bytes)
 void ComputeAngleBetween__13CAngleBetweenCFv(PlayerAngle* self) {
     Vec3 way = Player(__rf__17safe_ptrCFv(&self->actor))->position;
