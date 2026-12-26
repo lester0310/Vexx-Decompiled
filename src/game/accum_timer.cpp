@@ -1,3 +1,4 @@
+// INFERRED: the file name, from the class.
 typedef long long s64;
 
 extern "C" s64 fn_8013ACB8(void);

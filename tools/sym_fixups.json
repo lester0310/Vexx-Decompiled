@@ -1560,7 +1560,7 @@
    "resize__Q25x_std46vector<7matrix4,Q25x_std19allocator<7matrix4>>FUi7matrix4"
   ]
  ],
- "ps2_system_install.o": [
+ "System.o": [
   [
    "__19CPS2MaterialManager",
    "__ct__19CPS2MaterialManagerFv"
@@ -1594,7 +1594,7 @@
    "lbl_802D23C0"
   ]
  ],
- "enemies_world_combat_tail.o": [
+ "DynamicMesh.o": [
   [
    "_._20CDynamicMeshResource",
    "__dt__20CDynamicMeshResourceFv"
@@ -2038,7 +2038,7 @@
    "pop_back__Q25x_std44vector<P5CPath,Q25x_std18allocator<P5CPath>>Fv"
   ]
  ],
- "path_node.o": [
+ "PathNode.o": [
   [
    "sym_CSimpleParticle_GetPhyVelocity",
    "CSimpleParticle::GetPhyVelocity"
@@ -2061,7 +2061,7 @@
    "vtable"
   ]
  ],
- "performance_group.o": [
+ "PerformanceGroups.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -2131,7 +2131,7 @@
    "__dt__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>Fv"
   ]
  ],
- "ambient_volume_manager.o": [
+ "AmbientVolumeManager.o": [
   [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
@@ -2331,7 +2331,7 @@
    "pop_back__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>Fv"
   ]
  ],
- "schizo_rotation.o": [
+ "SchizoRotation.o": [
   [
    "ProfilerInstall",
    "CRealTimeProfiler::Install"
@@ -2345,13 +2345,13 @@
    "__nw__FUi"
   ]
  ],
- "intersection.o": [
+ "Intersection.o": [
   [
    "ReverseContact",
    "Intersection::CContact::Reverse"
   ]
  ],
- "resource_cache_manager.o": [
+ "ResourceCacheManager.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -2461,7 +2461,7 @@
    "__ct__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>FRCQ25x_std13allocator<Ui>"
   ]
  ],
- "texture_resource_manager.o": [
+ "TextureResourceManager.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -2483,7 +2483,7 @@
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
   ]
  ],
- "morph_resource_manager.o": [
+ "MorphResourceManager.o": [
   [
    "_vt.6CMorph",
    "lbl_802AA9C8"
@@ -2509,7 +2509,7 @@
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
   ]
  ],
- "bit_array.o": [
+ "BitArray.o": [
   [
    "Init__9CBitArrayii",
    "Init__9CBitArrayFii"
@@ -2601,7 +2601,7 @@
    "clear__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>Fv"
   ]
  ],
- "calculator.o": [
+ "Calculator.o": [
   [
    "ParseWord__FR13CParsingStatePCc",
    "ParseWord__FRPCcPCc"
@@ -2659,7 +2659,7 @@
    "__dt__11CCalculatorFv"
   ]
  ],
- "text_file.o": [
+ "TextFile.o": [
   [
    "LoadTextFile__9CTextFilePCcPc",
    "LoadTextFile__9CTextFileFPCc"
@@ -2781,7 +2781,7 @@
    "__nwa__FUiPCci"
   ]
  ],
- "font.o": [
+ "Font.o": [
   [
    "Install__5CFont",
    "Install__5CFontFv"
@@ -2901,7 +2901,7 @@
    "__ct__Q25x_std60vector<Q25CFont6CEntry,Q25x_std26allocator<Q25CFont6CEntry>>FRCQ25x_std26allocator<Q25CFont6CEntry>"
   ]
  ],
- "iff.o": [
+ "Iff.o": [
   [
    "destroy__3Iff",
    "destroy__3IffFv"
@@ -3031,7 +3031,7 @@
    "str$428"
   ]
  ],
- "general_clock.o": [
+ "GeneralClock.o": [
   [
    "AddSeconds__13CGeneralClockf",
    "AddSeconds__13CGeneralClockFf"
@@ -3758,7 +3758,7 @@
    "NoMotion$12675"
   ]
  ],
- "dynamic_mesh_morph_targets.o": [
+ "MorphTargets.o": [
   [
    "LoadTargetData__13CMorphTargetsR3Iff",
    "LoadTargetData__13CMorphTargetsFR3Iff"
@@ -3781,13 +3781,13 @@
    "own_vtable"
   ]
  ],
- "splitting_planes.o": [
+ "SplittingPlanes.o": [
   [
    "Load__16CSplittingPlanesPv",
    "CSplittingPlanes::Load"
   ]
  ],
- "actor_time_events.o": [
+ "TimeEvents.o": [
   [
    "UpdateTimeEvents__11CTimeEventsP10EventActorf",
    "CTimeEvents::UpdateTimeEvents"
@@ -3915,7 +3915,7 @@
    "__vt__15CSnapshotEffect"
   ]
  ],
- "blocking_collision_timer.o": [
+ "CollisionTestTask.o": [
   [
    "__5Timeri",
    "__ct__11CSimpleTaskFPCv"
@@ -3969,7 +3969,7 @@
    "__vt__11CSimpleTask"
   ]
  ],
- "effect_timer.o": [
+ "SimpleTask.o": [
   [
    "__5Timeri",
    "__ct__11CSimpleTaskFPCv"
@@ -4457,7 +4457,7 @@
    "__vt__27TResourceManager<8x_bitmap>"
   ]
  ],
- "text_fonts.o": [
+ "Fonts.o": [
   [
    "safe_cfonts_ctor",
    "CFonts::__ct"
@@ -4483,13 +4483,13 @@
    "pop_back__Q25x_std44vector<P5CFont,Q25x_std18allocator<P5CFont>>Fv"
   ]
  ],
- "debug_line_segments.o": [
+ "Rendering.o": [
   [
    "Render__Q29Rendering28CBufferedLineSegmentVertexes",
    "Rendering::CBufferedLineSegmentVertexes::Render"
   ]
  ],
- "actor_instance_values.o": [
+ "ActorInstanceValues.o": [
   [
    "safe_actor_instance_values_ctor",
    "CActorInstanceValues::__ct"
@@ -4580,7 +4580,7 @@
    "fn_80123FC0"
   ]
  ],
- "performance.o": [
+ "Performance.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -4611,7 +4611,7 @@
    "CPlayerObject::SpeedUsedToDetermineWalkingMode"
   ]
  ],
- "effect.o": [
+ "Effect.o": [
   [
    "safe_list_effect_item_begin",
    "begin__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>Fv"
@@ -4633,7 +4633,7 @@
    "__ct__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>FRCQ25x_std24allocator<11CEffectItem>"
   ]
  ],
- "emit_simple.o": [
+ "EmitSimple.o": [
   [
    "safe_remove_particle_references",
    "CParticle::RemoveParticleReferences"
@@ -4655,7 +4655,7 @@
    "_._t8safe_ptr1Z6CActor"
   ]
  ],
- "defragging_memory_manager.o": [
+ "DefraggingMemoryManager.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -4743,7 +4743,7 @@
    "__ct__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>FRCQ25x_std24allocator<P10CAllocNode>"
   ]
  ],
- "compiled_text_part.o": [
+ "CompiledTextPart.o": [
   [
    "safe_compiled_text_part_get",
    "CCompiledTextPart::Get"
@@ -4755,7 +4755,7 @@
    "CRenderCounter::operatorplusequal"
   ]
  ],
- "screen_sprite.o": [
+ "ScreenSprite.o": [
   [
    "_._4view",
    "__dt__4viewFv"
@@ -5595,7 +5595,7 @@
    "SymbolEntities__18@unnamed@Text_cpp@"
   ]
  ],
- "visibility.o": [
+ "Visibility.o": [
   [
    "CVisibility_DrawPVSStats",
    "CVisibility::DrawPVSStats"
@@ -5625,13 +5625,13 @@
    "SetActors__18CCollisionSubspaceFRC6CLeveli"
   ]
  ],
- "streaming_video_manager.o": [
+ "StreamingVideoManager.o": [
   [
    "CStreamingVideoManager_SetPresentMode",
    "CStreamingVideoManager::SetPresentMode"
   ]
  ],
- "memory_unit_manager.o": [
+ "MemoryUnitManager.o": [
   [
    "CMemoryUnitManager_Initialize",
    "CMemoryUnitManager::Initialize"
@@ -5645,7 +5645,7 @@
    "fn_802315B8"
   ]
  ],
- "input_manager.o": [
+ "InputManager.o": [
   [
    "CInputManager_ProcessInputEvents",
    "CInputManager::ProcessInputEvents"
@@ -5659,7 +5659,7 @@
    "CInputManager::HandleDeviceConnection"
   ]
  ],
- "effect_sys.o": [
+ "EffectSys.o": [
   [
    "CEffectSys_AddPartDef",
    "CActorModeDetails::__dt"
@@ -7655,7 +7655,7 @@
    "ConstrainXY__15CSnapshotEffectFRiRi"
   ]
  ],
- "collision_subspace.o": [
+ "CollisionSubspace.o": [
   [
    "SetActors__18CCollisionSubspaceRC6CLeveli",
    "SetActors__18CCollisionSubspaceFRC6CLeveli"
@@ -8023,7 +8023,7 @@
    "__ct__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>FRCQ25x_std28allocator<P14CLevelFragment>"
   ]
  ],
- "fog.o": [
+ "Fog.o": [
   [
    "ColorFromRGB__C4CFog",
    "ColorFromRGB__4CFogCFv"
@@ -8270,7 +8270,7 @@
    "pop_back__Q25x_std66vector<P15CLevelEntryTask,Q25x_std29allocator<P15CLevelEntryTask>>Fv"
   ]
  ],
- "mascot_saved_game.o": [
+ "MascotSavedGame.o": [
   [
    "CMascotSavedGame____ct",
    "CMascotSavedGame::__ct"
@@ -8346,7 +8346,7 @@
    "__nw__FUi"
   ]
  ],
- "jinxed_level.o": [
+ "JinxedLevel.o": [
   [
    "CJinxedLevel__PrepareForPlayerEntry",
    "CJinxedLevel::PrepareForPlayerEntry"
@@ -8766,7 +8766,7 @@
    "HeartString$2425"
   ]
  ],
- "audio_item_instance_pairs.o": [
+ "ItemInstancePairManager.o": [
   [
    "Destroy__13AudioInstanceb",
    "Destroy__13AudioInstanceFb"
@@ -8878,7 +8878,7 @@
    "insert__Q25x_std54vector<10SampleInfo,Q25x_std23allocator<10SampleInfo>>FP10SampleInfoRC10SampleInfo"
   ]
  ],
- "audio_item_object.o": [
+ "ItemObject.o": [
   [
    "FindItemObjectPtrByID__23ItemInstancePairManageri",
    "FindItemObjectPtrByID__23ItemInstancePairManagerFi"
@@ -8984,7 +8984,7 @@
    "push_back__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FRC11DiskRequest"
   ]
  ],
- "audio_driver.o": [
+ "Layer2.o": [
   [
    "Destroy__13AudioInstanceb",
    "Destroy__13AudioInstanceFb"
@@ -9760,7 +9760,7 @@
    "reserve__Q25x_std6stringFUi"
   ]
  ],
- "collision.o": [
+ "Collision.o": [
   [
    "GetBouncedMovement__C10CCollisionR7vector3",
    "GetBouncedMovement__10CCollisionCFR7vector3"
@@ -9814,7 +9814,7 @@
    "FaceNormal__10CCollisionCFv"
   ]
  ],
- "camera_behavior_vector.o": [
+ "CameraVectorBehavior.o": [
   [
    "End__15CCameraBehavior",
    "fn_80117044"
@@ -10301,7 +10301,7 @@
    "AddPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPc"
   ]
  ],
- "camera_behavior_point_attract.o": [
+ "CameraPointAttractBehavior.o": [
   [
    "SuggestedPosition__C15CCameraBehavior",
    "CCameraBehavior::SuggestedPosition"
@@ -10788,7 +10788,7 @@
    "AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc"
   ]
  ],
- "camera_behavior_circle.o": [
+ "CameraCircleBehavior.o": [
   [
    "SuggestedPosition__C15CCameraBehavior",
    "CCameraBehavior::SuggestedPosition"
@@ -11331,7 +11331,7 @@
    "YawFromPosition__21CCameraCircleBehaviorCFRC7vector3"
   ]
  ],
- "camera_behavior_path.o": [
+ "CameraPathBehavior.o": [
   [
    "SuggestedPosition__C15CCameraBehavior",
    "CCameraBehavior::SuggestedPosition"
@@ -11846,7 +11846,7 @@
    "dynamic_cast_info__19CCameraPathBehaviorCFv"
   ]
  ],
- "actor_health.o": [
+ "ActorHealth.o": [
   [
    "__12CActorHealth",
    "__ct__12CActorHealthFv"
@@ -11860,7 +11860,7 @@
    "IsProperty__12CActorHealthFRC15CTextFileParser"
   ]
  ],
- "actor_motion.o": [
+ "ActorMotion.o": [
   [
    "__12CActorMotion",
    "__ct__12CActorMotionFv"
@@ -11874,7 +11874,7 @@
    "IsProperty__12CActorMotionFRC15CTextFileParser"
   ]
  ],
- "actor_shadow.o": [
+ "ActorShadow.o": [
   [
    "__12CActorShadow",
    "__ct__12CActorShadowFv"
@@ -11896,7 +11896,7 @@
    "IsProperty__12CActorShadowFRC15CTextFileParser"
   ]
  ],
- "actor_timers.o": [
+ "ActorTimers.o": [
   [
    "__12CActorTimers",
    "__ct__12CActorTimersFv"
@@ -11918,7 +11918,7 @@
    "__ct__Q25x_std32vector<f,Q25x_std12allocator<f>>FRCQ25x_std12allocator<f>"
   ]
  ],
- "actor_update_info.o": [
+ "ActorUpdateInfo.o": [
   [
    "__16CActorUpdateInfo",
    "__ct__16CActorUpdateInfoFv"
@@ -11928,7 +11928,7 @@
    "ParseProperty__16CActorUpdateInfoFR15CTextFileParser"
   ]
  ],
- "actor_channel_connections.o": [
+ "ActorChannelConnections.o": [
   [
    "_._18CMachineConnection",
    "__dt__18CMachineConnectionFv"
@@ -11962,7 +11962,7 @@
    "__ct__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>FRCQ25x_std32allocator<P18CMachineConnection>"
   ]
  ],
- "actor_draw_info_part.o": [
+ "ActorDrawInfo.o": [
   [
    "_._16CMaterialChanges",
    "__dt__Q25x_std64vector<15CMaterialChange,Q25x_std28allocator<15CMaterialChange>>Fv"
@@ -12012,7 +12012,7 @@
    "__ct__Q25x_std64vector<15CMaterialChange,Q25x_std28allocator<15CMaterialChange>>FRCQ25x_std28allocator<15CMaterialChange>"
   ]
  ],
- "actor_key_sequence.o": [
+ "ActorKeySequence.o": [
   [
    "IsMatched__17CActorKeySequence",
    "IsMatched__17CActorKeySequenceFv"
@@ -12050,7 +12050,7 @@
    "SetSequence__17CActorKeySequenceFPCc"
   ]
  ],
- "actor_specialties_part.o": [
+ "ActorSpecialties.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -12121,7 +12121,7 @@
    "ctor"
   ]
  ],
- "inventory.o": [
+ "Inventory.o": [
   [
    "_._8ItemList",
    "__dt__Q25x_std62vector<14CInventoryItem,Q25x_std27allocator<14CInventoryItem>>Fv"
@@ -12159,7 +12159,7 @@
    "__ct__Q25x_std62vector<14CInventoryItem,Q25x_std27allocator<14CInventoryItem>>FRCQ25x_std27allocator<14CInventoryItem>"
   ]
  ],
- "counters.o": [
+ "Counters.o": [
   [
    "__9CCountersi",
    "__ct__9CCountersFi"
@@ -12185,7 +12185,7 @@
    "__ct__Q25x_std72vector<Q29CCounters8CCounter,Q25x_std32allocator<Q29CCounters8CCounter>>FRCQ25x_std32allocator<Q29CCounters8CCounter>"
   ]
  ],
- "ground_stepper.o": [
+ "GroundStepper.o": [
   [
    "__14CGroundStepper",
    "__ct__14CGroundStepperFv"
@@ -12195,7 +12195,7 @@
    "SetMaxStepSlope__14CGroundStepperFf"
   ]
  ],
- "interest.o": [
+ "Interest.o": [
   [
    "__9CInterest",
    "__ct__9CInterestFv"
@@ -12213,7 +12213,7 @@
    "IsProperty__9CInterestFRC15CTextFileParser"
   ]
  ],
- "damage_behaviour.o": [
+ "DamageBehaviour.o": [
   [
    "__16CDamageBehaviour",
    "__ct__16CDamageBehaviourFv"
@@ -12243,7 +12243,7 @@
    "DoesDamageTo__16CDamageBehaviourCFRC6CActor"
   ]
  ],
- "bounce_behaviour.o": [
+ "BounceBehaviour.o": [
   [
    "__16CBounceBehaviour",
    "__ct__16CBounceBehaviourFv"
@@ -12285,7 +12285,7 @@
    "ZAxis__6CLevelFv"
   ]
  ],
- "channel_change_behaviour.o": [
+ "ChannelChangeBehaviour.o": [
   [
    "__23CChannelChangeBehaviourRC11CChangeInfo",
    "__ct__23CChannelChangeBehaviourFRCQ223CChannelChangeBehaviour11CChangeInfo"
@@ -12351,7 +12351,7 @@
    "__vt__Q223CChannelChangeBehaviour11CChangeInfo"
   ]
  ],
- "material_manager.o": [
+ "MaterialManager.o": [
   [
    "VRAM_UnRegisterRenderTarget__FR8x_bitmap",
    "UNREF<>__FRCQ25x_std84vector<>"
@@ -12887,7 +12887,7 @@
    "clear__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>Fv"
   ]
  ],
- "nav_data.o": [
+ "NavData.o": [
   [
    "AddGoalNode__8CNavDatai",
    "AddGoalNode__8CNavDataFi"
@@ -13070,7 +13070,7 @@
    "FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f"
   ]
  ],
- "nav_link.o": [
+ "NavLink.o": [
   [
    "CreateByParsing__8CNavLinkR15CTextFileParser",
    "CreateByParsing__8CNavLinkFR15CTextFileParser"
@@ -13124,7 +13124,7 @@
    "__vt__8CNavLink"
   ]
  ],
- "nav_node.o": [
+ "NavNode.o": [
   [
    "ClearPathfindData__8CNavNode",
    "ClearPathfindData__8CNavNodeFv"
@@ -13192,7 +13192,7 @@
    "CPerformance::CreateByParsing"
   ]
  ],
- "particle_container.o": [
+ "ParticleContainer.o": [
   [
    "Advance__13CSwooshSystemf",
    "CSwooshSystem::Advance"
@@ -13314,7 +13314,7 @@
    "CParticleContainer::Update"
   ]
  ],
- "link_conditional.o": [
+ "LinkConditional.o": [
   [
    "Add__17CLinkConditionalsP16CLinkConditional",
    "Add__17CLinkConditionalsFP16CLinkConditional"
@@ -13384,7 +13384,7 @@
    "push_back__Q25x_std68vector<P16CLinkConditional,Q25x_std30allocator<P16CLinkConditional>>FRCP16CLinkConditional"
   ]
  ],
- "post_effect_link_events.o": [
+ "PostEffectLinkEvents.o": [
   [
    "AddFullscreenEffect__15CPostProcessingP16FullScreenEffect",
    "CPostProcessing::AddFullscreenEffect"
@@ -13398,7 +13398,7 @@
    "CGame::ScreenHeight"
   ]
  ],
- "render_particle_table.o": [
+ "RenderParticleTable.o": [
   [
    "AttachEntry",
    "CRenderParticleTable::AttachEntry"
@@ -13452,7 +13452,7 @@
    "__ct__Q25x_std110vector<Q220CRenderParticleTable14IndexTableType,Q25x_std51allocator<Q220CRenderParticleTable14IndexTableType>>FRCQ25x_std51allocator<Q220CRenderParticleTable14IndexTableType>"
   ]
  ],
- "game_controllers.o": [
+ "GameControllers.o": [
   [
    "EnableAllRumbles__16CGameControllers",
    "CGameControllers::EnableAllRumbles"
@@ -13462,7 +13462,7 @@
    "CGameControllers::DisableAllRumbles"
   ]
  ],
- "history.o": [
+ "History.o": [
   [
    "__as__Q25x_std6stringPCc",
    "__as__Q25x_std6stringFPCc"
@@ -13646,7 +13646,7 @@
    "__ct__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>FRCQ25x_std13allocator<Ui>"
   ]
  ],
- "animation_resource_manager.o": [
+ "AnimationResourceManager.o": [
   [
    "_vt.21CAnimationPAKFileData",
    "lbl_802AA648"
@@ -13686,13 +13686,13 @@
    "CLinkEventToChangeCollision::Apply"
   ]
  ],
- "basic_physics.o": [
+ "BasicPhysics.o": [
   [
    "__13CBasicPhysics",
    "__ct__13CBasicPhysicsFv"
   ]
  ],
- "motion_blur_fullscreen_effect.o": [
+ "MotionBlurFullscreenEffect.o": [
   [
    "__17CFullscreenEffectPCc",
    "fn_8007B84C"
@@ -13734,7 +13734,7 @@
    "__vt__27CMotionBlurFullscreenEffect"
   ]
  ],
- "post_effects.o": [
+ "PostEffects.o": [
   [
    "__16FullscreenVectorRC9allocator",
    "__ct__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FRCQ25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>"
@@ -13788,7 +13788,7 @@
    "destroy_up_n__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FPPQ215CPostProcessing17CFullscreenEffectUi"
   ]
  ],
- "post_processing.o": [
+ "PostProcessing.o": [
   [
    "__16FullscreenVectorRC9allocator",
    "__ct__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FRCQ25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>"
@@ -14008,7 +14008,7 @@
    "__nw__FUi"
   ]
  ],
- "spring_manager.o": [
+ "SpringManager.o": [
   [
    "empty__Q25x_std102list",
    "empty__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
@@ -14034,13 +14034,13 @@
    "__ct__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>FRCQ25x_std48allocator<PQ214CSpringManager16CRegisteredActor>"
   ]
  ],
- "spring_system.o": [
+ "SpringSystem.o": [
   [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
   ]
  ],
- "widget.o": [
+ "Widget.o": [
   [
    "_GLOBAL_.I.lbl_8026A308",
    "fn_800F392C",
@@ -14115,7 +14115,7 @@
    "pop_back__Q25x_std70vector<P17CTextSubstitution,Q25x_std31allocator<P17CTextSubstitution>>Fv"
   ]
  ],
- "alpha_manager.o": [
+ "AlphaManager.o": [
   [
    "__11AlphaObject",
    "fn_800F3958"
@@ -14129,7 +14129,7 @@
    "CAlphaManager::SetBlinkingStatus"
   ]
  ],
- "skeleton.o": [
+ "Anim.o": [
   [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
@@ -14143,7 +14143,7 @@
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
   ]
  ],
- "anim_geometry.o": [
+ "Geometry.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -14161,7 +14161,7 @@
    "SetResourceCallback__38TResourceManager<18CGeometryResources>F37TResourceHandle<18CGeometryResources>PFPv_vPv"
   ]
  ],
- "video_actor.o": [
+ "VideoActor.o": [
   [
    "ParseProperty__11CVideoActorP6Parser",
    "CVideoActor::ParseProperty"
@@ -14175,7 +14175,7 @@
    "CVideoActor::Render"
   ]
  ],
- "actor_type_list.o": [
+ "ActorTypeList.o": [
   [
    "Setup__14CActorTypeInfo",
    "CActorTypeInfo::Setup"
@@ -14258,7 +14258,7 @@
    "pop_back__Q25x_std64vector<P14CActorTypeInfo,Q25x_std28allocator<P14CActorTypeInfo>>Fv"
   ]
  ],
- "light_manager.o": [
+ "Light.o": [
   [
    "find_light",
    "find<PP6CLight,P6CLight>__5x_stdFPP6CLightPP6CLightRCP6CLight"
@@ -14435,7 +14435,7 @@
    "m_ZeroVector__6CActor"
   ]
  ],
- "prop.o": [
+ "Prop.o": [
   [
    "Setup__5CProp",
    "CProp::Setup"
@@ -14449,7 +14449,7 @@
    "CProp::SetRenderPlacement"
   ]
  ],
- "auto_spin.o": [
+ "AutoSpin.o": [
   [
    "Update__9CAutoSpinR6CActorfRC7vector3",
    "Update__9CAutoSpinFR6CActorfRC7vector3"
@@ -14487,7 +14487,7 @@
    "dtor"
   ]
  ],
- "camera_behavior.o": [
+ "CameraBehavior.o": [
   [
    "Update__20CCosineInterpolationf",
    "Interpolate__20CCosineInterpolationFf"
@@ -14693,7 +14693,7 @@
    "DisableNoCameraCollisionFaceFlags__15CCameraBehaviorFv"
   ]
  ],
- "blended_camera.o": [
+ "BlendedCamera.o": [
   [
    "Update__20CCosineInterpolationf",
    "Interpolate__20CCosineInterpolationFf"
@@ -14939,7 +14939,7 @@
    "SetupRoll__14CBlendedCameraFfQ214CBlendedCamera18eRollDirectionTypef"
   ]
  ],
- "turn_behaviour.o": [
+ "TurnBehaviour.o": [
   [
    "PositionToTurnTowards__C9CTurnInfoRC6CActorPC6CActor",
    "PositionToTurnTowards__Q214CTurnBehaviour9CTurnInfoCFRC6CActorPC6CActor"
@@ -15021,7 +15021,7 @@
    "Player__6CLevelCFi"
   ]
  ],
- "move_behaviour.o": [
+ "MoveBehaviour.o": [
   [
    "__10CBehaviourP6CActori",
    "__ct__10CBehaviourFP6CActori"
@@ -15099,7 +15099,7 @@
    "Player__6CLevelCFi"
   ]
  ],
- "path_followers.o": [
+ "PathFollower.o": [
   [
    "GetPoint__9CBasePathCFi",
    "CBasePath::GetPoint"
@@ -15261,7 +15261,7 @@
    "Advance__20CPrecisePathFollowerFR6CActorfPC7vector3"
   ]
  ],
- "platform_behaviour.o": [
+ "PlatformBehaviour.o": [
   [
    "Update__Q218CPlatformBehaviour8CSagInfoff",
    "Update__Q218CPlatformBehaviour8CSagInfoFff"
@@ -15303,7 +15303,7 @@
    "Player__6CLevelCFi"
   ]
  ],
- "machine_connection.o": [
+ "MachineConnection.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -15437,7 +15437,7 @@
    "SetThickness__4CFogFf"
   ]
  ],
- "geometry_resource_manager.o": [
+ "GeometryResourceManager.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -15511,7 +15511,7 @@
    "Preload__38TResourceManager<18CGeometryResources>FUiPCcb"
   ]
  ],
- "particle.o": [
+ "Particle.o": [
   [
    "__9CParticle",
    "__ct__9CParticleFv"
@@ -15941,7 +15941,7 @@
    "__dt__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
   ]
  ],
- "part_def.o": [
+ "PartDef.o": [
   [
    "StreamlineData__8CPartDef",
    "CPartDef::StreamlineData"
@@ -16089,7 +16089,7 @@
    "UVCoords256__8CPartDef"
   ]
  ],
- "particle_system.o": [
+ "ParticleSystem.o": [
   [
    "__9CParticle",
    "__ct__9CParticleFv"
@@ -16215,7 +16215,7 @@
    "CParticleSystem::SortParticleRenderTable"
   ]
  ],
- "load_particle.o": [
+ "LoadParticle.o": [
   [
    "_._10NumberNode",
    "fn_8023619C"
@@ -16385,7 +16385,7 @@
    "__dt__Q213x_std_private237x_tree<11CStringHash,Q25x_std32pair<C11CStringHash,P9CGeometry>,Q35x_std93map<11CStringHash,P9CGeometry,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std22allocator<P9CGeometry>>Fv"
   ]
  ],
- "swoosh.o": [
+ "SwooshSystem.o": [
   [
    "Clear__18CRenderSwooshTable",
    "CRenderSwooshTable::Clear"
@@ -16564,7 +16564,7 @@
    "push_back__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>FRCP7CSwoosh"
   ]
  ],
- "particle_formula.o": [
+ "ParticleFormulaHandler.o": [
   [
    "GetFunctionAddress__23CParticleFormulaHandlerPCc",
    "GetFunctionAddress__23CParticleFormulaHandlerFPCc"
@@ -16574,7 +16574,7 @@
    "Evaluate__23CParticleFormulaHandlerFPCcPi"
   ]
  ],
- "actor_type_data.o": [
+ "ActorTypeInfo.o": [
   [
    "_Q25x_std6string.m_EmptyData",
    "m_EmptyData__Q25x_std6string"
@@ -17044,7 +17044,7 @@
    "DelReference__38TResourceManager<18CGeometryResources>FUi"
   ]
  ],
- "lightning.o": [
+ "LightningBolt.o": [
   [
    "_vt.10CLightning",
    "__vt__10CLightning"
@@ -17216,7 +17216,7 @@
    "lbl_8030A08C"
   ]
  ],
- "portal.o": [
+ "Portal.o": [
   [
    "__7CPortalPCcN21P14CPortalManager",
    "__ct__7CPortalFPCcPCcPCcP14CPortalManager"
@@ -17530,7 +17530,7 @@
    "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
   ]
  ],
- "enemies_respawner_update.o": [
+ "Attachment.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -17680,7 +17680,7 @@
    "NumberOfCreaturesConstructed__22@unnamed@Creature_cpp@"
   ]
  ],
- "wall_climber.o": [
+ "WallClimber.o": [
   [
    "sym_CWallClimber_SetCollision",
    "CWallClimber::SetCollision"
@@ -17702,7 +17702,7 @@
    "FaceNormal__10CCollisionCFv"
   ]
  ],
- "mascot_inventory.o": [
+ "MascotInventory.o": [
   [
    "ClearInventory__16CMascotInventory",
    "ClearInventory__16CMascotInventoryFv"
@@ -18174,7 +18174,7 @@
    "__dl__19CGameClassAllocatorPv"
   ]
  ],
- "mesh_iff_loader.o": [
+ "MeshLoader.o": [
   [
    "sym_CPrecisePathFollower_IsEmpty",
    "CPrecisePathFollower::IsEmpty"
@@ -18244,7 +18244,7 @@
    "CMeshResource::__ct"
   ]
  ],
- "ribbon_batch.o": [
+ "SwooshRender.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -18376,7 +18376,7 @@
    "IdText__6CActorCFv"
   ]
  ],
- "link_event.o": [
+ "LinkEvent.o": [
   [
    "push_back__Q25x_std7stringsPQ25x_std6string",
    "push_back__Q25x_std7stringsFPQ25x_std6string"
@@ -18522,7 +18522,7 @@
    "push_back__Q25x_std66vector<P15CLinkEventState,Q25x_std29allocator<P15CLinkEventState>>FRCP15CLinkEventState"
   ]
  ],
- "link_cause.o": [
+ "LinkCause.o": [
   [
    "ConditionIsTrue__C10CLinkCausePC9CParticlePCv",
    "ConditionIsTrue__10CLinkCauseCFPC9CParticlePCv"
@@ -18732,7 +18732,7 @@
    "reserve__Q25x_std56vector<P10CLinkEvent,Q25x_std24allocator<P10CLinkEvent>>FUi"
   ]
  ],
- "pre_cache_manager.o": [
+ "PreCacheManager.o": [
   [
    "assign__Q25x_stdt6vector2ZiZQ25x_stdt9allocator1ZiPCiT1",
    "assign__Q25x_std32vector<i,Q25x_std12allocator<i>>FPCiPCi"
@@ -20436,7 +20436,7 @@
    "AddReference__42TResourceManager<Q24Anim15CSkeletonStream>FUi"
   ]
  ],
- "hot_points.o": [
+ "HotPoints.o": [
   [
    "push_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FRCP9CHotPoint",
    "push_back__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>FRCP9CHotPoint"
@@ -20520,7 +20520,7 @@
    "__ct__Q25x_std54vector<10CFileEntry,Q25x_std23allocator<10CFileEntry>>FRCQ25x_std23allocator<10CFileEntry>"
   ]
  ],
- "allocator_factory.o": [
+ "VexxAllocator.o": [
   [
    "__ct__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUiUiUi23CVexxPoolAllocatorIndexUiUi",
    "__ct__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>FUiUiUi23CVexxPoolAllocatorIndexUiUi"
@@ -20572,7 +20572,7 @@
    "JustStarted__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>CFQ213CPlayerObject13ePlayerAction"
   ]
  ],
- "fn_8019a4dc.o": [
+ "RecentVictims.o": [
   [
    "__dt__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv",
    "__dt__Q25x_std92vector<Q214CRecentVictims11CVictimInfo,Q25x_std42allocator<Q214CRecentVictims11CVictimInfo>>Fv"
@@ -20618,7 +20618,7 @@
    "PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector<Q25CGame15CPrelistedLevel,Q25x_std36allocator<Q25CGame15CPrelistedLevel>>"
   ]
  ],
- "water_actor.o": [
+ "WaterActor.o": [
   [
    "CreateWater__11CMeshLoader",
    "CreateWater__11CMeshLoaderFv"
@@ -20744,7 +20744,7 @@
    "s_FrameBeginTime$920"
   ]
  ],
- "smem.o": [
+ "E_SMem.o": [
   [
    "ENG_WaitForGraphicsSynch",
    "ENG_WaitForGraphicsSynch__Fv"
@@ -20794,7 +20794,7 @@
    "REAPPEAR_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@"
   ]
  ],
- "enemies_wallclimber.o": [
+ "ClimberProbe.o": [
   [
    "FaceNormal__C10CCollision",
    "FaceNormal__10CCollisionCFv"
@@ -20804,7 +20804,7 @@
    "FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f"
   ]
  ],
- "cylinder_collision_part.o": [
+ "CylinderCollisionPart.o": [
   [
    "SetRadius__22CCylinderCollisionPartf",
    "fn_801229DC"
@@ -20846,7 +20846,7 @@
    "__ct__22CCylinderCollisionPartFv"
   ]
  ],
- "box_collision_part.o": [
+ "BoxCollisionPart.o": [
   [
    "SignedDistanceToBoundary__C17CBoxCollisionPartRC7vector3",
    "SignedDistanceToBoundary__17CBoxCollisionPartCFRC7vector3"
@@ -21334,7 +21334,7 @@
    "YawTo__6CActorCFRC6CActor"
   ]
  ],
- "third_person_camera.o": [
+ "ThirdPersonCamera.o": [
   [
    "ActorCrossedPortal__18CThirdPersonCameraP6CActorP7CPortalT1",
    "ActorCrossedPortal__18CThirdPersonCameraFP6CActorP7CPortalP6CActor"
@@ -21496,7 +21496,7 @@
    "__vt__18CThirdPersonCamera"
   ]
  ],
- "camera.o": [
+ "Camera.o": [
   [
    "_._11CCameraView",
    "__dt__4viewFv"

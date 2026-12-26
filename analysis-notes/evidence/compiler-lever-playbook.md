@@ -73,9 +73,9 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | `lbzx` byte copy uses retail's base/index reversed (`lbzx r10,r11,r9` vs retail `lbzx r9,r11,r10`) | GCC's indexed-address expansion picks the pointer-typed operand as the base | Write the address as integer arithmetic with the offset first: `*(unsigned char*)(char*)((int)index * 4 + (int)base)` — the offset becomes the base register and the loaded base the index (`fn_8012E2C8`/`fn_8012E310` 18/18) | [fog_debug_fonts_spatial_trees_suite](../units/fog_debug_fonts_spatial_trees_suite/index.md) |
 | Byte-pack reads share a base address but the shared `add` flips operand order vs retail (ours `add r10,r8,r9` base+off, retail `add r10,r9,r8` off+base) | CSE of repeated `(off+k)+base` address expressions picks the base-first order | Hoist one base pointer `unsigned char* p = (unsigned char*)((int)off + (int)base);` and read `p[0]/p[1]/p[2]` instead of three separate `(off+k)+base` expressions; the single computation keeps retail's off+base `add` and the `lbzx`/`lbz` schedule (`fn_8013429C` 17/17) | [fog_debug_fonts_spatial_trees_suite](../units/fog_debug_fonts_spatial_trees_suite/index.md) |
 | Ctor zeroing stores all hoist above the `addi r3`/`addi r4` argument setup, breaking retail's store/addi interleave (14/18) | The callee returns a pointer (a constructor returns `this`; `memset` returns its argument), which changes how the call is scheduled | Declare the callee as returning `void*` and write plain stores in field order. **Do not zero through `volatile int*`**: that older advice was a fake and has been removed from `fn_8013058C` and `fn_8012BD28` (2026-12-22) | [random_pick_anim_link](../units/random_pick_anim_link/index.md) |
-| Member-initialiser stores come out in an odd fixed order (for example 0x18, 4, 0xC, 8) | sched2 rotates plain stores; the last one often moves first | Try every order of plain stores before anything else; put all orders in one file as separate functions, one compile. `x = y = z = 0` stores right to left | [floating_physics](../units/floating_physics/index.md) |
-| Retail uses stack addresses directly (`addi r3,r1,N` before each constructor or destructor call, `lwz rX,N(r1)` after an `operator=`); ours keeps the address in a register | An inline wrapper that forwards to an external member adds a `this` pseudo, and GCSE then keeps it alive | Declare the real member: `T() __asm__("symbol");`, `T& operator=(const T&) __asm__("symbol");`. A destructor cannot take an alias, so declare `~T();` and map `_._<len>T` in `tools/sym_fixups.json` | [effect](../units/effect/index.md), [screen_sprite](../units/screen_sprite/index.md) |
-| Retail does its integer stores before it loads float constants; ours loads the constants first | The loads can only move up when the stores cannot alias them | Read the constant as a non-`const` `extern float` and store the integers through plain `int` lvalues, not struct members (`fn_801300AC`) | [screen_sprite](../units/screen_sprite/index.md) |
+| Member-initialiser stores come out in an odd fixed order (for example 0x18, 4, 0xC, 8) | sched2 rotates plain stores; the last one often moves first | Try every order of plain stores before anything else; put all orders in one file as separate functions, one compile. `x = y = z = 0` stores right to left | [floating_physics](../units/floatingphysics/index.md) |
+| Retail uses stack addresses directly (`addi r3,r1,N` before each constructor or destructor call, `lwz rX,N(r1)` after an `operator=`); ours keeps the address in a register | An inline wrapper that forwards to an external member adds a `this` pseudo, and GCSE then keeps it alive | Declare the real member: `T() __asm__("symbol");`, `T& operator=(const T&) __asm__("symbol");`. A destructor cannot take an alias, so declare `~T();` and map `_._<len>T` in `tools/sym_fixups.json` | [effect](../units/effect/index.md), [screen_sprite](../units/screensprite/index.md) |
+| Retail does its integer stores before it loads float constants; ours loads the constants first | The loads can only move up when the stores cannot alias them | Read the constant as a non-`const` `extern float` and store the integers through plain `int` lvalues, not struct members (`fn_801300AC`) | [screen_sprite](../units/screensprite/index.md) |
 | A 4-byte class local gets the first stack slot in retail and the last in ours, or the reverse | Without a user copy constructor it starts in a register and gets a slot last; with one it is in memory from the start | Add or remove the copy constructor (`effect` iterator: remove; `box_collision_part` color: add) | [effect](../units/effect/index.md) |
 | Two equal field loads in separate branches collapse to one | Late cross-jumping | Write the result inside each branch before a common exit | [Cliff orientation](../sessions/2026-12-16-player-mode-and-cliff.md) |
 | Indexed actor load and loop size use different base registers | Loop invariant motion | Recompute the list address independently for inline access and size, then derive the byte offset from the incremented index | [Actor lists](../sessions/2026-12-16-actor-list-loops.md) |
@@ -163,15 +163,15 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Retail computes the address of a local array again before each use (`addi r9,r1,56`); ours keeps it in a saved register | All saved registers are taken in retail, so reload makes the address again from its known value | Look for one more hoisted pointer elsewhere. A copy of the frame pointer (`addi r24,r1,8`, then `lfs f0,160(r9)`) comes from an inline accessor on an array element: `contacts[i].Fraction()` for `contacts[i].m_fraction` (`fn_801213C0`) | [collision_octree_sphere_collision](../units/collision_octree_sphere_collision/index.md) |
 | A second saved register holds the address of a matrix that is both source and result of a call | cse keeps the address of an inline function's reference parameter apart | An inline `operator*=` (`bone *= bind`), not `bone = Multiply(bone, bind)` (`fn_8011C8E4`) | [collision_geometry](../units/collision_geometry/index.md) |
 | The compiler ends without a message and without an object | An `__asm__` label on a member function that the file also defines | Remove the label. Rename the symbol in `tools/sym_fixups.json` | [collision_geometry](../units/collision_geometry/index.md) |
-| `v -= other->m_position` loads each operand component after the store before it; retail loads `x` and `z` first | A member read directly may alias the local; through a `const T&` accessor it does not | `v -= other->Position()` with `const vector3& Position() const` and the plain `-=`. No component locals needed (`fn_80117864`, `fn_80117B8C`, `fn_80117D7C`) | [camera_behavior_circle](../units/camera_behavior_circle/index.md) |
-| A pointer behind a null test sits in `r9`; retail has it in `r3`, and `li rX,0` comes after the compare | jump1 turns `p ? p->m : 0` into a preset zero, so the pointer and the result conflict in global allocation | Read the member through a nested inline accessor: `m_a ? m_a->Get() : 0` (`fn_80118C7C`). With `subfic`/`adde`: `HasNoA() ? 0 : m_a->Get()` (`fn_80118D24`) | [camera_behavior_path](../units/camera_behavior_path/index.md) |
-| Retail puts the `lis` of a float constant before the first compare of an `if` chain, but loads it only in a later branch | cse keeps the address when the constant is named before the chain | `const float fastest = 10.0f;` before the chain (`CCameraPathBehavior::UpdateFOLLOW_ACTOR`) | [camera_behavior_path](../units/camera_behavior_path/index.md) |
+| `v -= other->m_position` loads each operand component after the store before it; retail loads `x` and `z` first | A member read directly may alias the local; through a `const T&` accessor it does not | `v -= other->Position()` with `const vector3& Position() const` and the plain `-=`. No component locals needed (`fn_80117864`, `fn_80117B8C`, `fn_80117D7C`) | [camera_behavior_circle](../units/cameracirclebehavior/index.md) |
+| A pointer behind a null test sits in `r9`; retail has it in `r3`, and `li rX,0` comes after the compare | jump1 turns `p ? p->m : 0` into a preset zero, so the pointer and the result conflict in global allocation | Read the member through a nested inline accessor: `m_a ? m_a->Get() : 0` (`fn_80118C7C`). With `subfic`/`adde`: `HasNoA() ? 0 : m_a->Get()` (`fn_80118D24`) | [camera_behavior_path](../units/camerapathbehavior/index.md) |
+| Retail puts the `lis` of a float constant before the first compare of an `if` chain, but loads it only in a later branch | cse keeps the address when the constant is named before the chain | `const float fastest = 10.0f;` before the chain (`CCameraPathBehavior::UpdateFOLLOW_ACTOR`) | [camera_behavior_path](../units/camerapathbehavior/index.md) |
 | `.rodata` has the same constants twice in a row (0, 1, 0, 1), and the load of one of them comes before a store that ours cannot pass | A function-local `static const float` gets its own pool entry; its load is `mem/u`, so it does not depend on the store | Declare the limits as `static const float` at the very top of the function, before the first test. After the test the extra address insns change the block schedule (`fn_80117300`: 2 lines, then exact) | [vector_interpolation](../units/vector_interpolation/index.md) |
 | A flag that no call seems to cross sits in a saved register (r28, r29), ours in a volatile one | The flag was initialized before the first call of the function | Move `int flag = 0;` above the statement with the call | [iff](../units/iff/index.md) (`seekForm`) |
-| The load of a constant comes too early (before a store or before other loads); in retail it waits | A literal in the function itself is `mem/u` and depends on nothing. A literal in the body of an inline function is a normal `mem` and waits for the stores before it | Move the literal into a small inline function (`Zero()`, `ResetMotion()`). One of several literals can be enough: test each one alone (`SuggestedPosition`, `fn_801135CC`) | [camera_behavior](../units/camera_behavior/index.md), [blended_camera](../units/blended_camera/index.md) |
-| Retail has `mr rA,rB` of a loop limit just before the loop, after the first test | The limit is computed again in the loop test; loop optimization moves it out and `cse2` makes a copy of it | Call `size()` in the loop test, do not use a variable (`fn_80113C80`) | [blended_camera](../units/blended_camera/index.md) |
-| Retail reads y and z of a local vector as `28(r1)`, ours as `4(rN)` through a saved address | A vector that an inline function returns by value is addressed directly | Return it from an inline function: `vector3 r = LookAtPosition();`, or a helper with `vector3 v; v = f(); return v;` | [blended_camera](../units/blended_camera/index.md) |
-| `fcmpu fVAR,fCONST` + `cror so,eq,gt`; retail `fcmpu fCONST,fVAR` + `cror so,eq,lt` in a clamp that writes its variable directly | The front end swaps a literal to the right of a comparison | `float most = 5.0f; float x = m_x; if (most <= x) v = most; else v = x;` (`fn_80117A20`) | [camera_behavior_circle](../units/camera_behavior_circle/index.md) |
+| The load of a constant comes too early (before a store or before other loads); in retail it waits | A literal in the function itself is `mem/u` and depends on nothing. A literal in the body of an inline function is a normal `mem` and waits for the stores before it | Move the literal into a small inline function (`Zero()`, `ResetMotion()`). One of several literals can be enough: test each one alone (`SuggestedPosition`, `fn_801135CC`) | [camera_behavior](../units/camerabehavior/index.md), [blended_camera](../units/blendedcamera/index.md) |
+| Retail has `mr rA,rB` of a loop limit just before the loop, after the first test | The limit is computed again in the loop test; loop optimization moves it out and `cse2` makes a copy of it | Call `size()` in the loop test, do not use a variable (`fn_80113C80`) | [blended_camera](../units/blendedcamera/index.md) |
+| Retail reads y and z of a local vector as `28(r1)`, ours as `4(rN)` through a saved address | A vector that an inline function returns by value is addressed directly | Return it from an inline function: `vector3 r = LookAtPosition();`, or a helper with `vector3 v; v = f(); return v;` | [blended_camera](../units/blendedcamera/index.md) |
+| `fcmpu fVAR,fCONST` + `cror so,eq,gt`; retail `fcmpu fCONST,fVAR` + `cror so,eq,lt` in a clamp that writes its variable directly | The front end swaps a literal to the right of a comparison | `float most = 5.0f; float x = m_x; if (most <= x) v = most; else v = x;` (`fn_80117A20`) | [camera_behavior_circle](../units/cameracirclebehavior/index.md) |
 | Operand loads come after stores to `this` in an inline compound operator | possible alias between the operand and `*this` | Copy the operand's components into locals before storing (`fn_801b2cf4`) | [batch 2](../sessions/2026-12-09-near-match-batch2-promotions.md) |
 | Two global pointers swap callee-saved regs (e.g. r30/r31) after an unrelated source change; the dump shows a live length moved by 1 | `global.c` `allocno_compare` (refs × log2 / live length, then allocno number) | Add a deleted-at-reload insn inside the losing register's live range. A cached `int` read that feeds a call argument (`int i = *(int*)(p + off); call(..., i)`) leaves a `mr rN` copy that counts toward live length and then disappears. `player_shadow_energy` matches 89/89 | [queue promotions](../sessions/2026-12-08-near-match-queue-promotions.md) |
 | Two FPR quantities swap (e.g. y/z) and their load order cannot change, because sched2 ties on LUID and keeps sched1's order | `local-alloc.c` span priority on sched1 order; `update_equiv_regs` re-inserts a multi-block `REG_EQUIV` `lis` after sched1 | Take the constant's address in an earlier block (`const float* pk = &lbl;`) and read `*pk` in the hot block. sched1 then sees no `lis` there and issues the constant load first, which shortens the first quantity's span. Local-alloc puts the `lis` back, so sched2 output is unchanged. `fn_801ae710` matches 150/150 (permuter find). With a literal, plain code does the same: declare `const float limit = -0.0001f;` before the `if` and use it inside (`fn_801231F8`). It must be `const`: a non-const local or a by-value parameter moves the load itself. If the branch after the compare then turns into `mfcr`/`rlwinm`, put the compared value in a named variable | [queue promotions](../sessions/2026-12-08-near-match-queue-promotions.md) |
@@ -231,12 +231,12 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Two consecutive byte stores to an object (`+0x30`, `+0x31`) emit in reversed order (`+0x31` before `+0x30`) | `haifa-sched.c` register death (`INSN_REG_WEIGHT`) prioritizing final pointer use | Whichever store is evaluated second carries the `REG_DEAD` note for the pointer register, giving it negative weight in `sched1` and promoting it earlier. Invert the source declaration order (`obj[49] = 0; obj[48] = 0;`) so the death note lands on `+0x30`, restoring retail's `+0x30` then `+0x31` output order. | [`player_vtable_dispatch-match-2026-11-15.md`](../sessions/2026-11-15-player-vtable-dispatch-match.md) |
 | Last `or` of a packed word has its operands swapped (`or r10,r10,r7` vs `or r10,r7,r10`) | A local accumulator is reused as the first operand | Store the first part to the global, then `global \|= rest`; the store and reload are combined away | [x_bitmap](../units/x_bitmap/index.md) |
 | Retail names `lbl_A` where ours names `lbl_B+8`, same address | The symbol was auto-detected in the middle of an array | Check the data; if one table spans both, merge the symbols in `config/GJXP51/symbols.txt` | [x_bitmap](../units/x_bitmap/index.md) |
-| A unit's `.rodata` cannot be owned because its last symbol runs past the unit's constants | Auto-detected symbol sizes are too large | Cut the symbol in `config/GJXP51/symbols.txt` and own only this file's part of `.rodata` | [box_collision_part](../units/box_collision_part/index.md) |
-| All code matches but the pool has extra constants that no instruction reads | The original linker removed an unused function but kept its constants. An unused `static` function reproduces them but keeps its code; unused `inline` functions leave nothing | `extern const float lbl_X = value;` between the two functions whose constants surround it | [box_collision_part](../units/box_collision_part/index.md) |
+| A unit's `.rodata` cannot be owned because its last symbol runs past the unit's constants | Auto-detected symbol sizes are too large | Cut the symbol in `config/GJXP51/symbols.txt` and own only this file's part of `.rodata` | [box_collision_part](../units/boxcollisionpart/index.md) |
+| All code matches but the pool has extra constants that no instruction reads | The original linker removed an unused function but kept its constants. An unused `static` function reproduces them but keeps its code; unused `inline` functions leave nothing | `extern const float lbl_X = value;` between the two functions whose constants surround it | [box_collision_part](../units/boxcollisionpart/index.md) |
 | A constant compared with `x` and then used in `x = K - x` sits in `f0` where retail has a higher register | global.c copies the register preference of the result only if the result is a different variable from `x` | Give the result its own variable and assign it before the other results of the branch | [x_math](../units/x_math/index.md) |
 | Pool constants of a polynomial come out in evaluation order, retail has them in degree order | Literals enter the pool when first expanded | Declare them first as `const float a = ..., b = ...;` locals | [x_math](../units/x_math/index.md) |
 | Paired-single code on fixed `f0`-`f3`, or a raw data word in the code | Hand-written assembly in the original | Not a C++ match; see [asm exceptions](../../docs/asm-exceptions.md) | [x_math](../units/x_math/index.md) |
-| Two branches jump into one shared final call plus everything after it, and a load sits one slot early in ours | Each branch held the full tail; cross-jumping merged them after scheduling | Put the tail in an inline helper and call it in both branches (do not share it by hand or with `goto`) | [tumbling_physics](../units/tumbling_physics/index.md) |
+| Two branches jump into one shared final call plus everything after it, and a load sits one slot early in ours | Each branch held the full tail; cross-jumping merged them after scheduling | Put the tail in an inline helper and call it in both branches (do not share it by hand or with `goto`) | [tumbling_physics](../units/angularphysics/index.md) |
 | Only FPR numbers differ around `(float)rand() * K`, and retail has `K` before the `0x43300000` conversion constants in `.rodata` | The pool order records when each constant was first expanded | Name it first: `const float scale = 1.0f / 32767.0f; return (float)x_rand() * scale;`. Check the pool order whenever a mismatch is registers only | [random_pick_anim_link](../units/random_pick_anim_link/index.md) |
 | Retail has `mr. rX,rX` where ours has `cmpwi rX,0` after an "a, or else b" choice | The value passed through the returned copy of an inline function | Put the choice in an inline accessor and call it | [actor_tree](../units/actor_tree/index.md) |
 | A format string lands after the strings chosen for its arguments | String literals are emitted in expansion order | Put the `cond ? "a" : "b"` directly in the call's argument list | [file boundaries](../sessions/2026-12-21-fog-suite-file-boundaries.md) |
@@ -1687,7 +1687,7 @@ Evidence: [crt_format](../units/crt_format/index.md), [older library compiler](.
 
 ## Named constants, inline members and masks (2026-12-22)
 
-Evidence: [jinxed_game](../units/jinxed_game/index.md), [jinxed_level](../units/jinxed_level/index.md), [mascot_saved_game](../units/mascot_saved_game/index.md),
+Evidence: [jinxed_game](../units/jinxed_game/index.md), [jinxed_level](../units/jinxedlevel/index.md), [mascot_saved_game](../units/mascotsavedgame/index.md),
 [level_entry_tasks](../units/level_entry_tasks/index.md).
 
 | Symptom | Cause | Lever |
@@ -1707,7 +1707,7 @@ Evidence: [jinxed_game](../units/jinxed_game/index.md), [jinxed_level](../units/
 
 ## Audio driver and platform layer (2026-12-22)
 
-Evidence: [audio_driver](../units/audio_driver/index.md), [audio_platform](../units/audio_platform/index.md).
+Evidence: [audio_driver](../units/layer2/index.md), [audio_platform](../units/audio_platform/index.md).
 
 | Symptom | Cause | Lever |
 |---|---|---|
@@ -1844,8 +1844,8 @@ Details: [`units/collision`](../units/collision/index.md), [`units/collision_oct
 
 ## Small camera behaviors and part lists: levers (2026-12-22)
 
-Details: [`units/camera_behavior_vector`](../units/camera_behavior_vector/index.md),
-[`units/camera_behavior_point_attract`](../units/camera_behavior_point_attract/index.md),
+Details: [`units/camera_behavior_vector`](../units/cameravectorbehavior/index.md),
+[`units/camera_behavior_point_attract`](../units/camerapointattractbehavior/index.md),
 [`units/collision_geometry_parts`](../units/collision_geometry_parts/index.md).
 
 | Symptom | Source lever |
@@ -1889,9 +1889,9 @@ does not name a pass or a dump, the mechanism is inferred. The linked notes have
 | Range test `cmpwi 0; beq; blt; cmpwi 5; bgt` | A `switch` with `case 0` and `case 1` to `case 5`, not a comparison pair | [particles_tail](../units/scene_particles_link_events_suite/2026-12-23-particles_tail.md) |
 | A member function pointer call is too short | The class must be polymorphic | [particles_tail](../units/scene_particles_link_events_suite/2026-12-23-particles_tail.md) |
 | Three floats of a returned vector go straight into an object | Pass them to an inline setter of the object that owns the fields, not of a nested struct | [particles_front](../units/scene_particles_link_events_suite/2026-12-23-particles_front.md) |
-| `addi rN,rBase,off` for a member comes after the first compare of a `switch`, ours before it | Do not bind the member to a reference. Use its inline methods in the `switch` and in the cases (`switch (m_mode.Kind())`): `gcse` adds the address at the end of the block, before the jump (`insert_insn_end_bb`) | [`auto_spin`](../units/auto_spin/index.md) 688/688 |
-| `lis` of a constant takes a different register, and the first block copies a vector with other registers | A `const float k` at the top of the function shares the address for the whole function. Write the constant in the block that uses it | [`auto_spin`](../units/auto_spin/index.md) 18 lines → 0 |
-| A constructor loads 0.0 before the integer zeros are stored | Use the literal `0.0f`, not an `extern const float` or a parameter. The zero of a constructor lies just after a header string or just before a property table, so it looks as if another file owned it | [`channel_change_behaviour`](../units/channel_change_behaviour/index.md), [`auto_spin`](../units/auto_spin/index.md) |
+| `addi rN,rBase,off` for a member comes after the first compare of a `switch`, ours before it | Do not bind the member to a reference. Use its inline methods in the `switch` and in the cases (`switch (m_mode.Kind())`): `gcse` adds the address at the end of the block, before the jump (`insert_insn_end_bb`) | [`auto_spin`](../units/autospin/index.md) 688/688 |
+| `lis` of a constant takes a different register, and the first block copies a vector with other registers | A `const float k` at the top of the function shares the address for the whole function. Write the constant in the block that uses it | [`auto_spin`](../units/autospin/index.md) 18 lines → 0 |
+| A constructor loads 0.0 before the integer zeros are stored | Use the literal `0.0f`, not an `extern const float` or a parameter. The zero of a constructor lies just after a header string or just before a property table, so it looks as if another file owned it | [`channel_change_behaviour`](../units/channelchangebehaviour/index.md), [`auto_spin`](../units/autospin/index.md) |
 
 ## Materials, navigation and post effects: levers (2026-12-23)
 
@@ -1899,16 +1899,16 @@ From the eight units split out of `scene_materials_navigation_suite`. Each lever
 
 | Symptom | Verified source lever | Evidence |
 | --- | --- | --- |
-| After a call, retail has `cmpwi r3,0; lwz rN,0(rM); bne`, ours loads first. Two loops do the same thing to two lists | One iterator variable for both loops, not one per loop (next section) | `fn_8007C340`, `fn_8007C430` in [`post_processing`](../units/post_processing/index.md) |
+| After a call, retail has `cmpwi r3,0; lwz rN,0(rM); bne`, ours loads first. Two loops do the same thing to two lists | One iterator variable for both loops, not one per loop (next section) | `fn_8007C340`, `fn_8007C430` in [`post_processing`](../units/postprocessing/index.md) |
 | Before a call that takes `r3 = &member`, stores or registers are swapped | Declare the callee's real return type: `x_std::string::operator=` returns the string, a constructor returns its object, `x_memset` returns `void*` | `fn_8006C578`, `fn_8006CB84` in [`link_events_part2`](../units/link_events_part2/index.md) |
-| A float constant is loaded after earlier stores; ours loads all constants first | Put the literal in an inline member (`Zero()`, `ResetLimits()`, `SetInfiniteMass()`), not in the function, an argument or an `extern const` | `fn_8006D3C0` in [`link_events_part2`](../units/link_events_part2/index.md); constructor of [`basic_physics`](../units/basic_physics/index.md) (61 statement orders gave at most 6/26) |
-| Two branches of a clamp share their stores in retail, ours has them twice | The same inline member lets `jump2` merge the tails | `fn_8007A734` in [`basic_physics`](../units/basic_physics/index.md) |
-| `x = counter++` keeps a copy (`mr r0,r9`) and stores the counter first | `inline int nextId() { return counter++; }` | `fn_8007B84C` in [`post_processing`](../units/post_processing/index.md) |
-| Member addresses are formed as `addi r9,rS,16; mr r26,r9` | Use the members directly; named references change the order | `fn_8007BA64` in [`post_processing`](../units/post_processing/index.md) |
-| A second vector does not reuse a free 12-byte slot and lands 16 bytes later | It is the local of an inline function | `fn_80075FF0` in [`nav_data`](../units/nav_data/index.md) |
-| The loop is not rotated around an early exit | `return count;` instead of `break` in the inlined function | `fn_800756FC` in [`nav_data`](../units/nav_data/index.md) |
-| Constants of small functions follow those of later functions | Deferred inlines: `inline` after `#pragma implementation` and `#pragma interface` | [`nav_node`](../units/nav_node/index.md) |
-| The object has its own copy of a virtual table and destructor (`.gnu.linkonce`) that retail has once | Declare the class in a header that has `#pragma interface`, and define the destructor in the source | `CEffectUser` in [`post_processing`](../units/post_processing/index.md) |
+| A float constant is loaded after earlier stores; ours loads all constants first | Put the literal in an inline member (`Zero()`, `ResetLimits()`, `SetInfiniteMass()`), not in the function, an argument or an `extern const` | `fn_8006D3C0` in [`link_events_part2`](../units/link_events_part2/index.md); constructor of [`basic_physics`](../units/basicphysics/index.md) (61 statement orders gave at most 6/26) |
+| Two branches of a clamp share their stores in retail, ours has them twice | The same inline member lets `jump2` merge the tails | `fn_8007A734` in [`basic_physics`](../units/basicphysics/index.md) |
+| `x = counter++` keeps a copy (`mr r0,r9`) and stores the counter first | `inline int nextId() { return counter++; }` | `fn_8007B84C` in [`post_processing`](../units/postprocessing/index.md) |
+| Member addresses are formed as `addi r9,rS,16; mr r26,r9` | Use the members directly; named references change the order | `fn_8007BA64` in [`post_processing`](../units/postprocessing/index.md) |
+| A second vector does not reuse a free 12-byte slot and lands 16 bytes later | It is the local of an inline function | `fn_80075FF0` in [`nav_data`](../units/navdata/index.md) |
+| The loop is not rotated around an early exit | `return count;` instead of `break` in the inlined function | `fn_800756FC` in [`nav_data`](../units/navdata/index.md) |
+| Constants of small functions follow those of later functions | Deferred inlines: `inline` after `#pragma implementation` and `#pragma interface` | [`nav_node`](../units/navnode/index.md) |
+| The object has its own copy of a virtual table and destructor (`.gnu.linkonce`) that retail has once | Declare the class in a header that has `#pragma interface`, and define the destructor in the source | `CEffectUser` in [`post_processing`](../units/postprocessing/index.md) |
 
 ### A load that must stay behind the compare
 
@@ -1928,7 +1928,7 @@ To see the priorities, add `-dS -fsched-verbose-6` to the compile line (a hyphen
 
 | Symptom | Verified source lever | Evidence |
 | --- | --- | --- |
-| In a run of zero stores through one base register, one store is far too early (`stfs f0,52(r9)` before `stfs f0,4(r9)`) and the rest are in order | That store is the **last** one in the source for this base register or value: move its assignment to the end of the group. For a vector, `z, y, x` (`SetAll`) and `x, y, z` (`Clear`) are told apart the same way | `fn_80111BE0` in [`platform_behaviour`](../units/platform_behaviour/index.md) 56/72 aligned to 72/72 |
+| In a run of zero stores through one base register, one store is far too early (`stfs f0,52(r9)` before `stfs f0,4(r9)`) and the rest are in order | That store is the **last** one in the source for this base register or value: move its assignment to the end of the group. For a vector, `z, y, x` (`SetAll`) and `x, y, z` (`Clear`) are told apart the same way | `fn_80111BE0` in [`platform_behaviour`](../units/platformbehaviour/index.md) 56/72 aligned to 72/72 |
 
 The mechanism is inferred from the order, not read in a dump: the scheduler seems to prefer an instruction that ends the life of a register. The lever is
 useful because it lets you read the original statement order from the retail code.
@@ -1937,14 +1937,14 @@ useful because it lets you read the original statement order from the retail cod
 
 | Symptom | Verified source lever | Evidence |
 | --- | --- | --- |
-| Retail has `lwz r0,N+4(r9); lha r3,N(r9); mtlr; add`, ours has `lha; lwz; add; mtlr` (or the reverse) | The block of the call has more (or less) code after it. `lwz` goes first when `r0` is set again later in the same block. Look for a call or load that retail merged with another copy after scheduling, and check the target of the branch that ends the block | `AddTypeInfo` in [`actor_type_list`](../units/actor_type_list/index.md): a missing `parser.next()`, 5 instructions off to 491/491 |
+| Retail has `lwz r0,N+4(r9); lha r3,N(r9); mtlr; add`, ours has `lha; lwz; add; mtlr` (or the reverse) | The block of the call has more (or less) code after it. `lwz` goes first when `r0` is set again later in the same block. Look for a call or load that retail merged with another copy after scheduling, and check the target of the branch that ends the block | `AddTypeInfo` in [`actor_type_list`](../units/actortypelist/index.md): a missing `parser.next()`, 5 instructions off to 491/491 |
 
 Read from the `-dR` dump: both loads have the same priority after reload, and `rank_for_schedule` then prefers the one with more dependents in the block. A
 diff that hides branch targets does not show the missing call, so compare the targets too.
 
 ## Deleted statements leave a trace, vector operators, and constructor stores (2026-12-23)
 
-Evidence: [light_manager](../units/light_manager/index.md).
+Evidence: [light_manager](../units/light/index.md).
 
 | Symptom | Verified source lever | Evidence |
 | --- | --- | --- |
@@ -1963,7 +1963,7 @@ one can mean a deleted statement after a call. Changes in a function that is inl
 
 ## Variables shared between the cases of a switch, and pointers instead of references (2026-12-23)
 
-Evidence: [skeleton_stream](../units/skeleton_stream/index.md), [spring_system](../units/spring_system/index.md).
+Evidence: [skeleton_stream](../units/animationcompressor/index.md), [spring_system](../units/springsystem/index.md).
 
 | Symptom | Verified source lever | Evidence |
 | --- | --- | --- |
@@ -1978,7 +1978,7 @@ values that stay local then take the first registers, and a scratch that `reload
 
 ## Large channel switches: levers from machine_connection (2026-12-23)
 
-Evidence: [machine_connection](../units/machine_connection/index.md). For the rows with a count, the lever was undone in the matched source and measured again.
+Evidence: [machine_connection](../units/machineconnection/index.md). For the rows with a count, the lever was undone in the matched source and measured again.
 
 | Symptom | Verified source lever | Without it |
 | --- | --- | --- |
@@ -2021,7 +2021,7 @@ Evidence: [AudioInstance](../units/audioinstance/index.md).
 
 ## Which pass sees a value: levers from morph_targets and skeleton_stream (2026-12-23)
 
-Evidence: [morph_targets](../units/morph_targets/index.md), [skeleton_stream](../units/skeleton_stream/index.md).
+Evidence: [morph_targets](../units/morph_targets/index.md), [skeleton_stream](../units/animationcompressor/index.md).
 
 | Symptom | Verified source lever | Without it |
 | --- | --- | --- |
@@ -2360,7 +2360,7 @@ Do not pass a function parameter itself this way (`PositionOf(self)`): that puts
 
 ## Links, pre-cache lists and materials (2026-12-24)
 
-Evidence: [material_manager](../units/material_manager/index.md), [pre_cache_manager](../units/pre_cache_manager/index.md), [link](../units/link/index.md).
+Evidence: [material_manager](../units/materialmanager/index.md), [pre_cache_manager](../units/precachemanager/index.md), [link](../units/link/index.md).
 
 | Symptom | Lever | Example |
 | --- | --- | --- |

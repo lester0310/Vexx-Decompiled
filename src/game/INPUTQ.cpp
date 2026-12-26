@@ -1,3 +1,4 @@
+// INFERRED: the file name, from the class.
 #include "INPUTQ.hpp"
 
 input_event s_Queue[256];

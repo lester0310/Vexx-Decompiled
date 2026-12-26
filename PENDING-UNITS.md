@@ -11,9 +11,9 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [ ] portal | 100.0% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.9% (7.0 KB)
+- [ ] Portal | 100.0% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.9% (7.0 KB)
 - [ ] scene_level_management_suite | 100.0% | 64/66 fn | 37.7 KB | next: `UpdateRegularActors__6CLevelFPfRC22CQuickVector<P6CActor>` 99.6% (1004 B)
-- [ ] particle_container | 100.0% | 8/9 fn | 3.1 KB | next: `SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars` 99.9% (980 B)
+- [ ] ParticleContainer | 100.0% | 8/9 fn | 3.1 KB | next: `SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars` 99.9% (980 B)
 - [ ] scene_post_processing_sounds_suite | 99.4% | 57/58 fn | 16.2 KB | next: `__ct__26CWaterWarpFullscreenEffectFv` 87.6% (792 B)
 - [ ] actor_hierarchy_behavior_suite | 99.3% | 21/25 fn | 33.9 KB | next: `Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace` 99.0% (2.4 KB)
 - [ ] shimmer_effect_draw | 97.0% | 0/2 fn | 4.1 KB | next: `PostRenderAfterOverlays__17CShimmerEffectPS2Fv` 97.5% (2.1 KB)

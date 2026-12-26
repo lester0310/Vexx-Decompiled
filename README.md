@@ -126,7 +126,7 @@ Commands for single units are in the [matching guide](docs/matching-method.md#6-
 
 ## Project layout
 
-A *unit* is a source path under `src/` without `.cpp`, for example `game/portal`.
+A *unit* is a source path under `src/` without `.cpp`, for example `game/Portal`.
 
 | Path | What it holds |
 |---|---|

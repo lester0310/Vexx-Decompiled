@@ -123,13 +123,13 @@ apply the same bar here.
   - Exception, by decision on 2026-12-26, **to be reviewed again later**: `MiniGameCameraBehavior` alone keeps a constructor (0x801ADE40) with two **inferred blocks that run once** (`do { } while (0)`), an unread pointer, a second name
     without `const` for one constant, and a table of virtual functions that it stores itself. Only this gives retail's order (28/28); the ordinary constructor gives 19 of 28, and about 370 other forms at most 23. Nothing of it changes what the
     code does. A port must use the ordinary constructor from the comment. Evidence, and what to try at the review: `analysis-notes/units/minigamecamerabehavior/index.md`. Another function needs the same evidence and the project owner's approval.
-  - Exception, by decision on 2026-12-23: `light_manager` alone has an **inferred counter** (`pairs` in `fn_800DE324`) that nothing reads. Retail keeps two
+  - Exception, by decision on 2026-12-23: `Light` alone has an **inferred counter** (`pairs` in `fn_800DE324`) that nothing reads. Retail keeps two
     traces of a deleted variable there, but not its name or purpose. The comment in the source explains it, and a port can drop it. Another unit
     needs the project owner's approval.
-  - Exception, by decision on 2026-12-23: `skeleton_stream` alone has an **inferred loop** (`BitInStream::skipAny`, used once in `fn_800F94A4`). Retail shows that something was
+  - Exception, by decision on 2026-12-23: `AnimationCompressor` alone has an **inferred loop** (`BitInStream::skipAny`, used once in `fn_800F94A4`). Retail shows that something was
     compiled away before a skip of 4 bits, but not what. The loop is correct code for any number of bits and does nothing for 4. A port can call `skip` instead. Another unit
     needs the project owner's approval.
-  - Exception, by decision on 2026-12-23: `swoosh` alone has an **inferred block without effect** (`if (self->useHotpoint)` before the loop of `fn_800A8834`). Retail shows that a condition stood
+  - Exception, by decision on 2026-12-23: `SwooshSystem` alone has an **inferred block without effect** (`if (self->useHotpoint)` before the loop of `fn_800A8834`). Retail shows that a condition stood
     there and was compiled away, but not its body. The block only moves a local iterator that nothing reads. The comment in the source explains it, and a port can drop it. Another unit
     needs the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `fn_80180660` of `PlayerObject` alone has an **inferred value** (`phase` in case 85; the unit was `player_claw_slash`) that nothing reads. Retail shows a second read of the animation there that
@@ -154,13 +154,13 @@ apply the same bar here.
     Built-ins leave 367 instructions different. It writes GQR7, which has no built-in. Nothing in it is a guess, and a port replaces it with a C++ loop. Evidence: `docs/asm-exceptions.md`. Another function needs the same evidence and approval.
   - Exception, by decision on 2026-12-25: `scene_level_management_suite` alone has a **block that never runs** at the end of `fn_8004F94C`: `return;` and then the loop of the same function in the PS2 game.
     Retail reserves the stack of its iterator. Only the `return` is a guess, and a port can drop the block. Another unit needs the same evidence and the project owner's approval.
-  - Exception, by decision on 2026-12-25: `pre_cache_manager` alone has an **inferred sum** (`memoryUsed[type] += MemoryNow();`, where `MemoryNow` returns 0) in `fn_80054B40`, `fn_80054BF4` and `fn_80054CA8`. The game prints
+  - Exception, by decision on 2026-12-25: `PreCacheManager` alone has an **inferred sum** (`memoryUsed[type] += MemoryNow();`, where `MemoryNow` returns 0) in `fn_80054B40`, `fn_80054BF4` and `fn_80054CA8`. The game prints
     "Memory Used in PreCache", but nothing adds to it. The name and the expression are guesses, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-25: `game_controllers_front` alone has an **unused array** (`unused[32]` in `fn_800445E0`). Retail reserves 32 bytes of the stack there and does nothing else (24 bytes give 2 different).
     The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-25: `actor_collision_response` alone has an **inferred value** (`isTurned = turned;` in `CActor::Update`) that nothing reads. Retail shows that a statement stood there and left no
     instructions. The value is the real result of `Turn`, but that it was kept is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
-  - Exception, by decision on 2026-12-23: `particle` alone puts the unused separate copies of two inline functions (`RenderParticle`, `DiffersFromOne`) in `.stripped`, and
+  - Exception, by decision on 2026-12-23: `Particle` alone puts the unused separate copies of two inline functions (`RenderParticle`, `DiffersFromOne`) in `.stripped`, and
     `symfix.py` removes them (`"stripped"` entry). The original linker removed such copies but kept their constants. The game runs the expanded copies. Both names, and what the
     second function was, are guesses. The attribute sits behind `MATCHING_BUILD`, and a port keeps both functions. Another unit needs the project owner's approval.
   - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no

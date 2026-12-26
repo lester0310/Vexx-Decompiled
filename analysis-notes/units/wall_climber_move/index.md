@@ -36,4 +36,4 @@ Moves of an enemy that climbs walls. Earlier attempts are in [enemies_wallclimbe
 - `fn_801E8C94` (11 of 393): `r26` (`hit`/`place` at 280) and `r27` (`normal` at 24) are exchanged, and one store is later. Tried here: 12 forms of `step` and `place`, all worse. Best idea: one more use of the normal, or one instruction
   less in the life of the other address (allocator priority).
 
-**Closed on 2026-12-24:** exact, and joined into [`wall_climber`](../wall_climber/index.md). See there for the solution.
+**Closed on 2026-12-24:** exact, and joined into [`wall_climber`](../wallclimber/index.md). See there for the solution.

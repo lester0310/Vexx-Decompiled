@@ -17,4 +17,4 @@ levers: []
 - Way out: join `wall_climber_move`, `wall_climber_vectors` and `wall_climber_attach` in one file that owns 0x80287528-0x802875AC, with the string
   "Blocking on an async load" (0x80287564) between the first two. That needs `wall_climber_move` exact first (0 of 3: 6, 45 and 11 instructions differ).
 
-**Closed on 2026-12-24:** exact, and joined into [`wall_climber`](../wall_climber/index.md). See there for the solution.
+**Closed on 2026-12-24:** exact, and joined into [`wall_climber`](../wallclimber/index.md). See there for the solution.

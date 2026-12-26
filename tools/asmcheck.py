@@ -37,11 +37,11 @@ ASM_BODIED = {
 # Hand-written assembly in the original, approved per function: unit -> {function symbol: asm
 # instructions in the compiled function}. Evidence and rules: docs/asm-exceptions.md.
 ASM_EXCEPTIONS = {
-    "src/game/skeleton.cpp": {"Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride": 150},
+    "src/game/Anim.cpp": {"Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride": 150},
     "src/game/x_math.cpp": {"x_asin__Ff": 11, "x_sqrt__Ff": 11, "x_1oversqrt__Ff": 6},
     "src/game/x_memory_heap.cpp": {"x_MemoryInit": 1},
     # Vertex skinning, approved by delegated decision on 2026-12-24
-    "src/game/enemies_world_combat_tail.cpp": {
+    "src/game/DynamicMesh.cpp": {
         "fn_80203208": 2,
         "fn_80203244": 70,
         "fn_802034D8": 130,

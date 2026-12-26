@@ -1,4 +1,5 @@
 // AudioInstance: one playing (or ready to play) sound of the AAA audio library.
+// INFERRED: the file name, from the class.
 //
 // The class is in audio_driver.hpp, with the other classes of the library. The functions are in the order of the retail code.
 

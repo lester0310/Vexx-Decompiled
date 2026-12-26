@@ -24,7 +24,7 @@ class AsmExceptions(unittest.TestCase):
 
     def test_other_function_or_unit_fails(self):
         self.assertEqual(len(asmcheck.split_exceptions(UNIT, hits("x_sin__Ff", 1))[0]), 1)
-        self.assertEqual(len(asmcheck.split_exceptions("src/game/fog.cpp", hits("x_sqrt__Ff", 11))[0]), 11)
+        self.assertEqual(len(asmcheck.split_exceptions("src/game/Fog.cpp", hits("x_sqrt__Ff", 11))[0]), 11)
 
     def test_every_exception_is_documented(self):
         doc = (ROOT / "docs" / "asm-exceptions.md").read_text()

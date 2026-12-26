@@ -25,7 +25,7 @@ Paths and performance groups. Range 0x8007709C-0x8007A734. All 53 functions are 
   - `fn_800785A0`: `const vector3& start = self->NodePosition(0)`, a reference to a returned value.
   - `fn_8007A248`: the inline `Start` returns a variable that is set to 1 at its top.
   - `Load`: `CCompiledTextFileParser::OpenFile` returns `int` (argument order before the call).
-- 2026-12-24: split into three complete units: [path](../path/index.md), [path_node](../path_node/index.md), [performance_group](../performance_group/index.md). `GetPosition` compared with 0.814; retail has 0.001. This unit is gone.
+- 2026-12-24: split into three complete units: [path](../path/index.md), [path_node](../pathnode/index.md), [performance_group](../performancegroups/index.md). `GetPosition` compared with 0.814; retail has 0.001. This unit is gone.
 
 ## Blockers
 

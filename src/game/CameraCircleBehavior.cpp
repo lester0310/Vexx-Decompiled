@@ -1,0 +1,280 @@
+// Vexx (GJXP51) - CCameraCircleBehavior: a camera on a circle around a point
+// INFERRED: the file name, from the class.
+// Range: 0x801175EC - 0x8011852C (3904 bytes, 17 functions). Built with -mps-float.
+//
+// Owns .rodata 0x8026D910-0x8026D950, so the constants of those functions must stay literals. The other constants are external: the
+// property table and a string that no function here reads come in between.
+#include "game/camera_math.hpp"
+
+extern "C" {
+extern const char MemberProperties__21CCameraCircleBehavior[];        // properties
+extern const float lbl_8026D844;         // 0.0
+extern const float lbl_8026D848;         // 0.0
+extern const float lbl_8026D978;         // 0.0
+float x_ModAngle__Ff(float);
+float x_ModAngle2__Ff(float);
+void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
+float FloatCosBlend__Fffff(float from, float to, float time, float duration);
+}
+
+inline float Absolute(float value) { return value < 0.0f ? -value : value; }
+inline float WithSign(float size, float sign) {
+    if (sign < 0.0f)
+        size = -size;
+    return size;
+}
+inline float Min(float a, float b) { return a <= b ? a : b; }
+inline float Max(float a, float b) { return a >= b ? a : b; }
+
+// The same as SetLength, in the form that this file has
+inline vector3& SetLengthOf(vector3& v, float length) {
+    float scale = v.Length();
+    if (scale > lbl_8026D844)
+        scale = length / scale;
+    else
+        scale = lbl_8026D844;
+    return v *= scale;
+}
+
+class CCameraCircleBehavior : public CCameraBehavior {
+public:
+    float Radius() const;
+    float YawFromPosition(const vector3& point) const;
+    vector3 PositionBasedOnYaw(float yaw) const;
+    void CalculateCurrentlyDesiredPosition();
+    float MinYawOffset() const;
+    float CurrentlyDesiredYaw() const;
+    vector3 CalculateCurrentPosition(float time);
+
+    int m_isYLocked;                  // 720
+    float m_playerVerticalDifference; // 724
+    float m_maxYawDifference;         // 728
+    float m_additionalRadius;         // 732
+    float m_minimumRadius;            // 736
+    vector3 m_start;                  // 740
+    vector3 m_current;                // 752
+
+    static const dynamic_cast_info_type m_dynamic_cast_info;
+
+    CCameraCircleBehavior(const char* name, const char* className, const char* geometryFileName);
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    void Initialize();
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void Setup();
+    virtual ~CCameraCircleBehavior();
+    virtual int IsScriptedBehavior();
+    virtual void TurnOn();
+};
+
+// The angle at which a point is, seen from the middle of the circle
+static inline float YawOf(const CCameraCircleBehavior* self, const vector3& point) {
+    vector3 offset = point;
+    offset -= Position(self);
+    offset.z = -offset.z;
+    return -Heading(offset);
+}
+
+void CCameraCircleBehavior::TurnOn() {
+    CCameraBehavior::TurnOn();
+    CalculateCurrentlyDesiredPosition();
+    if (Camera()) {
+        m_current = PositionBasedOnYaw(YawFromPosition(Camera()->m_position));
+    } else {
+        m_current = ForwardInWorld();
+        SetLengthOf(m_current, Radius());
+        m_current += Position(this);
+    }
+}
+
+void CCameraCircleBehavior::CalculateCurrentlyDesiredPosition() {
+    CThirdPersonCamera* camera = ActorCast<CThirdPersonCamera, &CThirdPersonCamera::m_dynamic_cast_info>(Camera());
+    if (camera) {
+        vector3 focus = camera->m_focusActor.Get()->m_position;
+        m_start = PositionBasedOnYaw(YawFromPosition(focus));
+    } else {
+        m_start = m_position;
+    }
+}
+
+vector3 CCameraCircleBehavior::PositionBasedOnYaw(float yaw) const {
+    yaw = x_ModAngle__Ff(yaw);
+    vector3 position(lbl_8026D848, lbl_8026D848, -Radius());
+    float sine, cosine;
+    x_sincos__FfRfRf(yaw, sine, cosine);
+    RotateY(position, sine, cosine);
+    position += Position(this);
+    if (!m_isYLocked) {
+        CThirdPersonCamera* camera = ActorCast<CThirdPersonCamera, &CThirdPersonCamera::m_dynamic_cast_info>(Camera());
+        if (camera->m_focusActor.Get())
+            position.y = camera->m_focusActor.Get()->m_position.y + m_playerVerticalDifference;
+        else
+            position.y = camera->LookAtPosition().y + m_playerVerticalDifference;
+    }
+    return position;
+}
+
+float CCameraCircleBehavior::MinYawOffset() const {
+    float result = 0.0f;
+    if (!m_affectsTarget) {
+        vector3 offset = Camera()->LookAtPosition();
+        offset -= Position(this);
+        offset.y = 0.0f;
+        float part = Radius();
+        float distance = Absolute(part - offset.Length());
+        float most = 5.0f;
+        float additional = m_additionalRadius;
+        if (most <= additional)
+            part = most;
+        else
+            part = additional;
+        if (distance < part) {
+            part = distance / part;
+            float rest = Min(1.0f, 1.0f - part);
+            part = result >= rest ? result : rest; // result is still 0
+            part *= part;
+            result = Min(0.523598776f, m_maxYawDifference) * part;
+        }
+    }
+    return result;
+}
+
+float CCameraCircleBehavior::CurrentlyDesiredYaw() const {
+    float difference = 0.0f;
+    vector3 target = Camera()->LookAtPosition();
+    CThirdPersonCamera* camera = GetThirdPersonCamera();
+    if (camera && camera->m_focusActor.Get())
+        target = camera->FocusActorPosition();
+    float targetYaw = YawOf(this, target);
+    float yaw = YawOf(this, m_current);
+    float least = MinYawOffset();
+    float most = m_maxYawDifference * 0.0174532924f;
+    difference = x_ModAngle2__Ff(targetYaw - yaw);
+    if (Absolute(difference) > most) {
+        yaw = targetYaw;
+        if (difference > 0.0f)
+            yaw -= most;
+        else
+            yaw += most;
+    } else if (Absolute(difference) < least) {
+        yaw = targetYaw;
+        if (difference < 0.0f)
+            yaw += least;
+        else
+            yaw -= least;
+    }
+    return yaw;
+}
+
+vector3 CCameraCircleBehavior::CalculateCurrentPosition(float dt) {
+    CThirdPersonCamera* camera = GetThirdPersonCamera();
+    if (camera && camera->m_focusActor.Get()) {
+        float target = CurrentlyDesiredYaw();
+        float yaw = x_ModAngle2__Ff(YawOf(this, m_current));
+        target = x_ModAngle2__Ff(target);
+        float difference = x_ModAngle2__Ff(target - yaw);
+        float speed = 1.57079633f;
+        if (Absolute(difference) < 0.261799388f)
+            speed = FloatCosBlend__Fffff(0.0f, 1.0f, Absolute(difference), 0.261799388f) * speed;
+        float step = speed * dt;
+        float next;
+        if (m_hasCinematicPriority) {
+            next = target;
+            Camera()->m_flags |= 8;
+        } else if (Absolute(difference) < step) {
+            next = target;
+        } else {
+            next = yaw + WithSign(step, difference);
+        }
+        m_current = PositionBasedOnYaw(next);
+    }
+    return m_current;
+}
+
+void CCameraCircleBehavior::Update(float dt) {
+    CCameraBehavior::Update(dt);
+    if (Weight() > 0.0f) {
+        float rest = 1.0f - Weight();
+        CalculateCurrentPosition(dt);
+        if (Camera()) {
+            if (m_affectsTarget) {
+                Camera()->AddLookAtPosition(m_current, Weight(), Priority(2), 1, "Circle");
+                Camera()->SetLookAtPriorityAttenuation(Priority(1), rest);
+                if (ShouldGenerateSuggestedPosition()) {
+                    Camera()->AddPosition(SuggestedPosition(), Weight(), Priority(2), 1, "Circle");
+                    Camera()->SetPriorityAttenuation(Priority(1), rest);
+                }
+            } else {
+                AddPositionToCamera(m_current, Priority(m_hasCinematicPriority ? 4 : 3), 1, "Circle");
+                if (m_hasCinematicPriority)
+                    Camera()->SetPriorityAttenuation(Priority(3), rest);
+                Camera()->SetPriorityAttenuation(Priority(2), rest);
+                Camera()->SetPriorityAttenuation(Priority(1), rest);
+            }
+            if (!m_collidesWhileActive && !IsTurningOff())
+                Camera()->m_flags |= 4;
+        }
+    }
+}
+
+float CCameraCircleBehavior::Radius() const {
+    float radius = m_scale.x * 0.5f;
+    if (m_additionalRadius > 0.0f) {
+        if (Camera()) {
+            vector3 offset;
+            offset = Camera()->LookAtPosition();
+            offset -= Position(this);
+            radius = offset.Length() + m_additionalRadius;
+        }
+        radius = Max(radius, m_minimumRadius);
+    }
+    return radius;
+}
+
+const CActor::dynamic_cast_info_type* CCameraCircleBehavior::dynamic_cast_info() const { return &m_dynamic_cast_info; }
+
+CCameraCircleBehavior::~CCameraCircleBehavior() {}
+
+CActor* CCameraCircleBehavior::Make(const char* name, const char* className, const char* geometryFileName) {
+    return new CCameraCircleBehavior(name, className, geometryFileName);
+}
+
+int CCameraCircleBehavior::IsScriptedBehavior() { return 1; }
+
+CCameraCircleBehavior::CCameraCircleBehavior(const char* name, const char* className, const char* geometryFileName) : CCameraBehavior(name, className, geometryFileName) {
+    Initialize();
+}
+
+void CCameraCircleBehavior::Initialize() {
+    m_isYLocked = 0;
+    m_playerVerticalDifference = lbl_8026D978;
+    m_maxYawDifference = lbl_8026D978;
+    m_preventsUserControl = 1;
+    SetAll(m_current, lbl_8026D978);
+    m_additionalRadius = lbl_8026D978;
+    m_minimumRadius = lbl_8026D978;
+}
+
+void CCameraCircleBehavior::Setup() {
+    CCameraBehavior::Setup();
+    if (!m_affectsTarget)
+        m_flags |= 1;
+    m_updateOrder = 126;
+}
+
+float CCameraCircleBehavior::YawFromPosition(const vector3& point) const {
+    vector3 offset = point;
+    offset -= Position(this);
+    offset.z = -offset.z;
+    return -Heading(offset);
+}
+
+int CCameraCircleBehavior::ParseProperty(CTextFileParser& parser) {
+    int found = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(&parser, this, MemberProperties__21CCameraCircleBehavior))
+        found = 1;
+    else if (CCameraBehavior::ParseProperty(parser))
+        found = 1;
+    return found;
+}

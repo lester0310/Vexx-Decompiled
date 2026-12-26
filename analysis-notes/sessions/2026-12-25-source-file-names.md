@@ -77,3 +77,13 @@ class names from the PS2 build. Checked with that test:
 | `PS2_Draw` (13) | 12 `view_*` units with one block are one file; `fullscreen_effects` has another block and is a different file. `view.cpp` is joined, and the table is corrected |
 | `FrameTime` (2) | Two units with different blocks and three other units between them: not one file. The row is still to be corrected |
 | `PS2_Engine`, `PS2_VRAM`, `VexxTextMessage`, `ShimmerEffectPS2`, `Game`, `Level`, `JinxedGame` | The units are far apart, with other files between them. The rows need a new reading before any join |
+
+## The whole files have their names (2026-12-26)
+
+The project owner asked for it. `python3 tools/names/rename_files.py` (dry run, then `--write`) renamed 148 files and 87 folders of notes. Three had their name already. No code changed: main.dol is equal and all functions keep their score.
+Names from the class of a file have the comment "INFERRED: the file name, from the class" in the source.
+
+- `fullscreen_effects` is `GC_Draw`, not `PS2_Draw`: the GameCube version of a `PS2_` file, as in `GC_Engine` and `GC_VRAM`.
+- Not renamed: the six files of one platform, two whose name is not known (`particle_glue`, `static_mesh_resource`), and `quad_renderer` (nothing in it supports `ParticleRenderHelper`).
+- On a Mac, `camera.cpp` and `Camera.cpp` are one file. After a merge, look with `ls` that the new name is there.
+

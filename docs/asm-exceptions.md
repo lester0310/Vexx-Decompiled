@@ -17,11 +17,11 @@ any other function, still fails the gate.
 | `x_asin__Ff` | `0x80135B40` | `src/game/x_math.cpp` | 11 of 59 | The same square root, inlined |
 | `x_1oversqrt__Ff` | `0x801364CC` | `src/game/x_math.cpp` | 6 of 19 | Paired-single reciprocal square root |
 | `x_MemoryInit` | `0x801368EC` | `src/game/x_memory_heap.cpp` | 1 of 101 | `.long 1` trap when no memory is left |
-| `fn_80203208` | `0x80203208` | `src/game/enemies_world_combat_tail.cpp` | 2 of 15 | Writes GQR6 and GQR7, the number formats of the skinning |
-| `fn_80203244` | `0x80203244` | `src/game/enemies_world_combat_tail.cpp` | 70 of 165 | Paired-single skinning, one bone for each vertex |
-| `fn_802034D8` | `0x802034D8` | `src/game/enemies_world_combat_tail.cpp` | 130 of 251 | The same with two bones |
-| `fn_802038C4` | `0x802038C4` | `src/game/enemies_world_combat_tail.cpp` | 205 of 331 | The same with three bones |
-| `Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride` | `0x800F5454` | `src/game/skeleton.cpp` | 150 of 1749 | Paired-single matrix product, one inline helper of 50 instructions used three times |
+| `fn_80203208` | `0x80203208` | `src/game/DynamicMesh.cpp` | 2 of 15 | Writes GQR6 and GQR7, the number formats of the skinning |
+| `fn_80203244` | `0x80203244` | `src/game/DynamicMesh.cpp` | 70 of 165 | Paired-single skinning, one bone for each vertex |
+| `fn_802034D8` | `0x802034D8` | `src/game/DynamicMesh.cpp` | 130 of 251 | The same with two bones |
+| `fn_802038C4` | `0x802038C4` | `src/game/DynamicMesh.cpp` | 205 of 331 | The same with three bones |
+| `Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride` | `0x800F5454` | `src/game/Anim.cpp` | 150 of 1749 | Paired-single matrix product, one inline helper of 50 instructions used three times |
 
 Everything else in these functions is C++. The square roots live in two inline
 helpers, `PairedSqrtEstimate` and `PairedInvSqrt`. The four skinning functions were approved on 2026-12-24 by the coordinating
@@ -229,7 +229,7 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
   register choice like that in different surroundings.
 - The block starts with a write to GQR7 (`mtgqr 7,r0`), and all its loads and stores use GQR7. No built-in writes that register, and the compiler's own code uses GQR0.
 - Built-ins were tried first: with `__builtin_ps_*` 367 of 1749 instructions differ, with the block 0. The rest of the function is C++.
-- The block does not name `r0` or memory as changed: with `r0` named, 10 instructions differ. Evidence and tests: `analysis-notes/units/skeleton/2026-12-24-evaluate-asm-request.md`.
+- The block does not name `r0` or memory as changed: with `r0` named, 10 instructions differ. Evidence and tests: `analysis-notes/units/anim/2026-12-24-evaluate-asm-request.md`.
 - **Port:** replace the helper `multiply` with a C++ loop; the comment above it gives the formula. It is an ordinary product of affine matrices.
 
 ### Vertex skinning (`fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`)
