@@ -208,9 +208,9 @@ Game code (`src/game/`) figures, matching the
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units configured `Matching` | 821 | 829 | 99.0% |
-| Functions | 10,699 | 10,713 | 99.9% |
-| Code bytes (ObjDiff matched) | 2,413,272 | 2,440,332 | 98.9% |
+| Units configured `Matching` | 824 | 829 | 99.4% |
+| Functions | 10,702 | 10,713 | 99.9% |
+| Code bytes (ObjDiff matched) | 2,422,232 | 2,440,332 | 99.3% |
 | `main.dol` SHA-1 | — | — | OK |
 
 Naming phase: 10,554 of 10,715 functions of the whole DOL have a name instead of an address (98.5%).
