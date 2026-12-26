@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SYMBOLS = ROOT / "config/GJXP51/symbols.txt"
 NAMES = ROOT / "tools/names/names.tsv"
+ORIGINAL_FILES = ROOT / "tools/names/source_files.tsv"
 
 SYMBOL_RE = re.compile(r"^(\S+) = \.?\w+:0x([0-9A-Fa-f]{8});.*\btype:(function|object)\b")
 ADDRESS_NAME = re.compile(r"^(fn|lbl|jumptable|gap)_(0x)?[0-9A-Fa-f_]+$")  # also fn_0x8022108C
@@ -23,7 +24,7 @@ STEPS = [
     ("3–4", "Names from the PS2 build, by area", "done"),
     ("5a", "Classes and fields", "current"),
     ("5b", "Data values", "next"),
-    ("6", "Source files", "next"),
+    ("6", "Source files", "current"),
     ("7", "Descriptive names for the rest", "next"),
 ]
 
@@ -84,6 +85,18 @@ def measure(symbols, names, spans, sources=()):
         "files_total": len(files), "files_named": sum(1 for n in files if not re.match(r"fn_[0-9a-fA-F]{8}", n)),
         "rows": rows,
     }
+
+
+def measure_files(text):
+    """The original source files, from source_files.tsv. "whole": one source file here, "joined": with its own name too."""
+    actions = [row["action"] for row in csv.DictReader(text.splitlines(), delimiter="\t")]
+    joined, rename = actions.count("done"), actions.count("rename")
+    return {"total": len(actions), "whole": joined + rename, "joined": joined, "rename": rename,
+            "join": actions.count("join"), "split": actions.count("split first")}
+
+
+def read_files():
+    return measure_files(ORIGINAL_FILES.read_text(encoding="utf-8"))
 
 
 def read_naming(spans, sources=()):
