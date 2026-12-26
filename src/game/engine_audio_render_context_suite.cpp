@@ -151,9 +151,10 @@ int __ml__17safe_ptrCFv(Argument0___ml__17safe_ptrCFv* argument0) {
 }
 
 extern "C" {
-// 0x802471E0 (52 bytes): fn_802471E0
+// 0x802471E0 (52 bytes): __dt__20CPrecisePathFollowerFv
 extern void* __vt__13CPathFollower[];
-void fn_802471E0(Object52* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__20CPrecisePathFollowerFv(Object52* self, int flags) {
     self->table = __vt__13CPathFollower;
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
@@ -326,9 +327,10 @@ VectorPair* fn_80247998(VectorPair* self) { return new (reinterpret_cast<InPlace
 }
 
 extern "C" {
-// 0x802479C4 (68 bytes): fn_802479C4
+// 0x802479C4 (68 bytes): __dt__22CCylinderCollisionPartFv
 void __dt__14CCollisionPartFv(void* self, int argument);
-void fn_802479C4(void* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__22CCylinderCollisionPartFv(void* self, int flags) {
     __dt__14CCollisionPartFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
@@ -336,8 +338,9 @@ void fn_802479C4(void* self, int flags) {
 }
 
 extern "C" {
-// 0x80247A08 (68 bytes): fn_80247A08
-void fn_80247A08(void* self, int flags) {
+// 0x80247A08 (68 bytes): __dt__20CSphereCollisionPartFv
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__20CSphereCollisionPartFv(void* self, int flags) {
     __dt__14CCollisionPartFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);

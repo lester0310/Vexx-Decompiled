@@ -7222,7 +7222,7 @@
   ],
   [
    "CMemoryUnitLinkEvent__SetActions",
-   "CMemoryUnitLinkEvent::SetActions"
+   "SetActions__20CMemoryUnitLinkEventFQ220CMemoryUnitLinkEvent10ActionTypePCc"
   ]
  ],
  "jinxed_world_actor.o": [
@@ -13691,7 +13691,7 @@
   ],
   [
    "ParseProperty__9CTurnInfoR15CTextFileParser",
-   "fn_80113490"
+   "ParseProperty__Q214CTurnBehaviour9CTurnInfoFR15CTextFileParser"
   ],
   [
    "__10CBehaviourP6CActori",
@@ -34400,19 +34400,19 @@
   ],
   [
    "_._15CHitByVexxCause",
-   "fn_8024FBB8"
+   "__dt__15CHitByVexxCauseFv"
   ],
   [
    "_._19CHitByCreatureCause",
-   "fn_8024FBFC"
+   "__dt__19CHitByCreatureCauseFv"
   ],
   [
    "_._23CVexxCountdownLinkCause",
-   "fn_8024FC40"
+   "__dt__23CVexxCountdownLinkCauseFv"
   ],
   [
    "_._29CVexxMessageStateChangedCause",
-   "fn_8024FCA4"
+   "__dt__29CVexxMessageStateChangedCauseFv"
   ],
   [
    "_._19CVexxKilledCreature",
@@ -49069,7 +49069,7 @@
   ],
   [
    "Apply__C27CLinkEventToChangeTimeOfDayP6CActorN21",
-   "CLinkEventToChangeTimeOfDay::Apply"
+   "Apply__27CLinkEventToChangeTimeOfDayCFP6CActorP6CActorP6CActor"
   ],
   [
    "AddDays__13CGeneralClocki",
@@ -49105,7 +49105,7 @@
   ],
   [
    "Apply__C30CLinkEventToDisconnectChannelsP6CActorN21",
-   "RemoveChannelConnections__FR6CActorP6CActorQ219CMachinePartFormula17OutputChannelType"
+   "Apply__30CLinkEventToDisconnectChannelsCFP6CActorP6CActorP6CActor"
   ],
   [
    "ChannelConnection__6CActori",
@@ -49345,7 +49345,7 @@
   ],
   [
    "Apply__C21CLinkEventToChangeFogP6CActorN21",
-   "CLinkEventToChangeFog::Apply"
+   "Apply__21CLinkEventToChangeFogCFP6CActorP6CActorP6CActor"
   ],
   [
    "AddOpcodesAndConstants",
@@ -49377,7 +49377,7 @@
   ],
   [
    "Apply__C18CLinkEventToAttachP6CActorN21",
-   "CLinkEventToAttach::Apply"
+   "Apply__18CLinkEventToAttachCFP6CActorP6CActorP6CActor"
   ],
   [
    "BuildAngles__15CSchizoRotationRC10quaternion",
@@ -49557,7 +49557,7 @@
   ],
   [
    "Apply__C27CLinkEventToActivateRumblesP6CActorN21",
-   "CLinkEventToActivateRumbles::Apply"
+   "Apply__27CLinkEventToActivateRumblesCFP6CActorP6CActorP6CActor"
   ],
   [
    "KillAllRumbles__16CGameControllers",
@@ -49625,7 +49625,7 @@
   ],
   [
    "Apply__C29CLinkEventToChangeHistoryItemP9CParticle",
-   "fn_8006697C"
+   "Apply__29CLinkEventToChangeHistoryItemCFP9CParticle"
   ],
   [
    "Apply__C21CCopyHistoryLinkEventP6CActorN21",
@@ -50097,7 +50097,7 @@
   ],
   [
    "Apply__C23CInstanceValueLinkEventP6CActorN21",
-   "CInstanceValueLinkEvent::Apply"
+   "Apply__23CInstanceValueLinkEventCFP6CActorP6CActorP6CActor"
   ],
   [
    "FindValue__C20CActorInstanceValuesRC6CActor",
@@ -50149,7 +50149,7 @@
   ],
   [
    "Make__19CLinkEventToDestroy",
-   "fn_8006AFD8"
+   "Make__19CLinkEventToDestroyFv"
   ],
   [
    "_vt.19CLinkEventToDestroy",
@@ -50157,7 +50157,7 @@
   ],
   [
    "Make__21CLinkEventToIntroduce",
-   "fn_8006B01C"
+   "Make__21CLinkEventToIntroduceFv"
   ],
   [
    "_vt.21CLinkEventToIntroduce",
@@ -50165,7 +50165,7 @@
   ],
   [
    "Make__14CTextLinkEvent",
-   "fn_8006B060"
+   "Make__14CTextLinkEventFv"
   ],
   [
    "__14CTextLinkEvent",
@@ -50173,23 +50173,23 @@
   ],
   [
    "Make__15CTimerLinkEvent",
-   "fn_8006B088"
+   "Make__15CTimerLinkEventFv"
   ],
   [
    "Make__17CLinkEventToReset",
-   "fn_8006B0B0"
+   "Make__17CLinkEventToResetFv"
   ],
   [
    "Make__25CLinkEventToPlayAnimation",
-   "fn_8006B0D8"
+   "Make__25CLinkEventToPlayAnimationFv"
   ],
   [
    "Make__21CLinkEventToPlaySound",
-   "fn_8006B104"
+   "Make__21CLinkEventToPlaySoundFv"
   ],
   [
    "Make__22CLinkEventToChangeMode",
-   "fn_8006B12C"
+   "Make__22CLinkEventToChangeModeFv"
   ],
   [
    "__22CLinkEventToChangeMode",
@@ -50197,7 +50197,7 @@
   ],
   [
    "Make__23CLinkEventToTriggerName",
-   "fn_8006B154"
+   "Make__23CLinkEventToTriggerNameFv"
   ],
   [
    "__23CLinkEventToTriggerName",
@@ -50205,7 +50205,7 @@
   ],
   [
    "Make__31CLinkEventToSetShadowParameters",
-   "fn_8006B17C"
+   "Make__31CLinkEventToSetShadowParametersFv"
   ],
   [
    "__31CLinkEventToSetShadowParameters",
@@ -50213,7 +50213,7 @@
   ],
   [
    "Make__26CLinkEventToDisplayMessage",
-   "fn_8006B1A4"
+   "Make__26CLinkEventToDisplayMessageFv"
   ],
   [
    "__26CLinkEventToDisplayMessage",
@@ -50221,7 +50221,7 @@
   ],
   [
    "Make__22CLinkEventToChangeMesh",
-   "fn_8006B1CC"
+   "Make__22CLinkEventToChangeMeshFv"
   ],
   [
    "__22CLinkEventToChangeMeshPCc",
@@ -50229,7 +50229,7 @@
   ],
   [
    "Make__25CLinkEventToChangeCounter",
-   "fn_8006B1F8"
+   "Make__25CLinkEventToChangeCounterFv"
   ],
   [
    "__25CLinkEventToChangeCounter",
@@ -50237,7 +50237,7 @@
   ],
   [
    "Make__23CInstanceValueLinkEvent",
-   "fn_8006B220"
+   "Make__23CInstanceValueLinkEventFv"
   ],
   [
    "__23CInstanceValueLinkEvent",
@@ -50245,7 +50245,7 @@
   ],
   [
    "Make__27CLinkEventToChangeTimeOfDay",
-   "fn_8006B248"
+   "Make__27CLinkEventToChangeTimeOfDayFv"
   ],
   [
    "__27CLinkEventToChangeTimeOfDay",
@@ -50253,7 +50253,7 @@
   ],
   [
    "Make__17CLinkEventToMerge",
-   "fn_8006B270"
+   "Make__17CLinkEventToMergeFv"
   ],
   [
    "__17CLinkEventToMerge",
@@ -50261,7 +50261,7 @@
   ],
   [
    "Make__27CLinkEventToConnectChannels",
-   "fn_8006B298"
+   "Make__27CLinkEventToConnectChannelsFv"
   ],
   [
    "__27CLinkEventToConnectChannels",
@@ -50269,7 +50269,7 @@
   ],
   [
    "Make__30CLinkEventToDisconnectChannels",
-   "fn_8006B2C0"
+   "Make__30CLinkEventToDisconnectChannelsFv"
   ],
   [
    "__30CLinkEventToDisconnectChannels",
@@ -50277,7 +50277,7 @@
   ],
   [
    "Make__18CLinkEventToAttach",
-   "fn_8006B2E8"
+   "Make__18CLinkEventToAttachFv"
   ],
   [
    "__18CLinkEventToAttach",
@@ -50285,7 +50285,7 @@
   ],
   [
    "Make__25CLinkEventToChangeChannel",
-   "fn_8006B310"
+   "Make__25CLinkEventToChangeChannelFv"
   ],
   [
    "__25CLinkEventToChangeChannel",
@@ -50293,7 +50293,7 @@
   ],
   [
    "Make__22CLinkEventToSpawnActor",
-   "fn_8006B338"
+   "Make__22CLinkEventToSpawnActorFv"
   ],
   [
    "__22CLinkEventToSpawnActor",
@@ -50301,11 +50301,11 @@
   ],
   [
    "Make__25CLinkEventToSpawnParticle",
-   "fn_8006B360"
+   "Make__25CLinkEventToSpawnParticleFv"
   ],
   [
    "Make__26CLinkEventToBounceParticle",
-   "fn_8006B388"
+   "Make__26CLinkEventToBounceParticleFv"
   ],
   [
    "__26CLinkEventToBounceParticle",
@@ -50313,7 +50313,7 @@
   ],
   [
    "Make__23CLinkEventToShakeScreen",
-   "fn_8006B3B0"
+   "Make__23CLinkEventToShakeScreenFv"
   ],
   [
    "__23CLinkEventToShakeScreen",
@@ -50321,7 +50321,7 @@
   ],
   [
    "Make__18CLinkEventToRumble",
-   "fn_8006B3D8"
+   "Make__18CLinkEventToRumbleFv"
   ],
   [
    "__18CLinkEventToRumble",
@@ -50329,7 +50329,7 @@
   ],
   [
    "Make__27CLinkEventToActivateRumbles",
-   "fn_8006B400"
+   "Make__27CLinkEventToActivateRumblesFv"
   ],
   [
    "__27CLinkEventToActivateRumbles",
@@ -50337,7 +50337,7 @@
   ],
   [
    "Make__18CLinkEventToDamage",
-   "fn_8006B428"
+   "Make__18CLinkEventToDamageFv"
   ],
   [
    "__18CLinkEventToDamage",
@@ -50345,7 +50345,7 @@
   ],
   [
    "Make__23CLinkEventToFlashScreen",
-   "fn_8006B450"
+   "Make__23CLinkEventToFlashScreenFv"
   ],
   [
    "__23CLinkEventToFlashScreen",
@@ -50353,7 +50353,7 @@
   ],
   [
    "Make__24CLinkEventToForceImpulse",
-   "fn_8006B478"
+   "Make__24CLinkEventToForceImpulseFv"
   ],
   [
    "__24CLinkEventToForceImpulse",
@@ -50361,7 +50361,7 @@
   ],
   [
    "Make__23CLinkEventToSetHotPoint",
-   "fn_8006B4A0"
+   "Make__23CLinkEventToSetHotPointFv"
   ],
   [
    "__23CLinkEventToSetHotPoint",
@@ -50369,7 +50369,7 @@
   ],
   [
    "Make__25CLinkEventToChangeTexture",
-   "fn_8006B4C8"
+   "Make__25CLinkEventToChangeTextureFv"
   ],
   [
    "__25CLinkEventToChangeTexture",
@@ -50377,7 +50377,7 @@
   ],
   [
    "Make__21CCopyHistoryLinkEvent",
-   "fn_8006B4F0"
+   "Make__21CCopyHistoryLinkEventFv"
   ],
   [
    "__21CCopyHistoryLinkEvent",
@@ -50385,23 +50385,23 @@
   ],
   [
    "Make__30CLinkEventToGotoAnimationFrame",
-   "fn_8006B518"
+   "Make__30CLinkEventToGotoAnimationFrameFv"
   ],
   [
    "__30CLinkEventToGotoAnimationFrame",
-   "fn_8006E2D4"
+   "__ct__30CLinkEventToGotoAnimationFrameFv"
   ],
   [
    "Make__26CPerformanceGroupLinkEvent",
-   "fn_8006B540"
+   "Make__26CPerformanceGroupLinkEventFv"
   ],
   [
    "__26CPerformanceGroupLinkEvent",
-   "fn_8006E3B0"
+   "__ct__26CPerformanceGroupLinkEventFv"
   ],
   [
    "Make__18CLinkEventToFinger",
-   "fn_8006B568"
+   "Make__18CLinkEventToFingerFv"
   ],
   [
    "__18CLinkEventToFinger",
@@ -50409,7 +50409,7 @@
   ],
   [
    "Make__18CLinkEventToNotify",
-   "fn_8006B590"
+   "Make__18CLinkEventToNotifyFv"
   ],
   [
    "__18CLinkEventToNotify",
@@ -50417,7 +50417,7 @@
   ],
   [
    "Make__22CLinkEventToChangePath",
-   "fn_8006B5B8"
+   "Make__22CLinkEventToChangePathFv"
   ],
   [
    "__22CLinkEventToChangePath",
@@ -50425,11 +50425,11 @@
   ],
   [
    "Make__24CLinkEventToChangeCamera",
-   "fn_8006B5E0"
+   "Make__24CLinkEventToChangeCameraFv"
   ],
   [
    "Make__16CPortalLinkEvent",
-   "fn_8006B608"
+   "Make__16CPortalLinkEventFv"
   ],
   [
    "__16CPortalLinkEvent",
@@ -50437,7 +50437,7 @@
   ],
   [
    "Make__23CLinkEventToChangeLevel",
-   "fn_8006B630"
+   "Make__23CLinkEventToChangeLevelFv"
   ],
   [
    "__23CLinkEventToChangeLevel",
@@ -50445,7 +50445,7 @@
   ],
   [
    "Make__20CActorGroupLinkEvent",
-   "fn_8006B658"
+   "Make__20CActorGroupLinkEventFv"
   ],
   [
    "__20CActorGroupLinkEvent",
@@ -50453,7 +50453,7 @@
   ],
   [
    "Make__18CTimeWarpLinkEvent",
-   "fn_8006B680"
+   "Make__18CTimeWarpLinkEventFv"
   ],
   [
    "__18CTimeWarpLinkEvent",
@@ -50461,7 +50461,7 @@
   ],
   [
    "Make__28CLinkEventToChangeController",
-   "fn_8006B6A8"
+   "Make__28CLinkEventToChangeControllerFv"
   ],
   [
    "__28CLinkEventToChangeController",
@@ -50469,7 +50469,7 @@
   ],
   [
    "Make__15CFocusLinkEvent",
-   "fn_8006B6D0"
+   "Make__15CFocusLinkEventFv"
   ],
   [
    "__15CFocusLinkEvent",
@@ -50477,7 +50477,7 @@
   ],
   [
    "Make__16CLinkEventToMove",
-   "fn_8006B6F8"
+   "Make__16CLinkEventToMoveFv"
   ],
   [
    "__16CLinkEventToMove",
@@ -50485,7 +50485,7 @@
   ],
   [
    "Make__16CLinkEventToTurn",
-   "fn_8006B720"
+   "Make__16CLinkEventToTurnFv"
   ],
   [
    "__16CLinkEventToTurn",
@@ -50493,7 +50493,7 @@
   ],
   [
    "Make__24CPublicSettingsLinkEvent",
-   "fn_8006B748"
+   "Make__24CPublicSettingsLinkEventFv"
   ],
   [
    "__24CPublicSettingsLinkEvent",
@@ -50501,7 +50501,7 @@
   ],
   [
    "Make__18CMaterialLinkEvent",
-   "fn_8006B770"
+   "Make__18CMaterialLinkEventFv"
   ],
   [
    "__18CMaterialLinkEvent",
@@ -50509,7 +50509,7 @@
   ],
   [
    "Make__21CLinkEventToChangeFog",
-   "fn_8006B798"
+   "Make__21CLinkEventToChangeFogFv"
   ],
   [
    "__21CLinkEventToChangeFog",
@@ -50517,7 +50517,7 @@
   ],
   [
    "Make__24CLinkEventToProcessSound",
-   "fn_8006B7C0"
+   "Make__24CLinkEventToProcessSoundFv"
   ],
   [
    "__24CLinkEventToProcessSound",
@@ -50525,7 +50525,7 @@
   ],
   [
    "Make__33CLinkEventToChangeSoundProperties",
-   "fn_8006B7E8"
+   "Make__33CLinkEventToChangeSoundPropertiesFv"
   ],
   [
    "__33CLinkEventToChangeSoundProperties",
@@ -50533,7 +50533,7 @@
   ],
   [
    "Make__29CLinkEventToChangeKeySequence",
-   "fn_8006B810"
+   "Make__29CLinkEventToChangeKeySequenceFv"
   ],
   [
    "__29CLinkEventToChangeKeySequence",
@@ -50541,7 +50541,7 @@
   ],
   [
    "Make__33CLinkEventRegisterToSpringManager",
-   "fn_8006B838"
+   "Make__33CLinkEventRegisterToSpringManagerFv"
   ],
   [
    "__33CLinkEventRegisterToSpringManager",
@@ -50549,7 +50549,7 @@
   ],
   [
    "Make__21CVideoStreamLinkEvent",
-   "fn_8006B860"
+   "Make__21CVideoStreamLinkEventFv"
   ],
   [
    "__21CVideoStreamLinkEvent",
@@ -50557,7 +50557,7 @@
   ],
   [
    "Make__20CCalculatorLinkEvent",
-   "fn_8006B888"
+   "Make__20CCalculatorLinkEventFv"
   ],
   [
    "__20CCalculatorLinkEvent",
@@ -50565,7 +50565,7 @@
   ],
   [
    "Make__18CVelocityLinkEvent",
-   "fn_8006B8B0"
+   "Make__18CVelocityLinkEventFv"
   ],
   [
    "__18CVelocityLinkEvent",
@@ -50573,11 +50573,11 @@
   ],
   [
    "Make__16CWidgetLinkEvent",
-   "fn_8006B8D8"
+   "Make__16CWidgetLinkEventFv"
   ],
   [
    "Make__28CWidgetSubstitutionLinkEvent",
-   "fn_8006B900"
+   "Make__28CWidgetSubstitutionLinkEventFv"
   ],
   [
    "__28CWidgetSubstitutionLinkEvent",
@@ -50585,7 +50585,7 @@
   ],
   [
    "Make__20CMemoryUnitLinkEvent",
-   "fn_8006B928"
+   "Make__20CMemoryUnitLinkEventFv"
   ],
   [
    "__20CMemoryUnitLinkEvent",
@@ -50593,7 +50593,7 @@
   ],
   [
    "Make__18CLanguageLinkEvent",
-   "fn_8006B950"
+   "Make__18CLanguageLinkEventFv"
   ],
   [
    "__18CLanguageLinkEvent",
@@ -50601,7 +50601,7 @@
   ],
   [
    "Make__24CLinkEventToSetSoundMode",
-   "fn_8006B978"
+   "Make__24CLinkEventToSetSoundModeFv"
   ],
   [
    "__24CLinkEventToSetSoundMode",
@@ -50609,7 +50609,7 @@
   ],
   [
    "Make__25CLinkEventMorphExpression",
-   "fn_8006B9A0"
+   "Make__25CLinkEventMorphExpressionFv"
   ],
   [
    "__25CLinkEventMorphExpression",
@@ -50617,11 +50617,11 @@
   ],
   [
    "Make__28CFollowingParticlesLinkEvent",
-   "fn_8006B9C8"
+   "Make__28CFollowingParticlesLinkEventFv"
   ],
   [
    "__28CFollowingParticlesLinkEvent",
-   "fn_800707DC"
+   "__ct__28CFollowingParticlesLinkEventFv"
   ],
   [
    "__24CLinkEventToCallFunctionPM6CActorFP6CActor_v",
@@ -50629,23 +50629,19 @@
   ],
   [
    "_vt.24CLinkEventToCallFunction",
-   "lbl_802A9BD8"
+   "__vt__24CLinkEventToCallFunction"
   ],
   [
    "__24CLinkEventToCallFunctionPM6CActorFP6CActorf_v",
    "__ct__24CLinkEventToCallFunctionFM6CActorFPCvPvf_v"
   ],
   [
-   "ClearCalls__24CLinkEventToCallFunction",
-   "fn_8006BA98"
-  ],
-  [
    "ParseProperty__24CLinkEventToCallFunctionR15CTextFileParser",
-   "fn_8006BAB4"
+   "ParseProperty__24CLinkEventToCallFunctionFR15CTextFileParser"
   ],
   [
    "Apply__C24CLinkEventToCallFunctionP6CActorN21",
-   "fn_8006BB10"
+   "Apply__24CLinkEventToCallFunctionCFP6CActorP6CActorP6CActor"
   ],
   [
    "Apply__C19CLinkEventToDestroyP6CActorN21",
@@ -50725,11 +50721,11 @@
   ],
   [
    "_vt.28CLinkEventToChangeVisibility",
-   "lbl_802A9A88"
+   "__vt__28CLinkEventToChangeVisibility"
   ],
   [
    "Apply__C28CLinkEventToChangeVisibilityP6CActorN21",
-   "CLinkEventToChangeVisibility::Apply"
+   "Apply__28CLinkEventToChangeVisibilityCFP6CActorP6CActorP6CActor"
   ],
   [
    "SetRendered__6CActori",
@@ -50741,11 +50737,11 @@
   ],
   [
    "_vt.27CLinkEventToChangeCollision",
-   "lbl_802A9A58"
+   "__vt__27CLinkEventToChangeCollision"
   ],
   [
    "Apply__C27CLinkEventToChangeCollisionP6CActorN21",
-   "CLinkEventToChangeCollision::Apply"
+   "Apply__27CLinkEventToChangeCollisionCFP6CActorP6CActorP6CActor"
   ],
   [
    "SetCollides__6CActori",
@@ -50805,27 +50801,27 @@
   ],
   [
    "Apply__C26CLinkEventToDisplayMessageP9CParticle",
-   "CLinkEventToDisplayMessage::Apply"
+   "Apply__26CLinkEventToDisplayMessageCFP9CParticle"
   ],
   [
    "Apply__C24CLinkEventToForceImpulseP6CActorN21",
-   "CLinkEventToForceImpulse::Apply"
+   "Apply__24CLinkEventToForceImpulseCFP6CActorP6CActorP6CActor"
   ],
   [
    "Apply__C24CPublicSettingsLinkEventP6CActorN21",
-   "CPublicSettingsLinkEvent::Apply"
+   "Apply__24CPublicSettingsLinkEventCFP6CActorP6CActorP6CActor"
   ],
   [
    "SetActions__20CMemoryUnitLinkEventiPCc",
-   "CMemoryUnitLinkEvent::SetActions"
+   "SetActions__20CMemoryUnitLinkEventFQ220CMemoryUnitLinkEvent10ActionTypePCc"
   ],
   [
    "Apply__C28CWidgetSubstitutionLinkEventP6CActorN21",
-   "CWidgetSubstitutionLinkEvent::Apply"
+   "Apply__28CWidgetSubstitutionLinkEventCFP6CActorP6CActorP6CActor"
   ],
   [
    "Apply__C18CLanguageLinkEventP6CActorN21",
-   "CLanguageLinkEvent::Apply"
+   "Apply__18CLanguageLinkEventCFP6CActorP6CActorP6CActor"
   ],
   [
    "SetLanguage__5CGamei",
@@ -50873,7 +50869,7 @@
   ],
   [
    "_vt.26CLinkEventToDisplayMessage",
-   "lbl_802A98D8"
+   "__vt__26CLinkEventToDisplayMessage"
   ],
   [
    "Apply__C26CLinkEventToDisplayMessageP6CActorN21",
@@ -50909,7 +50905,7 @@
   ],
   [
    "_vt.27CLinkEventToChangeTimeOfDay",
-   "lbl_802A9818"
+   "__vt__27CLinkEventToChangeTimeOfDay"
   ],
   [
    "ParseProperty__27CLinkEventToChangeTimeOfDayR15CTextFileParser",
@@ -50945,7 +50941,7 @@
   ],
   [
    "_vt.30CLinkEventToDisconnectChannels",
-   "lbl_802A9788"
+   "__vt__30CLinkEventToDisconnectChannels"
   ],
   [
    "ParseProperty__30CLinkEventToDisconnectChannelsR15CTextFileParser",
@@ -50953,7 +50949,7 @@
   ],
   [
    "_vt.18CLinkEventToAttach",
-   "lbl_802A9758"
+   "__vt__18CLinkEventToAttach"
   ],
   [
    "ParseProperty__18CLinkEventToAttachR15CTextFileParser",
@@ -51041,7 +51037,7 @@
   ],
   [
    "_vt.27CLinkEventToActivateRumbles",
-   "lbl_802A95D8"
+   "__vt__27CLinkEventToActivateRumbles"
   ],
   [
    "ParseProperty__27CLinkEventToActivateRumblesR15CTextFileParser",
@@ -51077,7 +51073,7 @@
   ],
   [
    "_vt.24CLinkEventToForceImpulse",
-   "lbl_802A9548"
+   "__vt__24CLinkEventToForceImpulse"
   ],
   [
    "Apply__C24CLinkEventToForceImpulseP9CParticle",
@@ -51141,15 +51137,15 @@
   ],
   [
    "_vt.30CLinkEventToGotoAnimationFrame",
-   "lbl_802A9458"
+   "__vt__30CLinkEventToGotoAnimationFrame"
   ],
   [
    "Apply__C30CLinkEventToGotoAnimationFrameP6CActorN21",
-   "ExistingFullScreenEffect"
+   "Apply__30CLinkEventToGotoAnimationFrameCFP6CActorP6CActorP6CActor"
   ],
   [
    "ParseProperty__30CLinkEventToGotoAnimationFrameR15CTextFileParser",
-   "fn_8006E354"
+   "ParseProperty__30CLinkEventToGotoAnimationFrameFR15CTextFileParser"
   ],
   [
    "_vt.26CPerformanceGroupLinkEvent",
@@ -51365,7 +51361,7 @@
   ],
   [
    "ParseProperty__Q214CTurnBehaviour9CTurnInfoR15CTextFileParser",
-   "fn_80113490"
+   "ParseProperty__Q214CTurnBehaviour9CTurnInfoFR15CTextFileParser"
   ],
   [
    "_vt.24CPublicSettingsLinkEvent",
@@ -51409,7 +51405,7 @@
   ],
   [
    "_vt.21CLinkEventToChangeFog",
-   "lbl_802A9158"
+   "__vt__21CLinkEventToChangeFog"
   ],
   [
    "ParseProperty__21CLinkEventToChangeFogR15CTextFileParser",
@@ -51489,7 +51485,7 @@
   ],
   [
    "_vt.28CWidgetSubstitutionLinkEvent",
-   "lbl_802A8FA8"
+   "__vt__28CWidgetSubstitutionLinkEvent"
   ],
   [
    "__17CTextSubstitution",
@@ -51545,7 +51541,7 @@
   ],
   [
    "_vt.23CInstanceValueLinkEvent",
-   "lbl_802A9848"
+   "__vt__23CInstanceValueLinkEvent"
   ],
   [
    "ParseProperty__23CInstanceValueLinkEventR15CTextFileParser",
@@ -51589,11 +51585,11 @@
   ],
   [
    "_vt.28CFollowingParticlesLinkEvent",
-   "lbl_802A8EB8"
+   "__vt__28CFollowingParticlesLinkEvent"
   ],
   [
    "Apply__C28CFollowingParticlesLinkEventP6CActorN21",
-   "fn_80070820"
+   "Apply__28CFollowingParticlesLinkEventCFP6CActorP6CActorP6CActor"
   ],
   [
    "EndFollowingParticles__6CActor",
@@ -51601,7 +51597,7 @@
   ],
   [
    "ParseProperty__28CFollowingParticlesLinkEventR15CTextFileParser",
-   "fn_80070850"
+   "ParseProperty__28CFollowingParticlesLinkEventFR15CTextFileParser"
   ],
   [
    "kFingeredLevel",
@@ -51650,7 +51646,7 @@
   ],
   [
    "_23CLinkEventToTriggerName.m_MemberProperties",
-   "lbl_8025DB2C"
+   "m_MemberProperties__23CLinkEventToTriggerName"
   ],
   [
    "_31CLinkEventToSetShadowParameters.m_MemberProperties",
@@ -51738,7 +51734,7 @@
   ],
   [
    "_30CLinkEventToGotoAnimationFrame.m_MemberProperties",
-   "lbl_8025ECF8"
+   "m_MemberProperties__30CLinkEventToGotoAnimationFrame"
   ],
   [
    "_26CPerformanceGroupLinkEvent.m_MemberProperties",
@@ -51806,7 +51802,7 @@
   ],
   [
    "_21CLinkEventToChangeFog.m_MemberProperties",
-   "lbl_8025FC10"
+   "m_MemberProperties__21CLinkEventToChangeFog"
   ],
   [
    "_24CLinkEventToProcessSound.m_MemberProperties",
@@ -51834,7 +51830,7 @@
   ],
   [
    "_28CWidgetSubstitutionLinkEvent.m_MemberProperties",
-   "lbl_802600F0"
+   "m_MemberProperties__28CWidgetSubstitutionLinkEvent"
   ],
   [
    "_25CLinkEventLightningStrike.m_MemberProperties",
@@ -51854,11 +51850,15 @@
   ],
   [
    "_14CTextLinkEvent.m_MemberProperties",
-   "lbl_80260624"
+   "m_MemberProperties__14CTextLinkEvent"
   ],
   [
    "_28CFollowingParticlesLinkEvent.m_MemberProperties",
-   "lbl_80260644"
+   "m_MemberProperties__28CFollowingParticlesLinkEvent"
+  ],
+  [
+   "Initialize__24CLinkEventToCallFunction",
+   "Initialize__24CLinkEventToCallFunctionFv"
   ]
  ]
 }

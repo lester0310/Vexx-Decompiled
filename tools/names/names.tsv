@@ -7191,3 +7191,197 @@ address	name	evidence	confidence	date	note
 0x800E2564	Initialize__7CPickupFv	INFERRED	medium	2026-12-26	called at the end of the constructor of the class
 0x800E257C	ParseProperty__7CPickupFR15CTextFileParser	INFERRED	high	2026-12-26	slot 46 of the method table of the class
 0x80129B0C	ParseProperty__12CPerformanceFR15CTextFileParser	INFERRED	high	2026-12-26	reads one line of the file into the property table of the class; called by CreateByParsing
+0x800633BC	Apply__27CLinkEventToChangeTimeOfDayCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x80063530	Apply__30CLinkEventToDisconnectChannelsCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x80069480	Apply__21CLinkEventToChangeFogCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x80063790	Apply__18CLinkEventToAttachCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x80065768	Apply__27CLinkEventToActivateRumblesCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006697C	Apply__29CLinkEventToChangeHistoryItemCFP9CParticle	INFERRED	high	2026-12-26	slot 3 of the method table of the class
+0x8006AA90	Apply__23CInstanceValueLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006AFD8	Make__19CLinkEventToDestroyFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B01C	Make__21CLinkEventToIntroduceFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B060	Make__14CTextLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B088	Make__15CTimerLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B0B0	Make__17CLinkEventToResetFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B0D8	Make__25CLinkEventToPlayAnimationFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B104	Make__21CLinkEventToPlaySoundFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B12C	Make__22CLinkEventToChangeModeFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B154	Make__23CLinkEventToTriggerNameFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B17C	Make__31CLinkEventToSetShadowParametersFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B1A4	Make__26CLinkEventToDisplayMessageFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B1CC	Make__22CLinkEventToChangeMeshFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B1F8	Make__25CLinkEventToChangeCounterFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B220	Make__23CInstanceValueLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B248	Make__27CLinkEventToChangeTimeOfDayFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B270	Make__17CLinkEventToMergeFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B298	Make__27CLinkEventToConnectChannelsFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B2C0	Make__30CLinkEventToDisconnectChannelsFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B2E8	Make__18CLinkEventToAttachFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B310	Make__25CLinkEventToChangeChannelFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B338	Make__22CLinkEventToSpawnActorFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B360	Make__25CLinkEventToSpawnParticleFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B388	Make__26CLinkEventToBounceParticleFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B3B0	Make__23CLinkEventToShakeScreenFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B3D8	Make__18CLinkEventToRumbleFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B400	Make__27CLinkEventToActivateRumblesFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B428	Make__18CLinkEventToDamageFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B450	Make__23CLinkEventToFlashScreenFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B478	Make__24CLinkEventToForceImpulseFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B4A0	Make__23CLinkEventToSetHotPointFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B4C8	Make__25CLinkEventToChangeTextureFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B4F0	Make__21CCopyHistoryLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B518	Make__30CLinkEventToGotoAnimationFrameFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006E2D4	__ct__30CLinkEventToGotoAnimationFrameFv	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006B540	Make__26CPerformanceGroupLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006E3B0	__ct__26CPerformanceGroupLinkEventFv	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006B568	Make__18CLinkEventToFingerFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B590	Make__18CLinkEventToNotifyFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B5B8	Make__22CLinkEventToChangePathFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B5E0	Make__24CLinkEventToChangeCameraFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B608	Make__16CPortalLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B630	Make__23CLinkEventToChangeLevelFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B658	Make__20CActorGroupLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B680	Make__18CTimeWarpLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B6A8	Make__28CLinkEventToChangeControllerFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B6D0	Make__15CFocusLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B6F8	Make__16CLinkEventToMoveFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B720	Make__16CLinkEventToTurnFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B748	Make__24CPublicSettingsLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B770	Make__18CMaterialLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B798	Make__21CLinkEventToChangeFogFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B7C0	Make__24CLinkEventToProcessSoundFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B7E8	Make__33CLinkEventToChangeSoundPropertiesFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B810	Make__29CLinkEventToChangeKeySequenceFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B838	Make__33CLinkEventRegisterToSpringManagerFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B860	Make__21CVideoStreamLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B888	Make__20CCalculatorLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B8B0	Make__18CVelocityLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B8D8	Make__16CWidgetLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B900	Make__28CWidgetSubstitutionLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B928	Make__20CMemoryUnitLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B950	Make__18CLanguageLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B978	Make__24CLinkEventToSetSoundModeFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B9A0	Make__25CLinkEventMorphExpressionFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x8006B9C8	Make__28CFollowingParticlesLinkEventFv	INFERRED	high	2026-12-26	makes an object of the class (size, constructor); the PS2 build has the name for CLinkEventLightningStrike only
+0x800707DC	__ct__28CFollowingParticlesLinkEventFv	INFERRED	medium	2026-12-26	the class has no PS2 name; the function has the place of this method in the method table
+0x8006BA98	Initialize__24CLinkEventToCallFunctionFv	PS2	high	2026-12-26	called by both constructors of the class; clears the two calls
+0x8006BAB4	ParseProperty__24CLinkEventToCallFunctionFR15CTextFileParser	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006BB10	Apply__24CLinkEventToCallFunctionCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006C138	Apply__28CLinkEventToChangeVisibilityCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006C1E8	Apply__27CLinkEventToChangeCollisionCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006CA24	Apply__26CLinkEventToDisplayMessageCFP9CParticle	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006DD34	Apply__24CLinkEventToForceImpulseCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006F5C4	Apply__24CPublicSettingsLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006FDCC	SetActions__20CMemoryUnitLinkEventFQ220CMemoryUnitLinkEvent10ActionTypePCc	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006FEF4	Apply__28CWidgetSubstitutionLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x80070284	Apply__18CLanguageLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006E31C	Apply__30CLinkEventToGotoAnimationFrameCFP6CActorP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x8006E354	ParseProperty__30CLinkEventToGotoAnimationFrameFR15CTextFileParser	PS2	high	2026-12-26	method of the class in the source, exact; the only one of this name and these arguments in the PS2 build
+0x80113490	ParseProperty__Q214CTurnBehaviour9CTurnInfoFR15CTextFileParser	PS2	high	2026-12-26	called on the CTurnInfo of CLinkEventToTurn; reads one line of the file into it
+0x80070820	Apply__28CFollowingParticlesLinkEventCFP6CActorP6CActorP6CActor	INFERRED	medium	2026-12-26	the class has no PS2 name; the function has the place of this method in the method table
+0x80070850	ParseProperty__28CFollowingParticlesLinkEventFR15CTextFileParser	INFERRED	medium	2026-12-26	the class has no PS2 name; the function has the place of this method in the method table
+0x800B799C	__dt__15CTextFileParserFv	PS2	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x800D92E0	__dt__17CActorModeDetailsFv	PS2	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022B08C	__dt__16CSimpleLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022B9BC	__dt__30CRadialBlurPostEffectLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BA00	__dt__34CPrismEdgedBlurPostEffectLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BA44	__dt__30CMotionBlurPostEffectLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BA88	__dt__34CGaussianFilterPostEffectLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BACC	__dt__29CWaterWarpPostEffectLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BB10	__dt__28CSuckHolePostEffectLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BB54	__dt__22CCounterValueLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BBDC	__dt__14CTimeLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BC20	__dt__19CTimeOfDayLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BC64	__dt__24CTimeOfDayRangeLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BCA8	__dt__26CHistoryItemValueLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BCEC	__dt__18CPathNodeLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BD50	__dt__26CPerformanceEndedLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BDB4	__dt__26CControllerButtonLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BE3C	__dt__19CCollisionLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BEB8	__dt__15CLevelLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BEFC	__dt__20CModeChangeLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BF78	__dt__26CParentModeChangeLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022BFF4	__dt__14CNameLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C09C	__dt__27CRegionEntryOrExitLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C118	__dt__21CEmbarkationLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C1D8	__dt__22CActorSpawnedLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C254	__dt__14CDropLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C39C	__dt__21CVideoStreamLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C488	__dt__18CTestPathLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C4EC	__dt__25CActorModeLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C550	__dt__27CActorGroundLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C594	__dt__28CActorChannelLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C5D8	__dt__28CActorCounterLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C61C	__dt__29CInstanceValueLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C660	__dt__23CHistoryLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C6A4	__dt__26CCalculatorLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C6E8	__dt__28CSpecialValueLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C72C	__dt__26CControllerLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C770	__dt__25CTimeOfDayLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C7B4	__dt__24CLanguageLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C7F8	__dt__21CLevelLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C988	__dt__24CLinkEventToCallFunctionFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022C9CC	__dt__19CLinkEventToDestroyFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CA10	__dt__21CLinkEventToIntroduceFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CA54	__dt__28CLinkEventToStartOrStopTimerFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CA98	__dt__14CTextLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CADC	__dt__15CTimerLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CB20	__dt__20CLinkEventToActivateFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CB64	__dt__28CLinkEventToChangeVisibilityFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CBA8	__dt__27CLinkEventToChangeCollisionFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CBEC	__dt__23CLinkEventToTurnOnOrOffFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CC30	__dt__17CLinkEventToResetFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CC74	__dt__25CLinkEventToPlayAnimationFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CCB8	__dt__22CLinkEventToChangeModeFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CD4C	__dt__23CLinkEventToTriggerNameFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CDB0	__dt__31CLinkEventToSetShadowParametersFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CDF4	__dt__26CLinkEventToDisplayMessageFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CE58	__dt__22CLinkEventToChangeMeshFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CEBC	__dt__25CLinkEventToChangeCounterFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CF00	__dt__23CInstanceValueLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CF44	__dt__27CLinkEventToChangeTimeOfDayFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CF88	__dt__17CLinkEventToMergeFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022CFCC	__dt__27CLinkEventToConnectChannelsFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D010	__dt__30CLinkEventToDisconnectChannelsFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D054	__dt__18CLinkEventToAttachFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D0D0	__dt__25CLinkEventLightningStrikeFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D164	__dt__25CLinkEventToChangeChannelFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D1A8	__dt__22CLinkEventToSpawnActorFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D224	__dt__25CLinkEventToSpawnParticleFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D2B8	__dt__26CLinkEventToBounceParticleFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D2FC	__dt__23CLinkEventToShakeScreenFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D340	__dt__18CLinkEventToRumbleFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D384	__dt__27CLinkEventToActivateRumblesFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D3C8	__dt__18CLinkEventToDamageFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D42C	__dt__23CLinkEventToFlashScreenFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D470	__dt__24CLinkEventToForceImpulseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D4B4	__dt__23CLinkEventToSetHotPointFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D518	__dt__25CLinkEventToChangeTextureFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D55C	__dt__29CLinkEventToChangeHistoryItemFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D5A0	__dt__21CCopyHistoryLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D5E4	__dt__30CLinkEventToGotoAnimationFrameFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D628	__dt__28CLinkEventToChangeControllerFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D66C	__dt__15CFocusLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D6B0	__dt__18CMaterialLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D714	__dt__21CLinkEventToChangeFogFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D768	__dt__24CLinkEventToProcessSoundFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D7AC	__dt__33CLinkEventToChangeSoundPropertiesFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D7F0	__dt__29CLinkEventToChangeKeySequenceFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D854	__dt__33CLinkEventRegisterToSpringManagerFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D898	__dt__21CVideoStreamLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D8FC	__dt__20CCalculatorLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D960	__dt__16CWidgetLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022D9DC	__dt__28CWidgetSubstitutionLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022DA58	__dt__20CMemoryUnitLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022DABC	__dt__24CLinkEventToSetSoundModeFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022DB00	__dt__25CLinkEventMorphExpressionFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8022DB64	__dt__28CFollowingParticlesLinkEventFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x802471E0	__dt__20CPrecisePathFollowerFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x802479C4	__dt__22CCylinderCollisionPartFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x80247A08	__dt__20CSphereCollisionPartFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8024B7D4	__dt__17CBoxCollisionPartFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8024FBB8	__dt__15CHitByVexxCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8024FBFC	__dt__19CHitByCreatureCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8024FC40	__dt__23CVexxCountdownLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8024FCA4	__dt__29CVexxMessageStateChangedCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x8024FD2C	__dt__31CVexxSpecialCaseLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set

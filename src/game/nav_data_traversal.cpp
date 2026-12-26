@@ -53,7 +53,8 @@ void push_back__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FRCP5CLink
 }
 
 // 0x8022B08C: destructor of a counted, named object
-void fn_8022B08C(NamedObject* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__16CSimpleLinkCauseFv(NamedObject* self, int flags) {
     self->table = __vt__10CLinkCause;
     m_TotalCount__10CLinkCause.Release();
     self->name.Free();

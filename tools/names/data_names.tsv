@@ -883,3 +883,23 @@ address	name	evidence	confidence	date	note
 0x80274CE4	SineZeroStartAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
 0x80274D20	WideSineSwingAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
 0x80274D64	CirclingApproachAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802A9BD8	__vt__24CLinkEventToCallFunction	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9A88	__vt__28CLinkEventToChangeVisibility	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9A58	__vt__27CLinkEventToChangeCollision	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A98D8	__vt__26CLinkEventToDisplayMessage	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9818	__vt__27CLinkEventToChangeTimeOfDay	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9788	__vt__30CLinkEventToDisconnectChannels	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9758	__vt__18CLinkEventToAttach	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A95D8	__vt__27CLinkEventToActivateRumbles	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9548	__vt__24CLinkEventToForceImpulse	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9458	__vt__30CLinkEventToGotoAnimationFrame	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9158	__vt__21CLinkEventToChangeFog	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A8FA8	__vt__28CWidgetSubstitutionLinkEvent	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9848	__vt__23CInstanceValueLinkEvent	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A8EB8	__vt__28CFollowingParticlesLinkEvent	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x8025DB2C	m_MemberProperties__23CLinkEventToTriggerName	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
+0x8025ECF8	m_MemberProperties__30CLinkEventToGotoAnimationFrame	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
+0x8025FC10	m_MemberProperties__21CLinkEventToChangeFog	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
+0x802600F0	m_MemberProperties__28CWidgetSubstitutionLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
+0x80260624	m_MemberProperties__14CTextLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
+0x80260644	m_MemberProperties__28CFollowingParticlesLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads

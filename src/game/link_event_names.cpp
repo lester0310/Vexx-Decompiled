@@ -27,148 +27,148 @@ CLinkEvent* fn_8005A86C();
 CLinkEvent* fn_8005A894();
 CLinkEvent* fn_8005A8BC();
 CLinkEvent* fn_8005A8E4();
-CLinkEvent* fn_8006AFD8();
-CLinkEvent* fn_8006B01C();
-CLinkEvent* fn_8006B060();
-CLinkEvent* fn_8006B088();
-CLinkEvent* fn_8006B0B0();
-CLinkEvent* fn_8006B0D8();
-CLinkEvent* fn_8006B104();
-CLinkEvent* fn_8006B12C();
-CLinkEvent* fn_8006B154();
-CLinkEvent* fn_8006B17C();
-CLinkEvent* fn_8006B1A4();
-CLinkEvent* fn_8006B1CC();
-CLinkEvent* fn_8006B1F8();
-CLinkEvent* fn_8006B220();
-CLinkEvent* fn_8006B248();
-CLinkEvent* fn_8006B270();
-CLinkEvent* fn_8006B298();
-CLinkEvent* fn_8006B2C0();
-CLinkEvent* fn_8006B2E8();
-CLinkEvent* fn_8006B310();
-CLinkEvent* fn_8006B338();
-CLinkEvent* fn_8006B360();
-CLinkEvent* fn_8006B388();
-CLinkEvent* fn_8006B3B0();
-CLinkEvent* fn_8006B3D8();
-CLinkEvent* fn_8006B400();
-CLinkEvent* fn_8006B428();
-CLinkEvent* fn_8006B450();
-CLinkEvent* fn_8006B478();
-CLinkEvent* fn_8006B4A0();
-CLinkEvent* fn_8006B4C8();
-CLinkEvent* fn_8006B4F0();
-CLinkEvent* fn_8006B518();
-CLinkEvent* fn_8006B540();
-CLinkEvent* fn_8006B568();
-CLinkEvent* fn_8006B590();
-CLinkEvent* fn_8006B5B8();
-CLinkEvent* fn_8006B5E0();
-CLinkEvent* fn_8006B608();
-CLinkEvent* fn_8006B630();
-CLinkEvent* fn_8006B658();
-CLinkEvent* fn_8006B680();
-CLinkEvent* fn_8006B6A8();
-CLinkEvent* fn_8006B6D0();
-CLinkEvent* fn_8006B6F8();
-CLinkEvent* fn_8006B720();
-CLinkEvent* fn_8006B748();
-CLinkEvent* fn_8006B770();
-CLinkEvent* fn_8006B798();
-CLinkEvent* fn_8006B7C0();
-CLinkEvent* fn_8006B7E8();
-CLinkEvent* fn_8006B810();
-CLinkEvent* fn_8006B838();
-CLinkEvent* fn_8006B860();
-CLinkEvent* fn_8006B888();
-CLinkEvent* fn_8006B8B0();
-CLinkEvent* fn_8006B8D8();
-CLinkEvent* fn_8006B900();
-CLinkEvent* fn_8006B928();
-CLinkEvent* fn_8006B950();
-CLinkEvent* fn_8006B978();
-CLinkEvent* fn_8006B9A0();
-CLinkEvent* fn_8006B9C8();
+CLinkEvent* Make__19CLinkEventToDestroyFv();
+CLinkEvent* Make__21CLinkEventToIntroduceFv();
+CLinkEvent* Make__14CTextLinkEventFv();
+CLinkEvent* Make__15CTimerLinkEventFv();
+CLinkEvent* Make__17CLinkEventToResetFv();
+CLinkEvent* Make__25CLinkEventToPlayAnimationFv();
+CLinkEvent* Make__21CLinkEventToPlaySoundFv();
+CLinkEvent* Make__22CLinkEventToChangeModeFv();
+CLinkEvent* Make__23CLinkEventToTriggerNameFv();
+CLinkEvent* Make__31CLinkEventToSetShadowParametersFv();
+CLinkEvent* Make__26CLinkEventToDisplayMessageFv();
+CLinkEvent* Make__22CLinkEventToChangeMeshFv();
+CLinkEvent* Make__25CLinkEventToChangeCounterFv();
+CLinkEvent* Make__23CInstanceValueLinkEventFv();
+CLinkEvent* Make__27CLinkEventToChangeTimeOfDayFv();
+CLinkEvent* Make__17CLinkEventToMergeFv();
+CLinkEvent* Make__27CLinkEventToConnectChannelsFv();
+CLinkEvent* Make__30CLinkEventToDisconnectChannelsFv();
+CLinkEvent* Make__18CLinkEventToAttachFv();
+CLinkEvent* Make__25CLinkEventToChangeChannelFv();
+CLinkEvent* Make__22CLinkEventToSpawnActorFv();
+CLinkEvent* Make__25CLinkEventToSpawnParticleFv();
+CLinkEvent* Make__26CLinkEventToBounceParticleFv();
+CLinkEvent* Make__23CLinkEventToShakeScreenFv();
+CLinkEvent* Make__18CLinkEventToRumbleFv();
+CLinkEvent* Make__27CLinkEventToActivateRumblesFv();
+CLinkEvent* Make__18CLinkEventToDamageFv();
+CLinkEvent* Make__23CLinkEventToFlashScreenFv();
+CLinkEvent* Make__24CLinkEventToForceImpulseFv();
+CLinkEvent* Make__23CLinkEventToSetHotPointFv();
+CLinkEvent* Make__25CLinkEventToChangeTextureFv();
+CLinkEvent* Make__21CCopyHistoryLinkEventFv();
+CLinkEvent* Make__30CLinkEventToGotoAnimationFrameFv();
+CLinkEvent* Make__26CPerformanceGroupLinkEventFv();
+CLinkEvent* Make__18CLinkEventToFingerFv();
+CLinkEvent* Make__18CLinkEventToNotifyFv();
+CLinkEvent* Make__22CLinkEventToChangePathFv();
+CLinkEvent* Make__24CLinkEventToChangeCameraFv();
+CLinkEvent* Make__16CPortalLinkEventFv();
+CLinkEvent* Make__23CLinkEventToChangeLevelFv();
+CLinkEvent* Make__20CActorGroupLinkEventFv();
+CLinkEvent* Make__18CTimeWarpLinkEventFv();
+CLinkEvent* Make__28CLinkEventToChangeControllerFv();
+CLinkEvent* Make__15CFocusLinkEventFv();
+CLinkEvent* Make__16CLinkEventToMoveFv();
+CLinkEvent* Make__16CLinkEventToTurnFv();
+CLinkEvent* Make__24CPublicSettingsLinkEventFv();
+CLinkEvent* Make__18CMaterialLinkEventFv();
+CLinkEvent* Make__21CLinkEventToChangeFogFv();
+CLinkEvent* Make__24CLinkEventToProcessSoundFv();
+CLinkEvent* Make__33CLinkEventToChangeSoundPropertiesFv();
+CLinkEvent* Make__29CLinkEventToChangeKeySequenceFv();
+CLinkEvent* Make__33CLinkEventRegisterToSpringManagerFv();
+CLinkEvent* Make__21CVideoStreamLinkEventFv();
+CLinkEvent* Make__20CCalculatorLinkEventFv();
+CLinkEvent* Make__18CVelocityLinkEventFv();
+CLinkEvent* Make__16CWidgetLinkEventFv();
+CLinkEvent* Make__28CWidgetSubstitutionLinkEventFv();
+CLinkEvent* Make__20CMemoryUnitLinkEventFv();
+CLinkEvent* Make__18CLanguageLinkEventFv();
+CLinkEvent* Make__24CLinkEventToSetSoundModeFv();
+CLinkEvent* Make__25CLinkEventMorphExpressionFv();
+CLinkEvent* Make__28CFollowingParticlesLinkEventFv();
 CLinkEvent* Make__25CLinkEventLightningStrikeFv();
 
 typedef CPredefined<CLinkEvent, unsigned char> PredefinedEvent;
 
 // The events by name, in alphabetical order
 extern const PredefinedEvent PredefinedEvents[84] = {
-    {"Calc.", 3, fn_8006B888},
-    {"Camera", 4, fn_8006B5E0},
-    {"Change mode", 5, fn_8006B12C},
-    {"ChCh", 6, fn_8006B310},
-    {"CoCh", 7, fn_8006B298},
-    {"Controller", 9, fn_8006B6A8},
-    {"CounterE", 10, fn_8006B1F8},
-    {"Damage", 12, fn_8006B428},
-    {"DiscCh", 8, fn_8006B2C0},
-    {"Display message", 13, fn_8006B1A4},
+    {"Calc.", 3, Make__20CCalculatorLinkEventFv},
+    {"Camera", 4, Make__24CLinkEventToChangeCameraFv},
+    {"Change mode", 5, Make__22CLinkEventToChangeModeFv},
+    {"ChCh", 6, Make__25CLinkEventToChangeChannelFv},
+    {"CoCh", 7, Make__27CLinkEventToConnectChannelsFv},
+    {"Controller", 9, Make__28CLinkEventToChangeControllerFv},
+    {"CounterE", 10, Make__25CLinkEventToChangeCounterFv},
+    {"Damage", 12, Make__18CLinkEventToDamageFv},
+    {"DiscCh", 8, Make__30CLinkEventToDisconnectChannelsFv},
+    {"Display message", 13, Make__26CLinkEventToDisplayMessageFv},
     {"Fall", 16, MakeEventToFall__Fv},
-    {"Finger", 17, fn_8006B568},
-    {"Focus.", 18, fn_8006B6D0},
-    {"Fog", 19, fn_8006B798},
-    {"Force impulse", 20, fn_8006B478},
-    {"Group.", 22, fn_8006B658},
-    {"GTFr", 21, fn_8006B518},
-    {"Hey", 23, fn_8006B590},
+    {"Finger", 17, Make__18CLinkEventToFingerFv},
+    {"Focus.", 18, Make__15CFocusLinkEventFv},
+    {"Fog", 19, Make__21CLinkEventToChangeFogFv},
+    {"Force impulse", 20, Make__24CLinkEventToForceImpulseFv},
+    {"Group.", 22, Make__20CActorGroupLinkEventFv},
+    {"GTFr", 21, Make__30CLinkEventToGotoAnimationFrameFv},
+    {"Hey", 23, Make__18CLinkEventToNotifyFv},
     {"Hide", 14, MakeEventToHide__Fv},
     {"Hist", 24, MakeEventToChangeHistory__Fv},
-    {"HistCopy", 25, fn_8006B4F0},
+    {"HistCopy", 25, Make__21CCopyHistoryLinkEventFv},
     {"Hold", 26, MakeEventToHold__Fv},
-    {"Hotpoint", 15, fn_8006B4A0},
-    {"InstV.", 27, fn_8006B220},
-    {"Intr", 28, fn_8006B01C},
-    {"KeySeq.", 29, fn_8006B810},
-    {"Language.", 30, fn_8006B950},
-    {"Level", 31, fn_8006B630},
+    {"Hotpoint", 15, Make__23CLinkEventToSetHotPointFv},
+    {"InstV.", 27, Make__23CInstanceValueLinkEventFv},
+    {"Intr", 28, Make__21CLinkEventToIntroduceFv},
+    {"KeySeq.", 29, Make__29CLinkEventToChangeKeySequenceFv},
+    {"Language.", 30, Make__18CLanguageLinkEventFv},
+    {"Level", 31, Make__23CLinkEventToChangeLevelFv},
     {"LtngTrig", 32, Make__25CLinkEventLightningStrikeFv},
-    {"MachConn", 1, fn_8006B2E8},
-    {"Mat", 33, fn_8006B770},
-    {"MemU.", 34, fn_8006B928},
-    {"MergeRegion", 35, fn_8006B270},
-    {"Mesh", 36, fn_8006B1CC},
-    {"MorphExpr", 37, fn_8006B9A0},
-    {"Move", 38, fn_8006B6F8},
-    {"Name.", 39, fn_8006B154},
-    {"ParR", 41, fn_8006B9C8},
-    {"ParticleB", 40, fn_8006B388},
-    {"Path", 42, fn_8006B5B8},
-    {"Play sound", 45, fn_8006B104},
-    {"PlayAnim", 43, fn_8006B0D8},
-    {"PlayPG", 44, fn_8006B540},
-    {"Portal", 46, fn_8006B608},
+    {"MachConn", 1, Make__18CLinkEventToAttachFv},
+    {"Mat", 33, Make__18CMaterialLinkEventFv},
+    {"MemU.", 34, Make__20CMemoryUnitLinkEventFv},
+    {"MergeRegion", 35, Make__17CLinkEventToMergeFv},
+    {"Mesh", 36, Make__22CLinkEventToChangeMeshFv},
+    {"MorphExpr", 37, Make__25CLinkEventMorphExpressionFv},
+    {"Move", 38, Make__16CLinkEventToMoveFv},
+    {"Name.", 39, Make__23CLinkEventToTriggerNameFv},
+    {"ParR", 41, Make__28CFollowingParticlesLinkEventFv},
+    {"ParticleB", 40, Make__26CLinkEventToBounceParticleFv},
+    {"Path", 42, Make__22CLinkEventToChangePathFv},
+    {"Play sound", 45, Make__21CLinkEventToPlaySoundFv},
+    {"PlayAnim", 43, Make__25CLinkEventToPlayAnimationFv},
+    {"PlayPG", 44, Make__26CPerformanceGroupLinkEventFv},
+    {"Portal", 46, Make__16CPortalLinkEventFv},
     {"PostGF", 53, fn_8005A894},
     {"PostMB", 52, fn_8005A86C},
     {"PostPEB", 51, fn_8005A844},
     {"PostRB", 47, fn_8005A81C},
     {"PostSH", 54, fn_8005A8E4},
     {"PostWW", 50, fn_8005A8BC},
-    {"RegSrng", 68, fn_8006B838},
+    {"RegSrng", 68, Make__33CLinkEventRegisterToSpringManagerFv},
     {"Release", 56, MakeEventToRelease__Fv},
-    {"Remove", 11, fn_8006AFD8},
-    {"Reset", 57, fn_8006B0B0},
-    {"RmblAD", 59, fn_8006B400},
-    {"Rumble", 58, fn_8006B3D8},
-    {"Screen flash", 60, fn_8006B450},
-    {"Screen shake", 61, fn_8006B3B0},
-    {"Set", 2, fn_8006B748},
-    {"Shadow", 63, fn_8006B17C},
-    {"Snd", 64, fn_8006B7C0},
-    {"SndChgProp", 65, fn_8006B7E8},
-    {"SndMode", 62, fn_8006B978},
-    {"SpawnActor", 66, fn_8006B338},
-    {"SpawnParticle", 67, fn_8006B360},
+    {"Remove", 11, Make__19CLinkEventToDestroyFv},
+    {"Reset", 57, Make__17CLinkEventToResetFv},
+    {"RmblAD", 59, Make__27CLinkEventToActivateRumblesFv},
+    {"Rumble", 58, Make__18CLinkEventToRumbleFv},
+    {"Screen flash", 60, Make__23CLinkEventToFlashScreenFv},
+    {"Screen shake", 61, Make__23CLinkEventToShakeScreenFv},
+    {"Set", 2, Make__24CPublicSettingsLinkEventFv},
+    {"Shadow", 63, Make__31CLinkEventToSetShadowParametersFv},
+    {"Snd", 64, Make__24CLinkEventToProcessSoundFv},
+    {"SndChgProp", 65, Make__33CLinkEventToChangeSoundPropertiesFv},
+    {"SndMode", 62, Make__24CLinkEventToSetSoundModeFv},
+    {"SpawnActor", 66, Make__22CLinkEventToSpawnActorFv},
+    {"SpawnParticle", 67, Make__25CLinkEventToSpawnParticleFv},
     {"Start timer", 69, MakeEventToStartTimer__Fv},
     {"Stop timer", 70, MakeEventToStopTimer__Fv},
-    {"Text.", 71, fn_8006B060},
-    {"Texture change", 72, fn_8006B4C8},
-    {"Timer", 73, fn_8006B088},
-    {"TimeWarp", 75, fn_8006B680},
-    {"tod.", 74, fn_8006B248},
-    {"Turn", 76, fn_8006B720},
+    {"Text.", 71, Make__14CTextLinkEventFv},
+    {"Texture change", 72, Make__25CLinkEventToChangeTextureFv},
+    {"Timer", 73, Make__15CTimerLinkEventFv},
+    {"TimeWarp", 75, Make__18CTimeWarpLinkEventFv},
+    {"tod.", 74, Make__27CLinkEventToChangeTimeOfDayFv},
+    {"Turn", 76, Make__16CLinkEventToTurnFv},
     {"Turn invisible", 77, MakeEventToTurnInvisible__Fv},
     {"Turn off", 78, MakeEventToTurnOff__Fv},
     {"Turn off collision", 80, MakeEventToTurnOffCollision__Fv},
@@ -176,9 +176,9 @@ extern const PredefinedEvent PredefinedEvents[84] = {
     {"Turn on collision", 81, MakeEventToTurnOnCollision__Fv},
     {"Turn visible", 82, MakeEventToTurnVisible__Fv},
     {"Unhide", 83, MakeEventToUnhide__Fv},
-    {"Vel.", 85, fn_8006B8B0},
-    {"VidStr.", 84, fn_8006B860},
-    {"Wdgt.", 86, fn_8006B8D8},
-    {"WidText.", 87, fn_8006B900},
+    {"Vel.", 85, Make__18CVelocityLinkEventFv},
+    {"VidStr.", 84, Make__21CVideoStreamLinkEventFv},
+    {"Wdgt.", 86, Make__16CWidgetLinkEventFv},
+    {"WidText.", 87, Make__28CWidgetSubstitutionLinkEventFv},
 };
 }

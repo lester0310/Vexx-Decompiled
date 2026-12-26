@@ -221,7 +221,7 @@ class CLinkEventToCallFunction : public CLinkEvent {
 public:
     CLinkEventToCallFunction(ActorCall call);
     CLinkEventToCallFunction(ActorCallWithValue call);
-    void ClearCalls();  // INFERRED: the name
+    void Initialize();
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual int ParseProperty(CTextFileParser& parser);
     static const CProperty m_MemberProperties[];

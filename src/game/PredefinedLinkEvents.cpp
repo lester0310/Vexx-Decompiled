@@ -343,68 +343,131 @@ struct ConstDeepIterator {
 #pragma interface
 
 // The factory of the game calls these
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToDestroy::Make() { return new CLinkEventToDestroy; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToIntroduce::Make() { return new CLinkEventToIntroduce; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CTextLinkEvent::Make() { return new CTextLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CTimerLinkEvent::Make() { return new CTimerLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToReset::Make() { return new CLinkEventToReset; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToPlayAnimation::Make() { return new CLinkEventToPlayAnimation(-1); }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToPlaySound::Make() { return new CLinkEventToPlaySound; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeMode::Make() { return new CLinkEventToChangeMode; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToTriggerName::Make() { return new CLinkEventToTriggerName; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToSetShadowParameters::Make() { return new CLinkEventToSetShadowParameters; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToDisplayMessage::Make() { return new CLinkEventToDisplayMessage; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeMesh::Make() { return new CLinkEventToChangeMesh(0); }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeCounter::Make() { return new CLinkEventToChangeCounter; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CInstanceValueLinkEvent::Make() { return new CInstanceValueLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeTimeOfDay::Make() { return new CLinkEventToChangeTimeOfDay; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToMerge::Make() { return new CLinkEventToMerge; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToConnectChannels::Make() { return new CLinkEventToConnectChannels; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToDisconnectChannels::Make() { return new CLinkEventToDisconnectChannels; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToAttach::Make() { return new CLinkEventToAttach; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeChannel::Make() { return new CLinkEventToChangeChannel; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToSpawnActor::Make() { return new CLinkEventToSpawnActor; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToSpawnParticle::Make() { return new CLinkEventToSpawnParticle; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToBounceParticle::Make() { return new CLinkEventToBounceParticle; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToShakeScreen::Make() { return new CLinkEventToShakeScreen; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToRumble::Make() { return new CLinkEventToRumble; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToActivateRumbles::Make() { return new CLinkEventToActivateRumbles; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToDamage::Make() { return new CLinkEventToDamage; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToFlashScreen::Make() { return new CLinkEventToFlashScreen; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToForceImpulse::Make() { return new CLinkEventToForceImpulse; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToSetHotPoint::Make() { return new CLinkEventToSetHotPoint; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeTexture::Make() { return new CLinkEventToChangeTexture; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CCopyHistoryLinkEvent::Make() { return new CCopyHistoryLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToGotoAnimationFrame::Make() { return new CLinkEventToGotoAnimationFrame; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CPerformanceGroupLinkEvent::Make() { return new CPerformanceGroupLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToFinger::Make() { return new CLinkEventToFinger; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToNotify::Make() { return new CLinkEventToNotify; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangePath::Make() { return new CLinkEventToChangePath; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeCamera::Make() { return new CLinkEventToChangeCamera; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CPortalLinkEvent::Make() { return new CPortalLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeLevel::Make() { return new CLinkEventToChangeLevel; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CActorGroupLinkEvent::Make() { return new CActorGroupLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CTimeWarpLinkEvent::Make() { return new CTimeWarpLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeController::Make() { return new CLinkEventToChangeController; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CFocusLinkEvent::Make() { return new CFocusLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToMove::Make() { return new CLinkEventToMove; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToTurn::Make() { return new CLinkEventToTurn; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CPublicSettingsLinkEvent::Make() { return new CPublicSettingsLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CMaterialLinkEvent::Make() { return new CMaterialLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeFog::Make() { return new CLinkEventToChangeFog; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToProcessSound::Make() { return new CLinkEventToProcessSound; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeSoundProperties::Make() { return new CLinkEventToChangeSoundProperties; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToChangeKeySequence::Make() { return new CLinkEventToChangeKeySequence; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventRegisterToSpringManager::Make() { return new CLinkEventRegisterToSpringManager; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CVideoStreamLinkEvent::Make() { return new CVideoStreamLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CCalculatorLinkEvent::Make() { return new CCalculatorLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CVelocityLinkEvent::Make() { return new CVelocityLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CWidgetLinkEvent::Make() { return new CWidgetLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CWidgetSubstitutionLinkEvent::Make() { return new CWidgetSubstitutionLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CMemoryUnitLinkEvent::Make() { return new CMemoryUnitLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLanguageLinkEvent::Make() { return new CLanguageLinkEvent; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventToSetSoundMode::Make() { return new CLinkEventToSetSoundMode; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CLinkEventMorphExpression::Make() { return new CLinkEventMorphExpression; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CLinkEvent* CFollowingParticlesLinkEvent::Make() { return new CFollowingParticlesLinkEvent; }
 
 const CProperty CLinkEventToCallFunction::m_MemberProperties[] = {
@@ -416,16 +479,16 @@ const CProperty CLinkEventToDestroy::m_MemberProperties[] = {
 };
 
 inline CLinkEventToCallFunction::CLinkEventToCallFunction(ActorCall call) {
-    ClearCalls();
+    Initialize();
     m_call = call;
 }
 
 inline CLinkEventToCallFunction::CLinkEventToCallFunction(ActorCallWithValue call) {
-    ClearCalls();
+    Initialize();
     m_callWithValue = call;
 }
 
-inline void CLinkEventToCallFunction::ClearCalls() {
+inline void CLinkEventToCallFunction::Initialize() {
     m_call = 0;
     m_callWithValue = 0;
 }
@@ -2699,6 +2762,7 @@ void CLinkEventToChangeHistoryItem::Apply(CActor*, CActor* source, CActor* targe
 
 // 0x8006697C (388 bytes)
 // The history event for a particle
+// Name INFERRED (not recovered): describes what the code does.
 void CLinkEventToChangeHistoryItem::Apply(CParticle* particle) const {
     unsigned int id = m_item.m_id;
     int notify = (m_options & 1) == 0;
@@ -5053,15 +5117,18 @@ inline int CTextLinkEvent::ParseProperty(CTextFileParser& parser) {
     return CLinkEvent::ParseProperty(parser);
 }
 
+// Name INFERRED (not recovered): describes what the code does.
 inline CFollowingParticlesLinkEvent::CFollowingParticlesLinkEvent() {
     m_action = 0;
 }
 
+// Name INFERRED (not recovered): describes what the code does.
 inline void CFollowingParticlesLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     if (m_action == 0)
         target->EndFollowingParticles();
 }
 
+// Name INFERRED (not recovered): describes what the code does.
 inline int CFollowingParticlesLinkEvent::ParseProperty(CTextFileParser& parser) {
     int result = 0;
     if (parser.GetProperty(this, m_MemberProperties))

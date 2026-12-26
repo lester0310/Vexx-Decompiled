@@ -112,7 +112,7 @@ ActorModeType* __ct__17CActorModeDetailsFv(ActorModeType* self) {
 }
 
 void __dl__17CActorModeDetailsFPv(void* pointer);
-void fn_800D92E0(ActorModeType* self, int flags) {
+void __dt__17CActorModeDetailsFv(ActorModeType* self, int flags) {
     self->methods = __vt__17CActorModeDetails;
     if (flags & 1) __dl__17CActorModeDetailsFPv(self);
 }

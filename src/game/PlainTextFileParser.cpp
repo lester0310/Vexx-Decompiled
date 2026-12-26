@@ -301,7 +301,7 @@ const char* CCompiledTextFileParser::FileName() const {
 }
 
 // Separate copy of the inline destructor of CTextFileParser, for its method table.
-extern "C" void fn_800B799C(CTextFileParser* self, int flags) {
+extern "C" void __dt__15CTextFileParserFv(CTextFileParser* self, int flags) {
     self->CTextFileParser::~CTextFileParser();
     if (flags & 1)
         __builtin_delete(self);

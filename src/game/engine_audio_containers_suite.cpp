@@ -158,8 +158,9 @@ void push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimL
 }
 
 extern "C" {
-// 0x8024B7D4 (68 bytes): fn_8024B7D4
-void fn_8024B7D4(void* self, int flags) {
+// 0x8024B7D4 (68 bytes): __dt__17CBoxCollisionPartFv
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__17CBoxCollisionPartFv(void* self, int flags) {
     __dt__14CCollisionPartFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);

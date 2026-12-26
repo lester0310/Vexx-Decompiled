@@ -113,26 +113,30 @@ Pair* fn_8024FB8C(const Pair* first, const Pair* last, Pair* to) {
     return to;
 }
 
-void fn_8024FBB8(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__15CHitByVexxCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FBFC(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__19CHitByCreatureCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FC40(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__23CVexxCountdownLinkCauseFv(char* self, int flags) {
     textAt(self, 20).Free();
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FCA4(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__29CVexxMessageStateChangedCauseFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -144,7 +148,8 @@ void fn_8024FCE8(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FD2C(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__31CVexxSpecialCaseLinkConditionalFv(char* self, int flags) {
     __dt__16CLinkConditionalFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

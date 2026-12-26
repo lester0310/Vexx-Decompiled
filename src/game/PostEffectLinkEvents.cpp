@@ -182,7 +182,7 @@ static inline FullScreenEffect* SuckHoleEffect(const float& strength) {
 static inline CPostProcessing* PostProcessing() {
     return static_cast<CPostProcessing*>(_s_pPostProcessing__15CPostProcessing);
 }
-static inline FullScreenEffect* ExistingFullScreenEffect(const char* name) {
+static inline FullScreenEffect* Apply__30CLinkEventToGotoAnimationFrameCFP6CActorP6CActorP6CActor(const char* name) {
     return reinterpret_cast<FullScreenEffect*>(
         GetFullscreenEffect__15CPostProcessingFPCci(_s_pPostProcessing__15CPostProcessing, reinterpret_cast<int>(name), -1));
 }
@@ -204,7 +204,7 @@ extern "C" {
 // 0x8005A3BC (228 bytes): Start__30CRadialBlurPostEffectLinkEventCFR6CLevel
 void Start__30CRadialBlurPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start radial blur");
-    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    FullScreenEffect* effect = Apply__30CLinkEventToGotoAnimationFrameCFP6CActorP6CActorP6CActor(self->EffectClassName());
     if (!effect) {
         effect = Alloc__27CRadialBlurFullscreenEffectFv();
         PostProcessing()->AddFullscreenEffect(effect);
@@ -229,7 +229,7 @@ extern "C" {
 // 0x8005A4A0 (228 bytes): Start__34CPrismEdgedBlurPostEffectLinkEventCFR6CLevel
 void Start__34CPrismEdgedBlurPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start prism edged blur");
-    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    FullScreenEffect* effect = Apply__30CLinkEventToGotoAnimationFrameCFP6CActorP6CActorP6CActor(self->EffectClassName());
     if (!effect) {
         effect = Alloc__31CPrismEdgedBlurFullscreenEffectFv();
         PostProcessing()->AddFullscreenEffect(effect);
@@ -267,7 +267,7 @@ extern "C" {
 // 0x8005A584 (304 bytes): Start__29CWaterWarpPostEffectLinkEventCFR6CLevel
 void Start__29CWaterWarpPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start water warp");
-    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    FullScreenEffect* effect = Apply__30CLinkEventToGotoAnimationFrameCFP6CActorP6CActorP6CActor(self->EffectClassName());
     if (!effect) {
         effect = Alloc__26CWaterWarpFullscreenEffectFv();
         PostProcessing()->AddFullscreenEffect(effect);
@@ -299,7 +299,7 @@ extern "C" {
 // 0x8005A6B4 (360 bytes): Start__28CSuckHolePostEffectLinkEventCFR6CLevel
 void Start__28CSuckHolePostEffectLinkEventCFR6CLevel(CSuckHolePostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start suck-hole");
-    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    FullScreenEffect* effect = Apply__30CLinkEventToGotoAnimationFrameCFP6CActorP6CActorP6CActor(self->EffectClassName());
     if (!effect) {
         effect = SuckHoleEffect(self->strength);
         PostProcessing()->AddFullscreenEffect(effect);
@@ -623,7 +623,7 @@ extern "C" {
 // 0x8005B020 (192 bytes): Start__30CMotionBlurPostEffectLinkEventCFR6CLevel
 void Start__30CMotionBlurPostEffectLinkEventCFR6CLevel(CMotionBlurPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C520);
-    FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
+    FullScreenEffect* effect = Apply__30CLinkEventToGotoAnimationFrameCFP6CActorP6CActorP6CActor(self->EffectClassName());
     if (!effect) {
         effect = Alloc__27CMotionBlurFullscreenEffectFv();
         PostProcessing()->AddFullscreenEffect(effect);
