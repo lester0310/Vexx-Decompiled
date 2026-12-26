@@ -49,7 +49,7 @@ struct PlayerState {
 extern "C" {
 extern const int __vt__12CShadowCreep[], __vt__13CShadowWraith[], __vt__17CBaseShadowWraith[];
 extern char m_ModeHierarchy__17CBaseShadowWraith[], m_ModeTable__17CBaseShadowWraith[], m_ModeHierarchy__13CShadowWraith[], m_ModeTable__13CShadowWraith[], m_ModeHierarchy__12CShadowCreep[], m_ModeTable__12CShadowCreep[];
-extern const Property lbl_80285750, MemberProperties__13CShadowWraith, MemberProperties__12CShadowCreep;
+extern const Property MemberProperties__17CBaseShadowWraith, MemberProperties__13CShadowWraith, MemberProperties__12CShadowCreep;
 extern int lbl_8031EC88;
 extern float HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_, REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_;    // squares of 5 and 6
 
@@ -127,7 +127,7 @@ inline RexTable* ConstructRex(RexTable* self, int type, int name, int file) {
 
 inline bool ParseRex(Creature* self, TextFileParser* parser) {
     bool parsed = false;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285750) || ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__17CBaseShadowWraith) || ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = true;
     return parsed;
 }

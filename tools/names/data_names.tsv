@@ -266,6 +266,7 @@ address	name	evidence	confidence	date	note
 0x802854C0	m_ModeTable__4CRex	PS2	high	2026-12-25	pairing by content: 16 texts and functions the same, 0 missing, 16 here, 16 there
 0x80285728	m_ModeHierarchy__17CBaseShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80285730	m_ModeTable__17CBaseShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80285750	MemberProperties__17CBaseShadowWraith	PS2	high	2026-12-25	ParseProperty__17CBaseShadowWraith reads it
 0x80285784	MemberProperties__13CShadowWraith	PS2	medium	2026-12-25	read: property table that only this class reads; read by 1 named functions of both builds (overlap 100%), value zero
 0x80285794	m_ModeHierarchy__13CShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x8028579C	m_ModeTable__13CShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero

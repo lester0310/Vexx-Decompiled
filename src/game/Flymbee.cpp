@@ -74,13 +74,6 @@ void CFlymbee::AdvanceApproachMode(float time) {
     }
 }
 
-static inline bool IsHeld(const CActor* actor) {
-    bool isHeld = false;
-    if (actor->m_joystick && actor->JoystickIsActive())
-        isHeld = true;
-    return isHeld;
-}
-
 // 0x801D1E0C (348 bytes)
 void CFlymbee::AdvanceAttackMode(float) {
     int lost = 0;

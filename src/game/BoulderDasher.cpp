@@ -32,12 +32,6 @@ extern "C" const CProperty MemberProperties__14CBoulderDasher[] = {
 };
 
 // Bits of the property "cf". INFERRED: the names
-static inline bool MovesOnlyWhenSet(const CCreature* creature) {
-    bool isSet = true;
-    if (!(creature->m_creatureSettings & 0x40))
-        isSet = false;
-    return isSet;
-}
 static inline bool StaysAtHome(const CCreature* creature) {
     bool isSet = true;
     if (!(creature->m_creatureSettings & CCreature::kStaysAtHome))

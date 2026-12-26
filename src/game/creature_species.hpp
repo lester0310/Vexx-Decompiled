@@ -568,6 +568,225 @@ public:
     void ExitIgniteMode();
 };
 
+// The limits and the present angles of a head. INFERRED: the names
+struct CLookAngles {
+    float m_pitch, m_yaw, m_roll;
+    CLookAngles() {}
+    CLookAngles(float pitch, float yaw, float roll) : m_pitch(pitch), m_yaw(yaw), m_roll(roll) {}
+    void Set(float pitch, float yaw, float roll) { m_pitch = pitch; m_yaw = yaw; m_roll = roll; }
+};
+struct CLook {
+    CLookAngles m_lowest, m_highest, m_current;
+};
+
+// Guards a room, walks from node to node of the navigation graph, and hunts the player.
+class CRex : public CBossCreature {
+public:
+    // Runs out after a time picked at random around a base value
+    struct WaitTimer {
+        void Clear() {
+            m_base = -1.0f;
+            m_variation = -1.0f;
+            m_limit = -1.0f;
+            m_elapsed = -1.0f;
+        }
+        void Restart() {
+            m_limit = m_base + x_frand__Fff(-m_variation, m_variation);
+            m_limit = maxFloat(m_limit, 0.0f);
+            m_elapsed = 0.0f;
+        }
+        void Advance(float time) { m_elapsed += time; }
+        bool IsOver() const { return m_elapsed > m_limit; }
+
+        float m_base;
+        float m_variation;
+        float m_limit;
+        float m_elapsed;
+    };
+    struct Interest { int unknown0[23]; };  // CInterestManager
+
+    CRex(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CRex();
+    virtual void Update(float time);
+    virtual void HandleHey(CActor&, CActor*, const char* message, float);
+    virtual void AdvanceAttackMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Setup();
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void HandleAllResourcesLoaded(CGeometry* geometry);
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual void HandleDamage(CDamageInfo& damage, int option);
+    virtual void HandleBeingHurt();
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual void EnterReturnMode();
+    virtual void AdvanceStunnedMode(float time);
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterRun(CActor& actor);
+    static void AdvanceRun(CActor& actor, float time);
+    static void ExitRun(CActor& actor);
+    static void EnterJump(CActor& actor);
+    static void AdvanceJump(CActor& actor, float time);
+    static void ExitJump(CActor& actor);
+    static void EnterBark(CActor& actor);
+    static void AdvanceBark(CActor& actor, float time);
+    static void ExitBark(CActor& actor);
+    static void EnterGrowl(CActor& actor);
+    static void AdvanceGrowl(CActor& actor, float time);
+    static void ExitGrowl(CActor& actor);
+
+    static const matrix4* HeadTrackCallBack(const matrix4* m1, const matrix4* m2, const vector3& unused, int bone, void* actor);
+    void TurnToGrowl(float time);
+    inline int OwnNode() const;
+    inline int PlayerNode() const;
+    void ApproachPlayer(float time);
+    void JumpAtPlayer(float time);
+    void fn_801D96C4();
+    void Patrol();
+    void ChasePlayer(float time);
+    void TurnTowardsPos(float x, float z);
+    void GuardRoom(float time);
+
+    float unknown1408;       // 1408: property "kr"
+    float m_messageTime;     // 1412: negative when it does not count
+    matrix4 m_headMatrix;    // 1416
+    vector3 m_mouth;         // 1480
+    CLook m_look;            // 1492
+    Interest m_interest;     // 1528
+    CNavData* m_nav;         // 1620
+    int m_nextNode;          // 1624
+    int m_lastNode;          // 1628
+    int m_playerNode;        // 1632: -1 when not known
+    int m_ownNode;           // 1636: -1 when not known
+    int m_path[4];           // 1640
+    WaitTimer m_barkTimer;   // 1656
+    WaitTimer m_jumpTimer;   // 1672
+    unsigned char m_isChasing;       // 1688
+    unsigned char m_canJump;         // 1689
+    unsigned char m_mustChase;       // 1690
+    unsigned char m_mustJump;        // 1691
+    unsigned char m_playerIsInRoom;  // 1692: INFERRED
+    unsigned char m_waitsForPlayer;  // 1693
+    unsigned char m_mustGrowl;       // 1694
+    unsigned char m_isAsleep;        // 1695
+    unsigned char m_isForced;        // 1696
+    unsigned char m_isHeld;          // 1697
+    unsigned char m_isOnFloor;       // 1698
+    unsigned char m_hasGrowled;      // 1699
+};
+
+// Jumps on the player along a curve and leans into it.
+class CBaseShadowWraith : public CCreature {
+public:
+    CBaseShadowWraith(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CBaseShadowWraith();
+    virtual void HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response);
+    virtual void EnterAttackMode();
+    virtual void AdvanceAttackMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual void TargetPlayer(CActor*);
+    virtual int EnterAttackOrNextBestMode();
+    virtual void ExitAttackMode();
+
+    // The slot after those of CCreature
+    virtual void HandleSuccessfulAttack() = 0;  // 212
+
+    int AttemptToAttackActor(CActor* actor);
+
+    vector3 m_lastVelocity;  // 1400
+    vector3 m_velocity;      // 1412
+    CActor* m_prey;          // 1424
+    int m_climbs;            // 1428: jumps to its own height when the player is much higher or lower
+};
+
+class CShadowWraith : public CBaseShadowWraith {
+public:
+    CShadowWraith(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CShadowWraith();
+    virtual void Update(float time);
+    virtual void AdvanceApproachMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void HandleSuccessfulAttack();
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void HandleBeingHurt();
+    virtual void TargetPlayer(CActor* player);
+    virtual int EnterAttackOrNextBestMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+};
+
+// Sinks into the ground and hides when the player looks at it.
+class CShadowCreep : public CBaseShadowWraith {
+public:
+    CShadowCreep(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CShadowCreep();
+    virtual int DoRecover();
+    virtual void AdvanceIdleMode(float time);
+    virtual int EnterApproachOrNextBestMode();
+    virtual void AdvanceApproachMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void Update(float time);
+    virtual int TurnTowardsTarget(float time);
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual void TurnOnCollisionWithPlayer();
+    virtual void TurnOffCollisionWithPlayer(float time);
+    virtual int ShouldIgnoreObstacleHandling() const;
+    virtual void AdvanceRecoverMode(float time);
+    virtual void HandleSuccessfulAttack();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterSink(CActor& actor);
+    static void AdvanceSink(CActor& actor, float time);
+    static void ExitSink(CActor& actor);
+    static void EnterIdleSink(CActor& actor);
+    static void AdvanceIdleSink(CActor& actor, float time);
+    static void ExitIdleSink(CActor& actor);
+    static void EnterHide(CActor& actor);
+    static void AdvanceHide(CActor& actor, float time);
+    static void ExitHide(CActor& actor);
+    static void EnterRise1(CActor& actor);
+    static void AdvanceRise1(CActor& actor, float time);
+    static void ExitRise1(CActor& actor);
+    static void EnterRise2(CActor& actor);
+    static void AdvanceRise2(CActor& actor, float time);
+    static void ExitRise2(CActor& actor);
+
+    void AdvanceHideMode(float time);
+    int PlayerHasBackTurned() const;
+    void EnterSinkMode();
+    void AdvanceSinkMode(float time);
+    void ExitSinkMode();
+    void EnterIdleSinkMode();
+    void AdvanceIdleSinkMode(float time);
+    void ExitIdleSinkMode();
+    void EnterHideMode();
+    void ExitHideMode();
+    int ShouldHide() const;
+    int ShouldApproachPlayer();
+    void EnterRise1Mode();
+    void AdvanceRise1Mode(float time);
+    void ExitRise1Mode();
+    void EnterRise2Mode();
+    void AdvanceRise2Mode(float time);
+    void ExitRise2Mode();
+
+    int m_canTurn;  // 1432
+};
+
 class CShadowMinion : public CCreature {
 public:
     CShadowMinion(const char* name, const char* className, const char* geometryFileName);
@@ -631,17 +850,6 @@ public:
     void ExitIdleAttackMode();
 
     float m_throwAlertTime;  // 1400: property "tad". INFERRED: the name
-};
-
-// The limits and the present angles of a head. INFERRED: the names
-struct CLookAngles {
-    float m_pitch, m_yaw, m_roll;
-    CLookAngles() {}
-    CLookAngles(float pitch, float yaw, float roll) : m_pitch(pitch), m_yaw(yaw), m_roll(roll) {}
-    void Set(float pitch, float yaw, float roll) { m_pitch = pitch; m_yaw = yaw; m_roll = roll; }
-};
-struct CLook {
-    CLookAngles m_lowest, m_highest, m_current;
 };
 
 class CShark : public CCreature {
@@ -791,6 +999,18 @@ inline bool IsDead(const CActor* actor) {
 }
 inline float HealthOf(const CActor* actor) { return actor->m_health.Get() ? actor->m_health->m_health : 0.0f; }
 inline bool IsAttackable(const CActor* actor) { return (actor->m_settings & 0x40000) != 0; }
+
+inline bool IsHeld(const CActor* actor) {
+    bool isHeld = false;
+    if (actor->m_joystick && actor->JoystickIsActive()) isHeld = true;
+    return isHeld;
+}
+// A bit of the property "cf". INFERRED: the name
+inline bool MovesOnlyWhenSet(const CCreature* creature) {
+    bool isSet = true;
+    if (!(creature->m_creatureSettings & 0x40)) isSet = false;
+    return isSet;
+}
 
 inline const vector3& Velocity(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_velocity : CActor::m_ZeroVector; }
 inline float Gravity(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_gravity : 0.0f; }

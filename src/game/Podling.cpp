@@ -151,14 +151,6 @@ int CPodling::ChooseEvadeAnimationOverlay() {
     return EvadeAnimationOverlays[x_rand2__Fii(0, 0)];
 }
 
-// A bit of the property "cf". INFERRED: the name
-static inline bool MovesOnlyWhenSet(const CCreature* creature) {
-    bool isSet = true;
-    if (!(creature->m_creatureSettings & 0x40))
-        isSet = false;
-    return isSet;
-}
-
 // 0x801D74E8 (236 bytes)
 void CPodling::Update(float time) {
     if (m_AllCreaturesAreBrainDead__9CCreature != 0) {

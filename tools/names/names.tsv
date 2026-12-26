@@ -5652,6 +5652,8 @@ address	name	evidence	confidence	date	note
 0x801DA154	HandleDamage__4CRexFR11CDamageInfoi	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 44% of 9 constants
 0x801DA1FC	HandleBeingHurt__4CRexFv	PS2	high	2026-12-25	slot 112 of the method table is HandleBeingHurt, class from the table; this PS2 function exists
 0x801DA200	HandleAttackFromPlayer__4CRexFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	slot 111 of the method table is HandleAttackFromPlayer, class from the table; this PS2 function exists
+0x801DA230	EnterModeAfterCollisionWithPlayer__4CRexFR6CActor	INFERRED	medium	2026-12-25	slot 115 of the method table of CRex; the PS2 build does not override it
+0x801DA234	BounceAndDamagePlayerOnCollision__4CRexCFv	INFERRED	medium	2026-12-25	slot 99 of the method table of CRex; the PS2 build does not override it
 0x801DA270	GuardRoom__4CRexFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 23% of 13 constants
 0x801DA364	AdvanceStunnedMode__4CRexFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 25% of 4 constants
 0x801DA3E4	HandleCollisionToActor__17CBaseShadowWraithFR6CActorR10CCollisionR18CCollisionResponse	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 3 of 3 callees, 58% of 17 constants
@@ -5662,6 +5664,7 @@ address	name	evidence	confidence	date	note
 0x801DAB94	AdvanceApproachMode__13CShadowWraithFf	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 35% of 14 constants
 0x801DACB4	DoRecover__12CShadowCreepFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 25% of 16 constants
 0x801DADD0	AdvanceIdleMode__12CShadowCreepFf	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 36% of 11 constants
+0x801DAEE8	EnterApproachOrNextBestMode__12CShadowCreepFv	INFERRED	medium	2026-12-25	slot 103 of the method table of CShadowCreep
 0x801DAFBC	AdvanceHideMode__12CShadowCreepFf	PS2	high	2026-12-25	the only call of AdvanceHide__12CShadowCreepFR6CActorf, which a table of names and functions identifies; same call in both builds
 0x801DB0B8	AdvanceApproachMode__12CShadowCreepFf	PS2	high	2026-12-25	matcher (table), strong; code: 8 of 8 callees, 25% of 24 constants
 0x801DB2D4	PlayerHasBackTurned__12CShadowCreepCFv	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 4 of 4 callers, 62% of 8 constants
@@ -5704,6 +5707,7 @@ address	name	evidence	confidence	date	note
 0x801DBC28	__dt__12CShadowCreepFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801DBC58	Make__12CShadowCreepFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Creature: ShadowCreep", place 1)
 0x801DBD0C	ParseProperty__12CShadowCreepFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801DBDA0	Update__12CShadowCreepFf	INFERRED	medium	2026-12-25	slot 2 of the method table of CShadowCreep; the PS2 build uses CBaseShadowWraith::Update there
 0x801DBE30	TurnTowardsTarget__12CShadowCreepFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801DBE68	HandleAttackFromPlayer__12CShadowCreepFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	slot 111 of the method table is HandleAttackFromPlayer, class from the table; this PS2 function exists
 0x801DBEB0	TurnOnCollisionWithPlayer__12CShadowCreepFv	PS2	high	2026-12-25	slot 115 of the method table is TurnOnCollisionWithPlayer, class from the table; this PS2 function exists
