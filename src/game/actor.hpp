@@ -320,6 +320,7 @@ public:
     float Alpha() const;
     void SetAlpha(float alpha);
     void SetTimer(float time);
+    void SetHideTime(float time);
     void HandleHold();  // sends the event 26 (Hold)
     void HandleRelease();
     void Hold(float time);

@@ -7,6 +7,7 @@
 #include "game/actor_tree.hpp"
 #include "game/camera.hpp"
 #include "game/predefined_link_events.hpp"
+#include "game/languages.hpp"
 #include "game/widget_class.hpp"
 #include "game/x_string.hpp"
 #include "game/path_followers.hpp"
@@ -428,6 +429,44 @@ struct AAA_PARM_NAME {
 
     int m_value;
 };
+
+// The messages on the screen. vexx_text_message.hpp and TimedDebugMessage.cpp have the classes.
+class CTextMessage : public CWidget {
+public:
+    CTextMessage(const char* text, float time, float scale, int font, int horizontal, float x, float y, int vertical);
+};
+class CTimedDebugMessage : public CWidget {
+public:
+    CTimedDebugMessage(const char* text, float time);
+};
+
+class CRegion : public CActor {
+public:
+    virtual void Merge(CActor* other, bool isAdded);  // 98: INFERRED: the name of the second parameter
+};
+
+class CSpringManager {
+public:
+    static void RegisterActor(CActor* actor, CActor* source, int spring, float damping, float mass);
+};
+
+class CShadowManager {
+public:
+    void ResetLimits() {
+        m_upperLimit = 100000000.0f;
+        m_lowerLimit = -100000000.0f;
+    }
+
+    char unknown0[1068];
+    float m_upperLimit;  // 1068
+    float m_lowerLimit;  // 1072
+};
+class CMaterialManager {
+public:
+    int unknown0;
+    CShadowManager* m_shadows;  // 4
+};
+extern CMaterialManager* _g_pMaterialManager;
 
 class CControllerButtonLinkCause {
 public:

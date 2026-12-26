@@ -45,6 +45,8 @@ public:
     CWidget* FindFocusLeft(float tolerance, int wraps, int controller) const;
     CWidget* FindFocusRight(float tolerance, int wraps, int controller) const;
     void SetSprite(const char* name);
+    void AddTextSubstitution(class CTextSubstitution* substitution);
+    void ClearSubstitutions();
 
     char unknown616[16];
     unsigned int m_state;     // 632

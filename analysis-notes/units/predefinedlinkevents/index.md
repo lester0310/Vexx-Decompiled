@@ -22,3 +22,5 @@
 - 2026-12-26: `scene_particles_link_events_suite` is on real classes, 44/44 exact, `main.dol` equal. All 71 event classes stand in `predefined_link_events.hpp` (made by `runs/joins-tools/ple_header.py` from the property tables; every offset was
   checked by the compiler), the forms of the other classes in `predefined_link_events_parts.hpp`. Findings: tests of texts are `string::empty()` (a `bool`; `length() == 0` differs in `CLinkEventToFinger::Apply`); an owner's `Get() == 0` in a
   `bool` helper; `iterator it = list.begin()` with its declaration. Original bug: `CLinkEventToChangeHistoryItem::Apply(CParticle*)` (0x8006697C) passes an `x_std::string` object to `%s`; it works because the object is only the pointer.
+- 2026-12-26: `link_events_tail` (92/92) and `link_events_part2` (162/162) are on the same classes, `main.dol` equal. Constructors are plain C++ now (the compiler makes the strings and the method table). `CLinkEventToSpawnActor` clears its
+  vectors with `x = y = z = 0` in one function, not through a value argument. `RemoveMemoryUnitCallbacks` compares a level, not an event.
