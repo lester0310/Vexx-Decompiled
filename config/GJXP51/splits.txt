@@ -7197,30 +7197,18 @@ game/enemies_chobbletrod.cpp:
 	.text       start:0x801D58DC end:0x801D59EC
 	.rodata     start:0x80284E64 end:0x80284E6C
 
-game/enemies_brute_walk.cpp:
-	.text       start:0x801D59EC end:0x801D5CC8
-	.rodata     start:0x80284F18 end:0x80284F38
+game/Hulk.cpp:
+	.text       start:0x801D59EC end:0x801D603C
+	.rodata     start:0x80284E6C end:0x80284F80
 	.bss        start:0x8031EC14 end:0x8031EC1C
 
-game/enemies_chulk_modes.cpp:
-	.text       start:0x801D5CC8 end:0x801D603C
-	.rodata     start:0x80284F60 end:0x80284F74
-
-game/enemies_brute_update.cpp:
-	.text       start:0x801D603C end:0x801D6128
-	.rodata     start:0x8028501C end:0x80285020
-
-game/enemies_brute_charge.cpp:
-	.text       start:0x801D6128 end:0x801D68E8
-	.rodata     start:0x80285030 end:0x80285070
+game/Krunk.cpp:
+	.text       start:0x801D603C end:0x801D6DD8
+	.rodata     start:0x80284F80 end:0x802850A8
 	.bss        start:0x8031EC1C end:0x8031EC24
 
-game/enemies_brute_modes.cpp:
-	.text       start:0x801D68E8 end:0x801D6DAC
-	.rodata     start:0x80285098 end:0x802850A8
-
 game/enemies_brute_follow.cpp:
-	.text       start:0x801D6DAC end:0x801D6F94
+	.text       start:0x801D6DD8 end:0x801D6F94
 	.rodata     start:0x80285154 end:0x8028515C
 
 game/enemies_predator_types.cpp:
@@ -7314,14 +7302,10 @@ game/Sliph.cpp:
 	.data       start:0x802A7E00 end:0x802A7E0C
 	.bss        start:0x8031EC9C end:0x8031ECA4
 
-game/enemies_blower_push.cpp:
-	.text       start:0x801E0944 end:0x801E0D1C
-	.rodata     start:0x80286284 end:0x80286294
+game/Snuffle.cpp:
+	.text       start:0x801E0944 end:0x801E10D0
+	.rodata     start:0x802860F8 end:0x802862D4
 	.bss        start:0x8031ECAC end:0x8031ECBC
-
-game/enemies_blower_modes.cpp:
-	.text       start:0x801E0D1C end:0x801E10D0
-	.rodata     start:0x802862C0 end:0x802862CC
 
 game/enemies_ctiktok_update.cpp:
 	.text       start:0x801E10D0 end:0x801E11D0

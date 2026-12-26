@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Moddax: attack mode, update
-// Range: 0x801D6DAC - 0x801D6F94 (488 bytes, 6 functions)
+// Range: 0x801D6DD8 - 0x801D6F94 (444 bytes, 5 functions)
 // Built with -mps-float. Owns .rodata 0x80285154-0x8028515C, so the constants must stay literals.
 #include "game/creature_species.hpp"
 
@@ -7,13 +7,7 @@ extern "C" {
 extern const CActorModeInfo lbl_80285124[];
 extern const CActorModeInfoList lbl_8028511C;
 extern const void* const lbl_802C7810[];  // the method table of CModdax
-void fn_801D68E8(int initialize, int priority);
 void __dt__9CCreatureFv(CCreature* self);
-
-// 0x801D6DAC (44 bytes)
-void fn_801D6DAC() {
-    fn_801D68E8(1, 0xFFFF);
-}
 }
 
 // 0x801D6DD8 (256 bytes)

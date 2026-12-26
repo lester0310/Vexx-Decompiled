@@ -278,6 +278,7 @@ address	name	evidence	confidence	date	note
 0x80285D6C	m_ModeHierarchy__6CSliph	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80285DD4	m_ModeTable__6CSliph	PS2	high	2026-12-25	pairing by content: 48 texts and functions the same, 0 missing, 48 here, 48 there
 0x80285FA4	MemberProperties__6CSliph	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x8028616C	m_ModeHierarchy__8CSnuffle	PS2	high	2026-12-25	points to m_ModeTable__8CSnuffle; ModeHierarchy__8CSnuffleCFv returns it
 0x80286184	m_ModeTable__8CSnuffle	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x80286214	MemberProperties__8CSnuffle	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 6 here, 6 there
 0x80286348	m_ModeHierarchy__7CTikTok	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
@@ -676,6 +677,7 @@ address	name	evidence	confidence	date	note
 0x802CA6C0	__vt__13CShadowMinion	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 10 missing, 211 here, 210 there
 0x802CAD68	__vt__6CShark	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
 0x802CB410	__vt__6CSliph	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 12 missing, 211 here, 210 there
+0x802CBAB8	__vt__8CSnuffle	PS2	high	2026-12-25	the method table that Make__8CSnuffle and the destructor set
 0x802CC160	__vt__7CTikTok	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 12 missing, 211 here, 210 there
 0x802CC808	__vt__8CSnicker	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 12 missing, 214 here, 213 there
 0x802CCEC8	__vt__8CWhisper	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 12 missing, 214 here, 213 there

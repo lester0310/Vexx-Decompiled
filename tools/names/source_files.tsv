@@ -209,8 +209,8 @@ Flymbee.cpp	PS2	0x127e20	0x801d1b88	0x801d325c	3	40	join	3 needs	enemies_cflymbe
 GeneralAi.cpp	read	0x1294d0	0x801d325c	0x801d3f34	2	8	join	2 needs	enemies_player_angle.cpp enemies_goobeast_head.cpp
 MiniGooBeast.cpp	class	0x129c50	0x801d40bc	0x801d4a14	3	23	join	3 needs	enemies_goobeast_update.cpp enemies_goobeast_create.cpp enemies_minigoobeast.cpp
 HobbleTrod.cpp	PS2	0x12b2c0	0x801d4a14	0x801d59ec	5	19	join	5 needs	enemies_clinger_update.cpp enemies_clinger_modes.cpp enemies_clinger_limits.cpp enemies_clinger_create.cpp enemies_chobbletrod.cpp
-Hulk.cpp	class	0x12c280	0x801d59ec	0x801d603c	2	15	join	2 needs	enemies_brute_walk.cpp enemies_chulk_modes.cpp
-Krunk.cpp	class	0x12c7d0	0x801d603c	0x801d6dac	3	21	join	3 needs	enemies_brute_update.cpp enemies_brute_charge.cpp enemies_brute_modes.cpp
+Hulk.cpp	class	0x12c280	0x801d59ec	0x801d603c	1	15	done	1 needs	Hulk.cpp
+Krunk.cpp	class	0x12c7d0	0x801d603c	0x801d6dd8	1	22	done	1 needs	Krunk.cpp
 Podling.cpp	PS2	0x12dc80	0x801d6f94	0x801d774c	2	26	join	2 needs	enemies_predator_types.cpp enemies_predator_path_start.cpp
 Puggle.cpp	class	0x12e320	0x801d774c	0x801d80f0	1	18	rename	1 needs	enemies_predator_path.cpp
 Rex.cpp	PS2	0x12ebe0	0x801d80f0	0x801da364	5	40	join	5 needs	enemies_predator_create.cpp enemies_predator_update.cpp enemies_predator_modes.cpp enemies_predator_path_choice.cpp enemies_watcher_update.cpp
@@ -218,7 +218,7 @@ ShadowCreep.cpp	PS2	0x131430	0x801da364	0x801dc458	6	78	join	6 needs	enemies_rex
 ShadowMinion.cpp	class	0x1331d0	0x801dc458	0x801dd5fc	3	55	join	3 needs	enemies_minion_update.cpp enemies_minion_attack.cpp enemies_minion_modes.cpp
 Shark.cpp	class	0x1341f0	0x801dd5fc	0x801de720	3	17	join	3 needs	enemies_looker_create.cpp enemies_looker_head.cpp enemies_looker_modes.cpp
 Sliph.cpp	PS2	0x135580	0x801de720	0x801e0944	1	93	done	1 needs	Sliph.cpp
-Snuffle.cpp	class	0x1378b0	0x801e0944	0x801e10d0	2	21	join	2 needs	enemies_blower_push.cpp enemies_blower_modes.cpp
+Snuffle.cpp	class	0x1378b0	0x801e0944	0x801e10d0	1	21	done	1 needs	Snuffle.cpp
 TikTok.cpp	class	0x138100	0x801e10d0	0x801e17c4	3	23	join	3 needs	enemies_ctiktok_update.cpp enemies_ctiktok_contact.cpp enemies_ctiktok_modes.cpp
 Ghost.cpp	class	0x138830	0x801e17c4	0x801e31ec	5	52	join	5 needs	enemies_cghost_reappear.cpp enemies_cghost_fade_away.cpp enemies_lunge_target.cpp enemies_lunger_modes.cpp enemies_cghost_modes.cpp
 YabuGuard.cpp	PS2	0x13a140	0x801e31ec	0x801e4174	3	41	join	3 needs	enemies_flink_update.cpp enemies_cyabuguard_attack.cpp enemies_flink_modes.cpp

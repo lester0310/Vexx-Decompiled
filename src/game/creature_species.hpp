@@ -49,11 +49,24 @@ public:
     CSnuffle(const char* name, const char* className, const char* geometryFileName);
     virtual ~CSnuffle();
 
-    int fn_801E0EA4(CTextFileParser& parser);  // slot 46, PS2: ParseProperty
-    int fn_801E0F0C() const;                   // slot 99, PS2: BounceAndDamagePlayerOnCollision
-    int fn_801E0F68();                         // slot 132, PS2: DoAttack
-    void fn_801E0944(float time);              // slot 2, PS2: Update
-    void fn_801E0A08();                        // PS2: ApplySuckBlowForce
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual int DoAttack();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterSuck(CActor& actor);
+    static void AdvanceSuck(CActor& actor, float time);
+    static void ExitSuck(CActor& actor);
+    static void EnterBlow(CActor& actor);
+    static void AdvanceBlow(CActor& actor, float time);
+    static void ExitBlow(CActor& actor);
+
+    void ApplySuckBlowForce();
     void EnterSuckMode();
     void AdvanceSuckMode(float time);
     void ExitSuckMode();
@@ -92,6 +105,8 @@ public:
     virtual void AdvanceAttackMode(float time);
     virtual void ExitAttackMode();
     virtual void AdvanceRecoverMode(float time);
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
 };
 
 // Walks faster and faster to the player.
@@ -111,6 +126,8 @@ public:
     virtual void AdvanceApproachMode(float time);
     virtual void ExitApproachMode();
     virtual void AdvanceStunnedMode(float time);
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
 
     float m_walkSpeed;  // 1400
 };

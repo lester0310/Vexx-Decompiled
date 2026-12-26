@@ -5877,13 +5877,21 @@ address	name	evidence	confidence	date	note
 0x801E084C	EnterThrowMode__6CSliphFv	PS2	high	2026-12-25	the only call of EnterThrow__6CSliphFR6CActor, which a table of names and functions identifies; same call in both builds
 0x801E0850	AdvanceThrowMode__6CSliphFf	PS2	high	2026-12-25	the only call of AdvanceThrow__6CSliphFR6CActorf, which a table of names and functions identifies; same call in both builds
 0x801E0914	ExitThrowMode__6CSliphFv	PS2	high	2026-12-25	the only call of ExitThrow__6CSliphFR6CActor, which a table of names and functions identifies; same call in both builds
+0x801E0944	Update__8CSnuffleFf	PS2	high	2026-12-25	slot 2 of the method table of CSnuffle in both builds
+0x801E0A08	ApplySuckBlowForce__8CSnuffleFv	PS2	high	2026-12-25	AdvanceSuckMode and AdvanceBlowMode call it first in both builds
+0x801E0D1C	ModeTable__8CSnuffleCFv	PS2	high	2026-12-25	slot 74 of the method table of CSnuffle in both builds
+0x801E0D28	ModeHierarchy__8CSnuffleCFv	PS2	high	2026-12-25	slot 75 of the method table of CSnuffle in both builds
 0x801E0D34	EnterSuck__8CSnuffleFR6CActor	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Suck", place 1)
 0x801E0D54	AdvanceSuck__8CSnuffleFR6CActorf	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Suck", place 2)
 0x801E0D74	ExitSuck__8CSnuffleFR6CActor	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Suck", place 3)
 0x801E0D94	EnterBlow__8CSnuffleFR6CActor	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Blow", place 1)
 0x801E0DB4	AdvanceBlow__8CSnuffleFR6CActorf	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Blow", place 2)
 0x801E0DD4	ExitBlow__8CSnuffleFR6CActor	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Blow", place 3)
+0x801E0DF4	__dt__8CSnuffleFv	PS2	high	2026-12-25	slot 91 of the method table of CSnuffle in both builds
 0x801E0E24	Make__8CSnuffleFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Creature: Snuffle", place 1)
+0x801E0EA4	ParseProperty__8CSnuffleFR15CTextFileParser	PS2	high	2026-12-25	slot 46 of the method table of CSnuffle in both builds; 2 of 2 callees agree
+0x801E0F0C	BounceAndDamagePlayerOnCollision__8CSnuffleCFv	PS2	high	2026-12-25	slot 99 of the method table; CHulk overrides the same slot under this name
+0x801E0F68	DoAttack__8CSnuffleFv	PS2	high	2026-12-25	slot 132 of the method table of CSnuffle in both builds
 0x801E0FC4	EnterSuckMode__8CSnuffleFv	PS2	high	2026-12-25	the only call of EnterSuck__8CSnuffleFR6CActor, which a table of names and functions identifies; same call in both builds
 0x801E0FD4	AdvanceSuckMode__8CSnuffleFf	PS2	high	2026-12-25	the only call of AdvanceSuck__8CSnuffleFR6CActorf, which a table of names and functions identifies; same call in both builds
 0x801E1048	ExitSuckMode__8CSnuffleFv	PS2	high	2026-12-25	the only call of ExitSuck__8CSnuffleFR6CActor, which a table of names and functions identifies; same call in both builds

@@ -1,0 +1,10 @@
+# Krunk
+
+- **Source:** `src/game/Krunk.cpp`. INFERRED: the file name, from the class.
+- **Range:** 0x801D603C-0x801D6DD8, 22 functions; `.rodata` 0x80284F80-0x802850A8
+- **Status:** Matching, 22/22
+
+## Attempts
+
+- 2026-12-25: joined from `enemies_brute_update`, `enemies_brute_charge` and `enemies_brute_modes` on the shared class of `creature_species.hpp`. No exception.
+  - The border was wrong by one function: the static initializer `fn_801D6DAC` is the last function of `Krunk`. It was in `enemies_brute_follow` (Moddax).
