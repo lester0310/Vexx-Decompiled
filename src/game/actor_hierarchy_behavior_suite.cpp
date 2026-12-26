@@ -750,6 +750,9 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
 }
 
 int Scale__6CActorFRC7vector3iP10CCollision(CActor* self, const vector3& scale, int flags, CCollision* result) {
+    // INFERRED: a block that runs once and does nothing. Retail loads the counter only after all parameters are copied, a trace of code
+    // that left no instructions (the PS2 build has the first-time setup of the counter here). What stood there is a guess; a port can drop it.
+    do { } while (0);
     static int _RecursionCount = 0;
     if (_RecursionCount > 5) return 1;
     if (!self->IsCollidable()) {
