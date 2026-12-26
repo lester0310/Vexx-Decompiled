@@ -2,6 +2,8 @@
 // Range: 0x80058134 - 0x8005A3BC. Owns .rodata 0x8025B9D4-0x8025BCBC. Its table of event names is in link_event_names.cpp.
 #include "game/link_types.hpp"
 
+CTotalCount m_TotalCount__10CLinkEvent;  // CLinkEvent::m_TotalCount
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_8025B964[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

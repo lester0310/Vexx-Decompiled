@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - The boss Mummy: jumps on the player, and rolls up into a ball that bounces
 // Range: 0x801AE064 - 0x801B0C6C (11272 bytes, 84 functions). The original file is Mummy.cpp; its name and the classes are from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x80281198-0x8028164C, .data 0x802A7BB0-0x802A7BD8 and .bss 0x8031EAC4-0x8031EAD4.
+// Built with -mps-float. Owns .rodata 0x80281198-0x8028164C, .data 0x802A7BB0-0x802A7BD8 and .bss 0x8031EAC4-0x8031EADC.
 //
 // The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
 #include "game/creature_bosses.hpp"
@@ -30,7 +30,6 @@ extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CC
 extern const float lbl_80281648;
 extern const float lbl_802831A4;  // 0.5
 extern const char MummyBallAtr__13ResourceNames[];  // ""
-extern int lbl_8031EAD8;
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern CGame* _g_JinxedGame;
 int fn_801555B4(CGame*);  // is the game paused?
@@ -42,6 +41,13 @@ void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, co
 void fn_80244798(matrix4*, const matrix4*);  // operator*=
 void __dt__13CBossCreatureFv(CBossCreature* self);       // the destructor of CBossCreature
 }
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EAD8).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 namespace Bosses {
 
@@ -63,7 +69,8 @@ inline void CBaseMummy::UpdateInArena(float time) {
 }
 
 // INFERRED: the names of the messages
-static const char* PLAYER_ENTERED = "Entered";
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+static const char* PLAYER_ENTERED __attribute__((aligned(8))) = "Entered";
 static const char* PLAYER_EXITED = "Exited";
 
 extern "C" const CProperty MemberProperties__Q26Bosses6CMummy[] = {
@@ -472,7 +479,7 @@ extern "C" void fn_801AFC18(int initialize, int priority) {
         return;
     if (initialize == 0)
         return;
-    lbl_8031EAD8 = 0;
+    staticObject.m_value = 0;
 }
 
 // 0x801AFC40 (88 bytes)

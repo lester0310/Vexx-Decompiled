@@ -347,7 +347,8 @@ int ConditionIsTrue__26CControllerButtonLinkCauseCFRC9CJoystick(const CControlle
 
 extern "C" {
 // 0x8005C248 (512 bytes): ConditionIsTrue__26CControllerButtonLinkCauseCFPC6CActorPC6CActorPCv
-extern int m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause;            // the last controller that met a cause, counted from 1
+void* m_PerformanceGroupToCheck__26CPerformanceEndedLinkCause = 0;
+int m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause = 0;               // the last controller that met a cause, counted from 1
 extern char lbl_80309C17[];
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 int JoystickIsActive__6CActorCFv(const CauseTarget*);

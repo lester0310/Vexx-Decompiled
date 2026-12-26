@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - The shadow enemies that jump on the player: their base class, the Shadow Wraith and the Shadow Creep, which hides
 // Range: 0x801DA3E4 - 0x801DC484 (8352 bytes, 77 functions). The file name is from the PS2 build (names of static variables).
-// Built with -mps-float. Owns .rodata 0x802856B4-0x80285980 and .bss 0x8031EC5C-0x8031EC84, so the constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x802856B4-0x80285980 and .bss 0x8031EC5C-0x8031EC94, so the constants must stay literals.
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -17,8 +17,6 @@ extern const void* const __vt__13CShadowWraith[];  // the method table of CShado
 extern const void* const __vt__12CShadowCreep[];  // the method table of CShadowCreep
 extern const CActorModeInfo m_ModeTable__13CShadowWraith[];
 extern const CActorModeInfo m_ModeTable__12CShadowCreep[];
-extern int lbl_8031EC88;
-extern float HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_, REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_;  // squares of 5 and 6
 int DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision(CActor*, const CActor&, const CActor&, const CCollision&);
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
 void UseGroundInfo__6CActorFi(CActor*, int);
@@ -43,6 +41,16 @@ static inline bool Has2(unsigned int kinds) {
     if (!(kinds & 2))
         has = false;
     return has;
+}
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EC88).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
+extern "C" {
+float HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_, REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_;  // squares of 5 and 6
 }
 
 // 0x801DA3E4 (356 bytes)
@@ -271,7 +279,7 @@ extern const char lbl_802858FC[] = "Blocking on an async load for CRC=%x.\n";
 // 0x801DB414 (80 bytes): the compiler made it in the original, for the static variables
 extern "C" void fn_801DB414(int construct, int priority) {
     if (priority == 0xFFFF && construct != 0) {
-        lbl_8031EC88 = 0;
+        staticObject.m_value = 0;
         HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_ = Square(5.0f);
         REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_ = Square(6.0f);
     }

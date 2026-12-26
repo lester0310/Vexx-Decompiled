@@ -3,6 +3,8 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+struct RibbonSource* lbl_8031ED70;  // the source of the ribbon that is drawn
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_80288A18[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

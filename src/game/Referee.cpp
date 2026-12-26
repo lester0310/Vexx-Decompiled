@@ -76,7 +76,6 @@ extern const char* m_EmptyData__Q25x_std6string;
 extern const char MinigameHistory__13ResourceNames[];  // the file of the history items of the mini games
 extern const char GameHistory__13ResourceNames[];  // the file of the history items of the game
 extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
-extern int lbl_8031E774;
 
 void LogWarning__5CGameFPCce(RefereeGame*, const char* format, ...);
 void* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char* file, unsigned short number);
@@ -100,6 +99,13 @@ void GetSize__5CFontCFPCcRfRf(const CFont*, const char* text, float& width, floa
 void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(const CFont*, const char* text, const PrintParameters&);
 void fn_8019E710(int construct, int priority);
 }
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031E774).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 namespace MiniGame {
 
@@ -655,7 +661,7 @@ extern const char lbl_8027D8F0[] = "Blocking on an async load for CRC=%x.\n";
 // 0x8019E710 (40 bytes)
 void fn_8019E710(int construct, int priority) {
     if (priority == 65535 && construct)
-        lbl_8031E774 = 0;
+        staticObject.m_value = 0;
 }
 }
 

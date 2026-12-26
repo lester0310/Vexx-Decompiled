@@ -109,7 +109,8 @@ void DUMMY_Print(const char*);
 void DUMMY_PrintAt(const char*, int, int);
 int DUMMY_FileLength(FileHandle file);
 
-unsigned int lbl_802A6720 = 0x12345678;
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+unsigned int lbl_802A6720 __attribute__((aligned(8))) = 0x12345678;
 unsigned int lbl_802A6724 = 0x12345678;
 PrintFunc _STDIO_Print = DUMMY_Print;
 PrintAtFunc _STDIO_PrintAt = DUMMY_PrintAt;

@@ -90,11 +90,11 @@ struct CBox {
 
 extern "C" {
 // Counters of the tests
-extern int m_DebugCountForMovingSphereCollidesWithPoint__12Intersection;
-extern int m_DebugCountForFixedSphereCollidesWithLine__12Intersection;
-extern int m_DebugCountForMovingSphereCollidesWithLine__12Intersection;
-extern int m_DebugCountForMovingPointCollidesWithSphere__12Intersection;
-extern int m_DebugCountForMovingSphereCollidesWithConvexPolygon__12Intersection;
+int m_DebugCountForMovingSphereCollidesWithPoint__12Intersection = 0;
+int m_DebugCountForFixedSphereCollidesWithLine__12Intersection = 0;
+int m_DebugCountForMovingSphereCollidesWithLine__12Intersection = 0;
+int m_DebugCountForMovingPointCollidesWithSphere__12Intersection = 0;
+int m_DebugCountForMovingSphereCollidesWithConvexPolygon__12Intersection = 0;
 extern int lbl_802A62C4;
 extern int lbl_802A62C8;
 

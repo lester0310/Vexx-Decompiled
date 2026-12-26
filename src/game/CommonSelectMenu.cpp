@@ -309,7 +309,8 @@ extern "C" {
 Widget** fn_80245260(Widget**, Widget**, Widget* const*);
 void fn_80245294(void*, Widget**);
 void fn_802451C4(void*, int);
-extern TextMessageList* lbl_802A6328;
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+TextMessageList *lbl_802A6328 __attribute__((aligned(8))) = 0;
 void __dt__7CWidgetFv(Widget* self, int flags);
 
 // 0x800EEB20 CTextMessage::CTextMessage

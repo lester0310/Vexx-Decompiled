@@ -145,8 +145,13 @@ extern "C" {
 extern CJinxedGame* _g_JinxedGame;
 extern CDebugFlags lbl_8030A908;
 extern const TypeInfo m_dynamic_cast_info__9CCreature;
-extern const vector3 ArbitraryHorizontalUnitVector __asm__("ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_");  // the direction when there is no other one
-extern int lbl_8031D0C8;  // INFERRED: of a static object that many files have
+int lbl_8031D0C8;  // INFERRED: of a static object that many files have
+// The direction when there is no other one. The type has no constructor, because the static initializer of this file is written out below.
+struct UnitVectorValue {
+    operator const vector3&() const { return reinterpret_cast<const vector3&>(*this); }
+    float x, y, z;
+};
+UnitVectorValue ArbitraryHorizontalUnitVector __asm__("ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_");
 extern const char VexxFireBallAtr__13ResourceNames[];  // the picture of the fire ball
 
 unsigned char NonCollidingFaceFlags__15CollisionOctreev();
@@ -590,13 +595,13 @@ void CPlayerAttack::BounceVictimBack(CActor& victimRef, CActor* attacker, const 
             case 2:
                 direction = victim->m_position - attacker->m_position;
                 if (!Normalize(direction)) {
-                    direction = ArbitraryHorizontalUnitVector;
+                    direction = static_cast<const vector3&>(ArbitraryHorizontalUnitVector);
                 }
                 break;
             case 3:
                 direction = victim->m_position - from;
                 if (!Normalize(direction)) {
-                    direction = ArbitraryHorizontalUnitVector;
+                    direction = static_cast<const vector3&>(ArbitraryHorizontalUnitVector);
                 }
                 break;
             default:
@@ -619,7 +624,7 @@ void CPlayerAttack::BounceVictimBack(CActor& victimRef, CActor* attacker, const 
 void CPlayerAttack::BouncePlayerBack(CPlayerObject& player, const vector3& from) const {
     if (m_playerPush == 0.0f) return;
     vector3 direction = PositionOf(&player) - from;
-    if (!NormalizeFlat(direction)) direction = ArbitraryHorizontalUnitVector;
+    if (!NormalizeFlat(direction)) direction = static_cast<const vector3&>(ArbitraryHorizontalUnitVector);
     vector3 velocity = direction;
     velocity *= m_playerPush;
     player.SetVelocityOverride(velocity, m_playerDeceleration, 1);
@@ -891,7 +896,7 @@ extern "C" void fn_80166F18(int construct, int priority) {
     if (priority != 0xFFFF) return;
     if (construct == 0) return;
     lbl_8031D0C8 = 0;
-    vector3& direction = const_cast<vector3&>(ArbitraryHorizontalUnitVector);
+    UnitVectorValue& direction = ArbitraryHorizontalUnitVector;
     direction.x = 1.0f;
     direction.z = direction.y = 0.0f;
 }

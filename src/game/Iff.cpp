@@ -29,7 +29,7 @@ extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_Seek)(void* stream, int offset, int origin);
 extern int (*lbl_802A6738)(void* stream, void* to, int size);  // read
 extern int (*_STDIO_Close)(void* stream);
-extern char str_428[];  // text of u32ToString
+char str_428[8];  // text of u32ToString. INFERRED: the length; it uses 5
 }
 
 enum {

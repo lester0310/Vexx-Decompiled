@@ -23,9 +23,9 @@ struct SPULimits { int end[MAX_REGION_LIMITS]; };
 struct ARQRequest { unsigned char data[32]; };
 
 extern "C" {
-extern volatile int lbl_802A677C;  // transfers to ARAM in progress
-extern volatile int lbl_802A6780;  // transfers from ARAM in progress
-extern int lbl_802A6778;           // set after the first initialisation
+int lbl_802A6778 = 0;           // set after the first initialisation
+volatile int lbl_802A677C = 0;  // transfers to ARAM in progress
+volatile int lbl_802A6780 = 0;  // transfers from ARAM in progress
 extern int NUM_BLOCKS;           // number of regions
 extern unsigned int lbl_8030B334;  // first free ARAM address
 extern unsigned int lbl_8030B338;  // free ARAM bytes

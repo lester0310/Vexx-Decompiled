@@ -2,6 +2,8 @@
 // Range: 0x80056184 - 0x80057438. Owns .rodata 0x8025B124-0x8025B290.
 #include "game/link_types.hpp"
 
+CTotalCount _m_TotalCount__5CLink;  // CLink::m_TotalCount
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_8025B0DC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

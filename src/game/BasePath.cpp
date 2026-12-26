@@ -219,6 +219,8 @@ int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, floa
 }
 
 vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
+    // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+    static int _Limiter __attribute__((aligned(8))) = 2;  // how many more times the warning appears
     CPathNode* node = 0;
     if (self->type == 1)
         time = Clamp(time, 0.0f, self->length);
@@ -271,8 +273,8 @@ vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
     float length = x_sqrt__Ff(tangent.SquareLength());
     if (length > 0.0f)
         tangent *= 1.0f / length;
-    else if (sym_Limiter > 0) {
-        --sym_Limiter;
+    else if (_Limiter > 0) {
+        --_Limiter;
         LogWarning__5CGameFPCce(_g_Game, "Path tension/bias/cont. settings created invalid tangent");
     }
     if (isReturning)

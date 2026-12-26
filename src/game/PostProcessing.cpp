@@ -10,9 +10,11 @@ int VRAM_GetRenderTargetSuggestedWidth__Fv();
 void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(x_bitmap*, int format, int width, int height);
 void VRAM_RegisterRenderTarget__FR8x_bitmapi(x_bitmap*, int);
 void VRAM_UnRegisterRenderTarget(x_bitmap*) __asm__("UNREF__FRCQ25x_std84vector_");
-extern int lbl_802A4AF0;            // the id of the next effect
-extern int lbl_802A4AF4;            // users of the shared render target
-extern x_bitmap* s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect;      // the shared render target
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+int lbl_802A4AF0 __attribute__((aligned(8))) = 1;            // the id of the next effect
+int lbl_802A4AF4 = 0;            // users of the shared render target
+x_bitmap* s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect = 0;      // the shared render target
+CPostProcessing* _s_pPostProcessing__15CPostProcessing = 0;
 }
 
 struct x_bitmap {

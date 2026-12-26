@@ -37,10 +37,12 @@ struct CMaterialManager : CMaterialManagerBase {
 extern "C" {
 extern CGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
+extern CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
 extern const char __vt__7CPortal[], __vt__20CPortalManagerHelper[];               // the virtual functions of CPortal and CPortalManagerHelper
-extern const CActor::dynamic_cast_info_type lbl_802A6310;                               // the type information of CPortal
-extern int lbl_802A630C;
-extern unsigned char m_WorldDepth__14CPortalManager;                              // the number of portals that the view went through
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+unsigned char m_WorldDepth__14CPortalManager __attribute__((aligned(8))) = 0;                              // the number of portals that the view went through
+int lbl_802A630C = 1;
+CActor::dynamic_cast_info_type lbl_802A6310 = {&m_dynamic_cast_info__6CActor};           // the type information of CPortal
 
 void* __nw__FUi(unsigned int);
 CPortalManagerHelper* __ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel(void*, CPortalManager*, CLevel*);     // constructor of the GameCube helper

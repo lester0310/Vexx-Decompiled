@@ -156,7 +156,7 @@ void pop_back__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorT
 CActorTypeInfo** fn_8024214C(TypeArray*, CActorTypeInfo**);
 extern void* _g_Game;
 extern const char lbl_80309C00[], lbl_80309C16[];
-extern const char* CompiledPrefix;
+const char *CompiledPrefix = lbl_8026843C;
 }
 
 struct PrefixLength {

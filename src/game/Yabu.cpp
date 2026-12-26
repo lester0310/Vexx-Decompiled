@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - The boss Yabu in all his forms, with the shadow wraiths and the fireballs that he makes
 // Range: 0x801B5D88 - 0x801C11B0. The original file is Yabu.cpp; its name and the classes are from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x80281F48-0x80282E28, .data 0x802A7C38-0x802A7CF0 and .bss 0x8031EB08-0x8031EB40.
+// Built with -mps-float. Owns .rodata 0x80281F48-0x80282E28, .data 0x802A7C38-0x802A7CF0 and .bss 0x8031EB08-0x8031EB48.
 //
 // The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
 #include "game/paired_matrix.hpp"
@@ -78,7 +78,6 @@ extern const char GameHistory__13ResourceNames[];  // "$\Data\History\Game.hst"
 extern const char ShadowWraithAtr__13ResourceNames[];  // the names of actor files
 extern const char ShadowWraith2Atr__13ResourceNames[];
 extern const char MonsterYabuFireballAtr__13ResourceNames[];
-extern int lbl_8031EB44;           // a static variable of a header
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern CGame* _g_JinxedGame;
 int x_strcmp__FPCcT0(const char*, const char*);
@@ -148,10 +147,18 @@ static inline void PreRotateZ(matrix4& matrix, float angle) {
     multiplyBy(&matrix, T);
 }
 
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EB44).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
+
 namespace Bosses {
 
 // The distances of the attacks, squared: 12, 12, 2.5, 6 and 10. fn_801BCA50 sets them.
-// The variables stay in the data of the game, between two references that need a constructor.
+// The variables stay in the data of the game, behind and between two static members (m_pCitadelRegion, m_pYabu) that need a constructor: without
+// one the compiler makes a static member a common symbol, which the linker puts at the end of .bss.
 extern float NEAR_DISTANCE_SQUARED;  // INFERRED: the name
 extern float MIN_FIREBALL_ATTACK_DISTANCE_SQUARED;
 extern float MIN_SLAP_ATTACK_DISTANCE_SQUARED;
@@ -1626,7 +1633,7 @@ extern "C" const float lbl_80282CE4 = 0.0f;
 extern "C" void fn_801BCA50(int initialize, int priority) {
     if (priority != 0xFFFF) return;
     if (initialize) {
-        lbl_8031EB44 = 0;
+        staticObject.m_value = 0;
         CBaseYabu::m_pCitadelRegion.m_links[0] = 0;
         CBaseYabu::m_pCitadelRegion.m_links[1] = 0;
         CBaseYabu::m_pCitadelRegion.m_target = 0;

@@ -327,7 +327,10 @@ void End__6CActorFv(Widget*);
 void ChangeFocus__7CWidgetFP7CWidget(Widget*, Widget*);
 Widget* FindFocusAfter__7CWidgetFP7CWidgeti(Widget*, Widget*, int);
 extern const char __vt__7CWidget[], __vt__13CAlphaManager[], lbl_8026A6D8[];
-extern char m_dynamic_cast_info__7CWidget[];
+extern const char m_dynamic_cast_info__6CActor[];
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+int lbl_802A6338 __attribute__((aligned(8))) = 0;
+const void* m_dynamic_cast_info__7CWidget = m_dynamic_cast_info__6CActor;  // the type information: the base class
 }
 // A color counts as unset while its red, green and blue are zero.
 inline int unset(ByteColor color) { return color.r == 0 && color.g == 0 && color.b == 0; }
@@ -414,7 +417,7 @@ inline void DeepIterator::next() { __pp__Q210CActorTree18CConstDeepIteratorFv(th
 static inline int isWidget(Widget* actor) {
     int result = 0;
     const TypeInfo* own = (const TypeInfo*)actor->call()->type();
-    const TypeInfo* type = (const TypeInfo*)m_dynamic_cast_info__7CWidget;
+    const TypeInfo* type = (const TypeInfo*)&m_dynamic_cast_info__7CWidget;
     if (type == own || (own && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(type, own->parent))) result = 1;
     return result;
 }
@@ -437,7 +440,7 @@ struct Language { char field0[8]; const char* name; };
 const Language* Info__9LanguagesFQ29Languages12LanguageType(void*);
 const char* DataFileName__5CGameCFPCc(void*, const char*);
 extern int (*_STDIO_FileExists)(const char*);
-extern int lbl_8030A908, lbl_802A6338;
+extern int lbl_8030A908;
 }
 struct PrintParameters {
     int flags; float x, y; int count; ByteColor color; float scaleX, scaleY; int field1C[5]; const void* layer; ByteColor shade; int field38[2];
@@ -1268,7 +1271,7 @@ ByteColor lbl_8030A0B0(Byte(0), Byte(0), Byte(0), Byte(255));
 extern "C" {
 
 // 0x800F3160 fn_800F3160
-inline char* fn_800F3160() { return m_dynamic_cast_info__7CWidget; }
+inline const void* fn_800F3160() { return &m_dynamic_cast_info__7CWidget; }
 
 // 0x800F316C CWidget::Make
 void* __ct__7CWidgetFPCcPCcPCc(void* self, const char* name, const char* a, const char* b);

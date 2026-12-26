@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - The boss Sumo: a wrestler to push out of the ring, in two forms
 // Range: 0x801B0C6C - 0x801B5D88 (20764 bytes, 181 functions). The original file is Sumo.cpp; its name and the classes are from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x8028164C-0x80281F48, .data 0x802A7BD8-0x802A7C38 and .bss 0x8031EADC-0x8031EAF4.
+// Built with -mps-float. Owns .rodata 0x8028164C-0x80281F48, .data 0x802A7BD8-0x802A7C38 and .bss 0x8031EADC-0x8031EAFC.
 //
 // The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
 #include "game/creature_bosses.hpp"
@@ -33,7 +33,6 @@ extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CC
 extern const float lbl_80281F48;
 extern const float lbl_802831A4;  // 0.5
 extern const char GameHistory__13ResourceNames[];  // "$\Data\History\Game.hst"
-extern int lbl_8031EAF8;
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern CGame* _g_JinxedGame;
 int x_strcmp__FPCcT0(const char*, const char*);
@@ -51,6 +50,13 @@ const int& maxInt(const int& a, const int& b) __asm__("fn_80225DFC");
 void destroyPointer(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void __dt__13CBossCreatureFv(CBossCreature* self, int flags);  // the destructor of CBossCreature
 }
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EAF8).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 namespace Bosses {
 
@@ -706,8 +712,8 @@ extern "C" const char lbl_80281E5C[] = "Blocking on an async load for CRC=%x.\n"
 extern "C" void fn_801B3204(int initialize, unsigned int priority) {
     if (priority != 0xFFFF) return;
     if (initialize) {
+        staticObject.m_value = 0;
         CSumo1::m_pSumo.m_links[1] = 0;
-        lbl_8031EAF8 = 0;
         CSumo1::m_pSumo.m_links[0] = 0;
         CSumo1::m_pSumo.m_target = 0;
     } else {

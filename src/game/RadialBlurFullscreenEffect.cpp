@@ -10,6 +10,8 @@ extern const char lbl_80261A70[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80261A9C[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80261AB8[] = "Filename not saved in release builds.";
 extern const char lbl_80261AE0[] = "RadialBlurFullscreenEffect";  // s_pClassname points to it
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const char* s_pClassname__27CRadialBlurFullscreenEffect __attribute__((aligned(8))) = lbl_80261AE0;  // the name of the effect
 
 // 0x8007CC5C: draws the screen eight times, turned a little further each time
 void CRadialBlurFullscreenEffect::Display() {

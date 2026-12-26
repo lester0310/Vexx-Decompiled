@@ -195,7 +195,8 @@ public:
     virtual void Post();
 };
 
-extern CFogManager* fog_manager __asm__("_g_pFogManager");
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CFogManager *fog_manager __asm__("_g_pFogManager") __attribute__((aligned(8))) = 0;
 
 // 0x80125B3C (220 bytes)
 clamped_color CFog::ColorFromRGB() const {

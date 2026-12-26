@@ -9147,6 +9147,10 @@
   [
    "AddPosition__14CBlendedCameraRC7vector3fQ214CBlendedCamera17ePositionPriorityiPc",
    "AddPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPc"
+  ],
+  [
+   "_15CCameraBehavior.m_dynamic_cast_info",
+   "m_dynamic_cast_info__15CCameraBehavior"
   ]
  ],
  "CameraPointAttractBehavior.o": [
@@ -9634,6 +9638,10 @@
   [
    "AddLookAtPosition__14CBlendedCameraRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc",
    "AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc"
+  ],
+  [
+   "_15CCameraBehavior.m_dynamic_cast_info",
+   "m_dynamic_cast_info__15CCameraBehavior"
   ]
  ],
  "CameraCircleBehavior.o": [
@@ -10177,6 +10185,10 @@
   [
    "YawFromPosition__C21CCameraCircleBehaviorRC7vector3",
    "YawFromPosition__21CCameraCircleBehaviorCFRC7vector3"
+  ],
+  [
+   "_15CCameraBehavior.m_dynamic_cast_info",
+   "m_dynamic_cast_info__15CCameraBehavior"
   ]
  ],
  "CameraPathBehavior.o": [
@@ -10692,6 +10704,10 @@
   [
    "dynamic_cast_info__C19CCameraPathBehavior",
    "dynamic_cast_info__19CCameraPathBehaviorCFv"
+  ],
+  [
+   "_15CCameraBehavior.m_dynamic_cast_info",
+   "m_dynamic_cast_info__15CCameraBehavior"
   ]
  ],
  "ActorHealth.o": [
@@ -10964,7 +10980,7 @@
    "fn_800FF7EC"
   ],
   [
-   "_GLOBAL_.I.fn_800FECCC",
+   "_GLOBAL_.I.lbl_802A6350",
    "fn_800FF824",
    "ctor"
   ]
@@ -11893,7 +11909,7 @@
    "fn_800761D0"
   ],
   [
-   "_GLOBAL_.I.DoAStarPathfind__8CNavDataiP6CActor",
+   "_GLOBAL_.I.lbl_802A4AD8",
    "fn_80076980",
    "ctor"
   ],
@@ -13733,6 +13749,10 @@
   [
    "SetupRoll__14CBlendedCamerafQ214CBlendedCamera18eRollDirectionTypef",
    "SetupRoll__14CBlendedCameraFfQ214CBlendedCamera18eRollDirectionTypef"
+  ],
+  [
+   "_7CCamera.m_dynamic_cast_info",
+   "m_dynamic_cast_info__7CCamera"
   ]
  ],
  "TurnBehaviour.o": [
@@ -19952,6 +19972,10 @@
   [
    "_vt.18CThirdPersonCamera",
    "__vt__18CThirdPersonCamera"
+  ],
+  [
+   "_14CBlendedCamera.m_dynamic_cast_info",
+   "m_dynamic_cast_info__14CBlendedCamera"
   ]
  ],
  "Camera.o": [
@@ -20520,6 +20544,10 @@
    "__nw__FUi"
   ],
   [
+   "_18CThirdPersonCamera.m_dynamic_cast_info",
+   "m_dynamic_cast_info__18CThirdPersonCamera"
+  ],
+  [
    "__nw__25CFreeFollowCameraBehaviorUi",
    "__nw__25CFreeFollowCameraBehaviorFUi"
   ]
@@ -20700,6 +20728,10 @@
   [
    "TurnOn__23CMiniGameCameraBehavior",
    "TurnOn__23CMiniGameCameraBehaviorFv"
+  ],
+  [
+   "_15CCameraBehavior.m_dynamic_cast_info",
+   "m_dynamic_cast_info__15CCameraBehavior"
   ]
  ],
  "CameraParms.o": [

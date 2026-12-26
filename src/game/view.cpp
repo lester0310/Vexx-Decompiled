@@ -612,14 +612,11 @@ xbool view::SphereInView(system System,const vector3& P,f32 Radius) {
 
 // Retail oriented-box clipping and external scratch storage.
 extern "C" {
-extern vector3 lbl_802E79C0[24];
-extern int lbl_802E7AE0;
 void* memset(void*,int,int,...);
 xbool PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(vector3*,int&,const vector3*,int,float,float,float,float);
 }
 extern "C" const float lbl_80258A30[] = {0.5f, 1.0f};  // nothing reads it: of a function that the linker removed
 
-inline void* operator new[](__SIZE_TYPE__,vector3* where) { return where; }
 static inline xbool ViewOrientedPoly(vector3* pVert, s32 NVerts,
                         vector3& TopN,  f32& TopD,
                         vector3& BotN,  f32& BotD,
@@ -629,8 +626,8 @@ static inline xbool ViewOrientedPoly(vector3* pVert, s32 NVerts,
                         vector3& FarN,  f32& FarD)
 {
 
-    if(!lbl_802E7AE0) { new(lbl_802E79C0) vector3[24]; lbl_802E7AE0=1; }
-    vector3* DstV0=lbl_802E79C0; vector3* DstV1;
+    static vector3 Scratch[24];     // INFERRED: the name
+    vector3* DstV0=Scratch; vector3* DstV1;
 
     DstV1 = DstV0 + NVerts * 3;
 

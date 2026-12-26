@@ -67,7 +67,9 @@ extern const char lbl_80274FA0[];  // "gdfi": a colour
 extern const char lbl_80274FA8[];  // "version": the cause that writes the kind of the video signal into the history
 extern const char FrontEndHistory__13ResourceNames[];
 extern CGame* _g_Game;
-extern char lbl_802A79E8;
+extern const void* lbl_802A6300;           // of CDeity
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const void* lbl_802A79E8 __attribute__((aligned(8))) = &lbl_802A6300;  // the type information: the base class
 extern const char __vt__10CVexxDeity[];
 
 int x_stricmp__FPCcT0(const char*, const char*);

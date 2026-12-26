@@ -40,7 +40,8 @@ float x_sqrt__Ff(float);
 void x_printf__FPCce(const char*, ...);
 void erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(CProp**, CProp*);  // erase
 void push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(CProp**, CProp*);  // push_front
-extern int lbl_802A6320;          // INFERRED: bytes used by the prop grids
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+int lbl_802A6320 __attribute__((aligned(8))) = 0;          // INFERRED: bytes used by the prop grids
 extern CGame* _g_Game;
 }
 void getWorldLimits(const CLevel*, Vector4*, Vector4*) __asm__("getWorldLimits");

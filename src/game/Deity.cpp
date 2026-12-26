@@ -17,9 +17,11 @@ int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 void SetRendered__6CActorFi(Actor*, int);
 void SetDeity__6CLevelFP6CDeity(Level*, Deity*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(Actor*, int);
-extern const char __vt__6CDeity[], lbl_802A6300[];
+extern const char __vt__6CDeity[], m_dynamic_cast_info__6CActor[];
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const void* lbl_802A6300 __attribute__((aligned(8))) = m_dynamic_cast_info__6CActor;  // the type information: the base class
 
-const char* fn_800DDBA4() { return lbl_802A6300; }
+const void* fn_800DDBA4() { return &lbl_802A6300; }
 
 Deity* __ct__6CDeityFPCcPCc(Deity* self, const char* name, const char* type) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, 0);

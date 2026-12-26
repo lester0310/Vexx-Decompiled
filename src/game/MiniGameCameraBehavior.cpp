@@ -236,6 +236,8 @@ extern "C" const char lbl_80281134[] = "Blocking on an async load for CRC=%x.\n"
 extern "C" const float lbl_8028115C = 0.0f;
 extern "C" const float lbl_80281160[] = {0.7f, 0.65f};
 
+CActor::dynamic_cast_info_type CMiniGameCameraBehavior::m_dynamic_cast_info = {&CCameraBehavior::m_dynamic_cast_info};
+
 // 0x801ADDD8 (12 bytes)
 const CActor::dynamic_cast_info_type* CMiniGameCameraBehavior::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 

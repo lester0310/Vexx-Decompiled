@@ -105,7 +105,6 @@ struct TimeSettings { int field0; float timeScale; int field8; };
 extern TimeSettings lbl_8030A8B0;
 }
 extern "C" {
-extern char* HISTORY_FILE_NAME_3372;
 void* __ct__10CHistoriesFPCc(void*, char*);
 void __dt__10CHistoriesFv(void*, int);
 }
@@ -303,7 +302,7 @@ struct GameConfigLayout {
     char tail[76];
     void* vtable;
 };
-extern char* _g_Game;
+char* _g_Game = 0;
 extern void* _g_pMaterialManager;
 extern char* lbl_802A629C;
 extern char* lbl_802A62A0;
@@ -1936,7 +1935,8 @@ void* CreateNavigationData__5CGameCFv() {
 
 extern "C" {
 // 0x80043AF0 (108 bytes): InitializeHistory__5CGameFv
-void InitializeHistory__5CGameFv(char* self) { GetDataFileName__5CGameCFPCcPc(self, HISTORY_FILE_NAME_3372, platform_full_name); char* filename = platform_full_name; void* mem = __nw__FUi(20); void* value = __ct__10CHistoriesFPCc(mem, filename); void** slot = &((GameLayout*)self)->resource; if (*slot) __dt__10CHistoriesFv(*slot, 3); *slot = value; }
+void InitializeHistory__5CGameFv(char* self) { static const char* HISTORY_FILE_NAME = lbl_802596AC; GetDataFileName__5CGameCFPCcPc(self, HISTORY_FILE_NAME, platform_full_name); char* filename = platform_full_name; void* mem = __nw__FUi(20); void* value = __ct__10CHistoriesFPCc(mem, filename); void** slot = &((GameLayout*)self)->resource; if (*slot) __dt__10CHistoriesFv(*slot, 3); *slot = value; }
+char* _g_GameAllocator = 0;
 }
 
 // 0x80043B5C (60 bytes): CGame::ResetHistories

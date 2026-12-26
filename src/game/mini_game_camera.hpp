@@ -66,7 +66,7 @@ public:
     CActorsToFollow m_actors;           // 760
     vector3 m_averagePosition;          // 780
 
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     CMiniGameCameraBehavior(const char* name, const char* className, const char* geometryFileName);
     virtual const dynamic_cast_info_type* dynamic_cast_info() const;    // 1

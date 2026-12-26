@@ -89,7 +89,7 @@ struct MaterialChange {
 
 extern "C" {
 extern CGame* _g_Game;
-extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
+extern CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
 extern int SubsystemControl__13DebugSettings[];
 extern void (*_STDIO_Synchronize)();
 

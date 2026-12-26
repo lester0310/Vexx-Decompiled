@@ -47,9 +47,9 @@ extern CMemoryManager* gResourceMemoryHeap;
 extern char lbl_802AAA20[];  // virtual table of CTexturePAKFileData
 extern char lbl_802AA6B0[];  // and of its base class
 extern char __vt__23CTextureResourceManager[];  // virtual table of CTextureResourceManager
-extern CResourceManager* _gTextureResourceManager;
-extern CMemoryManager* lbl_802A629C;  // the memory for textures
-extern void* lbl_802A62A0;            // and the part of it in the main memory. INFERRED
+CResourceManager* _gTextureResourceManager = 0;
+CMemoryManager* lbl_802A629C = 0;  // the memory for textures
+void* lbl_802A62A0 = 0;            // and the part of it in the main memory. INFERRED
 extern char* m_EmptyData__Q25x_std6string;
 void Delete__Q25x_std6stringFv(void*);
 void fn_8023C6A8(CResourceManager*, unsigned int index, void* handle, int bytes);

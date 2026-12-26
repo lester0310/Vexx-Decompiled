@@ -88,7 +88,7 @@ extern "C" {
 struct CGameTextStub;
 extern CGameTextStub* _g_Game;
 extern char* m_EmptyData__Q25x_std6string;
-extern int lbl_802A4B30;
+int lbl_802A4B30 = 0;
 extern unsigned char lbl_80307920[256];
 extern const TextEntityEntry SymbolEntities__18_unnamed_Text_cpp_[42];
 extern const char text_802621E4[] __asm__("lbl_802621E4");

@@ -599,7 +599,8 @@ float x_asin__Ff(float x) {
     p = 1.5707964f - PairedSqrt(1.0f - x) * p;
     return sign * p;
 }
-extern const float lbl_802A663C[];
+// The angles for x == 0 and for y == 0
+extern float lbl_802A663C[];
 
 // 0x80135C2C (464 bytes): x_atan2__Fff
 float x_atan2__Fff(float y, float x) {
@@ -778,8 +779,11 @@ int PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7ve
     *dstCount = outCount;
     return clipped;
 }
-extern double lbl_802A6630;
-extern float lbl_802A6638;
+extern "C" {
+double lbl_802A6630 = 1e999;  // infinity
+float lbl_802A6638 = 1e39f;   // infinity
+float lbl_802A663C[] = {0.0f, 3.1415927f, 0.0f, -3.1415927f};
+}
 
 // 0x8013624C (60 bytes): fn_8013624C — static initializer guarded by a2==0xFFFF
 // and a1!=0: copy lbl_802A6630 (double) and lbl_802A6638 (float) to .bss.

@@ -26,8 +26,20 @@ struct StreamControl {
           unknown32(1.0f), scale(1.0f, 1.0f, 1.0f), offset(0.0f, 0.0f, 0.0f) {}
 };
 
+// The turn that every animation gets at its root. The type has no constructor, because the static initializer of this file is written out below.
+struct QuaternionValue {
+    operator const quaternion&() const { return reinterpret_cast<const quaternion&>(*this); }
+    void Set(float x_, float y_, float z_, float w_) {
+        x = x_;
+        y = y_;
+        z = z_;
+        w = w_;
+    }
+    float x, y, z, w;
+};
+
 extern "C" {
-extern quaternion lbl_8031F484;
+QuaternionValue lbl_8031F484;
 extern ResourceTable* _gAnimResourceManager;
 int UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf(const void* stream, StreamControl& control, float time);
 void EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(const void* stream, quaternion& rotation, vector3& translation, const StreamControl& control);
@@ -65,7 +77,7 @@ void Setup__16CSimpleAnimationFPCQ24Anim9CSkeletonPCQ24Anim15CSkeletonStreamfQ24
     self->control = StreamControl();
     self->control.mode = mode;
     EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(self->stream, self->rotation, self->translation, self->control);
-    self->rotation = lbl_8031F484 * self->rotation;
+    self->rotation = static_cast<const quaternion&>(lbl_8031F484) * self->rotation;
     self->speed = speed;
 }
 }
@@ -79,7 +91,7 @@ int CSimpleAnimation::Update(vector3& movement, quaternion& turn, float time) {
         vector3 newTranslation;
         result = UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf(stream, control, time);
         EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(stream, newRotation, newTranslation, control);
-        newRotation = lbl_8031F484 * newRotation;
+        newRotation = static_cast<const quaternion&>(lbl_8031F484) * newRotation;
         movement = newTranslation;
         movement -= translation;
         quaternion inverse = rotation;

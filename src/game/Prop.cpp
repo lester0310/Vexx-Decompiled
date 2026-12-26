@@ -123,7 +123,9 @@ void fn_80244798(Matrix*, const Matrix*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
 extern Game* _g_Game;
 extern PropCount m_TotalCount__5CProp;
-extern const char __vt__5CProp[], lbl_802A6318[];
+extern const char __vt__5CProp[];
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const void* lbl_802A6318 __attribute__((aligned(8))) = 0;  // the type information: it names no base class
 }
 inline const float& largest(const float& a, const float& b, const float& c) { return max__H1Zf_5x_stdRCX01T1_RCX01(max__H1Zf_5x_stdRCX01T1_RCX01(a, b), c); }
 extern "C" {
@@ -213,7 +215,7 @@ static void fn_800E8754(int initialize, int priority) {
     if (priority == 65535 && initialize) m_TotalCount__5CProp.clear();
 }
 
-const char* fn_800E8784() { return lbl_802A6318; }
+const void* fn_800E8784() { return &lbl_802A6318; }
 
 void RemoveActorTypeInfo__5CPropFv(CProp* self);
 void __dt__5CPropFv(CProp* self, int flags) {

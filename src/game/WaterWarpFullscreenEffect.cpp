@@ -2,6 +2,11 @@
 // Range: 0x8007DE70 - 0x8007E83C.
 #include "game/post_effect_and_sound_types.hpp"
 
+extern "C" {
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const char* s_pClassname__26CWaterWarpFullscreenEffect __attribute__((aligned(8))) = "WaterWarpFullscreenEffect";  // the name of the effect
+}
+
 #pragma interface
 
 // 0x8007DE70

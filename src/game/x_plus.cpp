@@ -222,6 +222,8 @@ extern "C" int x_sscanf__FPCcPCce(const char* text, const char* format, ...) {
     return count;
 }
 
+unsigned int s_LastRand = 1;
+
 static inline int next_random()
 {
     s_LastRand = s_LastRand * 0x7ff8a3edu + 0x2aa01d31u;

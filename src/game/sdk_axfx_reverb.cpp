@@ -37,7 +37,7 @@ struct EffectBuffers {
 };
 
 extern "C" {
-extern s32 lbl_802A68D8[4];             // delay line lengths
+s32 lbl_802A68D8[4] = {1789, 1999, 433, 149};             // delay line lengths
 extern void* (*lbl_803201B8)(u32 size); // allocate
 extern void (*lbl_803201BC)(void*);     // free
 

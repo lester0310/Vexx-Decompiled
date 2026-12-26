@@ -39,7 +39,6 @@ extern const char lbl_8027D5E4[] = "Filename not saved in release builds.";
 extern const char lbl_8027D60C[] = "";
 
 extern const float lbl_8027D730;  // 3 seconds, until a player comes back. It belongs to Referee.cpp.
-extern int lbl_8031E76C;
 
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void* object, const CProperty* properties);
 int x_strcmp__FPCcT0(const char*, const char*);
@@ -60,6 +59,13 @@ extern "C" {
 extern const float lbl_8027D634 = 4.0f;
 extern const CProperty lbl_8027D638[] = {{0, 0, 0, 0}};
 }
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031E76C).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
 
 namespace MiniGame {
 
@@ -217,7 +223,7 @@ extern const char lbl_8027D670[] = "Blocking on an async load for CRC=%x.\n";
 // 0x8019C774 (40 bytes)
 void fn_8019C774(int construct, int priority) {
     if (priority == 65535 && construct)
-        lbl_8031E76C = 0;
+        staticObject.m_value = 0;
 }
 
 // 0x8019C79C (40 bytes)

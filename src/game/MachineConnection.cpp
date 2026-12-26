@@ -2425,7 +2425,8 @@ void CMachineConnection::ApplyWeldConnection() {
 }
 
 // Each warning is written once.
-static int g_hasWarnedOfWheelRod = 0;
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+static int g_hasWarnedOfWheelRod __attribute__((aligned(8))) = 0;
 static int g_hasWarnedOfPistonRod = 0;
 
 // The rod turns on a pin of the first wheel, and its other end moves a point of the second wheel around.

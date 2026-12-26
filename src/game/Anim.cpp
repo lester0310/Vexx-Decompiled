@@ -7,7 +7,6 @@ extern const char lbl_8026A728[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_8026A754[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8026A770[] = "Filename not saved in release builds.";
 }
-extern int lbl_802A6348;
 extern "C" {
 void __builtin_delete(void*);
 void __builtin_vec_delete(void*);
@@ -139,10 +138,11 @@ struct BitInStream {
         return value;
     }
 };
+extern int lbl_802A6348;
 extern "C" {
 extern MemoryPool* m_MemoryManager__11CMeshLoader;
 extern AnimResourceManager* _gAnimResourceManager;
-extern int lbl_802A6340;
+int lbl_802A6340 = 0;
 extern const char g_kSkelId__4Anim[], g_kBonesId__4Anim[], g_kBlockByteIndex__4Anim[];
 extern const char lbl_8026AA58[], lbl_8026AA60[], lbl_8026AA68[], lbl_8026AA70[], lbl_8026AA78[], lbl_8026AA8C[], lbl_8026AA9C[];
 int seekForm__3IffFPCci(IffChunk&, const char*, int);

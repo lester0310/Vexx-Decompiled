@@ -82,7 +82,8 @@ ArgsIterator fn_8023AF28(ArgsList*, ArgsIterator);
 void RegisterGeometryResource__21CResourceCacheManagerFUi();
 extern Game* _g_Game;
 extern CMemoryManager* gResourceMemoryHeap;
-extern CGeometryResourceManager* gGeometryResourceManager;
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CGeometryResourceManager *gGeometryResourceManager __attribute__((aligned(8))) = 0;
 extern CMemoryManager* m_MemoryManager__11CMeshLoader;
 extern char __vt__24CGeometryResourceManager[];         // virtual table of CGeometryResourceManager
 }

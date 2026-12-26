@@ -53,7 +53,7 @@ public:
     vector3 m_start;                  // 740
     vector3 m_current;                // 752
 
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     CCameraCircleBehavior(const char* name, const char* className, const char* geometryFileName);
     static CActor* Make(const char* name, const char* className, const char* geometryFileName);
@@ -230,6 +230,8 @@ float CCameraCircleBehavior::Radius() const {
     }
     return radius;
 }
+
+CActor::dynamic_cast_info_type CCameraCircleBehavior::m_dynamic_cast_info = {&CCameraBehavior::m_dynamic_cast_info};
 
 const CActor::dynamic_cast_info_type* CCameraCircleBehavior::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 

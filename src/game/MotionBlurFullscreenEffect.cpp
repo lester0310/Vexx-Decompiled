@@ -13,7 +13,8 @@ extern const char lbl_80261818[] = "Blocking on an async load for CRC=%x.\n";
 
 extern "C" {
 void fn_80006328(int, int, int);
-extern const char* s_pClassname__27CMotionBlurFullscreenEffect;    // the name of the effect
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const char *s_pClassname__27CMotionBlurFullscreenEffect __attribute__((aligned(8))) = lbl_802617FC;    // the name of the effect
 }
 
 // The class table is linked from the retail data section, not emitted here.

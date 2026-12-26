@@ -122,6 +122,10 @@ struct StaticObject {
 };
 static StaticObject staticObject;  // its constructor call is 0x8015A4EC, and 0x8015AB44 at the end of the file
 
+extern "C" const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CActor::dynamic_cast_info_type CGameHUD::m_dynamic_cast_info __attribute__((aligned(8))) = {&m_dynamic_cast_info__6CActor};
+
 // 0x8015A514 - 0x8015AB44: small functions. Retail has them behind the static initializer, as inline functions.
 inline const CActor::dynamic_cast_info_type* CGameHUD::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 

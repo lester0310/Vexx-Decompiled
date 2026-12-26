@@ -54,15 +54,16 @@ struct Reverb {
 extern "C" {
 
 extern void* _g_Game;
-extern char* lbl_802A68A0;         // buffers of the stereo streams
-extern char* lbl_802A68A4;         // buffers of the mono streams
-extern unsigned int lbl_802A68A8;  // stereo buffers in use, one bit for each
-extern unsigned int lbl_802A68AC;  // mono buffers in use
-extern unsigned int lbl_802A68B0;  // number of stereo buffers
-extern unsigned int lbl_802A68B4;  // number of mono buffers
-extern int lbl_802A68B8;           // is the sound hardware started?
-extern int lbl_802A68C0;           // largest pan value of the hardware
-extern int lbl_802A68C4;           // smallest pan value
+char* lbl_802A68A0 = 0;         // buffers of the stereo streams
+char* lbl_802A68A4 = 0;         // buffers of the mono streams
+unsigned int lbl_802A68A8 = 0;  // stereo buffers in use, one bit for each
+unsigned int lbl_802A68AC = 0;  // mono buffers in use
+unsigned int lbl_802A68B0 = 2;  // number of stereo buffers
+unsigned int lbl_802A68B4 = 3;  // number of mono buffers
+int lbl_802A68B8 = 0;           // is the sound hardware started?
+int gbListenerChanged = 0;
+int lbl_802A68C0 = 125;           // largest pan value of the hardware
+int lbl_802A68C4 = 2;           // smallest pan value
 extern int lbl_8030B500[5];        // the objects that own the stream buffers
 extern int lbl_8030B5A4;  // a silent block of sound memory
 extern Reverb lbl_8030B5C0;
@@ -245,7 +246,6 @@ extern int lbl_8030AA00;             // shows the streams on the screen
 extern MicMatrix gLXFMatrix;
 extern volatile int lbl_8031FF80;           // the heap of the operating system
 extern AAA_THREE_D_LISTENER _g3DListener;
-extern int gbListenerChanged;
 extern StreamPool* _gStreamPool;
 
 unsigned int PlatformReturnFreeAudioMem__Fv(int region);

@@ -11,7 +11,7 @@ typedef void (*RenderStringFunction)(int x, int y, const char* text, int large);
 
 enum { SCROLL_LINES = 8 };
 
-extern int lbl_8029CB28;                    // times initialised
+int lbl_8029CB28 = 0;                    // times initialised
 extern char* s_SmallText[2];
 extern char* s_LargeText[2];
 extern char* lbl_802E798C;                  // scrolling text

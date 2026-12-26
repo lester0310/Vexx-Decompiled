@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Hobble Trod: holds on to the player with lightning, and backs away from it
 // Range: 0x801D4A14 - 0x801D59EC (4056 bytes, 19 functions). The file name is from the PS2 build (names of static variables).
-// Built with -mps-float. Owns .rodata 0x80284D28-0x80284E6C, .data 0x802A7DD0-0x802A7DD8 and .bss 0x8031EBE8-0x8031EBF8, so the constants must
+// Built with -mps-float. Owns .rodata 0x80284D28-0x80284E6C, .data 0x802A7DD0-0x802A7DD8 and .bss 0x8031EBE8-0x8031EC14, so the constants must
 // stay literals.
 #include "game/creature_species.hpp"
 #include "game/collision_record.hpp"
@@ -14,9 +14,6 @@ extern const char lbl_80284D98[] = "";
 extern "C" {
 extern const void* const __vt__11CHobbleTrod[];  // the method table of CHobbleTrod
 extern const CActorModeInfo m_ModeTable__11CHobbleTrod[];
-extern int lbl_8031EBFC;
-// Squares of distances: 4, 3, 4, 5 and 10. fn_801D5494 sets them.
-extern float lbl_8031EC00, DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_, MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_, DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_, lbl_8031EC10;
 int IsOnWaterSurface__13CPlayerObjectCFv(const CActor*);
 CActor* FindFirstInstance__10CLightningFPC6CActor(CActor*);
 void destroyPointer(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
@@ -39,6 +36,17 @@ static inline int IsSet(const ActorRef& actor) {
     return isSet;
 }
 static inline bool IsEmpty(const ActorRef& actor) { return actor.m_target == 0; }
+
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EBFC).
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;
+extern "C" {
+// Squares of distances: 4, 3, 4, 5 and 10. fn_801D5494 sets them.
+float lbl_8031EC00, DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_, MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_, DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_, lbl_8031EC10;
+}
 
 // 0x801D4A14 (1044 bytes): holds on to the player when it is near enough, and lets go when the two get apart
 void CHobbleTrod::Update(float time) {
@@ -173,7 +181,7 @@ extern const char lbl_80284E18[] = "Blocking on an async load for CRC=%x.\n";
 extern "C" void fn_801D5494(int initialize, unsigned short priority) {
     if (priority != 0xFFFF || !initialize)
         return;
-    lbl_8031EBFC = 0;
+    staticObject.m_value = 0;
     lbl_8031EC00 = Square(4.0f);
     DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_ = Square(3.0f);
     MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_ = Square(4.0f);

@@ -109,4 +109,15 @@ extern const char SineWingAnimation__13ResourceNames[] = "$\\Data\\Actors\\Creat
 extern const char SineZeroStartAnimation__13ResourceNames[] = "$\\Data\\Actors\\Creatures\\Gestural_Anims\\sinezerostart.anm";
 extern const char WideSineSwingAnimation__13ResourceNames[] = "$\\Data\\Actors\\Creatures\\Gestural_Anims\\wide_sine_approach_swing.anm";
 extern const char CirclingApproachAnimation__13ResourceNames[] = "$\\Data\\Actors\\Creatures\\Gestural_Anims\\circling_approach.anm";
+
+// The histories of the six worlds. Nothing reads the list
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const char* lbl_802A7970[6] __attribute__((aligned(8))) = {lbl_80273CA4, lbl_80273CC0, lbl_80273CDC, lbl_80273CF8, lbl_80273D14, lbl_80273D30};
+const char* ButtonGraphics__13ResourceNames[12] = {
+    lbl_802744BC, lbl_802744F0, lbl_80274524, lbl_80274558, lbl_8027458C, lbl_802745C0,
+    lbl_802745F4, lbl_80274628, lbl_8027465C, lbl_80274690, lbl_802746C4, lbl_802746F8
+};
+// The materials of the hit flash: of the creatures and of Vexx
+const char* lbl_802A79B8[3] = {lbl_8027472C, lbl_80274760, lbl_80274794};
+const char* lbl_802A79C4[3] = {lbl_802747C8, lbl_80274800, lbl_80274838};
 }

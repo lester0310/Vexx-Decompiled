@@ -622,7 +622,7 @@ extern MipColor mip_clut_color(int) __asm__("fn_80132900");
 extern void mip_read_pixel(MipPixel*, int, int, int, ...) __asm__("fn_80132AD8");
 extern void mip_put_pixel(int, int, const void*, int) __asm__("fn_80132CCC");
 extern void build_mips(PixelBitmap*, int, int, int, unsigned int*) __asm__("BuildMips__8x_bitmapFiiiPUi");
-extern unsigned int mipTints[];
+unsigned int mipTints[] = {0xff000000, 0x22ff0000, 0xcc770000, 0x999900, 0xffff0000, 0xff00, 0xffffff00, 0x7700aa00};
 extern int lbl_8030AC60, lbl_8030AC58;
 }
 
