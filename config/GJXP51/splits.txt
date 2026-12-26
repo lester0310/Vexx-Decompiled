@@ -2077,22 +2077,69 @@ game/MemoryBucket.cpp:
 	.text       start:0x80207978 end:0x8020860C
 	.rodata     start:0x802896E0 end:0x80289AF8
 
-game/hud_ui_overlay_suite.cpp:
-	.text       start:0x8020860C end:0x8020C050
-	.rodata     start:0x80289CD0 end:0x80289EF0
+game/Blending.cpp:
+	.text       start:0x8020860C end:0x80208A08
 
-game/engine_actors_animations.cpp:
-	.text       start:0x8020C050 end:0x8020D7F0
-	.rodata     start:0x80289EF0 end:0x8028A518
+game/Backdrop.cpp:
+	.text       start:0x80208A08 end:0x80208C54
+	.rodata     start:0x80289CD0 end:0x80289CD4
 
-game/water_mesh_simulation.cpp:
-	.text       start:0x8020D7F0 end:0x80213BB0
-	.rodata     start:0x8028A518 end:0x8028A8F8
+game/HUD.cpp:
+	.text       start:0x80208C54 end:0x80209018
+	.rodata     start:0x80289CD4 end:0x80289D80
+
+game/DynamicMeshBaseA.cpp:
+	.text       start:0x80209018 end:0x8020C050
+	.rodata     start:0x80289D80 end:0x80289EF0
+
+game/DynamicMeshBaseB.cpp:
+	.text       start:0x8020C050 end:0x8020C94C
+	.rodata     start:0x80289EF0 end:0x80289F38
+
+game/SimpleAnimations.cpp:
+	.text       start:0x8020C94C end:0x8020D2E4
+	.rodata     start:0x80289F38 end:0x80289FF4
+
+game/StaticMeshBase.cpp:
+	.text       start:0x8020D2E4 end:0x8020D48C
+	.rodata     start:0x80289FF4 end:0x8028A090
+
+game/WaterMeshBaseResourceA.cpp:
+	.text       start:0x8020D48C end:0x8020D7F0
+	.rodata     start:0x8028A090 end:0x8028A518
+
+game/WaterMeshBaseResourceB.cpp:
+	.text       start:0x8020D7F0 end:0x8020EA20
+	.rodata     start:0x8028A518 end:0x8028A578
 	.bss        start:0x8031F494 end:0x8031F4A4
 
-game/camera_behavior_follow.cpp:
-	.text       start:0x80213BB0 end:0x80218608
-	.rodata     start:0x8028A8F8 end:0x8028AD20
+game/InterestManager.cpp:
+	.text       start:0x8020EA20 end:0x8020F0EC
+	.rodata     start:0x8028A578 end:0x8028A638
+
+game/FreeFollowCameraBehaviorA.cpp:
+	.text       start:0x8020F0EC end:0x80213BB0
+	.rodata     start:0x8028A638 end:0x8028A8F8
+
+game/FreeFollowCameraBehaviorB.cpp:
+	.text       start:0x80213BB0 end:0x80215604
+	.rodata     start:0x8028A8F8 end:0x8028AA08
+
+game/TerrainAvoidanceCone.cpp:
+	.text       start:0x80215604 end:0x8021657C
+	.rodata     start:0x8028AA08 end:0x8028AAE0
+
+game/SpaceProbe.cpp:
+	.text       start:0x8021657C end:0x80216ABC
+	.rodata     start:0x8028AAE0 end:0x8028AB84
+
+game/ShadowLight.cpp:
+	.text       start:0x80216ABC end:0x80216AD0
+	.rodata     start:0x8028AB84 end:0x8028ABF8
+
+game/ShadowManager.cpp:
+	.text       start:0x80216AD0 end:0x80218608
+	.rodata     start:0x8028ABF8 end:0x8028AD20
 
 game/post_processing_effects.cpp:
 	.text       start:0x80218608 end:0x80218D2C
