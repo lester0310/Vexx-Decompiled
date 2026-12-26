@@ -1205,8 +1205,10 @@ game/SphereCollisionPart.cpp:
 game/CDamageInfo.cpp:
 	.text       start:0x80123678 end:0x801236B8
 
-game/debug_stat_counters.cpp:
+game/DebugEventCounters.cpp:
 	.text       start:0x801236B8 end:0x80123B10
+	.rodata     start:0x8026E48C end:0x8026E624
+	.bss        start:0x8030A468 end:0x8030A828
 
 game/game_language_settings.cpp:
 	.text       start:0x80123B10 end:0x80124038
@@ -1462,17 +1464,20 @@ game/JinxedLevel.cpp:
 	.rodata     start:0x80273748 end:0x802739F8
 	.data       start:0x802A7910 end:0x802A796C
 
-game/ResourceNames.cpp:
-	.rodata     start:0x80273B5C end:0x80274DA4
-
 game/LevelEntryTasks.cpp:
 	.text       start:0x801582EC end:0x80158588
+	.rodata     start:0x802739F8 end:0x80273A9C
 
 game/MascotSavedGame.cpp:
 	.text       start:0x80158588 end:0x801591C4
+	.rodata     start:0x80273A9C end:0x80273B5C
+
+game/ResourceNames.cpp:
+	.rodata     start:0x80273B5C end:0x80274DA4
 
 game/jinxed_world_actor.cpp:
 	.text       start:0x801591C4 end:0x80159658
+	.rodata     start:0x80274DA4 end:0x80274ECC
 
 game/VexxAllocator.cpp:
 	.text       start:0x80159658 end:0x8015971C
@@ -1515,6 +1520,7 @@ game/allocator_access.cpp:
 
 game/allocator_debug_print.cpp:
 	.text       start:0x80159B54 end:0x80159B84
+	.rodata     start:0x80274ECC end:0x80274F1C
 
 game/allocator_terminate.cpp:
 	.text       start:0x80159B84 end:0x80159BB4

@@ -49056,5 +49056,40 @@
  "sphere.o": [],
  "audio_spu_memory.o": [],
  "cgameconditional_createlinkconditional.o": [],
- "JinxedCameraParameters.o": []
+ "JinxedCameraParameters.o": [],
+ "DebugEventCounters.o": [
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_801236B8"
+  ],
+  [
+   "__13CEventCounterPCcP13CEventCounter",
+   "__ct__13CEventCounterFPCcP13CEventCounter"
+  ],
+  [
+   "_._13CEventCounter",
+   "__dt__13CEventCounterFv"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8026E624",
+   "fn_80123AB8",
+   "ctor"
+  ],
+  [
+   "_GLOBAL_.D.lbl_8026E624",
+   "fn_80123AE4",
+   "dtor"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8030A468",
+   "fn_80123AB8",
+   "ctor"
+  ],
+  [
+   "_GLOBAL_.D.lbl_8030A468",
+   "fn_80123AE4",
+   "dtor"
+  ]
+ ],
+ "allocator_debug_print.o": []
 }

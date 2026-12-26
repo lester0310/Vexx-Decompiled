@@ -707,7 +707,7 @@ config.libs = [
             Object(Matching, "game/allocator_ensure.cpp"),
             Object(Matching, "game/allocator_install.cpp"),
             Object(Matching, "game/allocator_debug_print.cpp"),
-            Object(Matching, "game/debug_stat_counters.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/DebugEventCounters.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/game_language_settings.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/DebugRenderCounters.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/TimedDebugMessage.cpp", extra_cflags=["-mps-float"]),

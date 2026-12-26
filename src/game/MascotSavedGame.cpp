@@ -35,11 +35,8 @@ void CMemoryUnitLinkEvent__SetActions(CLinkEvent*, int, const char*);
 void SetTotalHeartsCollected__11CJinxedGameFi(CJinxedGame*, int);  // CJinxedGame::SetTotalHeartsCollected
 int fn_801567AC(CJinxedGame*);        // total hearts collected
 void SetSaveGamesHeartsChecked__11CJinxedGameFv(CJinxedGame*);       // CJinxedGame::SetSaveGamesHeartsChecked
-extern const char lbl_80273B0C[];  // ""
-extern const char lbl_80273B10[];  // "game%d"
-extern const char lbl_80273B18[];  // "MemU."
-extern const float lbl_80273B20;   // 0.0
-extern const float lbl_80273B58;   // 0.0
+extern const char emptyText80273B0C[] __asm__("lbl_80273B0C");
+extern const char text_80273B10[] __asm__("lbl_80273B10");
 extern const char OptionsHistory__13ResourceNames[];  // "$\\Data\\History\\Options.hst"
 extern const char MemoryUnitHistory__13ResourceNames[];  // "$\\Data\\History\\MemoryUnit.hst"
 extern int lbl_8031D014;
@@ -145,14 +142,22 @@ int GetHeartsCollectedFromHistories__16CMascotSavedGameFv(CMascotSavedGame*) {
     return hearts;
 }
 
+extern "C" {
+extern const char lbl_80273A9C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80273AC8[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80273AE4[] = "Filename not saved in release builds.";
+extern const char lbl_80273B0C[] = "";
+extern const char lbl_80273B10[] = "game%d";
+}
+
 // 0x80158AF8 (252 bytes): CMascotSavedGame::RequestLoadForSavedGame
 void CMascotSavedGame__RequestLoadForSavedGame(CMascotSavedGame* self, int slot) {
     char name[24];
-    x_sprintf__FPcPCce(name, lbl_80273B10, slot);
+    x_sprintf__FPcPCce(name, text_80273B10, slot);
     x_memset__FPvii(self->savedGame, 0, 2048);
-    self->savedGame[STREAM_TIME].time = lbl_80273B20;
+    self->savedGame[STREAM_TIME].time = 0.0f;
     self->savedGame[STREAM_HEARTS].value = -1;
-    CLinkEvent* event = _g_JinxedGame->CreateLinkEvent(lbl_80273B18);
+    CLinkEvent* event = _g_JinxedGame->CreateLinkEvent("MemU.");
     delete self->loadEvent;
     self->loadEvent = event;
     CMemoryUnitLinkEvent__SetActions(event, 1, name);
@@ -168,8 +173,8 @@ void fn_80158BF4(int initialize, int priority) {
 CMascotSavedGame* CMascotSavedGame____ct(CMascotSavedGame* self) {
     self->loadEvent = 0;
     self->savedItemCount = self->itemCount = TotalSavedHistoryItems__5CGameFv(_g_Game);
-    self->savedGame = static_cast<SavedGameWord*>(fn_801386E4(2048, lbl_80273B0C, 0));
-    self->options = static_cast<int*>(fn_801386E4(2048, lbl_80273B0C, 0));
+    self->savedGame = static_cast<SavedGameWord*>(fn_801386E4(2048, emptyText80273B0C, 0));
+    self->options = static_cast<int*>(fn_801386E4(2048, emptyText80273B0C, 0));
     CMascotSavedGame__Initialize(self);
     ClearSavedGameStream__16CMascotSavedGameFv(self);
     return self;
@@ -249,10 +254,17 @@ void SetSavedGameTime__16CMascotSavedGameFf(CMascotSavedGame* self, float time) 
 // 0x80158FA8 (12 bytes): CMascotSavedGame::SetSavedHeartsCollected
 void CMascotSavedGame__SetSavedHeartsCollected(CMascotSavedGame* self, int hearts) { self->savedGame[STREAM_HEARTS].value = hearts; }
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80273B24[] = "game1";
+extern const float lbl_80273B2C = 0.0f;
+extern const char lbl_80273B30[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 // 0x80158FB4 (84 bytes): CMascotSavedGame::ClearSavedGameStream
 void ClearSavedGameStream__16CMascotSavedGameFv(CMascotSavedGame* self) {
     x_memset__FPvii(self->savedGame, 0, 2048);
-    self->savedGame[STREAM_TIME].time = lbl_80273B58;
+    self->savedGame[STREAM_TIME].time = 0.0f;
     self->savedGame[STREAM_HEARTS].value = -1;
 }
 

@@ -42,7 +42,6 @@ void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void SetRotations__6CActorFRC7radian3(CActor*, const radian3&);
 void CActor__SetDefaultHistory(CActor*, int);
 void SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
-extern const char lbl_80273A68[];
 }
 
 // x_std::vector<CLevelEntryTask*>. Its members are out of line, in the container unit (tools/sym_fixups.json has their
@@ -94,12 +93,19 @@ void Add__15CLevelEntryTasksFP15CLevelEntryTask(CLevelEntryTasks* self, CLevelEn
     if (task) self->push_back(task);
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802739F8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80273A24[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80273A40[] = "Filename not saved in release builds.";
+}
+
 // 0x80158434 (168 bytes): CLevelEntryTasks::Execute
 void CLevelEntryTask__Execute(CLevelEntryTasks* self, CLevel* level) {
     for (CLevelEntryTask** it = self->begin(); it != self->end(); ++it) {
         CLevelEntryTask* task = *it;
         if (task->level == reinterpret_cast<CLevelFields*>(level)->id) {
-            CActor* actor = CreateActor__6CLevelCFPCcPCc(level, lbl_80273A68, task->actorType.data);
+            CActor* actor = CreateActor__6CLevelCFPCcPCc(level, "<spawned>", task->actorType.data);
             SetPosition__6CActorFRC7vector3(actor, task->position);
             SetRotations__6CActorFRC7radian3(actor, task->rotations);
             CActor__SetDefaultHistory(actor, task->history.id);
@@ -116,4 +122,9 @@ void Clear__16CLevelEntryTasksFv(CLevelEntryTasks* self) {
     }
     TaskVector().swap(*self);
 }
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80273A74[] = "Blocking on an async load for CRC=%x.\n";
 }
