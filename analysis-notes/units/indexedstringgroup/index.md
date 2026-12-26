@@ -12,3 +12,5 @@ updated: 2026-12-24
 ## Attempts
 
 - 2026-12-24: 9/9 from nothing. What mattered: the hash loop runs on a copy of the parameter; the capacity is read after the size is computed (`Grow`); `const` for the offset in the indexed `Add`.
+
+The source file was `string_group.cpp` until 2026-12-26; it is `IndexedStringGroup.cpp` now.

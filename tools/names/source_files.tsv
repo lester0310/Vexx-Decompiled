@@ -17,7 +17,7 @@ GC_Draw.cpp	PS2	0x337900	0x80011a48	0x80013d28	1	8	done	1 needs	GC_Draw.cpp
 ShimmerEffectPS2.cpp	platform	0x31a4e0	0x801f3208	0x801f43f8	3	6	join	2 needs, 1 either	shimmer_effect_draw.cpp shimmer_effect.cpp snapshot_filter_reset.cpp
 snapshot effect (name not known)	none	0x31ad10	0x800144d8	0x80014ac8	1	15	rename	?	snapshot_effect.cpp
 SampleManager.cpp	class	0x36ab60	0x8003a638	0x8014e46c	26	52	split first	24 other compiler, 1 refuses, 1 either	crt_format.cpp libm_fmod.c libm_log10.c libm_floor.c libm_cosf.c libm_tanf.c ...
-Game.cpp	class	0x277bb0	0x8003fac8	0x8004448c	1	126	split first	?	game_main_loop.cpp
+Game.cpp	class	0x277bb0	0x8003fac8	0x8004448c	1	126	done	?	Game.cpp
 actor_8008417c (name not known)	none		0x8008417c	0x800842c8	1	5	rename	?	actor_8008417c.cpp
 pickup (name not known)	none		0x800e24d8	0x800e25e4	1	4	rename	?	pickup.cpp
 GameControllers.cpp	class	0x27dcc0	0x80044618	0x80044a4c	1	17	done	1 needs	GameControllers.cpp
@@ -34,7 +34,7 @@ LinkConditional.cpp	PS2	0x29b5b0	0x800578e8	0x80058134	1	13	done	1 needs	LinkCon
 LinkEvent.cpp	PS2	0x29c470	0x80058134	0x8005a3bc	1	36	done	1 needs	LinkEvent.cpp
 PostEffectLinkEvents.cpp	read	0x29ffa0	0x8005a3bc	0x8005b6f0	1	43	done	1 needs	PostEffectLinkEvents.cpp
 PredefinedLinkCauses.cpp	read	0x2a13d0	0x8005b6f0	0x8005f2a0	1	116	done	1 needs	PredefinedLinkCauses.cpp
-PredefinedLinkConditionals.cpp	read	0x2a5810	0x8005f2a0	0x800614b8	1	49	split first	1 needs	predefined_link_conditionals.cpp
+PredefinedLinkConditionals.cpp	read	0x2a5810	0x8005f2a0	0x800614b8	1	49	done	1 needs	PredefinedLinkConditionals.cpp
 PredefinedLinkEvents.cpp	PS2	0x2a7ca0	0x800614b8	0x800708d8	4	308	join	4 needs	link_events_front.cpp scene_particles_link_events_suite.cpp link_events_tail.cpp link_events_part2.cpp
 AmbientVolumeManager.cpp	class	0x2b8650	0x800708d8	0x80070c98	1	11	done	1 needs	AmbientVolumeManager.cpp
 Material.cpp	class	0x2b9e60	0x80070c98	0x800711dc	1	8	split first	1 needs	material.cpp
@@ -42,7 +42,7 @@ MaterialManager.cpp	class	0x2bb000	0x800711dc	0x800756fc	1	70	done	1 needs	Mater
 NavData.cpp	PS2	0x2c38b0	0x800756fc	0x800769ac	1	29	done	1 needs	NavData.cpp
 NavLink.cpp	class		0x800769ac	0x80076c80	1	12	done	1 needs	NavLink.cpp
 NavNode.cpp	class	0x2c5a30	0x80076c80	0x8007709c	1	11	done	1 needs	NavNode.cpp
-BasePath.cpp	class	0x2c5e80	0x8007709c	0x800796c4	1	25	split first	1 needs	path.cpp
+BasePath.cpp	class	0x2c5e80	0x8007709c	0x800796c4	1	25	done	1 needs	BasePath.cpp
 PathNode.cpp	class	0x2c8bf0	0x800796c4	0x80079ce0	1	16	done	1 needs	PathNode.cpp
 PerformanceGroups.cpp	class	0x2cb370	0x80079ce0	0x8007a734	1	12	done	1 needs	PerformanceGroups.cpp
 BasicPhysics.cpp	read	0x2cd8b0	0x8007a734	0x8007b214	1	7	done	1 needs	BasicPhysics.cpp
@@ -50,7 +50,7 @@ MotionBlurFullscreenEffect.cpp	class	0x2ce400	0x8007b214	0x8007b340	1	7	done	1 n
 PostEffects.cpp	class	0x2ce590	0x8007b340	0x8007b84c	1	10	done	1 needs	PostEffects.cpp
 PostProcessing.cpp	class	0x2cef10	0x8007b84c	0x8007c52c	1	29	done	1 needs	PostProcessing.cpp
 Sounds.cpp	class	0x2d4320	0x8007c52c	0x80082434	2	113	split first	1 other compiler, 1 needs	scene_post_processing_sounds_suite.cpp sounds_tail.cpp
-TextGroups.cpp	class	0x2d85c0	0x80082434	0x80083c48	1	30	split first	1 either	text_group.cpp
+TextGroups.cpp	class	0x2d85c0	0x80082434	0x80083c48	1	30	done	1 either	TextGroups.cpp
 Visibility.cpp	class	0x2da540	0x80083c48	0x8008417c	1	7	done	1 either	Visibility.cpp
 StreamingVideoManager.cpp	class	0x2daf40	0x800842c8	0x8008459c	1	12	done	1 needs	StreamingVideoManager.cpp
 MemoryUnitManager.cpp	class	0x2db2d0	0x800846d0	0x80085f78	1	25	done	1 either	MemoryUnitManager.cpp
@@ -71,7 +71,7 @@ GeometryResourceManager.cpp	PS2	0x313700	0x800aa664	0x800aadb0	1	12	done	1 needs
 MorphResourceManager.cpp	PS2	0x314d10	0x800abad4	0x800abf2c	1	9	done	1 needs	MorphResourceManager.cpp
 ResourceCacheManager.cpp	class	0x315690	0x800abf2c	0x800acf5c	1	20	done	1 needs	ResourceCacheManager.cpp
 TextureResourceManager.cpp	PS2	0x316700	0x800acf5c	0x800ad6c0	1	18	done	1 needs	TextureResourceManager.cpp
-IndexedStringGroup.cpp	class	0x1caa90	0x800ad6c0	0x800adb3c	1	9	split first	1 either	string_group.cpp
+IndexedStringGroup.cpp	class	0x1caa90	0x800ad6c0	0x800adb3c	1	9	done	1 either	IndexedStringGroup.cpp
 Calculator.cpp	class	0x1cb9a0	0x800adb3c	0x800af8e0	1	17	done	1 needs	Calculator.cpp
 BitArray.cpp	class	0x1cd6f0	0x800af8e0	0x800afa60	1	3	done	1 either	BitArray.cpp
 TextFile.cpp	class	0x1ce620	0x800afa60	0x800b17c8	1	29	done	1 needs	TextFile.cpp
@@ -86,7 +86,7 @@ Actor.cpp	PS2	0x1dc470	0x800d6ff0	4	370	371	join	4 needs	actor_collision_respons
 ActorCreation.cpp	class	0x1fbfc0	0x800d6ff0	0x800d7084	1	1	done	1 either	ActorCreation.cpp
 ActorGrid.cpp	class	0x1fc080	0x800d7084	0x800d90d4	1	25	done	1 needs	ActorGrid.cpp
 ActorJoystickInfo.cpp	class	0x1fe8c0	0x800d90d4	0x800d9174	1	5	done	1 needs	ActorJoystickInfo.cpp
-ActorModeDetails.cpp	class	0x1fe960	0x800d9174	0x800d94d0	1	9	split first	1 needs	actor_mode.cpp
+ActorModeDetails.cpp	class	0x1fe960	0x800d9174	0x800d94d0	1	9	done	1 needs	ActorModeDetails.cpp
 ActorTypeInfo.cpp	read	0x1fecd0	0x800d94d0	0x800dc15c	1	29	done	1 needs	ActorTypeInfo.cpp
 ActorTypeList.cpp	PS2	0x2055f0	0x800dc15c	0x800dcd78	1	12	done	1 needs	ActorTypeList.cpp
 Camera.cpp	class	0x206900	0x800dcd78	0x800ddba4	1	14	done	1 needs	Camera.cpp
@@ -97,7 +97,7 @@ Microphone.cpp	class	0x20e550	0x800e2014	0x800e2220	1	4	done	1 needs	Microphone.
 particle glue (name not known)	none		0x800e2220	0x800e24d8	1	4	rename	1 needs	particle_glue.cpp
 Portal.cpp	class	0x20e9d0	0x800e25e4	0x800e80a4	1	71	done	1 other compiler	Portal.cpp
 Prop.cpp	PS2	0x216b30	0x800e80a4	0x800e8a5c	1	13	done	1 needs	Prop.cpp
-Region.cpp	PS2	0x217710	0x800e8a5c	0x800ebd7c	1	33	split first	1 needs	region.cpp
+Region.cpp	PS2	0x217710	0x800e8a5c	0x800ebd7c	1	33	done	1 needs	Region.cpp
 RenderOptimizer.cpp	class	0x21a9b0	0x800ebd7c	0x800ec998	1	9	done	1 needs	RenderOptimizer.cpp
 ScreenFlash.cpp	class	0x21ba10	0x800ec998	0x800ecf78	1	5	done	1 needs	ScreenFlash.cpp
 ScreenShake.cpp	class	0x21c0f0	0x800ecf78	0x800ed4f4	1	4	done	1 needs	ScreenShake.cpp
@@ -178,7 +178,7 @@ Parser.cpp	class	0x1d7470	0x8012e87c	0x8012eccc	1	3	done	1 needs	Parser.cpp
 sphere.cpp	class	0x1d8190	0x8012ecdc	0x8012ecf8	1	1	done	1 needs	sphere.cpp
 NamedItemSearchTree.cpp	class	0x1d81b0	0x8012ecf8	0x8012f758	1	12	done	1 needs	NamedItemSearchTree.cpp
 ScreenSprite.cpp	class	0x21c740	0x8012f758	0x8013031c	1	15	done	1 needs	ScreenSprite.cpp
-AnimLink.cpp	class	0x22d470	0x8013031c	0x80130958	1	14	split first	1 needs	random_pick_anim_link.cpp
+AnimLink.cpp	class	0x22d470	0x8013031c	0x80130958	1	14	done	1 needs	AnimLink.cpp
 BoxCollisionPart.cpp	class	0x262c60	0x80130958	0x80131610	1	9	done	1 needs	BoxCollisionPart.cpp
 x_math.cpp	PS2	0x1be440	0x80131610	0x80139f10	23	128	split first	18 either, 5 needs	x_bitmap.cpp x_init.cpp x_math.cpp x_memory_heap.cpp allocator_debug_dispatch.cpp x_qsort.cpp ...
 x_stdio.cpp	PS2	0x1c7120	0x8013a098	0x8013ac50	1	27	done	1 needs	x_stdio.cpp
@@ -191,7 +191,7 @@ ItemObject.cpp	class	0x35c8b0	0x80144098	0x80145330	1	9	done	1 either	ItemObject
 Layer2.cpp	PS2	0x35e7d0	0x80145330	0x80147d84	1	44	done	1 needs	Layer2.cpp
 JinxedGame.cpp	PS2	0x13fc40	0x8015402c	0x80156e84	1	77	done	1 needs	JinxedGame.cpp
 JinxedLevel.cpp	PS2	0x144220	0x80156e84	0x801582ec	1	18	done	1 needs	JinxedLevel.cpp
-LevelEntryTasks.cpp	class	0x1451a0	0x801582ec	0x80158588	1	7	split first	1 either	level_entry_tasks.cpp
+LevelEntryTasks.cpp	class	0x1451a0	0x801582ec	0x80158588	1	7	done	1 either	LevelEntryTasks.cpp
 MascotSavedGame.cpp	PS2	0x145850	0x80158588	0x801591c4	1	22	done	1 either	MascotSavedGame.cpp
 VexxAllocator.cpp	PS2	0x146870	0x80159658	0x8015971c	1	2	done	1 either	VexxAllocator.cpp
 VexxDeity.cpp	read	0x146fa0	0x80159be0	0x80159e28	1	4	done	1 either	VexxDeity.cpp

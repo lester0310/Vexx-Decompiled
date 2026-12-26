@@ -1984,7 +1984,7 @@
    "__ct__25CSuckHoleFullscreenEffectFff"
   ]
  ],
- "path.o": [
+ "BasePath.o": [
   [
    "__6FloatsRC5Empty",
    "__ct__Q25x_std32vector<f,Q25x_std12allocator<f>>FRCQ25x_std12allocator<f>"
@@ -2527,7 +2527,7 @@
    "__nwa__FUiPCci"
   ]
  ],
- "string_group.o": [
+ "IndexedStringGroup.o": [
   [
    "__as__11CStringHashPCc",
    "__as__11CStringHashFPCc"
@@ -4821,7 +4821,7 @@
    "_ctype_[1]"
   ]
  ],
- "game_main_loop.o": [
+ "Game.o": [
   [
    "MakeDataFileName__C5CGamePCc",
    "MakeDataFileName__5CGameCFPCc"
@@ -5557,7 +5557,7 @@
    "CSounds::UnSuppressSound"
   ]
  ],
- "text_group.o": [
+ "TextGroups.o": [
   [
    "CTextGroup_Unload",
    "CTextGroup::Unload"
@@ -7842,7 +7842,7 @@
    "UNREF<>__FRCQ25x_std84vector<>"
   ]
  ],
- "level_entry_tasks.o": [
+ "LevelEntryTasks.o": [
   [
    "_._10TaskVector",
    "__dt__Q25x_std66vector<P15CLevelEntryTask,Q25x_std29allocator<P15CLevelEntryTask>>Fv"
@@ -13912,7 +13912,7 @@
    "__ct__Q25x_std32vector<b,Q25x_std12allocator<b>>FRCQ25x_std12allocator<b>"
   ]
  ],
- "region.o": [
+ "Region.o": [
   [
    "__static_initialization_and_destruction_0",
    "fn_800EB094"
@@ -17800,7 +17800,7 @@
    "fn_80243F2C"
   ]
  ],
- "predefined_link_conditionals.o": [
+ "PredefinedLinkConditionals.o": [
   [
    "CLinkConditional_IsTrue",
    "CLinkConditional::IsTrue"
@@ -19926,7 +19926,7 @@
    "__ct__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>FRCQ25x_std22allocator<P9CHotPoint>"
   ]
  ],
- "random_pick_anim_link.o": [
+ "AnimLink.o": [
   [
    "push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCP14CAnimLinkToken",
    "push_back__Q25x_std64vector<P14CAnimLinkToken,Q25x_std28allocator<P14CAnimLinkToken>>FRCP14CAnimLinkToken"

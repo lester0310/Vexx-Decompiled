@@ -1,4 +1,5 @@
 // Vexx (GJXP51) - QuagMain and the CGame main loop
+// INFERRED: the file name, from the class.
 // Range: 0x8003FAC8 - 0x8004448C (18884 bytes, 126 functions)
 inline void* operator new(unsigned int, void* p) { return p; }
 extern "C" { extern char* m_EmptyData__Q25x_std6string; void Delete__Q25x_std6stringFv(void*); }

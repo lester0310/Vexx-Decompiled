@@ -1,4 +1,5 @@
 // Vexx (GJXP51) - CLevelEntryTask and CLevelEntryTasks: actors to spawn when a level is entered
+// INFERRED: the file name, from the class.
 // Range: 0x801582EC - 0x80158588 (668 bytes, 7 functions)
 
 class CActor;

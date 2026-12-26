@@ -20,3 +20,5 @@ The link conditionals, 0x8005F2A0-0x800614B8. Owns .rodata 0x8025CEF0-0x8025D470
 ## Blockers
 
 - None.
+
+The source file was `predefined_link_conditionals.cpp` until 2026-12-26; it is `PredefinedLinkConditionals.cpp` now.

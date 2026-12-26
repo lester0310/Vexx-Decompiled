@@ -524,7 +524,7 @@ game/splash_screen.cpp:
 	.text       start:0x8003F964 end:0x8003FAC8
 	.rodata     start:0x80259298 end:0x802592A4
 
-game/game_main_loop.cpp:
+game/Game.cpp:
 	.text       start:0x8003FAC8 end:0x8004448C
 	.rodata     start:0x80259634 end:0x80259638
 
@@ -596,7 +596,7 @@ game/PredefinedLinkCauses.cpp:
 	.text       start:0x8005B6F0 end:0x8005F2A0
 	.rodata     start:0x8025C6C8 end:0x8025CEF0
 
-game/predefined_link_conditionals.cpp:
+game/PredefinedLinkConditionals.cpp:
 	.text       start:0x8005F2A0 end:0x800614B8
 	.rodata     start:0x8025CEF0 end:0x8025D470
 
@@ -641,7 +641,7 @@ game/NavNode.cpp:
 	.text       start:0x80076C80 end:0x8007709C
 	.rodata     start:0x80260F24 end:0x80260FB0
 
-game/path.cpp:
+game/BasePath.cpp:
 	.text       start:0x8007709C end:0x800796C4
 	.rodata     start:0x80260FF8 end:0x80261220
 
@@ -674,7 +674,7 @@ game/sounds_tail.cpp:
 	.text       start:0x80080610 end:0x80082434
 	.rodata     start:0x802620B0 end:0x802620B8
 
-game/text_group.cpp:
+game/TextGroups.cpp:
 	.text       start:0x80082434 end:0x80083C48
 
 game/Visibility.cpp:
@@ -772,7 +772,7 @@ game/TextureResourceManager.cpp:
 	.text       start:0x800ACF5C end:0x800AD6C0
 	.rodata     start:0x8026690C end:0x80266910
 
-game/string_group.cpp:
+game/IndexedStringGroup.cpp:
 	.text       start:0x800AD6C0 end:0x800ADB3C
 	.rodata     start:0x80266A14 end:0x80266A18
 
@@ -846,7 +846,7 @@ game/ActorJoystickInfo.cpp:
 	.text       start:0x800D90D4 end:0x800D9174
 	.rodata     start:0x80267F18 end:0x80267F60
 
-game/actor_mode.cpp:
+game/ActorModeDetails.cpp:
 	.text       start:0x800D9174 end:0x800D94D0
 	.rodata     start:0x80267F60 end:0x8026801C
 
@@ -896,7 +896,7 @@ game/Prop.cpp:
 	.text       start:0x800E80A4 end:0x800E8A5C
 	.rodata     start:0x80269264 end:0x80269390
 
-game/region.cpp:
+game/Region.cpp:
 	.text       start:0x800E8A5C end:0x800EBD7C
 	.rodata     start:0x80269390 end:0x80269AB0
 	.bss        start:0x8030A0A0 end:0x8030A0A8
@@ -1235,7 +1235,7 @@ game/ScreenSprite.cpp:
 	.text       start:0x8012F758 end:0x8013031C
 	.rodata     start:0x802702B8 end:0x802702C8
 
-game/random_pick_anim_link.cpp:
+game/AnimLink.cpp:
 	.text       start:0x8013031C end:0x80130958
 	.rodata     start:0x80270340 end:0x80270358
 
@@ -1414,7 +1414,7 @@ game/JinxedLevel.cpp:
 	.rodata     start:0x80273748 end:0x802739F8
 	.data       start:0x802A7910 end:0x802A796C
 
-game/level_entry_tasks.cpp:
+game/LevelEntryTasks.cpp:
 	.text       start:0x801582EC end:0x80158588
 
 game/MascotSavedGame.cpp:

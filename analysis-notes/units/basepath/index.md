@@ -20,3 +20,5 @@ The paths of a level (CPath, CPaths). 0x8007709C-0x800796C4, owns `.rodata` 0x80
 ## Sources
 
 - [History of the suite](../scene_paths_physics_suite/index.md)
+
+The source file was `path.cpp` until 2026-12-26; it is `BasePath.cpp` now.

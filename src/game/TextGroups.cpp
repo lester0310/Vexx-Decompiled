@@ -1,4 +1,5 @@
 // CTextGroup: retail 0x80082434..0x80083C48.
+// INFERRED: the file name, from the class.
 struct XString;
 struct CTextGroupVec;
 struct CTextGroupData;

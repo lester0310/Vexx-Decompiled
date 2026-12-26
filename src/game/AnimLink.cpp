@@ -1,4 +1,5 @@
 // Vexx (GJXP51) - random_pick_anim_link
+// INFERRED: the file name, from the class.
 // Address: 0x8013031C - 0x80130958, 14 functions.
 
 extern "C" {

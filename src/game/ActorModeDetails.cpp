@@ -1,4 +1,5 @@
 // Actor modes, 0x800D9174 - 0x800D94D0.
+// INFERRED: the file name, from the class.
 typedef __SIZE_TYPE__ Size;
 struct GameAllocator {
     virtual void* allocate(Size size);

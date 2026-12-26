@@ -26,3 +26,5 @@ levers: [mps-float, split, real copy assignment, stl-style reverse loop, float l
 
 - `fn_800417F8` sets `tick = 1` on both paths and then tests it. The test is in the retail code (`li r0,1; cmpwi r0,0`);
   the original expression behind it is not known.
+
+The source file was `game_main_loop.cpp` until 2026-12-26; it is `Game.cpp` now.

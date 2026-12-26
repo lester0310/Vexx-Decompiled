@@ -27,3 +27,5 @@ None.
 ## Sources
 
 - [File boundaries](../../sessions/2026-12-21-fog-suite-file-boundaries.md)
+
+The source file was `random_pick_anim_link.cpp` until 2026-12-26; it is `AnimLink.cpp` now.

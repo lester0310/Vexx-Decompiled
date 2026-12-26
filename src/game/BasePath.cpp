@@ -1,4 +1,5 @@
 // Vexx (GJXP51) - the paths of a level
+// INFERRED: the file name, from the class.
 // Range: 0x8007709C - 0x800796C4. Owns .rodata 0x80260FF8 - 0x80261220.
 #include "game/scene_paths_physics_types.hpp"
 

@@ -1,4 +1,5 @@
 // Hash of a name without regard to case, and groups of strings in one block of text (0x800AD6C0-0x800ADB3C).
+// INFERRED: the file name, from the class.
 // Class names and the names of Add and Compact are from the PS2 release; other names are guesses.
 int x_strlen(const char* text) __asm__("x_strlen__FPCc");
 extern "C" char* m_EmptyData__Q25x_std6string;
