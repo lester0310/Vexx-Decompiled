@@ -29,7 +29,7 @@ extern const CActorModeInfo m_ModeTable__Q26Bosses10CMummyBall[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern const float lbl_80281648;
 extern const float lbl_802831A4;  // 0.5
-extern const char lbl_80273FD0[];  // ""
+extern const char MummyBallAtr__13ResourceNames[];  // ""
 extern int lbl_8031EAD8;
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern CGame* _g_JinxedGame;
@@ -81,7 +81,7 @@ extern "C" const CActorModeInfo m_ModeTable__Q26Bosses6CMummy[] = {
 };
 
 inline CMummyBall* CMummy::SpawnBall() {
-    return static_cast<CMummyBall*>(SpawnActor("MummyBall", lbl_80273FD0, 0, 0));
+    return static_cast<CMummyBall*>(SpawnActor("MummyBall", MummyBallAtr__13ResourceNames, 0, 0));
 }
 
 inline void CBaseMummy::SetupBase() {

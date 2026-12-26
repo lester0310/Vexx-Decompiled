@@ -186,8 +186,8 @@ extern int lbl_8030A8B0;  // the time of day chosen in the options
 extern int lbl_8031D00C;
 
 extern const ModeParticleLimits lbl_802739B0[5];
-extern const char lbl_80273E14[];  // "$\\Data\\Actors\\Devices\\AutoSpawnAdministrator\\AutoSpawnAdministrator.atr"
-extern const char lbl_802740C8[];  // "$\\Data\\Actors\\Jinx\\Jinx.atr"
+extern const char AdministratorAtr__13ResourceNames[];  // "$\\Data\\Actors\\Devices\\AutoSpawnAdministrator\\AutoSpawnAdministrator.atr"
+extern const char PlayerAtr__13ResourceNames[];  // "$\\Data\\Actors\\Jinx\\Jinx.atr"
 extern const char lbl_80274118[];  // "$\\Data\\Actors\\Cinema_actors\\Cinema_vexx\\Cinema_vexx.atr"
 }
 
@@ -368,7 +368,7 @@ void Setup__12CJinxedLevelFv(CJinxedLevel* self) {
         if (self->m_deity) color.Set(self->m_deity->color);
         ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(self, color.r, color.g, color.b, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f,
                     vector3(0.0f, 0.0f, 0.0f), 0);
-        CActor* administrator = CreateActor__6CLevelCFPCcPCc(self, "Admin", lbl_80273E14);
+        CActor* administrator = CreateActor__6CLevelCFPCcPCc(self, "Admin", AdministratorAtr__13ResourceNames);
         self->administrator.link(administrator);
         if (!administrator)
             LogWarning__5CGameFPCce(game, "Unable to spawn administrator.");
@@ -425,7 +425,7 @@ void Update__12CJinxedLevelFf(CJinxedLevel* self, float dt) {
 // 0x80157A28: makes sure that the level has a player and a camera.
 void CJinxedLevel__PrepareForPlayerEntry(CJinxedLevel* self) {
     if (!Player__6CLevelCFi(self, 0)) {
-        CActor* player = CreateActor__6CLevelCFPCcPCc(self, "jinx", lbl_802740C8);
+        CActor* player = CreateActor__6CLevelCFPCcPCc(self, "jinx", PlayerAtr__13ResourceNames);
         SpawnActor__6CLevelFP6CActorP6CActor(self, player, 0);
         SetPosition__6CActorFRC7vector3(player, self->entryPosition);
     }

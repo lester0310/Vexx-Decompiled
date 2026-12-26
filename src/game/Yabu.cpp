@@ -74,10 +74,10 @@ extern const CActorModeInfo m_ModeTable__Q26Bosses12CMonsterYabu[];
 extern const CActorModeInfo m_ModeTable__Q26Bosses12CNormalYabu2[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;           // the modes of CCreature
 extern const CActorModeInfoList m_ModeHierarchy__17CBaseShadowWraith;  // the modes of CBaseShadowWraith
-extern const char lbl_80273BF4[];  // "$\Data\History\Game.hst"
-extern const char lbl_80273E5C[];  // the names of actor files
-extern const char lbl_80273EB4[];
-extern const char lbl_80273F64[];
+extern const char GameHistory__13ResourceNames[];  // "$\Data\History\Game.hst"
+extern const char ShadowWraithAtr__13ResourceNames[];  // the names of actor files
+extern const char ShadowWraith2Atr__13ResourceNames[];
+extern const char MonsterYabuFireballAtr__13ResourceNames[];
 extern int lbl_8031EB44;           // a static variable of a header
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern CGame* _g_JinxedGame;
@@ -163,7 +163,7 @@ const unsigned short kYabuFight = 127;  // the item of the file Game.hst that sa
 // Small functions of this file. INFERRED: the names
 inline void SetHistory(unsigned short number, int value) {
     CGame* game = _g_JinxedGame;
-    SetHistoryItem__5CGameFUiiiiiP6CLevel(game, FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, number), value, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(game, FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, GameHistory__13ResourceNames, number), value, 0, 0, 1, 0);
 }
 inline vector3& EditVelocity(CActor* actor) {
     if (!actor->m_physics) actor->AddPhysics();
@@ -557,7 +557,7 @@ int CBaseNormalYabu::SpawnShadowWraiths(const vector3& direction) {
     NormalizeAll(side);
     SetTrackingId(this);
     for (int i = 0; i < 5; i++) {
-        CYabuShadowWraith* wraith = static_cast<CYabuShadowWraith*>(SpawnActor("YabuSpawn", lbl_80273E5C, 0, 0));
+        CYabuShadowWraith* wraith = static_cast<CYabuShadowWraith*>(SpawnActor("YabuSpawn", ShadowWraithAtr__13ResourceNames, 0, 0));
         vector3 away = side;
         away *= (float)i + nearest;
         vector3 position = Position();
@@ -579,7 +579,7 @@ int CBaseNormalYabu::SpawnShadowWraiths(const vector3& direction) {
 void CBaseNormalYabu::SpawnShadowLegion(const vector3& direction) {
     SetTrackingId(this);
     for (int i = 0; i < 20; i++) {
-        CYabuShadowWraith* wraith = static_cast<CYabuShadowWraith*>(SpawnActor("YabuSpawn", lbl_80273EB4, 0, 0));
+        CYabuShadowWraith* wraith = static_cast<CYabuShadowWraith*>(SpawnActor("YabuSpawn", ShadowWraith2Atr__13ResourceNames, 0, 0));
         vector3 position = Position();
         position -= PositionOf(m_pCitadelRegion());
         NormalizeFlat(position);
@@ -1013,7 +1013,7 @@ void CMonsterYabu::HandleHey(CActor& caller, CActor* other, const char* message,
             matrix4 mouth;
             GetHotPoint__6CActorCFiR7matrix4(this, m_mouth, mouth);
             vector3 position = mouth.GetTranslation();
-            CActor* fireball = SpawnActor("Fireball", lbl_80273F64, 0, 0);
+            CActor* fireball = SpawnActor("Fireball", MonsterYabuFireballAtr__13ResourceNames, 0, 0);
             fireball->SetPosition(position);
             static const char* THROW = "throw";
             fireball->HandleCause(6, fireball, THROW);

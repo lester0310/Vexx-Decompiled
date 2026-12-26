@@ -103,9 +103,9 @@ extern const TypeInfo m_dynamic_cast_info__9CCreature;
 extern const TypeInfo m_dynamic_cast_info__13CPlayerObject;
 extern const TypeInfo m_dynamic_cast_info__7CWidget;
 extern const TypeInfo m_dynamic_cast_info__8CGameHUD;
-extern const char lbl_80273DDC[];  // "$\Data\Text\Addendum.txm"
-extern const char lbl_80273DF8[];  // "$\Data\Text\HeartHints.txm"
-extern const char lbl_80274150[];  // "$\Data\Textures\OnscreenGraphics\TimerBar"
+extern const char HeartHintsText__13ResourceNames[];  // "$\Data\Text\Addendum.txm"
+extern const char AddendumText__13ResourceNames[];  // "$\Data\Text\HeartHints.txm"
+extern const char DefaultTimerBackground__13ResourceNames[];  // "$\Data\Textures\OnscreenGraphics\TimerBar"
 extern const char lbl_80289D44[];  // "[Hud]"
 extern const char DefaultTimerSound__13ResourceNames[];
 
@@ -614,7 +614,7 @@ void CSpecialCaseLinkEvent::DeterminePauseMenuHintText(CActor* source, CActor* t
     DetermineNextOrPreviousAvailableWorld__21CSpecialCaseLinkEventCFR6CActori(world, heart);
     int index = CJinxedGame::AbsoluteHeartNumber(world + 1, heart + 1);
     unsigned short number = HeartHints[index].m_number;
-    const CTextGroup* group = game->textGroups->Find(HeartHints[index].m_isAddendum ? lbl_80273DDC : lbl_80273DF8);
+    const CTextGroup* group = game->textGroups->Find(HeartHints[index].m_isAddendum ? HeartHintsText__13ResourceNames : AddendumText__13ResourceNames);
     if (group) {
         widget->m_textId.SetNumber(number);
         widget->m_textId.SetGroupId(group->m_id);
@@ -953,7 +953,7 @@ CActor* CVexxCountdownLinkEvent::StartTimer(CLevel& level, CActor* actor) const 
     float rate = m_countsUp == 0 ? 1.0f : -1.0f;
     const char* picture = m_picture;
     static CSoundInfo defaultSound;
-    if (*picture == 0) picture = lbl_80274150;
+    if (*picture == 0) picture = DefaultTimerBackground__13ResourceNames;
     const CSoundInfo* sound = &m_sound;
     if (sound->m_number < 0) {
         defaultSound.Parse(DefaultTimerSound__13ResourceNames);

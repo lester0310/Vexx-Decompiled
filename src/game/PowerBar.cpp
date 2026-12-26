@@ -65,7 +65,7 @@ extern const char lbl_80275768[] = "Filename not saved in release builds.";
 
 extern CGame* _g_Game;
 extern CJinxedGame* _g_JinxedGame;
-extern const char lbl_80274454[];  // the names of the usual pictures
+extern const char PowerBarSegment__13ResourceNames[];  // the names of the usual pictures
 extern const char lbl_80274488[];
 
 void* __nw__FUi(unsigned int size);
@@ -97,7 +97,7 @@ static inline void ResetPulses(CPowerBar& bar) {
 CPowerBar::CPowerBar(const char* fileName, const char* fillFileName) : CScreenSprite(1), m_fill(0) {
     ResetPulses(*this);
     m_alignment = 4;
-    if (fileName == 0) fileName = lbl_80274454;
+    if (fileName == 0) fileName = PowerBarSegment__13ResourceNames;
     CScreenSprite::Load(0, fileName);
     m_index = 0;
 

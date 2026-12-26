@@ -73,8 +73,8 @@ extern const char lbl_8027D734[] = "MinigameShadowVexx";
 extern RefereeGame* _g_Game;
 extern RefereeGame* _g_JinxedGame;
 extern const char* m_EmptyData__Q25x_std6string;
-extern const char lbl_80273C84[];  // the file of the history items of the mini games
-extern const char lbl_80273BF4[];  // the file of the history items of the game
+extern const char MinigameHistory__13ResourceNames[];  // the file of the history items of the mini games
+extern const char GameHistory__13ResourceNames[];  // the file of the history items of the game
 extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
 extern int lbl_8031E774;
 
@@ -259,7 +259,7 @@ void CMiniGameReferee::Setup() {
     if (!m_arena)
         LogWarning__5CGameFPCce(_g_Game, "Arena did not have bounding region.");
 
-    int shadows = 3 - History(lbl_80273C84, 21);
+    int shadows = 3 - History(MinigameHistory__13ResourceNames, 21);
     int i;
     for (i = 0; i < shadows; i++) {
         HandleCause(6, this, "SpawnShadowVexx");
@@ -308,7 +308,7 @@ void CMiniGameReferee::Setup() {
 // 0x8019D450 (396 bytes)
 void CMiniGameReferee::Begin() {
     static int IdLookupTbl[] = {0, 1, 2, 3};
-    SetHistory(lbl_80273BF4, 128, 1);
+    SetHistory(GameHistory__13ResourceNames, 128, 1);
     CActor::Begin();
     SetState(m_states.m_first[0]);
     int i;
@@ -574,8 +574,8 @@ void CMiniGameReferee::RenderTextOverActor(CActor* actor, const char* text) {
 // 0x8019E1FC (256 bytes): counts the rounds.
 CState* CPlayState::Update(float, CStateMachine* machine) {
     if (IsRoundOver(RefereeOf(machine->m_level))) {
-        int rounds = History(lbl_80273C84, 21) + 1;
-        SetHistory(lbl_80273C84, 21, rounds);
+        int rounds = History(MinigameHistory__13ResourceNames, 21) + 1;
+        SetHistory(MinigameHistory__13ResourceNames, 21, rounds);
         return machine->m_states.m_first[1];
     }
     return 0;
@@ -591,7 +591,7 @@ void CRoundOverState::Setup(CStateMachine* machine) {
     CActor* best = referee->m_best;
     referee->m_shadow->SetRendered(0);
     if (worst == referee->m_vexx) {
-        SetHistory(lbl_80273C84, 21, 0);
+        SetHistory(MinigameHistory__13ResourceNames, 21, 0);
         referee->HandleCause(6, referee, PLAYER_LOST_CAUSE_NAME);
     }
     if (best == referee->m_vexx) {
@@ -599,12 +599,12 @@ void CRoundOverState::Setup(CStateMachine* machine) {
         if (IsRoundOver(referee) && referee->m_playerCount <= 2)
             isLastRound = 1;
         if (isLastRound)
-            SetHistory(lbl_80273C84, 28, 1);
+            SetHistory(MinigameHistory__13ResourceNames, 28, 1);
         else
-            SetHistory(lbl_80273C84, 29, 1);
+            SetHistory(MinigameHistory__13ResourceNames, 29, 1);
     } else {
         if (!IsDead(referee->m_vexx))
-            SetHistory(lbl_80273C84, 29, 1);
+            SetHistory(MinigameHistory__13ResourceNames, 29, 1);
     }
     int count = referee->m_playerCount;
     for (int i = 0; i < count; i++) {
@@ -629,11 +629,11 @@ CState* CRoundOverState::Update(float, CStateMachine* machine) {
     if (!referee->m_isNextRound)
         return 0;
     if (best && best == referee->m_vexx) {
-        if (History(lbl_80273C84, 21) == 3) {
+        if (History(MinigameHistory__13ResourceNames, 21) == 3) {
             FoundActor heart;
             FirstActorByName__10CActorTreeCFPCc(&heart, referee->m_level->m_actors, "wraithheart");
             heart.m_actor->SetActive(1);
-            SetHistory(lbl_80273C84, 21, 0);
+            SetHistory(MinigameHistory__13ResourceNames, 21, 0);
             return referee->m_states.m_first[2];
         }
         referee->m_resetsHistory = 0;
@@ -663,7 +663,7 @@ CLastState::~CLastState() {}
 
 // 0x8019E768 (156 bytes)
 CMiniGameReferee::~CMiniGameReferee() {
-    SetHistory(lbl_80273BF4, 128, 0);
+    SetHistory(GameHistory__13ResourceNames, 128, 0);
     if (m_resetsHistory) {
         m_resetsHistory = 0;
         CMiniGameReferee::ResetHistoryToStartOfGame();
@@ -809,7 +809,7 @@ int CMiniGameReferee::AttackModeToAttackStrLevel(const CPlayerObject* player) co
 }
 
 // 0x8019EE80 (96 bytes)
-void CMiniGameReferee::ResetHistoryToStartOfGame() const { SetHistory(lbl_80273C84, 21, 0); }
+void CMiniGameReferee::ResetHistoryToStartOfGame() const { SetHistory(MinigameHistory__13ResourceNames, 21, 0); }
 
 // Constants that other files read, or that only functions removed by the linker used. INFERRED: the type of the last two.
 extern "C" {

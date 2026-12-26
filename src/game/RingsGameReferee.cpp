@@ -46,7 +46,7 @@ extern const char lbl_8027D9B8[] = "";
 
 extern RingGame* _g_JinxedGame;
 extern const char* m_EmptyData__Q25x_std6string;
-extern const char lbl_80273C84[];   // the file of the history items of the mini games
+extern const char MinigameHistory__13ResourceNames[];   // the file of the history items of the mini games
 extern const float lbl_8027D730;    // 3 seconds, until a player comes back. It belongs to Referee.cpp.
 extern int lbl_8031E77C;
 
@@ -105,10 +105,10 @@ CRingsGameReferee::CRingsGameReferee() : CMiniGameReferee(3) {
     m_ringSpeed = 2.5f;
     m_ringSpeedRange = 3.0f;
     m_hole = 0;
-    SetHistory(lbl_80273C84, 30, 0);
-    SetHistory(lbl_80273C84, 31, 0);
-    SetHistory(lbl_80273C84, 32, 0);
-    SetHistory(lbl_80273C84, 33, 0);
+    SetHistory(MinigameHistory__13ResourceNames, 30, 0);
+    SetHistory(MinigameHistory__13ResourceNames, 31, 0);
+    SetHistory(MinigameHistory__13ResourceNames, 32, 0);
+    SetHistory(MinigameHistory__13ResourceNames, 33, 0);
     m_spawnTime = 0.0f;
     m_ringCount = 0;
     m_ringsAreGone = 0;
@@ -201,7 +201,7 @@ void CRingsGameReferee::Update(float time) {
                 fn_8019EAC8(player);
                 fn_8019EC60(player);
                 int rings = fn_8019ECF0(player);
-                SetHistory(lbl_80273C84, number + 30, rings);
+                SetHistory(MinigameHistory__13ResourceNames, number + 30, rings);
             }
         } else {
             m_timeOut[number] = -1.0f;
@@ -486,7 +486,7 @@ void CRingsGameReferee::HandleRingCollision(CPlayerObject* player, CActor* ring)
     fn_8019ED04(player, 1);
     --m_ringCount;
     int rings = fn_8019ECF0(player);
-    SetHistory(lbl_80273C84, number + 30, rings);
+    SetHistory(MinigameHistory__13ResourceNames, number + 30, rings);
     ring->End();
 }
 
@@ -510,7 +510,7 @@ void CRingsGameReferee::PlayerLosesRings(CPlayerObject* player, int count) {
     int number = player->m_playerIndex;
     fn_8019ED04(player, -count);
     int rings = fn_8019ECF0(player);
-    SetHistory(lbl_80273C84, number + 30, rings);
+    SetHistory(MinigameHistory__13ResourceNames, number + 30, rings);
     for (int i = 0; i < count; i++)
         SpawnRing(player);
 }
@@ -528,7 +528,7 @@ void* CRingsGameReferee::SpawnAI() const { return __ct__Q28MiniGame12CRingsGameA
 // 0x801A04C4 (100 bytes)
 void CRingsGameReferee::ResetHistoryToStartOfGame() const {
     CMiniGameReferee::ResetHistoryToStartOfGame();
-    SetHistory(lbl_80273C84, 12, 3);
+    SetHistory(MinigameHistory__13ResourceNames, 12, 3);
 }
 
 // 0x801A0528 (60 bytes)

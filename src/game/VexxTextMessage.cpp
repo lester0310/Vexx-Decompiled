@@ -103,8 +103,8 @@ extern int lbl_80320858;                // the box on the screen: top
 extern int lbl_8032085C;                // left
 extern int lbl_80320860;                // bottom
 extern int lbl_80320864;                // right
-extern const char lbl_80274928[];       // the name of the Astani font
-extern const char lbl_80274948[];       // the name of the English font
+extern const char AstaranFont__13ResourceNames[];       // the name of the Astani font
+extern const char DefaultFont__13ResourceNames[];       // the name of the English font
 
 int fn_801555B4(CGame* game);           // 1 while the level selection is on the screen
 void ENG_GetResolution__FRiRi(int& width, int& height);
@@ -170,8 +170,8 @@ CTextMessageHandler::CTextMessageHandler() {
     CFonts* fonts = _g_Game->m_fonts;
     m_MaximumTextWidth = m_width;
     m_MaximumTextHeight = m_height;
-    m_AstaniFontId = fonts->Add(lbl_80274928);
-    m_EnglishFontId = _g_Game->m_fonts->Add(lbl_80274948);
+    m_AstaniFontId = fonts->Add(AstaranFont__13ResourceNames);
+    m_EnglishFontId = _g_Game->m_fonts->Add(DefaultFont__13ResourceNames);
 }
 
 // 0x801A0D74 (188 bytes)
@@ -215,8 +215,8 @@ void CTextMessageHandler::Reset() {
     CFonts* fonts = _g_Game->m_fonts;
     m_MaximumTextWidth = m_width;
     m_MaximumTextHeight = m_height;
-    m_AstaniFontId = fonts->Add(lbl_80274928);
-    m_EnglishFontId = _g_Game->m_fonts->Add(lbl_80274948);
+    m_AstaniFontId = fonts->Add(AstaranFont__13ResourceNames);
+    m_EnglishFontId = _g_Game->m_fonts->Add(DefaultFont__13ResourceNames);
 }
 
 // 0x801A0F64 (196 bytes)

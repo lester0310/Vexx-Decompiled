@@ -31,9 +31,9 @@ public:
 extern "C" {
 extern CGame* _g_Game;
 extern CJinxedGame* const _g_JinxedGame;
-extern const char lbl_80274928[];  // the name of the Astani font
-extern const char lbl_80273DF8[];  // the names of two text groups
-extern const char lbl_80273DDC[];
+extern const char AstaranFont__13ResourceNames[];  // the name of the Astani font
+extern const char AddendumText__13ResourceNames[];  // the names of two text groups
+extern const char HeartHintsText__13ResourceNames[];
 void* __nw__FUi(unsigned int size);
 void LogWarning__5CGameFPCce(CGame*, const char* format, ...);
 const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
@@ -80,9 +80,9 @@ inline CActor* CAstaniTranslatingText::Make(const char* name, const char*, const
 inline CAstaniTranslatingText::CAstaniTranslatingText(const char* name) : CWidget(name, 0, 0) {
     CJinxedGame* game = _g_JinxedGame;
     m_shownText.reserve(300);
-    m_astaniFont = game->m_fonts->FindFontId(lbl_80274928);
-    m_textGroup = game->m_textGroups->Find(lbl_80273DF8);
-    m_astaniGroup = game->m_textGroups->Find(lbl_80273DDC);
+    m_astaniFont = game->m_fonts->FindFontId(AstaranFont__13ResourceNames);
+    m_textGroup = game->m_textGroups->Find(AddendumText__13ResourceNames);
+    m_astaniGroup = game->m_textGroups->Find(HeartHintsText__13ResourceNames);
     m_progress = 1.0f;
 }
 

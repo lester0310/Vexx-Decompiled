@@ -115,20 +115,8 @@ extern const char lbl_80260880[] = "LVNO";
 extern const char lbl_80260888[] = "LHVO";
 extern const float lbl_80260890 = 2.0f;
 extern const float lbl_80260894 = 1.0f;
-extern const unsigned int lbl_80260898 = 0x0000001E;
-extern const unsigned int lbl_8026089C = 0x0000001C;
-extern const unsigned int lbl_802608A0 = 0x00000016;
-extern const unsigned int lbl_802608A4 = 0x00000014;
-extern const unsigned int lbl_802608A8 = 0x0000001A;
-extern const unsigned int lbl_802608AC = 0x00000018;
-extern const unsigned int lbl_802608B0 = 0x00000012;
-extern const unsigned int lbl_802608B4 = 0x00000010;
-extern const unsigned int lbl_802608B8 = 0x0000000E;
-extern const unsigned int lbl_802608BC = 0x0000000C;
-extern const unsigned int lbl_802608C0 = 0x00000006;
-extern const unsigned int lbl_802608C4 = 0x00000004;
-extern const unsigned int lbl_802608C8 = 0x0000000A;
-extern const unsigned int lbl_802608CC = 0x00000008;
-extern const unsigned int lbl_802608D0 = 0x00000002;
+extern const unsigned int lbl_80260898[] = {
+    30, 28, 22, 20, 26, 24, 18, 16, 14, 12, 6, 4, 10, 8, 2
+};
 extern const float lbl_802608D4 = 0.0f;
 }

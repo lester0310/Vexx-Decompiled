@@ -11,7 +11,7 @@ extern const void* const lbl_802D01E0[];  // CDialogBackground
 extern const void* const __vt__6CWings[];  // CWings
 extern const CActor::dynamic_cast_info_type lbl_802A7E20;  // CDialogBackground
 extern const char lbl_80287224[];
-extern const char lbl_80274374[];
+extern const char DialogBox__13ResourceNames[];
 
 extern float lbl_80287204, lbl_80287208;
 extern float lbl_8028720C, lbl_80287210;
@@ -72,7 +72,7 @@ extern "C" CDialogBackground* DialogBackground__17CDialogBackgroundFR6CLevel(CLe
     FirstActorByName__10CActorTreeCFPCc(&found, ActorTreeOf(&level), name);
     CActor* actor = found;
     if (!actor) {
-        actor = __ct__17CDialogBackgroundFPCcPCcPCc(static_cast<CDialogBackground*>(operator new(664)), name, 0, lbl_80274374);
+        actor = __ct__17CDialogBackgroundFPCcPCcPCc(static_cast<CDialogBackground*>(operator new(664)), name, 0, DialogBox__13ResourceNames);
         level.SpawnActor(actor, 0);
     }
     return AsDialogBackground(actor);

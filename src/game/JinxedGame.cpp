@@ -282,20 +282,20 @@ void CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(CMascotSavedGame*);
 GameAllocatorBackend* MakeGameAllocator();
 void TestGameAllocator();
 
-extern const char lbl_80273BF4[];  // "$\\Data\\History\\Game.hst"
-extern const char lbl_80273C0C[];  // "$\\Data\\History\\Options.hst"
-extern const char lbl_80273C28[];  // "$\\Data\\History\\FrontEnd.hst"
-extern const char lbl_80273C64[];  // "$\\Data\\History\\MemoryUnit.hst"
-extern const char lbl_80273D4C[];  // "$\\Data\\History\\Cheat.hst"
-extern const char lbl_80273D68[];  // "$\\Data\\History\\Inventory.hst"
-extern const char lbl_80273DA8[];  // "$\\Data\\History\\Hearts.hst"
-extern const char lbl_80274878[];  // "$\\Data\\Levels\\frontend\\MemoryCard\\Begin\\Begin.atr"
-extern const char lbl_802748AC[];  // "$\\Data\\Levels\\frontend\\pause_screen\\pause_screen.atr"
-extern const char lbl_802748E4[];  // "$\\Data\\Levels\\Frontend\\ReconnectController\\ReconnectController.atr"
-extern const char lbl_80274948[];  // "$\\Data\\Fonts\\Jinx24font.fnt"
-extern const char lbl_80274180[];  // the textures and the mesh of the creature shadow
-extern const char lbl_802741B0[];
-extern const char lbl_802741E0[];
+extern const char GameHistory__13ResourceNames[];  // "$\\Data\\History\\Game.hst"
+extern const char OptionsHistory__13ResourceNames[];  // "$\\Data\\History\\Options.hst"
+extern const char FrontEndHistory__13ResourceNames[];  // "$\\Data\\History\\FrontEnd.hst"
+extern const char MemoryUnitHistory__13ResourceNames[];  // "$\\Data\\History\\MemoryUnit.hst"
+extern const char CheatHistory__13ResourceNames[];  // "$\\Data\\History\\Cheat.hst"
+extern const char InventoryHistory__13ResourceNames[];  // "$\\Data\\History\\Inventory.hst"
+extern const char HeartHistory__13ResourceNames[];  // "$\\Data\\History\\Hearts.hst"
+extern const char StartupLevelName__13ResourceNames[];  // "$\\Data\\Levels\\frontend\\MemoryCard\\Begin\\Begin.atr"
+extern const char PauseLevelName__13ResourceNames[];  // "$\\Data\\Levels\\frontend\\pause_screen\\pause_screen.atr"
+extern const char ControllerLevelName__13ResourceNames[];  // "$\\Data\\Levels\\Frontend\\ReconnectController\\ReconnectController.atr"
+extern const char DefaultFont__13ResourceNames[];  // "$\\Data\\Fonts\\Jinx24font.fnt"
+extern const char CircleShadow__13ResourceNames[];  // the textures and the mesh of the creature shadow
+extern const char SquareShadow__13ResourceNames[];
+extern const char CreatureShadow__13ResourceNames[];
 extern const char* lbl_802A79B8[3];
 extern const char* lbl_802A79C4[3];
 
@@ -378,8 +378,8 @@ extern const char lbl_80272DE8[] = "***** Heap report requested, but not support
 const char* lbl_802A78D8 = "supertree%d.tre";
 CJinxedGame* _g_JinxedGame = 0;
 CLoadingScreen* lbl_802A78E0 = 0;
-const char* m_ShadowBitmapFileNames__11CJinxedGame[2] = {lbl_80274180, lbl_802741B0};  // shadow textures
-const char* m_ShadowMeshFileNames__11CJinxedGame[2] = {lbl_802741E0, 0};             // shadow meshes
+const char* m_ShadowBitmapFileNames__11CJinxedGame[2] = {CircleShadow__13ResourceNames, SquareShadow__13ResourceNames};  // shadow textures
+const char* m_ShadowMeshFileNames__11CJinxedGame[2] = {CreatureShadow__13ResourceNames, 0};             // shadow meshes
 int g_LastSavedGameIndex = 0;                                        // the save slot used last
 extern const char* SAVE_GAME_NAME_STRING;
 extern const char* lbl_802A78FC;
@@ -430,15 +430,15 @@ static inline CHistory* FindHistory(const char* name) {
     return history;
 }
 static inline CHistory* GameHistory(CJinxedGame* self) {
-    if (!self->gameHistory) self->gameHistory = FindHistory(lbl_80273BF4);
+    if (!self->gameHistory) self->gameHistory = FindHistory(GameHistory__13ResourceNames);
     return self->gameHistory;
 }
 static inline CHistory* HeartHistory(CJinxedGame* self) {
-    if (!self->heartHistory) self->heartHistory = FindHistory(lbl_80273DA8);
+    if (!self->heartHistory) self->heartHistory = FindHistory(HeartHistory__13ResourceNames);
     return self->heartHistory;
 }
 static inline CHistory* FrontEndHistory(CJinxedGame* self) {
-    if (!self->frontEndHistory) self->frontEndHistory = FindHistory(lbl_80273C28);
+    if (!self->frontEndHistory) self->frontEndHistory = FindHistory(FrontEndHistory__13ResourceNames);
     return self->frontEndHistory;
 }
 static inline CLevel* TopLevel(x_std::vector<CLevel*>& levels) {
@@ -625,7 +625,7 @@ int CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(CJinxedGame* sel
             if (_g_Game->controllers->WasConnected(i) && !connected) {
                 CLevelCreationInfo info;
                 if (self->frontEndHistory->Item(6).value != 1) {
-                    info.file = lbl_802748AC;
+                    info.file = PauseLevelName__13ResourceNames;
                     CSoundManager__PauseAll(self->sounds);
                     info.dead = 1;
                     info.allowOthers = 0;
@@ -685,7 +685,7 @@ void CJinxedGame__AssignMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data)
         if (IsBetween(digit, '0', '3')) {
             int slot = digit - '0';
             data.slot = slot;
-            SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 10), data.slot, 0, 0, 1, 0);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, MemoryUnitHistory__13ResourceNames, 10), data.slot, 0, 0, 1, 0);
             g_LastSavedGameIndex = slot;
         } else {
             data.slot = g_LastSavedGameIndex;
@@ -721,7 +721,7 @@ const char* HeartString_2425 = "Hearts:";  // comes before the number of hearts 
 void HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
     if (data.file.compare(0, x_strlen(SAVE_GAME_NAME_STRING), SAVE_GAME_NAME_STRING) == 0) {
         ProcessSavedGameBuffer__16CMascotSavedGameFv(self->savedGame);
-        SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 10), g_LastSavedGameIndex, 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, MemoryUnitHistory__13ResourceNames, 10), g_LastSavedGameIndex, 0, 0, 1, 0);
         int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
         SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, g_LastSavedGameIndex, hearts);
     } else {
@@ -763,7 +763,7 @@ void HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData(CJinxed
             for (int i = 0; i < data.fileCount; ++i) {
                 int exists = 0;
                 if (data.files[i].exists) exists = 1;
-                SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, lbl_80273C64, i + 2), exists, 0, 0, 1, 0);
+                SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, MemoryUnitHistory__13ResourceNames, i + 2), exists, 0, 0, 1, 0);
                 if (!exists) {
                     SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, -1);
                 } else if (CurrentMode() != 2) {
@@ -778,10 +778,10 @@ void HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData(CJinxed
                 }
             }
         }
-        SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, lbl_80273C64, 11), data.hasFiles, 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, MemoryUnitHistory__13ResourceNames, 11), data.hasFiles, 0, 0, 1, 0);
     }
     if (CurrentMode() == 4) data.freeBlocks = 72;
-    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, lbl_80273C64, 13), data.freeBlocks, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, MemoryUnitHistory__13ResourceNames, 13), data.freeBlocks, 0, 0, 1, 0);
 }
 
 // 0x8015530C: CJinxedGame::UpdateLoadingScreen
@@ -818,7 +818,7 @@ void HandleChangeInConnectedControllers__11CJinxedGameFUiUi(CJinxedGame* self, u
                         self->frontEndHistory->Item(7).Set(1);
                         SetHistoryItem__5CGameFUiiiiiP6CLevel(self, self->frontEndHistory->ItemId(15), i, 0, 0, 1, 0);
                         CLevelCreationInfo info;
-                        info.file = lbl_802748E4;
+                        info.file = ControllerLevelName__13ResourceNames;
                         info.dead = 1;
                         info.allowOthers = 0;
                         info.showLoading = 0;
@@ -850,11 +850,11 @@ const char* ReplacementFont__11CJinxedGameCFPCcPc(CJinxedGame*, const char* name
     static const char* turok = "turokfont_regular.fnt";
     static const int turokLength = x_strlen(turok);
     if (EndsWith(name, length, proportional, proportionalLength)) {
-        name = lbl_80274948;
+        name = DefaultFont__13ResourceNames;
     } else if (EndsWith(name, length, onScreen, onScreenLength)) {
-        name = lbl_80274948;
+        name = DefaultFont__13ResourceNames;
     } else if (EndsWith(name, length, turok, turokLength)) {
-        name = lbl_80274948;
+        name = DefaultFont__13ResourceNames;
     }
     return name;
 }
@@ -951,7 +951,7 @@ void fn_80155D18(int initialize, int priority) {
 }
 
 // 0x80155E54: CJinxedGame::StartupLevelFileName
-const char* StartupLevelFileName__11CJinxedGameCFv() { return lbl_80274878; }
+const char* StartupLevelFileName__11CJinxedGameCFv() { return StartupLevelName__13ResourceNames; }
 
 // 0x80155E60
 void MakeGame() {
@@ -1061,13 +1061,13 @@ CHistory* GameHistory__11CJinxedGameCFv(CJinxedGame* self) { return GameHistory(
 
 // 0x801563F4: CJinxedGame::CheatHistory
 CHistory* CheatHistory__11CJinxedGameCFv(CJinxedGame* self) {
-    if (!self->cheatHistory) self->cheatHistory = FindHistory(lbl_80273D4C);
+    if (!self->cheatHistory) self->cheatHistory = FindHistory(CheatHistory__13ResourceNames);
     return self->cheatHistory;
 }
 
 // 0x8015646C: CJinxedGame::InventoryHistory
 CHistory* InventoryHistory__11CJinxedGameCFv(CJinxedGame* self) {
-    if (!self->inventoryHistory) self->inventoryHistory = FindHistory(lbl_80273D68);
+    if (!self->inventoryHistory) self->inventoryHistory = FindHistory(InventoryHistory__13ResourceNames);
     return self->inventoryHistory;
 }
 
@@ -1076,7 +1076,7 @@ CHistory* HeartHistory__11CJinxedGameCFv(CJinxedGame* self) { return HeartHistor
 
 // 0x8015655C: CJinxedGame::OptionsHistory
 CHistory* OptionsHistory__11CJinxedGameCFv(CJinxedGame* self) {
-    if (!self->optionsHistory) self->optionsHistory = FindHistory(lbl_80273C0C);
+    if (!self->optionsHistory) self->optionsHistory = FindHistory(OptionsHistory__13ResourceNames);
     return self->optionsHistory;
 }
 
@@ -1173,7 +1173,7 @@ void HandleCheckFileExistComplete__11CJinxedGameFR15CMemoryUnitData() {}
 
 // 0x80156AEC: CJinxedGame::SetSaveGamesHeartsChecked
 void SetSaveGamesHeartsChecked__11CJinxedGameFv(CJinxedGame*) {
-    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 19), 1, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, MemoryUnitHistory__13ResourceNames, 19), 1, 0, 0, 1, 0);
 }
 
 // 0x80156B54: CJinxedGame::ShadowMaterial

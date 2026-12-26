@@ -147,7 +147,7 @@ extern CDebugFlags lbl_8030A908;
 extern const TypeInfo m_dynamic_cast_info__9CCreature;
 extern const vector3 ArbitraryHorizontalUnitVector __asm__("ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_");  // the direction when there is no other one
 extern int lbl_8031D0C8;  // INFERRED: of a static object that many files have
-extern const char lbl_802740E4[];  // the picture of the fire ball
+extern const char VexxFireBallAtr__13ResourceNames[];  // the picture of the fire ball
 
 unsigned char NonCollidingFaceFlags__15CollisionOctreev();
 void SetNonCollidingFaceFlags__15CollisionOctreeUc(unsigned char flags);
@@ -843,7 +843,7 @@ void CVexxFireBallMode::LaunchFireBall() {
         space.SetActors(*level, 32);
         SubspaceActors& actors = space.m_actors;
         Search(m_search, actors);
-        CActor* fireball = CreateActor__6CLevelCFPCcPCc(level, "Fireball", lbl_802740E4);
+        CActor* fireball = CreateActor__6CLevelCFPCcPCc(level, "Fireball", VexxFireBallAtr__13ResourceNames);
         if (fireball) {
             const vector3& forward = m_player->ForwardInWorld();
             const vector3& right = m_player->RightwardInWorld();

@@ -1462,6 +1462,9 @@ game/JinxedLevel.cpp:
 	.rodata     start:0x80273748 end:0x802739F8
 	.data       start:0x802A7910 end:0x802A796C
 
+game/ResourceNames.cpp:
+	.rodata     start:0x80273B5C end:0x80274DA4
+
 game/LevelEntryTasks.cpp:
 	.text       start:0x801582EC end:0x80158588
 

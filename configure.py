@@ -694,6 +694,7 @@ config.libs = [
             Object(Matching, "game/JinxedLevel.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/LevelEntryTasks.cpp"),
             Object(Matching, "game/MascotSavedGame.cpp"),
+            Object(Matching, "game/ResourceNames.cpp"),
             Object(Matching, "game/jinxed_world_actor.cpp"),
             Object(Matching, "game/VexxAllocator.cpp"),
             Object(Matching, "game/allocator_end.cpp"),

@@ -32,7 +32,7 @@ extern const CActorModeInfo m_ModeTable__Q26Bosses6CSumo2[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern const float lbl_80281F48;
 extern const float lbl_802831A4;  // 0.5
-extern const char lbl_80273BF4[];  // "$\Data\History\Game.hst"
+extern const char GameHistory__13ResourceNames[];  // "$\Data\History\Game.hst"
 extern int lbl_8031EAF8;
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern CGame* _g_JinxedGame;
@@ -64,7 +64,7 @@ enum {
 const unsigned int kNoActions = 0, kAllActions = 0x7FFFFFFF;
 
 inline unsigned int HistoryItem(CGame* game, unsigned short number) {
-    return FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, number);
+    return FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, GameHistory__13ResourceNames, number);
 }
 inline int History(unsigned short number) {
     CGame* game = _g_JinxedGame;

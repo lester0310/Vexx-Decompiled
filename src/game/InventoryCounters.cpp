@@ -38,9 +38,9 @@ extern const char lbl_80275408[] = "Filename not saved in release builds.";
 
 extern CGame* _g_Game;
 extern CJinxedGame* _g_JinxedGame;
-extern const char lbl_802742DC[];  // the names of the pictures
-extern const char lbl_80274310[];
-extern const char lbl_80274340[];
+extern const char RedShardCounter__13ResourceNames[];  // the names of the pictures
+extern const char RedSoulJarCounter__13ResourceNames[];
+extern const char HeartCounter__13ResourceNames[];
 
 float x_cos__Ff(float);
 int x_sprintf__FPcPCce(char*, const char*, ...);
@@ -243,7 +243,7 @@ inline void CInventoryCounter::fn_8015CDF4(int isNow) {
 
 inline void CInventoryCounter::fn_8015CE28() { unknown136 = 1; }
 
-inline CShardCounter::CShardCounter() : CInventoryCounter(lbl_802742DC) {
+inline CShardCounter::CShardCounter() : CInventoryCounter(RedShardCounter__13ResourceNames) {
     m_shownPlace.Set(0.28f, 0.14f);
     CScreenSprite::SetPosition(m_shownPlace.x, m_shownPlace.y);
     m_hiddenPlace.Set(m_shownPlace.x, -0.2f);
@@ -255,7 +255,7 @@ inline int CShardCounter::ValueToShow() { return _g_JinxedGame->fn_8015676C(); }
 
 inline void CShardCounter::Render() { CInventoryCounter::Render(); }
 
-inline CFragmentCounter::CFragmentCounter() : CInventoryCounter(lbl_80274310) {
+inline CFragmentCounter::CFragmentCounter() : CInventoryCounter(RedSoulJarCounter__13ResourceNames) {
     m_shownPlace.Set(0.12f + 0.08f, 0.14f);
     CScreenSprite::SetPosition(m_shownPlace.x, m_shownPlace.y);
     m_hiddenPlace.Set(m_shownPlace.x, -0.2f);
@@ -267,7 +267,7 @@ inline int CFragmentCounter::ValueToShow() { return _g_JinxedGame->fn_8015678C()
 
 inline void CFragmentCounter::Render() { CInventoryCounter::Render(); }
 
-inline CHeartCounter::CHeartCounter() : CInventoryCounter(lbl_80274340) {
+inline CHeartCounter::CHeartCounter() : CInventoryCounter(HeartCounter__13ResourceNames) {
     m_shownPlace.Set(0.12f, 0.14f);
     CScreenSprite::SetPosition(m_shownPlace.x, m_shownPlace.y);
     m_hiddenPlace.Set(m_shownPlace.x, -0.2f);

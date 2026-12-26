@@ -40,8 +40,8 @@ extern const char lbl_80273B10[];  // "game%d"
 extern const char lbl_80273B18[];  // "MemU."
 extern const float lbl_80273B20;   // 0.0
 extern const float lbl_80273B58;   // 0.0
-extern const char lbl_80273C0C[];  // "$\\Data\\History\\Options.hst"
-extern const char lbl_80273C64[];  // "$\\Data\\History\\MemoryUnit.hst"
+extern const char OptionsHistory__13ResourceNames[];  // "$\\Data\\History\\Options.hst"
+extern const char MemoryUnitHistory__13ResourceNames[];  // "$\\Data\\History\\MemoryUnit.hst"
 extern int lbl_8031D014;
 
 void SaveHistory__16CMascotSavedGameFv(CMascotSavedGame*);
@@ -100,7 +100,7 @@ void LoadHistory__16CMascotSavedGameFv(CMascotSavedGame* self) {
         int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self);
         SetTotalHeartsCollected__11CJinxedGameFi(_g_JinxedGame, hearts);
         for (int slot = 0; slot < 4; slot++)
-            SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20), self->slotHearts[slot], 0, 0, 1, 0);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, MemoryUnitHistory__13ResourceNames, slot + 20), self->slotHearts[slot], 0, 0, 1, 0);
     }
 }
 
@@ -189,13 +189,13 @@ void __dt__16CMascotSavedGameFv(CMascotSavedGame* self, int flags) {
 // 0x80158D24 (164 bytes): CMascotSavedGame::FillOptionsSaveBuffer
 void FillOptionsSaveBuffer__16CMascotSavedGameFv(CMascotSavedGame* self) {
     x_memset__FPvii(self->options, 0, 2048);
-    CHistory* history = Find__10CHistoriesCFPCc(_g_Game->histories, lbl_80273C0C);
+    CHistory* history = Find__10CHistoriesCFPCc(_g_Game->histories, OptionsHistory__13ResourceNames);
     for (int i = 0; i < history->NumberOfItems(); i++) self->options[i] = history->values[i].value;
 }
 
 // 0x80158DC8 (176 bytes): CMascotSavedGame::ProcessOptionsSaveBuffer
 int ProcessOptionsSaveBuffer__16CMascotSavedGameFv(CMascotSavedGame* self) {
-    CHistory* history = Find__10CHistoriesCFPCc(_g_Game->histories, lbl_80273C0C);
+    CHistory* history = Find__10CHistoriesCFPCc(_g_Game->histories, OptionsHistory__13ResourceNames);
     for (int i = 0; i < history->NumberOfItems(); i++) {
         if (i != 5) {
             CHistoryValue& item = history->values[i];
@@ -261,7 +261,7 @@ void CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(CMascotSavedGame* s
     bool requested = false;
     self->checkedSlot++;
     while (self->checkedSlot <= 3 && !requested) {
-        if (HistoryItemValue__5CGameFUi(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, self->checkedSlot + 2))) {
+        if (HistoryItemValue__5CGameFUi(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, MemoryUnitHistory__13ResourceNames, self->checkedSlot + 2))) {
             CMascotSavedGame__RequestLoadForSavedGame(self, self->checkedSlot);
             requested = true;
         } else {
@@ -278,11 +278,11 @@ void CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(CMascotSavedGame* s
 // 0x801590EC (128 bytes): CMascotSavedGame::SetSaveGamesHeartsCollected
 void SetSaveGamesHeartsCollected__16CMascotSavedGameFii(CMascotSavedGame* self, int slot, int hearts) {
     self->slotHearts[slot] = hearts;
-    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20), hearts, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, MemoryUnitHistory__13ResourceNames, slot + 20), hearts, 0, 0, 1, 0);
 }
 
 // 0x8015916C (88 bytes): CMascotSavedGame::GetSaveGamesHeartsCollected
 int CMascotSavedGame__GetSaveGamesHeartsCollected(CMascotSavedGame*, int slot) {
-    return HistoryItemValue__5CGameFUi(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20));
+    return HistoryItemValue__5CGameFUi(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, MemoryUnitHistory__13ResourceNames, slot + 20));
 }
 }

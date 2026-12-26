@@ -17,7 +17,7 @@ extern const char lbl_80275524[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80275540[] = "Filename not saved in release builds.";
 
 extern CGame* _g_Game;
-extern const char lbl_802742A8[];  // the name of the usual picture
+extern const char LetterBoxPane__13ResourceNames[];  // the name of the usual picture
 float x_cos__Ff(float);
 }
 
@@ -25,7 +25,7 @@ float x_cos__Ff(float);
 // 0x8015D128 (316 bytes)
 CLetterBoxBars::CLetterBoxBars(const char* fileName) : CScreenSprite(1) {
     if (fileName == 0 || fileName[0] == 0)
-        fileName = lbl_802742A8;
+        fileName = LetterBoxPane__13ResourceNames;
     vector2& size = m_size;
     m_alignment = 0;
     CScreenSprite::SetScale(1.0f, 1.0f);

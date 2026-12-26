@@ -65,7 +65,7 @@ extern "C" {
 extern const CProperty m_MemberProperties__10CVexxDeity[];
 extern const char lbl_80274FA0[];  // "gdfi": a colour
 extern const char lbl_80274FA8[];  // "version": the cause that writes the kind of the video signal into the history
-extern const char lbl_80273C28[];
+extern const char FrontEndHistory__13ResourceNames[];
 extern CGame* _g_Game;
 extern char lbl_802A79E8;
 extern const char __vt__10CVexxDeity[];
@@ -81,7 +81,7 @@ void __ct__6CDeityFPCcPCc(CVexxDeity* self);
 void fn_80159BE0(void* self, int cause, void* sender, const char* text) {
     if (cause == 6) {
         if (text != 0 && x_stricmp__FPCcT0(text, lbl_80274FA8) == 0) {
-            int item = FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->m_histories, lbl_80273C28, 9);
+            int item = FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->m_histories, FrontEndHistory__13ResourceNames, 9);
             if (VideoSignal__9CHostInfoCFv(_g_Game->m_host) == 0) {
                 SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, item, 0, 0, 0, 1, 0);
             } else if (_g_Game->m_host->m_signal == 4) {

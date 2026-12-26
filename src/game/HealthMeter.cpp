@@ -68,8 +68,8 @@ extern "C" const float lbl_80275220[] = {3.0f};  // INFERRED: a named constant; 
 extern "C" {
 extern CGame* _g_Game;
 extern CJinxedGame* _g_JinxedGame;
-extern const char lbl_802743A4[];  // the names of the pictures
-extern const char lbl_802743E0[];
+extern const char HealthMeterFrame__13ResourceNames[];  // the names of the pictures
+extern const char HealthMeterGem__13ResourceNames[];
 extern const char lbl_80274420[];
 
 void* __nw__FUi(unsigned int size);
@@ -152,12 +152,12 @@ static inline void Replace(CScreenSprite*& sprite, CScreenSprite* other) {
 
 // 0x8015AE28 (320 bytes)
 void CHealthMeter::LoadTextures() {
-    Load(0, lbl_802743A4);
+    Load(0, HealthMeterFrame__13ResourceNames);
     m_index = 0;
 
     Replace(m_wedge, new CScreenSprite(1));
     m_wedge->m_alignment = 4;
-    m_wedge->Load(0, lbl_802743E0);
+    m_wedge->Load(0, HealthMeterGem__13ResourceNames);
     m_wedge->m_index = 0;
 
     Replace(m_marker, new CScreenSprite(1));

@@ -139,7 +139,7 @@ int GrabTest__12CShimmyProbeFv(void* probe);
 void* FindHistoryItem__10CHistoriesCFPCcUs(const void* histories, const char* name, unsigned short id);
 void CDebugI_PrintToScreen_802269B0(const void* color, const char* format, float x, float y, ...);
 extern PlayerModeDataStruct lbl_8031D470[194];
-extern const char lbl_80273BF4[];
+extern const char GameHistory__13ResourceNames[];
 void GetHotPoint__6CActorCFiR7matrix4(const void* actor, int number, matrix4& matrix);
 void push_back__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FRCQ213CPlayerObject18PendingButtonPress(void* presses, const PendingButtonPress& press);
 void fn_802519C4(void* presses, PendingButtonPress* press);  // erases one
@@ -768,10 +768,10 @@ void CPlayerObject::Setup() {
     m_privateSettings |= 0xA000;
     AddPublicSetting(static_cast<PublicSettingType>(0x80000));
     m_trackingY = m_position.y + 0.5f;
-    m_livesItem = reinterpret_cast<int>(FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 1));
-    m_healthItem = reinterpret_cast<int>(FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 2));
-    unknown1464 = reinterpret_cast<int>(FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 130));
-    unknown2804 = reinterpret_cast<int>(FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 66));
+    m_livesItem = reinterpret_cast<int>(FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, GameHistory__13ResourceNames, 1));
+    m_healthItem = reinterpret_cast<int>(FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, GameHistory__13ResourceNames, 2));
+    unknown1464 = reinterpret_cast<int>(FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, GameHistory__13ResourceNames, 130));
+    unknown2804 = reinterpret_cast<int>(FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, GameHistory__13ResourceNames, 66));
     if (!(Flags__6CLevelCFv(m_level) & 16)) {
         m_carryPoint = FindIndex__10CHotPointsCFPCc(m_typeInfo->m_hotPoints, "CarryingObject");
     }
@@ -7910,7 +7910,7 @@ void CPlayerObject::ManageInhibitedState(float elapsed) {
         CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "Inhib. Break : %6.3f", 10.0f, 320.0f, m_inhibitorBreakValue);
         CGame* game = _g_JinxedGame;
         CDebugI_PrintToScreen_802269B0(lbl_80309C0C, "Inhib. Scale : %d", 10.0f, 350.0f,
-                                       HistoryItemValue__5CGameFUi(game, (int)FindHistoryItem__10CHistoriesCFPCcUs(game->histories, lbl_80273BF4, 66)));
+                                       HistoryItemValue__5CGameFUi(game, (int)FindHistoryItem__10CHistoriesCFPCcUs(game->histories, GameHistory__13ResourceNames, 66)));
     } else {
         if (m_wasInhibited) {
             SetMeter(this, -10);
@@ -9533,7 +9533,7 @@ int CPlayerObject::GetRandomIdleTwitchAnimMode() {
 
     if (selected != 0) {
         CJinxedGame* game = _g_JinxedGame;
-        int item = (int)FindHistoryItem__10CHistoriesCFPCcUs(game->histories, lbl_80273BF4, 52);
+        int item = (int)FindHistoryItem__10CHistoriesCFPCcUs(game->histories, GameHistory__13ResourceNames, 52);
         switch (HistoryItemValue__5CGameFUi(game, item)) {
         case 1: result = 0xB2; break;
         case 2: result = 0xB3; break;
