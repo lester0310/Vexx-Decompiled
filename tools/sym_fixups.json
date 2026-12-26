@@ -12981,44 +12981,6 @@
    "ctor"
   ]
  ],
- "behaviours.o": [
-  [
-   "_._13BehaviourList",
-   "__dt__Q25x_std56vector<P10CBehaviour,Q25x_std24allocator<P10CBehaviour>>Fv"
-  ],
-  [
-   "__11CBehaviours",
-   "__ct__11CBehavioursFv"
-  ],
-  [
-   "_._11CBehaviours",
-   "__dt__11CBehavioursFv"
-  ],
-  [
-   "Add__11CBehavioursP10CBehaviour",
-   "CBehaviours::Add"
-  ],
-  [
-   "Clear__11CBehaviours",
-   "Clear__11CBehavioursFv"
-  ],
-  [
-   "Update__11CBehavioursf",
-   "Update__11CBehavioursFf"
-  ],
-  [
-   "push_back__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FRCP10CBehaviour",
-   "push_back__Q25x_std56vector<P10CBehaviour,Q25x_std24allocator<P10CBehaviour>>FRCP10CBehaviour"
-  ],
-  [
-   "__ct__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FRCQ25x_std24allocator_P10CBehaviour_",
-   "__ct__Q25x_std56vector<P10CBehaviour,Q25x_std24allocator<P10CBehaviour>>FRCQ25x_std24allocator<P10CBehaviour>"
-  ],
-  [
-   "pop_back__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__Fv",
-   "pop_back__Q25x_std56vector<P10CBehaviour,Q25x_std24allocator<P10CBehaviour>>Fv"
-  ]
- ],
  "inventory.o": [
   [
    "_._8ItemList",
@@ -13055,40 +13017,6 @@
   [
    "__ct__Q25x_std62vector_14CInventoryItem_Q25x_std27allocator_14CInventoryItem__FRCQ25x_std27allocator_14CInventoryItem_",
    "__ct__Q25x_std62vector<14CInventoryItem,Q25x_std27allocator<14CInventoryItem>>FRCQ25x_std27allocator<14CInventoryItem>"
-  ]
- ],
- "behaviour.o": [
-  [
-   "__10CBehaviourP6CActori",
-   "__ct__10CBehaviourFP6CActori"
-  ],
-  [
-   "_._10CBehaviour",
-   "__dt__10CBehaviourFv"
-  ],
-  [
-   "Start__10CBehaviour",
-   "Start__10CBehaviourFv"
-  ],
-  [
-   "Stop__10CBehaviour",
-   "Stop__10CBehaviourFv"
-  ],
-  [
-   "End__10CBehaviour",
-   "End__10CBehaviourFv"
-  ],
-  [
-   "ParseProperty__10CBehaviourR15CTextFileParser",
-   "ParseProperty__10CBehaviourFR15CTextFileParser"
-  ],
-  [
-   "Update__10CBehaviourf",
-   "Update__10CBehaviourFf"
-  ],
-  [
-   "_vt.10CBehaviour",
-   "__vt__10CBehaviour"
   ]
  ],
  "counters.o": [
@@ -43163,71 +43091,71 @@
  "GameEvents.o": [
   [
    "_._15CVexxLevelEvent",
-   "fn_80250378"
+   "__dt__15CVexxLevelEventFv"
   ],
   [
    "_._17CCommandLinkEvent",
-   "fn_80250314"
+   "__dt__17CCommandLinkEventFv"
   ],
   [
    "_._28CLinkEventToCheckSavedHearts",
-   "fn_802502D0"
+   "__dt__28CLinkEventToCheckSavedHeartsFv"
   ],
   [
    "_._28CSpawnOnLevelReloadLinkEvent",
-   "fn_8025026C"
+   "__dt__28CSpawnOnLevelReloadLinkEventFv"
   ],
   [
    "_._23CLinkEventXBOXDashboard",
-   "fn_80250228"
+   "__dt__23CLinkEventXBOXDashboardFv"
   ],
   [
    "_._13CHudLinkEvent",
-   "fn_802501C4"
+   "__dt__13CHudLinkEventFv"
   ],
   [
    "_._21CRespawnGameLinkEvent",
-   "fn_80250148"
+   "__dt__21CRespawnGameLinkEventFv"
   ],
   [
    "_._22CVexxFeaturesLinkEvent",
-   "fn_80250088"
+   "__dt__22CVexxFeaturesLinkEventFv"
   ],
   [
    "_._24CVexxConstraintLinkEvent",
-   "fn_80250044"
+   "__dt__24CVexxConstraintLinkEventFv"
   ],
   [
    "_._23CVexxCountdownLinkEvent",
-   "fn_802500CC"
+   "__dt__23CVexxCountdownLinkEventFv"
   ],
   [
    "_._19CVexxTimerLinkEvent",
-   "fn_80250000"
+   "__dt__19CVexxTimerLinkEventFv"
   ],
   [
    "_._21CSpecialCaseLinkEvent",
-   "fn_8024FFBC"
+   "__dt__21CSpecialCaseLinkEventFv"
   ],
   [
    "_._26CJinxNotificationLinkEvent",
-   "fn_8024FF78"
+   "__dt__26CJinxNotificationLinkEventFv"
   ],
   [
    "_._33CLinkEventToLockoutJinxAirControl",
-   "fn_8024FF34"
+   "__dt__33CLinkEventToLockoutJinxAirControlFv"
   ],
   [
    "_._30CLinkEventToDisplayJinxMessage",
-   "fn_8024FED0"
+   "__dt__30CLinkEventToDisplayJinxMessageFv"
   ],
   [
    "_._28CLinkEventToApplyJinxImpulse",
-   "fn_8024FE8C"
+   "__dt__28CLinkEventToApplyJinxImpulseFv"
   ],
   [
    "_._33CLinkEventToApplyJinxAttackDamage",
-   "fn_8024FE48"
+   "__dt__33CLinkEventToApplyJinxAttackDamageFv"
   ],
   [
    "DismissCounters__8CGameHUDi",
@@ -44436,6 +44364,76 @@
   [
    "SetSounds__9CParticleP7CSounds",
    "SetSounds__9CParticleFP7CSounds"
+  ]
+ ],
+ "Behaviour.o": [
+  [
+   "__10CBehaviourP6CActori",
+   "__ct__10CBehaviourFP6CActori"
+  ],
+  [
+   "_._10CBehaviour",
+   "__dt__10CBehaviourFv"
+  ],
+  [
+   "Start__10CBehaviour",
+   "Start__10CBehaviourFv"
+  ],
+  [
+   "Stop__10CBehaviour",
+   "Stop__10CBehaviourFv"
+  ],
+  [
+   "End__10CBehaviour",
+   "End__10CBehaviourFv"
+  ],
+  [
+   "ParseProperty__10CBehaviourR15CTextFileParser",
+   "ParseProperty__10CBehaviourFR15CTextFileParser"
+  ],
+  [
+   "Update__10CBehaviourf",
+   "Update__10CBehaviourFf"
+  ],
+  [
+   "_vt.10CBehaviour",
+   "__vt__10CBehaviour"
+  ],
+  [
+   "_._13BehaviourList",
+   "__dt__Q25x_std56vector<P10CBehaviour,Q25x_std24allocator<P10CBehaviour>>Fv"
+  ],
+  [
+   "__11CBehaviours",
+   "__ct__11CBehavioursFv"
+  ],
+  [
+   "_._11CBehaviours",
+   "__dt__11CBehavioursFv"
+  ],
+  [
+   "Add__11CBehavioursP10CBehaviour",
+   "CBehaviours::Add"
+  ],
+  [
+   "Clear__11CBehaviours",
+   "Clear__11CBehavioursFv"
+  ],
+  [
+   "Update__11CBehavioursf",
+   "Update__11CBehavioursFf"
+  ],
+  [
+   "push_back__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FRCP10CBehaviour",
+   "push_back__Q25x_std56vector<P10CBehaviour,Q25x_std24allocator<P10CBehaviour>>FRCP10CBehaviour"
+  ],
+  [
+   "__ct__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FRCQ25x_std24allocator_P10CBehaviour_",
+   "__ct__Q25x_std56vector<P10CBehaviour,Q25x_std24allocator<P10CBehaviour>>FRCQ25x_std24allocator<P10CBehaviour>"
+  ],
+  [
+   "pop_back__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__Fv",
+   "pop_back__Q25x_std56vector<P10CBehaviour,Q25x_std24allocator<P10CBehaviour>>Fv"
   ]
  ]
 }

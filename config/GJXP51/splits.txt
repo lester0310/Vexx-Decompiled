@@ -1227,11 +1227,9 @@ game/auto_spin.cpp:
 	.text       start:0x800FFA00 end:0x80100604
 	.rodata     start:0x8026B9F4 end:0x8026BA5C
 
-game/behaviour.cpp:
-	.text       start:0x80100604 end:0x801006BC
-
-game/behaviours.cpp:
-	.text       start:0x801006BC end:0x801008C4
+game/Behaviour.cpp:
+	.text       start:0x80100604 end:0x801008C4
+	.rodata     start:0x8026BAA8 end:0x8026BAAC
 
 game/bounce_behaviour.cpp:
 	.text       start:0x801008C4 end:0x8010163C
