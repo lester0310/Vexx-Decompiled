@@ -12,3 +12,8 @@
     knows `(char*)name + n` but not `(char*)object->name + n`. As a method the rule fires. About 20 typed forms tried; the best are 1496/1499 (`Vec3& last = m_hands[hand]` before the call) and
     **exact** with an unused `const Vec3& before = m_hands[hand];` before the call. That would be a new exception (a value that nothing reads) and needs approval.
   - 0x802877C8 (-0.05 and 0.05) has no reader. INFERRED: of code that left nothing else behind.
+- 2026-12-25 (later): the `char-view` rule of `lint_fakes.py` sees byte views through a member now, `(char*)object->name + n`, so this file has one blocking finding.
+  The coordinating session measured 22 more typed forms (best 1496/1499) and approved the unused reference for `ClimbingArmIKResolve` alone. **Not in the source yet:** the row in `AGENTS.md`
+  waits for the project owner.
+  Other places that the rule found (12 in 9 files, all in matching units): `actor_tree` 125, `aux_defragging_memory_manager` 177, `collision_octree` 111 and 133, `defragging_memory_manager` 154,
+  `enemies_creature_movement` 27 and 78, `enemies_creature_turning` 66, `fn_80161c30` 24, `platform_gc_dvd_subsystem_suite` 224 and 394.

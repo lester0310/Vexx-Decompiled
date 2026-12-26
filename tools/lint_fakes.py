@@ -70,7 +70,7 @@ RULES = [
      re.compile(r"\(\s*[\w\s]+\*+\s*\)\s*\(\s*[\w.\->]+\s*\)?\s*[+-]\s*(0x[0-9A-Fa-f]+|\d+)"),
      "pointer built from base + byte offset: use the struct member"),
     ("char-view", True,
-     re.compile(r"\(\s*(unsigned\s+|signed\s+)?char\s*\*\s*\)\s*&?\s*[A-Za-z_]\w*\s*[+\[]"),
+     re.compile(r"\(\s*(unsigned\s+|signed\s+)?char\s*\*\s*\)\s*&?\s*[A-Za-z_]\w*(?:\s*(?:->|\.)\s*[A-Za-z_]\w*)*\s*[+\[]"),
      "byte view of an object: use its fields (except file or allocator headers)"),
     ("placeholder-name", False,
      re.compile(r"\b(arg\d+|unk(_\w*|\d\w*)?|var(_\w*|\d+)|field_0x\w+|temp\d*|tmp\d*|t\d+|sp[0-9A-F]{2,}|pad\w*)\b"),

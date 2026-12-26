@@ -40,6 +40,13 @@ class CodeWarriorAsmGates(unittest.TestCase):
         self.assertFalse(rule.search('extern int x __asm__("lbl_80000000");'))
         self.assertFalse(rule.search('extern int x asm("lbl_80000000");'))
 
+    def test_byte_view_through_a_member(self):
+        rule = next(r for r in lint_fakes.RULES if r[0] == "char-view")[2]
+        for text in ("(char*)self + 8", "(char*)self->m_hands + offset", "(char *)&object.place + 4", "(unsigned char*)a->b.c[2]"):
+            self.assertTrue(rule.search(text), text)
+        for text in ("(char*)self->m_text;", "(char*)object->name, 4", "(char*)Get(self) + 8"):
+            self.assertFalse(rule.search(text), text)
+
     def test_lint_flags_volatile_locals_but_not_file_scope_variables(self):
         rule = next(r for r in lint_fakes.RULES if r[0] == "volatile-local")[2]
         self.assertTrue(rule.search("void f() {\n    volatile int copy = x;\n}"))
