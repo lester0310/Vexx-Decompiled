@@ -135,7 +135,7 @@ void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int number, matrix4&);
 void SetCounter__6CActorFii(CActor*, int counter, int value);
 void SetHideTime__6CActorFf(CActor*, float time);
 void TakeLinksFrom__6CActorFR6CActor(CActor*, CActor&);
-void fn_801CF6F0(CCreature*, const CCreature*);
+void GetLeashAndPatrolPropertiesFrom__9CCreatureFRC9CCreature(CCreature*, const CCreature*);
 CGenerator* fn_801CF880(const CCreature*);
 void fn_801CE08C(CCreature*, const vector3& place);
 void fn_80198170(CPlayerObject*);  // TwitchIdleAnimsOn. INFERRED: the name
@@ -1115,7 +1115,7 @@ void CRespawnGameLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
         if (!isDead || lives != 0) {
             if (respawned) {
                 respawned->m_copyNumber = creature->m_copyNumber + (isDead != 0);
-                fn_801CF6F0(respawned, creature);
+                GetLeashAndPatrolPropertiesFrom__9CCreatureFRC9CCreature(respawned, creature);
                 respawned->SetPosition(creature->m_startPosition);
                 respawned->SetRotations(StartAngles(creature));
                 CGenerator* generator = fn_801CF880(creature);

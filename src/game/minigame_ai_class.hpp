@@ -71,7 +71,7 @@ extern int lbl_8031ED30;
 MiniGame::CRingsGameReferee* aiGetMinigame(const MiniGame::CJinxedMiniGameAI*) __asm__("sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef");
 void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("fn_802524F0");
 void ClearSteps(VectorOf<CBaseVexxAI::CStep>*) __asm__("fn_8024EC04");
-int fn_80198354(CActor*);
+int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(CActor*);
 int x_rand2__Fii(int low, int high);
 }
 

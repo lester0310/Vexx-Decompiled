@@ -38,7 +38,7 @@ extern const float lbl_8027D58C;  // 1e-25: the shortest vector with a direction
 extern ActorRef m_pYabu__Q26Bosses12CNormalYabu1;
 float x_1oversqrt__Ff(float);
 void fn_801936B4(CPlayerObject*, CActor* ai);  // sets m_miniGameAI
-int fn_80198354(CPlayerObject*);               // is its mode one of 38 to 40?
+int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(CPlayerObject*);               // is its mode one of 38 to 40?
 int GetClosestNode__8CNavDataCFRC7vector3(CNavData*, const vector3&);
 CNavNode* CNavData_GetNode(CNavData*, int);
 const vector3& CNavNode_Position(const CNavNode*);
@@ -471,7 +471,7 @@ void CVexxYabuCinemaAI::Update(float time) {
             End();
         }
     } else if (!HasAnySteps(m_steps) && !IsDead(player) && ModeOf(player) != 30) {
-        if (fn_80198354(player)) {
+        if (IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(player)) {
             fn_802524F0(&m_steps, CStep(0, 0.25f));
         } else {
             static const float reach = Square(0.2f);

@@ -186,7 +186,7 @@ void Render__13CAlphaManagerFRC7matrix4(AlphaManager* self, const MatrixData& vi
 }
 
 // 0x800F3FD4 CAlphaManager::AddMatrix
-int fn_800F3FD4(AlphaState* self, const MatrixData& matrix) {
+int RegisterMatrixForUse__13CAlphaManagerFPC7matrix4(AlphaState* self, const MatrixData& matrix) {
     int index = self->matrixCount;
     if (index > 255) return 0;
     self->matrices[index] = matrix;

@@ -401,20 +401,20 @@ void* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(DefragMana
     defrag_merge_a(self, defrag_begin(self->list));
     return self;
 }
-extern void* fn_8012CA80(void*, void*);
+extern void* ConvertToNode__24CDefraggingMemoryManagerCFUi(void*, void*);
 extern DefragIter fn_8012CA90_sret(void*, void*, ...) __asm__("ConvertToIterator__24CDefraggingMemoryManagerFUi");
 
 // 0x8012C9C0 (192 bytes): FreeMemory__24CDefraggingMemoryManagerFUi — free a block in defragging memory
 // manager, subtract its size from self+60, zero its fields, and coalesce.
 void FreeMemory__24CDefraggingMemoryManagerFUi(void* self, void* handle) {
-    DefragBlockInfo* blk = (DefragBlockInfo*)fn_8012CA80(self, handle);
+    DefragBlockInfo* blk = (DefragBlockInfo*)ConvertToNode__24CDefraggingMemoryManagerCFUi(self, handle);
     *(unsigned int*)((char*)self + 60) -= blk->size;
     *blk = DefragBlockInfo(blk->size, blk->ptr, 0, 0, 0, 0);
     fn_8012C6D0_sret(self, fn_8012CA90_sret(self, handle));
 }
 
-// 0x8012CA80 (8 bytes): fn_8012CA80 — mr r3, r4: returns the second argument
-void* fn_8012CA80(void* first, void* second) {
+// 0x8012CA80 (8 bytes): ConvertToNode__24CDefraggingMemoryManagerCFUi — mr r3, r4: returns the second argument
+void* ConvertToNode__24CDefraggingMemoryManagerCFUi(void* first, void* second) {
     return second;
 }
 

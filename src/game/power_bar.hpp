@@ -28,7 +28,7 @@ public:
     void fn_8015E98C(const char* text, const CCamera* camera, float scaleX, float scaleY, float x, float y, float alpha);
     void fn_8015ECD8(float time);   // moves the gains
     void fn_8015EDB0(int amount);   // adds a gain
-    void fn_8015EE2C(float time);   // hides the bars for a time; below 0 for ever
+    void Dismiss(float time);   // hides the bars for a time; below 0 for ever
 
     vector2 m_hiddenPlace;   // 80
     vector2 m_shownPlace;    // 88

@@ -428,8 +428,8 @@ void CLevel_UpdateIncrementalLoad(CLevel*);
 void fn_80050F94(CLevel*, CActor*);          // CLevel::DoNotUpdateActor
 void UpdateSounds__6CLevelFf(CLevel*, float);            // CLevel::UpdateSounds
 void UpdateNavigationData__6CLevelFf(CLevel*, float);            // CLevel::UpdateNavigationData
-void fn_80051078(CLevel*, float);            // CLevel::UpdateFog
-void fn_8005109C(CLevel*, float);            // CLevel::UpdatePerformanceGroups
+void UpdateFog__6CLevelFf(CLevel*, float);            // CLevel::UpdateFog
+void UpdatePerformanceGroups__6CLevelFf(CLevel*, float);            // CLevel::UpdatePerformanceGroups
 void UpdateClock__6CLevelFf(CLevel*, float);            // CLevel::UpdateClock
 void fn_80051134(CLevel*);                   // CLevel::CleanUp
 void CLevel_BeginDeferredRender(CLevel*);
@@ -1589,11 +1589,11 @@ void Update__6CLevelFf(CLevel* level, float seconds) {
     level->m_time += levelSeconds;
     UpdateClock__6CLevelFf(level, levelSeconds);
     ListUpdatingActors__6CLevelCFv(level, timeKinds);
-    fn_8005109C(level, levelSeconds);
+    UpdatePerformanceGroups__6CLevelFf(level, levelSeconds);
     UpdateExpensiveTasks__6CLevelFf(level, levelSeconds);
     CParticleContainer_Update(level->m_particles);
     UpdateNavigationData__6CLevelFf(level, seconds);
-    fn_80051078(level, seconds);
+    UpdateFog__6CLevelFf(level, seconds);
     UpdateSounds__6CLevelFf(level, seconds);
     CLevel_UpdateIncrementalLoad(level);
     ++level->m_frame;

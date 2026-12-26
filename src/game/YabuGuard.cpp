@@ -91,9 +91,9 @@ int CYabuGuard::TargetIsWithinAttackRange(float factor) const {
 void CYabuGuard::EnterEvadeMode() {
     CCreature* player = Player(this);
     StartCountdown(m_times.m_evade.Pick());
-    m_enemy.fn_801D3518(player);
-    m_turnTarget.fn_801D3518(player);
-    m_moveTarget.fn_801D3518(0);
+    m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(player);
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(player);
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     m_increaseScale = 1.0f;
 }
 
@@ -311,7 +311,7 @@ void CYabuGuard::AdvanceFlankMode(float) {
         else
             EnterReturnOrNextBestMode();
     } else {
-        m_enemy.fn_801D3518(Player(this));
+        m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
         FlankTarget();
     }
 }
@@ -326,7 +326,7 @@ void CYabuGuard::EnterRecoverMode() {
 void CYabuGuard::AdvanceRecoverMode(float time) {
     CTarget* turnTarget = &m_turnTarget;
     CCreature::AdvanceRecoverMode(time);
-    turnTarget->fn_801D3518(Player(this));
+    turnTarget->Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801E4058 (68 bytes)
@@ -339,7 +339,7 @@ void CYabuGuard::ExitRecoverMode() {
 // 0x801E409C (112 bytes)
 void CYabuGuard::AdvanceIdleMode(float time) {
     if (fn_801C7760() > 0.0f)
-        m_turnTarget.fn_801D3518(Player(this));
+        m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
     CCreature::AdvanceIdleMode(time);
 }
 

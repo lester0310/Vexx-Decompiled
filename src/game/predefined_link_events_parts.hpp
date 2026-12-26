@@ -21,9 +21,9 @@ public:
 class CGameControllers {
 public:
     int FindController();  // the retail name has an argument, but the caller does not set it
-    void SetUsed(int number, int isUsed) __asm__("fn_800447DC");        // INFERRED: the names of these three
-    void Disable(int number, int isDisabled) __asm__("fn_80044830");
-    void Enable(int number, int isEnabled) __asm__("fn_80044868");
+    void SetUsed(int number, int isUsed) __asm__("SetUsed__16CGameControllersFQ212CPs2Joystick6Numberi");        // INFERRED: the names of these three
+    void Disable(int number, int isDisabled) __asm__("Disable__16CGameControllersFQ212CPs2Joystick6Numberi");
+    void Enable(int number, int isEnabled) __asm__("Enable__16CGameControllersFQ212CPs2Joystick6Numberi");
     void SetAllUsed();
     void SetAllNotUsed();
     void EnableAll();

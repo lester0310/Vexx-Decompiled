@@ -30,7 +30,7 @@ AnimTimer* GetNext__9CAnimLinkFv(AnimTimer* link);
 float x_sin__Ff(float);
 float x_fmod__Fff(float, float);
 int x_rand__Fv();
-void fn_800FA144(AnimTimer* self);
+void Clear__10CAnimTimerFv(AnimTimer* self);
 
 // 0x800F9D24 CAnimTimer::GetFrame
 float GetFrame__10CAnimTimerCFf(const AnimTimer* self, float seconds) {
@@ -115,7 +115,7 @@ AnimTimer* __ct__10CAnimTimerFRC10CAnimTimer(AnimTimer* self, const AnimTimer* o
 // 0x800FA078 CAnimTimer::~CAnimTimer
 void __dt__10CAnimTimerFv(AnimTimer* self, int flags) {
     self->methods = __vt__10CAnimTimer;
-    fn_800FA144(self);
+    Clear__10CAnimTimerFv(self);
     __dt__14CAnimLinkTokenFv(self, 0);
     if (flags & 1) __dl__19CGameClassAllocatorPv(self);
 }
@@ -139,7 +139,7 @@ void Init__10CAnimTimerFv(AnimTimer* self) {
 }
 
 // 0x800FA144 CAnimTimer::Clear
-void fn_800FA144(AnimTimer* self) {
+void Clear__10CAnimTimerFv(AnimTimer* self) {
     self->rate = 0.0f;
     self->field14 = 0.0f;
     self->frameCount = 0;

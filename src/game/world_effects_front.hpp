@@ -1345,7 +1345,7 @@ int DeferredAllocMatrices__16CMaterialManagerFi(MaterialManagerBase*, int);
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MaterialManagerBase*, const void*, int);
 void DeferredEnd__16CMaterialManagerFv(MaterialManagerBase*);
 void fn_801FF7B8(MaterialManagerBase*, const WorldMatrix&, WorldMatrix&);
-int fn_800F3FD4(void*, const WorldMatrix&);
+int RegisterMatrixForUse__13CAlphaManagerFPC7matrix4(void*, const WorldMatrix&);
 void AddAlphaTris__13CAlphaManagerFP8AlphaTriiiif(void*, void*, int, int, int, float);
 void fn_802088D4(const WorldMatrix&, Vector3&, Vector3&);
 int BBoxInView__4viewFRC7vector3RC7vector3(const void*, const Vector3&, const Vector3&);

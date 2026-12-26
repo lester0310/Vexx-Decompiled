@@ -63,11 +63,11 @@ public:
     virtual void InitShadowRenderTarget();
     virtual void ReleaseShadowRenderTarget();
     virtual void SetShadowRenderTarget();
-    virtual void fn_8021877C();  // the render target from before
+    virtual void ResetShadowRenderTarget();  // the render target from before
     virtual void GarnerZBounds(CActor* actor);
-    virtual void fn_802187AC();
+    virtual void BeginRenderMode();
 
-    int IsActive() const;  // fn_80218690. INFERRED: the name
+    int IsCollectingShadows() const;
     void SetShadowLightSourcePosition(vector3 light);
 };
 extern const char lbl_8028ABF8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -415,12 +415,12 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
             self->GarnerZBounds(player);
             _g_pMaterialManager->Render(1, 1);
             self->ResetRenderToTexture();
-            self->fn_8021877C();
+            self->ResetShadowRenderTarget();
             ENG_SetActiveView__FRC4view(&saved);
             SetPosition__6CActorFRC7vector3(camera, self->cameraPosition);
             camera->world = self->cameraView;
             ENG_SetActiveView__FRC4view(&camera->View());
-            self->fn_802187AC();
+            self->BeginRenderMode();
         } else {
             self->empty = 1;
         }
@@ -459,7 +459,7 @@ void CShadowManager::ResetRenderToTexture() {
     SetZLimits__4viewff(camera, nearest, farthest);
 }
 
-int CShadowManager::IsActive() const { return isActive; }
+int CShadowManager::IsCollectingShadows() const { return isActive; }
 
 // 0x80218698
 void CShadowManager::InitShadowRenderTarget() {
@@ -481,13 +481,13 @@ void CShadowManager::SetShadowRenderTarget() {
     ENG_SetRenderTarget__FP8x_bitmap(bitmap);
 }
 
-void CShadowManager::fn_8021877C() { ENG_SetRenderTarget__FP8x_bitmap(lastTarget); }
+void CShadowManager::ResetShadowRenderTarget() { ENG_SetRenderTarget__FP8x_bitmap(lastTarget); }
 
 int CShadowManager::WasVisible(CMesh*, CActor*) { return 1; }
 
 void CShadowManager::GarnerZBounds(CActor*) {}
 
-void CShadowManager::fn_802187AC() { ENG_BeginRenderMode__Fv(); }
+void CShadowManager::BeginRenderMode() { ENG_BeginRenderMode__Fv(); }
 
 // 0x802187CC
 void CShadowManager::SetShadowLightSourcePosition(vector3 light) {

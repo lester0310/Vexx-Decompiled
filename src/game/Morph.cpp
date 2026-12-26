@@ -322,7 +322,7 @@ void CMorphStream::Evaluate(CMorphTable& table, const CMorphTargetsBase& targets
 }
 
 // 0x800FCBC4 (32 bytes): the cache calls it for a block that it does not have
-extern "C" void fn_800FCBC4(void* stream, unsigned int block, CacheManager* manager, LoadedBlocks* blocks) {
+extern "C" void CacheMissCallback__5MorphFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(void* stream, unsigned int block, CacheManager* manager, LoadedBlocks* blocks) {
     static_cast<Morph::CMorphStream*>(stream)->UncompressedCacheMiss(block, *manager, *blocks);
 }
 
@@ -340,7 +340,7 @@ float* CMorphStream::GetUncompressedFrame(int frame) const {
     int block = frame / m_framesPerBlock;
     frame -= block * m_framesPerBlock;
     char* data = GetUncompressedData__Q221UncompressedAnimation6CCacheCFUiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPv(
-        lbl_802A6348, GetCacheID(), block, fn_800FCBC4, const_cast<CMorphStream*>(this));
+        lbl_802A6348, GetCacheID(), block, CacheMissCallback__5MorphFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo, const_cast<CMorphStream*>(this));
     return reinterpret_cast<float*>(data) + frame * m_count;
 }
 

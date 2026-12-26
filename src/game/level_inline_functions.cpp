@@ -116,7 +116,7 @@ void SetFocus__6CLevelFiP6CActori(CLevel* self, int camera, CActor* actor, int n
     }
 }
 
-void fn_80052464() {}
+void UpdateLevelLoad__6CLevelFv() {}
 
 void SetUpdated__6CLevelFi(CLevel* self, int value) { self->m_isUpdated = value; }
 void CLevel_SetPendingReload(CLevel* self, int value) { self->m_isReloadPending = value; }

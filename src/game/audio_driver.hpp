@@ -40,7 +40,7 @@ char* PlatformReadFile__FPCc(const char*);                                      
 int fn_8014D410(int);
 void fn_8014D598(void*, AAAIOP_ReadReply*, unsigned int, unsigned int, int);  // a blocking read
 int fn_8014D714(void*, AAAIOP_ReadReply*, int);                           // is the read done?
-int fn_8014D77C(AudioInstance*);
+int PlatformIsThereHWRoom__FP13AudioInstance(AudioInstance*);
 int fn_8014D7AC(ItemObject*, const void*, int);
 void fn_8014D7B4(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short);
 int fn_8014D7B8(AudioInstance*, const void*, int);
@@ -985,7 +985,7 @@ public:
     void CallBack_Resumed(AudioInstance* instance);
     void SetFileName(const char* name);
     void DebugValidateObject(void* object);
-    int ReserveStreamBuffers(int count);
+    int InitializePS2Treefile(char* path);
     int SpeakerConfig(int configuration, bool headphones);
     void SetSpeakers(int configuration);
     int IsNOTPrecacheCandidate(int id);

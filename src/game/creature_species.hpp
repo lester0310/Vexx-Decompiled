@@ -710,7 +710,7 @@ public:
     inline int PlayerNode() const;
     void ApproachPlayer(float time);
     void JumpAtPlayer(float time);
-    void fn_801D96C4();
+    void Navigate();
     void Patrol();
     void ChasePlayer(float time);
     void TurnTowardsPos(float x, float z);

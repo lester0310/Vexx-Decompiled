@@ -46,7 +46,7 @@ public:
     int Generate();
     void StartCountdown(int hasGenerated);
     vector3 RelativeSpawnPoint() const;  // a random place in the box
-    int fn_801E461C(void* view) const;   // is the box in the view?
+    int ActorIsInView__FRC6CActorRC4view(void* view) const;   // is the box in the view?
     void Initialize();
     void ReplaceRecords(CActor* from, CActor* to);  // the second one takes the place of the first in the set
 

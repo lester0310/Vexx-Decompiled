@@ -657,7 +657,7 @@ public:
     virtual void unused12();
     bool HasTarget() const { return !disabled && actor; }
     void Finish() __asm__("ResetRenderToTexture__14CShadowManagerFv");
-    int IsDrawing() const __asm__("fn_80218690");
+    int IsDrawing() const __asm__("IsCollectingShadows__14CShadowManagerFv");
 };
 #include "game/gc_shadow_manager.hpp"
 

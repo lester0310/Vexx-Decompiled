@@ -68,7 +68,7 @@ vector3 CGenerator::RelativeSpawnPoint() const {
 }
 
 // 0x801E461C
-int CGenerator::fn_801E461C(void* view) const {
+int CGenerator::ActorIsInView__FRC6CActorRC4view(void* view) const {
     vector3 first, second, low, high;
     // Two opposite corners. Each result goes straight to its place, so the variable of one corner is used again for the next result.
     float* corner = &second.x;
@@ -130,11 +130,11 @@ int CGenerator::Generate() {
         if (!ok)
             goto done;
         if (camera && (m_flags & 1))
-            ok = fn_801E461C(&camera->View()) == 0;
+            ok = ActorIsInView__FRC6CActorRC4view(&camera->View()) == 0;
         if (!ok)
             goto done;
         if (camera && (m_flags & 2))
-            ok = fn_801E461C(&camera->View());
+            ok = ActorIsInView__FRC6CActorRC4view(&camera->View());
         if (!ok)
             goto done;
         result = 1;

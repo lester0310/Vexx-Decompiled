@@ -315,7 +315,7 @@ void SetMaxDrawDistance__6CActorFf(ActorBase*, float);
 void SetUpdateDistance__6CActorFf(ActorBase*, float);
 int FindValue__20CActorInstanceValuesCFRC6CActor(void*, ActorBase*);
 int fn_801555B4(JinxedGame*);
-int fn_801983CC(ActorBase*);
+int IsPlayerInFuryAttackMode__13CPlayerObjectCFv(ActorBase*);
 void touchObstacle(ActorBase*, ActorBase*, const Obstacle&) __asm__("HandleObstacle__9CCreatureFR6CActorRC10CCollision");
 void HandleTooCloseToGround__9CCreatureFR6CActorRC10CCollision(ActorBase*, ActorBase*, const Obstacle&);
 void StopAnimationOverlay__9CCreatureFv(ActorBase*);

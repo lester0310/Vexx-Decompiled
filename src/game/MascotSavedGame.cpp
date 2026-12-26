@@ -40,7 +40,7 @@ CHistory* Find__10CHistoriesCFPCc(CHistories*, const char*);                    
 void* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
 void CMemoryUnitLinkEvent__SetActions(CLinkEvent*, int, const char*);
 void SetTotalHeartsCollected__11CJinxedGameFi(CJinxedGame*, int);  // CJinxedGame::SetTotalHeartsCollected
-int fn_801567AC(CJinxedGame*);        // total hearts collected
+int GetTotalHeartsCollected__11CJinxedGameFv(CJinxedGame*);        // total hearts collected
 void SetSaveGamesHeartsChecked__11CJinxedGameFv(CJinxedGame*);       // CJinxedGame::SetSaveGamesHeartsChecked
 extern const char emptyText80273B0C[] __asm__("lbl_80273B0C");
 extern const char text_80273B10[] __asm__("lbl_80273B10");
@@ -222,7 +222,7 @@ void FillSavedGameBuffer__16CMascotSavedGameFv(CMascotSavedGame* self) {
     x_memset__FPvii(self->savedGame, 0, 2048);
     SaveHistory__16CMascotSavedGameFv(self);
     SetSavedGameTime__16CMascotSavedGameFf(self, _g_JinxedGame->playTime);
-    CMascotSavedGame__SetSavedHeartsCollected(self, fn_801567AC(_g_JinxedGame));
+    CMascotSavedGame__SetSavedHeartsCollected(self, GetTotalHeartsCollected__11CJinxedGameFv(_g_JinxedGame));
 }
 
 // 0x80158EE0 (140 bytes): CMascotSavedGame::ProcessSavedGameBuffer

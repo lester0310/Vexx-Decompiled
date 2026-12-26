@@ -34,7 +34,7 @@ CState* CRingsGameAI::CStateCollect::Update(float, CStateMachine* machine) {
     CRingsGameReferee* game = aiGetMinigame(ai);
     if (HasSteps(ai->m_steps))
         return 0;
-    if (fn_80198354(ai->m_body)) {
+    if (IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(ai->m_body)) {
         ClearIfAny(ai->m_steps);
         AddStep(&ai->m_steps, CBaseVexxAI::CStep(0, 0.1f));
     } else if (!ai->fn_801F0538() && !game->IsPlayerStunned(ai->m_body)) {

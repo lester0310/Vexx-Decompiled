@@ -62,7 +62,7 @@ extern "C" int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget* target
 }
 
 // 0x801D3518 (56 bytes)
-void CGeneralAi::CTarget::fn_801D3518(CActor* actor) {
+void CGeneralAi::CTarget::Set__Q210CGeneralAi7CTargetFP6CActor(CActor* actor) {
     int kind = 1;
     if (!actor)
         kind = 0;

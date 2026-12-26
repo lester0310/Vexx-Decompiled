@@ -204,8 +204,8 @@ int AAA_ShutDown();
 AudioInstance* AAA_LoadAudioObject(int id);
 int AAA_PauseAudioObject(AudioInstance*);
 int AAA_ResumeAudioObject(AudioInstance*);
-int AAA_ReserveStreamBuffers(int);
-int fn_8013B83C(int);
+int AAA_InitializePS2Treefile(char* path);
+int AAA_SetDiskConfidence(int);
 int fn_8013B910(int id);
 
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);

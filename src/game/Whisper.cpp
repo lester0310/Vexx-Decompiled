@@ -321,8 +321,8 @@ void CGhost::EnterAlertMode() {
 // 0x801E2A38 (176 bytes)
 void CGhost::AdvanceAlertMode(float) {
     const float visible = 0.15f;
-    m_turnTarget.fn_801D3518(Player(this));
-    m_moveTarget.fn_801D3518(0);
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     if (Alpha() > visible && (m_alsoIgnores & 8))
         TurnOnCollisionWithPlayer();
     if (m_animationHasEnded)

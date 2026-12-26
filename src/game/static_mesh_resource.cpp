@@ -467,7 +467,7 @@ void CStaticMeshResource::Render(const matrix4& matrix_, float alpha, const CMes
     WorldMatrix* matrices = &MATERIALS->matrices[self->matrix];
     matrices[0] = world;
     fn_801FF7B8(MATERIALS, world, matrices[1]);
-    self->shadow = fn_800F3FD4(g_pAlphaManager, world);
+    self->shadow = RegisterMatrixForUse__13CAlphaManagerFPC7matrix4(g_pAlphaManager, world);
     float angle;
     GetXFOV__C4viewRf(ENG_GetActiveView__Fv(), angle);
     float size = self->sizeScale * x_tan__Ff(angle * 0.5f);

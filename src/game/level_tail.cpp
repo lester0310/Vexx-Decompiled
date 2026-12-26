@@ -398,10 +398,10 @@ void UpdateNavigationData__6CLevelFf(CLevel* level, float) {
 }
 
 // CLevel::UpdateFog
-void fn_80051078(CLevel* level, float) { Update__4CFogFf(&level->m_properties.m_fog); }
+void UpdateFog__6CLevelFf(CLevel* level, float) { Update__4CFogFf(&level->m_properties.m_fog); }
 
 // CLevel::UpdatePerformanceGroups
-void fn_8005109C(CLevel* level, float seconds) { Update__18CPerformanceGroupsFf(level->m_performances, seconds); }
+void UpdatePerformanceGroups__6CLevelFf(CLevel* level, float seconds) { Update__18CPerformanceGroupsFf(level->m_performances, seconds); }
 
 // CLevel::UpdateClock
 void UpdateClock__6CLevelFf(CLevel* level, float seconds) {

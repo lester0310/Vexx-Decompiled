@@ -2909,7 +2909,7 @@ void CPlayerObject::GlideSetup(CActor& actor) {
     self->SetRotations(angles);
 }
 extern "C" void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
-extern "C" void fn_80117474(float& value, int ticks, float from, float to, float rate);
+extern "C" void RadianBlend__FffRffi(float& value, int ticks, float from, float to, float rate);
 
 // 0x8016DF78 (540 bytes)
 void CPlayerObject::GlideAdvance(CActor& actor, float elapsed) {
@@ -2919,7 +2919,7 @@ void CPlayerObject::GlideAdvance(CActor& actor, float elapsed) {
     float negLimit = -limit;
     float target = (negLimit + (limit - negLimit) * ((input + 1.0f) * 0.5f)) * 0.017453292f;
     radian3 angles = RotationsOf(self);
-    fn_80117474(angles.x, (int)(elapsed / lbl_8026D6B8), angles.x, target, 0.05f);
+    RadianBlend__FffRffi(angles.x, (int)(elapsed / lbl_8026D6B8), angles.x, target, 0.05f);
     angles.x = x_ModAngle2__Ff(angles.x);
     self->SetRotations(angles);
 
@@ -3390,7 +3390,7 @@ static inline void BlendPitch(CPlayerObject* self, float pitch, float dt) {
     }
     float range = high - low;
     range = low + range * self->SwimForceScale();
-    fn_80117474(x, (int)(dt / lbl_8026D6B8), current, pitch, range);
+    RadianBlend__FffRffi(x, (int)(dt / lbl_8026D6B8), current, pitch, range);
     rotations.x = x;
     self->SetRotations(rotations);
 }
@@ -6923,7 +6923,7 @@ int CPlayerObject::WallInFrontOfPlayer(const CCollision& col) const {
 }
 // The same method. Only a call with a result gives the order of the arguments here.
 extern "C" int CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(CPlayerObject*, int, const vector3&);
-extern "C" void fn_80197548(CPlayerObject* self, float gravity);
+extern "C" void SetGravityEffect__13CPlayerObjectFf(CPlayerObject* self, float gravity);
 static inline bool Blocks(vector3 normal, int slides) {
     bool result = false;
     if (IsSteep(normal) && !slides) {
@@ -7020,7 +7020,7 @@ int CPlayerObject::HandleFootSphereCollision(const CCollision& collision, float 
         SetPosition(position);
         SetMode(129);
         m_powerup = 0;
-        fn_80197548(this, FindModeData(33)->m_gravity);
+        SetGravityEffect__13CPlayerObjectFf(this, FindModeData(33)->m_gravity);
         unknown2668 = 0;
     }
     if (!unknown2128) {
@@ -7528,7 +7528,7 @@ int CPlayerObject::HandleWallCollision(const CCollision& collision, CActor& othe
                 SetMode(98);
                 PhysicsRef(this).m_velocity.y = 0.0f;
                 m_powerup = 0;
-                fn_80197548(this, FindModeData(33)->m_gravity);
+                SetGravityEffect__13CPlayerObjectFf(this, FindModeData(33)->m_gravity);
             }
             unknown2668 = 0;
             handled = true;
@@ -14005,9 +14005,9 @@ inline const PlayerModeDataStruct* CPlayerObject::GetModeData(eMascotAIMode id) 
 // 0x80196F14 (104 bytes)
 inline void CPlayerObject::SetModeData(const PlayerModeDataStruct* param) {
     if (m_powerup == 2) {
-        fn_80197548(this, fPLAYER_GRAVITY_EFFECT * m_parameters.m_stoneAndGlide.fStoneGravityScale);
+        SetGravityEffect__13CPlayerObjectFf(this, fPLAYER_GRAVITY_EFFECT * m_parameters.m_stoneAndGlide.fStoneGravityScale);
     } else {
-        fn_80197548(this, param->m_gravity);
+        SetGravityEffect__13CPlayerObjectFf(this, param->m_gravity);
     }
     m_physics->m_friction = param->m_friction;
 }
@@ -14225,7 +14225,7 @@ inline int CPlayerObject::HandleMessage(CActor* arg2, int arg3, const void* firs
 }
 
 // 0x80197548 (44 bytes)
-extern "C" inline void fn_80197548(CPlayerObject* self, float gravity) {
+extern "C" inline void SetGravityEffect__13CPlayerObjectFf(CPlayerObject* self, float gravity) {
     self->m_interests.unknown100 = gravity;
     self->SetGravityEffect(gravity);
 }
@@ -14529,14 +14529,14 @@ inline void CPlayerObject::HandleNudge(unsigned int flags, float f) {
     m_airControl = control;
     m_touchFrame = m_level->m_frame;
 }
-extern "C" bool fn_801983CC(CPlayerObject* self);
+extern "C" bool IsPlayerInFuryAttackMode__13CPlayerObjectCFv(CPlayerObject* self);
 
 // 0x80197D78 (192 bytes)
 inline void CPlayerObject::HandleCreatureAttacked(CPlayerAttack::PlayerAttackType mode, CCreature* actor, int flag) {
     switch (mode) {
     case 1: {
         unknown1380 = mode;
-        if (fn_801983CC(this) == 0) {
+        if (IsPlayerInFuryAttackMode__13CPlayerObjectCFv(this) == 0) {
             ActorRef* sp = &m_target;
             void* target;
             if (flag == 0 || (*(int*)(reinterpret_cast<char*>(actor) + 0x268) & 0x100) == 0) {
@@ -14748,19 +14748,19 @@ inline CActor* CPlayerObject::GetMiniGameAI() const {
 }
 
 // 0x80198354 (40 bytes)
-extern "C" inline bool fn_80198354(CPlayerObject* self) {
+extern "C" inline bool IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(CPlayerObject* self) {
     int mode = ModeOf(self);
     return mode >= 38 && mode <= 40;
 }
 
 // 0x8019837C (80 bytes)
-extern "C" inline int fn_8019837C(CPlayerObject* self) {
+extern "C" inline int IsPlayerInSneakMode__13CPlayerObjectCFv(CPlayerObject* self) {
     int mode = ModeOf(self);
     return mode == 2 || mode == 230 || mode == 231 || mode == 232 || mode == 233 || mode == 234;
 }
 
 // 0x801983CC (40 bytes)
-extern "C" inline bool fn_801983CC(CPlayerObject* self) {
+extern "C" inline bool IsPlayerInFuryAttackMode__13CPlayerObjectCFv(CPlayerObject* self) {
     unsigned int mode = ModeOf(self);
     return mode >= 220 && mode <= 223;
 }

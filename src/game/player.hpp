@@ -70,7 +70,7 @@ public:
 };
 class CRecentVictims {
 public:
-    CRecentVictims() __asm__("fn_8019A480");
+    CRecentVictims() __asm__("__ct__14CRecentVictimsFv");
     ~CRecentVictims();
     int words[8];
 };

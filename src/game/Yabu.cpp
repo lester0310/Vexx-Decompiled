@@ -94,7 +94,7 @@ void SetHideTime__6CActorFf(CActor*, float time);
 void UseGroundInfo__6CActorFi(CActor*, int);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int number, matrix4& matrix);
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3& velocity, const vector3& way, float time, float gravity);
-int fn_80198354(const CActor* player);                // is its mode one of 38 to 40?
+int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(const CActor* player);                // is its mode one of 38 to 40?
 void fn_8019BE10(CActor* player, CActor* target);     // the player runs to the actor
 void fn_8019BF50(CActor* player, CActor* target);
 void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
@@ -398,7 +398,7 @@ void CBaseNormalYabu::CYabuShadowWraith::AdvanceFlankMode(float) {
     NormalizeOnly(direction);
     vector3 normal;
     if (fn_801C9C04(direction, 1, 1, 0, &normal)) {
-        m_turnTarget.fn_801D3518(Player(this));
+        m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
         HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(this, direction, normal);
         SetMode(4);
         return;
@@ -615,7 +615,7 @@ inline void CBaseNormalYabu::SendWraiths() {
 // 0x801B77A0
 void CBaseNormalYabu::EnterTauntMode() {
     StartCountdown(m_times.m_taunt.Pick());
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801B7874: sends the wraiths, also when the animation could not
@@ -1032,7 +1032,7 @@ void CMonsterYabu::HandleHey(CActor& caller, CActor* other, const char* message,
             velocity.y = m_pCitadelRegion()->m_position.y + 1.0f - PositionOf(fireball).y;
             Divide(velocity, time);
             EditVelocity(fireball) = velocity;
-            m_turnTarget.fn_801D3518(0);
+            m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
         }
     }
     CActor::HandleHey(caller, other, message, range);
@@ -1055,7 +1055,7 @@ int CMonsterYabu::AttemptAttack() {
     CCreature* player = Player(this);
     if (HitStunLeft(player) < 0.0001f) {
         float distance = FlatDistanceSquared(this, player);
-        if (m_firePeriod.IsOver() || fn_80198354(player)) {
+        if (m_firePeriod.IsOver() || IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(player)) {
             if (HealthOf(this) < weak && (HealthOf(this) < 2.0f || x_rand2__Fii(0, 1) == 0)) m_repeats = 4;
             return DoFireballAttack();
         }
@@ -1114,7 +1114,7 @@ void CMonsterYabu::DetectPlayerAttack() {
 void CMonsterYabu::AdvanceApproachMode(float) {
     static float nearDistance = Square(5.0f);
     float distance = FlatDistanceSquaredToPlayer();
-    m_moveTarget.fn_801D3518(Player(this));
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
     if (m_approachPeriod.IsOver() || distance < nearDistance) {
         if (distance < NEAR_DISTANCE_SQUARED && m_playerAngle.Angle() < 1.3962634f) SetMode(7);
     } else {
@@ -1129,7 +1129,7 @@ void CMonsterYabu::AdvanceFlankMode(float time) {
         m_approachPeriod.Restart();
         unknown1684 = -1;
         m_flankTimer = -1.0f;
-        m_moveTarget.fn_801D3518(Player(this));
+        m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
         SetMode(4);
     } else {
         const float distance = 3.5f, depth = 10.0f, level = 0.0f;
@@ -1701,7 +1701,7 @@ inline void CBaseNormalYabu::HideInGround(float time) {
 }
 
 inline void CBaseNormalYabu::HideNow() {
-    m_turnTarget.fn_801D3518(0);
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     if (m_hiddenTime < 0.0f) m_hiddenTime = 0.5f;
     m_isLowered = 0;
 }
@@ -1797,7 +1797,7 @@ int CBaseNormalYabu::CBaseYabuShadowWraith::DoStunned() {
 
 // 0x801BCCF0 (76 bytes)
 int CBaseNormalYabu::CBaseYabuShadowWraith::EnterAttackOrNextBestMode() {
-    m_enemy.fn_801D3518(Player(this));
+    m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
     return CBaseShadowWraith::EnterAttackOrNextBestMode();
 }
 
@@ -2093,7 +2093,7 @@ void CBaseNormalYabu::ExitTauntMode() {}
 
 // 0x801BDA40 (68 bytes)
 void CBaseNormalYabu::EnterIdle2Mode() {
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801BDA84 (200 bytes)
@@ -2160,7 +2160,7 @@ void CBaseNormalYabu::AdvanceSummonWraithsMode(float) {
 // 0x801BDDC4 (120 bytes)
 void CBaseNormalYabu::EnterInhibitPlayerMode() {
     Player(this)->HandleMessage(this, 5, 0, 0);
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801BDE3C (104 bytes)
@@ -2174,7 +2174,7 @@ void CBaseNormalYabu::ExitInhibitPlayerMode() {}
 
 // 0x801BDEA8 (68 bytes)
 void CBaseNormalYabu::EnterPointMode() {
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801BDEEC (72 bytes)
@@ -2191,7 +2191,7 @@ void CBaseNormalYabu::ExitPointMode() {
 // 0x801BE014 (104 bytes)
 void CBaseNormalYabu::EnterScreamMode() {
     const float shortest = 2.0f;
-    m_turnTarget.fn_801D3518(0);
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     const float spread = 0.5f;
     m_willDisappear = 1;
     m_hiddenTime = shortest + x_frand__Fff(-spread, spread);
@@ -2460,7 +2460,7 @@ void CNormalYabu1::EnterReappearMode() {
     position.y = m_startPosition.y;
     SetPosition(position);
     ChangeAngles(this).y += YawTo(*m_pCitadelRegion());
-    m_turnTarget.fn_801D3518(0);
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
 }
 
 // 0x801BEC6C (4 bytes)
@@ -2469,7 +2469,7 @@ void CNormalYabu1::ExitReappearMode() {}
 // 0x801BEC70 (88 bytes)
 void CNormalYabu1::EnterThrowSmallFireballMode() {
     if (m_throwsLeft < 0) {
-        m_turnTarget.fn_801D3518(Player(this));
+        m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
         m_throwsLeft = 2;
     }
 }
@@ -3011,13 +3011,13 @@ void CMonsterYabu::ExitAttackJumpMode() {}
 // 0x801BFFBC (72 bytes)
 void CMonsterYabu::EnterAttackLandMode() {
     ResetTargets();
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801C0004 (136 bytes)
 void CMonsterYabu::AdvanceAttackLandMode(float) {
     const float chaseTime = 0.2f;
-    if (ModeTime() > chaseTime) m_turnTarget.fn_801D3518(0);
+    if (ModeTime() > chaseTime) m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     if (m_animationHasEnded) SetMode(4);
 }
 
@@ -3029,7 +3029,7 @@ void CMonsterYabu::ExitAttackLandMode() {
 
 // 0x801C00F8 (68 bytes)
 void CMonsterYabu::EnterAttackInhaleMode() {
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801C013C (72 bytes)
@@ -3378,7 +3378,7 @@ void CNormalYabu2::ExitReappearMode() {}
 // 0x801C1024 (80 bytes)
 void CNormalYabu2::EnterThrowBigFireballMode() {
     m_fireball.Link(0);
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801C1074 (72 bytes)

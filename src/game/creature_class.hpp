@@ -156,7 +156,7 @@ public:
         }
         const vector3& Position() const;
         void Set(const vector3& point);
-        void fn_801D3518(CActor* actor);  // Set(CActor*)
+        void Set__Q210CGeneralAi7CTargetFP6CActor(CActor* actor);  // Set(CActor*)
         // The actor to follow, or 0
         CActor* Actor() const { return m_kind == 1 ? m_actor() : 0; }
 
@@ -407,7 +407,7 @@ public:
     void SetAnimationOverlayPlayListNext(const CCreatureAnimationOverlays::CPlayListItem* item);
     int NumberOfReincarnationsLeft() const;
     void SetNumberOfReincarnationsLeft(int count);
-    void GetLeashAndPatrolPropertiesFrom(const CCreature& other);  // fn_801CF6F0
+    void GetLeashAndPatrolPropertiesFrom(const CCreature& other);  // GetLeashAndPatrolPropertiesFrom__9CCreatureFRC9CCreature
 
     // The functions of the mode table: each runs the virtual function of its mode
     static void EnterIdle(CActor& actor);

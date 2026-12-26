@@ -157,7 +157,7 @@ void CRex::Update(float time) {
     }
     if (ModeNumber(this) == 19) {
         m_increaseScale = 1.0f;
-        m_moveTarget.fn_801D3518(Player(this));
+        m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
         MoveTowardsTarget(time);
     } else if (ModeNumber(this) == 15) {
         m_increaseScale = 1.0f;
@@ -380,7 +380,7 @@ void CRex::ApproachPlayer(float time) {
             }
         }
     } else if (m_isChasing) {
-        fn_801D96C4();
+        Navigate();
         if (ModeId() != 2)
             SetMode(2);
     }
@@ -404,7 +404,7 @@ void CRex::JumpAtPlayer(float time) {
 static inline void TurnToNode(CRex* self, NavNode* node) { self->TurnTowardsPos(CNavNode_Position(node)->x, CNavNode_Position(node)->z); }
 
 // 0x801D96C4 (308 bytes): follows the path to the next node, or looks for a new path
-void CRex::fn_801D96C4() {
+void CRex::Navigate() {
     if (m_path[0] != -1 && m_lastNode == m_nextNode) {
         NavNode* node = CNavData_GetNode(m_nav, m_path[0]);
         TurnToNode(this, node);
@@ -482,7 +482,7 @@ void CRex::ChasePlayer(float time) {
         else
             TurnTowardsPlayer__9CCreatureFf(this, time);
     } else {
-        fn_801D96C4();
+        Navigate();
     }
 }
 

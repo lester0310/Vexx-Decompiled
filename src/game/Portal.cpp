@@ -81,7 +81,7 @@ void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager*);
 void setupManager(CPortalManager*);
 void ClearCrossPortalActors__14CPortalManagerFv(CPortalManager*);
 int Add__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper*, CPortal*);
-int fn_800E7F50(CPortalManagerHelper*, CPortal*);
+int Remove__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper*, CPortal*);
 }
 
 extern "C" {
@@ -1479,7 +1479,7 @@ inline CPortalManagerHelper::CPortalManagerHelper(CPortalManager* newManager, CL
 
 inline CPortalManagerHelper::~CPortalManagerHelper() {
     while (portals->size())
-        fn_800E7F50(this, (*portals)[portals->size() - 1]);
+        Remove__20CPortalManagerHelperFP7CPortal(this, (*portals)[portals->size() - 1]);
     delete portals;
     portals = 0;
 }
@@ -1492,7 +1492,7 @@ inline int Add__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper* self, CPo
     return 1;
 }
 
-inline int fn_800E7F50(CPortalManagerHelper* self, CPortal* portal) {
+inline int Remove__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper* self, CPortal* portal) {
     CPortal** found = portalFind(self->portals->begin(), self->portals->end(), portal);
     Vector<CPortal*>& portals = *self->portals;
     if (found == portals.end())

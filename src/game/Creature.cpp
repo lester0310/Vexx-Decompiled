@@ -136,8 +136,8 @@ int targetIsSet(const CGeneralAi::CTarget*) __asm__("sym_CGeneralAi_CTarget_oper
 
 int IsFlinching__13CPlayerObjectFv(const CActor*);
 int IsOnWaterSurface__13CPlayerObjectCFv(const CActor*);
-int fn_8019837C(const CActor* player);
-int fn_801983CC(const CActor* player);
+int IsPlayerInSneakMode__13CPlayerObjectCFv(const CActor* player);
+int IsPlayerInFuryAttackMode__13CPlayerObjectCFv(const CActor* player);
 float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(const CActor*);
 void NoHeightTuningOnJump__13CPlayerObject(CActor*);
 void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(CActor*, const vector3&, int, float);
@@ -811,9 +811,9 @@ void CCreature::FlankTarget() {
             vector3& velocity = ChangeVelocity(this);
             velocity += way * (3.0f - Dot(velocity, way));
         }
-        m_moveTarget.fn_801D3518(0);
+        m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     } else if (away > farthest * farthest)
-        m_moveTarget.fn_801D3518(enemy);
+        m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(enemy);
 }
 
 // 0x801C46DC
@@ -1169,7 +1169,7 @@ int CCreature::EnterStunnedOrNextBestMode() {
         case 2:
             if (m_canBeStunned) {
                 SetMode(0);
-                int held = fn_801983CC(Player(this));
+                int held = IsPlayerInFuryAttackMode__13CPlayerObjectCFv(Player(this));
                 if (Mode(this) == 10 || Mode(this) == 9) {
                     LockMode(this, 0);
                     if (held)
@@ -1322,7 +1322,7 @@ int CCreature::DetectPlayer() {
         if (!HasReachedMoveTarget(0.5f))
             DoReturn();
         else
-            m_moveTarget.fn_801D3518(0);
+            m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     }
     return seen;
 }
@@ -1333,7 +1333,7 @@ void CCreature::DetectAndTargetPlayer() {
         if (DetectPlayer())
             TargetPlayer(0);
         else if (PointsToPlayer(m_enemy.m_actor))
-            m_enemy.fn_801D3518(0);
+            m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     }
 }
 
@@ -1512,7 +1512,7 @@ float CCreature::fn_801C7760() {
         float away = DistanceSquared(this, player);
         float angle = m_viewAngle.m_increase * fn_801CC9C4() + m_viewAngle.m_angle;
         float reach = 20.0f;
-        if (fn_8019837C(player))
+        if (IsPlayerInSneakMode__13CPlayerObjectCFv(player))
             reach *= 0.5f;
         if (!(away > reach * reach)) {
             if (m_increaseScale > 0.0f || !(angle < 3.14159274f) || !(Absolute(PitchTo(*player)) > angle * 0.5f))
@@ -1849,7 +1849,7 @@ void CCreature::HandleDamage(CDamageInfo& damage, int option) {
         if (!kind) {
             isBlocked = 1;
         } else {
-            if (!isRepeated && fn_801983CC(player) && this != player->m_heldActor.Get()) return;
+            if (!isRepeated && IsPlayerInFuryAttackMode__13CPlayerObjectCFv(player) && this != player->m_heldActor.Get()) return;
             amount *= m_damageMultipliers[kind];
             HandleAttackFromPlayer(reinterpret_cast<CPlayerObject&>(*player), static_cast<CPlayerAttack::PlayerAttackType>(kind), amount);
             int isStopped = isRepeated || amount == 0.0f;
@@ -2034,7 +2034,7 @@ void CCreature::HandleTooCloseToGround(CActor& other, const CCollision& collisio
 void CCreature::EnterAlertMode() {
     StartCountdown(m_times.m_alert.Pick());
     m_increaseScale = 1.0f;
-    m_moveTarget.fn_801D3518(0);
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     unknown824 = 0;
     unknown828 = 0;
 }
@@ -2121,9 +2121,9 @@ void CCreature::AdvanceEvadeMode(float time) {
                     AddPhysics();
                 m_physics->m_velocity += away * (1.0f - Dot(m_physics->m_velocity, away));
             }
-            m_moveTarget.fn_801D3518(0);
+            m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
         } else if (square > Square(far)) {
-            m_moveTarget.fn_801D3518(prey);
+            m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(prey);
         }
     }
 }
@@ -2777,7 +2777,7 @@ inline int CCreature::IgnoreDeath(CPlayerAttack::PlayerAttackType attack) const 
         ignores = m_canStunFar;
         break;
     case 1:
-        ignores = fn_801983CC(Player(this));
+        ignores = IsPlayerInFuryAttackMode__13CPlayerObjectCFv(Player(this));
         break;
     default:
         ignores = 0;
@@ -2895,7 +2895,7 @@ inline void CCreature::ExitStunFuryMode() {
 
 inline void CCreature::EnterRecoverMode() {
     StartCountdown(m_times.m_recover.Pick());
-    m_moveTarget.fn_801D3518(0);
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     m_increaseScale = 1.0f;
 }
 inline void CCreature::AdvanceRecoverMode(float) {
@@ -2905,7 +2905,7 @@ inline void CCreature::AdvanceRecoverMode(float) {
 inline void CCreature::ExitRecoverMode() {}
 inline void CCreature::EnterTauntMode() {
     StartCountdown(m_times.m_taunt.Pick());
-    m_moveTarget.fn_801D3518(0);
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     unknown828++;
 }
 inline void CCreature::AdvanceTauntMode(float) {
@@ -2952,7 +2952,7 @@ inline void CCreature::AdvanceTurnAwayFromObstacleMode(float) {
     if (ModeTime() > 0.5f) {
         CLevel* level = m_level;
         CTarget& enemy = m_enemy;
-        enemy.fn_801D3518(Player__6CLevelCFi(level, 0));
+        enemy.Set__Q210CGeneralAi7CTargetFP6CActor(Player__6CLevelCFi(level, 0));
         EnterApproachOrNextBestMode();
     }
 }
@@ -3030,14 +3030,14 @@ inline void CCreature::SetTargets(const vector3& point) {
     m_moveTarget.Set(point);
 }
 inline void CCreature::SetTargets(CActor* actor) {
-    m_enemy.fn_801D3518(actor);
-    m_turnTarget.fn_801D3518(actor);
-    m_moveTarget.fn_801D3518(actor);
+    m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(actor);
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(actor);
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(actor);
 }
 inline void CCreature::ResetTargets() {
-    m_enemy.fn_801D3518(0);
-    m_turnTarget.fn_801D3518(0);
-    m_moveTarget.fn_801D3518(0);
+    m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
 }
 
 // INFERRED: retail has 16 bytes of 0 at 0x802843A8, behind the constants of the last functions, and nothing refers to them. So a removed function

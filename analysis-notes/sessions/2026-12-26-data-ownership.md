@@ -71,3 +71,12 @@ three of the first names were wrong or unproven and were corrected before landin
 - The report does not count common variables, so `complete_data` does not change (944 bytes).
 - INFERRED: `m_unread` of `CInputManager` (16 bytes that nothing reads), `m_ButtonSprites`, and the names of the two records of `GC_MPEG`.
 - 17 variable names from the PS2 build, and `CInputManager::Install` and `Remove`.
+
+## Function names from the order of the functions
+
+The same idea works for functions. Between two functions named in both builds, with the same number of functions in between, the unnamed ones can be set beside those of the PS2 build.
+This gave 80 candidates in 57 places. The code of each pair was compared: 48 agree and got their names, the others differ and stay unnamed. Nine names of callees that followed from
+these pairs were in the table already, from other evidence, and all nine were the same.
+
+**Two older names were wrong** and are corrected: 0x8013B7F0 is `AAA_InitializePS2Treefile` and 0x80147B4C is `AudioDriver::InitializePS2Treefile` (both had `ReserveStreamBuffers`). The game passes
+the path of the tree file, and the GameCube driver answers "not supported".

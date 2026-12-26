@@ -51,7 +51,7 @@ void SetModeTaskList__6CActorFPCPFR6CActor_i(Creature*, const int*);
 float WorldYawTo__6CActorCFRC7vector3(const ActorBase*, const Vec3&);
 void PlayAnyModeAnimationFrom__6CActorFi(Creature*, int);
 void SetMovementTowards__6CActorFRC7vector3(ActorBase*, const Vec3&);
-int fn_801983CC(ActorBase* player);
+int IsPlayerInFuryAttackMode__13CPlayerObjectCFv(ActorBase* player);
 void HandleCreatureAttacked__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackTypeP9CCreaturei(ActorBase* player, int kind, Creature*, int hurt);
 void HandleDamage__6CActorFR11CDamageInfoi(ActorBase*, Hit*, int);
 extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;

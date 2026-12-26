@@ -62,7 +62,7 @@ public:
     int CategorySetModulatorValue__11AudioDriverFi13AAA_PARM_NAMEf(int a, int b) __asm__("CategorySetModulatorValue__11AudioDriverFi13AAA_PARM_NAMEf");
     int CategoryGetModulatorValue__11AudioDriverFi13AAA_PARM_NAMEPf(int a, int b, int c) __asm__("CategoryGetModulatorValue__11AudioDriverFi13AAA_PARM_NAMEPf");
     int Set3dListenerValue__11AudioDriverFUiP20AAA_THREE_D_LISTENER(int a, int b) __asm__("Set3dListenerValue__11AudioDriverFUiP20AAA_THREE_D_LISTENER");
-    int ReserveStreamBuffers__11AudioDriverFi(int a) __asm__("ReserveStreamBuffers__11AudioDriverFi");
+    int InitializePS2Treefile(char* path) __asm__("InitializePS2Treefile__11AudioDriverFPc");
     int CheckStream__11AudioDriverFi(int a) __asm__("CheckStream__11AudioDriverFi");
 };
 
@@ -184,13 +184,13 @@ int AAA_GetParameterModulatorValue(AudioInstance* instance, int name, float* val
     return instance->GetModulatorValue(name, value);
 }
 
-int fn_8013B5DC(int a, int b) {
+int AAA_CategorySetModulatorValue(int a, int b) {
     if (!HasDriver())
         return -2;
     return DriverPointer->CategorySetModulatorValue__11AudioDriverFi13AAA_PARM_NAMEf(a, b);
 }
 
-int fn_8013B630(int a, int b, int c) {
+int AAA_CategoryGetModulatorValue(int a, int b, int c) {
     if (!HasDriver())
         return -2;
     return DriverPointer->CategoryGetModulatorValue__11AudioDriverFi13AAA_PARM_NAMEPf(a, b, c);
@@ -224,13 +224,13 @@ void AAA_InitializeHelperAppPath(const char* path) {
     MyExtractPath__FPCUcPUc(path, lbl_802A678C);
 }
 
-int AAA_ReserveStreamBuffers(int a) {
+int AAA_InitializePS2Treefile(char* path) {
     if (!HasDriver())
         return -2;
-    return DriverPointer->ReserveStreamBuffers__11AudioDriverFi(a);
+    return DriverPointer->InitializePS2Treefile(path);
 }
 
-int fn_8013B83C(int a) {
+int AAA_SetDiskConfidence(int a) {
     if (!HasDriver())
         return -2;
     DriverPointer->field28 = a;

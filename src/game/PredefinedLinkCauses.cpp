@@ -818,21 +818,21 @@ void* fn_8005D9C0() {
 extern "C" {
 // 0x8005D9E8 (40 bytes): fn_8005D9E8
 void* fn_8005D9E8() {
-    return fn_8005EFBC(__nw__19CGameClassAllocatorUi(0x1C));
+    return __ct__16CMemoryUnitCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
 extern "C" {
 // 0x8005DA10 (40 bytes): fn_8005DA10
 void* fn_8005DA10() {
-    return fn_8005F0C8(__nw__19CGameClassAllocatorUi(0x18));
+    return __ct__22CStatusChangeLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
 extern "C" {
 // 0x8005DA38 (40 bytes): fn_8005DA38
 void* fn_8005DA38() {
-    return fn_8005F194(__nw__19CGameClassAllocatorUi(0x18));
+    return __ct__18CTestPathLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
@@ -1717,8 +1717,8 @@ bool ConditionIsTrue__21CVideoStreamLinkCauseCFPC6CActorPC6CActorPCv(const char*
 }
 
 extern "C" {
-// 0x8005EFBC (72 bytes): fn_8005EFBC
-void* fn_8005EFBC(void* memory) {
+// 0x8005EFBC (72 bytes): __ct__16CMemoryUnitCauseFv
+void* __ct__16CMemoryUnitCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = __vt__16CMemoryUnitCause;
@@ -1729,8 +1729,8 @@ void* fn_8005EFBC(void* memory) {
 }
 
 extern "C" {
-// 0x8005F004 (104 bytes): fn_8005F004
-int fn_8005F004(void* self, void* parser) {
+// 0x8005F004 (104 bytes): ParseProperty__16CMemoryUnitCauseFR15CTextFileParser
+int ParseProperty__16CMemoryUnitCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__16CMemoryUnitCause) != 0) {
         result = 1;
@@ -1742,7 +1742,7 @@ int fn_8005F004(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005F06C (92 bytes): fn_8005F06C
+// 0x8005F06C (92 bytes): ConditionIsTrue__16CMemoryUnitCauseCFPC6CActorPC6CActorPCv
 struct CButtonLinkCause {
     char unknown00[0x14];
     int button;                     // 0x14
@@ -1753,7 +1753,7 @@ struct ButtonChange {
     int state;
 };
 
-int fn_8005F06C(const CButtonLinkCause* self, void*, void*, const ButtonChange* data) {
+int ConditionIsTrue__16CMemoryUnitCauseCFPC6CActorPC6CActorPCv(const CButtonLinkCause* self, void*, void*, const ButtonChange* data) {
     int result = 0;
     if (data && data->button == self->button) {
         int state = data->state;
@@ -1769,8 +1769,8 @@ int fn_8005F06C(const CButtonLinkCause* self, void*, void*, const ButtonChange* 
 }
 
 extern "C" {
-// 0x8005F0C8 (68 bytes): fn_8005F0C8
-void* fn_8005F0C8(void* memory) {
+// 0x8005F0C8 (68 bytes): __ct__22CStatusChangeLinkCauseFv
+void* __ct__22CStatusChangeLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
@@ -1780,8 +1780,8 @@ void* fn_8005F0C8(void* memory) {
 }
 
 extern "C" {
-// 0x8005F10C (104 bytes): fn_8005F10C
-int fn_8005F10C(void* self, void* parser) {
+// 0x8005F10C (104 bytes): ParseProperty__22CStatusChangeLinkCauseFR15CTextFileParser
+int ParseProperty__22CStatusChangeLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CE14) != 0) {
         result = 1;
@@ -1793,8 +1793,8 @@ int fn_8005F10C(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005F174 (32 bytes): fn_8005F174
-int fn_8005F174(const char* self, void*, void*, const unsigned int* input) {
+// 0x8005F174 (32 bytes): ConditionIsTrue__22CStatusChangeLinkCauseCFPC6CActorPC6CActorPCv
+int ConditionIsTrue__22CStatusChangeLinkCauseCFPC6CActorPC6CActorPCv(const char* self, void*, void*, const unsigned int* input) {
     unsigned int mask = *input;
     int result = 1;
     unsigned int storedMask = *reinterpret_cast<const unsigned int*>(self + 0x14);
@@ -1806,8 +1806,8 @@ int fn_8005F174(const char* self, void*, void*, const unsigned int* input) {
 }
 
 extern "C" {
-// 0x8005F194 (72 bytes): fn_8005F194
-void* fn_8005F194(void* memory) {
+// 0x8005F194 (72 bytes): __ct__18CTestPathLinkCauseFv
+void* __ct__18CTestPathLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;

@@ -42,7 +42,7 @@ void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, unsigned int item, int value,
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(const CRegion*, const vector3& position);  // negative inside
 void UseStep__6CActorFi(CActor*, int);
 void SetMass__13CBasicPhysicsFf(CBasicPhysics*, float mass);
-int fn_80198354(const CActor* player);  // is its mode one of 38 to 40?
+int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(const CActor* player);  // is its mode one of 38 to 40?
 void fn_80195D54(CActor* player, CActor* holder, int);
 void HandleKnocked__13CPlayerObjectFv(CActor* player);
 void fn_802256C0(CActor**);  // the next actor of the level
@@ -215,7 +215,7 @@ void CSumo::Update(float time) {
     m_nudgeScale = 0.0f;
     m_nudgeScaleRate = 0.0f;
     if (m_isFighting) {
-        if ((ModeNumber(this) == 4 || ModeNumber(this) == 21) && (fn_80198354(player) || IgnorePlayerOutsideOfRing())) {
+        if ((ModeNumber(this) == 4 || ModeNumber(this) == 21) && (IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(player) || IgnorePlayerOutsideOfRing())) {
             SetModeLocked(this, 0);
             SetMode(2);
         }
@@ -302,7 +302,7 @@ void CSumo::HandleHey(CActor& caller, CActor* other, const char* message, float 
                 m_isFighting = 1;
                 m_playerIsInRing = 1;
                 m_tauntsBeforeApproach = 1;
-                m_turnTarget.fn_801D3518(player);
+                m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(player);
                 SetGravityEffect(1.0f);
                 SetMode(13);
                 m_alsoIgnores &= ~8;
@@ -403,7 +403,7 @@ void CSumo::AdvancePatrolMode(float) {
     if (m_mode.Get()) previousMode = m_mode->m_previous;
     if (previousMode == 25) return;
     const float margin = -2.0f;
-    int playerCannotFight = fn_80198354(Player(this));
+    int playerCannotFight = IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(Player(this));
     if (!playerCannotFight && !PlayerIsOutside(this) && !IsCloseToEdgeAndFacingAwayFromCenter(margin)) {
         SetMode(4);
     } else if (HasReachedMoveTarget(lbl_802831A4)) {
@@ -617,7 +617,7 @@ void CSumo1::AdvanceSummonPlayerMode(float time) {
         m_summonDelay = -1.0f;
     }
     m_summonTime += time;
-    if (fn_80198354(player)) {
+    if (IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(player)) {
         player->SetMode(1);
         return;
     }
@@ -1008,7 +1008,7 @@ void CSumo::EnterPreAttackMode() {
     SetModeLocked(this, 1);
     ResetTargets();
     m_speedMultiplier = 5.0f;
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801B3C8C (108 bytes)
@@ -1062,13 +1062,13 @@ void CSumo::ExitPresummonMode() {
 void CSumo::EnterTauntMode() {
     m_speedMultiplier = 5.0f;
     SetModeLocked(this, 1);
-    m_moveTarget.fn_801D3518(0);
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     if (!m_tauntsBeforeApproach) {
         if (!m_hasHitPlayer) {
-            m_turnTarget.fn_801D3518(Player(this));
+            m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
         } else {
-            m_turnTarget.fn_801D3518(0);
-            m_enemy.fn_801D3518(0);
+            m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+            m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(0);
         }
     }
 }
@@ -1148,7 +1148,7 @@ void CSumo::ExitComeOnMode() {
 // 0x801B4320 (136 bytes)
 void CSumo::EnterBellyBounceMode() {
     ResetTargets();
-    if (ModeId() == 5) m_moveTarget.fn_801D3518(Player(this));
+    if (ModeId() == 5) m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
     SetModeLocked(this, 1);
 }
 
@@ -1429,8 +1429,8 @@ void CSumo1::ExitPickupMode() {}
 void CSumo1::EnterPunchMode() {
     m_speedMultiplier = 5.0f;
     m_turnTarget.Set(m_ring()->m_position);
-    m_moveTarget.fn_801D3518(0);
-    m_enemy.fn_801D3518(0);
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+    m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     m_holdTime = 0.0f;
     SetModeLocked(this, 1);
 }
@@ -1473,7 +1473,7 @@ void CSumo1::ExitTossMode() {
 void CSumo1::EnterSummonPlayerMode() {
     m_summonDelay = 0.0f;
     ResetTargets();
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
     m_speedMultiplier = 5.0f;
     m_savedMass = Mass(this);
     SetMass(this, 0.0f);
@@ -1686,7 +1686,7 @@ void CSumo2::ExitEdgeGrabMode() {
 void CSumo2::EnterSummonRockMode() {
     SetModeLocked(this, 1);
     ResetTargets();
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
     m_speedMultiplier = 5.0f;
     m_savedMass = Mass(this);
     SetMass(this, 0.0f);
@@ -1710,7 +1710,7 @@ void CSumo2::ExitSummonRockMode() {
 void CSumo2::EnterThrowRockMode() {
     SetModeLocked(this, 1);
     ResetTargets();
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
     m_savedMass = Mass(this);
     SetMass(this, 0.0f);
 }

@@ -739,7 +739,7 @@ int AudioDriver::FindOpenChannel(AudioInstance* instance) {
     for (InstanceList** channel = channels.begin(); channel != channels.end() && open == AUDIO_NO_CHANNEL; ++channel, ++index) {
         if (!*channel) open = index;
     }
-    int voiceFree = fn_8014D77C(instance);
+    int voiceFree = PlatformIsThereHWRoom__FP13AudioInstance(instance);
     if (open == AUDIO_NO_CHANNEL || !voiceFree) {
         InstanceList::iterator entry;
         int best = AUDIO_NO_CHANNEL;
@@ -1072,8 +1072,8 @@ void AudioDriver::SetFileName(const char* name) {
 // 0x80147B48 (4 bytes)
 void AudioDriver::DebugValidateObject(void*) {}
 
-// 0x80147B4C (8 bytes): this version has no such buffers
-int AudioDriver::ReserveStreamBuffers(int) { return AUDIO_NOT_SUPPORTED; }
+// 0x80147B4C (8 bytes): only for the PS2
+int AudioDriver::InitializePS2Treefile(char*) { return AUDIO_NOT_SUPPORTED; }
 
 // 0x80147B54 (80 bytes)
 int AudioDriver::SpeakerConfig(int configuration, bool headphones) {

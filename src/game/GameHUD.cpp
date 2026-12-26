@@ -180,7 +180,7 @@ inline void CGameHUD::DismissCounters(int isNow) {
     if (m_fragments) m_fragments->fn_8015CDF4(isNow);
     if (m_shards) m_shards->fn_8015CDF4(isNow);
     if (m_healthMeter) m_healthMeter->Dismiss();
-    if (m_powerBar) m_powerBar->fn_8015EE2C(0.1f);
+    if (m_powerBar) m_powerBar->Dismiss(0.1f);
 }
 
 inline void CHudProxy::Setup() {

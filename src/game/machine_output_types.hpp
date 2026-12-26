@@ -291,8 +291,8 @@ public:
 
 extern "C" {
 extern CGame* _g_Game;
-int AAA_CategoryGetModulatorValue(int category, int modulator, float* value) __asm__("fn_8013B630");
-int AAA_CategorySetModulatorValue(int category, int modulator, float value) __asm__("fn_8013B5DC");
+int AAA_CategoryGetModulatorValue(int category, int modulator, float* value) __asm__("AAA_CategoryGetModulatorValue");
+int AAA_CategorySetModulatorValue(int category, int modulator, float value) __asm__("AAA_CategorySetModulatorValue");
 }
 
 #endif

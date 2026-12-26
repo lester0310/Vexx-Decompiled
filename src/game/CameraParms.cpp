@@ -85,7 +85,7 @@ void FloatBlend__FffRffi(float* result, int steps, float current, float target, 
 extern const float lbl_8026D790[] = {0.001f, 0.0f, 0.016666668f, 1.0f};
 
 // 0x80117474 (152 bytes): the same for an angle, the short way round
-void fn_80117474(float current, float target, float fraction, float* result, int steps) {
+void RadianBlend__FffRffi(float current, float target, float fraction, float* result, int steps) {
     float value = current;
     steps = Largest(1, steps);
     if (steps > 0) {

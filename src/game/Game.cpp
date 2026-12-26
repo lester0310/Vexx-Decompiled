@@ -314,7 +314,7 @@ void SetZLimits__4viewff(void*, float, float);
 void SetViewport__4viewiiii(void*, int, int, int, int);
 void fn_80159AB4();
 void platform_system_install();
-void fn_800862C4();
+void Install__13CInputManagerFv();
 void platform_profiler_install();
 void Install__21CResourceCacheManagerFii(int, int);
 void fn_800AA2E4();
@@ -342,7 +342,7 @@ void fn_800AB7F8(void*, int);
 void platform_post_remove();
 void Remove__5CFontFv();
 void platform_profiler_remove();
-void fn_800862E4();
+void Remove__13CInputManagerFv();
 void fn_80201F40();
 void Remove__21CResourceCacheManagerFv();
 void fn_800AA330();
@@ -365,7 +365,7 @@ int QuagMain__FiPPc(int, char**) {
     SetViewport__4viewiiii(view, 0, 0, width, height);
     fn_80159AB4();
     platform_system_install();
-    fn_800862C4();
+    Install__13CInputManagerFv();
     platform_profiler_install();
     Install__21CResourceCacheManagerFii(0, 0);
     fn_800AA2E4();
@@ -411,7 +411,7 @@ int QuagMain__FiPPc(int, char**) {
     platform_post_remove();
     Remove__5CFontFv();
     platform_profiler_remove();
-    fn_800862E4();
+    Remove__13CInputManagerFv();
     fn_80201F40();
     Remove__21CResourceCacheManagerFv();
     fn_800AA330();
@@ -464,7 +464,7 @@ extern char* m_EmptyData__Q25x_std6string;
 void PopLevels__5CGameFv(RecoveryGameLevels*);
 void RemoveDeadLevels__5CGameFv(RecoveryGameLevels*);
 void pop_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(void*);
-void fn_8007EB88(void*);
+void ShutDown__13CSoundManagerFv(void*);
 void Delete__Q25x_std6stringFv(void*);
 void __builtin_delete(void*);
 void __dt__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__Fv(void*, int);
@@ -605,7 +605,7 @@ void __dt__5CGameFv(char* self, int flags) {
         pop_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(game->levels());
         DeleteLevel__5CGameFP6CLevel(self, level, 0, 0, 0);
     }
-    fn_8007EB88(((GameLayout*)self)->sound);
+    ShutDown__13CSoundManagerFv(((GameLayout*)self)->sound);
     char* empty = m_EmptyData__Q25x_std6string;
     ((GameLayout*)self)->files = 0;
     char** str = &((GameLayout*)self)->message;
@@ -1033,9 +1033,9 @@ void AddListedFonts__6CFontsFPCc(void*, const char*);
 void InitializeHistory__5CGameFv(char*);
 void AddListedGroups__11CTextGroupsFPCc(void*, const char*);
 void MountTree__16CTreeFileManagerFPCcbUi(void*, const char*, int, int, int);
-void fn_8007EC58(void*, const char*);
+void InitializeHelperAppPath__13CSoundManagerFPCc(void*, const char*);
 void Initialize__13CSoundManagerFPCc(void*, const char*);
-void fn_8007EC34(void*, const char*);
+void InitializePS2TreeFile__13CSoundManagerFPCc(void*, const char*);
 void platform_memory_unit_initialize(void*, const char*);
 char* DataFileName__5CGameCFPCc(void*, const char*);
 extern int SubsystemControl__13DebugSettings[];  // options object, 2 fields
@@ -1067,9 +1067,9 @@ void Begin__5CGameFP13CGameSettings(char* self, char* config) {
     if (!self[226]) {
         if (!SubsystemControl__13DebugSettings[1]) {
             MountTree__16CTreeFileManagerFPCcbUi(((GameLayout*)self)->files, DataFileName__5CGameCFPCc(self, lbl_802595B4), 0, 0, 0);
-            fn_8007EC58(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595CC));
+            InitializeHelperAppPath__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595CC));
             Initialize__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595E4));
-            fn_8007EC34(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595B4));
+            InitializePS2TreeFile__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595B4));
         }
         platform_memory_unit_initialize(((GameLayout*)self)->memory, DataFileName__5CGameCFPCc(self, lbl_802595FC));
     }
@@ -1279,7 +1279,7 @@ void fn_80084444(void*);
 int PrelistedLevelCount__5CGameCFv(void**);
 char* PrelistedLevelName__5CGameCFi(void**, int);
 void ReportSeriousError__5CGameFPCce(void*, ...);
-void fn_80052464(void*);
+void UpdateLevelLoad__6CLevelFv(void*);
 void DoUpdate__5CGameFv(char* self) {
     struct Frame { char pad[132]; float delta; char gap[32]; long long last; };
     Frame* frame = (Frame*)self;
@@ -1315,7 +1315,7 @@ void DoUpdate__5CGameFv(char* self) {
     }
     RecoveryGamePending* pending = (RecoveryGamePending*)self;
     for (unsigned i = 0; i < (unsigned)pending->levels()->size(); ++i)
-        fn_80052464(pending->levels()->at(i));
+        UpdateLevelLoad__6CLevelFv(pending->levels()->at(i));
     _STDIO_Synchronize();
 }
 }

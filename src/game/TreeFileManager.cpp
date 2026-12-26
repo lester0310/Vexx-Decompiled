@@ -32,8 +32,8 @@ void sym_CTreeFileManager_Flush(void* file);
 int Tell__16CTreeFileManagerFPUi(void* file);
 int AtEOF__16CTreeFileManagerFPUi(void* file);
 int Filelength__16CTreeFileManagerFPUi(void* file);
-void fn_80045D70();
-int fn_80045DA0(const char* name);
+void Synchronize__16CTreeFileManagerFv();
+int FileExists__16CTreeFileManagerFPCc(const char* name);
 extern const char lbl_80259B84[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80259BB0[] = "OS HALTED in DebugHalt()\n";
 }
@@ -48,7 +48,7 @@ CTreeFileManager::CTreeFileManager()
     x_GetIOHandlers(&open, &close, &read, &write, &flush, &seek, &tell, &endOfFile, &fileLength, &readAsync, &synchronize, &resolveFile,
                     &fileExists);
     x_SetIOHandlers(Open__16CTreeFileManagerFPCcPCc, sym_CTreeFileManager_Close, sym_CTreeFileManager_Read, Write__16CTreeFileManagerFPUiPCUci, sym_CTreeFileManager_Flush,
-                    Seek__16CTreeFileManagerFPUiii, Tell__16CTreeFileManagerFPUi, AtEOF__16CTreeFileManagerFPUi, Filelength__16CTreeFileManagerFPUi, AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii, fn_80045D70, ResolveFile__16CTreeFileManagerFPPCcPiPi, fn_80045DA0);
+                    Seek__16CTreeFileManagerFPUiii, Tell__16CTreeFileManagerFPUi, AtEOF__16CTreeFileManagerFPUi, Filelength__16CTreeFileManagerFPUi, AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii, Synchronize__16CTreeFileManagerFv, ResolveFile__16CTreeFileManagerFPPCcPiPi, FileExists__16CTreeFileManagerFPCc);
     m_LookOutsideTreeFiles = 1;
     s_Instance = this;
 }
@@ -316,10 +316,10 @@ void AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii(const char* name, ReadCall
 }
 
 // CTreeFileManager::Synchronize, waits for all loads
-void fn_80045D70() { s_Instance->synchronize(); }
+void Synchronize__16CTreeFileManagerFv() { s_Instance->synchronize(); }
 
 // CTreeFileManager::FileExists
-int fn_80045DA0(const char* name) { return s_Instance->fileExists(name); }
+int FileExists__16CTreeFileManagerFPCc(const char* name) { return s_Instance->fileExists(name); }
 
 // Lower case, one backslash between folders, no spaces at the end.
 void CleanFileName__16CTreeFileManagerFPCcPc(const char* name, char* clean) {

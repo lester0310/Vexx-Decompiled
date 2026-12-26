@@ -130,7 +130,7 @@ extern const float lbl_8027D4E0;    // 0.0f
 extern const float lbl_8027D4E4;    // 0.95f
 JinxedMinigame* aiGetMinigame(const MinigameAi*) __asm__("sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef");
 int fn_8019E9F4(JinxedMinigame*);
-int fn_80198354(AiBody*);
+int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(AiBody*);
 int fn_801F0538(MinigameAi*);
 int IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor(JinxedMinigame*, AiBody*);
 float YawTo__6CActorCFRC6CActor(AiBody*, const AiBody*);

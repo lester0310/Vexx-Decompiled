@@ -231,7 +231,7 @@ void CSliph::Update(float time) {
         }
     } else {
         DeactivateOverrideBone__6CActorCFi(this, 5);
-        m_turnTarget.fn_801D3518(Player(this));
+        m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
         TurnTowardsTarget(time);
     }
     CCreature::Update(time);
@@ -664,7 +664,7 @@ void CSliph::AdvanceIdleMode(float) {
 void CSliph::EnterAttackMode() {
     CTarget* enemy = &m_enemy;
     CCreature::EnterAttackMode();
-    enemy->fn_801D3518(Player(this));
+    enemy->Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
     m_attackPoint = Player(this)->m_position;
     m_ignores |= 0x20;
 }

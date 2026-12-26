@@ -184,11 +184,11 @@ void Update__13CInputManagerFv(void) {
         CInputManager::m_pUpdateCallback();
 }
 
-void fn_800862C4(void) {
+void Install__13CInputManagerFv(void) {
     CInputManager_Reset();
 }
 
-void fn_800862E4(void) {
+void Remove__13CInputManagerFv(void) {
     CInputManager_Reset();
 }
 

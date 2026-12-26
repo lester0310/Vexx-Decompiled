@@ -396,7 +396,7 @@ inline void CPowerBar::fn_8015EDB0(int amount) {
     }
 }
 
-inline void CPowerBar::fn_8015EE2C(float time) {
+inline void CPowerBar::Dismiss(float time) {
     if (time < 0.0f)
         m_timeToHide = 1e30f;
     else

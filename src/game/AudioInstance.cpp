@@ -18,7 +18,7 @@ int fn_8014B2F4(AudioInstance*);  // PlatformResumeSound
 int PlatformAbortPlayBack__FP13AudioInstance(AudioInstance*);
 int x_rand__Fv();
 int PlatformPlaySound__FP13AudioInstancei(AudioInstance*, int copy);  // PlatformPlaySound
-int fn_8014DD14(AudioInstance*);            // PlatformStreamIsReadyToPlay
+int PlatformStreamIsReadyToPlay__FP13AudioInstance(AudioInstance*);            // PlatformStreamIsReadyToPlay
 void PlatformResetStreamState__FP13AudioInstance(AudioInstance*);
 void SetListenerProperties(ItemObject*);
 int PlatformIsSamplePlaying__FP13AudioInstance(AudioInstance*);  // does the sound play?
@@ -351,7 +351,7 @@ int AudioInstance::StartPlayback(bool force) {
         break;
     case ITEM_STREAM:
         if (State() != PLAY_STATE_3 && State() != PLAY_PLAYING && State() != PLAY_STATE_5) {
-            if (fn_8014DD14(this) && PlatformPlaySound__FP13AudioInstancei(this, PLAY_ANY_COPY) == 0) {
+            if (PlatformStreamIsReadyToPlay__FP13AudioInstance(this) && PlatformPlaySound__FP13AudioInstancei(this, PLAY_ANY_COPY) == 0) {
                 playState = PLAY_PLAYING;
                 AudioDriver::DriverPointer->CallBack_Started(this);
                 if (isNew) object->users++;

@@ -2,7 +2,7 @@ extern "C" {
 void fn_80252150(void*, char*);
 void fn_80251FCC(void*, int);
 
-void* fn_8019A480(char* self) {
+void* __ct__14CRecentVictimsFv(char* self) {
     char temp[2];
     char* second = self + 0x10;
     fn_80252150(self, &temp[0]);

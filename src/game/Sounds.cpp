@@ -153,7 +153,7 @@ extern CGame* _g_Game;
 extern int lbl_802A4B28;                     // how many more failed sounds are reported
 extern int SubsystemControl__13DebugSettings[];
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
-int fn_8013B5DC(int category, int name, float value);
+int AAA_CategorySetModulatorValue(int category, int name, float value);
 int AAA_GetAudioObjectStatus(unsigned int*, AAA_OBJECTSTATUS*);
 int AAA_SetInstanceVariance(unsigned int*, int name, int value);
 int AAA_SetParameterModulatorValue(unsigned int*, int name, float value, float time);
@@ -1311,7 +1311,7 @@ void CSounds::FreeStoppedSound(CSoundList* sound) {
 
 // 0x80082360
 void CSounds::SetCategoryValue(eCategoryIndex category, const AAA_PARM_NAME& parameter, float value) {
-    if (fn_8013B5DC(category, parameter.m_name, value) != 0)
+    if (AAA_CategorySetModulatorValue(category, parameter.m_name, value) != 0)
         LogWarning__5CGameFPCce(_g_Game, lbl_80262090);
 }
 

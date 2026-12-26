@@ -1317,7 +1317,7 @@ inline void fn_8014D754(AudioInstance* instance) { PlatformIsSamplePlaying__FP13
 inline int PlatformGetNumberOfChannels__Fv() { return 48; }
 
 // 0x8014D77C: are there free voices for this instance?
-inline int fn_8014D77C(AudioInstance* instance) {
+inline int PlatformIsThereHWRoom__FP13AudioInstance(AudioInstance* instance) {
     return instance->object->header.NumberOfChannels() < 48 - AudioDriver::DriverPointer->voicesUsed;
 }
 
@@ -2169,7 +2169,7 @@ inline void MyExtractPath__FPCUcPUc(const char* name, char* path) {
 }
 
 // 0x8014DD14
-inline int fn_8014DD14(AudioInstance* instance) {
+inline int PlatformStreamIsReadyToPlay__FP13AudioInstance(AudioInstance* instance) {
     StreamInterface* stream = instance->stream;
     if (instance->object->header.type != ITEM_STREAM) return 0;
     if (!stream) return 0;

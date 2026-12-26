@@ -1119,17 +1119,17 @@ void SetVexxPowerLevel__11CJinxedGameFi(CJinxedGame* self, int level) {
 }
 
 // 0x8015676C
-int fn_8015676C(CJinxedGame* self) {
+int CurrentShards__11CJinxedGameCFv(CJinxedGame* self) {
     return self->gameHistory ? self->gameHistory->Item(7).value : 0;
 }
 
 // 0x8015678C
-int fn_8015678C(CJinxedGame* self) {
+int CurrentFragments__11CJinxedGameCFv(CJinxedGame* self) {
     return self->gameHistory ? self->gameHistory->Item(8).value : 0;
 }
 
 // 0x801567AC: the total number of hearts collected
-int fn_801567AC(CJinxedGame* self) { return GameHistory(self)->Item(9).value; }
+int GetTotalHeartsCollected__11CJinxedGameFv(CJinxedGame* self) { return GameHistory(self)->Item(9).value; }
 
 // 0x8015682C: CJinxedGame::SetTotalHeartsCollected
 void SetTotalHeartsCollected__11CJinxedGameFi(CJinxedGame* self, int hearts) { GameHistory(self)->Item(9).Set(hearts); }

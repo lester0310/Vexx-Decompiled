@@ -8418,8 +8418,8 @@
    "RemoveInstanceFromPlaybackQueue__11AudioDriverFP13AudioInstance"
   ],
   [
-   "ReserveStreamBuffers__11AudioDriveri",
-   "ReserveStreamBuffers__11AudioDriverFi"
+   "InitializePS2Treefile__11AudioDriverPc",
+   "InitializePS2Treefile__11AudioDriverFPc"
   ],
   [
    "ResumePlayback__13AudioInstance",
@@ -20943,7 +20943,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "YawTo__C6CActorRC6CActor",
@@ -22179,7 +22179,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "_vt.6CKrunk",
@@ -23482,7 +23482,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "minimumCosine.537",
@@ -23732,7 +23732,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "__9CCreaturePCcN21",
@@ -24034,7 +24034,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "YawTo__C6CActorRC6CActor",
@@ -24340,7 +24340,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "__9CCreaturePCcN21",
@@ -24804,7 +24804,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "__9CCreaturePCcN21",
@@ -25290,7 +25290,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "YawTo__C6CActorRC7vector3",
@@ -25516,7 +25516,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "__ct__17safe_ptr_6CActor_FP6CActor",
@@ -25986,7 +25986,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "SetGravityEffect__6CActorf",
@@ -26442,7 +26442,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "__9CCreaturePCcN21",
@@ -26736,11 +26736,11 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
-   "fn_801D96C4__4CRex",
-   "fn_801D96C4"
+   "Navigate__4CRex",
+   "Navigate__4CRexFv"
   ],
   [
    "__9CCreaturePCcN21",
@@ -27150,7 +27150,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "YawTo__C6CActorRC6CActor",
@@ -27344,7 +27344,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "__9CCreaturePCcN21",
@@ -27478,7 +27478,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "__9CCreaturePCcN21",
@@ -28336,7 +28336,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "SetGravityEffect__6CActorf",
@@ -34805,8 +34805,8 @@
    "fn_8015EDB0"
   ],
   [
-   "fn_8015EE2C__9CPowerBarf",
-   "fn_8015EE2C"
+   "Dismiss__9CPowerBarf",
+   "Dismiss__9CPowerBarFf"
   ],
   [
    "_GLOBAL_.I.lbl_80275720",
@@ -36519,16 +36519,16 @@
    "SetScale__13CScreenSpriteFff"
   ],
   [
-   "fn_8015676C__11CJinxedGame",
-   "fn_8015676C"
+   "CurrentShards__11CJinxedGame",
+   "CurrentShards__11CJinxedGameCFv"
   ],
   [
-   "fn_8015678C__11CJinxedGame",
-   "fn_8015678C"
+   "CurrentFragments__11CJinxedGame",
+   "CurrentFragments__11CJinxedGameCFv"
   ],
   [
-   "fn_801567AC__11CJinxedGame",
-   "fn_801567AC"
+   "GetTotalHeartsCollected__11CJinxedGame",
+   "GetTotalHeartsCollected__11CJinxedGameFv"
   ]
  ],
  "PlayerProxy.o": [
@@ -37464,8 +37464,8 @@
    "__ct__9CPowerBarFPCcPCc"
   ],
   [
-   "fn_8015EE2C__9CPowerBarf",
-   "fn_8015EE2C"
+   "Dismiss__9CPowerBarf",
+   "Dismiss__9CPowerBarFf"
   ],
   [
    "__4CHUDPC7CCamera",
@@ -43629,7 +43629,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "_vt.Q26Bosses12CMonsterYabu",
@@ -48785,7 +48785,7 @@
   ],
   [
    "GetLeashAndPatrolPropertiesFrom__9CCreatureRC9CCreature",
-   "fn_801CF6F0"
+   "GetLeashAndPatrolPropertiesFrom__9CCreatureFRC9CCreature"
   ],
   [
    "MakeNextInfrequentUpdateMask__9CCreature",
@@ -49176,7 +49176,7 @@
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
-   "fn_801D3518"
+   "Set__Q210CGeneralAi7CTargetFP6CActor"
   ],
   [
    "const 3f800000",
@@ -51002,8 +51002,8 @@
    "InitShadowRenderTarget__14CShadowManagerFv"
   ],
   [
-   "IsActive__C14CShadowManager",
-   "fn_80218690"
+   "IsCollectingShadows__C14CShadowManager",
+   "IsCollectingShadows__14CShadowManagerFv"
   ],
   [
    "ReleaseShadowRenderTarget__14CShadowManager",
@@ -51067,12 +51067,12 @@
    "own_vtable"
   ],
   [
-   "fn_8021877C__14CShadowManager",
-   "fn_8021877C"
+   "ResetShadowRenderTarget__14CShadowManager",
+   "ResetShadowRenderTarget__14CShadowManagerFv"
   ],
   [
-   "fn_802187AC__14CShadowManager",
-   "fn_802187AC"
+   "BeginRenderMode__14CShadowManager",
+   "BeginRenderMode__14CShadowManagerFv"
   ]
  ],
  "WaterMeshBaseResource.o": [
@@ -51917,7 +51917,7 @@
   ],
   [
    "unused12__14CShadowManager",
-   "fn_802187AC"
+   "BeginRenderMode__14CShadowManagerFv"
   ],
   [
    "unused4__14CShadowManager",
@@ -52612,7 +52612,7 @@
   ],
   [
    "fn_801E461C__C10CGeneratorPv",
-   "fn_801E461C"
+   "ActorIsInView__FRC6CActorRC4view"
   ]
  ],
  "PlayerLineMonitor.o": [
@@ -54508,7 +54508,7 @@
   ],
   [
    "_._20CNamedItemSearchTree",
-   "fn_8012F5F0"
+   "__dt__20CNamedItemSearchTreeFv"
   ],
   [
    "Add__20CNamedItemSearchTreePCcRb",
@@ -59442,7 +59442,7 @@
   ],
   [
    "BlendEvalDecel__16CDynamicMeshBasef",
-   "fn_8020C6C4"
+   "BlendEvalDecel__16CDynamicMeshBaseFf"
   ],
   [
    "BlendEvalLinear__16CDynamicMeshBasef",

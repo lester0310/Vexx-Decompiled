@@ -25,9 +25,9 @@ public:
 };
 class CJinxedGame {
 public:
-    int fn_8015676C();  // the number of shards
-    int fn_8015678C();  // the number of fragments
-    int fn_801567AC();  // the number of hearts
+    int CurrentShards();  // the number of shards
+    int CurrentFragments();  // the number of fragments
+    int GetTotalHeartsCollected();  // the number of hearts
 };
 
 extern "C" {
@@ -251,7 +251,7 @@ inline CShardCounter::CShardCounter() : CInventoryCounter(RedShardCounter__13Res
 
 inline CShardCounter::~CShardCounter() {}
 
-inline int CShardCounter::ValueToShow() { return _g_JinxedGame->fn_8015676C(); }
+inline int CShardCounter::ValueToShow() { return _g_JinxedGame->CurrentShards(); }
 
 inline void CShardCounter::Render() { CInventoryCounter::Render(); }
 
@@ -263,7 +263,7 @@ inline CFragmentCounter::CFragmentCounter() : CInventoryCounter(RedSoulJarCounte
 
 inline CFragmentCounter::~CFragmentCounter() {}
 
-inline int CFragmentCounter::ValueToShow() { return _g_JinxedGame->fn_8015678C(); }
+inline int CFragmentCounter::ValueToShow() { return _g_JinxedGame->CurrentFragments(); }
 
 inline void CFragmentCounter::Render() { CInventoryCounter::Render(); }
 
@@ -275,4 +275,4 @@ inline CHeartCounter::CHeartCounter() : CInventoryCounter(HeartCounter__13Resour
 
 inline CHeartCounter::~CHeartCounter() {}
 
-inline int CHeartCounter::ValueToShow() { return _g_JinxedGame->fn_801567AC(); }
+inline int CHeartCounter::ValueToShow() { return _g_JinxedGame->GetTotalHeartsCollected(); }

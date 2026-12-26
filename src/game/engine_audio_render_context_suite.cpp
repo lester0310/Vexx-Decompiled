@@ -672,8 +672,8 @@ int __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc(Argument0_fn_8024
 
 extern "C" {
 // 0x80248BD8 (32 bytes): fn_80248BD8
-void* fn_8012F5F0(void* self, const char* name);
-void* fn_80248BD8(void* self, const char* name) { return fn_8012F5F0(self, name); }
+void* __dt__20CNamedItemSearchTreeFv(void* self, const char* name);
+void* fn_80248BD8(void* self, const char* name) { return __dt__20CNamedItemSearchTreeFv(self, name); }
 }
 
 extern "C" {

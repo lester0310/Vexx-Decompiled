@@ -324,8 +324,8 @@ ScreenFlash* __ct__12CScreenFlashFffffffffPC7CCamera(ScreenFlash* self, float re
     return self;
 }
 
-// 0x800ECEA4 fn_800ECEA4
-void fn_800ECEA4(ScreenFlash* self, int flags) {
+// 0x800ECEA4 __dt__12CScreenFlashFv
+void __dt__12CScreenFlashFv(ScreenFlash* self, int flags) {
     self->methods = lbl_802ADCE8;
     __dt__6CActorFv((Actor*)self, flags);
 }

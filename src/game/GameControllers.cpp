@@ -126,7 +126,7 @@ int NumberOfConnectedControllers__16CGameControllersCFv(const CGameControllers* 
 }
 
 // CGameControllers::SetUsed
-void fn_800447DC(CGameControllers* self, int number, int use) {
+void SetUsed__16CGameControllersFQ212CPs2Joystick6Numberi(CGameControllers* self, int number, int use) {
     if (use)
         self->used |= 1 << number;
     else
@@ -140,7 +140,7 @@ void SetAllNotUsed__16CGameControllersFv(CGameControllers* self) { self->used = 
 void SetAllUsed__16CGameControllersFv(CGameControllers* self) { self->used = 0x7FFFFFFF; }
 
 // CGameControllers::Disable
-void fn_80044830(CGameControllers* self, int number, int disable) {
+void Disable__16CGameControllersFQ212CPs2Joystick6Numberi(CGameControllers* self, int number, int disable) {
     if (disable)
         self->disabled |= 1 << number;
     else
@@ -148,7 +148,7 @@ void fn_80044830(CGameControllers* self, int number, int disable) {
 }
 
 // CGameControllers::Enable
-void fn_80044868(CGameControllers* self, int number, int enable) {
+void Enable__16CGameControllersFQ212CPs2Joystick6Numberi(CGameControllers* self, int number, int enable) {
     if (enable)
         self->disabled &= ~(1 << number);
     else

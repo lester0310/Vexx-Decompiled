@@ -70,7 +70,7 @@ void ApplyTouchDamageToPlayer__9CCreatureFR6CActori(Creature*, Creature*, int);
 void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature*, int, int, float*);
 void EnterRecoverMode__9CCreatureFv(Creature*);
 void ResetTargets__10CGeneralAiFv(Creature*);
-void fn_801D3518(ActorTarget*, Creature*);
+void Set__Q210CGeneralAi7CTargetFP6CActor(ActorTarget*, Creature*);
 void fn_801DF92C(int, int);
 void sym_CCreature_ExitRecoverMode();
 

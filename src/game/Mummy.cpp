@@ -196,7 +196,7 @@ void CMummy::AdvanceSlamAttackJumpMode(float time) {
     const float delay = 0.4f;
     if (ModeTime() > delay) {
         TurnOffCollisionWithPlayer(0.0f);
-        m_turnTarget.fn_801D3518(0);
+        m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     }
     if (!m_animationHasEnded) return;
     if (m_timeOverTarget < 0.0f) {
@@ -441,8 +441,8 @@ void CMummyBall::EnterBounceMode() {
     if (found) launch.y = upward;
     SetVelocity(this, launch);
     const float weight = 2.6f;
-    m_turnTarget.fn_801D3518(Player(this));
-    m_moveTarget.fn_801D3518(0);
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
     UseGroundInfo__6CActorFi(this, 1);
     Clear(unknown1168);
     SetGravityEffect(weight);
@@ -666,7 +666,7 @@ void CMummy::AdvanceRecoverMode(float) {
 
 // 0x801B03F8 (68 bytes)
 void CMummy::EnterTauntMode() {
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801B043C (184 bytes)
@@ -735,7 +735,7 @@ void CMummy::ExitUnrollMode() {}
 // 0x801B067C (72 bytes)
 void CMummy::EnterSlamAttackJumpMode() {
     ResetTargets();
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801B06C4 (24 bytes)
@@ -746,7 +746,7 @@ void CMummy::ExitSlamAttackJumpMode() {
 
 // 0x801B06DC (68 bytes)
 void CMummy::EnterSlamAttackLandMode() {
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801B0720 (156 bytes)

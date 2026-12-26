@@ -147,8 +147,8 @@ extern "C" const CActorModeInfo m_ModeTable__13CShadowWraith[] = {
 void CShadowWraith::Update(float time) {
     if (fn_801CD7E8()) {
         if (ModeNumber(this) == 5 || ModeNumber(this) == 12) {
-            m_turnTarget.fn_801D3518(0);
-            m_moveTarget.fn_801D3518(0);
+            m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+            m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
         }
         if (MovesOnlyWhenSet(this))
             MoveTowardsTarget(time);
@@ -199,7 +199,7 @@ int CShadowCreep::DoRecover() {
 
 // 0x801DADD0 (280 bytes)
 void CShadowCreep::AdvanceIdleMode(float) {
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
     CCreature* player = Player(this);
     if (IsHeld(player) && IsAttackable(player)) {
         if (m_ignorePlayerTimeLeft > 0.0f || (!IgnoreThisTarget(*Player(this)) && !PlayerHasBackTurned()))
@@ -256,7 +256,7 @@ void CShadowCreep::AdvanceApproachMode(float) {
         }
     } else {
         sym_CActor_SetAnimationMultiplier(this, 1, 1.0f);
-        m_turnTarget.fn_801D3518(player);
+        m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(player);
         AttemptToAttackActor(player);
     }
 }
@@ -583,7 +583,7 @@ int CShadowCreep::ShouldIgnoreObstacleHandling() const {
 // 0x801DBF2C (72 bytes)
 void CShadowCreep::EnterSinkMode() {
     ResetTargets();
-    m_turnTarget.fn_801D3518(Player(this));
+    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
 }
 
 // 0x801DBF74 (72 bytes)

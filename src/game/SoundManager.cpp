@@ -36,7 +36,7 @@ void __dt__13CSoundManagerFv(CSoundManager* self, int flags) {
 }
 
 // 0x8007EB88
-void fn_8007EB88() { AAA_ShutDown(); }
+void ShutDown__13CSoundManagerFv() { AAA_ShutDown(); }
 
 // INFERRED: limits of the audio driver
 struct AudioSettings {
@@ -67,10 +67,10 @@ void Initialize__13CSoundManagerFPCc(CSoundManager* self, const char* path) {
 }
 
 // 0x8007EC34
-void fn_8007EC34(CSoundManager*, int value) { AAA_ReserveStreamBuffers(value); }
+void InitializePS2TreeFile__13CSoundManagerFPCc(CSoundManager*, char* path) { AAA_InitializePS2Treefile(path); }
 
 // 0x8007EC58
-void fn_8007EC58(CSoundManager*, const char* path) { AAA_InitializeHelperAppPath(path); }
+void InitializeHelperAppPath__13CSoundManagerFPCc(CSoundManager*, const char* path) { AAA_InitializeHelperAppPath(path); }
 
 // 0x8007EC7C
 void Tick__13CSoundManagerFv(CSoundManager* self) {
@@ -105,11 +105,11 @@ void CleanupAfterLevelDeletion__13CSoundManagerFv(CSoundManager* self) {
 AudioInstance* LoadAudioObject__13CSoundManagerFi(CSoundManager* self, int id, int now) {
     UseHeap(self->heap);
     if (fn_8013B910(id) == 0 && now == 0)
-        fn_8013B83C(1);
+        AAA_SetDiskConfidence(1);
     else
-        fn_8013B83C(0);
+        AAA_SetDiskConfidence(0);
     AudioInstance* audio = AAA_LoadAudioObject(id);
-    fn_8013B83C(1);
+    AAA_SetDiskConfidence(1);
     UseHeap(self->heap);
     return audio;
 }
