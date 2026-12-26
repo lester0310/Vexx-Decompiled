@@ -2004,6 +2004,9 @@ game/GameSettings_table.cpp:
 game/History_table.cpp:
 	.data       start:0x802A8398 end:0x802A83C0
 
+game/level_inline_functions_table.cpp:
+	.data       start:0x802A83C0 end:0x802A8440
+
 game/LinkCause_table.cpp:
 	.data       start:0x802A8440 end:0x802A84A0
 

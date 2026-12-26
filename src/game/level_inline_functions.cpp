@@ -1,6 +1,9 @@
 // Vexx (GJXP51) - the last functions of Level.cpp: focus, state flags, render list
 // Range: 0x80052340 - 0x80052670 (816 bytes, 21 functions). The rest of the original file is scene_level_management_suite.cpp.
 
+// This file also writes the method table of CLevel.
+#pragma implementation "level.hpp"
+
 struct CActor;
 struct ActorPtr {
     int previous, next;
