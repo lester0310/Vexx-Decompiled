@@ -110,7 +110,7 @@ struct ModeSettings { int words[3]; int flags; };
 extern "C" {
 extern const int __vt__8CPodling[], __vt__7CPuggle[], __vt__4CRex[];
 extern char m_ModeHierarchy__8CPodling[], m_ModeTable__8CPodling[], m_ModeHierarchy__7CPuggle[], m_ModeTable__7CPuggle[], m_ModeHierarchy__4CRex[], m_ModeTable__4CRex[];
-extern const Property lbl_80285144, MemberProperties__8CPodling, MemberProperties__7CPuggle, MemberProperties__4CRex;
+extern const Property MemberProperties__7CModdax, MemberProperties__8CPodling, MemberProperties__7CPuggle, MemberProperties__4CRex;
 extern const int lbl_802852A0[1], lbl_8028529C[1];
 extern const char *HEAD_COLLISION_SPHERE__17_unnamed_Rex_cpp_, *lbl_802A7DDC, *lbl_802A7DE0, *lbl_802A7DE4, *lbl_802A7DE8, *lbl_802A7DEC, *lbl_802A7DF0, *lbl_802A7DF4,
     *lbl_802A7DF8, *lbl_802A7DFC;

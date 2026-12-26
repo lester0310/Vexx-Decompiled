@@ -17,6 +17,10 @@ Method: [`2026-12-25-join-trial-sliph.md`](2026-12-25-join-trial-sliph.md). The 
 | `Shark.cpp` | 3 | 17 |
 | `Whisper.cpp` | 5 | 53 |
 | `BlastBug.cpp` | 6 | 27 |
+| `GeneralAi.cpp` | 2 | 6 |
+| `GooBeast.cpp` | 5 | 25 |
+| `Moddax.cpp` | 2 | 9 |
+| `Podling.cpp` | 2 | 22 |
 
 All functions exact, no exception. Each file owns its whole range of constants, without a gap.
 

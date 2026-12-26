@@ -1,0 +1,10 @@
+# Podling
+
+- **Source:** `src/game/Podling.cpp`. The file name is from the PS2 build.
+- **Range:** 0x801D7064-0x801D774C, 22 functions; `.rodata` 0x80285184-0x802852A4
+- **Status:** Matching, 22/22
+
+## Attempts
+
+- 2026-12-25: joined from `enemies_predator_types` and `enemies_predator_path_start` on the shared class of `creature_species.hpp`. No exception.
+  - The two lists of animation overlays (evade and flank) have one entry each and stand at the end of the constants.

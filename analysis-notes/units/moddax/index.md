@@ -1,0 +1,10 @@
+# Moddax
+
+- **Source:** `src/game/Moddax.cpp`. INFERRED: the file name, from the class.
+- **Range:** 0x801D6DD8-0x801D7064, 9 functions; `.rodata` 0x802850A8-0x80285184
+- **Status:** Matching, 9/9
+
+## Attempts
+
+- 2026-12-25: joined from `enemies_brute_follow` and the first four functions of `enemies_predator_types` on the shared class of `creature_species.hpp`. No exception.
+  - Eight functions, the method table and the other tables got their PS2 names from the slots of the method table.

@@ -22,8 +22,8 @@ struct BruteTable {
 };
 
 extern "C" {
-extern const int __vt__5CHulk[], __vt__6CKrunk[], lbl_802C7810[];
-extern char m_ModeHierarchy__5CHulk[], m_ModeTable__5CHulk[], m_ModeHierarchy__6CKrunk[], m_ModeTable__6CKrunk[], lbl_8028511C[], lbl_80285124[];
+extern const int __vt__5CHulk[], __vt__6CKrunk[], __vt__7CModdax[];
+extern char m_ModeHierarchy__5CHulk[], m_ModeTable__5CHulk[], m_ModeHierarchy__6CKrunk[], m_ModeTable__6CKrunk[], m_ModeHierarchy__7CModdax[], m_ModeTable__7CModdax[];
 extern const Property MemberProperties__5CHulk, MemberProperties__6CKrunk;
 extern const int lbl_80284F74[3];
 extern int lbl_8031EC28;

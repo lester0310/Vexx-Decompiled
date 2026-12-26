@@ -148,9 +148,43 @@ class CModdax : public CCreature {
 public:
     CModdax(const char* name, const char* className, const char* geometryFileName);
     virtual ~CModdax();
+    virtual void AdvanceAttackMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual int MovesTowardsTargetDuringAttack() const;
 
-    void fn_801D6DD8(float time);  // slot 169, PS2: AdvanceAttackMode
-    void fn_801D6F20(float time);  // slot 2, PS2: Update
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+};
+
+class CPodling : public CCreature {
+public:
+    CPodling(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CPodling();
+    virtual int TargetIsWithinAttackRange(float factor) const;
+    virtual void AdvanceApproachMode(float time);
+    virtual int EnterRecoverOrNextBestMode();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int ChooseFlankAnimationOverlay();
+    virtual int ChooseEvadeAnimationOverlay();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual int BounceAndDamagePlayerOnCollision() const;
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterStunRecover(CActor& actor);
+    static void AdvanceStunRecover(CActor& actor, float time);
+    static void ExitStunRecover(CActor& actor);
+
+    void EnterStunRecoverMode();
+    void AdvanceStunRecoverMode(float time);
+    void ExitStunRecoverMode();
 };
 
 class CFlemblossom1 : public CCreature {
@@ -635,6 +669,57 @@ public:
 
     matrix4 m_headMatrix;  // 1400
     CLook m_look;          // 1464
+};
+
+class CBaseGooBeast : public CCreature {
+public:
+    CBaseGooBeast(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CBaseGooBeast();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Setup();
+    virtual void Update(float time);
+    virtual void HandleAllResourcesLoaded(CGeometry* geometry);
+    virtual void AdvanceDieMode(float time);
+
+    static const matrix4* HeadTrackCallBack(const matrix4* m1, const matrix4* m2, const vector3& unused, int bone, void* actor);
+
+    CLook m_look;          // 1400
+    int unknown1436;
+    matrix4 m_headMatrix;  // 1440
+    int m_spawnId;         // 1504: -1 and -2 for one that came out of another
+};
+
+class CGooBeast : public CBaseGooBeast {
+public:
+    CGooBeast(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CGooBeast();
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Update(float time);
+    virtual void CopyStateFrom(const CCreature& other);
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+};
+
+// Comes out of a dead CGooBeast.
+class CMiniGooBeast : public CBaseGooBeast {
+public:
+    CMiniGooBeast(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CMiniGooBeast();
+    virtual void Update(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Setup();
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void HandleCollisionWithPlayer(CActor&, const CCollision& collision);
+    virtual void HandleSpawnedActor(CActor& spawned);
+    virtual void EnterDieMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    float m_lifeTime;  // 1512: property "mgbrt"
 };
 
 class CYabuGuard : public CCreature {

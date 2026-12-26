@@ -6198,29 +6198,14 @@ game/Flymbee.cpp:
 	.rodata     start:0x80284884 end:0x80284A84
 	.bss        start:0x8031EBE4 end:0x8031EBE8
 
-game/enemies_player_angle.cpp:
-	.text       start:0x801D3288 end:0x801D34C0
-	.rodata     start:0x80284AF8 end:0x80284B00
+game/GeneralAi.cpp:
+	.text       start:0x801D3288 end:0x801D35AC
+	.rodata     start:0x80284A84 end:0x80284B28
 
-game/enemies_goobeast_head.cpp:
-	.text       start:0x801D34C0 end:0x801D3F34
-	.rodata     start:0x80284BC4 end:0x80284BDC
-
-game/enemies_goobeast_attacked.cpp:
-	.text       start:0x801D3F34 end:0x801D40BC
-	.rodata     start:0x80284C18 end:0x80284C1C
-
-game/enemies_goobeast_update.cpp:
-	.text       start:0x801D40BC end:0x801D4468
-	.rodata     start:0x80284C54 end:0x80284C58
-
-game/enemies_goobeast_create.cpp:
-	.text       start:0x801D4468 end:0x801D469C
-	.rodata     start:0x80284CD8 end:0x80284CF0
-
-game/enemies_minigoobeast.cpp:
-	.text       start:0x801D469C end:0x801D4A14
-	.rodata     start:0x80284D08 end:0x80284D28
+game/GooBeast.cpp:
+	.text       start:0x801D35AC end:0x801D4A14
+	.rodata     start:0x80284B28 end:0x80284D28
+	.data       start:0x802A7DC8 end:0x802A7DD0
 
 game/enemies_clinger_update.cpp:
 	.text       start:0x801D4A14 end:0x801D4E28
@@ -6253,17 +6238,13 @@ game/Krunk.cpp:
 	.rodata     start:0x80284F80 end:0x802850A8
 	.bss        start:0x8031EC1C end:0x8031EC24
 
-game/enemies_brute_follow.cpp:
-	.text       start:0x801D6DD8 end:0x801D6F94
-	.rodata     start:0x80285154 end:0x8028515C
+game/Moddax.cpp:
+	.text       start:0x801D6DD8 end:0x801D7064
+	.rodata     start:0x802850A8 end:0x80285184
 
-game/enemies_predator_types.cpp:
-	.text       start:0x801D6F94 end:0x801D763C
-	.rodata     start:0x8028525C end:0x80285270
-
-game/enemies_predator_path_start.cpp:
-	.text       start:0x801D763C end:0x801D774C
-	.rodata     start:0x80285298 end:0x8028529C
+game/Podling.cpp:
+	.text       start:0x801D7064 end:0x801D774C
+	.rodata     start:0x80285184 end:0x802852A4
 
 game/enemies_predator_path.cpp:
 	.text       start:0x801D774C end:0x801D80F0

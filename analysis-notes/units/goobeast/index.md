@@ -1,0 +1,12 @@
+# GooBeast
+
+- **Source:** `src/game/GooBeast.cpp`. INFERRED: the file name, from the classes.
+- **Range:** 0x801D35AC-0x801D4A14, 25 functions; `.rodata` 0x80284B28-0x80284D28
+- **Status:** Matching, 25/25
+
+## Attempts
+
+- 2026-12-25: joined from `enemies_goobeast_head` (its last function), `enemies_goobeast_attacked`, `enemies_goobeast_update`, `enemies_goobeast_create` and `enemies_minigoobeast` on the shared class of `creature_species.hpp`. No exception.
+  - One file for `CBaseGooBeast`, `CGooBeast` and `CMiniGooBeast`. The list had it as `MiniGooBeast.cpp`, without the first two large functions.
+  - Corrected name: 0x801D454C is `CGooBeast::Update` (INFERRED, slot 2 of its method table). `CBaseGooBeast::Update` is 0x801D42D4.
+  - `aligned(8)` on the first pointer, as in `Whisper`: retail aligns `.data` to 8.

@@ -252,6 +252,9 @@ address	name	evidence	confidence	date	note
 0x80284FF4	m_ModeHierarchy__6CKrunk	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80284FFC	m_ModeTable__6CKrunk	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80285020	MemberProperties__6CKrunk	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x8028511C	m_ModeHierarchy__7CModdax	PS2	high	2026-12-25	points to the mode table; ModeHierarchy__7CModdaxCFv returns it
+0x80285124	m_ModeTable__7CModdax	PS2	high	2026-12-25	ModeTable__7CModdaxCFv returns it
+0x80285144	MemberProperties__7CModdax	PS2	high	2026-12-25	ParseProperty__7CModdax reads it
 0x802851F8	m_ModeHierarchy__8CPodling	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x8028520C	m_ModeTable__8CPodling	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x8028524C	MemberProperties__8CPodling	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
@@ -668,6 +671,7 @@ address	name	evidence	confidence	date	note
 0x802C6418	__vt__11CHobbleTrod	PS2	medium	2026-12-25	read: table with methods of its own class; 191 texts and functions the same, 13 missing, 211 here, 210 there
 0x802C6AC0	__vt__5CHulk	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
 0x802C7168	__vt__6CKrunk	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C7810	__vt__7CModdax	PS2	high	2026-12-25	the method table that Make__7CModdax and the destructor set
 0x802C7EB8	__vt__8CPodling	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
 0x802C8560	__vt__7CPuggle	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
 0x802C8C08	__vt__4CRex	PS2	medium	2026-12-25	read: table with methods of its own class; 190 texts and functions the same, 11 missing, 211 here, 210 there

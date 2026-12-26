@@ -5506,13 +5506,14 @@ address	name	evidence	confidence	date	note
 0x801D4204	ModeHierarchy__13CBaseGooBeastCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D4210	__dt__13CBaseGooBeastFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801D4240	Setup__13CBaseGooBeastFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 25% of 8 constants
+0x801D42D4	Update__13CBaseGooBeastFf	PS2	high	2026-12-25	slot 2 of the method table of CBaseGooBeast in both builds
 0x801D437C	HandleAllResourcesLoaded__13CBaseGooBeastFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 3 constants
 0x801D43DC	AdvanceDieMode__13CBaseGooBeastFf	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
 0x801D4420	ModeTable__9CGooBeastCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D442C	ModeHierarchy__9CGooBeastCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D4438	__dt__9CGooBeastFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D4468	Make__9CGooBeastFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Creature: GooBeast", place 1)
-0x801D454C	Update__13CBaseGooBeastFf	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 33% of 3 constants
+0x801D454C	Update__9CGooBeastFf	INFERRED	high	2026-12-25	slot 2 of the method table of CGooBeast. The PS2 build has only CBaseGooBeast::Update, which this name was before; that is 0x801D42D4
 0x801D4654	ModeTable__13CMiniGooBeastCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D4660	ModeHierarchy__13CMiniGooBeastCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D466C	__dt__13CMiniGooBeastFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -5570,6 +5571,14 @@ address	name	evidence	confidence	date	note
 0x801D6CA8	ExitAlertMode__6CKrunkFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
 0x801D6CE0	ExitAttackMode__6CKrunkFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): nothing to compare
 0x801D6CE4	AdvanceRecoverMode__6CKrunkFf	PS2	medium	2026-12-25	matcher, strong; matcher (table): 2 of 2 callees, 20% of 10 constants
+0x801D6DD8	AdvanceAttackMode__7CModdaxFf	PS2	high	2026-12-25	slot 169 of the method table of CModdax in both builds
+0x801D6ED8	ModeTable__7CModdaxCFv	PS2	high	2026-12-25	slot 74 of the method table of CModdax in both builds
+0x801D6EE4	ModeHierarchy__7CModdaxCFv	PS2	high	2026-12-25	slot 75 of the method table of CModdax in both builds
+0x801D6EF0	__dt__7CModdaxFv	PS2	high	2026-12-25	slot 91 of the method table of CModdax in both builds
+0x801D6F20	Update__7CModdaxFf	PS2	high	2026-12-25	slot 2 of the method table of CModdax in both builds
+0x801D6F94	ParseProperty__7CModdaxFR15CTextFileParser	PS2	high	2026-12-25	slot 46 of the method table of CModdax in both builds
+0x801D6FFC	EnterModeAfterCollisionWithPlayer__7CModdaxFR6CActor	PS2	high	2026-12-25	slot 115 of the method table of CModdax in both builds
+0x801D7000	MovesTowardsTargetDuringAttack__7CModdaxCFv	PS2	high	2026-12-25	slot 146 of the method table of CModdax in both builds
 0x801D7008	Make__7CModdaxFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Creature: Moddax", place 1)
 0x801D7064	TargetIsWithinAttackRange__8CPodlingCFf	PS2	medium	2026-12-25	matcher (caller), fair; code: 4 of 4 callees, 40% of 5 constants
 0x801D7170	AdvanceApproachMode__8CPodlingFf	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 41% of 12 constants
