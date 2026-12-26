@@ -152,8 +152,6 @@ apply the same bar here.
     The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-25: `actor_collision_response` alone has an **inferred value** (`isTurned = turned;` in `CActor::Update`) that nothing reads. Retail shows that a statement stood there and left no
     instructions. The value is the real result of `Turn`, but that it was kept is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
-  - Exception, by delegated decision on 2026-12-25: `enemies_cyabuguard` alone has a **collision record that is too large** (`storage`, 128 bytes for a `CCollision` of 104, in `CliffCheckSphereCast`). Retail reserves 24 bytes
-    more than the record needs. With 104 bytes 68 of 80 instructions match, and nine other forms failed. The source had this before without a record here. A port can use a plain `CCollision`. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-23: `particle` alone puts the unused separate copies of two inline functions (`RenderParticle`, `DiffersFromOne`) in `.stripped`, and
     `symfix.py` removes them (`"stripped"` entry). The original linker removed such copies but kept their constants. The game runs the expanded copies. Both names, and what the
     second function was, are guesses. The attribute sits behind `MATCHING_BUILD`, and a port keeps both functions. Another unit needs the project owner's approval.

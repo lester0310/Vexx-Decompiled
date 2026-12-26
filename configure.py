@@ -671,7 +671,7 @@ config.libs = [
             Object(Matching, "game/collision_octree_load.cpp"),
             Object(Matching, "game/collision_octree_unload.cpp"),
             Object(Matching, "game/collision_octree_traverse.cpp"),
-            Object(Matching, "game/collision_octree_query.cpp"),
+            Object(Matching, "game/collision_octree_query.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/collision_octree_ray_collision.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/collision_octree_sphere_collision.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/collision_octree.cpp", extra_cflags=["-mps-float"]),

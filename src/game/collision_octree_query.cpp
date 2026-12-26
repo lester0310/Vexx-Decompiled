@@ -125,7 +125,6 @@ float CCollisionOctree::SignedDistanceToBoundary(const COneWayOctree<CCollisionO
                     }
                     else
                     {
-                        float pad[6];
                         float dSq = maxDist * maxDist - dist * dist;
                         float sideSq = side * side;
                         if (sideSq <= edgeLenSq * dSq)
@@ -161,7 +160,6 @@ bool CCollisionOctree::FindCollisionWithRay(CCollision& collision,
                                            const vector3& end)
 {
     CCollision localCol;
-    volatile s32 dummy[2];
     COneWayOctree<CCollisionOctreeNode>* pNode_r30 = pNode;
     const vector3& r_start = start;
     const vector3& r_end = end;
@@ -235,7 +233,6 @@ extern "C" bool FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COn
                             const Intersection::CBox& box)
 {
     CCollision localCol;
-    volatile s32 dummy[4];
     bool bHit = false;
 
     bool bTouch = false;
@@ -295,7 +292,6 @@ extern "C" bool FindCachedCollisionFromSphere__16CCollisionOctreeFR10CCollisionR
                             const CCollisionOctreeCachedInfo& cachedInfo)
 {
     CCollision localCol;
-    volatile s32 dummy[4];
     float bestDist = 100000.0f;
     bool bHit = false;
     const COneWayOctree<CCollisionOctreeNode>* const* pCur = cachedInfo.m_Nodes;
