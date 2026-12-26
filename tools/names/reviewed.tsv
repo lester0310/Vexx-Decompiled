@@ -339,3 +339,5 @@
 0x802B6C30	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
 0x802B61D8	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
 0x802B6C78	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80208F28	wrong spelling corrected, see names.tsv
+0x80208FE4	wrong spelling corrected, see names.tsv

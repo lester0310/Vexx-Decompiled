@@ -2,18 +2,7 @@
 #define GAME_BACKDROP_CLASS_HPP
 #pragma interface
 // Actors far away that stay around the camera. Class names are from the PS2 build and the table of actor types; member names are descriptive.
-#include "game/actor.hpp"
-
-// An actor that stays around the camera, such as the sky
-class CBackdrop : public CActor {
-public:
-    CBackdrop(const char* name, const char* className, const char* geometryFileName);
-    virtual void Render();
-    virtual ~CBackdrop();
-    virtual void UpdatePosition();  // 98
-
-    void GetCurrentCameraPosition(vector3& position);
-};
+#include "game/backdrop_actor.hpp"
 
 // Keeps the distance to the camera that it has in the level file
 class CInitialPositionBackdrop : public CBackdrop {

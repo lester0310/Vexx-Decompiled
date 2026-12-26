@@ -6377,11 +6377,15 @@ address	name	evidence	confidence	date	note
 0x80208A4C	__dt__9CBackdropFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 2 of 2 callers
 0x80208A94	Initialize__9CBackdropFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 33% of 3 constants
 0x80208AD0	GetCurrentCameraPosition__9CBackdropFR7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 30% of 20 constants
+0x80208B54	UpdatePosition__9CBackdropFv	PS2	high	2026-12-26	PS2 list, between GetCurrentCameraPosition and Render as here; slot 98 of the table, puts the actor at the camera
 0x80208BE8	Render__9CBackdropFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees, 0% of 3 constants
 0x80208C54	Render__4CHUDFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers, 0% of 5 constants
 0x80208D58	RemoveSprite__4CHUDFPC13CScreenSprite	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 100% of 3 constants
 0x80208E2C	__ct__4CHUDFPC7CCamera	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 2 of 2 callees, 2 of 2 callers, 66% of 3 constants
 0x80208EA0	__dt__4CHUDFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 2 of 2 callers
+0x80208EF4	Initialize__4CHUDFv	PS2	high	2026-12-26	PS2 list; the constructor and the destructor call it
+0x80208F28	Update__4CHUDFf	PS2	high	2026-12-26	PS2 list; slot 2 of the table
+0x80208FE4	AddSprite__4CHUDFP13CScreenSprite	PS2	high	2026-12-26	PS2 list; adds a picture to the list
 0x80209018	__ct__16CDynamicMeshBaseFP13CMeshResource	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code unclear: 1 of 1 callees, 37% of 40 constants
 0x802091D4	__dt__16CDynamicMeshBaseFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 4 callees, 21% of 19 constants
 0x802092D4	Initialize__16CDynamicMeshBaseFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 28% of 78 constants
