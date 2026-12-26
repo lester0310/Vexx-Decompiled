@@ -23,7 +23,8 @@ static inline void Zero(vector3& v, float f) {
 void CPlayerObject::HandleJoystickMovementAxes(float, float) {
     float zero = lbl_8027A51C;
     vector3 v;
-    struct { float s, c; int pad[4]; } sc;
+    float sc_s;
+    float sc_c;
     float inZ0 = m_stickY;
     v.Set(m_stickX, zero, inZ0);
     const float& minLen = lbl_8027A518;
@@ -57,10 +58,10 @@ void CPlayerObject::HandleJoystickMovementAxes(float, float) {
         m_stickAngle = -m_stickAngle;
     }
 
-    x_sincos__FfRfRf(m_stickAngle, sc.s, sc.c);
+    x_sincos__FfRfRf(m_stickAngle, sc_s, sc_c);
 
     float oldX = dir->x;
     float oldZ = dir->z;
-    dir->x = sc.c * oldX + sc.s * oldZ;
-    dir->z = sc.c * oldZ - sc.s * oldX;
+    dir->x = sc_c * oldX + sc_s * oldZ;
+    dir->z = sc_c * oldZ - sc_s * oldX;
 }

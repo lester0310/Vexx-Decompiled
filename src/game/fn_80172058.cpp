@@ -12,9 +12,6 @@ void fn_801934FC(CPlayerObject* self, float value);
 
 void CPlayerObject::IdleCarryingActorAdvance(CActor& actor, float dt) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    // Unused 16-byte local: forces the retail 0x30 frame (stfd f30/f31 + r31).
-    float stack_pad[4];
-    (void)stack_pad;
 
     if (self->m_carried == 0) {
         self->m_privateSettings &= ~0x01000000u;

@@ -19,13 +19,13 @@ void CPlayerObject::SetupFireBounce() {
     float f31 = x_frand__Fff(m_parameters.fMinInitHorizontalSpeed, m_parameters.fMaxInitHorizontalSpeed);
     float rand_angle = x_frand__Fff(*p_zero, lbl_8027A3C4);
     float zero_val = *p_zero;
-    float angles[5];
+    float angles_0, angles_1;
     pos.x = zero_val;
     p_pos->y = zero_val;
     p_pos->z = -f31;
-    x_sincos__FfRfRf(rand_angle, angles[0], angles[1]);
-    float sin_val = angles[0];
-    float cos_val = angles[1];
+    x_sincos__FfRfRf(rand_angle, angles_0, angles_1);
+    float sin_val = angles_0;
+    float cos_val = angles_1;
     float z = p_pos->z;
     float x = pos.x;
     float new_x = cos_val * x + sin_val * z;

@@ -17,7 +17,7 @@ void fn_801936B4(void* player, void* spawned);
 void Update__13CStateMachineFf(void* self, float dt);
 
 void Update__Q28MiniGame16CMiniGameRefereeFf(char* self, float dt) {
-    volatile unsigned char saved[36]; // Byte at sp+8 and frame padding.
+    volatile unsigned char saved;
     if (*(int*)(self + 0x2C4) != 0) {
         // Single-pass loops increase the weight of dt so ProDG keeps it in f31.
         do {
@@ -63,7 +63,7 @@ void Update__Q28MiniGame16CMiniGameRefereeFf(char* self, float dt) {
 
                 void* level = *(void**)(self + 0x58);
                 scratch = *(unsigned char*)(spawned + 0x2E9);
-                saved[0] = (unsigned char)scratch;
+                saved = (unsigned char)scratch;
 
                 *(void**)(spawned + 0x260) = &__vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_;
                 *(char**)(spawned + 0x268) = player;

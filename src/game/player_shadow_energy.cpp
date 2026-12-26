@@ -30,7 +30,6 @@ void LedgeShimmyLeftAdvance__13CPlayerObjectFR6CActorf(char* self) {
         Vec3 v40; // 40(r1)
         int pad2;
         Vec3 v56; // 56(r1)
-        int pad3[2];
     } loc;
 
     float zero = lbl_8027C2C8;

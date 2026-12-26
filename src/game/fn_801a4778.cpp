@@ -14,8 +14,6 @@ float x_ModAngle__Ff(float);
 float x_sin__Ff(float);
 
 float Formula_sinBeirT360CTBtT44C__Fv(void) {
-    char stack_pad[6];
-    (void)stack_pad;
     char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;
     float f = x_sin__Ff(x_ModAngle__Ff(*(float*)(p1 + 88) * lbl_8027FB50 * lbl_8027FB54));
     char* p2 = (char*)_m_pParticle__23CParticleFormulaHandler;

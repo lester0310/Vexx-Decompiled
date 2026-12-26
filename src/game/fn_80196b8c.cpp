@@ -10,7 +10,6 @@ void fn_80178398(CPlayerObject*, const void*, float);
 }
 
 void CPlayerObject::UpdateSwimStrokes(float strength) {
-    float pad[4];
     float sum = lbl_8027CE78;
     float* value = (float*)(reinterpret_cast<char*>(this) + 0xC58);
     char* current = reinterpret_cast<char*>(this) + 0xC4C;

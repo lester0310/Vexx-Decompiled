@@ -7,8 +7,6 @@ extern const float lbl_8028051C;
 void UpdateEffectiveTime__9CParticleFv(void*);
 
 float Formula_B1SttdDtmaxCA0o7__Fv() {
-    char stack_pad[6];
-    (void)stack_pad;
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     char* sub = *(char**)(p + 0x44);
     float limit = *(float*)(sub + 0x7c);

@@ -19,11 +19,12 @@ void CPlayerObject::WaterBurstLeapSetup(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     radian3 rot;
     vector3 velCopy; // 24(r1)
-    struct { float a, b, pad[2]; } args;
+    float args_a;
+    float args_b;
 
-    args.a = self->SwimForceScale();
-    args.b = lbl_8027A25C;
-    float mult = max__H1Zf_5x_stdRCX01T1_RCX01(args.a, args.b);
+    args_a = self->SwimForceScale();
+    args_b = lbl_8027A25C;
+    float mult = max__H1Zf_5x_stdRCX01T1_RCX01(args_a, args_b);
 
     if (self->m_physics == 0)
         self->AddPhysics();

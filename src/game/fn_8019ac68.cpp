@@ -1,6 +1,6 @@
 // MATCHING: 55/55 instructions (220 B)
 // Actor-derived constructor (sibling of fn_8019af9c / fn_8019b570).
-// Levers: FrameStorage struct (+pad) fixes stack slots/frame; the two vector
+// Levers: FrameStorage struct fixes the stack slots; the two vector
 // constants are mutable externs read once into locals after the vtable store
 // (v stays in f31 and frees the zero from callee-saved r29); lbl_8027D510 stays
 // const; tail stores in field order 0x2CC,0x2D0,vtable,0x2E8,0x2EC.
@@ -23,8 +23,7 @@ struct FrameStorage {
     unsigned int initialValue;
     char allocatorStorage;
     char secondAllocatorStorage;
-    char pad[6];
-};
+    };
 
 void *fn_8019AC68(void *object) {
     FrameStorage frame;

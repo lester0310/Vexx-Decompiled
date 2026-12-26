@@ -51,18 +51,18 @@ static inline void Setup(Timer* t, const TimerSpec* table, int hp) {
 }
 
 void Setup__Q26Bosses12CMonsterYabuFv(char* self) {
-    float clampArgs[4];
+    float clampArgs_0, clampArgs_1;
     Setup__9CCreatureFv(self);
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x680, self);
 
     const TimerSpec* tbl = (const TimerSpec*)(self + 0x6FC);
     Setup((Timer*)(self + 0x650), tbl, (int)GetHP(self));
     Roll((Timer*)(self + 0x650));
-    Clamp((Timer*)(self + 0x650), clampArgs[0]);
+    Clamp((Timer*)(self + 0x650), clampArgs_0);
     const TimerSpec* tbl2 = (const TimerSpec*)(self + 0x724);
     Setup((Timer*)(self + 0x670), tbl2, (int)GetHP(self));
     Roll((Timer*)(self + 0x670));
-    Clamp((Timer*)(self + 0x670), clampArgs[1]);
+    Clamp((Timer*)(self + 0x670), clampArgs_1);
     *(unsigned int*)(self + 0x44) |= 0x00100000U;
     char* p1FC = *(char**)(self + 0x1FC);
     if (p1FC != 0) {

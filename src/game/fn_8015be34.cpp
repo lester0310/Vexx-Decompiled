@@ -8,7 +8,7 @@ extern "C" {
 }
 
 extern "C" void fn_8015BE34(char* self) {
-    struct Frame { float outVal, s, c, f, minVal; int rest[4]; } frame;
+    struct Frame { float outVal, s, c, f, minVal; } frame;
     frame.outVal = 0.0f;
     int active = 1;
     if (!*(int*)(self + 728)) active = 0;

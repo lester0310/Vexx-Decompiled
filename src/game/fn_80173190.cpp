@@ -80,7 +80,6 @@ void SkidToStopAdvance__13CPlayerObjectFR6CActorf(char* self) {
 
         struct {
             AnimParams params;
-            int pad[2];
         } loc;
         float blend = lbl_8027A400;
         void* animId = ModeInfo__6CActorCFi(self, *(int*)(self + 0xA3C));

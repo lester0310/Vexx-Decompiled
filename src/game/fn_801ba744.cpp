@@ -2,8 +2,7 @@
 // - Timer pointers go through a trivial static inline (AsTimer): the inlined
 //   return value hides the pointer's alias base at sched1, so each tmp stack
 //   store stays after the m_Duration store (output dependence), as in retail.
-// - Leading Locals struct (4 temps + int pad[2]) gives the 64-byte frame with
-//   the temps at 8..20(r1).
+// - Leading Locals struct (4 temps) keeps the temps at 8..20(r1).
 // - Constant read through a hoisted pointer after the first m_Duration store
 //   keeps retail's late `lfs f31` (csun_setup lever); extern is mutable.
 extern "C" {
@@ -14,8 +13,7 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 
 struct Locals {
     float t[4];
-    int pad[2];
-};
+    };
 
 struct Timer {
     float m_Base;

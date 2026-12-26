@@ -41,7 +41,7 @@ static inline void applyTurn(char* self, float turnStep) {
     float maxTurn = turnStep;
     if (*(float*)(self + 1436) != lbl_8027A200) {
         radian3 rot;
-        volatile int pad[12]; // Preserve the 112-byte frame.
+        radian3 unused;  // INFERRED: retail keeps 12 to 16 more bytes here; what used them left no instructions
         if (*(int*)(self + 244) != 0) {
             BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
         } else {

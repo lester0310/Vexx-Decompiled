@@ -20,3 +20,4 @@ Mode-table entry points: each runs one virtual function of the creature. Plus th
   1. Levers: a plain `CCollision` (104 bytes) gives 68/80, the frame is 24 bytes too small; nine other forms failed too (creature round, `sessions/2026-12-25-creature-classes.md`).
   2. Earlier approvals of the same kind (stack that nothing uses): `player_respawn_point` (104 bytes), `enemies_creature_contact` (16), `enemies_creature_update` (96), `game_controllers_front` (32).
   3. Port: the 24 bytes hold nothing; use a plain `CCollision`. What stood there is not known.
+- 2026-12-25: The exception for `CliffCheckSphereCast` is **withdrawn**. The 24 bytes are the reserve of `-mps-float` for 3 float registers. With the flag, a plain `CCollision` is exact (80/80). See [`2026-12-25-paired-float-flag.md`](../../sessions/2026-12-25-paired-float-flag.md).

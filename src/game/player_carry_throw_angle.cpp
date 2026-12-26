@@ -4,7 +4,6 @@
 
 struct PosFrame {
     vector3 pos;
-    char pad[5];
 };
 
 extern "C" {

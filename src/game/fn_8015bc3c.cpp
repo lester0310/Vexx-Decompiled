@@ -21,7 +21,7 @@ void fn_8015BE34(void* self);
 void fn_8015BC3C(char* self, float dt) {
     Item32* it = (Item32*)(self + 0xE4);
     Item32* end = (Item32*)(self + (*(int*)(self + 0x2C4) * sizeof(Item32) + 0xE4));
-    struct { float a1, b1, a2, b2, pad[4]; } frame;
+    struct { float a1, b1, a2, b2; } frame;
 
     while (it != end) {
         it->age += dt;

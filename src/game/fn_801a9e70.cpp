@@ -6,8 +6,6 @@ float x_ModAngle__Ff(float);
 float x_sin__Ff(float);
 
 float Formula_BtT14CTsinBeirT360C__Fv(void) {
-    char stack_pad[6];
-    (void)stack_pad;
     char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;
     if (*(float*)(p1 + 264) < 0.0f) {
         UpdateEffectiveTime__9CParticleFv(p1);

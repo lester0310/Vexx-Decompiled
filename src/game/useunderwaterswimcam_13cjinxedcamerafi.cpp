@@ -25,7 +25,6 @@ void UseUnderwaterSwimCam__13CJinxedCameraFi(char* self, int flag) {
     if (flag) {
         struct {
             vector3 v;
-            int pad[2];
         } local;
         vector3* pV = &local.v;
         local.v.x = lbl_80280F90;

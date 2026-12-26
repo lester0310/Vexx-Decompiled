@@ -19,7 +19,6 @@ void AdvanceSlapMissMode__Q26Bosses12CMonsterYabuFf(char* self) {
         Vec3 v0;
         int pad0;
         Vec3 diff;
-        int pad1[4];
     } loc;
 
     const Vec3* myPos = (const Vec3*)(self + 0x48);

@@ -10,8 +10,6 @@ float x_ModAngle__Ff(float);
 float x_sin__Ff(float);
 
 float Formula_tT32TsinBeirT360C__Fv(void) {
-    char stack_pad[6];
-    (void)stack_pad;
 
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     if (*(float*)(p + 0x108) < lbl_8027FB98) {

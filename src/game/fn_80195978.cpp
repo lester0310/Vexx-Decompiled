@@ -10,8 +10,6 @@ static inline bool IsStill(const char* p)
 
 void SoftLandingAdvance__13CPlayerObjectFR6CActorf(void* player, float arg)
 {
-    char stack_pad[5];
-    (void)stack_pad;
     char* p = (char*)player;
     if (*(unsigned char*)(p + 0x6C) != 0 || !IsStill(p))
     {

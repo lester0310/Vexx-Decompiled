@@ -47,7 +47,6 @@ static inline void Setup(Timer* t, const TimerSpec* table, int hp) {
 void EnterAttackJumpMode__Q26Bosses12CMonsterYabuFv(char* self) {
     struct {
         float a, b, c;
-        float pad[2];
     } fr;
 
     ResetTargets__10CGeneralAiFv(self);

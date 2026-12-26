@@ -11,7 +11,6 @@ void fn_8018988C(CPlayerObject* self, float f);
 
 void CPlayerObject::MonkeyBarIdleAdvance(CActor& actor, float f) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    short pad; (void)&pad;
     if (self->CheckForDropFromWall() == 0)
     {
         if (self->unknown3036 != 0)

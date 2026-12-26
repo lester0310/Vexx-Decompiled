@@ -74,9 +74,7 @@ int CCreature::CliffCheckSphereCast(const vector3& direction, float distance, fl
     start.y += height;
     vector3 down = YAxis__6CLevelFv();
     down *= -(depth + height);
-    // Retail keeps 128 bytes for the collision here. CCollision has 104; what the last 24 are is not known.
-    struct { int words[32]; } storage;
-    CCollision& collision = reinterpret_cast<CCollision&>(storage);
+    CCollision collision;
     return !FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
         m_level, collision, this, m_collidesWith, start, down, radius);
 }

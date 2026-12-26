@@ -8,8 +8,6 @@ extern void *_m_pParticle__23CParticleFormulaHandler;
 void UpdateEffectiveTime__9CParticleFv(void *particle);
 
 float Formula_1o75SBtTtCT2__Fv(void) {
-    float stack_pad[4];
-    (void)stack_pad;
 
     char *p = (char *)_m_pParticle__23CParticleFormulaHandler;
     if (*(float *)(p + 0x108) < 0.0f)

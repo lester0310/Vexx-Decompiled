@@ -37,7 +37,6 @@ void CPlayerObject::UnderwaterIdleAdvance(CActor& actor, float dt) {
     radian3 rot2;
     struct {
         float val;
-        int pad[10]; // Preserve the retail stack frame.
     } angleParam;
     CActorMode* pState = player->m_mode.Get();
     int missing = pState == 0;

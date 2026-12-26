@@ -40,10 +40,10 @@ extern "C" void PickNewPatrolTarget__Q36Bosses15CBaseNormalYabu17CYabuShadowWrai
     p_pos->x = zero;
     p_pos->y = zero;
     p_pos->z = zero;
-    float angles[3];
-    x_sincos__FfRfRf(x_frand__Fff(*p_e0, lbl_802820E4), angles[0], angles[1]);
-    pos.x = pos.x + f31 * angles[1];
-    pos.z = pos.z + f31 * angles[0];
+    float angles_0, angles_1;
+    x_sincos__FfRfRf(x_frand__Fff(*p_e0, lbl_802820E4), angles_0, angles_1);
+    pos.x = pos.x + f31 * angles_1;
+    pos.z = pos.z + f31 * angles_0;
     CActor* act = m_pCitadelRegion__Q26Bosses9CBaseYabu();
     const vector3& act_pos = *(vector3*)((char*)act + 72);
     pos.x += act_pos.x;

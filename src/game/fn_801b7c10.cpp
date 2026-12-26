@@ -22,8 +22,8 @@ void* __ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc(void* self) {
     __ct__9CCreatureFPCcPCcPCc(self);
     *(void**)(p + 0x260) = __vt__Q26Bosses9CBaseYabu;
 
-    short buf[6];
-    short* bp = buf;
+    short buf;
+    short* bp = &buf;
     for (int i = 0; i < 6; i++) {
     }
 

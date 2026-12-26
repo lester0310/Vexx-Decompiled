@@ -52,6 +52,8 @@ So 18 joins hold units that need the flag next to units that refuse it, and one 
 The 18 include the largest: `PlayerObject` (555 units: 129 need the flag, 36 refuse it), the formulas (292: 17 and 39), `Sumo` (179: 13 and 6), `Yabu` (112: 23 and 15), `Mummy` (83: 6 and 4), `GameEvents` (58: 4 and 2).
 Why the original has both kinds in one file is not known. Before any of these is joined, someone must find a form of one refusing function that is exact with the flag. If that works, the others may follow.
 
+**Solved on the same day:** the 124 had fake stack padding. Without it, 123 are exact with the flag, and only `crt_format` (a C library file) is not. No join is blocked by the flag any more. See [`2026-12-25-paired-float-flag.md`](2026-12-25-paired-float-flag.md). Step 4 of the plan below is done.
+
 ## Plan
 
 1. **Rename the 141 whole files.** 26 names are proven, 109 are guesses with the mark INFERRED, 6 are platform files that keep their name. No code changes. It touches `splits.txt`, `configure.py`, `sym_fixups.json`, the `units/` notes and the lists

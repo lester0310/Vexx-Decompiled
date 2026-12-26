@@ -16,13 +16,13 @@ static inline void SetMassHelper(char* p, float mass) {
 
 void ExitSummonPlayerMode__Q26Bosses6CSumo1Fv(char* p) {
     float* field = (float*)(p + 0x604);
-    float tmp[3];
+    float limit;
     float rand_val = x_frand__Fff(-field[1], field[1]);
     field[2] = field[0] + rand_val;
     const float* pZero = &lbl_80281F18;
     float zero = *pZero;
-    tmp[0] = zero;
-    float m = max__H1Zf_5x_stdRCX01T1_RCX01(field[2], tmp[0]);
+    limit = zero;
+    float m = max__H1Zf_5x_stdRCX01T1_RCX01(field[2], limit);
     field[3] = zero;
     field[2] = m;
 

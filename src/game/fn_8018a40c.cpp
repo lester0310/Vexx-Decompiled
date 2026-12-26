@@ -379,10 +379,7 @@ void SlopeSlideAdvanceNormal__13CPlayerObjectFf(char* self, float dt) {
                 AddPhysics__6CActorFv(self);
             }
             SetVel(self, velCopy);
-            vector3 pad;
-            (void)&pad;
 
-            vector3 d1, d2, d3;
             SetRotations__6CActorFRC7radian3(self, &rot);
         }
     }

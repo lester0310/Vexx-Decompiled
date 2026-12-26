@@ -32,11 +32,6 @@ struct Flags { unsigned int v; bool Has(unsigned m) const { return (v & m) != 0;
 
 int CPlayerObject::PickUpNearbyCarryableActor() {
     int result = 0;
-    // Frame spacer (fn_8019c3c8 lever): its address escapes after the
-    // iterator's, so purge_addressof places it at 16(r1) -> 56-byte frame;
-    // flow then deletes the dead acc cycle.
-    long long spacer;
-    int acc = 0, acc2 = 0;
     CActor* chosen = 0;
     float best = lbl_8027A724;
     if (((Flags*)(&m_allowedActions))->Has(0x1000)) {
@@ -60,8 +55,6 @@ int CPlayerObject::PickUpNearbyCarryableActor() {
                 }
             }
         }
-        acc = acc2 + ((char*)&spacer)[4];
-        acc2 = acc;
     }
     if (chosen != 0) {
         LiftActor(chosen);

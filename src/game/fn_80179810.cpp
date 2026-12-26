@@ -49,7 +49,6 @@ int CPlayerObject::PlayerFacingWall(const vector3& targetDir, const float& angle
     dir.x = targetDir.x;
     dir.y = lbl_8027A610;
     dir.z = targetDir.z;
-    float pad[6];
     Normalize(dir, qd, pd);
     dir.x = -dir.x;
     dir.y = -dir.y;

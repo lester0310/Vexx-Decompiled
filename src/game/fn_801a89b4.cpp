@@ -10,8 +10,6 @@ float x_ModAngle__Ff(float);
 float x_cos__Ff(float);
 
 float Formula_5TcosB180TtAeirT0C__Fv(void) {
-    char stack_pad[6];
-    (void)stack_pad;
 
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     float thresh = lbl_80280384;

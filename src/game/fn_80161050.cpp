@@ -19,7 +19,6 @@ void NotifyHeartActors__FR6CLevelPCcPCciif(char* level, const char* name1, const
         int pad0;
         void* a1;
         void* a2;
-        int pad1[2];
     } loc;
 
     void* game = _g_JinxedGame;

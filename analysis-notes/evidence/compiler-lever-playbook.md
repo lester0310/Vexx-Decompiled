@@ -1303,7 +1303,10 @@ constants from the next such address and keep the earlier ones `extern const` (`
 | One zero lives in its own register | It is an argument of an inlined setter | `reset(member, 0)` helper, not a shared `zero` local |
 
 One file cannot mix `-mps-float` settings (no pragma or attribute works), so a suite whose functions need both must be
-split. Proof of flag off: the room below the saved registers is smaller than 8 bytes per saved FPR.
+split. **First remove the padding**: a unit that "refuses" the flag almost always has a fake local (`stack_pad[6]`, `pad[2]`, an
+unused vector, a `spacer` with a dead sum) or a buffer that is too large, and that stands for the same bytes. Of 124 such units 123 are
+exact with the flag after that ([paired-float flag](../sessions/2026-12-25-paired-float-flag.md)). The compiler reserves nothing for a
+function that keeps no float across a call, so a small frame is no proof that the flag was off.
 
 ## Compiler-generated code written by hand: levers from snapshot_effect (2026-12-21)
 

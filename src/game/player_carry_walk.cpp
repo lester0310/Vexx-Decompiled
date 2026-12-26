@@ -24,7 +24,6 @@ struct WaterProbe {
     vector3 p2;  // 24(r1)
     int pad1;
     vector3 mid; // 40(r1)
-    int pad2[2];
 };
 
 int CPlayerObject::ApproximateNearbyWaterSurface(float& outHeight, const float& range) const {

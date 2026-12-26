@@ -1,6 +1,5 @@
 // 0x8018798C: player climb/invulnerability helper
 struct CVec3 { float x, y, z; };
-struct CPosition { int flags; float value; char rest[16]; };
 
 extern "C" {
 extern const CVec3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP;
@@ -10,7 +9,7 @@ extern const float lbl_8027C294;
 void CommonClimbSetup__13CPlayerObjectFv(void* self);
 int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void* state, int id);
 void* Mesh__6CActorFv(void* self);
-CPosition CWallClimber_Position_safe(void* object);
+CVec3 CWallClimber_Position_safe(void* object);
 
 void ClimbSetup__13CPlayerObjectFR6CActor(void* self);
 }
@@ -26,8 +25,8 @@ extern "C" void ClimbSetup__13CPlayerObjectFR6CActor(void* self)
     *reinterpret_cast<int*>(state + 0x25EC) = GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(state, 42);
 
     void** slot = reinterpret_cast<void**>(p + 0x9B4);
-    float av = CWallClimber_Position_safe(slot[0]).value;
-    float bv = CWallClimber_Position_safe(slot[1]).value;
+    float av = CWallClimber_Position_safe(slot[0]).y;
+    float bv = CWallClimber_Position_safe(slot[1]).y;
 
     if (av > bv)
     {

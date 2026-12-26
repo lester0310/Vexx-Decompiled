@@ -34,7 +34,7 @@ void Update__12CAccentLightFf(char* self, float f) {
         dir.x += camPos->x;
         dir.y += camPos->y;
         dir.z += camPos->z;
-        struct { Color4b col; char pad[8]; } frame;
+        struct { Color4b col; } frame;
         Color4b* c = &frame.col;
         c->a = -1;
         frame.col.r = -1;

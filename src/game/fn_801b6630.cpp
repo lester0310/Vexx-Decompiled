@@ -66,10 +66,11 @@ void EnterFlankMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv(char* self)
     }
 
     temp = ang;
-    struct { float s, c, pad[2]; } trig;
-    x_sincos__FfRfRf(temp, trig.s, trig.c);
+    float trig_s;
+    float trig_c;
+    x_sincos__FfRfRf(temp, trig_s, trig_c);
 
-    float s = trig.s, c = trig.c;
+    float s = trig_s, c = trig_c;
     Vec3* d2 = &dir;
     float x = dir.x, z = d2->z;
     float rx = c * x + s * z;

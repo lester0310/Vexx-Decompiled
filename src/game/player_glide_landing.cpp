@@ -30,7 +30,6 @@ void CPlayerObject::LandFromGlide() {
     else
     {
         CBasicPhysics* physics = m_physics;
-        volatile float padA, padB;  // Retail has 8 more bytes of stack here
         vector3 velocity = physics != 0 ? physics->m_velocity : CActor::m_ZeroVector;
         velocity.y = lbl_8027A030;
         float threshold = m_parameters.fGlidingMaximumForwardSpeed * lbl_8027A03C;

@@ -55,10 +55,6 @@ void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(
     const color* customCol)
 {
     float f0 = lbl_8027DF84;
-    // Frame spacer (+8): spacer's address escapes after push_back's &msg, so
-    // purge_addressof places it after msg (24); the acc/acc2 cycle survives
-    // cse1 and is deleted by flow, emitting no code.
-    long long spacer;
     int acc, acc2;
 
     if (timeout < f0) {
@@ -97,6 +93,5 @@ void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(
     }
 
     m_Messages__19CTextMessageHandler->push_back(msg);
-    acc = acc2 + ((char*)&spacer)[4];
 }
 }

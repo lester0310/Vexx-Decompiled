@@ -40,7 +40,6 @@ void AdvanceApproachMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf(char* 
         Vec3 diff; // 8(r1)
         int pad0;
         Vec3 fwd;  // 24(r1)
-        int pad1[5];
     } loc;
 
     Vec3* diff = &loc.diff;

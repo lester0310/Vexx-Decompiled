@@ -17,8 +17,6 @@ void* fn_801E94B4(void*, void*, float, float, int, float, int, float, int, float
 // 0x801683AC
 void fn_801683AC(void* player, void* targetContext)
 {
-    int stack_pad[10];
-    (void)stack_pad;
     char* p = static_cast<char*>(player);
     x_memset__FPvii(p + 0x9B4, 0, 12);
 

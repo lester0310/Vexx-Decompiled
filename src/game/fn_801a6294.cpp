@@ -11,8 +11,6 @@ float x_ModAngle__Ff(float);
 float x_cos__Ff(float);
 
 float Formula_cosBeirT360CTBtT22C__Fv(void) {
-    char stack_pad[6];
-    (void)stack_pad;
     char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;
     float f = x_cos__Ff(x_ModAngle__Ff(*(float*)(p1 + 88) * lbl_8027FEC8 * lbl_8027FECC));
     char* p2 = (char*)_m_pParticle__23CParticleFormulaHandler;

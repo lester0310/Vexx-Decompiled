@@ -11,7 +11,6 @@ double fn_801357B8(double* outInt, double val);
 
 struct FrameLocals {
     double intpart;
-    double pad;
 };
 
 }
