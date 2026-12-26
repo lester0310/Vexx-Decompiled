@@ -19,3 +19,4 @@
   - Names: 28 rows in `names.tsv`. Six are INFERRED from the method tables and one (`PushPlayerFromPillar`) from the code. The constructor at 0x801B7C10 is of `CNormalYabu1`, and `EnterDisappearMode` at 0x801BE9D4 too; both had the name of `CBaseNormalYabu`.
     `HandleEndOfSummonAttack` (slot 239) follows from its place after `HandleSummonDefeat` in the PS2 build.
   - New levers are in the playbook, in the section on large files.
+- 2026-12-26: not converted to the form of `TikTok`: four more constructors would need it, which left no constants: `CBaseYabu`, `CBaseYabuShadowWraith`, `CYabuShadowWraith2` and `CYabuSmallFireball`. The approval of 2026-12-26 does not cover them.

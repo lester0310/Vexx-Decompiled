@@ -20,3 +20,4 @@
   - What the file does: the sumo must be pushed out of the ring. Only a hit from behind moves it; a hit from the front makes it bounce the player away. With each round that the player wins it moves, turns and dashes faster.
     `CSumo1` pulls the player near, picks them up, punches and throws them, and has won after three rounds. `CSumo2` throws three to five rocks in a row (one more than `m_rockCount`) and has won after one round. The rounds are counted in the file `Game.hst`.
 - 2026-12-25: the last constant (0x80281F48, degrees to radians) moved to `Yabu`. The bias of the integer conversions needs 8 bytes of alignment, and in `Yabu` that fits only when the file starts there. Still 181/181.
+- 2026-12-26: not converted to the form of `TikTok`: the copies of `PlayerIsBehind` and `DoDashAttack` were removed too, and the constant of the second (0x80281EA8) stands between constants of the compiler. The approval of 2026-12-26 covers constructors only.

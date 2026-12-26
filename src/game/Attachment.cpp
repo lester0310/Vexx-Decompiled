@@ -3,8 +3,12 @@
 // Range: 0x801E41A0 - 0x801E4518. Built with -mps-float.
 #include "game/creature_helper_types.hpp"
 
-// Strings of the inline functions in x_debug.hpp, not used in this build
+// Strings of the inline functions in x_debug.hpp, not used in this build. The first four come from another source file, which has no code.
 extern "C" {
+extern const char lbl_80286804[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80286830[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8028684C[] = "Filename not saved in release builds.";
+extern const char lbl_80286874[] = "Blocking on an async load for CRC=%x.\n";
 extern const char lbl_8028689C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_802868C8[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_802868E4[] = "Filename not saved in release builds.";
