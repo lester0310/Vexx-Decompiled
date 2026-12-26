@@ -1,6 +1,6 @@
 # Request: spare copies of inline functions, for the small actors (2026-12-26)
 
-Kind: known (`Particle`, `Creature`): put the unused separate copy of an inline function in `.stripped`, which `symfix.py` removes. **Not on `main`; waits for an answer.**
+Kind: known (`Particle`, `Creature`): put the unused separate copy of an inline function in `.stripped`, which `symfix.py` removes. **Answered on 2026-12-26, see the decision at the end.**
 
 **Where:** `PlayerLineMonitor` (`ComputeLineEndPoints`), and constructors that retail only has expanded in the maker: `YabuGuard`, `CinemaDarby` (3), `Tracker`, `WindShip`, `Attachment` (`CAttachment`), `Generator`,
 `DialogBackground` (`CWings`).
@@ -29,3 +29,11 @@ The other files have no trace in `.rodata`, because their constructors have no n
 
 The functions run, expanded in their callers: one computes the two ends of the line of a monitor, the others make an actor. The exception only removes a copy that nothing calls. `MATCHING_BUILD` guards the attribute; a port leaves it
 undefined and keeps every function. Without the exception, a port has to replace each written-out maker.
+
+## Decision, 2026-12-26 (coordinating session, by delegation; to be reviewed by the project owner)
+
+- **`PlayerLineMonitor`: approved.** Checked in the retail image: 0 and 1 at 0x80286C54, right after the same pair of the constructor and before the pair that `TurnOn` reads, and no code refers to them.
+  The form on `main` needs labels and pointers for its numbers. Condition: the file owns its `.rodata` up to 0x80286C68, the labels and pointers go, and all gates pass.
+- **`YabuGuard`: not approved now.** The trace is real (the 0 at 0x802867B4), but in the test one constant stands at another place, so the form is not exact. Send it again when `.rodata` is identical.
+- **`CinemaDarby`, `Tracker`, `WindShip`, `Attachment`, `Generator`, `DialogBackground`: refused.** An exact form without the exception is on `main`, and retail has no trace of the copies. The evidence shows
+  that the constructors were inline, not why their copies are missing. Mark the written-out makers with a comment for the port, with the constructor that they stand for.
