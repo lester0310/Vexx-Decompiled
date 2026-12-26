@@ -12,8 +12,8 @@ Kind: known (`Particle`, `Creature`): put the unused separate copy of an inline 
 | `PlayerLineMonitor`, 23 forms of `TurnOn` without the exception | at best 36 of 53 instructions; two words of `.rodata` (0 and 1, at 0x80286C54) always missing |
 | the same with `ComputeLineEndPoints` as an inline function, its copy in `.stripped` | `TurnOn` 53 of 53, `.rodata` 288 of 288 bytes |
 | the form that is on `main` | exact, but through labels and pointers for the numbers; the file cannot own its last 28 bytes |
-| `CinemaDarby`, constructors inline in the class or below it | everything exact, but 3 extra functions (21, retail has 18) |
-| `WindShip`, the same with and without the pragmas | 1 extra function (5, retail has 4) |
+| `CinemaDarby`, inline constructors below the class; no `#pragma implementation` in the file | 3 extra functions (21, retail has 18) |
+| `WindShip`, constructor in the class; with `#pragma implementation` | 1 extra function (5, retail has 4) |
 | `YabuGuard` with the constructor's copy in `.stripped` | the maker is 30 of 30 with `new CYabuGuard(...)`; `.rodata` has the size of retail (612), but one 0 stands at another place in this test |
 | the forms that are on `main` | exact; the maker calls the base constructor and stores the method table by hand |
 
@@ -37,3 +37,6 @@ undefined and keeps every function. Without the exception, a port has to replace
 - **`YabuGuard`: not approved now.** The trace is real (the 0 at 0x802867B4), but in the test one constant stands at another place, so the form is not exact. Send it again when `.rodata` is identical.
 - **`CinemaDarby`, `Tracker`, `WindShip`, `Attachment`, `Generator`, `DialogBackground`: refused.** An exact form without the exception is on `main`, and retail has no trace of the copies. The evidence shows
   that the constructors were inline, not why their copies are missing. Mark the written-out makers with a comment for the port, with the constructor that they stand for.
+
+**Correction, 2026-12-26 (after the decision):** the row of `WindShip` said "with and without the pragmas". That was wrong: it was only built with them. `CinemaDarby` is the case without them. No file was built both ways, so the
+pragmas are not ruled out as a lever for a single file. `Tracker`, `Attachment`, `Generator` and `DialogBackground` (`CWings`) were not tested with a real constructor at all. This does not touch `PlayerLineMonitor`.
