@@ -9,7 +9,7 @@ Kind: known (`Particle`, `Creature`): put the unused separate copy of an inline 
 
 | Form | Result |
 |---|---|
-| `PlayerLineMonitor`, 16 forms of `TurnOn` without the exception | at best 36 of 53 instructions; two words of `.rodata` (0 and 1, at 0x80286C54) always missing |
+| `PlayerLineMonitor`, 23 forms of `TurnOn` without the exception | at best 36 of 53 instructions; two words of `.rodata` (0 and 1, at 0x80286C54) always missing |
 | the same with `ComputeLineEndPoints` as an inline function, its copy in `.stripped` | `TurnOn` 53 of 53, `.rodata` 288 of 288 bytes |
 | the form that is on `main` | exact, but through labels and pointers for the numbers; the file cannot own its last 28 bytes |
 | `CinemaDarby`, constructors inline in the class or below it | everything exact, but 3 extra functions (21, retail has 18) |

@@ -1362,16 +1362,8 @@
  ],
  "DynamicMesh.o": [
   [
-   "_._20CDynamicMeshResource",
-   "__dt__20CDynamicMeshResourceFv"
-  ],
-  [
-   "Load__20CDynamicMeshResourceR3Iff",
-   "CDynamicMeshResource::Load"
-  ],
-  [
-   "__20CDynamicMeshResource",
-   "__ct__20CDynamicMeshResourceFv"
+   "DeferredAllocMatrices__16CMaterialManageri",
+   "DeferredAllocMatrices__16CMaterialManagerFi"
   ],
   [
    "InstallSkinFifo",
@@ -1382,12 +1374,12 @@
    "fn_80203F48"
   ],
   [
-   "Render__C17DynamicMeshClienti",
-   "fn_80203F88"
+   "Load__20CDynamicMeshResourceR3Iff",
+   "CDynamicMeshResource::Load"
   ],
   [
-   "DeferredAllocMatrices__16CMaterialManageri",
-   "DeferredAllocMatrices__16CMaterialManagerFi"
+   "Render__C17DynamicMeshClienti",
+   "fn_80203F88"
   ],
   [
    "_._12MorphHandles",
@@ -1398,8 +1390,16 @@
    "__dt__13CMeshResourceFv"
   ],
   [
+   "_._20CDynamicMeshResource",
+   "__dt__20CDynamicMeshResourceFv"
+  ],
+  [
    "_._9CSkeleton",
    "__dt__Q24Anim9CSkeletonFv"
+  ],
+  [
+   "__20CDynamicMeshResource",
+   "__ct__20CDynamicMeshResourceFv"
   ],
   [
    "__builtin_new",
@@ -1410,12 +1410,17 @@
    "__nwa__FUiPCci"
   ],
   [
+   "__ct__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRCQ25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream__",
+   "__ct__Q25x_std112vector<39TResourceHandle<Q25Morph12CMorphStream>,Q25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>>FRCQ25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>"
+  ],
+  [
    "_vt.13CMorphTargets",
    "__vt__13CMorphTargets"
   ],
   [
    "_vt.20CDynamicMeshResource",
-   "__vt__20CDynamicMeshResource"
+   "__vt__20CDynamicMeshResource",
+   "own_vtable"
   ],
   [
    "_vt.20CSkinnedMeshResource",
@@ -1424,10 +1429,6 @@
   [
    "sym_CMeshResource___ct",
    "CMeshResource::__ct"
-  ],
-  [
-   "__ct__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRCQ25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream__",
-   "__ct__Q25x_std112vector<39TResourceHandle<Q25Morph12CMorphStream>,Q25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>>FRCQ25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>"
   ]
  ],
  "ps2_fog_manager.o": [
@@ -3357,86 +3358,80 @@
  ],
  "CollisionTestTask.o": [
   [
-   "__5Timeri",
+   "Begin__11CSimpleTask",
+   "Begin__11CSimpleTaskFv"
+  ],
+  [
+   "End__11CSimpleTask",
+   "End__11CSimpleTaskFv"
+  ],
+  [
+   "Restart__11CSimpleTask",
+   "Restart__11CSimpleTaskFv"
+  ],
+  [
+   "Restart__18CCollisionTestTask",
+   "fn_80219124"
+  ],
+  [
+   "Set__18CCollisionTestTaskP6CLevelP6CActorRC7vector3T2T3fi",
+   "Set__18CCollisionTestTaskFP6CLevelP6CActorRC7vector3P6CActorRC7vector3fi"
+  ],
+  [
+   "Update__18CCollisionTestTaskf",
+   "Update__18CCollisionTestTaskFf"
+  ],
+  [
+   "_._18CCollisionTestTask",
+   "fn_80256EDC"
+  ],
+  [
+   "__11CSimpleTaskPCv",
    "__ct__11CSimpleTaskFPCv"
+  ],
+  [
+   "__18CCollisionTestTask",
+   "__ct__18CCollisionTestTaskFv"
   ],
   [
    "__8ActorPtr",
    "__t8safe_ptr1Z6CActor"
   ],
   [
-   "__13BlockingTimer",
-   "__ct__18CCollisionTestTaskFv"
-  ],
-  [
-   "_._5Timer",
-   "__dt__11CSimpleTaskFv"
-  ],
-  [
-   "_._13BlockingTimer",
-   "fn_80256EDC"
-  ],
-  [
-   "Unknown2__5Timer",
-   "Begin__11CSimpleTaskFv"
-  ],
-  [
-   "Stop__5Timer",
-   "End__11CSimpleTaskFv"
-  ],
-  [
-   "Reset__5Timer",
-   "Restart__11CSimpleTaskFv"
-  ],
-  [
-   "Advance__5Timerf",
-   "Update__11CSimpleTaskFf"
-  ],
-  [
-   "Reset__13BlockingTimer",
-   "fn_80219124"
-  ],
-  [
-   "Advance__13BlockingTimerf",
-   "Update__18CCollisionTestTaskFf"
-  ],
-  [
-   "_vt.13BlockingTimer",
-   "__vt__18CCollisionTestTask"
-  ],
-  [
-   "_vt.5Timer",
-   "__vt__11CSimpleTask"
+   "_vt.18CCollisionTestTask",
+   "__vt__18CCollisionTestTask",
+   "own_vtable"
   ]
  ],
  "SimpleTask.o": [
   [
-   "__5Timeri",
-   "__ct__11CSimpleTaskFPCv"
-  ],
-  [
-   "_._5Timer",
-   "__dt__11CSimpleTaskFv"
-  ],
-  [
-   "Unknown2__5Timer",
+   "Begin__11CSimpleTask",
    "Begin__11CSimpleTaskFv"
   ],
   [
-   "Stop__5Timer",
+   "End__11CSimpleTask",
    "End__11CSimpleTaskFv"
   ],
   [
-   "Reset__5Timer",
+   "Restart__11CSimpleTask",
    "Restart__11CSimpleTaskFv"
   ],
   [
-   "Advance__5Timerf",
+   "Update__11CSimpleTaskf",
    "Update__11CSimpleTaskFf"
   ],
   [
-   "_vt.5Timer",
-   "__vt__11CSimpleTask"
+   "_._11CSimpleTask",
+   "__dt__11CSimpleTaskFv"
+  ],
+  [
+   "__11CSimpleTaskPCv",
+   "__ct__11CSimpleTaskFPCv"
+  ],
+  [
+   "_vt.11CSimpleTask",
+   "__vt__11CSimpleTask",
+   "own_vtable"
   ]
  ],
  "engine_quaternion_spline_trees.o": [
@@ -47731,80 +47726,93 @@
  ],
  "ShadowManager.o": [
   [
-   "__14CShadowManager",
-   "__ct__14CShadowManagerFv"
-  ],
-  [
-   "_vt.14CShadowManager",
-   "__vt__14CShadowManager"
-  ],
-  [
-   "__4view",
-   "__ct__4viewFv"
-  ],
-  [
-   "_._4view",
-   "__dt__4viewFv"
-  ],
-  [
    "CMaterialManager__DeferredPreRender",
    "CMaterialManager::DeferredPreRender"
-  ],
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
-   "_._8x_bitmap",
-   "__dt__8x_bitmapFv"
-  ],
-  [
-   "UNREF__FRCQ25x_std84vector_",
-   "UNREF<>__FRCQ25x_std84vector<>"
-  ],
-  [
-   "SetShadowRenderTarget__14CShadowManager",
-   "CShadowManager::SetShadowRenderTarget"
-  ],
-  [
-   "InitRenderToTexture__14CShadowManager",
-   "InitRenderToTexture__14CShadowManagerFv"
-  ],
-  [
-   "ResetRenderToTexture__14CShadowManager",
-   "ResetRenderToTexture__14CShadowManagerFv"
-  ],
-  [
-   "IsActive__C14CShadowManager",
-   "fn_80218690"
-  ],
-  [
-   "InitShadowRenderTarget__14CShadowManager",
-   "InitShadowRenderTarget__14CShadowManagerFv"
-  ],
-  [
-   "ReleaseShadowRenderTarget__14CShadowManager",
-   "ReleaseShadowRenderTarget__14CShadowManagerFv"
-  ],
-  [
-   "fn_8021877C__14CShadowManager",
-   "fn_8021877C"
-  ],
-  [
-   "WasVisible__14CShadowManagerP5CMeshP6CActor",
-   "WasVisible__14CShadowManagerFP5CMeshP6CActor"
   ],
   [
    "GarnerZBounds__14CShadowManagerP6CActor",
    "GarnerZBounds__14CShadowManagerFP6CActor"
   ],
   [
-   "fn_802187AC__14CShadowManager",
-   "fn_802187AC"
+   "InitRenderToTexture__14CShadowManager",
+   "InitRenderToTexture__14CShadowManagerFv"
+  ],
+  [
+   "InitShadowRenderTarget__14CShadowManager",
+   "InitShadowRenderTarget__14CShadowManagerFv"
+  ],
+  [
+   "IsActive__C14CShadowManager",
+   "fn_80218690"
+  ],
+  [
+   "ReleaseShadowRenderTarget__14CShadowManager",
+   "ReleaseShadowRenderTarget__14CShadowManagerFv"
+  ],
+  [
+   "ResetRenderToTexture__14CShadowManager",
+   "ResetRenderToTexture__14CShadowManagerFv"
   ],
   [
    "SetShadowLightSourcePosition__14CShadowManagerG7vector3",
    "SetShadowLightSourcePosition__14CShadowManagerF7vector3"
+  ],
+  [
+   "SetShadowRenderTarget__14CShadowManager",
+   "CShadowManager::SetShadowRenderTarget"
+  ],
+  [
+   "SetupFrustumShadowCamera__14CShadowManagerP13CLightManagerP7CCamera",
+   "SetupFrustumShadowCamera__14CShadowManagerFP13CLightManagerP7CCamera"
+  ],
+  [
+   "SetupShadowCamera__14CShadowManagerP13CLightManagerPC6CActorP7CCamerai",
+   "SetupShadowCamera__14CShadowManagerFP13CLightManagerP6CActorP7CCamerai"
+  ],
+  [
+   "UNREF__FRCQ25x_std84vector_",
+   "UNREF<>__FRCQ25x_std84vector<>"
+  ],
+  [
+   "WasVisible__14CShadowManagerP5CMeshP6CActor",
+   "WasVisible__14CShadowManagerFP5CMeshP6CActor"
+  ],
+  [
+   "_._14CShadowManager",
+   "__dt__14CShadowManagerFv"
+  ],
+  [
+   "_._4view",
+   "__dt__4viewFv"
+  ],
+  [
+   "_._8x_bitmap",
+   "__dt__8x_bitmapFv"
+  ],
+  [
+   "__14CShadowManager",
+   "__ct__14CShadowManagerFv"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "_vt.14CShadowManager",
+   "__vt__14CShadowManager",
+   "own_vtable"
+  ],
+  [
+   "fn_8021877C__14CShadowManager",
+   "fn_8021877C"
+  ],
+  [
+   "fn_802187AC__14CShadowManager",
+   "fn_802187AC"
   ]
  ],
  "WaterMeshBaseResource.o": [

@@ -1026,28 +1026,7 @@ public:
         morphTargets = 0;
     }
 };
-class CDynamicMeshResource : public CSkinnedMeshResource {
-public:
-    u16 vertexShift;                        // 116
-    u16 vertexCount;                        // 118
-    u16 count1;                             // 120
-    u16 count2;                             // 122
-    u16 count3;                             // 124
-    u16 chunkCount;                         // 126
-    TexturePoint* texturePoints;            // 128
-    SkinIndex* skin1;                       // 132
-    SkinIndex2* skin2;                      // 136
-    SkinIndex3* skin3;                      // 140
-    SkinVertex* vertices1;                  // 144
-    SkinVertex2* vertices2;                 // 148
-    SkinVertex2* vertices3;                 // 152
-    char* lists;                            // 156
-    MeshChunk* chunks;                      // 160
-
-    CDynamicMeshResource();
-    virtual ~CDynamicMeshResource();
-    virtual void Load(Iff& iff);
-};
+#include "game/dynamic_mesh_resource.hpp"
 
 struct MorphWeights {
     int count;

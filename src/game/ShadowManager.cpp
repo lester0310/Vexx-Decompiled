@@ -115,7 +115,6 @@ int PlayerCount__6CLevelCFv(const CLevel*);
 CActor* Player__6CLevelCFi(const CLevel*, int);
 void ENG_GetResolution__FRiRi(int&, int&);
 extern int Rendering__13DebugSettings[];
-extern const char __vt__14CShadowManager[];
 
 // 0x80216BA4: SetupFrustumShadowCamera
 void SetupFrustumShadowCamera__14CShadowManagerFP13CLightManagerP7CCamera(CShadowManager* self, CLightManager* lights, CCamera* camera) {
@@ -427,18 +426,10 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
         }
     }
 }
-
-void __dt__4viewFv(view*, int);
-
-// 0x802185A8: destructor
-void __dt__14CShadowManagerFv(CShadowManager* self, int flags) {
-    *reinterpret_cast<const char**>(reinterpret_cast<char*>(self) + 1092) = __vt__14CShadowManager;
-    __dt__4viewFv(&self->cameraView, 2);
-    __dt__4viewFv(&self->light, 2);
-    if (flags & 1)
-        __builtin_delete(self);
 }
-}
+
+// 0x802185A8
+CShadowManager::~CShadowManager() {}
 
 // A string of the inline functions that wait for a resource, and numbers of removed functions; nothing here reads them.
 extern const char lbl_8028AD20[] = "Blocking on an async load for CRC=%x.\n";

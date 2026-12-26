@@ -1993,6 +1993,7 @@ game/System.cpp:
 game/DynamicMesh.cpp:
 	.text       start:0x802020CC end:0x80204170
 	.rodata     start:0x80288FF0 end:0x802891E0
+	.data       start:0x802D2300 end:0x802D2320
 
 game/ps2_fog_manager.cpp:
 	.text       start:0x80204170 end:0x802046AC
@@ -2084,6 +2085,7 @@ game/ShadowLight.cpp:
 game/ShadowManager.cpp:
 	.text       start:0x80216AD0 end:0x802187F4
 	.rodata     start:0x8028ABF8 end:0x8028AD58
+	.data       start:0x802D3318 end:0x802D3388
 
 game/ShimmerEffect.cpp:
 	.text       start:0x802187F4 end:0x80218AA0
@@ -2097,10 +2099,12 @@ game/SnapshotEffect.cpp:
 
 game/CollisionTestTask.cpp:
 	.text       start:0x80218D2C end:0x8021914C
+	.data       start:0x802D3438 end:0x802D3470
 
 game/SimpleTask.cpp:
 	.text       start:0x8021914C end:0x8021922C
 	.rodata     start:0x8028AF48 end:0x8028B0F8
+	.data       start:0x802D3470 end:0x802D34A8
 
 game/fn_8021922C.cpp:
 	.text       start:0x8021922C end:0x8021929C
