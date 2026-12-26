@@ -1,107 +1,70 @@
-// Vexx (GJXP51) - tree_file
-// Address: 0x80126960 - 0x80126BEC, 3 functions.
+// Vexx (GJXP51) - CTreeFile: one large file on the disc that holds many game files
+// Range: 0x80126960 - 0x80126BEC (652 bytes, 3 functions). Owns .rodata 0x8026ED68-0x8026EDCC.
+#include "game/x_std_string.hpp"
+#include "game/tree_file.hpp"
 
 extern "C" {
-extern void __ct__Q25x_std6stringFPCc(void*, const char*);
-extern void* (*_STDIO_Open)(const char*, const char*);
-extern int (*lbl_802A6738)(void*, void*, int);
-extern void (*_STDIO_Close)(void*);
-extern const char lbl_8026ED68[];
-extern void UNREF__FRCi(const int*);
-extern void __ct__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FRCQ25x_std23allocator_10CFileEntry_(void*, void*);
-extern void resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(void*, unsigned int, void*);
-
-struct TreeFileEntry {
-    int field0;
-    int field4;
-    unsigned int crc;
-    int fieldC;
-};
-
-// Divide through an inlined item size to get retail's srawi/addze.
-static inline int file_read_items(void* file, void* buffer, int size, int count) {
-    return lbl_802A6738(file, buffer, size * count) / size;
+extern void* (*_STDIO_Open)(const char* name, const char* mode);
+extern int (*lbl_802A6738)(void* file, void* to, int size);  // _STDIO_Read
+extern void (*_STDIO_Close)(void* file);
+void UNREF__FRCi(const int&);  // for a result that is not used
+unsigned int x_crc32__FPCUcUiUi(const char* data, unsigned int length, unsigned int start);
+void resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(CFileEntries*, unsigned int count, const CFileEntry& value);
 }
 
-// 0x80126960 (300 bytes): __ct__9CTreeFileFPCc — CTreeFile(const char* filename) ctor.
-void* __ct__9CTreeFileFPCc(void* self, const char* filename) {
-    __ct__Q25x_std6stringFPCc(self, filename);
-    char* vec = (char*)self + 4;
-    TreeFileEntry entry;
-    char alloc;
-    __ct__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FRCQ25x_std23allocator_10CFileEntry_(vec, &alloc);
-    typedef void* (*OpenFn)(const char*, const char*);
-    OpenFn open = (OpenFn)_STDIO_Open;
-    *(void**)((char*)self + 20) = 0;
-    void* fp = open(filename, lbl_8026ED68);
+// Reads `count` items and returns how many there were. INFERRED: the name.
+static inline int ReadItems(void* file, void* to, int size, int count) { return lbl_802A6738(file, to, size * count) / size; }
+
+// The loop that stood here checked something that left no code: the order of the entries, most likely.
+static inline void CheckOrder(const CFileEntries& entries) {
+    for (unsigned int i = 1; i < (unsigned int)entries.size(); i++) {
+    }
+}
+
+// 0x80126960 (300 bytes)
+CTreeFile::CTreeFile(const char* fileName) : m_name(fileName) {
+    m_data = 0;
+    void* file = _STDIO_Open(fileName, "rb");
     int count = 0;
-    int r1 = file_read_items(fp, &count, 4, 1);
-    UNREF__FRCi(&r1);
-    TreeFileEntry* p = &entry;
-    p->field0 = 0;
-    p->field4 = 0;
-    p->crc = 0;
-    p->fieldC = 0;
-    resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(vec, count, p);
-    int r2 = file_read_items(fp, *(void**)(vec + 4), 16, count);
-    UNREF__FRCi(&r2);
-    _STDIO_Close(fp);
-    unsigned int n = (*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4;
-    unsigned int i;
-    for (i = 1; i < n; i++) {
-    }
-    return self;
+    UNREF__FRCi(ReadItems(file, &count, sizeof(count), 1));
+    CFileEntry none;
+    resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(&m_entries, count, none);
+    UNREF__FRCi(ReadItems(file, m_entries.begin(), sizeof(CFileEntry), count));
+    _STDIO_Close(file);
+    CheckOrder(m_entries);
 }
-extern const char lbl_8026ED6C[];
-extern void* x_memcpy_pointer(void*, void*, int);
 
-// 0x80126A8C (180 bytes): __ct__9CTreeFileFPCv — init string "", init vector
-// at +4, resize to header count, copy 16-byte entries, empty loop 1..N-1.
-void* __ct__9CTreeFileFPCv(void* self, const void* data) {
-    char* vec = (char*)self + 4;
-    __ct__Q25x_std6stringFPCc(self, lbl_8026ED6C);
-    TreeFileEntry entry;
-    char alloc;
-    __ct__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FRCQ25x_std23allocator_10CFileEntry_(vec, &alloc);
-    *(const void**)((char*)self + 20) = data;
-    unsigned int count = *(const unsigned int*)data;
-    TreeFileEntry* p = &entry;
-    p->field0 = 0;
-    p->field4 = 0;
-    p->crc = 0;
-    p->fieldC = 0;
-    resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(vec, count, p);
-    x_memcpy_pointer(*(void**)(vec + 4), (char*)data + 4, count << 4);
-    unsigned int n = (*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4;
-    unsigned int i;
-    for (i = 1; i < n; i++) {
-    }
-    return self;
+// 0x80126A8C (180 bytes)
+CTreeFile::CTreeFile(const void* data) : m_name("Unnamed Memory Buffer") {
+    m_data = data;
+    unsigned int count = *static_cast<const unsigned int*>(data);
+    resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(&m_entries, count, CFileEntry());
+    x_memcpy_pointer(m_entries.begin(), static_cast<const unsigned int*>(data) + 1, count * sizeof(CFileEntry));
+    CheckOrder(m_entries);
 }
-extern unsigned int x_strlen__FPCc(const char*);
-extern unsigned int x_crc32__FPCUcUiUi(const char*, unsigned int, unsigned int);
-extern char* fn_80248A60(void*, void*, void*, void*);
 
-// 0x80126B40 (172 bytes): FindFileByName__9CTreeFileCFPCc — lower_bound on
-// crc32(name) in 16-byte entry vector at +4; return index or -1.
-int FindFileByName__9CTreeFileCFPCc(void* self, const char* name) {
-    char* vec = (char*)self + 4;
-    unsigned int len = x_strlen__FPCc(name);
-    unsigned int crc = x_crc32__FPCUcUiUi(name, len, 0);
-    char pred[3];
-    pred[0] = 0;
-    TreeFileEntry key;
-    TreeFileEntry* p = &key;
-    void* begin = *(void**)(vec + 4);
-    void* end = *(void**)(vec + 8);
-    p->field0 = 0;
-    p->field4 = 0;
-    key.crc = crc;
-    p->fieldC = 0;
-    char* it = fn_80248A60(begin, end, p, pred);
-    if (it != *(char**)(vec + 8) && *(unsigned int*)(it + 8) == crc) {
-        return (it - *(char**)(vec + 4)) >> 4;
-    }
+// x_std::lower_bound
+struct CCompareCrc {
+    CCompareCrc() { m_values[0] = 0; }
+    char m_values[3];  // INFERRED: three objects of one byte. Retail reserves their place first, as for an array
+};
+extern "C" CFileEntry* fn_80248A60(CFileEntry* first, CFileEntry* last, const CFileEntry& value, const CCompareCrc& compare);
+
+// 0x80126B40 (172 bytes)
+// Gives the index of the entry, or -1.
+int CTreeFile::FindFileByName(const char* name) const {
+    unsigned int crc = x_crc32__FPCUcUiUi(name, x_strlen(name), 0);
+    CCompareCrc compare;
+    CFileEntry* first = m_entries.begin();
+    CFileEntry* last = m_entries.end();
+    CFileEntry wanted(crc);
+    CFileEntry* entry = fn_80248A60(first, last, wanted, compare);
+    if (entry != m_entries.end() && entry->m_nameCrc == crc) return entry - m_entries.begin();
     return -1;
 }
+
+// Strings of the inline functions in x_debug.hpp, emitted by this file
+extern "C" {
+extern const char lbl_8026ED84[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026EDB0[] = "OS HALTED in DebugHalt()\n";
 }

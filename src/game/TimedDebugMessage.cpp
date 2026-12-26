@@ -1,117 +1,79 @@
-// Vexx (GJXP51) - vertex_format_setup
-// Address: 0x801240EC - 0x80124384, 4 functions.
+// Vexx (GJXP51) - CTimedDebugMessage: a text that stays on the screen for some time, above the older ones
+// INFERRED: the file name, from the class.
+// Range: 0x801240EC - 0x80124384 (664 bytes, 4 functions). Built with -mps-float.
+#include "game/timed_debug_message.hpp"
 
 extern "C" {
-extern void Update__7CWidgetFf(void*);
-extern void* lbl_802A64E0;
+extern CTimedDebugMessage::CMessages* lbl_802A64E0;  // all messages, or 0
+CTimedDebugMessage** fn_80247A4C(CTimedDebugMessage** first, CTimedDebugMessage** last, CTimedDebugMessage* const& message);  // x_std::find
+void fn_80245294(CTimedDebugMessage::CMessages*, CTimedDebugMessage** at);                                                    // erase
+}
 
-// Retail re-evaluates size() in the loop condition.
-struct FogPtrVector {
-    void* alloc;
-    char** first;
-    char** last;
-
-    unsigned int size() const { return (unsigned int)(last - first); }
-    char*& operator[](unsigned int i) { return first[i]; }
-};
-
-// 0x801240EC (284 bytes): Update__18CTimedDebugMessageFf — advance timer at +0x2e0/+0x2e4,
-// accumulate heights of matching entries in lbl_802A64E0 vector into +0x2a0/+0x2a4,
-// and call Update__7CWidgetFf(self).
-void Update__18CTimedDebugMessageFf(void* self, float dt) {
-    char* s = (char*)self;
-    float limit = 1.0f;
-    if (*(float*)(s + 0x2e0) < limit) {
-        float next = *(float*)(s + 0x2e0) + (dt + dt);
-        float v = next <= limit ? next : limit;
-        *(float*)(s + 0x2e0) = v;
-        *(float*)(s + 0x2e4) = v;
+// 0x801240EC (284 bytes)
+void CTimedDebugMessage::Update(float time) {
+    float all = 1.0f;
+    if (m_shownX < all) {
+        float next = m_shownX + (time + time);
+        float shown = next <= all ? next : all;
+        m_shownX = shown;
+        m_shownY = shown;
     }
-    char* mgr = (char*)lbl_802A64E0;
-    if (mgr != 0) {
-        const float heightScale = 0.05f;
-        FogPtrVector* items = (FogPtrVector*)mgr;
+    CMessages* messages = lbl_802A64E0;
+    if (messages != 0) {
+        // The newest message stands lowest.
+        const float lineHeight = 0.05f;
         float before = 0.0f;
         float total = before;
-        int found = 0;
-        for (unsigned int i = 0; i < items->size(); i++) {
-            char* elem = (*items)[i];
-            if (*(int*)(elem + 0x58) == *(int*)(s + 0x58)) {
-                float h = *(float*)(elem + 0x98) * heightScale;
-                total += h;
-                found = (found || elem == s);
-                if (!found) {
-                    before += h;
-                }
+        int isFound = 0;
+        for (unsigned int i = 0; i < messages->size(); i++) {
+            CTimedDebugMessage* message = (*messages)[i];
+            if (message->m_level == m_level) {
+                float height = message->m_scale.y * lineHeight;
+                total += height;
+                isFound = (isFound || message == this);
+                if (!isFound) before += height;
             }
         }
-        float* pos = (float*)(s + 0x2a0);
-        pos[0] = (0.9f - total) + before;
-        pos[1] = 0.0f;
+        float* offset = &m_offsetX;
+        offset[0] = (0.9f - total) + before;
+        offset[1] = 0.0f;
     }
-    Update__7CWidgetFf(self);
+    CWidget::Update(time);
 }
-extern void __ct__7CWidgetFUiPCc(void*, int, void*);
-extern void SetTimer__6CActorFf(void*, float);
-extern int __vt__18CTimedDebugMessage[];
-extern const float lbl_8026E8E0;
-extern const float lbl_8026E8E4;
-extern const float lbl_8026E8E8;
-extern const float lbl_8026E8EC;
-extern const float lbl_8026E8F0;
 
-// 0x80124208 (156 bytes): __ct__18CTimedDebugMessageFPCcf — ctor calling base __ct__7CWidgetFUiPCc +
-// SetTimer__6CActorFf, installing vtable __vt__18CTimedDebugMessage at +608, initializing 6 floats.
-void* __ct__18CTimedDebugMessageFPCcf(void* self, void* a2, float f) {
-    __ct__7CWidgetFUiPCc(self, 0x400000, a2);
-    *(void**)((char*)self + 608) = __vt__18CTimedDebugMessage;
-    SetTimer__6CActorFf(self, f);
-    *(float*)((char*)self + 664) = lbl_8026E8E0;
-    *(float*)((char*)self + 668) = lbl_8026E8E4;
-    *(float*)((char*)self + 672) = lbl_8026E8E8;
-    *(float*)((char*)self + 676) = lbl_8026E8EC;
-    *(float*)((char*)self + 736) = lbl_8026E8F0;
-    *(float*)((char*)self + 740) = lbl_8026E8F0;
-    return self;
+extern "C" const char lbl_8026E8B8[] = "Blocking on an async load for CRC=%x.\n";
+
+// 0x80124208 (156 bytes)
+CTimedDebugMessage::CTimedDebugMessage(const char* text, float time) : CWidget(0x400000, text) {
+    SetTimer(time);
+    m_x = 0.5f;
+    m_y = -0.5f;
+    m_offsetX = 1.0f;
+    m_offsetY = -2.0f;
+    m_shownX = 0.01f;
+    m_shownY = 0.01f;
 }
-extern void* fn_80247A4C(void*, void*, void*);
-extern void fn_80245294(void*, void*);
-extern void fn_802451C4(void*, int);
-extern void __dt__7CWidgetFv(void*, int);
 
-// 0x801242A4 (172 bytes): __dt__18CTimedDebugMessageFv — dtor: restore vtable __vt__18CTimedDebugMessage,
-// remove self from lbl_802A64E0 vector (deleting vector if empty), chain base
-// dtor __dt__7CWidgetFv.
-void __dt__18CTimedDebugMessageFv(void* self, int flags) {
-    char* vec = (char*)lbl_802A64E0;
-    *(void**)((char*)self + 608) = __vt__18CTimedDebugMessage;
-    if (vec != 0) {
-        void* begin = *(void**)(vec + 4);
-        void* end = *(void**)(vec + 8);
-        void* selfCopy = self;
-        void* it = fn_80247A4C(begin, end, &selfCopy);
-        if (it != *(void**)((char*)lbl_802A64E0 + 8)) {
-            fn_80245294(lbl_802A64E0, it);
-        }
-        char* vec2 = (char*)lbl_802A64E0;
-        if (*(unsigned int*)(vec2 + 8) <= *(unsigned int*)(vec2 + 4)) {
-            if (vec2 != 0) {
-                fn_802451C4(vec2, 3);
-            }
+// 0x801242A4 (172 bytes)
+CTimedDebugMessage::~CTimedDebugMessage() {
+    if (lbl_802A64E0 != 0) {
+        CTimedDebugMessage** at = fn_80247A4C(lbl_802A64E0->m_first, lbl_802A64E0->m_last, this);
+        if (at != lbl_802A64E0->m_last) fn_80245294(lbl_802A64E0, at);
+        if (lbl_802A64E0->m_last <= lbl_802A64E0->m_first) {
+            delete lbl_802A64E0;
             lbl_802A64E0 = 0;
         }
     }
-    __dt__7CWidgetFv(self, flags);
 }
 
-// 0x80124350 (52 bytes): HandleTimer__18CTimedDebugMessageFv — virtual-call thunk through vtable at +0x260
-void HandleTimer__18CTimedDebugMessageFv(void* self) {
-    char* vt = *(char**)((char*)self + 608);
-    short delta = *(short*)(vt + 440);
-    void (*fn)(void*) = *(void (**)(void*))(vt + 444);
-    fn((char*)self + delta);
-}
-}
+// 0x80124350 (52 bytes)
+void CTimedDebugMessage::HandleTimer() { End(); }
 
-// Per-file copy of an async-load header string; retail keeps it after the pool.
-extern const char lbl_8026E8B8[] = "Blocking on an async load for CRC=%x.\n";
+extern "C" {
+// The constants of a second constructor that is not in the game: the same as those of the first
+extern const float lbl_8026E8F4[] = {0.5f, -0.5f, 1.0f, -2.0f, 0.01f};
+// Strings of the inline functions in x_debug.hpp, emitted by this file
+extern const char lbl_8026E908[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026E934[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026E950[] = "";
+}

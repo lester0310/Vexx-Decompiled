@@ -1200,7 +1200,7 @@ game/engine_static_init_80124038.cpp:
 
 game/TimedDebugMessage.cpp:
 	.text       start:0x801240EC end:0x80124384
-	.rodata     start:0x8026E8A8 end:0x8026E8E0
+	.rodata     start:0x8026E8A8 end:0x8026E954
 
 game/Fonts.cpp:
 	.text       start:0x80124384 end:0x80124704
@@ -1219,6 +1219,7 @@ game/ActorInstanceValues.cpp:
 
 game/tree_file.cpp:
 	.text       start:0x80126960 end:0x80126BEC
+	.rodata     start:0x8026ED68 end:0x8026EDCC
 
 game/Languages.cpp:
 	.text       start:0x80126BEC end:0x80126C00

@@ -12,6 +12,7 @@
 class CWidget : public CActor {
 public:
     CWidget(const char* name, const char* className, const char* geometryFileName);
+    CWidget(unsigned int state, const char* text);
     virtual const dynamic_cast_info_type* dynamic_cast_info() const;                 // 1
     virtual void Update(float time);                                                 // 2
     virtual void Render();                                                           // 5
@@ -37,10 +38,19 @@ public:
 
     const char* FinalText() const;
 
-    char unknown616[64];
+    char unknown616[16];
+    unsigned int m_state;     // 632
+    char unknown636[20];
+    float m_width, m_height;  // 656
+    float m_x, m_y;           // 664: in the parent, in parts of its size
+    float m_offsetX, m_offsetY;  // 672: is added, in parts of the size of this widget
     const char* m_text;       // 680: an x_std::string
     CTextId m_textId;         // 684
-    char unknown692[68];
+    char unknown692[28];
+    float m_letterWidth, m_letterHeight;  // 720: properties "w_fsx" and "w_fsy"
+    float m_shadowX, m_shadowY;  // 728: properties "w_dsx" and "w_dsy"
+    float m_shownX, m_shownY; // 736: the part of the text that is shown
+    float m_margins[4];       // 744: properties "w_u1", "w_v1", "w_u2" and "w_v2"
     int m_font;               // 760
     char unknown764[68];
 };

@@ -18947,6 +18947,22 @@
   [
    "__ct__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FRCQ25x_std23allocator_10CFileEntry_",
    "__ct__Q25x_std54vector<10CFileEntry,Q25x_std23allocator<10CFileEntry>>FRCQ25x_std23allocator<10CFileEntry>"
+  ],
+  [
+   "__9CTreeFilePCc",
+   "__ct__9CTreeFileFPCc"
+  ],
+  [
+   "__Q25x_std6stringPCc",
+   "__ct__Q25x_std6stringFPCc"
+  ],
+  [
+   "__9CTreeFilePCv",
+   "__ct__9CTreeFileFPCv"
+  ],
+  [
+   "FindFileByName__C9CTreeFilePCc",
+   "FindFileByName__9CTreeFileCFPCc"
   ]
  ],
  "VexxAllocator.o": [
@@ -48386,6 +48402,48 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ]
+ ],
+ "TimedDebugMessage.o": [
+  [
+   "Update__18CTimedDebugMessagef",
+   "Update__18CTimedDebugMessageFf"
+  ],
+  [
+   "Update__7CWidgetf",
+   "Update__7CWidgetFf"
+  ],
+  [
+   "__18CTimedDebugMessagePCcf",
+   "__ct__18CTimedDebugMessageFPCcf"
+  ],
+  [
+   "__7CWidgetUiPCc",
+   "__ct__7CWidgetFUiPCc"
+  ],
+  [
+   "_vt.18CTimedDebugMessage",
+   "__vt__18CTimedDebugMessage"
+  ],
+  [
+   "SetTimer__6CActorf",
+   "SetTimer__6CActorFf"
+  ],
+  [
+   "_._18CTimedDebugMessage",
+   "__dt__18CTimedDebugMessageFv"
+  ],
+  [
+   "_._Q218CTimedDebugMessage9CMessages",
+   "fn_802451C4"
+  ],
+  [
+   "_._7CWidget",
+   "__dt__7CWidgetFv"
+  ],
+  [
+   "HandleTimer__18CTimedDebugMessage",
+   "HandleTimer__18CTimedDebugMessageFv"
   ]
  ]
 }
