@@ -1,15 +1,12 @@
-// Vexx (GJXP51) - CCollisionGeometry: tests of an actor's collision parts, with parts that follow a bone
-// Range: 0x8011B3A8 - 0x8011CFC0 (7192 bytes, 5 functions). Built with -mps-float.
+// Vexx (GJXP51) - CCollisionGeometry: the collision parts of an actor
+// Range: 0x8011B3A8 - 0x8011D718 (9072 bytes, 18 functions). INFERRED: the file name, from the class.
+// Built with -mps-float. Owns .rodata 0x8026DDDC-0x8026DEC8, so the constants must stay literals.
 //
 // Class and function names are from the PS2 build. Member names are descriptive.
-//
-// Owns .rodata 0x8026DE5C-0x8026DE90, so those float constants must stay literals. The 0.5 of AddBoxPart is external: constants that
-// no function here reads come after it.
 
 typedef unsigned int uint;
 
 extern "C" {
-extern const float lbl_8026DE4C; // 0.5
 float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
 }
@@ -144,13 +141,25 @@ struct CGameClassAllocator {
 
 #include "game/collision_geometry_class.hpp"
 
+extern "C" {
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_8026DDDC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026DE08[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026DE24[] = "Filename not saved in release builds.";
+}
+
 CCollisionPart* CCollisionGeometry::AddBoxPart(const vector3& size) {
     CBoxCollisionPart* part = new CBoxCollisionPart;
     part->m_halfSize = size;
-    part->m_halfSize *= lbl_8026DE4C;
+    part->m_halfSize *= 0.5f;
     part->SetRadius();
     return Add(part);
 }
+
+// Constants that only functions removed by the linker used. INFERRED: their type.
+extern const float lbl_8026DE50 = 0.5f;
+extern const float lbl_8026DE54 = 12.0f;
+extern const float lbl_8026DE58 = 0.0f;
 
 bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& collision, const CActor& actor, const vector3& start,
                                                                 const vector3& movement, float radius) const {
@@ -307,3 +316,86 @@ int CCollisionGeometry::ClosestPartWhichIntersectsSphere(vector3& closest, const
     }
     return closestPart;
 }
+
+// String of the inline functions that wait for a resource, not used in this build
+extern const char lbl_8026DE90[] = "Blocking on an async load for CRC=%x.\n";
+
+CCollisionGeometry::CCollisionGeometry() { m_radius = 0.0f; }
+
+CCollisionGeometry::~CCollisionGeometry() { Clear(); }
+
+// The radius around the origin that holds all parts.
+void CCollisionGeometry::SetRadius() {
+    m_radius = 0.0f;
+    for (int i = 0; i < m_parts.size(); ++i) {
+        const CCollisionPart* part = m_parts[i];
+        m_radius = Max(m_radius, part->m_info.m_position.Length() + part->m_radius);
+    }
+}
+
+void CCollisionGeometry::Clear() {
+    while (!m_parts.empty()) {
+        delete m_parts.back();
+        m_parts.pop_back();
+    }
+}
+
+void CCollisionGeometry::RemovePart(int index) {
+    if (index >= 0) {
+        PartList& parts = m_parts;
+        if (index < parts.size())
+            parts.erase(parts.m_begin + index);
+    }
+}
+
+CCollisionPart* CCollisionGeometry::AddPart(CCollisionPart* part) { return Add(part); }
+
+CCollisionPart* CCollisionGeometry::AddSpherePart(float radius) {
+    CSphereCollisionPart* part = new CSphereCollisionPart;
+    part->SetRadius(radius);
+    return Add(part);
+}
+
+void CCollisionGeometry::AddSphereParts(int count, float radius) {
+    m_parts.reserve(m_parts.size() + count);
+    for (; count > 0; --count) {
+        CSphereCollisionPart* part = new CSphereCollisionPart;
+        part->SetRadius(radius);
+        Add(part);
+    }
+}
+
+CCollisionPart* CCollisionGeometry::AddEllipsoidPart(const vector3& radii) {
+    CSphereCollisionPart* part = new CSphereCollisionPart;
+    part->SetRadius(radii);
+    return Add(part);
+}
+
+CCollisionPart* CCollisionGeometry::AddCylinderPart(const vector3& size) {
+    return AddCylinderPart(size, vector3(0.0f, 0.0f, 0.0f));
+}
+
+CCollisionPart* CCollisionGeometry::AddCylinderPart(const vector3& size, const vector3& position) {
+    CCylinderCollisionPart* part = new CCylinderCollisionPart;
+    part->m_size = size;
+    part->SetRadius();
+    part->m_info.m_position = position;
+    return Add(part);
+}
+
+bool CCollisionGeometry::ContainsPoint(const vector3& point) const {
+    bool inside = false;
+    for (int i = 0; !inside && i < m_parts.size(); ++i) {
+        const CCollisionPart* part = m_parts[i];
+        inside = part->m_isActive && part->ContainsPoint(point - part->m_info.m_position);
+    }
+    return inside;
+}
+
+void CCollisionGeometry::SetAllActive(int active) {
+    for (int i = 0; i < m_parts.size(); ++i)
+        m_parts[i]->m_isActive = active;
+}
+
+// A constant that only a function removed by the linker used. INFERRED: its type.
+extern const float lbl_8026DEC4 = -1.0f;

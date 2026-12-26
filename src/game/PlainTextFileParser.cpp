@@ -1,15 +1,18 @@
-// The text file parsers up to the methods of the compiled one (0x800B69FC-0x800B9768). The rest of the original file is in
-// compiled_text_file_parser.cpp.
+// Vexx (GJXP51) - the readers of text files: CTextFileParser, CPlainTextFileParser and CCompiledTextFileParser
+// Range: 0x800B69FC - 0x800BA00C (13840 bytes, 134 functions). INFERRED: the file name, from the class.
+// Owns .rodata 0x8026742C-0x80267524. The method names and argument types are from the PS2 release.
 #include "game/text_file_parser.hpp"
 
 extern "C" {
+// Strings, with their text at the end of the file: GCC would make second copies of a text that it knows already here.
 extern const char lbl_80267478[];  // "[%i]"
 extern const char lbl_80267480[];  // message of NoteSuccess
 extern const char lbl_802674A0[];  // message of NoteFailure
 extern const char lbl_802674CC[];  // "false"
 extern const char lbl_802674D4[];  // "true"
-extern const char lbl_802674DC[];  // end of a line
-extern const char lbl_802674E0[];  // mode for reading
+extern const char lbl_802674DC[];  // ",": end of a line
+extern const char lbl_802674E0[];  // "rb": mode for reading
+
 extern void (*lbl_802A62C8)(const char* format, ...);  // output of the messages
 
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
@@ -759,4 +762,235 @@ int CPlainTextFileParser::IntegerIsNext() {
         result = word.type == kTokenNumber && word.number == kNumberInt;
     Restore(position);
     return result;
+}
+
+void CPlainTextFileParser::SavePosition() {
+    CPosition& position = saved;
+    position.line = file->line;
+    position.offset = file->GetPosition();
+}
+
+void CPlainTextFileParser::RestorePosition() {
+    const CPosition& position = saved;
+    file->Skip(position.offset - file->GetPosition());
+    file->line = position.line;
+}
+
+CCompiledTextFileParser::CCompiledTextFileParser() {
+    Reset();
+    savedPart = 0;
+}
+
+CCompiledTextFileParser::~CCompiledTextFileParser() {
+    Close();
+}
+
+void CCompiledTextFileParser::Close() {
+    Reset();
+}
+
+int CCompiledTextFileParser::OpenStream(const void* stream, int length) {
+    data = stream;
+    if (stream)
+        dataLength = length;
+    else
+        dataLength = 0;
+    text = lbl_80267474;
+    return IsReady();
+}
+
+int CCompiledTextFileParser::IsReady() const {
+    return data && dataLength;
+}
+
+int CCompiledTextFileParser::IsDone() const {
+    return !HasStream() || !dataLength || (started && !part.field4);
+}
+
+int CCompiledTextFileParser::Indentation() const {
+    return part.indentation;
+}
+
+int CCompiledTextFileParser::FileIndentation() const {
+    return 0;
+}
+
+const char* CCompiledTextFileParser::Name() const {
+    if (!IsDone())
+        return part.name;
+    return lbl_80267474;
+}
+
+int CCompiledTextFileParser::Count() const {
+    return part.count;
+}
+
+const char* CCompiledTextFileParser::Value() const {
+    return part.value ? part.value : lbl_80267474;
+}
+
+int CCompiledTextFileParser::operator==(const char* other) const {
+    return x_stricmp(other, Name()) == 0;
+}
+
+int CCompiledTextFileParser::operator!=(const char* other) const {
+    return !(*this == other);
+}
+
+int CCompiledTextFileParser::HasValue(const char* other) const {
+    return Value() && x_stricmp(other, Value()) == 0;
+}
+
+const char* CCompiledTextFileParser::RawData() const {
+    return static_cast<const char*>(part.following);
+}
+
+int CCompiledTextFileParser::RawDataLength() const {
+    return part.field8;
+}
+
+const char* CCompiledTextFileParser::SectionData() const {
+    return static_cast<const char*>(part.following);
+}
+
+int CCompiledTextFileParser::SectionDataLength() const {
+    return part.field8;
+}
+
+int CCompiledTextFileParser::Get(double* value) const {
+    return part.Get(*value, 0);
+}
+
+int CCompiledTextFileParser::Get(float* value) const {
+    return part.Get(*value, 0);
+}
+
+int CCompiledTextFileParser::Get(int* value) const {
+    return part.Get(*value, 0);
+}
+
+int CCompiledTextFileParser::Get(short* value) const {
+    return part.Get(*value, 0);
+}
+
+int CCompiledTextFileParser::Get(signed char* value) const {
+    return part.Get(*value, 0);
+}
+
+int CCompiledTextFileParser::Get(unsigned short* value) const {
+    return part.Get(*value, 0);
+}
+
+int CCompiledTextFileParser::Get(unsigned char* value) const {
+    return part.Get(*value, 0);
+}
+
+int CCompiledTextFileParser::Get(x_std::string* value) const {
+    return part.Get(*value);
+}
+
+int CCompiledTextFileParser::GetBoolean(int* value) const {
+    return part.GetBoolean(*value);
+}
+
+int CCompiledTextFileParser::GetBoolean(unsigned char* value) const {
+    int boolean;
+    int found = part.GetBoolean(boolean);
+    if (found)
+        *value = boolean;
+    return found;
+}
+
+int CCompiledTextFileParser::GetInteger(int* value) const {
+    return part.GetInteger(*value, 0);
+}
+
+int CCompiledTextFileParser::GetNext(vector2* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(vector3* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(vector4* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(quaternion* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(double* value) {
+    return 0;
+}
+
+int CCompiledTextFileParser::GetNext(float* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(int* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(short* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(signed char* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(unsigned short* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(unsigned char* value) {
+    return part.Get(*value, index++);
+}
+
+int CCompiledTextFileParser::GetNext(x_std::string* value) {
+    return part.GetNext(*value, index);
+}
+
+int CCompiledTextFileParser::FloatIsNext() {
+    return 0;
+}
+
+int CCompiledTextFileParser::IntegerIsNext() {
+    return 0;
+}
+
+void CCompiledTextFileParser::SavePosition() {
+    savedPart = part.data;
+}
+
+void CCompiledTextFileParser::RestorePosition() {
+    part.Open(savedPart);
+}
+
+// The strings of the file, in the order of the retail game
+extern "C" {
+extern const char lbl_8026742C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";  // the first two: strings of x_debug.hpp, not used in this build
+extern const char lbl_80267458[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80267474[] = "";
+extern const char lbl_80267478[] = "[%i]";
+extern const char lbl_80267480[] = "   %s Accepted: '%s'%s = '%s'\n";                // message of NoteSuccess
+extern const char lbl_802674A0[] = "   %s ** ERROR ** Rejected: '%s'%s = '%s'\n";    // message of NoteFailure
+extern const char lbl_802674CC[] = "false";
+extern const char lbl_802674D4[] = "true";
+extern const char lbl_802674DC[] = ",";   // end of a line
+extern const char lbl_802674E0[] = "rb";  // mode for reading
+// Strings of functions that wrote such files. The linker removed the functions.
+extern const char lbl_802674E4[] = "%*s";
+extern const char lbl_802674E8[] = "*%s";
+extern const char lbl_802674EC[] = " = ";
+extern const char lbl_802674F0[] = "\"%s\"";
+extern const char lbl_802674F8[] = "\n%*s{\n";
+extern const char lbl_80267500[] = "\n%*s}\n";
+extern const char lbl_80267508[] = "\n%*s\n";
+extern const char lbl_80267510[] = "%i,";
+extern const char lbl_80267514[] = "%f,";
+extern const char lbl_80267518[] = "\"%s\",\n";
+extern const char lbl_80267520[] = "wt";
 }

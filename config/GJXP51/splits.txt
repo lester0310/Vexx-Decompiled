@@ -945,11 +945,9 @@ game/schizo_rotation.cpp:
 	.text       start:0x800B680C end:0x800B69FC
 	.rodata     start:0x802673D0 end:0x802673E4
 
-game/text_file_parser.cpp:
-	.text       start:0x800B69FC end:0x800B9768
-
-game/compiled_text_file_parser.cpp:
-	.text       start:0x800B9768 end:0x800BA00C
+game/PlainTextFileParser.cpp:
+	.text       start:0x800B69FC end:0x800BA00C
+	.rodata     start:0x8026742C end:0x80267524
 
 game/trajectory.cpp:
 	.text       start:0x800BA00C end:0x800BA1C4
@@ -1371,13 +1369,9 @@ game/collision.cpp:
 	.text       start:0x8011A958 end:0x8011B3A8
 	.rodata     start:0x8026DD80 end:0x8026DDA4
 
-game/collision_geometry.cpp:
-	.text       start:0x8011B3A8 end:0x8011CFC0
-	.rodata     start:0x8026DE5C end:0x8026DE90
-
-game/collision_geometry_parts.cpp:
-	.text       start:0x8011CFC0 end:0x8011D718
-	.rodata     start:0x8026DEB8 end:0x8026DEC4
+game/CollisionGeometry.cpp:
+	.text       start:0x8011B3A8 end:0x8011D718
+	.rodata     start:0x8026DDDC end:0x8026DEC8
 
 game/collision_octree_records.cpp:
 	.text       start:0x8011D718 end:0x8011DAD4
@@ -5536,21 +5530,9 @@ game/player_climb.cpp:
 	.text       start:0x801EF414 end:0x801EF838
 	.rodata     start:0x8028790C end:0x80287928
 
-game/pad_opponent_choice.cpp:
-	.text       start:0x801EF838 end:0x801EFB08
-	.rodata     start:0x80287998 end:0x802879A0
-
-game/pad_opponent_wait.cpp:
-	.text       start:0x801EFB08 end:0x801F01FC
-	.rodata     start:0x802879A0 end:0x802879C8
-
-game/pad_opponent_init.cpp:
-	.text       start:0x801F01FC end:0x801F033C
-	.rodata     start:0x802879F0 end:0x802879F4
-
-game/pad_opponent_modes.cpp:
-	.text       start:0x801F033C end:0x801F0538
-	.rodata     start:0x802879FC end:0x80287A04
+game/FallAwayGameAI.cpp:
+	.text       start:0x801EF838 end:0x801F0538
+	.rodata     start:0x80287928 end:0x80287A04
 
 game/pad_opponent.cpp:
 	.text       start:0x801F0538 end:0x801F06C4
@@ -5591,13 +5573,9 @@ game/shimmer_effect.cpp:
 game/snapshot_filter_reset.cpp:
 	.text       start:0x801F43CC end:0x801F43F8
 
-game/snapshot_filter.cpp:
-	.text       start:0x801F43F8 end:0x801F4698
-	.rodata     start:0x80288028 end:0x80288030
-
-game/snapshot_effect_base.cpp:
-	.text       start:0x801F4698 end:0x801F47A8
-	.rodata     start:0x80288058 end:0x8028805C
+game/SnapshotEffectPS2.cpp:
+	.text       start:0x801F43F8 end:0x801F47A8
+	.rodata     start:0x80287FB8 end:0x8028805C
 
 game/suck_hole_effect.cpp:
 	.text       start:0x801F47A8 end:0x801F4860

@@ -35,8 +35,6 @@ struct Argument0_fn_801F314C;
 struct Argument0_fn_801F31BC;
 struct Argument0_fn_801F31DC;
 struct Argument0_fn_801F4344;
-struct Argument0_fn_801F467C;
-struct Argument1_fn_801F467C;
 struct Result___nw__FUi;
 struct Enemy;
 struct Enemy620;
@@ -94,15 +92,7 @@ struct Argument0_fn_801F0F4C {
     int field0;
 };
 
-struct Argument0_fn_801F467C {
-    int field0;
-};
-
 struct Argument0_fn_801F0F60 {
-    int field0;
-};
-
-struct Argument1_fn_801F467C {
     int field0;
 };
 
@@ -288,7 +278,6 @@ int fn_801F0F4C(Argument0_fn_801F0F4C*);
 int __ct__30CMotionBlurFullscreenEffectPS2Fv(Argument0_fn_801F18B4*);
 int __ct__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F2468*);
 int __ct__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F30DC*);
-int __ct__18CSnapshotEffectPS2FP8x_bitmap(Result___nw__FUi*, int);
 float fn_801F59DC(Data_lbl_802A7E40*);
 float fn_801F5AEC(Data_lbl_802A7E40*);
 void fn_801F6D08();
