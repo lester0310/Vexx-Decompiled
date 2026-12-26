@@ -2,6 +2,14 @@
 // A sister of animation_resource_manager.cpp. Method names follow the PS2 release; field names are guesses.
 #include "game/swoosh_tail_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802667AC[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_802667D4[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266800[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026681C[] = "Filename not saved in release builds.";
+}
+
 // No code of the game reads these
 extern "C" {
 extern const char lbl_80266844[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

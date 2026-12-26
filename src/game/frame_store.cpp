@@ -391,3 +391,9 @@ void fn_801F6DA4(FrameStore*) {
     fn_801F5AEC(store);
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8028850C = 0.0f;
+extern const float lbl_80288510 = 1.0f;
+}

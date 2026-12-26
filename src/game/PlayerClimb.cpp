@@ -4,6 +4,13 @@
 #include "game/enemies_mascot.hpp"
 #include "game/player_climb.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8028768C[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_802876B4[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802876E0[] = "OS HALTED in DebugHalt()\n";
+}
+
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_802876FC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

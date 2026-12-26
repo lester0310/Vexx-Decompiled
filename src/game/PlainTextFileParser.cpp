@@ -3,6 +3,12 @@
 // Owns .rodata 0x8026742C-0x80267524. The method names and argument types are from the PS2 release.
 #include "game/text_file_parser.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802673E4[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80267410[] = "OS HALTED in DebugHalt()\n";
+}
+
 extern "C" {
 // Strings, with their text at the end of the file: GCC would make second copies of a text that it knows already here.
 extern const char lbl_80267478[];  // "[%i]"

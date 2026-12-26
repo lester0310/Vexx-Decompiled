@@ -5,6 +5,13 @@
 
 #include "game/collision_record.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026D3D0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026D3FC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026D418[] = "Filename not saved in release builds.";
+}
+
 // CPendingLinkEvents
 struct PendingEvents {
     bool IsEmpty() const { return last <= first; }
@@ -34,7 +41,6 @@ void __dt__6CActorFv(CActor* self, int flags);
 extern const void* const __vt__15CCameraBehavior[];
 }
 
-
 // Keeps a value between 0 and 1.
 inline void LimitToOne(float& value) {
     value = Smallest(value, 1.0f);
@@ -44,7 +50,6 @@ inline void LimitToOne(float& value) {
 inline vector3 Cross(const vector3& a, const vector3& b) {
     return vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-
 
 inline int HasFocusActor(const CThirdPersonCamera* camera) {
     if (camera->m_focusActor.Get())

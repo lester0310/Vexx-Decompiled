@@ -3,6 +3,32 @@
 // Range: 0x801240EC - 0x80124384 (664 bytes, 4 functions). Built with -mps-float.
 #include "game/timed_debug_message.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8026E704 = 0.0f;
+extern const float lbl_8026E708 = 1.0f;
+extern const float lbl_8026E70C = 40.0f;
+extern const float lbl_8026E710 = 0.0f;
+extern const float lbl_8026E714 = 40.0f;
+extern const float lbl_8026E718 = 5.0f;
+extern const float lbl_8026E71C = 1.0f;
+extern const float lbl_8026E720 = 1.0f;
+extern const float lbl_8026E724 = 10000.0f;
+extern const float lbl_8026E728 = 60.0f;
+extern const float lbl_8026E72C = 0.0f;
+extern const float lbl_8026E730 = 0.5f;
+extern const float lbl_8026E734 = 1.0f;
+extern const float lbl_8026E738 = 30.0f;
+extern const float lbl_8026E73C = 5.0f;
+extern const float lbl_8026E740 = 1.0f;
+extern const float lbl_8026E744 = 0.0f;
+extern const char lbl_8026E748[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026E774[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026E790[] = "Filename not saved in release builds.";
+extern const char lbl_8026E7B8[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+extern const char lbl_8026E810[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_8026E838[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

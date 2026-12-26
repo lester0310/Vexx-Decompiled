@@ -1720,3 +1720,9 @@ int CLoadParticle::GetTexOffDisk(const x_std::string& fileName, int& texture) {
     texture = _g_pMaterialManager->LoadImageFile(fileName.c_str(), format, 0, 0);
     return texture == -1 ? 0 : 1;
 }
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80264CF4[] = " - Some (probably new fields) are missing, using defaults\n";
+extern const char lbl_80264D30[] = "Blocking on an async load for CRC=%x.\n";
+}

@@ -236,3 +236,9 @@ int fn_800AA5E8(CAnimationPAKFileData* self, int count) {
     return self->animations != 0;
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802662B8[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_802662E0[] = "rb";
+}

@@ -261,3 +261,8 @@ int fn_8013B95C(AudioInstance* instance) {
     return instance->fn_80143180();
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8027237C = 0.0f;
+}

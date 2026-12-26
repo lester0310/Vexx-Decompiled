@@ -3,6 +3,12 @@
 // Method names and argument types are from the PS2 release; field names are guesses.
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80266AA0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266ACC[] = "OS HALTED in DebugHalt()\n";
+}
+
 // No code of the game reads these
 extern "C" {
 extern const char lbl_80266AE8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

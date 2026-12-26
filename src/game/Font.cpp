@@ -22,6 +22,40 @@ struct color {
 
 #include "game/level.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80266CA0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266CCC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80266CE8[] = "Filename not saved in release builds.";
+extern const char lbl_80266D10[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_80266D38[] = "Debug";
+extern const char lbl_80266D40[] = "Neil";
+extern const char lbl_80266D48[] = "Jay";
+extern const char lbl_80266D4C[] = "Jonny";
+extern const char lbl_80266D54[] = "Jim";
+extern const char lbl_80266D58[] = "Matt";
+extern const char lbl_80266D60[] = "John";
+extern const char lbl_80266D68[] = "Jon";
+extern const char lbl_80266D6C[] = "Chuck";
+extern const char lbl_80266D74[] = "Steve";
+extern const char lbl_80266D7C[] = "Rich";
+extern const char lbl_80266D84[] = "Dave";
+extern const char lbl_80266D8C[] = "Bruce";
+extern const char lbl_80266D94[] = "JeffB";
+extern const char lbl_80266D9C[] = "JeffP";
+extern const char lbl_80266DA4[] = "Brand";
+extern const char lbl_80266DAC[] = "Dguzman";
+extern const char lbl_80266DB4[] = "Kris";
+extern const char lbl_80266DBC[] = "Darrin";
+extern const char lbl_80266DC4[] = "z:\\Jason";
+extern const char lbl_80266DD0[] = "HDan";
+extern const char lbl_80266DD8[] = "Kevin";
+extern const char lbl_80266DE0[] = "Load";
+extern const char lbl_80266DE8[] = "Links";
+extern const char lbl_80266DF0[] = "Narrative";
+extern const float lbl_80266DFC = 0.0f;
+}
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_80266E00[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

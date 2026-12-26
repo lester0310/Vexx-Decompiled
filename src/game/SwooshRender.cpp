@@ -109,3 +109,8 @@ void fn_801FB044(RibbonBatch* self) {
     }
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_80288A9C = 0.0f;
+}

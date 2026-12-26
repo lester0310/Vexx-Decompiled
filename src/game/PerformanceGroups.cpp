@@ -177,3 +177,10 @@ void Update__18CPerformanceGroupsFf(PerformanceGroups* self, float dt) {
     }
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_80261684 = 0.0f;
+extern const float lbl_80261688 = 1.0f;
+extern const float lbl_8026168C = 0.0f;
+}

@@ -3,6 +3,16 @@
 // Class names and the names of Add and Compact are from the PS2 release; other names are guesses.
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80266910[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_80266938[] = "rb";
+extern const char lbl_8026693C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266968[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80266984[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802669B0[] = "OS HALTED in DebugHalt()\n";
+}
 extern "C" {
 extern const char lbl_802669CC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_802669F8[] = "OS HALTED in DebugHalt()\n";

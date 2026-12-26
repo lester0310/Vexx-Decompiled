@@ -4,6 +4,16 @@
 // A statistic shown in the debug overlay: current value and the range it has had.
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802587C0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802587EC[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_80258808 = 0.016666f;
+extern const float lbl_8025880C = 0.016666f;
+extern const char lbl_80258810[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025883C[] = "OS HALTED in DebugHalt()\n";
+}
 extern "C" {
 extern const char lbl_80258858[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80258884[] = "OS HALTED in DebugHalt()\n";

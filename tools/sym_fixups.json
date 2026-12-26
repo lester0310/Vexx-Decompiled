@@ -2441,6 +2441,16 @@
    "_GLOBAL_.D.lbl_80266E00",
    "fn_800B2C00",
    "dtor"
+  ],
+  [
+   "_GLOBAL_.I.lbl_80266CA0",
+   "fn_800B2BD4",
+   "ctor"
+  ],
+  [
+   "_GLOBAL_.D.lbl_80266CA0",
+   "fn_800B2C00",
+   "dtor"
   ]
  ],
  "Iff.o": [

@@ -449,3 +449,12 @@ void fn_8012D8E8(void* self, void* dst, void* src, int size) {
     }
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026FF18[] = "C:/Projects/NewTech/Shared/Support/ResourceSystem/GCAuxilliaryMemoryManager.cpp";
+extern const char lbl_8026FF68[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026FF94[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026FFB0[] = "Time test 1 : %e to traverse %d bytes\n";
+extern const double lbl_8026FFD8 = 4503601774854144.0;  // of the conversion from int to float
+}

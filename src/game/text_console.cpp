@@ -150,3 +150,8 @@ void TEXT_PrintStringAt(const char* text, int x, int y) {
         text++;
     }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_80258934 = 0.0f;
+}
