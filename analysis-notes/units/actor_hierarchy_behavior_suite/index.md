@@ -94,5 +94,10 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
     decides. Retail needs weight(load) >= weight(store): the sums die at the stores, or the `lis` register lives on. Forms measured, all 5: a local `tiny`, the constructor with three sums, a free function, the
     argument by `const&`, `Rescale(away, away.LengthSquared(), 0.01f)`, squares computed before the stores with scalar locals; worse: `away` assigned after its declaration 65, length first 16 to 17, reuse plus squares first 15.
   - `MoveWithStepping`, with the loop form 55: `info` (pseudo 86) has 7 uses over 760 instructions (priority 184) and gets r14; retail gives it r19, before five others (priorities 219 to 343). It needs 9 to 12 uses,
-    so retail had 2 to 5 more uses of `info` at flow time that left no instructions: dead tests of `info` or of its fields (second kind above). Not searched yet. One more place: the two `li 0` of the response
+    so retail had 2 to 5 more uses of `info` at flow time that left no instructions: dead tests of `info` or of its fields (second kind above).
+    Measured with the loop form at the top and dead tests behind `if (!info) { ... return; }` (W of 869): `int a = info->words[0]; if (a) a = a + 1;` 26 (r18, one register short); the same for `words[0]` and
+    `words[1]` **16, all registers right**; more such tests 16. A chain `if (a && b && c) dead = 1;` leaves the compare of its first test in the code (872 to 874 instructions); `if (x) dead = 1;` alone is
+    turned into a flag and counts nothing. The 16 left are four scheduling places that the tests do not reach: `cmpwi r9,0` before `li r0,0` in the first `Geometry()` test (ours has `li` first), `li r27,0` seven
+    instructions later than ours, `lfs f0,16(r19)` one later, and the two `li 0` of the response constructor (retail has one `li r0,0` for both stores). Which fields the lost tests read is a guess, so nothing
+    of this is in the source. One more place: the two `li 0` of the response
     constructor in the loop (ours 870 instructions).
