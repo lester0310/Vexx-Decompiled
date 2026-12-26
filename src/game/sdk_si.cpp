@@ -566,3 +566,18 @@ unsigned SIGetTypeAsync(int channel, TypeCallback callback) {
     return type;
 }
 }
+
+// Texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+char lbl_802A42DC[] = "No response";
+char lbl_802A42E8[] = "N64 controller";
+char lbl_802A42F8[] = "N64 microphone";
+char lbl_802A4308[] = "N64 keyboard";
+char lbl_802A4318[] = "N64 mouse";
+char lbl_802A4324[] = "GameBoy Advance";
+char lbl_802A4334[] = "Standard controller";
+char lbl_802A4348[] = "Wireless receiver";
+char lbl_802A435C[] = "WaveBird controller";
+char lbl_802A4370[] = "Keyboard";
+char lbl_802A437C[] = "Steering";
+}

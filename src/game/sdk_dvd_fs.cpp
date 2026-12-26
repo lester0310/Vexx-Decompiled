@@ -245,3 +245,16 @@ static void cbForReadAsync(s32 result, DvdCommand* command) {
         file->callback(result, file);
 }
 }
+
+// Texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+char lbl_802A0A44[] = "DVDRead(): specified area is out of the file  ";
+char lbl_802A0A74[] = "DVDSeek(): offset is out of the file  ";
+char lbl_802A0A9C[] = "Warning: DVDOpenDir(): file '%s' was not found under %s.\n";
+char lbl_802A0AD8[] = "DVDPrepareStreamAsync(): Specified start address (filestart(0x%x) + offset(0x%x)) is not 32KB aligned";
+char lbl_802A0B40[] = "DVDPrepareStreamAsync(): Specified length (0x%x) is not a multiple of 32768(32*1024)";
+char lbl_802A0B98[] = "DVDPrepareStreamAsync(): The area specified (offset(0x%x), length(0x%x)) is out of the file";
+char lbl_802A0BF4[] = "DVDPrepareStream(): Specified start address (filestart(0x%x) + offset(0x%x)) is not 32KB aligned";
+char lbl_802A0C58[] = "DVDPrepareStream(): Specified length (0x%x) is not a multiple of 32768(32*1024)";
+char lbl_802A0CA8[] = "DVDPrepareStream(): The area specified (offset(0x%x), length(0x%x)) is out of the file";
+}

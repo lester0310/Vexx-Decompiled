@@ -171,3 +171,26 @@ int OSCreateHeap(void* start, void* end) {
     return -1;
 }
 }
+
+// Texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+char lbl_802A2358[] = "OSCheckHeap: Failed HeapArray in %d";
+char lbl_802A237C[] = "OSCheckHeap: Failed 0 <= heap && heap < NumHeaps in %d";
+char lbl_802A23B4[] = "OSCheckHeap: Failed 0 <= hd->size in %d";
+char lbl_802A23DC[] = "OSCheckHeap: Failed hd->allocated == NULL || hd->allocated->prev == NULL in %d";
+char lbl_802A242C[] = "OSCheckHeap: Failed InRange(cell, ArenaStart, ArenaEnd) in %d";
+char lbl_802A246C[] = "OSCheckHeap: Failed OFFSET(cell, ALIGNMENT) == 0 in %d";
+char lbl_802A24A4[] = "OSCheckHeap: Failed cell->next == NULL || cell->next->prev == cell in %d";
+char lbl_802A24F0[] = "OSCheckHeap: Failed MINOBJSIZE <= cell->size in %d";
+char lbl_802A2524[] = "OSCheckHeap: Failed OFFSET(cell->size, ALIGNMENT) == 0 in %d";
+char lbl_802A2564[] = "OSCheckHeap: Failed 0 < total && total <= hd->size in %d";
+char lbl_802A25A0[] = "OSCheckHeap: Failed hd->free == NULL || hd->free->prev == NULL in %d";
+char lbl_802A25E8[] = "OSCheckHeap: Failed cell->next == NULL || (char*) cell + cell->size < (char*) cell->next in %d";
+char lbl_802A2648[] = "OSCheckHeap: Failed total == hd->size in %d";
+char lbl_802A2674[] = "\nOSDumpHeap(%d):\n";
+char lbl_802A2688[] = "--------Inactive\n";
+char lbl_802A269C[] = "addr\tsize\t\tend\tprev\tnext\n";
+char lbl_802A26B8[] = "--------Allocated\n";
+char lbl_802A26CC[] = "%x\t%d\t%x\t%x\t%x\n";
+char lbl_802A26DC[] = "--------Free\n";
+}

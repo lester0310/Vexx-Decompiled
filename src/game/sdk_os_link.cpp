@@ -17,3 +17,9 @@ void __OSModuleInit() {
     moduleNames = 0;
 }
 }
+
+// Texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+char lbl_802A39D8[] = "OSLink: unknown relocation type %3d\n";
+char lbl_802A3A00[] = "OSUnlink: unknown relocation type %3d\n";
+}

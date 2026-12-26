@@ -25,3 +25,19 @@ which probably has to move together. `ActorRef` needs its real constructor.
 - `StaticObject`: 23 files have this object of 8 bytes, whose second word is set to 0. The name, and everything but that word, are guesses.
 - Emit, Layer2, PlayerAttack and SimpleAnimations hold one static object as plain memory and cast it, because their static initializer is written by hand.
 - BlastBug keeps two constants (0x8031EB94, 0x8031EB98) as `extern const`: without `const`, `AttemptToFormCircuit` has another size.
+
+## Second round, on the same day
+
+- The settings of the player (`PlayerObject`, 70 values), the video state (`GC_Video`), the overlay animations, `m_GlobalList` of `CEventCounter`, the statistics of `crt_malloc`,
+  and the data of 14 SDK units. `complete_data` is 389,428 bytes.
+- Most SDK texts belong to checking functions that the original linker removed (`OSCheckHeap`, `OSCheckActiveThreads`, ...). Nothing reads them; the sources say so.
+  Two short texts (0x8031FEB4, 0x8031FEBC) stay unowned: CodeWarrior puts a `char` array in `.data`, not in `.sdata`.
+- `fPLAYER_MONKEYBAR_GRAB_LENGTH` and its neighbours stay `const` in `player_climb.hpp`: without it `SetupClimbers` reads the value again (8 of 15).
+
+## Names from the order of the variables
+
+Both builds keep the variables of a file in the order of the source. Between two variables that are named in both builds, the unnamed ones can be set beside those of the PS2 build
+(`orig/PS2/prototype-2002-11-02`). This gave 122 names. It is safe only when the number, the sizes and the values agree one to one, and even then the code must be read:
+three of the first names were wrong or unproven and were corrected before landing (`fPLAYER_COLL_SPHERE_KNOCKEDBACK_RADIUS`, `MemoryResourceLock`, `NDonations`).
+
+`fPLAYER_SKID_TO_LONGJUMP_VELOCITY_THRESHOLD` at 0x8027BEC0 (a constant 0) is probably wrong: the PS2 order puts it at 0x802A7A4C (1.0, unread). Not changed yet.

@@ -600,3 +600,16 @@ s32 EXIGetID(s32 channel, u32 device, u32* id) {
     return error ? 0 : 1;
 }
 }
+
+// Texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+char lbl_802A1038[] = "Memory Card 59";
+char lbl_802A1048[] = "Memory Card 123";
+char lbl_802A1058[] = "Memory Card 251";
+char lbl_802A1068[] = "Memory Card 507";
+char lbl_802A1078[] = "USB Adapter";
+char lbl_802A1084[] = "Net Card";
+char lbl_802A1090[] = "Artist Ether";
+char lbl_802A10A0[] = "Stream Hanger";
+char lbl_802A10B0[] = "IS Viewer";
+}

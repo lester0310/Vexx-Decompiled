@@ -291,3 +291,8 @@ void __DSP_remove_task(DspTask* task) {
     }
 }
 }
+
+// Texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+char lbl_802A08E0[] = "__DSP_add_task() : Added task    : 0x%08X\n";
+}

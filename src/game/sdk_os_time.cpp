@@ -41,3 +41,9 @@ s64 __OSGetSystemTime() {
     return time;
 }
 }
+
+// Days in front of each month, in a normal year and in a leap year. The function that read them was removed by the original linker; a port can drop them.
+extern "C" {
+s32 lbl_802A4248[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
+s32 lbl_802A4278[12] = {0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335};
+}

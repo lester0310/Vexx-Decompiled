@@ -214,11 +214,11 @@ game/sdk_dsp_debug.cpp:
 
 game/sdk_dsp_task.cpp:
 	.text       start:0x80020D44 end:0x800215C8
-	.data       start:0x802A07D0 end:0x802A08E0
+	.data       start:0x802A07D0 end:0x802A0910
 
 game/sdk_dvd_fs.cpp:
 	.text       start:0x800215C8 end:0x80021CF4
-	.data       start:0x802A0910 end:0x802A0A44
+	.data       start:0x802A0910 end:0x802A0D00
 	.sdata      start:0x8031FE78 end:0x8031FE80
 
 game/sdk_dvd.cpp:
@@ -229,7 +229,9 @@ game/sdk_dvd.cpp:
 
 game/sdk_dvd_queue.cpp:
 	.text       start:0x8002412C end:0x80024324
+	.data       start:0x802A0E18 end:0x802A0F80
 	.bss        start:0x80302218 end:0x80302238
+	.sdata      start:0x8031FE88 end:0x8031FEB4
 
 game/sdk_dvd_error.cpp:
 	.text       start:0x80024324 end:0x800244BC
@@ -248,6 +250,7 @@ game/sdk_dvd_low.cpp:
 
 game/sdk_exi.cpp:
 	.text       start:0x80025550 end:0x80026E1C
+	.data       start:0x802A1038 end:0x802A10C0
 	.bss        start:0x80302378 end:0x80302438
 
 game/sdk_uart.cpp:
@@ -269,6 +272,7 @@ game/sdk_gx_attr.cpp:
 
 game/sdk_gx_misc.cpp:
 	.text       start:0x8002A5B4 end:0x8002ABAC
+	.data       start:0x802A1338 end:0x802A1390
 
 game/sdk_gx_geometry.cpp:
 	.text       start:0x8002ABAC end:0x8002AF8C
@@ -325,9 +329,11 @@ game/sdk_os.cpp:
 
 game/sdk_os_alarm.cpp:
 	.text       start:0x80030B14 end:0x8003120C
+	.data       start:0x802A2170 end:0x802A2358
 
 game/sdk_os_alloc.cpp:
 	.text       start:0x8003120C end:0x8003151C
+	.data       start:0x802A2358 end:0x802A26F0
 	.sdata      start:0x8031FF80 end:0x8031FF88
 	.sbss       start:0x803204F8 end:0x80320508
 
@@ -360,12 +366,15 @@ game/sdk_os_font.cpp:
 
 game/sdk_os_interrupt.cpp:
 	.text       start:0x80032A14 end:0x80033280
+	.data       start:0x802A39A8 end:0x802A39D8
 
 game/sdk_os_link.cpp:
 	.text       start:0x80033280 end:0x80033298
+	.data       start:0x802A39D8 end:0x802A3A28
 
 game/sdk_os_memory.cpp:
 	.text       start:0x80033298 end:0x80033578
+	.data       start:0x802A3A28 end:0x802A3A38
 
 game/sdk_os_reset.cpp:
 	.text       start:0x80033578 end:0x8003395C
@@ -383,11 +392,13 @@ game/sdk_os_sync.cpp:
 
 game/sdk_os_thread.cpp:
 	.text       start:0x80034710 end:0x8003550C
+	.data       start:0x802A3A38 end:0x802A4248
 	.bss        start:0x80302AB8 end:0x803034A0
 	.sbss       start:0x80320560 end:0x80320570
 
 game/sdk_os_time.cpp:
 	.text       start:0x8003550C end:0x80035590
+	.data       start:0x802A4248 end:0x802A42A8
 
 game/sdk_os_exit.cpp:
 	.text       start:0x80035590 end:0x80035624
@@ -408,7 +419,7 @@ game/sdk_pad.cpp:
 
 game/sdk_si.cpp:
 	.text       start:0x80037494 end:0x80038B74
-	.data       start:0x802A42B8 end:0x802A42DC
+	.data       start:0x802A42B8 end:0x802A4388
 	.bss        start:0x80303510 end:0x80303710
 	.sbss       start:0x803205B0 end:0x803205C0
 
@@ -426,6 +437,7 @@ game/sdk_vi.cpp:
 game/crt_format.cpp:
 	.text       start:0x8003A638 end:0x8003C6E0
 	.rodata     start:0x80258DE0 end:0x80258EA0
+	.data       start:0x802A46E4 end:0x802A470C
 	.bss        start:0x80303858 end:0x803038D8
 
 game/libm_fmod.c:
