@@ -61,10 +61,11 @@ extern "C" {
 // 0x80117414 (96 bytes): goes a part of the way in each step, and stops when it is close
 void FloatBlend__FffRffi(float* result, int steps, float current, float target, float fraction) {
     steps = Largest(1, steps);
+    const float limit = 0.001f;
     while (steps > 0) {
         float difference = target - current;
         float distance = difference < 0.0f ? -difference : difference;
-        if (distance < 0.001f) {
+        if (distance < limit) {
             current = target;
             break;
         }
