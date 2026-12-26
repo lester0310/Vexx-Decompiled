@@ -65,6 +65,14 @@ extern const char lbl_802585A4[]; // "The Game Disc could not be read. Please re
 extern const char lbl_802585D8[]; // "Nintendo GameCube TM Instruction Booklet for more information.\n"
 }
 
+// A node of an x_std::list: two links, then the value
+struct ListLinks
+{
+    void *next;
+    void *previous;
+};
+static inline void *ValueOf(void *node) { return static_cast<ListLinks *>(node) + 1; }
+
 static inline void WaitForDrive()
 {
     while (DVDGetDriveStatus() != 0)
@@ -169,7 +177,7 @@ CBufferedFile *GAMECUBE_Open(const char *pFilename, const char *pMode)
     x_std::owner_ptr<CBufferedFile> file(new CBufferedFile(fileInfo, fileSize));
     file->m_bEOF = 0;
     s_pFileList->push_back(file);
-    return *(CBufferedFile **)((char *)s_pFileList->rbegin().position + 8);
+    return *static_cast<CBufferedFile **>(ValueOf(s_pFileList->rbegin().position));
 }
 
 // 0x8000B81C (size 0x114): Async file read request queueing
@@ -184,7 +192,7 @@ void GAMECUBE_AsyncLoad(const char *pFilename, AsyncLoadCallback pCallback, void
 
     if (!s_bAsyncBusy)
     {
-        if (InitAsyncLoad((CAsyncRequest *)((char *)s_pAsyncRequestList->begin().position + 8)) != 1)
+        if (InitAsyncLoad(static_cast<CAsyncRequest *>(ValueOf(s_pAsyncRequestList->begin().position))) != 1)
         {
             s_pAsyncRequestList->erase(s_pAsyncRequestList->begin());
         }
@@ -221,7 +229,7 @@ void GAMECUBE_Synchronize(void)
              it.position != s_pAsyncRequestList->end().position;
              it.position = *(void **)it.position)
         {
-            if ((CAsyncRequest *)((char *)it.position + 8) == s_pActiveRequest)
+            if (static_cast<CAsyncRequest *>(ValueOf(it.position)) == s_pActiveRequest)
             {
                 s_pAsyncRequestList->erase(it);
                 s_pActiveRequest = 0;
@@ -236,7 +244,7 @@ void GAMECUBE_Synchronize(void)
         {
             while (!s_pAsyncRequestList->empty())
             {
-                if (InitAsyncLoad((CAsyncRequest *)((char *)s_pAsyncRequestList->begin().position + 8)) == 1)
+                if (InitAsyncLoad(static_cast<CAsyncRequest *>(ValueOf(s_pAsyncRequestList->begin().position))) == 1)
                     return;
                 s_pAsyncRequestList->erase(s_pAsyncRequestList->begin());
             }
@@ -391,7 +399,7 @@ void GAMECUBE_Close(CBufferedFile *pFile)
     FileList::iterator it = s_pFileList->begin();
     while (it.position != s_pFileList->end().position)
     {
-        if (*(CBufferedFile **)((char *)it.position + 8) == pFile)
+        if (*static_cast<CBufferedFile **>(ValueOf(it.position)) == pFile)
         {
             s_pFileList->erase(it);
             return;

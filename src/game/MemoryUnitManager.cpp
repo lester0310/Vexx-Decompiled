@@ -66,7 +66,7 @@ struct CMemoryUnitManagerData {
 };
 
 struct GCNMemUnitManagerStub {
-    char pad00[0x40];
+    char unknown0[0x40];
     int busy; // 0x40
 };
 

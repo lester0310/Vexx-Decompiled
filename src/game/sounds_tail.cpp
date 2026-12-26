@@ -8,7 +8,7 @@ struct CSoundModPair {
 };
 
 struct CSoundDef {
-    char pad00[0x10];
+    char unknown0[0x10];
     short id;                 // 0x10
     CSoundModPair mods[4];    // 0x12..0x19
     signed char modCount;     // 0x1A
@@ -21,12 +21,12 @@ struct CSoundEntry {
     signed char slot;         // 0x10
     unsigned char state;      // 0x11
     unsigned char flag12;     // 0x12
-    unsigned char pad13;      // 0x13
+    unsigned char unknown19;      // 0x13
     int audioObj;             // 0x14
     int unk18;                // 0x18 (SetPosition__10CSoundInfoFRC7vector3 takes &unk18)
     Vec3 pos;                 // 0x1C
     short defId;              // 0x28
-    char pad2A[0x0A];         // 0x2A -> sizeof == 0x34
+    char unknown42[0x0A];         // 0x2A -> sizeof == 0x34
 };
 
 struct CSoundVec {
@@ -45,12 +45,12 @@ struct CSoundsData {
 };
 
 struct CSoundManagerStub {
-    char pad00[5];
+    char unknown0[5];
     unsigned char enabled; // 0x05
 };
 
 struct CGameSoundStub {
-    char pad00[0xD0];
+    char unknown0[0xD0];
     CSoundManagerStub* soundMgr; // 0xD0
 };
 
@@ -106,12 +106,12 @@ static inline CSoundEntry* FindSoundBySlot(CSoundsData* self, int slot) {
 
 struct AAA_Source3DInfo {
     float x, y, z;
-    char pad0C[0x5C]; // sizeof == 0x68 (104 bytes -> 120-byte frame in SetOffset/SetPosition)
+    char unknown12[0x5C]; // sizeof == 0x68 (104 bytes -> 120-byte frame in SetOffset/SetPosition)
 };
 
 struct AAA_ListenerInfo {
     float x, y, z;
-    char pad0C[0x64]; // sizeof == 0x70 (112 bytes -> 144-byte frame in GetListenerPosition)
+    char unknown12[0x64]; // sizeof == 0x70 (112 bytes -> 144-byte frame in GetListenerPosition)
 };
 
 extern "C" {
@@ -195,15 +195,15 @@ struct VTableSlot {
 
 struct CMicrophoneStub {
  void TransformToLocal(Vec3& v);
-    char pad00[0x32];
+    char unknown0[0x32];
     unsigned char dirty;      // 0x32 (50)
-    char pad33[0x15];
+    char unknown51[0x15];
     Vec3 pos;                 // 0x48 (72)
-    char pad54[0x28];
+    char unknown84[0x28];
     CActorStub* parent;       // 0x7C (124)
-    char pad80[0x108];
+    char unknown128[0x108];
     Matrix4Stub invMat;       // 0x188 (392)
-    char pad1C8[0x98];
+    char unknown456[0x98];
     VTableSlot* vtable;       // 0x260 (608)
 };
 

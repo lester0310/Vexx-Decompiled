@@ -5,12 +5,12 @@ extern "C" {
 extern const float lbl_8027CFBC;
 
 struct ActionDef {
-    char pad[0x3C];
+    char unknown0[0x3C];
     int action;
 };
 
 struct ActionState {
-    char pad[0x0C];
+    char unknown0[0x0C];
     float value;
 };
 

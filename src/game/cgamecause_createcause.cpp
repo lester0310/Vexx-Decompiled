@@ -16,6 +16,9 @@ void* __ct__19CVexxKilledCreatureFv(void*);
 
 class CGameCause {
 public:
+    int unknown0[3];
+    short m_kind;  // 12
+
     static CGameCause* CreateCause(const char* name);
 };
 
@@ -23,19 +26,19 @@ CGameCause* CGameCause::CreateCause(const char* name) {
     CGameCause* cause = 0;
     if (x_stricmp__FPCcT0(name, lbl_80275AC8) == 0) {
         cause = (CGameCause*)__ct__15CHitByVexxCauseFv(__nw__19CGameClassAllocatorUi(0x20));
-        *(short*)((char*)cause + 0xC) = 0x2F;
+        cause->m_kind = 0x2F;
     } else if (x_stricmp__FPCcT0(name, lbl_80275AD0) == 0) {
         cause = (CGameCause*)__ct__19CHitByCreatureCauseFv(__nw__19CGameClassAllocatorUi(0x20));
-        *(short*)((char*)cause + 0xC) = 0x30;
+        cause->m_kind = 0x30;
     } else if (x_stricmp__FPCcT0(name, lbl_80275AD8) == 0) {
         cause = (CGameCause*)__ct__23CVexxCountdownLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
-        *(short*)((char*)cause + 0xC) = 0x31;
+        cause->m_kind = 0x31;
     } else if (x_stricmp__FPCcT0(name, lbl_80275AE0) == 0) {
         cause = (CGameCause*)__ct__29CVexxMessageStateChangedCauseFv(__nw__19CGameClassAllocatorUi(0x18));
-        *(short*)((char*)cause + 0xC) = 0x32;
+        cause->m_kind = 0x32;
     } else if (x_stricmp__FPCcT0(name, lbl_80275AE8) == 0) {
         cause = (CGameCause*)__ct__19CVexxKilledCreatureFv(__nw__19CGameClassAllocatorUi(0x14));
-        *(short*)((char*)cause + 0xC) = 0x33;
+        cause->m_kind = 0x33;
     }
     return cause;
 }

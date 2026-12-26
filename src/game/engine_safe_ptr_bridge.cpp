@@ -2,7 +2,7 @@ extern "C" {
 extern const float lbl_8027CFC4;
 
 struct ActionDef {
-    char pad[0x3C];
+    char unknown0[0x3C];
     int action;
 };
 

@@ -292,34 +292,13 @@ void __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(void* self, unsigned int
 // (count, self+4, self+604, self[804]) and reset the count to zero. The
 // loaded count doubles as the compare value and the call's first argument.
 void Rendering::CBufferedLineSegmentVertexes::Render() {
-    char* self = (char*)this;
-    int count = *(int*)self;
-    if (count > 0) {
-        fn_80125ACC(count, self + 4, self + 604, ((int*)self)[201]);
-        *(int*)self = 0;
-    }
+    reinterpret_cast<LineBuffer*>(this)->Flush();
 }
 
 extern "C" {
 // 0x80125A1C (176 bytes): fn_80125A1C — CBufferedLineSegmentVertexes::Add:
 // flush batch if count > 49, append (x, y, z) and *color, increment count.
-void fn_80125A1C(void* self, float x, float y, float z, const int* color) {
-    int col = *color;
-    int count = *(int*)self;
-    if (count > 49) {
-        if (count > 0) {
-            fn_80125ACC(count, (char*)self + 4, (char*)self + 604, ((int*)self)[201]);
-            *(int*)self = 0;
-        }
-    }
-    int idx = *(int*)self;
-    float* v = (float*)(idx * 12 + (int)self + 4);
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    *(int*)((char*)self + (*(int*)self) * 4 + 604) = col;
-    *(int*)self = *(int*)self + 1;
-}
+void fn_80125A1C(LineBuffer* self, float x, float y, float z, const int* color) { self->Add(x, y, z, *color); }
  extern unsigned int DRAW_SetMode__FUi(unsigned int);
  extern int fn_80013D48(int, void*, void*);
 }

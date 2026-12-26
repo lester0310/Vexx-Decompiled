@@ -15,24 +15,24 @@ struct MaterialParams8008459C {
     Vec3Stub vec18; // 0x18..0x23 (1.0f, 1.0f, 1.0f)
 };
 
-struct ActiveMatStub { char pad00[0x24]; float x, y, z; };
+struct ActiveMatStub { char unknown0[0x24]; float x, y, z; };
 struct MaterialManagerStub {
     ActiveMatStub* active; // 0x00
 };
 
 struct ApplyContextStub {
-    char pad00[0x48];
+    char unknown0[0x48];
     int flag48; // 0x48
 };
 
 struct GlobalParamsStub {
-    char pad00[0x54];
+    char unknown0[0x54];
     float f54; // 0x54 (84)
     float f58; // 0x58 (88)
     float f5C; // 0x5C (92)
-    float pad60;
+    float unknown96;
     float f64; // 0x64 (100)
-    float pad68[2];
+    float unknown104[2];
     float f70; // 0x70 (112)
     float f74; // 0x74 (116)
 };

@@ -13,12 +13,7 @@ class CTextFileParser;
 
 enum { PROPERTY_END = 0, PROPERTY_FLAGS = 4, PROPERTY_FLOAT = 13 };
 
-struct CProperty {
-    const char* name;
-    int type;
-    int offset;
-    int extra;
-};
+#include "game/property_parser.hpp"
 
 struct color {
     unsigned int value;
@@ -78,17 +73,6 @@ struct vector3 {
         y = y_;
         z = z_;
     }
-};
-
-struct parser_vtable {
-    char unused[368];
-    short offset;
-    short index;
-    int (*GetColor)(void*, const char*, color*);
-};
-
-struct parser_view {
-    parser_vtable* vtable;
 };
 
 extern "C" {
@@ -241,8 +225,7 @@ int CFog::ParseProperty(CTextFileParser& parser) {
         handled = 1;
     } else {
         color value;
-        parser_view* view = (parser_view*)&parser;
-        if (view->vtable->GetColor((char*)view + view->vtable->offset, "f_c", &value) != 0) {
+        if (parser.Get("f_c", reinterpret_cast<int*>(&value)) != 0) {
             unsigned int bits = value.value;
             reversed_color packed(bits >> 24, bits >> 16, bits >> 8, bits);
             m_Color = *(color*)&packed;

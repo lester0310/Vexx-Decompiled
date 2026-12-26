@@ -1,5 +1,6 @@
 // CTextGroup: retail 0x80082434..0x80083C48.
 // INFERRED: the file name, from the class.
+#include "game/property_parser.hpp"
 struct XString;
 struct CTextGroupVec;
 struct CTextGroupData;
@@ -33,7 +34,7 @@ struct CTextGroupData {
     XString name;                   // 0x04
     CIndexedStringGroupStub strings;// 0x08 (offsets at +0x0C)
     unsigned char failed;           // 0x1C
-    unsigned char pad1D[3];         // 0x1D -> sizeof == 0x20
+    unsigned char unknown29[3];         // 0x1D -> sizeof == 0x20
 };
 
 struct CTextGroupVec {
@@ -65,7 +66,7 @@ struct TextEntityEntry {
     unsigned char ch;               // 0x08
     unsigned char unk09;            // 0x09
     unsigned char mapped;           // 0x0A
-    unsigned char pad0B;            // 0x0B -> sizeof == 0x0C
+    unsigned char unknown11;            // 0x0B -> sizeof == 0x0C
 };
 
 struct CTextSubData {
@@ -82,16 +83,7 @@ struct CTextSubVec {
     CTextSubData** m_cap;
 };
 
-struct ParserVTableSlot {
-    short delta;
-    short pad;
-    void* fn;
-};
-
-struct CTextFileParserStub {
-    ParserVTableSlot* vtable;       // 0x00 (slot 10 @ 0x50 = GetValue, slot 11 @ 0x58 = IsKey)
-};
-
+class CTextFileParser;
 extern "C" {
 struct CGameTextStub;
 extern CGameTextStub* _g_Game;
@@ -192,17 +184,17 @@ struct CHistVec {
 };
 
 struct CGameTextStub {
-    char pad00[0xB0];
+    char unknown0[0xB0];
     void* histMgr;              // 0xB0 (176)
-    char padB4[0x10];
+    char unknown180[0x10];
     CTextManagerData* textMgr;  // 0xC4 (196)
-    char padC8[0x10];
+    char unknown200[0x10];
     void* locMgr;               // 0xD8 (216)
 };
 
 struct CPlainTextFileParserStub {
-    ParserVTableSlot* vtable;   // 0x0000
-    char pad04[0x0890];         // 0x0004..0x0893
+    const void* vtable;         // 0x0000
+    char unknown4[0x0890];         // 0x0004..0x0893
     int isOpen;                 // 0x0894 (2196)
     int tokenType;              // 0x0898 (2200)
     char valueBuf[0x0C24];      // 0x089C (2204)..0x14BF -> sizeof == 0x14C0 (5312)
@@ -298,23 +290,11 @@ static inline const TextEntityEntry* FindEntity(const char*& p) {
     return found;
 }
 
-static inline int ParserIsKey(void* parser, const char* key) {
-    typedef int (*IsKeyFn)(void*, const char*);
-    ParserVTableSlot* slot = &static_cast<CTextFileParserStub*>(parser)->vtable[11];
-    return ((IsKeyFn)slot->fn)((char*)parser + slot->delta, key);
-}
+static inline int ParserIsKey(void* parser, const char* key) { return *static_cast<CTextFileParser*>(parser) == key; }
 
-static inline const char* ParserGetValue(void* parser) {
-    typedef const char* (*GetValFn)(void*);
-    ParserVTableSlot* slot = &static_cast<CTextFileParserStub*>(parser)->vtable[10];
-    return ((GetValFn)slot->fn)((char*)parser + slot->delta);
-}
+static inline const char* ParserGetValue(void* parser) { return static_cast<CTextFileParser*>(parser)->Value(); }
 
-static inline int ParserGetInt(void* parser, int* out) {
-    typedef int (*GetIntFn)(void*, int*);
-    ParserVTableSlot* slot = &static_cast<CTextFileParserStub*>(parser)->vtable[20];
-    return ((GetIntFn)slot->fn)((char*)parser + slot->delta, out);
-}
+static inline int ParserGetInt(void* parser, int* out) { return static_cast<CTextFileParser*>(parser)->Get(out); }
 
 static inline int ParserIsOpen(const CPlainTextFileParserStub& p) {
     int ret = 1;
@@ -332,7 +312,8 @@ static inline int IsValidHistIndex(const CHistVec* h,int idx) {return idx>=1 && 
 static inline void SetTextIdIndex(CTextId* self,unsigned short idx) {self->index=idx;self->fullId=((int)self->groupId << 16)|idx;}
 template <typename T> static inline int InRange(T val,T lo,T hi) {return val>=lo && val<=hi;}
 template <typename T> static inline int InRangeRef(const T& val,T lo,T hi) {return val>=lo && val<=hi;}
-#define PARSER_IS_KEY(p,k) (((int (*)(void*, const char*))((p).vtable[11].fn))((char*)&(p)+(p).vtable[11].delta,(k)))
+// Not through ParserIsKey: the copy of the key moves its address out of the loop
+#define PARSER_IS_KEY(p, k) (*reinterpret_cast<const CTextFileParser*>(&(p)) == (k))
 static inline void XStringInit(XString* s) {s->data=m_EmptyData__Q25x_std6string;}
 static inline char* GetIndexedString(CIndexedStringGroupStub* sg, unsigned int idx) {
     unsigned int off = sg->offsets[idx - 1];
@@ -437,7 +418,7 @@ void TranslateEscapeSequences__7CTextIdFRQ25x_std6string(XString* str) {
     }
 }
 
-int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(CTextId* self, CTextFileParserStub* parser, const char* groupKey, const char* idxKey) {
+int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(CTextId* self, CTextFileParser* parser, const char* groupKey, const char* idxKey) {
     int ret = 0;
     if (ParserIsKey(parser, groupKey)) {
         ret = 1;
@@ -827,14 +808,10 @@ int ParseProperty__17CTextSubstitutionFR15CTextFileParser(CTextSubData* self, vo
     return ret;
 }
 
-int IsStartedBy__17CTextSubstitutionFRC15CTextFileParser(CTextFileParserStub* parser) {
+int IsStartedBy__17CTextSubstitutionFRC15CTextFileParser(CTextFileParser* parser) {
     int ret = 0;
-    typedef int (*IsKeyFn)(void*, const char*);
-    typedef const char* (*GetValFn)(void*);
-    ParserVTableSlot* isKey = &parser->vtable[11];
-    if (((IsKeyFn)isKey->fn)((char*)parser + isKey->delta, lbl_8026270C) != 0) {
-        ParserVTableSlot* getVal = &parser->vtable[10];
-        if (x_strcmp__FPCcT0(((GetValFn)getVal->fn)((char*)parser + getVal->delta), lbl_8026277C) != 0)
+    if (*parser == lbl_8026270C) {
+        if (x_strcmp__FPCcT0(parser->Value(), lbl_8026277C) != 0)
             ret = 1;
     }
     return ret;
