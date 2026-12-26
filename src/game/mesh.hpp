@@ -13,8 +13,14 @@ class CMeshResource;
 class CMorphExpressionData;
 class CSkeletonStream;
 class CStreamFileNamesList;
-// Called for a bone in place of its animation
-typedef void (*BoneOverride)(const matrix4*, const matrix4*, const vector3&, int, void*);
+namespace Anim {
+class CSkeletonStream;
+}
+namespace Morph {
+class CMorphStream;
+}
+// Called for a bone in place of its animation: gives the matrix of the bone
+typedef const matrix4& (*BoneOverride)(const matrix4*, const matrix4*, const vector3&, int bone, void* context);
 
 class CMesh {
 public:
@@ -50,6 +56,10 @@ public:
     void* GetCurrentAnimationFile() const;
     float GetAnimationDuration(int number) const;
     void SetMaterialPlayAndHoldAtFrame(int material, int frame);
+    // Defined in dynamic_mesh_base.hpp
+    inline int AnimationCount() const;
+    inline const Anim::CSkeletonStream* SkeletonStream(int animation) const;   // 0 for none
+    inline const Morph::CMorphStream* MorphStream(int animation) const;        // 0 for none
 
     int m_kind;                  // 0: 2 for a mesh with a skeleton
     CAnimations* m_animations;   // 4: the streamed animations
@@ -94,7 +104,7 @@ public:
     virtual void GetHotPoint(int number, matrix4& matrix) const;           // 28
     virtual void GetCollisionHotPoint(int number, matrix4& matrix) const;  // 29
     virtual void GetBindMatrix(int bone, matrix4& matrix) const;           // 30
-    virtual void GetBoneMatrixAtGivenTime(matrix4& matrix, int bone, float time, int flags) const;  // 31
+    virtual void GetBoneMatrixAtGivenTime(matrix4& matrix, int bone, float time, int animation) const;  // 31
     virtual int GetAnimReachedEnd() const;                                 // 32
     virtual int GetAnimLooped() const;                                     // 33
     virtual void LoadMorphStreams(const CStreamFileNamesList* names);      // 34
@@ -105,7 +115,7 @@ public:
     virtual void GetRelativeRootTranslate(vector3& translation) const;     // 39
     virtual void GetAbsoluteRootRotate(quaternion& rotation) const;        // 40
     virtual void InitializeBoneOverrideTable() const;                      // 41
-    virtual void InitializeBoneOverride(int bone, BoneOverride function, const matrix4& matrix, void* context, int flags) const;  // 42
+    virtual void InitializeBoneOverride(int bone, BoneOverride function, void* context, int isActive) const;  // 42
     virtual void DeactivateOverrideBone(int bone) const;                   // 43
     virtual void ActivateOverrideBone(int bone) const;                     // 44
     virtual int IsOverrideBoneActive(int bone) const;                      // 45

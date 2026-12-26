@@ -2041,13 +2041,10 @@ game/HUD.cpp:
 	.text       start:0x80208C54 end:0x80209018
 	.rodata     start:0x80289CD4 end:0x80289D80
 
-game/DynamicMeshBaseA.cpp:
-	.text       start:0x80209018 end:0x8020C050
-	.rodata     start:0x80289D80 end:0x80289EF0
-
-game/DynamicMeshBaseB.cpp:
-	.text       start:0x8020C050 end:0x8020C94C
-	.rodata     start:0x80289EF0 end:0x80289F38
+game/DynamicMeshBase.cpp:
+	.text       start:0x80209018 end:0x8020C94C
+	.rodata     start:0x80289D80 end:0x80289F38
+	.data       start:0x802D2A80 end:0x802D2C08
 
 game/SimpleAnimations.cpp:
 	.text       start:0x8020C94C end:0x8020D2E4

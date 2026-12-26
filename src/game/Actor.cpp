@@ -3255,8 +3255,8 @@ inline int CActor::FindNextCause(CLinkCauseIterator& it) const {
     return it.IsValid();
 }
 
-inline void CActor::InitializeBoneOverride(int bone, BoneOverride function, const matrix4& matrix, void* context, int flags) const {
-    m_geometry->InitializeBoneOverride(bone, function, matrix, context, flags);
+inline void CActor::InitializeBoneOverride(int bone, BoneOverride function, void* context, int isActive) const {
+    m_geometry->InitializeBoneOverride(bone, function, context, isActive);
 }
 inline void CActor::DeactivateOverrideBone(int bone) const { m_geometry->DeactivateOverrideBone(bone); }
 inline void CActor::ActivateOverrideBone(int bone) const { m_geometry->ActivateOverrideBone(bone); }

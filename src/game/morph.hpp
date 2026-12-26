@@ -6,38 +6,11 @@
 #pragma interface
 
 #include "game/iff.hpp"
+#include "game/morph_data.hpp"
 #include "game/morph_substream.hpp"
 #include "game/uncompressed_animation_cache.hpp"
 
-// Where an animation stands in its keys
-namespace Anim {
-struct CStreamData {
-    int unknown0;
-    float m_time;         // 4
-    char unknown8[14];
-    short m_firstKey;     // 22
-    short m_secondKey;    // 24
-    float m_fraction;     // 28: between the two keys
-    float m_weight;       // 32
-};
-}
-
 namespace Morph {
-// An expression that comes, stays and goes
-class CLayerData {
-public:
-    void Update(float time);
-
-    int m_isActive;       // 0
-    float m_time;         // 4
-    float m_weight;       // 8
-    int unknown12;
-    float m_maximum;      // 16: of the weight
-    float m_fadeInTime;   // 20
-    float m_holdTime;     // 24
-    float m_fadeOutTime;  // 28
-};
-
 class CMorphTargetsBase {
 public:
     struct CRange {
@@ -54,22 +27,6 @@ public:
     int m_count;                 // 8: of the targets
     void* m_firstRanges;         // 12: a block of the memory manager; for each target, or -1
     // 16: the method table
-};
-
-// For each vertex, the four targets that move it most
-class CMorphTable {
-public:
-    struct CEntry {
-        int m_count;
-        int m_ids[4];            // -1 for none
-        float m_weights[4];
-    };
-
-    void Reset();
-    void Add(const CMorphSubstream& stream, const CMorphTargetsBase& targets, float weight, int layer);
-
-    int m_count;
-    CEntry* m_entries;
 };
 
 // An animation of the weights

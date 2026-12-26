@@ -16,3 +16,4 @@ The halves of a class stand next to each other in code, so each pair is one orig
 ## Attempts
 
 - 2026-12-26: started; `DynamicMeshBase` first.
+- 2026-12-26: **`DynamicMeshBase` done**: one file, 47/47, real class on the real `CMesh`, own method table. Data in the build 44.98% -> 45.03%.

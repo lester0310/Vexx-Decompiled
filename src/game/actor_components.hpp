@@ -156,7 +156,7 @@ public:
     virtual void GetBindMatrix(int bone, matrix4& matrix) const;           // 7
     virtual void GetBoneMatrixAtGivenTime(matrix4& matrix, int bone, float time, int flags) const;  // 8
     virtual void InitializeBoneOverrideTable() const;                      // 9
-    virtual void InitializeBoneOverride(int bone, BoneOverride function, const matrix4& matrix, void* context, int flags) const;  // 10
+    virtual void InitializeBoneOverride(int bone, BoneOverride function, void* context, int isActive) const;  // 10
     virtual void DeactivateOverrideBone(int bone) const;                   // 11
     virtual void ActivateOverrideBone(int bone) const;                     // 12
     virtual int IsOverrideBoneActive(int bone) const;                      // 13
