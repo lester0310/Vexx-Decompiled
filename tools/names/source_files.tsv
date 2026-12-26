@@ -7,7 +7,7 @@ GC_MemoryCard.cpp	read	0x346750	0x800084bc	0x8000b318	1	77	done	1 needs	GC_Memor
 GC_Video.cpp	read	0x3411d0	0x8000c14c	0x8000caa4	1	14	done	?	GC_Video.cpp
 engine states (name not known)	none	0x342f90	0x80013d28	0x800144d8	1	11	rename	?	engine_states.cpp
 GC_VRAM.cpp	PS2	0x34c1a0	0x8000caa4	0x8000d390	1	20	done	4 either	GC_VRAM.cpp
-x_string.cpp	read	0x350e10	0x80014ac8	0x80017560	19	67	join	either	fn_80014ad0.cpp x_string_assign.cpp x_string_reserve.cpp x_string_ctors.cpp string_allocator.cpp x_string_delete.cpp ...
+x_string.cpp	read	0x350e10	0x80014ac8	0x80016a84	1	45	done	either	x_std_string.cpp
 accum_timer.cpp	class	0x331230	0x8000d390	0x8000d4dc	1	5	done	1 either	accum_timer.cpp
 INPUTQ.cpp	class	0x331470	0x8000d4dc	0x8000d6e4	1	5	done	1 either	INPUTQ.cpp
 E_SMem.cpp	PS2	0x331730	0x8000d6e4	0x8000dc6c	1	7	done	1 either	E_SMem.cpp

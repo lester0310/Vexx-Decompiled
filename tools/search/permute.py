@@ -7,8 +7,8 @@ For C++ classes, headers, linkage blocks, or casts, create a reviewed isolated
 harness instead; pycparser cannot safely translate arbitrary C++.
 
 Usage:
-    python3 tools/search/permute.py game/x_string_reserve [permuter options]
-    python3 tools/search/permute.py src/game/x_string_reserve.cpp --stop-on-zero -j4
+    python3 tools/search/permute.py game/x_std_string [permuter options]
+    python3 tools/search/permute.py src/game/x_std_string.cpp --stop-on-zero -j4
 """
 
 import os

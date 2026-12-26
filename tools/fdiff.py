@@ -2,7 +2,7 @@
 """One-shot side-by-side terminal diff of a function: target (left) vs compiled object (right).
 
 usage: fdiff.py <unit> [symbol] [-n LINES] [--all]
-       e.g. tools/fdiff.py game/x_string_reserve reserve__Q25x_std6stringFUi
+       e.g. tools/fdiff.py game/x_std_string reserve__Q25x_std6stringFUi
        e.g. tools/fdiff.py game/x_string_resize
 
 Rebuilds the unit's object first. Prints differing lines unless --all is given.
@@ -81,7 +81,7 @@ def normalize_for_diff(insn_text: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description="Side-by-side terminal diff of target vs compiled function.")
-    parser.add_argument("unit", help="Unit name e.g. game/x_string_reserve or src/game/x_string_reserve.cpp")
+    parser.add_argument("unit", help="Unit name e.g. game/x_std_string or src/game/x_std_string.cpp")
     parser.add_argument("symbol", nargs="?", default=None, help="Mangled symbol name (optional, diffs first or only fn if omitted)")
     parser.add_argument("--compiled-symbol", default=None, help="Compiled-object symbol when it differs from the target symbol")
     parser.add_argument("-n", "--lines", type=int, default=80, help="Max diff lines to show (default 80)")

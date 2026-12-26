@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Count the machine instructions that inline asm contributes to a GCC-compiled unit.
 
-usage: tools/asmcheck.py <unit> [<unit> ...]     e.g. game/x_string_resize
+usage: tools/asmcheck.py <unit> [<unit> ...]     e.g. game/x_std_string
        tools/asmcheck.py --all                   every unit in build.ninja
 
 Method:

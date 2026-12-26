@@ -89,61 +89,10 @@ game/snapshot_effect.cpp:
 	.rodata     start:0x80258CA8 end:0x80258D64
 	.bss        start:0x802E7B90 end:0x802E7E8C
 
-game/fn_80014ad0.cpp:
-	.text       start:0x80014AC8 end:0x80014AE8
+game/x_std_string.cpp:
+	.text       start:0x80014AC8 end:0x80016A84
+	.rodata     start:0x80258DCC end:0x80258DD4
 	.bss        start:0x802E7E8C end:0x802E7E90
-
-game/x_string_assign.cpp:
-	.text       start:0x80014AE8 end:0x80014EA8
-
-game/x_string_reserve.cpp:
-	.text       start:0x80014EA8 end:0x80015058
-
-game/x_string_ctors.cpp:
-	.text       start:0x80015058 end:0x80015C1C
-	.rodata     start:0x80258DD0 end:0x80258DD4
-
-game/string_allocator.cpp:
-	.text       start:0x80015C1C end:0x80015C30
-
-game/x_string_delete.cpp:
-	.text       start:0x80015C30 end:0x80015CA4
-
-game/x_string_copy_ctor.cpp:
-	.text       start:0x80015CA4 end:0x80015D4C
-
-game/x_string_cstr_ctor.cpp:
-	.text       start:0x80015D4C end:0x80015E00
-
-game/x_string_assign_count.cpp:
-	.text       start:0x80015E00 end:0x80015ED8
-
-game/x_string_assign_fill.cpp:
-	.text       start:0x80015ED8 end:0x80015FAC
-
-game/x_string_data.cpp:
-	.text       start:0x80015FAC end:0x80015FB4
-
-game/x_string_resize_raw.cpp:
-	.text       start:0x80015FB4 end:0x80016020
-
-game/x_string_resize.cpp:
-	.text       start:0x80016020 end:0x8001609C
-
-game/x_string_clear.cpp:
-	.text       start:0x8001609C end:0x800160B8
-
-game/x_string_mutation.cpp:
-	.text       start:0x800160B8 end:0x800166BC
-
-game/x_string_swap.cpp:
-	.text       start:0x800166BC end:0x800166D0
-
-game/x_string_search.cpp:
-	.text       start:0x800166D0 end:0x80016A48
-
-game/x_string_lower.cpp:
-	.text       start:0x80016A48 end:0x80016A84
 
 game/x_strings.cpp:
 	.text       start:0x80016A84 end:0x80017560
