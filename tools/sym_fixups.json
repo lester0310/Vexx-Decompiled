@@ -44146,5 +44146,75 @@
    "_vt.16CCollisionOctree",
    "vtable"
   ]
+ ],
+ "cgameevent_createlinkevent.o": [
+  [
+   "__13CHudLinkEvent",
+   "__ct__13CHudLinkEventFv"
+  ],
+  [
+   "__15CVexxLevelEvent",
+   "__ct__15CVexxLevelEventFv"
+  ],
+  [
+   "__17CCommandLinkEvent",
+   "__ct__17CCommandLinkEventFv"
+  ],
+  [
+   "__19CVexxTimerLinkEvent",
+   "__ct__19CVexxTimerLinkEventFv"
+  ],
+  [
+   "__21CRespawnGameLinkEvent",
+   "__ct__21CRespawnGameLinkEventFv"
+  ],
+  [
+   "__21CSpecialCaseLinkEvent",
+   "__ct__21CSpecialCaseLinkEventFv"
+  ],
+  [
+   "__22CVexxFeaturesLinkEvent",
+   "__ct__22CVexxFeaturesLinkEventFv"
+  ],
+  [
+   "__23CLinkEventXBOXDashboard",
+   "__ct__23CLinkEventXBOXDashboardFv"
+  ],
+  [
+   "__23CVexxCountdownLinkEvent",
+   "__ct__23CVexxCountdownLinkEventFv"
+  ],
+  [
+   "__24CVexxConstraintLinkEvent",
+   "__ct__24CVexxConstraintLinkEventFv"
+  ],
+  [
+   "__26CJinxNotificationLinkEvent",
+   "__ct__26CJinxNotificationLinkEventFv"
+  ],
+  [
+   "__28CLinkEventToApplyJinxImpulse",
+   "__ct__28CLinkEventToApplyJinxImpulseFv"
+  ],
+  [
+   "__28CLinkEventToCheckSavedHearts",
+   "__ct__28CLinkEventToCheckSavedHeartsFv"
+  ],
+  [
+   "__28CSpawnOnLevelReloadLinkEvent",
+   "__ct__28CSpawnOnLevelReloadLinkEventFv"
+  ],
+  [
+   "__30CLinkEventToDisplayJinxMessage",
+   "__ct__30CLinkEventToDisplayJinxMessageFv"
+  ],
+  [
+   "__33CLinkEventToApplyJinxAttackDamage",
+   "__ct__33CLinkEventToApplyJinxAttackDamageFv"
+  ],
+  [
+   "__33CLinkEventToLockoutJinxAirControl",
+   "__ct__33CLinkEventToLockoutJinxAirControlFv"
+  ]
  ]
 }

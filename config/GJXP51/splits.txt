@@ -1774,6 +1774,7 @@ game/GameConditionals.cpp:
 
 game/cgameevent_createlinkevent.cpp:
 	.text       start:0x801600E0 end:0x8016043C
+	.rodata     start:0x80275E08 end:0x80275EE8
 
 game/GameEvents.cpp:
 	.text       start:0x8016043C end:0x80163ED4
