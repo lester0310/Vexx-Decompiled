@@ -1824,56 +1824,10 @@ game/AccentLight.cpp:
 game/cgamecause_createcause.cpp:
 	.text       start:0x8015F358 end:0x8015F474
 
-game/fn_8015f474.cpp:
-	.text       start:0x8015F474 end:0x8015F6E4
-
-game/conditionistrue_19chitbycreaturecausecfpc6cactorpc6cactorpcv.cpp:
-	.text       start:0x8015F6E4 end:0x8015F858
-
-game/fn_8015f858.cpp:
-	.text       start:0x8015F858 end:0x8015F880
-
-game/fn_8015f880.cpp:
-	.text       start:0x8015F880 end:0x8015F8CC
-
-game/fn_8015f8cc.cpp:
-	.text       start:0x8015F8CC end:0x8015F928
-
-game/fn_8015f928.cpp:
-	.text       start:0x8015F928 end:0x8015F974
-
-game/fn_8015f974.cpp:
-	.text       start:0x8015F974 end:0x8015F9D0
-
-game/fn_8015f9d0.cpp:
-	.text       start:0x8015F9D0 end:0x8015FA18
-
-game/fn_8015fa18.cpp:
-	.text       start:0x8015FA18 end:0x8015FA74
-
-game/fn_8015fa74.cpp:
-	.text       start:0x8015FA74 end:0x8015FAC4
-
-game/fn_8015fac4.cpp:
-	.text       start:0x8015FAC4 end:0x8015FB00
-
-game/fn_8015fb00.cpp:
-	.text       start:0x8015FB00 end:0x8015FB5C
-
-game/fn_8015fb5c.cpp:
-	.text       start:0x8015FB5C end:0x8015FB74
-
-game/fn_8015fb74.cpp:
-	.text       start:0x8015FB74 end:0x8015FBB0
-
-game/fn_8015fbb0.cpp:
-	.text       start:0x8015FBB0 end:0x8015FBD0
-
-game/fn_8015fbd0.cpp:
-	.text       start:0x8015FBD0 end:0x8015FC90
-
-game/fn_8015fc90.cpp:
-	.text       start:0x8015FC90 end:0x8015FCBC
+game/GameCauses.cpp:
+	.text       start:0x8015F474 end:0x8015FCBC
+	.rodata     start:0x80275AF0 end:0x80275C78
+	.bss        start:0x8031D08C end:0x8031D094
 
 game/cgameconditional_createlinkconditional.cpp:
 	.text       start:0x8015FCBC end:0x8015FD14
@@ -4055,26 +4009,9 @@ game/RingsGameReferee.cpp:
 	.rodata     start:0x8027D948 end:0x8027DC10
 	.data       start:0x802A7B68 end:0x802A7B90
 
-game/text_iterator_cause.cpp:
-	.text       start:0x801A0618 end:0x801A0998
-
-game/text_iterator_step.cpp:
-	.text       start:0x801A0998 end:0x801A0AC0
-
-game/text_iterator_init.cpp:
-	.text       start:0x801A0AC0 end:0x801A0AD8
-
-game/text_iterator_parse.cpp:
-	.text       start:0x801A0AD8 end:0x801A0B64
-
-game/text_iterator_token.cpp:
-	.text       start:0x801A0B64 end:0x801A0B84
-
-game/text_iterator_setup.cpp:
-	.text       start:0x801A0B84 end:0x801A0BC4
-
-game/text_iterator_ctor.cpp:
-	.text       start:0x801A0BC4 end:0x801A0C3C
+game/TextIterator.cpp:
+	.text       start:0x801A0618 end:0x801A0C3C
+	.rodata     start:0x8027DC10 end:0x8027DDC8
 
 game/text_iterator_advance.cpp:
 	.text       start:0x801A0C3C end:0x801A0D74

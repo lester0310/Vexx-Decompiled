@@ -178,7 +178,7 @@ LoadingScreen.cpp	class	0x14cb40	0x8015d670	0x8015ddf8	1	4	done	1 needs	LoadingS
 PowerBar.cpp	PS2	0x14d0d0	0x8015ddf8	0x8015ee80	1	10	done	1 needs	PowerBar.cpp
 ScreenSlash.cpp	class	0x14d9c0	0x8015ee80	0x8015efa4	1	6	done	1 needs	ScreenSlash.cpp
 AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	1	6	done	1 needs	AccentLight.cpp
-GameCauses.cpp	PS2	0x14df40	0x8015f474	0x8015fbb0	14	14	join	14 either	fn_8015f474.cpp conditionistrue_19chitbycreaturecausecfpc6cactorpc6cactorpcv.cpp fn_8015f858.cpp fn_8015f880.cpp fn_8015f8cc.cpp fn_8015f928.cpp ...
+GameCauses.cpp	PS2	0x14df40	0x8015f474	0x8015fcbc	1	17	done	1 needs	GameCauses.cpp
 GameConditionals.cpp	read	0x14ec30	0x8015fd14	0x801600e0	1	3	done	1 needs	GameConditionals.cpp
 GameEvents.cpp	PS2	0x14f210	0x8016043c	0x80163dcc	58	58	join	52 either, 4 needs, 2 refuses	fn_8016043c.cpp fn_8016062c.cpp fn_801607fc.cpp apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp fn_801609dc.cpp fn_80160b68.cpp ...
 GameMaterial.cpp	PS2	0x153b90	0x80163efc	0x80163fac	1	2	done	1 either	GameMaterial.cpp
@@ -191,7 +191,7 @@ VexxAI.cpp	PS2	0x190870	0x8019a564	0x8019c024	1	31	done	1 needs	VexxAI.cpp
 FallAwayGameReferee.cpp	PS2	0x193250	0x8019c024	0x8019cdcc	1	24	done	1 needs	FallAwayGameReferee.cpp
 Referee.cpp	PS2	0x1950a0	0x8019cdcc	0x8019ef88	1	45	done	1 needs	Referee.cpp
 RingsGameReferee.cpp	PS2	0x197ee0	0x8019ef88	0x801a0618	1	27	done	1 needs	RingsGameReferee.cpp
-TextIterator.cpp	read	0x19c420	0x801a0998	0x801a0c3c	6	6	join	6 either	text_iterator_step.cpp text_iterator_init.cpp text_iterator_parse.cpp text_iterator_token.cpp text_iterator_setup.cpp text_iterator_ctor.cpp
+TextIterator.cpp	read	0x19c420	0x801a0618	0x801a0c3c	1	7	done	1 needs	TextIterator.cpp
 formulas (name not known)	none		0x801a330c	0x801aa3c0	1	294	done	1 needs	particle_formula_table.cpp
 SkyColorSphere.cpp	class	0x100620	0x801aa6d8	0x801aaa58	1	5	done	1 needs	SkyColorSphere.cpp
 StarField.cpp	class	0x100950	0x801aaa58	0x801aab50	1	4	done	1 either	StarField.cpp

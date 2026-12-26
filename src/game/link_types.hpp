@@ -182,7 +182,13 @@ struct CActorRelations {
 
 class CActor {
 public:
-    char field0[0x1C8];
+    struct dynamic_cast_info_type {
+        const dynamic_cast_info_type* m_parent;
+    };
+
+    char field0[0x58];
+    CLevel* level;                              // 0x58
+    char field5C[0x16C];
     CActor* nextSameName;                       // 0x1C8
     char field1CC[8];
     unsigned int number;                        // 0x1D4
@@ -190,7 +196,7 @@ public:
     CActorRelations* relations;                 // 0x208
     char field20C[0x54];
 
-    virtual void Slot1();
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
