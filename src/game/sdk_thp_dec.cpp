@@ -2,6 +2,7 @@
 // Range: 0x802193F0 - 0x80220930
 // Built with CodeWarrior GC/1.2.5. Written from the retail disassembly.
 #include "game/platform_dolphin_sdk_types.hpp"
+#include "game/sdk_math.hpp"
 
 typedef float f32;
 typedef double f64;

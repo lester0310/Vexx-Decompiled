@@ -3,6 +3,7 @@
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
 #include "game/platform_gx_types.hpp"
+#include "game/sdk_math.hpp"
 
 struct GxLight {
     u32 reserved[3];                    // 0

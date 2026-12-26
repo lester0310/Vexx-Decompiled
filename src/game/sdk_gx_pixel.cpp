@@ -3,6 +3,7 @@
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
 #include "game/platform_gx_types.hpp"
+#include "game/sdk_math.hpp"
 
 extern "C" {
 u32 lbl_802A1E38[8] = {0, 1, 2, 3, 4, 4, 4, 5}; // pixel format numbers of the chip

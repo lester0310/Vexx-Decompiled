@@ -2,6 +2,7 @@
 // Range: 0x8003016C - 0x80030204
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
+#include "game/sdk_math.hpp"
 
 extern "C" {
 // 0x8003016C: orthographic projection

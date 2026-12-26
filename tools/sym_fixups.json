@@ -99377,6 +99377,10 @@
   [
    "IsScriptedBehavior__15CCameraBehavior",
    "IsScriptedBehavior__15CCameraBehaviorFv"
+  ],
+  [
+   "_15CCameraBehavior.m_dynamic_cast_info",
+   "m_dynamic_cast_info__15CCameraBehavior"
   ]
  ],
  "Sounds.o": [

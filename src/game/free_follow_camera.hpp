@@ -134,7 +134,7 @@ public:
     float unknown1816;                      // unknown1812, blended: a radius from the user
     int unknown1820;
 
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     CFreeFollowCameraBehavior(const char* name, const char* className, const char* geometryFileName);
     static void* operator new(unsigned int size);

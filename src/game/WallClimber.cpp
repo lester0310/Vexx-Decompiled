@@ -12,6 +12,12 @@ extern const char lbl_80287500[] = "Filename not saved in release builds.";
 }
 
 extern "C" {
+// The memory of the constant (0, 1, 0), which the header declares as a vector3. It has no constructor here, because the initializer below is written out.
+struct VectorMemory {
+    float x, y, z;
+};
+VectorMemory upVectorMemory __asm__("lbl_8031ECF4");
+
 // 0x801E86D4 (268 bytes)
 void sym_CWallClimber_SetCollision(CWallClimber* self, const CCollision& hit) {
     self->actor.Link(hit.m_target);

@@ -2,6 +2,7 @@
 // Range: 0x8002FE4C - 0x8003016C
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
+#include "game/sdk_math.hpp"
 
 extern "C" {
 float tanf(float); // tanf

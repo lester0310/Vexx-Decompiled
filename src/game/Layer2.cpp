@@ -23,6 +23,12 @@ extern const float lbl_80272898;    // 0.5
 extern const float lbl_8027289C;    // 0.0
 int _NewItem[3];                    // static object of LoadAudioObject: the memory of an ItemInstancePair, without its constructor
 int lbl_8030B3D8;                   // is _NewItem constructed?
+// The memory of AudioDriver::m_FrameTime. It has no constructor here, because the initializer below is written out.
+struct AudioTimeMemory {
+    unsigned int seconds;
+    short milliseconds;
+};
+AudioTimeMemory frameTimeMemory __asm__("_m_FrameTime__11AudioDriver");
 int atexit(void (*)());        // atexit
 void fn_80147814();
 void __sinit_Layer2_cpp(int, int);

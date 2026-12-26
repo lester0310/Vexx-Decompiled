@@ -11,15 +11,29 @@
 #pragma interface "free_follow_camera_inlines"
 
 typedef x_std::vector<vector3> PointList;
-typedef x_std::vector<float> DistanceList;
 // A list whose constructor and destructor are calls
 struct LocalPointList : PointList {
     LocalPointList(const x_std::allocator& allocator = x_std::allocator());
     ~LocalPointList();
 };
 
+// Memory for a few objects of one size
 struct BlockPool {
     int words[5];
+};
+// The initializer below fills the two global lists. Their types have no constructor, so that the compiler does not write a second one.
+struct PointListMemory {
+    int allocator;
+    vector3* first;
+    vector3* last;
+    vector3* capacity;
+};
+struct DistanceList {  // x_std::vector<float>
+    int allocator;
+    float* first;
+    float* last;
+    float* capacity;
+    float& operator[](unsigned int index) { return first[index]; }
 };
 struct xcolor {
     unsigned char r, g, b, a;
@@ -42,13 +56,7 @@ class CDebugI;
 
 extern "C" {
 extern CGame* _g_Game;
-extern PointList lbl_8031F4A4;      // directions of the dome
-extern DistanceList lbl_8031F4B4;   // distances of the dome points
-extern BlockPool lbl_8031F4C4;      // memory of the behaviors
-extern int kCollisionAvoidanceTypes;        // the kinds of actors that block the view
-extern int lbl_802A80FC;            // the dome is made
 extern float fCAMERA_VIRTUAL_COLL_RADIUS;          // radius of the camera in tests
-extern float fMAX_OCCLUSION_TIME_ALLOWED;  // time that the view may stay blocked
 extern float fCAMERA_INPUT_DRIVEN_SPIN_YAW_DELTA_PER_SECOND;          // degrees that the user can turn in a second
 extern const float lbl_8026D6B8;    // time of one frame
 extern CDebugI lbl_80309C0C;
@@ -273,6 +281,17 @@ inline void DestroyPoints(PointList& points) {
     x_std::deallocate(points.first);
 }
 
+CActor::dynamic_cast_info_type CFreeFollowCameraBehavior::m_dynamic_cast_info = {&CCameraBehavior::m_dynamic_cast_info};
+extern "C" {
+float fMAX_OCCLUSION_TIME_ALLOWED = 0.05f;  // time that the view may stay blocked
+int kCollisionAvoidanceTypes = 0;           // the kinds of actors that block the view
+int lbl_802A80FC = 0;                       // the dome is made
+PointListMemory lbl_8031F4A4;
+DistanceList lbl_8031F4B4;                  // distances of the dome points
+BlockPool lbl_8031F4C4;                     // memory of the behaviors
+}
+inline PointList& DomePoints() { return reinterpret_cast<PointList&>(lbl_8031F4A4); }  // directions of the dome
+
 // 0x8020F0EC
 CFreeFollowCameraBehavior::CFreeFollowCameraBehavior(const char* name, const char* className, const char* geometryFileName)
     : CCameraBehavior(name, className, geometryFileName) {
@@ -363,7 +382,7 @@ void CFreeFollowCameraBehavior::Initialize() {
     m_settings &= ~0x10;
     m_collidesWith = kCollisionAvoidanceTypes;
     unknown115 = 1;
-    reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(&lbl_8031F4A4, 1000);
+    reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(&DomePoints(), 1000);
     reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(&lbl_8031F4B4, 1000);
 }
 
@@ -1190,18 +1209,18 @@ PointList& GenerateGeodesicDomePoints__Fv() {
         GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(a, b, c, points, 2);
         float limit = x_cos__Ff(0.52359879f);
         vector3 up(0.0f, 1.0f, 0.0f);
-        reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(&lbl_8031F4A4, points.size());
+        reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(&DomePoints(), points.size());
         for (unsigned int i = 0; i < points.size(); ++i) {
             float square = points[i].LengthSquared();
             if (square <= 1.0f) {
                 vector3 direction(points[i].x, x_sqrt__Ff(1.0f - square), points[i].z);
                 if (direction.Dot(up) < limit)
-                    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&lbl_8031F4A4, direction);
+                    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&DomePoints(), direction);
             }
         }
         lbl_802A80FC = 1;
     }
-    return lbl_8031F4A4;
+    return DomePoints();
 }
 
 // 0x802148B0: NewBruteForceOcclusionResolution
@@ -1290,13 +1309,13 @@ extern const float lbl_8028A974[] = {0.0f, 0.0f};
 void __sinit_FreeFollowCameraBehavior_cpp(int initialize, int priority) {
     if (priority == 65535) {
         if (initialize) {
-            lbl_8031F4A4.init();
-            lbl_8031F4B4.init();
+            DomePoints().init();
+            reinterpret_cast<x_std::vector<float>&>(lbl_8031F4B4).init();
             __ct__9BlockPoolFii(&lbl_8031F4C4, 1824, 3);
         } else {
             __dt__9BlockPoolFv(&lbl_8031F4C4, 2);
             fn_8022F88C(&lbl_8031F4B4, 2);
-            DestroyPoints(lbl_8031F4A4);
+            DestroyPoints(DomePoints());
         }
     }
 }

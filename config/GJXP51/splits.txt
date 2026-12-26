@@ -215,6 +215,8 @@ game/sdk_card_rdwr.cpp:
 game/sdk_db.cpp:
 	.text       start:0x8002092C end:0x80020A18
 	.data       start:0x802A0780 end:0x802A0798
+	.bss        start:0x80301140 end:0x80302140
+	.sdata      start:0x8031FE70 end:0x8031FE78
 	.sbss       start:0x80320358 end:0x80320360
 
 game/sdk_dsp.cpp:
@@ -307,7 +309,7 @@ game/sdk_gx_framebuffer.cpp:
 game/sdk_gx_light.cpp:
 	.text       start:0x8002BCE8 end:0x8002C5F4
 	.data       start:0x802A1AD8 end:0x802A1AF8
-	.sdata2     start:0x803208D8 end:0x80320910
+	.sdata2     start:0x803208B8 end:0x80320910
 
 game/sdk_gx_texture.cpp:
 	.text       start:0x8002C5F4 end:0x8002D614
@@ -326,7 +328,7 @@ game/sdk_gx_tev.cpp:
 game/sdk_gx_pixel.cpp:
 	.text       start:0x8002E71C end:0x8002EE64
 	.data       start:0x802A1E38 end:0x802A1E58
-	.sdata2     start:0x80320998 end:0x803209C8
+	.sdata2     start:0x80320978 end:0x803209C8
 
 game/sdk_gx_transform.cpp:
 	.text       start:0x8002EE64 end:0x8002F458
@@ -339,10 +341,11 @@ game/sdk_gx_perf.cpp:
 game/sdk_mtx.cpp:
 	.text       start:0x8002FE4C end:0x8003016C
 	.sdata      start:0x8031FF78 end:0x8031FF80
+	.sdata2     start:0x80320A10 end:0x80320A30
 
 game/sdk_mtx44.cpp:
 	.text       start:0x8003016C end:0x80030204
-	.sdata2     start:0x80320A70 end:0x80320A80
+	.sdata2     start:0x80320A50 end:0x80320A80
 
 game/sdk_os.cpp:
 	.text       start:0x80030204 end:0x80030B14
@@ -1549,12 +1552,12 @@ game/Layer2.cpp:
 	.text       start:0x80145330 end:0x80147D84
 	.rodata     start:0x8027278C end:0x802728A0
 	.data       start:0x802A6788 end:0x802A68A0
-	.bss        start:0x8030B3CC end:0x8030B3DC
+	.bss        start:0x8030B3CC end:0x8030B3E4
 
 game/audio_platform.cpp:
 	.text       start:0x80147D84 end:0x8014E178
 	.rodata     start:0x802728A0 end:0x80272CE0
-	.data       start:0x802A68A0 end:0x802A68C8
+	.data       start:0x802A68A0 end:0x802A68D8
 	.bss        start:0x8030B400 end:0x8031B760
 
 game/audio_sample_manager.cpp:
@@ -1576,7 +1579,7 @@ game/sdk_arq.cpp:
 game/sdk_axfx_reverb.cpp:
 	.text       start:0x8014FC68 end:0x80150864
 	.data       start:0x802A68D8 end:0x802A68E8
-	.sdata2     start:0x80321458 end:0x80321498
+	.sdata2     start:0x80321438 end:0x80321498
 
 game/sdk_axfx.cpp:
 	.text       start:0x80150864 end:0x801508C0
@@ -2062,6 +2065,7 @@ game/CountdownDisplay.cpp:
 game/WallClimber.cpp:
 	.text       start:0x801E86D4 end:0x801E9718
 	.rodata     start:0x802874B8 end:0x802875B0
+	.bss        start:0x8031ECF4 end:0x8031ED00
 
 game/ClimberProbe.cpp:
 	.text       start:0x801E9718 end:0x801EB928
@@ -2255,6 +2259,8 @@ game/InterestManager.cpp:
 game/FreeFollowCameraBehavior.cpp:
 	.text       start:0x8020F0EC end:0x80215604
 	.rodata     start:0x8028A638 end:0x8028AA08
+	.data       start:0x802A80F0 end:0x802A8100
+	.bss        start:0x8031F4A4 end:0x8031F4D8
 
 game/TerrainAvoidanceCone.cpp:
 	.text       start:0x80215604 end:0x8021657C
@@ -3032,7 +3038,7 @@ game/sdk_thp_dec.cpp:
 	.rodata     start:0x8028B0F8 end:0x8028B188
 	.bss        start:0x8031FA00 end:0x8031FB30
 	.sbss       start:0x803206E0 end:0x803207F8
-	.sdata2     start:0x80321548 end:0x80321564
+	.sdata2     start:0x80321528 end:0x80321564
 
 game/sdk_thp_audio.cpp:
 	.text       start:0x80220930 end:0x80220E60
