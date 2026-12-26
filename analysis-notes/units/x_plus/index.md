@@ -1,7 +1,7 @@
 # x_plus
 
 - **Source:** `src/game/x_plus.cpp`: the small functions of the `x_files` library. INFERRED: the file name.
-- **Range:** 0x80138EE4-0x80139F10, 26 functions; `.rodata` 0x80271C08-0x80271C58
+- **Range:** 0x80138EE4-0x80139F10, 26 functions; `.rodata` 0x80271C08-0x802722A0
 - **Status:** Matching, 26/26
 
 ## Attempts

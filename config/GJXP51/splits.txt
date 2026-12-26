@@ -1363,7 +1363,7 @@ game/x_memcpy.cpp:
 
 game/x_plus.cpp:
 	.text       start:0x80138EE4 end:0x80139F10
-	.rodata     start:0x80271C08 end:0x80271C58
+	.rodata     start:0x80271C08 end:0x802722A0
 
 game/small_block_init.cpp:
 	.text       start:0x80139F10 end:0x80139F78
