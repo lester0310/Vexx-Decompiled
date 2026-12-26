@@ -19,3 +19,4 @@ CMoveBehaviour moves an actor to a point or to another actor; CMoveInfo holds it
   `lbl_8026C8EC` in symbols.txt.
 
 The source file was `move_behaviour.cpp` until 2026-12-26; it is `MoveBehaviour.cpp` now.
+- 2026-12-26: The class and its nested Info class are shared (own header, behaviour.hpp); the compiler writes the method table (88 bytes, unit MoveBehaviour_table). All functions stay exact.

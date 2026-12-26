@@ -56,6 +56,7 @@ its type and its purpose are guesses. The PS2 build shows no trace of it, but it
 - 2026-12-23: 24/25. `fn_800DE324` written from nothing to 1424/1425. `fn_800DFE60` is exact with vector operators, `fn_800DF968` has its constants in
   order, the .rodata is complete, and the choice of lights is a real pointer to member function. A trial with the counter was 25/25 with DOL SHA-1 OK.
 - 2026-12-23: matched, 25/25 (DOL SHA-1 OK, lint 0, 0 asm), with the approved counter.
+- 2026-12-26: CLight is a real class on the shared CActor (light.hpp); the compiler writes its method table (792 bytes, unit Light_table). All functions stay exact.
 
 ## Blockers
 

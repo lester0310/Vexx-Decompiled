@@ -1,19 +1,22 @@
 #ifndef GAME_BEHAVIOUR_HPP
 #define GAME_BEHAVIOUR_HPP
-#pragma interface
-
 // CBehaviour: something that an actor does for some time. CActorSpecialties keeps the behaviours of an actor in a CBehaviours.
-#include "game/actor_parts.hpp"
+// Class and method names are from the PS2 build.
+
+#pragma interface  // Behaviour.cpp writes the method table
+
+#include "game/actor.hpp"
+#include "game/property_parser.hpp"
 
 class CBehaviour : public CGameClassAllocator {
 public:
     CBehaviour(CActor* actor, int id);
-    virtual ~CBehaviour();
-    virtual void Start();
-    virtual void Stop();
-    virtual void End();
-    virtual void Update(float dt);
-    virtual int ParseProperty(CTextFileParser& parser);
+    virtual ~CBehaviour();                               // 1
+    virtual void Start();                                // 2
+    virtual void Stop();                                 // 3
+    virtual void End();                                  // 4
+    virtual void Update(float time);                     // 5
+    virtual int ParseProperty(CTextFileParser& parser);  // 6
 
     int m_id;         // 4
     CActor* m_actor;  // 8

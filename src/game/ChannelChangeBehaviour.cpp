@@ -3,59 +3,17 @@
 // Range: 0x8010163C - 0x80101EA0 (2148 bytes, 9 functions)
 //
 // Owns .rodata 0x8026BF44-0x8026C074, so its constants must stay literals.
-#pragma interface
-#include "game/behaviour.hpp"
+#pragma implementation "channel_change_behaviour.hpp"
+#include "game/channel_change_behaviour.hpp"
 
 extern "C" {
 extern const int lbl_8026C3AC[];       // for each channel: is it an angle?
 float x_sin__Ff(float);
 float x_cos__Ff(float);
 float x_MinAngleDiff__Fff(float to, float from);
-
-float GetChannel(CActor* actor, int channel) __asm__("ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula17OutputChannelType");
-void SetChannel(CActor* actor, int channel, float value) __asm__("SetChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef");
-void AddToChannel(CActor* actor, int channel, float value) __asm__("AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef");
-void AddToChannelWithin(CActor* actor, int channel, float value, float minimum, float maximum) __asm__("AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypefff");
 }
 
-// What to change, and how
-class CChangeInfo {
-public:
-    enum Kind { kSet, kAdd, kScale };
-    enum Curve { kLinear, kCosine, kSquare, kInverseSquare, kBounce };
-
-    CChangeInfo();
-    // The same values, for an object that gets others at once
-    CChangeInfo(int)
-        : m_kind(0), m_channel(0), m_target(0), m_value(0.0f), m_minimum(0.0f), m_maximum(0.0f), m_duration(0.0f), m_curve(0),
-          m_bounce(0.0f) {}
-    virtual int ParseProperty(CTextFileParser& parser);
-
-    int m_kind;       // 0
-    int m_channel;    // 4
-    int m_target;     // 8
-    float m_value;    // 12
-    float m_minimum;  // 16
-    float m_maximum;  // 20
-    float m_duration; // 24
-    int m_curve;      // 28
-    float m_bounce;   // 32
-    float m_applied;  // 36
-};
-
-class CChannelChangeBehaviour : public CBehaviour {
-public:
-    CChannelChangeBehaviour(const CChangeInfo& info);
-    virtual ~CChannelChangeBehaviour();
-    virtual void Start();
-    virtual void Stop();
-    virtual void End();
-    virtual void Update(float dt);
-
-private:
-    CChangeInfo m_info; // 28
-    float m_start;      // 72
-};
+typedef CMachinePartFormula Formula;
 
 inline float CosineBlend(float from, float to, float fraction) {
     return from + (1.0f - x_cos__Ff(fraction * 3.1415927f)) * 0.5f * (to - from);
@@ -93,11 +51,11 @@ CChannelChangeBehaviour::CChannelChangeBehaviour(const CChangeInfo& info) : CBeh
 }
 
 // Property names, type (8 = integer, 13 = float, 14 = name from a list), field offset and unit scale
-extern const CProperty MemberProperties__Q223CChannelChangeBehaviour11CChangeInfo[] = {
+const CProperty CChannelChangeBehaviour::CChangeInfo::MemberProperties[] = {
     {"TaCh", 14, 4, 0},  // m_channel
     {"App", 14, 0, 0},   // m_kind
     {"V", 13, 12, 0},    // m_value
-    {"T", 8, 8, 0},      // m_target
+    {"T", 8, 8, 0},      // m_isPerSecond
     {"Min", 13, 16, 0},  // m_minimum
     {"Max", 13, 20, 0},  // m_maximum
     {"Time", 13, 24, 0}, // m_duration
@@ -144,7 +102,7 @@ void CChannelChangeBehaviour::Update(float dt) {
                 break;
             }
         }
-        SetChannel(actor, m_info.m_channel, value);
+        Formula::SetChannel(*actor, m_info.m_channel, value);
         break;
     }
     case CChangeInfo::kAdd: {
@@ -176,17 +134,17 @@ void CChannelChangeBehaviour::Update(float dt) {
         value -= m_info.m_applied;
         m_info.m_applied += value;
         if (m_info.m_minimum < m_info.m_maximum)
-            AddToChannelWithin(actor, m_info.m_channel, value, m_info.m_minimum, m_info.m_maximum);
+            Formula::AddToChannel(*actor, m_info.m_channel, value, m_info.m_minimum, m_info.m_maximum);
         else
-            AddToChannel(actor, m_info.m_channel, value);
+            Formula::AddToChannel(*actor, m_info.m_channel, value);
         break;
     }
     case CChangeInfo::kScale: {
-        float value = GetChannel(actor, m_info.m_channel) * m_info.m_value;
+        float value = Formula::ChannelValue(*actor, m_info.m_channel) * m_info.m_value;
         if (m_info.m_minimum < m_info.m_maximum)
-            SetChannel(actor, m_info.m_channel, value);
+            Formula::SetChannel(*actor, m_info.m_channel, value);
         else
-            SetChannel(actor, m_info.m_channel, value);
+            Formula::SetChannel(*actor, m_info.m_channel, value);
         break;
     }
     }
@@ -197,15 +155,15 @@ void CChannelChangeBehaviour::Update(float dt) {
 // A message of an inline function, not used in this build.
 extern const char lbl_8026C044[] = "Blocking on an async load for CRC=%x.\n";
 
-CChangeInfo::CChangeInfo()
-    : m_kind(0), m_channel(0), m_target(0), m_value(0.0f), m_minimum(0.0f), m_maximum(0.0f),
+CChannelChangeBehaviour::CChangeInfo::CChangeInfo()
+    : m_kind(0), m_channel(static_cast<Formula::OutputChannelType>(0)), m_isPerSecond(0), m_value(0.0f), m_minimum(0.0f), m_maximum(0.0f),
       m_duration(0.0f), m_curve(0), m_bounce(0.0f) {}
 
 CChannelChangeBehaviour::~CChannelChangeBehaviour() {}
 
 void CChannelChangeBehaviour::Start() {
     CBehaviour::Start();
-    m_start = GetChannel(m_actor, m_info.m_channel);
+    m_start = Formula::ChannelValue(*m_actor, m_info.m_channel);
     m_info.m_applied = 0.0f;
 }
 
@@ -213,12 +171,11 @@ void CChannelChangeBehaviour::Stop() { CBehaviour::Stop(); }
 
 void CChannelChangeBehaviour::End() { CBehaviour::End(); }
 
-int CChangeInfo::ParseProperty(CTextFileParser& parser) {
+int CChannelChangeBehaviour::CChangeInfo::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, MemberProperties__Q223CChannelChangeBehaviour11CChangeInfo)) {
+    if (parser.GetProperty(this, MemberProperties)) {
         found = 1;
-        if (parser.IsName("TaCh"))
-            m_channel++;
+        if (parser == "TaCh") m_channel = static_cast<Formula::OutputChannelType>(m_channel + 1);
     }
     return found;
 }

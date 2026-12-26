@@ -16,18 +16,6 @@ struct Color {
     }
 };
 
-struct CProperty {
-    const char* m_name;
-    int m_kind;
-    int m_offset;
-    const float* m_scale;
-};
-
-class CTextFileParser {
-public:
-    int GetProperty(void* object, const CProperty* properties);
-};
-
 class CJinxedGame {
 public:
     char unknown0[352];

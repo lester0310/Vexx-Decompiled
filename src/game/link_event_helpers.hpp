@@ -7,6 +7,9 @@
 #include "game/actor.hpp"
 #include "game/morph_expression_data.hpp"
 #include "game/property_parser.hpp"
+#include "game/channel_change_behaviour.hpp"
+#include "game/move_behaviour.hpp"
+#include "game/turn_behaviour.hpp"
 
 class CMemoryUnitData;
 
@@ -53,103 +56,6 @@ struct CEventValue {
 
     float m_value;  // 0
     int m_channel;  // 4
-};
-
-// The behaviours that events start. behaviour.hpp and the files of the behaviours have the same classes, on their own form of an actor.
-class CBehaviour : public CGameClassAllocator {
-public:
-    CBehaviour(CActor* actor, int id);
-    virtual ~CBehaviour();
-    virtual void Start();
-    virtual void Stop();
-    virtual void End();
-    virtual void Update(float time);
-    virtual int ParseProperty(CTextFileParser& parser);
-
-    int m_id;         // 4
-    CActor* m_actor;  // 8
-    int m_isActive;   // 12
-    int m_hasEnded;   // 16
-    float m_time;     // 20
-    // 24: the method table
-};
-class CChannelChangeBehaviour : public CBehaviour {
-public:
-    // What to change, and how
-    class CChangeInfo {
-    public:
-        CChangeInfo();
-        virtual int ParseProperty(CTextFileParser& parser);
-
-        int m_kind;                                        // 0: 0 set, 1 add, 2 scale
-        CMachinePartFormula::OutputChannelType m_channel;  // 4
-        int m_isPerSecond;                                 // 8
-        float m_value;                                     // 12
-        float m_minimum;                                   // 16
-        float m_maximum;                                   // 20
-        float m_duration;                                  // 24
-        int m_curve;                                       // 28
-        float m_bounce;                                    // 32
-        float m_applied;                                   // 36
-        // 40: the method table
-    };
-    CChannelChangeBehaviour(const CChangeInfo& info);
-    virtual ~CChannelChangeBehaviour();
-
-    CChangeInfo m_info;  // 28
-    float m_start;       // 72
-};
-class CMoveBehaviour : public CBehaviour {
-public:
-    // Who moves, to what, and how
-    class CMoveInfo {
-    public:
-        CMoveInfo();
-        vector3 Destination(const CActor& who, const CActor* target, int hotPoint) const;
-        void GetActors(CActor*& who, CActor*& target, CActor* itself, CActor* sender, CActor* receiver) const;
-        virtual int ParseProperty(CTextFileParser& parser);
-
-        int m_who;         // 0
-        int m_target;      // 4
-        int m_kind;        // 8
-        float m_time;      // 12
-        float m_speed;     // 16
-        vector3 m_offset;  // 20
-        int m_space;       // 32
-        int m_flags;       // 36
-        // 40: the method table
-    };
-    CMoveBehaviour(const CMoveInfo& info, CActor* who, CActor* target, int hotPoint);
-    virtual ~CMoveBehaviour();
-
-    CMoveInfo m_info;      // 28
-    char unknown72[72];
-};
-class CTurnBehaviour : public CBehaviour {
-public:
-    // Who turns, to what, and how
-    class CTurnInfo {
-    public:
-        CTurnInfo();
-        void GetActors(CActor*& who, CActor*& target, CActor* itself, CActor* sender, CActor* receiver) const;
-        void Turn(CActor& actor, const CActor* target) const;
-        virtual int ParseProperty(CTextFileParser& parser);
-
-        int m_who;         // 0
-        int m_target;      // 4
-        int m_kind;        // 8
-        float m_time;      // 12
-        float m_speed;     // 16
-        vector3 m_offset;  // 20
-        int m_space;       // 32
-        int m_flags;       // 36
-        // 40: the method table
-    };
-    CTurnBehaviour(const CTurnInfo& info, CActor* who, CActor* target);
-    virtual ~CTurnBehaviour();
-
-    CTurnInfo m_info;      // 28
-    char unknown72[60];
 };
 
 // A part of a text of a widget that gets another value

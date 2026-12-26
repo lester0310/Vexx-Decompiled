@@ -31,42 +31,6 @@ int CBehaviour::ParseProperty(CTextFileParser&) { return 0; }
 
 void CBehaviour::Update(float dt) { m_time += dt; }
 
-struct Allocator {
-    Allocator() {}
-};
-
-// x_std::vector of behaviours
-class BehaviourList {
-public:
-    BehaviourList(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FRCQ25x_std24allocator_P10CBehaviour_");
-    ~BehaviourList();
-    void push_back(CBehaviour* const& behaviour) __asm__("push_back__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FRCP10CBehaviour");
-    CBehaviour** erase(CBehaviour** position) __asm__("erase__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FPP10CBehaviour");
-    void pop_back() __asm__("pop_back__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__Fv");
-    bool empty() const { return !(m_last > m_first); }
-    CBehaviour*& back() { return m_last[-1]; }
-    CBehaviour** begin() { return m_first; }
-    CBehaviour** end() { return m_last; }
-
-private:
-    Allocator m_allocator;
-    CBehaviour** m_first;
-    CBehaviour** m_last;
-    CBehaviour** m_capacity;
-};
-
-class CBehaviours : public CGameClassAllocator {
-public:
-    CBehaviours();
-    ~CBehaviours();
-    void Add(CBehaviour* behaviour);
-    void Clear();
-    void Update(float dt);
-
-private:
-    BehaviourList m_behaviours; // 4
-};
-
 CBehaviours::CBehaviours() {}
 
 CBehaviours::~CBehaviours() { Clear(); }

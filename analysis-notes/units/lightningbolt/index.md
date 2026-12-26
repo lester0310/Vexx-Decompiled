@@ -23,6 +23,7 @@ All 19 functions match and the unit is promoted.
   - Static initializer: `link() : next(0), previous(0)` and `next` assigned before `previous`. The other order: 2 or 3 lines differ.
   - `fn_800E1CD0`: `if / else if` that sets `found`. `||` in one `if`, or a direct `return`: 17/26.
   - `SwooshifyBranch`: `angle = 0` is set before the time is read (96/112 in the other order).
+- 2026-12-26: CLightning is a real class on the shared CActor (lightning.hpp); the compiler writes its method table (0x802AB6D8 block, 792 bytes, unit LightningBolt_table). All functions stay exact.
 
 ## Blockers
 

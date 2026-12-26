@@ -15,6 +15,7 @@ struct vector3 {
         y = newY;
         z = newZ;
     }
+    void SetAll(float value) { x = y = z = value; }
     vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
     int operator==(const vector3& v) const { return x == v.x && y == v.y && z == v.z; }
     int operator!=(const vector3& v) const { return !(*this == v); }

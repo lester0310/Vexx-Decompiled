@@ -1,9 +1,8 @@
 // Vexx (GJXP51) - CMoveBehaviour: moves an actor to a point or to another actor
 // INFERRED: the file name, from the class.
 // Range: 0x8010E164 - 0x8010F3C0 (4700 bytes, 10 functions). Built with -mps-float.
-#pragma interface
-#include "game/actor_ref.hpp"
-#include "game/behaviour.hpp"
+#pragma implementation "move_behaviour.hpp"
+#include "game/move_behaviour.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
@@ -14,21 +13,21 @@ extern const char lbl_8026C930[] = "Filename not saved in release builds.";
 
 extern "C" {
 float x_1oversqrt__Ff(float);
-void SetMovementTowards__6CActorFRC7vector3(CActor* self, const vector3& position); // moves without a change of the height
-const vector3& CurrentVelocity__6CActorCFv(const CActor* self);          // velocity
 }
 
-inline vector3 operator*(const vector3& v, float scale) { return vector3(v.x * scale, v.y * scale, v.z * scale); }
-inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline vector3 operator+(const vector3& a, const vector3& b) { return vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+
+inline vector3 PositionOf(const matrix4& matrix) { return vector3(matrix.M[3][0], matrix.M[3][1], matrix.M[3][2]); }
+inline float GravityEffect(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_gravity : 0.0f; }
+inline vector3& EditVelocity(CActor* actor) {
+    if (!actor->m_physics) actor->AddPhysics();
+    return actor->m_physics->m_velocity;
+}
+inline CActor* FingeredBy(const CActor* actor) { return actor->m_associates.Get() ? actor->m_associates->m_fingered.Get() : 0; }
+inline bool IsSet(const ActorRef& ref) { return ref.m_target != 0; }
+inline bool IsEmpty(const ActorRef& ref) { return ref.m_target == 0; }
 
 // Not read by any code
 extern const float lbl_8026C958 = 0.0f;
-
-struct matrix4 {
-    vector3 Position() const { return vector3(m_values[12], m_values[13], m_values[14]); }
-    float m_values[16];
-};
 
 inline vector3 Way(const vector3& to, const vector3& from) { return to - from; }
 inline float Distance(float value) {
@@ -38,65 +37,15 @@ inline float Distance(float value) {
 }
 inline int IsSet(float value) { return value != 0.0f; }
 
-// Who moves, to what, and how
-class CMoveInfo {
-public:
-    enum Who { kNobody, kSender, kReceiver, kSelf, kOwnerOfSender, kOwnerOfReceiver, kPlayer };
-    enum Kind { kPosition, kCenter, kFollow, kAccelerate };
-    enum Space { kLevel, kActor };
-
-    CMoveInfo();
-    // The same values, for an object that gets others at once
-    CMoveInfo(int)
-        : m_who(0), m_target(0), m_kind(0), m_time(0.0f), m_speed(0.0f) {
-        m_offset.SetAll(0.0f);
-        m_space = 0;
-        m_flags = 0;
-    }
-    vector3 PositionToMoveTo(const CActor& actor, const CActor* target, int hotPoint) const;
-    void GetActors(CActor*& who, CActor*& target, CActor* self, CActor* sender, CActor* receiver) const;
-    virtual int ParseProperty(CTextFileParser& parser);
-
-    int m_who;        // 0
-    int m_target;     // 4
-    int m_kind;       // 8
-    float m_time;     // 12
-    float m_speed;    // 16
-    vector3 m_offset; // 20
-    int m_space;      // 32
-    int m_flags;      // 36
-};
-
-class CMoveBehaviour : public CBehaviour {
-public:
-    CMoveBehaviour(const CMoveInfo& info, CActor* actor, CActor* target, int hotPoint);
-    virtual ~CMoveBehaviour();
-    virtual void Start();
-    virtual void Stop();
-    virtual void End();
-    virtual void Update(float dt);
-
-private:
-    CMoveInfo m_info;       // 28
-    ActorRef m_who;         // 72
-    ActorRef m_target;      // 84
-    int m_hotPoint;         // 96: of the target, or a negative number
-    vector3 m_point;        // 100
-    vector3 m_speeds;       // 112
-    vector3 m_start;        // 124
-    float m_gravityEffect;  // 136: of the actor before the move
-    float m_timeToSpeed;    // 140
-};
-
-vector3 CMoveInfo::PositionToMoveTo(const CActor&, const CActor* target, int hotPoint) const {
+vector3 CMoveBehaviour::CMoveInfo::Destination(const CActor&, const CActor* target, int hotPoint) const {
     vector3 result(0.0f, 0.0f, 0.0f);
     vector3 offset = m_offset;
     if (m_space == kActor && target)
         offset = target->UnscaledWorldDirection(offset);
     switch (m_kind) {
-    case kCenter:
+    case kStartPosition:
         if (target)
-            result = target->m_center;
+            result = target->m_startPosition;
         break;
     case kPosition:
     case kFollow:
@@ -108,13 +57,14 @@ vector3 CMoveInfo::PositionToMoveTo(const CActor&, const CActor* target, int hot
     if (hotPoint >= 0 && target) {
         matrix4 matrix;
         target->GetHotPoint(hotPoint, matrix);
-        offset += matrix.Position() - target->Position();
+        const vector3& position = target->m_position;
+        offset += PositionOf(matrix) - position;
     }
     result += offset;
     return result;
 }
 
-void CMoveInfo::GetActors(CActor*& who, CActor*& target, CActor* self, CActor* sender, CActor* receiver) const {
+void CMoveBehaviour::CMoveInfo::GetActors(CActor*& who, CActor*& target, CActor* self, CActor* sender, CActor* receiver) const {
     switch (m_who) {
     case kSender:
         who = sender;
@@ -125,11 +75,11 @@ void CMoveInfo::GetActors(CActor*& who, CActor*& target, CActor* self, CActor* s
     case kSelf:
         who = self;
         break;
-    case kOwnerOfSender:
-        who = sender->Owner();
+    case kFingeredBySender:
+        who = FingeredBy(sender);
         break;
-    case kOwnerOfReceiver:
-        who = receiver->Owner();
+    case kFingeredByReceiver:
+        who = FingeredBy(receiver);
         break;
     case kPlayer:
         who = sender->m_level->Player(0);
@@ -151,11 +101,11 @@ void CMoveInfo::GetActors(CActor*& who, CActor*& target, CActor* self, CActor* s
     case kSelf:
         target = self;
         break;
-    case kOwnerOfSender:
-        target = sender->Owner();
+    case kFingeredBySender:
+        target = FingeredBy(sender);
         break;
-    case kOwnerOfReceiver:
-        target = receiver->Owner();
+    case kFingeredByReceiver:
+        target = FingeredBy(receiver);
         break;
     case kPlayer:
         target = sender->m_level->Player(0);
@@ -175,20 +125,20 @@ CMoveBehaviour::CMoveBehaviour(const CMoveInfo& info, CActor* actor, CActor* tar
     m_who.Link(actor);
     m_target.Link(target);
     m_hotPoint = hotPoint;
-    m_point = m_info.PositionToMoveTo(*actor, target, hotPoint);
+    m_point = m_info.Destination(*actor, target, hotPoint);
     m_start = actor->m_position;
-    m_gravityEffect = actor->GravityEffect();
+    m_gravityEffect = GravityEffect(actor);
     actor->SetGravityEffect(0.0f);
     if (m_info.m_time != 0.0f)
         m_speeds = (m_point - m_start) * (1.0f / m_info.m_time);
     else
         m_speeds.SetAll(0.0f);
     if (info.m_kind != CMoveInfo::kAccelerate) {
-        m_who->EditVelocity().SetAll(0.0f);
+        EditVelocity(m_who.operator->()).SetAll(0.0f);
         m_timeToSpeed = 0.0f;
     } else {
         int hasSpeed = IsSet(m_info.m_speed);
-        float speed = hasSpeed ? m_info.m_speed : CurrentVelocity__6CActorCFv(m_who.operator->()).Length();
+        float speed = hasSpeed ? m_info.m_speed : m_who->CurrentVelocity()->Length();
         if (speed <= 0.0f)
             speed = 5.0f;
         vector3 direction = Way(m_point, m_who->m_position);
@@ -203,8 +153,8 @@ CMoveBehaviour::CMoveBehaviour(const CMoveInfo& info, CActor* actor, CActor* tar
         if (!isFar)
             direction.Set(1.0f, 0.0f, 0.0f);
         if (hasSpeed) {
-            m_who->EditVelocity() = direction;
-            m_who->EditVelocity() *= -speed;
+            EditVelocity(m_who.operator->()) = direction;
+            EditVelocity(m_who.operator->()) *= -speed;
         } else {
             m_info.m_speed = speed;
         }
@@ -220,7 +170,7 @@ CMoveBehaviour::CMoveBehaviour(const CMoveInfo& info, CActor* actor, CActor* tar
 }
 
 // Property names, type (4 = flags, 13 = float, 14 = name from a list), field offset and unit scale
-extern const CProperty lbl_8026C99C[] = {
+const CProperty CMoveBehaviour::CMoveInfo::MemberProperties[] = {
     {"M", 14, 0, 0},              // m_who
     {"D", 14, 4, 0},              // m_target
     {"K", 14, 8, 0},              // m_kind
@@ -238,7 +188,7 @@ void CMoveBehaviour::Update(float dt) {
     static const float kShortTime = 0.001f;
     CBehaviour::Update(dt);
     int isDone = 0;
-    if (m_who.IsEmpty()) {
+    if (IsEmpty(m_who)) {
         isDone = 1;
     } else {
         float time = m_time;
@@ -247,56 +197,56 @@ void CMoveBehaviour::Update(float dt) {
             isDone = 1;
         switch (m_info.m_kind) {
         case CMoveInfo::kPosition:
-        case CMoveInfo::kCenter: {
+        case CMoveInfo::kStartPosition: {
             vector3 next;
             if (m_info.m_speed != 0.0f) {
-                vector3 step = m_point - m_who->Position();
+                vector3 step = m_point - m_who->m_position;
                 float length = step.Length();
                 if (length <= m_info.m_speed * dt) {
                     isDone = 1;
                     next = m_point;
                 } else {
                     step *= m_info.m_speed / length * dt;
-                    next = m_who->Position() + step;
+                    next = m_who->m_position + step;
                 }
             } else {
                 next = isDone ? m_point : m_start + m_speeds * m_time;
             }
             if (m_info.m_flags & 1)
-                SetMovementTowards__6CActorFRC7vector3(m_who.operator->(), next);
+                m_who->SetMovementTowards(next);
             else
                 m_who->SetPosition(next);
             break;
         }
         case CMoveInfo::kFollow: {
-            vector3 next = m_info.PositionToMoveTo(*m_who, m_target, m_hotPoint);
+            vector3 next = m_info.Destination(*m_who, m_target.Get(), m_hotPoint);
             m_point = next;
             if (m_info.m_speed != 0.0f) {
-                vector3 step = m_point - m_who->Position();
+                vector3 step = m_point - m_who->m_position;
                 float length = step.Length();
                 if (length <= m_info.m_speed * dt) {
                     isDone = 1;
                     next = m_point;
                 } else {
                     step *= m_info.m_speed / length * dt;
-                    next = m_who->Position() + step;
+                    next = m_who->m_position + step;
                 }
             } else if (isDone) {
                 next = m_point;
             } else {
                 float time = m_info.m_time - m_time;
-                vector3 step = m_point - m_who->Position();
-                next = m_who->Position() + step * dt * (1.0f / (dt + time));
+                vector3 step = m_point - m_who->m_position;
+                next = m_who->m_position + step * dt * (1.0f / (dt + time));
             }
             if (m_info.m_flags & 1)
-                SetMovementTowards__6CActorFRC7vector3(m_who.operator->(), next);
+                m_who->SetMovementTowards(next);
             else
                 m_who->SetPosition(next);
             break;
         }
         case CMoveInfo::kAccelerate: {
-            m_point = m_info.PositionToMoveTo(*m_who, m_target, m_hotPoint);
-            vector3& velocity = m_who->EditVelocity();
+            m_point = m_info.Destination(*m_who, m_target.Get(), m_hotPoint);
+            vector3& velocity = EditVelocity(m_who.operator->());
             if (!isDone) {
                 if (m_timeToSpeed > 0.0f) {
                     m_timeToSpeed -= dt;
@@ -310,7 +260,7 @@ void CMoveBehaviour::Update(float dt) {
                         m_timeToSpeed = 0.0f;
                     }
                 } else {
-                    vector3 way = m_point - m_who->Position();
+                    vector3 way = m_point - m_who->m_position;
                     m_speeds = way;
                     m_speeds *= 1.0f / timeLeft;
                     vector3 change = m_speeds - velocity;
@@ -322,7 +272,7 @@ void CMoveBehaviour::Update(float dt) {
                 }
             }
             if (isDone) {
-                SetMovementTowards__6CActorFRC7vector3(m_who.operator->(), m_point);
+                m_who->SetMovementTowards(m_point);
                 velocity.SetAll(0.0f);
             }
             break;
@@ -330,7 +280,7 @@ void CMoveBehaviour::Update(float dt) {
         }
     }
     if (isDone) {
-        if (m_who.IsSet() && m_who->GravityEffect() == 0.0f)
+        if (IsSet(m_who) && GravityEffect(m_who.operator->()) == 0.0f)
             m_who->SetGravityEffect(m_gravityEffect);
         End();
     }
@@ -339,7 +289,7 @@ void CMoveBehaviour::Update(float dt) {
 // A message of an inline function, not used in this build.
 extern const char lbl_8026CA58[] = "Blocking on an async load for CRC=%x.\n";
 
-CMoveInfo::CMoveInfo() : m_who(0), m_target(0), m_kind(0), m_time(0.0f), m_speed(0.0f) {
+CMoveBehaviour::CMoveInfo::CMoveInfo() : m_who(0), m_target(0), m_kind(0), m_time(0.0f), m_speed(0.0f) {
     m_offset.SetAll(0.0f);
     m_space = 0;
     m_flags = 0;
@@ -353,11 +303,11 @@ void CMoveBehaviour::Stop() { CBehaviour::Stop(); }
 
 void CMoveBehaviour::End() { CBehaviour::End(); }
 
-int CMoveInfo::ParseProperty(CTextFileParser& parser) {
+int CMoveBehaviour::CMoveInfo::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026C99C)) {
+    if (parser.GetProperty(this, MemberProperties)) {
         found = 1;
-        if (parser.IsName("M"))
+        if (parser == "M")
             m_who++;
     }
     return found;

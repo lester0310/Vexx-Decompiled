@@ -2034,6 +2034,12 @@ game/Camera_table.cpp:
 game/Deity_table.cpp:
 	.data       start:0x802AB6D8 end:0x802AB9F0
 
+game/Light_table.cpp:
+	.data       start:0x802AB9F0 end:0x802ABD08
+
+game/LightningBolt_table.cpp:
+	.data       start:0x802ABD08 end:0x802AC020
+
 game/Microphone_table.cpp:
 	.data       start:0x802AC020 end:0x802AC338
 
@@ -2058,11 +2064,20 @@ game/Morph_table.cpp:
 game/Behaviour_table.cpp:
 	.data       start:0x802AF5F8 end:0x802AF638
 
+game/ChannelChangeBehaviour_table.cpp:
+	.data       start:0x802AF638 end:0x802AF690
+
 game/Inventory_table.cpp:
 	.data       start:0x802AF690 end:0x802AF6B8
 
+game/MoveBehaviour_table.cpp:
+	.data       start:0x802AF6B8 end:0x802AF710
+
 game/PathFollower_table.cpp:
 	.data       start:0x802AF710 end:0x802AF8A0
+
+game/TurnBehaviour_table.cpp:
+	.data       start:0x802AF8A0 end:0x802AF8F8
 
 game/BlendedCamera_table.cpp:
 	.data       start:0x802AF8F8 end:0x802AFC40

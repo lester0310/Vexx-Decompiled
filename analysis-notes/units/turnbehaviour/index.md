@@ -20,3 +20,4 @@ CTurnBehaviour turns an actor towards a point or another actor; CTurnInfo holds 
   subtraction orders the two loads; `CActor* Link()` with a return value orders `addi r3` before `mr r4`.
 
 The source file was `turn_behaviour.cpp` until 2026-12-26; it is `TurnBehaviour.cpp` now.
+- 2026-12-26: The class and its nested Info class are shared (own header, behaviour.hpp); the compiler writes the method table (88 bytes, unit TurnBehaviour_table). All functions stay exact.

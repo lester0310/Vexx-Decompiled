@@ -1,118 +1,21 @@
 // Lights and the light manager, 0x800DDCA0 - 0x800E0D24.
 // INFERRED: the file name, from the class.
-struct CProperty { const char* name; int type; int offset; const float* scale; };
-struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } Vector3 copy() const { return *this; } void clear() { x = y = z = 0.0f; } void normalize(); float lengthSquared() const { return x * x + y * y + z * z; } float sum() const { return x + y + z; } };
-inline Vector3 operator-(const Vector3& a, const Vector3& b) { return Vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
-struct Parser {
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual const char* value();
-    virtual int is(const char* name);
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual int vector(const char* name, Vector3& value);
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual int number(const char* name, unsigned* value);
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-};
-struct Vector4 {
-    float x, y, z, w;
-    Vector4() {}
-    Vector4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    Vector4(const Vector3& v, float d) : x(v.x), y(v.y), z(v.z), w(d) {}
-    Vector4(const Vector3& v) : x(v.x), y(v.y), z(v.z), w(1.0f) {}
-    void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    void clear() { x = y = z = w = 0.0f; }
-    void assign(const Vector3& v, float d) { x = v.x; y = v.y; z = v.z; w = d; }
-    void operator+=(const Vector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
-    void operator*=(float s) { x *= s; y *= s; z *= s; w *= s; }
-    float lengthSquared() const { return x * x + y * y + z * z + w * w; }
-};
-inline Vector3 operator*(const Vector3& a, float s) { return Vector3(a.x * s, a.y * s, a.z * s); }
-inline Vector4 operator*(const Vector4& a, float s) { return Vector4(a.x * s, a.y * s, a.z * s, a.w * s); }
-struct Material { char field0[8]; Vector3 ambient; };
+#pragma implementation "light.hpp"
+#include "game/light.hpp"
+
+inline vector4 operator*(const vector4& a, float s) { return vector4(a.x * s, a.y * s, a.z * s, a.w * s); }
+inline vector3 PositionOf(const CActor* actor) { return actor->m_position; }
+struct Material { char field0[8]; fcolor3 ambient; };
 struct MaterialManager { Material* material; };
 extern "C" MaterialManager* _g_pMaterialManager;
-struct Actor {
-    char field0[46];
-    unsigned char rendered;
-    char field2F[25];
-    Vector3 position;
-    char field54[64];
-    float size;
-    char field98[456];
-    const void* methods;
-    int field264;
-};
-enum LightFlag { LIGHT_DYNAMIC = 2, LIGHT_STATIC = 1, LIGHT_POINT = 4, LIGHT_SUN = 8, LIGHT_AMBIENT = 32, LIGHT_ACCENT = 64, LIGHT_DIRECTIONAL = 128 };
-struct Light : Actor {
-    int status;
-    int flags;
-    int sunType;
-    Vector3 shownColor, shownSpecular;
-    float intensity;
-    float distance, radius, field298;
-    int dynamicOnly;
-    Vector4 nearest, shown;    // relative position and distance squared; position and reach squared
-    Vector3 color, specular;
-    void calculateColors() {
-        float scale = intensity;
-        shownColor.x = color.x * scale;
-        shownColor.y = color.y * scale;
-        shownColor.z = color.z * scale;
-        shownSpecular.x = specular.x * scale;
-        shownSpecular.y = specular.y * scale;
-        shownSpecular.z = specular.z * scale;
-    }
-};
 template <class T> struct Array { int allocator; T *begin, *end, *capacity; T& operator[](unsigned i) const { return begin[i]; } int size() const { return end - begin; } T* first() const { return begin; } T* last() const { return end; } T& back() const { return begin[size() - 1]; } };
 struct Allocator { Allocator() {} };
 extern "C" {
+void __builtin_delete(void*);
 int SMEM_StackPushMarker__Fv();
 void* SMEM_StackAlloc__Fi(int);
 void SMEM_StackPopToMarker__Fv();
 void UNREF__FRCi(const int&);
-float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
 int x_printf__FPCce(const char*, ...);
 void fn_802428C4(bool* first, bool* last, const bool& value);
@@ -122,39 +25,28 @@ void resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(Array<float>*, unsig
 }
 // Array in the stack memory of SMEM.
 struct StackArray {
-    Vector4 *first, *last, *limit;
+    vector4 *first, *last, *limit;
     StackArray(int count) {
-        first = (Vector4*)SMEM_StackAlloc__Fi(count * sizeof(Vector4));
+        first = (vector4*)SMEM_StackAlloc__Fi(count * sizeof(vector4));
         last = first;
         limit = first + count;
     }
-    void add(const Vector4& v) { *last = v; ++last; }
+    void add(const vector4& v) { *last = v; ++last; }
     int size() const { return last - first; }
     bool empty() const { return last <= first; }
-    Vector4& operator[](unsigned i) const { return first[i]; }
+    vector4& operator[](unsigned i) const { return first[i]; }
 };
 class CLightManager;
 // Chooses the lights for a point.
-typedef int (CLightManager::*LightSearch)(unsigned, const Vector3&, Vector4*, Vector4*, Vector4*);
-extern "C" {
-Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const char*);
-void __dt__6CActorFv(Actor*, int);
-void Update__6CActorFf(Actor*, float);
-void* __nw__FUi(unsigned);
-void __builtin_delete(void*);
-int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
-int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
-void Initialize__6CLightFv(Light*);
-extern const char __vt__6CLight[];
-}
+typedef int (CLightManager::*LightSearch)(unsigned, const vector3&, vector4*, vector4*, vector4*);
 class CLightManager {
 public:
     void SortWeight(float weight, unsigned light, unsigned kind, unsigned node);
-    int GetPointLightsNearPoint(unsigned mode, const Vector3& point, Vector4* positions, Vector4* colors, Vector4* speculars);
-    int GetBlendedLightsNearPoint(unsigned mode, const Vector3& point, Vector4* positions, Vector4* colors, Vector4* speculars);
-    int GetLightsNearPoint(unsigned mode, const Vector3& point, Vector4* positions, Vector4* colors, Vector4* speculars);
+    int GetPointLightsNearPoint(unsigned mode, const vector3& point, vector4* positions, vector4* colors, vector4* speculars);
+    int GetBlendedLightsNearPoint(unsigned mode, const vector3& point, vector4* positions, vector4* colors, vector4* speculars);
+    int GetLightsNearPoint(unsigned mode, const vector3& point, vector4* positions, vector4* colors, vector4* speculars);
     LightSearch search;
-    Array<Light*> lights;
+    Array<CLight*> lights;
     Array<bool> field18;
     Array<int> tree;
     Array<float> weights;
@@ -170,25 +62,24 @@ extern const char lbl_8026882C[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80268848[] = "Filename not saved in release builds.";
 extern const char lbl_80268870[] = "";
 
-extern "C" {
-void Initialize__6CLightFv(Light* self) {
+void CLight::Initialize() {
     unsigned none = 0;
     float black = none;
-    self->color.set(black, black, black);
-    self->specular.set(black, black, black);
-    self->shownColor = Vector3(black, black, black);
-    self->shownSpecular = Vector3(black, black, black);
-    self->status = 0;
-    self->flags = 0;
-    self->sunType = 0;
-    self->distance = black;
-    self->radius = black;
-    self->intensity = 0.5f;
-    self->field298 = black;
-    self->dynamicOnly = 0;
+    m_color.Set(black, black, black);
+    m_specular.Set(black, black, black);
+    m_shownColor = fcolor3(black, black, black);
+    m_shownSpecular = fcolor3(black, black, black);
+    m_status = 0;
+    m_flags = 0;
+    m_sunType = 0;
+    m_distance = black;
+    m_lightRadius = black;
+    m_intensity = 0.5f;
+    unknown664 = black;
+    m_isDynamicOnly = 0;
 }
 
-extern const CProperty MemberProperties__6CLight[] = {
+const CProperty CLight::MemberProperties[] = {
     {"Status", 8, 0x268, 0},
     {"SunType", 14, 0x270, 0},
     {"LightIntensity", 13, 0x28C, 0},
@@ -198,24 +89,25 @@ extern const CProperty MemberProperties__6CLight[] = {
     {0, 0, 0, 0},
 };
 
-int ParseProperty__6CLightFR15CTextFileParser(Light* self, Parser* parser) {
+int CLight::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    unsigned value = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__6CLight)) {
-        if (parser->is("LightIntensity")) self->calculateColors();
+    int value = 0;
+    if (parser.GetProperty(this, MemberProperties)) {
+        if (parser == "LightIntensity") CalculateColors();
         found = 1;
-    } else if (parser->number("LightColor", &value)) {
-        self->color.set((value & 0xff) / 255.0f, ((value >> 8) & 0xff) / 255.0f, ((value >> 16) & 0xff) / 255.0f);
-        self->calculateColors();
+    } else if (parser.Get("LightColor", &value)) {
+        unsigned int color = value;
+        m_color.Set((color & 0xff) / 255.0f, ((color >> 8) & 0xff) / 255.0f, ((color >> 16) & 0xff) / 255.0f);
+        CalculateColors();
         found = 1;
-    } else if (parser->number("SpecularColor", &value)) {
-        self->specular.set((value & 0xff) / 255.0f, ((value >> 8) & 0xff) / 255.0f, ((value >> 16) & 0xff) / 255.0f);
-        self->calculateColors();
+    } else if (parser.Get("SpecularColor", &value)) {
+        unsigned int color = value;
+        m_specular.Set((color & 0xff) / 255.0f, ((color >> 8) & 0xff) / 255.0f, ((color >> 16) & 0xff) / 255.0f);
+        CalculateColors();
         found = 1;
-    } else if (ParseProperty__6CActorFR15CTextFileParser(self, parser)) found = 1;
-    if (self->dynamicOnly) self->flags = 261;
+    } else if (CActor::ParseProperty(parser)) found = 1;
+    if (m_isDynamicOnly) m_flags = 261;
     return found;
-}
 }
 
 extern "C" {
@@ -276,31 +168,32 @@ int StompOnIt__13CLightManagerFUiPi(CLightManager* self, unsigned node, int* low
 
 extern const char lbl_80268998[] = "bad juju\n";
 
-inline void Vector3::normalize() {
-    float length = lengthSquared();
+// INFERRED: the name
+inline void NormalizeSafely(vector3& v) {
+    float length = v.LengthSquared();
     if (length >= 1.0e-7f) {
         float inverse = x_1oversqrt__Ff(length);
-        x *= inverse; y *= inverse; z *= inverse;
+        v.x *= inverse; v.y *= inverse; v.z *= inverse;
     } else {
-        float bigX = x * 1000000.0f, bigY = y * 1000000.0f, bigZ = z * 1000000.0f;
+        float bigX = v.x * 1000000.0f, bigY = v.y * 1000000.0f, bigZ = v.z * 1000000.0f;
         length = bigX * bigX + bigY * bigY + bigZ * bigZ;
         if (length >= 1.0e-7f) {
             length = x_1oversqrt__Ff(length);
-            x = bigX * length; y = bigY * length; z = bigZ * length;
+            v.x = bigX * length; v.y = bigY * length; v.z = bigZ * length;
         }
     }
 }
-inline Vector4 blend(const Vector4& a, const Vector4& b, float t) {
-    return Vector4(t * (b.x - a.x) + a.x, t * (b.y - a.y) + a.y, t * (b.z - a.z) + a.z, t * (b.w - a.w) + a.w);
+inline vector4 blend(const vector4& a, const vector4& b, float t) {
+    return vector4(t * (b.x - a.x) + a.x, t * (b.y - a.y) + a.y, t * (b.z - a.z) + a.z, t * (b.w - a.w) + a.w);
 }
 
 
 // PS2 name: CLightManager::GetPointLightsNearPoint. Gives the four lights that matter most at a point; the lights
 // beyond four are merged with the nearest similar one.
-int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, Vector4* positions, Vector4* colors, Vector4* speculars) {
+int CLightManager::GetPointLightsNearPoint(unsigned mode, const vector3& point, vector4* positions, vector4* colors, vector4* speculars) {
     float total = 0.0f;
-    Vector4 overhead;
-    overhead.set(0.0f, 100.0f, 0.0f, 1.0f);
+    vector4 overhead;
+    overhead.Set(0.0f, 100.0f, 0.0f, 1.0f);
     int dynamicOnly = mode == 1;
     int count = lights.size();
     int i;
@@ -308,82 +201,82 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
     if (!count) {
         if (dynamicOnly) {
             for (i = 0; i < 4; ++i) {
-                colors[i].set(0.0f, 0.0f, 0.0f, 1.0f);
-                speculars[i].set(0.0f, 0.0f, 0.0f, 1.0f);
-                positions[i].set(0.0f, 100.0f, 0.0f, 1.0f);
+                colors[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
+                speculars[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
+                positions[i].Set(0.0f, 100.0f, 0.0f, 1.0f);
             }
         } else {
             for (i = 0; i < 4; ++i) {
-                colors[i].set(0.0f, 0.0f, 0.0f, 1.0f);
-                speculars[i].set(0.0f, 0.0f, 0.0f, 1.0f);
-                positions[i].set(0.0f, 100.0f, 0.0f, 1.0f);
+                colors[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
+                speculars[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
+                positions[i].Set(0.0f, 100.0f, 0.0f, 1.0f);
             }
         }
-        _g_pMaterialManager->material->ambient.set(1.0f, 1.0f, 1.0f);
+        _g_pMaterialManager->material->ambient.Set(1.0f, 1.0f, 1.0f);
         return 0;
     }
-    _g_pMaterialManager->material->ambient.set(0.1f, 0.1f, 0.1f);
-    Vector4 center;
-    center.set(0.0f, 0.0f, 0.0f, 1.0f);
+    _g_pMaterialManager->material->ambient.Set(0.1f, 0.1f, 0.1f);
+    vector4 center;
+    center.Set(0.0f, 0.0f, 0.0f, 1.0f);
     unsigned n = 0;
     unsigned found = 0;
     UNREF__FRCi(SMEM_StackPushMarker__Fv());
     StackArray nearest(count + 1), shown(count + 1), diffuse(count + 1), shine(count + 1);
     for (; n < count; ++n) {
-        Light* light = lights[n];
-        if (light && light->rendered) {
-            if (light->flags & LIGHT_AMBIENT) {
-                Vector3& ambient = _g_pMaterialManager->material->ambient;
-                ambient.set(light->shownColor.x, light->shownColor.y, light->shownColor.z);
-            } else if ((!dynamicOnly || light->flags & LIGHT_DYNAMIC) && (!(light->flags & 256) || mode == 3)) {
-                if (light->flags & LIGHT_DIRECTIONAL || (light->flags & LIGHT_SUN && !light->sunType)) {
-                    Vector3 at = light->position.copy();
+        CLight* light = lights[n];
+        if (light && light->m_isActive) {
+            if (light->m_flags & CLight::kAmbient) {
+                fcolor3& ambient = _g_pMaterialManager->material->ambient;
+                ambient.Set(light->m_shownColor.r, light->m_shownColor.g, light->m_shownColor.b);
+            } else if ((!dynamicOnly || light->m_flags & CLight::kDynamic) && (!(light->m_flags & 256) || mode == 3)) {
+                if (light->m_flags & CLight::kDirectional || (light->m_flags & CLight::kSun && !light->m_sunType)) {
+                    vector3 at = PositionOf(light);
                     at.x = at.x * 1000.0f + point.x;
                     at.y = at.y * 1000.0f + point.y;
                     at.z = at.z * 1000.0f + point.z;
-                    light->nearest.assign(at, 10000000.0f);
-                    light->shown.assign(at, -10000000.0f);
-                    nearest.add(light->nearest);
-                    shown.add(light->shown);
+                    light->m_nearest.Assign(at, 10000000.0f);
+                    light->m_shown.Assign(at, -10000000.0f);
+                    nearest.add(light->m_nearest);
+                    shown.add(light->m_shown);
                     if (dynamicOnly) {
-                        diffuse.add(Vector4(light->shownColor));
-                        shine.add(Vector4(light->shownSpecular));
+                        diffuse.add(vector4(light->m_shownColor));
+                        shine.add(vector4(light->m_shownSpecular));
                     } else {
-                        diffuse.add(Vector4(light->shownColor) * 0.5f);
-                        shine.add(Vector4(light->shownSpecular) * 0.5f);
+                        diffuse.add(vector4(light->m_shownColor) * 0.5f);
+                        shine.add(vector4(light->m_shownSpecular) * 0.5f);
                     }
-                    if (light->flags & LIGHT_DYNAMIC) diffuse[found].w = 0.0f;
+                    if (light->m_flags & CLight::kDynamic) diffuse[found].w = 0.0f;
                     else diffuse[found].w = 1.0f;
                     ++found;
                 } else {
-                    Vector3 at = light->position.copy();
-                    light->nearest.assign(at - point, 0.0f);
-                    light->nearest.w = light->nearest.lengthSquared();
-                    light->shown = Vector4(at, light->nearest.w);
-                    float reach = light->size * 0.5f;
+                    vector3 at = PositionOf(light);
+                    light->m_nearest.Assign(at - point, 0.0f);
+                    light->m_nearest.w = light->m_nearest.LengthSquared();
+                    light->m_shown = vector4(at, light->m_nearest.w);
+                    float reach = light->m_scale.x * 0.5f;
                     reach *= reach;
-                    light->shown.w = reach;
+                    light->m_shown.w = reach;
                     if (reach > 0.0f) {
-                        if (light->flags & LIGHT_SUN) light->shown.w = -reach;
-                        if (dynamicOnly || light->nearest.w < reach || light->flags & LIGHT_SUN) {
-                            nearest.add(light->nearest);
-                            shown.add(light->shown);
+                        if (light->m_flags & CLight::kSun) light->m_shown.w = -reach;
+                        if (dynamicOnly || light->m_nearest.w < reach || light->m_flags & CLight::kSun) {
+                            nearest.add(light->m_nearest);
+                            shown.add(light->m_shown);
                             if (dynamicOnly) {
-                                diffuse.add(Vector4(light->shownColor));
-                                shine.add(Vector4(light->shownSpecular));
+                                diffuse.add(vector4(light->m_shownColor));
+                                shine.add(vector4(light->m_shownSpecular));
                             } else {
-                                diffuse.add(Vector4(light->shownColor) * 0.5f);
-                                shine.add(Vector4(light->shownSpecular) * 0.5f);
+                                diffuse.add(vector4(light->m_shownColor) * 0.5f);
+                                shine.add(vector4(light->m_shownSpecular) * 0.5f);
                             }
-                            if (light->flags & LIGHT_DYNAMIC) diffuse[found].w = 0.0f;
+                            if (light->m_flags & CLight::kDynamic) diffuse[found].w = 0.0f;
                             else diffuse[found].w = 1.0f;
                             ++found;
                         }
                     }
                 }
             }
-            Vector3 at = light->position.copy();
-            center += Vector4(at);
+            vector3 at = PositionOf(light);
+            center += vector4(at);
             total += 1.0f;
         }
     }
@@ -391,15 +284,15 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
         if (total > 0.0f) {
             center *= 1.0f / total;
             for (i = 0; i < 4; ++i) {
-                positions[i].set(center.x, center.y, center.z, 1.0f);
-                colors[i].set(0.0f, 0.0f, 0.0f, 1.0f);
-                speculars[i].set(0.0f, 0.0f, 0.0f, 1.0f);
+                positions[i].Set(center.x, center.y, center.z, 1.0f);
+                colors[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
+                speculars[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
             }
         } else {
             for (i = 0; i < 4; ++i) {
-                positions[i].set(0.0f, 1.0f, 0.0f, 1.0f);
-                colors[i].set(0.0f, 0.0f, 0.0f, 1.0f);
-                speculars[i].set(0.0f, 0.0f, 0.0f, 1.0f);
+                positions[i].Set(0.0f, 1.0f, 0.0f, 1.0f);
+                colors[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
+                speculars[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
             }
         }
         SMEM_StackPopToMarker__Fv();
@@ -418,12 +311,12 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
         for (n = 0; n < nearest.size() - 1; ++n) {
             for (unsigned b = n + 1; b < nearest.size(); ++b) {
                 if (shown[n].w * shown[b].w > 0.0f && diffuse[n].w == diffuse[b].w) {
-                    Vector3 to(nearest[n].x, nearest[n].y, nearest[n].z);
-                    Vector3 other(nearest[b].x, nearest[b].y, nearest[b].z);
+                    vector3 to(nearest[n].x, nearest[n].y, nearest[n].z);
+                    vector3 other(nearest[b].x, nearest[b].y, nearest[b].z);
                     float alike;
-                    if (to.lengthSquared() > 1.0e-7f && other.lengthSquared() > 1.0e-7f) {
-                        to.normalize();
-                        other.normalize();
+                    if (to.LengthSquared() > 1.0e-7f && other.LengthSquared() > 1.0e-7f) {
+                        NormalizeSafely(to);
+                        NormalizeSafely(other);
                         alike = to.x * other.x + to.y * other.y + to.z * other.z;
                     } else alike = 0.0f;
                     float weight = alike + 1.0f;
@@ -443,10 +336,10 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
             }
             int keep = lightAt(lowest);
             int drop = kindAt(lowest);
-            const Vector4& shownA = shown[keep];
-            const Vector4& shownB = shown[drop];
-            const Vector4& nearestA = nearest[keep];
-            const Vector4& nearestB = nearest[drop];
+            const vector4& shownA = shown[keep];
+            const vector4& shownB = shown[drop];
+            const vector4& nearestA = nearest[keep];
+            const vector4& nearestB = nearest[drop];
             float share;
             if (shownA.w > -0.0001f && shownA.w < 0.0001f && shownB.w > -0.0001f && shownB.w < 0.0001f) share = 0.0f;
             else {
@@ -490,15 +383,15 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
             }
         }
     } else best = 0;
-    Vector3 weighted(0.0f, 0.0f, 0.0f);
-    Vector3 sum(0.0f, 0.0f, 0.0f);
+    vector3 weighted(0.0f, 0.0f, 0.0f);
+    vector3 sum(0.0f, 0.0f, 0.0f);
     unsigned slot = 0;
     if (best != -1) {
-        const Vector4& light = shown[best];
-        const Vector4& color = diffuse[best];
-        const Vector4& from = nearest[best];
+        const vector4& light = shown[best];
+        const vector4& color = diffuse[best];
+        const vector4& from = nearest[best];
         if (light.w > 0.001f) {
-            positions[0].set(light.x, light.y, light.z, x_sqrt__Ff(light.w));
+            positions[0].Set(light.x, light.y, light.z, x_sqrt__Ff(light.w));
             float fade = 1.0f - x_sqrt__Ff(from.w) / x_sqrt__Ff(light.w);
             sum.x += color.x * fade;
             sum.y += color.y * fade;
@@ -522,11 +415,11 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
     for (n = 0; n < kept; ++n) {
         int index = order[n];
         if (index != best) {
-            const Vector4& light = shown[index];
-            const Vector4& color = diffuse[index];
-            const Vector4& from = nearest[index];
+            const vector4& light = shown[index];
+            const vector4& color = diffuse[index];
+            const vector4& from = nearest[index];
             if (light.w > 0.001f) {
-                positions[slot].set(light.x, light.y, light.z, x_sqrt__Ff(light.w));
+                positions[slot].Set(light.x, light.y, light.z, x_sqrt__Ff(light.w));
                 float fade = 1.0f - x_sqrt__Ff(from.w) / x_sqrt__Ff(light.w);
                 sum.x += color.x * fade;
                 sum.y += color.y * fade;
@@ -549,9 +442,9 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
         }
     }
     for (n = kept; n < 4; ++n) {
-        positions[n].clear();
-        colors[n].clear();
-        speculars[n].set(0.0f, 0.0f, 0.0f, 1.0f);
+        positions[n].Clear();
+        colors[n].Clear();
+        speculars[n].Set(0.0f, 0.0f, 0.0f, 1.0f);
     }
     float all = sum.x + sum.y + sum.z;
     if (all == 0.0f) length = 1.0f;
@@ -562,40 +455,41 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
 }
 
 extern "C" {
-inline void add(Vector3& to, const Vector3& v) { to.x += v.x; to.y += v.y; to.z += v.z; }
-inline void scale(Vector3& v, float s) { v.set(v.x * s, v.y * s, v.z * s); }
+inline void add(vector3& to, const vector3& v) { to.x += v.x; to.y += v.y; to.z += v.z; }
+inline void addColor(vector3& to, const fcolor3& v) { to.x += v.r; to.y += v.g; to.z += v.b; }
+inline void scale(vector3& v, float s) { v.Set(v.x * s, v.y * s, v.z * s); }
 
-int GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vector3(CLightManager* self, int dynamicOnly, const Vector3& point, float radius, Vector3& position, Vector3& color, Vector3& specular) {
+int GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vector3(CLightManager* self, int dynamicOnly, const vector3& point, float radius, vector3& position, vector3& color, vector3& specular) {
     float total = 0.0f;
-    position.set(0.0f, 0.0f, 0.0f);
-    color.set(0.0f, 0.0f, 0.0f);
-    Vector3 above(0.0f, 100.0f, 0.0f);
-    specular.set(1.0f, 1.0f, 1.0f);
+    position.Set(0.0f, 0.0f, 0.0f);
+    color.Set(0.0f, 0.0f, 0.0f);
+    vector3 above(0.0f, 100.0f, 0.0f);
+    specular.Set(1.0f, 1.0f, 1.0f);
     for (unsigned i = 0; i < self->lights.size(); ++i) {
-        const Light* light = self->lights[i];
-        if (light && light->rendered && !(light->flags & (LIGHT_AMBIENT | LIGHT_ACCENT)) && (!dynamicOnly || light->flags & LIGHT_DYNAMIC)) {
+        const CLight* light = self->lights[i];
+        if (light && light->m_isActive && !(light->m_flags & (CLight::kAmbient | CLight::kAccent)) && (!dynamicOnly || light->m_flags & CLight::kDynamic)) {
             float weight;
-            if (light->flags & LIGHT_DIRECTIONAL) {
-                Vector3 away = light->position.copy();
+            if (light->m_flags & CLight::kDirectional) {
+                vector3 away = PositionOf(light);
                 away.x = away.x * 100.0f + point.x;
                 away.y = away.y * 100.0f + point.y;
                 away.z = away.z * 100.0f + point.z;
-                weight = light->shownColor.x + light->shownColor.y + light->shownColor.z;
-                Vector3 weighted(away.x * weight, away.y * weight, away.z * weight);
+                weight = light->m_shownColor.r + light->m_shownColor.g + light->m_shownColor.b;
+                vector3 weighted(away.x * weight, away.y * weight, away.z * weight);
                 add(position, weighted);
                 total += weight;
-                add(color, light->shownColor);
-                add(specular, light->shownSpecular);
+                addColor(color, light->m_shownColor);
+                addColor(specular, light->m_shownSpecular);
             } else {
-                Vector3 away;
-                Vector3 at = light->position.copy();
+                vector3 away;
+                vector3 at = PositionOf(light);
                 float falloff;
-                if (light->flags & LIGHT_SUN) falloff = 1.0f;
+                if (light->m_flags & CLight::kSun) falloff = 1.0f;
                 else {
                     away = at - point;
-                    float distance = away.lengthSquared() - radius * radius;
+                    float distance = away.LengthSquared() - radius * radius;
                     if (distance < 0.0f) distance = 0.0f;
-                    float reach = light->size * 0.5f;
+                    float reach = light->m_scale.x * 0.5f;
                     reach *= reach;
                     falloff = 0.0f;
                     if (distance < reach) {
@@ -604,21 +498,21 @@ int GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vec
                     }
                 }
                 if (falloff > 0.0f) {
-                    weight = light->shownColor.x + light->shownColor.y + light->shownColor.z;
+                    weight = light->m_shownColor.r + light->m_shownColor.g + light->m_shownColor.b;
                     weight *= falloff;
                     total += weight;
-                    Vector3 weighted(at.x * weight, at.y * weight, at.z * weight);
+                    vector3 weighted(at.x * weight, at.y * weight, at.z * weight);
                     add(position, weighted);
-                    add(color, light->shownColor);
-                    add(specular, light->shownSpecular);
+                    addColor(color, light->m_shownColor);
+                    addColor(specular, light->m_shownSpecular);
                 }
             }
         }
     }
     if (self->lights.last() <= self->lights.first() || total == 0.0f) {
-        position.set(above.x, above.y, above.z);
-        specular.set(0.0f, 0.0f, 0.0f);
-        color.set(1.0f, 1.0f, 1.0f);
+        position.Set(above.x, above.y, above.z);
+        specular.Set(0.0f, 0.0f, 0.0f);
+        color.Set(1.0f, 1.0f, 1.0f);
         return 0;
     }
     float inverse = 1.0f / total;
@@ -633,69 +527,69 @@ int GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vec
 // The choice after an accent light was added: blends all lights of one kind (static, dynamic, accent) into one light.
 // The name is descriptive.
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-int CLightManager::GetBlendedLightsNearPoint(unsigned mode, const Vector3& point, Vector4* positions, Vector4* colors, Vector4* speculars) {
+int CLightManager::GetBlendedLightsNearPoint(unsigned mode, const vector3& point, vector4* positions, vector4* colors, vector4* speculars) {
     int dynamicOnly = mode == 1;
     int count = lights.size();
     int i;
     if (!count) {
         if (dynamicOnly) {
             for (i = 0; i < 4; ++i) {
-                colors[i].set(0.0f, 0.0f, 0.0f, 1.0f);
-                speculars[i].set(0.0f, 0.0f, 0.0f, 1.0f);
+                colors[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
+                speculars[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
             }
         } else {
             for (i = 0; i < 4; ++i) {
-                colors[i].set(1.0f, 1.0f, 1.0f, 1.0f);
-                speculars[i].set(1.0f, 1.0f, 1.0f, 1.0f);
+                colors[i].Set(1.0f, 1.0f, 1.0f, 1.0f);
+                speculars[i].Set(1.0f, 1.0f, 1.0f, 1.0f);
             }
         }
-        positions[0].set(0.0f, 0.0f, -10000.0f, 1000000.0f);
-        positions[1].set(10000.0f, 10000.0f, 0.0f, 1000000.0f);
-        positions[2].set(-10000.0f, 10000.0f, 0.0f, 1000000.0f);
+        positions[0].Set(0.0f, 0.0f, -10000.0f, 1000000.0f);
+        positions[1].Set(10000.0f, 10000.0f, 0.0f, 1000000.0f);
+        positions[2].Set(-10000.0f, 10000.0f, 0.0f, 1000000.0f);
         return 3;
     }
     float weights[4];
     for (i = 0; i < 4; ++i) {
         weights[i] = 0.0f;
-        positions[i].clear();
-        colors[i].clear();
-        speculars[i].set(0.0f, 0.0f, 0.0f, 1.0f);
+        positions[i].Clear();
+        colors[i].Clear();
+        speculars[i].Set(0.0f, 0.0f, 0.0f, 1.0f);
     }
     int used = 0;
     for (unsigned n = 0; n < count; ++n) {
-        const Light* light = lights[n];
-        if (light && light->rendered && (mode == 3 || !(light->flags & LIGHT_ACCENT))) {
-            if (light->flags & LIGHT_AMBIENT) {
-                Vector3& ambient = _g_pMaterialManager->material->ambient;
-                ambient.set(light->shownColor.x, light->shownColor.y, light->shownColor.z);
-            } else if (!dynamicOnly || light->flags & LIGHT_DYNAMIC) {
+        const CLight* light = lights[n];
+        if (light && light->m_isActive && (mode == 3 || !(light->m_flags & CLight::kAccent))) {
+            if (light->m_flags & CLight::kAmbient) {
+                fcolor3& ambient = _g_pMaterialManager->material->ambient;
+                ambient.Set(light->m_shownColor.r, light->m_shownColor.g, light->m_shownColor.b);
+            } else if (!dynamicOnly || light->m_flags & CLight::kDynamic) {
                 int slot = !dynamicOnly;
-                if (light->flags & LIGHT_ACCENT) slot = 2;
-                else if (light->flags & LIGHT_STATIC) slot = 0;
+                if (light->m_flags & CLight::kAccent) slot = 2;
+                else if (light->m_flags & CLight::kStatic) slot = 0;
                 float weight;
-                if (light->flags & LIGHT_DIRECTIONAL) {
-                    Vector3 away = light->position.copy();
+                if (light->m_flags & CLight::kDirectional) {
+                    vector3 away = PositionOf(light);
                     away.x = away.x * 100.0f + point.x;
                     away.y = away.y * 100.0f + point.y;
                     away.z = away.z * 100.0f + point.z;
                     ++used;
-                    weight = light->shownColor.x + light->shownColor.y + light->shownColor.z;
+                    weight = light->m_shownColor.r + light->m_shownColor.g + light->m_shownColor.b;
                     weights[slot] += weight;
-                    positions[slot] += Vector4(away * weight);
+                    positions[slot] += vector4(away * weight);
                     positions[slot].w += 100000000.0f;
-                    colors[slot] += Vector4(light->shownColor);
-                    speculars[slot] += Vector4(light->shownSpecular);
+                    colors[slot] += vector4(light->m_shownColor);
+                    speculars[slot] += vector4(light->m_shownSpecular);
                 } else {
-                    Vector3 away;
-                    Vector3 at = light->position.copy();
+                    vector3 away;
+                    vector3 at = PositionOf(light);
                     float reach, falloff;
-                    if (light->flags & LIGHT_SUN) {
+                    if (light->m_flags & CLight::kSun) {
                         falloff = 1.0f;
                         reach = 1000000.0f;
                     } else {
                         away = at - point;
-                        float distance = away.lengthSquared();
-                        reach = light->size * 0.5f;
+                        float distance = away.LengthSquared();
+                        reach = light->m_scale.x * 0.5f;
                         falloff = 0.0f;
                         float reachSquared = reach * reach;
                         if (distance < reachSquared) {
@@ -704,14 +598,14 @@ int CLightManager::GetBlendedLightsNearPoint(unsigned mode, const Vector3& point
                         }
                     }
                     if (falloff > 0.05f) {
-                        weight = light->shownColor.x + light->shownColor.y + light->shownColor.z;
+                        weight = light->m_shownColor.r + light->m_shownColor.g + light->m_shownColor.b;
                         weight *= falloff;
                         weights[slot] += weight;
                         ++used;
-                        positions[slot] += Vector4(at * weight);
+                        positions[slot] += vector4(at * weight);
                         positions[slot].w += reach * weight;
-                        colors[slot] += Vector4(light->shownColor);
-                        speculars[slot] += Vector4(light->shownSpecular);
+                        colors[slot] += vector4(light->m_shownColor);
+                        speculars[slot] += vector4(light->m_shownSpecular);
                     }
                 }
             }
@@ -739,102 +633,90 @@ int CLightManager::GetBlendedLightsNearPoint(unsigned mode, const Vector3& point
         }
     }
     speculars[0].w = share;
-    if (weights[0] == 0.0f) positions[0].set(0.0f, 100.0f, 0.0f, 1.0f);
+    if (weights[0] == 0.0f) positions[0].Set(0.0f, 100.0f, 0.0f, 1.0f);
     return used;
 }
 
-extern "C" {
-Light* __ct__6CLightFPCcPCcPCc(Light* self, const char* name, const char* type, const char* tag) {
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, tag);
-    self->methods = __vt__6CLight;
-    Initialize__6CLightFv(self);
-    return self;
-}
+// The inline functions after this point belong to this file: normal globals behind the other functions, not linkonce copies.
+#pragma implementation
+#pragma interface
 
-void __dt__6CLightFv(Light* self, int flags) {
-    self->methods = __vt__6CLight;
-    __dt__6CActorFv(self, flags);
-}
+inline CLight::CLight(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) { Initialize(); }
 
-inline Light* createLight(const char* name, const char* type, const char* tag) {
-    Light* light = (Light*)__nw__FUi(sizeof(Light));
-    __ct__6CActorFPCcPCcPCc_800BA2D4(light, name, type, tag);
-    light->methods = __vt__6CLight;
-    Initialize__6CLightFv(light);
-    return light;
-}
+inline CLight::~CLight() {}
 
-void Update__6CLightFf(Light* self, float seconds) { Update__6CActorFf(self, seconds); }
+inline void CLight::Update(float time) { CActor::Update(time); }
 
 // Static point light.
-Light* MakeStaticPointLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
-    Light* light = createLight(name, type, tag);
-    light->flags = LIGHT_STATIC | LIGHT_POINT;
+inline CLight* CLight::MakeStaticPointLight(const char* name, const char* className, const char* geometryFileName) {
+    CLight* light = new CLight(name, className, geometryFileName);
+    light->m_flags = kStatic | kPoint;
     return light;
 }
 
 // Static accent light.
-Light* MakeAccentLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
-    Light* light = createLight(name, type, tag);
-    light->flags = LIGHT_STATIC | LIGHT_ACCENT;
+inline CLight* CLight::MakeAccentLight(const char* name, const char* className, const char* geometryFileName) {
+    CLight* light = new CLight(name, className, geometryFileName);
+    light->m_flags = kStatic | kAccent;
     return light;
 }
 
 // Static ambient light.
-Light* MakeAmbientLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
-    Light* light = createLight(name, type, tag);
-    light->flags = LIGHT_STATIC | LIGHT_AMBIENT;
+inline CLight* CLight::MakeAmbientLight(const char* name, const char* className, const char* geometryFileName) {
+    CLight* light = new CLight(name, className, geometryFileName);
+    light->m_flags = kStatic | kAmbient;
     return light;
 }
 
 // Static sun light.
-Light* MakeStaticSun__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
-    Light* light = createLight(name, type, tag);
-    light->flags = LIGHT_STATIC | LIGHT_SUN;
+inline CLight* CLight::MakeStaticSun(const char* name, const char* className, const char* geometryFileName) {
+    CLight* light = new CLight(name, className, geometryFileName);
+    light->m_flags = kStatic | kSun;
     return light;
 }
 
 // Dynamic point light.
-Light* MakeDynamicPointLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
-    Light* light = createLight(name, type, tag);
-    light->flags = LIGHT_DYNAMIC | LIGHT_POINT;
+inline CLight* CLight::MakeDynamicPointLight(const char* name, const char* className, const char* geometryFileName) {
+    CLight* light = new CLight(name, className, geometryFileName);
+    light->m_flags = kDynamic | kPoint;
     return light;
 }
 
 // Dynamic directional light.
-Light* MakeDynamicDirectionalLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
-    Light* light = createLight(name, type, tag);
-    light->flags = LIGHT_DYNAMIC | LIGHT_DIRECTIONAL;
+inline CLight* CLight::MakeDynamicDirectionalLight(const char* name, const char* className, const char* geometryFileName) {
+    CLight* light = new CLight(name, className, geometryFileName);
+    light->m_flags = kDynamic | kDirectional;
     return light;
 }
 
-float Strength__6CLightCFv(const Light* self) { return self->intensity; }
+inline float CLight::Strength() const { return m_intensity; }
 
-void SetStrength__6CLightFf(Light* self, float intensity) {
-    self->intensity = intensity;
-    self->calculateColors();
+inline void CLight::SetStrength(float strength) {
+    m_intensity = strength;
+    CalculateColors();
 }
 
-Vector3 Color__6CLightCFv(const Light* self) { return self->color; }
+inline fcolor3 CLight::Color() const { return m_color; }
 
-void SetColor__6CLightFRC7fcolor3(Light* self, const Vector3& color) {
-    self->color = color;
-    self->calculateColors();
+inline void CLight::SetColor(const fcolor3& color) {
+    m_color = color;
+    CalculateColors();
 }
 
-void __ct__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__FRCQ25x_std19allocator_P6CLight_(Array<Light*>*, const Allocator&);
+extern "C" {
+void __ct__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__FRCQ25x_std19allocator_P6CLight_(Array<CLight*>*, const Allocator&);
 void __ct__Q25x_std32vector_b_Q25x_std12allocator_b__FRCQ25x_std12allocator_b_(Array<bool>*, const Allocator&);
 void __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(Array<int>*, const Allocator&);
 void __ct__Q25x_std32vector_f_Q25x_std12allocator_f__FRCQ25x_std12allocator_f_(Array<float>*, const Allocator&);
 void __dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(Array<float>*, int);
 void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(Array<int>*, int);
 void __dt__Q25x_std32vector_b_Q25x_std12allocator_b__Fv(Array<bool>*, int);
-void __dt__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__Fv(Array<Light*>*, int);
-Light** find_light(Light**, Light**, Light* const&);
-void push_back_light(Array<Light*>*, Light* const&);
-void erase_light(Array<Light*>*, Light**);
+void __dt__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__Fv(Array<CLight*>*, int);
+CLight** find_light(CLight**, CLight**, CLight* const&);
+void push_back_light(Array<CLight*>*, CLight* const&);
+void erase_light(Array<CLight*>*, CLight**);
 
-CLightManager* lightManagerConstruct(CLightManager* self) {
+inline CLightManager* lightManagerConstruct(CLightManager* self) {
     self->search = lbl_8026895C[0];
     __ct__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__FRCQ25x_std19allocator_P6CLight_(&self->lights, Allocator());
     __ct__Q25x_std32vector_b_Q25x_std12allocator_b__FRCQ25x_std12allocator_b_(&self->field18, Allocator());
@@ -843,8 +725,8 @@ CLightManager* lightManagerConstruct(CLightManager* self) {
     return self;
 }
 
-int RemoveLight__13CLightManagerFP6CLight(CLightManager* self, Light* light);
-void __dt__13CLightManagerFv(CLightManager* self, int flags) {
+int RemoveLight__13CLightManagerFP6CLight(CLightManager* self, CLight* light);
+inline void __dt__13CLightManagerFv(CLightManager* self, int flags) {
     while (self->lights.size() != 0) RemoveLight__13CLightManagerFP6CLight(self, self->lights.back());
     __dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(&self->weights, 2);
     __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(&self->tree, 2);
@@ -853,15 +735,15 @@ void __dt__13CLightManagerFv(CLightManager* self, int flags) {
     if (flags & 1) __builtin_delete(self);
 }
 
-int AddLight__13CLightManagerFP6CLight(CLightManager* self, Light* light) {
+inline int AddLight__13CLightManagerFP6CLight(CLightManager* self, CLight* light) {
     if (find_light(self->lights.first(), self->lights.last(), light) != self->lights.last()) return 0;
-    if (light->flags & LIGHT_ACCENT) self->search = lbl_80268964[0];
+    if (light->m_flags & CLight::kAccent) self->search = lbl_80268964[0];
     push_back_light(&self->lights, light);
     return 1;
 }
 
-int RemoveLight__13CLightManagerFP6CLight(CLightManager* self, Light* light) {
-    Light** found = find_light(self->lights.first(), self->lights.last(), light);
+inline int RemoveLight__13CLightManagerFP6CLight(CLightManager* self, CLight* light) {
+    CLight** found = find_light(self->lights.first(), self->lights.last(), light);
     int removed = 0;
     if (found != self->lights.last()) {
         erase_light(&self->lights, found);
@@ -874,7 +756,7 @@ int RemoveLight__13CLightManagerFP6CLight(CLightManager* self, Light* light) {
 
 // Calls the current choice. The name is descriptive.
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-int CLightManager::GetLightsNearPoint(unsigned mode, const Vector3& point, Vector4* positions, Vector4* colors, Vector4* speculars) {
+inline int CLightManager::GetLightsNearPoint(unsigned mode, const vector3& point, vector4* positions, vector4* colors, vector4* speculars) {
     return (this->*search)(mode, point, positions, colors, speculars);
 }
 

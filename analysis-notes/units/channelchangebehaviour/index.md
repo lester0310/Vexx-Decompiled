@@ -20,3 +20,4 @@ exact. Split from `collision_channels_actor_physics_suite`.
   parameter is loaded too early. The unit owns its property table and strings.
 
 The source file was `channel_change_behaviour.cpp` until 2026-12-26; it is `ChannelChangeBehaviour.cpp` now.
+- 2026-12-26: The class and its nested Info class are shared (own header, behaviour.hpp); the compiler writes the method table (88 bytes, unit ChannelChangeBehaviour_table). All functions stay exact.
