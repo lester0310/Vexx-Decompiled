@@ -42,13 +42,16 @@ struct PlayerModeDataStruct {
     int m_mode;        // 0
     float m_gravity;   // 4
     float m_friction;  // 8
-    int unknown12[2];
+    float unknown12;
+    const float* m_speed;  // 16: CurrentRateOfDeceleration
 };
 enum eMascotAIMode { kNoMode };
 enum ePlayerCurrentlyMovingHand { kNoHand };
 
 // Set in the level files. The angles are in degrees.
 struct CPlayerParameters {
+    CPlayerParameters() __asm__("fn_80251558");
+
     float unknown656;
     float fMaxHVelocitySneak;                        // 660
     float fMaxHVelocityWalk;                         // 664
@@ -212,7 +215,130 @@ struct CPlayerParameters {
 
 struct CSwing {
     int m_isUsed;
-    vector3 unknown4;
+    float unknown4[3];  // a vector
+
+    vector3& Vector() { return reinterpret_cast<vector3&>(unknown4); }
+};
+// x_std::safe_ptr<CActor> with its constructors and its destructor
+class SafeActor : public ActorRef {
+public:
+    SafeActor() __asm__("__t8safe_ptr1Z6CActor");
+    SafeActor(const SafeActor& other) __asm__("__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor");
+    ~SafeActor() __asm__("_._t8safe_ptr1Z6CActor");
+    SafeActor& operator=(const SafeActor& other) __asm__("__as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor");
+};
+// The buttons of the player: a CJoystickHandler<CPlayerObject, ePlayerAction, int>
+class CPlayerActions {
+public:
+    class CStatuses {
+    public:
+        ~CStatuses() __asm__("_._Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__");
+        int words[4];
+    };
+    // What a button or a stick does. INFERRED: the names of the members
+    struct CAction {
+        typedef void (CPlayerObject::*Handler)(float, float);
+        unsigned int m_buttons;                // 0
+        int unknown4;
+        int m_device;                          // 8
+        unsigned int m_excludedButtons;        // 12
+        int m_kind;                            // 16: 1 for a stick, 4 for a button, 0 for a value only
+        Handler m_started;                     // 20
+        Handler m_continued;                   // 28
+        int unknown36[5];
+        float CPlayerObject::*m_value;         // 56
+        int m_action;                          // 60: an ePlayerAction
+    };
+    CPlayerActions() __asm__("fn_80251878");
+
+    int unknown0[5];
+    CStatuses m_statuses;  // 20
+};
+// The last attacks and the last victims, so that one attack does not hit twice
+class CRecentPlayerAttacks {
+public:
+    CRecentPlayerAttacks() __asm__("__ct__20CRecentPlayerAttacksFv");
+    ~CRecentPlayerAttacks();
+    int words[8];
+};
+class CRecentVictims {
+public:
+    CRecentVictims() __asm__("fn_8019A480");
+    ~CRecentVictims();
+    int words[8];
+};
+// The fire ball gauntlets
+class CVexxFireBallMode {
+public:
+    CVexxFireBallMode() __asm__("fn_8016673C");
+    ~CVexxFireBallMode();
+    char unknown0[128];
+};
+struct CAnyAllocator {
+    CAnyAllocator() {}
+};
+// An x_std::vector of PendingButtonPress
+class CPendingButtonPresses {
+public:
+    CPendingButtonPresses(const CAnyAllocator& allocator = CAnyAllocator()) __asm__("Initialize__10CGeneratorFv");
+    ~CPendingButtonPresses() __asm__("_._Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__");
+    int words[4];
+};
+// An x_std::vector of actors
+class CActorPointers {
+public:
+    CActorPointers(const CAnyAllocator& allocator = CAnyAllocator()) __asm__("__ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_std19allocator_P6CActor_");
+    ~CActorPointers() __asm__("_._Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__");
+    int words[4];
+};
+// An x_std::list of x_std::safe_ptr<CActor>
+class CSafeActors {
+public:
+    CSafeActors(const CAnyAllocator& allocator = CAnyAllocator()) __asm__("__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    ~CSafeActors() __asm__("_._Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    int words[5];
+};
+// An x_std::string that starts empty
+class CNameString {
+public:
+    CNameString() : m_text(m_EmptyData) {}
+    ~CNameString() {
+        if (m_text != m_EmptyData) {
+            Delete();
+        }
+    }
+    operator const char*() const { return m_text; }
+    void Delete() __asm__("Delete__Q25x_std6stringFv");
+    void Clear() __asm__("clear__Q25x_std6stringFv");
+    CNameString& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
+
+    static const char* m_EmptyData __asm__("m_EmptyData__Q25x_std6string");
+    const char* m_text;
+};
+// The actor that the player aims at, and how it is found
+struct CTarget {
+    CTarget() : m_actor(0), m_angle(0.0f), m_distance(9999999.0f), m_offset(0.0f, 0.0f, 0.0f) {}
+    CTarget(CActor* actor, float angle, float distance, const vector3& offset) : m_actor(actor), m_angle(angle), m_distance(distance), m_offset(offset) {}
+    void Reset() {
+        m_actor = 0;
+        m_distance = 9999999.0f;
+    }
+    bool IsBetter(const CTarget& other) const { return m_distance < other.m_distance; }
+
+    CActor* m_actor;
+    float m_angle;
+    float m_distance;  // the square of it
+    vector3 m_offset;
+};
+struct CTargetFinder {
+    CTargetFinder() : m_owner(0), m_maxAngle(0.0f), m_range(0.0f) {}
+    void Consider(CActor* actor);
+
+    int unknown0;
+    CActor* m_owner;
+    float m_maxAngle;
+    float m_range;
+    CTarget m_best;
 };
 // How far the player can bend a part of the body. INFERRED: the name.
 // How far a bone may turn from the animation, and how far it is turned now
@@ -223,13 +349,17 @@ struct CBoneOverride {
 };
 class CInterestManager {
 public:
+    CInterestManager() __asm__("__ct__16CInterestManagerFv");
+    ~CInterestManager();
+
     char unknown0[24];
     vector3 m_lookAt;     // 24
     int m_hasLookAt;      // 36
     char unknown40[52];
     int m_isActive;       // 92
     float m_blend;        // 96: HeadTrackCallBack: 0 to 1
-    char unknown100[12];
+    float unknown100;  // INFERRED: the gravity effect of the player
+    int unknown104[2];
 };
 // The two actors that the player holds, one with each hand. INFERRED: the name.
 struct CTwoActorGrip {
@@ -243,6 +373,8 @@ struct CTwoActorGrip {
 // Climbing on walls and bars with inverse kinematics for the hands
 class CPlayerClimb {
 public:
+    CPlayerClimb() __asm__("fn_80251670");
+    void StopClimbing() { m_isClimbing = 0; }
     void Setup(CPlayerObject* player);  // INFERRED: the name
     int ShimmyNotClimbing();
     vector3 GetClimbingHandPosition(ePlayerCurrentlyMovingHand);
@@ -269,7 +401,8 @@ public:
     void MonkeyBarIdleAdvance();
     void MonkeyBarForwardAdvance();
 
-    char unknown0[76];
+    char unknown0[72];
+    int unknown72;
     float m_leapTimer;           // 76: ClimbLeapFallAdvance
     int unknown80;
     int m_isClimbing;            // 84: CommonClimbSetup, ClimbExit
@@ -307,6 +440,8 @@ class CPlayerObject : public CActor {
 public:
     enum ePlayerAction { kNoAction };
     enum PlayerPowerupType { kGlidePowerup };
+
+    CPlayerObject(const char* name, const char* className, const char* geometryFileName);
 
     virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // 1: fn_80193190
     virtual void Update(float);  // 2
@@ -393,6 +528,7 @@ public:
     void GrabPole(CActor*);
     vector3 PositionBetweenHandsOnPole() const;
     int AttemptCliffGrab();
+    void HandleFlyModeJustStarted(float, float);
     int PlayerFacingWall(const vector3&, const float&) const;
     void BeginPushing(const CCollision&, CActor*);
     float WallJumpFacing(vector3) const;
@@ -489,7 +625,7 @@ public:
     void TurnPlayerByRadians(float);
     const PlayerModeDataStruct* GetModeData(eMascotAIMode) const;
     void SetModeData(const PlayerModeDataStruct*);
-    void* SetStepping(int, float, float);
+    void SetStepping(int, float, float);
     int ShouldBeginGliding();
     int SurfaceIsWall(vector3) const;
     int DetermineCurrentWalkMode() const;
@@ -532,7 +668,14 @@ public:
     float GetVelocityOverrideRemaining() const;
     int AttemptToHandleMightyGauntlets();
     void InitializeInventory();
-    void HandleFirstPersonToggle();
+    void HandleFirstPersonToggle(float, float);
+    // Handlers of the buttons (table s_actions)
+    void fn_80196814(float, float);
+    void fn_801968CC(float, float);
+    void fn_801968D4(float, float);
+    void fn_801979BC(float, float);
+    void fn_80196948(float, float);
+    void fn_8019696C(float, float);
     void FirstPersonOff();
     void BattleCamOn();
     void NoHeightTuningOnJump();
@@ -541,6 +684,8 @@ public:
     int LivesLeft();
     void SetLivesLeft(int);
     void EndAttack();
+    void AddNoise(float noise);
+    void OrientPlayerOnCliff();
     void CalculateGlidingVelocity(float time);
     int JinxCanStandHere();
 
@@ -653,6 +798,7 @@ public:
     static void FirstPersonWaterExit(CActor&);
     static void FlyExit(CActor&);
     static void JumpSetup(CActor&);
+    static void JumpExit(CActor&);
     static void DoubleJumpSetup(CActor&);
     static void FallSetup(CActor&);
     static void FallExit(CActor&);
@@ -840,12 +986,12 @@ public:
     CActor* m_miniGameAI;                    // 648: GetMiniGameAI
     int unknown652;
     CPlayerParameters m_parameters;          // 656
-    char unknown1328[36];                    // 1328: the button handlers: a CJoystickHandler
+    CPlayerActions unknown1328;                   // 1328: the button handlers: a CJoystickHandler
     int m_joystickNumber[2];                 // 1364: CJoystick
     int unknown1372[2];
     int unknown1380;
-    char unknown1384[16];                    // 1384: a vector of button handlers
-    ActorRef m_target;                       // 1400: ActivateAutoTargetSystem
+    int unknown1384[4];                      // 1384
+    SafeActor m_target;                       // 1400: ActivateAutoTargetSystem
     int m_furyEnds;                          // 1412: FuryAttackAdvance
     float m_furyTimer;                       // 1416: FuryAttackAdvance
     int m_furyHand;                          // 1420: FuryAttackAdvance: 1 or 2
@@ -869,13 +1015,13 @@ public:
     int unknown1980;
     int unknown1984;
     int unknown1988;
-    int m_recentAttacks[8];                  // 1992: CRecentPlayerAttacks
-    int m_recentVictims[8];                  // 2024: CRecentVictims
+    CRecentPlayerAttacks m_recentAttacks;                  // 1992: CRecentPlayerAttacks
+    CRecentVictims m_recentVictims;                  // 2024: CRecentVictims
     vector3 m_velocityOverride;              // 2056: SetVelocityOverride
     float m_velocityOverrideTime;            // 2068: SetVelocityOverride
     int m_velocityOverrideKind;              // 2072: SetVelocityOverride
     float m_velocityOverrideDeceleration;    // 2076: SetVelocityOverride
-    const char* m_entrance;                  // 2080: an x_std::string
+    CNameString m_entrance;                  // 2080: an x_std::string
     float unknown2084;
     float m_drowningTimer;                   // 2088: SetDrowningTimer
     float m_drowningRate;                    // 2092: PauseDrowningTimer: 0 or 1
@@ -890,7 +1036,7 @@ public:
     int unknown2128;
     int unknown2132;
     vector3 unknown2136;
-    ActorRef m_camera;                       // 2148: GetJinxedCamera
+    SafeActor m_camera;                       // 2148: GetJinxedCamera
     vector3 m_trackingOffset;                // 2160: UpdateCameraTrackingPosition
     float m_lookAtOffset;                    // 2172: UpdateCameraTrackingYCoordinate
     float m_carryOffset;                     // 2176: UpdateCameraTrackingYCoordinate
@@ -944,27 +1090,27 @@ public:
     int unknown2624;
     float unknown2628;
     int unknown2632;
-    int m_pendingButtonPresses[4];           // 2636: a vector of PendingButtonPress
+    CPendingButtonPresses m_pendingButtonPresses;           // 2636: a vector of PendingButtonPress
     unsigned int m_allowedActions;           // 2652: CVexxConstraintLinkEvent
     float unknown2656;
     int m_movingHand;                        // 2660: ePlayerCurrentlyMovingHand; 2 for none
     int unknown2664;
     unsigned int unknown2668;
     int unknown2672;
-    int unknown2676;
+    float unknown2676;
     float unknown2680;
     float unknown2684;
-    int unknown2688[4];                      // 2688: a vector of actors
+    CActorPointers unknown2688;                      // 2688: a vector of actors
     CActor* m_pole;                          // 2704: GrabPole
     float unknown2708;
     vector3 unknown2712[3];
     float m_poleYaw;                         // 2748: ComputeRelativeToPoleYaw
     CActor* m_pushedActor;                   // 2752: BeginPushing
-    int m_inhibitors[5];                     // 2756: ContactWithInhibitor: a list of ActorRef
+    CSafeActors m_inhibitors;                     // 2756: ContactWithInhibitor: a list of ActorRef
     int m_wasInhibited;                      // 2776: ManageInhibitedState
     float m_inhibitorDecayTime;              // 2780: UpdateInhibitorBreakValue
     float m_inhibitorBreakValue;             // 2784: UpdateInhibitorBreakValue
-    ActorRef unknown2788;
+    SafeActor unknown2788;
     int unknown2800;
     int unknown2804;
     float unknown2808;
@@ -975,14 +1121,14 @@ public:
     int unknown2828;
     int unknown2832;
     int unknown2836;
-    int unknown2840[10];
+    CTargetFinder m_targetFinder;           // 2840: ActivateAutoTargetSystem
     float unknown2880;
-    ActorRef m_message;                      // 2884
+    SafeActor m_message;                      // 2884
     int m_groundHits;                        // 2896: HandleCollisionToActor
     CCollision m_footCollision;              // 2900: HandleCollisionToActor
     int m_touches;                           // 3004: HandleCollisionToActor
     int m_blockingTouches;                   // 3008: HandleCollisionToActor
-    int unknown3012[3];
+    float unknown3012[3];
     int unknown3024;
     float unknown3028;
     int unknown3032;
@@ -996,7 +1142,7 @@ public:
     float m_swimForce;                       // 3236: UpdateSwimForce
     float m_swimBobAngle;                    // 3240: AdvanceSwimBob
     int m_isDead;                            // 3244: HandleDeath
-    int unknown3248;
+    CGeometry* unknown3248;  // INFERRED: the geometry that waits while the other one of the two is in use
     float m_grabDelay;                       // 3252
     CCollision m_wall;                       // 3256
     int unknown3360;
@@ -1016,11 +1162,11 @@ public:
     int m_bodyIsTurning;                     // 3448: TurnBodyInFirstPersonMode
     float unknown3452;
     int m_firstPersonIsOff;                  // 3456: FirstPersonOff
-    int unknown3460[2];
+    float unknown3460[2];
     float m_crushTimer;                      // 3468: StartCrushResponse
-    ActorRef unknown3472;
+    SafeActor unknown3472;
     float unknown3484;
-    char m_gauntlets[128];                   // 3488: CVexxFireBallMode
+    CVexxFireBallMode m_gauntlets;                   // 3488: CVexxFireBallMode
     int unknown3616;
     CBoneOverride m_bones[4];                // 3620: InitializeBoneOverrides, HeadTrackCallBack: 0 is the head
     int unknown3764;
@@ -1028,9 +1174,10 @@ public:
     CInterestManager m_interests;            // 3832
     CPlayerClimb m_climb;                    // 3944
     CCollision unknown13768;
-    char unknown13872[432];
-    vector3 unknown14304;
-    vector3 unknown14316;
+    char unknown13872[144];
+    float unknown14016;
+    char unknown14020[284];
+    vector3 unknown14304[2];                 // INFERRED: the place of the body between the hands: wanted, and now
     int unknown14328[2];
     float unknown14336;
     CTwoActorGrip m_grip;                    // 14340: GrabLedge: also one ledge
@@ -1048,12 +1195,13 @@ public:
     vector3 unknown14444;
     float unknown14456;
     float unknown14460;
+    int unknown14464[4];
 };
 
 #ifdef TARGET_GC
 #define PLAYER_OFFSET(member, offset) \
     typedef char CPlayerObject_##member##_is_at_##offset[(unsigned int)&reinterpret_cast<CPlayerObject*>(0)->member == offset ? 1 : -1]
-typedef char CPlayerObject_has_14464_bytes[sizeof(CPlayerObject) == 14464 ? 1 : -1];
+typedef char CPlayerObject_has_14480_bytes[sizeof(CPlayerObject) == 14480 ? 1 : -1];
 PLAYER_OFFSET(m_parameters, 656);
 PLAYER_OFFSET(m_target, 1400);
 PLAYER_OFFSET(m_climbLeans, 1860);
