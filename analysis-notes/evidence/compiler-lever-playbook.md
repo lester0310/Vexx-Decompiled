@@ -2597,3 +2597,11 @@ test is in block 0, together with the parameter copies, nothing can be placed th
 - **Unread `int` in `.bss`:** a global `int` comes last; an object with an empty constructor keeps its place in the source.
 - **`lis rN,-32728` without a relocation in the retail object:** dtk did not find it. Add it under `add_relocations` in `config.yml`; do not search for a source form.
 - **The linker stops with code 99 and no message:** an undefined name. Compare `nm` of our object with the retail object and look for `U` names that `symbols.txt` knows under another name.
+- **Retail calls a small late function that our compiler expands:** define it as `extern "C" inline T retail_name(const CActor* self)` and only declare the method in the class. Callers of the method keep the call. Example: `HasPublicSettings` in `Actor.cpp`.
+- **Texts are written when the compiler reads the function, float constants when it writes the function.** The place of a text among the constants shows where a late `inline` function stood in the source. Example: `ChooseActorTypeName`.
+- **An inline method with a `static` object is written at once, before the static initializer:** put the object in a `static inline` helper that returns a reference. The method then keeps its late place. Example: `Black` for `CActor::Color`.
+- **`f12` and `f13` swapped with a label for 0:** only the literal `0.0f` gives retail's registers in `if (t > 0) t = max(0, t - time);`. Own the constants instead, with a table for those that nothing reads. A `const` array of the file
+  that is not `static` is written at its place in the source, before the constants of the late functions. This replaces a unit with data only. Example: `s_constants` in `Actor.cpp`.
+- **A constant of the static initializer gets a second place in `.rodata`:** declare `extern const float a __asm__("lbl_X")` for the readers and define the value under another C++ name with the same symbol, after the objects. An array of one value
+  also keeps the place, but changes the order of the instructions.
+- **One stack slot too few at a call with `const T* const&`:** give it a local `const T*`, not a `T*`; the conversion makes a temporary. The other way round it removes one. Example: `AddChannelConnection`.
