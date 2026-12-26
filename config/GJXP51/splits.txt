@@ -2037,6 +2037,15 @@ game/pickup_table.cpp:
 game/Region_table.cpp:
 	.data       start:0x802ACA28 end:0x802ADCE8
 
+game/ScreenFlash_table.cpp:
+	.data       start:0x802ADCE8 end:0x802AE000
+
+game/ScreenShake_table.cpp:
+	.data       start:0x802AE000 end:0x802AE318
+
+game/SpringManager_table.cpp:
+	.data       start:0x802AE318 end:0x802AE630
+
 game/WaterActor_table.cpp:
 	.data       start:0x802AECD0 end:0x802AEFE8
 
@@ -2123,6 +2132,9 @@ game/InventoryCounters_InventoryCounter_table.cpp:
 
 game/LetterBoxBars_table.cpp:
 	.data       start:0x802B3070 end:0x802B30B8
+
+game/LoadingScreen_table.cpp:
+	.data       start:0x802B30B8 end:0x802B33D0
 
 game/PowerBar_table.cpp:
 	.data       start:0x802B33D0 end:0x802B3418

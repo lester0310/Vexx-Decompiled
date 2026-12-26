@@ -15,6 +15,7 @@ struct CCameraView {
     ~CCameraView();  // __dt__4viewFv
     void SetViewport(int left, int top, int right, int bottom) __asm__("SetViewport__4viewiiii");
     void GetViewport(int& left, int& top, int& right, int& bottom) const __asm__("GetViewport__C4viewRiN31");
+    void SetZLimits(float nearZ, float farZ) __asm__("SetZLimits__4viewff");
     void Activate() const __asm__("ENG_SetActiveView__FRC4view");
 };
 

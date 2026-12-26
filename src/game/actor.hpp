@@ -489,7 +489,7 @@ public:
 
     // 40
     unsigned char m_renderOrder;         // 40: a change moves the actor in the render grid
-    unsigned char m_updateOrder;         // 41
+    signed char m_updateOrder;           // 41: CScreenShake sets -128
     unsigned short m_updateIndex;        // 42
     unsigned short m_renderIndex;        // 44
     unsigned char m_isActive;            // 46: SetActive
