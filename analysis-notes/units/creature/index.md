@@ -19,12 +19,14 @@
 **What:** `DensityOf` and `LeaveStun` get `__attribute__((section(".stripped")))` behind `MATCHING_BUILD`, and one stand-in, `UnreadProperties`, exists only with `MATCHING_BUILD`.
 The list `ReturnTasks` has its last 0 only without `MATCHING_BUILD`.
 
-1. **Levers tested.** All 256 functions are exact in every form below; only `.rodata` is not.
-   - Without the exception: 28 bytes are missing (0.0 at 0x80284308; 1.0 and 0.0 at 0x80284334; 16 bytes of 0 at 0x802843A8), so all later constants move and `main.dol` differs.
-   - Named constants (the usual lever): the compiler writes them before the constants of all late functions, so at the wrong place.
-   - Late functions as ordinary functions: then named constants could stand between them, but the static initializer 0x801CC948 is written last and not in the middle, as in retail.
-   - `static const` data that nothing uses: the compiler leaves it out. A `volatile` one goes to `.data`.
-   - With the exception: `.rodata` is identical, `main.dol` is identical.
+1. **Levers tested.** Each form was compiled; the numbers come from the compiled object.
+   - With the exception: 256/256, `.rodata` and `main.dol` identical.
+   - Both helpers as plain inline functions before the late ones, no stand-in: 256/256, but 28 bytes of `.rodata` are missing (0.0 at 0x80284308; 1.0 and 0.0 at
+     0x80284334; 16 bytes of 0 at 0x802843A8). All later constants move, so `main.dol` differs.
+   - Both helpers at their places without the attribute: the 12 bytes are there, but two functions too many are in `.text`; the 16 bytes are still missing.
+   - Named constants (the usual lever): written at offsets 0x11E8 and 0x11EC, before the constants of all late functions. Retail has them at 0x1200 and 0x122C.
+   - Late functions as ordinary functions: the static initializer 0x801CC948 is written at the end (0xC564) and not in the middle (0x9538), and 249 of 256 are exact.
+   - `static const` data that nothing uses, also with `volatile`: the compiler leaves it out.
    - `ReturnTasks` with its 0: the file has a `double`, so its section is padded to 8 bytes and ends at 0x80284430, but the next file starts at 0x80284428 or 0x8028442C. `main.dol` differs.
 2. **Earlier approvals.** `Particle` (2026-12-23): the same kind, `RenderParticle` and `DiffersFromOne`. `GC_Engine` (2026-12-22): stand-ins for stripped functions, like `UnreadProperties`. No earlier case has the 0 of a list.
 3. **What it does.** `DensityOf` gives the density of an actor, `LeaveStun` ends the stun of a creature. The game runs the expanded copies of both; only the unused separate copies are removed, as in the original.
