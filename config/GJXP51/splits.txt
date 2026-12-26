@@ -666,7 +666,7 @@ game/NavNode.cpp:
 game/BasePath.cpp:
 	.text       start:0x8007709C end:0x800796C4
 	.rodata     start:0x80260FB0 end:0x80261220
-	.data       start:0x802A4AE0 end:0x802A4AE4
+	.data       start:0x802A4AE0 end:0x802A4AE8
 
 game/PathNode.cpp:
 	.text       start:0x800796C4 end:0x80079CE0
@@ -1784,7 +1784,7 @@ game/MiniGameCameraBehavior.cpp:
 game/Mummy.cpp:
 	.text       start:0x801AE064 end:0x801B0C6C
 	.rodata     start:0x80281198 end:0x8028164C
-	.data       start:0x802A7BB0 end:0x802A7BD4
+	.data       start:0x802A7BB0 end:0x802A7BD8
 	.bss        start:0x8031EAC4 end:0x8031EADC
 
 game/Sumo.cpp:
