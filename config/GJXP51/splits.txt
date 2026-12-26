@@ -1995,6 +1995,12 @@ game/Whisper.cpp:
 	.data       start:0x802A7E10 end:0x802A7E20
 	.bss        start:0x8031ECC4 end:0x8031ECCC
 
+game/GameSettings_table.cpp:
+	.data       start:0x802A8378 end:0x802A8398
+
+game/History_table.cpp:
+	.data       start:0x802A8398 end:0x802A83C0
+
 game/LinkCause_table.cpp:
 	.data       start:0x802A8440 end:0x802A84A0
 
@@ -2015,6 +2021,24 @@ game/PredefinedLinkConditionals_table.cpp:
 
 game/PredefinedLinkEvents_table.cpp:
 	.data       start:0x802A8EB8 end:0x802A9C08
+
+game/AmbientVolumeManager_table.cpp:
+	.data       start:0x802A9C08 end:0x802A9C50
+
+game/Material_table.cpp:
+	.data       start:0x802A9C50 end:0x802A9C80
+
+game/MaterialManager_table.cpp:
+	.data       start:0x802A9C80 end:0x802A9DE8
+
+game/NavData_table.cpp:
+	.data       start:0x802A9DE8 end:0x802A9E10
+
+game/NavLink_table.cpp:
+	.data       start:0x802A9E10 end:0x802A9E58
+
+game/NavNode_table.cpp:
+	.data       start:0x802A9E58 end:0x802A9E70
 
 game/PathNode_table.cpp:
 	.data       start:0x802A9E90 end:0x802A9EB0
@@ -2039,6 +2063,12 @@ game/WaterWarpFullscreenEffect_table.cpp:
 
 game/Emit_table.cpp:
 	.data       start:0x802AA470 end:0x802AA530
+
+game/Particle_table.cpp:
+	.data       start:0x802AA530 end:0x802AA5E8
+
+game/ParticleSystem_table.cpp:
+	.data       start:0x802AA5E8 end:0x802AA608
 
 game/Font_table.cpp:
 	.data       start:0x802AAA88 end:0x802AAAA0
@@ -2108,6 +2138,9 @@ game/TimedDebugMessage_table.cpp:
 
 game/Fog_table.cpp:
 	.data       start:0x802B1528 end:0x802B1588
+
+game/EmitSimple_table.cpp:
+	.data       start:0x802B1588 end:0x802B1648
 
 game/ScreenSprite_table.cpp:
 	.data       start:0x802B16E8 end:0x802B1730
@@ -2222,6 +2255,12 @@ game/GameEvents_LinkEventToApplyJinxImpulse_table.cpp:
 
 game/GameEvents_LinkEventToApplyJinxAttackDamage_table.cpp:
 	.data       start:0x802B3E60 end:0x802B3E90
+
+game/GameMaterial_table.cpp:
+	.data       start:0x802B3E90 end:0x802B3EC0
+
+game/JinxedNavLink_table.cpp:
+	.data       start:0x802B3EC0 end:0x802B3F08
 
 game/ShardPickup_table.cpp:
 	.data       start:0x802B3F08 end:0x802B4220

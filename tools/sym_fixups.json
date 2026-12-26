@@ -2199,48 +2199,50 @@
    "__nwa__FUi"
   ],
   [
-   "__13CLightManager",
-   "__ct__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "Reset__13CLightManager",
-   "DefaultVolume__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "_._13CLightManager",
-   "__dt__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "SetPosition__13CLightManager",
-   "SetAmbientVolume__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "SetLights__13CLightManager",
-   "SetAmbientVolume__21CAmbientVolumeManagerFPCUiPC7vector4"
-  ],
-  [
-   "SetMeshType__13CLightManager",
-   "SetAmbientLight__21CAmbientVolumeManagerF9mesh_typePC7vector3"
-  ],
-  [
-   "Update__13CLightManager",
-   "UpdateAmbientVolume__21CAmbientVolumeManagerFP17AmbientVolumeInfoPC7vector3PC7vector3f"
-  ],
-  [
-   "GetLights__13CLightManager",
-   "InitVolume__21CAmbientVolumeManagerFv"
-  ],
-  [
-   "DefaultVolume__13CLightManageri",
-   "CAmbientVolumeManager::DefaultVolume"
-  ],
-  [
    "_._11CVolumeNode",
    "fn_80070C20"
   ],
   [
-   "_vt.13CLightManager",
-   "__vt__21CAmbientVolumeManager"
+   "DefaultVolume__21CAmbientVolumeManager",
+   "DefaultVolume__21CAmbientVolumeManagerFv"
+  ],
+  [
+   "DefaultVolume__21CAmbientVolumeManageri",
+   "CAmbientVolumeManager::DefaultVolume"
+  ],
+  [
+   "InitVolume__21CAmbientVolumeManager",
+   "InitVolume__21CAmbientVolumeManagerFv"
+  ],
+  [
+   "SetAmbientLight__21CAmbientVolumeManager9mesh_typePC7vector3",
+   "SetAmbientLight__21CAmbientVolumeManagerF9mesh_typePC7vector3"
+  ],
+  [
+   "SetAmbientVolume__21CAmbientVolumeManager",
+   "SetAmbientVolume__21CAmbientVolumeManagerFv"
+  ],
+  [
+   "SetAmbientVolume__21CAmbientVolumeManagerPCUiPC7vector4",
+   "SetAmbientVolume__21CAmbientVolumeManagerFPCUiPC7vector4"
+  ],
+  [
+   "UpdateAmbientVolume__21CAmbientVolumeManagerP17AmbientVolumeInfoPC7vector3T2f",
+   "UpdateAmbientVolume__21CAmbientVolumeManagerFP17AmbientVolumeInfoPC7vector3PC7vector3f"
+  ],
+  [
+   "_._21CAmbientVolumeManager",
+   "__dt__21CAmbientVolumeManagerFv"
+  ],
+  [
+   "__21CAmbientVolumeManager",
+   "__ct__21CAmbientVolumeManagerFv"
+  ],
+  [
+   "_vt.21CAmbientVolumeManager",
+   "__vt__21CAmbientVolumeManager",
+   "unit_vtable",
+   "AmbientVolumeManager_table.o"
   ]
  ],
  "Material.o": [
@@ -2265,14 +2267,6 @@
    "ParseProperty__9CMaterialFR15CTextFileParser"
   ],
   [
-   "Apply__9CMaterialR6CActorT1",
-   "Apply1__9CMaterialCFR6CActorR6CActor"
-  ],
-  [
-   "Apply2__9CMaterialRC6CActorR6CActor",
-   "Apply2__9CMaterialCFR6CActorR6CActor"
-  ],
-  [
    "__10CMaterials",
    "__ct__10CMaterialsFv"
   ],
@@ -2290,19 +2284,21 @@
   ],
   [
    "_vt.9CMaterial",
-   "__vt__9CMaterial"
-  ],
-  [
-   "__ct__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FRCQ25x_std22allocator_P9CMaterial_",
-   "__ct__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FRCQ25x_std22allocator<P9CMaterial>"
-  ],
-  [
-   "__dt__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__Fv",
-   "__dt__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>Fv"
+   "__vt__9CMaterial",
+   "unit_vtable",
+   "Material_table.o"
   ],
   [
    "pop_back__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__Fv",
    "pop_back__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>Fv"
+  ],
+  [
+   "Apply1__C9CMaterialRC6CActorR6CActor",
+   "Apply1__9CMaterialCFR6CActorR6CActor"
+  ],
+  [
+   "Apply2__C9CMaterialRC6CActorR6CActor",
+   "Apply2__9CMaterialCFR6CActorR6CActor"
   ]
  ],
  "SchizoRotation.o": [
@@ -5285,16 +5281,8 @@
  ],
  "EmitSimple.o": [
   [
-   "safe_safe_ptr_actor_dtor",
-   "_._t8safe_ptr1Z6CActor"
-  ],
-  [
    "_._11CEmitSimple",
    "__dt__11CEmitSimpleFv"
-  ],
-  [
-   "_vt.11CEmitSimple",
-   "_11CEmitSimple_virtual_table"
   ],
   [
    "effectItemsBegin",
@@ -5387,6 +5375,68 @@
   [
    "RenderSimples__11CEmitSimple",
    "RenderSimples__11CEmitSimpleFv"
+  ],
+  [
+   "_vt.11CEmitSimple",
+   "_11CEmitSimple_virtual_table",
+   "unit_vtable",
+   "EmitSimple_table.o"
+  ],
+  [
+   "CheckRemove__5CEmit",
+   "CheckRemove__5CEmitFv"
+  ],
+  [
+   "GetActorFromRoot__C5CEmit",
+   "GetActorFromRoot__5CEmitCFv"
+  ],
+  [
+   "Remove__5CEmit",
+   "Remove__5CEmitFv"
+  ],
+  [
+   "SetGameSpecificData__5CEmitUi",
+   "SetGameSpecificData__5CEmitFUi"
+  ],
+  [
+   "SetRenderDisabled__5CEmiti",
+   "SetRenderDisabled__5CEmitFi"
+  ],
+  [
+   "SetSounds__9CParticleP7CSounds",
+   "SetSounds__9CParticleFP7CSounds"
+  ],
+  [
+   "TellActorWeDied__5CEmit",
+   "CEmit::TellActorWeDied"
+  ],
+  [
+   "Validate__5CEmit",
+   "fn_8008DAFC"
+  ],
+  [
+   "DePro_GetTypeOfParticle__5CEmit",
+   "fn_8008DA74"
+  ],
+  [
+   "GetChildCount__5CEmit",
+   "GetChildCount__5CEmitCFv"
+  ],
+  [
+   "GetEmittedCount__5CEmit",
+   "GetEmittedCount__5CEmitCFv"
+  ],
+  [
+   "GetActor__5CEmit",
+   "fn_8008D974"
+  ],
+  [
+   "IsFollowingActor__5CEmit",
+   "IsFollowingActor__5CEmitCFv"
+  ],
+  [
+   "LoadSound__9CParticlePCvi",
+   "LoadSound__9CParticleFRC10CSoundInfoi"
   ]
  ],
  "DefraggingMemoryManager.o": [
@@ -12762,23 +12812,33 @@
   ],
   [
    "_vt.12CBaseTexture",
-   "__vt__12CBaseTexture"
+   "__vt__12CBaseTexture",
+   "unit_vtable",
+   "MaterialManager_table.o"
   ],
   [
    "_vt.20CRenderTargetTexture",
-   "__vt__20CRenderTargetTexture"
+   "__vt__20CRenderTargetTexture",
+   "unit_vtable",
+   "MaterialManager_table.o"
   ],
   [
    "_vt.16CBaseRenderStage",
-   "__vt__16CBaseRenderStage"
+   "__vt__16CBaseRenderStage",
+   "unit_vtable",
+   "MaterialManager_table.o"
   ],
   [
    "_vt.13CBaseMaterial",
-   "__vt__13CBaseMaterial"
+   "__vt__13CBaseMaterial",
+   "unit_vtable",
+   "MaterialManager_table.o"
   ],
   [
    "_vt.16CMaterialManager",
-   "__vt__16CMaterialManager"
+   "__vt__16CMaterialManager",
+   "unit_vtable",
+   "MaterialManager_table.o"
   ],
   [
    "__builtin_new",
@@ -12817,10 +12877,6 @@
    "CMaterialManager::LoadImageFile"
   ],
   [
-   "Load__16CMaterialManagerFR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typePQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__",
-   "Load__16CMaterialManagerFR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typePQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>"
-  ],
-  [
    "push_back__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRC26TResourceHandle_8x_bitmap_",
    "push_back__Q25x_std86vector<26TResourceHandle<8x_bitmap>,Q25x_std39allocator<26TResourceHandle<8x_bitmap>>>FRC26TResourceHandle<8x_bitmap>"
   ],
@@ -12849,20 +12905,12 @@
    "AddReference__27TResourceManager<8x_bitmap>FUi"
   ],
   [
-   "__dt__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___Fv",
-   "__dt__Q25x_std86vector<26TResourceHandle<8x_bitmap>,Q25x_std39allocator<26TResourceHandle<8x_bitmap>>>Fv"
-  ],
-  [
    "__ct__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRCQ25x_std39allocator_26TResourceHandle_8x_bitmap__",
    "__ct__Q25x_std86vector<26TResourceHandle<8x_bitmap>,Q25x_std39allocator<26TResourceHandle<8x_bitmap>>>FRCQ25x_std39allocator<26TResourceHandle<8x_bitmap>>"
   ],
   [
    "SetResourceCallback__27TResourceManager_8x_bitmap_F26TResourceHandle_8x_bitmap_PFPv_vPv",
    "SetResourceCallback__27TResourceManager<8x_bitmap>F26TResourceHandle<8x_bitmap>PFPv_vPv"
-  ],
-  [
-   "__dt__Q25x_std58vector_P11CBaseShader_Q25x_std25allocator_P11CBaseShader__Fv",
-   "__dt__Q25x_std58vector<P11CBaseShader,Q25x_std25allocator<P11CBaseShader>>Fv"
   ],
   [
    "resize__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__FUi15CDeferredClient",
@@ -12879,18 +12927,6 @@
   [
    "FindResource__27TResourceManager_8x_bitmap_CFPCc",
    "FindResource__27TResourceManager<8x_bitmap>CFPCc"
-  ],
-  [
-   "__dt__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__Fv",
-   "__dt__Q25x_std46vector<7matrix4,Q25x_std19allocator<7matrix4>>Fv"
-  ],
-  [
-   "__dt__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__Fv",
-   "__dt__Q25x_std64vector<15CDeferredClient,Q25x_std28allocator<15CDeferredClient>>Fv"
-  ],
-  [
-   "ENG_GetPageFlipCount",
-   "ENG_GetPageFlipCount__Fv"
   ],
   [
    "DeferredRender__16CMaterialManagerii",
@@ -12911,6 +12947,10 @@
   [
    "fill_PP16CBaseRenderStage_P16CBaseRenderStage___5x_stdFPP16CBaseRenderStagePP16CBaseRenderStageRCP16CBaseRenderStage",
    "fill<PP16CBaseRenderStage,P16CBaseRenderStage>__5x_stdFPP16CBaseRenderStagePP16CBaseRenderStageRCP16CBaseRenderStage"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
   ]
  ],
  "level_tail.o": [
@@ -13202,7 +13242,9 @@
   ],
   [
    "_vt.8CNavData",
-   "__vt__8CNavData"
+   "__vt__8CNavData",
+   "unit_vtable",
+   "NavData_table.o"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -13256,26 +13298,6 @@
    "CNavLink::SetType"
   ],
   [
-   "IsTwoWay__8CNavLink",
-   "IsTwoWay__8CNavLinkCFv"
-  ],
-  [
-   "IsNavigable__8CNavLink",
-   "IsNavigable__8CNavLinkCFv"
-  ],
-  [
-   "IsObstructedType__8CNavLink",
-   "IsObstructedType__8CNavLinkCFv"
-  ],
-  [
-   "IsNegotiated__8CNavLink",
-   "IsNegotiated__8CNavLinkCFv"
-  ],
-  [
-   "LastType__8CNavLink",
-   "LastType__8CNavLinkCFv"
-  ],
-  [
    "_._8CNavLink",
    "__dt__8CNavLinkFv"
   ],
@@ -13285,7 +13307,29 @@
   ],
   [
    "_vt.8CNavLink",
-   "__vt__8CNavLink"
+   "__vt__8CNavLink",
+   "unit_vtable",
+   "NavLink_table.o"
+  ],
+  [
+   "IsNavigable__C8CNavLink",
+   "IsNavigable__8CNavLinkCFv"
+  ],
+  [
+   "IsNegotiated__C8CNavLink",
+   "IsNegotiated__8CNavLinkCFv"
+  ],
+  [
+   "IsObstructedType__C8CNavLink",
+   "IsObstructedType__8CNavLinkCFv"
+  ],
+  [
+   "IsTwoWay__C8CNavLink",
+   "IsTwoWay__8CNavLinkCFv"
+  ],
+  [
+   "LastType__C8CNavLink",
+   "LastType__8CNavLinkCFv"
   ]
  ],
  "NavNode.o": [
@@ -13335,7 +13379,9 @@
   ],
   [
    "_vt.8CNavNode",
-   "__vt__8CNavNode"
+   "__vt__8CNavNode",
+   "unit_vtable",
+   "NavNode_table.o"
   ]
  ],
  "performance_groups.o": [
@@ -14005,7 +14051,9 @@
   ],
   [
    "_vt.8CHistory",
-   "__vt__8CHistory"
+   "__vt__8CHistory",
+   "unit_vtable",
+   "History_table.o"
   ],
   [
    "InitializeItemFlags__8CHistory",
@@ -14104,10 +14152,6 @@
    "__dt__Q25x_std7stringsFv"
   ],
   [
-   "__Q25x_std7stringsRCQ25x_std9allocator",
-   "__ct__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FRCQ25x_std27allocator<PQ25x_std6string>"
-  ],
-  [
    "__as__Q25x_std7stringsRCQ25x_std7strings",
    "__as__Q25x_std7stringsFRCQ25x_std7strings"
   ],
@@ -14140,28 +14184,12 @@
    "x_to_lower__Q25x_std6stringFv"
   ],
   [
-   "__ct__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__FRCQ25x_std21allocator_P8CHistory_",
-   "__ct__Q25x_std50vector<P8CHistory,Q25x_std21allocator<P8CHistory>>FRCQ25x_std21allocator<P8CHistory>"
-  ],
-  [
-   "__dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv",
-   "__dt__Q25x_std32vector<i,Q25x_std12allocator<i>>Fv"
-  ],
-  [
-   "__dt__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__Fv",
-   "__dt__Q25x_std50vector<P8CHistory,Q25x_std21allocator<P8CHistory>>Fv"
-  ],
-  [
    "__ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_",
    "__ct__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FRCQ25x_std27allocator<PQ25x_std6string>"
   ],
   [
-   "__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_",
-   "__ct__Q25x_std32vector<i,Q25x_std12allocator<i>>FRCQ25x_std12allocator<i>"
-  ],
-  [
-   "pop_back__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__Fv",
-   "pop_back__Q25x_std50vector<P8CHistory,Q25x_std21allocator<P8CHistory>>Fv"
+   "ItemId__C10CInventoryPCc",
+   "ItemId__10CInventoryCFPCc"
   ]
  ],
  "memory_hierarchy.o": [
@@ -17597,10 +17625,6 @@
    "SetSounds__9CParticleFP7CSounds"
   ],
   [
-   "_vt.9CParticle",
-   "_9CParticle_virtual_table"
-  ],
-  [
    "_._10MatrixList",
    "__dt__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>Fv"
   ],
@@ -17689,6 +17713,12 @@
   [
    "UpdateAlphaFadeOut__5CEmit",
    "UpdateAlphaFadeOut__5CEmitFv"
+  ],
+  [
+   "_vt.9CParticle",
+   "_9CParticle_virtual_table",
+   "unit_vtable",
+   "Particle_table.o"
   ]
  ],
  "PartDef.o": [
@@ -17854,7 +17884,9 @@
   ],
   [
    "_vt.15CParticleSystem",
-   "__vt__15CParticleSystem"
+   "__vt__15CParticleSystem",
+   "unit_vtable",
+   "ParticleSystem_table.o"
   ],
   [
    "effectItemsBegin",
@@ -78182,7 +78214,13 @@
   ],
   [
    "_vt.13CGameSettings",
-   "__vt__13CGameSettings"
+   "__vt__13CGameSettings",
+   "unit_vtable",
+   "GameSettings_table.o"
+  ],
+  [
+   "Value__C13CGameSettingsi",
+   "fn_80044B58"
   ]
  ],
  "HostInfo.o": [
@@ -82422,7 +82460,9 @@
   ],
   [
    "_vt.13CGameMaterial",
-   "__vt__13CGameMaterial"
+   "__vt__13CGameMaterial",
+   "unit_vtable",
+   "GameMaterial_table.o"
   ],
   [
    "__13CGameMaterialPCc",
@@ -82441,31 +82481,65 @@
    "ParseProperty__9CMaterialFR15CTextFileParser"
   ],
   [
-   "Apply2__13CGameMaterialRC6CActorR6CActor",
-   "Apply2__13CGameMaterialCFR6CActorR6CActor"
-  ],
-  [
    "AddNoise__13CPlayerObjectf",
    "CPlayerObject::AddNoise"
-  ],
-  [
-   "Apply2__9CMaterialRC6CActorR6CActor",
-   "Apply2__9CMaterialCFR6CActorR6CActor"
   ],
   [
    "_GLOBAL_.I.lbl_80276BB0",
    "fn_80164024",
    "ctor"
+  ],
+  [
+   "_._13CGameMaterial",
+   "__dt__13CGameMaterialFv"
+  ],
+  [
+   "Apply1__C9CMaterialRC6CActorR6CActor",
+   "Apply1__9CMaterialCFR6CActorR6CActor"
+  ],
+  [
+   "Apply2__C13CGameMaterialRC6CActorR6CActor",
+   "Apply2__13CGameMaterialCFR6CActorR6CActor"
+  ],
+  [
+   "Apply2__C9CMaterialRC6CActorR6CActor",
+   "Apply2__9CMaterialCFR6CActorR6CActor"
   ]
  ],
  "JinxedNavLink.o": [
   [
-   "LastType__14CJinxedNavLink",
+   "IsNavigable__C8CNavLink",
+   "IsNavigable__8CNavLinkCFv"
+  ],
+  [
+   "IsNegotiated__C8CNavLink",
+   "IsNegotiated__8CNavLinkCFv"
+  ],
+  [
+   "IsObstructedType__C8CNavLink",
+   "IsObstructedType__8CNavLinkCFv"
+  ],
+  [
+   "IsTwoWay__C12CGameNavLink",
+   "IsTwoWay__12CGameNavLinkCFv"
+  ],
+  [
+   "LastType__C12CGameNavLink",
    "LastType__12CGameNavLinkCFv"
   ],
   [
-   "IsTwoWay__14CJinxedNavLink",
-   "IsTwoWay__12CGameNavLinkCFv"
+   "ParseProperty__8CNavLinkR15CTextFileParser",
+   "ParseProperty__8CNavLinkFR15CTextFileParser"
+  ],
+  [
+   "_._12CGameNavLink",
+   "__dt__12CGameNavLinkFv"
+  ],
+  [
+   "_vt.12CGameNavLink",
+   "__vt__12CGameNavLink",
+   "unit_vtable",
+   "JinxedNavLink_table.o"
   ]
  ],
  "ShardPickup.o": [

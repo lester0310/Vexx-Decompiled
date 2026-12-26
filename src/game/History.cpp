@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - CHistoryItem, CHistory and CHistories: the numbered values that the game remembers
 // Range: 0x80045EFC - 0x80046F80. Owns .rodata 0x80259CF0-0x80259DFC and .data 0x802A4A50-0x802A4A60.
-#pragma interface
+#pragma implementation "history.hpp"
 #include "game/history_types.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -150,6 +150,8 @@ int Value__10CHistoriesFUi(CHistories* self, unsigned int id) {
 }
 }
 
+// Retail has no separate copy of this function
+#pragma interface "history_inlines"
 inline CHistory::CHistory(int count, const char* name, short number) : CInventory(count) {
     id = number;
     ClearHistory();
@@ -159,6 +161,7 @@ inline CHistory::CHistory(int count, const char* name, short number) : CInventor
     savedItems = 0;
     file = name;
 }
+#pragma interface
 
 extern "C" {
 // CHistories::AddByParsing: one history for each line of the file

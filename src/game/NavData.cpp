@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - CNavData: the navigation graph of a level and its A* path search
 // Address: 0x800756FC - 0x800769AC, 29 functions with the static initializer (0x800761D0, 0x80076980).
+#pragma implementation "nav_data.hpp"
 #include "game/materials_paths_types.hpp"
 #include "game/nav_types.hpp"
 

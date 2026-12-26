@@ -14,9 +14,15 @@ struct SimpleParticleChunk {
     int m_Count;                        // 4
     CSimpleParticle m_Particles[kSize]; // 8
 
-    CSimpleParticle* begin() { return m_Particles; }
-    CSimpleParticle* end() { return m_Particles + kSize; }
+    CSimpleParticle* begin();
+    CSimpleParticle* end();
 };
+
+// Retail has no separate copies of these functions
+#pragma interface "emit_simple_inlines"
+inline CSimpleParticle* SimpleParticleChunk::begin() { return m_Particles; }
+inline CSimpleParticle* SimpleParticleChunk::end() { return m_Particles + kSize; }
+#pragma interface
 
 class CEmitSimple : public CEmit {
 public:

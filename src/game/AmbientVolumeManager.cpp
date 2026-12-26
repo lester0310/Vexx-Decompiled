@@ -2,19 +2,20 @@
 // INFERRED: the file name, from the class.
 // Range: 0x800708D8 - 0x80070C98. Owns .rodata 0x802607C0 - 0x802607D0.
 
+#pragma implementation "ambient_volume_manager.hpp"
 #include "game/scene_materials_types.hpp"
 
 // 0x800708D8 (264 bytes)
-CLightManager::CLightManager()
+CAmbientVolumeManager::CAmbientVolumeManager()
     : isEnabled(1), unknown4(0.0f), ambient(0.0f, 0.0f, 0.0f), direction(0.0f, 0.0f, 0.0f), lightCount(0), scale(1.0f, 1.0f, 1.0f),
       id(0), volume(0), lower(0.0f, 0.0f, 0.0f), upper(0.0f, 0.0f, 0.0f),
       cellX(0.0f), cellY(0.0f), cellZ(0.0f), width(0), height(0), depth(0), updateTime(0),      lowerColor(0.0f, 0.0f, 0.0f, 0.0f), upperColor(0.0f, 0.0f, 0.0f, 0.0f), position(0.0f, 0.0f, 0.0f), unknown156(1), root(0) {
 }
 
-extern "C" int GetRawVoxel__FPC21CAmbientVolumeManagerPUiUiUiUi(CLightManager* self, int* data, int x, int y, int z);
+extern "C" int GetRawVoxel__FPC21CAmbientVolumeManagerPUiUiUiUi(CAmbientVolumeManager* self, int* data, int x, int y, int z);
 
 // 0x800709E0 (280 bytes)
-void CLightManager::Reset() {
+void CAmbientVolumeManager::DefaultVolume() {
     lower.x = 0.0f;
     lower.y = 0.0f;
     lower.z = 0.0f;
@@ -47,7 +48,7 @@ void CLightManager::Reset() {
 }
 
 // 0x80070AF8 (124 bytes)
-CLightManager::~CLightManager() {
+CAmbientVolumeManager::~CAmbientVolumeManager() {
     if (volume) {
         delete[] volume;
         volume = 0;
@@ -58,11 +59,11 @@ CLightManager::~CLightManager() {
     }
 }
 
-void CLightManager::SetPosition() {}
-void CLightManager::SetLights() {}
-void CLightManager::SetMeshType() {}
-void CLightManager::Update() {}
-int CLightManager::GetLights() { return 0; }
+void CAmbientVolumeManager::SetAmbientVolume() {}
+void CAmbientVolumeManager::SetAmbientVolume(const uint*, const vector4*) {}
+void CAmbientVolumeManager::SetAmbientLight(mesh_type, const vector3*) {}
+void CAmbientVolumeManager::UpdateAmbientVolume(AmbientVolumeInfo*, const vector3*, const vector3*, float) {}
+int CAmbientVolumeManager::InitVolume() { return 0; }
 
 // No code of the game reads these
 extern "C" {
@@ -87,15 +88,15 @@ extern const float lbl_8026082C = 0.0f;
 }
 
 // 0x80070B8C (108 bytes)
-void CLightManager::DefaultVolume(int volumeId) {
+void CAmbientVolumeManager::DefaultVolume(int volumeId) {
     if (volumeId == id)
-        Reset();
+        DefaultVolume();
     ambient.Set(0.1f, 0.1f, 0.1f);
     lightCount = 0;
 }
 
 // 0x80070BF8 (40 bytes)
-extern "C" int GetRawVoxel__FPC21CAmbientVolumeManagerPUiUiUiUi(CLightManager* self, int* data, int x, int y, int z) {
+extern "C" int GetRawVoxel__FPC21CAmbientVolumeManagerPUiUiUiUi(CAmbientVolumeManager* self, int* data, int x, int y, int z) {
     return data[z * (self->width * self->height) + y * self->width + x];
 }
 

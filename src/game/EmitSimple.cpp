@@ -2,6 +2,7 @@
 // INFERRED: the file name, from the class.
 // Range: 0x8012B0B4 - 0x8012BD28 (3188 bytes, 13 functions). Built with -mps-float. Owns .rodata
 // 0x8026F8D0-0x8026F958.
+#pragma implementation "emit_simple.hpp"
 #include "game/emit_simple.hpp"
 
 extern "C" {
@@ -22,12 +23,15 @@ static inline int Lives(const CSimpleParticle* particle) {
     return isAlive;
 }
 
+// Retail has no separate copy of this function
+#pragma interface "emit_simple_inlines"
 inline void CEmitSimple::Free(SimpleParticleChunk* chunk) {
     CSimpleParticle* particle = chunk->begin();
     CSimpleParticle* end = chunk->end();
     for (; particle < end; particle++) particle->~CSimpleParticle();
     m_pSystem->m_pMemory->DeleteBuffer(chunk);
 }
+#pragma interface
 
 // 0x8012B0B4 (284 bytes)
 CEmitSimple::~CEmitSimple() {
@@ -143,6 +147,8 @@ int CEmitSimple::FreeRandom(int wholeChunk) {
     return 0;
 }
 
+// Retail has no separate copy of this function
+#pragma interface "emit_simple_inlines"
 inline SimpleParticleChunk* CEmitSimple::NewChunk(int priority) {
     SimpleParticleChunk* chunk = static_cast<SimpleParticleChunk*>(m_pSystem->m_pMemory->NewBuffer());
     if (chunk == 0) {
@@ -157,6 +163,7 @@ inline SimpleParticleChunk* CEmitSimple::NewChunk(int priority) {
         new (reinterpret_cast<x_std_PlacementNewDummy*>(particle)) CSimpleParticle;
     return chunk;
 }
+#pragma interface
 
 // 0x8012B560 (328 bytes)
 // Gives the first free place, in a new chunk if all are full.

@@ -43,44 +43,8 @@ struct ItemDefaults {
     int& operator[](int index) const { return first[index]; }
 };
 
-class CHistory : public CInventory {
-public:
-    short id;                       // 20
-    x_std::string file;             // 24
-    x_std::strings names;           // 28
-    CInventory* flags;              // 44: a second set of values that holds the flags of each item
-    ItemDefaults defaults;          // 48
-    int savedItems;                 // 64
-
-    enum { kSave = 1, kPersistent = 2 };
-    CHistory(int count, const char* file, short id);
-    virtual ~CHistory();
-    virtual const char* ItemName(int item) const;
-    void ClearHistory();
-    void InitializeItemFlags();
-    void SetItemSaveFlag(int item);
-    void SetItemPersistentFlag(int item);
-    void SetItemDefaultValue(int item, int value);
-    bool IsItemSaved(int item) const {
-        if (flags && item) {
-            bool saved = false;
-            if (flags->Item(item).value & kSave)
-                saved = true;
-            return saved;
-        }
-        return false;
-    }
-    bool IsItemPersistent(int item) const {
-        if (flags && item)
-            return (flags->Item(item).value & kPersistent) != 0;
-        return false;
-    }
-    int ItemDefaultValue(int item) const {
-        if (item)
-            return defaults[item];
-        return 0;
-    }
-};
+#include "game/history.hpp"
+#pragma interface
 
 struct CHistoryItem {
     unsigned int id;                // history in the high half, item in the low half
