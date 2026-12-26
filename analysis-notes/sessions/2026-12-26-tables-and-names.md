@@ -25,6 +25,16 @@ The project owner is out and told this session to follow the coordinating sessio
 
 About 65 slots of method tables are left without a name, mostly copies of `TResourceManager`, `CPortal`, `CNavLink` and `CGame`. The way: compare each table with the one of the base class; the slot gives the method, the PS2 list the spelling.
 
-## In progress
+## State
 
-- `WaterMeshBaseResource.cpp` is done (two tables). Next: `WaterMeshResource.cpp` on `water_mesh.hpp` (0x802D1D80, 0x802D1F38), and `CWaterMesh` in `WaterActor.cpp`.
+`static_mesh_resource`, `WaterMeshBaseResource` and `WaterMeshResource` are done (two tables each).
+
+**Next: `DynamicMesh` (table 0x802D2178).** It must derive from the real `CDynamicMeshBase`. Measured on 2026-12-26: `enemies_world_combat_tail_types.hpp` has its own `vector3`, `CSkeleton`, `CSkinnedMeshResource`,
+`CMorphTargetsBase` and `x_std::allocator` (through `materials_textures_types.hpp`), and eight other files include it. Way:
+
+1. Move what only `DynamicMesh.cpp` and `MorphTargets.cpp` use (skin types, `MorphChannel`, `MorphWeightList`, `CDynamicMesh`, the resource) out of that header into one on `dynamic_mesh_base.hpp`. `MorphChannel` is
+   `Anim::CStreamData`, `MorphWeightList` is `Morph::CMorphTable`.
+2. Then `CDynamicMesh : public CDynamicMeshBase` with `m_lights` (720), `m_clients` (984) and `m_offset` (988). `self->flags` is `m_options`, bit 4: the vertices are moved.
+3. Four functions contain approved assembly (`fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`): they only take `self->matrices`. Do not touch the assembly; `docs/asm-exceptions.md` has the exact counts.
+
+After it: `GC_MaterialManager` (4 tables) and `ps2_alpha_manager` (0x802D23C0), which stand on the same header; `x_memory` (4 units), `x_bitmap` with `x_init` (free again), `SampleManager`.

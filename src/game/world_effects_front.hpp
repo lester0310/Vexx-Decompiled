@@ -432,7 +432,6 @@ struct SceneActor : Argument0_fn_801F7768_140Base {
 extern "C" {
 extern Data_lbl_802D1710 __vt__18CSnapshotEffectPS2;
 extern Data_lbl_802D1790 __vt__28CSuckHoleFullscreenEffectPS2;
-extern Data_lbl_802D1D80 __vt__10CWaterMesh;
 extern Data_lbl_8030AA38 lbl_8030AA38;
 extern Data_lbl_8031ED54 lbl_8031ED54;
 extern Data_lbl_8031ED60 lbl_8031ED60;
@@ -469,8 +468,6 @@ void fn_801FB040();
 int __ct__10CWaterMeshFv(void*);
 void fn_801FEF00(Enemy*, Local8_fn_80200B18*, int, int);
 int __ct__12CDynamicMeshFP13CMeshResource(void*, Argument0_fn_801F7B18*);
-void __dt__14CWaterMeshBaseFv(Argument0_fn_801FBD8C*, int);
-void Destroy__22CWaterMeshBaseResourceFv(int);
 void __ct__15CSnapshotEffectFP8x_bitmap(Argument0_fn_801F4698*, int);
 void __dt__15CSnapshotEffectFv(Argument0_fn_801F46D4*, int);
 void x_printf__FPCce(const char*, ...);
@@ -1220,7 +1217,6 @@ struct RibbonBatches {
 
 extern "C" {
 extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
-extern Data_lbl_802D1F38 __vt__18CWaterMeshResource;
 void* x_memset__FPvii(void*, int, int);
 void __builtin_vec_delete(void*);
 void __builtin_delete(void*);
@@ -1404,13 +1400,6 @@ void fn_801F856C(MeshNode*, int);
 void fn_801FA4E4(MeshBucket*);
 void fn_801FA51C(MeshSubset*);
 void fn_801FA53C(MeshNode*);
-int __ct__14CWaterMeshBaseFv(void*);
-int __ct__22CWaterMeshBaseResourceFP3IffP14CWaterMeshBase(void*, int, void*, int);
-int __ct__22CWaterMeshBaseResourceFP14CWaterMeshBase(void*, void*);
-void __dt__22CWaterMeshBaseResourceFv(void*, int);
-WaterResource* __ct__18CWaterMeshResourceFP3IffP10CWaterMeshSc(WaterResource*, int, void*, int);
-WaterResource* __ct__18CWaterMeshResourceFP10CWaterMesh(WaterResource*, void*);
-void Load__18CWaterMeshResourceFP3IffSc(WaterResource*, int, int);
 int vsprintf(char*, const char*, struct PlatformVaState*);
 void OSReport(const char*, ...);
 void OSPanic(const char*, int, const char*, ...);

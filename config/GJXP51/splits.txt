@@ -2095,6 +2095,7 @@ game/SwooshRender.cpp:
 game/WaterMeshResource.cpp:
 	.text       start:0x801FB080 end:0x801FC040
 	.rodata     start:0x80288AA0 end:0x80288BA0
+	.data       start:0x802D1D80 end:0x802D1FC0
 
 game/platform_messages.cpp:
 	.text       start:0x801FC040 end:0x801FC1FC

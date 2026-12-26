@@ -31,7 +31,7 @@ public:
     int m_material;                 // 0: -1 for none
     int m_references;               // 4
     CWaterMeshBase* m_mesh;         // 8: that is drawn now
-    short* m_rows;                  // 12: the first vertex of each row
+    unsigned short* m_rows;         // 12: the first vertex of each row
     unsigned int m_renderCount;     // 16
     int m_count;                    // 20
     vector3* m_vertices;            // 24
