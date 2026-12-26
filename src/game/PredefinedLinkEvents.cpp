@@ -723,7 +723,7 @@ struct SoundSwitch {
 
 extern SoundSwitch SubsystemControl__13DebugSettings;
 
-void fn_80080DC0(CSounds* sounds);                                          // stops every sound
+void RemoveAllSounds__7CSoundsFv(CSounds* sounds);                                          // stops every sound
 
 void fn_802256C0(CActor**);                                              // CActorTree::CDeepIterator::operator++
 
@@ -781,10 +781,10 @@ void CLinkEventToPlaySound::Apply(CActor*, CActor*, CActor* target) const {
         if (target->m_level) {
             for (LinkActorIterator it(target->m_level); it.HasMore(); ++it) {
                 if (it.actor->m_sounds.Get())
-                    fn_80080DC0(it.actor->m_sounds.Get());
+                    RemoveAllSounds__7CSoundsFv(it.actor->m_sounds.Get());
             }
             if (target->m_level->m_sounds)
-                fn_80080DC0(target->m_level->m_sounds);
+                RemoveAllSounds__7CSoundsFv(target->m_level->m_sounds);
         }
     }
     switch (m_owner) {
@@ -958,10 +958,10 @@ void CLinkEventToPlaySound::Apply(CParticle* particle) const {
         if (particle->Level()) {
             for (LinkActorIterator it(particle->Level()); it.HasMore(); ++it) {
                 if (it.actor->m_sounds.Get())
-                    fn_80080DC0(it.actor->m_sounds.Get());
+                    RemoveAllSounds__7CSoundsFv(it.actor->m_sounds.Get());
             }
             if (particle->Level()->m_sounds)
-                fn_80080DC0(particle->Level()->m_sounds);
+                RemoveAllSounds__7CSoundsFv(particle->Level()->m_sounds);
         }
     }
     switch (m_owner) {

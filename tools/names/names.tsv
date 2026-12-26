@@ -1763,12 +1763,14 @@ address	name	evidence	confidence	date	note
 0x80080BC0	SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 4 callees, 3 of 3 callers, 55% of 20 constants
 0x80080D24	__ct__7CSoundsFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 4 callers
 0x80080D74	__dt__7CSoundsFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callers
+0x80080DC0	RemoveAllSounds__7CSoundsFv	INFERRED	medium	2026-12-26	stops and frees every sound; the destructor calls it
 0x80080E28	PlayASound__7CSoundsFRC10CSoundInfoP6CLevel	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers
 0x80080EB4	PlayASound__7CSoundsFiP6CLevel	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 1 of 1 callers
 0x80080F40	SetMaterialType__7CSoundsFPUiUi	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
 0x80080F98	SetMaterialType__7CSoundsFRC10CSoundInfoUi	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers
 0x80081010	SetMaterialType__7CSoundsFiUi	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers
 0x80081088	GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsFUiRiRi	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 100% of 8 constants
+0x80081104	FindLoadedSound__7CSoundsCFi	INFERRED	low	2026-12-26	gives the sound of a slot, or 0
 0x80081148	FindSound__7CSoundsFPUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x80081184	FindSound__7CSoundsFRC10CSoundInfo	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers, 25% of 4 constants
 0x800811C4	FindSound__7CSoundsFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers, 66% of 3 constants
@@ -1802,6 +1804,7 @@ address	name	evidence	confidence	date	note
 0x80082190	SetSoundDistance__7CSoundsFRC10CSoundInfoii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 3 of 3 callers, 0% of 3 constants
 0x80082228	SetSoundDistance__7CSoundsFiii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 2 of 2 callers
 0x800822A8	SetSoundDistance__7CSoundsFPQ27CSounds10CSoundListii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 66% of 3 constants
+0x800822C8	FreeStoppedSound__7CSoundsFPQ27CSounds10CSoundList	INFERRED	low	2026-12-26	frees a sound that the driver has finished, or marks it as stopped
 0x80082360	SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 1 of 1 callers
 0x80082434	TranslateEscapeSequences__7CTextIdFPc	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 77% of 22 constants
 0x800825F8	TranslateEscapeSequences__7CTextIdFRQ25x_std6string	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 5 of 5 callers, 70% of 20 constants
@@ -6466,10 +6469,12 @@ address	name	evidence	confidence	date	note
 0x802111F4	DoNextPosition__25CFreeFollowCameraBehaviorFf	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 13 of 13 callees, 1 of 1 callers, 11% of 117 constants
 0x80211BE8	AdjustMovementForOccludingGeometry__25CFreeFollowCameraBehaviorF7vector3	PS2	medium	2026-12-25	matcher (global), fair; code: 4 of 4 callees, 1 of 1 callers, 20% of 44 constants
 0x80211E08	UpdateLookatYBlend__25CFreeFollowCameraBehaviorFf	PS2	high	2026-12-25	matcher (caller), strong; code: 6 of 6 callees, 1 of 1 callers, 30% of 23 constants
+0x80212000	AverageNonAttenuatedActorsToFollow__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-26	PS2 list, between UpdateLookatYBlend and CalculateCurrentDefaultLookatPosition as here; averages the actors whose weight is not attenuated
 0x8021227C	CalculateCurrentDefaultLookatPosition__25CFreeFollowCameraBehaviorFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 8 of 8 callees, 1 of 1 callers, 15% of 33 constants
 0x8021256C	HandleCollisionToActor__25CFreeFollowCameraBehaviorFR6CActorR10CCollisionR18CCollisionResponse	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 33% of 33 constants
 0x802126EC	UpdateYawSpeed__25CFreeFollowCameraBehaviorFff	PS2	medium	2026-12-25	matcher (callee), fair; code: 6 of 6 callees, 1 of 1 callers, 43% of 37 constants
 0x80212A38	Update__25CFreeFollowCameraBehaviorFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 2 texts, 17 of 17 callees, 39% of 38 constants, size 2.6
+0x80213328	AdjustLookatToAvoidCameraFlip__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-26	PS2 list, directly after Update as here; keeps the look-at point in front of the camera
 0x802134AC	CalculateUserDesiredYOffset__25CFreeFollowCameraBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 28% of 14 constants
 0x80213590	CalculateDesiredPositionVectorRelativeToFocusActor__25CFreeFollowCameraBehaviorFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 7 of 7 callees, 1 of 1 callers, 17% of 56 constants
 0x80213E78	DesiredLookatMaintainingRelativeVector__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (order), strong; code: 4 of 4 callees, 33% of 12 constants
@@ -6487,8 +6492,15 @@ address	name	evidence	confidence	date	note
 0x80215314	TurnOn__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x80215364	DesiredYCoordinate__25CFreeFollowCameraBehaviorCFff	PS2	high	2026-12-25	slot 103 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x802153A0	Setup__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 50% of 6 constants
+0x802153F8	SetPosition__25CFreeFollowCameraBehaviorFRC7vector3	PS2	high	2026-12-26	PS2 list; passes its argument to CActor::SetPosition
 0x80215418	FocusActorLanded__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	PlayerLanded of the camera calls only this in both builds
+0x80215428	JustFinishedUserInducedSpin__25CFreeFollowCameraBehaviorCFv	PS2	high	2026-12-26	PS2 list; true when the last yaw speed is not 0 and the new one is 0
 0x80215458	SetDesiredYaw__25CFreeFollowCameraBehaviorFfUi	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
+0x80215500	UpdateUserRadius__25CFreeFollowCameraBehaviorFv	INFERRED	low	2026-12-26	blends the radius that the user adds
+0x8021553C	SetLookatYBlendOverride__25CFreeFollowCameraBehaviorFf	INFERRED	medium	2026-12-26	CJinxedCamera::SetFollowLookatYBlendOverride only calls it
+0x80215544	HandlePortalCrossed__25CFreeFollowCameraBehaviorFP7CPortalP6CActor	INFERRED	high	2026-12-26	method table of the class, slot 93, which is CActor::HandlePortalCrossed
+0x80215558	__nw__25CFreeFollowCameraBehaviorFUi	INFERRED	high	2026-12-26	allocates from the block pool of the class (1824 bytes)
+0x80215580	__dl__25CFreeFollowCameraBehaviorFPv	INFERRED	high	2026-12-26	gives the memory back to the block pool of the class; the destructor calls it
 0x80215604	GenerateLocalBasePoints__21CTerrainAvoidanceConeFv	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 40% of 42 constants
 0x80215CB8	BasePointsToWorldCoords__21CTerrainAvoidanceConeFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 3 of 3 callees, 1 of 1 callers, 36% of 58 constants
 0x80215F30	SideCasts__21CTerrainAvoidanceConeFR7vector3	PS2	high	2026-12-25	matcher (caller-order), strong; code: 4 of 4 callees, 1 of 1 callers, 52% of 95 constants

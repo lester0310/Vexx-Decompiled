@@ -2621,12 +2621,12 @@ void SuppressSounds__6CLevelFi(CLevel* level, int suppress) {
 // CLevel::StopSounds
 void fn_80050484(CLevel* level) {
     if (Exists(level->m_sounds))
-        fn_80080DC0(level->m_sounds);
+        RemoveAllSounds__7CSoundsFv(level->m_sounds);
     for (DeepIterator it(level->m_actors->First()); it.HasMore(); ++it) {
         CActor* actor = it.actor;
         CSounds* sounds = actor->sounds;
         if (sounds) {
-            fn_80080DC0(sounds);
+            RemoveAllSounds__7CSoundsFv(sounds);
             DeleteSounds__6CActorFv(actor);
         }
     }

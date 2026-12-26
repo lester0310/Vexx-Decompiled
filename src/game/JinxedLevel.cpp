@@ -171,7 +171,7 @@ void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short link, CActor*, const void
 void fn_801591F0(CWorldActor*, CLevel*);
 CActor* fn_8015936C(CWorldActor*);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
-void fn_80080DC0(void*);
+void RemoveAllSounds__7CSoundsFv(void*);
 void fn_80050268(CLevel*, int);  // CGame::MoveLevelToStandby
 void KillAllRumbles__16CGameControllersFv(CControllers*);
 int FindController__16CGameControllersFUi(CControllers*);
@@ -445,7 +445,7 @@ void fn_80157B64(CJinxedLevel* self, int, const char* fileName) {
         if (!FindLevelByFileName__5CGameCFPCc(game, fileName)) {
             struct PlayerFields { char unknown0[504]; void* unknown504; };
             if (Player__6CLevelCFi(self, 0) && reinterpret_cast<PlayerFields*>(Player__6CLevelCFi(self, 0))->unknown504)
-                fn_80080DC0(reinterpret_cast<PlayerFields*>(Player__6CLevelCFi(self, 0))->unknown504);
+                RemoveAllSounds__7CSoundsFv(reinterpret_cast<PlayerFields*>(Player__6CLevelCFi(self, 0))->unknown504);
             for (int i = 0; i < int(game->activeLevels.size()); ++i) {
                 CLevel* level = game->activeLevels[i];
                 if (CanMoveToStandby(level)) fn_80050268(level, 1);

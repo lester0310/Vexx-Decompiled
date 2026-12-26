@@ -837,6 +837,7 @@ extern const float lbl_802620BC = -1.0f;
 extern const char lbl_802620C0[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x80080DC0
+// Name INFERRED (not recovered): describes what the code does.
 void CSounds::RemoveAllSounds() {
     CSoundList* sound = m_sounds.begin();
     while (sound != m_sounds.end())
@@ -925,6 +926,7 @@ void CSounds::GetCollisionMaterialTypeAndModifierSoundIndex(unsigned int val, in
 }
 
 // 0x80081104
+// Name INFERRED (not recovered): describes what the code does.
 CSounds::CSoundList* CSounds::FindLoadedSound(int slot) const {
     CSoundList* ret = 0;
     CSoundList* it = FindSound(slot);
@@ -1297,6 +1299,7 @@ int CSounds::SetSoundDistance(CSoundList* it, int distance, int isLooped) {
 extern const float lbl_802620F4 = 0.0f;
 
 // 0x800822C8
+// Name INFERRED (not recovered): describes what the code does.
 void CSounds::FreeStoppedSound(CSoundList* sound) {
     AAA_OBJECTSTATUS status;
     AAA_GetAudioObjectStatus(sound->m_handle, &status);

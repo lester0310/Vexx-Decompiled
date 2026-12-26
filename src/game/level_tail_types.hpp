@@ -627,7 +627,7 @@ CActor* AddActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor* parent);
 void RemoveActor__6CLevelFP6CActor(CLevel*, CActor*);
 void Load__6CLevelFPCc(CLevel*, const char*);
 int LogWarning__5CGameFPCce(Game*, const char*, ...);
-void fn_80080DC0(CSounds*);                  // CSounds::StopAll
+void RemoveAllSounds__7CSoundsFv(CSounds*);                  // CSounds::StopAll
 void* __nw__19CGameClassAllocatorUi(unsigned int);
 void* __nw__FUi(unsigned int);
 void __builtin_delete(void*);
