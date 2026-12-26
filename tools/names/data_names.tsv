@@ -727,6 +727,7 @@ address	name	evidence	confidence	date	note
 0x802D1790	__vt__28CSuckHoleFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x802D17E0	__vt__29CWaterWarpFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 8 here, 8 there
 0x802D1830	__vt__10CPS2Portal	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 3 missing, 106 here, 102 there
+0x802D1B90	__vt__23CPS2PortalManagerHelper	PS2	high	2026-12-26	the constructor and the destructor of the class store it
 0x802D1BD0	__vt__11CStaticMesh	PS2	medium	2026-12-25	read: table with methods of its own class; 38 texts and functions the same, 3 missing, 47 here, 46 there
 0x802D1D58	__vt__19CStaticMeshResource	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 3 here, 2 there
 0x802D1D80	__vt__10CWaterMesh	PS2	medium	2026-12-25	read: table with methods of its own class; 42 texts and functions the same, 1 missing, 53 here, 52 there

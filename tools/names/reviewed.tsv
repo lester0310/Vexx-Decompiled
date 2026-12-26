@@ -341,3 +341,8 @@
 0x802B6C78	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
 0x80208F28	wrong spelling corrected, see names.tsv
 0x80208FE4	wrong spelling corrected, see names.tsv
+0x800E766C	wrong name corrected: one slot off, see names.tsv
+0x800E7670	wrong name corrected: one slot off, see names.tsv
+0x801F7654	wrong name corrected: one slot off, see names.tsv
+0x801F780C	wrong class corrected: the name belonged to the other helper
+0x800E7FCC	wrong class corrected: the name belonged to the other helper

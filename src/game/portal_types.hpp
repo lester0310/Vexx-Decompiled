@@ -158,7 +158,7 @@ struct CPortalManagerHelperBase {
 struct CPortalManagerHelper : CPortalManagerHelperBase {
     virtual ~CPortalManagerHelper();                            // 1
     virtual int PreRender(CCamera& camera);
-    virtual int PreRenderEnd();
+    virtual int PreRenderEnd(CCamera& camera);                  // 3
     virtual int Render(CCamera& camera);                        // 4
     virtual int PostPostRender(CCamera& camera);                // 5
     virtual CPortal* CreatePortalActor(const char* type, const char* name, const char* values);   // 6
@@ -242,6 +242,12 @@ void addTarget(Vector<ActorPtr>* targets, const ActorPtr& target) __asm__("push_
 
 class CPortal : public CActor {
 public:
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;        // 1
+    virtual void Update(float time);                                        // 2
+    virtual void HandleFingeredActor(CActor* other);                        // 15
+    virtual int ParseProperty(::CTextFileParser& parser);                   // 46
+    virtual void Setup();                                                   // 49
+    virtual void TurnOff();                                                 // 67
     virtual void PreProcess(const matrix4& matrix, unsigned char pass);     // 98
     virtual void V99(const matrix4& matrix, unsigned char pass);
     virtual void V100(CCamera& camera, unsigned char pass);

@@ -435,8 +435,6 @@ struct SceneActor : Argument0_fn_801F7768_140Base {
 extern "C" {
 extern Data_lbl_802D1710 __vt__18CSnapshotEffectPS2;
 extern Data_lbl_802D1790 __vt__28CSuckHoleFullscreenEffectPS2;
-extern Data_lbl_802D1830 __vt__10CPS2Portal;
-extern Data_lbl_802D1B90 lbl_802D1B90;
 extern Data_lbl_802D1BD0 __vt__11CStaticMesh;
 extern Data_lbl_802D1D58 __vt__19CStaticMeshResource;
 extern Data_lbl_802D1D80 __vt__10CWaterMesh;
@@ -1128,13 +1126,6 @@ struct Portals {
     SceneActor** begin() const { return first; }
     SceneActor** end() const { return last; }
     SceneActor*& operator[](int i) const { return first[i]; }
-};
-struct PortalRenderer {
-    int unknown0[2];
-    Portals* portals;
-    int manager;
-    int unknown16[31];
-    SceneActor* active;
 };
 
 // Chooses the cameras for which an effect is drawn.

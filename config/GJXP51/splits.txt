@@ -2050,6 +2050,7 @@ game/frame_store.cpp:
 game/portal_renderer.cpp:
 	.text       start:0x801F6E0C end:0x801F787C
 	.rodata     start:0x80288514 end:0x80288670
+	.data       start:0x802D1830 end:0x802D1BD0
 
 game/MeshLoader.cpp:
 	.text       start:0x801F787C end:0x801F7DBC

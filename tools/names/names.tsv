@@ -2638,8 +2638,8 @@ address	name	evidence	confidence	date	note
 0x800E7198	__ct__7CPortalFPCcPCcPCcP14CPortalManager	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 30% of 10 constants
 0x800E72C4	TurnOff__7CPortalFv	INFERRED	high	2026-12-26	slot 67 of the method table of the class, which is TurnOff of CActor
 0x800E7308	HandleFingeredActor__7CPortalFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 7 callees
-0x800E766C	PostProcess__7CPortalFUc	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
-0x800E7670	RigForCrossPortalActors__7CPortalFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800E766C	RigForCrossPortalActors__7CPortalFv	PS2	high	2026-12-26	slot 105 of the method table: the portal helper calls slot 105, draws the actors that cross the portal, and calls slot 106
+0x800E7670	UnRigForCrossPortalActors__7CPortalFv	PS2	high	2026-12-26	slot 106: the portal helper calls slot 105, draws the actors that cross the portal, and calls slot 106
 0x800E771C	CalculateRotationThroughPortal__7CPortalFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 10% of 10 constants
 0x800E7874	__ct__14CPortalManagerFP6CLevel	PS2	high	2026-12-25	source and matcher agree; code agrees: other texts, 1 of 1 callees, 66% of 3 constants
 0x800E78E4	__dt__14CPortalManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
@@ -2654,6 +2654,7 @@ address	name	evidence	confidence	date	note
 0x800E7D18	RenderCrossPortalActors__14CPortalManagerFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 3 of 3 callers, 33% of 3 constants
 0x800E7DD0	__ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel	PS2	high	2026-12-25	source and matcher agree; code unclear: 2 of 2 callees, 0% of 3 constants
 0x800E7E2C	__dt__20CPortalManagerHelperFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 57% of 7 constants
+0x800E7FCC	CreatePortalActor__20CPortalManagerHelperFPCcPCcPCc	PS2	high	2026-12-26	slot 6 of the table of the class; makes a CPortal
 0x800E8090	__ct__Q27CPortal21CAutomaticPortalStateFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x800E82EC	ParseProperty__5CPropFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 2 of 2 callees, 63% of 46 constants
 0x800E8790	__dt__5CPropFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
@@ -6318,10 +6319,11 @@ address	name	evidence	confidence	date	note
 0x801F5904	PostRender__29CWaterWarpFullscreenEffectPS2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x801F592C	Clear__29CWaterWarpFullscreenEffectPS2Fv	PS2	high	2026-12-26	slot 8 of the method table of the class; empty in both builds
 0x801F75A4	__dt__10CPS2PortalFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
-0x801F7654	RigForCrossPortalActors__10CPS2PortalFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801F7650	RigForCrossPortalActors__10CPS2PortalFv	PS2	high	2026-12-26	slot 105: the portal helper calls slot 105, draws the actors that cross the portal, and calls slot 106
+0x801F7654	UnRigForCrossPortalActors__10CPS2PortalFv	PS2	high	2026-12-26	slot 106: the portal helper calls slot 105, draws the actors that cross the portal, and calls slot 106
 0x801F7660	__ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 1 of 1 callers
 0x801F76AC	__dt__23CPS2PortalManagerHelperFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees
-0x801F780C	CreatePortalActor__20CPortalManagerHelperFPCcPCcPCc	PS2	high	2026-12-25	read: method of the helper, takes three strings and allocates a portal; the matcher took it for the constructor of CPS2Portal
+0x801F780C	CreatePortalActor__23CPS2PortalManagerHelperFPCcPCcPCc	PS2	high	2026-12-26	slot 6 of the table of the class; makes a CPS2Portal
 0x801F787C	LoadResource__11CMeshLoaderFP3IffiScPUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 texts, 5 of 7 callees, 1 of 1 callers, 23% of 38 constants
 0x801F7AA8	CreateWater__11CMeshLoaderFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers, 66% of 3 constants
 0x801F7AD8	Unload__11CMeshLoaderFP5CMesh	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers

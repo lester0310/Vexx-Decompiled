@@ -1323,8 +1323,8 @@ inline int fn_800E75C4(CPortal* self) {
 }
 
 inline int fn_800E7664(const CPortal* self) { return self->Snapshot; }
-inline void PostProcess__7CPortalFUc(CPortal*) {}
 inline void RigForCrossPortalActors__7CPortalFv(CPortal*) {}
+inline void UnRigForCrossPortalActors__7CPortalFv(CPortal*) {}
 
 inline int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
     int found = 0;
@@ -1399,10 +1399,10 @@ inline int fn_800E7994(CPortalManager* self, CCamera& camera) {
 
 inline void fn_800E7A5C(CPortalManager*) {}
 
-inline int fn_800E7A60(CPortalManager* self) {
+inline int fn_800E7A60(CPortalManager* self, CCamera& camera) {
     int result = 0;
     if (self->helper)
-        result = self->helper->PreRenderEnd();
+        result = self->helper->PreRenderEnd(camera);
     return result;
 }
 
@@ -1505,7 +1505,7 @@ inline int fn_800E7FB4(CPortalManagerHelper*) { return 0; }
 inline int fn_800E7FBC(CPortalManagerHelper*) { return 0; }
 inline int fn_800E7FC4(CPortalManagerHelper*) { return 0; }
 
-inline CPortal* fn_800E7FCC(CPortalManagerHelper* self, const char* type, const char* name, const char* values) {
+inline CPortal* CreatePortalActor__20CPortalManagerHelperFPCcPCcPCc(CPortalManagerHelper* self, const char* type, const char* name, const char* values) {
     return new CPortal(type, name, values, self->manager);
 }
 
