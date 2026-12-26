@@ -1,5 +1,5 @@
-// Vexx (GJXP51) - level focus, state flags, render list and level fragments
-// Range: 0x80052340 - 0x80052C50 (2320 bytes, 32 functions)
+// Vexx (GJXP51) - the last functions of Level.cpp: focus, state flags, render list
+// Range: 0x80052340 - 0x80052670 (816 bytes, 21 functions). The rest of the original file is scene_level_management_suite.cpp.
 
 struct CActor;
 struct ActorPtr {
@@ -79,42 +79,7 @@ struct Game {
     Loader* loader;
 };
 
-enum { FRAGMENT_EMPTY = 0, FRAGMENT_LOADING = 1, FRAGMENT_LOADED = 3 };
-
-struct Fragment {
-    CActor* actor;                   // 0
-    int word4, word8;
-    int state;                      // 12
-    int word16;
-    int updated;                    // 20
-    int rendered;                   // 24
-};
-
 struct StringHash { int value; };
-
-extern void* m_EmptyData__Q25x_std6string __asm__("m_EmptyData__Q25x_std6string");
-extern "C" void Delete__Q25x_std6stringFv(void*);
-extern "C" void __builtin_delete(void*);
-
-struct String {
-    void* data;
-    ~String() {
-        if (data != m_EmptyData__Q25x_std6string)
-            Delete__Q25x_std6stringFv(this);
-    }
-};
-struct FragmentName {
-    int word0;
-    String level;
-    String fragment;
-};
-struct FragmentNames {
-    int allocator;
-    FragmentName** first;
-    FragmentName** last;
-    FragmentName*& Back() { return *(last - 1); }
-    int Size() const { return last - first; }
-};
 
 extern "C" {
 extern Game* _g_Game;
@@ -127,19 +92,8 @@ void __as__11CStringHashFPCc(StringHash*, const char*);
 CActor** fn_802262E4(CActor** first, CActor** last, CActor* const* value);
 void push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(ActorList*, CActor* const*);
 void fn_80050530(int, int);
-int ResourcesAreLoaded__6CActorCFv(const CActor*);
-void SetNeverUpdates__6CActorFi(CActor*, int);
-void SetRendered__6CActorFi(CActor*, int);
-void UnloadGeometry__6CActorFv(CActor*);
-void UnloadActorResources__FP6CActor(CActor*);
-void __ct__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FRCQ25x_std28allocator_P14CLevelFragment_(FragmentNames*, const char*);
-void reserve__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUi(FragmentNames*, int);
-void fn_8022695C(FragmentNames*);
-void fn_80226388(FragmentNames*, int);
 
 int ResourcesHaveBeenLoaded__6CLevelCFv(const CLevel*);
-int ActorResourcesLoaded__FP6CActor(const CActor*);
-void LoadActorResources__FP6CActor(CActor*);
 
 static inline void sendEvent(const ActorPtr& to, int event, int sender, const int& data) {
     __rf__17safe_ptrCFv(&to)->HandleEvent(event, sender, &data);
@@ -232,117 +186,4 @@ void fn_80052638() {}
 void fn_8005263C(CLevel* self, int value) { self->unknown824 = value; }
 
 void fn_80052644() { fn_80050530(1, 65535); }
-
-static inline int allLoaded(const CActor* actor) {
-    if (ResourcesAreLoaded__6CActorCFv(actor)) {
-        for (const CActor* child = actor->FirstChild(); child; child = child->next)
-            if (!ActorResourcesLoaded__FP6CActor(child))
-                return 0;
-        return 1;
-    }
-    return 0;
-}
-static inline void loadAll(CActor* actor) {
-    if (actor->resources)
-        actor->LoadResources(actor->resources->id, 0);
-    for (CActor* child = actor->FirstChild(); child; child = child->next)
-        LoadActorResources__FP6CActor(child);
-}
-
-// 0x80052670: switch the fragment on once its actor's resources are in memory
-void Update__14CLevelFragmentFv(Fragment* self) {
-    if (self->state == FRAGMENT_LOADING && !_g_Game->loader->busy && allLoaded(self->actor)) {
-        self->state = FRAGMENT_LOADED;
-        SetNeverUpdates__6CActorFi(self->actor, self->updated == 0);
-        SetRendered__6CActorFi(self->actor, self->rendered);
-    }
-}
-
-static inline void startLoading(Fragment* self) {
-    if (self->state != FRAGMENT_LOADING && self->state != FRAGMENT_LOADED) {
-        loadAll(self->actor);
-        self->state = FRAGMENT_LOADING;
-    }
-}
-
-void SetRendered__14CLevelFragmentFi(Fragment* self, int rendered) {
-    CActor* actor = self->actor;
-    self->rendered = rendered;
-    if (actor) {
-        if (rendered) {
-            int loaded = self->state == FRAGMENT_LOADED;
-            if (loaded) {
-                SetRendered__6CActorFi(actor, rendered);
-            } else if (self->state != FRAGMENT_LOADING && !loaded) {
-                loadAll(actor);
-                self->state = FRAGMENT_LOADING;
-            }
-        } else {
-            SetRendered__6CActorFi(actor, 0);
-        }
-    }
-}
-
-void SetUpdated__14CLevelFragmentFi(Fragment* self, int updated) {
-    CActor* actor = self->actor;
-    self->updated = updated;
-    if (actor) {
-        if (updated) {
-            int loaded = self->state == FRAGMENT_LOADED;
-            if (loaded) {
-                SetNeverUpdates__6CActorFi(actor, 0);
-            } else if (self->state != FRAGMENT_LOADING && !loaded) {
-                loadAll(actor);
-                self->state = FRAGMENT_LOADING;
-            }
-        } else {
-            SetNeverUpdates__6CActorFi(actor, 1);
-        }
-    }
-}
-
-void SetActor__14CLevelFragmentFP6CActor(Fragment* self, CActor* actor) { self->actor = actor; }
-
-void LoadActorResources__FP6CActor(CActor* actor) { loadAll(actor); }
-
-int ActorResourcesLoaded__FP6CActor(const CActor* actor) { return allLoaded(actor); }
-
-void fn_80052A14(Fragment* self) { startLoading(self); }
-
-// 0x80052AB8: switch the fragment off and free its actor's resources
-void Unload__14CLevelFragmentFv(Fragment* self) {
-    if (self->state == FRAGMENT_LOADING) {
-        self->word16 = 0;
-    } else {
-    SetNeverUpdates__6CActorFi(self->actor, 1);
-    SetRendered__6CActorFi(self->actor, 0);
-    CActor* actor = self->actor;
-    UnloadGeometry__6CActorFv(actor);
-    for (CActor* child = actor->FirstChild(); child; child = child->next)
-        UnloadActorResources__FP6CActor(child);
-    self->state = FRAGMENT_EMPTY;
-    self->word16 = 0;
-    self->updated = 0;
-    self->rendered = 0;
-    }
-}
-
-FragmentNames* __ct__15CLevelFragmentsFv(FragmentNames* self) {
-    char allocator;
-    __ct__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FRCQ25x_std28allocator_P14CLevelFragment_(self, &allocator);
-    reserve__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUi(self, 10);
-    return self;
-}
-
-void __dt__15CLevelFragmentsFv(FragmentNames* self, int flags) {
-    if (self->last > self->first) {
-        do {
-            delete self->Back();
-            fn_8022695C(self);
-        } while (self->last > self->first);
-    }
-    fn_80226388(self, 2);
-    if (flags & 1)
-        __builtin_delete(self);
-}
 }

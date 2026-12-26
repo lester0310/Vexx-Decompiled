@@ -23,9 +23,9 @@ pickup (name not known)	none		0x800e24d8	0x800e25e4	1	4	rename	?	pickup.cpp
 GameControllers.cpp	class	0x27dcc0	0x80044618	0x80044a4c	1	17	done	1 needs	GameControllers.cpp
 TreeFileManager.cpp	class	0x27e350	0x80044a4c	0x80126bec	2	35	split first	1 either, 1 needs	save_files_front.cpp tree_file.cpp
 History.cpp	read	0x281260	0x80045efc	0x80046f80	1	24	done	1 needs	History.cpp
-Level.cpp	PS2	0x2830a0	0x80046f80	0x80052340	2	150	join	2 needs	scene_level_management_suite.cpp level_tail.cpp
+Level.cpp	PS2	0x2830a0	0x80046f80	0x80052670	3	172	join	2 needs	scene_level_management_suite.cpp level_tail.cpp level_inline_functions.cpp
 actor tree (name not known)	none	0x2828b0	0x80126bec	0x80127114	1	11	rename	?	actor_tree.cpp
-LevelFragments.cpp	read	0x2918c0	0x80052340	0x80052fe8	2	41	split first	1 either, 1 needs	level_fragments_suite.cpp level_fragments.cpp
+LevelFragments.cpp	read	0x2918c0	0x80052670	0x80052fe8	1	19	done	1 needs	LevelFragments.cpp
 ParticleContainer.cpp	class	0x292a10	0x80052fe8	0x80053c28	1	9	done	1 other compiler	ParticleContainer.cpp
 PreCacheManager.cpp	class	0x293770	0x80053c28	0x80056184	1	22	done	1 needs	PreCacheManager.cpp
 Link.cpp	PS2	0x298940	0x80056184	0x80057438	1	13	split first	1 needs	link.cpp

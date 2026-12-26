@@ -65,6 +65,9 @@ typedef CActor* (*ActorMaker)();
 
 // The part that comes from the level file
 struct CLevelProperties {
+    CLevelProperties();
+    int ParseProperty(CTextFileParser& parser);
+
     vector3 m_gravity;                  // 0
     float m_friction;                   // 12
     float m_elasticity;                 // 16
@@ -75,7 +78,7 @@ struct CLevelProperties {
     int unknown36, unknown40;
     const char* m_performanceIndex;     // 44: an x_std::string, the file name for CPerformanceGroups::LoadIndex
     CFog m_fog;                         // 48
-    float unknown100, unknown104;
+    float unknown100, unknown104;           // 100: properties "c_a" and "c_b"
     int m_particleLimit;                // 108
     int m_swooshLimit;                  // 112
 };

@@ -4,6 +4,9 @@
 // Class and function names are from the PS2 build. INFERRED: the names of the fields.
 class CFog {
 public:
+    CFog() __asm__("__ct__4CFogFv");
+    int ParseProperty(class CTextFileParser& parser);
+
     unsigned int m_flags;           // 0
     float m_thickness;              // 4
     float m_nearest;                // 8

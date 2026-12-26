@@ -554,12 +554,13 @@ game/scene_level_management_suite.cpp:
 game/level_tail.cpp:
 	.text       start:0x80050620 end:0x80052340
 
-game/level_fragments_suite.cpp:
-	.text       start:0x80052340 end:0x80052C50
+game/level_inline_functions.cpp:
+	.text       start:0x80052340 end:0x80052670
 
-game/level_fragments.cpp:
-	.text       start:0x80052C50 end:0x80052FE8
-	.rodata     start:0x8025A6E8 end:0x8025A6F4
+game/LevelFragments.cpp:
+	.text       start:0x80052670 end:0x80052FE8
+	.rodata     start:0x8025A530 end:0x8025A6F4
+	.bss        start:0x803078D0 end:0x803078D4
 
 game/ParticleContainer.cpp:
 	.text       start:0x80052FE8 end:0x80053C28
