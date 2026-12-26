@@ -85,7 +85,6 @@ static inline int NormalizeWith(vector3& v) {
 extern "C" {
 CPlayerLineMonitor* fn_801E5294(CPlayerLineMonitor*, const char* name, const char* className, const char* geometryFileName);
 
-CPlayerProximityMonitor* __ct__23CPlayerProximityMonitorFPCcPCcPCc(CPlayerProximityMonitor*, const char* name, const char* className, const char* geometryFileName);
 }
 
 #endif

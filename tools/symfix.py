@@ -174,14 +174,15 @@ def table_words(data: bytes, relocations, addresses):
     return words
 
 
-def redirect_table(obj: Path, source: str, target: str, own: bool = False):
+def redirect_table(obj: Path, source: str, target: str, own: bool = False, owned_data: bool = False):
     """Compare the method table `source` that the compiler made with the retail one, drop it and use `target`.
 
     The compiler puts each table in a section of its own, and the linker places these after all other data. No unit owns
     a part of that block in splits.txt, so the retail bytes stay in use.
 
     With `own` the unit has the table in splits.txt: the table stays, and its section becomes .data. The linker places
-    .gnu.linkonce.d after the .data of all objects, so without this the table would be at the end of the block."""
+    .gnu.linkonce.d after the .data of all objects, so without this the table would be at the end of the block.
+    `owned_data`: the .data that the object has is a table that this function gave to it before."""
     section = ".gnu.linkonce.d." + source
     elf = bytearray(obj.read_bytes())
     shoff, = struct.unpack_from(">I", elf, 0x20)
@@ -221,7 +222,7 @@ def redirect_table(obj: Path, source: str, target: str, own: bool = False):
         if ours != theirs:
             raise ValueError("%s differs from retail at word %d: 0x%08X, retail 0x%08X" % (source, i, ours, theirs))
     if own:
-        if ".data" in names:
+        if any(names[i] == ".data" and h[5] and not owned_data for i, h in enumerate(headers)):
             raise ValueError("a unit with other .data cannot own a method table yet")
         subprocess.run([str(OBJCOPY), "--rename-section", section + "=.data", "--globalize-symbol", source,
                         "--redefine-sym", "%s=%s" % (source, target), str(obj)], check=True)
@@ -295,10 +296,12 @@ def main() -> int:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
                 obj.unlink()  # ninja must not take the unchecked object as built
                 status = 1
+    owned = False
     for source, target, flag in (e for e in entries if {"vtable", "own_vtable"} & set(e[2:])):  # after the renames: the table names functions
         if status == 0:
             try:
-                redirect_table(obj, source, target, own=flag == "own_vtable")
+                redirect_table(obj, source, target, own=flag == "own_vtable", owned_data=owned)
+                owned = owned or flag == "own_vtable"
             except (ValueError, subprocess.CalledProcessError) as error:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
                 obj.unlink()  # ninja must not take the unchecked object as built

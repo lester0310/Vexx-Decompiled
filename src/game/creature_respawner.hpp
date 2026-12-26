@@ -6,6 +6,13 @@
 #include "game/creature_species.hpp"
 #include "game/screen_sprite.hpp"
 
+// An object that owns nothing: several files of actors have one. INFERRED: the name and the type
+struct __attribute__((aligned(8))) CEmptyOwner {
+    CEmptyOwner() : m_object(0) {}
+
+    void* m_object;
+};
+
 // Brings a creature back when the camera does not see its place any more.
 class CCreatureRespawner : public CActor {
 public:
@@ -72,28 +79,6 @@ public:
     float m_fraction;    // 620: 0 at the start, 1 at the end
     vector3 m_start;     // 624
     vector3 m_end;       // 636
-};
-
-// Tells a listener how near the player is.
-class CPlayerProximityMonitor : public CActor {
-public:
-    CPlayerProximityMonitor(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CPlayerProximityMonitor();
-    virtual void Update(float time);
-    virtual void HandleTriggeredLinkEvent(unsigned char event, CActor* other);
-    virtual int ParseProperty(CTextFileParser& parser);
-    virtual float Strength() const;
-    virtual void TurnOn();
-    virtual void TurnOff();
-
-    void ComputeScale();
-    void Init();
-
-    CActor* m_listener;       // 616
-    float m_minimumRadius;    // 620: property "MinRadius"
-    float m_nearness;         // 624: 1 inside the minimum radius, 0 outside the scale
-    int m_ignoresHeight;      // 628: property "IgnoreHeightDelta"
-    int m_isInverted;         // 632: property "Invert"
 };
 
 // Waits while a sound of another actor plays (table lbl_802CF898). INFERRED: the name; the PS2 build has no name for it.
