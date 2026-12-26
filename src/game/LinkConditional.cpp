@@ -2,6 +2,8 @@
 // Range: 0x800578E8 - 0x80058134. Owns .rodata 0x8025B79C-0x8025B964.
 #include "game/link_types.hpp"
 
+CTotalCount m_TotalCount__16CLinkConditional;  // CLinkConditional::m_TotalCount
+
 #pragma implementation
 #pragma interface
 // 0x80057E68 (84 bytes): __ct__16CLinkConditionalFv

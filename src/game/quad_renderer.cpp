@@ -3,6 +3,12 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// INFERRED: the name
+struct TexturePoint {
+    TexturePoint(float x_, float y_) : x(x_), y(y_) {}
+    float x, y;
+};
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_8028874C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -149,18 +155,10 @@ void fn_801F84D8() {
 extern const char lbl_802887D0[] = "Blocking on an async load for CRC=%x.\n";
 
 void fn_801F84DC(int argument0, int argument1, int argument2, int argument3, int argument4, int argument5) {
-    if (lbl_8031ED5C == 0) {
-        lbl_8031ED54.field0 = 0.0f;
-        lbl_8031ED5C = 1;
-        lbl_8031ED54.field4 = 0.0f;
-    }
-    if (lbl_8031ED68 == 0) {
-        lbl_8031ED60.field0 = 1.0f;
-        lbl_8031ED68 = 1;
-        lbl_8031ED60.field4 = 1.0f;
-    }
+    static TexturePoint uvMin(0.0f, 0.0f);
+    static TexturePoint uvMax(1.0f, 1.0f);
     fn_801F8364(*reinterpret_cast<const WorldMatrix*>(argument0), *reinterpret_cast<const unsigned int*>(argument1), *reinterpret_cast<const Vector2*>(argument2),
                 *reinterpret_cast<const Vector2*>(argument3), *reinterpret_cast<const Vector2*>(argument4), *reinterpret_cast<const Vector2*>(argument5),
-                reinterpret_cast<const Vector2&>(lbl_8031ED54), reinterpret_cast<const Vector2&>(lbl_8031ED60));
+                reinterpret_cast<const Vector2&>(uvMin), reinterpret_cast<const Vector2&>(uvMax));
 }
 }

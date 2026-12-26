@@ -4,7 +4,7 @@
 #include "game/settings_and_files_types.hpp"
 
 #pragma interface
-extern CTreeFileManager* s_Instance;      // the only manager; retail has it in .bss, next to those of other files
+CTreeFileManager* s_Instance;      // the only manager
 
 extern "C" {
 extern void (*_STDIO_Close)(void* file);

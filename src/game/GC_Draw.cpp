@@ -20,18 +20,12 @@ struct vector3 {
     inline vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
 };
 
-struct matrix4 {
+// A matrix without a constructor, for the two matrices of this file: retail has no static initializer for them.
+struct matrix4Data {
     union {
         float M[4][4];
         ps_pair ps[8];
     };
-
-    inline matrix4() {}
-    inline matrix4(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3,
-                   ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
-        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3;
-        ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
-    }
 
     inline void Identity(void) {
         M[0][1] = M[0][2] = M[0][3] =
@@ -54,7 +48,16 @@ struct matrix4 {
     }
 };
 
-static inline matrix4 MulAffinePS(const matrix4& a, const matrix4& b) {
+struct matrix4 : matrix4Data {
+    inline matrix4() {}
+    inline matrix4(ps_pair p0, ps_pair p1, ps_pair p2, ps_pair p3,
+                   ps_pair p4, ps_pair p5, ps_pair p6, ps_pair p7) {
+        ps[0] = p0; ps[1] = p1; ps[2] = p2; ps[3] = p3;
+        ps[4] = p4; ps[5] = p5; ps[6] = p6; ps[7] = p7;
+    }
+};
+
+static inline matrix4 MulAffinePS(const matrix4Data& a, const matrix4Data& b) {
     ps_pair a0_xy = a.ps[0], a0_zw = a.ps[1];
     ps_pair a1_xy = a.ps[2], a1_zw = a.ps[3];
     ps_pair a2_xy = a.ps[4], a2_zw = a.ps[5];
@@ -95,17 +98,17 @@ struct view {
 };
 
 extern "C" {
-    extern matrix4 lbl_802E7AE8;
-    extern matrix4 lbl_802E7B28;
-    extern Color lbl_802E7B68;
-    extern unsigned int s_DrawMode;
-    extern int _s_bEND_FogLocked;
-    extern int lbl_802E7B74;
-    extern int lbl_802E7B78;
-    extern int lbl_802E7B7C;
-    extern int lbl_802E7B80;
-    extern int lbl_802E7B84;
-    extern int lbl_802E7B88;
+    matrix4Data lbl_802E7AE8;
+    matrix4Data lbl_802E7B28;
+    Color lbl_802E7B68;
+    unsigned int s_DrawMode;
+    int _s_bEND_FogLocked;
+    int lbl_802E7B74;
+    int lbl_802E7B78;
+    int lbl_802E7B7C;
+    int lbl_802E7B80;
+    int lbl_802E7B84;
+    int lbl_802E7B88;
 
     void GetW2VMatrix__4viewFR7matrix4(view*, matrix4&);
     void GetV2WMatrix__4viewFR7matrix4(view*, matrix4&);

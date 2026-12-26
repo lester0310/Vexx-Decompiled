@@ -3,6 +3,13 @@
 // A source file of its own in the original: its constants begin at a multiple of 8, after padding. The file name is INFERRED.
 #include "game/enemies_world_combat_tail_types.hpp"
 
+THPPlayer lbl_8031ED80;                                      // g_Player
+u8 lbl_8031EF20[64] __attribute__((aligned(32)));            // the last bytes that were read
+short lbl_8031EF60[2][320] __attribute__((aligned(32)));     // sound buffers
+int lbl_8031F460;                                            // the sound buffer in use
+short* lbl_8031F464;                                         // the last sound buffer. INFERRED
+short* lbl_8031F468;                                         // the one before it. INFERRED
+
 // 0x802059C8 (308 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 int THPPlayerInit(int audioSystem) {
