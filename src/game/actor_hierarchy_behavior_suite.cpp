@@ -55,7 +55,15 @@ void GetLeftOverMovement__10CCollisionCFR7vector3(const CCollision*, vector3&);
 const vector3& YAxis__6CLevelFv();
 float x_acos__Ff(float);
 extern int _IsDoingBaseUpdate;
-extern vector3 lbl_8030A020;  // INFERRED: speed that the base update adds
+// What the update of one actor keeps for the functions that it calls; in Actor.cpp. INFERRED: the names.
+struct UpdateState {
+    vector3 m_start;        // 0: the position before the update
+    vector3 m_gravityStep;  // 12: the last change of the position by gravity
+    int m_isPushed;         // 24
+    vector3 m_push;         // 28: the direction
+    float m_pushLength;     // 40
+};
+extern UpdateState lbl_8030A014;
 void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(void* grid, CActorArray&, const vector3&, int);
 void FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
 void SetGlobalRenderFlags__5CGameFUi(CGame*, int);  // CGame::SetGlobalRenderFlags
@@ -481,12 +489,12 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
             if (self->physics) self->physics->field40 = m_ZeroVector__6CActor;
             HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, step, *actors, 0);
             if (!self->field112 && before == self->Position()) self->SetPosition(self->Position() + step);
-            if (_IsDoingBaseUpdate) lbl_8030A020.Clear();
+            if (_IsDoingBaseUpdate) lbl_8030A014.m_gravityStep.Clear();
         } else {
             hit = 1;
             if (_IsDoingBaseUpdate) {
                 const vector3& normal = collision.m_contact.m_normal;
-            float along = lbl_8030A020.Dot(normal);
+            float along = lbl_8030A014.m_gravityStep.Dot(normal);
                 self->EditVelocity() -= normal * (along * (1.0f - collision.m_contact.m_fraction));
             }
             step *= collision.m_contact.m_fraction;

@@ -29,11 +29,6 @@ public:
     };
 };
 
-class CJoystick {
-public:
-    int unknown0;
-    int m_number;  // 4
-};
 class CFont;
 struct FontHolder {
     int unknown0;

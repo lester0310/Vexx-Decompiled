@@ -130,7 +130,7 @@ float CMachinePartFormula::CEnvelope::Value(float value, float dt) const {
     return result;
 }
 
-void CMachinePartFormula::Update(float dt) {
+float CMachinePartFormula::Update(float dt) {
     if (m_timeLeft > 0.0f) {
         float before = m_timeLeft;
         m_timeLeft -= dt;
@@ -162,6 +162,7 @@ void CMachinePartFormula::Update(float dt) {
                 envelope.m_growth *= envelope.m_size;
         }
     }
+    return dt;
 }
 
 // Property names, type (4 = flags, 8 = integer, 13 = float, 14 = name from a list), field offset and unit scale

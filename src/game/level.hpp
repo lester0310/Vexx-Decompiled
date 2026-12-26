@@ -190,6 +190,8 @@ public:
     int AddActor(CActor* actor, CActor* parent);
     void RemoveActor(CActor* actor);
     void EndActor(CActor* actor);
+    void RemoveFromRenderList(CActor& actor);
+    void HandleScaleCollisions(CActor& actor, const vector3& scale, int isNew, const CActor* ignored);
     int PlayerCount() const;
     CActor* Player(int number) const;
     CActor* Camera(int number) const;

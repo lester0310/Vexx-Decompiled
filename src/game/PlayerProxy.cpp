@@ -18,7 +18,6 @@ extern const char lbl_8027D388[] = "Filename not saved in release builds.";
 extern const char lbl_8027D3B0[] = "Blocking on an async load for CRC=%x.\n";
 
 void* __nw__FUi(unsigned int size);
-const CAnimationVariation* fn_800D00AC(const CActor* actor, int mode);  // the animation of a mode
 void SetAnimation__6CActorFRC19CAnimationVariationQ25CMesh10eBlendTypefii(CActor*, const CAnimationVariation&, CMesh::eBlendType, float duration, int, int);
 }
 
@@ -43,7 +42,7 @@ int CPlayerProxy::PlayAnyModeAnimation() {
     int isPlayed = 0;
     CActor* player = m_level->Player(0);
     if (player != 0) {
-        const CAnimationVariation* animation = fn_800D00AC(player, ModeOf(this));
+        const CAnimationVariation* animation = player->fn_800D00AC(ModeOf(this));
         if (animation != 0) {
             CMesh::eBlendType blend;
             float duration;

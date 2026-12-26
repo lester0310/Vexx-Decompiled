@@ -160,7 +160,7 @@ CActor* CYabuGuard::Make(const char* name, const char* className, const char* ge
 // 0x801E393C (52 bytes)
 void CYabuGuard::Setup() {
     CCreature::Setup();
-    unknown109 = 0;
+    m_restartsAnimations = 0;
 }
 
 // 0x801E3970 (104 bytes)

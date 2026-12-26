@@ -57,6 +57,8 @@ public:
 
 class CPathFollower {
 public:
+    // From the memory of the game, but its destructor gives it back with the ordinary delete.
+    static void* operator new(unsigned int size) __asm__("__nw__19CGameClassAllocatorUi");
     CPathFollower() {
         m_time = 0.0f;
         m_path = 0;

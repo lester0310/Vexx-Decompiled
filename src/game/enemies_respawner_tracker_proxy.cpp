@@ -26,7 +26,7 @@ void FirstActorByName__10CActorTreeCFPCc(CActor** found, CActorTree*, const char
 CLevel* TopmostLevel__5CGameCFUiii(CGame*, unsigned int, int, int);
 CSound* fn_80081104(CSounds*, int kind);
 void* Joystick__6CActorFv(CActor*);
-float fn_800863AC(void*, int);
+float fn_800863AC(int joystick, int button);
 void GetHotPoint__6CActorCFiR7matrix4(CActor*, int, matrix4&);
 void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
 void HandlePlayedSound__6CActorFRC10CSoundInfoiii(CActor*, const CSoundInfo*, int);
@@ -926,11 +926,6 @@ extern "C" void fn_801E65D8(int initialize, int priority) {
         lbl_8031ECF0 = 0;
 }
 
-struct CJoystick {
-    int unknown0;
-    void* m_state;  // 4
-};
-
 // The time goes faster while the button is held.
 void CWindShip::Update(float time) {
     int active = 0;
@@ -938,7 +933,7 @@ void CWindShip::Update(float time) {
         active = 1;
     if (active) {
         CJoystick* joystick = static_cast<CJoystick*>(Joystick__6CActorFv(this));
-        float scale = fn_800863AC(joystick->m_state, 128);
+        float scale = fn_800863AC(joystick->m_number, 128);
         time *= scale + scale + lbl_80287190;
     }
     CActor::Update(time);

@@ -9,6 +9,9 @@
 class CActor;
 class CBounceBehaviour;
 class CEmit;
+class CLevel;
+class CPendingLinkEvents;
+class CRechargingLinkCauses;
 
 class CGameClassAllocator {
 public:
@@ -31,6 +34,11 @@ public:
         delete m_object;
         m_object = object;
     }
+    T* Release() {
+        T* object = m_object;
+        m_object = 0;
+        return object;
+    }
 
 private:
     T* m_object;
@@ -52,6 +60,7 @@ public:
 template <class T>
 struct VectorOf {
     int Size() const { return m_last - m_first; }
+    unsigned int Count() const { return m_last - m_first; }
     int HasItems() const { return m_last > m_first; }
     T* First() const { return m_first; }
     T* Last() const { return m_last; }
@@ -64,11 +73,24 @@ struct VectorOf {
     T* m_end;
 };
 
+// The links of one cause. INFERRED: the names.
+struct CLinksOfCause {
+    struct Link {
+        int unknown0[3];
+        int m_target;  // 12: the id of an actor
+    };
+
+    char unknown0[16];
+    VectorOf<Link*> m_links;  // 16
+};
 class CLinks : public CGameClassAllocator {
 public:
     CLinks();
     ~CLinks();
-    int unknown4[5];
+    void Trigger(short cause, CLevel& level, CActor* other, CActor* actor, const void* data, CPendingLinkEvents** pending, CRechargingLinkCauses** recharging);
+
+    unsigned int m_handledCauses;       // 4: one bit for each cause below 32
+    VectorOf<CLinksOfCause*> m_causes;  // 8
 };
 
 #include "game/x_string_field.hpp"
@@ -81,12 +103,21 @@ public:
     void AddSpherePart(float radius);
     void AddSphereParts(int count, float radius);
     void RemovePart(int index);
+    int FindClosestBlockingCollisionFromSphere(CCollision& collision, const CActor& actor, const vector3& start, const vector3& movement,
+                                               float radius) const;
+    int FindClosestBlockingCollisionFromSphere(CCollision& collision, const CActor& actor, const vector3& start, const vector3& movement,
+                                               float radius, unsigned int faces) const;
+    void SetRadius();
+    int ClosestPartWhichIntersectsSphere(vector3& hit, const vector3& center, float radius, const CActor& actor, unsigned int faces) const;
 
     float m_radius;                     // 4
     VectorOf<CCollisionPart*> m_parts;  // 8
 };
 
 #include "game/mesh.hpp"
+namespace Anim {
+enum ePlayMode { kDefaultPlayMode };
+}
 
 class CGeometry : public CGameClassAllocator {
 public:
@@ -94,6 +125,7 @@ public:
     float AnimationMultiplier() const;
     void ReplaceMesh(CMesh* mesh);
     void SetAnimationMultiplier(float multiplier) __asm__("SetAnimationMultiplier__9CGeometryFfi");
+    void SetAnimation(const CAnimData& animation);
 
     CMesh* m_mesh;      // 4: the base takes the first word
     int unknown8;
@@ -124,16 +156,86 @@ struct CBounds {
     vector3 m_size;
 };
 class CActorModeInfo;
+// An animation of a mode
+class CAnimationVariation {
+public:
+    float m_weight;              // 0: how often it is chosen
+    int m_animation;             // 4
+    Anim::ePlayMode m_playMode;  // 8
+    float m_speed;               // 12
+};
+class CHotPoint {
+public:
+    int unknown0[2];
+    int m_bone;          // 8: or less than 0
+    vector3 m_position;  // 12
+};
+class CModeProperties {
+public:
+    int unknown0[3];
+    int m_flags;  // 12
+};
 class CActorTypeInfo {
 public:
+    class CModeInformation : public CGameClassAllocator {
+    public:
+        int m_mode;                                  // 4: 0 until CActor::CreateModeTableLookup finds the name
+        const char* m_name;                          // 8: an x_std::string
+        VectorOf<CAnimationVariation> m_animations;  // 12
+        CModeProperties* m_properties;               // 28
+    };
+    // The blend between two animations when no transition is given
+    struct CAnimationBlendValues {
+        CMesh::eBlendType m_blend;  // 0
+        float m_duration;           // 4
+        int m_first;                // 8
+        int m_second;               // 12
+        int m_isValid;              // 16
+    };
+    class CTransitionTarget {
+    public:
+        int m_mode;                 // 0: 0 until CActor::CreateAnimationTransitions finds the name
+        CMesh::eBlendType m_blend;  // 4
+        float m_duration;           // 8
+        int m_first;                // 12
+        int m_second;               // 16
+        const char* m_animation;    // 20: an x_std::string
+        const char* m_name;         // 24: an x_std::string
+    };
+    class CTransition : public CGameClassAllocator {
+    public:
+        int m_mode;                             // 4
+        VectorOf<CTransitionTarget> m_targets;  // 8
+        const char* m_name;                     // 24: an x_std::string
+    };
+    class CMorph : public CGameClassAllocator {
+    public:
+        const char* m_name;  // 4: an x_std::string
+        const char* m_file;  // 8: an x_std::string
+        int unknown12;
+    };
+
+    int AddReference() const;
+    int RemoveReference() const;
+    int HotPointCount() const;
+    const CHotPoint* HotPoint(int index) const;
+    int GetMorphIndex(const char* name) const;
+
     char unknown0[20];
     const char* m_geometryName;  // 20: GeometryFileName returns it
     const char* m_className;     // 24: ClassName returns it
     char unknown28[40];
     void* m_hotPoints;           // 68: CHotPoints
-    int unknown72;
-    char unknown76[176 - 76];    // 76: the names of the streamed files (CStreamFileNamesList)
-    char unknown176[12];
+    const CHotPointResource* m_attachPoints;  // 72: made of the hot points and the parts of the collision geometry that have a bone
+    char unknown76[16];          // 76: the names of the streamed files (CStreamFileNamesList)
+    VectorOf<CModeInformation*> m_modes;   // 92
+    int unknown108;
+    int m_modesAreFound;                   // 112: CreateModeTableLookup
+    CAnimationBlendValues m_blend;         // 116
+    VectorOf<CTransition*> m_transitions;  // 136
+    int m_transitionsAreFound;             // 152: CreateAnimationTransitions
+    VectorOf<CMorph*> m_morphs;            // 156
+    char unknown172[16];
     CBounds m_bounds;            // 188: Bounds returns it
     char unknown212[36];
     CLinks* m_links;             // 248: used when the actor has no link of its own for a cause
@@ -154,7 +256,7 @@ public:
     void (*m_leave)(CActor& actor);                // 16
     int m_priority;      // 20
     int m_flags;         // 24
-    int m_details;       // 28
+    int (*const* m_tasks)(CActor&);  // 28: SetModeTaskList
 };
 // INFERRED: the name
 struct CActorModeInfoList {
@@ -163,8 +265,10 @@ struct CActorModeInfoList {
 };
 class CActorMode {
 public:
+    CActorMode();
+    static void* operator new(unsigned int size);
+    static void operator delete(void* object);
     void Reset();
-    const char* Name() const;
     int HasFlag(int flag) const {
         if (m_info) return m_info->HasFlag(flag);
         return 0;
@@ -217,12 +321,17 @@ public:
 
 class CActorTimers : public CGameClassAllocator {
 public:
+    struct Timers : VectorOf<float> {
+        ~Timers();
+    };
+
     CActorTimers();
+    ~CActorTimers() {}
 
     float m_hold;             // 4
     float m_hide;             // 8
     float m_time;             // 12: SetTimer
-    VectorOf<float> m_timers; // 16
+    Timers m_timers;          // 16
 };
 
 class CActorDrawInfo : public CGameClassAllocator {
@@ -238,6 +347,7 @@ public:
 class CBasicPhysics : public CGameClassAllocator {
 public:
     CBasicPhysics();
+    void SetMass(float mass);
     void AddForce(const vector3& force) { m_force += force; }
 
     float m_mass;          // 4
@@ -257,6 +367,12 @@ public:
     float unknown8[4];
     float m_density;    // 24
 };
+class CAngularPhysics {
+public:
+    char unknown0[64];
+    vector3 m_velocity;  // 64
+    vector3 m_force;     // 76
+};
 class CTumblingPhysics {
 public:
     CTumblingPhysics();
@@ -273,25 +389,43 @@ public:
     int unknown4[5];
 };
 
-class CTimeEvents {
+class CAnimationLinksList;
+class CTimeEvents : public CGameClassAllocator {
 public:
-    char unknown0[20];
+    CTimeEvents(CAnimationLinksList* links);
+    ~CTimeEvents();
+
+    char unknown4[16];
     int m_mode;                 // 20: 2 while the links of an animation time run
     float m_previousTime;       // 24
     float m_currentTime;        // 28
     float unknown32;
     float m_previousAnimation;  // 36
     float m_currentAnimation;   // 40
+    int unknown44;
 };
 
+// The number of a controller
+class CJoystick {
+public:
+    CJoystick(int number) : m_number(number) {}
+    CJoystick() {}
+
+    int unknown0;
+    int m_number;  // 4
+};
 class CActorJoystickInfo {
 public:
+    CActorJoystickInfo();
+    void SetNumber(int number) __asm__("fn_800D9120");  // INFERRED: the names of the three functions
+    void SetMultiple() __asm__("fn_800D914C");
+    void SetInUse() __asm__("fn_800D9160");
+
     unsigned char m_isActive;    // 0
     unsigned char m_isMultiple;  // 1
     unsigned char m_isInUse;     // 2
     unsigned char unknown3;
-    int unknown4;
-    int m_lastId;                // 8
+    CJoystick m_joystick;        // 4: the last one
     int m_frame;                 // 12
 };
 
@@ -307,11 +441,13 @@ public:
     CActor* m_firstPassenger;  // 32
     ActorRef m_fingered;       // 36: HandleFingeredActor
     ActorRef m_spawned;        // 48: HandleSpawnedActor
-    int m_regions[4];          // 60: a list of ActorRef
+    int m_regions[5];          // 60: a list of ActorRef
 };
 
 class CGroundInfo {
 public:
+    vector3 TouchPoint() const { return m_touchPoint; }
+
     int unknown0;
     int m_isActive;       // 4
     char unknown8[12];
@@ -338,23 +474,41 @@ public:
     int SagWasReached() const;
     int HasReturned() const;
     void Update(CActor& platform, float time);
+    void SetPosition(const vector3& position) { m_position = position; }
+
+    int m_isHeld;        // 0: at the start
+    int unknown4;
+    vector3 m_start;     // 8
+    char unknown20[44];
+    vector3 m_position;  // 64
 };
-class CCounters {
+class CCounters : public CGameClassAllocator {
 public:
     struct CCounter {
-        int unknown0;
+        int m_kind;   // 0
         int m_value;  // 4
     };
+    struct Counters : VectorOf<CCounter> {
+        ~Counters();
+    };
 
+    CCounters(int count);
+    ~CCounters() {}
     void Hold(int counter);
     void Release(int counter);
+    void Reset(int counter);
+    CCounter& At(int counter) { return m_counters[counter - 1]; }
+    const CCounter& At(int counter) const { return m_counters[counter - 1]; }
 
-    int unknown0;
-    VectorOf<CCounter> m_counters;  // 4
+    Counters m_counters;  // 4
 };
-class CBehaviours {
+class CBehaviours : public CGameClassAllocator {
 public:
+    CBehaviours();
+    ~CBehaviours();
     void Update(float time);
+
+    int unknown4[4];
 };
 
 class CActorSpecialties : public CGameClassAllocator {
@@ -389,13 +543,29 @@ public:
     const void* m_trackingId;         // 84: SetTrackingId
 };
 
-class CMachineConnection {
+class CMachinePartFormula {
+public:
+    float Update(float time);  // returns the part of the time that was left
+    float Value(const CActor& actor, const vector3& position, const radian3& angles, float time) const;
+    void ApplyValue(float value, CActor& actor, const vector3& position) const;
+
+    char unknown0[36];
+    float m_timeLeft;  // 36: below 0 the connection ends
+    char unknown40[16];
+    int m_kind;        // 56
+    char unknown60[8];
+};
+class CMachineConnection : public CGameClassAllocator {
 public:
     ~CMachineConnection();
-    static void operator delete(void* object);
     int Update();
 
-    char unknown0[208];
+    vector3 m_position;             // 4: of the driving actor, when the formula was applied last
+    radian3 m_angles;               // 16
+    vector3 m_drivenPosition;       // 28
+    char unknown40[28];
+    CMachinePartFormula m_formula;  // 68
+    char unknown136[72];
     ActorRef m_actor;    // 208: the other actor
     char unknown220[12];
     int m_hotPoint;      // 232: Render of the player

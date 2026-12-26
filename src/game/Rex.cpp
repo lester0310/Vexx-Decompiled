@@ -395,13 +395,13 @@ void CRex::JumpAtPlayer(float time) {
     TurnTowardsPlayer__9CCreatureFf(this, time);
 }
 
-static inline void TurnTo(CRex* self, NavNode* node) { self->TurnTowardsPos(CNavNode_Position(node)->x, CNavNode_Position(node)->z); }
+static inline void TurnToNode(CRex* self, NavNode* node) { self->TurnTowardsPos(CNavNode_Position(node)->x, CNavNode_Position(node)->z); }
 
 // 0x801D96C4 (308 bytes): follows the path to the next node, or looks for a new path
 void CRex::fn_801D96C4() {
     if (m_path[0] != -1 && m_lastNode == m_nextNode) {
         NavNode* node = CNavData_GetNode(m_nav, m_path[0]);
-        TurnTo(this, node);
+        TurnToNode(this, node);
         float reach = Square(node->m_radius);
         if (FlatDistanceSquaredTo(this, *CNavNode_Position(node)) <= reach) {
             for (int i = 1; i < 4; ++i)
@@ -439,7 +439,7 @@ void CRex::Patrol() {
         m_nextNode = OwnNode();
     }
     NavNode* node = CNavData_GetNode(m_nav, m_nextNode);
-    TurnTo(this, node);
+    TurnToNode(this, node);
     float reach = Square(node->m_radius);
     if (FlatDistanceSquaredTo(this, *CNavNode_Position(node)) <= reach) {
         NavLinks links;

@@ -183,7 +183,7 @@ public:
     };
 
     CMachinePartFormula();
-    void Update(float dt);
+    float Update(float dt);
     // Input channels. The first function gives values relative to a position and to angles.
     float ChannelValue(const CActor& actor, InputChannelType channel, const vector3& position, const radian3& angles) const;
     static float ChannelValue(const CActor& actor, InputChannelType channel);

@@ -39,15 +39,6 @@ struct color {
         r = red;
     }
 };
-// The controller of an actor. INFERRED: the names of the members.
-class CJoystick {
-public:
-    CJoystick(int number) : m_number(number) {}
-    CJoystick() {}
-
-    int unknown0;
-    int m_number;  // 4
-};
 // A button that the player pressed before it could have an effect
 struct PendingButtonPress {
     int m_action;  // 0: CPlayerObject::ePlayerAction

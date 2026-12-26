@@ -181,7 +181,7 @@ static inline bool InRange(int value, int low, int high) { return value >= low &
 static inline bool InRange(float value, float low, float high) { return value >= low && value <= high; }
 static inline CActor* FingeredActor(const CActor* actor) { return actor->m_associates.Get() ? actor->m_associates->m_fingered.Get() : 0; }
 // The shared class keeps the angles of the start as a plain vector.
-static inline const radian3& StartAngles(const CActor* actor) { return reinterpret_cast<const radian3&>(actor->m_startAngles); }
+static inline const radian3& StartAngles(const CActor* actor) { return actor->m_startAngles; }
 
 // The counters of an actor, or 0 without any
 struct CCountersOf {

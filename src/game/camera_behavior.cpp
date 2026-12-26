@@ -190,7 +190,7 @@ void CCameraBehavior::Update(float dt) {
     if (m_isShown)
         CColor color(none, 255, none, 255);
     if (IsInactive()) {
-        if (!m_pendingLinkEvents || static_cast<PendingEvents*>(m_pendingLinkEvents)->IsEmpty()) {
+        if (!m_pendingLinkEvents || reinterpret_cast<PendingEvents*>(m_pendingLinkEvents)->IsEmpty()) {
             if (!IsWaiting()) {
                 AddPublicSetting(PublicSettingType(0x4000));
                 RemovePublicSetting(PublicSettingType(0x80000));

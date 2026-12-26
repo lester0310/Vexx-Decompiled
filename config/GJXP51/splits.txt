@@ -930,125 +930,16 @@ game/actor_collision_response.cpp:
 game/actor_hierarchy_behavior_suite.cpp:
 	.text       start:0x800C23E4 end:0x800CAB80
 
-game/actor_grid_and_links.cpp:
-	.text       start:0x800CAB80 end:0x800D221C
-	.rodata     start:0x80267A70 end:0x80267B9C
+game/Actor.cpp:
+	.text       start:0x800CAB80 end:0x800D6FF0
+	.rodata     start:0x80267A70 end:0x80267C6C
+	.bss        start:0x80309F78 end:0x8030A048
 
-game/actor_component_access.cpp:
-	.text       start:0x800D221C end:0x800D24CC
+game/actor_constants.cpp:
+	.rodata     start:0x80267C6C end:0x80267CC8
 
-game/actor_geometry_resources.cpp:
-	.text       start:0x800D24CC end:0x800D28E4
-
-game/actor_children.cpp:
-	.text       start:0x800D28E4 end:0x800D2B60
-
-game/actor_transforms.cpp:
-	.text       start:0x800D2B60 end:0x800D3124
-
-game/actor_activation_collision.cpp:
-	.text       start:0x800D3124 end:0x800D32B8
-
-game/actor_update_callbacks.cpp:
-	.text       start:0x800D32B8 end:0x800D3868
-	.rodata     start:0x80267C60 end:0x80267C6C
-
-game/actor_world_motion.cpp:
-	.text       start:0x800D3868 end:0x800D3B0C
-
-game/actor_collision_queries.cpp:
-	.text       start:0x800D3B0C end:0x800D3EC8
-
-game/actor_collision_dispatch.cpp:
-	.text       start:0x800D3EC8 end:0x800D3F30
-
-game/actor_lifecycle.cpp:
-	.text       start:0x800D3F30 end:0x800D4128
-
-game/actor_health_events.cpp:
-	.text       start:0x800D4128 end:0x800D41E4
-	.rodata     start:0x80267C9C end:0x80267CA0
-
-game/actor_interactions.cpp:
-	.text       start:0x800D41E4 end:0x800D44DC
-
-game/actor_modes.cpp:
-	.text       start:0x800D44DC end:0x800D4900
-
-game/actor_carriers.cpp:
-	.text       start:0x800D4900 end:0x800D4CFC
-
-game/actor_channels.cpp:
-	.text       start:0x800D4CFC end:0x800D5184
-
-game/actor_spawn.cpp:
-	.text       start:0x800D5184 end:0x800D53E4
-
-game/actor_direction.cpp:
-	.text       start:0x800D53E4 end:0x800D5830
-
-game/actor_transitions.cpp:
-	.text       start:0x800D5830 end:0x800D5BB0
-
-game/actor_particle_following.cpp:
-	.text       start:0x800D5BB0 end:0x800D5F80
-
-game/actor_link_state.cpp:
-	.text       start:0x800D5F80 end:0x800D6360
-
-game/actor_collision_placement.cpp:
-	.text       start:0x800D6360 end:0x800D6824
-
-game/actor_physics_tumbling.cpp:
-	.text       start:0x800D6824 end:0x800D689C
-
-game/actor_physics.cpp:
-	.text       start:0x800D689C end:0x800D68E0
-
-game/actor_associates.cpp:
-	.text       start:0x800D68E0 end:0x800D693C
-
-game/actor_specialties.cpp:
-	.text       start:0x800D693C end:0x800D6998
-
-game/actor_physics_floating.cpp:
-	.text       start:0x800D6998 end:0x800D69E8
-
-game/actor_draw_info.cpp:
-	.text       start:0x800D69E8 end:0x800D6A44
-
-game/actor_health_info.cpp:
-	.text       start:0x800D6A44 end:0x800D6A94
-
-game/actor_alpha.cpp:
-	.text       start:0x800D6A94 end:0x800D6AB4
-
-game/actor_set_alpha.cpp:
-	.text       start:0x800D6AB4 end:0x800D6B38
-
-game/actor_gravity.cpp:
-	.text       start:0x800D6B38 end:0x800D6BA4
-
-game/actor_damaged.cpp:
-	.text       start:0x800D6BA4 end:0x800D6BE8
-
-game/actor_tracking.cpp:
-	.text       start:0x800D6BE8 end:0x800D6C58
-
-game/actor_draw_dist.cpp:
-	.text       start:0x800D6C58 end:0x800D6D0C
-
-game/actor_max_draw_dist.cpp:
-	.text       start:0x800D6D0C end:0x800D6DC0
-
-game/actor_type_info.cpp:
-	.text       start:0x800D6DC0 end:0x800D6DE4
-
-game/actor_class_name.cpp:
-	.text       start:0x800D6DE4 end:0x800D6E6C
-
-game/actor_creation_lookup.cpp:
-	.text       start:0x800D6E6C end:0x800D7084
+game/ActorCreation.cpp:
+	.text       start:0x800D6FF0 end:0x800D7084
 
 game/ActorGrid.cpp:
 	.text       start:0x800D7084 end:0x800D90D4

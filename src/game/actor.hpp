@@ -15,12 +15,10 @@
 #include "game/actor_components.hpp"
 
 class CAnimationLinksList;
-class CAnimationVariation;
 class CBehaviour;
 class CCollisionSubspace;
 class CDamageInfo;
 class CInventory;
-class CJoystick;
 class CLevel;
 class CLinkCauseIterator;
 class CMorphExpressionData;
@@ -32,9 +30,6 @@ class CRegion;
 class CSoundInfo;
 class CTextFileParser;
 struct fcolor3;
-namespace Anim {
-enum ePlayMode { kDefaultPlayMode };
-}
 
 // The lists that hold an actor
 struct CActorLinkPair {
@@ -221,6 +216,7 @@ public:
     vector3 LeftwardInWorld() const;
     vector3 UpwardInWorld() const;
     int IsFacing(const vector3& position) const;
+    int IsFacing2D(const vector3& position) const;
     float fn_800D55A0(const vector3& position) const;
     float fn_800D55C8(float x, float z) const;
     float fn_800D5650(const CActor& other) const;
@@ -243,7 +239,17 @@ public:
     const char* ClassName() const;
     const char* GeometryFileName() const;
 
+    void SetPublicSettings(unsigned int settings);
+
     // Movement and collision
+    int FindPartCollisionToActor(CCollision& collision, int part, int solid, int withoutSolid, const CActor& other, const vector3& movement) const;
+    int FindClosestBlockingPartCollisionToActor(CCollision& collision, const CActor& other, const vector3& movement) const;
+    int Turn(const quaternion* rotation, const radian3* angles, CCollisionSubspace* subspace, int, CCollision* collision, int*);
+    void TurnTo(const radian3& angles);
+    void TurnTo(const quaternion& rotation);
+    void SetMovementTowards(const vector3& position);
+    quaternion NetRotation() const;
+    void Fall();
     int Move(const vector3& movement, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* subspace);
     int Move(const vector3& movement, CCollisionSubspace* subspace, int flags);
     void Move(CCollisionSubspace& subspace);
@@ -260,6 +266,7 @@ public:
     int FindClosestBlockingCollisionFromSphere(CCollision& collision, const vector3& start, const vector3& movement, float radius,
                                                unsigned int faces) const;
     int ClosestPartWhichIntersectsSphere(vector3& hit, const vector3& center, float radius, unsigned int faces) const;
+    void HandleScaleCollisions(const vector3& scale, int isNew, const CActor* ignored);
 
     // The grids of the level
     void SetGridPlacements();
@@ -280,6 +287,10 @@ public:
     static void UpdateBouncer(CActor& actor, float time);
     static void UpdateDamager(CActor& actor, float time);
     static void UpdateTimeEvents(CActor& actor, float time);  // INFERRED: the name
+    static void UpdateHeldPhysics(CActor& actor, float time);
+    static void UpdateTimers(CActor& actor, float time);
+    static void UpdateJoystick(CActor& actor, float time);
+    static void UpdateGeometry(CActor& actor, float time);
 
     // Parts
     void AddTimers();
@@ -300,12 +311,16 @@ public:
     int IsDamagedByKind(int kind) const;
     void SetTrackingId(const void* id);
     void fn_800D6C58(float distance);  // sets m_normalDrawDistance
+    void SetMaxDrawDistance(float distance);
+    void SetUpdateDistance(float distance);  // INFERRED: the name
     float Alpha() const;
     void SetAlpha(float alpha);
     void SetTimer(float time);
     void fn_800D41E4();  // sends the event 26 (Hold)
     void HandleRelease();
+    void Hold(float time);
     void Release();
+    void SetHealth(float health, int isLimited, int isReported);
     int LoadSound(const CSoundInfo& sound, int option);
     void fn_800D6F80();  // deletes m_sounds
 
@@ -314,6 +329,7 @@ public:
     void UnloadGeometry();
     int ResourcesAreLoaded() const;
     void fn_800D18A0(CGeometry* geometry);  // sets m_geometry
+    void SetActorTypeInfo(const CActorTypeInfo* info);
     const CBounds* Bounds() const;
     void CreateMeshHotPoints();
     void CreateAnimationTransitions();
@@ -324,6 +340,19 @@ public:
     void SetMaterialVisibility(int material, float visibility);
     void SetMaterialPlayAndHoldAtFrame(int material, int frame);
     int PlayAnyModeAnimationFrom(int mode);
+    int SetAnimation(int animation, float speed, Anim::ePlayMode playMode, CMesh::eBlendType blend, float duration, int first, int second);
+    int SetAnimation(const CAnimationVariation& animation, CMesh::eBlendType blend, float duration, int first, int second);
+    const CAnimationVariation* fn_800D00AC(int mode) const;
+    void SetAnimationLinksList(CAnimationLinksList* links);
+    void GetHotPoint(int number, matrix4& matrix) const;
+    void GetCollisionHotPoint(int number, matrix4& matrix) const;
+    void GetTransitionDataBasedOnModeChange(CMesh::eBlendType& blend, float& duration, int& first, int& second) const;
+    int PlayMorph(const CMorphExpressionData& morph);
+    int GetMorphIndex(const char* name) const;
+    int AnimationLoopNumber() const;
+    void InitializeBoneOverride(int bone, BoneOverride function, const matrix4& matrix, void* context, int flags) const;
+    void DeactivateOverrideBone(int bone) const;
+    void ActivateOverrideBone(int bone) const;
     CMesh* Mesh();
     const CMesh* Mesh() const;
     const void* Skeleton() const;
@@ -341,6 +370,10 @@ public:
     void SetModeUpdated(int isUpdated);
     void SetModeIsManaged(int isManaged);
     void SetModeTaskList(const ModeTask* tasks);
+    void SetModeFromInfo(const CActorModeInfo* info);
+    const CAnimationVariation* GetModeAnimation(const CActorModeInfo* info) const;
+    void CreateModeTableLookup();
+    const char* ModeName(int id) const;
     const CActorModeInfo* ModeInfo(int id) const;
     const CActorModeInfo* ModeInfo(const char* name) const;
 
@@ -357,6 +390,11 @@ public:
     void RemoveAllPassengers();
     CBehaviours* SetBehaviours();
     CBehaviour* AddBehaviour(CBehaviour* behaviour, int starts);
+    void SetInventory(CInventory* inventory);
+    void AddCounters(int count);
+    void AddToCounter(int counter, int amount);
+    void SetCounter(int counter, int value);
+    void ToggleCounter(int counter);
     void HoldCounter(int counter);
     void ReleaseCounter(int counter);
 
@@ -364,7 +402,11 @@ public:
     CActor* DrivingMachinePart() const;
     int DrivenMachinePartCount() const;
     CActor* DrivenMachinePart(int index) const;
+    void SetDrivingMachinePart(CActor* part);
     void AddDrivenMachinePart(CMachineConnection* part);
+    void AddChannelConnection(CMachineConnection* connection);
+    void ResetMachineParts();
+    void DriveMachineParts(float time);
     CMachineConnection* FindMachineConnection(CActor* actor) const;
     int RemoveDrivenMachinePart(CActor* actor);
     int ChannelConnectionCount() const;
@@ -374,17 +416,37 @@ public:
     int ChannelDriverCount() const;
     CActor* ChannelDriver(int index) const;
     void RemoveChannelDriver(const CActor* driver);
-    int fn_800D5490(CMachineConnection* connection);
+    int DriveMachinePart(CMachineConnection& connection, float time);
+
+    // Messages and links
+    int SendMessageTo(CActor* to, int message, const void* first, const void* second);
+    int SendMessageFrom(CActor* to, int message, const void* first, const void* second);
+    void TakeLinksFrom(CActor& other);
+    int FindFirstCause(short cause, CLinkCauseIterator& it) const;
+    int FindNextCause(CLinkCauseIterator& it) const;
+    const char* IdText() const;
 
     // Joystick
+    const CJoystick& Joystick() const;
+    CJoystick& Joystick();
+    void ReleaseJoystick();
+    void RestoreJoystick();
     void SetJoystick(const CJoystick& joystick);
+    void SetJoysticks();
+    void SetInUseJoysticks();
     void SetJoystickNumber(int number);
+    void ActivateRumble(float strength, float);
     int JoystickIsActive() const;
     int JoysticksAreActive() const;
     int InUseJoysticksAreActive() const;
     int LastJoystickId() const;
 
+    CActor* Region(int index) const;
+    void AddFollowingParticle(CEmit* emitter);
+    void RemoveFollowingParticle(CEmit* emitter);
     void EndFollowingParticles();
+    CEmit* SpawnParticle(const char* name, ParticleRelationshipType relationship, int follows, int endsWithMode, int hasOffset, int isInActorSpace,
+                         const vector3& position, const radian3& angles, int hotPoint, unsigned int data);
     CActor* SpawnActor(const char* className, const char* name, const vector3* localOffset, const vector3* worldOffset);
 
     // Tests that the functions of the class share. INFERRED: the names. The compiled code tells the spellings apart: a test
@@ -398,9 +460,27 @@ public:
         return 1;
     }
     int HasPrivateSetting(unsigned int setting) const { return (m_privateSettings & setting) ? 1 : 0; }
+    int HasPrivateFlag(unsigned int setting) const {
+        if (!(m_privateSettings & setting)) return 0;
+        return 1;
+    }
     int HasSpecialties() const { return m_specialties.IsSet(); }
 
+
+    static const vector3 m_XAxis, m_YAxis, m_ZAxis;
+    static const vector3 m_Forward, m_Backward, m_Rightward, m_Leftward, m_Upward, m_Downward;
     static const vector3 m_ZeroVector;
+    // The number of actors. INFERRED: the name of the class.
+    struct CTotalCount {
+        CTotalCount() {
+            m_count = 0;
+            m_highest = 0;
+        }
+
+        int m_count;
+        int m_highest;
+    };
+    static CTotalCount m_TotalCount;
 
     // 40
     unsigned char m_renderOrder;         // 40: a change moves the actor in the render grid
@@ -429,7 +509,7 @@ public:
     mutable unsigned char m_matrixParts; // 106: MatrixPart; the parts that are not the default
     unsigned char m_gridNumber;          // 107
     unsigned char m_animationHasEnded;   // 108
-    unsigned char unknown109;
+    unsigned char m_restartsAnimations;  // 109: an animation that already plays starts again. INFERRED: the name
     unsigned char m_isNudged;            // 110: HandleNudge
     unsigned char unknown111;
     unsigned char unknown112;
@@ -446,7 +526,7 @@ public:
     const char* m_geometryFileName;      // 160: GeometryFileName; an x_std::string
     OwnedPtr<CCollisionGeometry> m_collision;  // 164
     vector3 m_startPosition;             // 168
-    vector3 m_startAngles;               // 180
+    radian3 m_startAngles;               // 180
     float m_height;                      // 192
     vector3 m_lastPosition;              // 196
     vector3 m_lastVelocity;              // 208
@@ -458,7 +538,7 @@ public:
     vector3 m_movement;                  // 284: for the next update
     vector3 m_shove;                     // 296: ClearShove
     ActorRef m_shovedBy;                 // 308
-    void* m_angularPhysics;              // 320: CAngularPhysics
+    CAngularPhysics* m_angularPhysics;   // 320
     OwnedPtr<CActorMode> m_mode;         // 324
     // The alignment gives the class its size of 616 bytes (Make): 4 bytes after the method table are never used.
     mutable matrix4 m_objectToWorld __attribute__((aligned(8)));  // 328: SetObjectToWorld
@@ -468,8 +548,8 @@ public:
     float unknown464;
     int m_id;                            // 468: property "Id"
     OwnedPtr<CLinks> m_links;            // 472: AddLinks
-    void* m_pendingLinkEvents;           // 476: CPendingLinkEvents
-    void* m_rechargingLinkCauses;        // 480: CRechargingLinkCauses
+    CPendingLinkEvents* m_pendingLinkEvents;        // 476
+    CRechargingLinkCauses* m_rechargingLinkCauses;  // 480
     OwnedPtr<CActorDrawInfo> m_drawInfo; // 484: AddDrawInfo
     int m_updateInfo[3];                 // 488: CActorUpdateInfo
     void* m_motion;                      // 500: CActorMotion
