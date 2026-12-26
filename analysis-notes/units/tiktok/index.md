@@ -66,7 +66,7 @@ So each form that makes the table and the inline functions writes the copy too, 
 ### Decision (coordinating session, by delegation, for the owner's review)
 
 - `TikTok`: approved in the last form of the table above.
-- The other 14 files: approved by the project owner on 2026-12-26. Done in 11. `Mummy`, `Sumo` and `Yabu` need more than the listed constructors and are unchanged (see their notes).
+- The other 14 files: approved by the project owner on 2026-12-26. Done in 13. `Yabu` needs more than the listed constructors and is unchanged (see its note).
 - Files without a trace: refused. The template form: no new use; the four places are marked INFERRED.
 
 State: **landed on 2026-12-26**, after the row was added to `AGENTS.md` (95be8202); the coordinating session reported the owner's agreement to it. Measured on the merged state: 23/23, `.text` 0x6F4 and `.rodata` 0x120 identical to retail outside relocations, all gates passed, `main.dol` identical. The method table is compared: a deliberately wrong pair stopped the build. Without `MATCHING_BUILD` the file compiles, has no `.stripped` section and has an ordinary constructor.

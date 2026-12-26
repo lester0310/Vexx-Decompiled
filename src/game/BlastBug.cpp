@@ -2,7 +2,7 @@
 // Range: 0x801C11B0 - 0x801C27F4 (5700 bytes, 27 functions). The file name is from the PS2 build (names of static variables).
 // Built with -mps-float. Owns .rodata 0x80282E28-0x80282F7C, .data 0x802A7CF0-0x802A7CF4 and .bss 0x8031EB78-0x8031EB94, so the constants must
 // stay literals.
-// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

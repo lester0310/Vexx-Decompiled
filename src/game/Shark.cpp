@@ -3,7 +3,7 @@
 // Built with -mps-float. Owns .rodata 0x80285BAC-0x80285CF8, so the constants must stay literals.
 #include "game/paired_matrix.hpp"
 
-// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

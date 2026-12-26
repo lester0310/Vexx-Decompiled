@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Snuffle: blows the player away or sucks the player in
 // Range: 0x801E0944 - 0x801E10D0 (1932 bytes, 21 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x802860F8-0x802862D4 and .bss 0x8031ECAC-0x8031ECBC, so the constants must stay literals.
-// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

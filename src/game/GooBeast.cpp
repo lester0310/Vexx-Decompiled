@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Goo beasts: the base class with the head that follows the player, the big one, and the small one that comes out of it
 // Range: 0x801D35AC - 0x801D4A14 (5224 bytes, 25 functions). INFERRED: the file name, from the classes.
 // Built with -mps-float. Owns .rodata 0x80284B28-0x80284D28 and .data 0x802A7DC8-0x802A7DD0, so the constants must stay literals.
-// The compiler makes the method tables here. The build compares them with retail and links the retail ones (link order).
+// The compiler makes the method tables here. The build compares them with retail and links them from units of their own (link order).
 #include "game/paired_matrix.hpp"
 
 #include "game/creature_species.hpp"

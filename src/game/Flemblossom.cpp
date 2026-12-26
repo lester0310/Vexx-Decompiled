@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Flemblossom: flowers that shoot. The first throws in an arc, the second straight at the player
 // Range: 0x801CFB68 - 0x801D0618 (2736 bytes, 24 functions). INFERRED: the file name, from the two classes.
 // Built with -mps-float. Owns .rodata 0x802844A0-0x80284630, so the constants must stay literals.
-// The compiler makes the method tables here. The build compares them with retail and links the retail ones (link order).
+// The compiler makes the method tables here. The build compares them with retail and links them from units of their own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

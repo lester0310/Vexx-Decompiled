@@ -22,3 +22,4 @@
 - 2026-12-25: the last constant (0x80281F48, degrees to radians) moved to `Yabu`. The bias of the integer conversions needs 8 bytes of alignment, and in `Yabu` that fits only when the file starts there. Still 181/181.
 - 2026-12-26: not converted to the form of `TikTok`: the copies of `PlayerIsBehind` and `DoDashAttack` were removed too, and the constant of the second (0x80281EA8) stands between constants of the compiler. The approval of 2026-12-26 covers constructors only.
 - 2026-12-26: trial with `-finline-functions`: 181/181, constants and `main.dol` identical. Taken out again: the removed copies of `PlayerIsBehind` and `DoDashAttack` need approval. See `sessions/2026-12-26-inline-functions-flag.md`.
+- 2026-12-26: the trial is in, after approval by the project owner: `-finline-functions`, 181/181, and the three method tables are linked from our source. `.rodata` ends at 0x80281F4C and `.bss` at 0x8031EB08.

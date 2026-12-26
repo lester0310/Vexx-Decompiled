@@ -10,7 +10,7 @@
 #include "game/creature_class.hpp"
 #include "game/recent_player_attacks.hpp"
 
-// For a constructor whose separate copy, which nothing calls, was removed by the original linker. The compiler writes that copy next to the method table, and
+// For a constructor or another function whose separate copy, which nothing calls, was removed by the original linker. The compiler writes that copy next to the method table, and
 // symfix.py removes it. Exception in AGENTS.md, for the creature files. A port leaves MATCHING_BUILD undefined and has ordinary constructors.
 #ifdef MATCHING_BUILD
 #define STRIPPED_BY_LINKER __attribute__((section(".stripped")))

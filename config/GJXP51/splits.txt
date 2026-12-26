@@ -1868,13 +1868,13 @@ game/Mummy.cpp:
 
 game/Sumo.cpp:
 	.text       start:0x801B0C6C end:0x801B5D88
-	.rodata     start:0x8028164C end:0x80281F48
+	.rodata     start:0x8028164C end:0x80281F4C
 	.data       start:0x802A7BD8 end:0x802A7C38
-	.bss        start:0x8031EADC end:0x8031EAFC
+	.bss        start:0x8031EADC end:0x8031EB08
 
 game/Yabu.cpp:
 	.text       start:0x801B5D88 end:0x801C11B0
-	.rodata     start:0x80281F48 end:0x80282E28
+	.rodata     start:0x80281F50 end:0x80282E28
 	.data       start:0x802A7C38 end:0x802A7CF0
 	.bss        start:0x8031EB08 end:0x8031EB48
 
@@ -2192,6 +2192,24 @@ game/VexxTextMessage_TextMessageHandler_table.cpp:
 
 game/Sun_table.cpp:
 	.data       start:0x802B9908 end:0x802B9C28
+
+game/Mummy_MummyBall_table.cpp:
+	.data       start:0x802BA310 end:0x802BA9B8
+
+game/Mummy_Mummy_table.cpp:
+	.data       start:0x802BA9B8 end:0x802BB060
+
+game/Mummy_BaseMummy_table.cpp:
+	.data       start:0x802BB060 end:0x802BB708
+
+game/Sumo_Sumo2_table.cpp:
+	.data       start:0x802BB708 end:0x802BBDF8
+
+game/Sumo_Sumo1_table.cpp:
+	.data       start:0x802BBDF8 end:0x802BC4E8
+
+game/Sumo_Sumo_table.cpp:
+	.data       start:0x802BC4E8 end:0x802BCBD8
 
 game/BlastBug_table.cpp:
 	.data       start:0x802C0D90 end:0x802C1438

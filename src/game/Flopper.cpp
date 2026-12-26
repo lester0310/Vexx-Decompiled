@@ -2,7 +2,7 @@
 // Range: 0x801D0618 - 0x801D1B88 (5488 bytes, 51 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x80284630-0x80284884, .data 0x802A7DC0-0x802A7DC4 and .bss 0x8031EBB4-0x8031EBDC, so the constants must
 // stay literals.
-// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

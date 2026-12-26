@@ -1,8 +1,9 @@
 // Vexx (GJXP51) - The boss Sumo: a wrestler to push out of the ring, in two forms
 // Range: 0x801B0C6C - 0x801B5D88 (20764 bytes, 181 functions). The original file is Sumo.cpp; its name and the classes are from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x8028164C-0x80281F48, .data 0x802A7BD8-0x802A7C38 and .bss 0x8031EADC-0x8031EAFC.
+// Built with -mps-float. Owns .rodata 0x8028164C-0x80281F4C, .data 0x802A7BD8-0x802A7C38 and .bss 0x8031EADC-0x8031EB08.
 //
-// The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
+// The functions are in the order of the classes, as in the PS2 build. -finline-functions puts the large ones first and the small ones behind the initializer.
+// The compiler makes the method tables here. The build compares them with retail and links them from units of their own (link order).
 #include "game/creature_bosses.hpp"
 
 // INFERRED: the names
@@ -13,6 +14,8 @@ public:
 class CHistories;
 class CGame {
 public:
+    CHistories* Histories() const { return m_histories; }
+
     char unknown0[176];
     CHistories* m_histories;  // 176: the numbers that the saved game keeps
 };
@@ -24,13 +27,10 @@ extern const char lbl_80281694[] = "Filename not saved in release builds.";
 extern const char lbl_802816BC[] = "";
 
 extern "C" {
-extern const void* const __vt__Q26Bosses5CSumo[];
-extern const void* const __vt__Q26Bosses6CSumo1[];
 extern const CActorModeInfo m_ModeTable__Q26Bosses5CSumo[];
 extern const CActorModeInfo m_ModeTable__Q26Bosses6CSumo1[];
 extern const CActorModeInfo m_ModeTable__Q26Bosses6CSumo2[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern const float lbl_80281F48;
 extern const float lbl_802831A4;  // 0.5
 extern const char GameHistory__13ResourceNames[];  // "$\Data\History\Game.hst"
 extern int m_AllCreaturesAreBrainDead__9CCreature;
@@ -47,18 +47,24 @@ void GrabbedBySumo__13CPlayerObjectFP6CActori(CActor* player, CActor* holder, in
 void HandleKnocked__13CPlayerObjectFv(CActor* player);
 void fn_802256C0(CActor**);  // the next actor of the level
 const int& maxInt(const int& a, const int& b) __asm__("max_i___5x_stdFRCiRCi");
-void destroyPointer(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
-void __dt__13CBossCreatureFv(CBossCreature* self, int flags);  // the destructor of CBossCreature
 }
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EAF8).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
 static StaticObject staticObject;
 
+static const float kRadiansFromDegrees = 0.017453292f;
+
 namespace Bosses {
+
+static inline const CRegion* RingOf(const CSumo* sumo) { return reinterpret_cast<const CRegion*>(sumo->m_ring()); }
+
+CSumoReference CSumo1::m_pSumo;
 
 // The items of the file Game.hst that count the fight. INFERRED: the names
 enum {
@@ -70,7 +76,7 @@ enum {
 const unsigned int kNoActions = 0, kAllActions = 0x7FFFFFFF;
 
 inline unsigned int HistoryItem(CGame* game, unsigned short number) {
-    return FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, GameHistory__13ResourceNames, number);
+    return FindHistoryItem__10CHistoriesCFPCcUs(game->Histories(), GameHistory__13ResourceNames, number);
 }
 inline int History(unsigned short number) {
     CGame* game = _g_JinxedGame;
@@ -124,9 +130,9 @@ extern "C" const CProperty MemberProperties__Q26Bosses5CSumo[] = {
     {"ims", 13, 1424, 0},
     {"sak1", 13, 1428, 0},
     {"sak2", 13, 1432, 0},
-    {"its", 13, 1440, &lbl_80281F48},
-    {"tsak1", 13, 1444, &lbl_80281F48},
-    {"tsak2", 13, 1448, &lbl_80281F48},
+    {"its", 13, 1440, &kRadiansFromDegrees},
+    {"tsak1", 13, 1444, &kRadiansFromDegrees},
+    {"tsak2", 13, 1448, &kRadiansFromDegrees},
     {"idas", 13, 1456, 0},
     {"dasafk", 13, 1460, 0},
     {"dasask", 13, 1464, 0},
@@ -256,8 +262,9 @@ void CSumo::HandleCollisionWithPlayer(CActor& player, const CCollision&) {
     EnterModeAfterCollisionWithPlayer(player);
 }
 
-// More than 120 degrees from the direction of the view
-inline int CSumo::PlayerIsBehind() const {
+// More than 120 degrees from the direction of the view. INFERRED: the name. The original linker removed the separate copy, but kept its constants
+// (0x80281E84). The game runs the copies that are expanded in HandleAttackFromPlayer.
+STRIPPED_BY_LINKER int CSumo::PlayerIsBehind() const {
     float angle = m_playerAngle.Angle();
     int isBehind = 0;
     if (angle > 2.0943952f && angle < 4.1887903f) isBehind = 1;
@@ -355,7 +362,7 @@ int CSumo::IsCloseToEdgeAndFacingAwayFromCenter(float margin) const {
     NormalizeFlat(toCenter);
     NormalizeFlat(forward);
     if (Dot(toCenter, forward) > minimumCosine) return 0;
-    if (SignedDistanceToBoundary__7CRegionCFRC7vector3(Ring(), Position()) < margin) return 0;
+    if (SignedDistanceToBoundary__7CRegionCFRC7vector3(RingOf(this), Position()) < margin) return 0;
     return 1;
 }
 
@@ -372,7 +379,7 @@ void CSumo::AdvanceApproachMode(float) {
     SetTargets(Player(this));
     if (m_comeOnPeriod.m_elapsed > 3.0f || (m_escapeChance > 0 && x_rand2__Fii(0, 99) <= m_escapeChance)) {
         const float margin = -3.5f;
-        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(Ring(), m_position) > margin) {
+        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(RingOf(this), m_position) > margin) {
             float angle = m_playerAngle.Angle();
             if (angle > 1.5707964f && angle < 4.712389f) {
                 m_tauntsBeforeApproach = 1;
@@ -393,7 +400,7 @@ void CSumo::AdvanceApproachMode(float) {
 
 inline int PlayerIsOutside(const CSumo* sumo) {
     int isOutside = 0;
-    if (sumo->m_ring() && SignedDistanceToBoundary__7CRegionCFRC7vector3(sumo->Ring(), Player(sumo)->m_position) > 1.0f) isOutside = 1;
+    if (sumo->m_ring() && SignedDistanceToBoundary__7CRegionCFRC7vector3(RingOf(sumo), Player(sumo)->m_position) > 1.0f) isOutside = 1;
     return isOutside;
 }
 
@@ -428,305 +435,6 @@ void CSumo::EnterAttackMode() {
     m_dashTarget += Position();
     AimAt(this, m_dashTarget);
 }
-
-// The original linker removed the separate copy of this function.
-inline int CSumo::DoDashAttack() {
-    if (!IsCloseToEdgeAndFacingAwayFromCenter(-3.0f)) return SetMode(21);
-    return 0;
-}
-
-// 0x801B21E0 (252 bytes)
-void CSumo::AdvanceTauntMode(float) {
-    if (!m_animationHasEnded) return;
-    SetModeLocked(this, 0);
-    if (m_tauntsBeforeApproach) {
-        m_tauntsBeforeApproach = 0;
-        SetMode(4);
-    } else if (m_hasHitPlayer) {
-        m_hasHitPlayer = 0;
-        SetMode(4);
-    } else if (!DoDashAttack()) {
-        SetMode(2);
-    }
-}
-
-// 0x801B22DC (664 bytes): loses its balance outside of the ring
-void CSumo::EnterStunnedMode() {
-    Clear(unknown1168);
-    StartCountdown(m_times.m_stunned.Pick());
-    ResetTargets();
-    SetModeLocked(this, 1);
-    vector3 goal = Position();
-    goal -= PositionOf(m_ring.operator->());
-    goal.y = 0.0f;
-    const float distance = 10000.0f;
-    NormalizeAll(goal);
-    goal *= distance;
-    const float turnRate = 10.0f;
-    goal += PositionOf(m_ring.operator->());
-    m_turnTarget.Set(goal);
-    m_speedMultiplier = turnRate;
-    Clear(EditVelocity(this));
-    Clear(unknown1168);
-    Clear(unknown1180);
-    SetGravityEffect(0.0f);
-}
-
-// By the number of rounds that the sumo lost
-static const char* PLAYER_KNOCKOUTS[] = {"player_knockout1", "player_knockout2", "player_knockout3"};
-static const char* SUMO_KNOCKOUTS[] = {"sumo_knockout1", "sumo_knockout2", "sumo_knockout3"};
-
-extern "C" const CActorModeInfoList m_ModeHierarchy__Q26Bosses6CSumo1 = {m_ModeTable__Q26Bosses6CSumo1, &m_ModeHierarchy__Q26Bosses5CSumo};
-
-extern "C" const CActorModeInfo m_ModeTable__Q26Bosses6CSumo1[] = {
-    {26, "Pickup", CSumo1::EnterPickup, CSumo1::AdvancePickup, CSumo1::ExitPickup, 0, 0, 0},
-    {27, "Punch", CSumo1::EnterPunch, CSumo1::AdvancePunch, CSumo1::ExitPunch, 0, 0, 0},
-    {28, "Toss", CSumo1::EnterToss, CSumo1::AdvanceToss, CSumo1::ExitToss, 0, 0, 0},
-    {29, "Knockout", CSumo1::EnterKnockout, CSumo1::AdvanceKnockout, CSumo1::ExitKnockout, 0, 0, 0},
-    {30, "Knockout2", CSumo1::EnterKnockout2, CSumo1::AdvanceKnockout2, CSumo1::ExitKnockout2, 0, 0, 0},
-    {31, "SummonPlayer", CSumo1::EnterSummonPlayer, CSumo1::AdvanceSummonPlayer, CSumo1::ExitSummonPlayer, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0},
-};
-
-extern "C" const CProperty MemberProperties__Q26Bosses6CSumo1[] = {
-    {"msat", 13, 1640, 0},
-    {"bht", 13, 1648, 0},
-    {"sf", 13, 1652, 0},
-    {0, 0, 0, 0},
-};
-
-// Walks over the actors of a level. INFERRED: the name
-inline CActor* FirstActor(const CLevel* level) {
-    const ActorList* actors = reinterpret_cast<ActorList*>(level->m_actors);
-    CActor* first = 0;
-    if (actors->words[2]) first = reinterpret_cast<CActor*>(actors->words[0]);
-    return first;
-}
-struct LevelActors {
-    LevelActors(CActor* first) : m_actor(first) {}
-    bool HasMore() const { return m_actor != 0; }
-    void operator++() { fn_802256C0(&m_actor); }
-    CActor* operator*() const { return m_actor; }
-
-    CActor* m_actor;
-};
-
-// 0x801B2574 (200 bytes): finds its actors
-// Name INFERRED (not recovered): describes what the code does.
-void CSumo1::Begin() {
-    static const char* INTERFACE = "sumo interface history controller";
-    static const char* RING_COLLISION = "sumo_collision";
-    CCreature::Begin();
-    for (LevelActors actor(FirstActor(m_level)); actor.HasMore(); ++actor) {
-        if (x_strcmp__FPCcT0((*actor)->m_name, INTERFACE) == 0)
-            m_interface.Link(*actor);
-        else if (x_strcmp__FPCcT0((*actor)->m_name, RING_COLLISION) == 0)
-            m_ringCollision.Link(*actor);
-    }
-}
-
-// 0x801B263C (204 bytes)
-void CSumo1::EnterModeAfterCollisionWithPlayer(CActor&) {
-    if (ModeNumber(this) == 26 || ModeNumber(this) == 27 || ModeNumber(this) == 28) return;
-    if (ModeNumber(this) == 24) {
-        if (m_playerAngle.Angle() < 1.0471976f) m_hasHitPlayer = 1;
-    } else {
-        DoBellyBounce();
-    }
-}
-
-inline float WithSign(float value, float sign) { return sign < 0.0f ? -value : value; }
-
-// 0x801B2708 (1404 bytes)
-void CSumo1::HandleHey(CActor& caller, CActor* other, const char* message, float range) {
-    static const char* PUNCHED_PLAYER = "PunchedPlayer";
-    static const char* RELEASE_PLAYER = "ReleasePlayer";
-    static const char* SUMO_SCORED = "SumoScore";
-    static const char* GIVE_THROW_VELOCITY = "GivePlayerThrowVelocity";
-    static const char* THROW_PLAYER = "ThrowPlayer";
-    static const char* RESTORE_USER_CONTROL = "RestoreUserControl";
-    static const char* REMOVE_USER_CONTROL = "RemoveUserControl";
-    if (message) {
-        CCreature* player = Player(this);
-        if (x_strcmp__FPCcT0(message, PUNCHED_PLAYER) == 0) {
-            player->SetMode(0);
-            player->SetMode(155);
-        } else if (x_strcmp__FPCcT0(message, RELEASE_PLAYER) == 0) {
-            CCreature* held = Player(this);
-            AllowActions(held, kAllActions);
-            held->HandleMessage(this, 9, 0, 0);
-            HandleCause(6, this, GIVE_THROW_VELOCITY);
-            float speed = Velocity(held).x;
-            float up = Velocity(held).y;
-            ChangeAngles(held).x = 0.0f;
-            ChangeAngles(held).z = 0.0f;
-            ChangeAngles(held).y = m_rotation.Angles().y;
-            EditVelocity(held).x = WithSign(speed, BackwardInWorld().x);
-            EditVelocity(held).z = WithSign(speed, BackwardInWorld().z);
-            EditVelocity(held).y = up;
-            HandleKnocked__13CPlayerObjectFv(held);
-            HandleCause(6, this, THROW_PLAYER);
-        } else if (x_strcmp__FPCcT0(message, SUMO_SCORE) == 0) {
-            m_ringCollision->m_collidesWith |= 8;
-            HandleCause(6, this, RESTORE_USER_CONTROL);
-        } else if (m_isFighting && x_strcmp__FPCcT0(message, SUMO_SCORED) == 0) {
-            HandleCause(6, this, REMOVE_USER_CONTROL);
-            m_alsoIgnores |= 8;
-            if (!m_roundIsLost && !IsKnockoutMode(ModeId())) {
-                if (m_interface.IsSet()) m_interface->HandleCause(6, m_interface(), PLAYER_KNOCKOUTS[m_roundsWon]);
-                if (!IsDead(player)) {
-                    m_roundIsLost = 1;
-                    SetModeLocked(this, 0);
-                    SetMode(25);
-                    if (HasSumoWon()) player->RemovePublicSetting(static_cast<PublicSettingType>(0x2000));
-                }
-            }
-        }
-    }
-    CSumo::HandleHey(caller, other, message, range);
-}
-
-static const char* PLAYER_BROKE_FREE_CAUSE_NAME = "PlayerBrokeFree";
-
-// 0x801B2C84 (112 bytes)
-int CSumo1::IsSummoning() const {
-    return ModeNumber(this) == 31 || ModeNumber(this) == 26 || ModeNumber(this) == 27 || ModeNumber(this) == 28;
-}
-
-// 0x801B2CF4 (360 bytes): pulls the player
-void CSumo1::ApplySummonPlayerForce() const {
-    const float forceRate = 0.525f;
-    CCreature* player = Player(this);
-    vector3 pull = player->m_position;
-    pull -= Position();
-    pull.y = 0.0f;
-    NormalizeAll(pull);
-    pull *= m_summonForce * (m_summonTime * forceRate);
-    player->m_movement += pull;
-}
-
-// 0x801B2E5C (368 bytes)
-void CSumo1::AdvanceSummonPlayerMode(float time) {
-    CCreature* player = Player(this);
-    if (m_summonDelay >= 0.0f) {
-        if (m_summonDelay < 1.5f) {
-            m_summonDelay += time;
-            return;
-        }
-        AllowActions(player, kNoActions);
-        m_summonDelay = -1.0f;
-    }
-    m_summonTime += time;
-    if (IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(player)) {
-        player->SetMode(1);
-        return;
-    }
-    ApplySummonPlayerForce();
-    static float PICKUP_DIST_SQRD = Square(3.0f);
-    if (FlatDistanceSquared(this, player) < PICKUP_DIST_SQRD)
-        SetMode(26);
-    else if (m_summonTime > m_maximumSummonTime)
-        SetMode(4);
-}
-
-static const char* SCREEN_FADE1_CAUSE_NAME = "StartScreenFade1";
-static const char* END_ROUND1_CAUSE_NAME = "EndRound1";
-static const char* SCREEN_FADE2_CAUSE_NAME = "StartScreenFade2";
-static const char* END_ROUND2_CAUSE_NAME = "EndRound2";
-
-extern "C" const CActorModeInfoList m_ModeHierarchy__Q26Bosses6CSumo2 = {m_ModeTable__Q26Bosses6CSumo2, &m_ModeHierarchy__Q26Bosses5CSumo};
-
-extern "C" const CActorModeInfo m_ModeTable__Q26Bosses6CSumo2[] = {
-    {26, "EdgeGrab", CSumo2::EnterEdgeGrab, CSumo2::AdvanceEdgeGrab, CSumo2::ExitEdgeGrab, 0, 0, 0},
-    {27, "SummonRock", CSumo2::EnterSummonRock, CSumo2::AdvanceSummonRock, CSumo2::ExitSummonRock, 0, 0, 0},
-    {28, "ThrowRock", CSumo2::EnterThrowRock, CSumo2::AdvanceThrowRock, CSumo2::ExitThrowRock, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0},
-};
-
-extern "C" const CProperty MemberProperties__Q26Bosses6CSumo2[] = {
-    {"sak3", 13, 1616, 0},
-    {"tsak3", 13, 1620, &lbl_80281F48},
-    {"dasatk", 13, 1624, 0},
-    {0, 0, 0, 0},
-};
-
-// 0x801B2FCC (248 bytes)
-// Name INFERRED (not recovered): describes what the code does.
-void CSumo2::Update(float time) {
-    if (IsDead(Player(this)) && Mode(this) != 1 && Mode(this) != 25) {
-        SetModeLocked(this, 0);
-        SetMode(25);
-    }
-    CSumo::Update(time);
-}
-
-// It gets faster with each round that the player wins.
-inline void CSumo::AssignRoundAttributes() {
-    switch (History(kSumoRoundsWon)) {
-    case 0:
-        m_roundMovingSpeed = m_movingSpeeds[0];
-        m_roundTurningSpeed = m_turningSpeeds[0];
-        m_roundDashSpeed = m_dashSpeeds[0];
-        m_escapeChance = 0;
-        break;
-    case 1:
-        m_roundMovingSpeed = m_movingSpeeds[1];
-        m_roundTurningSpeed = m_turningSpeeds[1];
-        m_roundDashSpeed = m_dashSpeeds[1];
-        m_escapeChance = 5;
-        break;
-    case 2:
-        m_roundMovingSpeed = m_movingSpeeds[2];
-        m_roundTurningSpeed = m_turningSpeeds[2];
-        m_roundDashSpeed = m_dashSpeeds[2];
-        m_escapeChance = 99;
-        break;
-    }
-}
-
-// 0x801B30C4 (320 bytes)
-void CSumo2::AssignMovementAttributes() {
-    int roundsWon = History(kSumoRoundsWon);
-    if (roundsWon <= 2) {
-        AssignRoundAttributes();
-        switch (roundsWon) {
-        case 0:
-            m_escapeChance = 49;
-            break;
-        case 1:
-            m_escapeChance = 99;
-            break;
-        }
-    } else {
-        m_roundMovingSpeed = m_lastMovingSpeed;
-        m_roundTurningSpeed = m_lastTurningSpeed;
-        m_roundDashSpeed = m_lastDashSpeed;
-        m_escapeChance = 99;
-    }
-}
-
-// String of the inline functions that wait for a resource; not used in this build.
-extern "C" const char lbl_80281E5C[] = "Blocking on an async load for CRC=%x.\n";
-
-// 0x801B3204 (100 bytes): the compiler made it in the original, for CSumo1::m_pSumo and a static variable of a header
-extern "C" void fn_801B3204(int initialize, unsigned int priority) {
-    if (priority != 0xFFFF) return;
-    if (initialize) {
-        staticObject.m_value = 0;
-        CSumo1::m_pSumo.m_links[1] = 0;
-        CSumo1::m_pSumo.m_links[0] = 0;
-        CSumo1::m_pSumo.m_target = 0;
-    } else {
-        if (!CSumo1::m_pSumo.m_target) return;
-        ActorRef* next = static_cast<ActorRef*>(CSumo1::m_pSumo.m_links[0]);
-        ActorRef* previous = static_cast<ActorRef*>(CSumo1::m_pSumo.m_links[1]);
-        next->m_links[1] = previous;
-        previous->m_links[0] = next;
-    }
-}
-
-// The constants of PlayerIsBehind. The original linker removed its separate copy, but not these.
-extern "C" const float lbl_80281E84[] = {0.0f, 2.0943952f, 4.1887903f};
 
 // 0x801B3268 (32 bytes)
 void CSumo::EnterFlinch(CActor& actor) {
@@ -833,13 +541,8 @@ void CSumo::ExitBellyBounce(CActor& actor) {
     static_cast<CSumo&>(actor).ExitBellyBounceMode();
 }
 
-// 0x801B3508 (92 bytes): the destructor
-extern "C" void __dt__Q26Bosses5CSumoFv(CSumo* self, int flags) {
-    SetMethodTable(self, __vt__Q26Bosses5CSumo);
-    destroyPointer(&self->m_playerAngle.m_actor, 2);
-    destroyPointer(&self->m_ring, 2);
-    __dt__13CBossCreatureFv(self, flags);
-}
+// 0x801B3508 (92 bytes)
+CSumo::~CSumo() {}
 
 // 0x801B3564 (124 bytes)
 void CSumo::Setup() {
@@ -918,23 +621,19 @@ float CSumo::MovingSpeed() const {
 int CSumo::SetMode(int mode) {
     if (mode == 22 && ModeId() != 15) {
         const float margin = -1.2f;
-        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(Ring(), m_position) > margin) mode = 15;
+        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(RingOf(this), m_position) > margin) mode = 15;
     }
     return CCreature::SetMode(mode);
 }
 
-inline int CSumo::ParseSumoProperty(CTextFileParser& parser) {
+// 0x801B3838 (104 bytes)
+int CSumo::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__Q26Bosses5CSumo) != 0)
         parsed = 1;
     else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;
     return parsed;
-}
-
-// 0x801B3838 (104 bytes)
-int CSumo::ParseProperty(CTextFileParser& parser) {
-    return ParseSumoProperty(parser);
 }
 
 // 0x801B38A0 (12 bytes)
@@ -947,8 +646,51 @@ const CActorModeInfoList* CSumo::ModeHierarchy() const {
     return &m_ModeHierarchy__Q26Bosses5CSumo;
 }
 
-extern "C" const float lbl_80281EA8 = -3.0f;  // of DoDashAttack
+// The original linker removed the separate copy, but kept its constant (0x80281EA8). The game runs the copy that is expanded in AdvanceTauntMode. The name is
+// from the PS2 build.
+STRIPPED_BY_LINKER int CSumo::DoDashAttack() {
+    if (!IsCloseToEdgeAndFacingAwayFromCenter(-3.0f)) return SetMode(21);
+    return 0;
+}
 
+// 0x801B21E0 (252 bytes)
+void CSumo::AdvanceTauntMode(float) {
+    if (!m_animationHasEnded) return;
+    SetModeLocked(this, 0);
+    if (m_tauntsBeforeApproach) {
+        m_tauntsBeforeApproach = 0;
+        SetMode(4);
+    } else if (m_hasHitPlayer) {
+        m_hasHitPlayer = 0;
+        SetMode(4);
+    } else if (!DoDashAttack()) {
+        SetMode(2);
+    }
+}
+
+// 0x801B22DC (664 bytes): loses its balance outside of the ring
+void CSumo::EnterStunnedMode() {
+    Clear(unknown1168);
+    StartCountdown(m_times.m_stunned.Pick());
+    ResetTargets();
+    SetModeLocked(this, 1);
+    vector3 goal = Position();
+    goal -= PositionOf(m_ring.operator->());
+    goal.y = 0.0f;
+    const float distance = 10000.0f;
+    NormalizeAll(goal);
+    goal *= distance;
+    const float turnRate = 10.0f;
+    goal += PositionOf(m_ring.operator->());
+    m_turnTarget.Set(goal);
+    m_speedMultiplier = turnRate;
+    Clear(EditVelocity(this));
+    Clear(unknown1168);
+    Clear(unknown1180);
+    SetGravityEffect(0.0f);
+}
+
+// It gets faster with each round that the player wins.
 // 0x801B38B8 (116 bytes)
 void CSumo::CommonKnockoutSetup() {
     ResetTargets();
@@ -962,7 +704,26 @@ void CSumo::CommonKnockoutSetup() {
 
 // 0x801B392C (200 bytes)
 void CSumo::AssignMovementAttributes() {
-    AssignRoundAttributes();
+    switch (History(kSumoRoundsWon)) {
+    case 0:
+        m_roundMovingSpeed = m_movingSpeeds[0];
+        m_roundTurningSpeed = m_turningSpeeds[0];
+        m_roundDashSpeed = m_dashSpeeds[0];
+        m_escapeChance = 0;
+        break;
+    case 1:
+        m_roundMovingSpeed = m_movingSpeeds[1];
+        m_roundTurningSpeed = m_turningSpeeds[1];
+        m_roundDashSpeed = m_dashSpeeds[1];
+        m_escapeChance = 5;
+        break;
+    case 2:
+        m_roundMovingSpeed = m_movingSpeeds[2];
+        m_roundTurningSpeed = m_turningSpeeds[2];
+        m_roundDashSpeed = m_dashSpeeds[2];
+        m_escapeChance = 99;
+        break;
+    }
 }
 
 // 0x801B39F4 (92 bytes)
@@ -1181,6 +942,163 @@ void CSumo::ExitKnockout3Mode() {
     SetCollides(1);
 }
 
+// By the number of rounds that the sumo lost
+static const char* PLAYER_KNOCKOUTS[] = {"player_knockout1", "player_knockout2", "player_knockout3"};
+static const char* SUMO_KNOCKOUTS[] = {"sumo_knockout1", "sumo_knockout2", "sumo_knockout3"};
+
+extern "C" const CActorModeInfoList m_ModeHierarchy__Q26Bosses6CSumo1 = {m_ModeTable__Q26Bosses6CSumo1, &m_ModeHierarchy__Q26Bosses5CSumo};
+
+extern "C" const CActorModeInfo m_ModeTable__Q26Bosses6CSumo1[] = {
+    {26, "Pickup", CSumo1::EnterPickup, CSumo1::AdvancePickup, CSumo1::ExitPickup, 0, 0, 0},
+    {27, "Punch", CSumo1::EnterPunch, CSumo1::AdvancePunch, CSumo1::ExitPunch, 0, 0, 0},
+    {28, "Toss", CSumo1::EnterToss, CSumo1::AdvanceToss, CSumo1::ExitToss, 0, 0, 0},
+    {29, "Knockout", CSumo1::EnterKnockout, CSumo1::AdvanceKnockout, CSumo1::ExitKnockout, 0, 0, 0},
+    {30, "Knockout2", CSumo1::EnterKnockout2, CSumo1::AdvanceKnockout2, CSumo1::ExitKnockout2, 0, 0, 0},
+    {31, "SummonPlayer", CSumo1::EnterSummonPlayer, CSumo1::AdvanceSummonPlayer, CSumo1::ExitSummonPlayer, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0},
+};
+
+extern "C" const CProperty MemberProperties__Q26Bosses6CSumo1[] = {
+    {"msat", 13, 1640, 0},
+    {"bht", 13, 1648, 0},
+    {"sf", 13, 1652, 0},
+    {0, 0, 0, 0},
+};
+
+// Walks over the actors of a level. INFERRED: the name
+inline CActor* FirstActor(const CLevel* level) {
+    const ActorList* actors = reinterpret_cast<ActorList*>(level->m_actors);
+    CActor* first = 0;
+    if (actors->words[2]) first = reinterpret_cast<CActor*>(actors->words[0]);
+    return first;
+}
+struct LevelActors {
+    LevelActors(CActor* first) : m_actor(first) {}
+    bool HasMore() const { return m_actor != 0; }
+    void operator++() { fn_802256C0(&m_actor); }
+    CActor* operator*() const { return m_actor; }
+
+    CActor* m_actor;
+};
+
+// 0x801B2574 (200 bytes): finds its actors
+// Name INFERRED (not recovered): describes what the code does.
+void CSumo1::Begin() {
+    static const char* INTERFACE = "sumo interface history controller";
+    static const char* RING_COLLISION = "sumo_collision";
+    CCreature::Begin();
+    for (LevelActors actor(FirstActor(m_level)); actor.HasMore(); ++actor) {
+        if (x_strcmp__FPCcT0((*actor)->m_name, INTERFACE) == 0)
+            m_interface.Link(*actor);
+        else if (x_strcmp__FPCcT0((*actor)->m_name, RING_COLLISION) == 0)
+            m_ringCollision.Link(*actor);
+    }
+}
+
+// 0x801B263C (204 bytes)
+void CSumo1::EnterModeAfterCollisionWithPlayer(CActor&) {
+    if (ModeNumber(this) == 26 || ModeNumber(this) == 27 || ModeNumber(this) == 28) return;
+    if (ModeNumber(this) == 24) {
+        if (m_playerAngle.Angle() < 1.0471976f) m_hasHitPlayer = 1;
+    } else {
+        DoBellyBounce();
+    }
+}
+
+inline float WithSign(float value, float sign) { return sign < 0.0f ? -value : value; }
+
+// 0x801B2708 (1404 bytes)
+void CSumo1::HandleHey(CActor& caller, CActor* other, const char* message, float range) {
+    static const char* PUNCHED_PLAYER = "PunchedPlayer";
+    static const char* RELEASE_PLAYER = "ReleasePlayer";
+    static const char* SUMO_SCORED = "SumoScore";
+    static const char* GIVE_THROW_VELOCITY = "GivePlayerThrowVelocity";
+    static const char* THROW_PLAYER = "ThrowPlayer";
+    static const char* RESTORE_USER_CONTROL = "RestoreUserControl";
+    static const char* REMOVE_USER_CONTROL = "RemoveUserControl";
+    if (message) {
+        CCreature* player = Player(this);
+        if (x_strcmp__FPCcT0(message, PUNCHED_PLAYER) == 0) {
+            player->SetMode(0);
+            player->SetMode(155);
+        } else if (x_strcmp__FPCcT0(message, RELEASE_PLAYER) == 0) {
+            CCreature* held = Player(this);
+            AllowActions(held, kAllActions);
+            held->HandleMessage(this, 9, 0, 0);
+            HandleCause(6, this, GIVE_THROW_VELOCITY);
+            float speed = Velocity(held).x;
+            float up = Velocity(held).y;
+            ChangeAngles(held).x = 0.0f;
+            ChangeAngles(held).z = 0.0f;
+            ChangeAngles(held).y = m_rotation.Angles().y;
+            EditVelocity(held).x = WithSign(speed, BackwardInWorld().x);
+            EditVelocity(held).z = WithSign(speed, BackwardInWorld().z);
+            EditVelocity(held).y = up;
+            HandleKnocked__13CPlayerObjectFv(held);
+            HandleCause(6, this, THROW_PLAYER);
+        } else if (x_strcmp__FPCcT0(message, SUMO_SCORE) == 0) {
+            m_ringCollision->m_collidesWith |= 8;
+            HandleCause(6, this, RESTORE_USER_CONTROL);
+        } else if (m_isFighting && x_strcmp__FPCcT0(message, SUMO_SCORED) == 0) {
+            HandleCause(6, this, REMOVE_USER_CONTROL);
+            m_alsoIgnores |= 8;
+            if (!m_roundIsLost && !IsKnockoutMode(ModeId())) {
+                if (m_interface.IsSet()) m_interface->HandleCause(6, m_interface(), PLAYER_KNOCKOUTS[m_roundsWon]);
+                if (!IsDead(player)) {
+                    m_roundIsLost = 1;
+                    SetModeLocked(this, 0);
+                    SetMode(25);
+                    if (HasSumoWon()) player->RemovePublicSetting(static_cast<PublicSettingType>(0x2000));
+                }
+            }
+        }
+    }
+    CSumo::HandleHey(caller, other, message, range);
+}
+
+static const char* PLAYER_BROKE_FREE_CAUSE_NAME = "PlayerBrokeFree";
+
+// 0x801B2C84 (112 bytes)
+int CSumo1::IsSummoning() const {
+    return ModeNumber(this) == 31 || ModeNumber(this) == 26 || ModeNumber(this) == 27 || ModeNumber(this) == 28;
+}
+
+// 0x801B2CF4 (360 bytes): pulls the player
+void CSumo1::ApplySummonPlayerForce() const {
+    const float forceRate = 0.525f;
+    CCreature* player = Player(this);
+    vector3 pull = player->m_position;
+    pull -= Position();
+    pull.y = 0.0f;
+    NormalizeAll(pull);
+    pull *= m_summonForce * (m_summonTime * forceRate);
+    player->m_movement += pull;
+}
+
+// 0x801B2E5C (368 bytes)
+void CSumo1::AdvanceSummonPlayerMode(float time) {
+    CCreature* player = Player(this);
+    if (m_summonDelay >= 0.0f) {
+        if (m_summonDelay < 1.5f) {
+            m_summonDelay += time;
+            return;
+        }
+        AllowActions(player, kNoActions);
+        m_summonDelay = -1.0f;
+    }
+    m_summonTime += time;
+    if (IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(player)) {
+        player->SetMode(1);
+        return;
+    }
+    ApplySummonPlayerForce();
+    static float PICKUP_DIST_SQRD = Square(3.0f);
+    if (FlatDistanceSquared(this, player) < PICKUP_DIST_SQRD)
+        SetMode(26);
+    else if (m_summonTime > m_maximumSummonTime)
+        SetMode(4);
+}
+
 // 0x801B44EC (32 bytes)
 void CSumo1::EnterPickup(CActor& actor) {
     static_cast<CSumo1&>(actor).EnterPickupMode();
@@ -1271,23 +1189,14 @@ void CSumo1::ExitSummonPlayer(CActor& actor) {
     static_cast<CSumo1&>(actor).ExitSummonPlayerMode();
 }
 
-// 0x801B472C (128 bytes): the destructor
-extern "C" void __dt__Q26Bosses6CSumo1Fv(CSumo1* self, int flags) {
-    SetMethodTable(self, __vt__Q26Bosses6CSumo1);
-    destroyPointer(&self->m_ringCollision, 2);
-    destroyPointer(&self->m_interface, 2);
-    SetMethodTable(self, __vt__Q26Bosses5CSumo);
-    destroyPointer(&self->m_playerAngle.m_actor, 2);
-    destroyPointer(&self->m_ring, 2);
-    __dt__13CBossCreatureFv(self, flags);
-}
+// 0x801B472C (128 bytes)
+CSumo1::~CSumo1() {}
 
-inline CSumo1::CSumo1(const char* name, const char* className, const char* geometryFileName)
+// The original linker removed the separate copy of the constructor, but kept its constants (0x80281EE8). The game runs the copy that is expanded in Make.
+STRIPPED_BY_LINKER CSumo1::CSumo1(const char* name, const char* className, const char* geometryFileName)
     : CSumo(name, className, geometryFileName), m_maximumSummonTime(0.0f), m_maximumHoldTime(0.0f), m_summonForce(0.0f) {
     m_interface.Link(0);
 }
-
-extern "C" const float lbl_80281EE8 = 0.0f;  // of the constructor, whose separate copy the original linker removed
 
 // 0x801B47AC (164 bytes)
 CActor* CSumo1::Make(const char* name, const char* className, const char* geometryFileName) {
@@ -1307,7 +1216,7 @@ int CSumo1::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__Q26Bosses6CSumo1) != 0)
         parsed = 1;
-    else if (ParseSumoProperty(parser) != 0)
+    else if (CSumo::ParseProperty(parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -1487,6 +1396,11 @@ void CSumo1::ExitSummonPlayerMode() {
     SetMass(this, m_savedMass);
 }
 
+static const char* SCREEN_FADE1_CAUSE_NAME = "StartScreenFade1";
+static const char* END_ROUND1_CAUSE_NAME = "EndRound1";
+static const char* SCREEN_FADE2_CAUSE_NAME = "StartScreenFade2";
+static const char* END_ROUND2_CAUSE_NAME = "EndRound2";
+
 // 0x801B51B8 (124 bytes)
 void CSumo1::EnterKnockoutMode() {
     m_ringCollision->m_collidesWith &= ~8;
@@ -1529,6 +1443,53 @@ void CSumo1::AdvanceKnockout2Mode(float) {
 // 0x801B542C (36 bytes)
 void CSumo1::ExitKnockout2Mode() {
     SetCollides(1);
+}
+
+extern "C" const CActorModeInfoList m_ModeHierarchy__Q26Bosses6CSumo2 = {m_ModeTable__Q26Bosses6CSumo2, &m_ModeHierarchy__Q26Bosses5CSumo};
+
+extern "C" const CActorModeInfo m_ModeTable__Q26Bosses6CSumo2[] = {
+    {26, "EdgeGrab", CSumo2::EnterEdgeGrab, CSumo2::AdvanceEdgeGrab, CSumo2::ExitEdgeGrab, 0, 0, 0},
+    {27, "SummonRock", CSumo2::EnterSummonRock, CSumo2::AdvanceSummonRock, CSumo2::ExitSummonRock, 0, 0, 0},
+    {28, "ThrowRock", CSumo2::EnterThrowRock, CSumo2::AdvanceThrowRock, CSumo2::ExitThrowRock, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0},
+};
+
+extern "C" const CProperty MemberProperties__Q26Bosses6CSumo2[] = {
+    {"sak3", 13, 1616, 0},
+    {"tsak3", 13, 1620, &kRadiansFromDegrees},
+    {"dasatk", 13, 1624, 0},
+    {0, 0, 0, 0},
+};
+
+// 0x801B2FCC (248 bytes)
+// Name INFERRED (not recovered): describes what the code does.
+void CSumo2::Update(float time) {
+    if (IsDead(Player(this)) && Mode(this) != 1 && Mode(this) != 25) {
+        SetModeLocked(this, 0);
+        SetMode(25);
+    }
+    CSumo::Update(time);
+}
+
+// 0x801B30C4 (320 bytes)
+void CSumo2::AssignMovementAttributes() {
+    int roundsWon = History(kSumoRoundsWon);
+    if (roundsWon <= 2) {
+        CSumo::AssignMovementAttributes();
+        switch (roundsWon) {
+        case 0:
+            m_escapeChance = 49;
+            break;
+        case 1:
+            m_escapeChance = 99;
+            break;
+        }
+    } else {
+        m_roundMovingSpeed = m_lastMovingSpeed;
+        m_roundTurningSpeed = m_lastTurningSpeed;
+        m_roundDashSpeed = m_lastDashSpeed;
+        m_escapeChance = 99;
+    }
 }
 
 // 0x801B5450 (32 bytes)
@@ -1576,18 +1537,13 @@ void CSumo2::ExitThrowRock(CActor& actor) {
     static_cast<CSumo2&>(actor).ExitThrowRockMode();
 }
 
-// 0x801B5570 (92 bytes): the destructor
-extern "C" void __dt__Q26Bosses6CSumo2Fv(CSumo2* self, int flags) {
-    SetMethodTable(self, __vt__Q26Bosses5CSumo);
-    destroyPointer(&self->m_playerAngle.m_actor, 2);
-    destroyPointer(&self->m_ring, 2);
-    __dt__13CBossCreatureFv(self, flags);
-}
+// 0x801B5570 (92 bytes)
+CSumo2::~CSumo2() {}
 
-inline CSumo2::CSumo2(const char* name, const char* className, const char* geometryFileName)
+// The original linker removed the separate copy of the constructor, but kept its constants (0x80281F28). The game runs the copy that is expanded in Make.
+STRIPPED_BY_LINKER CSumo2::CSumo2(const char* name, const char* className, const char* geometryFileName)
     : CSumo(name, className, geometryFileName), m_lastMovingSpeed(0.0f), m_lastTurningSpeed(0.0f), m_lastDashSpeed(0.0f) {}
 
-extern "C" const float lbl_80281F28 = 0.0f;  // of the constructor, whose separate copy the original linker removed
 
 // 0x801B55CC (112 bytes)
 CActor* CSumo2::Make(const char* name, const char* className, const char* geometryFileName) {
@@ -1606,7 +1562,7 @@ int CSumo2::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__Q26Bosses6CSumo2) != 0)
         parsed = 1;
-    else if (ParseSumoProperty(parser) != 0)
+    else if (CSumo::ParseProperty(parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -1732,14 +1688,7 @@ void CSumo2::ExitThrowRockMode() {
     SetMass(this, m_savedMass);
 }
 
-}
+// String of the inline functions that wait for a resource; not used in this build.
+extern "C" const char lbl_80281E5C[] = "Blocking on an async load for CRC=%x.\n";
 
-// 0x801B5D30 (44 bytes)
-extern "C" void fn_801B5D30() {
-    Bosses::fn_801B3204(1, 0xFFFF);
-}
-
-// 0x801B5D5C (44 bytes)
-extern "C" void fn_801B5D5C() {
-    Bosses::fn_801B3204(0, 0xFFFF);
 }

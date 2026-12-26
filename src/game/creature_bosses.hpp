@@ -73,6 +73,7 @@ struct CFilledTable {
 class CEmptyActorRef : public ActorRef {
 public:
     CEmptyActorRef() __asm__("__t8safe_ptr1Z6CActor");
+    ~CEmptyActorRef() __asm__("_._t8safe_ptr1Z6CActor");
     bool IsSet() const { return m_target != 0; }
     int IsEmpty() const { return m_target == 0; }
 };
@@ -101,12 +102,8 @@ class CMummyBall;
 // What the mummy and its ball share
 class CBaseMummy : public CBossCreature {
 public:
-    CBaseMummy(const char* name, const char* className, const char* geometryFileName)
-        : CBossCreature(name, className, geometryFileName), m_playerIsInArena(0), m_arena(0) {
-        m_reportsFailedSteps = 0;
-        m_hasFixedNudges = 1;
-    }
-    virtual ~CBaseMummy();
+    CBaseMummy(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CBaseMummy() = 0;
     virtual void Update(float time);
     virtual void HandleHey(CActor& caller, CActor* other, const char* message, float range);
     virtual void Setup();
@@ -115,13 +112,18 @@ public:
     virtual void DetectAndTargetPlayer();
 
     // The bodies of Update, HandleHey and Setup. The compiler expanded them in the functions of the derived classes too.
-    void UpdateInArena(float time);
-    void NoticePlayer(CActor* other, const char* message);
-    void SetupBase();
 
     int m_playerIsInArena;  // 1408: the region says "Entered" and "Exited"
     CRegion* m_arena;       // 1412: the region "ArenaBounds"
 };
+
+// Retail has no separate copies of these two, and no trace of them; the PS2 build has both. The game runs the copies that are expanded in the derived classes.
+inline STRIPPED_BY_LINKER CBaseMummy::CBaseMummy(const char* name, const char* className, const char* geometryFileName)
+    : CBossCreature(name, className, geometryFileName), m_playerIsInArena(0), m_arena(0) {
+    m_reportsFailedSteps = 0;
+    m_hasFixedNudges = 1;
+}
+inline STRIPPED_BY_LINKER CBaseMummy::~CBaseMummy() {}
 
 // Jumps on the player, and rolls up into a ball.
 class CMummy : public CBaseMummy {
@@ -177,7 +179,6 @@ public:
     void AdvanceSlamAttackLandMode(float time);
     void ExitSlamAttackLandMode();
 
-    CMummyBall* SpawnBall();  // INFERRED
 
     CMummyBall* m_ball;       // 1416
     int m_stunCountInRow;     // 1420
@@ -208,6 +209,7 @@ public:
     virtual void ExitAttackMode();
     virtual void AdvanceDieMode(float time);
 
+    float GetMummyBallAttackTime() const;
     static CActor* Make(const char* name, const char* className, const char* geometryFileName);
 
     // The functions of the mode table
@@ -227,7 +229,6 @@ public:
     void ExitLockedOnMode();
 
     // The number of the last health point of the mummy, as an index of the values below
-    int HealthLevel() const;
 
     CMummy* m_mummy;              // 1416
     CActor* m_shadow;             // 1420: shows where the ball lands
@@ -351,10 +352,7 @@ public:
     int IgnorePlayerOutsideOfRing() const;
 
     // Inline functions. INFERRED: the names
-    const CRegion* Ring() const { return reinterpret_cast<const CRegion*>(m_ring()); }
     int PlayerIsBehind() const;
-    int ParseSumoProperty(CTextFileParser& parser);
-    void AssignRoundAttributes();
 
     // Three values each: for the first round, after one knockout, after two
     CEmptyActorRef m_ring;           // 1408: the region "RingBounds"
@@ -385,6 +383,23 @@ public:
     int m_roundIsLost;               // 1596: by the player
     int m_canBellyBounce;            // 1600
     int m_playerHasEntered;          // 1604: is in the history of the game
+};
+
+// A reference to an actor whose constructor and destructor are expanded. INFERRED: the name
+class CSumoReference : public ActorRef {
+public:
+    CSumoReference() {
+        m_links[1] = 0;
+        m_links[0] = 0;
+        m_target = 0;
+    }
+    ~CSumoReference() {
+        if (!m_target) return;
+        ActorRef* next = static_cast<ActorRef*>(m_links[0]);
+        ActorRef* previous = static_cast<ActorRef*>(m_links[1]);
+        next->m_links[1] = previous;
+        previous->m_links[0] = next;
+    }
 };
 
 // The first form: pulls the player near, lifts the player up and throws the player.
@@ -463,7 +478,7 @@ public:
     float m_summonForce;             // 1652: property "sf"
     int m_roundHasEnded;             // 1656
 
-    static ActorRef m_pSumo;
+    static CSumoReference m_pSumo;
 };
 
 // The second form: makes rocks and throws them.
