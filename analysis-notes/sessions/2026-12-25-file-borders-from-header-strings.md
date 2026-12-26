@@ -28,3 +28,10 @@ Not decided by this test: `VexxDeity`, `RingPickup`, `StarField`, `RenderOptimiz
 `GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) and `Mesh` (three): all exact, no exception.
 
 The three blur effects, six units with 25 functions: all exact, no exception.
+
+## File names that differ only in upper and lower case
+
+`mesh.cpp` became `Mesh.cpp`. The Mac's disk ignores case, but Git's default setting here does not, so a merge or a checkout across that commit stops with
+"untracked working tree files would be overwritten" and changes nothing. First check that the file on disk equals the committed one
+(`git hash-object` against `git rev-parse main:<path>`), then run the merge once with `git -c core.ignorecase=true merge --ff-only <branch>`.
+18 of the 146 rows with the action `rename` have the same kind of name.
