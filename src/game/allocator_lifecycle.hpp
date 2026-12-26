@@ -7,7 +7,6 @@ extern void (*lbl_802A6674)();
 extern "C" {
 void BuildGameAllocator__Fv();
 void fn_8015971C();
-void Flush__18CVexxGameAllocatorFv();
 void BeginGameAllocators__Fv();
 void debug_print(const char *);
 void EndGameAllocators();

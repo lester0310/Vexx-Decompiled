@@ -1,10 +1,11 @@
 #include "allocator_callbacks.hpp"
+#include "vexx_allocator.hpp"
 #ifndef TARGET_GC
 #include <limits>
 #include <new>
 #endif
 
-extern "C" void *New__18CVexxGameAllocatorFUiPCci(void *, unsigned int size, const char *tag, int detail)
+void *CVexxGameAllocator::New(unsigned int size, const char *tag, int detail)
 {
 #ifndef TARGET_GC
     if (size > std::numeric_limits<unsigned int>::max() - allocator_header_size) throw std::bad_alloc();

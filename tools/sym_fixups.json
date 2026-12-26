@@ -3719,6 +3719,14 @@
   [
    "Flush__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_Fv",
    "Flush__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>Fv"
+  ],
+  [
+   "Flush__18CVexxGameAllocator",
+   "Flush__18CVexxGameAllocatorFv"
+  ],
+  [
+   "ShowStatistics__18CVexxGameAllocator",
+   "ShowStatistics__18CVexxGameAllocatorFv"
   ]
  ],
  "container_vector_copies.o": [
@@ -20124,11 +20132,15 @@
   ],
   [
    "_vt.7CPortal",
-   "__vt__7CPortal"
+   "__vt__7CPortal",
+   "unit_vtable",
+   "Portal_table.o"
   ],
   [
    "_vt.20CPortalManagerHelper",
-   "__vt__20CPortalManagerHelper"
+   "__vt__20CPortalManagerHelper",
+   "unit_vtable",
+   "Portal_table.o"
   ],
   [
    "__6CActorPCcN21",
@@ -25333,6 +25345,36 @@
   [
    "__ct__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUiUiUi23CVexxPoolAllocatorIndexUiUi",
    "__ct__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>FUiUiUi23CVexxPoolAllocatorIndexUiUi"
+  ],
+  [
+   "_vt.18CVexxGameAllocator",
+   "__vt__14CGameAllocator",
+   "unit_vtable",
+   "VexxAllocator_table.o"
+  ],
+  [
+   "Delete__18CVexxGameAllocatorPv",
+   "Delete__18CVexxGameAllocatorFPv"
+  ],
+  [
+   "Flush__18CVexxGameAllocator",
+   "Flush__18CVexxGameAllocatorFv"
+  ],
+  [
+   "New__18CVexxGameAllocatorUi",
+   "New__18CVexxGameAllocatorFUi"
+  ],
+  [
+   "New__18CVexxGameAllocatorUiPCci",
+   "New__18CVexxGameAllocatorFUiPCci"
+  ],
+  [
+   "ShowStatistics__18CVexxGameAllocator",
+   "ShowStatistics__18CVexxGameAllocatorFv"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ],
  "allocator_callback_release.o": [
@@ -25345,6 +25387,10 @@
   [
    "Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv",
    "Delete__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>FPv"
+  ],
+  [
+   "Delete__18CVexxGameAllocatorPv",
+   "Delete__18CVexxGameAllocatorFPv"
   ]
  ],
  "bucket_pool.o": [
@@ -92072,12 +92118,20 @@
   [
    "New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi",
    "New__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>FUi"
+  ],
+  [
+   "New__18CVexxGameAllocatorUi",
+   "New__18CVexxGameAllocatorFUi"
   ]
  ],
  "allocator_context_debug.o": [
   [
    "New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi",
    "New__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>FUi"
+  ],
+  [
+   "New__18CVexxGameAllocatorUiPCci",
+   "New__18CVexxGameAllocatorFUiPCci"
   ]
  ],
  "string_allocate.o": [

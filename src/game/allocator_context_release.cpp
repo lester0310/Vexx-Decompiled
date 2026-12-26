@@ -1,6 +1,7 @@
 #include "allocator_callbacks.hpp"
+#include "vexx_allocator.hpp"
 
-extern "C" void Delete__18CVexxGameAllocatorFPv(void *, void *pointer)
+void CVexxGameAllocator::Delete(void *pointer)
 {
     char *block = static_cast<char *>(pointer);
     if (block) {

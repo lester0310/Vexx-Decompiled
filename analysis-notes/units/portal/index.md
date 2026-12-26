@@ -113,6 +113,7 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
       last scheduled instruction and the number of dependent instructions (`INSN_DEPEND`, which also counts users in other blocks of the same region). The SN source is in `GC source code/NGC_GNU_SRC/NGC/gcc/haifa-sched.c`
       (`rank_for_schedule`, `priority`); `debug_dependencies` is not printed by this compiler. A form that changes the users of `&mirrored` (the copy inside `SetPortalPosition(mirrored)`) or of the temporary at
       `fp+1160` after the loop is the place to look.
+- 2026-12-26: CPortal and CPortalManagerHelper are real classes (portal.hpp); the compiler writes both method tables (0x802AC650, 928 bytes, unit Portal_table), which are linked although this unit is not. Render__7CPortalFR7CCamera stays at 26 of 1797 different. Slot 99 is PreProcess, not slot 98; the names of the slots 98, 100 and 103 are not known.
 
 ## Blockers
 

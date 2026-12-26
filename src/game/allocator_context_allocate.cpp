@@ -1,11 +1,12 @@
 #include "allocator_callbacks.hpp"
+#include "vexx_allocator.hpp"
 #ifndef TARGET_GC
 #include <limits>
 #include <new>
 #endif
 extern void *game_allocate_bytes(game_size_t size) __asm__("__nwa__FUi");
 
-extern "C" void *New__18CVexxGameAllocatorFUi(void *, unsigned int size)
+void *CVexxGameAllocator::New(unsigned int size)
 {
 #ifndef TARGET_GC
     if (size > std::numeric_limits<unsigned int>::max() - allocator_header_size) throw std::bad_alloc();
