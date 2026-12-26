@@ -1797,7 +1797,7 @@ game/BoulderDasher.cpp:
 
 game/Creature.cpp:
 	.text       start:0x801C3410 end:0x801CFA48
-	.rodata     start:0x80283108 end:0x80284428
+	.rodata     start:0x80283108 end:0x80284430
 	.bss        start:0x8031EBA4 end:0x8031EBB4
 
 game/CreatureAnimationOverlays.cpp:

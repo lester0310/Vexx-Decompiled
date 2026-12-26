@@ -140,11 +140,11 @@ apply the same bar here.
     of code that left no instructions. What stood there is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-25, confirmed by the project owner: `PlayerClimb` alone has an **inferred reference** (`before` in `ClimbingArmIKResolve`) that nothing reads. Retail computes the place of
     the hand before a call, a trace of code that left no instructions. What stood there is a guess, and a port can drop it. Another function needs the same evidence and the project owner's approval.
-  - Exception, by delegated decision on 2026-12-24: `enemies_creature_contact` alone has an **unused vector** (`unused` in `fn_801C9D88`). Retail reserves 16 bytes of the stack for something that left no
+  - Exception, by delegated decision on 2026-12-24: `Creature` alone (before its join `enemies_creature_contact`) has an **unused vector** (`unused` in `fn_801C9D88`). Retail reserves 16 bytes of the stack for something that left no
     instructions. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `fn_80187A78` of `PlayerObject` alone has an **unused collision record** (`unusedCollision`; the unit was `player_respawn_point`). Retail reserves 104 bytes of the stack there for
     something that left no instructions. The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
-  - Exception, by delegated decision on 2026-12-24: `enemies_creature_update` alone has an **unused array** (`unused[96]` in `fn_801C4A18`). Retail reserves 96 bytes of the stack there for something
+  - Exception, by delegated decision on 2026-12-24: `Creature` alone (before its join `enemies_creature_update`) has an **unused array** (`unused[96]` in `fn_801C4A18`). Retail reserves 96 bytes of the stack there for something
     that left no instructions (92 to 96 bytes give an exact match, 100 do not). The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: four vertex skinning functions of `enemies_world_combat_tail` contain **assembly**: `fn_80203208` (2 of 15 instructions), `fn_80203244` (70 of 165),
     `fn_802034D8` (130 of 251) and `fn_802038C4` (205 of 331). `fn_80203208` writes graphics quantization registers, which has no C++ form or built-in. The others use paired singles on the same fixed registers (`r14`-`r20`, `f0`-`f31`) in all three. The compiler can emit
@@ -163,6 +163,9 @@ apply the same bar here.
   - Exception, by decision on 2026-12-23: `Particle` alone puts the unused separate copies of two inline functions (`RenderParticle`, `DiffersFromOne`) in `.stripped`, and
     `symfix.py` removes them (`"stripped"` entry). The original linker removed such copies but kept their constants. The game runs the expanded copies. Both names, and what the
     second function was, are guesses. The attribute sits behind `MATCHING_BUILD`, and a port keeps both functions. Another unit needs the project owner's approval.
+  - Exception, by delegated decision on 2026-12-26, **to be reviewed by the project owner**: `Creature` alone puts the unused separate copies of two inline functions (`DensityOf`, `LeaveStun`) in `.stripped`,
+    and has one **stand-in** (`UnreadProperties`) that keeps 16 bytes of 0 which nothing refers to. `symfix.py` removes all three (`"stripped"` entry). The game runs the expanded copies. The names, and all of the
+    stand-in, are guesses. They sit behind `MATCHING_BUILD`; a port keeps the two functions and drops the stand-in. Evidence: `analysis-notes/units/creature/index.md`. Another unit needs the same evidence and approval.
   - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no
     ProDG release we have. `tools/sn_library_cc` builds it from SN's published source, so `GC source code/` must be present.
     Those units use `toolchain_version=library_toolchain` with `cflags_libm` or `cflags_libgcc`, and are C, not C++. Use it only

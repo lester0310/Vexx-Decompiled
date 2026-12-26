@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - CCreature: every enemy and every boss, and CSimpleCreature and CBossCreature
 // Range: 0x801C3410 - 0x801CFA48 (50744 bytes, 256 functions)
-// Built with -mps-float. Owns .rodata 0x80283108-0x80284428, so the constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x80283108-0x80284430, so the constants must stay literals.
 #include "game/creature_species.hpp"
 #include "game/CDamageInfo.hpp"
 
@@ -438,13 +438,7 @@ static const CActor::ModeTask StunnedTasks[] = {0};
 static const CActor::ModeTask RecoverTasks[] = {0};
 static const CActor::ModeTask TauntTasks[] = {0};
 static const CActor::ModeTask RetreatTasks[] = {CCreature::CheckRetreatTarget, 0};
-// Retail has no 0 at the end of this list: the file ends here, and the first word of the next file is 0. A port needs the 0.
-static const CActor::ModeTask ReturnTasks[] = {
-    CCreature::fn_801CCAB4, CCreature::CheckPatrolTarget,
-#ifndef MATCHING_BUILD
-    0,
-#endif
-};
+static const CActor::ModeTask ReturnTasks[] = {CCreature::fn_801CCAB4, CCreature::CheckPatrolTarget, 0};
 
 // 0x801C3410
 static float GetDefaultNudgeBackMultiplier(CPlayerAttack::PlayerAttackType attack) {

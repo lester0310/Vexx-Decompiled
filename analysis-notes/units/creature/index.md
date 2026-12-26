@@ -1,7 +1,7 @@
 # Creature
 
 - **Source:** `src/game/Creature.cpp`: `CCreature`, `CSimpleCreature` and `CBossCreature`. The class is in `creature_class.hpp`. The file name is from the PS2 build.
-- **Range:** 0x801C3410-0x801CFA48, 256 functions; `.rodata` 0x80283108-0x80284428; `.bss` 0x8031EBA4-0x8031EBB4
+- **Range:** 0x801C3410-0x801CFA48, 256 functions; `.rodata` 0x80283108-0x80284430; `.bss` 0x8031EBA4-0x8031EBB4
 - **Status:** Matching, 256/256
 
 ## Attempts
@@ -17,7 +17,6 @@
 ## Request for an exception, 2026-12-26 (kind: separate copies of inline functions that the original linker removed)
 
 **What:** `DensityOf` and `LeaveStun` get `__attribute__((section(".stripped")))` behind `MATCHING_BUILD`, and one stand-in, `UnreadProperties`, exists only with `MATCHING_BUILD`.
-The list `ReturnTasks` has its last 0 only without `MATCHING_BUILD`.
 
 1. **Levers tested.** Each form was compiled; the numbers come from the compiled object.
    - With the exception: 256/256, `.rodata` and `main.dol` identical.
@@ -27,7 +26,9 @@ The list `ReturnTasks` has its last 0 only without `MATCHING_BUILD`.
    - Named constants (the usual lever): written at offsets 0x11E8 and 0x11EC, before the constants of all late functions. Retail has them at 0x1200 and 0x122C.
    - Late functions as ordinary functions: the static initializer 0x801CC948 is written at the end (0xC564) and not in the middle (0x9538), and 249 of 256 are exact.
    - `static const` data that nothing uses, also with `volatile`: the compiler leaves it out.
-   - `ReturnTasks` with its 0: the file has a `double`, so its section is padded to 8 bytes and ends at 0x80284430, but the next file starts at 0x80284428 or 0x8028442C. `main.dol` differs.
-2. **Earlier approvals.** `Particle` (2026-12-23): the same kind, `RenderParticle` and `DiffersFromOne`. `GC_Engine` (2026-12-22): stand-ins for stripped functions, like `UnreadProperties`. No earlier case has the 0 of a list.
+2. **Earlier approvals.** `Particle` (2026-12-23): the same kind, `RenderParticle` and `DiffersFromOne`. `GC_Engine` (2026-12-22): stand-ins for stripped functions, like `UnreadProperties`.
 3. **What it does.** `DensityOf` gives the density of an actor, `LeaveStun` ends the stun of a creature. The game runs the expanded copies of both; only the unused separate copies are removed, as in the original.
-   Their names are guesses, their code is not. `UnreadProperties` never runs and is a guess. A port leaves `MATCHING_BUILD` undefined: it keeps both functions, drops the stand-in, and has the 0 at the end of the list.
+   Their names are guesses, their code is not. `UnreadProperties` never runs and is a guess. A port leaves `MATCHING_BUILD` undefined: it keeps both functions and drops the stand-in.
+
+**Decision, 2026-12-26:** the coordinating session approved `DensityOf`, `LeaveStun` and `UnreadProperties`, by delegation. **To be reviewed by the project owner.**
+A fourth request (the list `ReturnTasks` without its last 0) was refused as not needed: it came from a wrong count. The file ends at 0x80284430, so the list has its 0.
