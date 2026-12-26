@@ -157,7 +157,7 @@ void CRex::Update(float time) {
     }
     if (ModeNumber(this) == 19) {
         m_increaseScale = 1.0f;
-        m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+        m_moveTarget.Set(Player(this));
         MoveTowardsTarget(time);
     } else if (ModeNumber(this) == 15) {
         m_increaseScale = 1.0f;

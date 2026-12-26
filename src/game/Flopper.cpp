@@ -92,7 +92,7 @@ void CFlopper::AdvanceAttackMode(float) {
                 if (Velocity(player).LengthSquared() < slow && Absolute(YawTo(*Player(this))) > 1.0471976f) {
                     SetMode(2);
                     m_ignorePlayerTimeLeft = 0.5f;
-                    m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+                    m_enemy.Set(Player(this));
                 }
             }
         }

@@ -998,11 +998,11 @@ address	name	evidence	confidence	date	note
 0x80044584	__vd__19CGameClassAllocatorFPv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80044778	__ct__16CGameControllersFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 80% of 5 constants
 0x800447B0	NumberOfConnectedControllers__16CGameControllersCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): nothing to compare
-0x800447DC	SetUsed__16CGameControllersFQ212CPs2Joystick6Numberi	PS2	high	2026-12-26	the only function(s) between two named neighbours in both builds; compared: the code does the same
+0x800447DC	SetUsed__16CGameControllersFii	INFERRED	high	2026-12-26	the PS2 build has this method and its code is the same; there the first argument is a CPs2Joystick::Number, whose GameCube type is unknown
 0x80044814	SetAllNotUsed__16CGameControllersFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80044820	SetAllUsed__16CGameControllersFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers
-0x80044830	Disable__16CGameControllersFQ212CPs2Joystick6Numberi	PS2	high	2026-12-26	the only function(s) between two named neighbours in both builds; compared: the code does the same
-0x80044868	Enable__16CGameControllersFQ212CPs2Joystick6Numberi	PS2	high	2026-12-26	the only function(s) between two named neighbours in both builds; compared: the code does the same
+0x80044830	Disable__16CGameControllersFii	INFERRED	high	2026-12-26	the PS2 build has this method and its code is the same; there the first argument is a CPs2Joystick::Number, whose GameCube type is unknown
+0x80044868	Enable__16CGameControllersFii	INFERRED	high	2026-12-26	the PS2 build has this method and its code is the same; there the first argument is a CPs2Joystick::Number, whose GameCube type is unknown
 0x800448A0	EnableAll__16CGameControllersFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x800448AC	DisableAll__16CGameControllersFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers
 0x800448D8	PauseAllRumbles__16CGameControllersFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers

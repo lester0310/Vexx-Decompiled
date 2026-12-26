@@ -78,7 +78,7 @@ void CBoulderDasher::EnterAttackMode() {
 
 // 0x801C2B20 (232 bytes)
 void CBoulderDasher::AdvanceAttackMode(float) {
-    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+    m_moveTarget.Set(0);
     if (ModeTime() > 0.1f && Touched(this) && Touched(this)->m_isValid && Touched(this)->m_actor.Get() != Player(this))
         SetMode(20);
 }

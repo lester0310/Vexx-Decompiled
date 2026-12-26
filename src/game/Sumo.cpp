@@ -302,7 +302,7 @@ void CSumo::HandleHey(CActor& caller, CActor* other, const char* message, float 
                 m_isFighting = 1;
                 m_playerIsInRing = 1;
                 m_tauntsBeforeApproach = 1;
-                m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(player);
+                m_turnTarget.Set(player);
                 SetGravityEffect(1.0f);
                 SetMode(13);
                 m_alsoIgnores &= ~8;
@@ -1008,7 +1008,7 @@ void CSumo::EnterPreAttackMode() {
     SetModeLocked(this, 1);
     ResetTargets();
     m_speedMultiplier = 5.0f;
-    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    m_turnTarget.Set(Player(this));
 }
 
 // 0x801B3C8C (108 bytes)
@@ -1062,13 +1062,13 @@ void CSumo::ExitPresummonMode() {
 void CSumo::EnterTauntMode() {
     m_speedMultiplier = 5.0f;
     SetModeLocked(this, 1);
-    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+    m_moveTarget.Set(0);
     if (!m_tauntsBeforeApproach) {
         if (!m_hasHitPlayer) {
-            m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+            m_turnTarget.Set(Player(this));
         } else {
-            m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
-            m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+            m_turnTarget.Set(0);
+            m_enemy.Set(0);
         }
     }
 }
@@ -1148,7 +1148,7 @@ void CSumo::ExitComeOnMode() {
 // 0x801B4320 (136 bytes)
 void CSumo::EnterBellyBounceMode() {
     ResetTargets();
-    if (ModeId() == 5) m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    if (ModeId() == 5) m_moveTarget.Set(Player(this));
     SetModeLocked(this, 1);
 }
 
@@ -1429,8 +1429,8 @@ void CSumo1::ExitPickupMode() {}
 void CSumo1::EnterPunchMode() {
     m_speedMultiplier = 5.0f;
     m_turnTarget.Set(m_ring()->m_position);
-    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
-    m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+    m_moveTarget.Set(0);
+    m_enemy.Set(0);
     m_holdTime = 0.0f;
     SetModeLocked(this, 1);
 }
@@ -1473,7 +1473,7 @@ void CSumo1::ExitTossMode() {
 void CSumo1::EnterSummonPlayerMode() {
     m_summonDelay = 0.0f;
     ResetTargets();
-    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    m_turnTarget.Set(Player(this));
     m_speedMultiplier = 5.0f;
     m_savedMass = Mass(this);
     SetMass(this, 0.0f);
@@ -1686,7 +1686,7 @@ void CSumo2::ExitEdgeGrabMode() {
 void CSumo2::EnterSummonRockMode() {
     SetModeLocked(this, 1);
     ResetTargets();
-    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    m_turnTarget.Set(Player(this));
     m_speedMultiplier = 5.0f;
     m_savedMass = Mass(this);
     SetMass(this, 0.0f);
@@ -1710,7 +1710,7 @@ void CSumo2::ExitSummonRockMode() {
 void CSumo2::EnterThrowRockMode() {
     SetModeLocked(this, 1);
     ResetTargets();
-    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    m_turnTarget.Set(Player(this));
     m_savedMass = Mass(this);
     SetMass(this, 0.0f);
 }

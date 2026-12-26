@@ -207,7 +207,7 @@ void CKrunk::EnterAlertMode() {
 
 // 0x801D6C3C (108 bytes)
 void CKrunk::AdvanceAlertMode(float) {
-    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    m_turnTarget.Set(Player(this));
     if (m_animationHasEnded)
         SetMode(4);
 }

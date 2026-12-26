@@ -146,8 +146,6 @@ address	name	date	reason
 0x8013882C	x_TotalMemory__Fv	2026-12-25	read: not supported by the code
 0x8013ABF8	destroy_up__Q25x_std54vector<10_AsyncRead,Q25x_std23allocator<10_AsyncRead>>FP10_AsyncReadP10_AsyncRead	2026-12-25	small container function: element type or operation not proved
 0x8013AC24	destroy_up_n__Q25x_std54vector<10_AsyncRead,Q25x_std23allocator<10_AsyncRead>>FP10_AsyncReadUi	2026-12-25	small container function: element type or operation not proved
-0x8013B5DC	AAA_CategorySetModulatorValue	2026-12-25	the sources use this name already
-0x8013B630	AAA_CategoryGetModulatorValue	2026-12-25	the sources use this name already
 0x801439DC	SPUFindFirstFree__Fi	2026-12-25	read: not supported by the code
 0x80143AA4	PS2ShiftMask__FPUii	2026-12-25	read: not supported by the code
 0x80143AA4	GetUncompressedFrame__Q24Anim15CSkeletonStreamCFiRQ221UncompressedAnimation18CUncompressedFrame	2026-12-25	read: not supported by the code

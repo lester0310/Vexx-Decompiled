@@ -354,3 +354,6 @@
 0x80147B4C	the earlier name ReserveStreamBuffers was wrong: AAA_InitializePS2Treefile calls it
 0x8013B5DC	machine_output_types.hpp declares this function under this name already
 0x8013B630	machine_output_types.hpp declares this function under this name already
+0x800447DC	the PS2 build names the method; the PS2 type of its first argument does not exist here
+0x80044830	the PS2 build names the method; the PS2 type of its first argument does not exist here
+0x80044868	the PS2 build names the method; the PS2 type of its first argument does not exist here

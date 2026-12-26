@@ -106,8 +106,8 @@ int CHobbleTrod::CheckForBackToCliff() const {
 // 0x801D4ED8 (356 bytes)
 void CHobbleTrod::AdvanceIdleMode(float) {
     CCreature* player = Player(this);
-    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(player);
-    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+    m_turnTarget.Set(player);
+    m_moveTarget.Set(0);
     if (!IgnoreThisTarget(*Player(this)) && !IsDead(player) && (m_lightning.m_target || !IsOutsideLeashRange(player->Position()))) {
         float square = FlatDistanceSquared(this, player);
         if (square > DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_) {
@@ -151,7 +151,7 @@ void CHobbleTrod::AdvanceEvadeMode(float) {
                         AddPhysics();
                     m_physics->m_velocity += Times(away, 1.0f - Dot(m_physics->m_velocity, away));
                 }
-                m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+                m_moveTarget.Set(0);
             }
         }
     }

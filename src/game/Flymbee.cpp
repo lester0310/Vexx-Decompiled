@@ -150,7 +150,7 @@ void CFlymbee::AdvanceEvadeMode(float) {
             AddPhysics();
         vector3& velocity = m_physics->m_velocity;
         velocity.x = velocity.y = velocity.z = 0.0f;
-        m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+        m_moveTarget.Set(0);
         m_isStopped = 1;
     }
 }
@@ -226,8 +226,8 @@ void CFlink::AdvanceAttackMode(float time) {
         }
     } else if (HasReachedMoveTarget(lbl_802831A4)) {
         m_liftTime = 0.0f;
-        m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
-        m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+        m_moveTarget.Set(0);
+        m_turnTarget.Set(0);
     } else {
         vector3 point = m_position;
         point += m_offset;

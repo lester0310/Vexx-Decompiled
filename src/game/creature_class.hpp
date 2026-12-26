@@ -156,7 +156,7 @@ public:
         }
         const vector3& Position() const;
         void Set(const vector3& point);
-        void Set__Q210CGeneralAi7CTargetFP6CActor(CActor* actor);  // Set(CActor*)
+        void Set(CActor* actor);
         // The actor to follow, or 0
         CActor* Actor() const { return m_kind == 1 ? m_actor() : 0; }
 

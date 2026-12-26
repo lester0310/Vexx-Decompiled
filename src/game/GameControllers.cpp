@@ -126,7 +126,8 @@ int NumberOfConnectedControllers__16CGameControllersCFv(const CGameControllers* 
 }
 
 // CGameControllers::SetUsed
-void SetUsed__16CGameControllersFQ212CPs2Joystick6Numberi(CGameControllers* self, int number, int use) {
+// Name INFERRED (not recovered): describes what the code does.
+void SetUsed__16CGameControllersFii(CGameControllers* self, int number, int use) {
     if (use)
         self->used |= 1 << number;
     else
@@ -140,7 +141,8 @@ void SetAllNotUsed__16CGameControllersFv(CGameControllers* self) { self->used = 
 void SetAllUsed__16CGameControllersFv(CGameControllers* self) { self->used = 0x7FFFFFFF; }
 
 // CGameControllers::Disable
-void Disable__16CGameControllersFQ212CPs2Joystick6Numberi(CGameControllers* self, int number, int disable) {
+// Name INFERRED (not recovered): describes what the code does.
+void Disable__16CGameControllersFii(CGameControllers* self, int number, int disable) {
     if (disable)
         self->disabled |= 1 << number;
     else
@@ -148,7 +150,8 @@ void Disable__16CGameControllersFQ212CPs2Joystick6Numberi(CGameControllers* self
 }
 
 // CGameControllers::Enable
-void Enable__16CGameControllersFQ212CPs2Joystick6Numberi(CGameControllers* self, int number, int enable) {
+// Name INFERRED (not recovered): describes what the code does.
+void Enable__16CGameControllersFii(CGameControllers* self, int number, int enable) {
     if (enable)
         self->disabled &= ~(1 << number);
     else

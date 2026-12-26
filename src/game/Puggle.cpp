@@ -166,5 +166,5 @@ CActor* CPuggle::Make(const char* name, const char* className, const char* geome
 // 0x801D80A8 (72 bytes)
 void CPuggle::EnterMissedMode() {
     ResetTargets();
-    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    m_turnTarget.Set(Player(this));
 }

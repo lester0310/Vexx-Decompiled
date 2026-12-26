@@ -155,7 +155,7 @@ void CBlastBug::DetectAndTargetPlayer() {
                 if (IsSet(m_enemy.m_actor) && IsPlayer(m_enemy.m_actor.operator->()))
                     hadPlayer = true;
                 if (hadPlayer)
-                    m_enemy.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+                    m_enemy.Set(0);
             }
         }
     }
@@ -235,14 +235,14 @@ void CBlastBug::EnterFlankMode() {
     }
     sym_CActor_SetAnimationMultiplier(this, 1, 0.35f);
     m_increaseScale = 1.0f;
-    m_moveTarget.Set__Q210CGeneralAi7CTargetFP6CActor(0);
+    m_moveTarget.Set(0);
 }
 
 // 0x801C1EE0 (364 bytes)
 void CBlastBug::AdvanceAttackMode(float) {
     CCreature* player = Player(this);
     m_increaseScale = 1.0f;
-    m_turnTarget.Set__Q210CGeneralAi7CTargetFP6CActor(Player(this));
+    m_turnTarget.Set(Player(this));
     if (ModeTime() > player->unknown1288) {
         float wait = m_times.m_ignorePlayer.Pick();
         m_ignorePlayerTimeLeft = wait;
