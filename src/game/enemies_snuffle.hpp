@@ -314,7 +314,7 @@ void SetNormalDrawDistance__6CActorFf(ActorBase*, float);
 void SetMaxDrawDistance__6CActorFf(ActorBase*, float);
 void SetUpdateDistance__6CActorFf(ActorBase*, float);
 int FindValue__20CActorInstanceValuesCFRC6CActor(void*, ActorBase*);
-int fn_801555B4(JinxedGame*);
+int PauseScreenActive__11CJinxedGameFv(JinxedGame*);
 int IsPlayerInFuryAttackMode__13CPlayerObjectCFv(ActorBase*);
 void touchObstacle(ActorBase*, ActorBase*, const Obstacle&) __asm__("HandleObstacle__9CCreatureFR6CActorRC10CCollision");
 void HandleTooCloseToGround__9CCreatureFR6CActorRC10CCollision(ActorBase*, ActorBase*, const Obstacle&);
@@ -328,8 +328,8 @@ void __dt__16CSimpleAnimationFv(SimpleAnimation*, int);
 void Set__18CCollisionTestTaskFP6CLevelP6CActorRC7vector3P6CActorRC7vector3fi(BlockingTask*, Level*, ActorBase* from, const Vec3&, ActorBase* to, const Vec3&, float radius, int flags);
 void fn_80226014(float* first, float* last, const float& value);
 void fn_802553F0(int* first, int* last, const int& value);
-ModeTimeRanges* fn_801C356C(ModeTimeRanges*);
-void fn_801C35DC(BaseCreature*);
+ModeTimeRanges* __ct__Q29CCreature8CTimingsFv(ModeTimeRanges*);
+void Initialize__9CCreatureFv(BaseCreature*);
 void UpdateOutsideOfLeashBehavior__9CCreatureFf(BaseCreature*, float);
 }
 

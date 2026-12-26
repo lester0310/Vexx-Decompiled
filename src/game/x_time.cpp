@@ -22,7 +22,7 @@ void fn_8013ACB4() {}
 
 extern "C" long long OSGetTime();
 
-extern "C" long long fn_8013ACB8() {
+extern "C" long long x_GetTimerTicks__Fv() {
     return OSGetTime() & 0x00000FFFFFFFFFFFLL;
 }
 

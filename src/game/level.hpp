@@ -230,7 +230,7 @@ public:
                              const vector3& position, float frequency, float inTime, float outTime);
     void ActivateScreenFlash(float red, float green, float blue, float alpha, float time, float inTime, float outTime, float radius,
                              const vector3& position, const CCamera* camera);
-    void ActivateRumble(const CActor* source, float intensity, float time, float radius, float edgeFactor) __asm__("fn_80051CA0");
+    void ActivateRumble(const CActor* source, float intensity, float time, float radius, float edgeFactor) __asm__("ActivateRumble__6CLevelFffffP6CActor");
     void ActivateRumble(float intensity, float time, float radius, float edgeFactor, const vector3& position);
     void ActivateRumble(int player, float intensity, float time) __asm__("fn_80051CC4");
     void DamageActors(const CActor* source, const float& damage, const int& types, int skipsSource, int skipsTarget, int kind, const CActor* only);

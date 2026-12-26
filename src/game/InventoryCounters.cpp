@@ -134,7 +134,8 @@ void CInventoryCounter::Update(float time) {
 }
 
 // 0x8015C890 (764 bytes): like fn_8015E98C of the power bar, but the text is in the middle
-void CInventoryCounter::fn_8015C890(const char* string, const CCamera* camera, float scaleX, float scaleY, float x, float y, float alpha) {
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
+void CInventoryCounter::RenderCounterValueAsText(const char* string, const CCamera* camera, float scaleX, float scaleY, float x, float y, float alpha) {
     CFont* font = _g_Game->m_text->m_large->m_font;
     int length = x_strlen__FPCc(string);
     float width = _g_Game->ScreenWidth();
@@ -213,7 +214,7 @@ void CInventoryCounter::Render() {
     }
     char text[16];
     x_sprintf__FPcPCce(text, "%i", m_value);
-    fn_8015C890(text, _g_Game->m_camera, scaleX, scaleY, numberX, numberY, alpha);
+    RenderCounterValueAsText(text, _g_Game->m_camera, scaleX, scaleY, numberX, numberY, alpha);
 }
 
 // String of the inline functions that wait for a resource, not used in this build
@@ -231,7 +232,8 @@ static StaticObject staticObject;  // its constructor call is 0x8015CD9C, and 0x
 // 0x8015CDC4 - 0x8015D0FC: small functions. Retail has them behind the static initializer, as inline functions.
 inline CInventoryCounter::~CInventoryCounter() {}
 
-inline void CInventoryCounter::fn_8015CDF4(int isNow) {
+// Name INFERRED (not recovered): describes what the code does.
+inline void CInventoryCounter::Dismiss(int isNow) {
     unknown136 = 0;
     m_timeToHide = 0.1f;
     if (isNow) {
@@ -241,7 +243,7 @@ inline void CInventoryCounter::fn_8015CDF4(int isNow) {
     }
 }
 
-inline void CInventoryCounter::fn_8015CE28() { unknown136 = 1; }
+inline void CInventoryCounter::LockOn() { unknown136 = 1; }
 
 inline CShardCounter::CShardCounter() : CInventoryCounter(RedShardCounter__13ResourceNames) {
     m_shownPlace.Set(0.28f, 0.14f);

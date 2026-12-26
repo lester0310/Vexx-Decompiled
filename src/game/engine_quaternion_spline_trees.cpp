@@ -370,7 +370,7 @@ extern const char lbl_802AA0F0[], lbl_802AA6B0[], lbl_802AA8E0[], lbl_802AA7B0[]
 extern const float lbl_80262B14, lbl_80262B18, lbl_80267B9C, lbl_80267BA0;
 extern void (*_STDIO_AsyncLoad)(const char*, int, unsigned int, int, int);
 void __dt__6CActorFv(void*, int);
-int fn_801386E4(int, const char*, int);
+int x_fn_malloc__FiPCci(int, const char*, int);
 void x_memcpy_pointer(void*, const void*, int);
 void Fatal__FPCce(const char*, ...);
 unsigned int fn_8023DA3C(unsigned int);
@@ -401,7 +401,7 @@ int FindBuffer__24CParticleSystemMemoryMapFi(int*, int*);
 void fn_8022FFB0(x_std::vector<int>* self, int flags);
 void fn_8023004C(x_std::vector<int>* self, unsigned int count);
 void __dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(x_std::vector<int>* self, int flags);
-void fn_8023020C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value);
+void insert__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FUiUiRCP17CPerformanceGroup(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value);
 void resize__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FUiP17CPerformanceGroup(x_std::vector<int>* self, unsigned int count, int value);
 x_std::vector<int>* fn_802305F8(x_std::vector<int>* self);
 void pop_back__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(x_std::vector<int>* self);
@@ -409,7 +409,7 @@ void fn_80230630(x_std::vector<int>* self, const int& value);
 void fn_0x802306A0(x_std::vector<int>* self);
 int* fn_802306B0(int* first, int* last, const int& value);
 x_std::vector<int>* __ct__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FRCQ25x_std31allocator_P17CPerformanceGroup_(x_std::vector<int>* self);
-int* fn_8023070C(x_std::vector<int>* self, int* position);
+int* erase__Q25x_std32vector_i_Q25x_std12allocator_i__FPi(x_std::vector<int>* self, int* position);
 void __dt__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__Fv(x_std::vector<int>* self, int flags);
 void reserve__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FUi(x_std::vector<int>* self, unsigned int count);
 void push_back__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FRCPQ215CPostProcessing17CFullscreenEffect(x_std::vector<int>* self, const int& value);
@@ -425,17 +425,17 @@ x_std::vector<int>* fn_80230CFC(x_std::vector<int>* self);
 void clear__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__Fv(x_std::vector<float>* self);
 void push_back__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FRCPQ215CPostProcessing7CEffect(x_std::vector<int>* self, const int& value);
 int* fn_80230DCC(x_std::vector<int>* self, int* position);
-void fn_80230E60(x_std::vector<Bytes52>* self);
-void fn_80230EA4(x_std::vector<Bytes52>* self, unsigned int count);
-Bytes52* fn_80231024(x_std::vector<Bytes52>* self, Bytes52* position);
-void fn_80231134(x_std::vector<Bytes52>* self, const Bytes52& value);
+void clear__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(x_std::vector<Bytes52>* self);
+void reserve__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FUi(x_std::vector<Bytes52>* self, unsigned int count);
+Bytes52* erase__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FPQ27CSounds10CSoundList(x_std::vector<Bytes52>* self, Bytes52* position);
+void push_back__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FRCQ27CSounds10CSoundList(x_std::vector<Bytes52>* self, const Bytes52& value);
 x_std::vector<int>* fn_802311F8(x_std::vector<int>* self);
-void fn_80231220(x_std::vector<Bytes52>* self, int flags);
+void __dt__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(x_std::vector<Bytes52>* self, int flags);
 void fn_8023128C(x_std::vector<int>* self, int flags);
-void fn_80231328(x_std::vector<int>* self, unsigned int count);
-void fn_8023144C(x_std::vector<int>* self, const int& value);
+void reserve__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FUi(x_std::vector<int>* self, unsigned int count);
+void push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCP10CTextGroup(x_std::vector<int>* self, const int& value);
 void fn_802314BC(char* first, char* last, const char& value);
-x_std::vector<int>* fn_802314DC(x_std::vector<int>* self);
+x_std::vector<int>* __ct__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCQ25x_std24allocator_P10CTextGroup_(x_std::vector<int>* self);
 void fn_80231504(x_std::vector<int>* self);
 void fn_80231514(char* self, int flags);
 inline void raise(float& value, float low);
@@ -506,15 +506,15 @@ x_std::list<int>::iterator fn_80236954(x_std::list<int>* self);
 void fn_80236960(x_std::list<int>* self, const int& value);
 x_std::list<int>::iterator begin__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(x_std::list<int>* self);
 void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(MemoryMap* self);
-void fn_80236BDC(x_std::vector<Bytes120>* self);
+void clear__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(x_std::vector<Bytes120>* self);
 void __dt__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__Fv(x_std::vector<Pair>* self, int flags);
 void fn_80236CBC(x_std::vector<Bytes120>* self, unsigned int index, unsigned int count, const Bytes120& value);
 void fn_802372A8(x_std::vector<Bytes120>* self, unsigned int count, const Bytes120& value);
 void fn_80237330(x_std::vector<Pair>* self, unsigned int count);
-void fn_8023745C(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value);
+void insert__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiUiRCQ220CRenderParticleTable14IndexTableType(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value);
 void resize__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiQ220CRenderParticleTable14IndexTableType(x_std::vector<Pair>* self, unsigned int count, const Pair& source);
 Pair* CRenderParticleTable__SearchForAlternateHashPosition(RenderTable* self, Pair* down);
-void fn_80237904(x_std::list<int>* self);
+void clear__Q25x_std30list_i_Q25x_std12allocator_i__Fv(x_std::list<int>* self);
 x_std::list<int>::iterator begin__Q25x_std30list_i_Q25x_std12allocator_i__Fv(x_std::list<int>* self);
 x_std::list<int>::iterator end__Q25x_std30list_i_Q25x_std12allocator_i__Fv(x_std::list<int>* self);
 x_std::vector<int>* __ct__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FRCQ25x_std28allocator_15CRenderParticle_(x_std::vector<int>* self);
@@ -559,7 +559,7 @@ void pop_front__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std
 void __dt__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self, int flags);
 int* front__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self);
 void push_back__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FRCP7CSwoosh(x_std::list<int>* self, const int& value);
-bool fn_80239810(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
+bool GetCallback__42TResourceManager_Q24Anim15CSkeletonStream_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
 void fn_802398E4(x_std::vector<ResourceEntry>* self);
 TableParts* fn_80239928(TableParts* self, void* loader, unsigned int count, void* receive);
 void fn_80239ABC(TableParts* self, int flags);
@@ -569,27 +569,27 @@ void fn_80239E6C(x_std::list<int>* self, const int& value);
 int* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(x_std::list<int>* self);
 void SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
 void fn_80239FC0();
-void fn_80239FC4(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak);
+void _RegisterPAKResource__42TResourceManager_Q24Anim15CSkeletonStream_FUiPQ24Anim15CSkeletonStreamP12CPAKFileData(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak);
 int fn_8023A0D4();
 void fn_8023A0DC(const void** self, int flags);
-bool fn_8023A110(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
-TableParts* fn_8023A1E4(TableParts* self, void* loader, unsigned int count, void* receive);
+bool GetCallback__38TResourceManager_18CGeometryResources_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
+TableParts* __ct__38TResourceManager_18CGeometryResources_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive);
 void fn_8023A378(TableParts* self, int flags);
 void SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
 void fn_8023AA5C();
 int fn_8023AA60();
 ListHeader* __ct__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ25x_std49allocator_Q224CGeometryResourceManager9CArgsLink_(ListHeader* self);
-void fn_8023AAA0(x_std::list<int>* self);
+void clear__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(x_std::list<int>* self);
 void __dt__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(x_std::list<int>* self, int flags);
 ListHeader* __ct__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__FRCQ25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink_(ListHeader* self);
-void fn_8023AC14(x_std::list<int>* self);
+void clear__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv(x_std::list<int>* self);
 void __dt__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv(x_std::list<int>* self, int flags);
 void Preload__38TResourceManager_18CGeometryResources_FUiPCcb(ResourceTable* self, unsigned int index, const char* source, int async);
-x_std::list<int>::iterator fn_8023AE1C(x_std::list<int>* self);
-x_std::list<int>::iterator fn_8023AE2C(x_std::list<int>* self);
+x_std::list<int>::iterator begin__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(x_std::list<int>* self);
+x_std::list<int>::iterator end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(x_std::list<int>* self);
 ListStep<int> fn_8023AE38(ListStep<int> first, ListStep<int> last, IntValue value);
 void push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink(x_std::list<ResourceRequest>* self, const ResourceRequest& value);
-x_std::list<int>::iterator fn_8023AF28(x_std::list<int>* self, x_std::list<int>::iterator position);
+x_std::list<int>::iterator erase__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator(x_std::list<int>* self, x_std::list<int>::iterator position);
 void fn_8023AFB4(x_std::vector<Pair>* self, int flags);
 void fn_8023B050(x_std::vector<Pair>* self, unsigned int count);
 void fn_8023B17C(BlockList* self, int flags);
@@ -620,7 +620,7 @@ void fn_8023B7BC(LinkedList* self, LinkedNode* node);
 void fn_8023B7F0(LinkedList* self, LinkedNode* node);
 void UNREF__FRC14CMemoryManager();
 void fn_8023B878();
-bool fn_8023B87C(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
+bool GetCallback__40TResourceManager_Q25Morph12CMorphStream_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
 TableParts* fn_8023B950(TableParts* self, void* loader, unsigned int count, void* receive);
 void fn_8023BAE4(TableParts* self, int flags);
 void fn_8023BE10(SlotOwner* self, int flags);
@@ -636,11 +636,11 @@ Pair* erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_2
 Pair* erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(x_std::vector<Pair>* self, Pair* position);
 Pair* erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FP41TResourceHandle_Q24Anim15CSkeletonStream_(x_std::vector<Pair>* self, Pair* position);
 bool fn_8023C114(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
-TableParts* fn_8023C1E8(TableParts* self, void* loader, unsigned int count, void* receive);
+TableParts* __ct__27TResourceManager_8x_bitmap_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive);
 void fn_8023C37C(TableParts* self, int flags);
-void fn_8023C6A8(ResourceTable* self, unsigned int index, unsigned int state, int word8);
+void SetLoadedStatus__27TResourceManager_8x_bitmap_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
 void fn_8023C760();
-void fn_8023C764(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak);
+void _RegisterPAKResource__27TResourceManager_8x_bitmap_FUiP8x_bitmapP12CPAKFileData(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak);
 int fn_8023C874();
 void fn_8023C87C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value);
 void resize__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUi(x_std::vector<int>* self, unsigned int count,
@@ -651,8 +651,8 @@ void assign__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FPCUiPCUi(x_std::vector
 void clear__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(x_std::vector<float>* self);
 WordVector* __ct__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCQ25x_std34vector_Ui_Q25x_std13allocator_Ui__(WordVector* self, const WordVector& other);
 void swap__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRQ25x_std34vector_Ui_Q25x_std13allocator_Ui__(WordVector* self, WordVector& other);
-void fn_8023D118(x_std::vector<Bytes56>* self);
-void fn_8023D15C(x_std::vector<Bytes56>* self, unsigned int index, unsigned int count, const Bytes56& value);
+void clear__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__Fv(x_std::vector<Bytes56>* self);
+void insert__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FUiUiRCQ25CFont6CEntry(x_std::vector<Bytes56>* self, unsigned int index, unsigned int count, const Bytes56& value);
 void resize__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FUiQ25CFont6CEntry(x_std::vector<Bytes56>* self, unsigned int count, const Bytes56& value);
 x_std::vector<int>* __ct__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FRCQ25x_std26allocator_Q25CFont6CEntry_(x_std::vector<int>* self);
 void __dt__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__Fv(x_std::vector<Bytes56>* self, int flags);
@@ -667,7 +667,7 @@ void __dt__Q25x_std72vector_Q29CCounters8CCounter_Q25x_std32allocator_Q29CCounte
 void reserve__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FUi(x_std::vector<int>* self, unsigned int count);
 void fn_8023E158(x_std::vector<ActorLink>* self, unsigned int count);
 ActorLink* erase__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FP17safe_ptr_6CActor_(x_std::vector<ActorLink>* self, ActorLink* position);
-void fn_8023E3D4(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count);
+void erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count);
 void fn_8023E4CC(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count, const TwoNames& value);
 void __ct__10quaternionFRC7radian3(Quaternion* self, const Radian3& angles);
 
@@ -685,7 +685,7 @@ void __dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerform
         __builtin_delete(self);
 }
 
-void fn_8023020C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
+void insert__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FUiUiRCP17CPerformanceGroup(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
     self->insert(index, count, value);
 }
 
@@ -694,7 +694,7 @@ void resize__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerfo
     if (count == 0)
         self->erase(0, length);
     else if (count > length)
-        fn_8023020C(self, length, count - length, value);
+        insert__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FUiUiRCP17CPerformanceGroup(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -721,7 +721,7 @@ int* fn_802306B0(int* first, int* last, const int& value) {
 
 x_std::vector<int>* __ct__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FRCQ25x_std31allocator_P17CPerformanceGroup_(x_std::vector<int>* self) { return self->init(); }
 
-int* fn_8023070C(x_std::vector<int>* self, int* position) { return self->erase(position); }
+int* erase__Q25x_std32vector_i_Q25x_std12allocator_i__FPi(x_std::vector<int>* self, int* position) { return self->erase(position); }
 
 void __dt__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
@@ -781,22 +781,22 @@ void push_back__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocato
 
 int* fn_80230DCC(x_std::vector<int>* self, int* position) { return self->erase(position); }
 
-void fn_80230E60(x_std::vector<Bytes52>* self) { self->clear(); }
+void clear__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(x_std::vector<Bytes52>* self) { self->clear(); }
 
-void fn_80230EA4(x_std::vector<Bytes52>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FUi(x_std::vector<Bytes52>* self, unsigned int count) { self->reserve(count); }
 
-Bytes52* fn_80231024(x_std::vector<Bytes52>* self, Bytes52* position) { return self->erase(position); }
+Bytes52* erase__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FPQ27CSounds10CSoundList(x_std::vector<Bytes52>* self, Bytes52* position) { return self->erase(position); }
 
-void fn_80231134(x_std::vector<Bytes52>* self, const Bytes52& value) {
+void push_back__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FRCQ27CSounds10CSoundList(x_std::vector<Bytes52>* self, const Bytes52& value) {
     if (self->capacity <= self->last)
-        fn_80230EA4(self, self->size() + 1);
+        reserve__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__FUi(self, self->size() + 1);
     self->append(value);
 }
 
 x_std::vector<int>* fn_802311F8(x_std::vector<int>* self) { return self->init(); }
 
-void fn_80231220(x_std::vector<Bytes52>* self, int flags) {
-    fn_80230E60(self);
+void __dt__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(x_std::vector<Bytes52>* self, int flags) {
+    clear__Q25x_std74vector_Q27CSounds10CSoundList_Q25x_std33allocator_Q27CSounds10CSoundList__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -808,11 +808,11 @@ void fn_8023128C(x_std::vector<int>* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_80231328(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_8023144C(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCP10CTextGroup(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_80231328(self, self->size() + 1);
+        reserve__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -821,7 +821,7 @@ void fn_802314BC(char* first, char* last, const char& value) {
         *first = value;
 }
 
-x_std::vector<int>* fn_802314DC(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCQ25x_std24allocator_P10CTextGroup_(x_std::vector<int>* self) { return self->init(); }
 
 void fn_80231504(x_std::vector<int>* self) { self->pop_back(); }
 
@@ -1194,7 +1194,7 @@ void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(MemoryMap* self) {
     return self->TopAt(slot + 1);
 }
 
-void fn_80236BDC(x_std::vector<Bytes120>* self) { self->clear(); }
+void clear__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(x_std::vector<Bytes120>* self) { self->clear(); }
 
 void __dt__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__Fv(x_std::vector<Pair>* self, int flags) {
     self->destroy();
@@ -1209,7 +1209,7 @@ void fn_80236CBC(x_std::vector<Bytes120>* self, unsigned int index, unsigned int
 void fn_802372A8(x_std::vector<Bytes120>* self, unsigned int count, const Bytes120& value) {
     unsigned int length = self->size();
     if (count == 0)
-        fn_80236BDC(self);
+        clear__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(self);
     else if (count > length)
         fn_80236CBC(self, length, count - length, value);
     else if (count < length)
@@ -1218,7 +1218,7 @@ void fn_802372A8(x_std::vector<Bytes120>* self, unsigned int count, const Bytes1
 
 void fn_80237330(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
 
-void fn_8023745C(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value) {
+void insert__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiUiRCQ220CRenderParticleTable14IndexTableType(x_std::vector<Pair>* self, unsigned int index, unsigned int count, const Pair& value) {
     self->insert(index, count, value);
 }
 
@@ -1228,7 +1228,7 @@ void resize__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std
     if (count == 0)
         self->erase(0, length);
     else if (count > length)
-        fn_8023745C(self, length, count - length, value);
+        insert__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiUiRCQ220CRenderParticleTable14IndexTableType(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -1255,7 +1255,7 @@ Pair* CRenderParticleTable__SearchForAlternateHashPosition(RenderTable* self, Pa
     return down;
 }
 
-void fn_80237904(x_std::list<int>* self) { self->clear(); }
+void clear__Q25x_std30list_i_Q25x_std12allocator_i__Fv(x_std::list<int>* self) { self->clear(); }
 
 x_std::list<int>::iterator begin__Q25x_std30list_i_Q25x_std12allocator_i__Fv(x_std::list<int>* self) { return self->begin(); }
 
@@ -1264,7 +1264,7 @@ x_std::list<int>::iterator end__Q25x_std30list_i_Q25x_std12allocator_i__Fv(x_std
 x_std::vector<int>* __ct__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FRCQ25x_std28allocator_15CRenderParticle_(x_std::vector<int>* self) { return self->init(); }
 
 void __dt__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(x_std::vector<Bytes120>* self, int flags) {
-    fn_80236BDC(self);
+    clear__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -1414,7 +1414,7 @@ int* front__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::li
 
 void push_back__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FRCP7CSwoosh(x_std::list<int>* self, const int& value) { self->push_back(value); }
 
-bool fn_80239810(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
+bool GetCallback__42TResourceManager_Q24Anim15CSkeletonStream_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
     RequestIterator it = findRequest(self->requests.root.next, &self->requests.root, index);
     if (it.position == self->requests.end().position)
         return false;
@@ -1478,13 +1478,13 @@ void SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(Resour
         reinterpret_cast<void (*)(unsigned int)>(self->words44[1])(index);
     void (*callback)(void*) = 0;
     void* data = 0;
-    while (fn_80239810(self, index, &callback, &data))
+    while (GetCallback__42TResourceManager_Q24Anim15CSkeletonStream_FUiPPFPv_vPPv(self, index, &callback, &data))
         callback(data);
 }
 
 void fn_80239FC0() {}
 
-void fn_80239FC4(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak) {
+void _RegisterPAKResource__42TResourceManager_Q24Anim15CSkeletonStream_FUiPQ24Anim15CSkeletonStreamP12CPAKFileData(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak) {
     ResourceEntry local;
     ResourceEntry& entry = local;
     entry.references = 0;
@@ -1512,7 +1512,7 @@ void fn_8023A0DC(const void** self, int flags) {
         __builtin_delete(self);
 }
 
-bool fn_8023A110(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
+bool GetCallback__38TResourceManager_18CGeometryResources_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
     RequestIterator it = findRequest(self->requests.root.next, &self->requests.root, index);
     if (it.position == self->requests.end().position)
         return false;
@@ -1522,7 +1522,7 @@ bool fn_8023A110(ResourceTable* self, unsigned int index, void (**callback)(void
     return true;
 }
 
-TableParts* fn_8023A1E4(TableParts* self, void* loader, unsigned int count, void* receive) {
+TableParts* __ct__38TResourceManager_18CGeometryResources_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive) {
     self->table = __vt__38TResourceManager_18CGeometryResources_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
     fn_80228648(&self->entries, count);
@@ -1568,7 +1568,7 @@ void SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(ResourceTa
         reinterpret_cast<void (*)(unsigned int)>(self->words44[1])(index);
     void (*callback)(void*) = 0;
     void* data = 0;
-    while (fn_8023A110(self, index, &callback, &data))
+    while (GetCallback__38TResourceManager_18CGeometryResources_FUiPPFPv_vPPv(self, index, &callback, &data))
         callback(data);
 }
 
@@ -1578,7 +1578,7 @@ int fn_8023AA60() { return 0; }
 
 ListHeader* __ct__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ25x_std49allocator_Q224CGeometryResourceManager9CArgsLink_(ListHeader* self) { return self->init(); }
 
-void fn_8023AAA0(x_std::list<int>* self) { self->clear(); }
+void clear__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(x_std::list<int>* self) { self->clear(); }
 
 void __dt__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(x_std::list<int>* self, int flags) {
     self->clear();
@@ -1588,7 +1588,7 @@ void __dt__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allo
 
 ListHeader* __ct__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__FRCQ25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink_(ListHeader* self) { return self->init(); }
 
-void fn_8023AC14(x_std::list<int>* self) { self->clear(); }
+void clear__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv(x_std::list<int>* self) { self->clear(); }
 
 void __dt__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv(x_std::list<int>* self, int flags) {
     self->clear();
@@ -1607,9 +1607,9 @@ void Preload__38TResourceManager_18CGeometryResources_FUiPCcb(ResourceTable* sel
         _STDIO_AsyncLoad(source, self->words44[0], index, 0, -1);
 }
 
-x_std::list<int>::iterator fn_8023AE1C(x_std::list<int>* self) { return self->begin(); }
+x_std::list<int>::iterator begin__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(x_std::list<int>* self) { return self->begin(); }
 
-x_std::list<int>::iterator fn_8023AE2C(x_std::list<int>* self) { return self->end(); }
+x_std::list<int>::iterator end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(x_std::list<int>* self) { return self->end(); }
 
 ListStep<int> fn_8023AE38(ListStep<int> first, ListStep<int> last, IntValue value) {
     x_std::list<int>::link* end = last.position;
@@ -1634,7 +1634,7 @@ void push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std4
     ++self->count;
 }
 
-x_std::list<int>::iterator fn_8023AF28(x_std::list<int>* self, x_std::list<int>::iterator position) {
+x_std::list<int>::iterator erase__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator(x_std::list<int>* self, x_std::list<int>::iterator position) {
     return self->eraseLink(position.position);
 }
 
@@ -1668,7 +1668,7 @@ int fn_8023B238(BlockList* list, int size, const char* name, int line) {
     UNREF__FRCi(line);
     UNREF__FRCPCc(name);
     for (;;) {
-        int block = fn_801386E4(size, name, line);
+        int block = x_fn_malloc__FiPCci(size, name, line);
         if (block)
             return block;
         if (!list->retry)
@@ -1726,7 +1726,7 @@ int fn_8023B4C8(char* self, int size, const char* name, int line) {
     UNREF__FRCi(line);
     UNREF__FRCPCc(name);
     for (;;) {
-        int block = fn_801386E4(size, name, line);
+        int block = x_fn_malloc__FiPCci(size, name, line);
         if (block)
             return block;
         if (!list->retry)
@@ -1800,7 +1800,7 @@ void UNREF__FRC14CMemoryManager() {}
 
 void fn_8023B878() {}
 
-bool fn_8023B87C(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
+bool GetCallback__40TResourceManager_Q25Morph12CMorphStream_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
     RequestIterator it = findRequest(self->requests.root.next, &self->requests.root, index);
     if (it.position == self->requests.end().position)
         return false;
@@ -1874,7 +1874,7 @@ void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(Resource
         reinterpret_cast<void (*)(unsigned int)>(self->words44[1])(index);
     void (*callback)(void*) = 0;
     void* data = 0;
-    while (fn_8023B87C(self, index, &callback, &data))
+    while (GetCallback__40TResourceManager_Q25Morph12CMorphStream_FUiPPFPv_vPPv(self, index, &callback, &data))
         callback(data);
 }
 
@@ -1921,7 +1921,7 @@ bool fn_8023C114(ResourceTable* self, unsigned int index, void (**callback)(void
     return true;
 }
 
-TableParts* fn_8023C1E8(TableParts* self, void* loader, unsigned int count, void* receive) {
+TableParts* __ct__27TResourceManager_8x_bitmap_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive) {
     self->table = __vt__27TResourceManager_8x_bitmap_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
     fn_80228648(&self->entries, count);
@@ -1955,7 +1955,7 @@ void fn_8023C37C(TableParts* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_8023C6A8(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
+void SetLoadedStatus__27TResourceManager_8x_bitmap_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
     ResourceEntry& entry = self->Entry(index);
     entry.state = state;
     entry.word8 = word8;
@@ -1969,7 +1969,7 @@ void fn_8023C6A8(ResourceTable* self, unsigned int index, unsigned int state, in
 
 void fn_8023C760() {}
 
-void fn_8023C764(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak) {
+void _RegisterPAKResource__27TResourceManager_8x_bitmap_FUiP8x_bitmapP12CPAKFileData(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak) {
     ResourceEntry local;
     ResourceEntry& entry = local;
     entry.references = 0;
@@ -2042,18 +2042,18 @@ void swap__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRQ25x_std34vector_Ui_Q25
     other.capacity = held;
 }
 
-void fn_8023D118(x_std::vector<Bytes56>* self) { self->clear(); }
+void clear__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__Fv(x_std::vector<Bytes56>* self) { self->clear(); }
 
-void fn_8023D15C(x_std::vector<Bytes56>* self, unsigned int index, unsigned int count, const Bytes56& value) {
+void insert__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FUiUiRCQ25CFont6CEntry(x_std::vector<Bytes56>* self, unsigned int index, unsigned int count, const Bytes56& value) {
     self->insert(index, count, value);
 }
 
 void resize__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FUiQ25CFont6CEntry(x_std::vector<Bytes56>* self, unsigned int count, const Bytes56& value) {
     unsigned int length = self->size();
     if (count == 0)
-        fn_8023D118(self);
+        clear__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__Fv(self);
     else if (count > length)
-        fn_8023D15C(self, length, count - length, value);
+        insert__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FUiUiRCQ25CFont6CEntry(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -2061,7 +2061,7 @@ void resize__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntr
 x_std::vector<int>* __ct__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FRCQ25x_std26allocator_Q25CFont6CEntry_(x_std::vector<int>* self) { return self->init(); }
 
 void __dt__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__Fv(x_std::vector<Bytes56>* self, int flags) {
-    fn_8023D118(self);
+    clear__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -2149,7 +2149,7 @@ ActorLink* erase__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17saf
     return self->erase(position);
 }
 
-void fn_8023E3D4(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+void erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
 void fn_8023E4CC(x_std::vector<TwoNames>* self, unsigned int index, unsigned int count, const TwoNames& value) {
     self->insert(index, count, value);

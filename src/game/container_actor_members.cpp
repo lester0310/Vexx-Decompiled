@@ -156,7 +156,7 @@ void fn_802250E0(x_std::vector<int>* self, unsigned int index, unsigned int coun
     self->insert(index, count, value);
 }
 
-void fn_80225428(x_std::list<ActorLink>* self, ActorLink* actor) {
+void Add__20CActorList_7CRegion_FP7CRegion(x_std::list<ActorLink>* self, ActorLink* actor) {
     if (actor) {
         ActorLink link(actor);
         self->push_back(link);

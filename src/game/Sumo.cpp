@@ -43,7 +43,7 @@ float SignedDistanceToBoundary__7CRegionCFRC7vector3(const CRegion*, const vecto
 void UseStep__6CActorFi(CActor*, int);
 void SetMass__13CBasicPhysicsFf(CBasicPhysics*, float mass);
 int IsPlayerInLedgeGrabMode__13CPlayerObjectCFv(const CActor* player);  // is its mode one of 38 to 40?
-void fn_80195D54(CActor* player, CActor* holder, int);
+void GrabbedBySumo__13CPlayerObjectFP6CActori(CActor* player, CActor* holder, int);
 void HandleKnocked__13CPlayerObjectFv(CActor* player);
 void fn_802256C0(CActor**);  // the next actor of the level
 const int& maxInt(const int& a, const int& b) __asm__("fn_80225DFC");
@@ -1411,7 +1411,7 @@ void CSumo1::EnterPickupMode() {
     CCreature* player = Player(this);
     AllowActions(player, kNoActions);
     player->SetMode(154);
-    fn_80195D54(player, this, 1);
+    GrabbedBySumo__13CPlayerObjectFP6CActori(player, this, 1);
 }
 
 // 0x801B4DD0 (108 bytes)

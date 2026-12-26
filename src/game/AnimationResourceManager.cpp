@@ -69,7 +69,7 @@ struct PakWords {
 extern "C" {
 CAnimationResourceManager *_gAnimResourceManager = 0;
 void SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(CAnimationResourceManager*, unsigned int index, void* handle, int bytes);
-void fn_80239FC4(CAnimationResourceManager*, unsigned int hash, CSkeletonStream*, CAnimationPAKFileData*);
+void _RegisterPAKResource__42TResourceManager_Q24Anim15CSkeletonStream_FUiPQ24Anim15CSkeletonStreamP12CPAKFileData(CAnimationResourceManager*, unsigned int hash, CSkeletonStream*, CAnimationPAKFileData*);
 
 // 0x800A9EDC (336 bytes): AsyncCallback__25CAnimationResourceManagerFPCvUiPv
 void AsyncCallback__25CAnimationResourceManagerFPCvUiPv(const char* data, int size, int index) {
@@ -89,7 +89,7 @@ void AsyncCallback__25CAnimationResourceManagerFPCvUiPv(const char* data, int si
     SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(_gAnimResourceManager, index, handle, bytes);
 }
 
-int fn_800AA5E8(CAnimationPAKFileData* self, int count);
+int AllocateAnimations__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi(CAnimationPAKFileData* self, int count);
 
 // 0x800AA02C (608 bytes): LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi
 CAnimationPAKFileData* LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi(CAnimationResourceManager* self, const char* path, unsigned int argument,
@@ -105,7 +105,7 @@ CAnimationPAKFileData* LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi(C
         int size = _STDIO_FileLength(file) - headerSize;
         pak = new CAnimationPAKFileData(argument, hash);
         pak->AllocateMemory(size);
-        fn_800AA5E8(pak, count);
+        AllocateAnimations__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi(pak, count);
         unsigned int* header = static_cast<unsigned int*>(__nwa__FUi(headerSize));
         _STDIO_Read(file, header, headerSize - 8);
         char* data = static_cast<char*>(__nwa__FUi(size));
@@ -124,7 +124,7 @@ CAnimationPAKFileData* LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi(C
             open__3IffFPCcPCv(&iff, "AnimPAK", stream);
             LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(&animations[i], &iff);
             int used = SetData__Q24Anim15CSkeletonStreamFPv(&animations[i], samples);
-            fn_80239FC4(self, name, &animations[i], pak);
+            _RegisterPAKResource__42TResourceManager_Q24Anim15CSkeletonStream_FUiPQ24Anim15CSkeletonStreamP12CPAKFileData(self, name, &animations[i], pak);
             samples += used;
             stream += fileLength__3IffFv(&iff);
         }
@@ -223,7 +223,7 @@ void fn_800AA558(CAnimationPAKFileData* self) {
 }
 
 // 0x800AA5E8 (124 bytes): AllocateAnimations__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi
-int fn_800AA5E8(CAnimationPAKFileData* self, int count) {
+int AllocateAnimations__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi(CAnimationPAKFileData* self, int count) {
     char* block = static_cast<char*>(__nwa__FUi(count * sizeof(CSkeletonStream) + 8)) + 8;
     reinterpret_cast<int*>(block)[-2] = count;
     CSkeletonStream* animation = reinterpret_cast<CSkeletonStream*>(block);

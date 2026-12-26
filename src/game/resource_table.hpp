@@ -163,7 +163,7 @@ struct NamedLists;
 extern "C" void __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__(NamedLists*, const NamedLists&);
 extern "C" void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(void*, int);
 extern "C" void __dt__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*, int);
-extern "C" void* fn_80138710(unsigned int, const char*, int);
+extern "C" void* x_fn_malloc_top__FiPCci(unsigned int, const char*, int);
 extern "C" void x_free__FPv(void*);
 
 // A name with two vectors.
@@ -198,7 +198,7 @@ struct NamedListsVector : x_std::vector<NamedLists> {
         unsigned int doubled = space + space;
         if (count < doubled)
             count = doubled;
-        NamedLists* newFirst = static_cast<NamedLists*>(fn_80138710(count * sizeof(NamedLists), lbl_8025B0D8, 0));
+        NamedLists* newFirst = static_cast<NamedLists*>(x_fn_malloc_top__FiPCci(count * sizeof(NamedLists), lbl_8025B0D8, 0));
         NamedLists* newLast = newFirst + (oldLast - oldFirst);
         capacity = newFirst + count;
         first = newFirst;

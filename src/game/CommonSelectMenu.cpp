@@ -307,8 +307,8 @@ extern const char lbl_802ADCE8[], __vt__17CCommonSelectMenu[];
 struct TextMessageList { int allocator; Widget **first, **last, **capacity; };
 extern "C" {
 Widget** fn_80245260(Widget**, Widget**, Widget* const*);
-void fn_80245294(void*, Widget**);
-void fn_802451C4(void*, int);
+void erase__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__FPP7CWidget(void*, Widget**);
+void __dt__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__Fv(void*, int);
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 TextMessageList *lbl_802A6328 __attribute__((aligned(8))) = 0;
 void __dt__7CWidgetFv(Widget* self, int flags);
@@ -351,9 +351,9 @@ void __dt__17CCommonSelectMenuFv(Widget* self, int flags) {
     if (lbl_802A6328) {
         Widget* message = self;
         Widget** found = fn_80245260(lbl_802A6328->first, lbl_802A6328->last, &message);
-        if (found != lbl_802A6328->last) fn_80245294(lbl_802A6328, found);
+        if (found != lbl_802A6328->last) erase__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__FPP7CWidget(lbl_802A6328, found);
         if (lbl_802A6328->last <= lbl_802A6328->first) {
-            if (lbl_802A6328) fn_802451C4(lbl_802A6328, 3);
+            if (lbl_802A6328) __dt__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__Fv(lbl_802A6328, 3);
             lbl_802A6328 = 0;
         }
     }

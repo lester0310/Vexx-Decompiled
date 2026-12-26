@@ -38,7 +38,7 @@ public:
 extern "C" {
 void _dt_safe_ptr(safe_ptr<CActor>*, int);
 void _dt_InterestList(InterestList*, int);
-void fn_80255538(InterestList*, CActor*);       // Add__19CActorList<6CActor>FP6CActor
+void Add__19CActorList_6CActor_FP6CActor(InterestList*, CActor*);       // Add__19CActorList<6CActor>FP6CActor
 void fn_802256C0(ActorIterator*);               // to the next actor
 
 void ProcessMasterList__16CInterestManagerFv(CInterestManager*);
@@ -53,7 +53,7 @@ void Initialize__16CInterestManagerFP6CActori7vector2i(CInterestManager* self, C
     self->clear();
     for (ActorIterator it(actor->level->m_actors->First()); it != 0; fn_802256C0(&it)) {
         if ((*it)->Interest())
-            fn_80255538(self, *it);
+            Add__19CActorList_6CActor_FP6CActor(self, *it);
     }
 }
 

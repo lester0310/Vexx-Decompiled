@@ -47,36 +47,36 @@ void push_back__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std
     self->append(value);
 }
 
-void fn_80251EA8(LinkedVector* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+void erase__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FUiUi(LinkedVector* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
 void fn_80251FCC(LinkedVector* self, unsigned int count) { self->reserve(count); }
 
 x_std::vector<int>* fn_80252150(IntVector* self) { return self->init(); }
 
-void fn_80252178(LinkedVector* self) { fn_80251EA8(self, 0, self->size()); }
+void fn_80252178(LinkedVector* self) { erase__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FUiUi(self, 0, self->size()); }
 
 void __dt__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv(LinkedVector* self, int flags) {
-    fn_80251EA8(self, 0, self->size());
+    erase__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__FUiUi(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_80252244(IntVector* self, int flags) {
+void __dt__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__Fv(IntVector* self, int flags) {
     self->clear();
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_802522E0(IntVector* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUi(IntVector* self, unsigned int count) { self->reserve(count); }
 
 void assign__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CState(IntVector* self, unsigned int count, const IntVector::Item& value) {
     self->clear();
-    fn_802522E0(self, count);
+    reserve__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUi(self, count);
     for (; count != 0; --count) {
         if (self->capacity <= self->last)
-            fn_802522E0(self, self->size() + 1);
+            reserve__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUi(self, self->size() + 1);
         self->append(value);
     }
 }
@@ -106,7 +106,7 @@ DeleteObject fn_802525E8(DeletableObject** first, DeletableObject** last, Delete
 }
 
 void fn_80252660(ItemVector* self, int flags) {
-    fn_8024EC04(self);
+    clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -114,7 +114,7 @@ void fn_80252660(ItemVector* self, int flags) {
 
 void fn_802526CC(int* first, int* last, const int& value) { Fill(first, last, value); }
 
-void fn_802526EC(NumberListVector* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+void erase__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FUiUi(NumberListVector* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
 void reserve__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FUi(NumberListVector* self, unsigned int count) { self->reserve(count); }
 
@@ -127,7 +127,7 @@ void push_back__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayAr
 }
 
 void __dt__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__Fv(NumberListVector* self, int flags) {
-    fn_802526EC(self, 0, self->size());
+    erase__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FUiUi(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -323,7 +323,7 @@ void fn_802532F8(int* first, int* last) {
 
 void ReserveMessages(IntVector* self, unsigned int count) { self->reserve(count); }
 
-int* fn_80253484(IntVector* self, int* position) { return self->erase(position); }
+int* erase__Q25x_std68vector_P16CVexxTextMessage_Q25x_std30allocator_P16CVexxTextMessage__FPP16CVexxTextMessage(IntVector* self, int* position) { return self->erase(position); }
 
 int* fn_80253518(int* first, int* last, const int& value) { return Find(first, last, value); }
 
@@ -378,14 +378,14 @@ void __dt__15CSkyColorSphereFv(TableActor* self, int flags) {
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_80253744(x_std::vector<Item16>* self) { self->clear(); }
+void clear__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(x_std::vector<Item16>* self) { self->clear(); }
 
 void fn_8025377C(x_std::vector<Item16>* self, unsigned int index, unsigned int count, const Item16& value) { self->insert(index, count, value); }
 
 void fn_80253B9C(x_std::vector<Item16>* self, unsigned int count, const Item16& value) {
     unsigned int length = self->size();
     if (count == 0)
-        fn_80253744(self);
+        clear__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(self);
     else if (count > length)
         fn_8025377C(self, length, count - length, value);
     else if (count < length)
@@ -481,7 +481,7 @@ void fn_80253ECC(Controls* self, Bindable* object, float seconds) {
 }
 
 void __dt__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(ItemVector* self, int flags) {
-    fn_80253744(self);
+    clear__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);

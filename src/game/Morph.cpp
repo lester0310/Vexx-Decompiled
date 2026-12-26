@@ -27,7 +27,7 @@ extern CGeometryResourceManager* gGeometryResourceManager;
 void x_printf__FPCce(const char*, ...);
 void Log__FPCce(const char*, ...);
 void ReportSeriousError__5CGameFPCce(CGame*, const char*, ...);
-unsigned int fn_800FDF5C(AnimationCache*);  // the next id of the cache
+unsigned int GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(AnimationCache*);  // the next id of the cache
 void __ct__12CBitInStreamFPCUci(BitReader*, const unsigned char*, int bits);
 void DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(BitReader*, int count, short* to);
 int IsEmpty(CacheManager*) __asm__("CPrecisePathFollower__IsEmpty");
@@ -188,7 +188,7 @@ int CMorphStream::Load(Iff& iff) {
         m_streams = new CMorphSubstream[m_count];
         for (int i = 0; i < m_count; ++i) iff.readS32(&m_streams[i].m_target, 1);
         iff.exitChunk();
-        m_cacheId = reinterpret_cast<void*>(fn_800FDF5C(lbl_802A6348));
+        m_cacheId = reinterpret_cast<void*>(GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(lbl_802A6348));
     } else {
         Log__FPCce("Morph (%s) has unknown compression type %d\n", iff.fileName, m_encoding);
         return 0;

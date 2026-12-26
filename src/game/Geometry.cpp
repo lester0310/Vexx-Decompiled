@@ -117,7 +117,7 @@ struct MeshState {
     const void* methods;
 };
 extern "C" {
-void fn_800FD150(void*, int);
+void __dt__16CSplittingPlanesFv(void*, int);
 }
 struct FileManager { char field0[72]; virtual void a(); virtual void b(); virtual void c(); virtual void** resource(int file); };
 extern "C" {
@@ -172,7 +172,7 @@ int* __ct__18CGeometryResourcesFv(int* self) {
 void __dt__18CGeometryResourcesFv(GeometryResources* self, int flags) {
     if (self->mesh) self->mesh->destroy(3);
     if (self->model) self->model->destroy(3);
-    if (self->streams) fn_800FD150(self->streams, 3);
+    if (self->streams) __dt__16CSplittingPlanesFv(self->streams, 3);
     if (flags & 1) __builtin_delete(self);
 }
 

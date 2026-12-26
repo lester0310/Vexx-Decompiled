@@ -60,7 +60,7 @@ void __ct__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocat
 void __dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv(MaterialSlots*, int);
 void reserve__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FUi(MaterialSlots*, unsigned int count);
 void push_back__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ213CMaterialList15CImplementation(MaterialSlots*, const MaterialSlot&);
-void fn_80248EF4(MaterialSlots*);  // clear
+void clear__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv(MaterialSlots*);  // clear
 
 // 0x8012757C (60 bytes): the change of a material, or 0
 MaterialChange* Find__16CMaterialChangesFi(CMaterialChanges* self, int material) {
@@ -131,7 +131,7 @@ void DeleteAllMaterials__13CMaterialListFv(CMaterialList* self) {
             safe_delete_material(_g_pMaterialManager, self->m_slots[i].id);
     }
     clear__Q25x_std7stringsFv(&self->m_names);
-    fn_80248EF4(&self->m_slots);
+    clear__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv(&self->m_slots);
 }
 
 // A constant that only a function removed by the linker used. INFERRED: its type.

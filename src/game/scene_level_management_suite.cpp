@@ -366,7 +366,7 @@ void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(CLevel
 void fn_80224BCC(CLevelList<CActor*>*, unsigned int);                       // reserve
 void fn_80225038(CLevelList<CActor*>*, unsigned int, ActorSlot);             // resize
 void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(CLevelList<CActor*>*);                                     // clear
-void fn_80225EB8(CLevelList<CActor*>*, CActor**);                           // erase
+void erase__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActor(CLevelList<CActor*>*, CActor**);                           // erase
 void fn_80225FB4(CLevelList<CActor*>*, CActor**, CActor* const&);           // insert
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(CLevelList<CActor*>*, CActor* const&);
 void swapActors(CLevelList<CActor*>&, CLevelList<CActor*>&);
@@ -407,7 +407,7 @@ void CParticleContainer_Update(CParticleContainer*);
 void CParticleContainer_Render(CParticleContainer*, int);
 void RumblePlay__13CInputManagerFiiff(int, int, float, float);   // CInputManager::RumblePlay
 void fn_800E7994(CPortalManager*, CCamera*);
-void fn_800E7A5C(CPortalManager*, CCamera*);
+void PreRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void PostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void PostPostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void fn_80084650(void*, CLevel*);
@@ -431,7 +431,7 @@ void UpdateNavigationData__6CLevelFf(CLevel*, float);            // CLevel::Upda
 void UpdateFog__6CLevelFf(CLevel*, float);            // CLevel::UpdateFog
 void UpdatePerformanceGroups__6CLevelFf(CLevel*, float);            // CLevel::UpdatePerformanceGroups
 void UpdateClock__6CLevelFf(CLevel*, float);            // CLevel::UpdateClock
-void fn_80051134(CLevel*);                   // CLevel::CleanUp
+void CleanUp__6CLevelFv(CLevel*);                   // CLevel::CleanUp
 void CLevel_BeginDeferredRender(CLevel*);
 void fn_8005149C(CLevel*);                   // CLevel::EndDeferredRender
 void TurnOnFog__6CLevelFv(CLevel*);                   // CLevel::TurnOnFog
@@ -464,7 +464,7 @@ void ListFarPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor
 void ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_(CActorGrids*, QuickVector<CActor*>*);
 int ContainsPoint__7CRegionCFRC7vector3(const Region*, const vector3&);
 int Has__20CActorList_7CRegion_FPC7CRegion(RegionList*, Region*);
-void fn_80225428(RegionList*, Region*);
+void Add__20CActorList_7CRegion_FP7CRegion(RegionList*, Region*);
 int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(CActor*, Collision*, const vector3&, const vector3&, float);
 int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(CActor*, Collision*, const vector3&, const vector3&, float, int);
 void Enclose__Q212Intersection4CBoxFRC6sphereRC7vector3(Box*, const Sphere&, const vector3& motion);
@@ -518,9 +518,9 @@ void ListUpdatingActors__6CLevelCFv(CLevel*, const float* times);
 void UpdateLastActors__6CLevelFPf(CLevel*, const float* times);
 void UpdateRegularActors__6CLevelFPfRC22CQuickVector_P6CActor_(CLevel*, const float* times, const QuickVector<CActor*>& actors);
 void UpdateFirstActors__6CLevelFPf(CLevel*, const float* times);
-void fn_8004B92C(CLevel*, CCamera*);
+void RenderActorsAndProps__6CLevelFP7CCamera(CLevel*, CCamera*);
 void CLevel_RenderAlphaTriangles(CLevel*);
-void fn_8004C7D0(CLevel*, CCamera*);
+void BeginRender__6CLevelFP7CCamera(CLevel*, CCamera*);
 void TriggerHistoryEvents__6CLevelFPCv(CLevel*, const void* event);
 void TriggerAllHistoryEvents__6CLevelFv(CLevel*);
 void TriggerClockEvents__6CLevelFPC17CGeneralClockTime(CLevel*, const ClockTime*);
@@ -599,7 +599,7 @@ inline void AddPath(CLevel* level, Path* path) { push_back__Q25x_std44vector_P5C
 inline void RemoveFrom(CLevelList<CActor*>& actors, CActor* const& actor) {
     CActor** found = findActor(actors.first, actors.last, actor);
     if (found != actors.last)
-        fn_80225EB8(&actors, found);
+        erase__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActor(&actors, found);
 }
 
 inline bool UpdatesBefore(CActor* const& a, CActor* const& b) { return a->updateOrder < b->updateOrder; }
@@ -876,12 +876,12 @@ void fn_80225B54(ActorPtr* first, ActorPtr* last, CActor* const& value);    // x
 template <int N> inline void Fill(ActorPtr (&links)[N], CActor* value) { fn_80225B54(links, links + N, value); }
 extern "C" {
 void fn_802256D4(CExpensiveTask*);                                           // CExpensiveTask::Delete
-void fn_80050654(CLevel*);
+void Initialize__6CLevelFv(CLevel*);
 void DeleteProps__6CLevelFv(CLevel*);
 void RemoveMemoryUnitCallbacks__20CMemoryUnitLinkEventFP6CLevel(CLevel*);
 int CLevel_Flags(CLevel*);
 void CLevel_StopPostProcessing(PostProcessing*);
-void fn_80051134(CLevel*);
+void CleanUp__6CLevelFv(CLevel*);
 void CLevel_ForgetInMaterials(void*, CLevel*);
 void CLevel_RemoveProp(CProp*, CLevel*);
 void HandleEndOfVideoStream__FPv(void* owner);
@@ -890,7 +890,7 @@ void HandleEndOfVideoStream__FPv(void* owner);
 // CLevel::CLevel
 LevelObject::LevelObject(const char* name) {
     m_properties.unknown28 = name;
-    fn_80050654(reinterpret_cast<CLevel*>(this));
+    Initialize__6CLevelFv(reinterpret_cast<CLevel*>(this));
 }
 extern "C" {
 
@@ -1310,7 +1310,7 @@ LevelObject::~LevelObject() {
     RemoveMemoryUnitCallbacks__20CMemoryUnitLinkEventFP6CLevel(reinterpret_cast<CLevel*>(this));
     if (!(CLevel_Flags(reinterpret_cast<CLevel*>(this)) & 2))
         CLevel_StopPostProcessing(_s_pPostProcessing__15CPostProcessing);
-    fn_80051134(reinterpret_cast<CLevel*>(this));
+    CleanUp__6CLevelFv(reinterpret_cast<CLevel*>(this));
     while (!m_childLevels.IsEmpty()) {
         CLevel* child = m_childLevels.Back();
         m_childLevels.pop_back();
@@ -1543,7 +1543,7 @@ CActor* CreateActor__6CLevelCFPCcPCc(const CLevel* level, const char* type, cons
 
 // CLevel::DoCleanUpAndInitialUpdateManagement
 void DoCleanUpAndInitialUpdateManagement__6CLevelFv(CLevel* level) {
-    fn_80051134(level);
+    CleanUp__6CLevelFv(level);
     Update__15CLevelFragmentsFv(level->m_fragments);
     if (level->m_wasJustMovedOffStandby) {
         CLevel_SetWasJustMovedOffStandby(level, 0);
@@ -1751,14 +1751,14 @@ void CLevel_Render(CLevel* level) {
                 camera = *it;
                 if (camera->active) {
                     level->m_renderCamera = camera;
-                    fn_8004C7D0(level, camera);
+                    BeginRender__6CLevelFP7CCamera(level, camera);
                     level->Render(camera);
                     EndRender__6CLevelFP7CCamera(level, camera);
                     level->m_renderCamera = 0;
                 }
             }
             if (!(Flags__6CLevelCFv(level) & 2)) {
-                fn_8004C7D0(level, cameras[0]);
+                BeginRender__6CLevelFP7CCamera(level, cameras[0]);
                 CLevel_FinishPostRenderSpecialEffects(level);
                 EndRender__6CLevelFP7CCamera(level, cameras[0]);
             }
@@ -1766,7 +1766,7 @@ void CLevel_Render(CLevel* level) {
                 camera = *it;
                 if (camera->active) {
                     level->m_renderCamera = camera;
-                    fn_8004C7D0(level, camera);
+                    BeginRender__6CLevelFP7CCamera(level, camera);
                     level->RenderOverlays(camera);
                     EndRender__6CLevelFP7CCamera(level, camera);
                     level->m_renderCamera = 0;
@@ -1776,19 +1776,19 @@ void CLevel_Render(CLevel* level) {
                 camera = *it;
                 if (camera->active) {
                     level->m_renderCamera = camera;
-                    fn_8004C7D0(level, camera);
+                    BeginRender__6CLevelFP7CCamera(level, camera);
                     CParticleContainer_Render(level->m_particles, 2);
                     EndRender__6CLevelFP7CCamera(level, camera);
                     level->m_renderCamera = 0;
                 }
             }
             if (!(Flags__6CLevelCFv(level) & 2)) {
-                fn_8004C7D0(level, cameras[0]);
+                BeginRender__6CLevelFP7CCamera(level, cameras[0]);
                 CLevel_FinishPostRenderSpecialEffectsAfterOverlays(level);
                 EndRender__6CLevelFP7CCamera(level, cameras[0]);
             }
         } else {
-            fn_8004C7D0(level, 0);
+            BeginRender__6CLevelFP7CCamera(level, 0);
             level->Render(static_cast<CCamera*>(0));
             level->RenderOverlays(0);
             EndRender__6CLevelFP7CCamera(level, 0);
@@ -1810,10 +1810,10 @@ void Render__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
         _g_pMaterialManager->level = level;
         fn_80084650(level->m_tuning, level);
         Apply__4CFogCFv(&fog);
-        fn_800E7A5C(level->m_portalManager, camera);
+        PreRender__14CPortalManagerFR7CCamera(level->m_portalManager, camera);
         TurnOnFog__6CLevelFv(level);
         CLevel_BeginDeferredRender(level);
-        fn_8004B92C(level, camera);
+        RenderActorsAndProps__6CLevelFP7CCamera(level, camera);
         fn_8005149C(level);
         RenderPortals__6CLevelFP7CCamera(level, camera);
         Apply__4CFogCFv(&fog);
@@ -1831,7 +1831,7 @@ void Render__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
 }
 
 // CLevel::RenderActors: outside of a portal, or in one
-void fn_8004B92C(CLevel* level, CCamera* camera) {
+void RenderActorsAndProps__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
     int pass = IsPortalPass(camera);
     if (!pass) {
         RenderLists lists = Collect(level, camera, 0);
@@ -1989,7 +1989,7 @@ void CLevel_RenderOverlays(CLevel* level, CCamera*) {
 }
 
 // CLevel::BeginRender: makes the camera's view the current one; a debug menu can change its field of view and limits
-void fn_8004C7D0(CLevel*, CCamera* camera) {
+void BeginRender__6CLevelFP7CCamera(CLevel*, CCamera* camera) {
     if (camera) {
         camera->BeginRender();
         if (Rendering__13DebugSettings.changeFieldOfView || Rendering__13DebugSettings.changeLimits) {
@@ -2159,12 +2159,12 @@ int FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspac
                 if (!parent) {
                     if (ContainsPoint__7CRegionCFRC7vector3(region, point) && !Has__20CActorList_7CRegion_FPC7CRegion(regions, region)) {
                         ++count;
-                        fn_80225428(regions, region);
+                        Add__20CActorList_7CRegion_FP7CRegion(regions, region);
                     }
                 } else if (parent->isRegion && parent->active && !Has__20CActorList_7CRegion_FPC7CRegion(regions, parent) &&
                            ContainsPoint__7CRegionCFRC7vector3(parent, point)) {
                     ++count;
-                    fn_80225428(regions, parent);
+                    Add__20CActorList_7CRegion_FP7CRegion(regions, parent);
                 }
             }
         }

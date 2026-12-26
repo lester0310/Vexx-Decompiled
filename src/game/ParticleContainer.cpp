@@ -48,7 +48,7 @@ public:
     unsigned int find(const char* text, unsigned int start) const __asm__("find__Q25x_std6stringCFPCcUi");
     unsigned int rfind(char c, unsigned int start) const __asm__("rfind__Q25x_std6stringCFcUi");
     void ToLower() __asm__("x_to_lower__Q25x_std6stringFv");
-    void RemoveLast(unsigned int count) __asm__("fn_80015358");
+    void RemoveLast(unsigned int count) __asm__("x_trim_right__Q25x_std6stringFUi");
     void Delete() __asm__("Delete__Q25x_std6stringFv");
 };
 

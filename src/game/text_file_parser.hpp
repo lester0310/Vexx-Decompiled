@@ -30,7 +30,7 @@ public:
     int compare(const string& other) const __asm__("compare__Q25x_std6stringCFRCQ25x_std6string");
     unsigned int find(const char* text, unsigned int start) const __asm__("find__Q25x_std6stringCFPCcUi");
     string substr(unsigned int start, unsigned int length) const __asm__("substr__Q25x_std6stringCFUiUi");
-    void RemoveLast(unsigned int count) __asm__("fn_80015358");
+    void RemoveLast(unsigned int count) __asm__("x_trim_right__Q25x_std6stringFUi");
     void CutAt(unsigned int length) { RemoveLast(reinterpret_cast<const int*>(data)[-2] - length); }
     void ToLower() __asm__("x_to_lower__Q25x_std6stringFv");
     void Resize(unsigned int length) __asm__("x_resize__Q25x_std6stringFUi");

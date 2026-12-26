@@ -304,7 +304,7 @@ public:
 extern "C" {
 void ENG_GetResolution__FRiRi(int& width, int& height);
 void DRAW_SetMode__FUi(unsigned int mode);  // DRAW_SetMode
-void fn_80013DC0(int count, const vector3* positions, const color* colors, const vector2* uvs, int, int);
+void DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(int count, const vector3* positions, const color* colors, const vector2* uvs, int, int);
 unsigned int x_strlen__FPCc(const char* text);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 
@@ -541,7 +541,7 @@ void CFont::ActualPrint(const CEntry& entry, int length) const {
             }
         }
         if (quads > 0)
-            fn_80013DC0(quads * 6, positions, colors, uv, 0, 1);
+            DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(quads * 6, positions, colors, uv, 0, 1);
         done = next;
     }
 }

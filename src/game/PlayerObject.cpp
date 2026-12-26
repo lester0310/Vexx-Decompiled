@@ -142,7 +142,7 @@ extern PlayerModeDataStruct lbl_8031D470[194];
 extern const char GameHistory__13ResourceNames[];
 void GetHotPoint__6CActorCFiR7matrix4(const void* actor, int number, matrix4& matrix);
 void push_back__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FRCQ213CPlayerObject18PendingButtonPress(void* presses, const PendingButtonPress& press);
-void fn_802519C4(void* presses, PendingButtonPress* press);  // erases one
+void erase__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FPQ213CPlayerObject18PendingButtonPress(void* presses, PendingButtonPress* press);  // erases one
 
 extern const vector3 m_ZeroVector__6CActor;
 extern const vector3 m_Upward__6CActor;
@@ -267,7 +267,7 @@ static inline radian3 RotationsOf(const CActor* actor) {
 static inline void SetVelocity(CActor* actor, const vector3& velocity) { PhysicsOf(actor)->m_velocity = velocity; }
 static inline float Abs(float value) { return value < 0.0f ? -value : value; }
 static inline float Abs(float value, const float& zero) { return value < zero ? -value : value; }
-extern "C" void fn_8017A108(CPlayerObject* self, float limit);
+extern "C" void TurnPlayerToDesiredYawAndMaintainVelocityInDirectionOfTravel__13CPlayerObjectFf(CPlayerObject* self, float limit);
 // Turns the player by the wanted change in yaw, but by no more than the limit; 0 for no limit.
 static inline void TurnByYawStep(CPlayerObject* player, float limit) {
     float turn = limit;
@@ -574,7 +574,7 @@ extern "C" const CActorModeInfo m_ModeTable__13CPlayerObject[] = {
 };
 // The buttons of the player
 extern const CPlayerActions::CAction s_actions[]  = {
-    {0x1000, 0, 4, 0, 4, &CPlayerObject::fn_80196814, &CPlayerObject::fn_801968CC, {0, 0, 0, 0, 0}, 0, 0},
+    {0x1000, 0, 4, 0, 4, &CPlayerObject::HandleJumpButtonPress, &CPlayerObject::HandleJumpButtonHold, {0, 0, 0, 0, 0}, 0, 0},
     {0x2000, 0, 4, 0, 4, &CPlayerObject::fn_801968D4, 0, {0, 0, 0, 0, 0}, 0, 1},
     {0x80, 0, 4, 0x80, 4, &CPlayerObject::fn_801979BC, 0, {0, 0, 0, 0, 0}, 0, 11},
     {0x20, 0, 4, 0, 4, &CPlayerObject::fn_80196948, 0, {0, 0, 0, 0, 0}, 0, 7},
@@ -942,7 +942,7 @@ struct CFlashTexture {
 extern "C" { extern CFlashTexture lbl_8031CFD8[3]; }
 extern "C" { extern ActorRef m_pSumo__Q26Bosses6CSumo1; }
 extern "C" matrix4& fn_80244798(matrix4* self, const matrix4& other);
-extern "C" int fn_801555B4(void*);
+extern "C" int PauseScreenActive__11CJinxedGameFv(void*);
 extern "C" void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
 extern "C" void DRAW_SetL2W__FPC7matrix4PC7matrix4(const matrix4*, const matrix4*);
 struct CDrawScope {
@@ -1010,7 +1010,7 @@ void CPlayerObject::Render() {
             SetObjectToWorld__6CActorFRC7matrix4(this, world);
         }
     }
-    if (!fn_801555B4(_g_JinxedGame)) {
+    if (!PauseScreenActive__11CJinxedGameFv(_g_JinxedGame)) {
         if (!IsDead(this)) {
             if (InvulnerableLeft(this) > 0.0001f || m_flashOn > 0) {
                 CMesh* mesh = m_geometry->m_mesh;
@@ -1204,7 +1204,7 @@ done:
 }
 extern "C" void Update__20CRecentPlayerAttacksFfR6CLevel(void*, float, CLevel*);
 extern "C" void Update__17CVexxFireBallModeFf(void*, float);
-extern "C" int fn_80178158(CPlayerObject*);
+extern "C" int IsPoleClimbing__13CPlayerObjectCFv(CPlayerObject*);
 extern "C" void Update__16CInterestManagerFf(void*, float);
 extern "C" void Update__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FfP13CPlayerObject(void*, CPlayerObject*, float);
 extern "C" void Clear__14CRecentVictims(void*);
@@ -1354,7 +1354,7 @@ void CPlayerObject::Update(float time) {
     UpdateTimeSinceLastLanding(time);
     unknown2680 += time;
     unknown2200 = RotationsOf(this).y;
-    if (!fn_80178158(this) && unknown2708 <= 0.0f && !HasDied(this)) {
+    if (!IsPoleClimbing__13CPlayerObjectCFv(this) && unknown2708 <= 0.0f && !HasDied(this)) {
         CheckForPoleActorCollisions();
     }
     UpdateAirControlLockout(time);
@@ -1424,7 +1424,7 @@ void CPlayerObject::Update(float time) {
     }
     Divide(m_averageGroundNormal, 5.0f);
 }
-extern "C" int fn_80178218(CPlayerObject* self);
+extern "C" int IsUnderwater__13CPlayerObjectCFv(CPlayerObject* self);
 extern "C" void* AddHealthInfoIntermediate__6CActorFv(void*);
 static inline float ApplyClimbClamp(CPlayerObject* p, float current, float k) {
     float fr_a;
@@ -1444,7 +1444,7 @@ static inline float ApplyClimbClamp(CPlayerObject* p, float current, float k) {
 void CPlayerObject::UpdateDrowningTimersAndApplyAnyDamage(float progress) {
     const float minimum = 1.0f;
 
-    int result = fn_80178218(this);
+    int result = IsUnderwater__13CPlayerObjectCFv(this);
 
     if (result == 0 || m_powerup == 3 ||
         m_powerup == 2)
@@ -2310,7 +2310,7 @@ void CPlayerObject::PushAdvance(CActor& actor, float elapsed) {
         self->SetMode(1);
     }
 }
-extern "C" void fn_801986F0(CPlayerObject* self, float elapsed);
+extern "C" void ReduceVelocityWhileSkidding__13CPlayerObjectFf(CPlayerObject* self, float elapsed);
 
 // 0x8016C84C (292 bytes)
 void CPlayerObject::SkidAdvance(CActor& actor, float time) {
@@ -2320,7 +2320,7 @@ void CPlayerObject::SkidAdvance(CActor& actor, float time) {
         self->m_physics->m_friction =
             1.0f;
 
-    fn_801986F0(self, time);
+    ReduceVelocityWhileSkidding__13CPlayerObjectFf(self, time);
 
     CBasicPhysics* p = self->m_physics;
     float limit = self->m_parameters.m_run.unknown688;
@@ -2768,7 +2768,7 @@ void CPlayerObject::JumpAdvance(CActor& actor, float dt) {
             }
         }
 
-        fn_8017A108(self, turnStep);
+        TurnPlayerToDesiredYawAndMaintainVelocityInDirectionOfTravel__13CPlayerObjectFf(self, turnStep);
     }
 
     {
@@ -2855,7 +2855,7 @@ void CPlayerObject::JumpAdvance(CActor& actor, float dt) {
         }
     }
 }
-extern "C" void fn_801979FC(CPlayerObject* self);
+extern "C" void StartGliding__13CPlayerObjectFv(CPlayerObject* self);
 
 // 0x8016DD68 (296 bytes)
 void CPlayerObject::FallAdvance(CActor& actor, float f1) {
@@ -2885,7 +2885,7 @@ void CPlayerObject::FallAdvance(CActor& actor, float f1) {
     }
 
     if (self->ShouldBeginGliding()) {
-        fn_801979FC(self);
+        StartGliding__13CPlayerObjectFv(self);
     }
 
     if (self->unknown2668 & 1) {
@@ -2956,7 +2956,7 @@ void CPlayerObject::LongJumpSetup(CActor& actor) {
     self->unknown2668 = 13;
     if (!IsStickCentered(self)) {
         self->CalculateDesiredChangeInYawScreenRelative();
-        fn_8017A108(self, 0.0f);
+        TurnPlayerToDesiredYawAndMaintainVelocityInDirectionOfTravel__13CPlayerObjectFf(self, 0.0f);
     }
 }
 static inline vector3 Left(const CTwoActorGrip* part) { return Transform(WorldMatrix(part->m_left), part->m_leftOffset); }
@@ -3222,7 +3222,7 @@ void CPlayerObject::DashUppercutAdvance(CActor& actor, float) {
         self->Fall(1);
     }
 }
-extern "C" int fn_801782D8(CPlayerObject* self);
+extern "C" int WasUnderwater__13CPlayerObjectCFv(CPlayerObject* self);
 static inline radian3 GetAngles(const CSchizoRotation* part) {
     if (part->m_isQuaternion != 0)
         return CSchizoRotation::BuildAngles(part->m_quaternion);
@@ -3252,14 +3252,14 @@ void CPlayerObject::WaterSurfaceIdleSetup(CActor& actor) {
         self->EnsureMinimumDistanceBelowWaterSurface();
     }
 
-    if (fn_801782D8(self) != 0) {
+    if (WasUnderwater__13CPlayerObjectCFv(self) != 0) {
         CJinxedCamera* camera = self->GetJinxedCamera();
         if (camera != 0) {
             camera->UseUnderwaterSwimCam(0);
         }
     }
 }
-extern "C" bool fn_80196C74(CPlayerObject* self);
+extern "C" bool HeadOutOfTheWater__13CPlayerObjectFv(CPlayerObject* self);
 static inline void AddForce(CBasicPhysics* physics, const vector3& force) { physics->m_force += force; }
 
 // 0x8016F340 (700 bytes)
@@ -3284,7 +3284,7 @@ void CPlayerObject::WaterSurfaceIdleAdvance(CActor& actor, float elapsed) {
     if (self->GoFromSwimmingToStanding()) {
         return;
     }
-    if (!fn_80196C74(self)) {
+    if (!HeadOutOfTheWater__13CPlayerObjectFv(self)) {
         int mode = 65;
         if (self->m_powerup == 3) {
             mode = 219;
@@ -3361,7 +3361,7 @@ void CPlayerObject::WaterSurfaceSwimAdvance(CActor& actor, float dt) {
         return;
     }
 
-    if (fn_80196C74(self) == 0) {
+    if (HeadOutOfTheWater__13CPlayerObjectFv(self) == 0) {
         int state = (self->m_powerup == 3) ? 219 : 65;
         typedef void (*Virt)(void*, int);
         self->SetMode(state);
@@ -3414,7 +3414,7 @@ void CPlayerObject::UnderwaterIdleAdvance(CActor& actor, float dt) {
     }
     TurnByYawStep(self, 0.0f);
     self->Bank(self->m_parameters.m_swim.fUnderwaterTurnMaxBank, 0.03f, dt);
-    if (fn_80196C74(self) && ModeTime(self) > 0.5f) {
+    if (HeadOutOfTheWater__13CPlayerObjectFv(self) && ModeTime(self) > 0.5f) {
         radian3 rotations = RotationsOf(self);
         rotations.x = 0.0f;
         self->SetRotations(rotations);
@@ -3478,7 +3478,7 @@ void CPlayerObject::UnderwaterSwimAdvance(CActor& actor, float dt) {
         int mode = self->m_powerup == 3 ? 219 : 65;
         self->SetMode(mode);
     }
-    if (fn_80196C74(self)) {
+    if (HeadOutOfTheWater__13CPlayerObjectFv(self)) {
         if (self->m_powerup == 3) {
             self->unknown3144 = 1;
             self->SetMode(70);
@@ -3625,7 +3625,7 @@ void CPlayerObject::PoleClimbOnAdvance(CActor& actor, float time) {
         self->SetMode(80);
     }
 }
-extern "C" float fn_80196DEC(CPlayerObject* self, CActor* other);
+extern "C" float OrientationOfPlayerTowardsPole__13CPlayerObjectCFP6CActor(CPlayerObject* self, CActor* other);
 
 // 0x801706D0 (696 bytes)
 void CPlayerObject::PoleIdleAdvance(CActor& actor, float dt) {
@@ -3674,7 +3674,7 @@ void CPlayerObject::PoleIdleAdvance(CActor& actor, float dt) {
         if (self->Move(delta, 0, 0) == 0) {
             radian3 rot;
             self->GetRotations(&rot);
-            rot.y = fn_80196DEC(self, self->m_pole);
+            rot.y = OrientationOfPlayerTowardsPole__13CPlayerObjectCFP6CActor(self, self->m_pole);
             self->SetRotations(rot);
 
             vector3 pos2 = self->PositionBetweenHandsOnPole();
@@ -3717,7 +3717,7 @@ void CPlayerObject::PoleDownAdvance(CActor& actor, float elapsed) {
             }
             radian3 rotations;
             self->GetRotations(&rotations);
-            rotations.y = fn_80196DEC(self, self->m_pole);
+            rotations.y = OrientationOfPlayerTowardsPole__13CPlayerObjectCFP6CActor(self, self->m_pole);
             self->SetRotations(rotations);
             self->SetPosition(self->PositionBetweenHandsOnPole());
         }
@@ -3802,7 +3802,7 @@ void CPlayerObject::PoleClimbAdvance(CActor& actor, float dt) {
             }
             radian3 rot;
             self->GetRotations(&rot);
-            rot.y = fn_80196DEC(self, self->m_pole);
+            rot.y = OrientationOfPlayerTowardsPole__13CPlayerObjectCFP6CActor(self, self->m_pole);
             self->SetRotations(rot);
             vector3 pos = self->PositionBetweenHandsOnPole();
             self->SetPosition(pos);
@@ -4556,7 +4556,7 @@ void CPlayerObject::LosePowerupAdvance(CActor& actor, float) {
 void CPlayerObject::SkidToStopAdvance(CActor& actor, float elapsed) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     const float turnSpeed = 3.0f;
-    fn_801986F0(self, elapsed);
+    ReduceVelocityWhileSkidding__13CPlayerObjectFf(self, elapsed);
     if (VelocityOf(self).LengthSquared() < 0.001f) {
         if (!IsStickCentered(self)) {
             self->SetMode(5);
@@ -4593,7 +4593,7 @@ static inline void Negate(vector3& v) {
 }
 
 // 0x801733D8 (576 bytes)
-extern "C" int fn_801733D8(CPlayerObject* self, const CCollision& wall) {
+extern "C" int WallSneakMode__13CPlayerObjectCFRC10CCollision(CPlayerObject* self, const CCollision& wall) {
     int state = 1;
     if (!IsStickCentered(self)) {
         vector3 into = wall.m_contact.m_normal;
@@ -4609,7 +4609,7 @@ extern "C" int fn_801733D8(CPlayerObject* self, const CCollision& wall) {
     }
     return state;
 }
-extern "C" int fn_801733D8(CPlayerObject* self, const CCollision& wall);
+extern "C" int WallSneakMode__13CPlayerObjectCFRC10CCollision(CPlayerObject* self, const CCollision& wall);
 extern "C" int fn_80197160(CPlayerObject* self, vector3 position, const vector3& movement, CCollision& collision);
 
 // 0x80173618 (548 bytes)
@@ -4619,7 +4619,7 @@ void CPlayerObject::WallSneakIdleAdvance(CActor& actor, float) {
         self->Fall(1);
         return;
     }
-    int mode = fn_801733D8(self, self->m_wall);
+    int mode = WallSneakMode__13CPlayerObjectCFRC10CCollision(self, self->m_wall);
     if (mode != 230) {
         int isBlocked = 0;
         vector3 movement(0.0f, 0.0f, 0.0f);
@@ -4708,7 +4708,7 @@ void CPlayerObject::WallSneakMoveAdvance(CActor& actor, float elapsed) {
     float yaw = Yaw(self->m_wall.m_contact.m_normal) + 3.1415927f;
     self->m_yawStep = x_ModAngle2__Ff(yaw - RotationsOf(self).y);
     TurnByYawStep(self, self->m_parameters.m_run.fTurnSpeed * 0.017453292f * elapsed);
-    int mode = fn_801733D8(self, self->m_wall);
+    int mode = WallSneakMode__13CPlayerObjectCFRC10CCollision(self, self->m_wall);
     if (mode != ModeOf(self)) {
         self->SetMode(mode);
     }
@@ -4725,7 +4725,7 @@ void CPlayerObject::WallSneakPeekAdvance(CActor& actor, float) {
         self->SetMode(1);
         return;
     }
-    switch (fn_801733D8(self, self->m_wall)) {
+    switch (WallSneakMode__13CPlayerObjectCFRC10CCollision(self, self->m_wall)) {
     case 229:
     default:
         self->SetMode(230);
@@ -4747,7 +4747,7 @@ void CPlayerObject::WallSneakPeekAdvance(CActor& actor, float) {
 }
 
 // 0x8017416C (864 bytes)
-extern "C" vector3 fn_8017416C(CPlayerObject* self) {
+extern "C" vector3 GetPositionBetweenGrabbers__13CPlayerObjectFv(CPlayerObject* self) {
     vector3 middle = (Left(&self->m_grip) + Right(&self->m_grip)) * 0.5f;
     vector3 result = middle + Transform(WorldMatrix(self), self->unknown14304[1]) - PositionOf(self);
     return result;
@@ -4790,7 +4790,7 @@ int CPlayerObject::MovePlayerWhileShimmyingOrClimbing(vector3 target, float dist
 }
 
 // 0x80174920 (656 bytes)
-extern "C" void fn_80174920(CPlayerObject* self) {
+extern "C" void OrientPlayerOnLedge__13CPlayerObjectFv(CPlayerObject* self) {
     radian3 rotations;
     vector3 edge = Right(&Grip(self)) - Left(&Grip(self));
     float angle;
@@ -4821,8 +4821,8 @@ void CPlayerObject::OrientPlayerOnCliff() {
 extern "C" void UNREF_color(const color&);
 extern "C" vector3 TargetEdge__10CCollisionCFi(const CCollision*, int edge);
 extern "C" int fn_801EAE7C(void*, const vector3& from, const vector3& to);
-extern "C" void fn_80174920(CPlayerObject* self);
-extern "C" vector3 fn_8017416C(CPlayerObject* self);
+extern "C" void OrientPlayerOnLedge__13CPlayerObjectFv(CPlayerObject* self);
+extern "C" vector3 GetPositionBetweenGrabbers__13CPlayerObjectFv(CPlayerObject* self);
 static inline bool IsDifferent(const vector3& a, const vector3& b) { return a.x != b.x || a.y != b.y || a.z != b.z; }
 static inline void Unused(color c) { UNREF_color(c); }
 static inline void DrawSphere(const vector3&, float, color c) { Unused(c); }
@@ -4880,8 +4880,8 @@ int CPlayerObject::GrabLedge(CActor* , const CCollision& hit) {
         return 0;
     }
     SetCollides(1);
-    fn_80174920(this);
-    SetPosition(fn_8017416C(this));
+    OrientPlayerOnLedge__13CPlayerObjectFv(this);
+    SetPosition(GetPositionBetweenGrabbers__13CPlayerObjectFv(this));
     SetToZero(PhysicsRef(this).m_velocity);
     SetToZero(m_movement);
     SetMode(38);
@@ -5604,7 +5604,7 @@ void CPlayerObject::HandleJoystickMovementAxes(float, float) {
 }
 static inline int CurrentModeOf(const CActor* actor) { return actor->m_mode.IsNull() ? 0 : actor->m_mode->m_current; }
 static inline float TimeOfMode(const CActor* actor) { return actor->m_mode.IsNull() ? 0.0f : actor->m_mode->m_time; }
-extern "C" int fn_801982B8(CPlayerObject* self);
+extern "C" int ClearanceForGroundBlast__13CPlayerObjectCFv(CPlayerObject* self);
 static inline bool CanDo(const CPlayerObject* self, int action) {
     bool result = true;
     if (!(self->m_allowedActions & action)) {
@@ -5627,7 +5627,7 @@ int CPlayerObject::AttemptToHandleCrouchButtonPress() {
             SetMode(25);
             break;
         case 37:
-            if (TimeOfMode(this) >= 0.3f && fn_801982B8(this)) {
+            if (TimeOfMode(this) >= 0.3f && ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
                 SetMode(56);
             }
             break;
@@ -5643,23 +5643,23 @@ int CPlayerObject::AttemptToHandleCrouchButtonPress() {
                     mode = 37;
                 }
                 SetMode(mode);
-            } else if (fn_801982B8(this)) {
+            } else if (ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
                 SetMode(56);
             }
             break;
         case 48: case 30: case 33: case 34: case 35: case 56: case 70: case 92:
-            if (fn_801982B8(this)) {
+            if (ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
                 ZeroPitchAndRoll();
                 SetMode(56);
             }
             break;
         case 91:
-            if (TimeOfMode(this) > m_parameters.m_attack.unknown884 && fn_801982B8(this)) {
+            if (TimeOfMode(this) > m_parameters.m_attack.unknown884 && ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
                 SetMode(56);
             }
             break;
         case 79: case 81: case 83: case 84:
-            if (fn_801982B8(this)) {
+            if (ClearanceForGroundBlast__13CPlayerObjectCFv(this)) {
                 SetMode(56);
             }
             break;
@@ -5868,11 +5868,11 @@ extern "C" void fn_80177EDC(CPlayerObject* self) {
         fn_801ACC84(camera, 0.0f);
     }
 }
-extern "C" int fn_8017FD6C(CPlayerObject* self);
+extern "C" int SuggestedDeathMode__13CPlayerObjectCFv(CPlayerObject* self);
 
 // 0x80177FFC (348 bytes)
 void CPlayerObject::HandleDeath() {
-    SetMode(fn_8017FD6C(this));
+    SetMode(SuggestedDeathMode__13CPlayerObjectCFv(this));
 
     CActorMode* p = m_mode.Get();
     bool missing = p == 0;
@@ -5898,19 +5898,19 @@ void CPlayerObject::HandleDeath() {
 }
 
 // 0x80178158 (192 bytes)
-extern "C" int fn_80178158(CPlayerObject* self) {
+extern "C" int IsPoleClimbing__13CPlayerObjectCFv(CPlayerObject* self) {
     return ModeOf(self) == 73 || ModeOf(self) == 74 || ModeOf(self) == 75 || ModeOf(self) == 76 || ModeOf(self) == 77 || ModeOf(self) == 78 ||
            ModeOf(self) == 80 || ModeOf(self) == 81;
 }
 
 // 0x80178218 (192 bytes)
-extern "C" int fn_80178218(CPlayerObject* self) {
+extern "C" int IsUnderwater__13CPlayerObjectCFv(CPlayerObject* self) {
     return ModeOf(self) == 65 || ModeOf(self) == 66 || ModeOf(self) == 68 || ModeOf(self) == 67 || ModeOf(self) == 216 || ModeOf(self) == 217 ||
            ModeOf(self) == 218 || ModeOf(self) == 219;
 }
 
 // 0x801782D8 (192 bytes)
-extern "C" int fn_801782D8(CPlayerObject* self) {
+extern "C" int WasUnderwater__13CPlayerObjectCFv(CPlayerObject* self) {
     return PreviousModeOf(self) == 65 || PreviousModeOf(self) == 66 || PreviousModeOf(self) == 68 || PreviousModeOf(self) == 67 ||
            PreviousModeOf(self) == 216 || PreviousModeOf(self) == 217 || PreviousModeOf(self) == 218 || PreviousModeOf(self) == 219;
 }
@@ -5923,7 +5923,7 @@ struct CWaterForce {
 static inline const float& Value(const float& v) { return v; }
 
 // 0x80178398 (412 bytes)
-extern "C" void fn_80178398(CPlayerObject* self, CWaterForce& force, float elapsed) {
+extern "C" void UpdateSwimStroke__13CPlayerObjectFRQ213CPlayerObject10SwimStrokef(CPlayerObject* self, CWaterForce& force, float elapsed) {
     if (force.m_state == 0) {
         return;
     }
@@ -6004,7 +6004,7 @@ int CPlayerObject::EnterWater() {
         }
         state = 119;
         m_isDead = 1;
-    } else if (!InGroundWalkingMode() || !fn_80196C74(this)) {
+    } else if (!InGroundWalkingMode() || !HeadOutOfTheWater__13CPlayerObjectFv(this)) {
         if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(&unknown1328, 1)) {
             state = m_powerup == 3 ? 216 : 66;
         } else {
@@ -6479,7 +6479,7 @@ int CPlayerObject::KeepOnPoleWhileClimbingIt(float) {
 }
 
 // 0x8017A108 (484 bytes)
-extern "C" void fn_8017A108(CPlayerObject* self, float limit) {
+extern "C" void TurnPlayerToDesiredYawAndMaintainVelocityInDirectionOfTravel__13CPlayerObjectFf(CPlayerObject* self, float limit) {
     self->CalculateDesiredChangeInYawScreenRelative();
     TurnByYawStep(self, limit);
     vector3 velocity = VelocityOf(self);
@@ -6636,7 +6636,7 @@ void CPlayerObject::Fall(int arg1) {
     }
 
     if (b != 0) {
-        fn_801979FC(this);
+        StartGliding__13CPlayerObjectFv(this);
         return;
     }
 
@@ -7955,7 +7955,7 @@ static inline vector3 Rotate(const matrix4& m, const vector3& v) {
 }
 
 // 0x8017F34C (1088 bytes)
-extern "C" bool fn_8017F34C(CPlayerObject* self) {
+extern "C" bool CanPullupFromLedge__13CPlayerObjectFv(CPlayerObject* self) {
     static const vector3 unused(0.0f, 0.0f, 0.0f);
     static const vector3 up(0.0f, 1.6f, 0.0f);
     static const vector3 startOffset(0.0f, 0.8f, -0.3f);
@@ -7987,7 +7987,7 @@ done:
 }
 
 // 0x8017F78C (332 bytes)
-extern "C" void fn_8017F78C(CPlayerObject* self) {
+extern "C" void LedgeHangLetGoAndFall__13CPlayerObjectFv(CPlayerObject* self) {
     vector3 step = self->BackwardInWorld() * 0.3f;
     self->SetPosition(PositionOf(self) + step);
     vector3& velocity = PhysicsOf(self)->m_velocity;
@@ -8148,10 +8148,10 @@ void CPlayerObject::SetCollisionForMode() {
     channel->m_isActive = HasAnyModeFlags(0x10000000);
 }
 static inline bool IsAtWaterSurface(CPlayerObject* self) { return ModeOf(self) == 63 || ModeOf(self) == 64; }
-static inline bool IsInWater(CPlayerObject* self) { return fn_80178218(self) || IsAtWaterSurface(self); }
+static inline bool IsInWater(CPlayerObject* self) { return IsUnderwater__13CPlayerObjectCFv(self) || IsAtWaterSurface(self); }
 
 // 0x8017FD6C (176 bytes)
-extern "C" int fn_8017FD6C(CPlayerObject* self) {
+extern "C" int SuggestedDeathMode__13CPlayerObjectCFv(CPlayerObject* self) {
     int mode = self->unknown2108;
     if (mode == 108 && !self->unknown2124) {
         if (!IsInWater(self)) {
@@ -8169,14 +8169,14 @@ void CPlayerObject::UpdatePendingButtonPresses(float time) {
     while (i < (unsigned int)PendingPresses(this).Size()) {
         PendingPresses(this)[i].m_age += time;
         if (PendingPresses(this)[i].m_age >= fPLAYER_BUTTON_PRESS_DECAY_TIME) {
-            fn_802519C4(&PendingPresses(this), &PendingPresses(this)[i]);
+            erase__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FPQ213CPlayerObject18PendingButtonPress(&PendingPresses(this), &PendingPresses(this)[i]);
         } else {
             i++;
         }
     }
     if (PendingPresses(this).Size() != 0) {
         if (AttemptToHandleButtonPress(PendingPresses(this)[0].m_action) != 0) {
-            fn_802519C4(&PendingPresses(this), PendingPresses(this).First());
+            erase__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FPQ213CPlayerObject18PendingButtonPress(&PendingPresses(this), PendingPresses(this).First());
         }
     }
 }
@@ -8518,7 +8518,7 @@ int CPlayerObject::AttemptToHandlePulseJump() {
 extern "C" const float fPLAYER_SKID_TO_LONGJUMP_VELOCITY_THRESHOLD = 0.0f;
 
 // 0x80180470 (264 bytes)
-extern "C" int fn_80180470(CPlayerObject* self) {
+extern "C" int CanIgniteGauntlets__13CPlayerObjectCFv(CPlayerObject* self) {
     int result = 0;
     if (VexxPowerLevel__11CJinxedGameCFv(_g_JinxedGame) >= VexxPowerLimit__11CJinxedGameCFv(_g_JinxedGame) && !IsDead(self) && !IsInWater(self) &&
         self->m_powerup != 2 && self->m_powerup != 1) {
@@ -8527,7 +8527,7 @@ extern "C" int fn_80180470(CPlayerObject* self) {
     return result;
 }
 extern "C" int IsActive__17CVexxFireBallMode(void*);
-extern "C" int fn_80180470(CPlayerObject* self);
+extern "C" int CanIgniteGauntlets__13CPlayerObjectCFv(CPlayerObject* self);
 
 // 0x80180578 (232 bytes)
 int CPlayerObject::AttemptToHandleMightyGauntlets() {
@@ -8535,7 +8535,7 @@ int CPlayerObject::AttemptToHandleMightyGauntlets() {
         void* gauntlets = &m_gauntlets;
         if (IsActive__17CVexxFireBallMode(gauntlets)) {
             Activate__17CVexxFireBallModeFi(gauntlets, 0);
-        } else if (fn_80180470(this)) {
+        } else if (CanIgniteGauntlets__13CPlayerObjectCFv(this)) {
             if (ModeOf(this) == 24 && _g_JinxedGame->unknown276 != 0) {
                 SetMode(242);
             } else {
@@ -8546,7 +8546,7 @@ int CPlayerObject::AttemptToHandleMightyGauntlets() {
     return 1;
 }
 extern "C" void LaunchFireBall__17CVexxFireBallModeFv(void*);
-extern "C" void fn_8017F78C(CPlayerObject* self);
+extern "C" void LedgeHangLetGoAndFall__13CPlayerObjectFv(CPlayerObject* self);
 extern "C" CActor* __cl__Ct8safe_ptr1Z6CActor(const ActorRef*);
 static inline void ClawAttack(CPlayerObject* self) {
     int state = VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame) ? 211 : 91;
@@ -8675,7 +8675,7 @@ int CPlayerObject::AttemptToHandleActionButtonPress() {
             if (m_powerup != 2) SetMode(191);
             break;
         case 38: case 39: case 40:
-            if (AnimationPhase(this) > 0.75f) fn_8017F78C(this);
+            if (AnimationPhase(this) > 0.75f) LedgeHangLetGoAndFall__13CPlayerObjectFv(this);
             break;
         case 64:
             if (m_swingTime > 0.6f) AddSwing(this);
@@ -8717,7 +8717,7 @@ extern "C" void fn_80180E90(CPlayerObject* self) {
 }
 extern "C" int fn_8017A3E4(CPlayerObject* self);
 extern "C" int fn_8017A524(CPlayerObject* self);
-extern "C" bool fn_8017F34C(CPlayerObject* self);
+extern "C" bool CanPullupFromLedge__13CPlayerObjectFv(CPlayerObject* self);
 static inline void Face(CPlayerObject* self, const vector3& direction) { Angles(self).y = self->WallJumpFacing(direction); }
 static inline void Jump(CPlayerObject* self) {
     if (IsCarrying(self)) self->SetMode(10);
@@ -8766,8 +8766,8 @@ int CPlayerObject::AttemptToHandleJumpButtonPress() {
             fn_8017A524(this);
             break;
         case 38: case 39: case 40:
-            if (m_stickY > 0.3f) fn_8017F78C(this);
-            else if (fn_8017F34C(this)) SetMode(41);
+            if (m_stickY > 0.3f) LedgeHangLetGoAndFall__13CPlayerObjectFv(this);
+            else if (CanPullupFromLedge__13CPlayerObjectFv(this)) SetMode(41);
             break;
         case 63: case 64: {
             float height;
@@ -9352,7 +9352,7 @@ void CPlayerObject::Initialize() {
 }
 static inline int IsSpecialMode(CPlayerObject* self) {
     int ret = 0;
-    int c = fn_80178218(self);
+    int c = IsUnderwater__13CPlayerObjectCFv(self);
     int* m2 = (int*)c;
     if (c != 0) {
         ret = 1;
@@ -9403,7 +9403,7 @@ struct CCinemaAI {
     char unknown0[744];
     float m_duration;
 };
-extern "C" void fn_800E6308(CPortal*, CActor*, float);
+extern "C" void AddActorToMonitor__7CPortalFP6CActorf(CPortal*, CActor*, float);
 extern "C" CActor* ExistingDialogBackground__17CDialogBackgroundFR6CLevel(CLevel*);
 extern "C" void RemoveActor__6CLevelFP6CActor(CLevel*, CActor*);
 extern "C" CActor* get__17safe_ptrCFv(const ActorRef*);
@@ -9448,7 +9448,7 @@ void CPlayerObject::HandlePortalCrossed(CPortal* portal, CActor* target) {
     if (IsNull(m_camera)) {
         m_camera.Link(ActorCast<&m_dynamic_cast_info__13CJinxedCamera>(reinterpret_cast<CActor*>(m_level->Camera(0))));
     }
-    fn_800E6308(portal, m_camera.Get(), 0.5f);
+    AddActorToMonitor__7CPortalFP6CActorf(portal, m_camera.Get(), 0.5f);
     CActor* owner = ExistingDialogBackground__17CDialogBackgroundFR6CLevel(portalLevel);
     if (owner) {
         owner->End();
@@ -10339,7 +10339,7 @@ static inline CWallClimber*& ClimberOf(CPlayerObject* self) {
     CWallClimber** hands = &self->m_leftClimber;
     return hands[self->m_movingHand];
 }
-static inline void Hang(CPlayerObject* self) { self->SetPosition(fn_8017416C(self)); }
+static inline void Hang(CPlayerObject* self) { self->SetPosition(GetPositionBetweenGrabbers__13CPlayerObjectFv(self)); }
 static inline int MovesToGrip(CPlayerObject* self) {
     vector3 place = self->GetPositionBetweenClimbers();
     return self->MovePlayerWhileShimmyingOrClimbing(place, fPLAYER_CLIMB_MOVE_TEST_WALL_CLEARANCE);
@@ -10393,7 +10393,7 @@ void CPlayerObject::CommonClimbAdvance(vector3& move) {
             } else {
                 CCollision unusedCollision;
                 SetCollides(1);
-                fn_80174920(this);
+                OrientPlayerOnLedge__13CPlayerObjectFv(this);
                 Hang(this);
                 SetCollides(1);
                 SetToZero(PhysicsOf(this)->m_velocity);
@@ -10559,7 +10559,7 @@ void CPlayerObject::LedgeShimmyCommonAdvance(vector3& arg) {
         if (Validate__12CShimmyProbeFv(sub) == 0) ok = 0;
         if (ok) {
             fn_801966B8(this);
-            fn_80174920(this);
+            OrientPlayerOnLedge__13CPlayerObjectFv(this);
         }
         int ok2 = ok;
         if (ok2)
@@ -10610,7 +10610,7 @@ static inline bool UpdateGrip(CPlayerObject* self) {
     bool holding = HasGrip(self);
     if (holding) {
         fn_801966B8(self);
-        fn_80174920(self);
+        OrientPlayerOnLedge__13CPlayerObjectFv(self);
     }
     return holding;
 }
@@ -12384,7 +12384,7 @@ inline void CPlayerObject::DoubleJumpSetup(CActor& actor) {
     float zero = lbl_8027CD18;
     if (!IsStickCentered(player, zero)) {
         player->CalculateDesiredChangeInYawScreenRelative();
-        fn_8017A108(player, zero);
+        TurnPlayerToDesiredYawAndMaintainVelocityInDirectionOfTravel__13CPlayerObjectFf(player, zero);
     }
 }
 
@@ -12597,7 +12597,7 @@ inline void CPlayerObject::WaterSurfaceSwimExit(CActor& actor) {
 // 0x80194618 (76 bytes)
 inline void CPlayerObject::UnderwaterIdleSetup(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    if (fn_801782D8(self) == 0) {
+    if (WasUnderwater__13CPlayerObjectCFv(self) == 0) {
         CJinxedCamera* cam = self->GetJinxedCamera();
         if (cam != 0) {
             cam->UseUnderwaterSwimCam(1);
@@ -13344,7 +13344,7 @@ inline void CPlayerObject::CancelJumpAdvance(CActor& actor, float elapsed) {
         if (self->unknown2124) {
             self->SetMode(1);
         } else if (self->m_powerup == 1) {
-            fn_801979FC(self);
+            StartGliding__13CPlayerObjectFv(self);
         } else {
             self->SetMode(30);
         }
@@ -13385,7 +13385,7 @@ extern "C" const float lbl_8027CDD4;
 
 // 0x80195D54 (72 bytes)
   // 0
-extern "C" inline void fn_80195D54(CPlayerObject* self, CActor* inhibitor, int kind) {
+extern "C" inline void GrabbedBySumo__13CPlayerObjectFP6CActori(CPlayerObject* self, CActor* inhibitor, int kind) {
     self->m_inhibitorBreakValue = lbl_8027CDD4;
     self->m_inhibitorDecayTime = lbl_8027CDD4;
     self->unknown2788.Link(inhibitor);
@@ -13679,7 +13679,7 @@ inline void CPlayerObject::SmartBombExit(CActor& actor) {
 
 // 0x801966B8 (104 bytes)
 extern "C" inline void fn_801966B8(CPlayerObject* self) {
-    vector3 movement = fn_8017416C(self);
+    vector3 movement = GetPositionBetweenGrabbers__13CPlayerObjectFv(self);
     self->MovePlayerWhileShimmyingOrClimbing(movement, fPLAYER_SHIMMY_MOVE_TEST_WALL_CLEARANCE);
 }
 
@@ -13719,12 +13719,12 @@ extern "C" const float lbl_8027CE24;
 
 // 0x80196814 (184 bytes)
   // 0
-inline void CPlayerObject::fn_80196814(float, float) {
+inline void CPlayerObject::HandleJumpButtonPress(float, float) {
     int action = 0;
     if (IsPressed(this, 7) && (unknown2124 || ModeOf(this) == 80) && m_powerup != 2) {
         VectorOf<PendingButtonPress>* presses = reinterpret_cast<VectorOf<PendingButtonPress>*>(&m_pendingButtonPresses);
         if (presses->m_last - presses->m_first != 0 && presses->m_first->m_action == 7) {
-            fn_802519C4(presses, presses->m_first);
+            erase__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FPQ213CPlayerObject18PendingButtonPress(presses, presses->m_first);
         }
         action = 3;
     }
@@ -13733,7 +13733,7 @@ inline void CPlayerObject::fn_80196814(float, float) {
 }
 
 // 0x801968CC (8 bytes)
-inline void CPlayerObject::fn_801968CC(float value, float) {
+inline void CPlayerObject::HandleJumpButtonHold(float value, float) {
     unknown2676 = value;
 }
 extern "C" const float lbl_8027CE28;
@@ -13814,7 +13814,7 @@ struct Sub {
 // 0x80196A84 (140 bytes)
 inline int CPlayerObject::IsOnWaterSurface() const {
     int ret = 0;
-    int c = fn_80178218(const_cast<CPlayerObject*>(this));
+    int c = IsUnderwater__13CPlayerObjectCFv(const_cast<CPlayerObject*>(this));
     Sub* s2 = (Sub*)c;
     if (c != 0) {
         ret = 1;
@@ -13845,7 +13845,7 @@ inline int CPlayerObject::IsOnWaterSurface() const {
 // 0x80196B10 (124 bytes)
 inline int CPlayerObject::WasInWater() const {
     int ret = 0;
-    int c = fn_801782D8(const_cast<CPlayerObject*>(this));
+    int c = WasUnderwater__13CPlayerObjectCFv(const_cast<CPlayerObject*>(this));
     Sub* s2 = (Sub*)c;
     if (c != 0) {
         ret = 1;
@@ -13872,7 +13872,7 @@ inline int CPlayerObject::WasInWater() const {
 extern "C" const float lbl_8027CE78;
   // 0
 struct CWaterForce;
-extern "C" void fn_80178398(CPlayerObject* self, CWaterForce& force, float elapsed);
+extern "C" void UpdateSwimStroke__13CPlayerObjectFRQ213CPlayerObject10SwimStrokef(CPlayerObject* self, CWaterForce& force, float elapsed);
 
 // 0x80196B8C (124 bytes)
 inline void CPlayerObject::UpdateSwimStrokes(float strength) {
@@ -13880,7 +13880,7 @@ inline void CPlayerObject::UpdateSwimStrokes(float strength) {
     float* value = (float*)(reinterpret_cast<char*>(this) + 0xC58);
     char* current = reinterpret_cast<char*>(this) + 0xC4C;
     for (int i = 5; i != 0; i--) {
-        fn_80178398(this, *reinterpret_cast<CWaterForce*>(current), strength);
+        UpdateSwimStroke__13CPlayerObjectFRQ213CPlayerObject10SwimStrokef(this, *reinterpret_cast<CWaterForce*>(current), strength);
         sum += *value;
         value += 4;
         current += 0x10;
@@ -13922,7 +13922,7 @@ static inline vector3 World(const CActor* actor, const vector3& p) { return acto
 static inline void* Fluid(const CActor* actor, const vector3& p) { return FluidRegionContaining__6CLevelCFRC7vector3(actor->m_level, actor->WorldPosition(p)); }
 
 // 0x80196C74 (108 bytes)
-extern "C" inline bool fn_80196C74(CPlayerObject* self) {
+extern "C" inline bool HeadOutOfTheWater__13CPlayerObjectFv(CPlayerObject* self) {
     vector3 local(lbl_8027CE80, lbl_8027CE7C, lbl_8027CE80);
     vector3 position = World(self, local);
     return FluidRegionContaining__6CLevelCFRC7vector3(self->m_level, position) == 0;
@@ -13973,7 +13973,7 @@ inline void CPlayerObject::TurnPlayerByRadians(float dt) {
 extern "C" const float lbl_8027CEA0;
 
 // 0x80196DEC (140 bytes)
-extern "C" inline float fn_80196DEC(CPlayerObject* self, CActor* other) {
+extern "C" inline float OrientationOfPlayerTowardsPole__13CPlayerObjectCFP6CActor(CPlayerObject* self, CActor* other) {
     vector3 away(other->m_position);
     const vector3& from = self->m_position;
     away -= from;
@@ -14391,7 +14391,7 @@ inline void CPlayerObject::fn_801979BC(float, float) {
 }
 
 // 0x801979FC (56 bytes)
-extern "C" inline void fn_801979FC(CPlayerObject* self) {
+extern "C" inline void StartGliding__13CPlayerObjectFv(CPlayerObject* self) {
     self->SetMode(33);
 }
 extern "C" const float lbl_8027CEF4;
@@ -14682,7 +14682,7 @@ inline float CPlayerObject::RunningUphill() const {
 }
 
 // 0x80198170 (40 bytes)
-extern "C" inline void fn_80198170(CPlayerObject* self) {
+extern "C" inline void TwitchIdleAnimsOn__13CPlayerObjectFv(CPlayerObject* self) {
     self->unknown620 = 1;
     self->SetTwitchAnimTimer();
 }
@@ -14730,7 +14730,7 @@ inline int CPlayerObject::TestForJoystickDirectionSnap() const {
 extern "C" bool fn_80183BD8(const CPlayerObject* self);
 
 // 0x801982B8 (92 bytes)
-extern "C" inline int fn_801982B8(CPlayerObject* self) {
+extern "C" inline int ClearanceForGroundBlast__13CPlayerObjectCFv(CPlayerObject* self) {
     int isFree = 0;
     if (self->unknown2832 && fn_80183BD8(self)) {
         bool isStone = self->m_powerup == 2;
@@ -14890,7 +14890,7 @@ extern "C" const float lbl_8027CF6C;
 
 // 0x801986F0 (84 bytes)
   // 0
-extern "C" inline void fn_801986F0(CPlayerObject* self, float elapsed) {
+extern "C" inline void ReduceVelocityWhileSkidding__13CPlayerObjectFf(CPlayerObject* self, float elapsed) {
     float speed = self->ReduceVelocity(elapsed);
     self->m_desiredSpeed = lbl_8027CF6C;
     self->AccelerateToDesiredHorizontalVelocity(elapsed, speed);
@@ -15119,7 +15119,7 @@ extern "C" const float lbl_8027CF8C;
 extern "C" const float lbl_8027CF90;
 
 // 0x80198F9C (184 bytes)
-extern "C" inline void fn_80198F9C(CPlayerObject* self) {
+extern "C" inline void ClimbLeapAway__13CPlayerObjectFv(CPlayerObject* self) {
     RotateYaw(self, lbl_8027CF8C);
     self->SetMode(83);
     self->m_cliffGrabDelay = lbl_8027CF90;

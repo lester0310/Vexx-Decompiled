@@ -32,7 +32,7 @@ struct GameSettings { char field0[48]; float propGridRadius; };  // INFERRED nam
 struct CGame { char field0[156]; GameSettings* settings; };
 
 extern "C" {
-void fn_800E81E8(CProp*, float distance);
+void RenderProp__5CPropCFf(CProp*, float distance);
 int fn_80244E74(const struct CSquareRenderGrid*, int column, int row);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 const int& fn_80225DFC(const int&, const int&);  // x_max
@@ -132,7 +132,7 @@ struct GridsPointer {
 class CRenderOptimizer {
 public:
     CRenderOptimizer();
-    ~CRenderOptimizer();          // fn_800EC2D4
+    ~CRenderOptimizer();          // __dt__16CRenderOptimizerFv
     void fn_800EC3FC(CLevel* newLevel);  // makes the grids for a level, or for none
     void AddProp(CProp& prop, int& entry);
     void RemoveProp(CProp& prop, int& entry);
@@ -183,7 +183,7 @@ void CSquareRenderGrid::RenderProps(const CCamera& camera) const {
                         distance += dy * dy;
                         if (distance < prop->farDistance
                             && forward.x * dx + forward.y * dy + forward.z * dz < prop->viewLimit)
-                            fn_800E81E8(prop, distance);
+                            RenderProp__5CPropCFf(prop, distance);
                     }
                 }
             }

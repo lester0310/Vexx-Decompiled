@@ -891,7 +891,7 @@ public:
         int IsEmpty() const { return m_last <= m_first; }
         int Size() const { return m_last - m_first; }
         Pillar& operator[](int number) { return m_first[number]; }
-        void Erase(Pillar* pillar) __asm__("fn_80254F64");
+        void Erase(Pillar* pillar) __asm__("erase__Q25x_std96vector_Q25x_std23pair_P6CActor_P6CActor__Q25x_std44allocator_Q25x_std23pair_P6CActor_P6CActor___FPQ25x_std23pair_P6CActor_P6CActor_");
 
         int m_allocator;
         Pillar* m_first;

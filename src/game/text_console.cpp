@@ -28,10 +28,10 @@ int s_OutputBuf;                    // output buffer
 int _s_LargeTextMode;
 RenderStringFunction s_RenderString;
 
-extern "C" void* fn_801386E4(unsigned int size, const char* file, int line);  // operator new[]
+extern "C" void* x_fn_malloc__FiPCci(unsigned int size, const char* file, int line);  // operator new[]
 void* x_memset(void* destination, int value, int count);
 
-static inline char* allocate(int size) { return static_cast<char*>(fn_801386E4(size, "", 0)); }
+static inline char* allocate(int size) { return static_cast<char*>(x_fn_malloc__FiPCci(size, "", 0)); }
 
 extern "C" void TEXT_InitModule__FiiiiiiPFiiPCci_v(int screenWidth, int screenHeight, int characterWidth, int characterHeight,
                             int marginX, int marginY, RenderStringFunction render) {

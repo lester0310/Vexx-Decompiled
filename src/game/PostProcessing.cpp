@@ -78,12 +78,12 @@ inline CPostProcessing::~CPostProcessing() {
 
 extern "C" {
 // 0x8007B84C
-CFullscreenEffect* fn_8007B84C(void* place, const char* name) {
+CFullscreenEffect* __ct__Q215CPostProcessing17CFullscreenEffectFPCc(void* place, const char* name) {
     return new (static_cast<x_std_PlacementNewDummy*>(place)) CFullscreenEffect(name);
 }
 
 // 0x8007B94C
-CPostProcessing* fn_8007B94C(CPostProcessing* place) {
+CPostProcessing* __ct__15CPostProcessingFv(CPostProcessing* place) {
     return new (reinterpret_cast<x_std_PlacementNewDummy*>(place)) CPostProcessing;
 }
 
@@ -168,7 +168,7 @@ extern "C" {
 // 0x8007BDBC: CPostProcessing::Install
 void Install__15CPostProcessingFii() {
     if (_s_pPostProcessing__15CPostProcessing == 0)
-        _s_pPostProcessing__15CPostProcessing = fn_8007B94C(static_cast<CPostProcessing*>(__nw__FUi(148)));
+        _s_pPostProcessing__15CPostProcessing = __ct__15CPostProcessingFv(static_cast<CPostProcessing*>(__nw__FUi(148)));
 }
 
 // 0x8007BE00

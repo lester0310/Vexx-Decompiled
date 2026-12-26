@@ -10,7 +10,7 @@ extern void ignore_arena_count__FRCUi(const unsigned int*);
 extern void x_printf__FPCce(const char*, ...);
 extern void* __nwa__FUi(unsigned int);
 extern void x_free__FPv(void*);
-extern void* fn_801386E4(void*, void*, void*);
+extern void* x_fn_malloc__FiPCci(void*, void*, void*);
 // 0x801347B0 (40 bytes): x_Init — x_MemoryInit, x_InitSTDIO, x_InitTime.
 extern void x_MemoryInit();
 extern void x_MemoryKill__Fv();
@@ -927,16 +927,16 @@ void* fn_801385F0(void* blk) {
 }
 extern void* __ct__8CPosTypeFUi(void*, int, const char*, int);
 
-// 0x801386E4 (44 bytes): fn_801386E4 — __ct__8CPosTypeFUi(arg1, 5, arg2,
+// 0x801386E4 (44 bytes): x_fn_malloc__FiPCci — __ct__8CPosTypeFUi(arg1, 5, arg2,
 // arg3); retail shuffles b to r5 and c to r6 around the constant 5.
-void* fn_801386E4(void* a, void* b, void* c) {
+void* x_fn_malloc__FiPCci(void* a, void* b, void* c) {
     return __ct__8CPosTypeFUi(a, 5, (const char*)b, (int)c);
 }
 extern void* fn_8013875C_ref(void*, int, const char*, int) __asm__("fn_8013875C");
 
-// 0x80138710 (44 bytes): fn_80138710 — fn_8013875C(arg1, 5, arg2, arg3);
+// 0x80138710 (44 bytes): x_fn_malloc_top__FiPCci — fn_8013875C(arg1, 5, arg2, arg3);
 // retail shuffles b to r5 and c to r6 around the constant 5.
-void* fn_80138710(void* a, void* b, void* c) {
+void* x_fn_malloc_top__FiPCci(void* a, void* b, void* c) {
     return fn_8013875C_ref(a, 5, (const char*)b, (int)c);
 }
 

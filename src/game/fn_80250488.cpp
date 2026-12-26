@@ -6,5 +6,5 @@ struct Item40 { int words[10]; };
 
 extern "C" {
 // 0x80250488
-Item40* fn_80250488(x_std::vector<Item40>* self, Item40* position) { return self->erase(position); }
+Item40* erase__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FP23CPlayerAttackDamageInfo(x_std::vector<Item40>* self, Item40* position) { return self->erase(position); }
 }

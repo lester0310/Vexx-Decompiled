@@ -117,7 +117,7 @@ void* fn_8014D284(int);
 void fn_8014D2EC(void*);
 void fn_8014D318(HardwareVoice*);
 void fn_8014D36C();
-unsigned int fn_8014DF40(int, int);
+unsigned int PlatformStreamAllocateMemory__FiPv(int, int);
 void fn_8014E0F0(AudioInstance*);
 int fn_8014E0F4(AudioInstance*);  // the first auxiliary channel
 void fn_8014E174(AudioInstance*);
@@ -321,7 +321,7 @@ extern "C" {
 // String literals from x_debug.hpp.
 extern const char lbl_802728A0[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
 
-static inline void* SystemAllocate(int size) { return fn_801386E4(size, "", 0); }
+static inline void* SystemAllocate(int size) { return x_fn_malloc__FiPCci(size, "", 0); }
 
 // 0x80147D84 (828 bytes): takes a free stream buffer for an object
 char* fn_80147D84(int size, int channels, int id) {
@@ -701,7 +701,7 @@ int fn_801486CC(void* streamInterface) {
 }
 
 // 0x80148EC0 (360 bytes): starts the sound hardware
-int fn_80148EC0(int, const char*) {
+int PlatformInitializeSound__FiPv(int, const char*) {
     if (lbl_802A68B8) return -1;
     lbl_802A68B8 = 1;
     for (unsigned int i = 0; i < lbl_802A68B0 + lbl_802A68B4; i++) lbl_8030B500[i] = -1;
@@ -723,12 +723,12 @@ int fn_80148EC0(int, const char*) {
     lbl_8030B5C0.time = 0.0f;
     lbl_8030B5C0.damping = 0.0f;
     lbl_8030B5C0.preDelay = 0.0f;
-    fn_8014E078(2);
+    PlatformSetMSS__F13SPEAKERCONFIG(2);
     return -1;
 }
 
 // 0x8014D410: stops the sound hardware
-inline int fn_8014D410(int) {
+inline int PlatformAbortSound__FPv(int) {
     int result = 0;
     if (lbl_802A68B8) {
         lbl_802A68B8 = 0;
@@ -1254,7 +1254,7 @@ int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance* instance, const
         unsigned int size = stream->halfSize * 2;
         channels[i].size = size;
         if (count > 1) x_memcpy_pointer(&channels[i].header, &file->headers[i], sizeof(SampleHeader));
-        channels[i].address = fn_8014DF40(size + 128, 0);
+        channels[i].address = PlatformStreamAllocateMemory__FiPv(size + 128, 0);
         if (!channels[i].address) {
             if (i > 0) PlatformStreamFreeBuffer__FPv(channels->address);
             GAME_DELETE_BYTES(channels);
@@ -1272,7 +1272,7 @@ int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance* instance, const
 }
 
 // 0x8014D598: a blocking read
-inline void fn_8014D598(void* file, AAAIOP_ReadReply* reply, unsigned int size, unsigned int offset, int origin) {
+inline void PlatformSyncReadFileBlock__FPvP16AAAIOP_ReadReplyUiUiUi(void* file, AAAIOP_ReadReply* reply, unsigned int size, unsigned int offset, int origin) {
     reply->done = 1;
     _STDIO_Seek(file, offset, origin);
     reply->size = _STDIO_Read(file, reply->data, size);
@@ -1302,7 +1302,7 @@ inline int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiU
 }
 
 // 0x8014D714: is the read done?
-inline int fn_8014D714(void*, AAAIOP_ReadReply* reply, int) {
+inline int PlatformBufferReady__FPvP16AAAIOP_ReadReplyb(void*, AAAIOP_ReadReply* reply, int) {
     _STDIO_Synchronize();
     return reply->done;
 }
@@ -1311,7 +1311,7 @@ inline int fn_8014D714(void*, AAAIOP_ReadReply* reply, int) {
 inline void PlatformGetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEPf() {}
 
 // 0x8014D754
-inline void fn_8014D754(AudioInstance* instance) { PlatformIsSamplePlaying__FP13AudioInstance(instance); }
+inline void PlatformHasSampleStarted__FP13AudioInstance(AudioInstance* instance) { PlatformIsSamplePlaying__FP13AudioInstance(instance); }
 
 // 0x8014D774
 inline int PlatformGetNumberOfChannels__Fv() { return 48; }
@@ -1328,10 +1328,10 @@ inline int PlatformProcessMessageQueue__Fv() { return 0; }
 inline int fn_8014D7AC(ItemObject*, const void*, int) { return 1; }
 
 // 0x8014D7B4
-inline void fn_8014D7B4(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short) {}
+inline void PlatformData0ToSoundMem__FPvP10ItemObjectP16AAAIOP_ReadReplyUi(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short) {}
 
 // 0x8014D7B8: finds the data of a stream, after the sample headers
-inline int fn_8014D7B8(AudioInstance* instance, const void*, int) {
+inline int PlatformFindStreamSeekSet__FP13AudioInstancePvi(AudioInstance* instance, const void*, int) {
     StreamInterface* stream = instance->stream;
     int channels = instance->object->header.NumberOfChannels();
     if (channels == 1) {
@@ -1345,7 +1345,7 @@ inline int fn_8014D7B8(AudioInstance* instance, const void*, int) {
 }
 
 // 0x8014D820
-inline void fn_8014D820(AudioInstance* instance) {
+inline void PlatformSetStreamReadFlags__FP13AudioInstance(AudioInstance* instance) {
     StreamInterface* stream = instance->stream;
     stream->status = STREAM_STATUS_12;
     stream->buffered = 0;
@@ -1353,7 +1353,7 @@ inline void fn_8014D820(AudioInstance* instance) {
 }
 
 // 0x8014D83C: the place and size of the next read of a stream
-inline void fn_8014D83C(AudioInstance* instance, int* offset, int* size) {
+inline void PlatformGetStreamReadParms__FP13AudioInstancePUiPUi(AudioInstance* instance, int* offset, int* size) {
     StreamInterface* stream = instance->stream;
     VoiceInterface* header = stream->voices;
     *offset = stream->readPosition + stream->fileOffset;
@@ -1533,7 +1533,7 @@ int PlatformPauseSound__FP13AudioInstance(AudioInstance* instance) {
 }
 
 // 0x8014B2F4 (456 bytes): starts the voices of a stopped sound again
-int fn_8014B2F4(AudioInstance* instance) {
+int PlatformResumeSound__FP13AudioInstance(AudioInstance* instance) {
     int copies = instance->NumberOfCopies();
     ItemHeader* header = &instance->object->header;
     int count = header->NumberOfChannels();
@@ -2121,7 +2121,7 @@ inline void PlatformUpdateTime__FP11AudioDriver(AudioDriver*) {
 inline void PlatformFreeStreamCaches__FP13AudioInstance(AudioInstance*) {}
 
 // 0x8014DB48
-inline void fn_8014DB48() { x_srand(static_cast<unsigned int>(x_GetTime__Fv())); }
+inline void PlatformInitializeRandomizer__Fv() { x_srand(static_cast<unsigned int>(x_GetTime__Fv())); }
 
 // 0x8014DBA4: the one or two parts of a ring buffer that a write covers
 inline int PS2_GetWritePointers(ChannelData* ring, unsigned int position, unsigned int size, unsigned int* start1, unsigned int* size1,
@@ -2177,7 +2177,7 @@ inline int PlatformStreamIsReadyToPlay__FP13AudioInstance(AudioInstance* instanc
 }
 
 // 0x8014DD54
-inline int fn_8014DD54(AudioInstance* instance) {
+inline int PlatformIsStreamReady__FP13AudioInstance(AudioInstance* instance) {
     if (instance->object->header.type != ITEM_STREAM) return 0;
     return instance->stream->chunkReady;
 }
@@ -2226,7 +2226,7 @@ inline int PlatformResolveHWInterface__FP10ItemObject(ItemObject* object) {
 }
 
 // 0x8014DF40: a buffer of the pool, or new sound memory
-inline unsigned int fn_8014DF40(int size, int) {
+inline unsigned int PlatformStreamAllocateMemory__FiPv(int size, int) {
     unsigned int address = 0;
     if (_gStreamPool && size <= _gStreamPool->bufferSize) {
         for (int i = 0; i < _gStreamPool->count && !address; ++i) {
@@ -2258,7 +2258,7 @@ inline void PlatformStreamFreeBuffer__FPv(unsigned int address) {
 inline void PlatformSetHeadPhoneState__Fb(bool) {}
 
 // 0x8014E078: sets the speaker configuration
-inline void fn_8014E078(int configuration) {
+inline void PlatformSetMSS__F13SPEAKERCONFIG(int configuration) {
     switch (configuration) {
     case 0:
         AXSetMode(0);

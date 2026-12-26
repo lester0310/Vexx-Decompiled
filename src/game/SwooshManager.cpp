@@ -124,7 +124,7 @@ static inline InsertResult insertTexture(TextureIndexMap* map, const TextureInde
 }
 
 // 0x800A59DC (376 bytes): SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli
-void fn_800A59DC(CSwooshDefinition* self, CLevel* level, int index) {
+void SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(CSwooshDefinition* self, CLevel* level, int index) {
     TextureIndexIterator found = fn_80238FC8(&self->textures, level);
     if (fn_8023903C(&self->textures) != found) {
         found.node->value.index = index;

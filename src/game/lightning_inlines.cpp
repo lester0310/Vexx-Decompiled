@@ -164,7 +164,7 @@ template <> x_std::list<CLightning::CBranch, x_std::allocator<CLightning::CBranc
 
 extern "C" {
 // 0x802437B4 (188 bytes)
-void fn_802437B4(NodeList* self, int flags) {
+void __dt__Q25x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__Fv(NodeList* self, int flags) {
     ClearList(self, static_cast<x_std::vector<CLightning::CBranch::CBranchNode, x_std::allocator<CLightning::CBranch::CBranchNode> >*>(0));
     if (flags & 1)
         CGameClassAllocator::operator delete(self);

@@ -57,8 +57,8 @@ int IgnoreThisTarget__9CCreatureCFRC6CActor(Creature*, void*);
 void HandleCollision(ActorBase*, ActorBase*, ActorContact*, void*)
     __asm__("HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse");
 int FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor(void*, AttackHit&, ActorBase*, const Vec3&, ActorBase*);
-int fn_801C9B84(Creature*);
-int fn_801C9C04(Creature*, const Vec3&, int, int, ActorContact*, int);
+int ChecksForCliffs__9CCreatureCFv(Creature*);
+int CheckForCliff__9CCreatureFRC7vector3iiPC10CCollisionP7vector3(Creature*, const Vec3&, int, int, ActorContact*, int);
 void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(Creature*, const Vec3&, const Vec3&);
 }
 

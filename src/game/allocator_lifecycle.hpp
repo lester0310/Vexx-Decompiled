@@ -8,7 +8,7 @@ extern "C" {
 void BuildGameAllocator__Fv();
 void fn_8015971C();
 void fn_80159A3C();
-void fn_80159AB4();
+void BeginGameAllocators__Fv();
 void debug_print(const char *);
 void EndGameAllocators();
 void *MakeGameAllocator();

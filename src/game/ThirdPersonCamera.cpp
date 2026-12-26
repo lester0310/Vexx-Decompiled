@@ -33,7 +33,7 @@ int x_rand2__Fii(int low, int high);
 float FloatCosBlend__Fffff(float from, float to, float time, float duration);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 extern const CActor::dynamic_cast_info_type lbl_802A6310;  // CPortal
-void fn_800E77EC(CActor* portal, CActor* camera);
+void RemoveActorToMonitor__7CPortalFP6CActor(CActor* portal, CActor* camera);
 }
 
 static inline float PortalYaw(const CThirdPersonCamera* camera) {
@@ -141,10 +141,10 @@ void CThirdPersonCamera::ActorCrossedPortal(CActor* actor, CPortal* portal, CAct
             m_flags |= 4;
         } else {
             m_portal = 0;
-            fn_800E77EC(portal, this);
+            RemoveActorToMonitor__7CPortalFP6CActor(portal, this);
             CPortal* otherPortal = ActorCast<CPortal, &lbl_802A6310>(other);
             if (otherPortal)
-                fn_800E77EC(otherPortal, this);
+                RemoveActorToMonitor__7CPortalFP6CActor(otherPortal, this);
             FocusActorJustCameBackThroughPortal();
         }
     }

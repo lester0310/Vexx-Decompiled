@@ -39,7 +39,7 @@ extern const char lbl_8026E880[] = "Filename not saved in release builds.";
 extern "C" {
 CTimedDebugMessage::CMessages *lbl_802A64E0 = 0;  // all messages, or 0
 CTimedDebugMessage** fn_80247A4C(CTimedDebugMessage** first, CTimedDebugMessage** last, CTimedDebugMessage* const& message);  // x_std::find
-void fn_80245294(CTimedDebugMessage::CMessages*, CTimedDebugMessage** at);                                                    // erase
+void erase__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__FPP7CWidget(CTimedDebugMessage::CMessages*, CTimedDebugMessage** at);                                                    // erase
 }
 
 // 0x801240EC (284 bytes)
@@ -91,7 +91,7 @@ CTimedDebugMessage::CTimedDebugMessage(const char* text, float time) : CWidget(0
 CTimedDebugMessage::~CTimedDebugMessage() {
     if (lbl_802A64E0 != 0) {
         CTimedDebugMessage** at = fn_80247A4C(lbl_802A64E0->m_first, lbl_802A64E0->m_last, this);
-        if (at != lbl_802A64E0->m_last) fn_80245294(lbl_802A64E0, at);
+        if (at != lbl_802A64E0->m_last) erase__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__FPP7CWidget(lbl_802A64E0, at);
         if (lbl_802A64E0->m_last <= lbl_802A64E0->m_first) {
             delete lbl_802A64E0;
             lbl_802A64E0 = 0;

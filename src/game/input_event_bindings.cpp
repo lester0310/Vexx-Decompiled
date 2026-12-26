@@ -163,7 +163,7 @@ void fn_80250810(x_std::vector<Item40>* self, const Item40& value) {
     self->append(value);
 }
 
-void fn_802508EC(x_std::vector<InputState>* self) { self->clear(); }
+void clear__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv(x_std::vector<InputState>* self) { self->clear(); }
 
 void __dt__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__Fv(x_std::vector<Pair>* self, int flags) {
     self->destroy();
@@ -178,7 +178,7 @@ void fn_802509C0(x_std::vector<InputState>* self, unsigned int index, unsigned i
 void fn_80250DE0(x_std::vector<InputState>* self, unsigned int count, const InputState& value) {
     unsigned int length = self->size();
     if (count == 0)
-        fn_802508EC(self);
+        clear__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv(self);
     else if (count > length)
         fn_802509C0(self, length, count - length, value);
     else if (count < length)
@@ -334,7 +334,7 @@ bool empty__Q25x_std66list_17safe_ptr_Q25x_std30allocator_17safe_ptr__CFv(const 
 void UNREF_5color___FRC5color() {}
 
 void __dt__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv(x_std::vector<InputState>* self, int flags) {
-    fn_802508EC(self);
+    clear__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -362,5 +362,5 @@ void SetActions__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAc
     self->stopped = 1;
 }
 
-Pair* fn_802519C4(x_std::vector<Pair>* self, Pair* position) { return self->erase(position); }
+Pair* erase__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FPQ213CPlayerObject18PendingButtonPress(x_std::vector<Pair>* self, Pair* position) { return self->erase(position); }
 }

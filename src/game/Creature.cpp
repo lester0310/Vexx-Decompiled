@@ -125,12 +125,12 @@ extern CCounter lbl_8030AB20, lbl_8030AB34;
 extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
 extern int m_bPlayerIsInvincible__13CPlayerObject;
 
-int fn_801555B4(CGame* game);
+int PauseScreenActive__11CJinxedGameFv(CGame* game);
 void fn_80226014(float* first, float* last, const float& value);  // x_std::fill
 void fn_802553F0(int* first, int* last, const int& value);        // x_std::fill
-void fn_802551F8(ActorList*, CCreature*);                         // takes the creature out of the list
-void fn_802552E4(ActorList*, CCreature*);                         // puts it in
-int fn_800518A4(CLevel*, const vector3*);
+void Erase__22CActorList_9CCreature_FPC9CCreature(ActorList*, CCreature*);                         // takes the creature out of the list
+void Add__22CActorList_9CCreature_FP9CCreature(ActorList*, CCreature*);                         // puts it in
+int PointIsInFluid__6CLevelCFRC7vector3(CLevel*, const vector3*);
 float IncreaseScaleOf(const CCreature*) __asm__("fn_801CC9C4");
 int targetIsSet(const CGeneralAi::CTarget*) __asm__("sym_CGeneralAi_CTarget_operator");
 
@@ -961,7 +961,7 @@ void CCreature::Update(float time) {
     }
     if (unknown1284 < 0.5f)
         unknown1284 += time;
-    if (m_skinTime >= 0.0f && !fn_801555B4(_g_JinxedGame)) {
+    if (m_skinTime >= 0.0f && !PauseScreenActive__11CJinxedGameFv(_g_JinxedGame)) {
         m_skinTime += time;
         if (m_skinTime > 0.2f) {
             m_showsSkinFrames = 0;
@@ -1035,7 +1035,7 @@ void CCreature::HandleEntryIntoWater() {
 void CCreature::Render() {
     if (!Player(this))
         return;
-    if (!fn_801555B4(_g_JinxedGame) && m_skinTime >= 0.0f && m_geometry) {
+    if (!PauseScreenActive__11CJinxedGameFv(_g_JinxedGame) && m_skinTime >= 0.0f && m_geometry) {
         CMesh* mesh = m_geometry->Mesh();
         if (m_showsSkinFrames)
             mesh->ForceMaterial((lbl_8031CFC0 + m_lastSkinFrame)->m_id);
@@ -1756,7 +1756,7 @@ void CCreature::HandleCollisionToActor(CActor& other, CCollision& collision, CCo
     }
     if (MovesOnlyAhead(this) && (::HasKind(other, 2) || ::HasKind(other, 256)) && (collision.m_targetEdge >= 0 || collision.m_targetVertex >= 0)) {
         CActor::HandleCollisionToActor(other, collision, response);
-        if (fn_801C9B84()) {
+        if (ChecksForCliffs()) {
             vector3 way = m_position;
             SubtractFlat(way, m_lastPosition);
             if (!NormalizeOnly(way)) {
@@ -1766,7 +1766,7 @@ void CCreature::HandleCollisionToActor(CActor& other, CCollision& collision, CCo
             vector3 normal = collision.m_contact.m_normal;
             NormalizeFlat(normal);
             if (Mode(this) == 7 || Mode(this) == 6 || Dot(normal, way) >= -0.1) {
-                if (fn_801C9C04(way, 1, 1, &collision, 0)) HandleCliffAhead(way, way);
+                if (CheckForCliff(way, 1, 1, &collision, 0)) HandleCliffAhead(way, way);
             }
         }
         return;
@@ -1893,7 +1893,7 @@ void CCreature::HandleDeath() {
 }
 
 // 0x801C9B84
-int CCreature::fn_801C9B84() const {
+int CCreature::ChecksForCliffs() const {
     int ready = 0;
     if (m_collidesWithPlayer)
         ready = ModeNumber(this) != 8 && ModeNumber(this) != 9 && ModeNumber(this) != 10 && ModeNumber(this) != 11;
@@ -1902,7 +1902,7 @@ int CCreature::fn_801C9B84() const {
 
 // 0x801C9C04
 // Is there no ground in this direction?
-int CCreature::fn_801C9C04(const vector3& direction, int, int, const CCollision*, vector3*) const {
+int CCreature::CheckForCliff(const vector3& direction, int, int, const CCollision*, vector3*) const {
     float speed = m_motion ? Motion()->m_wallHeight : 0.0f;
     float ahead = 0.3f;
     if (speed != 0.0f) ahead = speed;
@@ -2197,7 +2197,7 @@ void CCreature::CommonStunSetup() {
     m_increaseScale = 1.0f;
     TurnOffCollisionWithPlayer(0.0f);
     LockMode(this, 1);
-    fn_802552E4(&TargetsOf(m_level), this);
+    Add__22CActorList_9CCreature_FP9CCreature(&TargetsOf(m_level), this);
 }
 
 // 0x801CB824
@@ -2548,9 +2548,9 @@ inline void CCreature::HandleChangeInUpdateStatus(int isUpdated) {
     CActor::HandleChangeInUpdateStatus(isUpdated);
     CLevel* level = m_level;
     if (!isUpdated)
-        fn_802551F8(&ChasersOf(level), this);
+        Erase__22CActorList_9CCreature_FPC9CCreature(&ChasersOf(level), this);
     else
-        fn_802552E4(&ChasersOf(level), this);
+        Add__22CActorList_9CCreature_FP9CCreature(&ChasersOf(level), this);
 }
 inline int CCreature::fn_801CD7E8() { return HasReachablePlayer(this); }
 inline void CCreature::fn_801CD88C() { SetAnimationOverlayPlayListNext(0); }
@@ -2573,11 +2573,11 @@ inline int CCreature::BounceAndDamagePlayerOnCollision() const { return ModeId()
 // Name INFERRED (not recovered): describes what the code does.
 inline void CCreature::HandleBeingRemovedFromLevel() {
     CActor::HandleBeingRemovedFromLevel();
-    fn_802551F8(&ChasersOf(m_level), this);
-    fn_802551F8(&TargetsOf(m_level), this);
+    Erase__22CActorList_9CCreature_FPC9CCreature(&ChasersOf(m_level), this);
+    Erase__22CActorList_9CCreature_FPC9CCreature(&TargetsOf(m_level), this);
 }
 inline void CCreature::DoInfrequentUpdate() {
-    if (!IsDead(this) && !IsInWater() && !(m_settings & 0x20) && fn_800518A4(m_level, &m_position)) HandleEntryIntoWater();
+    if (!IsDead(this) && !IsInWater() && !(m_settings & 0x20) && PointIsInFluid__6CLevelCFRC7vector3(m_level, &m_position)) HandleEntryIntoWater();
 }
 
 inline int CCreature::DoIdle() { return SetMode(1); }
@@ -2627,7 +2627,7 @@ inline void CCreature::TargetPlayer(CActor* player) {
 }
 
 inline int CCreature::CanCrossNavigationLink(const CNavLink&, int) const { return 1; }
-inline void CCreature::fn_801CE08C(const vector3& point) {
+inline void CCreature::CommandCreatureToPosition(const vector3& point) {
     m_hasLookPoint = 1;
     m_lookPoint = point;
     SetMode(15);
@@ -2839,7 +2839,7 @@ inline void LeaveStun(CCreature* creature) {
     creature->TurnOnCollisionWithPlayer();
     creature->m_increaseScale = 1.0f;
     creature->m_ignorePlayerTimeLeft = 0.0f;
-    fn_802551F8(&TargetsOf(creature->m_level), creature);
+    Erase__22CActorList_9CCreature_FPC9CCreature(&TargetsOf(creature->m_level), creature);
 }
 
 inline void CCreature::EnterStunnedMode() {
@@ -3022,7 +3022,7 @@ inline CBossCreature::CBossCreature(const char* name, const char* className, con
 inline CBossCreature::~CBossCreature() {}
 
 inline CActor* CCreature::fn_801CF880() const { return unknown1196.GetTarget(); }
-inline void CCreature::fn_801CF8A4(CActor* actor) { unknown1196.Link(actor); }
+inline void CCreature::SetGenerator(CActor* actor) { unknown1196.Link(actor); }
 
 inline void CCreature::SetTargets(const vector3& point) {
     m_enemy.Set(point);

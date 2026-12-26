@@ -266,7 +266,7 @@ inline void SetFunctionTable(CActor* self, const char* table) { *reinterpret_cas
 inline void Place(CActor* actor, const vector3& position) { SetPosition__6CActorFRC7vector3(actor, position); }
 
 extern "C" {
-void fn_802164CC(CTerrainAvoidanceCone* self, float radius, int unshifted, int count, int againstTerrain);
+void SetParameters__21CTerrainAvoidanceConeFfiii(CTerrainAvoidanceCone* self, float radius, int unshifted, int count, int againstTerrain);
 
 struct GameSettings {
     int unknown0[5];

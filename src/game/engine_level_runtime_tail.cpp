@@ -11,7 +11,23 @@ extern char __vt__9CWindShip[];
 extern char __vt__6CWings[];
 extern char __vt__24CDynamicMeshResourceBase[];
 
-IntPair* fn_80254F64(PairVector* self, IntPair* position) { return self->erase(position); }
+IntPair* erase__Q25x_std96vector_Q25x_std23pair_P6CActor_P6CActor__Q25x_std44allocator_Q25x_std23pair_P6CActor_P6CActor___FPQ25x_std23pair_P6CActor_P6CActor_(PairVector* self, IntPair* position) { return self->erase(position); }
+
+bool Erase__22CActorList_9CBlastBug_FPC9CBlastBug(LinkList* self, const ActorLink* actor) {
+    bool found = false;
+    for (LinkList::iterator it = self->begin(); !found && it != self->end(); ++it) {
+        if ((*it).target == actor) {
+            found = true;
+            self->erase(it);
+        }
+    }
+    return found;
+}
+
+void Add__22CActorList_9CBlastBug_FP9CBlastBug(LinkList* self, ActorLink* actor) {
+    if (actor)
+        self->push_back(ActorLink(actor));
+}
 
 bool Erase__22CActorList_9CCreature_FPC9CCreature(LinkList* self, const ActorLink* actor) {
     bool found = false;
@@ -24,23 +40,7 @@ bool Erase__22CActorList_9CCreature_FPC9CCreature(LinkList* self, const ActorLin
     return found;
 }
 
-void fn_802550EC(LinkList* self, ActorLink* actor) {
-    if (actor)
-        self->push_back(ActorLink(actor));
-}
-
-bool fn_802551F8(LinkList* self, const ActorLink* actor) {
-    bool found = false;
-    for (LinkList::iterator it = self->begin(); !found && it != self->end(); ++it) {
-        if ((*it).target == actor) {
-            found = true;
-            self->erase(it);
-        }
-    }
-    return found;
-}
-
-void fn_802552E4(LinkList* self, ActorLink* actor) {
+void Add__22CActorList_9CCreature_FP9CCreature(LinkList* self, ActorLink* actor) {
     if (actor)
         self->push_back(ActorLink(actor));
 }
@@ -64,12 +64,12 @@ void Reduce__19CActorList_6CActor_Fv(LinkList* self) {
     }
 }
 
-void fn_80255538(LinkList* self, ActorLink* actor) {
+void Add__19CActorList_6CActor_FP6CActor(LinkList* self, ActorLink* actor) {
     if (actor)
         self->push_back(ActorLink(actor));
 }
 
-bool fn_80255644(LinkList* self, const ActorLink* actor) {
+bool Erase__19CActorList_6CActor_FPC6CActor(LinkList* self, const ActorLink* actor) {
     bool found = false;
     for (LinkList::iterator it = self->begin(); !found && it != self->end(); ++it) {
         if ((*it).target == actor) {
@@ -85,7 +85,7 @@ bool fn_80255644(LinkList* self, const ActorLink* actor) {
 NamedGroups::~NamedGroups() { table = __vt__10CGenerator; }
 extern "C" {
 
-bool fn_802557C0(TargetList* self, const void* actor) {
+bool Has__19CActorList_6CActor_FPC6CActor(TargetList* self, const void* actor) {
     bool found = false;
     if (actor) {
         for (TargetList::iterator it = self->begin(); !found && it != self->end(); ++it)
@@ -108,14 +108,14 @@ void __dt__6CWingsFv(TableActor* self, int flags) {
 
 void reserve__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__FUi(IntVector* self, unsigned int count) { self->reserve(count); }
 
-void fn_802559AC(IntVector* self, int flags) {
+void __dt__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__Fv(IntVector* self, int flags) {
     self->clear();
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-int* fn_80255A48(IntVector* self, int* position) { return self->erase(position); }
+int* erase__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__FPP17CCountdownDisplay(IntVector* self, int* position) { return self->erase(position); }
 
 int* fn_80255ADC(int* first, int* last, const int& value) { return Find(first, last, value); }
 
@@ -186,14 +186,14 @@ void __dt__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49al
         __builtin_delete(self);
 }
 
-void fn_802560C4(IntVector* self, unsigned int index, unsigned int count, const int& value) { self->insert(index, count, value); }
+void insert__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FUiUiRCPQ217CSimpleAnimations14CAnimationInfo(IntVector* self, unsigned int index, unsigned int count, const int& value) { self->insert(index, count, value); }
 
 void resize__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FUiPQ217CSimpleAnimations14CAnimationInfo(IntVector* self, unsigned int count, int value) {
     unsigned int length = self->size();
     if (count == 0)
         self->clear();
     else if (count > length)
-        fn_802560C4(self, length, count - length, value);
+        insert__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FUiUiRCPQ217CSimpleAnimations14CAnimationInfo(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -215,7 +215,7 @@ void reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(FloatVector* self, u
 
 void fn_802568A8(ActorFollowList* self, const ActorFollowList::Item& value) { self->push_back(value); }
 
-FollowInfo* fn_802569C0(ActorFollowList* self, ActorLink* actor) {
+FollowInfo* Add__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FP6CActor(ActorFollowList* self, ActorLink* actor) {
     FollowInfo* info = 0;
     if (actor) {
         fn_802568A8(self, ActorFollowList::Item(ActorLink(actor), FollowInfo()));
@@ -236,7 +236,7 @@ ActorLink* Actor__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorT
 
 float* GetFollowInfo(const ActorFloatList::iterator& position) { return &(*position).info; }
 
-LinkList::iterator fn_80256BA0(LinkList* self, const LinkList::iterator& position) { return self->erase(position); }
+LinkList::iterator erase__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___FQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator(LinkList* self, const LinkList::iterator& position) { return self->erase(position); }
 
 void push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(VectorVector* self, const VectorVector::Item& value) {
     if (self->capacity <= self->last)
@@ -256,7 +256,7 @@ void fn_80256D48(LinkList* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-float* fn_80256E10(ActorFloatList* self, const ActorLink* actor) {
+float* Info__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FPC6CActor(ActorFloatList* self, const ActorLink* actor) {
     float* info = 0;
     if (actor) {
         for (ActorFloatList::iterator it = self->begin(); !info && it != self->end(); ++it) {
@@ -267,7 +267,7 @@ float* fn_80256E10(ActorFloatList* self, const ActorLink* actor) {
     return info;
 }
 
-bool fn_80256E74(TargetList* self, const void* actor) {
+bool Has__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FPC6CActor(TargetList* self, const void* actor) {
     bool found = false;
     if (actor) {
         for (TargetList::iterator it = self->begin(); !found && it != self->end(); ++it)

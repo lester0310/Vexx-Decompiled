@@ -458,8 +458,8 @@ public:
     void InitializeInventory();
     void HandleFirstPersonToggle(float, float);
     // Handlers of the buttons (table s_actions)
-    void fn_80196814(float, float);
-    void fn_801968CC(float, float);
+    void HandleJumpButtonPress(float, float);
+    void HandleJumpButtonHold(float, float);
     void fn_801968D4(float, float);
     void fn_801979BC(float, float);
     void fn_80196948(float, float);

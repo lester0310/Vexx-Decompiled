@@ -64,7 +64,7 @@ void GXSetTevKColorSel(int, int);
 void GXSetTevKAlphaSel(int, int);
 void GXSetBlendMode(int, int, int, int);
 
-void fn_800144DC(int mode)
+void ENG_SetAlphaBlendFunc__F10qblendfunc(int mode)
 {
     switch (mode) {
     case 0:
@@ -82,7 +82,7 @@ void fn_800144DC(int mode)
     }
 }
 
-void fn_80014570(int mode)
+void ENG_SetCullMode__F9qcullmodei(int mode)
 {
     switch (mode) {
     case 0:
@@ -97,7 +97,7 @@ void fn_80014570(int mode)
     }
 }
 
-void fn_800145D0(int value)
+void ENG_SetBackfaceWinding__F16qbackfacewinding(int value)
 {
     lbl_802E7D00.Set(value);
 }

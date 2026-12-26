@@ -47,7 +47,7 @@ extern void (*_STDIO_Close)(s32 file);
 extern s32 (*_STDIO_Read)(s32 file, void* pBuffer, s32 size);    // read
 extern s32 (*_STDIO_Seek)(s32 file, s32 offset, s32 origin);
 
-void* fn_801386E4(s32 size, const char* pFile, s32 line);
+void* x_fn_malloc__FiPCci(s32 size, const char* pFile, s32 line);
 void* __nwa__FUi(u32 size);
 void __builtin_vec_delete(void* p);
 void* x_memcpy_pointer(void* pDest, const void* pSource, s32 size);
@@ -251,7 +251,7 @@ struct FileTransfer
 
     FileTransfer()
     {
-        pSector = (char*)fn_801386E4(CARD_SECTOR_SIZE, lbl_80258174, 0);
+        pSector = (char*)x_fn_malloc__FiPCci(CARD_SECTOR_SIZE, lbl_80258174, 0);
     }
 
     void Reset()
@@ -485,7 +485,7 @@ GCMemoryUnitManager::GCMemoryUnitManager(char* pName)
     CARDInit();
     units[0].id = 0;
     x_sprintf__FPcPCce(units[0].name, lbl_80258150, 'A');
-    pWork = fn_801386E4(CARD_WORK_SIZE, lbl_80258174, 0);
+    pWork = x_fn_malloc__FiPCci(CARD_WORK_SIZE, lbl_80258174, 0);
     handler = 0;
     command = 0;
     bCompleted = 1;

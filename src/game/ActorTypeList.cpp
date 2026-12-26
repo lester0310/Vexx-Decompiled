@@ -133,7 +133,7 @@ int OpenStream__23CCompiledTextFileParserFPCvi(CompiledTextFileParser*, const ch
 void __dt__23CCompiledTextFileParserFv(CompiledTextFileParser*, int);
 CActorTypeInfo* __ct__14CActorTypeInfoFv(void*);
 void __dt__14CActorTypeInfoFv(CActorTypeInfo*, int);
-void fn_800AD76C(int*, const char*);
+void __as__13CHashedStringFPCc(int*, const char*);
 int ParseProperty__14CActorTypeInfoFR15CTextFileParser(CActorTypeInfo*, Parser*);
 void __as__Q25x_std6stringFPCc(String*, const char*);
 String* __ct__Q25x_std6stringFPCc(void*, const char*);
@@ -153,7 +153,7 @@ void __ct__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeI
 void reserve__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FUi(TypeArray*, unsigned);
 void __dt__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__Fv(TypeArray*, int);
 void pop_back__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__Fv(TypeArray*);
-CActorTypeInfo** fn_8024214C(TypeArray*, CActorTypeInfo**);
+CActorTypeInfo** erase__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FPP14CActorTypeInfo(TypeArray*, CActorTypeInfo**);
 extern void* _g_Game;
 extern const char lbl_80309C00[], lbl_80309C16[];
 const char *CompiledPrefix = lbl_8026843C;
@@ -208,7 +208,7 @@ CActorTypeInfo* CActorTypeList::AddTypeInfo(Parser& parser) {
         CActorTypeInfo* info = __ct__14CActorTypeInfoFv(__nw__19CGameClassAllocatorUi(sizeof(CActorTypeInfo)));
         char fileName[264];
         GetDataFileName__5CGameCFPCcPc(_g_Game, parser.value(), fileName);
-        fn_800AD76C(&info->fileName, fileName);
+        __as__13CHashedStringFPCc(&info->fileName, fileName);
         bytesRead += parser.length();
         if (!info->name.length()) Fatal__FPCce("Actor type is missing name, expecting *Type = \"name\"");
         if (!first) first = info;
@@ -306,7 +306,7 @@ inline void CActorTypeList::DeleteUnusedTypes() {
     while (it != types.end()) {
         CActorTypeInfo* info = *it;
         if (info->unused()) {
-            it = fn_8024214C(&types, it);
+            it = erase__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FPP14CActorTypeInfo(&types, it);
             if (info) __dt__14CActorTypeInfoFv(info, 3);
         } else ++it;
     }

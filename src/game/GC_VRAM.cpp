@@ -101,7 +101,7 @@ void GXLoadTlut(GXTlutObj*, u32) __asm__("GXLoadTlut");
 void GXLoadTexObj(GXTexObj*, int) __asm__("GXLoadTexObj");
 }
 
-void* operator new(unsigned int, const char* file, int line) __asm__("fn_801386E4");
+void* operator new(unsigned int, const char* file, int line) __asm__("x_fn_malloc__FiPCci");
 extern "C" void x_free(void*) __asm__("x_free__FPv");
 void* x_memset(void*, int, int);
 

@@ -146,7 +146,8 @@ CProp* __ct__5CPropFPC14CActorTypeInfo(CProp* self, ActorTypeInfo* typeInfo) {
     return self;
 }
 
-void fn_800E81E8(CProp* self, float distance) {
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
+void RenderProp__5CPropCFf(CProp* self, float distance) {
     Matrix unused;
     Vector3 unusedScale;
     if (distance <= self->nearDistance) {

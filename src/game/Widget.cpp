@@ -424,7 +424,7 @@ static inline int isWidget(Widget* actor) {
 static inline Widget* asWidget(Widget* actor) { if (actor && isWidget(actor)) return actor; return 0; }
 extern "C" {
 void DRAW_SetMode__FUi(int);
-void fn_80013184(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);
+void DRAW_Rectangle__Ffffff5color5color5color5color(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);
 void RenderSprite__7CWidgetFi(Widget*, int);
 void RenderText__7CWidgetFPCc5colorff5color(Widget*, const char*, ByteColor, float, float, ByteColor);
 void RenderChildren__6CActorFv(Widget*);
@@ -666,7 +666,7 @@ void RenderBackgroundFill__7CWidgetFv(Widget* self) {
     color.a = (int)clamp((int)color.a * Alpha__6CActorCFv(self), 0.0f, 255.0f);
     if (color.a) {
         DRAW_SetMode__FUi(color.a == 255 ? 0x05555533 : 0x05553533);
-        fn_80013184(color, color, color, color, self->x, self->y, 0.0f, self->width, self->height);
+        DRAW_Rectangle__Ffffff5color5color5color5color(color, color, color, color, self->x, self->y, 0.0f, self->width, self->height);
     }
 }
 
@@ -690,7 +690,7 @@ void Render__7CWidgetFv(Widget* self) {
         }
         if (Show__13DebugSettings && lbl_802A6338) {
             DRAW_SetMode__FUi(0x05555553);
-            fn_80013184(lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, self->x, self->y, 0.0f, self->width, self->height);
+            DRAW_Rectangle__Ffffff5color5color5color5color(lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, self->x, self->y, 0.0f, self->width, self->height);
         }
     }
 }

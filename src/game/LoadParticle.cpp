@@ -333,7 +333,7 @@ void LogWarning__5CGameFPCce(CGame* self, const char* format, ...);
 void GetDataFileName__5CGameCFPCcPc(const CGame* self, const char* name, char* fullName);
 void Print__7CDebugIFiPCce(CDebug* self, int, const char* format, ...);
 CSwooshDefinition* GetSwooshDefinition__14CSwooshManagerFPCc(void* swooshes, const char* name);
-void fn_800A59DC(CSwooshDefinition* self, void*, int firstTexture);
+void SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(CSwooshDefinition* self, void*, int firstTexture);
 }
 
 template <class Value> inline const CStringHash& KeyOf(const HashEntry<Value>& entry) { return entry.key; }
@@ -1448,13 +1448,13 @@ int CLoadParticle::LoadParticleTextures(CPartDef* definition) {
                 message.format("cant load texset [%s] for swoosh [%s] for particle [%d]", swoosh->textureName, definition->swooshName.c_str(),
                     definition->name.value);
                 swoosh->textureCount = 0;
-                fn_800A59DC(swoosh, word224, 0);
+                SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(swoosh, word224, 0);
                 return 0;
             }
             swoosh->textureCount = count;
         } else {
             swoosh->textureCount = 0;
-            fn_800A59DC(swoosh, word224, 0);
+            SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(swoosh, word224, 0);
         }
     }
     return 1;
@@ -1537,10 +1537,10 @@ int CLoadParticle::LoadSwooshTextures(const x_std::string& name, int& count, CSw
         int number = FindTexSetNumList(first);
         if (number == -1) {
             count = 0;
-            fn_800A59DC(definition, word224, 0);
+            SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(definition, word224, 0);
             return 0;
         }
-        fn_800A59DC(definition, word224, number);
+        SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(definition, word224, number);
         return 1;
     }
     x_std::string path(TEX_DIR);
@@ -1583,14 +1583,14 @@ int CLoadParticle::LoadSwooshTextures(const x_std::string& name, int& count, CSw
         textureNumbers.insert(NumberNode::Entry(CStringHash(numbered.c_str()), textures.size() - 1));
         if (isFirst) {
             isFirst = 0;
-            fn_800A59DC(definition, word224, textures.size() - 1);
+            SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(definition, word224, textures.size() - 1);
         }
     }
     if (loaded == 0) {
         Print__7CDebugIFiPCce(&lbl_80309C00, 0, "particle texture set is completely missing -->");
         Print__7CDebugIFiPCce(&lbl_80309C00, 0, fullPath);
         count = loaded;
-        fn_800A59DC(definition, word224, 0);
+        SetTextureFirstHandleIndexMap__17CSwooshDefinitionFP6CLeveli(definition, word224, 0);
         return 0;
     }
     textureSets.insert(NumberNode::Entry(CStringHash(name.c_str()), loaded));

@@ -108,7 +108,7 @@ struct AnimResource {
     int count;  // -1: not loaded. INFERRED
 };
 extern AnimResourceManager* _gAnimResourceManager;
-void fn_802458C8(AnimResource* self, int flags) {
+void __dt__29AnimPtr_Q24Anim11CQuaternion_Fv(AnimResource* self, int flags) {
     if (self->count != -1)
         _gAnimResourceManager->pool->Free(self->block, self->count);
     if (flags & 1)
@@ -123,7 +123,7 @@ TwoInts* fn_80245974(TwoInts* self) { return self->zero(); }
 
 extern "C" {
 // 0x80245988 (172 bytes)
-void fn_80245988(AnimResource* self, int flags) {
+void __dt__11AnimPtr_Uc_Fv(AnimResource* self, int flags) {
     if (self->count != -1)
         _gAnimResourceManager->pool->Free(self->block, self->count);
     if (flags & 1)

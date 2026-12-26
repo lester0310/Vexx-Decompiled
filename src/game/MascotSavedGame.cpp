@@ -31,7 +31,7 @@ static StaticObject staticObject;
 extern "C" {
 void x_memset__FPvii(void*, int, int);
 int x_sprintf__FPcPCce(char*, const char*, ...);
-void* fn_801386E4(unsigned int size, const char* file, int line);
+void* x_fn_malloc__FiPCci(unsigned int size, const char* file, int line);
 void x_free__FPv(void*);
 int TotalSavedHistoryItems__5CGameFv(CGame*);                                                // CGame::TotalSavedHistoryItems
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, void* item, int value, int, int, int, CLevel*);  // CGame::SetHistoryItem
@@ -179,8 +179,8 @@ void fn_80158BF4(int initialize, int priority) {
 CMascotSavedGame* CMascotSavedGame____ct(CMascotSavedGame* self) {
     self->loadEvent = 0;
     self->savedItemCount = self->itemCount = TotalSavedHistoryItems__5CGameFv(_g_Game);
-    self->savedGame = static_cast<SavedGameWord*>(fn_801386E4(2048, emptyText80273B0C, 0));
-    self->options = static_cast<int*>(fn_801386E4(2048, emptyText80273B0C, 0));
+    self->savedGame = static_cast<SavedGameWord*>(x_fn_malloc__FiPCci(2048, emptyText80273B0C, 0));
+    self->options = static_cast<int*>(x_fn_malloc__FiPCci(2048, emptyText80273B0C, 0));
     CMascotSavedGame__Initialize(self);
     ClearSavedGameStream__16CMascotSavedGameFv(self);
     return self;

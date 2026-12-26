@@ -13,7 +13,7 @@ public:
 
     // x_std::vector<CTimedDebugMessage*>
     struct CMessages {
-        ~CMessages();  // fn_802451C4
+        ~CMessages();  // __dt__Q25x_std48vector_P7CWidget_Q25x_std20allocator_P7CWidget__Fv
         unsigned int size() const { return (unsigned int)(m_last - m_first); }
         CTimedDebugMessage*& operator[](unsigned int i) { return m_first[i]; }
 

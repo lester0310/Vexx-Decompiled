@@ -134,7 +134,7 @@ Plane* GetPlaneByName__16CSplittingPlanesCFPCc(CSplittingPlanes* self, const cha
     return 0;
 }
 
-void fn_800FD150(CSplittingPlanes* self, int flags) {
+void __dt__16CSplittingPlanesFv(CSplittingPlanes* self, int flags) {
     if (self->planes) {
         Plane* cursor = self->planes + reinterpret_cast<unsigned*>(self->planes)[-2];
         while (self->planes != cursor) {

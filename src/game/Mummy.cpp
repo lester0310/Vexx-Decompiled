@@ -32,7 +32,7 @@ extern const float lbl_802831A4;  // 0.5
 extern const char MummyBallAtr__13ResourceNames[];  // ""
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern CGame* _g_JinxedGame;
-int fn_801555B4(CGame*);  // is the game paused?
+int PauseScreenActive__11CJinxedGameFv(CGame*);  // is the game paused?
 int x_strcmp__FPCcT0(const char*, const char*);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(const CRegion*, const vector3& position);  // negative inside
 void UseGroundInfo__6CActorFi(CActor*, int);
@@ -308,7 +308,7 @@ inline void RotateX(matrix4& matrix, float angle) {
 
 // 0x801AED2C (564 bytes): the ball rolls
 const matrix4& CMummyBall::RenderMatrix(matrix4& matrix) const {
-    if (fn_801555B4(_g_JinxedGame) == 0) {
+    if (PauseScreenActive__11CJinxedGameFv(_g_JinxedGame) == 0) {
         if (ModeId() != 0)
             m_rollAngle -= Motion() ? Motion()->m_turnSpeeds.x : 0.17453292f;
         else

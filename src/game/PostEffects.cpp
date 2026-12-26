@@ -39,7 +39,7 @@ int fn_8007B628(CPostEffects* self, CFullscreenEffect* effect);
 int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect);
 
 // 0x8007B340: adds an effect here and takes it from every other level
-void fn_8007B340(CPostEffects* self, CFullscreenEffect* effect) {
+void AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(CPostEffects* self, CFullscreenEffect* effect) {
     if (effect) {
         CGame* game = _g_Game;
         for (int i = 0; i < game->levels.size(); ++i) {
@@ -89,7 +89,7 @@ void DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEff
         }
     }
     if (!fn_8007B628(self, kept))
-        fn_8007B340(self, kept);
+        AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(self, kept);
 }
 
 // 0x8007B628: whether the effect is in the list

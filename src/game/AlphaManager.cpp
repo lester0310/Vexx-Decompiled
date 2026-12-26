@@ -24,7 +24,7 @@ struct AlphaEntry { AlphaTri* tri; int fields[2]; float depth; };
 struct MatrixData { float rows[4][4]; };
 extern "C" {
 void DRAW_SetL2W__FPC7matrix4PC7matrix4(const MatrixData*, int);
-void fn_80013D7C(int, const void*, const void*, const void*, const void*);
+void DRAW_Triangles__FiPC7vector3PC5colorPC7vector2PC7vector3(int, const void*, const void*, const void*, const void*);
 int x_printf__FPCce(const char*, ...);
 extern const char __vt__7CWidget[], __vt__13CAlphaManager[];
 }
@@ -74,7 +74,7 @@ AlphaObject::AlphaObject() : count(0), matrixCount(0), blinking(0), highest(0) {
     savedCount[level] = count;
     savedMatrixCount[level] = matrixCount;
 }
-// The alpha manager of the game. INFERRED: `level_tail` passes it to fn_800F3DD0, and it stands between the data of the neighbour units.
+// The alpha manager of the game. INFERRED: `level_tail` passes it to Push__13CAlphaManagerFv, and it stands between the data of the neighbour units.
 AlphaState* g_pAlphaManager;
 
 extern "C" {
@@ -128,8 +128,8 @@ void fn_800F3B58(AlphaManager* self, const MatrixData& view) {
     fn_800F3A08((AlphaState*)self, (SortEntry*)self->order, self->count - self->savedCount[self->level]);
 }
 
-// 0x800F3DD0 fn_800F3DD0
-void fn_800F3DD0(AlphaState* self) {
+// 0x800F3DD0 Push__13CAlphaManagerFv
+void Push__13CAlphaManagerFv(AlphaState* self) {
     if (++self->depth <= 1) {
         self->level = self->depth;
         self->savedCount[self->level] = self->count;
@@ -137,8 +137,8 @@ void fn_800F3DD0(AlphaState* self) {
     }
 }
 
-// 0x800F3E14 fn_800F3E14
-void fn_800F3E14(AlphaState* self) {
+// 0x800F3E14 Pop__13CAlphaManagerFv
+void Pop__13CAlphaManagerFv(AlphaState* self) {
     if (self->depth > 0) {
         --self->depth;
         if (self->depth <= 1) self->level = self->depth;
@@ -203,7 +203,7 @@ void SystemDraw__13CAlphaManagerFRC7matrix4(AlphaState* self) {
             matrix = tri->matrix;
             DRAW_SetL2W__FPC7matrix4PC7matrix4(&self->matrices[matrix], 0);
         }
-        fn_80013D7C(3, tri->field0 + 4, tri->field0 + 40, tri->field0 + 52, tri->field0 + 100);
+        DRAW_Triangles__FiPC7vector3PC5colorPC7vector2PC7vector3(3, tri->field0 + 4, tri->field0 + 40, tri->field0 + 52, tri->field0 + 100);
     }
     DRAW_SetL2W__FPC7matrix4PC7matrix4(0, 0);
 }

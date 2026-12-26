@@ -622,7 +622,7 @@ public:
     int savedCount[2];                      // 49188
     int savedMatrixCount[2];                // 49196
     // 49204: table of virtual functions
-    CAlphaManager() __asm__("fn_800F3958");
+    CAlphaManager() __asm__("__ct__13CAlphaManagerFv");
     virtual void SystemDraw(const matrix4& world);  // 1
     virtual ~CAlphaManager();                       // 2
     int Remaining() const { return count - savedCount[level]; }

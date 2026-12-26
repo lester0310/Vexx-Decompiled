@@ -111,7 +111,7 @@ float GetAnimationDuration__5CMeshCFi(Mesh*, int animation);
 void ActivateOverrideBone__6CActorCFi(ClimbingPlayer*, int bone);
 void DeactivateOverrideBone__6CActorCFi(ClimbingPlayer*, int bone);
 void ClimbLeap__13CPlayerObjectF7vector3(ClimbingPlayer*, Vec3);
-void fn_80198F9C(ClimbingPlayer*);
+void ClimbLeapAway__13CPlayerObjectFv(ClimbingPlayer*);
 int AttemptCliffGrab__13CPlayerObjectFv(ClimbingPlayer*);
 int MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(ClimbingPlayer*, Vec3 place, float distance);
 

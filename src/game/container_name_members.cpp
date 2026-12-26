@@ -27,9 +27,9 @@ DEFINE_RESOURCE_WAIT(fn_802219D0, lbl_802592AC)
 
 DEFINE_RESOURCE_DATA(fn_80221AD0, fn_802219D0)
 
-DEFINE_RESOURCE_WAIT(fn_80221BA0, lbl_802592AC)
+DEFINE_RESOURCE_WAIT(WaitForCompletion__38TResourceManager_18CGeometryResources_FUi, lbl_802592AC)
 
-DEFINE_RESOURCE_DATA(LookUp__38TResourceManager_18CGeometryResources_FUi, fn_80221BA0)
+DEFINE_RESOURCE_DATA(LookUp__38TResourceManager_18CGeometryResources_FUi, WaitForCompletion__38TResourceManager_18CGeometryResources_FUi)
 
 void ignore_arena_count__FRCUi() {}
 
@@ -49,9 +49,9 @@ void __dt__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(x_std::vec
         __builtin_delete(self);
 }
 
-void fn_802222A4(x_std::vector<FlaggedName>* self) { self->clear(); }
+void clear__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(x_std::vector<FlaggedName>* self) { self->clear(); }
 
-void fn_80222320(x_std::vector<LinkRecord>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+void erase__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FUiUi(x_std::vector<LinkRecord>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
 void reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 

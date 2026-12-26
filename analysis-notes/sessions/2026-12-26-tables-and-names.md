@@ -41,4 +41,18 @@ Wrong names corrected with it: 0x800B3A78 is `Iff::readMisc` (it had `readS32`),
 - Name corrected: `__nwa__FUiPCci` was at 0x801388B4, which only takes a size (`__nwa__FUi`); it belongs to 0x8013890C.
 - `SampleManager` is a file of its own since the earlier split (`audio_sample_manager`).
 
-Next: more function names (table slots that are left, and the order of functions between two known neighbours).
+## Names from the order of the calls (216 names)
+
+Take a function that has its name in both builds. Its calls stand in the same order in both, apart from inlining. Align the two lists of callees by the names that are known; where the gap between two known callees
+is equally long on both sides, each unnamed function stands opposite a PS2 name. All callers vote. Rules that kept wrong names out:
+
+- **Containers:** the vote only gives the type. The operation comes from our own source (`self->erase(index, count)`), and the PS2 build must have exactly that member of that type. The type also goes on to a container function that only members
+  of one type call.
+- **All others:** the code was read. About 45 proposals did not fit and stay unnamed, for example `SetDead` (ours moves a level to standby) and `HowWellPlayerIsHeard` (ours tests seeing).
+- Names in `rejected.tsv` stay rejected, also with a new vote: `PlatformSetVoiceInterface` for 0x8014A50C and `PlatformStreamReserve` for 0x8014C984. Both have a vote now and are worth another look.
+
+Corrected: 0x80255000 is `CActorList<CBlastBug>::Erase`, and 0x802551F8 the one of `CCreature`.
+
+The scripts are `loop.py` (with `vote.py`, `callers.py`, `body.py`) in `analysis-notes/runs/joins-tools`. Each round of names gives new anchors: run it again after more names.
+
+Next: a second round of this, the static initializers (20 small functions that call `fn(1, 0xFFFF)`), and the functions of `PredefinedLinkCauses`.

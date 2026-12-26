@@ -223,7 +223,7 @@ int CShadowCreep::EnterApproachOrNextBestMode() {
 // 0x801DAFBC (252 bytes)
 void CShadowCreep::AdvanceHideMode(float) {
     if (m_animationHasEnded) {
-        if (fn_801C9B84()) {
+        if (ChecksForCliffs()) {
             m_collidesWithPlayer = 0;
             SetRendered(0);
         }

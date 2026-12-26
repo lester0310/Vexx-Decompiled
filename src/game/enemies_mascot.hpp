@@ -375,7 +375,7 @@ struct TimedActions {
     unsigned Count() const { return last - first; }
     bool IsEmpty() const { return last <= first; }
     void Add(const TimedAction& action) __asm__("fn_802524F0");
-    void Clear() __asm__("fn_8024EC04");
+    void Clear() __asm__("clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
 };
 struct ListAllocator {
     ListAllocator() {}

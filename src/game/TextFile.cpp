@@ -22,7 +22,7 @@ extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void* file);
 extern int (*_STDIO_Close)(void* file);
 extern int (*_STDIO_Read)(void* file, void* to, int size);  // read
-void* fn_80138710(int size, const char* file, int line);     // allocates
+void* x_fn_malloc_top__FiPCci(int size, const char* file, int line);     // allocates
 void Free(void* memory) __asm__("x_free__FPv");
 }
 int x_strlen(const char* text) __asm__("x_strlen__FPCc");
@@ -284,7 +284,7 @@ int CTextFile::LoadTextFile(const char* name, char* space) {
         return 0;
     length = _STDIO_FileLength(source);
     position = 0;
-    data = static_cast<char*>(fn_80138710(length + 1, "", 0));
+    data = static_cast<char*>(x_fn_malloc_top__FiPCci(length + 1, "", 0));
     if (!data) {
         if (!space) {
             _STDIO_Close(source);

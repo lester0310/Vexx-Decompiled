@@ -43,7 +43,7 @@ extern const float lbl_8027D730;  // 3 seconds, until a player comes back. It be
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void* object, const CProperty* properties);
 int x_strcmp__FPCcT0(const char*, const char*);
 void fn_802256C0(CActorTree::CIterator*);          // the next actor
-void fn_8024EC04(VectorOf<CBaseVexxAI::CStep>*);   // clear
+void clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(VectorOf<CBaseVexxAI::CStep>*);   // clear
 void fn_801F039C(CActor* ai);                      // a function of CFallAwayGameAI: starts again
 void* __ct__Q28MiniGame15CFallAwayGameAIFv(void*);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(const CLevel*, CCollision&, const CActor*, int kinds,
@@ -105,7 +105,7 @@ void CFallAwayGameReferee::Update(float time) {
                 if (HasOpponent(player)) {
                     VectorOf<CBaseVexxAI::CStep>* steps = &static_cast<CJinxedMiniGameAI*>(player->GetMiniGameAI())->m_steps;
                     if (steps->HasItems())
-                        fn_8024EC04(steps);
+                        clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(steps);
                     fn_801F039C(player->m_miniGameAI);
                 }
                 if (player == m_vexx)

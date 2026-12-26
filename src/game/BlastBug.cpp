@@ -20,8 +20,8 @@ void sym_CActor_SetAnimationMultiplier(CActor*, int, float);  // the shared clas
 bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(CCreature*, int animation, float blend, int flags);
 void __dt__16CSimpleAnimationFv(CSimpleAnimation*, int);
 CActor* FindFirstInstance__10CLightningFPC6CActor(CActor*);
-void removeActor(ActorList*, CActor*) __asm__("Erase__22CActorList_9CCreature_FPC9CCreature");
-void addActor(ActorList*, CActor*) __asm__("fn_802550EC");
+void removeActor(ActorList*, CActor*) __asm__("Erase__22CActorList_9CBlastBug_FPC9CBlastBug");
+void addActor(ActorList*, CActor*) __asm__("Add__22CActorList_9CBlastBug_FP9CBlastBug");
 void destroyPointer(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void destroyCreature(CCreature*, int) __asm__("__dt__9CCreatureFv");
 void __dt__9CCreatureFv(CCreature* self);

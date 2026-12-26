@@ -90,7 +90,7 @@ struct view {
 // The pictures of the buttons. The library function draws a part of the screen.
 enum HotPoint { TOP_LEFT, TOP_CENTER, TOP_RIGHT, CENTER_LEFT };
 void DrawButton(CScreenSprite* sprite, HotPoint hotPoint, float x, float y, int index, float alpha, float scaleX, float scaleY, int useActiveView)
-    __asm__("fn_8012F884");
+    __asm__("DrawTexture__13CScreenSpriteFQ213CScreenSprite8HotPointffifffi");
 
 extern "C" {
 extern CPads m_joystick__13CInputManager;
@@ -101,7 +101,7 @@ extern const char* ButtonGraphics__13ResourceNames[];
 extern const char AstaranFont__13ResourceNames[];       // the name of the Astani font
 extern const char DefaultFont__13ResourceNames[];       // the name of the English font
 
-int fn_801555B4(CGame* game);           // 1 while the level selection is on the screen
+int PauseScreenActive__11CJinxedGameFv(CGame* game);           // 1 while the level selection is on the screen
 void ENG_GetResolution__FRiRi(int& width, int& height);
 const view& ENG_GetActiveView__Fv();
 void ENG_SetActiveView__FRC4view(const view&);
@@ -787,7 +787,7 @@ inline void CTextMessageHandler::Spawn(const char* text, color tint, CActor* lis
 
 inline void CTextMessageHandler::Render() {
     if (m_state != 0) {
-        if (fn_801555B4(_g_JinxedGame) == 0) {
+        if (PauseScreenActive__11CJinxedGameFv(_g_JinxedGame) == 0) {
             CActor::Render();
         }
     }

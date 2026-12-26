@@ -44,7 +44,7 @@ public:
     void SetRendered(int isRendered);
     void SetUpdated(int isUpdated);
     void SetActor(CActor* actor);
-    void Load();  // fn_80052A14. INFERRED: the name
+    void Load();  // Load__14CLevelFragmentFv. INFERRED: the name
     void Unload();
 
     CActor* m_actor;            // 0

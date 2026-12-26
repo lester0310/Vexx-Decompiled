@@ -323,9 +323,9 @@ extern void fn_80134518();
 // symbol, and this one gives retail's order.
 extern int texel_base __asm__("CR_Data");
 
-// 0x80132284 (1660 bytes): fn_80132284 — select the source and destination
+// 0x80132284 (1660 bytes): SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc — select the source and destination
 // bitmaps and the pixel access functions for a conversion.
-void fn_80132284(PixelBitmap* dst, PixelBitmap* src, int dstPalette, int srcPalette, int mip) {
+void SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc(PixelBitmap* dst, PixelBitmap* src, int dstPalette, int srcPalette, int mip) {
     *(int*)&CR = *(int*)&CW = *(int*)&IR = *(int*)&IW = 0;
     texel_base = CW_Data = IR_Data = IW_Data = 0;
     CR_T = CW_T = IR_T = IW_T = 0;
@@ -616,7 +616,7 @@ struct MipLevel {
 };
 
 extern "C" {
-extern void* mip_alloc(int, const char*, int) __asm__("fn_801386E4");
+extern void* mip_alloc(int, const char*, int) __asm__("x_fn_malloc__FiPCci");
 extern void mip_free(void*) __asm__("x_free__FPv");
 extern void fn_8024B818(void*, int, int, int, int, void*, int, int, int);
 extern void mip_resample(void*, const void*, int, int, void*, int, int) __asm__("fn_80133EB8");
@@ -775,7 +775,7 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
     total += tableSize;
     data = (char*)mip_alloc(total, lbl_80270F88, 0);
     if (hasClut) {
-        fn_80132284(self, self, 0, 0, 0);
+        SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc(self, self, 0, 0, 0);
         for (i = 0; i <= (unsigned char)self->mipCount; i++) {
             palette[i] = mip_clut_color(i);
             ColorToHsv((float)palette[i].r, (float)palette[i].g, (float)palette[i].b, hsv[i].h, hsv[i].s, hsv[i].v);
@@ -785,7 +785,7 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
     char* full = (char*)mip_alloc(w0 * 4 * h0, lbl_80270F88, 0);
     PixelBitmap* rgba = NewBitmap();
     fn_8024B818(rgba, 42, w0, h0, 0, full, 0, 0, 0);
-    fn_80132284(rgba, self, 0, 0, 0);
+    SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc(rgba, self, 0, 0, 0);
     for (int y = 0; y < h0; y++) {
         for (int x = 0; x < w0; x++) {
             mip_read_pixel(&pixel, x, y, 0);
@@ -828,7 +828,7 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
         if (hasClut) {
             SetupPalettedBitmap(from, 42, w[i], h[i], w[i], h[i], (char*)buf, w[i] * 4 * h[i], self->clut, self->clutSize, (unsigned char)self->mipCount + 1, 0);
             SetupPalettedBitmap(to, self->format, w[i], h[i], w[i], h[i], data + offsets[i], size[i], self->clut, self->clutSize, (unsigned char)self->mipCount + 1, 0);
-            fn_80132284(to, from, 0, 0, 0);
+            SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc(to, from, 0, 0, 0);
             for (int y = 0; y < h[i]; y++) {
                 for (int x = 0; x < w[i]; x++) {
                     mip_read_pixel(&pixel, x, y, 0);
@@ -838,7 +838,7 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
         } else {
             fn_8024B818(from, 42, w[i], h[i], 0, buf, 0, 0, hasClut);
             fn_8024B818(to, self->format, w[i], h[i], 0, data + offsets[i], 0, 0, hasClut);
-            fn_80132284(to, from, 0, 0, 0);
+            SetPixelFormat__8x_bitmapFR8x_bitmapR8x_bitmapScScSc(to, from, 0, 0, 0);
             for (int y = 0; y < h[i]; y++) {
                 for (int x = 0; x < w[i]; x++) {
                     mip_read_pixel(&pixel, x, y, 0);
@@ -1220,7 +1220,7 @@ int Load__8x_bitmapFPv(void* self, char* arg) {
     *(unsigned short*)((char*)self + 26) &= 0x1FC;
     return 1;
 }
-extern void* fn_801386E4(void*, void*, void*);
+extern void* x_fn_malloc__FiPCci(void*, void*, void*);
 
 struct BitmapFile {
     void* clut;
@@ -1230,7 +1230,7 @@ struct BitmapFile {
 };
 
 static inline void* bitmap_alloc(int size) {
-    return fn_801386E4((void*)size, (void*)lbl_80270F88, 0);
+    return x_fn_malloc__FiPCci((void*)size, (void*)lbl_80270F88, 0);
 }
 
 // 0x801346F8 (184 bytes): fn_801346F8 — x_bitmap::Load: read 32-byte header

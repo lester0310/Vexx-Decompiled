@@ -406,7 +406,7 @@ void fn_8015580C(CJinxedGame*);
 void fn_80155BC8(void);
 void fn_80155D18(int, int);
 void fn_80155F54(CJinxedGame*);
-void fn_80155F58();
+void DoAnyControllerInputSubstitutions__11CJinxedGameFv();
 void ExecutePreUpdateTasks__11CJinxedGameFv(CJinxedGame*);
 CHistory* GameHistory__11CJinxedGameCFv(CJinxedGame*);
 CHistory* CheatHistory__11CJinxedGameCFv(CJinxedGame*);
@@ -665,7 +665,7 @@ void RestartLevel__11CJinxedGameFPCcPCc(CJinxedGame* self, const char* file, con
 }
 
 // 0x80154B88: whether the player reads a message
-int fn_80154B88(CJinxedGame* self) {
+int AnyTextMessagesPending__11CJinxedGameFv(CJinxedGame* self) {
     bool reading = false;
     CPlayer* player = static_cast<CPlayer*>(FirstPlayer(self));
     if (player && player->unknown2884.get()) {
@@ -836,7 +836,7 @@ void HandleChangeInConnectedControllers__11CJinxedGameFUiUi(CJinxedGame* self, u
 }
 
 // 0x801555B4: whether the pause screen is open
-int fn_801555B4(CJinxedGame* self) {
+int PauseScreenActive__11CJinxedGameFv(CJinxedGame* self) {
     if (FrontEndHistory(self)) return FrontEndHistory(_g_JinxedGame)->Item(6).value == 3;
     return 0;
 }
@@ -969,7 +969,7 @@ int DefaultSoundUpdateDistance__11CJinxedGameCFv() { return 20; }
 
 // 0x80155EBC: CJinxedGame::Update
 void Update__11CJinxedGameFf(CJinxedGame* self, float dt) {
-    fn_80155F58();
+    DoAnyControllerInputSubstitutions__11CJinxedGameFv();
     ExecutePreUpdateTasks__11CJinxedGameFv(self);
     CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(self);
     Update__5CGameFf(self, dt);
@@ -987,7 +987,7 @@ void Update__11CJinxedGameFf(CJinxedGame* self, float dt) {
 void fn_80155F54(CJinxedGame*) {}
 
 // 0x80155F58
-void fn_80155F58() {
+void DoAnyControllerInputSubstitutions__11CJinxedGameFv() {
     for (int i = 0; i < 8; ++i) {
     }
 }

@@ -97,7 +97,7 @@ template <> x_std::vector<safe_ptr<CActor>, x_std::allocator<safe_ptr<CActor> > 
 
 extern "C" {
 // 0x80244230 (200 bytes)
-void fn_80244230(NodeList* self, int flags) {
+void __dt__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__Q25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo___Fv(NodeList* self, int flags) {
     ClearList(self, static_cast<safe_ptr<CActor>*>(0));
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
@@ -177,7 +177,7 @@ ListHeader* __ct__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal1
 
 extern "C" {
 // 0x80244584 (180 bytes)
-void fn_80244584(NodeList* self) {
+void clear__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__Q25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo___Fv(NodeList* self) {
     ClearList(self, static_cast<safe_ptr<CActor>*>(0));
 }
 }
@@ -197,7 +197,7 @@ template <> void x_std::vector<CPortal*, x_std::allocator<CPortal*> >::push_back
 
 extern "C" {
 // 0x80244704 (148 bytes)
-Item4* fn_80244704(Vector4* self, Item4* position) {
+Item4* erase__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__FPP7CPortal(Vector4* self, Item4* position) {
     self->eraseItems(static_cast<unsigned int>(position - self->first), 1);
     return position;
 }

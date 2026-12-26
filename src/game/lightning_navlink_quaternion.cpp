@@ -71,7 +71,7 @@ extern "C" {
 void ignore_arena_count__FRCUi(const unsigned int&);
 void UNREF__FRCUi(const void*);
 float x_sqrt__Ff(float);
-void fn_80226AF0(ResourceTable*, unsigned int);
+void WaitForCompletion__27TResourceManager_8x_bitmap_FUi(ResourceTable*, unsigned int);
 void DelReference__27TResourceManager_8x_bitmap_FUi(ResourceTable*, unsigned int);
 int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(const char*, const void*);
 void __builtin_delete(void*);
@@ -110,7 +110,7 @@ void* fn_8022DCC8(ResourceTable* self, unsigned int index) {
     if (entry.Is(kResourceNone))
         return 0;
     if (entry.IsPending())
-        fn_80226AF0(self, index);
+        WaitForCompletion__27TResourceManager_8x_bitmap_FUi(self, index);
     return self->loader->Resolve(self->Peek(index).state);
 }
 
@@ -134,11 +134,11 @@ void __dt__Q25x_std58vector_P11CBaseShader_Q25x_std25allocator_P11CBaseShader__F
         __builtin_delete(self);
 }
 
-void fn_8022DF38(x_std::vector<Item64>* self) { self->clear(); }
+void clear__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__Fv(x_std::vector<Item64>* self) { self->clear(); }
 
 void deallocate__Q25x_std28allocator_15CDeferredClient_FP15CDeferredClientUi(x_std::vector<Item88>* self) { self->clear(); }
 
-void fn_8022DFB4(x_std::vector<Item88>* self, unsigned int index, unsigned int count, const Item88& value) {
+void insert__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__FUiUiRC15CDeferredClient(x_std::vector<Item88>* self, unsigned int index, unsigned int count, const Item88& value) {
     self->insert(index, count, value);
 }
 
@@ -147,23 +147,23 @@ void resize__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredC
     if (count == 0)
         deallocate__Q25x_std28allocator_15CDeferredClient_FP15CDeferredClientUi(self);
     else if (count > length)
-        fn_8022DFB4(self, length, count - length, value);
+        insert__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__FUiUiRC15CDeferredClient(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
 
 void reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_8022E868(x_std::vector<Item64>* self, unsigned int index, unsigned int count, const Item64& value) {
+void insert__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__FUiUiRC7matrix4(x_std::vector<Item64>* self, unsigned int index, unsigned int count, const Item64& value) {
     self->insert(index, count, value);
 }
 
 void resize__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__FUi7matrix4(x_std::vector<Item64>* self, unsigned int count, const Item64& value) {
     unsigned int length = self->size();
     if (count == 0)
-        fn_8022DF38(self);
+        clear__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__Fv(self);
     else if (count > length)
-        fn_8022E868(self, length, count - length, value);
+        insert__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__FUiUiRC7matrix4(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -202,7 +202,7 @@ void fn_8022F210(int* from, int* end, const int& value) {
 }
 
 void __dt__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__Fv(x_std::vector<Item64>* self, int flags) {
-    fn_8022DF38(self);
+    clear__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -261,7 +261,7 @@ void __dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(x_std::vector<int>* self
         __builtin_delete(self);
 }
 
-void fn_8022F928(x_std::vector<float>* self, unsigned int index, unsigned int count, const float& value) {
+void insert__Q25x_std32vector_f_Q25x_std12allocator_f__FUiUiRCf(x_std::vector<float>* self, unsigned int index, unsigned int count, const float& value) {
     self->insert(index, count, value);
 }
 
@@ -270,7 +270,7 @@ void resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(x_std::vector<float>
     if (count == 0)
         self->erase(0, length);
     else if (count > length)
-        fn_8022F928(self, length, count - length, value);
+        insert__Q25x_std32vector_f_Q25x_std12allocator_f__FUiUiRCf(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }

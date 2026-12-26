@@ -4,7 +4,7 @@
 struct XString;
 struct CTextGroupVec;
 struct CTextGroupData;
-extern "C" { extern char* m_EmptyData__Q25x_std6string; void Delete__Q25x_std6stringFv(XString*); void fn_8023144C(CTextGroupVec*, CTextGroupData**); }
+extern "C" { extern char* m_EmptyData__Q25x_std6string; void Delete__Q25x_std6stringFv(XString*); void push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCP10CTextGroup(CTextGroupVec*, CTextGroupData**); }
 struct XString {
     char* data;
     inline unsigned int length() const { return *reinterpret_cast<unsigned int*>(data - 8); }
@@ -47,7 +47,7 @@ struct CTextGroupVec {
     inline CTextGroupData*& back() { return *(m_end - 1); }
     inline unsigned int size() const {return (unsigned int)(m_end-m_begin);}
     inline CTextGroupData*& operator[](unsigned int i) {return *(begin()+i);}
-    inline void push_back(CTextGroupData* val) {fn_8023144C(this,&val);}
+    inline void push_back(CTextGroupData* val) {push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCP10CTextGroup(this,&val);}
 };
 
 struct CTextManagerData {
@@ -99,9 +99,9 @@ void LogWarning__5CGameFPCce(void*, const char*, ...);
 void fn_802314BC(unsigned char*, unsigned char*, const unsigned char*);
 void Clear__19CIndexedStringGroupFv(CIndexedStringGroupStub*);
 void Compact__12CStringGroupFUi(CIndexedStringGroupStub*, unsigned int, unsigned int);
-void fn_802314DC(CTextGroupVec*, void*);
-void fn_80231328(CTextGroupVec*, int);
-void fn_8023144C(CTextGroupVec*, CTextGroupData**);
+void __ct__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCQ25x_std24allocator_P10CTextGroup_(CTextGroupVec*, void*);
+void reserve__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FUi(CTextGroupVec*, int);
+void push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCP10CTextGroup(CTextGroupVec*, CTextGroupData**);
 void __dt__19CIndexedStringGroupFv(CIndexedStringGroupStub*, int);
 void Delete__Q25x_std6stringFv(XString*);
 void __builtin_delete(void*);
@@ -455,7 +455,7 @@ void AddListedGroups__11CTextGroupsFPCc(CTextManagerData* self, const char* file
                 created->name = name;
                 CTextGroupData* tmp=g;
                 g->id = (short)(self->groups.m_end - self->groups.m_begin);
-                fn_8023144C(&self->groups, &tmp);
+                push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCP10CTextGroup(&self->groups, &tmp);
             }
             Print__7CDebugIFiPCce(lbl_80309C00, 0, "Added text group from %s: %s\n", filename, line.data);
         }
@@ -518,10 +518,10 @@ unsigned short LastNumber__10CTextGroupCFv(CTextGroupData* self) {
 
 CTextManagerData* __ct__11CTextGroupsFv(CTextManagerData* self) {
     unsigned char alloc;
-    fn_802314DC(&self->groups, &alloc);
-    fn_80231328(&self->groups, 10);
+    __ct__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCQ25x_std24allocator_P10CTextGroup_(&self->groups, &alloc);
+    reserve__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FUi(&self->groups, 10);
     CTextGroupData* nullGroup = 0;
-    fn_8023144C(&self->groups, &nullGroup);
+    push_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__FRCP10CTextGroup(&self->groups, &nullGroup);
     return self;
 }
 

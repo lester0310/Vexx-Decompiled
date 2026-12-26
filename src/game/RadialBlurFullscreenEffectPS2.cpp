@@ -169,7 +169,7 @@ void CRadialBlurFullscreenEffectPS2::Display(float u0, float v0, float u1, float
     int screenWidth, screenHeight;
     ENG_GetResolution__FRiRi(screenWidth, screenHeight);
     ENG_Set2DClipArea__Fiiii(0, 0, screenWidth, screenHeight);
-    fn_80013DC0(48, positions, colors, uvs, 0, 1);
+    DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(48, positions, colors, uvs, 0, 1);
     ENG_Set2DClipArea__Fiiii(left, top, right, bottom);
 }
 

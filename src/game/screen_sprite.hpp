@@ -85,7 +85,7 @@ public:
     void Initialize();
     void SetUV(float left, float top, float right, float bottom);
     void SetAlpha(float alpha);
-    void SetColor(Color color);  // fn_80130310. INFERRED: the name
+    void SetColor(Color color);  // SetColor__13CScreenSpriteF5color. INFERRED: the name
     void DrawTexture(float alpha);
 
     // The size of the picture, or 1 by 1 without one

@@ -68,7 +68,7 @@ void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(vo
 void FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
 void SetGlobalRenderFlags__5CGameFUi(CGame*, int);  // CGame::SetGlobalRenderFlags
 int IsFacing2D__6CActorCFRC7vector3(const CActor*, const vector3&);
-void fn_80013D7C(int count, const vector3*, const CVertexColor* colors, const vector2*, const vector3*);
+void DRAW_Triangles__FiPC7vector3PC5colorPC7vector2PC7vector3(int count, const vector3*, const CVertexColor* colors, const vector2*, const vector3*);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern CGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
@@ -1088,7 +1088,7 @@ void DrawShadowAsMaterial__FiRC7vector3ff(int material, const vector3& position,
     points[3] = vector3(position.x - x, position.y, position.z + z);
     places[3] = vector2(0.0f, 1.0f);
     _g_pMaterialManager->SetMaterial(material, 0, 0, 0.0f);
-    fn_80013D7C(6, points, colors, places, normals);
+    DRAW_Triangles__FiPC7vector3PC5colorPC7vector2PC7vector3(6, points, colors, places, normals);
 }
 
 static inline float Clamp(float value, float low, float high) {

@@ -33,5 +33,5 @@ extern "C" void Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv(void *
 }
 extern "C" void Flush__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_Fv(MemoryBucketPool *pool)
 {
-    for (unsigned int i = 0; i < pool->bucket_count; ++i) fn_8020858C(pool->buckets[i]);
+    for (unsigned int i = 0; i < pool->bucket_count; ++i) Flush__13CMemoryBucketFv(pool->buckets[i]);
 }

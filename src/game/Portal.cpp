@@ -62,12 +62,12 @@ ActorPtr* fn_8023F010(ActorPtr*, ActorPtr*, CActor* const&);    // find
 CActor* __rf__17safe_ptrCFv(const ActorPtr*);
 
 // CActorInfoList<CActor, CPortal::CNearbyActorInfo>
-void fn_80244584(CNearbyActors*);                               // clear
+void clear__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__Q25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo___Fv(CNearbyActors*);                               // clear
 void fn_80243C80(CNearbyActors*, CActor*);                      // INFERRED: Erase
 void infoListReduce(CNearbyActors*);                            // Reduce
 
 // x_std::vector<CPortal*>
-void fn_80244704(Vector<CPortal*>*, CPortal**);                 // erase
+void erase__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__FPP7CPortal(Vector<CPortal*>*, CPortal**);                 // erase
 CPortal** portalFind(CPortal**, CPortal**, CPortal* const&);    // find
 void portalPushBack(Vector<CPortal*>*, CPortal* const&);        // push_back
 
@@ -95,8 +95,8 @@ extern void* _s_pPostProcessing__15CPostProcessing;
 void unrefTexture(CSnapshotTexture*);
 void RemoveCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager*, CActor*);
 void AddCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager*, CActor*);
-void fn_800E77EC(CPortal*, CActor*);
-void fn_800E6308(CPortal*, CActor*, float);
+void RemoveActorToMonitor__7CPortalFP6CActor(CPortal*, CActor*);
+void AddActorToMonitor__7CPortalFP6CActorf(CPortal*, CActor*, float);
 void CLevel_SetPendingReload(CLevel*, int);
 void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const CLevelCreationInfo&);
 int IsLevelPushScheduled__5CGameFv(CGame*);                                        // INFERRED: the number of levels that still have to load
@@ -418,7 +418,7 @@ extern "C" void UpdateAutomaticPortal__7CPortalFf(CPortal* self, float) {
         if (self->m_isOn && near && lbl_802A630C) {
             if (self->IsAutomatic() && ActorIsCloseToCrossing__7CPortalCFRC6CActor(self, player, camera)) {
                 AddCrossPortalActor__14CPortalManagerFP6CActor(level->m_portalManager, player);
-                fn_800E6308(self, player, 0.0f);
+                AddActorToMonitor__7CPortalFP6CActorf(self, player, 0.0f);
                 state.Set(CAutomaticPortalState::kCrossing);
             }
         } else {
@@ -431,7 +431,7 @@ extern "C" void UpdateAutomaticPortal__7CPortalFf(CPortal* self, float) {
             if (player) {
                 RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->m_portalManager, player);
                 player->SetRendered(1);
-                fn_800E77EC(self, player);
+                RemoveActorToMonitor__7CPortalFP6CActor(self, player);
             }
             self->CloseAutomaticPortal();
             state.Set(CAutomaticPortalState::kClosed);
@@ -441,7 +441,7 @@ extern "C" void UpdateAutomaticPortal__7CPortalFf(CPortal* self, float) {
             } else {
                 RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->m_portalManager, player);
                 player->SetRendered(1);
-                fn_800E77EC(self, player);
+                RemoveActorToMonitor__7CPortalFP6CActor(self, player);
                 state.Set(CAutomaticPortalState::kOpen);
             }
         }
@@ -738,10 +738,10 @@ void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(CSnapshotTexture*, 
 void VRAM_RegisterRenderTarget__FR8x_bitmapi(CSnapshotTexture*, int);
 CSnapshotEffect* Alloc__15CSnapshotEffectFP8x_bitmap(CSnapshotTexture*);                // CSnapshotEffect::Alloc
 void fn_800145E8(int);
-void fn_8004C7D0(CLevel*, CCamera*);                            // INFERRED: CLevel::BeginRender
+void BeginRender__6CLevelFP7CCamera(CLevel*, CCamera*);                            // INFERRED: CLevel::BeginRender
 int ENG_GetBackfaceWinding__Fv();
-void fn_800145D0(int);
-void fn_80014570(int, int);
+void ENG_SetBackfaceWinding__F16qbackfacewinding(int);
+void ENG_SetCullMode__F9qcullmodei(int, int);
 }
 inline radian3 operator-(const radian3& a, const radian3& b) { radian3 r; r = a; r.x -= b.x; r.y -= b.y; r.z -= b.z; return r; }
 inline void Translate(matrix4& m, const vector3& v) { m.M[3][0] += v.x; m.M[3][1] += v.y; m.M[3][2] += v.z; }
@@ -868,14 +868,14 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
                 CCamera* savedCamera = self->m_level->m_renderCamera;
                 self->m_level->m_renderCamera = snapshotCamera;
                 snapshotCamera->m_renderKind = 3;
-                fn_8004C7D0(self->m_level, snapshotCamera);
+                BeginRender__6CLevelFP7CCamera(self->m_level, snapshotCamera);
                 self->snapshot->BeginRender();
                 self->m_level->EndRender(snapshotCamera);
                 snapshotCamera->m_renderKind = 0;
                 if (_g_pFogManager)
                     fn_800145E8(0);
                 self->m_level->m_renderCamera = savedCamera;
-                fn_8004C7D0(self->m_level, &camera);
+                BeginRender__6CLevelFP7CCamera(self->m_level, &camera);
             }
             if (_g_pFogManager) {
                 _g_pFogManager->Update();
@@ -907,10 +907,10 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         }
         int winding = ENG_GetBackfaceWinding__Fv();
         if (winding == 1)
-            fn_800145D0(2);
+            ENG_SetBackfaceWinding__F16qbackfacewinding(2);
         else if (winding == 2)
-            fn_800145D0(1);
-        fn_80014570(ENG_GetBackfaceWinding__Fv(), 1);
+            ENG_SetBackfaceWinding__F16qbackfacewinding(1);
+        ENG_SetCullMode__F9qcullmodei(ENG_GetBackfaceWinding__Fv(), 1);
         PsMatrix mirror;
         BuildMirrorMatrix__FR7matrix4RC7vector3RC7vector3(mirror, portalPosition, normal);
         vector3 mirrored;
@@ -924,7 +924,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         CCamera* savedCamera = self->m_level->m_renderCamera;
         self->m_level->m_renderCamera = &camera;
         SetPortalPosition(camera, mirrored);
-        fn_8004C7D0(self->m_level, &camera);
+        BeginRender__6CLevelFP7CCamera(self->m_level, &camera);
         self->m_level->Render(&camera);
         self->m_level->EndRender(&camera);
         camera.m_renderKind = 0;
@@ -933,9 +933,9 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         savedView.SetMatrix(savedMatrix);
         ViewOf(camera) = savedView;
         camera.SetPosition(position);
-        fn_8004C7D0(self->m_level, &camera);
-        fn_800145D0(winding);
-        fn_80014570(ENG_GetBackfaceWinding__Fv(), 1);
+        BeginRender__6CLevelFP7CCamera(self->m_level, &camera);
+        ENG_SetBackfaceWinding__F16qbackfacewinding(winding);
+        ENG_SetCullMode__F9qcullmodei(ENG_GetBackfaceWinding__Fv(), 1);
         if (plane)
             renderer->EnablePlane(plane->word24, plane->word32);
     } else {
@@ -978,7 +978,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         self->m_level->m_renderCamera = &camera;
         camera.m_renderKind = 1;
         SetPortalPosition(camera, newPosition);
-        fn_8004C7D0(__rf__17safe_ptrCFv(&self->targets.front())->m_level, &camera);
+        BeginRender__6CLevelFP7CCamera(__rf__17safe_ptrCFv(&self->targets.front())->m_level, &camera);
         __rf__17safe_ptrCFv(&self->targets.front())->m_level->Render(&camera);
         __rf__17safe_ptrCFv(&self->targets.front())->m_level->EndRender(&camera);
         self->RigForCrossPortalActors();
@@ -990,8 +990,8 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         savedView.SetMatrix(savedMatrix);
         ViewOf(camera) = savedView;
         camera.SetPosition(position);
-        fn_8004C7D0(__rf__17safe_ptrCFv(&self->targets.front())->m_level, &camera);
-        fn_8004C7D0(self->m_level, &camera);
+        BeginRender__6CLevelFP7CCamera(__rf__17safe_ptrCFv(&self->targets.front())->m_level, &camera);
+        BeginRender__6CLevelFP7CCamera(self->m_level, &camera);
     }
     if (plane && targetRenderer)
         targetRenderer->EnablePlane(plane->word24, plane->word32);
@@ -1032,7 +1032,7 @@ int InFrontOfPortal__7CPortalFRC7vector3f(const CPortal* self, const vector3& po
     return DotProduct(self->ForwardInWorld(), offset) < 0.0f;
 }
 
-void fn_800E6308(CPortal* self, CActor* actor, float distance) {
+void AddActorToMonitor__7CPortalFP6CActorf(CPortal* self, CActor* actor, float distance) {
     if (self->targets.size()) {
         CNearbyActorInfo* info = fn_80243AEC(&self->nearbyActors, actor);
         info->distance = distance;
@@ -1278,7 +1278,7 @@ inline void TurnOff__7CPortalFv(CPortal* self) {
 inline void HandleFingeredActor__7CPortalFP6CActor(CPortal* self, CActor* actor) {
     if (actor == self) {
         clearTargets(&self->targets);
-        fn_80244584(&self->nearbyActors);
+        clear__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__Q25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo___Fv(&self->nearbyActors);
     } else if (actor) {
         self->SetTarget(actor);
         BuildThroughMatrices__7CPortalFv(self);
@@ -1342,7 +1342,7 @@ inline void CalculateRotationThroughPortal__7CPortalFv(CPortal* self) {
     self->CalculateRotationThroughPortal();
 }
 
-inline void fn_800E77EC(CPortal* self, CActor* actor) { fn_80243C80(&self->nearbyActors, actor); }
+inline void RemoveActorToMonitor__7CPortalFP6CActor(CPortal* self, CActor* actor) { fn_80243C80(&self->nearbyActors, actor); }
 
 inline void ReceiveActor__7CPortalFP6CActorRC7CPortal(CPortal*, CActor*, const CPortal&) {}
 
@@ -1397,7 +1397,7 @@ inline int fn_800E7994(CPortalManager* self, CCamera& camera) {
     return rendered;
 }
 
-inline void fn_800E7A5C(CPortalManager*) {}
+inline void PreRender__14CPortalManagerFR7CCamera(CPortalManager*) {}
 
 inline int fn_800E7A60(CPortalManager* self, CCamera& camera) {
     int result = 0;
@@ -1497,7 +1497,7 @@ inline int Remove__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper* self, 
     Vector<CPortal*>& portals = *self->portals;
     if (found == portals.end())
         return 0;
-    fn_80244704(&portals, found);
+    erase__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__FPP7CPortal(&portals, found);
     return 1;
 }
 

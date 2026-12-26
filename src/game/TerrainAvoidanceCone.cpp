@@ -146,7 +146,7 @@ void SetBaseRadius__21CTerrainAvoidanceConeFf(CTerrainAvoidanceCone* self, float
 void SetApexRadius__21CTerrainAvoidanceConeFf(CTerrainAvoidanceCone* self, float radius) { self->apexRadius = radius; }
 
 // 0x802164CC
-void fn_802164CC(CTerrainAvoidanceCone* self, float radius, int unshifted, int count, int againstTerrain) {
+void SetParameters__21CTerrainAvoidanceConeFfiii(CTerrainAvoidanceCone* self, float radius, int unshifted, int count, int againstTerrain) {
     self->baseRadius = radius;
     self->unshifted = unshifted;
     self->againstTerrain = againstTerrain;

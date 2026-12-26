@@ -208,8 +208,8 @@ int IsDerived(const void*, const void*)
 void HandleCollision(ActorBase*, ActorBase*, Contact*, void*)
     __asm__("HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse");
 int FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor(void*, AttackHit&, ActorBase*, const Vec3&, ActorBase*);
-int fn_801C9B84(CreatureCore*);
-int fn_801C9C04(CreatureCore*, Vec3&, int, int, Contact*, int);
+int ChecksForCliffs__9CCreatureCFv(CreatureCore*);
+int CheckForCliff__9CCreatureFRC7vector3iiPC10CCollisionP7vector3(CreatureCore*, Vec3&, int, int, Contact*, int);
 void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(CreatureCore*, const Vec3&, Vec3&);
 Vec3 ForwardInWorld__6CActorCFv(const ActorBase*);
 void fn_801C75D8(CreatureCore*);

@@ -26,7 +26,7 @@ public:
     virtual void Setup();             // 49: Setup__17CCountdownDisplayFv
     virtual ~CCountdownDisplay();     // 91
 
-    void fn_801E7E7C(float time);     // sets the time
+    void SetTimer(float time);     // sets the time
     void SetStartTime(float startTime);
     void Pause(int isPaused);
     void UpdateState(float time);

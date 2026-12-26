@@ -203,6 +203,6 @@ void UpdateDuration__10CAnimTimerFv(AnimTimer* self) {
 // Constants that no function here reads: they belong to functions that the original linker removed.
 extern const float lbl_8026AB74[] = {0.0001f, 0.0f};
 
-// 0x800FA2F0 fn_800FA2F0
-float fn_800FA2F0(const AnimTimer* self, float time) { return GetFrame__10CAnimTimerCFf(self, time - self->time); }
+// 0x800FA2F0 GetPrevFrame__10CAnimTimerCFf
+float GetPrevFrame__10CAnimTimerCFf(const AnimTimer* self, float time) { return GetFrame__10CAnimTimerCFf(self, time - self->time); }
 }

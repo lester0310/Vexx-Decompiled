@@ -14,7 +14,7 @@ extern const char lbl_802723AC[] = "OS HALTED in DebugHalt()\n";
 // The platform layer (audio_platform.cpp).
 extern "C" {
 int PlatformPauseSound__FP13AudioInstance(AudioInstance*);  // PlatformPauseSound
-int fn_8014B2F4(AudioInstance*);  // PlatformResumeSound
+int PlatformResumeSound__FP13AudioInstance(AudioInstance*);  // PlatformResumeSound
 int PlatformAbortPlayBack__FP13AudioInstance(AudioInstance*);
 int x_rand__Fv();
 int PlatformPlaySound__FP13AudioInstancei(AudioInstance*, int copy);  // PlatformPlaySound
@@ -22,8 +22,8 @@ int PlatformStreamIsReadyToPlay__FP13AudioInstance(AudioInstance*);            /
 void PlatformResetStreamState__FP13AudioInstance(AudioInstance*);
 void SetListenerProperties(ItemObject*);
 int PlatformIsSamplePlaying__FP13AudioInstance(AudioInstance*);  // does the sound play?
-int fn_8014D754(AudioInstance*);
-int fn_8014DD54(AudioInstance*);
+int PlatformHasSampleStarted__FP13AudioInstance(AudioInstance*);
+int PlatformIsStreamReady__FP13AudioInstance(AudioInstance*);
 void fn_8014D9A0(AudioInstance*);
 int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance*);
 void PlatformEndStream__FP13AudioInstance(AudioInstance*);
@@ -473,7 +473,7 @@ int AudioInstance::ResumePlayback() {
             if (playState == PLAY_PAUSED) {
                 playState = PLAY_STATE_5;
                 result = AUDIO_OK;
-                fn_8014B2F4(this);
+                PlatformResumeSound__FP13AudioInstance(this);
                 AudioDriver::DriverPointer->CallBack_Resumed(this);
             }
             break;
@@ -1269,7 +1269,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
             }
             break;
         case PLAY_PLAYING:
-            if (fn_8014D754(this)) playState = PLAY_STATE_5;
+            if (PlatformHasSampleStarted__FP13AudioInstance(this)) playState = PLAY_STATE_5;
             break;
         case PLAY_STATE_5:
             if (!PlatformIsSamplePlaying__FP13AudioInstance(this)) {
@@ -1306,7 +1306,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
     case ITEM_STREAM:
         switch (playState) {
         case PLAY_STATE_3:
-            if (fn_8014DD54(this)) {
+            if (PlatformIsStreamReady__FP13AudioInstance(this)) {
                 bool isNew = State() == PLAY_STOPPED || State() == PLAY_QUEUED;
                 if (PlatformPlaySound__FP13AudioInstancei(this, PLAY_ANY_COPY) == 0) {
                     playState = PLAY_PLAYING;
@@ -1332,11 +1332,11 @@ int AudioInstance::UpdateInstancePlayStatus() {
                 UpdateFade(ownVolume);
                 if (!PlatformPumpStreamingSound__FP13AudioInstance(this)) {
                     if (loops == 0) {
-                        fn_8014D820(this);
+                        PlatformSetStreamReadFlags__FP13AudioInstance(this);
                         DiskRequest request(this);
                         AudioDriver::DriverPointer->AddRequest(request);
                     } else if (loopsLeft && --loopsLeft) {
-                        fn_8014D820(this);
+                        PlatformSetStreamReadFlags__FP13AudioInstance(this);
                         DiskRequest request(this);
                         AudioDriver::DriverPointer->AddRequest(request);
                     } else {

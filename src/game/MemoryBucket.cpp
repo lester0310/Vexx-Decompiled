@@ -234,7 +234,7 @@ inline void CMemoryBucket::ShowIntro(int isDetailed, PrintFunction print) {
     print_function = 0;
 }
 
-inline void CMemoryBucket::fn_8020858C() { m_empty.Free(); }
+inline void CMemoryBucket::Flush() { m_empty.Free(); }
 
 // 0x8020805C (628 bytes)
 // One line of totals, or a picture of all chunks and one line for each.

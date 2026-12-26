@@ -452,7 +452,7 @@ void AddActor__17CActorRenderGridsFR6CActorRPCv(GridSet* grids, GridActor* actor
     }
 }
 
-GridSet* fn_800D8A10(GridSet* grids) {
+GridSet* __ct__13CActorGridSetFv(GridSet* grids) {
     fn_8023F99C(grids, GridAllocator());
     grids->level = 0;
     return grids;

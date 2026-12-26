@@ -59,7 +59,7 @@ int FindBestDirectionToMove__9CCreatureFR7vector3(Creature*, Vec3&);
 int IsOutsidePatrolRange__9CCreatureCFRC7vector3(Creature*, const Vec3&);
 void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature*, void*, float, int);
 void RampUpMovementMultiplier__9CCreatureFf(Creature*, float);
-void fn_802552E4(ActorList*, ActorBase*);
+void Add__22CActorList_9CCreature_FP9CCreature(ActorList*, ActorBase*);
 }
 
 inline bool HasMode(const Creature* self) {

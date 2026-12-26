@@ -30,7 +30,7 @@ void fn_80254AEC(PairVector* self, unsigned int count, const PairVector::Item& v
     }
 }
 
-void fn_80254BBC(PairVector* self, int flags) {
+void __dt__Q25x_std96vector_Q25x_std23pair_P6CActor_P6CActor__Q25x_std44allocator_Q25x_std23pair_P6CActor_P6CActor___Fv(PairVector* self, int flags) {
     self->clear();
     x_std::deallocate(self->first);
     if (flags & 1)

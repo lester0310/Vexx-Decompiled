@@ -26,9 +26,9 @@ struct Vector3 {
 extern "C" {
 void fn_802458B4(void*);
 void fn_80245974(void*);
-void fn_80245988(void*, int);
-void fn_802458C8(void*, int);
-int fn_800FDF5C(int);
+void __dt__11AnimPtr_Uc_Fv(void*, int);
+void __dt__29AnimPtr_Q24Anim11CQuaternion_Fv(void*, int);
+int GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(int);
 void GCNFreeSPUMemory__FP6VAGMEM(void*);
 void SMEM_StackPushMarker__Fv();
 void* SMEM_StackAlloc__Fi(int);
@@ -663,7 +663,7 @@ void Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStrea
 }
 
 // 0x800F6FA8 Anim::CSkeleton::EvaluateZeroPose
-void fn_800F6FA8(const Skeleton* self, Matrix16* out, const Matrix16& base) {
+void EvaluateZeroPose__Q24Anim9CSkeletonCFP7matrix4RC7matrix4(const Skeleton* self, Matrix16* out, const Matrix16& base) {
     const Bone* bones = (const Bone*)m_MemoryManager__11CMeshLoader->resolve(self->bones);
     SMEM_StackPushMarker__Fv();
     Quaternion* rotations = (Quaternion*)SMEM_StackAlloc__Fi(self->count * sizeof(Quaternion));
@@ -1085,7 +1085,7 @@ SkeletonStream* __ct__Q24Anim15CSkeletonStreamFv(SkeletonStream* self) {
     self->duration = 0.0f;
     self->rate = 0;
     self->format = 0;
-    self->id = fn_800FDF5C(lbl_802A6348);
+    self->id = GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(lbl_802A6348);
     return self;
 }
 
@@ -1101,8 +1101,8 @@ void __dt__Q24Anim15CSkeletonStreamFv(SkeletonStream* self, int flags) {
         if (self->translations) GCNFreeSPUMemory__FP6VAGMEM(self->translations);
         if (self->blocks) GCNFreeSPUMemory__FP6VAGMEM(self->blocks);
     }
-    fn_80245988(&self->blockOffsets, 2);
-    fn_802458C8(&self->translationIndex, 2);
+    __dt__11AnimPtr_Uc_Fv(&self->blockOffsets, 2);
+    __dt__29AnimPtr_Q24Anim11CQuaternion_Fv(&self->translationIndex, 2);
     if (flags & 1) __builtin_delete(self);
 }
 

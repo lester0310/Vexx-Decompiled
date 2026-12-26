@@ -1,2 +1,2 @@
 #include "allocator_lifecycle.hpp"
-extern "C" void fn_80159AB4() { BuildGameAllocator__Fv(); }
+extern "C" void BeginGameAllocators__Fv() { BuildGameAllocator__Fv(); }

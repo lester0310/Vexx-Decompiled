@@ -24,11 +24,11 @@ extern unsigned long lbl_803201CC SDATA;  // __malloc_max_sbrked_mem
 extern unsigned long lbl_803201D0 SDATA;  // __malloc_max_total_mem
 extern int lbl_80320830 SBSS;  // errno
 void* fn_80152BDC(unsigned int);
-void* fn_80152DCC(_reent*, unsigned int);
-void fn_80152C04(_reent*, INTERNAL_SIZE_T);
-char* fn_80153320(_reent*, int);
-void fn_80153370(_reent*, void*);
-int fn_80153600(_reent*, unsigned int);
+void* _malloc_r(_reent*, unsigned int);
+void malloc_extend_top(_reent*, INTERNAL_SIZE_T);
+char* _sbrk_r(_reent*, int);
+void _free_r(_reent*, void*);
+int _malloc_trim_r(_reent*, unsigned int);
 void fn_801536FC(_reent*);
 void fn_80153700(_reent*);
 char* sbrk(int);  // _sbrk
@@ -104,7 +104,7 @@ struct mallinfo lbl_802A78B0 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};  // __malloc_curr
 #define sbrk_base lbl_803201C8
 #define max_sbrked_mem lbl_803201CC
 #define max_total_mem lbl_803201D0
-#define MORECORE(s) fn_80153320(reent_ptr, (s))
+#define MORECORE(s) _sbrk_r(reent_ptr, (s))
 #define malloc_getpagesize 4096
 
 // 0x80152B44 (152 bytes): atexit
@@ -122,10 +122,10 @@ int fn_80152B44(void (*fn)(void)) {
 }
 
 // 0x80152BDC (40 bytes): malloc
-void* fn_80152BDC(unsigned int nbytes) { return fn_80152DCC(_impure_ptr, nbytes); }
+void* fn_80152BDC(unsigned int nbytes) { return _malloc_r(_impure_ptr, nbytes); }
 
 // 0x80152C04 (456 bytes): malloc_extend_top
-void fn_80152C04(_reent* reent_ptr, INTERNAL_SIZE_T nb) {
+void malloc_extend_top(_reent* reent_ptr, INTERNAL_SIZE_T nb) {
     char* brk;
     INTERNAL_SIZE_T front_misalign;
     INTERNAL_SIZE_T correction;
@@ -167,7 +167,7 @@ void fn_80152C04(_reent* reent_ptr, INTERNAL_SIZE_T nb) {
             set_head_size(old_top, old_top_size);
             chunk_at_offset(old_top, old_top_size)->size = SIZE_SZ | PREV_INUSE;
             chunk_at_offset(old_top, old_top_size + SIZE_SZ)->size = SIZE_SZ | PREV_INUSE;
-            if (old_top_size >= MINSIZE) fn_80153370(reent_ptr, chunk2mem(old_top));
+            if (old_top_size >= MINSIZE) _free_r(reent_ptr, chunk2mem(old_top));
         }
     }
     if ((unsigned long)sbrked_mem > (unsigned long)max_sbrked_mem) max_sbrked_mem = sbrked_mem;
@@ -175,7 +175,7 @@ void fn_80152C04(_reent* reent_ptr, INTERNAL_SIZE_T nb) {
 }
 
 // 0x80152DCC (1364 bytes): _malloc_r
-void* fn_80152DCC(_reent* reent_ptr, unsigned int bytes) {
+void* _malloc_r(_reent* reent_ptr, unsigned int bytes) {
     mchunkptr victim;
     INTERNAL_SIZE_T victim_size;
     int idx;
@@ -296,7 +296,7 @@ void* fn_80152DCC(_reent* reent_ptr, unsigned int bytes) {
     }
     remainder_size = chunksize(top) - nb;
     if (chunksize(top) < nb || remainder_size < (long)MINSIZE) {
-        fn_80152C04(reent_ptr, nb);
+        malloc_extend_top(reent_ptr, nb);
         remainder_size = chunksize(top) - nb;
         if (chunksize(top) < nb || remainder_size < (long)MINSIZE) {
             MALLOC_UNLOCK;
@@ -312,7 +312,7 @@ void* fn_80152DCC(_reent* reent_ptr, unsigned int bytes) {
 }
 
 // 0x80153320 (80 bytes): _sbrk_r
-char* fn_80153320(_reent* ptr, int incr) {
+char* _sbrk_r(_reent* ptr, int incr) {
     char* ret;
     lbl_80320830 = 0;
     if ((ret = (char*)sbrk(incr)) == (void*)-1 && lbl_80320830 != 0) ptr->_errno = lbl_80320830;
@@ -320,7 +320,7 @@ char* fn_80153320(_reent* ptr, int incr) {
 }
 
 // 0x80153370 (656 bytes): _free_r
-void fn_80153370(_reent* reent_ptr, void* mem) {
+void _free_r(_reent* reent_ptr, void* mem) {
     mchunkptr p;
     INTERNAL_SIZE_T hd;
     INTERNAL_SIZE_T sz;
@@ -348,7 +348,7 @@ void fn_80153370(_reent* reent_ptr, void* mem) {
         }
         set_head(p, sz | PREV_INUSE);
         top = p;
-        if ((unsigned long)(sz) >= (unsigned long)trim_threshold) fn_80153600(reent_ptr, top_pad);
+        if ((unsigned long)(sz) >= (unsigned long)trim_threshold) _malloc_trim_r(reent_ptr, top_pad);
         MALLOC_UNLOCK;
         return;
     }
@@ -375,7 +375,7 @@ void fn_80153370(_reent* reent_ptr, void* mem) {
 }
 
 // 0x80153600 (252 bytes): _malloc_trim_r
-int fn_80153600(_reent* reent_ptr, unsigned int pad) {
+int _malloc_trim_r(_reent* reent_ptr, unsigned int pad) {
     long top_size;
     long extra;
     char* current_brk;

@@ -12,7 +12,7 @@ extern const char lbl_80287A4C[] = "Filename not saved in release builds.";
 
 int x_rand2__Fii(int low, int high);
 void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("fn_802524F0");
-void ClearSteps(VectorOf<CBaseVexxAI::CStep>*) __asm__("fn_8024EC04");
+void ClearSteps(VectorOf<CBaseVexxAI::CStep>*) __asm__("clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
 void fn_801F0634(int construct, int priority);
 }
 

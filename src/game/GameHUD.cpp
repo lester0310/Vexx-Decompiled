@@ -65,14 +65,14 @@ static inline int IsSet(const safe_ptr<CActor>& pointer) {
 void CGameHUD::SetHudProxy(CActor* proxy) {
     m_proxy.link(proxy);
     if (IsSet(m_proxy)) {
-        if (m_hearts) m_hearts->fn_8015CE28();
-        if (m_fragments) m_fragments->fn_8015CE28();
-        if (m_shards) m_shards->fn_8015CE28();
+        if (m_hearts) m_hearts->LockOn();
+        if (m_fragments) m_fragments->LockOn();
+        if (m_shards) m_shards->LockOn();
         if (m_healthMeter) m_healthMeter->LockOn();
     } else {
-        if (m_hearts) m_hearts->fn_8015CDF4(0);
-        if (m_fragments) m_fragments->fn_8015CDF4(0);
-        if (m_shards) m_shards->fn_8015CDF4(0);
+        if (m_hearts) m_hearts->Dismiss(0);
+        if (m_fragments) m_fragments->Dismiss(0);
+        if (m_shards) m_shards->Dismiss(0);
         if (m_healthMeter) m_healthMeter->Dismiss();
     }
 }
@@ -176,9 +176,9 @@ inline void CGameHUD::HideLetterBoxBars() {
 }
 
 inline void CGameHUD::DismissCounters(int isNow) {
-    if (m_hearts) m_hearts->fn_8015CDF4(isNow);
-    if (m_fragments) m_fragments->fn_8015CDF4(isNow);
-    if (m_shards) m_shards->fn_8015CDF4(isNow);
+    if (m_hearts) m_hearts->Dismiss(isNow);
+    if (m_fragments) m_fragments->Dismiss(isNow);
+    if (m_shards) m_shards->Dismiss(isNow);
     if (m_healthMeter) m_healthMeter->Dismiss();
     if (m_powerBar) m_powerBar->Dismiss(0.1f);
 }

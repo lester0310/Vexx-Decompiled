@@ -24,7 +24,7 @@ extern const char lbl_80271BEC[] = "OS HALTED in DebugHalt()\n";
 extern "C" {
 extern const unsigned int crc_table[256];
 double fn_80135674(double base, double exponent);  // x_pow
-void* fn_801386E4(int size, const char* file, int line);  // x_malloc
+void* x_fn_malloc__FiPCci(int size, const char* file, int line);  // x_malloc
 void x_free(void* memory) __asm__("x_free__FPv");
 }
 
@@ -159,7 +159,7 @@ extern "C" int x_sscanf__FPCcPCce(const char* text, const char* format, ...) {
     int size = Length(text) + 1;
     if (size == 1)
         return 0;
-    char* copy = static_cast<char*>(fn_801386E4(size, "", 0));
+    char* copy = static_cast<char*>(x_fn_malloc__FiPCci(size, "", 0));
     Copy(copy, text);
     PlatformVaList arguments;
     platform_va_start(arguments, format);

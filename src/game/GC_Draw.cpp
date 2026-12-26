@@ -514,7 +514,7 @@ void fn_80012624(int primType, int count, const vector3* verts, const Color* col
     }
 }
 
-void fn_80012AD8(Color c, float x, float y, float z, float w, float h, float u0, float v0, float u1, float v1)
+void DRAW_SpriteUV__Ffffffffff5color(Color c, float x, float y, float z, float w, float h, float u0, float v0, float u1, float v1)
 {
     matrix4 savedProj;
     vector3 pts[4];
@@ -597,7 +597,7 @@ void fn_80012AD8(Color c, float x, float y, float z, float w, float h, float u0,
     }
 }
 
-void fn_80013184(Color c0, Color c1, Color c2, Color c3, float x, float y, float z, float w, float h)
+void DRAW_Rectangle__Ffffff5color5color5color5color(Color c0, Color c1, Color c2, Color c3, float x, float y, float z, float w, float h)
 {
     matrix4 savedProj;
     vector3 pts[4];

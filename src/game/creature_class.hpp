@@ -5,7 +5,7 @@
 // the reactions to the player to CActor.
 //
 // Evidence. Names, parameters and order of the virtual functions: slots 98 to 211 of the retail method table (__vt__9CCreature) with the
-// symbols of the PS2 build. Offsets: the constructor (__ct__9CCreatureFPCcPCcPCc, fn_801C35DC), the destructor and the property tables of
+// symbols of the PS2 build. Offsets: the constructor (__ct__9CCreatureFPCcPCcPCc, Initialize__9CCreatureFv), the destructor and the property tables of
 // ParseProperty. "property" gives the name in those tables; the word for it is INFERRED from the letters and from the code that
 // uses the field. A member unknownN (N is its byte offset) has no evidence for a name yet.
 #include "game/actor.hpp"
@@ -368,14 +368,14 @@ public:
     int fn_801CD7E8();    // INFERRED: is there a player, at a height that it can reach?
     float fn_801CC9C4() const;  // m_bodyScale
     float fn_801C7760();
-    void Initialize();                    // fn_801C35DC. INFERRED: the name
+    void Initialize();                    // Initialize__9CCreatureFv. INFERRED: the name
     void HandleEntryIntoWater();
     void UpdateOutsideOfLeashBehavior(float time);
     void HandleTooCloseToGround(CActor& other, const CCollision& collision);
     void HandleObstacle(CActor& other, const CCollision& collision);
     void HandleCliffAhead(const vector3& direction, const vector3& way);
-    int fn_801C9B84() const;              // does it take notice of cliffs now?
-    int fn_801C9C04(const vector3& direction, int, int, const CCollision* collision, vector3* normal) const;  // is there no ground in this direction?
+    int ChecksForCliffs() const;              // does it take notice of cliffs now?
+    int CheckForCliff(const vector3& direction, int, int, const CCollision* collision, vector3* normal) const;  // is there no ground in this direction?
     int FindBestDirectionToMove(vector3& direction) const;
     void PlayerBounceOffOfHeadEffect(CActor& player);
     void CommonStunSetup();
@@ -389,9 +389,9 @@ public:
     int fn_801CF9AC(float distance) const;  // is it near its start?
     void SetOriginatingActorId(int id);
     int OriginatingActorId() const;       // the symbol Next__6CActorCFv
-    void fn_801CE08C(const vector3& point);  // goes to a point
+    void CommandCreatureToPosition(const vector3& point);  // goes to a point
     CActor* fn_801CF880() const;          // unknown1196
-    void fn_801CF8A4(CActor* actor);
+    void SetGenerator(CActor* actor);
     int MoveTowardsTarget(float time);
     int PitchTowardsTarget(float time);
     float PitchingSpeed() const;

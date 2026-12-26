@@ -54,5 +54,5 @@ void CRenderSwooshTable::Clear() { count = 0; }
 
 extern "C" {
 // 0x800A5828 (56 bytes): AddOk__18CRenderSwooshTableFv
-bool fn_800A5828(CRenderSwooshTable* self) { return self->count < static_cast<unsigned int>(self->points.size() - 2); }
+bool AddOk__18CRenderSwooshTableFv(CRenderSwooshTable* self) { return self->count < static_cast<unsigned int>(self->points.size() - 2); }
 }

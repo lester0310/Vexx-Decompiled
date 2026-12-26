@@ -18,8 +18,8 @@ public:
 
     CActorSearchTree(ActorNameFunction nameOf) __asm__("__ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc");
     ~CActorSearchTree();  // fn_80248BD8
-    CActor** Find(const char* name) const __asm__("fn_80248AA8");
-    CActor* Remove(const char* name) __asm__("fn_80248AC8");
+    CActor** Find(const char* name) const __asm__("Find__34CNamedTypedItemSearchTree_6CActor_FPCc");
+    CActor* Remove(const char* name) __asm__("Remove__34CNamedTypedItemSearchTree_6CActor_FPCc");
     CActor** Add(const char* name, bool& wasThere) __asm__("Add_pointer__20CNamedItemSearchTreeFPCcRb");
 
     ActorNameFunction m_actorNameOf;  // 12

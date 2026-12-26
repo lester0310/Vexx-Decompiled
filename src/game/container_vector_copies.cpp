@@ -59,7 +59,7 @@ Vector* __ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_st
 
 void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(Vector* self) { self->clear(); }
 
-void fn_802259D4(Vector* self) { self->clear(); }
+void clear__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(Vector* self) { self->clear(); }
 
 Vector* ConstructUnsigned(Vector* self) { return self->init(); }
 
@@ -72,7 +72,7 @@ void fn_80225A5C(x_std::vector<ActorRecord>* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_80225AE8(x_std::vector<ActorRecord>* self) { self->pop_back(); }
+void pop_back__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__Fv(x_std::vector<ActorRecord>* self) { self->pop_back(); }
 
 void SwapVectors(Vector* self, Vector* other) {
     Swap(self->first, other->first);
@@ -115,7 +115,7 @@ void PushBackActor(Vector* self, const int& value) {
 
 int* FindActor(int* first, int* last, const int& value) { return Find(first, last, value); }
 
-int* fn_80225EB8(Vector* self, int* position) { return self->erase(position); }
+int* erase__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FPP6CActor(Vector* self, int* position) { return self->erase(position); }
 
 int* FindCamera(int* first, int* last, const int& value) { return Find(first, last, value); }
 

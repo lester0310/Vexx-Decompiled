@@ -226,7 +226,7 @@ class CLevelFragment {
 public:
     void SetUpdated(int isUpdated);
     void SetRendered(int isRendered);
-    void Load() __asm__("fn_80052A14");  // INFERRED: the name
+    void Load() __asm__("Load__14CLevelFragmentFv");  // INFERRED: the name
     void Unload();
 };
 class CLevelFragments {

@@ -166,7 +166,7 @@ struct CPostProcessing {
 extern CPostProcessing* _s_pPostProcessing__15CPostProcessing;
 
 extern "C" {
-CPostProcessing* fn_8007B94C(CPostProcessing* self);
+CPostProcessing* __ct__15CPostProcessingFv(CPostProcessing* self);
 void __dt__15CPostProcessingFv(CPostProcessing* self, int flags);
 void RemoveFullscreenEffect__15CPostProcessingFPQ215CPostProcessing17CFullscreenEffect(CPostProcessing* self, CFullscreenEffect* effect);
 }

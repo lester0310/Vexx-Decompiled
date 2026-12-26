@@ -192,7 +192,7 @@ void __dt__Q221UncompressedAnimation6CCacheFv(AnimationCache* cache, int flags) 
     if (flags & 1) __builtin_delete(cache);
 }
 
-unsigned fn_800FDF5C(AnimationCache* cache) {
+unsigned GetNextUniqueID__Q221UncompressedAnimation6CCacheFv(AnimationCache* cache) {
     return ++cache->stamp;
 }
 }

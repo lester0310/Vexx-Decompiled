@@ -252,7 +252,7 @@ public:
     CAnimTimer() __asm__("__ct__10CAnimTimerFv");
     CAnimTimer(const CAnimTimer& other) __asm__("__ct__10CAnimTimerFRC10CAnimTimer");
     float GetFrame(float time) const __asm__("GetFrame__10CAnimTimerCFf");
-    float GetNextFrame(float time) const __asm__("fn_800FA2F0");
+    float GetNextFrame(float time) const __asm__("GetPrevFrame__10CAnimTimerCFf");
     void UpdateDuration() __asm__("UpdateDuration__10CAnimTimerFv");
     void SetFrameCount(int count) {
         frameCount = count;

@@ -108,9 +108,9 @@ bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24A
 float ComputeAngleBetween__13CAngleBetweenCFv(PlayerAngle*);
 void __dt__16CSimpleAnimationFv(Overlay*, int);
 int empty__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___CFv(WordList*);
-void fn_80254F64(PointerRange*, int);
-void removeActor(ActorList*, ActorBase*) __asm__("Erase__22CActorList_9CCreature_FPC9CCreature");
-void addActor(ActorList*, ActorBase*) __asm__("fn_802550EC");
+void erase__Q25x_std96vector_Q25x_std23pair_P6CActor_P6CActor__Q25x_std44allocator_Q25x_std23pair_P6CActor_P6CActor___FPQ25x_std23pair_P6CActor_P6CActor_(PointerRange*, int);
+void removeActor(ActorList*, ActorBase*) __asm__("Erase__22CActorList_9CBlastBug_FPC9CBlastBug");
+void addActor(ActorList*, ActorBase*) __asm__("Add__22CActorList_9CBlastBug_FP9CBlastBug");
 
 void AttemptToFormCircuit__9CBlastBugFv(Electricute*);
 int LightningCollidedWithPlayer__9CBlastBugCFv(Electricute*);

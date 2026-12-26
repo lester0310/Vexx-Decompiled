@@ -97,7 +97,7 @@ extern const char lbl_802726AC[] = "0x%8.8X |   %7d   |   %7d   |";
 unsigned int fn_80143708(int size, int region) {
     if (region >= NUM_BLOCKS) region = NUM_BLOCKS - 1;
     SPURegion* owner = &lbl_8030B33C[region];
-    VAGMEM* block = static_cast<VAGMEM*>(fn_801386E4(sizeof(VAGMEM), "", 0));
+    VAGMEM* block = static_cast<VAGMEM*>(x_fn_malloc__FiPCci(sizeof(VAGMEM), "", 0));
     x_memset__FPvii(block, 0, sizeof(VAGMEM));
     unsigned int start;
     if (!owner->first) {
@@ -193,7 +193,7 @@ void fn_80143AA4(void* destination, void* source, unsigned int length) {
 
 // 0x80143B34 (224 bytes): fills ARAM with one byte value
 void* fn_80143B34(void* destination, int value, unsigned int length) {
-    void* buffer = fn_801386E4(length, "", 0);
+    void* buffer = x_fn_malloc__FiPCci(length, "", 0);
     x_memset__FPvii(buffer, value, length);
     WaitForTransfers();
     BeginTransfer();

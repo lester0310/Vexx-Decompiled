@@ -9,7 +9,7 @@ extern float lbl_80258C40,lbl_80258C44,lbl_80258C90,lbl_80258C94,lbl_80258C98;
 extern float lbl_80258C9C,lbl_80258CA0,lbl_80258CA4;
 void fn_80012200(int,int,int,int);
 void fn_80012624(int,int,int,int,int,int);
-void fn_80012AD8(Color,float,float,float,float,float,float,float,float,float);
+void DRAW_SpriteUV__Ffffffffff5color(Color,float,float,float,float,float,float,float,float,float);
 void *ENG_GetActiveView__Fv();
 void GetZLimits__C4viewRfT1(void*,float*,float*);
 void GXSetFog(int,Color,float,float,float,float);
@@ -18,9 +18,9 @@ void fn_80013D28(int,int) {}
 void fn_80013D2C(int) {_s_bEND_FogLocked=0;}
 void ENG_SetFogLocked__Fi(int locked){_s_bEND_FogLocked=locked;}
 void fn_80013D48(int a,int b,int c){fn_80012200(168,a,b,c);}
-void fn_80013D7C(int a,int b,int c,int d,int e){fn_80012624(144,a,b,c,d,e);}
-void fn_80013DC0(int a,int b,int c,int d,int e){unsigned old=s_DrawMode;s_DrawMode=(old&~4U)|3;fn_80012624(144,a,b,c,d,e);s_DrawMode=old;}
-void fn_80013E24(const Color&color,float a,float b,float c,float d,float e){fn_80012AD8(color,a,b,c,d,e,0.0f,0.0f,1.0f,1.0f);}
+void DRAW_Triangles__FiPC7vector3PC5colorPC7vector2PC7vector3(int a,int b,int c,int d,int e){fn_80012624(144,a,b,c,d,e);}
+void DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(int a,int b,int c,int d,int e){unsigned old=s_DrawMode;s_DrawMode=(old&~4U)|3;fn_80012624(144,a,b,c,d,e);s_DrawMode=old;}
+void fn_80013E24(const Color&color,float a,float b,float c,float d,float e){DRAW_SpriteUV__Ffffffffff5color(color,a,b,c,d,e,0.0f,0.0f,1.0f,1.0f);}
 extern const char debugPadding[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
 void fn_80013E6C(){fn_80013D28(1,65535);}
 void fn_80013E98(){Color color;

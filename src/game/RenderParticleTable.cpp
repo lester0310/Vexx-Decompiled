@@ -23,7 +23,7 @@ float x_sqrt(float value);
 
 extern "C" {
 void resize__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiQ220CRenderParticleTable14IndexTableType(x_std::vector<IndexEntry>* self, unsigned int count, const IndexEntry& value);
-void fn_80237904(IntList* self);
+void clear__Q25x_std30list_i_Q25x_std12allocator_i__Fv(IntList* self);
 ListIterator begin__Q25x_std30list_i_Q25x_std12allocator_i__Fv(IntList* self);
 ListIterator end__Q25x_std30list_i_Q25x_std12allocator_i__Fv(IntList* self);
 void __ct__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FRCQ25x_std28allocator_15CRenderParticle_(x_std::vector<RenderEntry>* self, const x_std::allocator& source);
@@ -41,7 +41,7 @@ void SetGlobalRenderFlags__5CGameFUi(CGame* self, unsigned int flags);
 void ENG_SetGlobalAlpha__Ff(float alpha);
 void __builtin_delete(void* memory);
 void x_free__FPv(void* memory);
-void* fn_801386E4(int size, const char* name, int line);
+void* x_fn_malloc__FiPCci(int size, const char* name, int line);
 void x_qsort__FPCviiPFPCvPCv_i(void* items, unsigned int count, int size, int (*compare)(const void*, const void*));
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_80265A28[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -76,7 +76,7 @@ void Clear__20CRenderParticleTableFv(CRenderParticleTable* self) {
             item->head = 0;
     }
     self->count = 0;
-    fn_80237904(&self->models);
+    clear__Q25x_std30list_i_Q25x_std12allocator_i__Fv(&self->models);
     self->sortEnd = self->sortArray;
     self->firstIndex = 1000000;
     self->lastIndex = -1;
@@ -350,7 +350,7 @@ void FreeSortArray__20CRenderParticleTableFv(CRenderParticleTable* self) {
 // CreateSortArray
 void CreateSortArray__20CRenderParticleTableFi(CRenderParticleTable* self, int count) {
     int size = count * sizeof(SortEntry);
-    SortEntry* items = static_cast<SortEntry*>(fn_801386E4(size, lbl_80265A98, 0));
+    SortEntry* items = static_cast<SortEntry*>(x_fn_malloc__FiPCci(size, lbl_80265A98, 0));
     self->sortArray = items;
     if (items) {
         self->sortCount = count;

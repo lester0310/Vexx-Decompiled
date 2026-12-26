@@ -493,7 +493,7 @@ static inline void Reverse(int* first, int* last) {
 extern "C" {
 void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(PairVector* self, unsigned int count);
 void fn_8024EAC8(ItemVector* self, unsigned int count);
-void fn_8024EC04(ItemVector* self);
+void clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(ItemVector* self);
 void Setup__Q28MiniGame17CJinxedMiniGameAIFv(void* self);
 void __dt__Q28MiniGame17CJinxedMiniGameAIFv(void* self, int flags);
 void __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(void* self, int flags);

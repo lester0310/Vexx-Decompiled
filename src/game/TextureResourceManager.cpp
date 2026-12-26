@@ -40,7 +40,7 @@ void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);
 x_bitmap* fn_8022DCC8();
 void* fn_8012D2A4(void*, int size, int, int, int);
 CMemoryManager* fn_800AB3D4(void*, CMemoryManager*, void*, int size);
-void fn_8023C1E8(void*, CMemoryManager*, int, void (*)(const void*, int, int));
+void __ct__27TResourceManager_8x_bitmap_FR14CMemoryManagerUiPFPCvUiPv_v(void*, CMemoryManager*, int, void (*)(const void*, int, int));
 void fn_8023C37C(void*, int);
 void RegisterTextureResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* gResourceMemoryHeap;
@@ -52,7 +52,7 @@ CMemoryManager* lbl_802A629C = 0;  // the memory for textures
 void* lbl_802A62A0 = 0;            // and the part of it in the main memory. INFERRED
 extern char* m_EmptyData__Q25x_std6string;
 void Delete__Q25x_std6stringFv(void*);
-void fn_8023C6A8(CResourceManager*, unsigned int index, void* handle, int bytes);
+void SetLoadedStatus__27TResourceManager_8x_bitmap_FUiUiUi(CResourceManager*, unsigned int index, void* handle, int bytes);
 void fn_0x802230F0(void*, int);
 }
 void Unused(const int& value) __asm__("UNREF__FRCi");
@@ -116,7 +116,7 @@ public:
 };
 
 extern "C" {
-void fn_8023C764(CResourceManager*, unsigned int hash, x_bitmap*, CPAKFileData*);
+void _RegisterPAKResource__27TResourceManager_8x_bitmap_FUiP8x_bitmapP12CPAKFileData(CResourceManager*, unsigned int hash, x_bitmap*, CPAKFileData*);
 
 // Loads one texture file.
 void fn_800ACF5C(CResourceManager* self, int index, const char* path) {
@@ -131,7 +131,7 @@ void fn_800ACF5C(CResourceManager* self, int index, const char* path) {
     Load__8x_bitmapFPv(bitmap, bitmap);
     VRAM_Register__FR8x_bitmap(bitmap);
     int bytes = memory->EndCount();
-    fn_8023C6A8(self, index, handle, bytes);
+    SetLoadedStatus__27TResourceManager_8x_bitmap_FUiUiUi(self, index, handle, bytes);
     _STDIO_Close(file);
 }
 
@@ -162,7 +162,7 @@ CPAKFileData* LoadAndParsePAKFile__23CTextureResourceManagerFPcUiUi(CResourceMan
             fn_80134578(bitmap, reinterpret_cast<char*>(bitmap) + (padding + 32));
             bitmap->flags |= kInPak;
             VRAM_Register__FR8x_bitmap(bitmap);
-            fn_8023C764(self, entry.hash, bitmap, pak);
+            _RegisterPAKResource__27TResourceManager_8x_bitmap_FUiP8x_bitmapP12CPAKFileData(self, entry.hash, bitmap, pak);
         }
     }
     return pak;
@@ -204,13 +204,13 @@ void AsyncCallback__23CTextureResourceManagerFPCvUiPv(const void* data, int size
     Load__8x_bitmapFPv(bitmap, bitmap);
     VRAM_Register__FR8x_bitmap(bitmap);
     int bytes = memory->EndCount();
-    fn_8023C6A8(_gTextureResourceManager, index, handle, bytes);
+    SetLoadedStatus__27TResourceManager_8x_bitmap_FUiUiUi(_gTextureResourceManager, index, handle, bytes);
 }
 
 // Constructor
 CResourceManager* __ct__23CTextureResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory) {
     ManagerWords* self = static_cast<ManagerWords*>(storage);
-    fn_8023C1E8(self, memory, 2000, AsyncCallback__23CTextureResourceManagerFPCvUiPv);
+    __ct__27TResourceManager_8x_bitmap_FR14CMemoryManagerUiPFPCvUiPv_v(self, memory, 2000, AsyncCallback__23CTextureResourceManagerFPCvUiPv);
     self->table = __vt__23CTextureResourceManager;
     return reinterpret_cast<CResourceManager*>(self);
 }

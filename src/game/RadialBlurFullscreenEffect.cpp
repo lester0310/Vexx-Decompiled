@@ -29,7 +29,7 @@ void CRadialBlurFullscreenEffect::Display() {
     if (_g_pFogManager)
         _g_pFogManager->Disable();
     ConstrainXY__15CSnapshotEffectFRiRi(1);
-    fn_800144DC(3);
+    ENG_SetAlphaBlendFunc__F10qblendfunc(3);
     ENG_SetFogLocked__Fi(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
     Vec3 points[48];
     Color colors[48];
@@ -78,7 +78,7 @@ void CRadialBlurFullscreenEffect::Display() {
             colors[i * 6 + j].a = 64;
         }
     }
-    fn_80013DC0(48, points, colors, texCoords, 0, 1);
+    DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(48, points, colors, texCoords, 0, 1);
 }
 
 // A string of the inline functions that wait for a resource, not used in this build

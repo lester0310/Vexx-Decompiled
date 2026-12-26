@@ -79,7 +79,7 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
         } else {
             alpha = 1.0f;
         }
-        fn_80012AD8(Color(r, g, b, static_cast<unsigned char>(alpha * 255.0f)), static_cast<float>(width) * 0.5f - w * 0.5f,
+        DRAW_SpriteUV__Ffffffffff5color(Color(r, g, b, static_cast<unsigned char>(alpha * 255.0f)), static_cast<float>(width) * 0.5f - w * 0.5f,
                     static_cast<float>(height) * 0.5f - h * 0.5f, 1.0f, w, h, u0, v0, u1, v1);
         w += stepW;
         h += stepH;

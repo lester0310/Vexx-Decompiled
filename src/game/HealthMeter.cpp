@@ -44,7 +44,7 @@ public:
 class CJinxedGame {
 public:
     CPlayerObject* Player() const;
-    int AnyTextMessagesPending();  // fn_80154B88
+    int AnyTextMessagesPending();  // AnyTextMessagesPending__11CJinxedGameFv
 
     CLevel* m_level;  // 0
 };

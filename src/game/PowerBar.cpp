@@ -309,7 +309,7 @@ void CPowerBar::Render() {
     }
 }
 
-// 0x8015E98C (696 bytes): fn_8015C890 of another part of the screen is the same.
+// 0x8015E98C (696 bytes): RenderCounterValueAsText of another part of the screen is the same.
 void CPowerBar::fn_8015E98C(const char* string, const CCamera* camera, float scaleX, float scaleY, float x, float y, float alpha) {
     CFont* font = _g_Game->m_text->m_large->m_font;
     int length = x_strlen__FPCc(string);

@@ -137,8 +137,8 @@ void SetHideTime__6CActorFf(CActor*, float time);
 void TakeLinksFrom__6CActorFR6CActor(CActor*, CActor&);
 void GetLeashAndPatrolPropertiesFrom__9CCreatureFRC9CCreature(CCreature*, const CCreature*);
 CGenerator* fn_801CF880(const CCreature*);
-void fn_801CE08C(CCreature*, const vector3& place);
-void fn_80198170(CPlayerObject*);  // TwitchIdleAnimsOn. INFERRED: the name
+void CommandCreatureToPosition__9CCreatureFRC7vector3(CCreature*, const vector3& place);
+void TwitchIdleAnimsOn__13CPlayerObjectFv(CPlayerObject*);  // TwitchIdleAnimsOn. INFERRED: the name
 
 CNamedActor FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char* format, ...);
 void __pp__Q210CActorTree18CConstDeepIteratorFv(void* iterator);
@@ -914,9 +914,9 @@ void CVexxCountdownLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
             float time = m_time == 0.0f ? display->m_startTime : m_time;
             display->SetStartTime(time);
             if (CountsDown(display)) {
-                display->fn_801E7E7C(time);
+                display->SetTimer(time);
             } else {
-                display->fn_801E7E7C(0.0f);
+                display->SetTimer(0.0f);
             }
         }
     }
@@ -926,7 +926,7 @@ void CVexxCountdownLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
         if (display) {
             float time = display->m_time + m_time;
             if (display->m_startTime != 0.0f && time > display->m_startTime) time = display->m_startTime;
-            display->fn_801E7E7C(time);
+            display->SetTimer(time);
         }
     }
     if (m_actions & kPause) {
@@ -1038,7 +1038,7 @@ inline void CVexxFeaturesLinkEvent::Apply(CActor*, CActor*, CActor* target) cons
             player->BattleCamOff();
         }
         if (m_flags & 4) {
-            fn_80198170(player);
+            TwitchIdleAnimsOn__13CPlayerObjectFv(player);
         } else if (m_flags & 8) {
             player->TwitchIdleAnimsOff();
         }
@@ -1292,7 +1292,7 @@ void CCommandLinkEvent::Apply(CActor*, CActor* source, CActor* target) const {
             const vector3& place = PositionOf(goal);
             CCreature* creature = CreatureCast(target);
             if (creature) {
-                fn_801CE08C(creature, place);
+                CommandCreatureToPosition__9CCreatureFRC7vector3(creature, place);
             } else {
                 player = PlayerCast(target);
                 if (player) CVexxCinemaAI::MakeAI(player, source);
@@ -1306,7 +1306,7 @@ void CCommandLinkEvent::Apply(CActor*, CActor* source, CActor* target) const {
         const vector3& place = m_place;
         CCreature* creature = CreatureCast(target);
         if (creature) {
-            fn_801CE08C(creature, place);
+            CommandCreatureToPosition__9CCreatureFRC7vector3(creature, place);
         } else {
             player = PlayerCast(target);
             if (player) CVexxCinemaAI::MakeAI(player, place);

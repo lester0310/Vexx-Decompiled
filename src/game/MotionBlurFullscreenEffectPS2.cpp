@@ -164,7 +164,7 @@ void CMotionBlurFullscreenEffectPS2::Display(float u0, float v0, float u1, float
     colors[count].g = white;
     colors[count].b = white;
     colors[count].a = alpha;
-    fn_80013DC0(count + 1, positions, colors, uvs, 0, 0);
+    DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(count + 1, positions, colors, uvs, 0, 0);
 }
 
 // 0x801F188C (40 bytes)

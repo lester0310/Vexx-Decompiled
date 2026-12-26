@@ -132,7 +132,7 @@ PerformanceGroups* sym_CPerformanceGroups___ct(PerformanceGroups* self) {
 }
 
 void __dt__18CPerformanceGroupsFv(int argument0, int argument1) {
-    fn_8007A4B0(reinterpret_cast<PerformanceGroups*>(argument0));
+    Clear__18CPerformanceGroupsFv(reinterpret_cast<PerformanceGroups*>(argument0));
     __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(argument0 + 48, 2);
     sym_dt__Q25x_std7stringsFv(argument0 + 32, 2);
     sym_dt__Q25x_std7stringsFv(argument0 + 16, 2);
@@ -142,7 +142,7 @@ void __dt__18CPerformanceGroupsFv(int argument0, int argument1) {
     }
 }
 
-void fn_8007A4B0(PerformanceGroups* self) {
+void Clear__18CPerformanceGroupsFv(PerformanceGroups* self) {
     Clear(self);
 }
 
@@ -155,7 +155,7 @@ int FindFileName__18CPerformanceGroupsCFPCc(const PerformanceGroups* self, const
     return index;
 }
 
-void fn_8007A600(PerformanceGroups* self, int index) {
+void StopGroup__18CPerformanceGroupsFi(PerformanceGroups* self, int index) {
     PerformanceGroup* group = (*self)[index];
     for (int i = 0; i < group->size(); ++i) {
         Performance* performance = (*group)[i];
@@ -173,7 +173,7 @@ void Update__18CPerformanceGroupsFf(PerformanceGroups* self, float dt) {
         if (group->isPlaying || group->isDone)
             ++it;
         else
-            it = fn_8023070C(&self->active, it);
+            it = erase__Q25x_std32vector_i_Q25x_std12allocator_i__FPi(&self->active, it);
     }
 }
 }

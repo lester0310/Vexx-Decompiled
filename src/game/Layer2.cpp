@@ -97,7 +97,7 @@ AudioDriver* AudioDriver::Initialize(char* name, int mode, float rate, unsigned 
         delete DriverPointer;
         DriverPointer = 0;
     } else {
-        fn_8014DB48();
+        PlatformInitializeRandomizer__Fv();
         x_memset__FPvii(&listener, 0, sizeof(listener));
         listener.field52 = lbl_80272848;
         listener.field48 = lbl_80272848;
@@ -144,7 +144,7 @@ AudioDriver::AudioDriver(const char* name, int mode, float rate, unsigned int me
                 categories[i].volume = lbl_80272854;
             }
             channels.resize(PlatformGetNumberOfChannels__Fv(), 0);
-            fn_80148EC0(mode, lbl_802A678C);
+            PlatformInitializeSound__FiPv(mode, lbl_802A678C);
             error = 0;
         }
         GameRelease(header);
@@ -180,7 +180,7 @@ AudioDriver::AudioDriver(const char* name, int mode, float rate, unsigned int me
             items.Reserve(behavior.items, behavior.itemsFixed);
             samples.Reserve(behavior.samples, behavior.samplesFixed);
             instances.reserve(behavior.instances);
-            fn_8014E078(speakers);
+            PlatformSetMSS__F13SPEAKERCONFIG(speakers);
         }
     }
 }
@@ -190,7 +190,7 @@ AudioDriver::~AudioDriver() {
     if (DriverPointer) {
         PurgeAudioDriver(false);
         fn_8014C984(0);
-        fn_8014D410(0);
+        PlatformAbortSound__FPv(0);
         if (fileName) GameRelease(fileName);
         if (cache) GameRelease(cache);
         DriverPointer = 0;
@@ -451,8 +451,8 @@ int AudioDriver::DiskInterface() {
                     }
                     break;
                 case ITEM_FIND_STREAM_SEEK_SET:
-                    if (fn_8014D7B8(instance, reply.data, reply.size)) {
-                        fn_8014D820(instance);
+                    if (PlatformFindStreamSeekSet__FP13AudioInstancePvi(instance, reply.data, reply.size)) {
+                        PlatformSetStreamReadFlags__FP13AudioInstance(instance);
                         object->state = ITEM_LOADED;
                         instance->PostLoadOperations(false);
                     }
@@ -496,7 +496,7 @@ int AudioDriver::DiskInterface() {
                         if (info->flags & ITEM_HAS_VARIANCE) headerSize += VARIANCE_SIZE;
                         size = headerSize;
                         if (readMode == READ_BLOCKING) {
-                            fn_8014D598(object->file, &reply, size, offset, 0);
+                            PlatformSyncReadFileBlock__FPvP16AAAIOP_ReadReplyUiUiUi(object->file, &reply, size, offset, 0);
                             bBlockingRead = 1;
                         } else {
                             PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(object->id, lbl_80272884, object, &reply,
@@ -582,7 +582,7 @@ int AudioDriver::DiskInterface() {
                         offset = object->fileOffset;
                         SetReadSize(&size, object->header.size - object->loadedSize);
                         if (readMode == READ_BLOCKING) {
-                            fn_8014D598(object->file, &reply, size, offset, 0);
+                            PlatformSyncReadFileBlock__FPvP16AAAIOP_ReadReplyUiUiUi(object->file, &reply, size, offset, 0);
                             bBlockingRead = 1;
                         } else {
                             PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(object->header.linkedID, lbl_8027288C, object,
@@ -600,7 +600,7 @@ int AudioDriver::DiskInterface() {
                         offset = object->fileOffset;
                         SetReadSize(&size, object->header.size - object->loadedSize);
                         if (readMode == READ_BLOCKING) {
-                            fn_8014D598(object->file, &reply, size, offset, 0);
+                            PlatformSyncReadFileBlock__FPvP16AAAIOP_ReadReplyUiUiUi(object->file, &reply, size, offset, 0);
                             bBlockingRead = 1;
                         } else {
                             PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(object->header.linkedID, lbl_8027288C, object,
@@ -618,7 +618,7 @@ int AudioDriver::DiskInterface() {
                         offset = object->fileOffset;
                         SetReadSize(&size, object->header.size - object->loadedSize);
                         if (readMode == READ_BLOCKING) {
-                            fn_8014D598(object->file, &reply, size, offset, 0);
+                            PlatformSyncReadFileBlock__FPvP16AAAIOP_ReadReplyUiUiUi(object->file, &reply, size, offset, 0);
                             bBlockingRead = 1;
                         } else {
                             PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(object->header.linkedID, lbl_8027288C, object,
@@ -638,7 +638,7 @@ int AudioDriver::DiskInterface() {
                             bBlockingRead = 1;
                         else
                             bBlockingRead = 0;
-                        fn_8014D7B4(object->file, object, &reply, target);
+                        PlatformData0ToSoundMem__FPvP10ItemObjectP16AAAIOP_ReadReplyUi(object->file, object, &reply, target);
                         diskState = DISK_STATE_2;
                     } else {
                         object->state = ITEM_LOADED;
@@ -650,7 +650,7 @@ int AudioDriver::DiskInterface() {
                         offset = object->fileOffset;
                         SetReadSize(&size, object->Info()->size - object->loadedSize);
                         if (readMode == READ_BLOCKING) {
-                            fn_8014D598(object->file, &reply, size, offset, 0);
+                            PlatformSyncReadFileBlock__FPvP16AAAIOP_ReadReplyUiUiUi(object->file, &reply, size, offset, 0);
                             bBlockingRead = 1;
                         } else {
                             if (object->Info()->type == ITEM_SAMPLE || object->Info()->type == ITEM_STREAM)
@@ -673,7 +673,7 @@ int AudioDriver::DiskInterface() {
                         offset = object->fileOffset;
                         SetReadSize(&size, object->header.size - object->loadedSize);
                         if (readMode == READ_BLOCKING) {
-                            fn_8014D598(object->file, &reply, size, offset, 0);
+                            PlatformSyncReadFileBlock__FPvP16AAAIOP_ReadReplyUiUiUi(object->file, &reply, size, offset, 0);
                             bBlockingRead = 1;
                         } else {
                             PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(object->header.linkedID, lbl_8027288C, object,
@@ -689,7 +689,7 @@ int AudioDriver::DiskInterface() {
                 case ITEM_LOADED:
                 case ITEM_NOT_LOADED:
                     if (instance && PlatformGetStreamStatus__FP13AudioInstance(instance) == 12) {
-                        fn_8014D83C(instance, reinterpret_cast<int*>(&offset), reinterpret_cast<int*>(&size));
+                        PlatformGetStreamReadParms__FP13AudioInstancePUiPUi(instance, reinterpret_cast<int*>(&offset), reinterpret_cast<int*>(&size));
                         PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(object->header.linkedID, lbl_8027288C, object,
                                                                                                &reply, size, offset, 0);
                         requestedSize = size;
@@ -709,7 +709,7 @@ int AudioDriver::DiskInterface() {
                 break;
             case DISK_READING:
                 done = false;
-                if (fn_8014D714(object->file, &reply, 1)) {
+                if (PlatformBufferReady__FPvP16AAAIOP_ReadReplyb(object->file, &reply, 1)) {
                     bBlockingRead = 1;
                     done = true;
                     diskState = DISK_DONE;
@@ -717,7 +717,7 @@ int AudioDriver::DiskInterface() {
                 break;
             case DISK_STATE_2:
                 done = false;
-                if (fn_8014D714(object->file, &reply, 0)) {
+                if (PlatformBufferReady__FPvP16AAAIOP_ReadReplyb(object->file, &reply, 0)) {
                     bBlockingRead = 1;
                     done = true;
                     diskState = DISK_DONE;
@@ -1079,7 +1079,7 @@ int AudioDriver::InitializePS2Treefile(char*) { return AUDIO_NOT_SUPPORTED; }
 int AudioDriver::SpeakerConfig(int configuration, bool headphones) {
     if (configuration != speakers) {
         SetSpeakers(configuration);
-        fn_8014E078(configuration);
+        PlatformSetMSS__F13SPEAKERCONFIG(configuration);
     }
     PlatformSetHeadPhoneState__Fb(headphones);
     return AUDIO_OK;

@@ -14,10 +14,10 @@ extern "C" {
 void WorldPosition__6CActorCFRC7vector3(vector3* result, const CActor*, const vector3& position);
 void Reduce__19CActorList_6CActor_Fv(void*);
 unsigned int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*);
-void fn_801CF8A4(CCreature*, CGenerator*);
-int fn_802557C0(void* list, CActor*);
-void fn_80255644(void* list, CActor*);
-void fn_80255538(void* list, CActor*);
+void SetGenerator__9CCreatureFP10CGenerator(CCreature*, CGenerator*);
+int Has__19CActorList_6CActor_FPC6CActor(void* list, CActor*);
+void Erase__19CActorList_6CActor_FPC6CActor(void* list, CActor*);
+void Add__19CActorList_6CActor_FP6CActor(void* list, CActor*);
 extern const char* m_EmptyData__Q25x_std6string;
 // The method table that the compiler makes in this file. The maker has the constructor written out: a constructor in the class leaves a copy of
 // itself here, which the original linker removed.
@@ -143,7 +143,7 @@ int CGenerator::Generate() {
         CActor* spawned = SpawnActor(emptyText802869B0, set->m_className, 0, &direction);
         if (spawned != 0) {
             if (set->m_maximumAlive > 0) {
-                fn_80255538(set->m_actors, spawned);
+                Add__19CActorList_6CActor_FP6CActor(set->m_actors, spawned);
                 set->m_madeCount += 1;
             }
             if (IsKindOf<&m_dynamic_cast_info__9CCreature>(spawned))
@@ -154,7 +154,7 @@ int CGenerator::Generate() {
         CCreature* creature = static_cast<CCreature*>(spawned);
         if (creature) {
             creature->SetNumberOfReincarnationsLeft(0);
-            fn_801CF8A4(creature, this);
+            SetGenerator__9CCreatureFP10CGenerator(creature, this);
         }
     }
 done:
@@ -252,8 +252,8 @@ CActor* CGenerator::Make(const char* name, const char* className, const char* ge
 // 0x801E4D70
 void CGenerator::ReplaceRecords(CActor* from, CActor* to) {
     void* actors = m_set.m_actors;
-    if (fn_802557C0(actors, from) != 0) {
-        fn_80255644(actors, from);
-        fn_80255538(actors, to);
+    if (Has__19CActorList_6CActor_FPC6CActor(actors, from) != 0) {
+        Erase__19CActorList_6CActor_FPC6CActor(actors, from);
+        Add__19CActorList_6CActor_FP6CActor(actors, to);
     }
 }

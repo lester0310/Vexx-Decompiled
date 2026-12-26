@@ -409,7 +409,7 @@ static inline void Expire(CCountdownDisplay* display, const char* message) {
 }
 
 // 0x801E7E7C (376 bytes)
-void CCountdownDisplay::fn_801E7E7C(float time) {
+void CCountdownDisplay::SetTimer(float time) {
     bool countsDown = m_rate > 0.0f;
     m_time = time;
     if (countsDown) {

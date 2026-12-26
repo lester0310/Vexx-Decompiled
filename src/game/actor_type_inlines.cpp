@@ -60,7 +60,7 @@ void fn_8023FE54(PointerVector* self, int flags) {
 
 extern "C" {
 // 0x8023FEF0 (156 bytes)
-void fn_8023FEF0(PointerVector* self, int flags) {
+void __dt__Q25x_std48vector_PC6CLevel_Q25x_std20allocator_PC6CLevel__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -120,7 +120,7 @@ template <> void x_std::vector<CActorTypeInfo::CTransition*, x_std::allocator<CA
 
 extern "C" {
 // 0x80240CE4 (1424 bytes)
-void fn_80240CE4(StringRecords* self, unsigned int index, unsigned int count, const StringRecord& value) {
+void insert__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__FUiUiRCQ314CActorTypeInfo11CTransition8CBlendTo(StringRecords* self, unsigned int index, unsigned int count, const StringRecord& value) {
     self->insert(index, count, value);
 }
 }
@@ -275,7 +275,7 @@ void resize__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std
     if (count == 0)
         fn_8023FD28(reinterpret_cast<Vector28*>(self), 0, length);
     else if (count > length)
-        fn_80240CE4(self, length, count - length, value);
+        insert__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__FUiUiRCQ314CActorTypeInfo11CTransition8CBlendTo(self, length, count - length, value);
     else if (count < length)
         fn_8023FD28(reinterpret_cast<Vector28*>(self), count, length - count);
 }

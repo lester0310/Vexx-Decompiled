@@ -138,7 +138,7 @@ int CMemoryUnitManager_BeginCommand(CMemoryUnitManagerData*, int);
 int UpdateState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int TestLoadedData__18CMemoryUnitManagerFPv(CMemoryUnitManagerData*, const void*);
 void BuildChecksum__18CMemoryUnitManagerFP14ChecksumHeaderPUci(CMemoryUnitManagerData*, SaveHeader*, const void*, int);
-int fn_80085ED8(CMemoryUnitManagerData*, const SaveHeader*, const void*, int);
+int TestChecksum__18CMemoryUnitManagerFP14ChecksumHeaderPUci(CMemoryUnitManagerData*, const SaveHeader*, const void*, int);
 }
 
 static inline void InitSaveRequest(SaveRequest* r) {
@@ -786,7 +786,7 @@ int TestLoadedData__18CMemoryUnitManagerFPv(CMemoryUnitManagerData* self, const 
     x_memcpy_pointer(&hdr, buf, sizeof(SaveHeader));
     int ok = 0;
     if (hdr.dataSize == self->userDataSize)
-        ok = fn_80085ED8(self, &hdr, static_cast<const unsigned char*>(buf) + sizeof(SaveHeader), hdr.dataSize);
+        ok = TestChecksum__18CMemoryUnitManagerFP14ChecksumHeaderPUci(self, &hdr, static_cast<const unsigned char*>(buf) + sizeof(SaveHeader), hdr.dataSize);
     int ret = 0;
     if (ok != 0) ret = 1;
     return ret;
@@ -796,7 +796,7 @@ void BuildChecksum__18CMemoryUnitManagerFP14ChecksumHeaderPUci(CMemoryUnitManage
     ComputeChecksumInline(hdr, data, size);
 }
 
-int fn_80085ED8(CMemoryUnitManagerData* self, const SaveHeader* hdr, const void* data, int size) {
+int TestChecksum__18CMemoryUnitManagerFP14ChecksumHeaderPUci(CMemoryUnitManagerData* self, const SaveHeader* hdr, const void* data, int size) {
     SaveHeader localHdr;
     ComputeChecksumInline(&localHdr, data, size);
     return (localHdr.checksum == hdr->checksum);

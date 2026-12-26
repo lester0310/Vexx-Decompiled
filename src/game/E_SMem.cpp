@@ -49,7 +49,7 @@ char* s_BufferPoint;         // end of the active buffer
 char* _s_StackTop;
 
 extern "C" {
-void* fn_801386E4(unsigned int size, const char* file, int line);  // operator new[]
+void* x_fn_malloc__FiPCci(unsigned int size, const char* file, int line);  // operator new[]
 void x_free__FPv(void* memory);                              // operator delete[]
 void ENG_WaitForGraphicsSynch();
 }
@@ -64,7 +64,7 @@ void InitializeSection() {
     StatSMemBufferUsed.Set(0.0f);
 }
 
-static inline char* allocate(int size) { return static_cast<char*>(fn_801386E4(size, "", 0)); }
+static inline char* allocate(int size) { return static_cast<char*>(x_fn_malloc__FiPCci(size, "", 0)); }
 
 void* SMEM_StackAlloc(int size) {
     size = (size + 31) & ~31;

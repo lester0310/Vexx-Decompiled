@@ -19,7 +19,7 @@ extern float lbl_80287204, lbl_80287208;
 extern float lbl_8028720C, lbl_80287210;
 extern float lbl_80287214, lbl_80287218, lbl_8028721C, lbl_80287220;
 extern const float lbl_80287238, lbl_8028723C, lbl_80287240, lbl_80287244, lbl_80287248;
-int fn_801555B4(CGame*);
+int PauseScreenActive__11CJinxedGameFv(CGame*);
 void VRAM_SetWrapMode__Fii(int, int);
 void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float);
 }
@@ -127,7 +127,7 @@ void CDialogBackground::Update(float time) {
 
 // 0x801E6B1C
 void CDialogBackground::Render() {
-    if (!fn_801555B4(_g_JinxedGame)) {
+    if (!PauseScreenActive__11CJinxedGameFv(_g_JinxedGame)) {
         CActor::Render();
         float x0 = m_startX, x1 = m_endX;
         float x = x0 + (lbl_80287244 - x_cos__Ff(m_blend * lbl_80287240)) * lbl_80287248 * (x1 - x0);

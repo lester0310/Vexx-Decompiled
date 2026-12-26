@@ -151,7 +151,7 @@ void SetUseRotation__9CPathNodeFi(Argument0_fn_80079BD8*, int);
 void SetScale__9CPathNodeFfff(Argument0_fn_800796C4*, float, float, float);
 void SetUseScale__9CPathNodeFi(Argument0_fn_80079BFC*, int);
 void SetArrivalRadius__9CPathNodeFf(Argument0_fn_80079C04*, float);
-void fn_8007A4B0(struct PerformanceGroups*);
+void Clear__18CPerformanceGroupsFv(struct PerformanceGroups*);
 void __dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(int, int);
 }
 
@@ -513,7 +513,7 @@ void StartPlaying__12CPerformanceFR6CLevel(Performance*, void*);
 int Update__12CPerformanceFf(Performance*, float);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 void Trigger__26CPerformanceEndedLinkCauseFR17CPerformanceGroupR6CActor(PerformanceGroup*, void* actor);
-int* fn_8023070C(Items<int>*, int*);
+int* erase__Q25x_std32vector_i_Q25x_std12allocator_i__FPi(Items<int>*, int*);
 int* fn_802306B0(int*, int*, const int&);
 void push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(Items<int>*, const int&);
 void fn_802305F8(Items<Performance*>*, const Empty&);

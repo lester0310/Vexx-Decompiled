@@ -59,7 +59,7 @@ int x_strcmp__FPCcT0(const char*, const char*);
 void Update__13CSoundManagerFP5CGameP6CLevel(void*, void*, void*);
 }
 extern "C" {
-char** fn_80222A28(void*, char**);
+char** erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(void*, char**);
 void DeleteLevel__5CGameFP6CLevel(void*, void*, int, int, int);
 }
 extern "C" {
@@ -186,7 +186,7 @@ void CreatePredefinedCause__10CLinkCauseFPCc(void*);
 void CreatePredefinedEvent__10CLinkEventFPCc(void*);
 void CreatePredefinedConditional__16CLinkConditionalFPCc(void*);
 void fn_80050268(void*, int);
-void fn_802222A4(void*);
+void clear__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(void*);
 }
 
 class CGame {
@@ -312,7 +312,7 @@ extern const float lbl_802592A4, lbl_802592A8;
 void __ct__4viewFv(void*);
 void SetZLimits__4viewff(void*, float, float);
 void SetViewport__4viewiiii(void*, int, int, int, int);
-void fn_80159AB4();
+void BeginGameAllocators__Fv();
 void platform_system_install();
 void Install__13CInputManagerFv();
 void platform_profiler_install();
@@ -331,7 +331,7 @@ void fn_8013882C();
 void fn_800AD6B8(void*, void (*)(), void (*)());
 void fn_800AD6B4(void*, int, int);
 void Update__13CInputManagerFv();
-void fn_80201F9C();
+void Update__7CSystemFv();
 void DoUpdate__5CGameFv(char*);
 void fn_800AD6B0(void*, int, int, int, int, int);
 void Render__5CFontFPC6CLeveli(void*, int);
@@ -343,7 +343,7 @@ void platform_post_remove();
 void Remove__5CFontFv();
 void platform_profiler_remove();
 void Remove__13CInputManagerFv();
-void fn_80201F40();
+void Remove__7CSystemFv();
 void Remove__21CResourceCacheManagerFv();
 void fn_800AA330();
 void fn_800ABD10();
@@ -363,7 +363,7 @@ int QuagMain__FiPPc(int, char**) {
     ENG_GetResolution__FRiRi(width, height);
     SetZLimits__4viewff(view, lbl_802592A4, lbl_802592A8);
     SetViewport__4viewiiii(view, 0, 0, width, height);
-    fn_80159AB4();
+    BeginGameAllocators__Fv();
     platform_system_install();
     Install__13CInputManagerFv();
     platform_profiler_install();
@@ -386,7 +386,7 @@ int QuagMain__FiPPc(int, char**) {
     fn_800AD6B4(lbl_803038D8, 1, 0);
     while (!lbl_802A4A10) {
         Update__13CInputManagerFv();
-        fn_80201F9C();
+        Update__7CSystemFv();
         DoUpdate__5CGameFv(_g_Game);
         fn_800AD6B4(lbl_803038D8, 1, 0);
         ENG_BeginRenderMode__Fv();
@@ -412,7 +412,7 @@ int QuagMain__FiPPc(int, char**) {
     Remove__5CFontFv();
     platform_profiler_remove();
     Remove__13CInputManagerFv();
-    fn_80201F40();
+    Remove__7CSystemFv();
     Remove__21CResourceCacheManagerFv();
     fn_800AA330();
     fn_800ABD10();
@@ -487,7 +487,7 @@ LevelCreationInfo* __ct__Q25CGame18CLevelCreationInfoFv(LevelCreationInfo*);
 void reserve__Q25x_std6stringFUi(void*, unsigned);
 void reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(void*, int);
 void reserve__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FUi(void*, int);
-void fn_80222684(void*, int);
+void reserve__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FUi(void*, int);
 extern const unsigned lbl_802593A0;
 extern const float lbl_802593A4, lbl_802593A8;
 // Frees the current resource and takes ownership of the new one.
@@ -580,7 +580,7 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(self->active, 10);
     reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(self->pending, 10);
     reserve__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FUi(self->names, 10);
-    fn_80222684(self->listeners, 10);
+    reserve__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FUi(self->listeners, 10);
     reserve__Q25x_std6stringFUi(&self->message, 100);
     return self;
 }
@@ -796,7 +796,7 @@ inline char* removePending(RecoveryGamePending* self, const char* name) {
     while (!found && it < self->levels()->end) {
         char* level = *it;
         if (!x_strcmp__FPCcT0(((LevelLayout*)level)->filename, name)) {
-            it = fn_80222A28(self->levels(), it);
+            it = erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(self->levels(), it);
             found = level;
         } else ++it;
     }
@@ -829,7 +829,7 @@ char* PushLevel__5CGameFRCQ25CGame18CLevelCreationInfo(char* self, const LevelCr
             push = 0;
             char** it = fn_80222ABC(active->begin, active->end, &level);
             if (it != active->end) {
-                fn_80222A28(active, it);
+                erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(active, it);
                 push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(active, &level);
                 if (info->rendered) platform_level_set_rendered(level, 1);
             }
@@ -1088,7 +1088,7 @@ void MovePendingLevelsToStandby__5CGameFv(RecoveryGameLevels* self) {
         char* level = *it;
         if (level[850]) {
             platform_level_standby(level, 0);
-            it = fn_80222A28(self->levels(), it);
+            it = erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(self->levels(), it);
             push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(((RecoveryGamePending*)self)->levels(), &level);
             fn_80050484(level);
             if ((Flags__6CLevelCFv(level) & 2) &&
@@ -1112,7 +1112,7 @@ void RemoveDeadLevels__5CGameFv(RecoveryGameLevels* self) {
         char** it = self->levels()->begin + i;
         char* level = *it;
         if (level[849]) {
-            fn_80222A28(self->levels(), it);
+            erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(self->levels(), it);
             DeleteLevel__5CGameFP6CLevel(self, level, 1, 1, 1);
             GameLayout::Timer empty = {0, 0};
             ((GameLayout*)self)->timer = empty;
@@ -1123,7 +1123,7 @@ void RemoveDeadLevels__5CGameFv(RecoveryGameLevels* self) {
         char** it = game->levels()->begin + i;
         char* level = *it;
         if (level[849]) {
-            fn_80222A28(game->levels(), it);
+            erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(game->levels(), it);
             DeleteLevel__5CGameFP6CLevel(self, level, 1, 1, 0);
         }
     }
@@ -1160,19 +1160,19 @@ inline void releaseLevel(void* game, void* object, int materials, int flush, int
     }
     if (sound) CleanupAfterLevelDeletion__13CSoundManagerFv(((GameLayout*)self)->sound);
 }
-void fn_80051134(void*);
+void CleanUp__6CLevelFv(void*);
 int IsEmpty__6CLevelCFv(void*);
 void RemoveEmptyLevels__5CGameFv(RecoveryGameLevels* self) {
     for (int i = self->levels()->size() - 1; i >= 0; --i) {
         char* level = self->levels()->at(i);
-        fn_80051134(level);
+        CleanUp__6CLevelFv(level);
         if (IsEmpty__6CLevelCFv(level)) {
             int state = ((LevelLayout*)level)->state;
             int ready = 0;
             if (!state) ready = 1;
             else if (state == 11) ready = 1;
             if (ready) {
-                fn_80222A28(self->levels(), self->levels()->begin + i);
+                erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(self->levels(), self->levels()->begin + i);
                 releaseLevel(self, level, 1, 1, 0);
                 GameLayout::Timer empty = {0, 0};
                 ((GameLayout*)self)->timer = empty;
@@ -1268,7 +1268,7 @@ void Update__5CGameFf(char* self, float delta) {
 
 extern "C" {
 // 0x80041BB0 (548 bytes): DoUpdate__5CGameFv
-long long fn_8013ACB8();
+long long x_GetTimerTicks__Fv();
 extern double g_sOneOverTimerTicksPerSecond;
 extern void* g_pStreamingVideoManager;
 extern void (*_STDIO_Synchronize)();
@@ -1286,7 +1286,7 @@ void DoUpdate__5CGameFv(char* self) {
     struct Tick { short offset, pad; float (*call)(void*, float); };
     struct Change { short offset, pad; void (*call)(void*, int, int); };
     int previous = *(int*)((GameLayout*)self)->input;
-    long long now = fn_8013ACB8();
+    long long now = x_GetTimerTicks__Fv();
     long long elapsed = frame->last ? now - frame->last : 0;
     float seconds = elapsed * g_sOneOverTimerTicksPerSecond;
     float minimum = 0.0f;
@@ -1603,12 +1603,12 @@ void* FindStandbyLevelByFileName__5CGameCFPCc(RecoveryGamePending* self, const c
 
 extern "C" {
 // 0x80042BDC (220 bytes): DeleteStandbyLevels__5CGameFUiUi
-int DeleteStandbyLevels__5CGameFUiUi(RecoveryGamePending* self, int mask1, int mask2) { int found=0; char** it=self->levels()->begin; while (it<self->levels()->end) { char* level=*it; bool matches=(!mask1 || (((LevelLayout*)level)->flags&mask1)) && (!mask2 || (((LevelLayout*)level)->flags2&mask2)); if (matches) { it=fn_80222A28(self->levels(),it); found=1; DeleteLevel__5CGameFP6CLevel(self,level,1,1,0); } else ++it; } return found; }
+int DeleteStandbyLevels__5CGameFUiUi(RecoveryGamePending* self, int mask1, int mask2) { int found=0; char** it=self->levels()->begin; while (it<self->levels()->end) { char* level=*it; bool matches=(!mask1 || (((LevelLayout*)level)->flags&mask1)) && (!mask2 || (((LevelLayout*)level)->flags2&mask2)); if (matches) { it=erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(self->levels(),it); found=1; DeleteLevel__5CGameFP6CLevel(self,level,1,1,0); } else ++it; } return found; }
 }
 
 extern "C" {
 // 0x80042CB8 (172 bytes): DeleteStandbyLevel__5CGameFPCc
-int DeleteStandbyLevel__5CGameFPCc(RecoveryGamePending* self, const char* name) { int found=0; RecoveryLevelArray* v=self->levels(); char** it=v->begin; while (!found && it<self->levels()->end) { char* level=*it; if (x_strcmp__FPCcT0(((LevelLayout*)level)->filename,name)==0) { it=fn_80222A28(self->levels(),it); found=1; DeleteLevel__5CGameFP6CLevel(self,level,1,1,0); } else ++it; } return found; }
+int DeleteStandbyLevel__5CGameFPCc(RecoveryGamePending* self, const char* name) { int found=0; RecoveryLevelArray* v=self->levels(); char** it=v->begin; while (!found && it<self->levels()->end) { char* level=*it; if (x_strcmp__FPCcT0(((LevelLayout*)level)->filename,name)==0) { it=erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(self->levels(),it); found=1; DeleteLevel__5CGameFP6CLevel(self,level,1,1,0); } else ++it; } return found; }
 }
 
 extern "C" {
@@ -2056,7 +2056,7 @@ void PushPendingLevel__5CGameFPCcii(char* self, const char* name, int a, int b) 
 
 extern "C" {
 // 0x800440C4 (36 bytes): ClearPendingLevels__5CGameFv
-void ClearPendingLevels__5CGameFv(char* p) { fn_802222A4(p + 100); }
+void ClearPendingLevels__5CGameFv(char* p) { clear__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(p + 100); }
 }
 
 // 0x800440E8 (28 bytes): CGame::HasPendingLevels

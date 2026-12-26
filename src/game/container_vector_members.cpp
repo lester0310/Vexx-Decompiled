@@ -8,7 +8,7 @@ x_std::vector<int>* __ct__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel
 x_std::vector<int>* __ct__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FRCQ25x_std34allocator_Q25CGame13CPendingLevel_(x_std::vector<int>* self) { return self->init(); }
 
 void __dt__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(x_std::vector<FlaggedName>* self, int flags) {
-    fn_802222A4(self);
+    clear__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -17,7 +17,7 @@ void __dt__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame
 x_std::vector<int>* __ct__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FRCQ25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad_(x_std::vector<int>* self) { return self->init(); }
 
 void __dt__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__Fv(x_std::vector<LinkRecord>* self, int flags) {
-    fn_80222320(self, 0, self->size());
+    erase__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FUiUi(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -31,7 +31,7 @@ void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLe
     self->append(value);
 }
 
-int* fn_80222A28(x_std::vector<int>* self, int* position) { return self->erase(position); }
+int* erase__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FPP6CLevel(x_std::vector<int>* self, int* position) { return self->erase(position); }
 
 int* fn_80222ABC(int* first, int* last, const int& value) {
     for (; first != last; ++first) {
@@ -46,7 +46,7 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b) { ret
 ActorLink* __rf__17safe_ptrCFv(const ActorLink* self) { return self->target; }
 
 LinkRecord* fn_80222B18(x_std::vector<LinkRecord>* self, LinkRecord* position) {
-    fn_80222320(self, position - self->first, 1);
+    erase__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FUiUi(self, position - self->first, 1);
     return position;
 }
 
@@ -63,9 +63,9 @@ void fn_80222C20(int* first, int* last, const int& value) {
         *first = value;
 }
 
-void fn_80222C40(x_std::list<Owned<NameObject> >* self) { self->clear(); }
+void clear__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv(x_std::list<Owned<NameObject> >* self) { self->clear(); }
 
-void fn_80222D0C(x_std::vector<ResourceEntry>* self) { self->clear(); }
+void clear__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__Fv(x_std::vector<ResourceEntry>* self) { self->clear(); }
 
 void fn_0x80222D50(x_std::vector<Item16>* self) { self->clear(); }
 
@@ -82,7 +82,7 @@ void __dt__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv(x_std::l
 ListHeader* __ct__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__FRCQ25x_std19allocator_7TF_FILE_(ListHeader* self) { return self->init(); }
 
 void __dt__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv(x_std::list<Owned<NameObject> >* self, int flags) {
-    fn_80222C40(self);
+    clear__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv(self);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
@@ -90,7 +90,7 @@ void __dt__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv(x_std::list<
 x_std::vector<int>* __ct__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FRCQ25x_std29allocator_16CLookAheadBuffer_(x_std::vector<int>* self) { return self->init(); }
 
 void __dt__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__Fv(x_std::vector<ResourceEntry>* self, int flags) {
-    fn_80222D0C(self);
+    clear__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);

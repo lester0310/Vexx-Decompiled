@@ -31,35 +31,35 @@ int PlatformGetFileHandleAndBaseOffsetByID__FiPPvPiPc(int, void**, int*, const c
 void PlatformReleaseFileHandleAsNeeded__FPv(void*);
 int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(int, const char*, ItemObject*, AAAIOP_ReadReply*, unsigned int,
                                                                           unsigned int, unsigned int);
-int fn_80148EC0(int, const char*);                                        // starts the sound hardware
+int PlatformInitializeSound__FiPv(int, const char*);                                        // starts the sound hardware
 int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance*, const void*, int);                        // PlatformGetStreamHeader
 int PlatformGetSoundMemHeader__FP10ItemObjectPvi(ItemObject*);                                         // PlatformGetSoundMemHeader
 void PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER(unsigned int, AAA_THREE_D_LISTENER*);                    // PlatformSet3DListenerParms
 int fn_8014C984(int);                                                    // PlatformStreamAllocateMemory
 char* PlatformReadFile__FPCc(const char*);                                           // PlatformReadFile
-int fn_8014D410(int);
-void fn_8014D598(void*, AAAIOP_ReadReply*, unsigned int, unsigned int, int);  // a blocking read
-int fn_8014D714(void*, AAAIOP_ReadReply*, int);                           // is the read done?
+int PlatformAbortSound__FPv(int);
+void PlatformSyncReadFileBlock__FPvP16AAAIOP_ReadReplyUiUiUi(void*, AAAIOP_ReadReply*, unsigned int, unsigned int, int);  // a blocking read
+int PlatformBufferReady__FPvP16AAAIOP_ReadReplyb(void*, AAAIOP_ReadReply*, int);                           // is the read done?
 int PlatformIsThereHWRoom__FP13AudioInstance(AudioInstance*);
 int fn_8014D7AC(ItemObject*, const void*, int);
-void fn_8014D7B4(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short);
-int fn_8014D7B8(AudioInstance*, const void*, int);
-void fn_8014D820(AudioInstance*);
-void fn_8014D83C(AudioInstance*, int*, int*);
+void PlatformData0ToSoundMem__FPvP10ItemObjectP16AAAIOP_ReadReplyUi(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short);
+int PlatformFindStreamSeekSet__FP13AudioInstancePvi(AudioInstance*, const void*, int);
+void PlatformSetStreamReadFlags__FP13AudioInstance(AudioInstance*);
+void PlatformGetStreamReadParms__FP13AudioInstancePUiPUi(AudioInstance*, int*, int*);
 int PlatformLoadStreamBuffer__FP13AudioInstancePvi(AudioInstance*, const void*, int);                        // PlatformLoadStreamBuffer
 int PlatformGetStreamStatus__FP13AudioInstance(AudioInstance*);                                          // PlatformGetStreamStatus
 void PlatformSetStreamStatus__FP13AudioInstance18INSTANCELOADSTATUS(AudioInstance*, int);                                    // PlatformSetStreamStatus
-void fn_8014DB48();
+void PlatformInitializeRandomizer__Fv();
 void MyExtractPath__FPCUcPUc(const char*, char*);                                     // MyExtractPath
 int PlatformResolveHWInterface__FP10ItemObject(ItemObject*);                                             // PlatformResolveHWInterface
-void fn_8014E078(int);                                                    // sets the speaker configuration
+void PlatformSetMSS__F13SPEAKERCONFIG(int);                                                    // sets the speaker configuration
 
 char* x_strcpy__FPcPCc(char*, const char*);
 unsigned int x_strlen__FPCc(const char*);
 int x_strncmp__FPCcT0i(const char*, const char*, int);
 char* x_strupr__FPc(char*);
 int x_memcmp__FPCvT0i(const void*, const void*, int);
-void* fn_801386E4(unsigned int size, const char* file, int line);  // memory allocation
+void* x_fn_malloc__FiPCci(unsigned int size, const char* file, int line);  // memory allocation
 void x_free__FPv(void*);                                     // memory release
 void* x_memset__FPvii(void*, int, int);
 void* x_memcpy_pointer(void*, const void*, int);

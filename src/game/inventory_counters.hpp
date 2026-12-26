@@ -17,11 +17,11 @@ public:
     virtual ~CInventoryCounter();        // 1
     virtual void Update(float time);     // 2
     virtual void Render();               // 3: Render__17CInventoryCounterFv
-    virtual void fn_8015CDF4(int isNow); // 8: hides the counter
-    virtual void fn_8015CE28();          // 9
+    virtual void Dismiss(int isNow); // 8: hides the counter
+    virtual void LockOn();          // 9
     virtual int ValueToShow() = 0;       // 10
 
-    void fn_8015C890(const char* text, const CCamera* camera, float scaleX, float scaleY, float x, float y, float alpha);  // draws a number
+    void RenderCounterValueAsText(const char* text, const CCamera* camera, float scaleX, float scaleY, float x, float y, float alpha);  // draws a number
 
     int m_value;             // 80
     vector2 m_hiddenPlace;   // 84
@@ -35,7 +35,7 @@ public:
     float m_changeTime;      // 124: 0 to 1, a new number flies in
     float m_digitWidth;      // 128
     float m_timeToHide;      // 132: the counter is away while it is above 0
-    int unknown136;          // 136: 1 after fn_8015CE28
+    int unknown136;          // 136: 1 after LockOn
 };
 
 class CShardCounter : public CInventoryCounter {

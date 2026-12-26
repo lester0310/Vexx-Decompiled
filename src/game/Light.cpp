@@ -144,7 +144,7 @@ void* __nw__FUi(unsigned);
 void __builtin_delete(void*);
 int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
-void fn_800DDCA0(Light*);
+void Initialize__6CLightFv(Light*);
 extern const char __vt__6CLight[];
 }
 class CLightManager {
@@ -171,7 +171,7 @@ extern const char lbl_80268848[] = "Filename not saved in release builds.";
 extern const char lbl_80268870[] = "";
 
 extern "C" {
-void fn_800DDCA0(Light* self) {
+void Initialize__6CLightFv(Light* self) {
     unsigned none = 0;
     float black = none;
     self->color.set(black, black, black);
@@ -747,7 +747,7 @@ extern "C" {
 Light* __ct__6CLightFPCcPCcPCc(Light* self, const char* name, const char* type, const char* tag) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, tag);
     self->methods = __vt__6CLight;
-    fn_800DDCA0(self);
+    Initialize__6CLightFv(self);
     return self;
 }
 
@@ -760,7 +760,7 @@ inline Light* createLight(const char* name, const char* type, const char* tag) {
     Light* light = (Light*)__nw__FUi(sizeof(Light));
     __ct__6CActorFPCcPCcPCc_800BA2D4(light, name, type, tag);
     light->methods = __vt__6CLight;
-    fn_800DDCA0(light);
+    Initialize__6CLightFv(light);
     return light;
 }
 

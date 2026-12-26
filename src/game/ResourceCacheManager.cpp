@@ -374,7 +374,7 @@ int FreeUnreferencedAnimationResourcesUntilDone__21CResourceCacheManagerFUiUi(CR
     return 0;
 }
 
-void fn_800ACD74(const char* path, char* name) { CleanFileName__16CTreeFileManagerFPCcPc(path, name); }
+void ResourceSystem_CleanFileName__FPCcPc(const char* path, char* name) { CleanFileName__16CTreeFileManagerFPCcPc(path, name); }
 
 // Index of the entry with this name, or -1.
 int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(const char* path, const ResourceTable* table) {

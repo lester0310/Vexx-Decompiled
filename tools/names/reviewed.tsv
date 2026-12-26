@@ -372,3 +372,5 @@
 0x80086590	the PS2 build names the method; the PS2 types of its arguments do not exist here
 0x800865CC	the PS2 build names the method; the PS2 types of its arguments do not exist here
 0x801388B4	corrected: the name __nwa__FUiPCci belongs to 0x8013890C, which takes a text and a number; this one only takes a size
+0x80255000	corrected: only CBlastBug uses it; the Erase of CCreature is 0x802551F8
+0x800A589C	Particle.cpp already calls this function by this name; it is the only one in the PS2 build with it

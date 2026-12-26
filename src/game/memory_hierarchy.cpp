@@ -49,7 +49,7 @@ public:
 struct AgeHeap;
 extern "C" {
 void __builtin_delete(void*);
-void* fn_80138710(unsigned int size, const char* file, int line);
+void* x_fn_malloc_top__FiPCci(unsigned int size, const char* file, int line);
 void fn_8023B72C(AgeHeap* self, const AgePair& value);
 void fn_8023B71C(AgeHeap* self);
 void* fn_8023B6F4(AgeHeap* self, const x_std::allocator& alloc);
@@ -274,7 +274,7 @@ int fn_800AB53C(CMemoryHierarchy* self) {
 
 // 0x800AB5F0 (256 bytes): AllocateMemory
 void* fn_800AB5F0(CMemoryHierarchy* self, unsigned int size, const char* name, int line) {
-    void* handle = fn_80138710(size, emptyText802664EC, 0);
+    void* handle = x_fn_malloc_top__FiPCci(size, emptyText802664EC, 0);
     self->mainUsed += size;
     int index = self->heap->size();
     MemoryBlock* block = new MemoryBlock(MemoryBlockInfo(1, handle, size, index, name, line));
@@ -333,7 +333,7 @@ int fn_800AB820(CMemoryHierarchy* self, MemoryBlock* keep, int force) {
 
 // 0x800AB940 (260 bytes): bring a block back to main memory
 void fn_800AB940(CMemoryHierarchy* self, MemoryBlock* block) {
-    void* handle = fn_80138710(block->size, emptyText802664EC, 0);
+    void* handle = x_fn_malloc_top__FiPCci(block->size, emptyText802664EC, 0);
     void* to = self->main->LookUp(handle);
     void* from = self->aux->LookUp(block->handle);
     self->aux->CopyOut(to, from, block->size);

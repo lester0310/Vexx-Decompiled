@@ -11,7 +11,7 @@ extern void safe_safe_ptr_actor_dtor(void*, int);
 }
 
 extern "C" {
-void fn_802491D0(CEffectItemList*);  // clear
+void clear__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(CEffectItemList*);  // clear
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_8026F698[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_8026F6C4[] = "OS HALTED in DebugHalt()\n";
@@ -289,7 +289,7 @@ extern "C" const char lbl_8026F718[] = "Blocking on an async load for CRC=%x.\n"
 // 0x8012AE64 (120 bytes)
 void CEffect::Clear() {
     itemCount = 0;
-    fn_802491D0(&items);
+    clear__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(&items);
     name = x_std::string();
     cullRadius = 0.0f;
 }

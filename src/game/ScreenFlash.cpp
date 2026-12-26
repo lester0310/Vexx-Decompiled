@@ -222,7 +222,7 @@ void Initialize__12CScreenFlashFffffffff(ScreenFlash*, float, float, float, floa
 extern const char lbl_802ADCE8[], __vt__17CCommonSelectMenu[];
 const MatrixData* Refresh__6CActorCFv(void*);
 void DRAW_SetMode__FUi(int);
-void fn_80013184(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);
+void DRAW_Rectangle__Ffffff5color5color5color5color(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);
 }
 struct ActorMethodsAt608 {
     char field0[608];
@@ -247,8 +247,8 @@ inline void Actor::refreshMatrix() {
 inline float distanceBetween(const Vector3& a, const Vector3& b) { Vector3 away(a.x - b.x, a.y - b.y, a.z - b.z); return away.x * away.x + away.y * away.y + away.z * away.z; }
 extern "C" {
 
-// 0x800EC998 fn_800EC998
-void fn_800EC998(ScreenFlash* self, float seconds) {
+// 0x800EC998 Update__12CScreenFlashFf
+void Update__12CScreenFlashFf(ScreenFlash* self, float seconds) {
     if (self->phase) {
         self->elapsed += seconds;
         switch (self->phase) {
@@ -274,8 +274,8 @@ void fn_800EC998(ScreenFlash* self, float seconds) {
     }
 }
 
-// 0x800ECABC fn_800ECABC
-void fn_800ECABC(ScreenFlash* self) {
+// 0x800ECABC Render__12CScreenFlashFv
+void Render__12CScreenFlashFv(ScreenFlash* self) {
     ActorCamera* camera = ((Actor*)self)->level->camera;
     if ((camera || !self->camera) && self->phase && (!self->camera || camera == self->camera)) {
         float level = self->level;
@@ -305,7 +305,7 @@ void fn_800ECABC(ScreenFlash* self) {
         float depth = 0.0f;
         ((DrawMethods*)_g_pMaterialManager)->begin(((DrawManager*)_g_pMaterialManager)->state, depth, 0, 0);
         DRAW_SetMode__FUi(0x05553533);
-        fn_80013184(color, color, color, color, left, top, depth, width, height);
+        DRAW_Rectangle__Ffffff5color5color5color5color(color, color, color, color, left, top, depth, width, height);
         DRAW_SetMode__FUi(0x05335335);
     }
 }

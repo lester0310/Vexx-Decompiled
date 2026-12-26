@@ -6,8 +6,8 @@
 
 extern "C" {
 // quad_renderer.cpp: before and after the simple particles. Both are empty on GameCube.
-void fn_801F84D4(int renderFlags, void* texture);
-void fn_801F84D8();
+void RenderSetSimpleVars__FQ28CPartDef18PART_TEXBLEND_TYPEi(int renderFlags, void* texture);
+void RenderResetSimpleVars__Fv();
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_8026F8D0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -304,12 +304,12 @@ void CEmitSimple::DeleteChunk(SimpleParticleChunk* chunk) { Free(chunk); }
 void CEmitSimple::RenderSimples() {
     CPartDef* def = m_pEmitDef->FirstParticle();
     if (m_pChunks != 0) {
-        fn_801F84D4(def->m_RenderFlags, def->m_pTexture);
+        RenderSetSimpleVars__FQ28CPartDef18PART_TEXBLEND_TYPEi(def->m_RenderFlags, def->m_pTexture);
         for (SimpleParticleChunk* chunk = m_pChunks; chunk != 0; chunk = chunk->m_pNext) {
             CSimpleParticle* particle = chunk->begin();
             CSimpleParticle* end = chunk->end();
             for (; particle != end; particle++) fn_8024A4C4(this, particle, def);
         }
-        fn_801F84D8();
+        RenderResetSimpleVars__Fv();
     }
 }

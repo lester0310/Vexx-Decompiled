@@ -15,7 +15,7 @@ extern const char lbl_80280BC0[] = "Blocking on an async load for CRC=%x.\n";
 
 extern const char __vt__10CStarField[];
 CStarField* __ct__10CStarFieldFPCcPCcPCc(CStarField* self, const char* name, const char* geometry, const char* parent);
-void fn_801AAB2C(CStarField* self);
+void Initialize__10CStarFieldFv(CStarField* self);
 
 // 0x801AAA58 (72 bytes)
 CStarField* Make__10CStarFieldFPCcPCcPCc(const char* name, const char* geometry, const char* parent) {
@@ -26,17 +26,17 @@ CStarField* Make__10CStarFieldFPCcPCcPCc(const char* name, const char* geometry,
 CStarField* __ct__10CStarFieldFPCcPCcPCc(CStarField* self, const char* name, const char* geometry, const char* parent) {
     __ct__9CBackdropFPCcPCcPCc(self, name, geometry, parent);
     self->m_table = __vt__10CStarField;
-    fn_801AAB2C(self);
+    Initialize__10CStarFieldFv(self);
     return self;
 }
 
 // 0x801AAAE4 (72 bytes)
 void __dt__10CStarFieldFv(CStarField* self, int mode) {
     self->m_table = __vt__10CStarField;
-    fn_801AAB2C(self);
+    Initialize__10CStarFieldFv(self);
     __dt__9CBackdropFv(self, mode);
 }
 
 // 0x801AAB2C (36 bytes)
-void fn_801AAB2C(CStarField* self) { SetRenderOrder__6CActorFSc(self, 1); }
+void Initialize__10CStarFieldFv(CStarField* self) { SetRenderOrder__6CActorFSc(self, 1); }
 }

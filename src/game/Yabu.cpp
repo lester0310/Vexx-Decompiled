@@ -104,7 +104,7 @@ void fn_802256C0(CActor**);           // the next actor of the level
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
 matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("fn_80244798");
 void destroyPointer(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
-void destroyPillars(void*, int) __asm__("fn_80254BBC");
+void destroyPillars(void*, int) __asm__("__dt__Q25x_std96vector_Q25x_std23pair_P6CActor_P6CActor__Q25x_std44allocator_Q25x_std23pair_P6CActor_P6CActor___Fv");
 void destroyWraiths(void*, int) __asm__("fn_80254E9C");
 void __dt__13CBossCreatureFv(CBossCreature* self, int flags);  // the destructor of CBossCreature
 void __dt__17CBaseShadowWraithFv(CBaseShadowWraith* self, int flags);
@@ -397,7 +397,7 @@ void CBaseNormalYabu::CYabuShadowWraith::AdvanceFlankMode(float) {
     SubtractFlat(direction, m_lastPosition);
     NormalizeOnly(direction);
     vector3 normal;
-    if (fn_801C9C04(direction, 1, 1, 0, &normal)) {
+    if (CheckForCliff(direction, 1, 1, 0, &normal)) {
         m_turnTarget.Set(Player(this));
         HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(this, direction, normal);
         SetMode(4);

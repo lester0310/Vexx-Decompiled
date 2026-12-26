@@ -26,13 +26,13 @@ void Activate__11CPS2TextureFifPC10CAnimTimeri(AnimatedTexture* self, int stage,
             if (timer) {
                 flags = timer->flags;
                 position = GetFrame__10CAnimTimerCFf(timer, time);
-                if (isBlended) nextPosition = fn_800FA2F0(timer, time);
+                if (isBlended) nextPosition = GetPrevFrame__10CAnimTimerCFf(timer, time);
                 fraction = self->bitmapCount * nextPosition;
                 fraction -= static_cast<float>(fn_801363D8(fraction));
             } else if (self->timer) {
                 flags = self->timer->flags;
                 position = GetFrame__10CAnimTimerCFf(self->timer, time);
-                if (isBlended) nextPosition = fn_800FA2F0(self->timer, time);
+                if (isBlended) nextPosition = GetPrevFrame__10CAnimTimerCFf(self->timer, time);
                 fraction = self->bitmapCount * nextPosition;
                 fraction -= static_cast<float>(fn_801363D8(fraction));
             }

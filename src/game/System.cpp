@@ -34,14 +34,14 @@ void sym_CSystem_Install() {
 }
 
 // 0x80201F40 (92 bytes)
-void fn_80201F40() {
+void Remove__7CSystemFv() {
     delete _g_pFogManager;
     _g_pFogManager = 0;
     RemoveSkinFifo__12CDynamicMeshFv();
 }
 
 // 0x80201F9C (60 bytes)
-void fn_80201F9C() {
+void Update__7CSystemFv() {
     GC_DRAW_Clear(lbl_8030AA38.clearColor);
     ENG_SetGlobalAlpha(lbl_8030AA38.globalAlpha);
 }

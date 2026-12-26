@@ -38,7 +38,7 @@ public:
     void push_back(const T& value);
     void pop_back();
     void reserve(unsigned int count);
-    void erase(T* position) __asm__("fn_80253484");
+    void erase(T* position) __asm__("erase__Q25x_std68vector_P16CVexxTextMessage_Q25x_std30allocator_P16CVexxTextMessage__FPP16CVexxTextMessage");
     T* begin() const { return m_first; }
     T* end() const { return m_last; }
     unsigned int size() const { return m_last - m_first; }

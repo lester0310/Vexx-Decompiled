@@ -60,7 +60,7 @@ float x_frand__Fff(float low, float high);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 void fn_80226014(float* first, float* last, const float& value);             // x_std::fill
 void fn_80253248(CActor** first, CActor** last, CActor* const& value);       // x_std::fill
-void fn_8024EC04(VectorOf<CBaseVexxAI::CStep>*);                             // clear
+void clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(VectorOf<CBaseVexxAI::CStep>*);                             // clear
 void fn_8019FF84(int construct, int priority);
 }
 
@@ -194,7 +194,7 @@ void CRingsGameReferee::Update(float time) {
                 CBaseVexxAI* opponent = static_cast<CBaseVexxAI*>(static_cast<CStateMachine*>(player->m_miniGameAI));
                 int hasOpponent = opponent ? 1 : 0;
                 if (hasOpponent && opponent->m_steps.HasItems())
-                    fn_8024EC04(&opponent->m_steps);
+                    clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(&opponent->m_steps);
                 if (player == m_vexx)
                     m_shadow->SetRendered(0);
                 m_timeOut[number] = 0.0f;

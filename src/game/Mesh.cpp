@@ -217,7 +217,7 @@ struct MorphRequest {
 };
 
 extern "C" {
-void fn_800FB650(AnimationRequest* request);
+void LoadedMeshAnimation__5CMeshFPv(AnimationRequest* request);
 void fn_800FB6C4(CMesh* mesh, SkeletonHandle handle);
 void fn_800FB78C(MorphRequest* request);
 void fn_800FB7C8(CMesh* mesh, int index);
@@ -263,7 +263,7 @@ int CMesh::CAnimations::Load(const CStreamFileNamesList* names, CMesh* mesh) {
             }
             if (!found) {
                 AnimationRequest* request = new AnimationRequest(mesh, m_skeletons.Back());
-                SetResourceCallback__42TResourceManager_Q24Anim15CSkeletonStream_F41TResourceHandle_Q24Anim15CSkeletonStream_PFPv_vPv(_gAnimResourceManager, m_skeletons.Back(), fn_800FB650, request);
+                SetResourceCallback__42TResourceManager_Q24Anim15CSkeletonStream_F41TResourceHandle_Q24Anim15CSkeletonStream_PFPv_vPv(_gAnimResourceManager, m_skeletons.Back(), LoadedMeshAnimation__5CMeshFPv, request);
             }
             if ((*names)[i].morph.length()) {
                 const char* morph = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].MorphName());
@@ -363,7 +363,7 @@ void CMesh::Initialize() {
 
 extern "C" {
 // 0x800FB650 (116 bytes): called when the file of an animation has arrived
-void fn_800FB650(AnimationRequest* request) {
+void LoadedMeshAnimation__5CMeshFPv(AnimationRequest* request) {
     CMesh* mesh = request->mesh;
     fn_800FB6C4(mesh, request->handle);
     delete request;

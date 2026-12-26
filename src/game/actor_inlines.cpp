@@ -73,9 +73,9 @@ void push_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_
 
 extern "C" {
 // 0x8023F120 (128 bytes)
-void fn_8023E3D4(Vector8* self, unsigned int index, unsigned int count);
+void erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(Vector8* self, unsigned int index, unsigned int count);
 void __dt__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__Fv(Vector8* self, int flags) {
-    fn_8023E3D4(self, 0, self->size());
+    erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(self, 0, self->size());
     Deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -93,11 +93,11 @@ void fn_8023E4CC(StringPairs* self, unsigned int index, unsigned int count, cons
 void fn_8023F1C8(StringPairs* self, unsigned int count, StringPair value) {
     unsigned int length = self->size();
     if (count == 0)
-        fn_8023E3D4(reinterpret_cast<Vector8*>(self), 0, length);
+        erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(reinterpret_cast<Vector8*>(self), 0, length);
     else if (count > length)
         fn_8023E4CC(self, length, count - length, value);
     else if (count < length)
-        fn_8023E3D4(reinterpret_cast<Vector8*>(self), count, length - count);
+        erase__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUiUi(reinterpret_cast<Vector8*>(self), count, length - count);
 }
 }
 

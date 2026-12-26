@@ -121,7 +121,7 @@ public:
     uint find_last_of(const char* characters, uint position) const;
 
     // Not in the C++ library
-    void x_remove_end(uint count);        // INFERRED: fn_80015358
+    void x_remove_end(uint count);        // INFERRED: x_trim_right__Q25x_std6stringFUi
     string x_left(uint count) const;      // INFERRED: fn_8001542C
     string x_right(uint count) const;     // INFERRED: fn_80015648
     string& x_format(const char* format, ...);

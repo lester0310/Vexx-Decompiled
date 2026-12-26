@@ -150,7 +150,7 @@ private:
 }
 
 extern "C" {
-vector3* fn_801386E4(int size, const char* name, int);
+vector3* x_fn_malloc__FiPCci(int size, const char* name, int);
 void x_free__FPv(vector3*);
 }
 
@@ -179,7 +179,7 @@ public:
     vector3 side;                   // 84
     vector3 normal;                 // 96
     vector3 direction;              // 108
-    CPosType(int count) { verts = count <= 2 ? buffer : fn_801386E4(count * sizeof(vector3), "", 0); }
+    CPosType(int count) { verts = count <= 2 ? buffer : x_fn_malloc__FiPCci(count * sizeof(vector3), "", 0); }
     ~CPosType() {
         if (verts != buffer)
             x_free__FPv(verts);
@@ -299,7 +299,7 @@ extern "C" {
 CSwooshDefinition* GetSwooshDefinition__14CSwooshManagerFPCc(CSwooshManager*, const char* name);
 int FindHotPointIndex__14CActorTypeInfoCFPCc(const CActorTypeInfo*, const char*);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
-bool fn_800A5828(CRenderSwooshTable*);
+bool AddOk__18CRenderSwooshTableFv(CRenderSwooshTable*);
 void RenderSwooshTable__FR18CRenderSwooshTable(CRenderSwooshTable*);
 void PushPoint__7CSwooshFRQ25x_std46list_8CPosType(PointList&, CPosType&);
 void UNREF__FRC8CPosType(const CPosType&);
@@ -955,7 +955,7 @@ void Render__7CSwooshFv(CSwoosh* self) {
         ++it;
         from.fraction = distance * scale;
         to.fraction = (distance + from.length) * scale;
-        if (!fn_800A5828(self->system->table)) {
+        if (!AddOk__18CRenderSwooshTableFv(self->system->table)) {
             from.verts = 0;
             return;
         }

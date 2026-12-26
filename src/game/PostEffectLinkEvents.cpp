@@ -169,7 +169,7 @@ FullScreenEffect* Alloc__26CWaterWarpFullscreenEffectFv();
 FullScreenEffect* Alloc__27CMotionBlurFullscreenEffectFv();
 FullScreenEffect* Alloc__25CSuckHoleFullscreenEffectFff(float, float);
 void SetCoordinateTarget__25CSuckHoleFullscreenEffectFffi(FullScreenEffect*, int, float, float);
-void fn_8007B340(void*, FullScreenEffect*);
+void AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(void*, FullScreenEffect*);
 void DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(void*, FullScreenEffect*);
 EffectVector fn_8022B8E0(EffectColor);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
@@ -212,7 +212,7 @@ void Start__30CRadialBlurPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent
     EffectVector tint = fn_8022B8E0(self->color);
     effect->SetTint(tint.x, tint.y, tint.z);
     if (self->behind & 1)
-        fn_8007B340(level->postEffects, effect);
+        AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
     else
         DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }
@@ -237,7 +237,7 @@ void Start__34CPrismEdgedBlurPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkE
     EffectVector tint = fn_8022B8E0(self->color);
     effect->SetTint(tint.x, tint.y, tint.z);
     if (self->behind & 1)
-        fn_8007B340(level->postEffects, effect);
+        AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
     else
         DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }
@@ -279,7 +279,7 @@ void Start__29CWaterWarpPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent*
     effect->warpAmount = self->amount;
     effect->warpSpeed = self->speed;
     if (self->behind & 1)
-        fn_8007B340(level->postEffects, effect);
+        AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
     else
         DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }
@@ -309,7 +309,7 @@ void Start__28CSuckHolePostEffectLinkEventCFR6CLevel(CSuckHolePostEffectLinkEven
     SetCoordinateTarget__25CSuckHoleFullscreenEffectFffi(effect, self->inward == 0, x, y);
     effect->positioned = 1;
     if (self->behind & 1)
-        fn_8007B340(level->postEffects, effect);
+        AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
     else
         DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }
@@ -630,7 +630,7 @@ void Start__30CMotionBlurPostEffectLinkEventCFR6CLevel(CMotionBlurPostEffectLink
     }
     reinterpret_cast<BlurEffect*>(effect)->amount = self->amount;
     if (self->behind & 1)
-        fn_8007B340(level->postEffects, effect);
+        AddEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
     else
         DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }

@@ -49,8 +49,8 @@ void fn_80125A1C(void* self, float x, float y, float z, const int* color);
 extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
 extern const float* fn_0x8022DBB4(const float*, const float*);
 
-// 0x80130958 (764 bytes): fn_80130958
-void fn_80130958(void* centerArg, void* sizeArg, void* color) {
+// 0x80130958 (764 bytes): RenderBoxWireFrame__FRC7vector3RC7vector35color
+void RenderBoxWireFrame__FRC7vector3RC7vector35color(void* centerArg, void* sizeArg, void* color) {
     const float* center = (const float*)centerArg;
     const float* size = (const float*)sizeArg;
     int c = *(const int*)color;
@@ -303,7 +303,7 @@ static inline vector3 operator*(const vector3& v, float s) {
     return vector3(v.x * s, v.y * s, v.z * s);
 }
 
-extern "C" void draw_box(const vector3&, const vector3&, color) __asm__("fn_80130958");
+extern "C" void draw_box(const vector3&, const vector3&, color) __asm__("RenderBoxWireFrame__FRC7vector3RC7vector35color");
 
 // 0x801314F4 (120 bytes): Render__17CBoxCollisionPartCF5color — draw the box, centered on the origin
 // and twice its half size, in the given color.

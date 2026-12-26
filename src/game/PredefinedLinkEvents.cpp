@@ -37,8 +37,8 @@ float x_atan2__Fff(float y, float x);
 float x_1oversqrt__Ff(float value);
 float x_sin__Ff(float angle);
 void fn_802256C0(CActor**);  // CActorTree::CDeepIterator::operator++
-void fn_800E6308(CPortal*, CActor*, float);
-void fn_800E77EC(CPortal*, CActor*);
+void AddActorToMonitor__7CPortalFP6CActorf(CPortal*, CActor*, float);
+void RemoveActorToMonitor__7CPortalFP6CActor(CPortal*, CActor*);
 }
 
 static inline void operator+=(radian3& a, const radian3& b) {
@@ -3192,9 +3192,9 @@ const CProperty CPortalLinkEvent::m_MemberProperties[] = {
 };
 
 // 0x800674D4 (396 bytes)
-void fn_800E6308(CPortal*, CActor*, float);
+void AddActorToMonitor__7CPortalFP6CActorf(CPortal*, CActor*, float);
 
-void fn_800E77EC(CPortal*, CActor*);
+void RemoveActorToMonitor__7CPortalFP6CActor(CPortal*, CActor*);
 
 static inline CPortal* AsPortal(CActor* actor) {
     return actor && IsPortal(actor) ? reinterpret_cast<CPortal*>(actor) : 0;
@@ -3210,11 +3210,11 @@ void CPortalLinkEvent::Apply(CActor* actor, CActor*, CActor* target) const {
     if (m_actions & 4) {
         CPortal* portal = AsPortal(target);
         if (portal)
-            fn_800E6308(portal, actor, 0.0f);
+            AddActorToMonitor__7CPortalFP6CActorf(portal, actor, 0.0f);
     } else if (m_actions & 8) {
         CPortal* portal = AsPortal(target);
         if (portal)
-            fn_800E77EC(portal, actor);
+            RemoveActorToMonitor__7CPortalFP6CActor(portal, actor);
     }
 }
 

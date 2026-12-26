@@ -35,8 +35,8 @@ ListPosition fn_8024ADB8(ItemList* self) { return ListPosition(&self->root); }
 }
 
 extern "C" {
-// 0x8024ADC4 (156 bytes): fn_8024ADC4
-ListPosition fn_8024ADC4(ItemList* self, ListPosition position, const int& value) { return self->insert(position.position, value); }
+// 0x8024ADC4 (156 bytes): insert__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorRCP10CAllocNode
+ListPosition insert__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorRCP10CAllocNode(ItemList* self, ListPosition position, const int& value) { return self->insert(position.position, value); }
 }
 
 extern "C" {
@@ -85,8 +85,8 @@ void clear__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213C
 }
 
 extern "C" {
-// 0x8024B078 (984 bytes): fn_8024B078
-void fn_8024B078(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value) {
+// 0x8024B078 (984 bytes): insert__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiUiRCQ213CScreenSprite7Texture
+void insert__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiUiRCQ213CScreenSprite7Texture(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value) {
     self->insert(index, count, value);
 }
 }
@@ -94,13 +94,13 @@ void fn_8024B078(x_std::vector<Item12>* self, unsigned int index, unsigned int c
 extern "C" {
 // 0x8024B450 (136 bytes): resize__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiQ213CScreenSprite7Texture
 void clear__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv(x_std::vector<Item12>* self);
-void fn_8024B078(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value);
+void insert__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiUiRCQ213CScreenSprite7Texture(x_std::vector<Item12>* self, unsigned int index, unsigned int count, const Item12& value);
 void resize__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiQ213CScreenSprite7Texture(x_std::vector<Item12>* self, unsigned int count, const Item12& value) {
     unsigned int length = self->size();
     if (count == 0)
         clear__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv(self);
     else if (count > length)
-        fn_8024B078(self, length, count - length, value);
+        insert__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiUiRCQ213CScreenSprite7Texture(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -197,8 +197,8 @@ void reserve__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__FU
 }
 
 extern "C" {
-// 0x8024B9F4 (56 bytes): fn_8024B9F4
-void fn_8024B9F4(x_std::vector<Item16>* self) { self->clear(); }
+// 0x8024B9F4 (56 bytes): clear__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__Fv
+void clear__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__Fv(x_std::vector<Item16>* self) { self->clear(); }
 }
 
 extern "C" {
@@ -213,9 +213,9 @@ void push_back__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__
 
 extern "C" {
 // 0x8024BAB4 (108 bytes): __dt__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__Fv
-void fn_8024B9F4(x_std::vector<Item16>* self);
+void clear__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__Fv(x_std::vector<Item16>* self);
 void __dt__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__Fv(x_std::vector<Item16>* self, int flags) {
-    fn_8024B9F4(self);
+    clear__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -276,8 +276,8 @@ void push_back__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6
 }
 
 extern "C" {
-// 0x8024C008 (68 bytes): fn_8024C008
-void fn_8024C008(x_std::vector<Item12>* self) { self->clear(); }
+// 0x8024C008 (68 bytes): clear__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__Fv
+void clear__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__Fv(x_std::vector<Item12>* self) { self->clear(); }
 }
 
 extern "C" {
@@ -288,8 +288,8 @@ void reserve__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__FU
 }
 
 extern "C" {
-// 0x8024C18C (68 bytes): fn_8024C18C
-void fn_8024C18C(x_std::vector<Item12>* self) { self->clear(); }
+// 0x8024C18C (68 bytes): clear__Q25x_std66vector_16ItemInstancePair_Q25x_std29allocator_16ItemInstancePair__Fv
+void clear__Q25x_std66vector_16ItemInstancePair_Q25x_std29allocator_16ItemInstancePair__Fv(x_std::vector<Item12>* self) { self->clear(); }
 }
 
 extern "C" {
@@ -322,8 +322,8 @@ int empty__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance_
 }
 
 extern "C" {
-// 0x8024C4C4 (148 bytes): fn_8024C4C4
-void fn_8024C4C4(ItemList* self) { self->clear(); }
+// 0x8024C4C4 (148 bytes): clear__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__Fv
+void clear__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__Fv(ItemList* self) { self->clear(); }
 }
 
 extern "C" {
@@ -379,9 +379,9 @@ Item12* fn_8024CB50(x_std::vector<Item12>* self, Item12* position) { return rein
 
 extern "C" {
 // 0x8024CC04 (108 bytes): __dt__Q25x_std66vector_16ItemInstancePair_Q25x_std29allocator_16ItemInstancePair__Fv
-void fn_8024C18C(x_std::vector<Item12>* self);
+void clear__Q25x_std66vector_16ItemInstancePair_Q25x_std29allocator_16ItemInstancePair__Fv(x_std::vector<Item12>* self);
 void __dt__Q25x_std66vector_16ItemInstancePair_Q25x_std29allocator_16ItemInstancePair__Fv(x_std::vector<Item12>* self, int flags) {
-    fn_8024C18C(self);
+    clear__Q25x_std66vector_16ItemInstancePair_Q25x_std29allocator_16ItemInstancePair__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -984,13 +984,13 @@ int fn_8024D46C() { return 60; }
 }
 
 extern "C" {
-// 0x8024D474 (56 bytes): fn_8024D474
-void fn_8024D474(x_std::vector<Item8>* self) { self->clear(); }
+// 0x8024D474 (56 bytes): clear__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__Fv
+void clear__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__Fv(x_std::vector<Item8>* self) { self->clear(); }
 }
 
 extern "C" {
-// 0x8024D4AC (68 bytes): fn_8024D4AC
-void fn_8024D4AC(x_std::vector<Item24>* self) { self->clear(); }
+// 0x8024D4AC (68 bytes): clear__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__Fv
+void clear__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__Fv(x_std::vector<Item24>* self) { self->clear(); }
 }
 
 extern "C" {
@@ -1003,30 +1003,30 @@ void __dt__Q25x_std54vector_10PausedInfo_Q25x_std23allocator_10PausedInfo__Fv(x_
 }
 
 extern "C" {
-// 0x8024D58C (1212 bytes): fn_8024D58C
-void fn_8024D58C(x_std::vector<Item24>* self, unsigned int index, unsigned int count, const Item24& value) {
+// 0x8024D58C (1212 bytes): insert__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__FUiUiRC16CategorySettings
+void insert__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__FUiUiRC16CategorySettings(x_std::vector<Item24>* self, unsigned int index, unsigned int count, const Item24& value) {
     self->insert(index, count, value);
 }
 }
 
 extern "C" {
 // 0x8024DA48 (136 bytes): resize__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__FUi16CategorySettings
-void fn_8024D4AC(x_std::vector<Item24>* self);
-void fn_8024D58C(x_std::vector<Item24>* self, unsigned int index, unsigned int count, const Item24& value);
+void clear__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__Fv(x_std::vector<Item24>* self);
+void insert__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__FUiUiRC16CategorySettings(x_std::vector<Item24>* self, unsigned int index, unsigned int count, const Item24& value);
 void resize__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__FUi16CategorySettings(x_std::vector<Item24>* self, unsigned int count, const Item24& value) {
     unsigned int length = self->size();
     if (count == 0)
-        fn_8024D4AC(self);
+        clear__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__Fv(self);
     else if (count > length)
-        fn_8024D58C(self, length, count - length, value);
+        insert__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__FUiUiRC16CategorySettings(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
 }
 
 extern "C" {
-// 0x8024DAD0 (840 bytes): fn_8024DAD0
-void fn_8024DAD0(x_std::vector<Item4>* self, unsigned int index, unsigned int count, const Item4& value) {
+// 0x8024DAD0 (840 bytes): insert__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__FUiUiRCPv
+void insert__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__FUiUiRCPv(x_std::vector<Item4>* self, unsigned int index, unsigned int count, const Item4& value) {
     self->insert(index, count, value);
 }
 }
@@ -1038,7 +1038,7 @@ void resize__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__FUiPv(x_std::vector<Ite
     if (count == 0)
         self->erase(0, length);
     else if (count > length)
-        fn_8024DAD0(self, length, count - length, reinterpret_cast<const Item4&>(value));
+        insert__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__FUiUiRCPv(self, length, count - length, reinterpret_cast<const Item4&>(value));
     else if (count < length)
         self->erase(count, length - count);
 }
@@ -1058,9 +1058,9 @@ IntVector* __ct__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo_
 
 extern "C" {
 // 0x8024E274 (108 bytes): __dt__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__Fv
-void fn_8024C008(x_std::vector<Item12>* self);
+void clear__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__Fv(x_std::vector<Item12>* self);
 void __dt__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__Fv(x_std::vector<Item12>* self, int flags) {
-    fn_8024C008(self);
+    clear__Q25x_std54vector_10SampleInfo_Q25x_std23allocator_10SampleInfo__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -1079,9 +1079,9 @@ IntVector* __ct__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskReques
 
 extern "C" {
 // 0x8024E330 (108 bytes): __dt__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__Fv
-void fn_8024D474(x_std::vector<Item8>* self);
+void clear__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__Fv(x_std::vector<Item8>* self);
 void __dt__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__Fv(x_std::vector<Item8>* self, int flags) {
-    fn_8024D474(self);
+    clear__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -1096,7 +1096,7 @@ IntVector* __ct__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16Categ
 extern "C" {
 // 0x8024E3C4 (108 bytes): __dt__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__Fv
 void __dt__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__Fv(x_std::vector<Item24>* self, int flags) {
-    fn_8024D4AC(self);
+    clear__Q25x_std66vector_16CategorySettings_Q25x_std29allocator_16CategorySettings__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -1109,8 +1109,8 @@ IntVector* __ct__Q25x_std54vector_10PausedInfo_Q25x_std23allocator_10PausedInfo_
 }
 
 extern "C" {
-// 0x8024E458 (156 bytes): fn_8024E458
-Item8* fn_8024E458(x_std::vector<Item8>* self, Item8* position) {
+// 0x8024E458 (156 bytes): erase__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__FP11DiskRequest
+Item8* erase__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__FP11DiskRequest(x_std::vector<Item8>* self, Item8* position) {
     return self->erase(position);
 }
 }
@@ -1174,8 +1174,8 @@ void fn_8024EAC8(x_std::vector<Item16>* self, unsigned int count) {
 }
 
 extern "C" {
-// 0x8024EC04 (56 bytes): fn_8024EC04
-void fn_8024EC04(x_std::vector<Item16>* self) { self->clear(); }
+// 0x8024EC04 (56 bytes): clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv
+void clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv(x_std::vector<Item16>* self) { self->clear(); }
 }
 
 extern "C" {
@@ -1434,7 +1434,7 @@ void swap__Q25x_std66vector_P15CLevelEntryTask_Q25x_std29allocator_P15CLevelEntr
 extern "C" {
 // 0x8024F5F8 (244 bytes): __ct__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUiUiUi23CVexxPoolAllocatorIndexUiUi
 extern const char lbl_80274F18[];
-void* fn_801386E4(unsigned int size, const char* name, int flags);
+void* x_fn_malloc__FiPCci(unsigned int size, const char* name, int flags);
 struct CSmallBlockAllocator {
     int words[7];
     CSmallBlockAllocator(void* memory, unsigned int size, unsigned int blockSize) __asm__("__20CSmallBlockAllocatorPvUiUi");
@@ -1463,7 +1463,7 @@ SizeAllocators* __ct__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUiUiUi23CVe
     self->Init(self->lock);
     if (blockCount) {
         unsigned int size = blockCount * 4096;
-        void* memory = fn_801386E4(size, lbl_80274F18, 0);
+        void* memory = x_fn_malloc__FiPCci(size, lbl_80274F18, 0);
         self->blocks = new CSmallBlockAllocator(memory, size, 4096);
     }
     self->word0 = argument0;

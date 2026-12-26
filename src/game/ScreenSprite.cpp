@@ -46,7 +46,7 @@ void VRAM_SetWrapMode__Fii(int, int);  // 0: clamp, 1: repeat
 const CCameraView* ENG_GetActiveView__Fv();
 int CameraCount__6CLevelCFv(const CLevel*);
 CCamera* Camera__6CLevelCFi(const CLevel*, int);
-void fn_80012AD8(CScreenSprite::CColor color, float x, float y, float z, float width, float height, float left, float top, float right, float bottom);
+void DRAW_SpriteUV__Ffffffffff5color(CScreenSprite::CColor color, float x, float y, float z, float width, float height, float left, float top, float right, float bottom);
 }
 
 // 0x8012F758 (300 bytes)
@@ -143,7 +143,7 @@ void CScreenSprite::Draw(HotPoint point, float x, float y, int index, float alph
         VRAM_SetWrapMode__Fii(1, 1);
     }
     m_color.a = (unsigned char)(alpha * 255.0f);
-    fn_80012AD8(m_color, x, y, -1.0f, drawnWidth, drawnHeight, m_left, m_top, m_right, m_bottom);
+    DRAW_SpriteUV__Ffffffffff5color(m_color, x, y, -1.0f, drawnWidth, drawnHeight, m_left, m_top, m_right, m_bottom);
     DRAW_SetMode__FUi(0x05335335);
     VRAM_SetWrapMode__Fii(1, 1);
     saved.Activate();

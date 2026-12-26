@@ -41,7 +41,7 @@ struct x_bitmap {
 
 extern s64 s_TicksPerSecond __asm__("lbl_802A6768");
 
-void* operator new[](unsigned int size, const char* file, int line) __asm__("fn_801386E4");
+void* operator new[](unsigned int size, const char* file, int line) __asm__("x_fn_malloc__FiPCci");
 void ENG_GetResolution(int& width, int& height) __asm__("ENG_GetResolution__FRiRi");
 int VRAM_GetRenderTargetBitmapFormat(void);
 void VRAM_UnRegisterRenderTarget(x_bitmap& bitmap);
@@ -50,7 +50,7 @@ int x_printf(const char* format, ...);
 
 extern "C" {
 x_bitmap* ENG_GetRenderTarget(void) __asm__("ENG_GetRenderTarget__Fv");
-s64 GetTicks(void) __asm__("fn_8013ACB8");
+s64 GetTicks(void) __asm__("x_GetTimerTicks__Fv");
 void VideoFreeAllocation(void *) __asm__("x_free__FPv");
 
 void VIInit(void) __asm__("VIInit");

@@ -102,8 +102,8 @@ void TriggerClockEvents__6CLevelFPC17CGeneralClockTime(CLevel*, const ClockTime*
 void RenderProps__16CRenderOptimizerCFR7CCamera(CPropTree*);
 void CMaterialManager_DeferredPreRender(MaterialManager*);
 int Flags__6CLevelCFv(const CLevel*);   // CLevel::Flags, the same code
-void fn_800F3DD0(void*);
-void fn_800F3E14(void*);
+void Push__13CAlphaManagerFv(void*);
+void Pop__13CAlphaManagerFv(void*);
 void Render__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);        // CPortalManager::Render
 void CParticleContainer_Render(CParticleContainer*, int);
 void TurnOnAllEffects__12CPostEffectsFv(CLevelPostEffects*);             // CPostEffects::TurnOnAllEffects
@@ -126,7 +126,7 @@ String* __ct__Q25x_std6stringFPCc(String*, const char*);
 void __as__Q25x_std6stringFPCc(void*, const char*);
 void NormalizePath__5CGameFRQ25x_std6string(String*);
 int FindFileName__18CPerformanceGroupsCFPCc(CPerformanceGroups*, const char*);   // CPerformanceGroups::FindFileName
-void fn_8007A600(CPerformanceGroups*, int);          // CPerformanceGroups::StopPlaying
+void StopGroup__18CPerformanceGroupsFi(CPerformanceGroups*, int);          // CPerformanceGroups::StopPlaying
 void push_back__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FRCQ26CLevel9CTaskInfo(void*, const CExpensiveTask&);
 int FindNumberByNickName__15CLevelFragmentsCFPCc(CLevelFragments*, const char*);
 Fragment* Add__15CLevelFragmentsFi(CLevelFragments*, int);
@@ -186,7 +186,7 @@ vector3* XAxis__6CLevelFv() { return &XAxis; }
 vector3* YAxis__6CLevelFv() { return &YAxis; }
 vector3* ZAxis__6CLevelFv() { return &ZAxis; }
 
-void fn_80050654(CLevel* level) {
+void Initialize__6CLevelFv(CLevel* level) {
     reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(&level->m_endingActors, 15);
     reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(&level->m_standbyChildren, 10);
     level->m_hasNoParticles = 0;
@@ -411,7 +411,7 @@ void UpdateClock__6CLevelFf(CLevel* level, float seconds) {
 }
 
 // CLevel::CleanUp
-void fn_80051134(CLevel* level) {
+void CleanUp__6CLevelFv(CLevel* level) {
     for (unsigned int i = 0; i < level->m_endingActors.Count(); ++i) {
         CActor* actor = level->m_endingActors[i];
         RemoveActor__6CLevelFP6CActor(level, actor);
@@ -514,10 +514,10 @@ void RenderDebugInfo__6CLevelFP7CCamera() {}
 void RenderPortals__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
     if (camera) {
         if (g_pAlphaManager)
-            fn_800F3DD0(g_pAlphaManager);
+            Push__13CAlphaManagerFv(g_pAlphaManager);
         Render__14CPortalManagerFR7CCamera(level->m_portalManager, camera);
         if (g_pAlphaManager)
-            fn_800F3E14(g_pAlphaManager);
+            Pop__13CAlphaManagerFv(g_pAlphaManager);
     }
 }
 
@@ -578,7 +578,7 @@ Region* FluidRegionContaining__6CLevelCFRC7vector3(const CLevel* level, const ve
 }
 
 // CLevel::IsInFluid
-bool fn_800518A4(const CLevel* level, const vector3& position) {
+bool PointIsInFluid__6CLevelCFRC7vector3(const CLevel* level, const vector3& position) {
     return Exists(FluidRegionAt(level, position));
 }
 
@@ -618,7 +618,7 @@ CActor* ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(CLevel* level,
 }
 
 // CLevel::ActivateRumble at an actor
-void fn_80051CA0(CLevel* level, CActor* actor, float a, float b, float c, float d) {
+void ActivateRumble__6CLevelFffffP6CActor(CLevel* level, CActor* actor, float a, float b, float c, float d) {
     ActivateRumble__6CLevelFffffRC7vector3(level, a, b, c, d, actor->position);
 }
 
@@ -666,7 +666,7 @@ void StopPerformanceGroup__6CLevelFPCc(CLevel* level, const char* fileName) {
     if (index < 0)
         LogWarning__5CGameFPCce(_g_Game, lbl_8025A3AC, fileName);
     else
-        fn_8007A600(performances, index);
+        StopGroup__18CPerformanceGroupsFi(performances, index);
 }
 
 // CLevel::IsEmpty

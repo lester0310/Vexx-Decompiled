@@ -453,7 +453,7 @@ int CPlayerClimb::DoClimbingLeap() {
             leap.Set(m_player->jumps.Side(), 0.0f, 0.0f);
             break;
         default:
-            fn_80198F9C(m_player);
+            ClimbLeapAway__13CPlayerObjectFv(m_player);
             return 1;
     }
     ClimbLeap__13CPlayerObjectF7vector3(m_player, leap);

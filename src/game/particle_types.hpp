@@ -1064,7 +1064,7 @@ extern CDebug lbl_80309C00;
 void SwooshWeDied__FP13CSwooshSystemP7CSwoosh(void* system, void* swoosh);
 void* SwooshNew__FP13CSwooshSystemPCcP7vector3PfP7vector3fP6CActor(void* system, const char* name, const vector3* position,
                                                                      const float* angle, const vector3* scale, float time,
-                                                                     CActor* actor) __asm__("fn_800A589C");
+                                                                     CActor* actor) __asm__("SwooshNew__FP13CSwooshSystemPCcP7vector3PfP7vector3fP6CActor");
 void Trigger__6CLinksFsR6CLevelP9CParticlePCv(CLinks* links, short cause, CLevel* level, CParticle* particle, const void* data);
 }
 

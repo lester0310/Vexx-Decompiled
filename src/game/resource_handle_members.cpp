@@ -3,7 +3,7 @@
 extern "C" {
 ResourcePak* LoadResourcePakFile__27TResourceManager_8x_bitmap_FPcUi(ResourceTable* self, const char* name, int argument) {
     char path[1024];
-    fn_800ACD74(name, path);
+    ResourceSystem_CleanFileName__FPCcPc(name, path);
     unsigned int hash = x_crc32__FPCUcUiUi(path, x_strlen__FPCc(path), 0);
     ResourcePak* pak = 0;
     for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {
@@ -24,7 +24,7 @@ ResourcePak* LoadResourcePakFile__27TResourceManager_8x_bitmap_FPcUi(ResourceTab
 
 ResourcePak* LoadResourcePakFile__42TResourceManager_Q24Anim15CSkeletonStream_FPcUi(ResourceTable* self, const char* name, int argument) {
     char path[1024];
-    fn_800ACD74(name, path);
+    ResourceSystem_CleanFileName__FPCcPc(name, path);
     unsigned int hash = x_crc32__FPCUcUiUi(path, x_strlen__FPCc(path), 0);
     ResourcePak* pak = 0;
     for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {

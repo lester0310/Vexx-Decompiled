@@ -51,7 +51,7 @@ void fn_802526CC(int* first, int* last, const int& value);  // x_std::fill
 // The functions of the vectors and of safe_ptr
 void* __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_(CStateList*, unsigned int count, CState* const& value, const Allocator&);
 DeleteState fn_802525E8(CState** first, CState** last, const DeleteState&);  // x_std::for_each
-void fn_80252244(CStateList*, int flags);
+void __dt__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__Fv(CStateList*, int flags);
 void* __ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_(CBaseVexxAI::CSteps*, const Allocator&);
 void fn_802524F0(CBaseVexxAI::CSteps*, const CBaseVexxAI::CStep&);           // push_back
 void fn_80251C3C(CBaseVexxAI::CSteps*, CBaseVexxAI::CStep*);                 // erase
@@ -79,7 +79,7 @@ inline CStateList::CStateList(unsigned int count) { __ct__Q25x_std80vector_PQ213
 static inline void DeleteAll(CState** first, CState** last, const DeleteState& action) { fn_802525E8(first, last, action); }
 inline CStateList::~CStateList() {
     DeleteAll(m_first, m_last, DeleteState());
-    fn_80252244(this, 2);
+    __dt__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__Fv(this, 2);
 }
 inline CBaseVexxAI::CSteps::CSteps() { __ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_(this, Allocator()); }
 inline CBaseVexxAI::CTarget::CTarget(CActor* actor) { __ct__17safe_ptr_6CActor_FP6CActor(this, actor); }
@@ -215,7 +215,7 @@ static inline void DestroyAI(CBaseVexxAI* ai, int mode) {
     SetMethodTable(ai, __vt__13CStateMachine);
     CStateList& states = ai->m_states;
     ForEachState(states.m_first, states.m_last, DeleteState());
-    fn_80252244(&states, 2);
+    __dt__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__Fv(&states, 2);
     DestroyActor(ai, mode);
 }
 #define DESTRUCTOR(name) inline void name::Destroy(int mode) { DestroyAI(this, mode); }

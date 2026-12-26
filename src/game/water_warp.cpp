@@ -222,7 +222,7 @@ void CWaterWarpFullscreenEffectPS2::Display(float u0, float v0, float u1, float 
     ENG_Get2DClipArea(clipLeft, clipTop, clipRight, clipBottom);
     ENG_GetResolution__FRiRi(screenWidth, screenHeight);
     ENG_Set2DClipArea__Fiiii(0, 0, screenWidth, screenHeight);
-    fn_80013DC0(m_squareCount * 6, m_vertices, m_vertexColors, m_vertexTexCoords, 0, 0);
+    DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(m_squareCount * 6, m_vertices, m_vertexColors, m_vertexTexCoords, 0, 0);
     ENG_Set2DClipArea__Fiiii(clipLeft, clipTop, clipRight, clipBottom);
 }
 

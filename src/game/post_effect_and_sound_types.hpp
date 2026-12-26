@@ -182,9 +182,9 @@ void ENG_ClearRenderTarget__Fii(int, int);
 void DRAW_SetMode__FUi(unsigned int mode);
 void ENG_SetFogLocked__Fi(x_bitmap*);   // INFERRED: sets the texture. The name of the symbol does not fit this use.
 void ConstrainXY__15CSnapshotEffectFRiRi(int);
-void fn_800144DC(int);
-void fn_80012AD8(Color, float x, float y, float z, float width, float height, float u0, float v0, float u1, float v1);
-void fn_80013DC0(int count, const Vec3*, const Color*, const TexCoord*, int, int);
+void ENG_SetAlphaBlendFunc__F10qblendfunc(int);
+void DRAW_SpriteUV__Ffffffffff5color(Color, float x, float y, float z, float width, float height, float u0, float v0, float u1, float v1);
+void DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(int count, const Vec3*, const Color*, const TexCoord*, int, int);
 void GetRotations__6CActorCFP7radian3(const ScreenCamera*, radian3*);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 double x_GetTime__Fv();

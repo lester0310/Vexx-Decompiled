@@ -16,7 +16,7 @@ void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50
 void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<HandleC>*, unsigned int, unsigned int);
 void fn_0x80223F20(x_std::vector<HandleD>*, unsigned int, unsigned int);
 void clear__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*);
-void* fn_80138710(unsigned int, const char*, int);
+void* x_fn_malloc_top__FiPCci(unsigned int, const char*, int);
 void x_free__FPv(void*);
 void fn_80227E2C(NamedListsVector*);
 void __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__(NamedLists*, const NamedLists&);

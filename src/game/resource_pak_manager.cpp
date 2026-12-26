@@ -90,13 +90,13 @@ void fn_80226AA8(ActorOwner* self) {
     self->word28 = 0;
 }
 
-DEFINE_RESOURCE_WAIT(fn_80226AF0, lbl_8025B0AC)
+DEFINE_RESOURCE_WAIT(WaitForCompletion__27TResourceManager_8x_bitmap_FUi, lbl_8025B0AC)
 
-DEFINE_RESOURCE_UNLOAD(Unload__27TResourceManager_8x_bitmap_FUi, fn_80226AF0, __dt__8x_bitmapFv)
+DEFINE_RESOURCE_UNLOAD(Unload__27TResourceManager_8x_bitmap_FUi, WaitForCompletion__27TResourceManager_8x_bitmap_FUi, __dt__8x_bitmapFv)
 
 void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(x_std::vector<HandleA>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-DEFINE_RESOURCE_UNLOAD(Unload__38TResourceManager_18CGeometryResources_FUi, fn_80221BA0, __dt__18CGeometryResourcesFv)
+DEFINE_RESOURCE_UNLOAD(Unload__38TResourceManager_18CGeometryResources_FUi, WaitForCompletion__38TResourceManager_18CGeometryResources_FUi, __dt__18CGeometryResourcesFv)
 
 void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<HandleB>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 

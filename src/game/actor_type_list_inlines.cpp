@@ -39,7 +39,7 @@ void pop_back__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorT
 
 extern "C" {
 // 0x8024214C (148 bytes)
-Item4* fn_8024214C(Vector4* self, Item4* position) {
+Item4* erase__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FPP14CActorTypeInfo(Vector4* self, Item4* position) {
     self->eraseItems(static_cast<unsigned int>(position - self->first), 1);
     return position;
 }

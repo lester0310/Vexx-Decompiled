@@ -145,10 +145,10 @@ void fn_801F8364(const WorldMatrix& matrix, const unsigned int& color, const Vec
     }
 }
 
-void fn_801F84D4() {
+void RenderSetSimpleVars__FQ28CPartDef18PART_TEXBLEND_TYPEi() {
 }
 
-void fn_801F84D8() {
+void RenderResetSimpleVars__Fv() {
 }
 
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.

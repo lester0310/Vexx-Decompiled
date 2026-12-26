@@ -50,7 +50,7 @@ struct DefragBlockInfo {
     }
 };
 static inline DefragBlockInfo* block_at(void* it) { return *(DefragBlockInfo**)((char*)it + 8); }
-extern DefragIter fn_8024ADC4_sret(void*, DefragIter, void*, ...) __asm__("fn_8024ADC4");
+extern DefragIter fn_8024ADC4_sret(void*, DefragIter, void*, ...) __asm__("insert__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorRCP10CAllocNode");
 extern void fn_8024ACFC(void*);
 extern void begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__CFv(void*, void*, ...);
 extern void fn_8024AEFC(void*, void*, ...);

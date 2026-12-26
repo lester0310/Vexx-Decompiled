@@ -59,7 +59,7 @@ struct AiSteps {
 };
 extern "C" {
 void AiSteps_Add(AiSteps*, const AiStep&) __asm__("fn_802524F0");
-void AiSteps_Clear(AiSteps*) __asm__("fn_8024EC04");
+void AiSteps_Clear(AiSteps*) __asm__("clear__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
 }
 inline void addThreeSteps(AiSteps& steps, int kind, float seconds) {
     AiSteps_Add(&steps, AiStep(kind, seconds));

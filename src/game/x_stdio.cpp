@@ -32,7 +32,7 @@ public:
     PendingRead* capacity;
 
     PendingReads(const Allocator& a) : allocator(a), first(0), last(0), capacity(0) {}
-    void clear() __asm__("fn_8024B9F4");
+    void clear() __asm__("clear__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__Fv");
     void push_back(const PendingRead& read) __asm__("push_back__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__FRC10_AsyncRead");
     void pop_back() __asm__("pop_back__Q25x_std54vector_10_AsyncRead_Q25x_std23allocator_10_AsyncRead__Fv");
     PendingRead& back() { return last[-1]; }
