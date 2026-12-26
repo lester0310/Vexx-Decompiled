@@ -804,11 +804,11 @@ int CCompiledTextFileParser::IsReady() const {
 }
 
 int CCompiledTextFileParser::IsDone() const {
-    return !HasStream() || !dataLength || (started && !part.field4);
+    return !HasStream() || !dataLength || (started && !part.m_type);
 }
 
 int CCompiledTextFileParser::Indentation() const {
-    return part.indentation;
+    return part.m_indentation;
 }
 
 int CCompiledTextFileParser::FileIndentation() const {
@@ -817,16 +817,16 @@ int CCompiledTextFileParser::FileIndentation() const {
 
 const char* CCompiledTextFileParser::Name() const {
     if (!IsDone())
-        return part.name;
+        return part.m_name;
     return lbl_80267474;
 }
 
 int CCompiledTextFileParser::Count() const {
-    return part.count;
+    return part.m_count;
 }
 
 const char* CCompiledTextFileParser::Value() const {
-    return part.value ? part.value : lbl_80267474;
+    return part.m_text ? part.m_text : lbl_80267474;
 }
 
 int CCompiledTextFileParser::operator==(const char* other) const {
@@ -842,19 +842,19 @@ int CCompiledTextFileParser::HasValue(const char* other) const {
 }
 
 const char* CCompiledTextFileParser::RawData() const {
-    return static_cast<const char*>(part.following);
+    return reinterpret_cast<const char*>(part.m_values);
 }
 
 int CCompiledTextFileParser::RawDataLength() const {
-    return part.field8;
+    return part.m_size;
 }
 
 const char* CCompiledTextFileParser::SectionData() const {
-    return static_cast<const char*>(part.following);
+    return reinterpret_cast<const char*>(part.m_values);
 }
 
 int CCompiledTextFileParser::SectionDataLength() const {
-    return part.field8;
+    return part.m_size;
 }
 
 int CCompiledTextFileParser::Get(double* value) const {
@@ -962,7 +962,7 @@ int CCompiledTextFileParser::IntegerIsNext() {
 }
 
 void CCompiledTextFileParser::SavePosition() {
-    savedPart = part.data;
+    savedPart = part.m_start;
 }
 
 void CCompiledTextFileParser::RestorePosition() {

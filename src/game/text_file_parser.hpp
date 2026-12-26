@@ -83,46 +83,7 @@ public:
 enum { kTokenText = 2, kTokenNumber = 4, kTokenEnd = 5 };  // tokentype::type
 enum { kNumberFloat = 1, kNumberInt = 2 };                 // tokentype::number
 
-// One entry of the file.
-class CCompiledTextPart {
-public:
-    const void* data;
-    int field4;
-    int field8;
-    const char* name;
-    const char* value;  // 16
-    const void* following;  // 20, INFERRED
-    int field24;
-    int indentation;    // 28
-    int count;          // 32
-    int field36;
-
-    CCompiledTextPart();
-    const void* Next() const __asm__("Next__17CCompiledTextPartCFv");
-    // The part after this one; parts of the kinds 1 and 2 keep its address. INFERRED
-    const void* Following() const {
-        if (field4 == 1 || field4 == 2)
-            return following;
-        return Next();
-    }
-    void Open(const void* data) __asm__("Open__17CCompiledTextPartFPCv");
-    int Get(vector2& value, int index) const __asm__("fn_8012E358");
-    int Get(vector3& value, int index) const __asm__("fn_8012E3B4");
-    int Get(vector4& value, int index) const;
-    int Get(quaternion& value, int index) const __asm__("fn_8012E46C");
-    int Get(double& value, int index) const __asm__("fn_8012E2C8");
-    int Get(float& value, int index) const __asm__("fn_8012E310");
-    int Get(int& value, int index) const __asm__("Get__17CCompiledTextPartCFRii");
-    int Get(short& value, int index) const __asm__("Get__17CCompiledTextPartCFRsi");
-    int Get(signed char& value, int index) const __asm__("Get__17CCompiledTextPartCFRSci");
-    int Get(unsigned short& value, int index) const __asm__("Get__17CCompiledTextPartCFRUsi");
-    int Get(unsigned char& value, int index) const __asm__("Get__17CCompiledTextPartCFRUci");
-    int Get(x_std::string& value) const __asm__("Get__17CCompiledTextPartCFRQ25x_std6string");
-    int GetNext(x_std::string& value, int& position) const __asm__("GetNext__17CCompiledTextPartCFRQ25x_std6stringRi");
-    int GetBoolean(int& value) const __asm__("GetBoolean__17CCompiledTextPartCFRi");
-    int GetInteger(int& value, int index) const __asm__("GetInteger__17CCompiledTextPartCFRii");
-};
-
+#include "game/compiled_text_part.hpp"
 #include "game/property_parser.hpp"
 #pragma interface
 

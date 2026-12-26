@@ -4494,8 +4494,88 @@
  ],
  "CompiledTextPart.o": [
   [
-   "safe_compiled_text_part_get",
+   "Open__17CCompiledTextPartPCv",
+   "Open__17CCompiledTextPartFPCv"
+  ],
+  [
+   "Get__C17CCompiledTextPartRii",
+   "Get__17CCompiledTextPartCFRii"
+  ],
+  [
+   "Get__C17CCompiledTextPartRsi",
+   "Get__17CCompiledTextPartCFRsi"
+  ],
+  [
+   "Get__C17CCompiledTextPartRSci",
+   "Get__17CCompiledTextPartCFRSci"
+  ],
+  [
+   "Get__C17CCompiledTextPartRUsi",
+   "Get__17CCompiledTextPartCFRUsi"
+  ],
+  [
+   "Get__C17CCompiledTextPartRUci",
+   "Get__17CCompiledTextPartCFRUci"
+  ],
+  [
+   "Get__C17CCompiledTextPartRQ25x_std6string",
+   "Get__17CCompiledTextPartCFRQ25x_std6string"
+  ],
+  [
+   "__as__Q25x_std6stringPCc",
+   "__as__Q25x_std6stringFPCc"
+  ],
+  [
+   "x_format__Q25x_std6stringPCce",
+   "x_format__Q25x_std6stringFPCce"
+  ],
+  [
+   "__17CCompiledTextPart",
+   "Initialize__23CCompiledTextFileParserFv"
+  ],
+  [
+   "Next__C17CCompiledTextPart",
+   "Next__17CCompiledTextPartCFv"
+  ],
+  [
+   "Get__C17CCompiledTextPartRdi",
+   "fn_8012E2C8"
+  ],
+  [
+   "Get__C17CCompiledTextPartRfi",
+   "fn_8012E310"
+  ],
+  [
+   "Get__C17CCompiledTextPartR7vector2i",
+   "fn_8012E358"
+  ],
+  [
+   "Get__C17CCompiledTextPartR7vector3i",
+   "fn_8012E3B4"
+  ],
+  [
+   "Get__C17CCompiledTextPartR7vector4i",
    "CCompiledTextPart::Get"
+  ],
+  [
+   "Get__C17CCompiledTextPartR10quaternioni",
+   "fn_8012E46C"
+  ],
+  [
+   "GetNext__C17CCompiledTextPartRQ25x_std6stringRi",
+   "GetNext__17CCompiledTextPartCFRQ25x_std6stringRi"
+  ],
+  [
+   "assign__Q25x_std6stringPCcUi",
+   "assign__Q25x_std6stringFPCcUi"
+  ],
+  [
+   "GetBoolean__C17CCompiledTextPartRi",
+   "GetBoolean__17CCompiledTextPartCFRi"
+  ],
+  [
+   "GetInteger__C17CCompiledTextPartRii",
+   "GetInteger__17CCompiledTextPartCFRii"
   ]
  ],
  "render_counter.o": [
@@ -18899,16 +18979,80 @@
    "push_back__Q25x_std64vector<P14CAnimLinkToken,Q25x_std28allocator<P14CAnimLinkToken>>FRCP14CAnimLinkToken"
   ],
   [
-   "__dt__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__Fv",
-   "__dt__Q25x_std64vector<P14CAnimLinkToken,Q25x_std28allocator<P14CAnimLinkToken>>Fv"
-  ],
-  [
    "__ct__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCQ25x_std28allocator_P14CAnimLinkToken_",
    "__ct__Q25x_std64vector<P14CAnimLinkToken,Q25x_std28allocator<P14CAnimLinkToken>>FRCQ25x_std28allocator<P14CAnimLinkToken>"
   ],
   [
    "pop_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__Fv",
    "pop_back__Q25x_std64vector<P14CAnimLinkToken,Q25x_std28allocator<P14CAnimLinkToken>>Fv"
+  ],
+  [
+   "GetNext__9CAnimLink",
+   "GetNext__9CAnimLinkFv"
+  ],
+  [
+   "__14CAnimLinkToken",
+   "__ct__14CAnimLinkTokenFv"
+  ],
+  [
+   "_vt.14CAnimLinkToken",
+   "__vt__14CAnimLinkToken"
+  ],
+  [
+   "_._14CAnimLinkToken",
+   "__dt__14CAnimLinkTokenFv"
+  ],
+  [
+   "Init__14CAnimLinkToken",
+   "Init__14CAnimLinkTokenFv"
+  ],
+  [
+   "AddLink__14CAnimLinkTokenP14CAnimLinkToken",
+   "AddLink__14CAnimLinkTokenFP14CAnimLinkToken"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "CancelLink__14CAnimLinkToken",
+   "CancelLink__14CAnimLinkTokenFv"
+  ],
+  [
+   "__9CAnimLink",
+   "__ct__9CAnimLinkFv"
+  ],
+  [
+   "_._9CAnimLink",
+   "__dt__9CAnimLinkFv"
+  ],
+  [
+   "_._Q29CAnimLink7CTokens",
+   "__dt__Q25x_std64vector<P14CAnimLinkToken,Q25x_std28allocator<P14CAnimLinkToken>>Fv"
+  ],
+  [
+   "RemoveLinks__9CAnimLink",
+   "RemoveLinks__9CAnimLinkFv"
+  ],
+  [
+   "AddLink__9CAnimLinkP14CAnimLinkTokenUi",
+   "AddLink__9CAnimLinkFP14CAnimLinkTokenUi"
+  ],
+  [
+   "CheckForCircularLinks__9CAnimLink",
+   "CheckForCircularLinks__9CAnimLinkFv"
+  ],
+  [
+   "ClearCircularLinks__9CAnimLink",
+   "ClearCircularLinks__9CAnimLinkFv"
+  ],
+  [
+   "FindLink__9CAnimLinkPC9CAnimLink",
+   "FindLink__9CAnimLinkFPC9CAnimLink"
+  ],
+  [
+   "BreakLink__9CAnimLinkPC9CAnimLink",
+   "BreakLink__9CAnimLinkFPC9CAnimLink"
   ]
  ],
  "actor_spatial_grid_morph_suite.o": [
@@ -27708,6 +27852,70 @@
   [
    "Get__C17CCompiledTextPartR7vector4i",
    "CCompiledTextPart::Get"
+  ],
+  [
+   "Next__C17CCompiledTextPart",
+   "Next__17CCompiledTextPartCFv"
+  ],
+  [
+   "Open__17CCompiledTextPartPCv",
+   "Open__17CCompiledTextPartFPCv"
+  ],
+  [
+   "Get__C17CCompiledTextPartRdi",
+   "fn_8012E2C8"
+  ],
+  [
+   "Get__C17CCompiledTextPartRfi",
+   "fn_8012E310"
+  ],
+  [
+   "Get__C17CCompiledTextPartRii",
+   "Get__17CCompiledTextPartCFRii"
+  ],
+  [
+   "Get__C17CCompiledTextPartRsi",
+   "Get__17CCompiledTextPartCFRsi"
+  ],
+  [
+   "Get__C17CCompiledTextPartRSci",
+   "Get__17CCompiledTextPartCFRSci"
+  ],
+  [
+   "Get__C17CCompiledTextPartRUsi",
+   "Get__17CCompiledTextPartCFRUsi"
+  ],
+  [
+   "Get__C17CCompiledTextPartRUci",
+   "Get__17CCompiledTextPartCFRUci"
+  ],
+  [
+   "Get__C17CCompiledTextPartRQ25x_std6string",
+   "Get__17CCompiledTextPartCFRQ25x_std6string"
+  ],
+  [
+   "GetBoolean__C17CCompiledTextPartRi",
+   "GetBoolean__17CCompiledTextPartCFRi"
+  ],
+  [
+   "GetInteger__C17CCompiledTextPartRii",
+   "GetInteger__17CCompiledTextPartCFRii"
+  ],
+  [
+   "Get__C17CCompiledTextPartR7vector2i",
+   "fn_8012E358"
+  ],
+  [
+   "Get__C17CCompiledTextPartR7vector3i",
+   "fn_8012E3B4"
+  ],
+  [
+   "Get__C17CCompiledTextPartR10quaternioni",
+   "fn_8012E46C"
+  ],
+  [
+   "GetNext__C17CCompiledTextPartRQ25x_std6stringRi",
+   "GetNext__17CCompiledTextPartCFRQ25x_std6stringRi"
   ]
  ],
  "LoadingScreen.o": [

@@ -1278,6 +1278,7 @@ game/BitInStream.cpp:
 
 game/CompiledTextPart.cpp:
 	.text       start:0x8012D9A4 end:0x8012E68C
+	.rodata     start:0x80270028 end:0x80270084
 
 game/EventCounter.cpp:
 	.text       start:0x8012E68C end:0x8012E87C
@@ -1301,7 +1302,7 @@ game/ScreenSprite.cpp:
 
 game/AnimLink.cpp:
 	.text       start:0x8013031C end:0x80130958
-	.rodata     start:0x80270340 end:0x80270358
+	.rodata     start:0x80270340 end:0x802703A0
 
 game/BoxCollisionPart.cpp:
 	.text       start:0x80130958 end:0x80131610
