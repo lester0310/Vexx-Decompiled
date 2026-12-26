@@ -65,6 +65,9 @@ Drawing of the shimmer effect, two almost equal functions. Earlier attempts are 
     9 to 16, `half` 5, `amount` 6, `zero` used in the warp matrix 5.
   - `PostRender` with both pieces: 27 of 530, all from one cause (the `lis` of `_s_pPostProcessing` is loaded again in the else arm, and the registers move). 22 forms of the `missing` test and of `level`: 27 at best, others 29 to 54.
   - State: `PostRenderAfterOverlays` could match with two inferred values (a kind approved before), but the unit would stay open because of `PostRender`. No request made; not applied.
+- 2026-12-26 (work/open2): about 90 more forms, source unchanged: 84 (`PostRenderAfterOverlays`) and 99 (`PostRender`) remain. The levers of `ParticleContainer` and `Portal` (a parameter or an address by `const&`):
+  `SetWarp` with every group of its four floats by `const float&`: x and w 81 and 98, all others 84 to 117 and 110 to 133; not kept, because it changes the other three warp calls too and is no exact form. `quotient` by reference 84 to 110.
+  The address taken of `target`, `scaleX`/`scaleY`, `u0`-`v1`, `x0`-`y1`, `lastCamera` no effect; of `self` 100, of the iterator 102; the manager test in an inline function with `T* const&` 84 (before) and 86 (after); 60 combinations of these 84 at best.
 
 ## Blockers
 
