@@ -3,7 +3,7 @@ VexxTextMessage.cpp	class	0x19d140	0x801a0e30	0x801a330c	23	23	join	18 either, 5
 GC_Engine.cpp	PS2	0x340c10	0x800049f8	0x800063a8	1	30	done	?	GC_Engine.cpp
 GC_Font.cpp	PS2		0x800063a8	0x80006dd4	1	10	done	?	GC_Font.cpp
 GC_Input.cpp	read	0x344660	0x80006dd4	0x800084bc	1	22	done	?	GC_Input.cpp
-GC_MemoryCard.cpp	read	0x346750	0x800084bc	0x8000b318	3	77	join	?	GC_MemoryCard.cpp GC_MemoryUnit.cpp platform_dvd_memory_bridge.cpp
+GC_MemoryCard.cpp	read	0x346750	0x800084bc	0x8000b318	1	77	done	1 needs	GC_MemoryCard.cpp
 GC_Video.cpp	read	0x3411d0	0x8000c14c	0x8000caa4	1	14	done	?	GC_Video.cpp
 engine states (name not known)	none	0x342f90	0x80013d28	0x800144d8	1	11	rename	?	engine_states.cpp
 GC_VRAM.cpp	PS2	0x34c1a0	0x8000caa4	0x8000d390	1	20	done	4 either	GC_VRAM.cpp

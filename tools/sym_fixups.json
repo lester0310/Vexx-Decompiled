@@ -8208,12 +8208,6 @@
    "ENG_GetPageFlipCount__Fv"
   ]
  ],
- "GC_MemoryCard.o": [
-  [
-   "__19GCMemoryUnitManagerPc",
-   "MC_ConstructManager__FP19GCMemoryUnitManagerPc"
-  ]
- ],
  "GC_VRAM.o": [
   [
    "UNREF__FRCQ25x_std84vector_",
@@ -44915,6 +44909,20 @@
   [
    "_._4view",
    "__dt__4viewFv"
+  ]
+ ],
+ "GC_MemoryCard.o": [
+  [
+   "__19GCMemoryUnitManagerPc",
+   "MC_ConstructManager__FP19GCMemoryUnitManagerPc"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
   ]
  ]
 }

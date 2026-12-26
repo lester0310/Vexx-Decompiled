@@ -35,3 +35,7 @@ Memory card manager (`PS2MemoryUnitManager` in the PS2 version).
   - One inline `Reset` clears the transfer, +284 and +288 included. `bScanning` is cleared before +64.
   - Equal 32-bit constants in a loop are always merged by `combine_movables` in `loop.c`, unless they are also live outside the loop. So
     no order or initializer form could have worked.
+- 2026-12-26: joined with `GC_MemoryUnit` and `platform_dvd_memory_bridge` (0x800084BC-0x8000B318, 77 functions, 77 exact). Evidence: one block of x_debug strings (0x80258108).
+  All raw offsets are fields of `GCMemoryUnitManager` now. The file owns `.rodata` 0x80258108-0x80258448 and `.data` 0x8029CA30-0x8029CA4C (names of the commands).
+  The order of the texts shows that the original had the small functions in another order. So the texts are named arrays in retail's order.
+  The handlers are methods in the original (pointers to methods at 0x80258304). Here they are plain functions, and `HandlerWords` is the pointer as the compiler stores it.
