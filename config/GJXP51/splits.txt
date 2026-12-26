@@ -7016,30 +7016,11 @@ game/enemies_burrower_hide.cpp:
 game/enemies_burrower_return.cpp:
 	.text       start:0x801C0F74 end:0x801C11B0
 
-game/enemies_electricute_update.cpp:
-	.text       start:0x801C11B0 end:0x801C1720
-	.rodata     start:0x80282EC4 end:0x80282ED4
+game/BlastBug.cpp:
+	.text       start:0x801C11B0 end:0x801C27F4
+	.rodata     start:0x80282E28 end:0x80282F7C
+	.data       start:0x802A7CF0 end:0x802A7CF4
 	.bss        start:0x8031EB78 end:0x8031EB80
-
-game/enemies_electricute_join.cpp:
-	.text       start:0x801C1720 end:0x801C1AE8
-	.rodata     start:0x80282EF0 end:0x80282EF4
-
-game/enemies_electricute_discharge.cpp:
-	.text       start:0x801C1AE8 end:0x801C1C78
-	.rodata     start:0x80282EF4 end:0x80282EF8
-
-game/enemies_electricute_attack.cpp:
-	.text       start:0x801C1C78 end:0x801C204C
-	.rodata     start:0x80282EF8 end:0x80282F18
-
-game/enemies_electricute_constants.cpp:
-	.text       start:0x801C204C end:0x801C20CC
-	.rodata     start:0x80282F40 end:0x80282F50
-
-game/enemies_electricute_modes.cpp:
-	.text       start:0x801C20CC end:0x801C27F4
-	.rodata     start:0x80282F54 end:0x80282F7C
 
 game/BoulderDasher.cpp:
 	.text       start:0x801C27F4 end:0x801C3410
@@ -7259,25 +7240,10 @@ game/TikTok.cpp:
 	.text       start:0x801E10D0 end:0x801E17C4
 	.rodata     start:0x802862D4 end:0x802863F4
 
-game/enemies_cghost_reappear.cpp:
-	.text       start:0x801E17C4 end:0x801E1B98
-	.rodata     start:0x802864E8 end:0x802864FC
-
-game/enemies_cghost_fade_away.cpp:
-	.text       start:0x801E1B98 end:0x801E1C94
-	.rodata     start:0x802864FC end:0x80286500
-
-game/enemies_lunge_target.cpp:
-	.text       start:0x801E1C94 end:0x801E1D64
-	.rodata     start:0x80286538 end:0x8028653C
-
-game/enemies_lunger_modes.cpp:
-	.text       start:0x801E1D64 end:0x801E25F4
-	.rodata     start:0x802865A0 end:0x802865DC
-
-game/enemies_cghost_modes.cpp:
-	.text       start:0x801E25F4 end:0x801E3218
-	.rodata     start:0x80286604 end:0x80286638
+game/Whisper.cpp:
+	.text       start:0x801E17C4 end:0x801E3218
+	.rodata     start:0x802863F4 end:0x80286638
+	.data       start:0x802A7E10 end:0x802A7E20
 
 game/YabuGuard.cpp:
 	.text       start:0x801E3218 end:0x801E41A0

@@ -14,23 +14,6 @@ template <class T1, class T2> struct pair {
 };
 }
 
-// A reference to an actor that is linked when it is made
-class CLinkedActorRef : public ActorRef {
-public:
-    CLinkedActorRef(CActor* actor) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
-};
-
-// Measures the angle when it is asked for the first time.
-class CAngleBetween {
-public:
-    CAngleBetween() : m_actor(0), m_angle(-1.0f) {}
-    float ComputeAngleBetween() const;
-    float Angle() const { return m_angle < 0.0f ? ComputeAngleBetween() : m_angle; }
-
-    CLinkedActorRef m_actor;
-    float m_angle;  // 12: negative until it is computed
-};
-
 // A period with a random variation. Reset picks the next length and clears the elapsed time.
 class CRandomPeriod {
 public:
