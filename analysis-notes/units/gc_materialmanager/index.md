@@ -32,3 +32,4 @@ Materials, lights and shadows on the GameCube, 0x801FEF00-0x80201EE8.
   - `config.yml`: one `add_relocations` entry (`ha` at 0x801FF5E0 to `lbl_80288D90`), which the splitter did not find.
 - 2026-12-25: `CPS2Material` cannot make its own method table (0x802D2068) for now. Tried once: the class in a header of its own without `#pragma interface`. The table comes out, but also separate copies of the inline constructor and of `ApplyAlphaTest`
   (38 functions against 36). By decision of the coordinating session there is no exception request for it; try again when the header of the class is shared.
+- 2026-12-26: `ps2_material_and_shadow_managers` was split into its original files: `GC_MaterialManager` and `GC_ShadowManager`. The string block of each file gives the borders. All functions stay exact.

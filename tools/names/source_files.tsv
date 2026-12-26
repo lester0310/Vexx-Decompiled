@@ -21,7 +21,9 @@ Game.cpp	class	0x277bb0	0x8003fac8	0x8004448c	1	126	done	?	Game.cpp
 actor_8008417c (name not known)	none		0x8008417c	0x800842c8	1	5	rename	?	actor_8008417c.cpp
 pickup (name not known)	none		0x800e24d8	0x800e25e4	1	4	rename	?	pickup.cpp
 GameControllers.cpp	class	0x27dcc0	0x80044618	0x80044a4c	1	17	done	1 needs	GameControllers.cpp
-TreeFileManager.cpp	class	0x27e350	0x80044a4c	0x80126bec	2	35	split first	1 either, 1 needs	save_files_front.cpp tree_file.cpp
+GameSettings.cpp	class	0x27e120	0x80044a4c	0x80044b68	1	3	done	1 needs	GameSettings.cpp
+HostInfo.cpp	class	0x27e1f0	0x80044b68	0x80044d24	1	6	done	1 needs	HostInfo.cpp
+TreeFileManager.cpp	class	0x27eff0	0x80044d24	0x80045efc	1	23	done	1 needs	TreeFileManager.cpp
 History.cpp	read	0x281260	0x80045efc	0x80046f80	1	24	done	1 needs	History.cpp
 Level.cpp	PS2	0x2830a0	0x80046f80	0x80052670	3	172	join	2 needs	scene_level_management_suite.cpp level_tail.cpp level_inline_functions.cpp
 actor tree (name not known)	none	0x2828b0	0x80126bec	0x80127114	1	11	rename	?	actor_tree.cpp
@@ -279,7 +281,8 @@ ParticleRenderHelper.cpp	class	0x321630	0x801f7dbc	0x801f856c	1	6	rename	1 needs
 static mesh resource (name not known)	none		0x801f856c	0x801fa9a0	1	31	rename	1 needs	static_mesh_resource.cpp
 SwooshRender.cpp	PS2	0x326a80	0x801fa9a0	0x801fb080	1	7	done	1 needs	SwooshRender.cpp
 WaterMeshResource.cpp	class	0x3294f0	0x801fb080	0x801fc040	1	19	done	2 needs	WaterMeshResource.cpp
-PS2MaterialManager.cpp	PS2	0x32b4b0	0x801fef00	0x80201ee8	1	36	split first	1 needs	ps2_material_and_shadow_managers.cpp
+GC_MaterialManager.cpp	read		0x801fef00	0x80200c80	1	23	done	1 needs	GC_MaterialManager.cpp
+GC_ShadowManager.cpp	platform		0x80200c80	0x80201ee8	1	13	done	1 needs	GC_ShadowManager.cpp
 System.cpp	class	0x330560	0x80201ee8	0x802020cc	1	7	done	1 needs	System.cpp
 DynamicMesh.cpp	class	0x31f300	0x802020cc	0x80204170	1	18	done	1 needs	DynamicMesh.cpp
 PS2FogManager.cpp	platform	0x3241a0	0x80204170	0x802046ac	1	10	rename	1 needs	ps2_fog_manager.cpp
@@ -303,3 +306,4 @@ ShimmerEffect.cpp	class	0x2d0f40	0x802187f4	0x80218aa0	1	3	done	1 needs	ShimmerE
 SnapshotEffect.cpp	class	0x2d1200	0x80218aa0	0x80218d2c	1	12	done	1 needs	SnapshotEffect.cpp
 CollisionTestTask.cpp	class	0x2d8150	0x80218d2c	0x8021914c	1	4	done	1 needs	CollisionTestTask.cpp
 SimpleTask.cpp	class	0x2d8500	0x8021914c	0x8021922c	1	8	done	1 either	SimpleTask.cpp
+tree_file.cpp	none		0x80126960	0x80126bec	1	12	done	1 either	tree_file.cpp

@@ -27,3 +27,4 @@ levers: []
 ## Blockers
 
 - None.
+- 2026-12-26: `save_files_front` was split into its original files: `GameSettings`, `HostInfo` and `TreeFileManager`. The string block of each file gives the borders. All functions stay exact.

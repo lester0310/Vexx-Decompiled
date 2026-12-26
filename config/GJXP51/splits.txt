@@ -538,9 +538,17 @@ game/GameControllers.cpp:
 	.text       start:0x80044618 end:0x80044A4C
 	.rodata     start:0x80259A10 end:0x80259A5C
 
-game/save_files_front.cpp:
-	.text       start:0x80044A4C end:0x80045EFC
-	.rodata     start:0x80259A5C end:0x80259C80
+game/GameSettings.cpp:
+	.text       start:0x80044A4C end:0x80044B68
+	.rodata     start:0x80259A5C end:0x80259B28
+
+game/HostInfo.cpp:
+	.text       start:0x80044B68 end:0x80044D24
+	.rodata     start:0x80259B28 end:0x80259B84
+
+game/TreeFileManager.cpp:
+	.text       start:0x80044D24 end:0x80045EFC
+	.rodata     start:0x80259B84 end:0x80259C80
 	.data       start:0x802A4A30 end:0x802A4A50
 
 game/History.cpp:
@@ -2036,9 +2044,13 @@ game/render_stage.cpp:
 	.text       start:0x801FC1FC end:0x801FEF00
 	.rodata     start:0x80288C78 end:0x80288CE0
 
-game/ps2_material_and_shadow_managers.cpp:
-	.text       start:0x801FEF00 end:0x80201EE8
-	.rodata     start:0x80288CE0 end:0x80288F50
+game/GC_MaterialManager.cpp:
+	.text       start:0x801FEF00 end:0x80200C80
+	.rodata     start:0x80288CE0 end:0x80288E30
+
+game/GC_ShadowManager.cpp:
+	.text       start:0x80200C80 end:0x80201EE8
+	.rodata     start:0x80288E30 end:0x80288F50
 
 game/System.cpp:
 	.text       start:0x80201EE8 end:0x802020CC
