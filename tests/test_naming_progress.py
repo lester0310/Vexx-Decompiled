@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from naming_progress import measure, parse_names, parse_symbols, readable  # noqa: E402
+from naming_progress import measure_files, measure, parse_names, parse_symbols, readable  # noqa: E402
 
 SYMBOLS = """main = .text:0x80003000; // type:function size:0x10 scope:global
 SetHideTime__6CActorFf = .text:0x80003010; // type:function size:0x10 scope:global
@@ -43,6 +43,10 @@ class NamingProgressTests(unittest.TestCase):
         self.assertEqual(readable("SetHideTime__6CActorFf"), "CActor::SetHideTime")
         self.assertEqual(readable("__ct__6CActorFv"), "CActor::CActor")
         self.assertEqual(readable("x_strlen__FPCc"), "x_strlen__FPCc")
+
+    def test_original_files(self):
+        text = "file\taction\nA.cpp\tdone\nB.cpp\trename\nC.cpp\tjoin\nD.cpp\tsplit first\n"
+        self.assertEqual(measure_files(text), {"total": 4, "whole": 2, "joined": 1, "rename": 1, "join": 1, "split": 1})
 
 
 if __name__ == "__main__":

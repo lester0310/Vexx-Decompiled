@@ -31,7 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dashboard_history  # noqa: E402
-from naming_progress import STEPS, read_naming, readable  # noqa: E402
+from naming_progress import STEPS, read_files, read_naming, readable  # noqa: E402
 import data_progress  # noqa: E402
 from readme_images import DATA_COLORS, write_images  # noqa: E402
 from readme_progress import update_readme_file  # noqa: E402
@@ -481,20 +481,37 @@ def data_overview(data):
                 rows=rows, kept_kb=round(data["kept_out"] / 1000), kept=esc(kept))
 
 
-def naming_overview(naming, history, data):
+def files_overview(files, units, most_units):
+    """The original source files that are one source file here again (step 6)."""
+    kinds = [("joined", "One file with its own name", COLOR_MATCHING), ("rename", "One file, still to rename", COLOR_HIGH),
+             ("join", "In pieces, still to join", COLOR_MID), ("split", "Mixed with other files, still to split", COLOR_LOW)]
+    segments = "".join('<span style="background:{};width:{:.3f}%"></span>'.format(color, percent(files[key], files["total"]))
+                       for key, _, color in kinds)
+    legend = "".join('<span><i class="dot" style="background:{}"></i><b>{:,}</b> {}</span>'.format(color, files[key], esc(label))
+                     for key, label, color in kinds)
+    label = ", ".join("{} {}".format(files[key], text) for key, text, _ in kinds)
+    return ('<div class="naming-data"><h3>Original source files</h3>'
+            '<p class="data-figure"><strong>{pct:.1f}%</strong> <span><b>{whole:,}</b> of {total:,} source files of the original game are one file here again. '
+            'The pieces of the matching phase are joined into them: <b>{units:,}</b> source units are left of {most:,}.</span></p>'
+            '<div class="status-track naming-track" role="img" aria-label="{label}">{segments}</div><div class="status-legend">{legend}</div></div>').format(
+                pct=percent(files["whole"], files["total"]), whole=files["whole"], total=files["total"], units=units, most=most_units,
+                label=esc(label), segments=segments, legend=legend)
+
+
+def naming_overview(naming, history, data, files):
     values = [percent(e["functions_named"], e["functions_nameable"]) for e in history if e.get("functions_nameable")]
     return ('<div class="naming-hero"><div class="naming-head"><div><span class="eyebrow">Current phase</span>'
             '<h2>From matching code to readable source</h2></div>'
             '<div class="naming-trend"><span class="card-label">Trend</span>{trend}</div></div>'
             '<div class="naming-figure"><strong>{pct:.1f}%</strong><p><b>{named:,}</b> of {total:,} functions have a name. '
             '<b>{left:,}</b> are still called by their address.</p></div>{bar}{steps}'
-            '<h3>Names by area of the game</h3>{areas}{data}'
-            '<p class="naming-also"><b>Names still to come:</b> {on:,} of {ot:,} data objects and {fn:,} of {ft:,} source files have a name.</p>'
+            '<h3>Names by area of the game</h3>{areas}{data}{files}'
+            '<p class="naming-also"><b>Names still to come:</b> {on:,} of {ot:,} data objects have a name.</p>'
             '</div>').format(
         trend=sparkline(values, color=COLOR_MATCHING), pct=percent(naming["named"], naming["total"]),
         named=naming["named"], total=naming["total"], left=naming["total"] - naming["named"], bar=naming_bar(naming),
-        steps=naming_steps(), areas=naming_areas(naming), data=data_overview(data), on=naming["objects_named"], ot=naming["objects_total"],
-        fn=naming["files_named"], ft=naming["files_total"])
+        steps=naming_steps(), areas=naming_areas(naming), data=data_overview(data),
+        files=files_overview(files, naming["files_total"], max(e.get("total_units", 0) for e in history)), on=naming["objects_named"], ot=naming["objects_total"])
 
 
 def naming_section(naming):
@@ -853,7 +870,7 @@ def main():
     # History snapshot + trend (history is appended before rendering so the
     # current state is included in the sparklines).
     data = data_progress.measure(report)
-    history = read_history()
+    files = read_files()
     append_history({
         "time": generated,
         "matching_units": completed_units,
@@ -866,6 +883,7 @@ def main():
         "functions_nameable": naming["total"],
         "names": naming["counts"],
         "data": [data["done"], data["total"]],
+        "files": [files["whole"], files["total"]],
         "dol": dol_text.split(" at generation time")[0],
         "spans": {str(span["number"]): [span["matched_bytes"], span["reported_bytes"]] for span in spans},
     })
@@ -884,7 +902,7 @@ def main():
     game_pct = "{:.2f}".format(100.0 * game_matched / game_total if game_total else 0.0)
     units_pct = "{:.1f}".format(100.0 * completed_units / len(units) if units else 0.0)
     content = (TEMPLATE
-               .replace("@@NAMING_OVERVIEW@@", naming_overview(naming, history, data))
+               .replace("@@NAMING_OVERVIEW@@", naming_overview(naming, history, data, files))
                .replace("@@NAMING_SECTION@@", naming_section(naming))
                .replace("@@NAMING_SCRIPT@@", NAMING_SCRIPT)
                .replace("@@HISTORY_SECTION@@", dashboard_history.SECTION.replace("@@HISTORY_MAP@@", map_svg))
@@ -927,7 +945,7 @@ def main():
                            encoding="utf-8")
     print("Generated {} ({} reported game units)".format(OUTPUT, len(units)))
     sections, rects = map_layout(spans, unit_data)
-    write_images(naming, data, STEPS, NAMING_KINDS, [COLOR_UNKNOWN] + SPAN_COLORS, sections, rects, generated.split(" ")[0])
+    write_images(naming, data, files, STEPS, NAMING_KINDS, [COLOR_UNKNOWN] + SPAN_COLORS, sections, rects, generated.split(" ")[0])
     readme_stats = {
         "units_matched": completed_units, "units_total": len(units),
         "fn_matched": functions_matched, "fn_total": functions_total,

@@ -24,6 +24,11 @@ class DashboardHistoryTests(unittest.TestCase):
         self.assertIsNone(compact([OLD])[0]["d"])
         self.assertEqual(compact([NEW])[0]["d"], [7, 20])
 
+    def test_original_files(self):
+        self.assertIsNone(compact([OLD])[0]["o"])
+        self.assertEqual(compact([dict(OLD, time="2026-12-26 02:06 UTC")])[0]["o"], [165, 257])
+        self.assertEqual(compact([dict(NEW, files=[8, 9])])[0]["o"], [8, 9])
+
     def test_incomplete_lines_are_skipped(self):
         self.assertEqual(compact([{"time": "2026-12-19 06:46 UTC"}]), [])
 

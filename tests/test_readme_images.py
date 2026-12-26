@@ -19,7 +19,7 @@ SECTIONS = [{"key": "span01", "number": 1, "title": "Actors & paths", "matched":
 class ReadmeImagesTests(unittest.TestCase):
     def test_files(self):
         with tempfile.TemporaryDirectory() as folder:
-            write_images(NAMING, DATA, [("1–2", "Tool", "done"), ("3", "Names", "current")],
+            write_images(NAMING, DATA, {"whole": 3, "total": 4}, [("1–2", "Tool", "done"), ("3", "Names", "current")],
                          [("before", "Known", "#333333"), ("ps2", "PS2", "#444444"), ("inferred", "Ours", "#555555")],
                          ["#222222", "#111111"], SECTIONS, {"span01": (0, 0, 700, 1000), "other": (700, 0, 300, 1000)},
                          "2026-12-25", Path(folder))

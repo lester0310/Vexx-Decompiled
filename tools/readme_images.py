@@ -45,7 +45,7 @@ def bar(x, y, w, h, parts, c, key):
     return out + "</g>"
 
 
-def phase_picture(naming, data, steps, kinds, colors, date, c):
+def phase_picture(naming, data, files, steps, kinds, colors, date, c):
     """The "Current phase" panel of the overview."""
     total, named = naming["total"], naming["named"]
     pct = percent(named, total)
@@ -89,7 +89,14 @@ def phase_picture(naming, data, steps, kinds, colors, date, c):
                 text(WIDTH - 76, row, "{:,} / {:,} KB".format(round(kind["done"] / 1000), round(kind["total"] / 1000)), 12, c["muted"], 400, "end"),
                 text(WIDTH - 28, row + 7, "{:.0f}%".format(value), 14, c["text"], 700, "end"),
                 bar(230, row + 7, WIDTH - 76 - 230, 8, [(value, DATA_COLORS[kind["key"]])], c, "d{}".format(i))]
-    height = y + 112
+    y += 124
+    value = percent(files["whole"], files["total"])
+    out += [rect(28, y - 10, WIDTH - 56, 1, c["border"]), text(28, y + 20, "Original source files", 15, c["text"], 700),
+            text(28, y + 58, "{:.1f}%".format(value), 30, c["text"], 750),
+            text(230, y + 34, "{:,} of {:,} original files are one source file here again".format(files["whole"], files["total"]), 13, c["text"]),
+            bar(230, y + 46, WIDTH - 28 - 230, 8, [(value, "#43856f")], c, "f"),
+            text(230, y + 74, "The small pieces of the matching phase are joined into them.", 12, c["muted"])]
+    height = y + 92
     return picture(height, "{:.1f}% of the functions have a name: {:,} of {:,}".format(pct, named, total), out, c)
 
 
@@ -128,8 +135,8 @@ def map_picture(sections, rects, naming, c):
     return picture(top + side + 44, "Progress map of the game code, by area", out, c)
 
 
-def write_images(naming, data, steps, kinds, colors, sections, rects, date, folder=FOLDER):
+def write_images(naming, data, files, steps, kinds, colors, sections, rects, date, folder=FOLDER):
     folder.mkdir(parents=True, exist_ok=True)
     for theme, c in THEMES.items():
-        (folder / "phase-{}.svg".format(theme)).write_text(phase_picture(naming, data, steps, kinds, colors, date, c), encoding="utf-8")
+        (folder / "phase-{}.svg".format(theme)).write_text(phase_picture(naming, data, files, steps, kinds, colors, date, c), encoding="utf-8")
         (folder / "map-{}.svg".format(theme)).write_text(map_picture(sections, rects, naming, c), encoding="utf-8")
