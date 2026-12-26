@@ -96,6 +96,22 @@ class Plan(unittest.TestCase):
         self.assertEqual(mapping, {"fn_80000010": "Taken", "Exit": "exit"})
         self.refused("already names it", rows[1:], symbols=plain, correct=True)
 
+    def test_an_old_name_with_a_class(self):
+        symbols = SYMBOLS.replace("Known__6CActorFv", "CLevel::Add")
+        rows = [row("0x80000030", "Set__6CLevelFi")]
+        self.refused("already names it", rows, symbols=symbols, correct=True)  # not reviewed
+        self.assertEqual(rename.plan(rows, symbols, [], {}, correct=True, reviewed={"0x80000030": "x"}),
+                         {"CLevel::Add": "Set__6CLevelFi"})
+        self.assertEqual(
+            rename.scoped_spellings({"a.o": [["my_CLevel_Add", "CLevel::Add"], ["Add__6CLeveli", "CLevel::Add"]]},
+                                    {"CLevel::Add": "Set__6CLevelFi"}),
+            {"my_CLevel_Add": "my_CLevel_Set"})
+        table = {"CLevel::Add": ("Set__6CLevelFi", "0x80000030")}
+        source = "// 0x80000030 (8 bytes): CLevel::Add\n// CLevel::Add is old\nvoid CLevel::Add(int) {}"
+        self.assertEqual(rename.scoped_text(source, table, True)[0], source.replace("CLevel::Add", "Set__6CLevelFi", 1))
+        self.assertEqual(rename.scoped_text("CLevel::Add = 1;\nCLevel::AddMore = 2;", table, False)[0],
+                         "Set__6CLevelFi = 1;\nCLevel::AddMore = 2;")
+
     def test_two_functions_can_swap_their_names(self):
         symbols = SYMBOLS.replace("fn_80000010", "Stop__6CActorFv")
         rows = [row("0x80000010", "Known__6CActorFv"), row("0x80000030", "Stop__6CActorFv")]

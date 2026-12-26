@@ -137,7 +137,7 @@ void reserve__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFr
 void fn_8022695C(FragmentNames*);
 void fn_80226388(FragmentNames*, int);
 
-int fn_80052574(const CLevel*);
+int ResourcesHaveBeenLoaded__6CLevelCFv(const CLevel*);
 int ActorResourcesLoaded__FP6CActor(const CActor*);
 void LoadActorResources__FP6CActor(CActor*);
 
@@ -185,10 +185,10 @@ int LastActorId__6CLevelCFv(const CLevel* self) {
 }
 
 // 0x800524F0: true once, when the level has finished loading
-int fn_800524F0(CLevel* self) {
+int WasJustLoaded__6CLevelFv(CLevel* self) {
     int loaded = 0;
     if (!self->m_wasJustLoaded) {
-        if (IsIdle(self) || (self->m_loadState == 4 && fn_80052574(self))) {
+        if (IsIdle(self) || (self->m_loadState == 4 && ResourcesHaveBeenLoaded__6CLevelCFv(self))) {
             loaded = 1;
             self->m_wasJustLoaded = loaded;
         }
@@ -196,7 +196,7 @@ int fn_800524F0(CLevel* self) {
     return loaded;
 }
 
-int fn_80052574(const CLevel* self) {
+int ResourcesHaveBeenLoaded__6CLevelCFv(const CLevel* self) {
     int loaded;
     if (_g_Game->loader->busy)
         loaded = self->m_loadState == 11;
@@ -224,7 +224,8 @@ void fn_800525D8(CLevel* self, CActor* actor) {
         push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(&list, &actor);
 }
 
-void view_SetMatrixLocked(char* self, int locked) { *reinterpret_cast<int*>(self + 76) = locked; }
+// Name INFERRED (not recovered): describes what the code does.
+void CLevel_SetState(char* self, int locked) { *reinterpret_cast<int*>(self + 76) = locked; }
 
 void fn_80052638() {}
 

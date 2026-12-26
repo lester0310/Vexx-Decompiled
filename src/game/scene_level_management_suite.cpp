@@ -417,7 +417,7 @@ int AddSeconds__13CGeneralClockFf(CGeneralClock*, float seconds);      // CGener
 void SetSeconds__13CGeneralClockFf(CGeneralClock*, float seconds);     // CGeneralClock::SetSeconds
 
 // CLevel.cpp, back part
-int FollowBehavior__13CJinxedCameraCFv(const CLevel*);   // CLevel::Flags
+int Flags__6CLevelCFv(const CLevel*);   // CLevel::Flags
 int CameraCount__6CLevelCFv(const CLevel*);              // CLevel::CameraCount
 CCamera* Camera__6CLevelCFi(const CLevel*, int);
 void CLevel_AddCamera(CLevel*, CCamera*);
@@ -1241,13 +1241,13 @@ void Setup__6CLevelFv(CLevel* level) {
         level->m_navData->V2(level);
     TriggerClockEvents__6CLevelFPC17CGeneralClockTime(level, 0);
     TriggerAllHistoryEvents__6CLevelFv(level);
-    if (FollowBehavior__13CJinxedCameraCFv(level) & 2) {
+    if (Flags__6CLevelCFv(level) & 2) {
         if (!Camera__6CLevelCFi(level, 0))
             CLevel_AddCamera(level, AddMenuCamera__6CLevelFv(level));
         if (!MicrophoneCount__6CLevelCFv(level))
             AddMenuMicrophone__6CLevelFv(level);
     }
-    if (FollowBehavior__13CJinxedCameraCFv(level) & 1)
+    if (Flags__6CLevelCFv(level) & 1)
         SetPreviousLevelName__5CGameFPCc(_g_Game, level->m_name);
 }
 
@@ -1744,7 +1744,7 @@ void CLevel_Render(CLevel* level) {
     if (level->m_loadState == 0 || level->m_loadState == 11) {
         if (HasCamera(level)) {
             CLevelList<CCamera*>& cameras = level->m_cameras;
-            if (!(FollowBehavior__13CJinxedCameraCFv(level) & 2))
+            if (!(Flags__6CLevelCFv(level) & 2))
                 CLevel_SetupPostRenderSpecialEffects(level, cameras[0]);
             CameraReverseIterator it;
             for (it.position = cameras.last; it != cameras.first; ++it) {
@@ -1757,7 +1757,7 @@ void CLevel_Render(CLevel* level) {
                     level->m_renderCamera = 0;
                 }
             }
-            if (!(FollowBehavior__13CJinxedCameraCFv(level) & 2)) {
+            if (!(Flags__6CLevelCFv(level) & 2)) {
                 fn_8004C7D0(level, cameras[0]);
                 CLevel_FinishPostRenderSpecialEffects(level);
                 EndRender__6CLevelFP7CCamera(level, cameras[0]);
@@ -1782,7 +1782,7 @@ void CLevel_Render(CLevel* level) {
                     level->m_renderCamera = 0;
                 }
             }
-            if (!(FollowBehavior__13CJinxedCameraCFv(level) & 2)) {
+            if (!(Flags__6CLevelCFv(level) & 2)) {
                 fn_8004C7D0(level, cameras[0]);
                 CLevel_FinishPostRenderSpecialEffectsAfterOverlays(level);
                 EndRender__6CLevelFP7CCamera(level, cameras[0]);

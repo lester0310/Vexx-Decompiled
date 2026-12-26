@@ -20,7 +20,7 @@ extern const char lbl_8027A358[]; // ".atr"
 extern const char lbl_8027A360[]; // "$\\data\\levels\\world5\\final\\level3\\pyramid_below\\pyramid_below.atr"
 extern void* _g_JinxedGame;
 
-int FollowBehavior__13CJinxedCameraCFv(void* cam);
+int Flags__6CLevelCFv(void* cam);
 int LivesLeft__13CPlayerObject(void* self);
 void SetLivesLeft__13CPlayerObjecti(void* self, int lives);
 void ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(void* cam, vector3* p, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int arg);
@@ -78,7 +78,7 @@ void CPlayerObject::DeathAdvance(CActor& actor, float dt) {
     }
 
     CLevel* cam = self->m_level;
-    if ((FollowBehavior__13CJinxedCameraCFv(cam) & 16) == 0) {
+    if ((Flags__6CLevelCFv(cam) & 16) == 0) {
         const float* pZero = &lbl_8027A3AC;
         if (LivesLeft__13CPlayerObject(self) == 1) {
             SetLivesLeft__13CPlayerObjecti(self, LivesLeft__13CPlayerObject(self) - 1);

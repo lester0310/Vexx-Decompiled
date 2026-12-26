@@ -3,7 +3,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 
 static inline void VCall260(CPlayerObject* player, int arg) {
     player->SetMode(arg);
@@ -20,7 +20,7 @@ static inline void VCall320(void* target, CPlayerObject* player, CActor* arg2) {
 }
 
 int CPlayerObject::HandleCollisionFromActor(CActor& arg2, const CCollision& arg3) {
-    if ((FollowBehavior__13CJinxedCameraCFv(m_level) & 0x10) != 0) {
+    if ((Flags__6CLevelCFv(m_level) & 0x10) != 0) {
         CLevel* cam = m_level;
         void* target = *(void**)((char*)reinterpret_cast<char*>(cam) + 0x3AC);
         VCall320(target, this, &arg2);

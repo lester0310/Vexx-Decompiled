@@ -11,7 +11,7 @@ float x_sqrt__Ff(float);
 struct CGame;
 extern "C" {
 extern CGame* _g_JinxedGame;
-int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
+int Flags__6CLevelCFv(const CLevel*);
 int VexxPowerIsOn__11CJinxedGameCFv(CGame*);
 CActor* __rf__17safe_ptrCFv(const ActorRef*);
 }
@@ -52,7 +52,7 @@ static inline bool IsSet(const ActorRef* part) { return part->m_target != 0; }
 static inline bool HasLivingTarget(const CPlayerObject* self) {
     bool result = false;
     if (self->unknown1380 && IsSet(&self->m_target) && !IsDead(__rf__17safe_ptrCFv(&self->m_target)) &&
-        !(FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16))
+        !(Flags__6CLevelCFv(self->m_level) & 16))
         result = true;
     return result;
 }
@@ -93,7 +93,7 @@ float fn_800D5650(CActor*, CActor*);
 int CPlayerObject::AttemptToHandleActionButtonPress() {
     int before = m_mode.Get() ? m_mode->m_current : 0;
     int changed = 0;
-    if ((FollowBehavior__13CJinxedCameraCFv(m_level) & 16) && static_cast<MiniGame::CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->NotifyOfActionButtonPress(this)) {
+    if ((Flags__6CLevelCFv(m_level) & 16) && static_cast<MiniGame::CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->NotifyOfActionButtonPress(this)) {
 
         int now = m_mode.Get() ? m_mode->m_current : 0;
         return before == now;

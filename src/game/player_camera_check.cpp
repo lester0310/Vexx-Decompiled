@@ -9,14 +9,14 @@ extern "C" {
 extern const float lbl_80279F10;
 extern CJinxedGame* _g_JinxedGame;
 
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 void fn_80177EDC(CPlayerObject*);
 
 // 0x80168DB8: Check camera behavior relative to cliff/ledge state
 }
 
 void CPlayerObject::ManageBattleCam() {
-    int behavior = FollowBehavior__13CJinxedCameraCFv(
+    int behavior = Flags__6CLevelCFv(
         m_level);
     if ((behavior & 0x10) != 0)
         return;

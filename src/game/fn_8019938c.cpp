@@ -3,7 +3,7 @@ extern const float lbl_8027CFA0;
 extern const float lbl_8027CFA4;
 extern const float lbl_8027CFA8;
 
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 
 struct TargetCamera {
     char pad[0x58];
@@ -21,7 +21,7 @@ struct TargetCamera {
 void SlopeSlideExit__13CPlayerObjectFR6CActor(TargetCamera* self) {
     char* actor = self->m_actor;
     float f;
-    if ((FollowBehavior__13CJinxedCameraCFv(self->m_behavior) & 0x10) != 0) {
+    if ((Flags__6CLevelCFv(self->m_behavior) & 0x10) != 0) {
         f = lbl_8027CFA0;
     } else {
         f = lbl_8027CFA4;

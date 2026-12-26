@@ -1,12 +1,12 @@
 #include "game/player.hpp"
 
 extern "C" {
-unsigned int FollowBehavior__13CJinxedCameraCFv(void* self);
+unsigned int Flags__6CLevelCFv(void* self);
 
 }
 
 int CPlayerObject::ShouldCollideWith(const CActor& target) const {
-    if (FollowBehavior__13CJinxedCameraCFv(m_level) & 0x10) {
+    if (Flags__6CLevelCFv(m_level) & 0x10) {
         MiniGame::CMiniGameReferee* referee = *(MiniGame::CMiniGameReferee**)(reinterpret_cast<char*>(m_level) + 0x3ac);
         if (referee->NoCollisionWith(this, &target) != 0) {
             return 0;

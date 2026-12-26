@@ -2,7 +2,7 @@ extern const char lbl_80280EF0[];
 extern const char lbl_80280F0C[];
 
 extern "C" {
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 void Setup__18CThirdPersonCameraFv(void*);
 void* fn_80215558(unsigned int);
 void* __ct__25CFreeFollowCameraBehaviorFPCcPCcPCc(void*, const char*, int, int);
@@ -35,7 +35,7 @@ void Setup__13CJinxedCameraFv(void* self) {
 
     Setup__18CThirdPersonCameraFv(self);
 
-    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(p + 0x58)) & 0x10) == 0) {
+    if ((Flags__6CLevelCFv(*(void**)(p + 0x58)) & 0x10) == 0) {
         char* sp = p + 0x7A4;
         void* mem = fn_80215558(0x720);
         void* actor = __ct__25CFreeFollowCameraBehaviorFPCcPCcPCc(mem, lbl_80280EF0, 0, 0);

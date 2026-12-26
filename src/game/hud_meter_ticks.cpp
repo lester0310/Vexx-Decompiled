@@ -5,7 +5,7 @@ extern const void* m_dynamic_cast_info__8CGameHUD;
 extern const char lbl_8027512C[];
 
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 void FirstActorByName__10CActorTreeCFPCc(void*, void*, const char*, ...);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
@@ -45,7 +45,7 @@ void TurnOn__9CHudProxyFv(void* thisPtr) {
     for (int i = count - 1; found == 0 && i >= 0; i--) {
         void* actor = (*(VecM*)((char*)game + 8))[i];
         if (actor != 0) {
-            if ((FollowBehavior__13CJinxedCameraCFv(actor) & 1) != 0) {
+            if ((Flags__6CLevelCFv(actor) & 1) != 0) {
                 void* resultSafePtr[2];
                 void* tree = *(void**)((char*)actor + 0xAC);
                 FirstActorByName__10CActorTreeCFPCc(resultSafePtr, tree, lbl_80289D44);

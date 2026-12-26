@@ -1153,7 +1153,7 @@
   ],
   [
    "CLevel_Flags",
-   "FollowBehavior__13CJinxedCameraCFv"
+   "Flags__6CLevelCFv"
   ],
   [
    "CLevel_StopPostProcessing",
@@ -7040,11 +7040,11 @@
   ],
   [
    "safe_add_microphone",
-   "CLevel::AddMicrophone"
+   "SetCamera__6CLevelFP7CCamera"
   ],
   [
    "safe_follow_behavior",
-   "FollowBehavior__13CJinxedCameraCFv"
+   "Flags__6CLevelCFv"
   ],
   [
    "safe_remove_actor",
@@ -11092,8 +11092,8 @@
    "CGame::StartThreadedLevelLoad"
   ],
   [
-   "view_SetMatrixLocked",
-   "view::SetMatrixLocked"
+   "CLevel_SetState",
+   "SetState__6CLevelFi"
   ],
   [
    "push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi",
@@ -11454,7 +11454,7 @@
   ],
   [
    "Flags__C6CLevel",
-   "FollowBehavior__13CJinxedCameraCFv"
+   "Flags__6CLevelCFv"
   ],
   [
    "Render__6CLevel",
@@ -11470,7 +11470,7 @@
   ],
   [
    "SetState__6CLeveli",
-   "view::SetMatrixLocked"
+   "SetState__6CLevelFi"
   ],
   [
    "_._11PointVector",
@@ -11534,7 +11534,7 @@
   ],
   [
    "SetCamera__6CLevelPv",
-   "CLevel::AddMicrophone"
+   "SetCamera__6CLevelFP7CCamera"
   ]
  ],
  "jinxed_game.o": [
@@ -11696,7 +11696,7 @@
   ],
   [
    "Flags__C6CLevel",
-   "FollowBehavior__13CJinxedCameraCFv"
+   "Flags__6CLevelCFv"
   ],
   [
    "__builtin_new",
@@ -16278,8 +16278,8 @@
    "CLevel::AddCamera"
   ],
   [
-   "CLevel_AddMicrophone",
-   "CLevel::AddMicrophone"
+   "CLevel_SetCamera",
+   "SetCamera__6CLevelFP7CCamera"
   ],
   [
    "CLevel_UpdateIncrementalLoad",
@@ -22700,8 +22700,8 @@
    "CLevel::AddCamera"
   ],
   [
-   "sym_CLevel_AddMicrophone",
-   "CLevel::AddMicrophone"
+   "sym_CLevel_SetCamera",
+   "SetCamera__6CLevelFP7CCamera"
   ],
   [
    "sym_CLevel_UpdateIncrementalLoad",

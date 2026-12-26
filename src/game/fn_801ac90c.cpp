@@ -1,5 +1,5 @@
 extern "C" {
-unsigned int FollowBehavior__13CJinxedCameraCFv(const void*);
+unsigned int Flags__6CLevelCFv(const void*);
 void* fn_801ACA04(void*);
 void* fn_801ACA28(void*);
 void fn_802151DC(void*, void*);
@@ -9,7 +9,7 @@ void RemoveActorToKeepInView__13CJinxedCameraFP6CActor(void* obj, void* arg2);
 
 void RemoveActorToKeepInView__13CJinxedCameraFP6CActor(void* obj, void* arg2) {
     void* camera = *(void**)((char*)obj + 0x58);
-    if ((FollowBehavior__13CJinxedCameraCFv(camera) & 0x10) == 0) {
+    if ((Flags__6CLevelCFv(camera) & 0x10) == 0) {
         void* res = fn_801ACA04(obj);
         fn_802151DC(res, arg2);
     } else {

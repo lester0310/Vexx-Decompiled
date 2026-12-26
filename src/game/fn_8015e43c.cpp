@@ -18,7 +18,7 @@ extern "C" {
 extern CGame* _g_Game;
 extern const char lbl_802757CC[]; // "+%i"
 
-int FollowBehavior__13CJinxedCameraCFv(const CCamera*); // flags
+int Flags__6CLevelCFv(const CCamera*); // flags
 float x_cos__Ff(float);
 float x_sin__Ff(float);
 int x_sprintf__FPcPCce(char*, const char*, ...);
@@ -84,7 +84,7 @@ static inline float Ease(float from, float to, float t) {
 
 static inline bool IsVisible() {
     bool visible = false;
-    if (_g_Game->m_camera && (FollowBehavior__13CJinxedCameraCFv(_g_Game->m_camera) & 1)) {
+    if (_g_Game->m_camera && (Flags__6CLevelCFv(_g_Game->m_camera) & 1)) {
         visible = true;
     }
     return visible;

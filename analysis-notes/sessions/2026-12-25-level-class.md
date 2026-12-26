@@ -21,7 +21,9 @@ Landed in three batches: the 387 files of `actor.hpp`; 77 other files; the level
 
 `PrepareForPlayerEntry` (0x80050620, 0x801581B0) and `Print` (0x8005062C) from the slots of the method tables. Slot 8 (0x80052638, 0x80157B64) does not exist in the PS2 build and keeps its address.
 
-Doubtful names that `rename.py` cannot correct yet, because they have `::`: 0x80050B18 `CLevel::AddMicrophone` (the callers pass a camera; the note in `level_tail` says SetCamera),
+**Corrected on the same day** (`rename.py --correct` handles names with `::` now): 0x80050B18 `SetCamera`, 0x80050624 `Flags`, 0x80052630 `SetState`, and new names for 0x80050BD4 `RemoveMicrophone`, 0x800524F0 `WasJustLoaded` and
+0x80052574 `ResourcesHaveBeenLoaded`. Still doubtful: 0x800525A8 `CGame::StartThreadedLevelLoad` is probably `UpdateIncrementalLoad__6CLevelFf` (place in the PS2 order, and its caller passes a level and seconds), but 0x80050F90 has that name now
+and needs another one first. Older text: Doubtful names that `rename.py` cannot correct yet, because they have `::`: 0x80050B18 `CLevel::AddMicrophone` (the callers pass a camera; the note in `level_tail` says SetCamera),
 0x80052630 `view::SetMatrixLocked` (it stands between functions of `CLevel` and sets `m_properties.m_state`), and 0x80050624 `FollowBehavior__13CJinxedCameraCFv` (it returns the flags of the level).
 
 ## Not done

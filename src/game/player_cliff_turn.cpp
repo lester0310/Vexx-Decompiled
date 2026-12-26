@@ -8,13 +8,13 @@ extern const float lbl_802A7A50;
 extern const float lbl_802A7A54;
 extern const float lbl_802A7B0C;
 
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 
 // 0x80169F58: Determine ledge corner turning and facing direction
 }
 
 float CPlayerObject::CurrentMaxHorizontalVelocity() const {
-    int behavior = FollowBehavior__13CJinxedCameraCFv(
+    int behavior = Flags__6CLevelCFv(
         m_level);
     if ((behavior & 0x10) != 0)
     {

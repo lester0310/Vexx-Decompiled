@@ -19,13 +19,13 @@ extern const float lbl_8027A558;
 extern const float lbl_8027A55C;
 
 void* GetJinxedCamera__13CPlayerObjectFv(void* self);
-unsigned int FollowBehavior__13CJinxedCameraCFv(void* level);
+unsigned int Flags__6CLevelCFv(void* level);
 void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(void* level, FixedVec* outList, const BBox* box, int flags);
 void fn_801ACC84(void* target, float val);
 
 void fn_80177EDC(char* self) {
     void* target = GetJinxedCamera__13CPlayerObjectFv(self);
-    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) == 0) {
+    if ((Flags__6CLevelCFv(*(void**)(self + 0x58)) & 0x10) == 0) {
         if (target != 0) {
             float t = *(float*)((char*)GetJinxedCamera__13CPlayerObjectFv(self) + 0x758);
             float margin = lbl_8027A558;

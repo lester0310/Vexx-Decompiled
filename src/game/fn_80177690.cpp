@@ -4,7 +4,7 @@
 
 extern "C" {
 extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__13CJinxedCamera;
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 int CanGoToFirstPerson__13CJinxedCameraFv(void*);
 
 static inline bool IsNull(const CPlayerObject* player) {
@@ -41,9 +41,9 @@ int CPlayerObject::CanGoToFirstPersonMode() {
             GetMode(this) == 0x3F ||
             GetMode(this) == 0x34 ||
             GetMode(this) == 0x35) {
-            if ((FollowBehavior__13CJinxedCameraCFv(m_level) & 0x10) == 0) {
+            if ((Flags__6CLevelCFv(m_level) & 0x10) == 0) {
                 if (CanGoToFirstPerson__13CJinxedCameraFv(cam) != 0) {
-                    if ((FollowBehavior__13CJinxedCameraCFv(m_level) & 0x2) == 0) {
+                    if ((Flags__6CLevelCFv(m_level) & 0x2) == 0) {
                         ret = 1;
                     }
                 }

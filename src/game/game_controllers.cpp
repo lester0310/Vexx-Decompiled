@@ -28,7 +28,7 @@ struct CGame {
 extern "C" {
 extern JoystickState lbl_8031FB30[];
 extern CGame* _g_Game;
-int FollowBehavior__13CJinxedCameraCFv(CCamera*);
+int Flags__6CLevelCFv(CCamera*);
 void fn_80086518(int number);       // KillRumble
 void fn_80086554(int number);       // PauseRumble
 void fn_80086590(int number);       // ResumeRumble
@@ -82,7 +82,7 @@ void fn_80044618(CGameControllers* self, float elapsed) {
             }
         }
     }
-    if (usedInput || (otherInput && (int)_g_Game->levels.size() > 0 && (FollowBehavior__13CJinxedCameraCFv(_g_Game->levels[_g_Game->levels.size() - 1]) & 2)))
+    if (usedInput || (otherInput && (int)_g_Game->levels.size() > 0 && (Flags__6CLevelCFv(_g_Game->levels[_g_Game->levels.size() - 1]) & 2)))
         self->idleTime = 0.0f;
     if (self->idleTime < 2.0f)
         self->activity = 1.0f;

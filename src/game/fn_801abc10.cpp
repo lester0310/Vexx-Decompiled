@@ -9,7 +9,7 @@ void fn_801ABF44();
 void *fn_801ACA04(void *self);
 void SetIgnoreInfluencers__14CBlendedCameraFi(void *self, void *arg);
 void UpdateMicrophone__13CJinxedCameraFv(void *self);
-int FollowBehavior__13CJinxedCameraCFv(void *cam);
+int Flags__6CLevelCFv(void *cam);
 void *__opP6CActor__Ct8safe_ptr1Z6CActor(void *sp);
 int JoystickIsActive__6CActorCFv(void *act);
 void *LastJoystickId__6CActorCFv(void *act);
@@ -42,7 +42,7 @@ void Update__13CJinxedCameraFf(char *self, float dt)
   *((void **) (self + 1424)) = *((void **) (game + 316));
   SetIgnoreInfluencers__14CBlendedCameraFi(self, *((void **) (game + 320)));
   UpdateMicrophone__13CJinxedCameraFv(self);
-  if ((FollowBehavior__13CJinxedCameraCFv(*new_var) & 16) == 0)
+  if ((Flags__6CLevelCFv(*new_var) & 16) == 0)
   {
     void *sp = self + 1784;
     void *jinxed;

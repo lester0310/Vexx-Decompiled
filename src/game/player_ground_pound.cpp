@@ -43,7 +43,7 @@ static inline void Clear(CSwing* part) { Clear(part->unknown4); part->m_isUsed =
 
 extern "C" {
 
-int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
+int Flags__6CLevelCFv(const CLevel*);
 void fn_8017A3E4(CPlayerObject*);
 void fn_8017A524(CPlayerObject*);
 void fn_8017F78C(CPlayerObject*);
@@ -63,13 +63,13 @@ int CPlayerObject::AttemptToHandleJumpButtonPress() {
             fn_8017A3E4(this);
             break;
         case 102: case 112: case 114:
-            if (!(FollowBehavior__13CJinxedCameraCFv(m_level) & 16) || AnimationPhase(this) > 0.45f) SetMode(98);
+            if (!(Flags__6CLevelCFv(m_level) & 16) || AnimationPhase(this) > 0.45f) SetMode(98);
             break;
         case 103:
-            if (!(FollowBehavior__13CJinxedCameraCFv(m_level) & 16)) SetMode(98);
+            if (!(Flags__6CLevelCFv(m_level) & 16)) SetMode(98);
             break;
         case 104:
-            if (!(FollowBehavior__13CJinxedCameraCFv(m_level) & 16) || AnimationPhase(this) < 0.45f) SetMode(98);
+            if (!(Flags__6CLevelCFv(m_level) & 16) || AnimationPhase(this) < 0.45f) SetMode(98);
             break;
         case 236: case 237:
             SetMode(85);

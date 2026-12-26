@@ -324,7 +324,7 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 void UseGroundInfo__6CActorFi(CActor*, int);
 void Setup__6CActorFv(CActor*);
 CHistoryItem* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
-int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
+int Flags__6CLevelCFv(const CLevel*);
 int FindIndex__10CHotPointsCFPCc(const CHotPoints*, const char*);
 void SetActions__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FPCQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_7CActioni(void*, const char*, int);
 void clear__Q25x_std6stringFv(CString*);
@@ -367,7 +367,7 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
     self->m_1460 = FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 2);
     self->m_1464 = FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 130);
     self->m_2804 = FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 66);
-    if (!(FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16)) {
+    if (!(Flags__6CLevelCFv(self->m_level) & 16)) {
         self->m_carryPoint = FindIndex__10CHotPointsCFPCc(self->m_model->m_hotPoints, lbl_80279E3C);
     }
     if (!self->HasName()) {
@@ -408,7 +408,7 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
     g_PlayerParameters = self->m_parameters;
     UseGroundInfo__6CActorFi(self, 1);
     InitializeInventory__13CPlayerObject(self);
-    float mass = FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16 ? 12.0f : 40.0f;
+    float mass = Flags__6CLevelCFv(self->m_level) & 16 ? 12.0f : 40.0f;
     self->m_physics->m_mass = mass;
     self->m_physics->m_gravity = lbl_802A7A40;
     self->m_physics->m_friction = 1.0f;
@@ -427,7 +427,7 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
     }
     self->SetState(1);
     InitializePoleActorList__13CPlayerObjectFv(self);
-    if (FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16) {
+    if (Flags__6CLevelCFv(self->m_level) & 16) {
         GetJinxedCamera__13CPlayerObjectFv(self)->PlayerStarted(self, 1, 0, 1);
     } else {
         int health = fn_80225DFC(HealthInHistory__13CPlayerObject(self), 1);

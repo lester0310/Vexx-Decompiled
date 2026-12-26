@@ -34,3 +34,13 @@ They stood for the bytes that the flag reserves. Twins showed it: `Formula_1Tsin
 ## A test that does not work
 
 "The reserved bytes lie just below the saved registers, so a function that uses them was built without the flag" is wrong: 184 functions that are exact with the flag use those bytes.
+
+## Retest of the unfinished functions (2026-12-25)
+
+Measured for the 14 unfinished game functions: size of the stack frame and saved registers, compared with retail. No source changed.
+
+- All seven units already use the flag. Without it, five functions get worse, five do not change, and `portal` and `enemies_world_combat_tail` do not compile.
+- In 11 of 14 the frame and the saved registers equal retail. **No missing or fake padding is left there**; what differs is register choice and order.
+- `CLevel::Render`: retail's frame is 880 bytes larger, and everything else is nearly equal. This is not an effect of the flag, because the function saves no float register. It is the known open question of the two `View` objects.
+- `PostRender` and `PostRenderAfterOverlays` (`shimmer_effect_draw`): ours saves 10 float registers and `r15`, retail 9 and `r16`. The frame is 792, retail 760. One float value and one other value too many live across a call:
+  start there, not with the stack.

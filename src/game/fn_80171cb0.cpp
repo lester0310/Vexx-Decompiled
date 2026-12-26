@@ -17,7 +17,7 @@ static inline float Speed(CPlayerObject* self) {
 }
 
 extern "C" {
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(void*, const vector3&, float, int);
 float x_ModAngle2__Ff(float);
 void GetHotPoint__6CActorCFiR7matrix4(void*, int, matrix4*);
@@ -30,7 +30,7 @@ void CPlayerObject::LiftActorAdvance(CActor& actor, float dt) {
     float speed = Speed(self);
     radian3 angles = Rotations(self->m_carried);
 
-    if ((FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16) == 0) {
+    if ((Flags__6CLevelCFv(self->m_level) & 16) == 0) {
         if (Speed(self) > 0.35f) {
             vector3 offset(0.0f, -0.05f, 0.21f);
             offset *= speed;

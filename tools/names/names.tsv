@@ -6960,3 +6960,9 @@ address	name	evidence	confidence	date	note
 0x80256B88	Actor__72CActorInfoList<6CActor,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>FRCQ35x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>8iterator	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 2 of 2 callers
 0x80256C4C	push_back__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>FRC7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers, 46% of 13 constants
 0x80256CD8	push_back__Q25x_std32vector<f,Q25x_std12allocator<f>>FRCf	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
+0x80050B18	SetCamera__6CLevelFP7CCamera	PS2	high	2026-12-25	corrects CLevel::AddMicrophone; read: empties the list of cameras and adds one; verify_names: agrees; same place in the PS2 order (RemoveCamera, SetCamera, MicrophoneCount)
+0x80050BD4	RemoveMicrophone__6CLevelFP11CMicrophone	INFERRED	medium	2026-12-25	finds the microphone in the list of the level and erases it, like RemoveCamera; the PS2 build has no such function
+0x80050624	Flags__6CLevelCFv	INFERRED	medium	2026-12-25	corrects FollowBehavior__13CJinxedCameraCFv; returns m_properties.m_flags, and the callers pass a level
+0x80052630	SetState__6CLevelFi	INFERRED	medium	2026-12-25	corrects view::SetMatrixLocked; writes m_properties.m_state, and the callers pass a level
+0x800524F0	WasJustLoaded__6CLevelFv	PS2	high	2026-12-25	read next to the PS2 code: the same steps, with ResourcesHaveBeenLoaded as only callee
+0x80052574	ResourcesHaveBeenLoaded__6CLevelCFv	PS2	high	2026-12-25	read next to the PS2 code: the same steps (loader busy, load state 11); only caller is WasJustLoaded

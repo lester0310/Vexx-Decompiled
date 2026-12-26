@@ -4,7 +4,7 @@
 
 extern "C" {
 extern char m_dynamic_cast_info__13CPlayerObject[];
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void* info, void* base);
 
@@ -13,7 +13,7 @@ int CanGoToFirstPerson__13CJinxedCameraFv(void* thisPtr) {
     int ret = 0;
     int has;
     char* safe;
-    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(p + 0x58)) & 0x10) != 0) {
+    if ((Flags__6CLevelCFv(*(void**)(p + 0x58)) & 0x10) != 0) {
         goto end;
     }
     has = (*(int*)(p + 0x718) != 0);
