@@ -31,6 +31,9 @@ A measurement for the decision about step 6 of the [source file plan](2026-12-25
   Most of it is the same few names again and again: one shared declaration settles many units at once.
 - 81 of the 227 do not use `player.hpp` at all. They need the rewrite first, and a port wants that anyway.
 - Constants: 77 units own 1,772 bytes of the range 0x80279E38-0x8027CDB0 (12,152 bytes). The rest is the mode table, the property list, strings and constants without an owner. This is the largest unknown part.
+- **Borders checked with the header strings** ([method](2026-12-25-file-borders-from-header-strings.md)): all 78 units that own constants here (`fn_80167640` to `fn_801955c8`) lie behind one block, 0x80277078, and the next block is
+  0x8027CFC8. So it is one file, and its constants can be the whole range 0x80277078-0x8027CFC8 (24,400 bytes), not only the 12,152 bytes above. `fn_80167640` (constant 0x80279E2C) stands before the first function of the row and
+  lies behind the same block: it probably belongs to the file too, unless a file without the strings stands between.
 - `fn_8018f87c` is exact but cannot be promoted alone. The join solves it.
 - The 9 silent stops at the first try came from units with their own `CPlayerObject` or `CActor`: the compiler ends without a message **and reports success with an empty object**. Compare the functions, never the exit code.
 
