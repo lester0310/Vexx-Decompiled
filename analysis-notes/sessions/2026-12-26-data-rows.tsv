@@ -514,6 +514,7 @@ address	name	evidence	confidence	date	note
 0x8031EB54	DISAPPEAR_DISTANCE_SQRD__Q26Bosses18@unnamed@Yabu_cpp@	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
 0x8031EB78	MIN_DISTANCE_SQUARED_TO_BUDDY$820	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
 0x8031EB7C	init$821	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB8C	LIGHTNING_PLAYER_DAMAGE_RADIUS_SQRD__22@unnamed@BlastBug_cpp@	PS2	medium	2026-12-26	directly after LIGHTNING_DAMAGE_RADIUS_SQRD, and no function but the initializer uses it, in both builds
 0x8031EB94	MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
 0x8031EB9C	ATTACK_DISTANCE_SQRD$876	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
 0x8031EBA0	init$877	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
