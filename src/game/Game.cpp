@@ -77,7 +77,6 @@ struct RecoveryLevelArray { void* spare; char** begin; char** end; int size() co
 struct RecoveryGameLevels { char pad[8]; RecoveryLevelArray active; inline RecoveryLevelArray* levels() { return &active; } };
 struct RecoveryGamePending { char pad[24]; RecoveryLevelArray pending; inline RecoveryLevelArray* levels() { return &pending; } };
 extern "C" {
-extern char lbl_803038D8[];
 int fn_800AD684(void*, int, int, int, int);
 int fn_800AD688(void*, int);
 }
@@ -112,8 +111,11 @@ extern "C" {
 void platform_level_standby(void*, int);
 void TriggerLinks__6CLevelFsP6CActorPCv(void*, int, int, void*);
 }
+class CRenderer {};  // has no fields
 extern "C" {
-extern char platform_full_name[];
+CRenderer lbl_803038D8;  // the renderer of the game. INFERRED: the type, from the functions that get its address
+// The full path that DataFileName returned last. In the original it is a static variable of that function (FullName).
+char platform_full_name[288];
 }
 extern "C" {
 void* platform_navlink_ctor(void*);
@@ -307,7 +309,6 @@ extern void* _g_pMaterialManager;
 extern char* lbl_802A629C;
 extern char* lbl_802A62A0;
 extern int lbl_802A4A10;
-extern char lbl_803038D8[];
 void __ct__4viewFv(void*);
 void SetZLimits__4viewff(void*, float, float);
 void SetViewport__4viewiiii(void*, int, int, int, int);
@@ -381,20 +382,20 @@ int QuagMain__FiPPc(int, char**) {
     Install__21UncompressedAnimationFUiUi(32, 65536);
     int first, second;
     fn_8013877C(&first, &second);
-    fn_800AD6B8(lbl_803038D8, fn_801387C8, fn_8013882C);
-    fn_800AD6B4(lbl_803038D8, 1, 0);
+    fn_800AD6B8(&lbl_803038D8, fn_801387C8, fn_8013882C);
+    fn_800AD6B4(&lbl_803038D8, 1, 0);
     while (!lbl_802A4A10) {
         Update__13CInputManagerFv();
         Update__7CSystemFv();
         DoUpdate__5CGameFv(_g_Game);
-        fn_800AD6B4(lbl_803038D8, 1, 0);
+        fn_800AD6B4(&lbl_803038D8, 1, 0);
         ENG_BeginRenderMode__Fv();
         Slot* game = (Slot*)((GameLayout*)_g_Game)->vtable;
         game[4].call(_g_Game + game[4].offset);
         char* materials = (char*)_g_pMaterialManager;
         Slot* material = (Slot*)((MaterialLayout*)materials)->vtable;
         material[16].call(materials + material[16].offset);
-        fn_800AD6B0(lbl_803038D8, 1, 99999, 99999, 99999, 99999);
+        fn_800AD6B0(&lbl_803038D8, 1, 99999, 99999, 99999, 99999);
         Render__5CFontFPC6CLeveli(0, 1);
         ENG_EndRenderMode__Fv();
         ENG_SetActiveView__FRC4view(view);
@@ -426,7 +427,7 @@ int QuagMain__FiPPc(int, char**) {
 
 extern "C" {
 // 0x8003FD80 (100 bytes): fn_8003FD80
-int fn_8003FD80(int mode, unsigned int kind) { if (kind == 65535) { if (mode) return fn_800AD684(lbl_803038D8, 600, 3, -1, -1); else return fn_800AD688(lbl_803038D8, 2); } return mode; }
+int fn_8003FD80(int mode, unsigned int kind) { if (kind == 65535) { if (mode) return fn_800AD684(&lbl_803038D8, 600, 3, -1, -1); else return fn_800AD688(&lbl_803038D8, 2); } return mode; }
 }
 
 extern "C" {
@@ -1192,7 +1193,7 @@ void RemoveEmptyLevels__5CGameFv(RecoveryGameLevels* self) {
 extern "C" {
 // 0x800417F8 (952 bytes): Update__5CGameFf
 extern int lbl_8030A9B4;
-extern char m_joystick__13CInputManager[], lbl_803038D8[];
+extern char m_joystick__13CInputManager[];
 char* Player__6CLevelCFi(char*, int);
 int JoystickIsActive__6CActorCFv(void*);
 int* Joystick__6CActorFv(void*);
@@ -1248,7 +1249,7 @@ void Update__5CGameFf(char* self, float delta) {
             Tick__13CSoundManagerFv(((GameLayout*)self)->sound);
             fn_80044618(((GameLayout*)self)->input, delta);
         if (IsLevelPushScheduled__5CGameFv(self)) {
-            fn_800AD6BC(lbl_803038D8, fn_801387C0());
+            fn_800AD6BC(&lbl_803038D8, fn_801387C0());
             LevelCreationInfo info(((GameLayout*)self)->creation);
             __as__Q25x_std6stringFPCc(&((GameLayout*)self)->creation.file, lbl_80259344);
             PushLevel__5CGameFRCQ25CGame18CLevelCreationInfo(self, &info);

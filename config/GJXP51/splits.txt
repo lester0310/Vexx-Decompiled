@@ -14,6 +14,8 @@ game/sn_console_write.cpp:
 
 game/sn_debugger_stub.cpp:
 	.text       start:0x80003380 end:0x80004830
+	.data       start:0x8028B1E0 end:0x8028B3E0
+	.bss        start:0x802D34C0 end:0x802D5BB8
 
 game/sn_heap_grow.cpp:
 	.text       start:0x80004830 end:0x800048A0
@@ -590,6 +592,7 @@ game/Game.cpp:
 	.text       start:0x8003FAC8 end:0x8004448C
 	.rodata     start:0x802592A4 end:0x8025999C
 	.data       start:0x802A4A18 end:0x802A4A24
+	.bss        start:0x803038D8 end:0x803039FC
 
 game/game_allocator.cpp:
 	.text       start:0x8004448C end:0x80044584
@@ -970,6 +973,7 @@ game/actor_collision_response.cpp:
 	.text       start:0x800BA1C4 end:0x800C23E4
 	.rodata     start:0x80267598 end:0x80267734
 	.data       start:0x802A62D0 end:0x802A62E4
+	.bss        start:0x80309DE4 end:0x80309E20
 
 game/actor_hierarchy_behavior_suite.cpp:
 	.text       start:0x800C23E4 end:0x800CAB80
