@@ -45,19 +45,22 @@ void SetMaxDrawDistance__6CActorFf(CActor*, float distance);  // sets m_maximumD
 
 // A time or a distance, picked at random around a base value. Negative: no limit. INFERRED: the name.
 struct CRandomRange {
-    float Pick() const {
-        float value = m_base;
-        if (value > 0.0f && m_variation > 0.0f) {
-            value += x_frand__Fff(-m_variation, m_variation);
-            value = maxFloat(value, 0.01f);
-        }
-        return value;
-    }
+    inline float Pick() const;
     bool IsUnlimited() const { return m_base < 0.0f; }
 
     float m_base;
     float m_variation;
 };
+inline float VariationOf(const CRandomRange& range) { return range.m_variation; }
+inline float PickFrom(const CRandomRange& range) {
+    float value = range.m_base;
+    if (value > 0.0f && VariationOf(range) > 0.0f) {
+        value += x_frand__Fff(-VariationOf(range), VariationOf(range));
+        value = maxFloat(value, 0.01f);
+    }
+    return value;
+}
+inline float CRandomRange::Pick() const { return PickFrom(*this); }
 
 // An animation that is played over the one of the mode
 class CSimpleAnimation {

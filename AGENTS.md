@@ -108,8 +108,8 @@ apply the same bar here.
   - Exception, by decision on 2026-12-22: `GC_Engine` alone adds `-finline-functions`. Retail emits its small functions, `main` included,
     after the static initializer, which only this flag does. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision of the project owner on 2026-12-26: the creature and boss files (`creature_species.hpp`, `creature_bosses.hpp`) may add `-finline-functions`, for the same reason as `GC_Engine`. Use it only where
-    the whole file stays exact; the small functions then need no `inline`. In use: `BlastBug`, `Flemblossom`, `Flopper`, `GooBeast`, `Krunk`, `Mummy`, `Podling`, `Rex`, `ShadowCreep`, `Shark`, `Sliph`, `Snuffle`, `Sumo`, `TikTok`
-    and `Whisper`. A port does not need it. Evidence: `analysis-notes/sessions/2026-12-26-inline-functions-flag.md`. Any other file needs the same evidence and the project owner's approval.
+    the whole file stays exact; the small functions then need no `inline`. In use: `BlastBug`, `Flemblossom`, `Flopper`, `GooBeast`, `Krunk`, `Mummy`, `Podling`, `Rex`, `ShadowCreep`, `Shark`, `Sliph`, `Snuffle`, `Sumo`, `TikTok`,
+    `Whisper` and `Yabu`. A port does not need it. Evidence: `analysis-notes/sessions/2026-12-26-inline-functions-flag.md`. Any other file needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-22: `GC_Engine` alone has two **stand-in functions** for code that the original linker stripped. Their
     bodies are guesses; only their constants are in the retail game. They sit behind `MATCHING_BUILD` (defined for this unit only) with a
     comment that says why, and `symfix.py` removes their code (`"stripped"` entry). Another unit needs the project owner's approval.
@@ -177,10 +177,14 @@ apply the same bar here.
     a port has an ordinary constructor. Evidence: `analysis-notes/units/tiktok/index.md`. Another unit needs the same evidence and approval.
   - Exception, by decision of the project owner on 2026-12-26: 14 more creature files may put the unused separate copies of 20 constructors in `.stripped`, in the form of `TikTok`: `BlastBug`, `Flemblossom`, `Flopper`, `GooBeast`,
     `HobbleTrod`, `Mummy`, `ShadowCreep`, `ShadowMinion`, `Shark`, `Sliph`, `Snuffle`, `Sumo`, `Yabu` and `YabuGuard`. Retail keeps the constants of each, which nothing reads, and the PS2 build has each constructor. A port has
-    ordinary constructors. The list with the addresses: `analysis-notes/units/tiktok/index.md`. Not used yet in `Yabu`, which needs more than these constructors. Another unit needs the same evidence and approval.
+    ordinary constructors. The list with the addresses: `analysis-notes/units/tiktok/index.md`. Another unit needs the same evidence and approval.
   - Exception, by decision of the project owner on 2026-12-26: five more separate copies may go to `.stripped` in the same way. `Sumo`: `PlayerIsBehind` and `DoDashAttack`. `Mummy`: `GetMummyBallAttackTime` and the constructor and
     destructor of `CBaseMummy`. The first three left constants that nothing reads (0x80281E84, 0x80281EA8, 0x8028163C). The last two left none, and only the PS2 build shows them: that is weaker evidence, and no example for other
     files. The game runs the expanded copies, and a port keeps all five as ordinary functions. Evidence: `analysis-notes/sessions/2026-12-26-inline-functions-flag.md`. Another function needs the same evidence and approval.
+  - Exception, by decision of the project owner on 2026-12-26: nine more separate copies of `Yabu` may go to `.stripped` in the same way. `RestartPeriod` is a second copy of `CRandomPeriod::Restart` (0x80254C58), whose constant is in
+    `Yabu` (0x80282CF8); a port does not compile it. `ValueNow` and `RangeNow` of `CMonsterYabu` stand for two constants that nothing reads (0x80282CFC, 0x80282D00); which functions these were is a guess. The constructors of
+    `CBaseYabu`, `CBaseYabuShadowWraith`, `CYabuShadowWraith2` and `CYabuSmallFireball` and the destructors of the first two left no trace, and only the PS2 build shows them: weaker evidence, and no example for other files. The
+    game runs the expanded copies. Evidence: `analysis-notes/sessions/2026-12-26-inline-functions-flag.md`. Another function needs the same evidence and approval.
   - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no
     ProDG release we have. `tools/sn_library_cc` builds it from SN's published source, so `GC source code/` must be present.
     Those units use `toolchain_version=library_toolchain` with `cflags_libm` or `cflags_libgcc`, and are C, not C++. Use it only

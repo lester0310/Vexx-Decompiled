@@ -64,7 +64,7 @@ namespace Bosses {
 
 static inline const CRegion* RingOf(const CSumo* sumo) { return reinterpret_cast<const CRegion*>(sumo->m_ring()); }
 
-CSumoReference CSumo1::m_pSumo;
+CStaticActorRef CSumo1::m_pSumo;
 
 // The items of the file Game.hst that count the fight. INFERRED: the names
 enum {

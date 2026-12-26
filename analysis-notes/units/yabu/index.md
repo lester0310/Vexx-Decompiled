@@ -22,3 +22,4 @@
 - 2026-12-26: not converted to the form of `TikTok`: four more constructors would need it, which left no constants: `CBaseYabu`, `CBaseYabuShadowWraith`, `CYabuShadowWraith2` and `CYabuSmallFireball`. The approval of 2026-12-26 does not cover them.
 - 2026-12-26: `.rodata` starts at 0x80281F50: 0x80281F48 belongs to `Sumo`, and 0x80281F4C is padding.
 - 2026-12-26: trial with `-finline-functions`: 365/365, constants and `main.dol` identical, ten method tables compared. Taken out again: nine removed copies need approval. See `sessions/2026-12-26-inline-functions-flag.md`.
+- 2026-12-26: the trial is in, after approval by the project owner: `-finline-functions`, 365/365, and the ten method tables are linked from our source. `.bss` ends at 0x8031EB78.
