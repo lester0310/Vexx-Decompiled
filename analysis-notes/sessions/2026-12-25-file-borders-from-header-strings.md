@@ -1,0 +1,27 @@
+# How many original files does a row of the file list hold? (2026-12-25)
+
+Every source file that includes `x_debug.hpp` starts its constants with the same strings (`C:/Projects/NewTech/TNT/x_files/x_debug.hpp`, `OS HALTED in DebugHalt()`, `Filename not saved in release builds.`).
+The game has **365** such blocks in `.rodata`. Two units belong to one original file only when their own constants lie behind the same block. Constants of another block that a unit reads are shared inline copies or
+common constants (0x8025D470, 0x8027DFA0, 0x8026FFE0 are read by many units).
+
+Files without the strings exist too: units that read no constants at all prove nothing.
+
+## Rows that were wrong (corrected in `source_files.tsv`)
+
+| Row | It is |
+|---|---|
+| `Microphone.cpp` | two files: `microphone` and `particle_glue` |
+| `NavData.cpp` | two files: `nav_data` and `nav_link` |
+| `SwooshRender.cpp` | two files: `static_mesh_resource` and `ribbon_batch` |
+| `CollisionGeometry.cpp` | two files: `collision` alone; `collision_geometry` with `collision_geometry_parts` |
+
+## Rows of up to four units that are confirmed
+
+`GameConditionals`, `GameMaterial`, `ActorGrid`, `x_stdio` (with `x_time`), `CollisionPart`, `Mesh`, `PlainTextFileParser`, `PredefinedLinkCauses`, `SnapshotEffectPS2`, `FallAwayGameAI`, `MotionBlurFullscreenEffectPS2`,
+`PrismEdgedBlurFullscreenEffectPS2`, `RadialBlurFullscreenEffectPS2`. In `ShimmerEffectPS2`, `snapshot_effect` (0x800144D8) belongs to another file.
+
+Not decided by this test: `VexxDeity`, `RingPickup`, `StarField`, `RenderOptimizer`, `UncompressedAnimation`, `Materials`, `LoadingScreen`, `E_SMem`.
+
+## Joined with it
+
+The three blur effects, six units with 25 functions: all exact, no exception.

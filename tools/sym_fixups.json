@@ -21486,18 +21486,6 @@
    "__vt__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHold"
   ]
  ],
- "prism_blur.o": [
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ]
- ],
- "radial_blur.o": [
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ]
- ],
  "shimmer_effect.o": [
   [
    "sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap",
@@ -21589,40 +21577,6 @@
    "sym_CParticleSystem_Render",
    "CParticleSystem::Render"
   ],
-  [
-   "_._4view",
-   "__dt__4viewFv"
-  ],
-  [
-   "__4view",
-   "__ct__4viewFv"
-  ]
- ],
- "motion_blur_draw.o": [
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
-   "_._4view",
-   "__dt__4viewFv"
-  ],
-  [
-   "__4view",
-   "__ct__4viewFv"
-  ]
- ],
- "prism_blur_draw.o": [
-  [
-   "_._4view",
-   "__dt__4viewFv"
-  ],
-  [
-   "__4view",
-   "__ct__4viewFv"
-  ]
- ],
- "radial_blur_draw.o": [
   [
    "_._4view",
    "__dt__4viewFv"
@@ -36249,6 +36203,48 @@
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ]
+ ],
+ "MotionBlurFullscreenEffectPS2.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "_._4view",
+   "__dt__4viewFv"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ]
+ ],
+ "PrismEdgedBlurFullscreenEffectPS2.o": [
+  [
+   "_._4view",
+   "__dt__4viewFv"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ]
+ ],
+ "RadialBlurFullscreenEffectPS2.o": [
+  [
+   "_._4view",
+   "__dt__4viewFv"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ]
 }

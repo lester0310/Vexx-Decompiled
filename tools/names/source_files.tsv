@@ -27,7 +27,8 @@ PredefinedLinkEvents.cpp	PS2	0x2a7ca0	0x800614b8	0x800708d8	4	308	join	4 needs	l
 AmbientVolumeManager.cpp	class	0x2b8650	0x800708d8	0x80070c98	1	11	rename	1 needs	ambient_volume_manager.cpp
 Material.cpp	class	0x2b9e60	0x80070c98	0x800711dc	1	8	split first	1 needs	material.cpp
 MaterialManager.cpp	class	0x2bb000	0x800711dc	0x800756fc	1	70	rename	1 needs	material_manager.cpp
-NavData.cpp	PS2	0x2c38b0	0x800756fc	0x80076c80	2	41	join	2 needs	nav_data.cpp nav_link.cpp
+NavData.cpp	PS2	0x2c38b0	0x800756fc	0x800769ac	1	29	rename	1 needs	nav_data.cpp
+NavLink.cpp	class		0x800769ac	0x80076c80	1	12	rename	1 needs	nav_link.cpp
 NavNode.cpp	class	0x2c5a30	0x80076c80	0x8007709c	1	11	rename	1 needs	nav_node.cpp
 BasePath.cpp	class	0x2c5e80	0x8007709c	0x800796c4	1	25	split first	1 needs	path.cpp
 PathNode.cpp	class	0x2c8bf0	0x800796c4	0x80079ce0	1	16	rename	1 needs	path_node.cpp
@@ -79,7 +80,8 @@ Camera.cpp	class	0x206900	0x800dcd78	0x800ddba4	1	14	rename	1 needs	camera.cpp
 Deity.cpp	class	0x2075f0	0x800ddba4	0x800ddca0	1	4	rename	1 needs	deity.cpp
 Light.cpp	class	0x207c70	0x800ddca0	0x800e0d24	1	25	rename	1 needs	light_manager.cpp
 LightningBolt.cpp	PS2	0x20b8b0	0x800e0d24	0x800e2014	1	19	rename	1 needs	lightning.cpp
-Microphone.cpp	class	0x20e550	0x800e2014	0x800e24d8	2	8	join	2 needs	microphone.cpp particle_glue.cpp
+Microphone.cpp	class	0x20e550	0x800e2014	0x800e2220	1	4	rename	1 needs	microphone.cpp
+particle glue (name not known)	none		0x800e2220	0x800e24d8	1	4	rename	1 needs	particle_glue.cpp
 Portal.cpp	class	0x20e9d0	0x800e25e4	0x800e80a4	1	71	rename	1 other compiler	portal.cpp
 Prop.cpp	PS2	0x216b30	0x800e80a4	0x800e8a5c	1	13	rename	1 needs	prop.cpp
 Region.cpp	PS2	0x217710	0x800e8a5c	0x800ebd7c	1	33	split first	1 needs	region.cpp
@@ -121,7 +123,8 @@ CameraPathBehavior.cpp	class	0x25fa60	0x8011852c	0x80118d9c	1	13	rename	1 needs	
 CameraPointAttractBehavior.cpp	class	0x2603d0	0x80118d9c	0x80119140	1	9	rename	1 needs	camera_behavior_point_attract.cpp
 ThirdPersonCamera.cpp	class	0x2615e0	0x80119140	0x8011a498	1	22	rename	1 needs	third_person_camera.cpp
 CameraVectorBehavior.cpp	class	0x262810	0x8011a498	0x8011a958	1	10	rename	1 needs	camera_behavior_vector.cpp
-CollisionGeometry.cpp	class	0x263a20	0x8011a958	0x8011d718	3	30	join	3 needs	collision.cpp collision_geometry.cpp collision_geometry_parts.cpp
+Collision.cpp	class		0x8011a958	0x8011b3a8	1	12	rename	1 needs	collision.cpp
+CollisionGeometry.cpp	class	0x263a20	0x8011b3a8	0x8011d718	2	18	join	2 needs	collision_geometry.cpp collision_geometry_parts.cpp
 CollisionOctree.cpp	PS2	0x266ee0	0x8011d718	0x80121d98	13	20	join	9 either, 3 needs, 1 refuses	collision_octree_records.cpp collision_octree_might_touch.cpp collision_octree_leaf.cpp collision_octree_touches_ray.cpp collision_octree_load_faces.cpp collision_octree_load_face_lists.cpp ...
 CollisionPart.cpp	class	0x26c780	0x8012223c	0x80122848	4	9	join	4 either	collision_octree_part_info.cpp collision_part_info_new.cpp collision_part_ctor.cpp collision_part_test.cpp
 CollisionSubspace.cpp	class	0x26cd80	0x80122848	0x801229dc	1	2	rename	1 needs	collision_subspace.cpp
@@ -233,16 +236,17 @@ MascotInventory.cpp	class	0x157630	0x801eb928	0x801eb9d8	1	3	rename	1 needs	masc
 PlayerClimb.cpp	PS2	0x15b390	0x801eb9d8	0x801ef838	5	28	join	5 needs	player_climb_drift.cpp player_climb_hands.cpp player_climb_bar_input.cpp player_climb_update.cpp player_climb.cpp
 FallAwayGameAI.cpp	PS2	0x191af0	0x801efb08	0x801f0538	3	14	join	3 needs	pad_opponent_wait.cpp pad_opponent_init.cpp pad_opponent_modes.cpp
 RingsGameAI.cpp	PS2	0x1977e0	0x801f08d8	0x801f0ed0	1	7	rename	1 needs	minigame_ai_modes.cpp
-MotionBlurFullscreenEffectPS2.cpp	platform	0x317380	0x801f10d4	0x801f1a6c	2	9	join	2 needs	motion_blur_draw.cpp motion_blur.cpp
-PrismEdgedBlurFullscreenEffectPS2.cpp	platform	0x318370	0x801f1a6c	0x801f259c	2	8	join	2 needs	prism_blur_draw.cpp prism_blur.cpp
-RadialBlurFullscreenEffectPS2.cpp	platform	0x319380	0x801f259c	0x801f3208	2	8	join	2 needs	radial_blur_draw.cpp radial_blur.cpp
+MotionBlurFullscreenEffectPS2.cpp	platform	0x317380	0x801f10d4	0x801f1a6c	1	9	done	1 needs	MotionBlurFullscreenEffectPS2.cpp
+PrismEdgedBlurFullscreenEffectPS2.cpp	platform	0x318370	0x801f1a6c	0x801f259c	1	8	done	1 needs	PrismEdgedBlurFullscreenEffectPS2.cpp
+RadialBlurFullscreenEffectPS2.cpp	platform	0x319380	0x801f259c	0x801f3208	1	8	done	1 needs	RadialBlurFullscreenEffectPS2.cpp
 SnapshotEffectPS2.cpp	platform	0x31ad30	0x801f43f8	0x801f47a8	2	11	join	2 needs	snapshot_filter.cpp snapshot_effect_base.cpp
 SuckHoleFullscreenEffectPS2.cpp	platform	0x31b7e0	0x801f47a8	0x801f4860	1	4	rename	1 needs	suck_hole_effect.cpp
 WaterWarpFullscreenEffectPS2.cpp	platform	0x31b8c0	0x801f4860	0x801f5930	1	8	rename	1 needs	water_warp.cpp
 PS2Portal.cpp	platform	0x325b40	0x801f6e0c	0x801f787c	1	14	split first	1 needs	portal_renderer.cpp
 MeshLoader.cpp	PS2	0x321250	0x801f787c	0x801f7dbc	1	5	rename	1 needs	mesh_iff_loader.cpp
 ParticleRenderHelper.cpp	class	0x321630	0x801f7dbc	0x801f856c	1	6	rename	1 needs	quad_renderer.cpp
-SwooshRender.cpp	PS2	0x326a80	0x801f856c	0x801fb080	2	38	join	2 needs	static_mesh_resource.cpp ribbon_batch.cpp
+static mesh resource (name not known)	none		0x801f856c	0x801fa9a0	1	31	rename	1 needs	static_mesh_resource.cpp
+SwooshRender.cpp	PS2	0x326a80	0x801fa9a0	0x801fb080	1	7	rename	1 needs	ribbon_batch.cpp
 WaterMeshResource.cpp	class	0x3294f0	0x801fb080	0x801fc1fc	2	19	split first	2 needs	water_resource.cpp platform_messages.cpp
 PS2MaterialManager.cpp	PS2	0x32b4b0	0x801fef00	0x80201ee8	1	36	split first	1 needs	ps2_material_and_shadow_managers.cpp
 System.cpp	class	0x330560	0x80201ee8	0x802020cc	1	7	rename	1 needs	ps2_system_install.cpp

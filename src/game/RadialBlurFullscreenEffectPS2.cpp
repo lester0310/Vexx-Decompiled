@@ -1,7 +1,19 @@
-// Vexx (GJXP51) - Radial blur effect: drawing
-// Range: 0x801F259C - 0x801F30B4 (2840 bytes, 2 functions)
-// Built with -mps-float. Owns .rodata 0x80287E40-0x80287EA8, so the constants must stay literals.
+// Vexx (GJXP51) - Radial blur: draws the picture 8 times, turned a little each time
+// Range: 0x801F259C - 0x801F3208 (3180 bytes, 8 functions). INFERRED: the file name, from the class of the PS2 build; the GameCube file
+// may have had another ending.
+// Built with -mps-float. Owns .rodata 0x80287D98-0x80287EA8, so the constants must stay literals.
 #include "game/minigame_decls.hpp"
+
+extern "C" {
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80287D98[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80287DC4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80287DE0[] = "Filename not saved in release builds.";
+
+// The texts of the constructor and the destructor. They stand here because both were probably inline functions of the class.
+extern const char lbl_80287E08[] = "Post: Radialblur created\n";
+extern const char lbl_80287E24[] = "Post: Radialblur destroyed\n";
+}
 
 extern "C" {
 // 0x801F259C (1552 bytes)
@@ -148,4 +160,59 @@ void fn_801F2BAC(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
 
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
 extern const char lbl_80287E7C[] = "Blocking on an async load for CRC=%x.\n";
+}
+
+extern "C" {
+// 0x801F30B4 (40 bytes)
+int Alloc__27CRadialBlurFullscreenEffectFv() {
+    Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(56));
+    return __ct__30CRadialBlurFullscreenEffectPS2Fv(reinterpret_cast<Argument0_fn_801F30DC*>(value10));
+}
+
+// 0x801F30DC (112 bytes)
+int __ct__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F30DC* argument0) {
+    __ct__27CRadialBlurFullscreenEffectFv(argument0);
+    argument0->field32 = reinterpret_cast<int>(&__vt__30CRadialBlurFullscreenEffectPS2);
+    x_printf__FPCce(lbl_80287E08);
+    argument0->field40 = ENG_GetRenderTarget__Fv();
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F6D4C(lbl_802A7E40);
+    return reinterpret_cast<int>(argument0);
+}
+
+// 0x801F314C (112 bytes)
+void __dt__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F314C* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&__vt__30CRadialBlurFullscreenEffectPS2);
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    fn_801F59DC(lbl_802A7E40);
+    x_printf__FPCce(lbl_80287E24);
+    __dt__27CRadialBlurFullscreenEffectFv(argument0, argument1);
+}
+
+// 0x801F31BC (32 bytes)
+void PreRender__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F31BC* argument0) {
+    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+        return;
+    }
+    argument0->field36 = argument0->field36 + 1;
+}
+
+// 0x801F31DC (40 bytes)
+void PostRender__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F31DC* argument0) {
+    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+        return;
+    }
+    if (argument0->field36 <= 0) {
+        return;
+    }
+    argument0->field36 = argument0->field36 - 1;
+}
+
+// 0x801F3204 (4 bytes)
+void fn_801F3204() {
+}
 }

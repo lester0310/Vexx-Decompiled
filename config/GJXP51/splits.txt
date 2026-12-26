@@ -6134,27 +6134,18 @@ game/minigame_ai_setup.cpp:
 	.text       start:0x801F0ED0 end:0x801F10D4
 	.rodata     start:0x80287B80 end:0x80287B88
 
-game/motion_blur_draw.cpp:
-	.text       start:0x801F10D4 end:0x801F18B4
-	.rodata     start:0x80287C30 end:0x80287C78
+game/MotionBlurFullscreenEffectPS2.cpp:
+	.text       start:0x801F10D4 end:0x801F1A6C
+	.rodata     start:0x80287B88 end:0x80287C78
 
-game/motion_blur.cpp:
-	.text       start:0x801F18B4 end:0x801F1A6C
-
-game/prism_blur_draw.cpp:
-	.text       start:0x801F1A6C end:0x801F2440
-	.rodata     start:0x80287D28 end:0x80287D70
+game/PrismEdgedBlurFullscreenEffectPS2.cpp:
+	.text       start:0x801F1A6C end:0x801F259C
+	.rodata     start:0x80287C78 end:0x80287D98
 	.bss        start:0x8031ED34 end:0x8031ED54
 
-game/prism_blur.cpp:
-	.text       start:0x801F2440 end:0x801F259C
-
-game/radial_blur_draw.cpp:
-	.text       start:0x801F259C end:0x801F30B4
-	.rodata     start:0x80287E40 end:0x80287EA8
-
-game/radial_blur.cpp:
-	.text       start:0x801F30B4 end:0x801F3208
+game/RadialBlurFullscreenEffectPS2.cpp:
+	.text       start:0x801F259C end:0x801F3208
+	.rodata     start:0x80287D98 end:0x80287EA8
 
 game/shimmer_effect_draw.cpp:
 	.text       start:0x801F3208 end:0x801F4284
