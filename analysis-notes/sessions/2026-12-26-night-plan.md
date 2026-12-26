@@ -81,7 +81,7 @@ A class makes its table by itself when its functions stand in the order of retai
 Wrong names corrected: `CTracker` was another class; it is `CCinemaDarby`, by the game's table of actor types. Also `CSynchronized`, `CAutoAdmin`, `CBossCreature`, `CCreature`, `CCompiledTextPart`, two of `CPerformance`, one of the player.
 
 **Decisions for the owner**
-- **To review:** one exception was approved tonight, by the coordinating session: the spare copy of `ComputeLineEndPoints` in `PlayerLineMonitor`. It refused the same for six other files and wants a better test for `YabuGuard`.
+- **To review:** four exceptions were approved that night, by the coordinating session: the spare copy of `ComputeLineEndPoints` in `PlayerLineMonitor`, and in `Creature` those of `DensityOf` and `LeaveStun` and the stand-in `UnreadProperties`. It refused the same for six other files and wants a better test for `YabuGuard`.
   Request, results and decision: [`2026-12-26-request-spare-copies.md`](2026-12-26-request-spare-copies.md).
 - The tables of files before `YabuGuard` cannot be owned: 17 files own 684 bytes of `.data` in front of the table block, and dtk needs one order for both. A way around it would be a new kind of build step, so it was not tried.
 
