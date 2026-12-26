@@ -1084,7 +1084,7 @@ inline bool IsType(const CTypeInfo* wanted, const CTypeInfo* type) {
 }
 inline CPortal* CastToPortal(CActor* actor) {
     CPortal* portal;
-    if (!IsType(&lbl_802A6310, actor->fn_800D221C()))
+    if (!IsType(&lbl_802A6310, actor->dynamic_cast_info()))
         portal = 0;
     else
         portal = static_cast<CPortal*>(actor);

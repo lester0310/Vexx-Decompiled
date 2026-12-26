@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CPlatformBehaviour: platforms that sag, tip, move or disappear with passengers
 // Range: 0x8011157C - 0x80112A78 (5372 bytes, 15 functions). Built with -mps-float.
 #include "game/platform_behaviour.hpp"
+#include "game/camera_behaviors.hpp"
 #include "game/path_followers.hpp"
 
 inline vector3 operator*(const vector3& v, float scale) { return vector3(v.x * scale, v.y * scale, v.z * scale); }

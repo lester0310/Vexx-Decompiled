@@ -122,7 +122,7 @@ static inline CActorTree* ActorTreeOf(const CLevel* level) { return level->m_act
 
 template <const CActor::dynamic_cast_info_type* Type>
 static inline int IsKindOf(const CActor* actor) {
-    const CActor::dynamic_cast_info_type* type = actor->fn_800D221C();
+    const CActor::dynamic_cast_info_type* type = actor->dynamic_cast_info();
     int matches = 0;
     const CActor::dynamic_cast_info_type* wanted = Type;
     if (wanted == type || (type != 0 && CActor::dynamic_cast_type_is_in_hierarchy(wanted, type->m_parent) != 0))

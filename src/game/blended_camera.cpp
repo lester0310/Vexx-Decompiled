@@ -481,13 +481,13 @@ void fn_8011531C(CBlendedCamera* self) {
 // Not read by any code
 extern const char lbl_8026D39C[] = "Blocking on an async load for CRC=%x.\n";
 
-float fn_80115460(const CBlendedCamera* self) { return self->m_yaw; }
+float CurrentRoll__14CBlendedCameraCFv(const CBlendedCamera* self) { return self->m_yaw; }
 
-void fn_80115468() {}
+void UserTakingControlOfCamera__14CBlendedCameraFv() {}
 
-const TypeInfo* fn_8011546C() { return &lbl_802A6388; }
+const TypeInfo* dynamic_cast_info__14CBlendedCameraCFv() { return &m_dynamic_cast_info__14CBlendedCamera; }
 
-void fn_80115478(CBlendedCamera* self, const vector3& position) { SetPosition__6CActorFRC7vector3(self, position); }
+void SetCameraPosition__14CBlendedCameraF7vector3(CBlendedCamera* self, const vector3& position) { SetPosition__6CActorFRC7vector3(self, position); }
 
 void __dt__14CBlendedCameraFv(CBlendedCamera* self, int flags) {
     SetVirtualFunctions(self, __vt__14CBlendedCamera);

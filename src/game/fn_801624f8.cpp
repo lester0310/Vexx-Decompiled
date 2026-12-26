@@ -49,7 +49,7 @@ struct CRespawnGameLinkEvent {
 template <const CActor::dynamic_cast_info_type* Type>
 static inline bool IsKindOf(const CActor* actor) {
     bool result = false;
-    const CActor::dynamic_cast_info_type* type = actor->fn_800D221C();
+    const CActor::dynamic_cast_info_type* type = actor->dynamic_cast_info();
     const CActor::dynamic_cast_info_type* wanted = Type;
     if (wanted == type || (type != 0 && CActor::dynamic_cast_type_is_in_hierarchy(wanted, type->m_parent))) {
         result = true;

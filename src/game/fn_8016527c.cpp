@@ -75,7 +75,7 @@ static inline bool IsDead(const CActor* actor) { return !actor->m_health.Get() |
 template <const CActor::dynamic_cast_info_type* Type>
 static inline bool IsKindOf(const CActor* actor) {
     bool result = false;
-    const CActor::dynamic_cast_info_type* info = actor->fn_800D221C();
+    const CActor::dynamic_cast_info_type* info = actor->dynamic_cast_info();
     const CActor::dynamic_cast_info_type* type = Type;
     if (type == info ||
         (info != 0 &&

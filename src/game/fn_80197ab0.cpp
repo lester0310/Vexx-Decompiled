@@ -10,7 +10,7 @@ CJinxedCamera* CPlayerObject::GetJinxedCamera() {
         CActor* actor = m_level->Camera(0);
         CActor* target;
         if (actor != 0) {
-            const CActor::dynamic_cast_info_type* info = actor->fn_800D221C();
+            const CActor::dynamic_cast_info_type* info = actor->dynamic_cast_info();
             const CActor::dynamic_cast_info_type* type = &m_dynamic_cast_info__13CJinxedCamera;
             int isType = (type == info) ||
                 (info != 0 && CActor::dynamic_cast_type_is_in_hierarchy(type, info->m_parent) != 0);

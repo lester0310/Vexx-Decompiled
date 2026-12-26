@@ -304,7 +304,7 @@ inline float ClampIfSet(float value, float low, float high) {
 inline void* SpawnedType(const CActor* actor) { return actor->specialties.IsNull() ? 0 : actor->specialties->unknown54; }
 
 extern "C" {
-extern const CActorDynamicType lbl_802A6460;                             // CThirdPersonCamera
+extern const CActorDynamicType m_dynamic_cast_info__18CThirdPersonCamera;                             // CThirdPersonCamera
 extern const CActorDynamicType lbl_802A6310;                             // CPortal
 extern const CActorDynamicType m_dynamic_cast_info__7CWidget;                             // CTextWidget
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
@@ -320,7 +320,7 @@ int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_ty
             result = true; \
         return result; \
     }
-DEFINE_TYPE_TEST(IsThirdPersonCamera, lbl_802A6460)
+DEFINE_TYPE_TEST(IsThirdPersonCamera, m_dynamic_cast_info__18CThirdPersonCamera)
 DEFINE_TYPE_TEST(IsPortal, lbl_802A6310)
 DEFINE_TYPE_TEST(IsWidget, m_dynamic_cast_info__7CWidget)
 

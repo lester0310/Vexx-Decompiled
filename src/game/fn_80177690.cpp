@@ -22,7 +22,7 @@ int CPlayerObject::CanGoToFirstPersonMode() {
     CActor* cam = m_level->Camera(0);
     CActor* target;
     if (cam != 0) {
-        const CActor::dynamic_cast_info_type* info = cam->fn_800D221C();
+        const CActor::dynamic_cast_info_type* info = cam->dynamic_cast_info();
         const CActor::dynamic_cast_info_type* targetType = &m_dynamic_cast_info__13CJinxedCamera;
         int isType = (targetType == info) ||
             (info != 0 && CActor::dynamic_cast_type_is_in_hierarchy(targetType, info->m_parent) != 0);

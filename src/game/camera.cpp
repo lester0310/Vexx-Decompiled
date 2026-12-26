@@ -165,7 +165,7 @@ void SetPosition__4viewQ24view6systemRC7vector3(view*, int system, const vector3
 void HorizLookAt__4viewFQ24view6systemRC7vector3(view*, int system, const vector3&);
 void SetLookAtPoint__7CCameraFRC7vector3(CCamera*, const vector3&);
 extern CGame* _g_Game;
-extern const char __vt__7CCamera[], lbl_802A62F8[];
+extern const char __vt__7CCamera[], m_dynamic_cast_info__7CCamera[];
 extern vector3 m_ZAxis__6CActor;
 
 // Strings of the inline functions in x_debug.hpp.
@@ -231,8 +231,8 @@ extern const char lbl_80268728[] = "Blocking on an async load for CRC=%x.\n";
 // Not read by any code. INFERRED: it belongs to a function that the original linker removed.
 extern const float lbl_80268750[] = {0.0f};
 
-const char* fn_800DD8C8() { return lbl_802A62F8; }
-void fn_800DD8D4() {}
+const char* dynamic_cast_info__7CCameraCFv() { return m_dynamic_cast_info__7CCamera; }
+void ActorCrossedPortal__7CCameraFP6CActorP7CPortalP6CActor() {}
 
 // 0x800DD8D8 (76 bytes): __ct__7CCameraFv
 CCamera* __ct__7CCameraFv(CCamera* self) {

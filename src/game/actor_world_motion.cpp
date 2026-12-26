@@ -14,7 +14,7 @@ void CActor::HandleNudge(unsigned int nudge, float) {
     if (nudge) m_isNudged = 1;
 }
 
-void CActor::fn_800D388C() {}
+void CActor::HandleSpawnedParticle(CParticle&, const char*) {}
 
 vector3 CActor::ForwardInWorld() const { return UnscaledWorldDirection(m_Forward__6CActor); }
 vector3 CActor::BackwardInWorld() const { return UnscaledWorldDirection(m_Backward__6CActor); }

@@ -1,12 +1,12 @@
 // CActor: type hierarchy, transform refresh and access to the parts.
 #include "game/actor.hpp"
 
-extern "C" const CActor::dynamic_cast_info_type lbl_802A62D0;
+extern "C" const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
 
-// CActor::fn_800D221C, slot 1 of the method table. It stays a plain function: the compiler puts the method table into the
+// CActor::dynamic_cast_info__6CActorCFv, slot 1 of the method table. It stays a plain function: the compiler puts the method table into the
 // unit that defines the first virtual function, and retail has the table in another place.
-extern "C" const CActor::dynamic_cast_info_type* fn_800D221C() {
-    return &lbl_802A62D0;
+extern "C" const CActor::dynamic_cast_info_type* dynamic_cast_info__6CActorCFv() {
+    return &m_dynamic_cast_info__6CActor;
 }
 
 int CActor::dynamic_cast_type_is_in_hierarchy(const dynamic_cast_info_type* type, const dynamic_cast_info_type* current) {
@@ -53,7 +53,7 @@ unsigned char CActor::fn_800D239C() const {
     return m_isActive;
 }
 
-int CActor::fn_800D23A4() const {
+int CActor::ShouldPlaySound(int) const {
     return 1;
 }
 

@@ -2,69 +2,67 @@
 // Range: 0x80118D9C - 0x80119140 (932 bytes, 9 functions). Built with -mps-float.
 //
 // Owns .rodata 0x8026DAF0-0x8026DB00, so the name and the constants of Update() must stay literals.
-#include "game/camera_behaviors.hpp"
+#include "game/camera.hpp"
 
 class CCameraPointAttractBehavior : public CCameraBehavior {
+public:
+    static const dynamic_cast_info_type m_dynamic_cast_info;
+
+    CCameraPointAttractBehavior(const char* name, const char* className, const char* geometryFileName);
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    void Initialize();
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;
+    virtual void Update(float time);
+    virtual void Setup();
+    virtual void TurnOn();
+    virtual ~CCameraPointAttractBehavior();
+    virtual int IsScriptedBehavior();
 };
 
-extern "C" {
-extern const TypeInfo lbl_802A6458;
-extern const void* const __vt__27CCameraPointAttractBehavior[]; // virtual functions
-
-void Update__27CCameraPointAttractBehaviorFf(CCameraPointAttractBehavior* self, float dt) {
-    self->Update(dt);
-    if (self->Camera() && self->Weight() > 0.0f) {
-        float rest = 1.0f - self->Weight();
-        if (self->m_affectsTarget) {
-            self->Camera()->AddLookAt(self->Position(), self->Weight(), self->m_hasCinematicPriority ? 3 : 2, 1, "Point");
-            self->Camera()->BlendLookAt(1, rest);
-            if (self->m_hasCinematicPriority)
-                self->Camera()->BlendLookAt(2, rest);
-            if (self->HasSuggestedPosition()) {
-                self->SuggestPosition(self->SuggestedPosition(), self->m_hasCinematicPriority ? 3 : 2, 1, "Point");
-                self->Camera()->BlendPosition(1, rest);
-                if (self->m_hasCinematicPriority)
-                    self->Camera()->BlendPosition(2, rest);
+void CCameraPointAttractBehavior::Update(float time) {
+    CCameraBehavior::Update(time);
+    if (Camera() && Weight() > 0.0f) {
+        float rest = 1.0f - Weight();
+        if (m_affectsTarget) {
+            Camera()->AddLookAtPosition(m_position, Weight(), Priority(m_hasCinematicPriority ? 3 : 2), 1, "Point");
+            Camera()->SetLookAtPriorityAttenuation(Priority(1), rest);
+            if (m_hasCinematicPriority)
+                Camera()->SetLookAtPriorityAttenuation(Priority(2), rest);
+            if (ShouldGenerateSuggestedPosition()) {
+                AddPositionToCamera(SuggestedPosition(), Priority(m_hasCinematicPriority ? 3 : 2), 1, "Point");
+                Camera()->SetPriorityAttenuation(Priority(1), rest);
+                if (m_hasCinematicPriority)
+                    Camera()->SetPriorityAttenuation(Priority(2), rest);
             }
         } else {
-            self->SuggestPosition(self->CopyOfPosition(), self->m_hasCinematicPriority ? 4 : 3, 1, "Point");
-            if (self->m_hasCinematicPriority)
-                self->Camera()->BlendPosition(3, rest);
-            self->Camera()->BlendPosition(2, rest);
-            self->Camera()->BlendPosition(1, rest);
+            AddPositionToCamera(CopyOfPosition(this), Priority(m_hasCinematicPriority ? 4 : 3), 1, "Point");
+            if (m_hasCinematicPriority)
+                Camera()->SetPriorityAttenuation(Priority(3), rest);
+            Camera()->SetPriorityAttenuation(Priority(2), rest);
+            Camera()->SetPriorityAttenuation(Priority(1), rest);
         }
-        if (!self->m_collidesWhileActive && !self->Slot100())
-            self->Camera()->m_flags |= 4;
+        if (!m_collidesWhileActive && !IsTurningOff())
+            Camera()->m_flags |= 4;
     }
 }
 
-const TypeInfo* fn_80119024() { return &lbl_802A6458; }
+const CActor::dynamic_cast_info_type* CCameraPointAttractBehavior::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
-void fn_80119030(CCameraPointAttractBehavior* self, int flags) {
-    SetVirtualFunctions(self, __vt__15CCameraBehavior);
-    __dt__6CActorFv(self, flags);
+CCameraPointAttractBehavior::~CCameraPointAttractBehavior() {}
+
+CActor* CCameraPointAttractBehavior::Make(const char* name, const char* className, const char* geometryFileName) {
+    return new CCameraPointAttractBehavior(name, className, geometryFileName);
 }
 
-void* CCameraPointAttractBehavior_ct(CCameraPointAttractBehavior* self, const char* a, const char* b, const char* c);
+int CCameraPointAttractBehavior::IsScriptedBehavior() { return 1; }
 
-void* Make__27CCameraPointAttractBehaviorFPCcPCcPCc(const char* a, const char* b, const char* c) {
-    return CCameraPointAttractBehavior_ct(static_cast<CCameraPointAttractBehavior*>(__nw__FUi(720)), a, b, c);
+CCameraPointAttractBehavior::CCameraPointAttractBehavior(const char* name, const char* className, const char* geometryFileName)
+    : CCameraBehavior(name, className, geometryFileName) {
+    Initialize();
 }
 
-int fn_801190A8() { return 1; }
+void CCameraPointAttractBehavior::Initialize() { m_preventsUserControl = 1; }
 
-void CCameraPointAttractBehavior_Initialize(CCameraPointAttractBehavior* self);
+void CCameraPointAttractBehavior::Setup() { CCameraBehavior::Setup(); }
 
-void* CCameraPointAttractBehavior_ct(CCameraPointAttractBehavior* self, const char* a, const char* b, const char* c) {
-    __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
-    SetVirtualFunctions(self, __vt__27CCameraPointAttractBehavior);
-    CCameraPointAttractBehavior_Initialize(self);
-    return self;
-}
-
-void CCameraPointAttractBehavior_Initialize(CCameraPointAttractBehavior* self) { self->m_preventsUserControl = 1; }
-
-void Setup__27CCameraPointAttractBehaviorFv(CCameraPointAttractBehavior* self) { self->Setup(); }
-
-void TurnOn__27CCameraPointAttractBehaviorFv(CCameraPointAttractBehavior* self) { self->Activate(); }
-}
+void CCameraPointAttractBehavior::TurnOn() { CCameraBehavior::TurnOn(); }

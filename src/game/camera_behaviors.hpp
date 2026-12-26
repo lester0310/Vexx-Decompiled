@@ -116,7 +116,7 @@ public:
 };
 
 extern "C" {
-extern const TypeInfo lbl_802A6460; // CThirdPersonCamera
+extern const TypeInfo m_dynamic_cast_info__18CThirdPersonCamera; // CThirdPersonCamera
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const TypeInfo* wanted, const TypeInfo* base);
 }

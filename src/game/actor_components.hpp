@@ -386,14 +386,7 @@ public:
     vector3 m_touchPoint; // 36
     int m_soundKind;      // 48: GetInformationAboutSoundToBePlayed gives it
 };
-class CPathFollower {
-public:
-    char unknown0[16];
-    int m_arrivalNode;          // 16
-    int m_departureNode;        // 20
-    int m_recentArrivalNode;    // 24
-    int m_recentDepartureNode;  // 28
-};
+class CPathFollower;  // path_followers.hpp
 class CBounceBehaviour {
 public:
     char unknown0[112];

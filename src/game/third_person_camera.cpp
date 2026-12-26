@@ -294,15 +294,15 @@ float InputRotationAdjust__18CThirdPersonCameraCFv(const CThirdPersonCamera* sel
     return yaw + self->PortalYaw();
 }
 
-const TypeInfo* fn_80119F9C() { return &lbl_802A6460; }
+const TypeInfo* dynamic_cast_info__18CThirdPersonCameraCFv() { return &m_dynamic_cast_info__18CThirdPersonCamera; }
 
-void fn_80119FA8() {}
+void FocusActorJustCameBackThroughPortal__18CThirdPersonCameraFv() {}
 
-void fn_80119FAC() {}
+void SetMicrophoneActor__18CThirdPersonCameraFP6CActor() {}
 
-void fn_80119FB0() {}
+void FollowMaintainRelativeVectorToFocusActor__18CThirdPersonCameraF7vector3fff() {}
 
-void fn_80119FB4() {}
+void EndFollowMaintainRelativeVectorToFocusActor__18CThirdPersonCameraFv() {}
 
 void Initialize__18CThirdPersonCameraFv(CThirdPersonCamera* self);
 

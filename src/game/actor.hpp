@@ -87,7 +87,7 @@ public:
     enum MatrixPart { kScaled = 1, kRotated = 2, kOriented = 4, kMoved = 8, kEveryPart = 15 };
 
     // The virtual functions, in the order of the method table. The number is the slot.
-    virtual const dynamic_cast_info_type* fn_800D221C() const;                                   // 1
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;                                   // 1
     virtual void Update(float time);                                                             // 2
     virtual void UpdateMode(float time);                                                         // 3
     virtual void HandleRootTranslate(const vector3& translation);                                // 4
@@ -128,7 +128,7 @@ public:
     virtual void HandleExitByActor(CActor& other);                                               // 39
     virtual int HandleFailedStep(int tries, const CCollision& collision, vector3& movement);     // 40
     virtual void HandleNudge(unsigned int nudge, float time);                                    // 41
-    virtual void fn_800D388C();                                                                  // 42
+    virtual void HandleSpawnedParticle(CParticle& particle, const char* name);                                                                  // 42
     virtual void HandleHey(CActor& caller, CActor* other, const char* message, float range);     // 43
     virtual float BounceBack(CActor& other, const CCollision& collision);                        // 44
     virtual void LoadGeometry(const char* fileName, int waits);                                  // 45
@@ -168,7 +168,7 @@ public:
     virtual int SetMode(const char* name, int option);                                           // 79
     virtual void HandleModeChange(const char* previousName);                                     // 80
     virtual void GetAnimationTransitionInfo(int from, int to, CMesh::eBlendType& blend, float& duration, int& first, int& second) const;  // 81
-    virtual int fn_800D23A4() const;                                                             // 82
+    virtual int ShouldPlaySound(int sound) const;                                                             // 82
     virtual void HandlePlayedSound(const CSoundInfo& sound, int, int count, int isEnabled);      // 83
     virtual int GetInformationAboutSoundToBePlayed(unsigned int& kind, vector3& offset, const CSoundInfo& sound) const;  // 84
     virtual int PlayAnyModeAnimation();                                                          // 85
@@ -178,7 +178,7 @@ public:
     virtual void HandleForceEvent(int event, CActor* other, const vector3& force);               // 89
     virtual CActor* RootOwner() const;                                                           // 90
     virtual ~CActor();                                                                           // 91
-    virtual vector3 CameraTrackingPosition();                                                     // 92: fn_800D2370; the PS2 name of the override in CPlayerObject
+    virtual vector3 CameraTrackingPosition();                                                     // 92: CameraTrackingPosition__6CActorFv; the PS2 name of the override in CPlayerObject
     virtual void HandlePortalCrossed(CPortal* portal, CActor* other);                            // 93
     virtual void HandleImpendingPortalCrossing(CPortal* portal);                                 // 94
     virtual char* Summarize(char* text, int size) const;                                         // 95

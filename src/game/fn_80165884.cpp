@@ -106,7 +106,7 @@ public:
 template <const TypeInfo* Type>
 static inline bool IsKindOf(const CActor* actor) {
     bool result = false;
-    const TypeInfo* type = actor->fn_800D221C();
+    const TypeInfo* type = actor->dynamic_cast_info();
     const TypeInfo* wanted = Type;
     if (wanted == type || (type != 0 && CActor::dynamic_cast_type_is_in_hierarchy(wanted, type->m_parent))) {
         result = true;

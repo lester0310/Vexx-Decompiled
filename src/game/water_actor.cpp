@@ -28,7 +28,7 @@ public:
     CWaterActor(const char* name, const char* className, const char* geometryFileName);
     static CActor* Make(const char* name, const char* className, const char* geometryFileName);
 
-    virtual const dynamic_cast_info_type* fn_800D221C() const;  // fn_800EF664
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // fn_800EF664
     virtual void Setup();
     virtual int HandleCollisionFromActor(CActor& other, const CCollision& collision);
     virtual int ParseProperty(CTextFileParser& parser);
@@ -113,7 +113,7 @@ int CWaterActor::HandleCollisionFromActor(CActor&, const CCollision& collision) 
     return 0;
 }
 
-// CWaterActor::fn_800D221C, slot 1 of the method table. It stays a plain function: the compiler puts the method table into the
+// CWaterActor::dynamic_cast_info__6CActorCFv, slot 1 of the method table. It stays a plain function: the compiler puts the method table into the
 // unit that defines the first virtual function, and retail has the table in another place.
 extern "C" const CActor::dynamic_cast_info_type* fn_800EF664() { return &lbl_802A6330; }
 

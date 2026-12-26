@@ -392,7 +392,7 @@ void fn_80256D48(FollowMap*, int);
 extern PointList lbl_8031F4A4;                      // directions of the dome
 extern DistanceList lbl_8031F4B4;                   // distances of the dome points
 extern BlockPool lbl_8031F4C4;                      // memory of the behaviors
-extern int lbl_802A80F0[];
+extern int m_dynamic_cast_info__25CFreeFollowCameraBehavior[];
 extern int kCollisionAvoidanceTypes;                            // collision mask of the occlusion test
 extern int lbl_802A80FC;                            // the dome is made
 extern float lbl_802A63D4;                          // radius of the occlusion test
@@ -605,12 +605,12 @@ void fn_80214F74(int initialize, int priority) {
 }
 
 // 0x80215058: type of the behavior
-int* fn_80215058() { return lbl_802A80F0; }
+int* dynamic_cast_info__25CFreeFollowCameraBehaviorCFv() { return m_dynamic_cast_info__25CFreeFollowCameraBehavior; }
 
 void fn_80215580(void* memory);
 
 // 0x80215064: destructor
-void fn_80215064(CFreeFollowCameraBehavior* self, int flags) {
+void __dt__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self, int flags) {
     SetFunctionTable(self, __vt__25CFreeFollowCameraBehavior);
     fn_80256D48(&self->followed, 0);
     SetFunctionTable(self, __vt__15CCameraBehavior);
@@ -714,7 +714,7 @@ void TurnOn__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
 }
 
 // 0x80215364
-float fn_80215364(const CFreeFollowCameraBehavior* self, float height) {
+float DesiredYCoordinate__25CFreeFollowCameraBehaviorCFff(const CFreeFollowCameraBehavior* self, float height) {
     float result = height;
     if (self->fixedHeight)
         result = self->position.y;

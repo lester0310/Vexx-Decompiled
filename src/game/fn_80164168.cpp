@@ -134,7 +134,7 @@ inline bool IsDebugOn() { return lbl_8030A908.Enabled && lbl_8030A908.On; }
 template <const TypeInfo* Type>
 static inline bool IsKindOf(const CActor* actor) {
     bool result = false;
-    const TypeInfo* info = actor->fn_800D221C();
+    const TypeInfo* info = actor->dynamic_cast_info();
     const TypeInfo* type = Type;
     if (type == info ||
         (info != 0 &&

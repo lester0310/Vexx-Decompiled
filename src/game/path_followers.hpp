@@ -3,7 +3,9 @@
 #pragma interface
 
 // Paths and the objects that move an actor along a path. Class names and most function names come from the PS2 build.
-#include "game/camera_behaviors.hpp"
+// Include camera_behaviors.hpp or camera.hpp first: the files have different forms of CActor.
+
+inline void SetAllParts(vector3& v, float value) { v.x = v.y = v.z = value; }
 
 class CPathNode {
 public:
@@ -66,7 +68,7 @@ public:
         m_node = -1;
         m_leftNode = -1;
         m_isAtEnd = 0;
-        m_offset.SetAll(0.0f);
+        SetAllParts(m_offset, 0.0f);
         m_isTimeSet = 0;
         m_isAtStopNode = 0;
         m_isJump = 0;

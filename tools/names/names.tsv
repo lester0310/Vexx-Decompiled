@@ -2329,6 +2329,9 @@ address	name	evidence	confidence	date	note
 0x800D1444	TurnTo__6CActorFRC7radian3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 4 of 4 callers, 29% of 17 constants
 0x800D1634	TurnTo__6CActorFRC10quaternion	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 1 callees, 1 of 1 callers, 42% of 7 constants
 0x800D1C28	HandleForceEvent__6CActorFiP6CActorRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 41% of 31 constants
+0x800D221C	dynamic_cast_info__6CActorCFv	PS2	high	2026-12-25	slot 1 of the method table; returns the type record of the class; the neighbours agree with the PS2 table
+0x800D2370	CameraTrackingPosition__6CActorFv	PS2	high	2026-12-25	slot 92 of the method table; the neighbours agree with the PS2 table
+0x800D23A4	ShouldPlaySound__6CActorCFi	PS2	high	2026-12-25	slot 82 of the method table; the neighbours agree with the PS2 table
 0x800D2424	JoystickIsActive__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 18 of 18 callers, 100% of 4 constants
 0x800D2454	JoysticksAreActive__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers, 100% of 3 constants
 0x800D247C	InUseJoysticksAreActive__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers, 100% of 3 constants
@@ -2355,6 +2358,7 @@ address	name	evidence	confidence	date	note
 0x800D3868	HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D3870	HandleEntryIntoRegion__6CActorFR7CRegion	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers
 0x800D3878	HandleNudge__6CActorFUif	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers
+0x800D388C	HandleSpawnedParticle__6CActorFR9CParticlePCc	PS2	high	2026-12-25	slot 42 of the method table; empty in both builds; the neighbours agree with the PS2 table
 0x800D39A8	HandleExitByActor__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x800D3A48	ClearShove__6CActorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 0% of 3 constants
 0x800D3A64	HandleBeingCrushed__6CActorFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -2498,6 +2502,8 @@ address	name	evidence	confidence	date	note
 0x800DCD78	Initialize__7CCameraFv	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 2 of 2 callers, 13% of 37 constants
 0x800DCEDC	RecomputeMatrices__7CCameraCFPC7matrix4	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 34% of 69 constants
 0x800DD4A0	HandleLevelPreRender__7CCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 15% of 79 constants
+0x800DD8C8	dynamic_cast_info__7CCameraCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x800DD8D4	ActorCrossedPortal__7CCameraFP6CActorP7CPortalP6CActor	PS2	high	2026-12-25	slot 100 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x800DD8D8	__ct__7CCameraFv	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callees, 1 of 1 callers; the source calls it __ct__12SnapshotViewFv
 0x800DD924	__ct__7CCameraFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 3 of 3 callees
 0x800DD970	__dt__7CCameraFv	PS2	high	2026-12-25	matcher (global); code agrees: 2 of 2 callees, 1 of 1 callers; the source calls it __dt__12SnapshotViewFv
@@ -2985,6 +2991,10 @@ address	name	evidence	confidence	date	note
 0x80114C88	Update__14CBlendedCameraFf	PS2	high	2026-12-25	matcher (table), strong; code: 8 of 8 callees, 1 of 1 callers, 32% of 28 constants
 0x80114ED4	AverageRecentLookAtMovements__14CBlendedCameraFRC7vector3f	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 37% of 32 constants
 0x80115214	PutCameraInfluencersOnStandby__14CBlendedCameraFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers, 30% of 10 constants
+0x80115460	CurrentRoll__14CBlendedCameraCFv	PS2	high	2026-12-25	slot 101 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80115468	UserTakingControlOfCamera__14CBlendedCameraFv	PS2	high	2026-12-25	slot 102 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x8011546C	dynamic_cast_info__14CBlendedCameraCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80115478	SetCameraPosition__14CBlendedCameraF7vector3	PS2	high	2026-12-25	slot 103 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80115498	__dt__14CBlendedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers
 0x801154F4	Render__14CBlendedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 1 of 1 callers
 0x80115514	AddPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPc	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 6 of 6 callers, 18% of 11 constants
@@ -3003,6 +3013,10 @@ address	name	evidence	confidence	date	note
 0x801162D0	AddPositionToCamera__15CCameraBehaviorFRC7vector3Q214CBlendedCamera17ePositionPriorityiPc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees, 5 of 5 callers, 7% of 14 constants
 0x80116400	RotateAboutPosition__15CCameraBehaviorCFRC7vector3RC7vector3RCf	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 2 of 2 callers, 87% of 16 constants
 0x8011657C	Update__15CCameraBehaviorFf	PS2	medium	2026-12-25	matcher (table), fair; code: 6 of 7 callees, 6 of 6 callers, 22% of 22 constants, size 3.1
+0x801169C0	dynamic_cast_info__15CCameraBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x801169CC	__dt__15CCameraBehaviorFv	PS2	high	2026-12-25	slot 91 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x801169FC	Strength__15CCameraBehaviorCFv	PS2	high	2026-12-25	slot 61 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80116A04	IsScriptedBehavior__15CCameraBehaviorFv	PS2	high	2026-12-25	slot 102 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80116A0C	__ct__15CCameraBehaviorFPCcPCcPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 16% of 6 constants
 0x80116A70	Initialize__15CCameraBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 15% of 19 constants
 0x80116B10	HandleMessage__15CCameraBehaviorFP6CActoriPCvPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 1 of 1 callers
@@ -3030,12 +3044,18 @@ address	name	evidence	confidence	date	note
 0x80117B8C	CurrentlyDesiredYaw__21CCameraCircleBehaviorCFv	PS2	medium	2026-12-25	matcher; the source describes the same with CircleTargetYaw
 0x80117D7C	CalculateCurrentPosition__21CCameraCircleBehaviorFf	PS2	medium	2026-12-25	matcher; the source describes the same with CircleNextPosition
 0x801181D4	Radius__21CCameraCircleBehaviorCFv	PS2	medium	2026-12-25	matcher; the source describes the same with CircleRadius
+0x801182E4	dynamic_cast_info__21CCameraCircleBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x801182F0	__dt__21CCameraCircleBehaviorFv	PS2	high	2026-12-25	slot 91 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80118320	Make__21CCameraCircleBehaviorFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "CameraCircle", place 1)
+0x80118368	IsScriptedBehavior__21CCameraCircleBehaviorFv	PS2	high	2026-12-25	slot 102 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80118370	__ct__21CCameraCircleBehaviorFPCcPCcPCc	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
 0x801183B4	Initialize__21CCameraCircleBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 11% of 9 constants
 0x801184C4	ParseProperty__21CCameraCircleBehaviorFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees
 0x801187D8	Update__19CCameraPathBehaviorFf	PS2	high	2026-12-25	matcher (string-list), strong; code: 1 texts, 9 of 9 callees, 38% of 34 constants
+0x80118AE8	dynamic_cast_info__19CCameraPathBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80118AF4	__dt__19CCameraPathBehaviorFv	PS2	high	2026-12-25	slot 91 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80118B24	Make__19CCameraPathBehaviorFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "CameraPath", place 1)
+0x80118B6C	IsScriptedBehavior__19CCameraPathBehaviorFv	PS2	high	2026-12-25	slot 102 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80118B74	__ct__19CCameraPathBehaviorFPCcPCcPCc	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
 0x80118BB8	Initialize__19CCameraPathBehaviorFv	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
 0x80118BDC	HandleMessage__19CCameraPathBehaviorFP6CActoriPCvPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
@@ -3043,7 +3063,10 @@ address	name	evidence	confidence	date	note
 0x80118C7C	TurnOn__19CCameraPathBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 26% of 15 constants
 0x80118D24	TurnOff__19CCameraPathBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 16% of 6 constants
 0x80118D9C	Update__27CCameraPointAttractBehaviorFf	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 8 of 8 callees, 43% of 32 constants
+0x80119024	dynamic_cast_info__27CCameraPointAttractBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80119030	__dt__27CCameraPointAttractBehaviorFv	PS2	high	2026-12-25	slot 91 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80119060	Make__27CCameraPointAttractBehaviorFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "CameraAttractor", place 1)
+0x801190A8	IsScriptedBehavior__27CCameraPointAttractBehaviorFv	PS2	high	2026-12-25	slot 102 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80119100	Setup__27CCameraPointAttractBehaviorFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x80119120	TurnOn__27CCameraPointAttractBehaviorFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x80119140	SetPositionWhenFocusActorThroughPortal__18CThirdPersonCameraFf	PS2	high	2026-12-25	matcher (caller), strong; code: 1 texts, 5 of 5 callees, 1 of 1 callers, 30% of 52 constants
@@ -3053,6 +3076,11 @@ address	name	evidence	confidence	date	note
 0x80119B7C	FocusActorTrackingPosition__18CThirdPersonCameraFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 1 of 1 callers, 9% of 22 constants
 0x80119CF4	FocusActorPortalUntransformMatrix__18CThirdPersonCameraCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 66% of 12 constants
 0x80119EA8	InputRotationAdjust__18CThirdPersonCameraCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 20% of 10 constants
+0x80119F9C	dynamic_cast_info__18CThirdPersonCameraCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80119FA8	FocusActorJustCameBackThroughPortal__18CThirdPersonCameraFv	PS2	high	2026-12-25	slot 112 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80119FAC	SetMicrophoneActor__18CThirdPersonCameraFP6CActor	PS2	high	2026-12-25	slot 113 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80119FB0	FollowMaintainRelativeVectorToFocusActor__18CThirdPersonCameraF7vector3fff	PS2	high	2026-12-25	slot 114 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80119FB4	EndFollowMaintainRelativeVectorToFocusActor__18CThirdPersonCameraFv	PS2	high	2026-12-25	slot 115 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80119FB8	__ct__18CThirdPersonCameraFPCcPCcPCc	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers
 0x8011A004	__dt__18CThirdPersonCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers
 0x8011A054	Initialize__18CThirdPersonCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 7% of 13 constants
@@ -3062,7 +3090,10 @@ address	name	evidence	confidence	date	note
 0x8011A308	ResetFollowCoordinates__18CThirdPersonCameraFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callers, 0% of 4 constants
 0x8011A438	UserTakingControlOfCamera__18CThirdPersonCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x8011A498	CalculateCurrentPosition__21CCameraVectorBehaviorCFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 11% of 18 constants
+0x8011A768	dynamic_cast_info__21CCameraVectorBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x8011A774	__dt__21CCameraVectorBehaviorFv	PS2	high	2026-12-25	slot 91 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x8011A7A4	Make__21CCameraVectorBehaviorFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "CameraVector", place 1)
+0x8011A7EC	IsScriptedBehavior__21CCameraVectorBehaviorFv	PS2	high	2026-12-25	slot 102 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x8011A7F4	__ct__21CCameraVectorBehaviorFPCcPCcPCc	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
 0x8011A838	Initialize__21CCameraVectorBehaviorFv	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
 0x8011A864	Setup__21CCameraVectorBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 3 constants
@@ -4437,6 +4468,8 @@ address	name	evidence	confidence	date	note
 0x801AB75C	AdvanceFirstPerson__13CJinxedCameraFf	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 6 of 6 callees, 1 of 1 callers, 42% of 26 constants
 0x801ABAA0	UpdateMicrophone__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 7 of 7 callees, 1 of 1 callers, 0% of 24 constants
 0x801ABC10	Update__13CJinxedCameraFf	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 14% of 7 constants
+0x801AC0C8	SetMicrophoneActor__13CJinxedCameraFP6CActor	PS2	high	2026-12-25	slot 113 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x801AC0EC	dynamic_cast_info__13CJinxedCameraCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x801AC0F8	__ct__13CJinxedCameraFPCcPCcPCc	PS2	high	2026-12-25	source and matcher agree; code differs in 0% of 3 constants
 0x801AC184	__dt__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 5 callees
 0x801AC20C	Initialize__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers, 25% of 4 constants
@@ -4459,6 +4492,7 @@ address	name	evidence	confidence	date	note
 0x801ACA4C	HaltYTravel__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 1 of 1 callers
 0x801ACA94	UserMovingCamera__13CJinxedCameraCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
 0x801ACAF8	SetFocusActor__13CJinxedCameraFP6CActori	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x801ACB5C	FocusActorJustCameBackThroughPortal__13CJinxedCameraFv	PS2	high	2026-12-25	slot 112 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x801ACB80	PlayerLanded__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
 0x801ACC40	EndFollowMaintainRelativeVectorToFocusActor__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees
 0x801ACCD4	__nw__13CJinxedCameraFUi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
@@ -4472,6 +4506,8 @@ address	name	evidence	confidence	date	note
 0x801AD754	AdjustLineOfSight__23CMiniGameCameraBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callees, 1 of 1 callers, 19% of 21 constants
 0x801ADAC0	AdjustYCoordinate__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 5 of 5 callees, 1 of 1 callers, 50% of 16 constants
 0x801ADC5C	Update__23CMiniGameCameraBehaviorFf	PS2	high	2026-12-25	matcher (caller), strong; code: 11 of 11 callees, 50% of 10 constants
+0x801ADDD8	dynamic_cast_info__23CMiniGameCameraBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x801ADDE4	__dt__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	slot 91 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x801ADE40	__ct__23CMiniGameCameraBehaviorFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees, 1 of 1 callers, 33% of 6 constants
 0x801ADFF4	TurnOn__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801AE028	Setup__23CMiniGameCameraBehaviorFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
@@ -6329,7 +6365,10 @@ address	name	evidence	confidence	date	note
 0x80214008	GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>i	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 2 of 2 callers, 84% of 13 constants
 0x8021439C	GenerateGeodesicDomePoints__Fv	PS2	high	2026-12-25	matcher (caller), strong; code: 8 of 8 callees, 1 of 1 callers, 31% of 22 constants
 0x802148B0	NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 12 of 13 callees, 1 of 1 callers, 30% of 85 constants
+0x80215058	dynamic_cast_info__25CFreeFollowCameraBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x80215064	__dt__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	slot 91 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80215314	TurnOn__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x80215364	DesiredYCoordinate__25CFreeFollowCameraBehaviorCFff	PS2	high	2026-12-25	slot 103 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x802153A0	Setup__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 50% of 6 constants
 0x80215458	SetDesiredYaw__25CFreeFollowCameraBehaviorFfUi	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
 0x80215604	GenerateLocalBasePoints__21CTerrainAvoidanceConeFv	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 40% of 42 constants

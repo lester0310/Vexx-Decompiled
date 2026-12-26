@@ -298,9 +298,9 @@ public:
     virtual void HandleLevelPreRender();                                    // 98
     virtual void HandleLevelPostRender();                                   // 99
     virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);  // 100
-    virtual void fn_80115460();                                             // 101
+    virtual void CurrentRoll__14CBlendedCameraCFv();                                             // 101
     virtual void UserTakingControlOfCamera();                               // 102
-    virtual void fn_80115478();                                             // 103
+    virtual void SetCameraPosition__14CBlendedCameraF7vector3();                                             // 103
     virtual void SetFocusActor(CActor* actor, int option);                  // 104
     virtual void AddActorToKeepInView(CActor* actor, int, int, int);        // 105
     virtual void RemoveActorToKeepInView(CActor* actor);                    // 106
@@ -309,8 +309,8 @@ public:
     virtual void SetFollowVerticalDifferenceRange(float low, float high);   // 109
     virtual void SetFollowVerticalDifferenceRangeOverride(float low, float high);  // 110
     virtual void DoResetFollowCoordinates();                                // 111
-    virtual void fn_801ACB5C();                                             // 112
-    virtual void fn_801AC0C8();                                             // 113
+    virtual void FocusActorJustCameBackThroughPortal__13CJinxedCameraFv();                                             // 112
+    virtual void SetMicrophoneActor__13CJinxedCameraFP6CActor();                                             // 113
     virtual void FollowMaintainRelativeVectorToFocusActor(vector3 offset, float, float);  // 114
     virtual void EndFollowMaintainRelativeVectorToFocusActor();             // 115
 };
@@ -338,7 +338,7 @@ public:
     enum ePlayerAction { kNoAction };
     enum PlayerPowerupType { kGlidePowerup };
 
-    virtual const dynamic_cast_info_type* fn_800D221C() const;  // 1: fn_80193190
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // 1: fn_80193190
     virtual void Update(float);  // 2
     virtual void HandleRootTranslate(const vector3&);  // 4
     virtual void Render();  // 5

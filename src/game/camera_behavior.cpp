@@ -63,7 +63,7 @@ inline vector3 Cross(const vector3& a, const vector3& b) {
 inline CBlendedCamera* BlendedCamera(const CCameraBehavior* self) {
     CBlendedCamera* camera = 0;
     if (self->m_level)
-        camera = ActorCast<CBlendedCamera, &lbl_802A6388>(Camera__6CLevelCFi(self->m_level, 0));
+        camera = ActorCast<CBlendedCamera, &m_dynamic_cast_info__14CBlendedCamera>(Camera__6CLevelCFi(self->m_level, 0));
     return camera;
 }
 
@@ -116,7 +116,7 @@ void CameraBehaviorTurnOff__15CCameraBehaviorFv(CCameraBehavior* self) {
 }
 
 CBlendedCamera* GetThirdPersonCamera__15CCameraBehaviorCFv(const CCameraBehavior* self) {
-    return ActorCast<CThirdPersonCamera, &lbl_802A6460>(BlendedCamera(self));
+    return ActorCast<CThirdPersonCamera, &m_dynamic_cast_info__18CThirdPersonCamera>(BlendedCamera(self));
 }
 }
 
@@ -215,16 +215,16 @@ void Update__15CCameraBehaviorFf(CCameraBehavior* self, float dt) {
     UpdateStandbyState__15CCameraBehaviorFf(self, dt);
 }
 
-const TypeInfo* fn_801169C0() { return &m_dynamic_cast_info__15CCameraBehavior; }
+const TypeInfo* dynamic_cast_info__15CCameraBehaviorCFv() { return &m_dynamic_cast_info__15CCameraBehavior; }
 
-void fn_801169CC(CCameraBehavior* self, int flags) {
+void __dt__15CCameraBehaviorFv(CCameraBehavior* self, int flags) {
     SetVirtualFunctions(self, __vt__15CCameraBehavior);
     __dt__6CActorFv(self, flags);
 }
 
-float fn_801169FC(const CCameraBehavior* self) { return self->m_strength; }
+float Strength__15CCameraBehaviorCFv(const CCameraBehavior* self) { return self->m_strength; }
 
-int fn_80116A04() { return 0; }
+int IsScriptedBehavior__15CCameraBehaviorFv() { return 0; }
 
 // Not read by any code
 extern const char lbl_8026D600[] = "Blocking on an async load for CRC=%x.\n";

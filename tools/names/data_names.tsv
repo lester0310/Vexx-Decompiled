@@ -335,13 +335,21 @@ address	name	evidence	confidence	date	note
 0x802A62B8	m_DebugCountForMovingSphereCollidesWithLine__12Intersection	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x802A62BC	m_DebugCountForMovingPointCollidesWithSphere__12Intersection	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x802A62C0	m_DebugCountForMovingSphereCollidesWithConvexPolygon__12Intersection	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 3 named functions of both builds (overlap 100%), value -
+0x802A62D0	m_dynamic_cast_info__6CActor	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A62E4	RecursionCount$9430	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A62E8	RecursionCount$9988	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A62F8	m_dynamic_cast_info__7CCamera	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A6308	m_WorldDepth__14CPortalManager	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
 0x802A633C	m_dynamic_cast_info__7CWidget	PS2	high	2026-12-25	pairing by code: read by 7 named functions of both builds (overlap 100%), value -
 0x802A6380	AlreadyWarned$9802	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A6384	AlreadyWarned$10216	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A6388	m_dynamic_cast_info__14CBlendedCamera	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A63C0	m_dynamic_cast_info__15CCameraBehavior	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x802A6448	m_dynamic_cast_info__21CCameraCircleBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
+0x802A6450	m_dynamic_cast_info__19CCameraPathBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
+0x802A6458	m_dynamic_cast_info__27CCameraPointAttractBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
+0x802A6460	m_dynamic_cast_info__18CThirdPersonCamera	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
+0x802A6468	m_dynamic_cast_info__21CCameraVectorBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A6484	m_DebugCountForSphereOctreeCast__15CollisionOctree	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A6534	shapeList__8CEmitDef	PS2	high	2026-12-25	pairing by content: 21 texts and functions the same, 0 missing, 21 here, 22 there
 0x802A65E4	MESH_DIR	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
@@ -380,6 +388,7 @@ address	name	evidence	confidence	date	note
 0x802A7B04	fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 3 named functions of both builds (overlap 100%), value same
 0x802A7B54	IdLookupTbl$1056	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A7B6C	RING_PICKUP_ACTOR_NAME__30@unnamed@RingsGameReferee_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
+0x802A7BA8	m_dynamic_cast_info__23CMiniGameCameraBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A7BD8	SUMO_SCORE__Q26Bosses18@unnamed@Sumo_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x802A7C20	PLAYER_BROKE_FREE_CAUSE_NAME$2602	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A7C24	SCREEN_FADE1_CAUSE_NAME$2874	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
@@ -403,6 +412,7 @@ address	name	evidence	confidence	date	note
 0x802A7E48	m_MemoryManager__11CMeshLoader	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 7 named functions of both builds (overlap 100%), value -
 0x802A7E54	g_ParticleRenderHelper	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A7F90	s_pSkinFifo__12CDynamicMesh	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x802A80F0	m_dynamic_cast_info__25CFreeFollowCameraBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A80F4	fMAX_OCCLUSION_TIME_ALLOWED	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A80F8	kCollisionAvoidanceTypes	PS2	high	2026-12-25	pairing by code: read by 7 named functions of both builds (overlap 100%), value -
 0x802A8100	s_pClassname__14CShimmerEffect	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
