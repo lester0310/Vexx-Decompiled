@@ -957,6 +957,7 @@ game/trajectory.cpp:
 
 game/actor_collision_response.cpp:
 	.text       start:0x800BA1C4 end:0x800C23E4
+	.rodata     start:0x80267598 end:0x80267734
 
 game/actor_hierarchy_behavior_suite.cpp:
 	.text       start:0x800C23E4 end:0x800CAB80
