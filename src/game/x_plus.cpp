@@ -135,11 +135,13 @@ int x_atof_2(const char* text, double& value, int& length) {
 
 static inline int Length(const char* text) {
     const char* p = text;
-    while (*p++) {}
+    while (*p++)
+        ;
     return p - text - 1;
 }
 static inline void Copy(char* to, const char* from) {
-    while ((*to++ = *from++) != 0) {}
+    while ((*to++ = *from++) != 0)
+        ;
 }
 
 // Reads values from `text`. Supports %c, %s, %d, %i, %u, %e, %f and %g without a width.
@@ -257,13 +259,15 @@ float x_frand(float lower, float upper)
 int x_strlen(const char *text)
 {
     const char *cursor = text;
-    while (*cursor++) {}
+    while (*cursor++)
+        ;
     return static_cast<int>(cursor - text - 1);
 }
 char *x_strcpy(char *destination, const char *source)
 {
     char *result = destination;
-    while ((*destination++ = *source++)) {}
+    while ((*destination++ = *source++))
+        ;
     return result;
 }
 
@@ -287,9 +291,11 @@ char *x_strcat(char *destination, const char *source)
 {
     char *cursor = destination;
     if (*cursor) {
-        while (*++cursor) {}
+        while (*++cursor)
+            ;
     }
-    while ((*cursor++ = *source++)) {}
+    while ((*cursor++ = *source++))
+        ;
     return destination;
 }
 
@@ -372,8 +378,10 @@ not_found:
 const char *x_strrchr(const char *text, int value)
 {
     const char *start = text;
-    while (*text++) {}
-    while (--text != start && *text != static_cast<signed char>(value)) {}
+    while (*text++)
+        ;
+    while (--text != start && *text != static_cast<signed char>(value))
+        ;
     if (*text == static_cast<signed char>(value)) return text;
     return 0;
 }
