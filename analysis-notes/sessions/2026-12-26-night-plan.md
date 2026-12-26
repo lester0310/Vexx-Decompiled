@@ -74,11 +74,12 @@ Done: one file, 308 of 308 exact, on 71 real event classes (`predefined_link_eve
 
 ### Method tables
 
-Files own 12,640 bytes of tables in 18 files; 15 of these files are new tonight (small actors, `YabuGuard`, `CountdownDisplay`, the shadow, fog and video managers, two effects). Data in the build: 44.4%.
+Files own 12,896 bytes of tables in 22 files; 19 of these files are new tonight (small actors, `YabuGuard`, `CountdownDisplay`, the shadow, fog and video managers, two effects, the two task classes, a mesh resource). Data in the build: 44.4%.
 A class makes its table by itself when its functions stand in the order of retail. New tools: `vtown.py` (pairs and ownership), `vtsurvey.py`, and `symfix.py` accepts more than one own table in a file.
 
 Wrong names corrected: `CTracker` was another class; it is `CCinemaDarby`, by the game's table of actor types. Also `CSynchronized`, `CAutoAdmin`, `CBossCreature`, `CCreature`, `CCompiledTextPart`, two of `CPerformance`, one of the player.
 
 **Decisions for the owner**
-- Spare copies of inline functions (known kind): [`2026-12-26-request-spare-copies.md`](2026-12-26-request-spare-copies.md), sent to the coordinating session.
+- **To review:** one exception was approved tonight, by the coordinating session: the spare copy of `ComputeLineEndPoints` in `PlayerLineMonitor`. It refused the same for six other files and wants a better test for `YabuGuard`.
+  Request, results and decision: [`2026-12-26-request-spare-copies.md`](2026-12-26-request-spare-copies.md).
 - The tables of files before `YabuGuard` cannot be owned: 17 files own 684 bytes of `.data` in front of the table block, and dtk needs one order for both. A way around it would be a new kind of build step, so it was not tried.

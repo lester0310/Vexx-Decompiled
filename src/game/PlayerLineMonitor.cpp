@@ -6,13 +6,6 @@
 extern "C" {
 void CDebugI_PrintToScreen_802269B0(CDebugI*, const char*, float, float, ...);
 extern CDebugI lbl_80309C0C;
-
-// The numbers of the late functions. Two more stand between them (0x80286C54), a trace of something that is not known, so the file cannot own them.
-extern const float lbl_80286C4C;  // 0
-extern const float lbl_80286C50;  // 1
-extern float lbl_80286C5C;        // 0
-extern float lbl_80286C60;        // 1
-extern const float lbl_80286C64;  // 0
 }
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -21,6 +14,14 @@ extern const char lbl_80286B48[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80286B74[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80286B90[] = "Filename not saved in release builds.";
 }
+
+// The original linker removed the separate copy of ComputeLineEndPoints, which nothing calls, but kept its numbers (0 and 1 at 0x80286C54). symfix.py
+// removes ours. The game runs the copy that is expanded in TurnOn. A port leaves MATCHING_BUILD undefined and keeps the function.
+#ifdef MATCHING_BUILD
+#define STRIPPED_BY_LINKER __attribute__((section(".stripped")))
+#else
+#define STRIPPED_BY_LINKER
+#endif
 
 // Nothing reads it. INFERRED: the name and the type
 static CEmptyOwner s_owner;
@@ -39,18 +40,17 @@ public:
     CPlayerLineMonitor(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) {
         Init();
     }
-    // INFERRED: the name
     void Init() {
         m_listener = 0;
-        m_fraction = lbl_80286C4C;
+        m_fraction = 0.0f;
         vector3& start = m_start;
         vector3& end = m_end;
-        start.z = lbl_80286C4C;
-        start.y = lbl_80286C4C;
-        start.x = lbl_80286C4C;
-        end.x = lbl_80286C4C;
-        end.y = lbl_80286C4C;
-        end.z = lbl_80286C50;
+        start.z = 0.0f;
+        start.y = 0.0f;
+        start.x = 0.0f;
+        end.x = 0.0f;
+        end.y = 0.0f;
+        end.z = 1.0f;
         SetCollides(0);
     }
     virtual void TurnOn();
@@ -58,6 +58,7 @@ public:
     virtual void HandleTriggeredLinkEvent(unsigned char event, CActor* other);
     virtual void Update(float time);
     void ComputeScale();
+    STRIPPED_BY_LINKER void ComputeLineEndPoints();
 
     CActor* m_listener;  // 616
     float m_fraction;    // 620: 0 at the start, 1 at the end
@@ -110,26 +111,25 @@ void CPlayerLineMonitor::ComputeScale() {
     CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
 }
 
-inline void CPlayerLineMonitor::TurnOn() {
+inline void CPlayerLineMonitor::ComputeLineEndPoints() {
     vector3& position = m_position;
     m_start = position;
-    vector3 direction;
-    const float* zero = &lbl_80286C5C;
-    const float* forward = &lbl_80286C60;
-    direction.x = *zero;
-    direction.y = *zero;
-    direction.z = *forward;
+    vector3 direction(0.0f, 0.0f, 1.0f);
     vector3 world = WorldDirection(direction);
     vector3& end = m_end;
     Assign(end, world);
     end += position;
+}
+
+inline void CPlayerLineMonitor::TurnOn() {
+    ComputeLineEndPoints();
     CActor::TurnOn();
     AddPublicSetting(kAlwaysUpdates);
 }
 
 inline void CPlayerLineMonitor::TurnOff() {
     m_listener = 0;
-    m_fraction = lbl_80286C64;
+    m_fraction = 0.0f;
     CActor::TurnOff();
     RemovePublicSetting(kAlwaysUpdates);
 }

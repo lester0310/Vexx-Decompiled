@@ -234,6 +234,7 @@ void CGenerator::StartCountdown(int hasGenerated) {
     m_timeLeft = maxFloat(m_timeLeft, shortest);
 }
 
+// Port: use `return new CGenerator(name, className, geometryFileName);` with the constructor : CActor(name, className, geometryFileName) { Initialize(); }
 CActor* CGenerator::Make(const char* name, const char* className, const char* geometryFileName) {
     CGenerator* generator = static_cast<CGenerator*>(operator new(696));
     __ct__6CActorFPCcPCcPCc_800BA2D4(generator, name, className, geometryFileName);

@@ -145,6 +145,7 @@ void CYabuGuard::ExitPullAxe(CActor& actor) {
 CYabuGuard::~CYabuGuard() {}
 
 // 0x801E38C4 (120 bytes)
+// Port: use `return new CYabuGuard(name, className, geometryFileName);` with the constructor : CCreature(name, className, geometryFileName) and the four members below
 CActor* CYabuGuard::Make(const char* name, const char* className, const char* geometryFileName) {
     CYabuGuard* self = static_cast<CYabuGuard*>(operator new(sizeof(CYabuGuard)));
     __ct__9CCreatureFPCcPCcPCc(self, name, className, geometryFileName);

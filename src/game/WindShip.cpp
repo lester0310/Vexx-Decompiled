@@ -51,6 +51,7 @@ inline void CWindShip::Update(float time) {
 }
 
 // The constructor is written out: in the class it would leave a copy of itself here, which the original linker removed.
+// Port: use `return new CWindShip(name, className, geometryFileName);` with the constructor : CActor(name, className, geometryFileName) {}
 inline CActor* CWindShip::Make(const char* name, const char* className, const char* geometryFileName) {
     CWindShip* self = static_cast<CWindShip*>(operator new(sizeof(CWindShip)));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);

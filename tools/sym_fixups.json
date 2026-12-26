@@ -49561,6 +49561,11 @@
   [
    "s_owner",
    "lbl_8031ECE0"
+  ],
+  [
+   ".stripped",
+   "",
+   "stripped"
   ]
  ],
  "PlayerProximityMonitor.o": [

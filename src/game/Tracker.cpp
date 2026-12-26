@@ -90,6 +90,7 @@ void CTracker::Update(float time) {
 
 CTracker::~CTracker() {}
 
+// Port: use `return new CTracker(name, className, geometryFileName);` with the constructor : CActor(name, className, geometryFileName) { Initialize(); }
 CActor* CTracker::Make(const char* name, const char* className, const char* geometryFileName) {
     CTracker* self = static_cast<CTracker*>(operator new(sizeof(CTracker)));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);

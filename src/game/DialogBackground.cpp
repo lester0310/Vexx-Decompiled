@@ -155,6 +155,7 @@ void CWings::Render() {
     CActor::Render();
 }
 
+// Port: use `return new CWings(name, className, geometryFileName);` with the constructor : CActor(name, className, geometryFileName) {}
 CActor* CWings::Make(const char* name, const char* className, const char* geometryFileName) {
     CWings* self = static_cast<CWings*>(operator new(sizeof(CWings)));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);

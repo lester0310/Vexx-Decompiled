@@ -21,6 +21,7 @@ extern const char text_80286FEC[] __asm__("lbl_80286FEC");
 
 CSynchronized::~CSynchronized() {}
 
+// Port: use `return new CSynchronized(name, className, geometryFileName);` with the constructor : CActor(name, className, geometryFileName) { Initialize(); }
 CActor* CSynchronized::Make(const char* name, const char* className, const char* geometryFileName) {
     CSynchronized* self = static_cast<CSynchronized*>(operator new(sizeof(CSynchronized)));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
@@ -98,6 +99,7 @@ void CSynchronized::Update(float time) {
 
 CCinemaDarby::~CCinemaDarby() {}
 
+// Port: use `return new CCinemaDarby(name, className, geometryFileName);` with the constructor : CActor(name, className, geometryFileName) { Initialize(); }
 CActor* CCinemaDarby::Make(const char* name, const char* className, const char* geometryFileName) {
     CCinemaDarby* self = static_cast<CCinemaDarby*>(operator new(sizeof(CCinemaDarby)));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
@@ -139,6 +141,7 @@ void CCinemaDarby::HandlePlayedSound(const CSoundInfo& sound, int kind, int coun
 // Name INFERRED (not recovered): describes what the code does.
 CAutoAdmin::~CAutoAdmin() {}
 
+// Port: use `return new CAutoAdmin(name, className, geometryFileName);` with the constructor : CActor(name, className, geometryFileName) { Initialize(); }
 CActor* CAutoAdmin::Make(const char* name, const char* className, const char* geometryFileName) {
     CAutoAdmin* self = static_cast<CAutoAdmin*>(operator new(sizeof(CAutoAdmin)));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);

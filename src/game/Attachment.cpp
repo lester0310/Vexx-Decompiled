@@ -32,6 +32,7 @@ void CAttachment::Render() {
     CActor::Render();
 }
 
+// Port: use `return new CAttachment(name, className, geometryFileName);` with the constructor : CActor(name, className, geometryFileName) {}
 CActor* CAttachment::Make(const char* name, const char* className, const char* geometryFileName) {
     CAttachment* self = static_cast<CAttachment*>(operator new(sizeof(CAttachment)));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
