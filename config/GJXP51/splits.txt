@@ -620,7 +620,7 @@ game/AmbientVolumeManager.cpp:
 	.text       start:0x800708D8 end:0x80070C98
 	.rodata     start:0x802607C0 end:0x802607D0
 
-game/material.cpp:
+game/Material.cpp:
 	.text       start:0x80070C98 end:0x800711DC
 	.rodata     start:0x8026094C end:0x80260A90
 
@@ -737,9 +737,21 @@ game/RenderParticleTable.cpp:
 	.text       start:0x800A49EC end:0x800A57D0
 	.rodata     start:0x80265A28 end:0x80265AF0
 
-game/swoosh_definition.cpp:
-	.text       start:0x800A57D0 end:0x800A6174
-	.rodata     start:0x80265C68 end:0x80266020
+game/RenderSwooshTable.cpp:
+	.text       start:0x800A57D0 end:0x800A5860
+	.rodata     start:0x80265AF0 end:0x80265B38
+
+game/SimpleParticle.cpp:
+	.text       start:0x800A5860 end:0x800A589C
+	.rodata     start:0x80265B38 end:0x80265BD0
+
+game/SwooshParticle.cpp:
+	.text       start:0x800A589C end:0x800A58DC
+	.rodata     start:0x80265BD0 end:0x80265C18
+
+game/SwooshManager.cpp:
+	.text       start:0x800A58DC end:0x800A6174
+	.rodata     start:0x80265C18 end:0x80266020
 
 game/SwooshSystem.cpp:
 	.text       start:0x800A6174 end:0x800A9EDC
@@ -1125,9 +1137,17 @@ game/CollisionSubspace.cpp:
 game/CylinderCollisionPart.cpp:
 	.text       start:0x801229DC end:0x80122B8C
 
-game/collision_cylinder_damage_bridge.cpp:
-	.text       start:0x80122B8C end:0x80123678
-	.rodata     start:0x8026E3C0 end:0x8026E48C
+game/GroundInfo.cpp:
+	.text       start:0x80122B8C end:0x80122DA0
+	.rodata     start:0x8026E328 end:0x8026E3C4
+
+game/OctreeCollisionPart.cpp:
+	.text       start:0x80122DA0 end:0x801231F8
+	.rodata     start:0x8026E3C4 end:0x8026E420
+
+game/SphereCollisionPart.cpp:
+	.text       start:0x801231F8 end:0x80123678
+	.rodata     start:0x8026E420 end:0x8026E48C
 
 game/CDamageInfo.cpp:
 	.text       start:0x80123678 end:0x801236B8

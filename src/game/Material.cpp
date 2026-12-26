@@ -1,4 +1,5 @@
 // Vexx (GJXP51) - game materials
+// INFERRED: the file name, from the class.
 // Range: 0x80070C98 - 0x800711DC. Owns .rodata 0x8026094C - 0x80260A90.
 
 #include "game/scene_materials_types.hpp"

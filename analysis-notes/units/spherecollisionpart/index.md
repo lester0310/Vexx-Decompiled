@@ -28,3 +28,4 @@ Ground info, octree collision part and sphere collision part.
   `mfcr`/`rlwinm`. Not enough: single-pass loops around any part of the calculation (12 forms, none fixes the swap), or the limit as a
   non-const local or a by-value parameter. The unit owns .rodata 0x8026E3C0-0x8026E48C, with two copies of the x_debug.hpp strings, so the
   original most likely had three source files here.
+- 2026-12-26: the unit was split into its original files, because retail has one block of `x_debug.hpp` strings for each: `GroundInfo`, `OctreeCollisionPart` and `SphereCollisionPart`, now on the shared classes. All functions stay exact.

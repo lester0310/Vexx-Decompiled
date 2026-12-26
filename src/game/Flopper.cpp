@@ -119,7 +119,7 @@ void CFlopper::AdvanceDiveMode(float time) {
     ChangeAngles(this).x -= turn;
     m_lastVelocity = m_velocity;
     m_velocity = Velocity(this);
-    if (Touched(this) && Touched(this)->m_material && Touched(this)->m_actor.Get() != Player(this))
+    if (Touched(this) && Touched(this)->m_isValid && Touched(this)->m_actor.Get() != Player(this))
         SetMode(23);
 }
 
@@ -136,7 +136,7 @@ void CFlopper::ExitDiveMode() {
 // 0x801D1068 (344 bytes)
 void CFlopper::AdvanceJumpMode(float) {
     const float shortest = 0.2f;
-    if (ModeTime() > shortest && Touched(this) && Touched(this)->m_material
+    if (ModeTime() > shortest && Touched(this) && Touched(this)->m_isValid
         && Touched(this)->m_actor.Get() != Player(this)) {
         HandleCause(6, this, HIT_GROUND_PARTICLE_SPAWN);
         SetMode(23);

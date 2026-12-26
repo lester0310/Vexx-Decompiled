@@ -1264,7 +1264,7 @@ inline int CMonsterYabu::TryCloseAttack() {
 
 // 0x801BB0E4
 void CMonsterYabu::AdvanceJumpTurnMode(float) {
-    if (ModeTime() > 0.5f && Touched(this) != 0 && Touched(this)->m_material != 0) {
+    if (ModeTime() > 0.5f && Touched(this) != 0 && Touched(this)->m_isValid != 0) {
         Stop(this);
         TurnOnCollisionWithPlayer();
     }

@@ -3466,7 +3466,7 @@ inline const char* CActor::GeometryFileName() const {
 inline int CActor::GetInformationAboutSoundToBePlayed(unsigned int& kind, vector3& offset, const CSoundInfo&) const {
     int isFound = 0;
     CGroundInfo* ground = m_specialties.Get() ? m_specialties->m_groundInfo : 0;
-    if (ground && ground->m_material) {
+    if (ground && ground->m_isValid) {
         offset = ground->TouchPoint() - PositionOf(this);
         kind = ground->m_soundKind;
         isFound = 1;

@@ -871,7 +871,7 @@ int CCreature::SetMode(int id) {
 
 // 0x801C4A18
 void CCreature::Update(float time) {
-    UseStep(StepperOf(this) && GroundOf(this) && GroundOf(this)->m_material && !IsNudged(this));
+    UseStep(StepperOf(this) && GroundOf(this) && GroundOf(this)->m_isValid && !IsNudged(this));
     bool over = false;
     CActorMotion* motion = Motion();
     if (unknown928 > 0.0f) {

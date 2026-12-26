@@ -37,7 +37,7 @@ PredefinedLinkCauses.cpp	read	0x2a13d0	0x8005b6f0	0x8005f2a0	1	116	done	1 needs	
 PredefinedLinkConditionals.cpp	read	0x2a5810	0x8005f2a0	0x800614b8	1	49	done	1 needs	PredefinedLinkConditionals.cpp
 PredefinedLinkEvents.cpp	PS2	0x2a7ca0	0x800614b8	0x800708d8	4	308	join	4 needs	link_events_front.cpp scene_particles_link_events_suite.cpp link_events_tail.cpp link_events_part2.cpp
 AmbientVolumeManager.cpp	class	0x2b8650	0x800708d8	0x80070c98	1	11	done	1 needs	AmbientVolumeManager.cpp
-Material.cpp	class	0x2b9e60	0x80070c98	0x800711dc	1	8	split first	1 needs	material.cpp
+Material.cpp	class	0x2b9e60	0x80070c98	0x800711dc	1	8	done	1 needs	Material.cpp
 MaterialManager.cpp	class	0x2bb000	0x800711dc	0x800756fc	1	70	done	1 needs	MaterialManager.cpp
 NavData.cpp	PS2	0x2c38b0	0x800756fc	0x800769ac	1	29	done	1 needs	NavData.cpp
 NavLink.cpp	class		0x800769ac	0x80076c80	1	12	done	1 needs	NavLink.cpp
@@ -64,7 +64,10 @@ ParticleFormulaHandler.cpp	class	0x303f60	0x8009ffdc	0x800a12ac	1	5	done	1 needs
 ParticleSystem.cpp	class	0x305aa0	0x800a12ac	0x800a35fc	1	26	done	1 needs	ParticleSystem.cpp
 ParticleSystemMemory.cpp	class	0x307e30	0x800a35fc	0x800a49ec	1	18	done	1 needs	ParticleSystemMemory.cpp
 RenderParticleTable.cpp	class	0x308f20	0x800a49ec	0x800a57d0	1	16	done	1 needs	RenderParticleTable.cpp
-SwooshManager.cpp	class	0x30b290	0x800a57d0	0x800a6174	1	15	split first	1 needs	swoosh_definition.cpp
+RenderSwooshTable.cpp	class	0x30b140	0x800a57d0	0x800a5860	1	3	done	1 needs	RenderSwooshTable.cpp
+SimpleParticle.cpp	class		0x800a5860	0x800a589c	1	2	done	1 needs	SimpleParticle.cpp
+SwooshParticle.cpp	none	0x30b280	0x800a589c	0x800a58dc	1	2	done	1 needs	SwooshParticle.cpp
+SwooshManager.cpp	class	0x30b290	0x800a58dc	0x800a6174	1	8	done	1 needs	SwooshManager.cpp
 SwooshSystem.cpp	PS2	0x30cc20	0x800a6174	0x800a9edc	1	29	done	1 needs	SwooshSystem.cpp
 AnimationResourceManager.cpp	PS2	0x3112a0	0x800a9edc	0x800aa664	1	11	done	1 needs	AnimationResourceManager.cpp
 GeometryResourceManager.cpp	PS2	0x313700	0x800aa664	0x800aadb0	1	12	done	1 needs	GeometryResourceManager.cpp
@@ -154,7 +157,9 @@ CollisionOctree.cpp	PS2	0x266ee0	0x8011d718	0x8012223c	1	34	done	1 needs	Collisi
 CollisionPart.cpp	class	0x26c780	0x8012223c	0x80122848	1	9	done	1 either	CollisionPart.cpp
 CollisionSubspace.cpp	class	0x26cd80	0x80122848	0x801229dc	1	2	done	1 needs	CollisionSubspace.cpp
 CylinderCollisionPart.cpp	class	0x26cda0	0x801229dc	0x80122b8c	1	8	done	1 either	CylinderCollisionPart.cpp
-SphereCollisionPart.cpp	class	0x26dd20	0x80122b8c	0x80123678	1	22	split first	1 needs	collision_cylinder_damage_bridge.cpp
+GroundInfo.cpp	class		0x80122b8c	0x80122da0	1	3	done	1 needs	GroundInfo.cpp
+OctreeCollisionPart.cpp	class		0x80122da0	0x801231f8	1	9	done	1 needs	OctreeCollisionPart.cpp
+SphereCollisionPart.cpp	class	0x26dd20	0x801231f8	0x80123678	1	10	done	1 needs	SphereCollisionPart.cpp
 TimedDebugMessage.cpp	read	0x274280	0x801240ec	0x80124384	1	4	done	1 needs	TimedDebugMessage.cpp
 Fonts.cpp	class	0x274ad0	0x80124384	0x80124704	1	5	done	1 needs	Fonts.cpp
 Rendering.cpp	class	0x275330	0x80124704	0x80125b3c	1	8	done	1 needs	Rendering.cpp

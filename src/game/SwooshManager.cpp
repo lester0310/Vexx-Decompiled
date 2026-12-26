@@ -1,49 +1,14 @@
-// Vexx (GJXP51) - swoosh_definition
-// Range: 0x800A57D0 - 0x800A6174. CRenderSwooshTable, CSimpleParticle, the calls for particles, CSwooshDefinition and
-// CSwooshManager.
+// Vexx (GJXP51) - CSwooshDefinition and CSwooshManager: the kinds of swooshes and their file
+// Range: 0x800A58DC - 0x800A6174. INFERRED: the file name, from the class.
+// Owns .rodata 0x80265C18-0x80266020.
 #include "game/swoosh_types.hpp"
 
-class CSwooshSystem;
-class CSwoosh;
-struct vector3;
-
-// Two points of the cross section, joined into one quad per edge.
-struct SwooshVector {
-    float x, y, z;
-    SwooshVector() {}
-};
-struct SwooshEdge {
-    int firstOfRing;
-    unsigned int colors[2];         // 4
-    float u0, u1, v;                // 12
-    SwooshVector from;              // 24
-    SwooshVector to;                // 36
-};
-struct SwooshPointData {
-    CSwoosh* swoosh;
-    int edgeCount;                  // 4
-    SwooshEdge edges[8];            // 8
-};
-struct SwooshPointVector {
-    int word0;
-    SwooshPointData* first;         // 4
-    SwooshPointData* last;          // 8
-    SwooshPointData* capacity;      // 12
-    int size() const { return last - first; }
-};
-class CRenderSwooshTable {
-public:
-    int count;
-    SwooshPointVector points;       // 4
-    void Clear();
-};
-class CSimpleParticle {
-public:
-    int words[2];
-    unsigned int flag0 : 1;         // 8
-    unsigned int flag1 : 1;
-    unsigned int flags : 30;
-};
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80265C18[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80265C44[] = "OS HALTED in DebugHalt()\n";
+// No function here reads these: they belong to functions that the original linker removed.
+extern const float lbl_80265C60 = 20.0f;
+extern const int lbl_80265C64 = 128;
 
 class CTextFile {
 public:
@@ -78,7 +43,6 @@ void __builtin_delete(void*);
 char* x_strcpy__FPcPCc(char*, const char*);
 int x_strcmp__FPCcT0(const char*, const char*);
 
-void fn_802381BC(SwooshPointVector*, unsigned int count, const SwooshPointData& value);
 
 TextureIndexMap* fn_80238E84(TextureIndexMap*, const LevelLess&, const LevelAllocator&);
 void __dt__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv(TextureIndexMap*, int flags);
@@ -105,47 +69,6 @@ int Get__9CTextFileFPi(CTextFile*, int*);
 int Get__9CTextFileFPUi(CTextFile*, unsigned int*);
 int LoadTextFile__9CTextFileFPCc(CTextFile*, const char*, int);
 
-CSwoosh* NewSwoosh__13CSwooshSystemFPCcP7vector3PfP7vector3fP6CActor(CSwooshSystem*, const char* name, vector3* position, float* angles, vector3* velocity, float time,
-                     CActor*);
-void ObDied__13CSwooshSystemFP7CSwoosh(CSwooshSystem*, CSwoosh*);
-
-// 0x800A57D0 (76 bytes): Initialise__18CRenderSwooshTableFi
-void Initialise__18CRenderSwooshTableFi(CRenderSwooshTable* self, int count) {
-    self->Clear();
-    SwooshPointData blank;
-    fn_802381BC(&self->points, count, blank);
-}
-}
-
-// 0x800A581C (12 bytes)
-void CRenderSwooshTable::Clear() { count = 0; }
-
-extern "C" {
-// 0x800A5828 (56 bytes): AddOk__18CRenderSwooshTableFv
-bool fn_800A5828(CRenderSwooshTable* self) { return self->count < static_cast<unsigned int>(self->points.size() - 2); }
-
-// 0x800A5860 (20 bytes)
-CSimpleParticle* __ct__15CSimpleParticleFv(CSimpleParticle* self) {
-    self->flag1 = 0;
-    return self;
-}
-
-// 0x800A5874 (40 bytes): __dt__15CSimpleParticleFv
-void __dt__15CSimpleParticleFv(CSimpleParticle* self, int flags) {
-    if (flags & 1)
-        __builtin_delete(self);
-}
-
-// 0x800A589C (32 bytes): SwooshNew__FP13CSwooshSystemPCcP7vector3PfP7vector3fP6CActor
-CSwoosh* fn_800A589C(CSwooshSystem* system, const char* name, vector3* position, float* angles, vector3* velocity,
-                     float time, CActor* actor) {
-    return NewSwoosh__13CSwooshSystemFPCcP7vector3PfP7vector3fP6CActor(system, name, position, angles, velocity, time, actor);
-}
-
-// 0x800A58BC (32 bytes)
-void SwooshWeDied__FP13CSwooshSystemP7CSwoosh(CSwooshSystem* system, CSwoosh* swoosh) {
-    ObDied__13CSwooshSystemFP7CSwoosh(system, swoosh);
-}
 
 // 0x800A58DC (256 bytes): __ct__17CSwooshDefinitionFv
 CSwooshDefinition* __ct__17CSwooshDefinitionFv(CSwooshDefinition* self) {

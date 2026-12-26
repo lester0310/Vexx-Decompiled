@@ -9631,7 +9631,7 @@ int CPlayerObject::GetInformationAboutSoundToBePlayed(unsigned int& id, vector3&
         break;
     default: {
         CGroundInfo* tracked = m_specialties.Get() ? m_specialties->m_groundInfo : 0;
-        if (tracked && tracked->m_material) {
+        if (tracked && tracked->m_isValid) {
             offset = PositionOf(tracked) - PositionOf(this);
             id = tracked->m_soundKind;
             found = true;

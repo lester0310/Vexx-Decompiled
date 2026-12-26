@@ -56,6 +56,14 @@ public:
     void* m_target;  // 8
 };
 
+// An ActorRef that a class owns: the library links and unlinks it. INFERRED: the name.
+class CLinkedRef : public ActorRef {
+public:
+    CLinkedRef() __asm__("__t8safe_ptr1Z6CActor");
+    ~CLinkedRef();
+    CActor* GetTarget() const __asm__("get__17safe_ptrCFv");
+};
+
 // The storage of an x_std::vector
 template <class T>
 struct VectorOf {
@@ -447,17 +455,27 @@ public:
     int m_regions[5];          // 60: a list of ActorRef
 };
 
+// What an actor stands on: the best ground of the collisions that Consider got
 class CGroundInfo {
 public:
+    CGroundInfo();
+    ~CGroundInfo();
+    static void operator delete(void* object) __asm__("__dl__19CGameClassAllocatorPv");
+    void Consider(const CCollision& collision);
     vector3 TouchPoint() const { return m_touchPoint; }
 
     int unknown0;
-    int m_isActive;       // 4
-    char unknown8[12];
-    int m_material;       // 20
-    char unknown24[12];
-    vector3 m_touchPoint; // 36
-    int m_soundKind;      // 48: GetInformationAboutSoundToBePlayed gives it
+    int m_isActive;         // 4
+    float m_lowestNormal;   // 8: steeper ground does not count
+    int m_kinds;            // 12: of actors that count as ground
+    int m_ignoredKinds;     // 16
+    int m_isValid;          // 20: there is ground
+    vector3 m_normal;       // 24
+    vector3 m_touchPoint;   // 36
+    int m_soundKind;        // 48: the material types; GetInformationAboutSoundToBePlayed gives it
+    CLinkedRef m_actor;     // 52
+    float m_height;         // 64: of the moving actor at the contact
+    int unknown68;
 };
 class CPathFollower;  // path_followers.hpp
 class CBounceBehaviour {

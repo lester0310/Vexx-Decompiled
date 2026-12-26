@@ -2225,7 +2225,7 @@
    "__vt__9CMaterial"
   ]
  ],
- "material.o": [
+ "Material.o": [
   [
    "__builtin_new",
    "__nw__FUi"
@@ -7597,12 +7597,6 @@
   [
    "ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
    "ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
-  ]
- ],
- "collision_cylinder_damage_bridge.o": [
-  [
-   "COctreeCollisionPart_SetRadius",
-   "COctreeCollisionPart::SetRadius"
   ]
  ],
  "level_fragments_suite.o": [
@@ -15457,68 +15451,6 @@
   [
    "UpdateAlphaFadeOut__5CEmit",
    "UpdateAlphaFadeOut__5CEmitFv"
-  ]
- ],
- "swoosh_definition.o": [
-  [
-   "IsEmptyDefinitions",
-   "empty__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>CFv"
-  ],
-  [
-   "Clear__18CRenderSwooshTable",
-   "CRenderSwooshTable::Clear"
-  ],
-  [
-   "LoadSwooshDefinitions__14CSwooshManagerR9CTextFile",
-   "CSwooshManager::LoadSwooshDefinitions"
-  ],
-  [
-   "__9CTextFile",
-   "__ct__9CTextFileFv"
-  ],
-  [
-   "_._9CTextFile",
-   "__dt__9CTextFileFv"
-  ],
-  [
-   "__16TextureIndexNodeRC12TextureIndex",
-   "fn_80239104"
-  ],
-  [
-   "_._16TextureIndexNode",
-   "fn_80238E5C"
-  ],
-  [
-   "__nw__FUiP24x_std_PlacementNewDummy",
-   "__nw__FUiP23x_std_PlacementNewDummy"
-  ],
-  [
-   "sFields",
-   "TokenData"
-  ],
-  [
-   "pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
-   "pop_front__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
-  ],
-  [
-   "__dt__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv",
-   "__dt__Q213x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>Fv"
-  ],
-  [
-   "begin__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
-   "begin__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
-  ],
-  [
-   "end__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
-   "end__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
-  ],
-  [
-   "__ct__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCQ25x_std31allocator_P17CSwooshDefinition_",
-   "__ct__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>FRCQ25x_std31allocator<P17CSwooshDefinition>"
-  ],
-  [
-   "__dt__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
-   "__dt__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
   ]
  ],
  "PartDef.o": [
@@ -47297,6 +47229,232 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ]
+ ],
+ "RenderSwooshTable.o": [
+  [
+   "Clear__18CRenderSwooshTable",
+   "CRenderSwooshTable::Clear"
+  ]
+ ],
+ "SimpleParticle.o": [
+  [
+   "__15CSimpleParticle",
+   "__ct__15CSimpleParticleFv"
+  ],
+  [
+   "_._15CSimpleParticle",
+   "__dt__15CSimpleParticleFv"
+  ]
+ ],
+ "SwooshParticle.o": [
+  [
+   "SwooshNew__FP13CSwooshSystemPCcP7vector3PfT2fP6CActor",
+   "fn_800A589C"
+  ],
+  [
+   "NewSwoosh__13CSwooshSystemPCcP7vector3PfT2fP6CActor",
+   "NewSwoosh__13CSwooshSystemFPCcP7vector3PfP7vector3fP6CActor"
+  ],
+  [
+   "ObDied__13CSwooshSystemP7CSwoosh",
+   "ObDied__13CSwooshSystemFP7CSwoosh"
+  ]
+ ],
+ "SwooshManager.o": [
+  [
+   "IsEmptyDefinitions",
+   "empty__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>CFv"
+  ],
+  [
+   "LoadSwooshDefinitions__14CSwooshManagerR9CTextFile",
+   "CSwooshManager::LoadSwooshDefinitions"
+  ],
+  [
+   "__9CTextFile",
+   "__ct__9CTextFileFv"
+  ],
+  [
+   "_._9CTextFile",
+   "__dt__9CTextFileFv"
+  ],
+  [
+   "__16TextureIndexNodeRC12TextureIndex",
+   "fn_80239104"
+  ],
+  [
+   "_._16TextureIndexNode",
+   "fn_80238E5C"
+  ],
+  [
+   "__nw__FUiP24x_std_PlacementNewDummy",
+   "__nw__FUiP23x_std_PlacementNewDummy"
+  ],
+  [
+   "sFields",
+   "TokenData"
+  ],
+  [
+   "pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
+   "pop_front__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
+  ],
+  [
+   "__dt__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv",
+   "__dt__Q213x_std_private172x_tree<P6CLevel,Q25x_std17pair<CP6CLevel,i>,Q35x_std63map<P6CLevel,i,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>5x_Kfn,Q25x_std14less<P6CLevel>,Q25x_std12allocator<i>>Fv"
+  ],
+  [
+   "begin__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
+   "begin__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
+  ],
+  [
+   "end__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
+   "end__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
+  ],
+  [
+   "__ct__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCQ25x_std31allocator_P17CSwooshDefinition_",
+   "__ct__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>FRCQ25x_std31allocator<P17CSwooshDefinition>"
+  ],
+  [
+   "__dt__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
+   "__dt__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv"
+  ]
+ ],
+ "GroundInfo.o": [
+  [
+   "Consider__11CGroundInfoRC10CCollision",
+   "Consider__11CGroundInfoFRC10CCollision"
+  ],
+  [
+   "SourcePosition__C10CCollision",
+   "SourcePosition__10CCollisionCFv"
+  ],
+  [
+   "__11CGroundInfo",
+   "__ct__11CGroundInfoFv"
+  ],
+  [
+   "_._11CGroundInfo",
+   "__dt__11CGroundInfoFv"
+  ],
+  [
+   "_._10CLinkedRef",
+   "_._t8safe_ptr1Z6CActor"
+  ]
+ ],
+ "OctreeCollisionPart.o": [
+  [
+   "ContainsPoint__C20COctreeCollisionPartRC7vector3",
+   "ContainsPoint__20COctreeCollisionPartCFRC7vector3"
+  ],
+  [
+   "__20COctreeCollisionPartPC16CCollisionOctree",
+   "__ct__20COctreeCollisionPartFPC16CCollisionOctree"
+  ],
+  [
+   "__14CCollisionPartQ214CCollisionPart8KindType",
+   "__ct__14CCollisionPartFQ214CCollisionPart8KindType"
+  ],
+  [
+   "_vt.20COctreeCollisionPart",
+   "__vt__20COctreeCollisionPart"
+  ],
+  [
+   "_._20COctreeCollisionPart",
+   "__dt__20COctreeCollisionPartFv"
+  ],
+  [
+   "_._14CCollisionPart",
+   "__dt__14CCollisionPartFv"
+  ],
+  [
+   "FindCollision__C20COctreeCollisionPartR10CCollisionRC7vector3T2f",
+   "FindCollision__20COctreeCollisionPartCFR10CCollisionRC7vector3RC7vector3f"
+  ],
+  [
+   "SetRadius__20COctreeCollisionPart",
+   "COctreeCollisionPart::SetRadius"
+  ],
+  [
+   "SignedDistanceToBoundary__C20COctreeCollisionPartRC7vector3",
+   "SignedDistanceToBoundary__20COctreeCollisionPartCFRC7vector3"
+  ],
+  [
+   "Render__C20COctreeCollisionPartG5color",
+   "Render__20COctreeCollisionPartCF5color"
+  ],
+  [
+   "TestIntersectionWithSphere__C20COctreeCollisionPartRC7vector3f",
+   "TestIntersectionWithSphere__20COctreeCollisionPartCFRC7vector3f"
+  ],
+  [
+   "FindIntersectionWithSphere__C20COctreeCollisionPartR7vector3RC7vector3f",
+   "FindIntersectionWithSphere__20COctreeCollisionPartCFR7vector3RC7vector3f"
+  ],
+  [
+   "FindCollisionFromSphere__C16CCollisionOctreeR10CCollisionRC11CSphereCast",
+   "FindCollisionFromSphere__16CCollisionOctreeCFR10CCollisionRC11CSphereCast"
+  ]
+ ],
+ "SphereCollisionPart.o": [
+  [
+   "FindCollision__C20CSphereCollisionPartR10CCollisionRC7vector3T2f",
+   "FindCollision__20CSphereCollisionPartCFR10CCollisionRC7vector3RC7vector3f"
+  ],
+  [
+   "__20CSphereCollisionPart",
+   "__ct__20CSphereCollisionPartFv"
+  ],
+  [
+   "__14CCollisionPartQ214CCollisionPart8KindType",
+   "__ct__14CCollisionPartFQ214CCollisionPart8KindType"
+  ],
+  [
+   "_vt.20CSphereCollisionPart",
+   "__vt__20CSphereCollisionPart"
+  ],
+  [
+   "SetRadius__20CSphereCollisionPart",
+   "SetRadius__20CSphereCollisionPartFv"
+  ],
+  [
+   "SetRadius__20CSphereCollisionPartf",
+   "SetRadius__20CSphereCollisionPartFf"
+  ],
+  [
+   "SetRadius__20CSphereCollisionPartRC7vector3",
+   "SetRadius__20CSphereCollisionPartFRC7vector3"
+  ],
+  [
+   "SignedDistanceToBoundary__C20CSphereCollisionPartRC7vector3",
+   "SignedDistanceToBoundary__20CSphereCollisionPartCFRC7vector3"
+  ],
+  [
+   "ContainsPoint__C20CSphereCollisionPartRC7vector3",
+   "ContainsPoint__20CSphereCollisionPartCFRC7vector3"
+  ],
+  [
+   "Render__C20CSphereCollisionPartG5color",
+   "Render__20CSphereCollisionPartCF5color"
+  ],
+  [
+   "RenderEllipsoidWireFrame__9RenderingRC7vector3T1G5colorf",
+   "RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf"
+  ],
+  [
+   "TestIntersectionWithSphere__C20CSphereCollisionPartRC7vector3f",
+   "TestIntersectionWithSphere__20CSphereCollisionPartCFRC7vector3f"
+  ],
+  [
+   "FindIntersectionWithSphere__C20CSphereCollisionPartR7vector3RC7vector3f",
+   "FindIntersectionWithSphere__20CSphereCollisionPartCFR7vector3RC7vector3f"
+  ],
+  [
+   "MovingPointCollidesWithSphere__12IntersectionRQ212Intersection23CSphereToSegmentContactRC7vector3N22f",
+   "MovingPointCollidesWithSphere__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3RC7vector3f"
+  ],
+  [
+   "Reset__10CCollisionPCQ212Intersection8CContactPCQ210CCollision5CFace",
+   "Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace"
   ]
  ]
 }

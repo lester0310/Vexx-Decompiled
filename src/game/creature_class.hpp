@@ -59,14 +59,6 @@ struct CRandomRange {
     float m_variation;
 };
 
-// An ActorRef that a class owns: the library links and unlinks it. INFERRED: the name.
-class CLinkedRef : public ActorRef {
-public:
-    CLinkedRef() __asm__("__t8safe_ptr1Z6CActor");
-    ~CLinkedRef();
-    CActor* GetTarget() const __asm__("get__17safe_ptrCFv");
-};
-
 // An animation that is played over the one of the mode
 class CSimpleAnimation {
 public:
@@ -136,11 +128,7 @@ public:
     float m_attackReach;     // 52
 };
 
-// What the actor touches. CGroundInfo with the other actor. INFERRED: the name
-class CTouchedGround : public CGroundInfo {
-public:
-    ActorRef m_actor;  // 52
-};
+typedef CGroundInfo CTouchedGround;
 
 // A list of animations by number
 class CSimpleAnimations {

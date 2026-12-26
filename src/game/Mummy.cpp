@@ -446,7 +446,7 @@ void CMummyBall::AdvanceBounceMode(float) {
     static const char* HIT_GROUND = "hitg";
     const float delay = 0.4f;
     if (ModeTime() > delay) {
-        if (!Touched(this)->m_material) return;
+        if (!Touched(this)->m_isValid) return;
         if (Touched(this)->m_actor.Get() == Player(this)) return;
         HandleCause(6, this, HIT_GROUND);
         m_bounces++;
