@@ -67,3 +67,4 @@ Method names in the comments come from the PS2 build. They were checked against 
 
 - Retail disassembly and the PS2 build (`tools/names/ps2_disasm.py`). No code comes from `tools/ref/`.
 - 2026-12-26: `water_mesh_simulation` was split into its original files: `WaterMeshBaseResource`, `InterestManager` and `FreeFollowCameraBehavior`. Each function's constants lie behind the string block of its own file, which gives the borders. All functions stay exact.
+- 2026-12-26: `CWaterMeshBase` and `CWaterMeshBaseResource` are real classes (`water_mesh.hpp`, on the shared `CMesh`), 23/23, own method tables (0x802D2D90, 0x802D2F48).

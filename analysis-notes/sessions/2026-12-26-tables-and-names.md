@@ -12,7 +12,7 @@ The project owner is out and told this session to follow the coordinating sessio
 | 803b8b3b | `Backdrop` and `HUD` on the shared `CActor`, own tables |
 | f718d680 | 115 names from the slots of the method tables |
 | b3e5e82a | `portal_renderer`: two tables, names one slot off corrected |
-| (next) | `static_mesh_resource`: two tables, eight names |
+| 24a50c55 | `static_mesh_resource`: two tables, eight names |
 
 ## Open tables, with what each needs
 
@@ -24,3 +24,7 @@ The project owner is out and told this session to follow the coordinating sessio
 ## Names
 
 About 65 slots of method tables are left without a name, mostly copies of `TResourceManager`, `CPortal`, `CNavLink` and `CGame`. The way: compare each table with the one of the base class; the slot gives the method, the PS2 list the spelling.
+
+## In progress
+
+- `WaterMeshBaseResource.cpp` is done (two tables). Next: `WaterMeshResource.cpp` on `water_mesh.hpp` (0x802D1D80, 0x802D1F38), and `CWaterMesh` in `WaterActor.cpp`.
