@@ -83,6 +83,81 @@ public:
     float m_coneAngle;    // 1424: property "sbdg"
 };
 
+// A reference to an actor that is linked when it is made
+class CLinkedActorRef : public ActorRef {
+public:
+    CLinkedActorRef(CActor* actor) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
+    CActor& operator*() const __asm__("__ml__17safe_ptrCFv");
+};
+
+// The angle between the view of an actor and the direction from it to the player. Measures it when it is asked for the first time.
+class CAngleBetween {
+public:
+    CAngleBetween() : m_actor(0), m_angle(-1.0f) {}
+    float ComputeAngleBetween() const;
+    float Angle() const { return m_angle < 0.0f ? ComputeAngleBetween() : m_angle; }
+
+    CLinkedActorRef m_actor;
+    float m_angle;  // 12: negative until it is computed
+};
+
+// Holds on to the player with lightning, and backs away from it.
+class CHobbleTrod : public CCreature {
+public:
+    CHobbleTrod(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CHobbleTrod();
+    virtual void Update(float time);
+    virtual void AdvanceIdleMode(float time);
+    virtual void AdvanceEvadeMode(float time);
+    virtual void AdvanceApproachMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void DetectAndTargetPlayer();
+    virtual int HandleMessage(CActor* from, int message, const void* first, const void* second);
+    virtual void HandleDeath();
+    virtual void EnterIdleMode();
+    virtual void EnterEvadeMode();
+    virtual void EnterApproachMode();
+    virtual void ExitStunFarMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    int CheckForBackToCliff() const;
+    void BreakHoldOnPlayer();
+
+    CLinkedActorRef m_lightning;  // 1400: holds the two together
+    float m_holdTime;             // 1412: negative when it does not count
+    int m_isAtCliff;              // 1416: nothing is behind it to stand on
+    int m_waits;                  // 1420
+};
+
+class CPuggle : public CCreature {
+public:
+    CPuggle(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CPuggle();
+    virtual void AdvanceAttackMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual int BounceAndDamagePlayerOnCollision() const;
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterCharge(CActor& actor);
+    static void AdvanceCharge(CActor& actor, float time);
+    static void ExitCharge(CActor& actor);
+    static void EnterMissed(CActor& actor);
+    static void AdvanceMissed(CActor& actor, float time);
+    static void ExitMissed(CActor& actor);
+
+    void EnterChargeMode();
+    void AdvanceChargeMode(float time);
+    void AdvanceMissedMode(float time);
+    void EnterMissedMode();
+};
+
 class CKrunk : public CCreature {
 public:
     CKrunk(const char* name, const char* className, const char* geometryFileName);
@@ -132,17 +207,6 @@ public:
     float m_walkSpeed;  // 1400
 };
 
-class CHobbleTrod : public CCreature {
-public:
-    CHobbleTrod(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CHobbleTrod();
-    virtual void EnterApproachMode();
-    virtual void ExitStunFarMode();
-
-    int unknown1400[4];
-    int unknown1416;
-    int unknown1420;
-};
 
 class CModdax : public CCreature {
 public:
@@ -227,24 +291,6 @@ public:
 };
 
 // Flies along a curve and leans into it.
-// A reference to an actor that is linked when it is made
-class CLinkedActorRef : public ActorRef {
-public:
-    CLinkedActorRef(CActor* actor) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
-    CActor& operator*() const __asm__("__ml__17safe_ptrCFv");
-};
-
-// The angle between the view of an actor and the direction from it to the player. Measures it when it is asked for the first time.
-class CAngleBetween {
-public:
-    CAngleBetween() : m_actor(0), m_angle(-1.0f) {}
-    float ComputeAngleBetween() const;
-    float Angle() const { return m_angle < 0.0f ? ComputeAngleBetween() : m_angle; }
-
-    CLinkedActorRef m_actor;
-    float m_angle;  // 12: negative until it is computed
-};
-
 // Joins another one of its kind; the two attack the player together.
 class CBlastBug : public CCreature {
 public:

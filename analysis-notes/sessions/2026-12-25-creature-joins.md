@@ -23,6 +23,8 @@ Method: [`2026-12-25-join-trial-sliph.md`](2026-12-25-join-trial-sliph.md). The 
 | `Podling.cpp` | 2 | 22 |
 | `Rex.cpp` | 5 | 42 |
 | `ShadowCreep.cpp` | 6 | 77 |
+| `HobbleTrod.cpp` | 5 | 19 |
+| `Puggle.cpp` | 1 | 18 |
 
 All functions exact, no exception. Each file owns its whole range of constants, without a gap.
 

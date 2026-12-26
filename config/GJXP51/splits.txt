@@ -5961,26 +5961,11 @@ game/GooBeast.cpp:
 	.rodata     start:0x80284B28 end:0x80284D28
 	.data       start:0x802A7DC8 end:0x802A7DD0
 
-game/enemies_clinger_update.cpp:
-	.text       start:0x801D4A14 end:0x801D4E28
-	.rodata     start:0x80284DE0 end:0x80284DEC
-
-game/enemies_clinger_modes.cpp:
-	.text       start:0x801D4E28 end:0x801D5494
-	.rodata     start:0x80284DFC end:0x80284E18
+game/HobbleTrod.cpp:
+	.text       start:0x801D4A14 end:0x801D59EC
+	.rodata     start:0x80284D28 end:0x80284E6C
+	.data       start:0x802A7DD0 end:0x802A7DD8
 	.bss        start:0x8031EBE8 end:0x8031EBF8
-
-game/enemies_clinger_limits.cpp:
-	.text       start:0x801D5494 end:0x801D55D8
-	.rodata     start:0x80284E40 end:0x80284E50
-
-game/enemies_clinger_create.cpp:
-	.text       start:0x801D55D8 end:0x801D58DC
-	.rodata     start:0x80284E54 end:0x80284E64
-
-game/enemies_chobbletrod.cpp:
-	.text       start:0x801D58DC end:0x801D59EC
-	.rodata     start:0x80284E64 end:0x80284E6C
 
 game/Hulk.cpp:
 	.text       start:0x801D59EC end:0x801D603C
@@ -6000,9 +5985,9 @@ game/Podling.cpp:
 	.text       start:0x801D7064 end:0x801D774C
 	.rodata     start:0x80285184 end:0x802852A4
 
-game/enemies_predator_path.cpp:
+game/Puggle.cpp:
 	.text       start:0x801D774C end:0x801D80F0
-	.rodata     start:0x802853A0 end:0x802853D0
+	.rodata     start:0x802852A4 end:0x802853F8
 	.bss        start:0x8031EC34 end:0x8031EC4C
 
 game/Rex.cpp:

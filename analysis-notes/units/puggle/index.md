@@ -1,0 +1,9 @@
+# Puggle
+
+- **Source:** `src/game/Puggle.cpp`. INFERRED: the file name, from the class.
+- **Range:** 0x801D774C-0x801D80F0, 18 functions; `.rodata` 0x802852A4-0x802853F8
+- **Status:** Matching, 18/18
+
+## Attempts
+
+- 2026-12-25: joined from `enemies_predator_path` (one unit, which had private structs) on the shared class of `creature_species.hpp`. No exception.
