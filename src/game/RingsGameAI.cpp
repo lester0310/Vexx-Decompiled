@@ -1,7 +1,14 @@
-// Vexx (GJXP51) - Mini games: the opponent of the rings game, states
-// Range: 0x801F08D8 - 0x801F0ED0 (1528 bytes, 7 functions)
-// Built with -mps-float. Owns .rodata 0x80287B1C-0x80287B50 and .bss 0x8031ED24-0x8031ED30, so the constants must stay literals.
+// Vexx (GJXP51) - MiniGame::CRingsGameAI: the opponent of the computer in the rings game, and its two states
+// Range: 0x801F08D8 - 0x801F10D4 (2044 bytes, 17 functions). The file name is from the PS2 build (names of static variables).
+// Built with -mps-float. Owns .rodata 0x80287AAC-0x80287B88 and .bss 0x8031ED24-0x8031ED30, so the constants must stay literals.
 #include "game/minigame_ai_class.hpp"
+
+extern "C" {
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80287AAC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80287AD8[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80287AF4[] = "Filename not saved in release builds.";
+}
 
 static inline unsigned int CountOf(const VectorOf<CBaseVexxAI::CStep>& steps) { return steps.m_last - steps.m_first; }
 static inline bool HasSteps(const VectorOf<CBaseVexxAI::CStep>& steps) { return CountOf(steps) != 0; }
@@ -130,6 +137,87 @@ CRingsGameAI* __ct__Q28MiniGame12CRingsGameAIFv(CRingsGameAI* self) {
 void __dt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(CRingsGameAI* self, int flags) {
     SetMethodTable(self, __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_);
     __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
+}
+}
+
+extern "C" {
+// String of the inline functions that wait for a resource, not used in this build
+extern const char lbl_80287B50[] = "Blocking on an async load for CRC=%x.\n";
+// Constants that only functions removed by the linker used. INFERRED: their type.
+extern const float lbl_80287B78 = 0.0f;
+extern const float lbl_80287B7C = 0.0f;
+}
+
+
+extern "C" {
+// 0x801F0ED0 (124 bytes)
+void Setup__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(CRingsGameAI* self) {
+    fn_801F068C(self);
+    CChaseState* chase = static_cast<CChaseState*>(operator new(4));
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, fn_801F0F4C(chase));
+    CHoldState* hold = static_cast<CHoldState*>(operator new(8));
+    hold->m_methodTable = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
+    hold->m_elapsed = 0.0f;
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 1, hold);
+}
+
+// 0x801F0F4C (20 bytes): the constructor of CChaseState
+CChaseState* fn_801F0F4C(CChaseState* self) {
+    self->m_methodTable = lbl_802D1278;
+    return self;
+}
+
+// 0x801F0F60 (48 bytes): its destructor
+void fn_801F0F60(CChaseState* self, int flags) {
+    self->m_methodTable = lbl_802D1278;
+    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
+}
+
+// 0x801F0F90 (4 bytes): Setup of CChaseState
+void fn_801F0F90() {
+}
+}
+
+// 0x801F0F94 (128 bytes)
+void CChaseState::fn_801F0F94(CRingsGameAI* ai) {
+    CActor* body = ai->m_body;
+    CRingsGameReferee* game = aiGetMinigame(ai);
+    CActor* found = game->fn_801A043C(body);
+    if (found) {
+        ai->m_target.Link(found);
+        game->fn_801A0484(ai, 0);
+    } else {
+        CActor* next = game->fn_8019FE00(ai);
+        ai->m_target.Link(next);
+    }
+}
+
+extern "C" {
+// 0x801F1014 (4 bytes): Exit of CChaseState
+void fn_801F1014() {
+}
+
+// 0x801F1018 (48 bytes): the destructor of CHoldState
+void __dt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFv(CHoldState* self, int flags) {
+    self->m_methodTable = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
+    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
+}
+
+// 0x801F1048 (92 bytes)
+void Setup__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine(CHoldState* self, CRingsGameAI* ai) {
+    CActor* chased = aiGetMinigame(ai)->m_vexx;
+    ai->m_target.Link(chased);
+    ai->MoveTo(chased->m_position);
+    self->m_elapsed = 0.0f;
+}
+
+// 0x801F10A4 (4 bytes)
+void Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine() {
+}
+
+// 0x801F10A8 (44 bytes)
+void fn_801F10A8() {
+    fn_801F0E10(1, 65535);
 }
 }
 

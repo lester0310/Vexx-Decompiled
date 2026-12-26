@@ -188,7 +188,7 @@ PlayerProxy.cpp	PS2	0x1902b0	0x8019a1c0	0x8019a454	9	9	join	9 either	fn_8019a1c0
 RecentVictims.cpp	class	0x190520	0x8019a4dc	0x8019a530	1	1	rename	1 either	fn_8019a4dc.cpp
 JinxedMiniGameAI.cpp	PS2	0x194e10	0x8019a564	0x801f08d8	3	16	join	3 needs	fn_8019a564.cpp pad_opponent.cpp minigame_ai.cpp
 VexxAI.cpp	PS2	0x190870	0x8019b670	0x8019bd78	16	16	join	15 either, 1 needs	fn_8019b670.cpp fn_8019b6e4.cpp fn_8019b77c.cpp fn_8019b7d4.cpp fn_8019b83c.cpp fn_8019b8a0.cpp ...
-FallAwayGameReferee.cpp	PS2	0x193250	0x8019c024	0x801f10d4	11	20	join	8 either, 2 needs, 1 refuses	fn_8019c024.cpp fn_8019c2ac.cpp fn_8019c3c8.cpp fn_8019c854.cpp fn_8019c8d4.cpp fn_8019c938.cpp ...
+FallAwayGameReferee.cpp	PS2	0x193250	0x8019c024	0x8019cdcc	1	24	done	1 needs	FallAwayGameReferee.cpp
 Referee.cpp	PS2	0x1950a0	0x8019cdcc	0x8019ef88	1	45	done	1 needs	Referee.cpp
 RingsGameReferee.cpp	PS2	0x197ee0	0x8019ef88	0x801a0618	1	27	done	1 needs	RingsGameReferee.cpp
 TextIterator.cpp	read	0x19c420	0x801a0998	0x801a0c3c	6	6	join	6 either	text_iterator_step.cpp text_iterator_init.cpp text_iterator_parse.cpp text_iterator_token.cpp text_iterator_setup.cpp text_iterator_ctor.cpp
@@ -235,7 +235,7 @@ ClimberProbe.cpp	PS2	0x155b00	0x801e9718	0x801eb928	1	10	rename	1 needs	enemies_
 MascotInventory.cpp	class	0x157630	0x801eb928	0x801eb9d8	1	3	rename	1 needs	mascot_inventory.cpp
 PlayerClimb.cpp	PS2	0x15b390	0x801eb9d8	0x801ef838	5	28	join	5 needs	player_climb_drift.cpp player_climb_hands.cpp player_climb_bar_input.cpp player_climb_update.cpp player_climb.cpp
 FallAwayGameAI.cpp	PS2	0x191af0	0x801ef838	0x801f0538	1	15	done	1 needs	FallAwayGameAI.cpp
-RingsGameAI.cpp	PS2	0x1977e0	0x801f08d8	0x801f0ed0	1	7	rename	1 needs	minigame_ai_modes.cpp
+RingsGameAI.cpp	PS2	0x1977e0	0x801f08d8	0x801f10d4	1	17	done	1 needs	RingsGameAI.cpp
 MotionBlurFullscreenEffectPS2.cpp	platform	0x317380	0x801f10d4	0x801f1a6c	1	9	done	1 needs	MotionBlurFullscreenEffectPS2.cpp
 PrismEdgedBlurFullscreenEffectPS2.cpp	platform	0x318370	0x801f1a6c	0x801f259c	1	8	done	1 needs	PrismEdgedBlurFullscreenEffectPS2.cpp
 RadialBlurFullscreenEffectPS2.cpp	platform	0x319380	0x801f259c	0x801f3208	1	8	done	1 needs	RadialBlurFullscreenEffectPS2.cpp

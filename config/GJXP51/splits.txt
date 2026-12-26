@@ -4404,79 +4404,10 @@ game/fn_8019bf50.cpp:
 game/fn_8019bff8.cpp:
 	.text       start:0x8019BFF8 end:0x8019C024
 
-game/fn_8019c024.cpp:
-	.text       start:0x8019C024 end:0x8019C2AC
-	.rodata     start:0x8027D650 end:0x8027D654
-
-game/fn_8019c2ac.cpp:
-	.text       start:0x8019C2AC end:0x8019C3C8
-
-game/fn_8019c3c8.cpp:
-	.text       start:0x8019C3C8 end:0x8019C594
-
-game/fn_8019c594.cpp:
-	.text       start:0x8019C594 end:0x8019C774
-	.rodata     start:0x8027D660 end:0x8027D698
-
-game/fn_8019c774.cpp:
-	.text       start:0x8019C774 end:0x8019C79C
-
-game/fn_8019c79c.cpp:
-	.text       start:0x8019C79C end:0x8019C7C4
-
-game/fn_8019c7c4.cpp:
-	.text       start:0x8019C7C4 end:0x8019C80C
-
-game/fn_8019c80c.cpp:
-	.text       start:0x8019C80C end:0x8019C854
-
-game/fn_8019c854.cpp:
-	.text       start:0x8019C854 end:0x8019C8D4
-
-game/fn_8019c8d4.cpp:
-	.text       start:0x8019C8D4 end:0x8019C938
-
-game/fn_8019c938.cpp:
-	.text       start:0x8019C938 end:0x8019C9A0
-
-game/fn_8019c9a0.cpp:
-	.text       start:0x8019C9A0 end:0x8019C9F8
-
-game/fn_8019c9f8.cpp:
-	.text       start:0x8019C9F8 end:0x8019CA1C
-
-game/fn_8019ca1c.cpp:
-	.text       start:0x8019CA1C end:0x8019CA44
-
-game/fn_8019ca44.cpp:
-	.text       start:0x8019CA44 end:0x8019CA94
-
-game/fn_8019ca94.cpp:
-	.text       start:0x8019CA94 end:0x8019CAE0
-
-game/fn_8019cae0.cpp:
-	.text       start:0x8019CAE0 end:0x8019CB10
-
-game/fn_8019cb10.cpp:
-	.text       start:0x8019CB10 end:0x8019CBC8
-
-game/fn_8019cbc8.cpp:
-	.text       start:0x8019CBC8 end:0x8019CC80
-
-game/fn_8019cc80.cpp:
-	.text       start:0x8019CC80 end:0x8019CCBC
-
-game/fn_8019ccbc.cpp:
-	.text       start:0x8019CCBC end:0x8019CCF8
-
-game/fn_8019ccf8.cpp:
-	.text       start:0x8019CCF8 end:0x8019CD28
-
-game/fn_8019cd28.cpp:
-	.text       start:0x8019CD28 end:0x8019CDA0
-
-game/fn_8019cda0.cpp:
-	.text       start:0x8019CDA0 end:0x8019CDCC
+game/FallAwayGameReferee.cpp:
+	.text       start:0x8019C024 end:0x8019CDCC
+	.rodata     start:0x8027D59C end:0x8027D6B8
+	.data       start:0x802A7B38 end:0x802A7B40
 
 game/Referee.cpp:
 	.text       start:0x8019CDCC end:0x8019EF88
@@ -5287,14 +5218,10 @@ game/minigame_ai.cpp:
 	.text       start:0x801F06C4 end:0x801F08D8
 	.rodata     start:0x80287AA8 end:0x80287AAC
 
-game/minigame_ai_modes.cpp:
-	.text       start:0x801F08D8 end:0x801F0ED0
-	.rodata     start:0x80287B1C end:0x80287B50
+game/RingsGameAI.cpp:
+	.text       start:0x801F08D8 end:0x801F10D4
+	.rodata     start:0x80287AAC end:0x80287B88
 	.bss        start:0x8031ED24 end:0x8031ED30
-
-game/minigame_ai_setup.cpp:
-	.text       start:0x801F0ED0 end:0x801F10D4
-	.rodata     start:0x80287B80 end:0x80287B88
 
 game/MotionBlurFullscreenEffectPS2.cpp:
 	.text       start:0x801F10D4 end:0x801F1A6C

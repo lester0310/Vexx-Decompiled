@@ -114,7 +114,7 @@ public:
     CActor* m_best;                // 668: the player with the highest score
     CActor* m_worst;               // 672: the player with the lowest score
     int m_playerCount;             // 676: in m_players
-    int m_outCount;                // 680: in m_outPlayers
+    int m_activeCount;                // 680: in m_activePlayers
     int m_lastPlayer;              // 684: the number of the last player
     int unknown688;
     int m_scores[4];               // 692
@@ -127,7 +127,7 @@ public:
     int m_joysticks[4];            // 756
     float m_outTime[4];            // 772: below 0 for a player who is not out
     CPlayerObject* m_players[4];   // 788
-    CPlayerObject* m_outPlayers[4];  // 804
+    CPlayerObject* m_activePlayers[4];  // 804: those in the arena
     int unknown820[4];
     CActor* m_opponents[4];        // 836
     CRegion* m_arena;              // 852

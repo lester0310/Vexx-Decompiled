@@ -208,7 +208,7 @@ CMiniGameReferee::CMiniGameReferee(unsigned int states) : CStateMachine(states) 
     m_best = 0;
     m_worst = 0;
     m_playerCount = 4;
-    m_outCount = 4;
+    m_activeCount = 4;
     m_lastPlayer = 0;
     unknown688 = 0;
     m_isPlaying = 0;
@@ -225,7 +225,7 @@ CMiniGameReferee::CMiniGameReferee(unsigned int states) : CStateMachine(states) 
     m_punch3KnockAway = 0.0f;
     for (int i = 0; i < 4; i++) {
         m_players[i] = 0;
-        m_outPlayers[i] = 0;
+        m_activePlayers[i] = 0;
         m_outTime[i] = -1.0f;
         m_joysticks[i] = -1;
         unknown820[i] = 0;
@@ -298,7 +298,7 @@ void CMiniGameReferee::Setup() {
         else
             player->m_ignores |= 8;
         m_players[i] = player;
-        m_outPlayers[i] = player;
+        m_activePlayers[i] = player;
         player->m_playerIndex = i;
     }
     int number = 0;
@@ -343,12 +343,12 @@ void CMiniGameReferee::Begin() {
     }
 }
 
-// 0x8019D5DC (536 bytes): the players in the arena, and those who fell out. A player who is out gets an opponent that waits.
+// 0x8019D5DC (536 bytes): lists the players, and those who are still in the arena. A player who fell out gets an opponent that waits.
 void CMiniGameReferee::Update(float time) {
     if (m_isPlaying)
         m_roundTime += time;
     m_playerCount = 0;
-    m_outCount = 0;
+    m_activeCount = 0;
     int count = m_lastPlayer + 1;
     for (int i = 0; i < count; i++) {
         CPlayerObject* player = PlayerOf(m_level, i);
@@ -356,7 +356,7 @@ void CMiniGameReferee::Update(float time) {
         player->fn_800D231C()->m_hitStunLeft = 0.0f;
         int number = player->m_playerIndex;
         if (!fn_8019E950(player)) {
-            m_outPlayers[m_outCount++] = player;
+            m_activePlayers[m_activeCount++] = player;
             m_outTime[number] = -1.0f;
         } else if (fn_8019EA50()) {
             if (m_outTime[number] < 0.0f)
