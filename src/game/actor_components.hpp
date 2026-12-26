@@ -229,7 +229,8 @@ public:
     const CHotPoint* HotPoint(int index) const;
     int GetMorphIndex(const char* name) const;
 
-    char unknown0[20];
+    char unknown0[16];
+    const char* m_fileName;      // 16: an x_std::string
     const char* m_geometryName;  // 20: GeometryFileName returns it
     const char* m_className;     // 24: ClassName returns it
     char unknown28[40];

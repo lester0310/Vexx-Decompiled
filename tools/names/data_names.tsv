@@ -597,6 +597,7 @@ address	name	evidence	confidence	date	note
 0x802A8BE8	__vt__24CTimeOfDayRangeLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A8C18	__vt__19CTimeOfDayLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A8C48	__vt__14CTimeLinkCause	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 2 methods of the class; also the PS2 table with the same methods
+0x802A8C78	__vt__19CActorKindLinkCause	INFERRED	medium	2026-12-26	second half of the 96 bytes after __vt__14CTimeLinkCause: a method table of a link cause that compares the kinds of an actor; no PS2 name
 0x802A8CA8	__vt__22CCounterValueLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A8CD8	__vt__21CLevelLinkConditional	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 3 here, 3 there
 0x802A8D00	__vt__24CLanguageLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there

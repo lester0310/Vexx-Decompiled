@@ -7,6 +7,7 @@
 #include "game/actor_tree.hpp"
 #include "game/camera.hpp"
 #include "game/predefined_link_events.hpp"
+#include "game/predefined_link_causes.hpp"
 #include "game/languages.hpp"
 #include "game/widget_class.hpp"
 #include "game/x_string.hpp"
@@ -20,6 +21,10 @@ public:
 
 class CGameControllers {
 public:
+    unsigned int m_connected;  // 0: a bit for each controller, as the next two
+    unsigned int m_used;       // 4
+    unsigned int m_disabled;   // 8
+
     int FindController();  // the retail name has an argument, but the caller does not set it
     void SetUsed(int number, int isUsed) __asm__("SetUsed__16CGameControllersFii");        // INFERRED: the names of these three
     void Disable(int number, int isDisabled) __asm__("Disable__16CGameControllersFii");
@@ -133,8 +138,9 @@ public:
     int Play(const char* name, float volume);
     void Stop();
 
-    char unknown0[292];
-    int m_stream;  // 292
+    char unknown0[28];
+    char m_name[264];  // 28
+    int m_stream;      // 292
 };
 
 class CGame {
@@ -161,6 +167,9 @@ public:
     const char* FingeredLevelFileName() const;
     void SetFingeredLevelFileName(const char* name);
     CLevel* FindLevelByFileName(const char* name) const;
+    const char* DataFileName(const char* name) const;
+    x_std::string MakeDataFileName(const char* name) const;
+    static void NormalizePath(x_std::string& path);
     void ChangeToDataFileName(x_std::string& name) const;
     void SetHistoryItem(unsigned int item, int value, int clears, int, int isReported, CLevel* level);
     void AddToHistoryItem(unsigned int item, int value, int isReported, CLevel* level);
@@ -206,7 +215,10 @@ public:
     virtual void Slot7();
     virtual int DefaultSoundUpdateDistance() const;                   // 8
 #define SLOTS(a, b, c) virtual void Slot##a(); virtual void Slot##b(); virtual void Slot##c();
-    SLOTS(9, 10, 11) SLOTS(12, 13, 14) SLOTS(15, 16, 17) SLOTS(18, 19, 20) SLOTS(21, 22, 23) SLOTS(24, 25, 26) SLOTS(27, 28, 29)
+    SLOTS(9, 10, 11) SLOTS(12, 13, 14) SLOTS(15, 16, 17) SLOTS(18, 19, 20) SLOTS(21, 22, 23) SLOTS(24, 25, 26)
+    virtual void Slot27();
+    virtual unsigned int MaterialBits(int material) const;            // 28: INFERRED: the name
+    virtual void Slot29();
     SLOTS(30, 31, 32) SLOTS(33, 34, 35) SLOTS(36, 37, 38)
 #undef SLOTS
     virtual void Slot39();
@@ -467,11 +479,6 @@ public:
     CShadowManager* m_shadows;  // 4
 };
 extern CMaterialManager* _g_pMaterialManager;
-
-class CControllerButtonLinkCause {
-public:
-    static int m_LastControllerNumberThatTriggeredCause;
-};
 
 extern CGame* _g_Game;
 #endif

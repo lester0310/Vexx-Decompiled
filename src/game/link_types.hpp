@@ -254,33 +254,15 @@ template <class T, class Value> struct CPredefined {
     T* (*create)();
 };
 
-class CLinkCause : public CGameClassAllocator {
-public:
-    enum ConditionalFormulaType { kAll, kAny, kNone };
-
-    x_std::string mode;                         // 4
-    float rechargeTime;                         // 8
-    short type;                                 // 12
-    unsigned char hosts;                        // 14
-    unsigned char formula;                      // 15
-
-    CLinkCause();
-    void SetType(int value) { type = value; }
-    virtual ~CLinkCause();
-    virtual int ParseProperty(CTextFileParser& parser);
-    virtual int ConditionIsTrue(const CActor* first, const CActor* second, const void* data) const;
-    virtual int ConditionIsTrue(const CParticle* particle, const void* data) const;
-    int IsTriggeredOnThisHost() const;  // IsTriggeredOnThisHost__10CLinkCauseCFv
-    int ModeMatches(const CActor& actor) const;  // ModeMatches__10CLinkCauseCFRC6CActor
-    int ModeLength() const { return reinterpret_cast<const int*>(mode.data)[-2]; }
-    int IsForActor(const CActor* actor) const {
-        int result = 0;
-        if (!actor || !ModeLength() || ModeMatches(*actor))
-            result = 1;
-        return result;
-    }
-    bool Recharges() const { return rechargeTime != 0.0f; }
-};
+#include "game/link_cause.hpp"
+inline int CLinkCause::ModeLength() const { return reinterpret_cast<const int*>(mode.data)[-2]; }
+inline int CLinkCause::IsForActor(const CActor* actor) const {
+    int result = 0;
+    if (!actor || !ModeLength() || ModeMatches(*actor))
+        result = 1;
+    return result;
+}
+#pragma interface
 
 // A cause that has only a type.
 class CSimpleLinkCause : public CLinkCause {

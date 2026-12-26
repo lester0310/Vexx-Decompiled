@@ -4,18 +4,16 @@
 // from the property table; other member names are INFERRED from their use.
 
 #include "game/actor.hpp"
+#include "game/property_parser.hpp"
+
+// The helpers are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "region_parts"
 
 template <class T> inline T Max(T a, T b) { return a >= b ? a : b; }
 inline vector3 Cross(const vector3& a, const vector3& b) {
     return vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
-struct CProperty {
-    const char* name;
-    int type;
-    int offset;
-    const float* scale;
-};
 struct CPathNode;
 
 // The parts of an actor that a region changes
@@ -42,10 +40,6 @@ static inline CBasicPhysics* PhysicsOf(CActor* actor) {
 static inline void AddForce(CBasicPhysics* physics, const vector3& force) { physics->m_force += force; }
 static inline void AddMovement(CActor* actor, const vector3& change) { actor->m_movement += change; }
 static inline void Clear(vector3& v) { v.x = v.y = v.z = 0.0f; }
-// The constructors set the method table by hand until the tables are placed in the source (step 5b): it is behind the last member.
-static inline void SetMethodTable(CActor* actor, const void* table) {
-    *reinterpret_cast<const void**>(actor->m_followingParticles + 5) = table;
-}
 
 struct RegionAllocator {
     RegionAllocator() {}
@@ -57,13 +51,19 @@ struct RegionVector {
     CRegion** last;
     CRegion** capacity;
 
+    // The functions of x_std::vector<CRegion*> are in region_inlines.cpp
+    RegionVector(const RegionAllocator& source = RegionAllocator()) __asm__("__ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCQ25x_std20allocator_P7CRegion_");
+    ~RegionVector();
+    void push_back(CRegion* const& region) __asm__("push_back__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCP7CRegion");
+
     unsigned size() const { return last - first; }
     bool empty() const { return last <= first; }
     CRegion* const& operator[](unsigned index) const { return first[index]; }
 };
-struct RegionQuickVector {
-    CRegion** first;
-    CRegion** last;
+template <class T> class CQuickVector {
+public:
+    T* first;
+    T* last;
 };
 
 struct CPathNodes {
@@ -79,51 +79,6 @@ class CPath {
 public:
     int field0, field4;
     CPathNodes nodes;  // 8
-};
-
-// What an effect does with its vector (byte 1 of an effect). Names INFERRED from ApplyTo.
-enum RegionEffectType { EffectNone, EffectForce, EffectDragForce, EffectDelta, EffectVelocity };
-
-struct CRegionEffect {
-    char field0;
-    unsigned char type;      // 1
-    unsigned char relative;  // 2
-};
-struct CRegionScalarEffect : CRegionEffect {
-    float field;  // 4
-    float ramp;   // 8
-};
-struct CRegionSpatialEffect : CRegionEffect {
-    vector3 field;  // 4
-    vector3 ramp;   // 16
-};
-struct CRegionPathEffect : CRegionScalarEffect {
-    CPath* path;       // 12
-    float inField;     // 16
-    float inRamp;      // 20
-    int inHorizontal;  // 24
-};
-
-class CRegion : public CActor {
-public:
-    float drag;             // 616
-    CRegion* mergedInto;    // 620
-    unsigned appliesTo;     // 624: "r_at"
-    int targetsItself;      // 628: "r_tt"
-    int nudge;              // 632: "r_nk", for HandleNudge
-    float nudgePower;       // 636: "r_np"
-    RegionVector negative;  // 640: positive and negative merged regions
-    RegionVector positive;  // 656
-    vector3 gravityFactor;  // 672
-    vector3 addGravity;     // 684
-    CRegionSpatialEffect linear;    // 696
-    CRegionScalarEffect point;      // 724
-    CRegionSpatialEffect axial;     // 736
-    CRegionSpatialEffect planar;    // 764
-    CRegionSpatialEffect circular;  // 792
-    CRegionPathEffect path;         // 820
-    float strength;                 // 848
-    int field852;
 };
 
 // Number of living objects of a class and its highest value.
@@ -142,4 +97,129 @@ struct RegionStatistics {
     int field0[6];
     int regionTests;  // 24
 };
+// What an effect does with its vector (byte 1 of an effect). Names INFERRED from ApplyTo.
+enum RegionEffectType { EffectNone, EffectForce, EffectDragForce, EffectDelta, EffectVelocity };
+
+
+// A place that changes the movement of the actors in it: gravity, drag, fields, damage. Region.cpp writes the class tables (Region_table).
+#pragma interface
+class CRegion : public CActor {
+public:
+    struct CRegionEffect {
+        char field0;
+        unsigned char type;      // 1
+        unsigned char relative;  // 2
+    };
+    struct CRegionScalarEffect : CRegionEffect {
+        CRegionScalarEffect();
+
+        float field;  // 4
+        float ramp;   // 8
+    };
+    struct CRegionSpatialEffect : CRegionEffect {
+        CRegionSpatialEffect();
+
+        vector3 field;  // 4
+        vector3 ramp;   // 16
+    };
+    struct CRegionPathEffect : CRegionScalarEffect {
+        CRegionPathEffect();
+
+        CPath* path;       // 12
+        float inField;     // 16
+        float inRamp;      // 20
+        int inHorizontal;  // 24
+    };
+
+    CRegion(const char* name, const char* className, const char* geometryFileName);
+    virtual void SetupPath(const CPath* path);            // 27
+    virtual int ParseProperty(CTextFileParser& parser);   // 46
+    virtual void Setup();                                 // 49
+    virtual void End();                                   // 55
+    virtual float Strength() const;                       // 61
+    virtual void SetStrength(float strength);             // 62
+    virtual ~CRegion();                                   // 91
+    virtual int Merge(CActor& actor, int isNegative);     // 98
+
+    void Initialize();
+    int ContainsPoint(const vector3& point) const;
+    float SignedDistanceToBoundary(const vector3& point) const;
+    int ApplyTo(CActor& actor, float seconds, vector3& gravity, float gravitySeconds);
+    static CRegion* FirstFluidRegion(const CQuickVector<CRegion*>& regions);
+
+    static const CProperty MemberProperties[];
+    static RegionCount m_TotalCount;
+
+    float m_drag;             // 616
+    CRegion* m_mergedInto;    // 620
+    unsigned m_appliesTo;     // 624: "r_at"
+    int m_targetsItself;      // 628: "r_tt"
+    int m_nudge;              // 632: "r_nk", for HandleNudge
+    float m_nudgePower;       // 636: "r_np"
+    RegionVector m_negative;  // 640: positive and negative merged regions
+    RegionVector m_positive;  // 656
+    vector3 m_gravityFactor;  // 672
+    vector3 m_addGravity;     // 684
+    CRegionSpatialEffect m_linear;    // 696
+    CRegionScalarEffect m_point;      // 724
+    CRegionSpatialEffect m_axial;     // 736
+    CRegionSpatialEffect m_planar;    // 764
+    CRegionSpatialEffect m_circular;  // 792
+    CRegionPathEffect m_path;         // 820
+    float m_strength;                 // 848
+    int unknown852;
+};
+
+// A sphere or an ellipsoid
+class CSphereRegion : public CRegion {
+public:
+    static CActor* Make(const char* name, const char* className, const char*);
+    CSphereRegion(const char* name, const char* className);
+    virtual void Setup();
+    virtual ~CSphereRegion();
+};
+
+// A box
+class CBoxRegion : public CRegion {
+public:
+    static CActor* Make(const char* name, const char* className, const char*);
+    CBoxRegion(const char* name, const char* className);
+    virtual void Setup();
+    virtual ~CBoxRegion();
+};
+
+// A cylinder
+class CCylinderRegion : public CRegion {
+public:
+    static CActor* Make(const char* name, const char* className, const char*);
+    CCylinderRegion(const char* name, const char* className);
+    virtual void Setup();
+    virtual ~CCylinderRegion();
+};
+
+// The shape of a mesh
+class CComplexRegion : public CRegion {
+public:
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    CComplexRegion(const char* name, const char* className, const char* geometryFileName);
+    virtual void Setup();
+    virtual ~CComplexRegion();
+};
+
+// INFERRED: that it is a box; its Setup is the one of CBoxRegion
+class CSplitRegion : public CBoxRegion {
+public:
+    static CActor* Make(const char* name, const char* className, const char*);
+    CSplitRegion(const char* name, const char* className);
+    virtual void Setup();
+    virtual ~CSplitRegion();
+};
+
+#pragma interface "region_parts"
+inline CRegion::CRegion(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) {
+    Initialize();
+    m_TotalCount.Increment();
+}
+#pragma interface
+
 #endif

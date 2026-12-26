@@ -37,3 +37,5 @@ INFERRED: most member names in `region_types.hpp`, the effect type names, `CActo
 - 2026-12-24: **33/33, promoted.** `ApplyTo` (9 KB) written: 2269/2269. From 518 different lines to 0, in this order: the switch of each effect in place, not in an inline function with `vector3&` (311);
   `Clamp(value, low, high)` with the limits as parameters (289); `physics` read into a local before the force is computed (2248 to 2266 instructions, 59 lines); `Position()` accessor in `position - self->Position()` (15);
   a `bool none` in `DamageBehaviour()` (6); a nested accessor, `associates->Damage()`, for the last read (0). With all functions present, `.rodata` is byte-identical without further work.
+- 2026-12-26: **on real classes, 33/33.** `CRegion` and its five shapes are classes in `region_types.hpp`; the compiler writes their six method tables (`Region_table`, 0x802ACA28-0x802ADCE8). The constructors no longer set the table by hand.
+  The constructor of `CRegion` has no separate copy in retail: its body stands behind the class under `#pragma interface "region_parts"`. INFERRED: that `CSplitRegion` derives from `CBoxRegion` (its `Setup` calls the one of `CBoxRegion`).
