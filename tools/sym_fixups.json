@@ -5669,10 +5669,6 @@
    "__ct__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>FRCQ25x_std13allocator<Ui>"
   ],
   [
-   "__dt__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv",
-   "__dt__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
-  ],
-  [
    "begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv",
    "begin__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
   ],
@@ -5681,16 +5677,62 @@
    "begin__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>CFv"
   ],
   [
-   "__ct__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCQ25x_std24allocator_P10CAllocNode_",
-   "__ct__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>FRCQ25x_std24allocator<P10CAllocNode>"
-  ],
-  [
    "insert__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorRCP10CAllocNode",
    "insert__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>FQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorRCP10CAllocNode"
   ],
   [
    "UNREF_10CAllocNode___FRC10CAllocNode",
    "UNREF<10CAllocNode>__FRC10CAllocNode"
+  ],
+  [
+   "__10AllocNodesRC19AllocNodesAllocator",
+   "__ct__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>FRCQ25x_std24allocator<P10CAllocNode>"
+  ],
+  [
+   "_._10AllocNodes",
+   "__dt__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
+  ],
+  [
+   "__24CDefraggingMemoryManagerUiPFR14CMemoryManagerPvUi_vPvb",
+   "__ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUi"
+  ],
+  [
+   "AllocateMemory__24CDefraggingMemoryManagerUiPCci",
+   "AllocateMemory__24CDefraggingMemoryManagerFUiPCci"
+  ],
+  [
+   "Defragment__24CDefraggingMemoryManager",
+   "Defragment__24CDefraggingMemoryManagerFv"
+  ],
+  [
+   "FreeMemory__24CDefraggingMemoryManagerUi",
+   "FreeMemory__24CDefraggingMemoryManagerFUi"
+  ],
+  [
+   "LookUp__C24CDefraggingMemoryManagerUi",
+   "LookUp__24CDefraggingMemoryManagerCFUi"
+  ],
+  [
+   "Report__C24CDefraggingMemoryManager",
+   "Report__24CDefraggingMemoryManagerCFv"
+  ],
+  [
+   "_._24CDefraggingMemoryManager",
+   "__dt__24CDefraggingMemoryManagerFv"
+  ],
+  [
+   "_vt.24CDefraggingMemoryManager",
+   "__vt__24CDefraggingMemoryManager",
+   "unit_vtable",
+   "DefraggingMemoryManager_table.o"
+  ],
+  [
+   "_vt.14CMemoryManager",
+   "__vt__14CMemoryManager"
   ]
  ],
  "aux_defragging_memory_manager.o": [
@@ -5715,10 +5757,6 @@
    "__ct__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>FRCQ25x_std13allocator<Ui>"
   ],
   [
-   "__dt__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv",
-   "__dt__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
-  ],
-  [
    "begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv",
    "begin__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
   ],
@@ -5727,16 +5765,74 @@
    "begin__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>CFv"
   ],
   [
-   "__ct__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCQ25x_std24allocator_P10CAllocNode_",
-   "__ct__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>FRCQ25x_std24allocator<P10CAllocNode>"
-  ],
-  [
    "insert__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorRCP10CAllocNode",
    "insert__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>FQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorRCP10CAllocNode"
   ],
   [
    "UNREF_10CAllocNode___FRC10CAllocNode",
    "UNREF<10CAllocNode>__FRC10CAllocNode"
+  ],
+  [
+   "__10AllocNodesRC19AllocNodesAllocator",
+   "__ct__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>FRCQ25x_std24allocator<P10CAllocNode>"
+  ],
+  [
+   "_._10AllocNodes",
+   "__dt__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv"
+  ],
+  [
+   "_vt.14CMemoryManager",
+   "__vt__14CMemoryManager"
+  ],
+  [
+   "_vt.26CGCAuxilliaryMemoryManager",
+   "lbl_802B1688",
+   "unit_vtable",
+   "aux_defragging_memory_manager_table.o"
+  ],
+  [
+   "_._26CGCAuxilliaryMemoryManager",
+   "fn_8012CC34"
+  ],
+  [
+   "Report__C26CGCAuxilliaryMemoryManager",
+   "fn_8012CF3C"
+  ],
+  [
+   "__26CGCAuxilliaryMemoryManageriPFR14CMemoryManagerPvUi_vPvi",
+   "fn_8012D2A4"
+  ],
+  [
+   "AllocatePool__26CGCAuxilliaryMemoryManager",
+   "fn_8012D338"
+  ],
+  [
+   "AllocateMemory__26CGCAuxilliaryMemoryManagerUiPCci",
+   "fn_8012D3F8"
+  ],
+  [
+   "TryAllocate__26CGCAuxilliaryMemoryManagerUiPCci",
+   "fn_8012D4FC"
+  ],
+  [
+   "FreeMemory__26CGCAuxilliaryMemoryManagerUi",
+   "fn_8012D5D0"
+  ],
+  [
+   "LookUp__C26CGCAuxilliaryMemoryManagerUi",
+   "fn_8012D698"
+  ],
+  [
+   "Defragment__26CGCAuxilliaryMemoryManager",
+   "fn_8012D844"
+  ],
+  [
+   "CopyIn__26CGCAuxilliaryMemoryManagerPvPCvi",
+   "fn_8012D84C"
+  ],
+  [
+   "CopyOut__26CGCAuxilliaryMemoryManagerPvPCvi",
+   "fn_8012D8E8"
   ]
  ],
  "CompiledTextPart.o": [
@@ -15000,6 +15096,158 @@
   [
    "__ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_",
    "__ct__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>FRCQ25x_std13allocator<Ui>"
+  ],
+  [
+   "_vt.16CMemoryHierarchy",
+   "lbl_802AA758",
+   "unit_vtable",
+   "memory_hierarchy_table.o"
+  ],
+  [
+   "_vt.32CMainHeapAuxilliaryMemoryManager.15CMainHeapMemMgr",
+   "lbl_802AA7B0",
+   "unit_vtable",
+   "memory_hierarchy_table.o"
+  ],
+  [
+   "_vt.32CMainHeapAuxilliaryMemoryManager",
+   "lbl_802AA7F0",
+   "unit_vtable",
+   "memory_hierarchy_table.o"
+  ],
+  [
+   "_vt.24CAuxilliaryMemoryManager",
+   "lbl_802AA848",
+   "unit_vtable",
+   "memory_hierarchy_table.o"
+  ],
+  [
+   "_._16CMemoryHierarchy",
+   "fn_800AB484"
+  ],
+  [
+   "__16CMemoryHierarchyP14CMemoryManagerP24CAuxilliaryMemoryManageri",
+   "fn_800AB3D4"
+  ],
+  [
+   "AllocateMemory__16CMemoryHierarchyUiPCci",
+   "fn_800AB5F0"
+  ],
+  [
+   "FreeMemory__16CMemoryHierarchyUi",
+   "fn_800AAF80"
+  ],
+  [
+   "Defragment__16CMemoryHierarchy",
+   "fn_800AB6F0"
+  ],
+  [
+   "LookUp__C16CMemoryHierarchyUi",
+   "fn_800AB770"
+  ],
+  [
+   "Report__C16CMemoryHierarchy",
+   "fn_800AB1C4"
+  ],
+  [
+   "MoveAllOut__16CMemoryHierarchy",
+   "fn_800AB53C"
+  ],
+  [
+   "MainUsed__C16CMemoryHierarchy",
+   "fn_800AB3C4"
+  ],
+  [
+   "AuxUsed__C16CMemoryHierarchy",
+   "fn_800AB3CC"
+  ],
+  [
+   "_._32CMainHeapAuxilliaryMemoryManager",
+   "fn_8023B3CC"
+  ],
+  [
+   "AllocateMemory__32CMainHeapAuxilliaryMemoryManagerUiPCci",
+   "fn_8023B4C8"
+  ],
+  [
+   "FreeMemory__32CMainHeapAuxilliaryMemoryManagerUi",
+   "fn_8023B468"
+  ],
+  [
+   "Defragment__32CMainHeapAuxilliaryMemoryManager",
+   "fn_8023B48C"
+  ],
+  [
+   "LookUp__C32CMainHeapAuxilliaryMemoryManagerUi",
+   "fn_8023B494"
+  ],
+  [
+   "Report__C32CMainHeapAuxilliaryMemoryManager",
+   "fn_8023B49C"
+  ],
+  [
+   "TryAllocate__32CMainHeapAuxilliaryMemoryManagerUiPCci",
+   "fn_8023B54C"
+  ],
+  [
+   "_._24CAuxilliaryMemoryManager",
+   "fn_8023B31C"
+  ],
+  [
+   "CopyIn__24CAuxilliaryMemoryManagerPvPCvi",
+   "fn_8023B374"
+  ],
+  [
+   "CopyOut__24CAuxilliaryMemoryManagerPvPCvi",
+   "fn_8023B3A0"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
+  ],
+  [
+   "__15MemoryBlockList",
+   "fn_8023B7A4"
+  ],
+  [
+   "AllocateMemory__15CMainHeapMemMgrUiPCci",
+   "AllocateMemory__15CMainHeapMemMgrFUiPCci"
+  ],
+  [
+   "Defragment__15CMainHeapMemMgr",
+   "Defragment__15CMainHeapMemMgrFv"
+  ],
+  [
+   "FreeMemory__15CMainHeapMemMgrUi",
+   "FreeMemory__15CMainHeapMemMgrFUi"
+  ],
+  [
+   "LookUp__C15CMainHeapMemMgrUi",
+   "LookUp__15CMainHeapMemMgrCFUi"
+  ],
+  [
+   "Report__C15CMainHeapMemMgr",
+   "CMainHeapMemMgr::Report"
+  ],
+  [
+   "_._14CMemoryManager",
+   "__dt__14CMemoryManagerFv"
+  ],
+  [
+   "_._15CMainHeapMemMgr",
+   "__dt__15CMainHeapMemMgrFv"
+  ],
+  [
+   "_vt.15CMainHeapMemMgr",
+   "__vt__15CMainHeapMemMgr",
+   "unit_vtable",
+   "memory_hierarchy_table.o"
+  ],
+  [
+   "_vt.14CMemoryManager",
+   "__vt__14CMemoryManager",
+   "unit_vtable",
+   "memory_hierarchy_table.o"
   ]
  ],
  "AnimationResourceManager.o": [

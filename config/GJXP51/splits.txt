@@ -2082,6 +2082,9 @@ game/AnimationResourceManager_table.cpp:
 game/GeometryResourceManager_table.cpp:
 	.data       start:0x802AA6D8 end:0x802AA758
 
+game/memory_hierarchy_table.cpp:
+	.data       start:0x802AA758 end:0x802AA920
+
 game/MorphResourceManager_table.cpp:
 	.data       start:0x802AA920 end:0x802AA9E0
 
@@ -2159,6 +2162,12 @@ game/Fog_table.cpp:
 
 game/EmitSimple_table.cpp:
 	.data       start:0x802B1588 end:0x802B1648
+
+game/DefraggingMemoryManager_table.cpp:
+	.data       start:0x802B1648 end:0x802B1688
+
+game/aux_defragging_memory_manager_table.cpp:
+	.data       start:0x802B1688 end:0x802B16E8
 
 game/ScreenSprite_table.cpp:
 	.data       start:0x802B16E8 end:0x802B1730
