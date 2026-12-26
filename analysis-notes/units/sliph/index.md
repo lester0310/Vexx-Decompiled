@@ -1,0 +1,27 @@
+---
+unit: game/Sliph
+symbol: CSliph
+status: matched
+score: 93/93
+updated: 2026-12-25
+levers: []
+---
+
+# Sliph
+
+## Summary
+
+The enemy that hides in a hole and attacks with its long neck. The whole original file, joined from four units.
+
+## Attempts
+
+- 2026-12-25: joined `enemies_hider_update`, `enemies_hider_attack`, `enemies_hider_modes` and `enemies_csliph_modes` on `class CSliph : public CCreature`. `verify_unit.py` → 93/93 functions OK, `main.dol` identical.
+  First form of `HeadTrackCallBack` differed (609 of 608 instructions): the neck angles must be one struct, used through a reference.
+
+## Blockers
+
+- None.
+
+## Sources
+
+- [`2026-12-25-join-trial-sliph.md`](../../sessions/2026-12-25-join-trial-sliph.md); older notes: `units/enemies_subterranean_stalkers/`, `units/enemies_csliph_ctiktok_combat/`.

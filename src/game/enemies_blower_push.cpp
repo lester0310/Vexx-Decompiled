@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Snuffle: blows the player away or sucks the player in
-// Range: 0x801E0A08 - 0x801E0D1C (788 bytes, 1 function)
+// Range: 0x801E0944 - 0x801E0D1C (984 bytes, 2 functions)
 // Built with -mps-float. Owns .rodata 0x80286284-0x80286294 and .bss 0x8031ECAC-0x8031ECBC, so the constants must stay literals.
 #include "game/creature_species.hpp"
 
@@ -14,6 +14,18 @@ struct RisingRate {
     float value;
     RisingRate(float time) : value(RisingRateFor(time)) {}
 };
+
+// 0x801E0944 (196 bytes)
+void CSnuffle::fn_801E0944(float time) {
+    if (!fn_801CD7E8())
+        return;
+    if (Mode(this) != 16) {
+        if (Mode(this) != 19 && Mode(this) != 20)
+            MoveTowardsTarget(time);
+        TurnTowardsTarget(time);
+    }
+    CCreature::Update(time);
+}
 
 // 0x801E0A08 (788 bytes)
 void CSnuffle::fn_801E0A08() {

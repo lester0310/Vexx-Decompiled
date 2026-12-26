@@ -351,6 +351,7 @@ inline bool NormalizeFlat(vector3& v) {
     v.y = 0.0f;
     return NormalizeOnly(v);
 }
+#ifndef GAME_PAIRED_MATRIX_HPP  // it has the same function
 // Makes the direction one unit long. Scales a very short one up before the second try.
 inline int Normalize(vector3& v) {
     float square = v.LengthSquared();
@@ -369,6 +370,7 @@ inline int Normalize(vector3& v) {
     }
     return 0;
 }
+#endif
 inline float AngleBetween(const vector3& a, const vector3& b) {
     float lengths = a.Length() * b.Length();
     if (lengths == 0.0f) return 0.0f;
