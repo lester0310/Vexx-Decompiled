@@ -17,6 +17,8 @@ public:
     int m_attackNumber;  // 1984
     char unknown1988[232];
     int m_bounceKind;    // 2220
+    char unknown2224[428];
+    unsigned int m_allowedActions;  // 2652: one bit for each action, 0x7FFFFFFF for all
 };
 inline CCreature* Player(const CActor* actor) { return static_cast<CCreature*>(Player__6CLevelCFi(actor->m_level, 0)); }
 inline const CAttackingPlayer& Attacker(const CActor& player) { return static_cast<const CAttackingPlayer&>(player); }
@@ -95,6 +97,7 @@ class CAngleBetween {
 public:
     CAngleBetween() : m_actor(0), m_angle(-1.0f) {}
     float ComputeAngleBetween() const;
+    void Forget() { m_angle = -1.0f; }
     float Angle() const { return m_angle < 0.0f ? ComputeAngleBetween() : m_angle; }
 
     CLinkedActorRef m_actor;

@@ -216,7 +216,6 @@ address	name	date	reason
 0x801B4138	ChangePerformerSettings__12CPerformanceFi	2026-12-25	read: not supported by the code
 0x801B4898	Setup__Q26Bosses6CSumo1Fv	2026-12-25	read: not supported by the code
 0x801B4944	EnterModeAfterCollisionWithPlayer__Q26Bosses6CSumo1FR6CActor	2026-12-25	read: not supported by the code
-0x801B4AB0	BouncePlayer__Q26Bosses6CSumo1Fv	2026-12-25	read: not supported by the code
 0x801B4B18	AdvanceThrowBigFireballMode__Q26Bosses12CNormalYabu2Ff	2026-12-25	read: not supported by the code
 0x801B5760	HandleHold__6CActorFv	2026-12-25	read: not supported by the code
 0x801BC018	__ct__Q26Bosses12CNormalYabu2FPCcPCcPCc	2026-12-25	not proved: neighbours, class or siblings do not fit
