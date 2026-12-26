@@ -1200,3 +1200,4 @@ address	name	evidence	confidence	date	note
 0x80260C68	DISWATER	PS2	high	2026-12-26	the text _diswater, next to UV and UVA
 0x80260C84	ATL	PS2	high	2026-12-26	the text atl
 0x80260C88	TTF	PS2	high	2026-12-26	the text ttf
+0x802AB070	__vt__6CActor	PS2	high	2026-12-26	the compiler writes the same table from CActor (actor.hpp); its constructor stores it; name in the PS2 build

@@ -3,6 +3,7 @@
 //
 // The functions before this range (actor_collision_response.cpp and actor_hierarchy_behavior_suite.cpp) belong to the same file of the
 // original. They stay apart until the four movement functions match. The last constants are in actor_constants.cpp.
+#pragma implementation "actor_class"
 #include "game/paired_matrix.hpp"
 #include "game/actor.hpp"
 #include "game/path_followers.hpp"

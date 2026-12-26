@@ -47,11 +47,14 @@ struct ActorRefTarget {
     void* m_lastRef;
 };
 
+// Actor.cpp writes the method table. The second line keeps it from writing copies of the small functions in the class too.
+#pragma interface "actor_class"
 class CActor : public ActorRefTarget,                // 0
                public CActorsInSameOctreeNodeLinks,  // 8
                public CActorsInSameZoneLinks,        // 16
                public CActorsInSameRenderGridLinks,  // 24
                public CActorSiblingLinks {           // 32
+#pragma interface
 public:
     typedef void (*UpdateFunction)(CActor& actor, float time);
     typedef int (*ModeTask)(CActor& actor);

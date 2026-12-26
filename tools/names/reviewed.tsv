@@ -438,3 +438,4 @@
 0x80260C68	the source defines this object under this name already
 0x80260C84	the source defines this object under this name already
 0x80260C88	the source defines this object under this name already
+0x802AB070	the old name _6CActor_virtual_table was a description, not a symbol; the PS2 build has __vt__6CActor

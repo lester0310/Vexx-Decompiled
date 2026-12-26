@@ -21,3 +21,4 @@
   - 0x8030A014 is one structure of 44 bytes (`UpdateState`): the start, the step of gravity (0x8030A020 before) and the push of the actor that is updated. The names are INFERRED.
   - Names: 43 from the order of the PS2 file, 9 INFERRED. 0x800D54F8 had a wrong name; it is `IsFacing2D`. 0x800D3AE0 (the end of a static object of the movement) has no name yet.
   - `rename.py --correct` refused a name when only its arguments were new; fixed.
+- 2026-12-26: writes the method table of `CActor` (0x802AB070, 792 bytes): `#pragma interface "actor_class"` around the class in `actor.hpp`. No copies of small functions. The symbol is `__vt__6CActor` now (was `_6CActor_virtual_table`).

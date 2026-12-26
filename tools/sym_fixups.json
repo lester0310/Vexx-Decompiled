@@ -213,7 +213,7 @@
   ],
   [
    "_vt.6CActor",
-   "_6CActor_virtual_table"
+   "__vt__6CActor"
   ],
   [
    "clear__41CInlineList_6CActor_18CActorSiblingLinks_Fb",
@@ -81526,6 +81526,76 @@
   [
    "InitializeBoneOverride__C6CActoriPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi",
    "InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi"
+  ],
+  [
+   "Begin__6CActor",
+   "Begin__6CActorFv"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionToActor__6CActorR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "HandleEntryByActor__6CActorR6CActor",
+   "HandleEntryByActor__6CActorFR6CActor"
+  ],
+  [
+   "HandleFailedStep__6CActoriRC10CCollisionR7vector3",
+   "HandleFailedStep__6CActorFiRC10CCollisionR7vector3"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "ParseProperty__6CActorR15CTextFileParser",
+   "ParseProperty__6CActorFR15CTextFileParser"
+  ],
+  [
+   "RecomputeMatrices__C6CActorPC7matrix4",
+   "RecomputeMatrices__6CActorCFPC7matrix4"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ],
+  [
+   "Render__6CActor",
+   "Render__6CActorFv"
+  ],
+  [
+   "Setup__6CActor",
+   "Setup__6CActorFv"
+  ],
+  [
+   "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "_._6CActor",
+   "__dt__6CActorFv"
+  ],
+  [
+   "dynamic_cast_info__C6CActor",
+   "dynamic_cast_info__6CActorCFv"
+  ],
+  [
+   "_vt.6CActor",
+   "__vt__6CActor",
+   "unit_vtable",
+   "Actor_table.o"
   ]
  ],
  "ActorCreation.o": [
@@ -103566,6 +103636,38 @@
   [
    "__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FUiRCiRCQ25x_std12allocator_i_",
    "__ct__Q25x_std32vector<i,Q25x_std12allocator<i>>FUiRCiRCQ25x_std12allocator<i>"
+  ]
+ ],
+ "ActorModeDetails.o": [
+  [
+   "GetProperty__15CTextFileParserPvPC9CProperty",
+   "GetProperty__15CTextFileParserFPvPC9CProperty"
+  ],
+  [
+   "ParseProperty__17CActorModeDetailsR15CTextFileParser",
+   "ParseProperty__17CActorModeDetailsFR15CTextFileParser"
+  ],
+  [
+   "_._17CActorModeDetails",
+   "__dt__17CActorModeDetailsFv"
+  ],
+  [
+   "__17CActorModeDetails",
+   "__ct__17CActorModeDetailsFv"
+  ],
+  [
+   "__dl__17CActorModeDetailsPv",
+   "__dl__17CActorModeDetailsFPv"
+  ],
+  [
+   "__nw__17CActorModeDetailsUi",
+   "__nw__17CActorModeDetailsFUi"
+  ],
+  [
+   "_vt.17CActorModeDetails",
+   "__vt__17CActorModeDetails",
+   "unit_vtable",
+   "ActorModeDetails_table.o"
   ]
  ]
 }

@@ -2393,6 +2393,12 @@ game/Font_table.cpp:
 game/PlainTextFileParser_table.cpp:
 	.data       start:0x802AAAA0 end:0x802AB070
 
+game/Actor_table.cpp:
+	.data       start:0x802AB070 end:0x802AB388
+
+game/ActorModeDetails_table.cpp:
+	.data       start:0x802AB388 end:0x802AB3A8
+
 game/Camera_table.cpp:
 	.data       start:0x802AB3A8 end:0x802AB6D8
 
