@@ -21828,6 +21828,7 @@ lbl_802867F4 = .rodata:0x802867F4; // type:object size:0x4 align:4 data:float
 FlankAnimationOverlays__23@unnamed@YabuGuard_cpp@ = .rodata:0x802867F8; // type:object size:0x8
 lbl_80286800 = .rodata:0x80286800; // type:object size:0x4 data:float
 lbl_80286804 = .rodata:0x80286804; // type:object size:0x98
+lbl_8028689C = .rodata:0x8028689C; // type:object size:0x70
 lbl_8028690C = .rodata:0x8028690C; // type:object size:0x4 align:4 data:float
 lbl_80286910 = .rodata:0x80286910; // type:object size:0x27 data:string
 lbl_80286938 = .rodata:0x80286938; // type:object size:0x4 align:4 data:float

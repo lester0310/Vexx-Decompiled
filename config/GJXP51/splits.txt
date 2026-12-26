@@ -1990,18 +1990,267 @@ game/Whisper.cpp:
 	.data       start:0x802A7E10 end:0x802A7E20
 	.bss        start:0x8031ECC4 end:0x8031ECCC
 
+game/PathNode_table.cpp:
+	.data       start:0x802A9E90 end:0x802A9EB0
+
+game/Emit_table.cpp:
+	.data       start:0x802AA470 end:0x802AA530
+
+game/Mesh_Mesh_table.cpp:
+	.data       start:0x802AF430 end:0x802AF5B8
+
+game/Mesh_MeshResource_table.cpp:
+	.data       start:0x802AF5B8 end:0x802AF5D8
+
+game/Morph_table.cpp:
+	.data       start:0x802AF5D8 end:0x802AF5F8
+
+game/CameraCircleBehavior_table.cpp:
+	.data       start:0x802AFF80 end:0x802B02C0
+
+game/CameraPathBehavior_table.cpp:
+	.data       start:0x802B02C0 end:0x802B0600
+
+game/CameraPointAttractBehavior_table.cpp:
+	.data       start:0x802B0600 end:0x802B0940
+
+game/CameraVectorBehavior_table.cpp:
+	.data       start:0x802B0CE8 end:0x802B1028
+
+game/CollisionOctree_table.cpp:
+	.data       start:0x802B1028 end:0x802B1040
+
+game/CollisionPart_table.cpp:
+	.data       start:0x802B1040 end:0x802B1098
+
+game/AstaniTranslatingText_table.cpp:
+	.data       start:0x802B24F0 end:0x802B2878
+
+game/GameHUD_HudProxy_table.cpp:
+	.data       start:0x802B2878 end:0x802B2B90
+
+game/GameHUD_GameHUD_table.cpp:
+	.data       start:0x802B2B90 end:0x802B2EA8
+
+game/HealthMeter_table.cpp:
+	.data       start:0x802B2EA8 end:0x802B2EF0
+
+game/InventoryCounters_HeartCounter_table.cpp:
+	.data       start:0x802B2EF0 end:0x802B2F50
+
+game/InventoryCounters_FragmentCounter_table.cpp:
+	.data       start:0x802B2F50 end:0x802B2FB0
+
+game/InventoryCounters_ShardCounter_table.cpp:
+	.data       start:0x802B2FB0 end:0x802B3010
+
+game/InventoryCounters_InventoryCounter_table.cpp:
+	.data       start:0x802B3010 end:0x802B3070
+
+game/LetterBoxBars_table.cpp:
+	.data       start:0x802B3070 end:0x802B30B8
+
+game/PowerBar_table.cpp:
+	.data       start:0x802B33D0 end:0x802B3418
+
+game/ScreenSlash_table.cpp:
+	.data       start:0x802B3418 end:0x802B3730
+
+game/AccentLight_table.cpp:
+	.data       start:0x802B3730 end:0x802B3A48
+
+game/GameCauses_VexxKilledCreature_table.cpp:
+	.data       start:0x802B3A48 end:0x802B3A78
+
+game/GameCauses_VexxMessageStateChangedCause_table.cpp:
+	.data       start:0x802B3A78 end:0x802B3AA8
+
+game/GameCauses_VexxCountdownLinkCause_table.cpp:
+	.data       start:0x802B3AA8 end:0x802B3AD8
+
+game/GameCauses_HitByCreatureCause_table.cpp:
+	.data       start:0x802B3AD8 end:0x802B3B08
+
+game/GameCauses_HitByVexxCause_table.cpp:
+	.data       start:0x802B3B08 end:0x802B3B38
+
+game/GameEvents_VexxLevelEvent_table.cpp:
+	.data       start:0x802B3B60 end:0x802B3B90
+
+game/GameEvents_CommandLinkEvent_table.cpp:
+	.data       start:0x802B3B90 end:0x802B3BC0
+
+game/GameEvents_LinkEventToCheckSavedHearts_table.cpp:
+	.data       start:0x802B3BC0 end:0x802B3BF0
+
+game/GameEvents_SpawnOnLevelReloadLinkEvent_table.cpp:
+	.data       start:0x802B3BF0 end:0x802B3C20
+
+game/GameEvents_LinkEventXBOXDashboard_table.cpp:
+	.data       start:0x802B3C20 end:0x802B3C50
+
+game/GameEvents_HudLinkEvent_table.cpp:
+	.data       start:0x802B3C50 end:0x802B3C80
+
+game/GameEvents_RespawnGameLinkEvent_table.cpp:
+	.data       start:0x802B3C80 end:0x802B3CB0
+
+game/GameEvents_VexxCountdownLinkEvent_table.cpp:
+	.data       start:0x802B3CB0 end:0x802B3CE0
+
+game/GameEvents_VexxFeaturesLinkEvent_table.cpp:
+	.data       start:0x802B3CE0 end:0x802B3D10
+
+game/GameEvents_VexxConstraintLinkEvent_table.cpp:
+	.data       start:0x802B3D10 end:0x802B3D40
+
+game/GameEvents_VexxTimerLinkEvent_table.cpp:
+	.data       start:0x802B3D40 end:0x802B3D70
+
+game/GameEvents_SpecialCaseLinkEvent_table.cpp:
+	.data       start:0x802B3D70 end:0x802B3DA0
+
+game/GameEvents_JinxNotificationLinkEvent_table.cpp:
+	.data       start:0x802B3DA0 end:0x802B3DD0
+
+game/GameEvents_LinkEventToLockoutJinxAirControl_table.cpp:
+	.data       start:0x802B3DD0 end:0x802B3E00
+
+game/GameEvents_LinkEventToDisplayJinxMessage_table.cpp:
+	.data       start:0x802B3E00 end:0x802B3E30
+
+game/GameEvents_LinkEventToApplyJinxImpulse_table.cpp:
+	.data       start:0x802B3E30 end:0x802B3E60
+
+game/GameEvents_LinkEventToApplyJinxAttackDamage_table.cpp:
+	.data       start:0x802B3E60 end:0x802B3E90
+
+game/PlayerProxy_table.cpp:
+	.data       start:0x802B4548 end:0x802B4860
+
+game/VexxAI_802B4860_table.cpp:
+	.data       start:0x802B4860 end:0x802B4B80
+
+game/VexxAI_802B4B80_table.cpp:
+	.data       start:0x802B4B80 end:0x802B4EA0
+
+game/VexxAI_VexxCinemaAI_table.cpp:
+	.data       start:0x802B4EA0 end:0x802B51C0
+
+game/VexxAI_BaseVexxAI_table.cpp:
+	.data       start:0x802B51C0 end:0x802B54E0
+
+game/VexxAI_State_table.cpp:
+	.data       start:0x802B54E0 end:0x802B5510
+
+game/VexxAI_StateMachine_table.cpp:
+	.data       start:0x802B5510 end:0x802B5830
+
+game/FallAwayGameReferee_802B5830_table.cpp:
+	.data       start:0x802B5830 end:0x802B5B48
+
+game/FallAwayGameReferee_FallAwayPlatform_table.cpp:
+	.data       start:0x802B5B48 end:0x802B5E60
+
+game/FallAwayGameReferee_FallAwayGameReferee_table.cpp:
+	.data       start:0x802B5E60 end:0x802B61D8
+
+game/Referee_StateEndGame_table.cpp:
+	.data       start:0x802B6828 end:0x802B6858
+
+game/Referee_StateEndRound_table.cpp:
+	.data       start:0x802B6858 end:0x802B6888
+
+game/Referee_StatePlayRound_table.cpp:
+	.data       start:0x802B6888 end:0x802B68B8
+
+game/Referee_MiniGameReferee_table.cpp:
+	.data       start:0x802B68B8 end:0x802B6C30
+
+game/minigame_container_copies_table.cpp:
+	.data       start:0x802B6C78 end:0x802B6CC0
+
+game/RingsGameReferee_SubtractRingPickup_table.cpp:
+	.data       start:0x802B7030 end:0x802B7348
+
+game/RingsGameReferee_RingsGameReferee_table.cpp:
+	.data       start:0x802B7348 end:0x802B76C0
+
+game/TextIterator_table.cpp:
+	.data       start:0x802B76C0 end:0x802B79D8
+
+game/VexxTextMessage_VexxTextMessage_table.cpp:
+	.data       start:0x802B79D8 end:0x802B7CF0
+
+game/VexxTextMessage_TextMessageHandler_table.cpp:
+	.data       start:0x802B7CF0 end:0x802B8008
+
+game/Sun_table.cpp:
+	.data       start:0x802B9908 end:0x802B9C28
+
+game/BlastBug_table.cpp:
+	.data       start:0x802C0D90 end:0x802C1438
+
+game/Creature_BossCreature_table.cpp:
+	.data       start:0x802C1AE0 end:0x802C2188
+
+game/Creature_SimpleCreature_table.cpp:
+	.data       start:0x802C2188 end:0x802C2830
+
+game/Flemblossom_Flemblossom2_table.cpp:
+	.data       start:0x802C2ED8 end:0x802C3580
+
+game/Flemblossom_Flemblossom1_table.cpp:
+	.data       start:0x802C3580 end:0x802C3C28
+
+game/Flopper_table.cpp:
+	.data       start:0x802C3C28 end:0x802C42D0
+
+game/GooBeast_MiniGooBeast_table.cpp:
+	.data       start:0x802C5020 end:0x802C56C8
+
+game/GooBeast_GooBeast_table.cpp:
+	.data       start:0x802C56C8 end:0x802C5D70
+
+game/GooBeast_BaseGooBeast_table.cpp:
+	.data       start:0x802C5D70 end:0x802C6418
+
+game/HobbleTrod_table.cpp:
+	.data       start:0x802C6418 end:0x802C6AC0
+
+game/ShadowCreep_ShadowCreep_table.cpp:
+	.data       start:0x802C92B0 end:0x802C9960
+
+game/ShadowCreep_ShadowWraith_table.cpp:
+	.data       start:0x802C9960 end:0x802CA010
+
+game/ShadowCreep_BaseShadowWraith_table.cpp:
+	.data       start:0x802CA010 end:0x802CA6C0
+
+game/ShadowMinion_table.cpp:
+	.data       start:0x802CA6C0 end:0x802CAD68
+
+game/Shark_table.cpp:
+	.data       start:0x802CAD68 end:0x802CB410
+
+game/Sliph_table.cpp:
+	.data       start:0x802CB410 end:0x802CBAB8
+
+game/Snuffle_table.cpp:
+	.data       start:0x802CBAB8 end:0x802CC160
+
 game/TikTok_table.cpp:
 	.data       start:0x802CC160 end:0x802CC808
 
 game/YabuGuard.cpp:
 	.text       start:0x801E3218 end:0x801E41A0
-	.rodata     start:0x80286638 end:0x8028689C
+	.rodata     start:0x80286638 end:0x80286804
 	.data       start:0x802CDC48 end:0x802CE2F0
 	.bss        start:0x8031ECCC end:0x8031ECDC
 
 game/Attachment.cpp:
 	.text       start:0x801E41A0 end:0x801E4518
-	.rodata     start:0x8028689C end:0x80286940
+	.rodata     start:0x80286804 end:0x80286940
 	.data       start:0x802CE2F0 end:0x802CE920
 
 game/Generator.cpp:

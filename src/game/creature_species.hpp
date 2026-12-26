@@ -282,7 +282,7 @@ public:
 class CFlemblossom1 : public CCreature {
 public:
     CFlemblossom1(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CFlemblossom1();
+    virtual inline ~CFlemblossom1();
     virtual void HandleSpawnedActor(CActor& projectile);
     virtual int EnterAttackOrNextBestMode();
     virtual const CActorModeInfo* ModeTable() const;
@@ -299,7 +299,7 @@ public:
 class CFlemblossom2 : public CCreature {
 public:
     CFlemblossom2(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CFlemblossom2();
+    virtual inline ~CFlemblossom2();
     virtual void Update(float time);
     virtual void HandleSpawnedActor(CActor& projectile);
     virtual const CActorModeInfo* ModeTable() const;
@@ -758,7 +758,7 @@ public:
 class CBaseShadowWraith : public CCreature {
 public:
     CBaseShadowWraith(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CBaseShadowWraith();
+    virtual inline ~CBaseShadowWraith();
     virtual void HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response);
     virtual void EnterAttackMode();
     virtual void AdvanceAttackMode(float time);
@@ -785,7 +785,7 @@ public:
 class CShadowWraith : public CBaseShadowWraith {
 public:
     CShadowWraith(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CShadowWraith();
+    virtual inline ~CShadowWraith();
     virtual void Update(float time);
     virtual void AdvanceApproachMode(float time);
     virtual const CActorModeInfo* ModeTable() const;
@@ -803,7 +803,7 @@ public:
 class CShadowCreep : public CBaseShadowWraith {
 public:
     CShadowCreep(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CShadowCreep();
+    virtual inline ~CShadowCreep();
     virtual int DoRecover();
     virtual void AdvanceIdleMode(float time);
     virtual int EnterApproachOrNextBestMode();
@@ -956,7 +956,7 @@ public:
 class CBaseGooBeast : public CCreature {
 public:
     CBaseGooBeast(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CBaseGooBeast();
+    virtual inline ~CBaseGooBeast();
     virtual const CActorModeInfo* ModeTable() const;
     virtual const CActorModeInfoList* ModeHierarchy() const;
     virtual void Setup();
@@ -975,7 +975,7 @@ public:
 class CGooBeast : public CBaseGooBeast {
 public:
     CGooBeast(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CGooBeast();
+    virtual inline ~CGooBeast();
     virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
     virtual const CActorModeInfo* ModeTable() const;
     virtual const CActorModeInfoList* ModeHierarchy() const;
@@ -989,7 +989,7 @@ public:
 class CMiniGooBeast : public CBaseGooBeast {
 public:
     CMiniGooBeast(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CMiniGooBeast();
+    virtual inline ~CMiniGooBeast();
     virtual void Update(float time);
     virtual const CActorModeInfo* ModeTable() const;
     virtual const CActorModeInfoList* ModeHierarchy() const;
@@ -1007,7 +1007,7 @@ public:
 class CYabuGuard : public CCreature {
 public:
     CYabuGuard(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CYabuGuard();
+    virtual inline ~CYabuGuard();
     virtual void Update(float time);
     virtual int ParseProperty(CTextFileParser& parser);
     virtual void Setup();

@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - The shadow enemies that jump on the player: their base class, the Shadow Wraith and the Shadow Creep, which hides
 // Range: 0x801DA3E4 - 0x801DC484 (8352 bytes, 77 functions). The file name is from the PS2 build (names of static variables).
 // Built with -mps-float. Owns .rodata 0x802856B4-0x80285980 and .bss 0x8031EC5C-0x8031EC94, so the constants must stay literals.
+// The compiler makes the method tables here. The build compares them with retail and links the retail ones (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,11 +11,8 @@ extern const char lbl_802856FC[] = "Filename not saved in release builds.";
 extern const char lbl_80285724[] = "";
 
 extern "C" {
-extern const void* const __vt__17CBaseShadowWraith[];  // the method table of CBaseShadowWraith
 extern const CActorModeInfo m_ModeTable__17CBaseShadowWraith[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern const void* const __vt__13CShadowWraith[];  // the method table of CShadowWraith
-extern const void* const __vt__12CShadowCreep[];  // the method table of CShadowCreep
 extern const CActorModeInfo m_ModeTable__13CShadowWraith[];
 extern const CActorModeInfo m_ModeTable__12CShadowCreep[];
 int DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision(CActor*, const CActor&, const CActor&, const CCollision&);
@@ -22,8 +20,6 @@ void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, co
 void UseGroundInfo__6CActorFi(CActor*, int);
 void sym_CActor_SetAnimationMultiplier(CActor*, int, float);  // the shared class does not have the first number
 float AnimationMultiplier__6CActorCFv(const CActor*);
-void __ct__9CCreatureFPCcPCcPCc(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__17CBaseShadowWraith = {m_ModeTable__17CBaseShadowWraith, &m_ModeHierarchy__9CCreature};
@@ -45,13 +41,18 @@ static inline bool Has2(unsigned int kinds) {
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EC88).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
 static StaticObject staticObject;
-extern "C" {
-float HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_, REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_;  // squares of 5 and 6
-}
+
+namespace {
+// Squares of distances. The compiler makes the two functions that set them: 0x801DB414 and 0x801DC458.
+const float HIDE_DISTANCE_SQRD = Square(5.0f);
+const float REAPPEAR_DISTANCE_SQRD = Square(6.0f);
+}  // namespace
 
 // 0x801DA3E4 (356 bytes)
 void CBaseShadowWraith::HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response) {
@@ -227,7 +228,7 @@ void CShadowCreep::AdvanceHideMode(float) {
             m_collidesWithPlayer = 0;
             SetRendered(0);
         }
-        if (FlatDistanceSquared(this, Player(this)) > REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_) {
+        if (FlatDistanceSquared(this, Player(this)) > REAPPEAR_DISTANCE_SQRD) {
             if (!DetectPlayer())
                 SetMode(23);
             else if (ShouldApproachPlayer())
@@ -276,27 +277,21 @@ int CShadowCreep::PlayerHasBackTurned() const {
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_802858FC[] = "Blocking on an async load for CRC=%x.\n";
 
-// 0x801DB414 (80 bytes): the compiler made it in the original, for the static variables
-extern "C" void fn_801DB414(int construct, int priority) {
-    if (priority == 0xFFFF && construct != 0) {
-        staticObject.m_value = 0;
-        HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_ = Square(5.0f);
-        REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_ = Square(6.0f);
-    }
-}
+// The functions from here on are inline: the compiler writes them out behind the initializer, in the order of their definitions.
 
 // 0x801DB464 (12 bytes)
-const CActorModeInfo* CBaseShadowWraith::ModeTable() const {
+inline const CActorModeInfo* CBaseShadowWraith::ModeTable() const {
     return m_ModeTable__17CBaseShadowWraith;
 }
 
 // 0x801DB470 (12 bytes)
-const CActorModeInfoList* CBaseShadowWraith::ModeHierarchy() const {
+inline const CActorModeInfoList* CBaseShadowWraith::ModeHierarchy() const {
     return &m_ModeHierarchy__17CBaseShadowWraith;
 }
 
 static inline void SetFlag(unsigned char& flag, int on) { flag = on; }
 
+// 0x801DB47C (132 bytes). The compiler also expands it in both Make functions.
 inline CBaseShadowWraith::CBaseShadowWraith(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     m_lastVelocity.Set(0.0f, 0.0f, 0.0f);
     m_velocity.Set(0.0f, 0.0f, 0.0f);
@@ -306,27 +301,11 @@ inline CBaseShadowWraith::CBaseShadowWraith(const char* name, const char* classN
     SetFlag(unknown944, 1);
 }
 
-// 0x801DB47C (132 bytes): the separate copy of the constructor. The compiler of the original also expanded it in both Make functions.
-extern "C" CBaseShadowWraith* __ct__17CBaseShadowWraithFPCcPCcPCc(CBaseShadowWraith* self, const char* name, const char* className, const char* geometryFileName) {
-    __ct__9CCreatureFPCcPCcPCc(self, name, className, geometryFileName);
-    SetMethodTable(self, __vt__17CBaseShadowWraith);
-    self->m_lastVelocity.Set(0.0f, 0.0f, 0.0f);
-    self->m_velocity.Set(0.0f, 0.0f, 0.0f);
-    self->m_prey = 0;
-    self->m_climbs = 1;
-    self->unknown1192 = -1.0f;
-    SetFlag(self->unknown944, 1);
-    return self;
-}
-
-// 0x801DB500 (48 bytes): the destructor
-extern "C" void __dt__17CBaseShadowWraithFv(CBaseShadowWraith* self) {
-    SetMethodTable(self, __vt__17CBaseShadowWraith);
-    __dt__9CCreatureFv(self);
-}
+// 0x801DB500 (48 bytes)
+CBaseShadowWraith::~CBaseShadowWraith() {}
 
 // 0x801DB530 (132 bytes)
-void CBaseShadowWraith::Update(float time) {
+inline void CBaseShadowWraith::Update(float time) {
     if (MovesOnlyWhenSet(this))
         MoveTowardsTarget(time);
     TurnTowardsTarget(time);
@@ -334,7 +313,7 @@ void CBaseShadowWraith::Update(float time) {
 }
 
 // 0x801DB5B4 (104 bytes)
-int CBaseShadowWraith::ParseProperty(CTextFileParser& parser) {
+inline int CBaseShadowWraith::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__17CBaseShadowWraith) != 0)
         parsed = 1;
@@ -351,7 +330,7 @@ static inline bool ParseWraith(CCreature* creature, CTextFileParser& parser) {
 }
 
 // 0x801DB61C (144 bytes)
-void CBaseShadowWraith::HandleCollisionWithPlayer(CActor& player, const CCollision&) {
+inline void CBaseShadowWraith::HandleCollisionWithPlayer(CActor& player, const CCollision&) {
     if (Attacker(*Player(this)).m_bounceKind == 2) {
         m_isDying = 1;
         SetHealth__6CActorFfii(this, 1, 1, 0.0f);
@@ -361,15 +340,15 @@ void CBaseShadowWraith::HandleCollisionWithPlayer(CActor& player, const CCollisi
 }
 
 // 0x801DB6AC (4 bytes)
-void CBaseShadowWraith::TargetPlayer(CActor*) {}
+inline void CBaseShadowWraith::TargetPlayer(CActor*) {}
 
 // 0x801DB6B0 (8 bytes)
-int CBaseShadowWraith::EnterAttackOrNextBestMode() {
+inline int CBaseShadowWraith::EnterAttackOrNextBestMode() {
     return 0;
 }
 
 // 0x801DB6B8 (220 bytes)
-void CBaseShadowWraith::ExitAttackMode() {
+inline void CBaseShadowWraith::ExitAttackMode() {
     ChangeAngles(this).x = 0.0f;
     if (!m_physics)
         AddPhysics();
@@ -382,39 +361,35 @@ void CBaseShadowWraith::ExitAttackMode() {
 }
 
 // 0x801DB794 (12 bytes)
-const CActorModeInfo* CShadowWraith::ModeTable() const {
+inline const CActorModeInfo* CShadowWraith::ModeTable() const {
     return m_ModeTable__13CShadowWraith;
 }
 
 // 0x801DB7A0 (12 bytes)
-const CActorModeInfoList* CShadowWraith::ModeHierarchy() const {
+inline const CActorModeInfoList* CShadowWraith::ModeHierarchy() const {
     return &m_ModeHierarchy__13CShadowWraith;
 }
 
-extern const float lbl_8028593C[] = {0.0f, -1.0f};  // of the constructor, whose separate copy the original linker removed
 
-// 0x801DB7AC (48 bytes): the destructor. Only the table of the base class is left
-extern "C" void __dt__13CShadowWraithFv(CShadowWraith* self) {
-    SetMethodTable(self, __vt__17CBaseShadowWraith);
-    __dt__9CCreatureFv(self);
-}
+// 0x801DB7AC (48 bytes)
+CShadowWraith::~CShadowWraith() {}
 
-inline CShadowWraith::CShadowWraith(const char* name, const char* className, const char* geometryFileName) : CBaseShadowWraith(name, className, geometryFileName) {}
-inline CShadowCreep::CShadowCreep(const char* name, const char* className, const char* geometryFileName) : CBaseShadowWraith(name, className, geometryFileName) { m_canTurn = 1; }
+// The original linker removed the separate copy of the constructor, but kept its constants (0x8028593C). The game runs the copy that is expanded in Make.
+inline STRIPPED_BY_LINKER CShadowWraith::CShadowWraith(const char* name, const char* className, const char* geometryFileName) : CBaseShadowWraith(name, className, geometryFileName) {}
 
 // 0x801DB7DC (176 bytes)
-CActor* CShadowWraith::Make(const char* name, const char* className, const char* geometryFileName) {
+inline CActor* CShadowWraith::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CShadowWraith(name, className, geometryFileName);
 }
 
 // 0x801DB88C (172 bytes)
-void CShadowWraith::HandleSuccessfulAttack() {
+inline void CShadowWraith::HandleSuccessfulAttack() {
     m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     SetMode(2);
 }
 
 // 0x801DB938 (148 bytes)
-int CShadowWraith::ParseProperty(CTextFileParser& parser) {
+inline int CShadowWraith::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__13CShadowWraith) || ParseWraith(this, parser))
         parsed = 1;
@@ -422,118 +397,117 @@ int CShadowWraith::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801DB9CC (4 bytes)
-void CShadowWraith::HandleBeingHurt() {}
+inline void CShadowWraith::HandleBeingHurt() {}
 
 // 0x801DB9D0 (32 bytes)
-void CShadowWraith::TargetPlayer(CActor* player) {
+inline void CShadowWraith::TargetPlayer(CActor* player) {
     CCreature::TargetPlayer(player);
 }
 
 // 0x801DB9F0 (64 bytes)
-int CShadowWraith::EnterAttackOrNextBestMode() {
+inline int CShadowWraith::EnterAttackOrNextBestMode() {
     return AttemptToAttackActor(Player(this));
 }
 
 // 0x801DBA30 (12 bytes)
-const CActorModeInfo* CShadowCreep::ModeTable() const {
+inline const CActorModeInfo* CShadowCreep::ModeTable() const {
     return m_ModeTable__12CShadowCreep;
 }
 
 // 0x801DBA3C (12 bytes)
-const CActorModeInfoList* CShadowCreep::ModeHierarchy() const {
+inline const CActorModeInfoList* CShadowCreep::ModeHierarchy() const {
     return &m_ModeHierarchy__12CShadowCreep;
 }
 
 // 0x801DBA48 (32 bytes)
-void CShadowCreep::EnterSink(CActor& actor) {
+inline void CShadowCreep::EnterSink(CActor& actor) {
     static_cast<CShadowCreep&>(actor).EnterSinkMode();
 }
 
 // 0x801DBA68 (32 bytes)
-void CShadowCreep::AdvanceSink(CActor& actor, float time) {
+inline void CShadowCreep::AdvanceSink(CActor& actor, float time) {
     static_cast<CShadowCreep&>(actor).AdvanceSinkMode(time);
 }
 
 // 0x801DBA88 (32 bytes)
-void CShadowCreep::ExitSink(CActor& actor) {
+inline void CShadowCreep::ExitSink(CActor& actor) {
     static_cast<CShadowCreep&>(actor).ExitSinkMode();
 }
 
 // 0x801DBAA8 (32 bytes)
-void CShadowCreep::EnterIdleSink(CActor& actor) {
+inline void CShadowCreep::EnterIdleSink(CActor& actor) {
     static_cast<CShadowCreep&>(actor).EnterIdleSinkMode();
 }
 
 // 0x801DBAC8 (32 bytes)
-void CShadowCreep::AdvanceIdleSink(CActor& actor, float time) {
+inline void CShadowCreep::AdvanceIdleSink(CActor& actor, float time) {
     static_cast<CShadowCreep&>(actor).AdvanceIdleSinkMode(time);
 }
 
 // 0x801DBAE8 (32 bytes)
-void CShadowCreep::ExitIdleSink(CActor& actor) {
+inline void CShadowCreep::ExitIdleSink(CActor& actor) {
     static_cast<CShadowCreep&>(actor).ExitIdleSinkMode();
 }
 
 // 0x801DBB08 (32 bytes)
-void CShadowCreep::EnterHide(CActor& actor) {
+inline void CShadowCreep::EnterHide(CActor& actor) {
     static_cast<CShadowCreep&>(actor).EnterHideMode();
 }
 
 // 0x801DBB28 (32 bytes)
-void CShadowCreep::AdvanceHide(CActor& actor, float time) {
+inline void CShadowCreep::AdvanceHide(CActor& actor, float time) {
     static_cast<CShadowCreep&>(actor).AdvanceHideMode(time);
 }
 
 // 0x801DBB48 (32 bytes)
-void CShadowCreep::ExitHide(CActor& actor) {
+inline void CShadowCreep::ExitHide(CActor& actor) {
     static_cast<CShadowCreep&>(actor).ExitHideMode();
 }
 
 // 0x801DBB68 (32 bytes)
-void CShadowCreep::EnterRise1(CActor& actor) {
+inline void CShadowCreep::EnterRise1(CActor& actor) {
     static_cast<CShadowCreep&>(actor).EnterRise1Mode();
 }
 
 // 0x801DBB88 (32 bytes)
-void CShadowCreep::AdvanceRise1(CActor& actor, float time) {
+inline void CShadowCreep::AdvanceRise1(CActor& actor, float time) {
     static_cast<CShadowCreep&>(actor).AdvanceRise1Mode(time);
 }
 
 // 0x801DBBA8 (32 bytes)
-void CShadowCreep::ExitRise1(CActor& actor) {
+inline void CShadowCreep::ExitRise1(CActor& actor) {
     static_cast<CShadowCreep&>(actor).ExitRise1Mode();
 }
 
 // 0x801DBBC8 (32 bytes)
-void CShadowCreep::EnterRise2(CActor& actor) {
+inline void CShadowCreep::EnterRise2(CActor& actor) {
     static_cast<CShadowCreep&>(actor).EnterRise2Mode();
 }
 
 // 0x801DBBE8 (32 bytes)
-void CShadowCreep::AdvanceRise2(CActor& actor, float time) {
+inline void CShadowCreep::AdvanceRise2(CActor& actor, float time) {
     static_cast<CShadowCreep&>(actor).AdvanceRise2Mode(time);
 }
 
 // 0x801DBC08 (32 bytes)
-void CShadowCreep::ExitRise2(CActor& actor) {
+inline void CShadowCreep::ExitRise2(CActor& actor) {
     static_cast<CShadowCreep&>(actor).ExitRise2Mode();
 }
 
-extern const float lbl_80285954[] = {0.0f, -1.0f};  // of the constructor, as above
 
-// 0x801DBC28 (48 bytes): the destructor. Only the table of the base class is left
-extern "C" void __dt__12CShadowCreepFv(CShadowCreep* self) {
-    SetMethodTable(self, __vt__17CBaseShadowWraith);
-    __dt__9CCreatureFv(self);
-}
+// 0x801DBC28 (48 bytes)
+CShadowCreep::~CShadowCreep() {}
+
+// As above; the constants are at 0x80285954.
+inline STRIPPED_BY_LINKER CShadowCreep::CShadowCreep(const char* name, const char* className, const char* geometryFileName) : CBaseShadowWraith(name, className, geometryFileName) { m_canTurn = 1; }
 
 // 0x801DBC58 (180 bytes)
-CActor* CShadowCreep::Make(const char* name, const char* className, const char* geometryFileName) {
+inline CActor* CShadowCreep::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CShadowCreep(name, className, geometryFileName);
 }
 
 // 0x801DBD0C (148 bytes)
-int CShadowCreep::ParseProperty(CTextFileParser& parser) {
+inline int CShadowCreep::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__12CShadowCreep) || ParseWraith(this, parser))
         parsed = 1;
@@ -542,7 +516,7 @@ int CShadowCreep::ParseProperty(CTextFileParser& parser) {
 
 // 0x801DBDA0 (144 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-void CShadowCreep::Update(float time) {
+inline void CShadowCreep::Update(float time) {
     if (fn_801CD7E8()) {
         if (MovesOnlyWhenSet(this))
             MoveTowardsTarget(time);
@@ -552,54 +526,54 @@ void CShadowCreep::Update(float time) {
 }
 
 // 0x801DBE30 (56 bytes)
-int CShadowCreep::TurnTowardsTarget(float time) {
+inline int CShadowCreep::TurnTowardsTarget(float time) {
     return m_canTurn ? CCreature::TurnTowardsTarget(time) : 1;
 }
 
 // 0x801DBE68 (72 bytes)
-void CShadowCreep::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
+inline void CShadowCreep::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
     if (ModeId() == 21)
         damage = 0.0f;
     CCreature::HandleAttackFromPlayer(player, attack, damage);
 }
 
 // 0x801DBEB0 (28 bytes)
-void CShadowCreep::TurnOnCollisionWithPlayer() {
+inline void CShadowCreep::TurnOnCollisionWithPlayer() {
     m_kinds |= 1;
     m_collidesWith |= 8;
 }
 
 // 0x801DBECC (28 bytes)
-void CShadowCreep::TurnOffCollisionWithPlayer(float) {
+inline void CShadowCreep::TurnOffCollisionWithPlayer(float) {
     m_kinds &= ~1;
     m_collidesWith &= ~8;
 }
 
 // 0x801DBEE8 (68 bytes)
-int CShadowCreep::ShouldIgnoreObstacleHandling() const {
+inline int CShadowCreep::ShouldIgnoreObstacleHandling() const {
     return ModeNumber(this) != 15 && ModeNumber(this) != 4;
 }
 
 // 0x801DBF2C (72 bytes)
-void CShadowCreep::EnterSinkMode() {
+inline void CShadowCreep::EnterSinkMode() {
     ResetTargets();
     m_turnTarget.Set(Player(this));
 }
 
 // 0x801DBF74 (72 bytes)
-void CShadowCreep::AdvanceSinkMode(float) {
+inline void CShadowCreep::AdvanceSinkMode(float) {
     if (m_animationHasEnded)
         SetMode(20);
 }
 
 // 0x801DBFBC (4 bytes)
-void CShadowCreep::ExitSinkMode() {}
+inline void CShadowCreep::ExitSinkMode() {}
 
 // 0x801DBFC0 (4 bytes)
-void CShadowCreep::EnterIdleSinkMode() {}
+inline void CShadowCreep::EnterIdleSinkMode() {}
 
 // 0x801DBFC4 (172 bytes)
-void CShadowCreep::AdvanceIdleSinkMode(float) {
+inline void CShadowCreep::AdvanceIdleSinkMode(float) {
     if (ShouldHide())
         SetMode(21);
     else if (!DetectPlayer())
@@ -609,15 +583,15 @@ void CShadowCreep::AdvanceIdleSinkMode(float) {
 }
 
 // 0x801DC070 (4 bytes)
-void CShadowCreep::ExitIdleSinkMode() {}
+inline void CShadowCreep::ExitIdleSinkMode() {}
 
 // 0x801DC074 (60 bytes)
-void CShadowCreep::EnterHideMode() {
+inline void CShadowCreep::EnterHideMode() {
     TurnOffCollisionWithPlayer(0.0f);
 }
 
 // 0x801DC0B0 (84 bytes)
-void CShadowCreep::ExitHideMode() {
+inline void CShadowCreep::ExitHideMode() {
     SetSolid(this, 1);
     SetRendered(1);
     TurnOnCollisionWithPlayer();
@@ -625,14 +599,14 @@ void CShadowCreep::ExitHideMode() {
 }
 
 // 0x801DC104 (84 bytes)
-void CShadowCreep::AdvanceRecoverMode(float) {
+inline void CShadowCreep::AdvanceRecoverMode(float) {
     m_increaseScale = 1.0f;
     if (m_animationHasEnded)
         SetMode(1);
 }
 
 // 0x801DC158 (180 bytes)
-void CShadowCreep::HandleSuccessfulAttack() {
+inline void CShadowCreep::HandleSuccessfulAttack() {
     m_canTurn = 0;
     m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     SetMode(1);
@@ -641,28 +615,28 @@ void CShadowCreep::HandleSuccessfulAttack() {
 // The player is near and looks at it, or it must wait.
 static inline bool MustHide(const CShadowCreep* self) {
     bool mustHide = false;
-    if (self->m_ignorePlayerTimeLeft > 0.0f || (FlatDistanceSquared(self, Player(self)) < HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_ && !self->PlayerHasBackTurned()))
+    if (self->m_ignorePlayerTimeLeft > 0.0f || (FlatDistanceSquared(self, Player(self)) < HIDE_DISTANCE_SQRD && !self->PlayerHasBackTurned()))
         mustHide = true;
     return mustHide;
 }
 
 // 0x801DC20C (148 bytes)
-int CShadowCreep::ShouldHide() const {
+inline int CShadowCreep::ShouldHide() const {
     return MustHide(this);
 }
 
 // 0x801DC2A0 (128 bytes)
-int CShadowCreep::ShouldApproachPlayer() {
+inline int CShadowCreep::ShouldApproachPlayer() {
     if (!IgnoreThisTarget(*Player(this)) && PlayerHasBackTurned() && DetectPlayer())
         return 1;
     return 0;
 }
 
 // 0x801DC320 (4 bytes)
-void CShadowCreep::EnterRise1Mode() {}
+inline void CShadowCreep::EnterRise1Mode() {}
 
 // 0x801DC324 (224 bytes)
-void CShadowCreep::AdvanceRise1Mode(float) {
+inline void CShadowCreep::AdvanceRise1Mode(float) {
     if (MustHide(this))
         SetMode(21);
     else if (m_animationHasEnded)
@@ -670,21 +644,16 @@ void CShadowCreep::AdvanceRise1Mode(float) {
 }
 
 // 0x801DC404 (4 bytes)
-void CShadowCreep::ExitRise1Mode() {}
+inline void CShadowCreep::ExitRise1Mode() {}
 
 // 0x801DC408 (4 bytes)
-void CShadowCreep::EnterRise2Mode() {}
+inline void CShadowCreep::EnterRise2Mode() {}
 
 // 0x801DC40C (72 bytes)
-void CShadowCreep::AdvanceRise2Mode(float) {
+inline void CShadowCreep::AdvanceRise2Mode(float) {
     if (m_animationHasEnded)
         SetMode(20);
 }
 
 // 0x801DC454 (4 bytes)
-void CShadowCreep::ExitRise2Mode() {}
-
-// 0x801DC458 (44 bytes)
-extern "C" void fn_801DC458() {
-    fn_801DB414(1, 0xFFFF);
-}
+inline void CShadowCreep::ExitRise2Mode() {}
