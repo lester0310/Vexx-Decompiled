@@ -1,6 +1,8 @@
 // Vexx (GJXP51): game_controllers_front
 // Range: 0x80044584 - 0x80044618 (148 bytes, 4 functions).
+#pragma implementation "game_allocator_class.hpp"
 #include "game/scene_level_management_decls.hpp"
+#include "game/game_allocator_class.hpp"
 
 extern "C" {
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
@@ -14,8 +16,12 @@ void __vd__19CGameClassAllocatorFPv(int argument0) {
     }
 }
 
-void fn_800445DC() {
 }
+
+// 0x800445DC (4 bytes)
+void CGameAllocator::ShowStatistics() {}
+
+extern "C" {
 
 void fn_800445E0() {
     // INFERRED (approved exception, see AGENTS.md): retail reserves 32 bytes of the stack here and does nothing else. What stood here left no

@@ -9173,3 +9173,4 @@ address	name	evidence	confidence	date	note
 0x802213BC	__ml__FRC7matrix4RC7matrix4	PS2	high	2026-12-26	the product of two matrices, returned by value
 0x80044158	HandleLoadDataFailed__5CGameFR15CMemoryUnitData	INFERRED	high	2026-12-26	class is in the PS2 build, the method name is ours; slot 44, empty; see 0x801569DC
 0x80156ABC	HandleDeleteDataComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-26	slot of the method table; slot 45, HandleDeleteDataComplete of CGame
+0x800445DC	ShowStatistics__14CGameAllocatorFv	PS2	high	2026-12-26	the only slot of the table 0x802A8340 that is not pure, as in the PS2 build; same place there, after the delete of CGameClassAllocator

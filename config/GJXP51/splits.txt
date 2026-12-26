@@ -2286,6 +2286,9 @@ game/SnapshotEffect.cpp:
 game/Game_table.cpp:
 	.data       start:0x802A8190 end:0x802A8340
 
+game/game_controllers_front_table.cpp:
+	.data       start:0x802A8340 end:0x802A8378
+
 game/GameSettings_table.cpp:
 	.data       start:0x802A8378 end:0x802A8398
 

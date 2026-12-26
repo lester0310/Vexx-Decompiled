@@ -1201,3 +1201,4 @@ address	name	evidence	confidence	date	note
 0x80260C84	ATL	PS2	high	2026-12-26	the text atl
 0x80260C88	TTF	PS2	high	2026-12-26	the text ttf
 0x802AB070	__vt__6CActor	PS2	high	2026-12-26	the compiler writes the same table from CActor (actor.hpp); its constructor stores it; name in the PS2 build
+0x802A8340	__vt__14CGameAllocator	PS2	high	2026-12-26	five slots, all pure but the fourth (ShowStatistics), as in the PS2 build; there it also stands between the tables of CGame and CGameSettings; CVexxGameAllocator has the same slots
