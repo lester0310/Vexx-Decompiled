@@ -1,6 +1,8 @@
 // Vexx (GJXP51) - CTimedDebugMessage: a text that stays on the screen for some time, above the older ones
 // INFERRED: the file name, from the class.
 // Range: 0x801240EC - 0x80124384 (664 bytes, 4 functions). Built with -mps-float.
+#pragma implementation "timed_debug_message.hpp"
+#pragma implementation "predefined_link_events_parts.hpp"
 #include "game/timed_debug_message.hpp"
 
 // No code of the game reads these

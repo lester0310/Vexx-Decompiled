@@ -1,7 +1,8 @@
 // Vexx (GJXP51) - CShardPickup: a piece of an item that the player collects
 // INFERRED: the file name, from the class.
 // Range: 0x80164074 - 0x80164168 (244 bytes, 5 functions). Owns .rodata 0x80276D28-0x80276DC8.
-#include "game/pickup.hpp"
+#pragma implementation "shard_pickup.hpp"
+#include "game/shard_pickup.hpp"
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build

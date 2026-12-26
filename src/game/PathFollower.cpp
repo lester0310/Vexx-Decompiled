@@ -1,9 +1,12 @@
 // Vexx (GJXP51) - CPathFollower and CPrecisePathFollower: move an actor along a path
 // INFERRED: the file name, from the class.
 // Range: 0x8010F3C0 - 0x8011157C (8636 bytes, 40 functions). Built with -mps-float.
+#pragma implementation "path_followers.hpp"
 #include "game/actor_parts.hpp"
 #include "game/camera_behaviors.hpp"
 #include "game/path_followers.hpp"
+// Inline functions of this file are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "path_followers_inlines"
 
 extern "C" {
 CBasePath* PathWithName__6CPathsCFPCc(const void* paths, const char* name); // PathWithName__6CPathsCFPCc

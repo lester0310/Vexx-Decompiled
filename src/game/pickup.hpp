@@ -8,21 +8,15 @@ class CPickup : public CActor {
 public:
     CPickup(const char* name, const char* className, const char* geometryFileName);
     virtual int ParseProperty(CTextFileParser& parser);
-    virtual ~CPickup() {}
+    virtual ~CPickup();
 
     static CActor* Make(const char* name, const char* className, const char* geometryFileName);
     void Initialize();  // INFERRED: the name
 };
 
-// A piece of an item that the player collects
-class CShardPickup : public CPickup {
-public:
-    CShardPickup(const char* name, const char* className, const char* geometryFileName);
-    virtual void Update(float time);
-    virtual int HandleCollisionFromActor(CActor& other, const CCollision& collision);
-    virtual ~CShardPickup();
-
-    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
-};
+// Small functions that are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "pickup_inlines"
+inline CPickup::~CPickup() {}
+#pragma interface
 
 #endif

@@ -1995,6 +1995,9 @@ game/Whisper.cpp:
 	.data       start:0x802A7E10 end:0x802A7E20
 	.bss        start:0x8031ECC4 end:0x8031ECCC
 
+game/LinkEvent_table.cpp:
+	.data       start:0x802A84C8 end:0x802A84F8
+
 game/PredefinedLinkEvents_table.cpp:
 	.data       start:0x802A8EB8 end:0x802A9C08
 
@@ -2012,6 +2015,15 @@ game/Emit_table.cpp:
 
 game/Font_table.cpp:
 	.data       start:0x802AAA88 end:0x802AAAA0
+
+game/PlainTextFileParser_table.cpp:
+	.data       start:0x802AAAA0 end:0x802AB070
+
+game/Camera_table.cpp:
+	.data       start:0x802AB3A8 end:0x802AB6D8
+
+game/pickup_table.cpp:
+	.data       start:0x802AC338 end:0x802AC650
 
 game/WaterActor_table.cpp:
 	.data       start:0x802AECD0 end:0x802AEFE8
@@ -2031,6 +2043,15 @@ game/Behaviour_table.cpp:
 game/Inventory_table.cpp:
 	.data       start:0x802AF690 end:0x802AF6B8
 
+game/PathFollower_table.cpp:
+	.data       start:0x802AF710 end:0x802AF8A0
+
+game/BlendedCamera_table.cpp:
+	.data       start:0x802AF8F8 end:0x802AFC40
+
+game/CameraBehavior_table.cpp:
+	.data       start:0x802AFC40 end:0x802AFF80
+
 game/CameraCircleBehavior_table.cpp:
 	.data       start:0x802AFF80 end:0x802B02C0
 
@@ -2039,6 +2060,9 @@ game/CameraPathBehavior_table.cpp:
 
 game/CameraPointAttractBehavior_table.cpp:
 	.data       start:0x802B0600 end:0x802B0940
+
+game/ThirdPersonCamera_table.cpp:
+	.data       start:0x802B0940 end:0x802B0CE8
 
 game/CameraVectorBehavior_table.cpp:
 	.data       start:0x802B0CE8 end:0x802B1028
@@ -2049,8 +2073,14 @@ game/CollisionOctree_table.cpp:
 game/CollisionPart_table.cpp:
 	.data       start:0x802B1040 end:0x802B1098
 
+game/TimedDebugMessage_table.cpp:
+	.data       start:0x802B11A0 end:0x802B1528
+
 game/Fog_table.cpp:
 	.data       start:0x802B1528 end:0x802B1588
+
+game/ScreenSprite_table.cpp:
+	.data       start:0x802B16E8 end:0x802B1730
 
 game/JinxedLevel_table.cpp:
 	.data       start:0x802B2120 end:0x802B21A0
@@ -2157,6 +2187,9 @@ game/GameEvents_LinkEventToApplyJinxImpulse_table.cpp:
 game/GameEvents_LinkEventToApplyJinxAttackDamage_table.cpp:
 	.data       start:0x802B3E60 end:0x802B3E90
 
+game/ShardPickup_table.cpp:
+	.data       start:0x802B3F08 end:0x802B4220
+
 game/PlayerProxy_table.cpp:
 	.data       start:0x802B4548 end:0x802B4860
 
@@ -2222,6 +2255,12 @@ game/SkyBackdrops_table.cpp:
 
 game/Sun_table.cpp:
 	.data       start:0x802B9908 end:0x802B9C28
+
+game/JinxedCamera_table.cpp:
+	.data       start:0x802B9C28 end:0x802B9FD0
+
+game/MiniGameCameraBehavior_table.cpp:
+	.data       start:0x802B9FD0 end:0x802BA310
 
 game/BlastBug_table.cpp:
 	.data       start:0x802C0D90 end:0x802C1438
@@ -2549,6 +2588,9 @@ game/WaterMeshBaseResource.cpp:
 	.rodata     start:0x8028A090 end:0x8028A578
 	.data       start:0x802D2D90 end:0x802D2FD0
 	.bss        start:0x8031F494 end:0x8031F4A4
+
+game/FreeFollowCameraBehavior_table.cpp:
+	.data       start:0x802D2FD0 end:0x802D3318
 
 game/InterestManager.cpp:
 	.text       start:0x8020EA20 end:0x8020F0EC

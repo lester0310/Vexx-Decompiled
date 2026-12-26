@@ -32,13 +32,20 @@ public:
     virtual void Apply(CActor* first, CActor* source, CActor* target) const;
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
-    void SetType(int value) { type = value; }
-    int IsForState(int current) const { return state > 0 ? current == state : current <= -state; }
-    bool Happens() const { return chance >= 0.0f || -chance >= x_frand__Fff(0.0f, 100.0f); }
+    void SetType(int value);
+    int IsForState(int current) const;
+    bool Happens() const;
     static CActor* FindSource(int type, CLevel& level, CActor* first, CActor* second, CActor* target);  // FindSource__10CLinkEventFQ210CLinkEvent17SpecialSourceTypeR6CLevelP6CActorP6CActorP6CActor
     static CActor* FindTarget(int type, unsigned int number, CLevel& level, CActor* first, CActor* second);  // FindTarget__10CLinkEventFQ210CLinkEvent17SpecialTargetTypeUiR6CLevelP6CActorP6CActor
     static int ParseEvents(CQuickVector<CLinkEvent*>& events, CTextFileParser& parser);  // ParseEvents__10CLinkEventFR27CQuickVector_P10CLinkEvent_R15CTextFileParser
     int IsUsedOnThisHost() const;
 };
+
+// Small functions that are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "link_event_inlines"
+inline void CLinkEvent::SetType(int value) { type = value; }
+inline int CLinkEvent::IsForState(int current) const { return state > 0 ? current == state : current <= -state; }
+inline bool CLinkEvent::Happens() const { return chance >= 0.0f || -chance >= x_frand__Fff(0.0f, 100.0f); }
+#pragma interface
 
 #endif

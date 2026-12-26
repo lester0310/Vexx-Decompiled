@@ -4,6 +4,7 @@
 //
 // Owns .rodata 0x8026DB98-0x8026DBE8, so the constants of those functions must stay literals. The constants of the later functions are
 // external: a string that no function here reads comes in between.
+#pragma implementation "third_person_camera.hpp"
 #include "game/camera_math.hpp"
 #include "game/follow_camera_parameters.hpp"
 

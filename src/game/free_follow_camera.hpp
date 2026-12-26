@@ -26,17 +26,14 @@ public:
     class CActorsToFollowList {
     public:
         struct Allocator {
-            Allocator() {}
+            Allocator();
         };
         struct node {
             node* m_next;
         };
         struct iterator {
-            iterator& operator++() {
-                m_position = m_position->m_next;
-                return *this;
-            }
-            bool operator!=(const iterator& other) const { return m_position != other.m_position; }
+            iterator& operator++();
+            bool operator!=(const iterator& other) const;
 
             node* m_position;
         };
@@ -53,7 +50,7 @@ public:
     };
     class CActorsToFollow : public CActorsToFollowList {
     public:
-        ~CActorsToFollow() {}
+        ~CActorsToFollow();
         static CActor* Actor(const iterator& it);
         static ActorToFollowInfo* Info(const iterator& it);
         ActorToFollowInfo* Info(const CActor* actor);   // 0 when the actor is not in the list
@@ -236,5 +233,16 @@ public:
 #ifdef TARGET_GC
 typedef char CFreeFollowCameraBehavior_has_1824_bytes[sizeof(CFreeFollowCameraBehavior) == 1824 ? 1 : -1];
 #endif
+
+// Small functions that are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "free_follow_camera_inlines"
+inline CFreeFollowCameraBehavior::CActorsToFollowList::Allocator::Allocator() {}
+inline CFreeFollowCameraBehavior::CActorsToFollowList::iterator& CFreeFollowCameraBehavior::CActorsToFollowList::iterator::operator++() {
+    m_position = m_position->m_next;
+    return *this;
+}
+inline bool CFreeFollowCameraBehavior::CActorsToFollowList::iterator::operator!=(const iterator& other) const { return m_position != other.m_position; }
+inline CFreeFollowCameraBehavior::CActorsToFollow::~CActorsToFollow() {}
+#pragma interface
 
 #endif

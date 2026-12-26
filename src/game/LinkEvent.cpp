@@ -1,5 +1,7 @@
 // Vexx (GJXP51) - link_event
 // Range: 0x80058134 - 0x8005A3BC. Owns .rodata 0x8025B9D4-0x8025BCBC. Its table of event names is in link_event_names.cpp.
+#pragma implementation "link_event.hpp"
+#pragma implementation "jinxed_game.hpp"
 #include "game/link_types.hpp"
 
 CTotalCount m_TotalCount__10CLinkEvent;  // CLinkEvent::m_TotalCount

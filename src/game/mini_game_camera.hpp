@@ -3,10 +3,10 @@
 // CMiniGameCameraBehavior: keeps all players of a mini game in view (792 bytes)
 // Class and function names are from the PS2 build. INFERRED: the names of the fields.
 
-// The method table is linked from the retail data section, not emitted here.
-#pragma interface
-
 #include "game/camera.hpp"
+
+// The helper types come first. Their small functions are only used in place: the name keeps the compiler from writing separate copies.
+#pragma interface "mini_game_camera_lists"
 
 // Where an actor is on the screen: 0 in the middle, 1 at the border
 struct ActorToFollowInfo {
@@ -49,6 +49,8 @@ public:
     static ActorToFollowInfo& Info(const iterator& it);
 };
 
+// MiniGameCameraBehavior.cpp writes the method table.
+#pragma interface
 class CMiniGameCameraBehavior : public CCameraBehavior {
 public:
     // The horizontal direction from the actors to the camera

@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CCameraBehavior: the base of the behaviors that move the camera or its view while they are on
 // INFERRED: the file name, from the class.
 // Range: 0x80115CAC - 0x80117064 (5048 bytes, 28 functions). Built with -mps-float.
+#pragma implementation "camera_behavior.hpp"
 #include "game/camera_core.hpp"
 
 #include "game/collision_record.hpp"
