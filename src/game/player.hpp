@@ -418,23 +418,7 @@ public:
 // The camera that follows the player
 #include "game/camera.hpp"
 
-namespace MiniGame {
-// The rules of a mini game. The method table goes on after the one of CActor (0x802B68B8).
-class CMiniGameReferee : public CActor {
-public:
-    virtual int ShouldUpdate() const;                                       // 98
-    virtual void fn_8019E950();                                             // 99
-    virtual void NotifyOfPlayerCollision(CPlayerObject* player, CActor* other);  // 100
-    virtual int NotifyOfActionButtonPress(CPlayerObject* player);           // 101
-    virtual int NoCollisionWith(const CPlayerObject* player, const CActor* other) const;  // 102
-    virtual void NotifyOfPlayerDamage(CPlayerObject* player, float damage, int kind, CActor* source);  // 103
-    virtual void NotifyOfAttackToOtherPlayer(CPlayerObject* player, float damage, int kind, CPlayerObject* other);  // 104
-    virtual float DamageMultiplier(const CActor* actor) const;              // 105
-    virtual void fn_8019EAC8();                                             // 106
-    virtual void ResetHistoryToStartOfGame() const;                         // 107
-    virtual void KnockPlayerBack(CPlayerObject* player, const CActor* source, int option) const;  // 108
-};
-}
+#include "game/minigame_referee.hpp"
 
 class CPlayerObject : public CActor {
 public:

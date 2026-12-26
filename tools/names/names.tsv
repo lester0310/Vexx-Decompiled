@@ -4095,7 +4095,7 @@ address	name	evidence	confidence	date	note
 0x8019A414	ModeTable__12CPlayerProxyCFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x8019A434	Update__12CPlayerProxyFf	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x8019A4DC	__dt__14CRecentVictimsFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
-0x8019A564	Update__Q28MiniGame17CJinxedMiniGameAIFf	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
+0x8019A564	Update__11CBaseVexxAIFf	PS2	high	2026-12-26	corrected: slot 2 of the method table 0x802B51C0, which the constructor and the destructor of CBaseVexxAI store; CJinxedMiniGameAI only inherits it; the call order of the PS2 build suggests the same name
 0x8019B670	__dt__13CStateMachineFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 25% of 4 constants
 0x8019B6E4	Update__13CStateMachineFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers, 16% of 6 constants
 0x8019B77C	End__13CStateMachineFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 3 constants

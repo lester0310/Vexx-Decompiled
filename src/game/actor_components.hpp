@@ -86,75 +86,7 @@ public:
     VectorOf<CCollisionPart*> m_parts;  // 8
 };
 
-struct matrix4;
-class CAnimData;
-class CHotPointResource;
-class CMorphExpressionData;
-class CStreamFileNamesList;
-// Called for a bone in place of its animation
-typedef void (*BoneOverride)(const matrix4*, const matrix4*, const vector3&, int, void*);
-
-class CMesh {
-public:
-    enum eBlendType { kDefaultBlend };
-
-    void* GetCurrentAnimationFile() const;
-    void SetBounds(const vector3* bounds);
-    void SetMaterialPlayAndHoldAtFrame(int material, int frame);
-
-    int m_kind;         // 0: 2 for a mesh with a skeleton
-    char* m_resource;   // 4
-    char unknown8[80];
-
-    // 88: the virtual functions, in the order of the method table (0x802AF430)
-    virtual ~CMesh();                                                      // 1
-    virtual void Update(float time, float* from, float* to);               // 2
-    virtual void Render(const matrix4& matrix, float alpha);               // 3
-    virtual void fn_800FB8A0();                                            // 4
-    virtual void fn_800FB8A8();                                            // 5
-    virtual void fn_800FB8E4();                                            // 6
-    virtual int fn_800FB8EC(int part);                                     // 7: a material
-    virtual int fn_800FB8F4(int part);                                     // 8: the index of a material, -1 for none
-    virtual void ShowSubspaces(int count, int* subspaces);                 // 9
-    virtual void HideSubspaces(int count, int* subspaces);                 // 10
-    virtual void SetMaterialVisibility(int material, float visibility);    // 11
-    virtual int GetLocalMaterialIndexByName(const char* name) const;       // 12
-    virtual int GetNRenderTargetMaterials();                               // 13
-    virtual int GetRenderTargetMaterialN(int number);                      // 14
-    virtual void SetMaterialNToRenderTargetAtN(int material, int number);  // 15
-    virtual void SetAnimation(const CAnimData& animation);                 // 16
-    virtual void SetAnimation(const void* animations);                     // 17: an x_std::vector of CAnimData
-    virtual void SetAnimationPair(const CAnimData& first, const CAnimData& second);  // 18
-    virtual void SetAnimationPairDelta(float delta);                       // 19
-    virtual int GetCurrentAnimation() const;                               // 20
-    virtual float GetCurrentAnimationDuration() const;                     // 21
-    virtual int GetCurrentAnimationPlayMode() const;                       // 22
-    virtual float GetCurrentAnimationTime() const;                         // 23
-    virtual void SetCurrentAnimationTime(float time);                      // 24
-    virtual void SetAnimationSpeedScaler(float scale);                     // 25
-    virtual void LoadStreams(const CStreamFileNamesList* names);           // 26
-    virtual void SetHotPoints(const CHotPointResource* points, int count); // 27
-    virtual void GetHotPoint(int number, matrix4& matrix) const;           // 28
-    virtual void GetCollisionHotPoint(int number, matrix4& matrix) const;  // 29
-    virtual void GetBindMatrix(int bone, matrix4& matrix) const;           // 30
-    virtual void GetBoneMatrixAtGivenTime(matrix4& matrix, int bone, float time, int flags) const;  // 31
-    virtual int GetAnimReachedEnd() const;                                 // 32
-    virtual int GetAnimLooped() const;                                     // 33
-    virtual void LoadMorphStreams(const CStreamFileNamesList* names);      // 34
-    virtual void LoadMorphExpressionStreams(const CStreamFileNamesList* names);  // 35
-    virtual int SetMorphLayerAnimation(const CMorphExpressionData& morph); // 36
-    virtual float GetMorphSampleRate(int morph) const;                     // 37
-    virtual void GetAbsoluteRootTranslate(vector3& translation) const;     // 38
-    virtual void GetRelativeRootTranslate(vector3& translation) const;     // 39
-    virtual void GetAbsoluteRootRotate(quaternion& rotation) const;        // 40
-    virtual void InitializeBoneOverrideTable() const;                      // 41
-    virtual void InitializeBoneOverride(int bone, BoneOverride function, const matrix4& matrix, void* context, int flags) const;  // 42
-    virtual void DeactivateOverrideBone(int bone) const;                   // 43
-    virtual void ActivateOverrideBone(int bone) const;                     // 44
-    virtual int IsOverrideBoneActive(int bone) const;                      // 45
-    virtual void ForceMaterial(int material);                              // 46
-    virtual int GetMaterial();                                             // 47
-};
+#include "game/mesh.hpp"
 
 class CGeometry : public CGameClassAllocator {
 public:

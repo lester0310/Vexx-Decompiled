@@ -189,7 +189,6 @@ address	name	date	reason
 0x80199D0C	UpdateSwimStrokeSUSTAIN__13CPlayerObjectFRQ213CPlayerObject10SwimStrokef	2026-12-25	read: not supported by the code
 0x80199DD8	EnterAttackMode__8CWhisperFv	2026-12-25	read: not supported by the code
 0x80199FBC	__ct__27CPlayerSlopeSlideParametersFv	2026-12-25	read: not supported by the code
-0x8019A564	Update__11CBaseVexxAIFf	2026-12-25	the method tables differ: one build overrides what the other inherits, so the class is not proved
 0x8019A790	NavigateToTarget__9CCreatureFv	2026-12-25	read: not supported by the code
 0x8019C9F8	IsPlayerDead__Q28MiniGame20CFallAwayGameRefereeCFP13CPlayerObject	2026-12-25	read: not supported by the code
 0x8019D7F4	Render__Q28MiniGame17CRingsGameRefereeFv	2026-12-25	the method tables differ: one build overrides what the other inherits, so the class is not proved

@@ -215,7 +215,7 @@ inline CauseGame* Game() { return reinterpret_cast<CauseGame*>(_g_Game); }
 // Reads the property table and then changes the file name to a full path.
 #define PARSE_CAUSE_WITH_FILE(self, parser, properties, field) \
     int result = 0; \
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &properties)) { \
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, properties)) { \
         result = 1; \
         if (parser->IsProperty(lbl_8025CA6C) && !field.IsEmpty()) \
             __as__Q25x_std6stringFRCQ25x_std6string(&field, MakeDataFileName__5CGameCFPCc(_g_Game, field.data)); \
@@ -225,7 +225,7 @@ inline CauseGame* Game() { return reinterpret_cast<CauseGame*>(_g_Game); }
     return result;
 
 extern "C" {
-extern const CProperty m_MemberProperties__19CCollisionLinkCause, lbl_8025CC10, lbl_8025CC50, lbl_8025CCB0, m_MemberProperties__14CDropLinkCause, lbl_8025C9D8;
+extern const CProperty m_MemberProperties__19CCollisionLinkCause[], lbl_8025CC10[], lbl_8025CC50[], lbl_8025CCB0[], m_MemberProperties__14CDropLinkCause[], lbl_8025C9D8[];
 extern const char lbl_8025CA6C[];  // "S"
 }
 
@@ -250,6 +250,7 @@ struct DayClock {
     int unknown08[2];
     DayTime time;                   // 0x10
     int DayMinutes(const DayTime& at) const { return at.minute + minutesPerHour * at.hour; }
+    int Minutes(const DayTime& at) const { return at.minute + minutesPerHour * (at.hour + hoursPerDay * at.day); }
 };
 
 #endif

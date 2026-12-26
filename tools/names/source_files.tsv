@@ -21,7 +21,7 @@ LinkCause.cpp	PS2	0x299bd0	0x80057438	0x800578e8	1	11	rename	1 needs	link_cause.
 LinkConditional.cpp	PS2	0x29b5b0	0x800578e8	0x80058134	1	13	rename	1 needs	link_conditional.cpp
 LinkEvent.cpp	PS2	0x29c470	0x80058134	0x8005a3bc	1	36	rename	1 needs	link_event.cpp
 PostEffectLinkEvents.cpp	read	0x29ffa0	0x8005a3bc	0x8005b6f0	1	43	rename	1 needs	post_effect_link_events.cpp
-PredefinedLinkCauses.cpp	read	0x2a13d0	0x8005b6f0	0x8005f2a0	2	116	join	2 needs	predefined_link_causes.cpp link_event_parameters.cpp
+PredefinedLinkCauses.cpp	read	0x2a13d0	0x8005b6f0	0x8005f2a0	1	116	done	1 needs	PredefinedLinkCauses.cpp
 PredefinedLinkConditionals.cpp	read	0x2a5810	0x8005f2a0	0x800614b8	1	49	split first	1 needs	predefined_link_conditionals.cpp
 PredefinedLinkEvents.cpp	PS2	0x2a7ca0	0x800614b8	0x800708d8	4	308	join	4 needs	link_events_front.cpp scene_particles_link_events_suite.cpp link_events_tail.cpp link_events_part2.cpp
 AmbientVolumeManager.cpp	class	0x2b8650	0x800708d8	0x80070c98	1	11	rename	1 needs	ambient_volume_manager.cpp
@@ -68,10 +68,10 @@ GeneralClock.cpp	class	0x1d2810	0x800b2c2c	0x800b3150	1	12	rename	1 needs	genera
 Iff.cpp	class	0x1d35e0	0x800b3150	0x800b4184	1	30	rename	1 either	iff.cpp
 Intersection.cpp	class	0x1d4930	0x800b4184	0x800b680c	1	15	rename	1 needs	intersection.cpp
 SchizoRotation.cpp	class	0x1d8000	0x800b680c	0x800b69fc	1	3	rename	1 needs	schizo_rotation.cpp
-PlainTextFileParser.cpp	class	0x1d9360	0x800b69fc	0x800ba00c	2	134	join	2 either	text_file_parser.cpp compiled_text_file_parser.cpp
+PlainTextFileParser.cpp	class	0x1d9360	0x800b69fc	0x800ba00c	1	134	done	1 either	PlainTextFileParser.cpp
 Trajectory.cpp	class	0x1dc240	0x800ba00c	0x800ba1c4	1	2	rename	1 needs	trajectory.cpp
 Actor.cpp	PS2	0x1dc470	0x800ba1c4	0x800d7084	41	371	join	29 either, 9 needs, 2 other compiler, 1 refuses	actor_collision_response.cpp actor_hierarchy_behavior_suite.cpp actor_grid_and_links.cpp actor_component_access.cpp actor_geometry_resources.cpp actor_children.cpp ...
-ActorGrid.cpp	class	0x1fc080	0x800d7084	0x800d90d4	2	25	join	1 needs, 1 either	actor_grid_setup.cpp actor_grid_traversal.cpp
+ActorGrid.cpp	class	0x1fc080	0x800d7084	0x800d90d4	1	25	done	1 needs	ActorGrid.cpp
 ActorJoystickInfo.cpp	class	0x1fe8c0	0x800d90d4	0x800d9174	1	5	rename	1 needs	joystick_info.cpp
 ActorModeDetails.cpp	class	0x1fe960	0x800d9174	0x800d94d0	1	9	split first	1 needs	actor_mode.cpp
 ActorTypeInfo.cpp	read	0x1fecd0	0x800d94d0	0x800dc15c	1	29	rename	1 needs	actor_type_data.cpp
@@ -99,11 +99,11 @@ Anim.cpp	PS2	0x226c10	0x800f413c	0x800f9464	1	27	rename	1 needs	skeleton.cpp
 AnimationCompressor.cpp	class	0x22c4f0	0x800f9464	0x800f9d24	1	3	rename	1 needs	skeleton_stream.cpp
 AnimTimer.cpp	class	0x22de50	0x800f9d24	0x800fa318	1	10	rename	1 needs	anim_timer.cpp
 Geometry.cpp	class	0x22e4d0	0x800fa318	0x800fade0	1	27	rename	1 needs	anim_geometry.cpp
-Mesh.cpp	read	0x233e30	0x800fade0	0x800fbda0	3	66	join	2 either, 1 needs	mesh.cpp mesh_animation_defaults.cpp mesh_resource_time_events.cpp
+Mesh.cpp	read	0x233e30	0x800fade0	0x800fbda0	1	66	done	1 needs	Mesh.cpp
 Morph.cpp	PS2	0x2369b0	0x800fbda0	0x800fcd38	5	15	join	3 either, 2 needs	morph_targets.cpp morph_stream.cpp morph_decode.cpp morph_evaluate.cpp animation_frame_blocks.cpp
 SplittingPlanes.cpp	class	0x238a40	0x800fcd38	0x800fd218	1	4	rename	1 either	splitting_planes.cpp
 TimeEvents.cpp	class	0x2391a0	0x800fd218	0x800fd594	1	8	rename	1 needs	actor_time_events.cpp
-UncompressedAnimation.cpp	class	0x239520	0x800fd594	0x800fdf70	2	11	join	2 either	animation_cache_lookup.cpp uncompressed_animation_cache.cpp
+UncompressedAnimation.cpp	class	0x239520	0x800fd594	0x800fdf70	1	11	done	1 either	UncompressedAnimation.cpp
 ActorChannelConnections.cpp	class	0x23b3a0	0x800fe04c	0x800fe158	1	2	rename	1 either	actor_channel_connections.cpp
 ActorDrawInfo.cpp	class	0x23b580	0x800fe158	0x800fe340	1	8	rename	1 either	actor_draw_info_part.cpp
 ActorHealth.cpp	class	0x23bc80	0x800fe340	0x800fe3f4	1	3	rename	1 either	actor_health.cpp
@@ -124,9 +124,9 @@ CameraPointAttractBehavior.cpp	class	0x2603d0	0x80118d9c	0x80119140	1	9	rename	1
 ThirdPersonCamera.cpp	class	0x2615e0	0x80119140	0x8011a498	1	22	rename	1 needs	third_person_camera.cpp
 CameraVectorBehavior.cpp	class	0x262810	0x8011a498	0x8011a958	1	10	rename	1 needs	camera_behavior_vector.cpp
 Collision.cpp	class		0x8011a958	0x8011b3a8	1	12	rename	1 needs	collision.cpp
-CollisionGeometry.cpp	class	0x263a20	0x8011b3a8	0x8011d718	2	18	join	2 needs	collision_geometry.cpp collision_geometry_parts.cpp
+CollisionGeometry.cpp	class	0x263a20	0x8011b3a8	0x8011d718	1	18	done	1 needs	CollisionGeometry.cpp
 CollisionOctree.cpp	PS2	0x266ee0	0x8011d718	0x80121d98	13	20	join	9 either, 3 needs, 1 refuses	collision_octree_records.cpp collision_octree_might_touch.cpp collision_octree_leaf.cpp collision_octree_touches_ray.cpp collision_octree_load_faces.cpp collision_octree_load_face_lists.cpp ...
-CollisionPart.cpp	class	0x26c780	0x8012223c	0x80122848	4	9	join	4 either	collision_octree_part_info.cpp collision_part_info_new.cpp collision_part_ctor.cpp collision_part_test.cpp
+CollisionPart.cpp	class	0x26c780	0x8012223c	0x80122848	1	9	done	1 either	CollisionPart.cpp
 CollisionSubspace.cpp	class	0x26cd80	0x80122848	0x801229dc	1	2	rename	1 needs	collision_subspace.cpp
 CylinderCollisionPart.cpp	class	0x26cda0	0x801229dc	0x80122b8c	1	8	rename	1 either	cylinder_collision_part.cpp
 SphereCollisionPart.cpp	class	0x26dd20	0x80122b8c	0x80123678	1	22	split first	1 needs	collision_cylinder_damage_bridge.cpp
@@ -136,7 +136,7 @@ Rendering.cpp	class	0x275330	0x80124704	0x80125b3c	1	8	rename	1 needs	debug_line
 Fog.cpp	class	0x275ee0	0x80125b3c	0x8012658c	1	22	rename	1 needs	fog.cpp
 ActorInstanceValues.cpp	class	0x276d50	0x8012658c	0x80126960	1	8	rename	1 needs	actor_instance_values.cpp
 HotPoints.cpp	class	0x297fd0	0x80127114	0x8012757c	1	9	rename	1 needs	hot_points.cpp
-Materials.cpp	read	0x2ba360	0x8012757c	0x80127848	2	6	join	2 needs	material_changes.cpp material_list.cpp
+Materials.cpp	read	0x2ba360	0x8012757c	0x80127848	1	6	done	1 needs	Materials.cpp
 Performance.cpp	PS2	0x2c9250	0x80127848	0x80129bd0	1	21	rename	1 needs	performance.cpp
 AngularPhysics.cpp	class	0x2ccb00	0x80129bd0	0x8012a600	1	7	rename	1 needs	tumbling_physics.cpp
 FloatingPhysics.cpp	class	0x2ce310	0x8012a600	0x8012a6e8	1	3	rename	1 needs	floating_physics.cpp
@@ -156,7 +156,8 @@ ScreenSprite.cpp	class	0x21c740	0x8012f758	0x8013031c	1	15	rename	1 needs	screen
 AnimLink.cpp	class	0x22d470	0x8013031c	0x80130958	1	14	split first	1 needs	random_pick_anim_link.cpp
 BoxCollisionPart.cpp	class	0x262c60	0x80130958	0x80131610	1	9	rename	1 needs	box_collision_part.cpp
 x_math.cpp	PS2	0x1be440	0x80131610	0x80139f10	23	128	split first	18 either, 5 needs	x_bitmap.cpp x_init.cpp x_math.cpp x_memory_heap.cpp allocator_debug_dispatch.cpp x_qsort.cpp ...
-x_stdio.cpp	PS2	0x1c7120	0x8013a098	0x8013ad14	2	31	join	1 needs, 1 either	x_stdio.cpp x_time.cpp
+x_stdio.cpp	PS2	0x1c7120	0x8013a098	0x8013ac50	1	27	done	1 needs	x_stdio.cpp
+x_time.cpp	class		0x8013ac50	0x8013ad14	1	4	done	1 either	x_time.cpp
 AudioInstance.cpp	class	0x3538e0	0x8013b9a8	0x8014358c	1	35	rename	1 needs	AudioInstance.cpp
 FrameTime.cpp	class	0x363180	0x8014358c	0x8014e178	2	89	join	1 either, 1 needs	audio_spu_memory.cpp audio_platform.cpp
 ItemInstancePairManager.cpp	class	0x35bae0	0x80143c74	0x80144098	1	8	rename	1 either	audio_item_instance_pairs.cpp
@@ -167,35 +168,34 @@ JinxedLevel.cpp	PS2	0x144220	0x80156e84	0x801582ec	1	18	rename	1 needs	jinxed_le
 LevelEntryTasks.cpp	class	0x1451a0	0x801582ec	0x80158588	1	7	split first	1 either	level_entry_tasks.cpp
 MascotSavedGame.cpp	PS2	0x145850	0x80158588	0x801591c4	1	22	rename	1 either	mascot_saved_game.cpp
 VexxAllocator.cpp	PS2	0x146870	0x80159658	0x8015971c	1	2	rename	1 either	allocator_factory.cpp
-VexxDeity.cpp	read	0x146fa0	0x80159d08	0x80159e28	2	2	join	2 either	hud_screen_bounds.cpp astani_font_metrics.cpp
+VexxDeity.cpp	read	0x146fa0	0x80159be0	0x80159e28	1	4	done	1 either	VexxDeity.cpp
 AstaniTranslatingText.cpp	class	0x1472d0	0x80159e28	0x8015a148	6	6	join	5 either, 1 refuses	astani_decode_char.cpp astani_text_factory.cpp astani_text_ctor.cpp astani_char_spacing.cpp astani_line_wrap.cpp astani_scroll_offset.cpp
 GameHUD.cpp	PS2	0x1492e0	0x8015a148	0x8015ab44	18	18	join	17 either, 1 needs	astani_glyph_texture.cpp hud_meter_fill.cpp hud_meter_ticks.cpp hud_timer_digits.cpp hud_icon_render.cpp cgamehud_dt.cpp ...
-HealthMeter.cpp	PS2	0x149ed0	0x8015ab70	0x8015c534	13	13	join	8 either, 3 needs, 2 refuses	fn_8015ab70.cpp fn_8015abe8.cpp fn_8015ae28.cpp fn_8015af68.cpp fn_8015b634.cpp fn_8015bc3c.cpp ...
+HealthMeter.cpp	PS2	0x149ed0	0x8015ab70	0x8015c578	1	15	done	1 needs	HealthMeter.cpp
 InventoryCounters.cpp	PS2	0x14b900	0x8015c578	0x8015d0a4	17	17	join	14 either, 2 needs, 1 refuses	fn_8015c578.cpp fn_8015c6a8.cpp fn_8015c890.cpp fn_8015cb8c.cpp fn_8015cd9c.cpp fn_8015cdc4.cpp ...
-LetterBoxBars.cpp	PS2	0x14c5d0	0x8015d128	0x8015d644	8	8	join	7 either, 1 needs	fn_8015d128.cpp fn_8015d264.cpp fn_8015d49c.cpp fn_8015d4c4.cpp fn_8015d4f4.cpp fn_8015d568.cpp ...
-LoadingScreen.cpp	class	0x14cb40	0x8015d670	0x8015ddf8	4	4	join	2 needs, 2 either	fn_8015d670.cpp fn_8015d888.cpp fn_8015dd20.cpp fn_8015ddc8.cpp
-PowerBar.cpp	PS2	0x14d0d0	0x8015ddf8	0x8015ecd8	6	6	join	3 needs, 2 either, 1 refuses	fn_8015ddf8.cpp fn_8015dfd4.cpp fn_8015e43c.cpp fn_8015e98c.cpp fn_8015ec44.cpp fn_8015ec6c.cpp
-ScreenSlash.cpp	class	0x14d9c0	0x8015ee80	0x8015efa4	6	6	join	6 either	fn_8015ee80.cpp fn_8015eeb8.cpp fn_8015eed8.cpp fn_8015eef8.cpp fn_8015ef18.cpp fn_8015ef48.cpp
-AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	6	6	join	4 either, 1 refuses, 1 needs	fn_8015efa4.cpp fn_8015f0bc.cpp fn_8015f238.cpp fn_8015f254.cpp fn_8015f284.cpp fn_8015f2f0.cpp
+LetterBoxBars.cpp	PS2	0x14c5d0	0x8015d128	0x8015d670	1	9	done	1 needs	LetterBoxBars.cpp
+LoadingScreen.cpp	class	0x14cb40	0x8015d670	0x8015ddf8	1	4	done	1 needs	LoadingScreen.cpp
+PowerBar.cpp	PS2	0x14d0d0	0x8015ddf8	0x8015ee80	1	10	done	1 needs	PowerBar.cpp
+ScreenSlash.cpp	class	0x14d9c0	0x8015ee80	0x8015efa4	1	6	done	1 needs	ScreenSlash.cpp
+AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	1	6	done	1 needs	AccentLight.cpp
 GameCauses.cpp	PS2	0x14df40	0x8015f474	0x8015fbb0	14	14	join	14 either	fn_8015f474.cpp conditionistrue_19chitbycreaturecausecfpc6cactorpc6cactorpcv.cpp fn_8015f858.cpp fn_8015f880.cpp fn_8015f8cc.cpp fn_8015f928.cpp ...
-GameConditionals.cpp	read	0x14ec30	0x8015fd14	0x801600e0	3	3	join	2 either, 1 needs	fn_8015fd14.cpp fn_80160020.cpp fn_80160078.cpp
+GameConditionals.cpp	read	0x14ec30	0x8015fd14	0x801600e0	1	3	done	1 needs	GameConditionals.cpp
 GameEvents.cpp	PS2	0x14f210	0x8016043c	0x80163dcc	58	58	join	52 either, 4 needs, 2 refuses	fn_8016043c.cpp fn_8016062c.cpp fn_801607fc.cpp apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp fn_801609dc.cpp fn_80160b68.cpp ...
-GameMaterial.cpp	PS2	0x153b90	0x80163efc	0x80163fac	2	2	join	2 either	fn_80163efc.cpp fn_80163f44.cpp
+GameMaterial.cpp	PS2	0x153b90	0x80163efc	0x80163fac	1	2	done	1 either	GameMaterial.cpp
 PlayerAttack.cpp	PS2	0x157700	0x80164168	0x80167614	27	27	join	20 either, 7 needs	fn_80164168.cpp fn_8016527c.cpp fn_80165618.cpp fn_80165884.cpp fn_80165fb0.cpp fn_80166104.cpp ...
 PlayerObject.cpp	PS2	0x15f560	0x80167840	0x8019961c	555	568	join	389 either, 129 needs, 36 refuses, 1 other compiler	fn_80167840.cpp fn_80167990.cpp setup_13cplayerobjectfv.cpp player_actor_query.cpp player_target_search.cpp player_vtable_dispatch.cpp ...
 PlayerProxy.cpp	PS2	0x1902b0	0x8019a1c0	0x8019a454	9	9	join	9 either	fn_8019a1c0.cpp fn_8019a2a0.cpp fn_8019a2c8.cpp fn_8019a310.cpp fn_8019a358.cpp fn_8019a388.cpp ...
 RecentVictims.cpp	class	0x190520	0x8019a4dc	0x8019a530	1	1	rename	1 either	fn_8019a4dc.cpp
-JinxedMiniGameAI.cpp	PS2	0x194e10	0x8019a564	0x801f08d8	3	16	join	3 needs	fn_8019a564.cpp pad_opponent.cpp minigame_ai.cpp
-VexxAI.cpp	PS2	0x190870	0x8019b670	0x8019bd78	16	16	join	15 either, 1 needs	fn_8019b670.cpp fn_8019b6e4.cpp fn_8019b77c.cpp fn_8019b7d4.cpp fn_8019b83c.cpp fn_8019b8a0.cpp ...
-FallAwayGameReferee.cpp	PS2	0x193250	0x8019c024	0x801f10d4	11	20	join	8 either, 2 needs, 1 refuses	fn_8019c024.cpp fn_8019c2ac.cpp fn_8019c3c8.cpp fn_8019c854.cpp fn_8019c8d4.cpp fn_8019c938.cpp ...
-Referee.cpp	PS2	0x1950a0	0x8019cdcc	0x8019eee0	36	36	join	33 either, 2 needs, 1 refuses	fn_8019cdcc.cpp fn_8019cec0.cpp fn_8019d450.cpp fn_8019d5dc.cpp fn_8019d7f4.cpp fn_8019d8d8.cpp ...
-RingsGameReferee.cpp	PS2	0x197ee0	0x8019ef88	0x801a0528	19	19	join	13 either, 6 needs	fn_8019ef88.cpp fn_8019f194.cpp fn_8019f37c.cpp fn_8019f724.cpp fn_8019f818.cpp fn_8019fa60.cpp ...
-RingPickup.cpp	PS2	0x1973e0	0x801a0528	0x801a0594	2	2	join	2 either	minigame_ring_radius.cpp minigame_ring_active.cpp
+JinxedMiniGameAI.cpp	PS2	0x194e10	0x801f0538	0x801f08d8	1	15	done	1 needs	JinxedMiniGameAI.cpp
+VexxAI.cpp	PS2	0x190870	0x8019a564	0x8019c024	1	31	done	1 needs	VexxAI.cpp
+FallAwayGameReferee.cpp	PS2	0x193250	0x8019c024	0x8019cdcc	1	24	done	1 needs	FallAwayGameReferee.cpp
+Referee.cpp	PS2	0x1950a0	0x8019cdcc	0x8019ef88	1	45	done	1 needs	Referee.cpp
+RingsGameReferee.cpp	PS2	0x197ee0	0x8019ef88	0x801a0618	1	27	done	1 needs	RingsGameReferee.cpp
 TextIterator.cpp	read	0x19c420	0x801a0998	0x801a0c3c	6	6	join	6 either	text_iterator_step.cpp text_iterator_init.cpp text_iterator_parse.cpp text_iterator_token.cpp text_iterator_setup.cpp text_iterator_ctor.cpp
 formulas (name not known)	none		0x801a330c	0x801aa3c0	1	294	done	1 needs	particle_formula_table.cpp
-SkyColorSphere.cpp	class	0x100620	0x801aa780	0x801aa9a8	1	1	rename	1 needs	fn_801aa780.cpp
-StarField.cpp	class	0x100950	0x801aaaa0	0x801aab2c	2	2	join	2 either	fn_801aaaa0.cpp fn_801aaae4.cpp
-Sun.cpp	class	0x100a10	0x801aac70	0x801ab340	7	7	join	5 either, 2 needs	fn_801aac70.cpp fn_801aaf68.cpp fn_801ab1a0.cpp fn_801ab1e8.cpp fn_801ab22c.cpp fn_801ab274.cpp ...
+SkyColorSphere.cpp	class	0x100620	0x801aa6d8	0x801aaa58	1	5	done	1 needs	SkyColorSphere.cpp
+StarField.cpp	class	0x100950	0x801aaa58	0x801aab50	1	4	done	1 either	StarField.cpp
+Sun.cpp	class	0x100a10	0x801aab50	0x801ab340	1	8	done	1 needs	Sun.cpp
 JinxedCamera.cpp	PS2	0x101060	0x801ab340	0x801acd80	1	50	done	1 needs	JinxedCamera.cpp
 JinxedCameraParameters.cpp	class	0x103790	0x801acd80	0x801acdbc	1	1	rename	1 either	fn_801acd80.cpp
 MiniGameCameraBehavior.cpp	class	0x1037c0	0x801acdbc	0x801ae064	3	18	join	12 either, 5 needs, 1 refuses	MiniGameCameraBehavior.cpp fn_801ade40.cpp mini_game_camera_setup.cpp
@@ -234,12 +234,12 @@ WallClimber.cpp	PS2	0x154960	0x801e87e0	0x801e9718	1	10	rename	1 needs	wall_clim
 ClimberProbe.cpp	PS2	0x155b00	0x801e9718	0x801eb928	1	10	rename	1 needs	enemies_wallclimber.cpp
 MascotInventory.cpp	class	0x157630	0x801eb928	0x801eb9d8	1	3	rename	1 needs	mascot_inventory.cpp
 PlayerClimb.cpp	PS2	0x15b390	0x801eb9d8	0x801ef838	5	28	join	5 needs	player_climb_drift.cpp player_climb_hands.cpp player_climb_bar_input.cpp player_climb_update.cpp player_climb.cpp
-FallAwayGameAI.cpp	PS2	0x191af0	0x801efb08	0x801f0538	3	14	join	3 needs	pad_opponent_wait.cpp pad_opponent_init.cpp pad_opponent_modes.cpp
-RingsGameAI.cpp	PS2	0x1977e0	0x801f08d8	0x801f0ed0	1	7	rename	1 needs	minigame_ai_modes.cpp
+FallAwayGameAI.cpp	PS2	0x191af0	0x801ef838	0x801f0538	1	15	done	1 needs	FallAwayGameAI.cpp
+RingsGameAI.cpp	PS2	0x1977e0	0x801f08d8	0x801f10d4	1	17	done	1 needs	RingsGameAI.cpp
 MotionBlurFullscreenEffectPS2.cpp	platform	0x317380	0x801f10d4	0x801f1a6c	1	9	done	1 needs	MotionBlurFullscreenEffectPS2.cpp
 PrismEdgedBlurFullscreenEffectPS2.cpp	platform	0x318370	0x801f1a6c	0x801f259c	1	8	done	1 needs	PrismEdgedBlurFullscreenEffectPS2.cpp
 RadialBlurFullscreenEffectPS2.cpp	platform	0x319380	0x801f259c	0x801f3208	1	8	done	1 needs	RadialBlurFullscreenEffectPS2.cpp
-SnapshotEffectPS2.cpp	platform	0x31ad30	0x801f43f8	0x801f47a8	2	11	join	2 needs	snapshot_filter.cpp snapshot_effect_base.cpp
+SnapshotEffectPS2.cpp	platform	0x31ad30	0x801f43f8	0x801f47a8	1	11	done	1 needs	SnapshotEffectPS2.cpp
 SuckHoleFullscreenEffectPS2.cpp	platform	0x31b7e0	0x801f47a8	0x801f4860	1	4	rename	1 needs	suck_hole_effect.cpp
 WaterWarpFullscreenEffectPS2.cpp	platform	0x31b8c0	0x801f4860	0x801f5930	1	8	rename	1 needs	water_warp.cpp
 PS2Portal.cpp	platform	0x325b40	0x801f6e0c	0x801f787c	1	14	split first	1 needs	portal_renderer.cpp
