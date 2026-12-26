@@ -83,6 +83,7 @@ float x_fmod__Fff(float x, float y) {
     }
     return r;
 }
+extern double lbl_8030AD28;
 extern float lbl_8030AD30;
 
 // 0x801349E8 (360 bytes): x_log__Ff
@@ -324,7 +325,6 @@ float x_pow__Fff(float x, float y) {
     return z;
 }
 extern double fn_80136470(double, int*);
-extern double lbl_8030AD28;
 
 // 0x80135428 (284 bytes): fn_80135428 — double-precision natural logarithm.
 double fn_80135428(double x) {
@@ -1021,4 +1021,9 @@ float x_MinAngleDiff__Fff(float a, float b) {
 void fn_801368C0() {
     fn_8013624C(1, 0xFFFF);
 }
+}
+
+extern "C" {
+double lbl_8030AD28;
+float lbl_8030AD30;
 }

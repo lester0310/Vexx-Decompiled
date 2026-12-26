@@ -40,13 +40,13 @@ char* s_Storage[2] = {0, 0};       // the two buffers
 Statistic StatSMemAvailable = {0.0f, 100000000.0f, -100000000.0f};
 Statistic StatSMemStackUsed = {0.0f, 100000000.0f, -100000000.0f};
 Statistic StatSMemBufferUsed = {0.0f, 100000000.0f, -100000000.0f};
-extern int _s_ActiveSection;
-extern int lbl_802E7928;            // size of each buffer
-extern int s_DesiredStorageSize;            // size wanted from the next toggle on
-extern char* s_Marker[16];
-extern int _s_TopMarker;
-extern char* s_BufferPoint;         // end of the active buffer
-extern char* _s_StackTop;
+int _s_ActiveSection;
+int lbl_802E7928;            // size of each buffer
+int s_DesiredStorageSize;            // size wanted from the next toggle on
+char* s_Marker[16];
+int _s_TopMarker;
+char* s_BufferPoint;         // end of the active buffer
+char* _s_StackTop;
 
 extern "C" {
 void* fn_801386E4(unsigned int size, const char* file, int line);  // operator new[]

@@ -9,7 +9,7 @@ struct ResetQueue {
     ResetFunction* head;
     ResetFunction* tail;
 };
-extern ResetQueue lbl_80320538;
+ResetQueue lbl_80320538;
 
 // 0x80033578: inserts by priority
 // Name from the official library, identified by use; not in the PS2 symbols.

@@ -391,3 +391,10 @@ void __GXInitGX() {
     GXClearGPMetric();
 }
 }
+
+extern "C" {
+volatile u32* __piReg;
+volatile u16* __cpReg;
+volatile u16* __peReg;
+volatile u16* __memReg;
+}

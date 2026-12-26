@@ -14,22 +14,24 @@ extern void* fn_801386E4(void*, void*, void*);
 // 0x801347B0 (40 bytes): x_Init — x_MemoryInit, x_InitSTDIO, x_InitTime.
 extern void x_MemoryInit();
 extern void x_MemoryKill__Fv();
+// The variables of this file; the compiler places them in this order.
 // Free-list heads and end markers: [0] = next, [1] = previous.
-extern void* active_head[2] __asm__("HeapHead");
-extern void* active_tail[2] __asm__("HeapTail");
+extern void* global_head __asm__("_GlobalHead");
+extern int high_mem_head __asm__("lbl_8030AD50");
+extern int low_mem_tail __asm__("lbl_8030AD54");
 extern void* bucket_heads[21][2] __asm__("lbl_8030AD58");
 extern void* bucket_tails[21][2] __asm__("lbl_8030AE00");
-extern void* global_head __asm__("_GlobalHead");
+extern void* active_head[2] __asm__("HeapHead");
+extern void* active_tail[2] __asm__("HeapTail");
+extern int arena_free __asm__("HeapBudget");
+extern int HeapAmount;
+extern int _NumAllocs;
+extern int NumFrees, MinUsefulBlockSize;
+extern int _TinyBlockOverflows, _SmallBlockOverflows, _MediumBlockOverflows, _LargeBlockOverflows;
+extern int init_done __asm__("lbl_8030AEDC");
 extern void* arena_blocks[] __asm__("lbl_802A6694");
 // The Dolphin SDK declares its current heap as volatile (__OSCurrHeap).
 extern volatile int main_heap __asm__("lbl_8031FF80");
-extern int arena_free __asm__("HeapBudget");
-extern int init_done __asm__("lbl_8030AEDC");
-extern int HeapAmount, NumFrees, MinUsefulBlockSize;
-extern int high_mem_head __asm__("lbl_8030AD50");
-extern int low_mem_tail __asm__("lbl_8030AD54");
-extern int _NumAllocs;
-extern int _TinyBlockOverflows, _SmallBlockOverflows, _MediumBlockOverflows, _LargeBlockOverflows;
 extern int lbl_802A667C, lbl_802A6678, lbl_802A6690;
 extern char* arena_high() __asm__("OSGetArenaHi");
 extern char* arena_low() __asm__("OSGetArenaLo");
@@ -344,7 +346,6 @@ void x_DumpHeapInfo__FPCci(const char*, int) {
     PrintLine(file, x_format("Current large  blocks allocated = %ld\n\n", BlocksInUse(largeBlocks)));
     if (file != 0) _STDIO_Close(file);
 }
-extern int HeapAmount;
 
 struct s_mem_block_hdr {
     s_mem_block_hdr* nextFree;
@@ -547,7 +548,6 @@ void fn_801378C4(void* blkVoid) {
     ignore_arena_count__FRCUi(&cnt2);
 }
 extern void* lbl_8030AE00[];
-extern void* lbl_8030AE04[];
 extern const char lbl_80271AC0[];
 
 extern "C" {
@@ -710,7 +710,7 @@ static inline void FindHighAlignedMemory(void** outBlock, unsigned char** outPtr
     void* bestBlock = 0;
     unsigned char* bestPtr = 0;
     for (int i = 20; i > 0; i--) {
-        void* node = lbl_8030AE04[i * 2];
+        void* node = bucket_tails[i][1];
         while (node != &lbl_8030AD58[i * 2]) {
             int bsize = *(int*)((char*)node + 0x14);
             if (bsize - 32 >= alignedSize) {
@@ -1059,3 +1059,22 @@ extern const char lbl_80271BB8[] = "\n\nDone\n";
 extern const char lbl_80271BC0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80271BEC[] = "OS HALTED in DebugHalt()\n";
 }
+
+// The variables of this file
+void* global_head;
+int high_mem_head;
+int low_mem_tail;
+void* bucket_heads[21][2];
+void* bucket_tails[21][2];
+void* active_head[2];
+void* active_tail[2];
+int arena_free;
+int HeapAmount;
+int _NumAllocs;
+int NumFrees;
+int MinUsefulBlockSize;
+int _TinyBlockOverflows;
+int _SmallBlockOverflows;
+int _MediumBlockOverflows;
+int _LargeBlockOverflows;
+int init_done;

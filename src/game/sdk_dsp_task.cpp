@@ -296,3 +296,13 @@ void __DSP_remove_task(DspTask* task) {
 extern "C" {
 char lbl_802A08E0[] = "__DSP_add_task() : Added task    : 0x%08X\n";
 }
+
+extern "C" {
+int lbl_80320370;  // INFERRED: nothing reads it; retail leaves room for it here
+int lbl_80320374;
+DspTask* lbl_80320378;
+DspTask* lbl_8032037C;
+DspTask* lbl_80320380;
+DspTask* lbl_80320384;
+DspTask* lbl_80320388;
+}

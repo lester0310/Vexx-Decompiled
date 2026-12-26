@@ -76,6 +76,7 @@ game/E_SMem.cpp:
 	.text       start:0x8000D6E4 end:0x8000DC6C
 	.rodata     start:0x802587C0 end:0x802588D8
 	.data       start:0x8029CAF8 end:0x8029CB28
+	.bss        start:0x802E7924 end:0x802E797C
 
 game/text_console.cpp:
 	.text       start:0x8000DC6C end:0x8000E384
@@ -223,6 +224,7 @@ game/sdk_dsp_debug.cpp:
 game/sdk_dsp_task.cpp:
 	.text       start:0x80020D44 end:0x800215C8
 	.data       start:0x802A07D0 end:0x802A0910
+	.sbss       start:0x80320370 end:0x8032038C
 
 game/sdk_dvd_fs.cpp:
 	.text       start:0x800215C8 end:0x80021CF4
@@ -273,6 +275,7 @@ game/sdk_gx_init.cpp:
 	.text       start:0x8002708C end:0x8002817C
 	.bss        start:0x80302438 end:0x803029B0
 	.sdata      start:0x8031FF18 end:0x8031FF1C
+	.sbss       start:0x80320470 end:0x80320480
 	.sdata2     start:0x80320888 end:0x803208A8
 
 game/sdk_gx_fifo.cpp:
@@ -384,6 +387,7 @@ game/sdk_os_font.cpp:
 game/sdk_os_interrupt.cpp:
 	.text       start:0x80032A14 end:0x80033280
 	.data       start:0x802A39A8 end:0x802A39D8
+	.sbss       start:0x80320520 end:0x80320538
 
 game/sdk_os_link.cpp:
 	.text       start:0x80033280 end:0x80033298
@@ -395,6 +399,7 @@ game/sdk_os_memory.cpp:
 
 game/sdk_os_reset.cpp:
 	.text       start:0x80033578 end:0x8003395C
+	.sbss       start:0x80320538 end:0x80320540
 
 game/sdk_os_reset_switch.cpp:
 	.text       start:0x8003395C end:0x80033D08
@@ -426,6 +431,7 @@ game/sdk_os_mutex.cpp:
 game/sdk_os_reboot.cpp:
 	.text       start:0x80035694 end:0x800358A0
 	.bss        start:0x803034A0 end:0x803034C0
+	.sbss       start:0x80320570 end:0x8032057C
 
 game/sdk_pad.cpp:
 	.text       start:0x800358A0 end:0x80037494
@@ -1425,6 +1431,7 @@ game/x_bitmap.cpp:
 	.text       start:0x80131610 end:0x801347B0
 	.rodata     start:0x802703D8 end:0x80270FD8
 	.data       start:0x802A6610 end:0x802A6630
+	.bss        start:0x8030AC2C end:0x8030AD24
 
 game/x_init.cpp:
 	.text       start:0x801347B0 end:0x80134800
@@ -1433,10 +1440,12 @@ game/x_math.cpp:
 	.text       start:0x80134800 end:0x801368EC
 	.rodata     start:0x80271090 end:0x802715A8
 	.data       start:0x802A6630 end:0x802A6650
+	.bss        start:0x8030AD28 end:0x8030AD38
 
 game/x_memory_heap.cpp:
 	.text       start:0x801368EC end:0x8013890C
 	.rodata     start:0x802715C8 end:0x80271C08
+	.bss        start:0x8030AD4C end:0x8030AEE0
 
 game/allocator_debug_dispatch.cpp:
 	.text       start:0x8013890C end:0x80138938
@@ -1485,6 +1494,7 @@ game/audio_spu_memory.cpp:
 	.text       start:0x8014358C end:0x80143C74
 	.rodata     start:0x802724A0 end:0x80272700
 	.data       start:0x802A6778 end:0x802A6784
+	.bss        start:0x8030B330 end:0x8030B3CC
 
 game/ItemInstancePairManager.cpp:
 	.text       start:0x80143C74 end:0x80144098

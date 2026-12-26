@@ -26,11 +26,11 @@ extern "C" {
 int lbl_802A6778 = 0;           // set after the first initialisation
 volatile int lbl_802A677C = 0;  // transfers to ARAM in progress
 volatile int lbl_802A6780 = 0;  // transfers from ARAM in progress
-extern int NUM_BLOCKS;           // number of regions
-extern unsigned int lbl_8030B334;  // first free ARAM address
-extern unsigned int lbl_8030B338;  // free ARAM bytes
-extern SPURegion lbl_8030B33C[];
-extern ARQRequest lbl_8030B3AC;
+int NUM_BLOCKS;           // number of regions
+unsigned int lbl_8030B334;  // first free ARAM address
+unsigned int lbl_8030B338;  // free ARAM bytes
+SPURegion lbl_8030B33C[4];
+ARQRequest lbl_8030B3AC;
 
 unsigned int fn_8014EE7C(void* stack, unsigned int entries);  // ARInit
 unsigned int fn_8014EF38();                                   // ARGetBaseAddress

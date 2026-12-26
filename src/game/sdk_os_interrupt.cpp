@@ -9,10 +9,10 @@ extern "C" {
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
 
-extern InterruptHandler* lbl_80320520;          // handler table
-extern volatile u32 lbl_80320524;               // address the last interrupt stopped
-extern volatile s16 lbl_80320528;               // last interrupt
-extern volatile s64 lbl_80320530;               // time of the last interrupt
+InterruptHandler* lbl_80320520;          // handler table
+volatile u32 lbl_80320524;               // address the last interrupt stopped
+volatile s16 lbl_80320528;               // last interrupt
+volatile s64 lbl_80320530;               // time of the last interrupt
 // interrupt masks by priority
 u32 lbl_802A39A8[] = {
     0x00000100, 0x00000040, 0xF8000000, 0x00000200, 0x00000080, 0x00003000,

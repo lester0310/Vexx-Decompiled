@@ -100,11 +100,41 @@ static inline TexelVec operator/(const TexelVec& a, float s) {
 }
 
 extern "C" {
+// The variables of this file; the compiler places them in this order
 extern int lbl_8030AC2C;
 extern int lbl_8030AC30;
 extern int lbl_8030AC34;
 extern int lbl_8030AC38;
 extern int lbl_8030AC3C;
+extern int lbl_8030AC40;
+extern int lbl_8030AC44;
+extern int lbl_8030AC48;
+extern int lbl_8030AC4C;
+extern int lbl_8030AC50;
+extern int lbl_8030AC54;
+extern int lbl_8030AC58;
+extern int lbl_8030AC5C;
+extern int lbl_8030AC60;
+extern unsigned int lbl_8030AC64;
+extern unsigned int lbl_8030AC68;
+extern unsigned int lbl_8030AC6C;
+extern unsigned int lbl_8030AC70;
+extern unsigned int lbl_8030AC74;
+extern unsigned int lbl_8030AC78;
+extern unsigned int lbl_8030AC7C;
+extern unsigned int lbl_8030AC80;
+extern int lbl_8030AC84;
+extern int lbl_8030AC88;
+extern int lbl_8030AC8C;
+extern int lbl_8030AC90;
+extern int lbl_8030AC94;
+extern int lbl_8030AC98;
+extern int lbl_8030AC9C;
+extern int lbl_8030ACA0;
+extern void (*lbl_8030ACA4)();
+extern void (*lbl_8030ACA8)();
+extern void (*lbl_8030ACAC)();
+extern void (*lbl_8030ACB0)();
 
 // 0x80131610 (968 bytes): fn_80131610
 void fn_80131610() {
@@ -273,32 +303,6 @@ extern PixelFormatInfo lbl_8030ACB4;
 extern PixelFormatInfo lbl_8030ACE8;
 extern char* lbl_8030AD1C;
 extern char* lbl_8030AD20;
-extern int lbl_8030AC40;
-extern int lbl_8030AC44;
-extern int lbl_8030AC4C;
-extern int lbl_8030AC50;
-extern int lbl_8030AC58;
-extern int lbl_8030AC5C;
-extern int lbl_8030AC84;
-extern int lbl_8030AC88;
-extern int lbl_8030AC8C;
-extern int lbl_8030AC90;
-extern int lbl_8030AC94;
-extern int lbl_8030AC98;
-extern int lbl_8030AC9C;
-extern int lbl_8030ACA0;
-extern unsigned int lbl_8030AC64;
-extern unsigned int lbl_8030AC68;
-extern unsigned int lbl_8030AC6C;
-extern unsigned int lbl_8030AC70;
-extern unsigned int lbl_8030AC74;
-extern unsigned int lbl_8030AC78;
-extern unsigned int lbl_8030AC7C;
-extern unsigned int lbl_8030AC80;
-extern void (*lbl_8030ACA4)();
-extern void (*lbl_8030ACA8)();
-extern void (*lbl_8030ACAC)();
-extern void (*lbl_8030ACB0)();
 extern void fn_80134234();
 extern void fn_80134254();
 extern void fn_80134278();
@@ -484,7 +488,6 @@ x_color_ret fn_80132AD8(int x, int y, int mip) {
     }
     return c;
 }
-extern int lbl_8030AC48;
 
 static inline int bitmap_stride(char* bmp, int mip) {
     if (*(unsigned char*)(bmp + 0x1f) != 0) {
@@ -623,7 +626,6 @@ extern void mip_read_pixel(MipPixel*, int, int, int, ...) __asm__("fn_80132AD8")
 extern void mip_put_pixel(int, int, const void*, int) __asm__("fn_80132CCC");
 extern void build_mips(PixelBitmap*, int, int, int, unsigned int*) __asm__("BuildMips__8x_bitmapFiiiPUi");
 unsigned int mipTints[] = {0xff000000, 0x22ff0000, 0xcc770000, 0x999900, 0xffff0000, 0xff00, 0xffffff00, 0x7700aa00};
-extern int lbl_8030AC60, lbl_8030AC58;
 }
 
 static inline void ResetBitmap(PixelBitmap* bitmap) {
@@ -1010,8 +1012,6 @@ void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(
     w[3] = 0;
     p[0x1f] = 0;
 }
-extern int lbl_8030AC54;
-extern unsigned char lbl_8030AC63;
 
 // 0x80134234 (32 bytes): fn_80134234
 void fn_80134234() {
@@ -1069,13 +1069,12 @@ void fn_8013433C() {
     unsigned char b = *(unsigned char*)(base + lbl_8030AC34);
     lbl_8030AC3C = (b << 16) | (b << 8) | b;
 }
-extern unsigned short lbl_8030AC4A;
 
-// 0x8013436C (36 bytes): fn_8013436C — array[lbl_8030AC40] = lbl_8030AC4A
+// 0x8013436C (36 bytes): fn_8013436C — array[lbl_8030AC40] = the low half of lbl_8030AC48
 // (halfword store at base+index*2; retail add r9,r9,r9; sthx).
 void fn_8013436C() {
     unsigned int base = lbl_8030AC44;
-    *(unsigned short*)(base + lbl_8030AC40 * 2) = lbl_8030AC4A;
+    *(unsigned short*)(base + lbl_8030AC40 * 2) = (unsigned short)lbl_8030AC48;
 }
 
 // 0x80134390 (36 bytes): fn_80134390 — array[lbl_8030AC40] = lbl_8030AC48
@@ -1141,7 +1140,7 @@ void fn_801344DC() {
 // 0x801344F8 (32 bytes): fn_801344F8
 void fn_801344F8() {
     const char* base = (const char*)(unsigned int)lbl_8030AC5C;
-    *(unsigned char*)(base + lbl_8030AC58) = lbl_8030AC63;
+    *(unsigned char*)(base + lbl_8030AC58) = (unsigned char)lbl_8030AC60;
 }
 
 // 0x80134518 (96 bytes): fn_80134518
@@ -1149,10 +1148,10 @@ void fn_80134518() {
     int state = lbl_8030AC58;
     if ((state & 1) != 0) {
         unsigned char* p = (unsigned char*)lbl_8030AC5C + (state >> 1);
-        *p = (unsigned char)((*p & 0xF0) | (lbl_8030AC63 & 0x0F));
+        *p = (unsigned char)((*p & 0xF0) | ((unsigned char)lbl_8030AC60 & 0x0F));
     } else {
         unsigned char* p = (unsigned char*)lbl_8030AC5C + (state >> 1);
-        *p = (unsigned char)((*p & 0x0F) | ((lbl_8030AC63 & 0x0F) << 4));
+        *p = (unsigned char)((*p & 0x0F) | (((unsigned char)lbl_8030AC60 & 0x0F) << 4));
     }
 }
 
@@ -1246,4 +1245,46 @@ int fn_801346F8(void* self, void* file) {
     }
     return 1;
 }
+}
+
+// The variables of this file
+extern "C" {
+int lbl_8030AC2C;
+int lbl_8030AC30;
+int lbl_8030AC34;
+int lbl_8030AC38;
+int lbl_8030AC3C;
+int lbl_8030AC40;
+int lbl_8030AC44;
+int lbl_8030AC48;
+int lbl_8030AC4C;
+int lbl_8030AC50;
+int lbl_8030AC54;
+int lbl_8030AC58;
+int lbl_8030AC5C;
+int lbl_8030AC60;
+unsigned int lbl_8030AC64;
+unsigned int lbl_8030AC68;
+unsigned int lbl_8030AC6C;
+unsigned int lbl_8030AC70;
+unsigned int lbl_8030AC74;
+unsigned int lbl_8030AC78;
+unsigned int lbl_8030AC7C;
+unsigned int lbl_8030AC80;
+int lbl_8030AC84;
+int lbl_8030AC88;
+int lbl_8030AC8C;
+int lbl_8030AC90;
+int lbl_8030AC94;
+int lbl_8030AC98;
+int lbl_8030AC9C;
+int lbl_8030ACA0;
+void (*lbl_8030ACA4)();
+void (*lbl_8030ACA8)();
+void (*lbl_8030ACAC)();
+void (*lbl_8030ACB0)();
+PixelFormatInfo lbl_8030ACB4;
+PixelFormatInfo lbl_8030ACE8;
+char* lbl_8030AD1C;
+char* lbl_8030AD20;
 }

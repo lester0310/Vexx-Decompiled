@@ -31,9 +31,9 @@ struct Header {
     u32 reserved;
 };
 Header lbl_803034A0;
-extern void* lbl_80320570;
-extern void* lbl_80320574;
-extern volatile int lbl_80320578;
+void* lbl_80320570;
+void* lbl_80320574;
+volatile int lbl_80320578;
 extern u32 resetCode : 0x817FFFFC;
 extern u32 bootMenu : 0x817FFFF8;
 extern void* regionStart : 0x812FDFF0;
