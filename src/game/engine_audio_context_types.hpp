@@ -250,7 +250,6 @@ struct Object3 {
 
 class CPlayerObject {
 public:
-    void SpeedUsedToDetermineWalkingMode();
 };
 
 class SL_3DParms {
@@ -261,7 +260,7 @@ public:
 
 // INFERRED (from here to the first function): a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset
 // of a field, the number of a virtual function or the position of an argument. The types come from how the code uses the values.
-struct Argument0_CPlayerObjectSpeedUsedToDetermineWalkingMode;
+struct CPerformanceView;
 struct Argument1_KillSimpleParticle;
 struct Argument2_KillSimpleParticle;
 struct Argument3_KillSimpleParticle;
@@ -336,9 +335,9 @@ struct ParticleOwner {
     int field508;
 };
 
-struct Argument0_CPlayerObjectSpeedUsedToDetermineWalkingMode {
+struct CPerformanceView {
     char unknown0[124];
-    int field124;
+    int m_abortWith;  // 124
 };
 
 struct Argument0___dt__Q220CNamedItemSearchTree5CNodeFv {

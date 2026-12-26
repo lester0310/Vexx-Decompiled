@@ -67,7 +67,7 @@ public:
     // INFERRED: the names
     int StreamLength() const;
     int StreamOffset() const;
-    int AbortsWith() const __asm__("SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv");  // the retail symbol has a wrong name
+    int AbortsWith() const;
     int IsAtEnd() const {
         int isAtEnd = 0;
         if (m_isPlaying == 0 || StreamOffset() >= StreamLength()) isAtEnd = 1;

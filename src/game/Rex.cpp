@@ -25,7 +25,7 @@ void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7ma
 void DeactivateOverrideBone__6CActorCFi(CActor*, int bone);  // stops the function of the bone. INFERRED
 void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts it. INFERRED
 void TurnTowardsPlayer__9CCreatureFf(CCreature*, float);
-void fn_801CF850(CBossCreature*, int);  // the destructor of CBossCreature
+void __dt__13CBossCreatureFv(CBossCreature*, int);  // the destructor of CBossCreature
 void __dt__9CCreatureFv(CCreature* self);
 }
 
@@ -587,7 +587,7 @@ const CActorModeInfoList* CRex::ModeHierarchy() const {
 extern "C" void __dt__4CRexFv(CRex* self, int flags) {
     SetMethodTable(self, __vt__4CRex);
     __dt__16CInterestManagerFv(&self->m_interest, 2);
-    fn_801CF850(self, flags);
+    __dt__13CBossCreatureFv(self, flags);
 }
 
 // 0x801D9F64 (152 bytes)

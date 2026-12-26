@@ -3007,8 +3007,10 @@ inline void CCreature::SetOriginatingActorId(int id) { m_originatingActorId = id
 
 inline const CActorModeInfo* CSimpleCreature::ModeTable() const { return m_ModeTable; }
 inline const CActorModeInfoList* CSimpleCreature::ModeHierarchy() const { return &m_ModeHierarchy; }
+// Name INFERRED (not recovered): describes what the code does.
 inline CSimpleCreature::CSimpleCreature(const char* name, const char* className, const char* geometryFileName)
     : CCreature(name, className, geometryFileName) {}
+// Name INFERRED (not recovered): describes what the code does.
 inline CSimpleCreature::~CSimpleCreature() {}
 inline CBossCreature::CBossCreature(const char* name, const char* className, const char* geometryFileName)
     : CCreature(name, className, geometryFileName), m_drawsShadow(1) {}

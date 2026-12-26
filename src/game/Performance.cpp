@@ -596,6 +596,7 @@ CPropertyEntry lbl_8030AB48[14] = {
 inline int CPerformance::StreamLength() const { return m_stream->m_data.length(); }
 
 // 0x801299E4 (12 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 inline int CPerformance::StreamOffset() const { return m_stream->m_offset; }
 
 // 0x801299F0 (80 bytes)

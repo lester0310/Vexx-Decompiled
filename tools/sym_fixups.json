@@ -242,16 +242,8 @@
  ],
  "engine_audio_render_context_suite.o": [
   [
-   "sym_CPlayerObject_SpeedUsedToDetermineWalkingMode",
-   "CPlayerObject::SpeedUsedToDetermineWalkingMode"
-  ],
-  [
-   "sym_dt__Q220CNamedItemSearchTree5CNodeFv",
-   "__dt__Q220CNamedItemSearchTree5CNodeFv"
-  ],
-  [
-   "Load3DParmsFromBuffer__10SL_3DParmsPCc",
-   "SL_3DParms::Load3DParmsFromBuffer"
+   "sym_CPerformance_AbortsWith",
+   "AbortsWith__12CPerformanceCFv"
   ],
   [
    "sym_dl__19CGameClassAllocatorPv",
@@ -272,10 +264,6 @@
   [
    "DeleteChildren__10OctreeNode",
    "fn_80247928"
-  ],
-  [
-   "SetupBitmap__8x_bitmapiiiiiiiPviiPvii",
-   "x_bitmap::SetupBitmap"
   ],
   [
    "__dt__Q25x_std64vector_15CMaterialChange_Q25x_std28allocator_15CMaterialChange__Fv",
@@ -520,8 +508,8 @@
    "x_bitmap::SetupBitmap"
   ],
   [
-   "sym_CPlayerObject_SpeedUsedToDetermineWalkingMode",
-   "CPlayerObject::SpeedUsedToDetermineWalkingMode"
+   "sym_CPerformance_AbortsWith",
+   "AbortsWith__12CPerformanceCFv"
   ],
   [
    "sym_dt__Q220CNamedItemSearchTree5CNodeFv",
@@ -4088,10 +4076,6 @@
    "ctor"
   ],
   [
-   "SpeedUsedToDetermineWalkingMode__13CPlayerObjectFv",
-   "CPlayerObject::SpeedUsedToDetermineWalkingMode"
-  ],
-  [
    "GetSnapShot__18CPerformanceStreamR20CPerformanceSnapShotff",
    "GetSnapShot__18CPerformanceStreamFR20CPerformanceSnapShotff"
   ],
@@ -4221,7 +4205,7 @@
   ],
   [
    "StreamOffset__C12CPerformance",
-   "CPortal::GetAttachedActor"
+   "StreamOffset__12CPerformanceCFv"
   ],
   [
    "ReadFlags__18CPerformanceStream",
@@ -4264,6 +4248,10 @@
    "_GLOBAL_.I.lbl_8026F108",
    "fn_80129BA4",
    "ctor"
+  ],
+  [
+   "AbortsWith__C12CPerformance",
+   "AbortsWith__12CPerformanceCFv"
   ]
  ],
  "Effect.o": [
@@ -4533,7 +4521,7 @@
   ],
   [
    "__17CCompiledTextPart",
-   "Initialize__23CCompiledTextFileParserFv"
+   "__ct__17CCompiledTextPartFv"
   ],
   [
    "Next__C17CCompiledTextPart",
@@ -19708,11 +19696,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -20758,11 +20746,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -20928,11 +20916,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -21054,11 +21042,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -21212,11 +21200,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -21470,7 +21458,7 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "_.tmp_0.538",
@@ -21728,11 +21716,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -22034,11 +22022,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -22336,11 +22324,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -22494,7 +22482,7 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ]
  ],
  "ShadowMinion.o": [
@@ -22800,11 +22788,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -22946,11 +22934,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -23290,11 +23278,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -23516,11 +23504,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -23986,11 +23974,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -24060,11 +24048,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -24210,11 +24198,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -24396,11 +24384,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -24438,11 +24426,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -24736,11 +24724,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -25150,11 +25138,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -25340,11 +25328,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -25474,11 +25462,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -26336,11 +26324,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -27433,7 +27421,7 @@
   ],
   [
    "__17CCompiledTextPart",
-   "Initialize__23CCompiledTextFileParserFv"
+   "__ct__17CCompiledTextPartFv"
   ],
   [
    "__9CTextFile",
@@ -37917,11 +37905,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -40424,11 +40412,11 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "Render__13CBossCreature",
@@ -44544,7 +44532,7 @@
   ],
   [
    "__9CCreaturePCcN21",
-   "fn_801C3840"
+   "__ct__9CCreatureFPCcPCcPCc"
   ],
   [
    "_._9CCreature",
@@ -45508,19 +45496,19 @@
   ],
   [
    "__15CSimpleCreaturePCcN21",
-   "fn_801CF7A0"
+   "__ct__15CSimpleCreatureFPCcPCcPCc"
   ],
   [
    "_._15CSimpleCreature",
-   "fn_801CF7DC"
+   "__dt__15CSimpleCreatureFv"
   ],
   [
    "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "__ct__13CBossCreatureFPCcPCcPCc"
   ],
   [
    "_._13CBossCreature",
-   "fn_801CF850"
+   "__dt__13CBossCreatureFv"
   ],
   [
    "fn_801CF880__C9CCreature",
@@ -45553,12 +45541,12 @@
   ],
   [
    "_vt.15CSimpleCreature",
-   "lbl_802C2188",
+   "__vt__15CSimpleCreature",
    "vtable"
   ],
   [
    "_vt.13CBossCreature",
-   "lbl_802C1AE0",
+   "__vt__13CBossCreature",
    "vtable"
   ],
   [

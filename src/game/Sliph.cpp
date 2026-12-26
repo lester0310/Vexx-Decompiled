@@ -154,7 +154,7 @@ extern int lbl_8031ECA8;
 
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
 
-void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
+void __ct__9CCreatureFPCcPCcPCc(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature* self);
 int x_strcmp__FPCcT0(const char*, const char*);
 void BeginDangling__13CPlayerObjectFP6CActori(CActor* player, CActor* from, int);

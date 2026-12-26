@@ -49,7 +49,7 @@ void HandleKnocked__13CPlayerObjectFv(CActor* player);
 void fn_802256C0(CActor**);  // the next actor of the level
 const int& maxInt(const int& a, const int& b) __asm__("fn_80225DFC");
 void destroyPointer(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
-void fn_801CF850(CBossCreature* self, int flags);  // the destructor of CBossCreature
+void __dt__13CBossCreatureFv(CBossCreature* self, int flags);  // the destructor of CBossCreature
 }
 
 namespace Bosses {
@@ -832,7 +832,7 @@ extern "C" void __dt__Q26Bosses5CSumoFv(CSumo* self, int flags) {
     SetMethodTable(self, __vt__Q26Bosses5CSumo);
     destroyPointer(&self->m_playerAngle.m_actor, 2);
     destroyPointer(&self->m_ring, 2);
-    fn_801CF850(self, flags);
+    __dt__13CBossCreatureFv(self, flags);
 }
 
 // 0x801B3564 (124 bytes)
@@ -1273,7 +1273,7 @@ extern "C" void __dt__Q26Bosses6CSumo1Fv(CSumo1* self, int flags) {
     SetMethodTable(self, __vt__Q26Bosses5CSumo);
     destroyPointer(&self->m_playerAngle.m_actor, 2);
     destroyPointer(&self->m_ring, 2);
-    fn_801CF850(self, flags);
+    __dt__13CBossCreatureFv(self, flags);
 }
 
 inline CSumo1::CSumo1(const char* name, const char* className, const char* geometryFileName)
@@ -1575,7 +1575,7 @@ extern "C" void __dt__Q26Bosses6CSumo2Fv(CSumo2* self, int flags) {
     SetMethodTable(self, __vt__Q26Bosses5CSumo);
     destroyPointer(&self->m_playerAngle.m_actor, 2);
     destroyPointer(&self->m_ring, 2);
-    fn_801CF850(self, flags);
+    __dt__13CBossCreatureFv(self, flags);
 }
 
 inline CSumo2::CSumo2(const char* name, const char* className, const char* geometryFileName)

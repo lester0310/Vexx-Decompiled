@@ -780,11 +780,10 @@ void __dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocat
 }
 }
 
-// 0x80249184 (8 bytes): CPlayerObject::SpeedUsedToDetermineWalkingMode
+// 0x80249184 (8 bytes): CPerformance::AbortsWith
 extern "C" {
-int sym_CPlayerObject_SpeedUsedToDetermineWalkingMode(Argument0_CPlayerObjectSpeedUsedToDetermineWalkingMode* argument0) {
-    return argument0->field124;
-}
+// Name INFERRED (not recovered): describes what the code does.
+int AbortsWith__12CPerformanceCFv(const CPerformanceView* self) { return self->m_abortWith; }
 }
 
 extern "C" {

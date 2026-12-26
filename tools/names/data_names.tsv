@@ -903,3 +903,5 @@ address	name	evidence	confidence	date	note
 0x802600F0	m_MemberProperties__28CWidgetSubstitutionLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
 0x80260624	m_MemberProperties__14CTextLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
 0x80260644	m_MemberProperties__28CFollowingParticlesLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
+0x802C1AE0	__vt__13CBossCreature	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802C2188	__vt__15CSimpleCreature	INFERRED	high	2026-12-26	the constructor of the class stores it

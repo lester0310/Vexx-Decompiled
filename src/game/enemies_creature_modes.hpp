@@ -54,7 +54,7 @@ void SetPosition__6CActorFRC7vector3(Creature*, const Vec3&);
 void SetHealth__6CActorFfii(Creature*, int, int, float);
 float YawTo__6CActorCFRC7vector3(const ActorBase*, const Vec3&);
 void SetAlpha__6CActorFf(Creature*, float);
-CreatureTable* fn_801C3840(CreatureTable*, int, int, int);
+CreatureTable* __ct__9CCreatureFPCcPCcPCc(CreatureTable*, int, int, int);
 void __dt__9CCreatureFv(CreatureTable*);
 void Update__9CCreatureFf(Creature*, float);
 int MoveTowardsTarget__9CCreatureFf(Creature*, float);

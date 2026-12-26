@@ -91,7 +91,7 @@ inline int WeaponKind(const Creature* self) { return HolderOf(self)->weapon->kin
 inline double Square(double value) { return value * value; }
 
 inline LookerTable* ConstructLooker(LookerTable* self, int type, int name, int file) {
-    fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
+    __ct__9CCreatureFPCcPCcPCc(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = __vt__6CShark;
     LookAngles lowest(-0.17453292f, -0.61086524f, 0.0f);
     LookAngles highest(0.17453292f, 0.61086524f, 0.0f);

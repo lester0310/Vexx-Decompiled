@@ -107,7 +107,7 @@ matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("fn_80244798");
 void destroyPointer(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void destroyPillars(void*, int) __asm__("fn_80254BBC");
 void destroyWraiths(void*, int) __asm__("fn_80254E9C");
-void fn_801CF850(CBossCreature* self, int flags);  // the destructor of CBossCreature
+void __dt__13CBossCreatureFv(CBossCreature* self, int flags);  // the destructor of CBossCreature
 void __dt__17CBaseShadowWraithFv(CBaseShadowWraith* self, int flags);
 void __dt__9CCreatureFv(CCreature* self, int flags);
 void __dt__6CActorFv(CActor* self, int flags);
@@ -2035,7 +2035,7 @@ extern "C" void __dt__Q26Bosses15CBaseNormalYabuFv(CBaseNormalYabu* self, int fl
     SetMethodTable(self, __vt__Q26Bosses15CBaseNormalYabu);
     destroyWraiths(&self->m_wraiths, 0);
     SetMethodTable(self, __vt__Q26Bosses9CBaseYabu);
-    fn_801CF850(self, flags);
+    __dt__13CBossCreatureFv(self, flags);
 }
 
 // 0x801BD7A8 (148 bytes)
@@ -2368,7 +2368,7 @@ extern "C" void __dt__Q26Bosses12CNormalYabu1Fv(CNormalYabu1* self, int flags) {
     SetMethodTable(self, __vt__Q26Bosses15CBaseNormalYabu);
     destroyWraiths(&self->m_wraiths, 0);
     SetMethodTable(self, __vt__Q26Bosses9CBaseYabu);
-    fn_801CF850(self, flags);
+    __dt__13CBossCreatureFv(self, flags);
 }
 
 // 0x801BE6DC (96 bytes)
@@ -2776,7 +2776,7 @@ extern "C" void __dt__Q26Bosses12CMonsterYabuFv(CMonsterYabu* self, int flags) {
     SetMethodTable(self, __vt__Q26Bosses12CMonsterYabu);
     destroyPointer(&self->m_playerAngle.m_actor, 2);
     SetMethodTable(self, __vt__Q26Bosses9CBaseYabu);
-    fn_801CF850(self, flags);
+    __dt__13CBossCreatureFv(self, flags);
 }
 
 // 0x801BF570 (72 bytes)
@@ -3248,7 +3248,7 @@ extern "C" void __dt__Q26Bosses12CNormalYabu2Fv(CNormalYabu2* self, int flags) {
     SetMethodTable(self, __vt__Q26Bosses15CBaseNormalYabu);
     destroyWraiths(&self->m_wraiths, 0);
     SetMethodTable(self, __vt__Q26Bosses9CBaseYabu);
-    fn_801CF850(self, flags);
+    __dt__13CBossCreatureFv(self, flags);
 }
 
 // 0x801C09A8 (72 bytes)

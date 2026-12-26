@@ -24,7 +24,7 @@ void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, co
 void UseGroundInfo__6CActorFi(CActor*, int);
 void sym_CActor_SetAnimationMultiplier(CActor*, int, float);  // the shared class does not have the first number
 float AnimationMultiplier__6CActorCFv(const CActor*);
-void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
+void __ct__9CCreatureFPCcPCcPCc(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature* self);
 }
 
@@ -300,7 +300,7 @@ inline CBaseShadowWraith::CBaseShadowWraith(const char* name, const char* classN
 
 // 0x801DB47C (132 bytes): the separate copy of the constructor. The compiler of the original also expanded it in both Make functions.
 extern "C" CBaseShadowWraith* __ct__17CBaseShadowWraithFPCcPCcPCc(CBaseShadowWraith* self, const char* name, const char* className, const char* geometryFileName) {
-    fn_801C3840(self, name, className, geometryFileName);
+    __ct__9CCreatureFPCcPCcPCc(self, name, className, geometryFileName);
     SetMethodTable(self, __vt__17CBaseShadowWraith);
     self->m_lastVelocity.Set(0.0f, 0.0f, 0.0f);
     self->m_velocity.Set(0.0f, 0.0f, 0.0f);

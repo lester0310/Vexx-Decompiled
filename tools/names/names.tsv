@@ -5445,7 +5445,6 @@ address	name	evidence	confidence	date	note
 0x801CF660	RampUpMovementMultiplier__9CCreatureFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 42% of 7 constants
 0x801CF750	MakeNextInfrequentUpdateMask__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x801CF768	NumberOfReincarnationsLeft__9CCreatureCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers
-0x801CF80C	__ct__9CCreatureFPCcPCcPCc	PS2	medium	2026-12-25	source name, not read again; the matcher suggested AdvanceStunnedMode__Q26Bosses6CMummyFf
 0x801CF8C8	SetTargets__10CGeneralAiFRC7vector3	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 4 of 4 callers
 0x801CF914	SetTargets__10CGeneralAiFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 14 of 14 callers
 0x801CF960	ResetTargets__10CGeneralAiFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 36 of 37 callers
@@ -7385,3 +7384,11 @@ address	name	evidence	confidence	date	note
 0x8024FC40	__dt__23CVexxCountdownLinkCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
 0x8024FCA4	__dt__29CVexxMessageStateChangedCauseFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
 0x8024FD2C	__dt__31CVexxSpecialCaseLinkConditionalFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class; frees the object when bit 0 of its argument is set
+0x801CF80C	__ct__13CBossCreatureFPCcPCcPCc	PS2	high	2026-12-26	calls the constructor of CCreature and stores the method table that the bosses replace; CBossCreature has the only constructor of this form in the PS2 build next to it
+0x801CF850	__dt__13CBossCreatureFv	PS2	high	2026-12-26	stores the same method table and calls the destructor of CCreature
+0x801C3840	__ct__9CCreatureFPCcPCcPCc	PS2	high	2026-12-26	calls the constructor of CActor, stores the method table of CCreature and counts the creatures
+0x8012E274	__ct__17CCompiledTextPartFv	PS2	high	2026-12-26	constructor in the source, exact; clears the members of the class
+0x801CF7A0	__ct__15CSimpleCreatureFPCcPCcPCc	INFERRED	high	2026-12-26	Make of the class calls it; it calls the constructor of CCreature and stores its own method table
+0x801CF7DC	__dt__15CSimpleCreatureFv	INFERRED	high	2026-12-26	stores the same method table and calls the destructor of CCreature
+0x801299E4	StreamOffset__12CPerformanceCFv	INFERRED	medium	2026-12-26	inline function in the source, exact; reads the place in the stream of the performance. The old name was of CPortal, which has nothing here
+0x80249184	AbortsWith__12CPerformanceCFv	INFERRED	medium	2026-12-26	only the functions of CPerformance call it; reads what the performance does when it is aborted

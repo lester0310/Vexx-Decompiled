@@ -5,7 +5,7 @@
 // the reactions to the player to CActor.
 //
 // Evidence. Names, parameters and order of the virtual functions: slots 98 to 211 of the retail method table (lbl_802C2830) with the
-// symbols of the PS2 build. Offsets: the constructor (fn_801C3840, fn_801C35DC), the destructor and the property tables of
+// symbols of the PS2 build. Offsets: the constructor (__ct__9CCreatureFPCcPCcPCc, fn_801C35DC), the destructor and the property tables of
 // ParseProperty. "property" gives the name in those tables; the word for it is INFERRED from the letters and from the code that
 // uses the field. A member unknownN (N is its byte offset) has no evidence for a name yet.
 #include "game/actor.hpp"

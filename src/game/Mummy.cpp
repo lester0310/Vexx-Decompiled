@@ -40,7 +40,7 @@ void UseGroundInfo__6CActorFi(CActor*, int);
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3* velocity, const vector3& way, float, float, float gravity);  // did it find one?
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
 void fn_80244798(matrix4*, const matrix4*);  // operator*=
-void fn_801CF850(CBossCreature* self);       // the destructor of CBossCreature
+void __dt__13CBossCreatureFv(CBossCreature* self);       // the destructor of CBossCreature
 }
 
 namespace Bosses {
@@ -563,7 +563,7 @@ void CMummy::ExitSlamAttackLand(CActor& actor) {
 // 0x801AFFC8 (48 bytes): the destructor
 extern "C" void __dt__Q26Bosses6CMummyFv(CMummy* self) {
     SetMethodTable(self, __vt__Q26Bosses10CBaseMummy);
-    fn_801CF850(self);
+    __dt__13CBossCreatureFv(self);
 }
 
 // 0x801AFFF8 (104 bytes)
@@ -788,7 +788,7 @@ void CMummyBall::ExitLockedOn(CActor& actor) {
 // 0x801B0880 (48 bytes): the destructor
 extern "C" void __dt__Q26Bosses10CMummyBallFv(CMummyBall* self) {
     SetMethodTable(self, __vt__Q26Bosses10CBaseMummy);
-    fn_801CF850(self);
+    __dt__13CBossCreatureFv(self);
 }
 
 // 0x801B08B0 (104 bytes)
