@@ -67,3 +67,6 @@ A file needs its real class first, so that the compiler makes the table without 
 A file with one table uses `X_table`, a file with several `X_<Class>_table`, without the C of the class name (`GameEvents_HudLinkEvent_table`).
 Checked for all 84: our object is the one that is linked, and its bytes and the places of its relocations are those of retail. `main.dol` is identical.
 The tables that are left need work on the class first, or an exception for a spare copy that the original linker removed (`Mummy`, `Sumo`, `Yabu`; see `2026-12-26-inline-functions-flag.md`).
+
+Then five more: `Hulk`, `Podling`, `Rex` and `Flymbee` (two). Retail keeps their constructors, so an ordinary destructor is enough and nothing is removed. 89 tables in 45 files are linked from our source.
+The rest still needs work: the files with a private struct in place of the class (`Light`, `Prop`, `LoadingScreen`, `StreamingVideoManager` and others) need the class first, and `BoulderDasher`, `Krunk`, `Moddax`, `Puggle` and `Whisper` leave a constructor copy that retail does not have (no approval for these).

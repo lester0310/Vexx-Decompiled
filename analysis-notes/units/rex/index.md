@@ -12,3 +12,4 @@
   - The nine texts that `HandleHey` compares are messages of the level ("Approach: Entered", "getplayer", ...). They are pointers in `.data`.
   - INFERRED from the slots 99 and 115 of the method table: `BounceAndDamagePlayerOnCollision` and `EnterModeAfterCollisionWithPlayer`.
   - The navigation graph still uses plain structs: `nav_types.hpp` does not go together with `actor.hpp` yet.
+- 2026-12-26: the destructor is ordinary C++ and the compiler makes the method table, which is linked from our source (a unit of its own, link order). No exception: retail keeps the constructor. `OwnNode` and `PlayerNode` are functions of the file: as inline methods they leave copies next to the table. All functions, `.text` and `.rodata` exact.

@@ -4,6 +4,7 @@
 // stay literals.
 #include "game/paired_matrix.hpp"
 
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -13,7 +14,6 @@ extern const char lbl_80285440[] = "Filename not saved in release builds.";
 extern const char lbl_80285468[] = "";
 
 extern "C" {
-extern const void* const __vt__4CRex[];  // the method table of CRex
 extern const CActorModeInfo m_ModeTable__4CRex[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern int m_AllCreaturesAreBrainDead__9CCreature;
@@ -24,8 +24,6 @@ void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7ma
 void DeactivateOverrideBone__6CActorCFi(CActor*, int bone);  // stops the function of the bone. INFERRED
 void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts it. INFERRED
 void TurnTowardsPlayer__9CCreatureFf(CCreature*, float);
-void __dt__13CBossCreatureFv(CBossCreature*, int);  // the destructor of CBossCreature
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 // The navigation graph. nav_types.hpp has the real classes; it does not go together with the class of the actors yet.
@@ -53,7 +51,6 @@ void fillWords(int* begin, int* end, const int& value) __asm__("fn_80255410");
 void Initialize__16CInterestManagerFP6CActori7vector2i(CRex::Interest*, CActor*, int, InterestRange, int);
 void Update__16CInterestManagerFf(CRex::Interest*, float);
 void __ct__16CInterestManagerFv(CRex::Interest*);
-void __dt__16CInterestManagerFv(CRex::Interest*, int);
 }
 
 static const char* HEAD_COLLISION_SPHERE = "DeathBounds";
@@ -346,9 +343,11 @@ void CRex::TurnToGrowl(float time) {
     }
 }
 
-inline int CRex::OwnNode() const { return m_ownNode != -1 ? m_ownNode : GetClosest2DNode__8CNavDataCFRC7vector3(m_nav, m_position); }
-inline int CRex::PlayerNode() const {
-    return m_playerNode != -1 ? m_playerNode : GetClosest2DNode__8CNavDataCFRC7vector3(m_nav, Player__6CLevelCFi(m_level, 0)->m_position);
+static inline int OwnNode(const CRex* self) {
+    return self->m_ownNode != -1 ? self->m_ownNode : GetClosest2DNode__8CNavDataCFRC7vector3(self->m_nav, self->m_position);
+}
+static inline int PlayerNode(const CRex* self) {
+    return self->m_playerNode != -1 ? self->m_playerNode : GetClosest2DNode__8CNavDataCFRC7vector3(self->m_nav, Player__6CLevelCFi(self->m_level, 0)->m_position);
 }
 static inline float FlatDistanceSquaredTo(const CActor* actor, const vector3& point) {
     float x = actor->m_position.x - point.x, z = actor->m_position.z - point.z;
@@ -357,7 +356,7 @@ static inline float FlatDistanceSquaredTo(const CActor* actor, const vector3& po
 
 // 0x801D9364 (536 bytes): goes to the node of the player
 void CRex::ApproachPlayer(float time) {
-    m_nextNode = PlayerNode();
+    m_nextNode = PlayerNode(this);
     NavNode* node = CNavData_GetNode(m_nav, m_nextNode);
     float reach = Square(node->m_radius);
     if (FlatDistanceSquaredTo(this, *CNavNode_Position(node)) <= reach) {
@@ -390,7 +389,7 @@ void CRex::ApproachPlayer(float time) {
 // 0x801D957C (328 bytes)
 void CRex::JumpAtPlayer(float time) {
     m_jumpTimer.Advance(time);
-    if (OwnNode() != PlayerNode()) {
+    if (OwnNode(this) != PlayerNode(this)) {
         m_isChasing = 1;
         return;
     }
@@ -417,7 +416,7 @@ void CRex::Navigate() {
     } else {
         ClearPathfindData__8CNavDataFv(m_nav);
         AddGoalNode__8CNavDataFi(m_nav, m_nextNode);
-        DoAStarPathfind__8CNavDataFiP6CActor(m_nav, OwnNode(), this);
+        DoAStarPathfind__8CNavDataFiP6CActor(m_nav, OwnNode(this), this);
         FillPathfindList__8CNavDataFPii(m_nav, m_path, 4);
         m_lastNode = m_nextNode;
     }
@@ -442,7 +441,7 @@ void CRex::Patrol() {
     Player(this);
     if (m_nextNode == -1) {
         m_lastNode = m_nextNode;
-        m_nextNode = OwnNode();
+        m_nextNode = OwnNode(this);
     }
     NavNode* node = CNavData_GetNode(m_nav, m_nextNode);
     TurnToNode(this, node);
@@ -475,8 +474,8 @@ void CRex::ChasePlayer(float time) {
             return;
         }
     }
-    m_nextNode = PlayerNode();
-    if (OwnNode() == m_nextNode) {
+    m_nextNode = PlayerNode(this);
+    if (OwnNode(this) == m_nextNode) {
         if (m_isHeld)
             SetMode(1);
         else
@@ -589,12 +588,8 @@ const CActorModeInfoList* CRex::ModeHierarchy() const {
     return &m_ModeHierarchy__4CRex;
 }
 
-// 0x801D9F14 (80 bytes): the destructor
-extern "C" void __dt__4CRexFv(CRex* self, int flags) {
-    SetMethodTable(self, __vt__4CRex);
-    __dt__16CInterestManagerFv(&self->m_interest, 2);
-    __dt__13CBossCreatureFv(self, flags);
-}
+// 0x801D9F14 (80 bytes)
+CRex::~CRex() {}
 
 // 0x801D9F64 (152 bytes)
 void CRex::Setup() {

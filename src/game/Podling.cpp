@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - Podling: attacks only what it looks at, and evades
 // Range: 0x801D7064 - 0x801D774C (1768 bytes, 22 functions). The file name is from the PS2 build.
 // Built with -mps-float. Owns .rodata 0x80285184-0x802852A4, so the constants must stay literals.
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,12 +11,10 @@ extern const char lbl_802851CC[] = "Filename not saved in release builds.";
 extern const char lbl_802851F4[] = "";
 
 extern "C" {
-extern const void* const __vt__8CPodling[];  // the method table of CPodling
 extern const CActorModeInfo m_ModeTable__8CPodling[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 // At the end of the constants, behind those of the functions
@@ -141,11 +140,8 @@ void CPodling::ExitStunRecover(CActor& actor) {
 // 0x801D73FC (60 bytes)
 CPodling::CPodling(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {}
 
-// 0x801D7438 (48 bytes): the destructor
-extern "C" void __dt__8CPodlingFv(CPodling* self) {
-    SetMethodTable(self, __vt__8CPodling);
-    __dt__9CCreatureFv(self);
-}
+// 0x801D7438 (48 bytes)
+CPodling::~CPodling() {}
 
 // 0x801D7468 (64 bytes)
 int CPodling::ChooseFlankAnimationOverlay() {

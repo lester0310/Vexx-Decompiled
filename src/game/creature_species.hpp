@@ -438,6 +438,7 @@ public:
     virtual int EnterFlankOrNextBestMode();
     virtual int EnterApproachOrNextBestMode();
     virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual int MovesTowardsTargetDuringAttack() const;
     virtual int SetMode(int mode);
     virtual void EnterApproachMode();
     virtual void ExitApproachMode();
@@ -677,7 +678,11 @@ public:
         float m_limit;
         float m_elapsed;
     };
-    struct Interest { int unknown0[23]; };  // CInterestManager
+    struct Interest {  // CInterestManager
+        ~Interest() __asm__("_._16CInterestManager");
+
+        int unknown0[23];
+    };
 
     CRex(const char* name, const char* className, const char* geometryFileName);
     virtual ~CRex();
@@ -716,8 +721,6 @@ public:
 
     static const matrix4* HeadTrackCallBack(const matrix4* m1, const matrix4* m2, const vector3& unused, int bone, void* actor);
     void TurnToGrowl(float time);
-    inline int OwnNode() const;
-    inline int PlayerNode() const;
     void ApproachPlayer(float time);
     void JumpAtPlayer(float time);
     void Navigate();
