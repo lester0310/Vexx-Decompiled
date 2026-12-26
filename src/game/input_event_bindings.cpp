@@ -64,7 +64,7 @@ struct InputState {
     float value;
     InputState() { memset(this, 0, sizeof(*this)); }
 };
-extern "C" float fn_800863AC(int, int);
+extern "C" float JoystickButtonValue__13CInputManagerFiUi(int, int);
 struct PadState {
     int words0[2];
     float axes[4];                  // 8
@@ -82,7 +82,7 @@ struct PadSelector {
     int Pressed() const { return m_joystick__13CInputManager[index].pressed; }
     int Modifiers() const { return m_joystick__13CInputManager[index].modifiers; }
     float Axis(int axis) const { return m_joystick__13CInputManager[index].axes[axis]; }
-    float Pressure(int button) const { return fn_800863AC(index, button); }
+    float Pressure(int button) const { return JoystickButtonValue__13CInputManagerFiUi(index, button); }
 };
 struct InputMap {
     int stopped;                    // 0

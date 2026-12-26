@@ -5,7 +5,7 @@
 
 extern "C" {
 void* Joystick__6CActorFv(CActor*);
-float fn_800863AC(int joystick, int button);
+float JoystickButtonValue__13CInputManagerFiUi(int joystick, int button);
 }
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -44,7 +44,7 @@ inline void CWindShip::Update(float time) {
         active = 1;
     if (active) {
         CJoystick* joystick = static_cast<CJoystick*>(Joystick__6CActorFv(this));
-        float scale = fn_800863AC(joystick->m_number, 128);
+        float scale = JoystickButtonValue__13CInputManagerFiUi(joystick->m_number, 128);
         time *= scale + scale + 1.0f;
     }
     CActor::Update(time);

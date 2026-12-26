@@ -431,13 +431,13 @@ struct PadReader {
 };
 extern "C" {
 extern PadState m_joystick__13CInputManager[4];
-float fn_800863AC(int port, int button);
+float JoystickButtonValue__13CInputManagerFiUi(int port, int button);
 }
 inline int PadReader::Held() const { return m_joystick__13CInputManager[port].held; }
 inline int PadReader::Pressed() const { return m_joystick__13CInputManager[port].pressed; }
 inline int PadReader::Available() const { return m_joystick__13CInputManager[port].available; }
 inline float PadReader::Axis(int axis) const { return m_joystick__13CInputManager[port].axes[axis]; }
-inline float PadReader::Pressure(int button) const { return fn_800863AC(port, button); }
+inline float PadReader::Pressure(int button) const { return JoystickButtonValue__13CInputManagerFiUi(port, button); }
 struct BindingStates : x_std::vector<Item16> {
     BindingState& State(int index) { return reinterpret_cast<BindingState&>(first[index]); }
 };

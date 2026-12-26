@@ -321,7 +321,7 @@ ParticlePlace firstParticle(void*, ...) __asm__("beginParticles");
 ParticlePlace lastParticle(void*, ...) __asm__("endParticles");
 void clearParticles(void*);
 void fn_8023EDA0(void*);
-void fn_8008646C(int player, int motor, float intensity);  // CInputManager::RumblePlay
+void RumblePlay__13CInputManagerFiiff(int player, int motor, float intensity);  // CInputManager::RumblePlay
 float fn_802256B8(const CCollision&);
 float x_frand__Fff(float low, float high);
 extern int lbl_80309C00;
@@ -1767,7 +1767,7 @@ void CActor::ActivateRumble(float strength, float) {
     if (JoystickNumber(this) <= 7) {
         const CGameClock* clock = _g_Game->m_clock;
         if (!IsStopped(clock, JoystickNumber(this)))
-            fn_8008646C(JoystickNumber(this), 0, _g_Game->m_clock->m_seconds * _g_Game->m_clock->m_scale * strength);
+            RumblePlay__13CInputManagerFiiff(JoystickNumber(this), 0, _g_Game->m_clock->m_seconds * _g_Game->m_clock->m_scale * strength);
     }
 }
 

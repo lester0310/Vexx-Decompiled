@@ -365,3 +365,9 @@
 0x800B4008	corrected: the name was at 0x800B3A78, which is readMisc
 0x8013829C	the earlier name __dt__8CPosTypeFv was wrong: the table MemoryHandlers of the PS2 build has x_free at this place
 0x80071920	the C++ spelling is replaced by the mangled name of the PS2 build
+0x800863AC	the PS2 build names the method; the PS2 types of its arguments do not exist here
+0x8008646C	the PS2 build names the method; the PS2 types of its arguments do not exist here
+0x80086518	the PS2 build names the method; the PS2 types of its arguments do not exist here
+0x80086554	the PS2 build names the method; the PS2 types of its arguments do not exist here
+0x80086590	the PS2 build names the method; the PS2 types of its arguments do not exist here
+0x800865CC	the PS2 build names the method; the PS2 types of its arguments do not exist here

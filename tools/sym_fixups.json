@@ -5127,12 +5127,6 @@
    "_._20CSmallBlockAllocator"
   ]
  ],
- "crt_format.o": [
-  [
-   "platform_ctype_offset",
-   "_ctype_[1]"
-  ]
- ],
  "Game.o": [
   [
    "MakeDataFileName__C5CGamePCc",

@@ -89,12 +89,11 @@ struct CGameTextStub;
 extern CGameTextStub* _g_Game;
 extern char* m_EmptyData__Q25x_std6string;
 int lbl_802A4B30 = 0;
-extern unsigned char NormalCharacters[256];
+unsigned char NormalCharacters[255];
 extern const TextEntityEntry SymbolEntities__18_unnamed_Text_cpp_[42];
 extern const char text_802621E4[] __asm__("lbl_802621E4");
 extern const char text_8026277C[] __asm__("lbl_8026277C");
 extern const CProperty m_MemberProperties__17CTextSubstitution[];
-extern char StaticBuffer_512[];
 
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void fn_802314BC(unsigned char*, unsigned char*, const unsigned char*);
@@ -159,7 +158,8 @@ extern "C" {
 
 extern const unsigned int npos__Q25x_std6string;
 extern char lbl_80309C00[];
-extern char StaticBuffer_398[];
+static char StaticBuffer_398[1001];
+static char StaticBuffer_512[1001];
 extern const char emptyText80262148[] __asm__("lbl_80262148");
 extern const char text_8026214C[] __asm__("lbl_8026214C");
 extern const char text_80262184[] __asm__("lbl_80262184");

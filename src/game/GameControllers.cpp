@@ -38,9 +38,9 @@ extern "C" {
 extern JoystickState m_joystick__13CInputManager[];
 extern CGame* _g_Game;
 int Flags__6CLevelCFv(CCamera*);
-void fn_80086518(int number);       // KillRumble
-void fn_80086554(int number);       // PauseRumble
-void fn_80086590(int number);       // ResumeRumble
+void RumbleStop__13CInputManagerFi(int number);       // KillRumble
+void RumblePause__13CInputManagerFi(int number);       // PauseRumble
+void RumbleResume__13CInputManagerFi(int number);       // ResumeRumble
 }
 
 static inline float Clamp(float value, float low, float high) {
@@ -174,21 +174,21 @@ extern "C" {
 void PauseAllRumbles__16CGameControllersFv(CGameControllers*) {
     for (int i = 0; i < CPs2Joystick::kCount; i++)
         if (m_joystick__13CInputManager[i].connected)
-            fn_80086554(i);
+            RumblePause__13CInputManagerFi(i);
 }
 
 // CGameControllers::ResumeAllRumbles
 void ResumeAllRumbles__16CGameControllersFv(CGameControllers*) {
     for (int i = 0; i < CPs2Joystick::kCount; i++)
         if (m_joystick__13CInputManager[i].connected)
-            fn_80086590(i);
+            RumbleResume__13CInputManagerFi(i);
 }
 
 // CGameControllers::KillAllRumbles
 void KillAllRumbles__16CGameControllersFv(CGameControllers*) {
     for (int i = 0; i < CPs2Joystick::kCount; i++)
         if (m_joystick__13CInputManager[i].connected)
-            fn_80086518(i);
+            RumbleStop__13CInputManagerFi(i);
 }
 
 // CGameControllers::FindController: the first controller in use

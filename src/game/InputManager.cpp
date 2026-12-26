@@ -85,7 +85,7 @@ void INPUT_RumbleResume__Fi(short);
 
 void CInputManager_Reset(void);
 void CInputManager_HandleDeviceConnection(int, int);
-void fn_800865CC(InputDeviceConnCallback);
+void SetDeviceConnectionCallback__13CInputManagerFPFii_v(InputDeviceConnCallback);
 void SetUpdateCallback__13CInputManagerFPFv_v(InputUpdateCallback);
 
 void CInputManager_ProcessInputEvents(void) {
@@ -201,7 +201,7 @@ void CInputManager_Reset(void) {
     CInputManager::m_JoystickEmulatedByKeyboardButtonsJustUp = 0;
     CInputManager::m_pKybdHandler = 0;
     SetUpdateCallback__13CInputManagerFPFv_v(0);
-    fn_800865CC(0);
+    SetDeviceConnectionCallback__13CInputManagerFPFii_v(0);
 }
 
 void CInputManager_HandleDeviceConnection(int deviceId, int connected) {
@@ -209,7 +209,8 @@ void CInputManager_HandleDeviceConnection(int deviceId, int connected) {
         CInputManager::m_pDeviceConnectionCallback(deviceId, connected);
 }
 
-float fn_800863AC(int devIdx, unsigned int mask) {
+// Name INFERRED (not recovered): describes what the code does.
+float JoystickButtonValue__13CInputManagerFiUi(int devIdx, unsigned int mask) {
     float val = lbl_80263018;
     if (CInputManager::m_joystick[devIdx].connected != 0) {
         const AnalogMapEntry* map = CInputManager::m_joystick[devIdx].analogMap;
@@ -228,7 +229,8 @@ float fn_800863AC(int devIdx, unsigned int mask) {
     return val;
 }
 
-void fn_8008646C(int devIdx, int motor, float intensity, float duration) {
+// Name INFERRED (not recovered): describes what the code does.
+void RumblePlay__13CInputManagerFiiff(int devIdx, int motor, float intensity, float duration) {
     if ((unsigned int)devIdx <= 3 && (unsigned int)motor <= 1) {
         // Retail checks >= 0.0f || <= 1.0f verbatim.
         if (intensity >= 0.0f || intensity <= 1.0f) {
@@ -239,22 +241,26 @@ void fn_8008646C(int devIdx, int motor, float intensity, float duration) {
     }
 }
 
-void fn_80086518(int devIdx) {
+// Name INFERRED (not recovered): describes what the code does.
+void RumbleStop__13CInputManagerFi(int devIdx) {
     if ((unsigned int)devIdx <= 3)
         INPUT_RumbleStop__Fi(CInputManager::m_joystick[devIdx].deviceNum);
 }
 
-void fn_80086554(int devIdx) {
+// Name INFERRED (not recovered): describes what the code does.
+void RumblePause__13CInputManagerFi(int devIdx) {
     if ((unsigned int)devIdx <= 3)
         INPUT_RumblePause__Fi(CInputManager::m_joystick[devIdx].deviceNum);
 }
 
-void fn_80086590(int devIdx) {
+// Name INFERRED (not recovered): describes what the code does.
+void RumbleResume__13CInputManagerFi(int devIdx) {
     if ((unsigned int)devIdx <= 3)
         INPUT_RumbleResume__Fi(CInputManager::m_joystick[devIdx].deviceNum);
 }
 
-void fn_800865CC(InputDeviceConnCallback cb) {
+// Name INFERRED (not recovered): describes what the code does.
+void SetDeviceConnectionCallback__13CInputManagerFPFii_v(InputDeviceConnCallback cb) {
     CInputManager::m_pDeviceConnectionCallback = cb;
 }
 
