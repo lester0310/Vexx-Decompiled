@@ -1,7 +1,7 @@
 #include "safe_ptr.hpp"
 
 extern "C" {
-extern char lbl_802B51C0;
+extern char __vt__11CBaseVexxAI;
 extern char __vt__13CStateMachine;
 
 void fn_80252660(void *list, unsigned int flags);
@@ -18,7 +18,7 @@ struct AllocData {
 void fn_8019BD78(void *object, unsigned int flags) {
     AllocData alloc;
 
-    *(void **)((char *)object + 0x260) = &lbl_802B51C0;
+    *(void **)((char *)object + 0x260) = &__vt__11CBaseVexxAI;
     void *vector = (char *)object + 0x274;
     fn_80252660((char *)object + 0x2B0, 2);
     ((safe_ptr<CActor> *)((char *)object + 0x2A4))->~safe_ptr();

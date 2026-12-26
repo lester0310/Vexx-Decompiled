@@ -32,7 +32,7 @@ extern "C" {
 float fn_800D55A0(CActor*, const vector3&); // angle to turn to face a point
 void fn_801936B4(CPlayerObject*, int);
 int fn_80198354(CPlayerObject*);
-void Update__Q28MiniGame17CJinxedMiniGameAIFf(CActor*, float);
+void Update__11CBaseVexxAIFf(CActor*, float);
 void fn_802524F0(CTimerList*, const CTimer&);
 CActor* __cl__Ct8safe_ptr1Z6CActor(const ActorRef*);
 }
@@ -94,7 +94,7 @@ static inline radian3& Angles(CActor* actor) {
 extern "C" void fn_8019B070(CPlayerMover* self, float dt) {
     CPlayerObject* player = self->m_player;
     self->SetPosition(PositionOf(player));
-    Update__Q28MiniGame17CJinxedMiniGameAIFf(self, dt);
+    Update__11CBaseVexxAIFf(self, dt);
     if (self->m_timeLimit >= 0.0f && (self->m_time += dt) > self->m_timeLimit) {
         Angles(player).y += fn_800D55A0(player, self->m_lookAt);
         player->SetPosition(vector3(0.0f, PositionOf(player).y, 0.0f));

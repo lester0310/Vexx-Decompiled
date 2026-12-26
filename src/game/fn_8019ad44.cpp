@@ -23,7 +23,7 @@ extern const float lbl_8027D528; // 1e-25f
 extern const float lbl_8027D52C; // 0.95f
 
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
-void Update__Q28MiniGame17CJinxedMiniGameAIFf(void* self, float dt);
+void Update__11CBaseVexxAIFf(void* self, float dt);
 char* __rf__17safe_ptrCFv(void* sp);
 void fn_801936B4(void* actor, int arg);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* actor, int flag);
@@ -43,7 +43,7 @@ void fn_8019AD44(char* self, float dt) {
     } L;
 
     SetPosition__6CActorFRC7vector3(self, (const Vec3*)(*(char**)(self + 0x268) + 0x48));
-    Update__Q28MiniGame17CJinxedMiniGameAIFf(self, dt);
+    Update__11CBaseVexxAIFf(self, dt);
 
     char* owner = *(char**)(self + 0x268);
     const Vec3* tp = GetTargetPos(self);

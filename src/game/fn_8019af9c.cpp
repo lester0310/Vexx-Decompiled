@@ -10,7 +10,7 @@ extern "C" {
 extern float lbl_8027D530;
 extern float lbl_8027D534;
 extern char lbl_802B4B80;
-extern char lbl_802B51C0;
+extern char __vt__11CBaseVexxAI;
 extern char __vt__13CStateMachine;
 
 void __ct__6CActorFv_800BA1C4(void *object);
@@ -35,7 +35,7 @@ void *fn_8019AF9C(void *object) {
     frame.initialValue = 0;
     __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_((char *)object + 0x274, 0, &frame.initialValue, &frame.allocatorStorage);
 
-    *(void **)((char *)object + 0x260) = &lbl_802B51C0;
+    *(void **)((char *)object + 0x260) = &__vt__11CBaseVexxAI;
     float v = lbl_8027D530;
     float w = lbl_8027D534;
     float *fvec = (float *)((char *)object + 0x288);

@@ -25,7 +25,7 @@ Not decided by this test: `VexxDeity`, `RingPickup`, `StarField`, `RenderOptimiz
 
 ## Joined with it
 
-`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) `PlainTextFileParser` (two), `StarField` (four), `SkyColorSphere` (five), `VexxDeity` (four), `Materials` (two), `UncompressedAnimation` (two) `LoadingScreen` (four) `PredefinedLinkCauses` (two) `RingsGameReferee` (27) `Referee` (45), `FallAwayGameReferee` (24) and `RingsGameAI` (two): all exact, no exception.
+`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) `PlainTextFileParser` (two), `StarField` (four), `SkyColorSphere` (five), `VexxDeity` (four), `Materials` (two), `UncompressedAnimation` (two) `LoadingScreen` (four) `PredefinedLinkCauses` (two) `RingsGameReferee` (27) `Referee` (45), `FallAwayGameReferee` (24) `RingsGameAI` (two) and `JinxedMiniGameAI` (two): all exact, no exception.
 
 The three blur effects, six units with 25 functions: all exact, no exception.
 
@@ -43,3 +43,4 @@ The three blur effects, six units with 25 functions: all exact, no exception.
 - `RingPickup`: its functions have no block of their own. They lie between functions of `CRingsGameReferee`, and the static initializer `fn_801A05EC` calls `fn_8019FF84` of that
   class, so the file goes up to 0x801A0618 and has about 25 of our units. Done: `RingsGameReferee.cpp`; the row `RingPickup` is gone from the list.
 - A block without a reader is evidence too: it proves that a file stands there (`StarField`, `UncompressedAnimation`).
+- `VexxAI`: the file goes from `CBaseVexxAI::Update` (0x8019A564) to its static initializer (0x8019BFF8-0x8019C024). All its constants lie behind the header strings at 0x8027D470.

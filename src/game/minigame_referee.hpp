@@ -29,6 +29,9 @@ public:
 class CBaseVexxAI : public CStateMachine {
 public:
     CBaseVexxAI(unsigned int states);
+    virtual void Update(float time);                      // 2
+    virtual int CanCrossNavigationLink(const CNavLink& link, int option) const;  // 29
+    virtual void Begin();                                 // 50
     virtual ~CBaseVexxAI();
 
     // What it does next, and for how long
@@ -50,16 +53,19 @@ public:
 
 namespace MiniGame {
 
+class CMiniGameReferee;
+
 // The player that the computer moves in a mini game
 class CJinxedMiniGameAI : public CBaseVexxAI {
 public:
     CJinxedMiniGameAI(unsigned int states);
-    virtual void Setup();                                 // 49
+    virtual void Setup();                                 // 49: fn_801F068C
     virtual ~CJinxedMiniGameAI();                         // 91
-    virtual int ShouldUpdate() const;                     // 98
+    virtual int ShouldUpdate() const;                     // 98: fn_801F070C
     virtual void Activate() = 0;                          // 99. INFERRED: the name. Called when it gets its player, and at the start
 
-    int fn_801F0538();
+    CMiniGameReferee* GetMiniGameRef() const;
+    int fn_801F0538();                                    // a player who is stunned gets up again
     void fn_801F0798(CActor* attacker);                   // the player was hit
     void fn_801F07E0(CPlayerObject* victim);              // the player hit another one
     void fn_801F0828(CActor* other);                      // the player touched something

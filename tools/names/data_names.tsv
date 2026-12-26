@@ -626,6 +626,7 @@ address	name	evidence	confidence	date	note
 0x802B3E60	__vt__33CLinkEventToApplyJinxAttackDamage	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B4220	__vt__13CPlayerObject	PS2	medium	2026-12-25	read: table with methods of its own class; 94 texts and functions the same, 1 missing, 99 here, 98 there
 0x802B4548	__vt__12CPlayerProxy	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 97 here, 96 there
+0x802B51C0	__vt__11CBaseVexxAI	PS2	high	2026-12-26	read: the constructor and the destructor of CBaseVexxAI store it, and it lies directly before the table of CStateMachine
 0x802B54E0	__vt__Q213CStateMachine6CState	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802B5510	__vt__13CStateMachine	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 98 here, 96 there
 0x802B5E60	__vt__Q28MiniGame20CFallAwayGameReferee	PS2	medium	2026-12-25	read: table with methods of its own class; 96 texts and functions the same, 5 missing, 109 here, 114 there

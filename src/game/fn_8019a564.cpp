@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019a564
 // Address: 0x8019A564 - 0x8019A6A0 (size 0x13C)
-// Symbol: Update__Q28MiniGame17CJinxedMiniGameAIFf (Update__Q28MiniGame17CJinxedMiniGameAIFf)
+// Symbol: Update__11CBaseVexxAIFf (Update__11CBaseVexxAIFf)
 
 extern "C" {
 void Update__6CActorFf(void* self, float dt);
@@ -8,7 +8,7 @@ int AttemptToHandleButtonPress__13CPlayerObjectFi(void* a, void* b);
 void SetState__13CStateMachineFPQ213CStateMachine6CState(void* self, void* arg);
 void fn_80251C3C(void* list);
 
-void Update__Q28MiniGame17CJinxedMiniGameAIFf(void* self, float dt) {
+void Update__11CBaseVexxAIFf(void* self, float dt) {
     char* p = static_cast<char*>(self);
 
     Update__6CActorFf(self, dt);

@@ -2,22 +2,13 @@
 // Range: 0x8019CDCC - 0x8019EF88 (8636 bytes, 45 functions). The file name is from the PS2 build (names of static variables).
 // Built with -mps-float. Owns .rodata 0x8027D6B8-0x8027D948 and .data 0x802A7B40-0x802A7B68, so the constants must stay literals.
 #include "game/player.hpp"
-#include "game/minigame_referee.hpp"
+#include "game/state_machine.hpp"
 
 struct CProperty {
     const char* name;
     int kind;
     int offset;
     const float* scale;
-};
-
-// One state of a state machine: CStateMachine::CState
-class CState {
-public:
-    virtual ~CState();
-    virtual void Setup(CStateMachine* machine);
-    virtual CState* Update(float time, CStateMachine* machine);  // the next state, or 0
-    virtual void Exit(CStateMachine* machine);
 };
 
 // All actors of a level

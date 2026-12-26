@@ -5210,13 +5210,9 @@ game/FallAwayGameAI.cpp:
 	.text       start:0x801EF838 end:0x801F0538
 	.rodata     start:0x80287928 end:0x80287A04
 
-game/pad_opponent.cpp:
-	.text       start:0x801F0538 end:0x801F06C4
-	.rodata     start:0x80287A74 end:0x80287A7C
-
-game/minigame_ai.cpp:
-	.text       start:0x801F06C4 end:0x801F08D8
-	.rodata     start:0x80287AA8 end:0x80287AAC
+game/JinxedMiniGameAI.cpp:
+	.text       start:0x801F0538 end:0x801F08D8
+	.rodata     start:0x80287A04 end:0x80287AAC
 
 game/RingsGameAI.cpp:
 	.text       start:0x801F08D8 end:0x801F10D4

@@ -186,8 +186,8 @@ PlayerAttack.cpp	PS2	0x157700	0x80164168	0x80167614	27	27	join	20 either, 7 need
 PlayerObject.cpp	PS2	0x15f560	0x80167840	0x8019961c	555	568	join	389 either, 129 needs, 36 refuses, 1 other compiler	fn_80167840.cpp fn_80167990.cpp setup_13cplayerobjectfv.cpp player_actor_query.cpp player_target_search.cpp player_vtable_dispatch.cpp ...
 PlayerProxy.cpp	PS2	0x1902b0	0x8019a1c0	0x8019a454	9	9	join	9 either	fn_8019a1c0.cpp fn_8019a2a0.cpp fn_8019a2c8.cpp fn_8019a310.cpp fn_8019a358.cpp fn_8019a388.cpp ...
 RecentVictims.cpp	class	0x190520	0x8019a4dc	0x8019a530	1	1	rename	1 either	fn_8019a4dc.cpp
-JinxedMiniGameAI.cpp	PS2	0x194e10	0x8019a564	0x801f08d8	3	16	join	3 needs	fn_8019a564.cpp pad_opponent.cpp minigame_ai.cpp
-VexxAI.cpp	PS2	0x190870	0x8019b670	0x8019bd78	16	16	join	15 either, 1 needs	fn_8019b670.cpp fn_8019b6e4.cpp fn_8019b77c.cpp fn_8019b7d4.cpp fn_8019b83c.cpp fn_8019b8a0.cpp ...
+JinxedMiniGameAI.cpp	PS2	0x194e10	0x801f0538	0x801f08d8	1	15	done	1 needs	JinxedMiniGameAI.cpp
+VexxAI.cpp	PS2	0x190870	0x8019a564	0x8019c024	31	31	join	15 either, 1 needs	fn_8019a564.cpp fn_8019a6a0.cpp fn_8019a790.cpp fn_8019aa64.cpp fn_8019ac68.cpp fn_8019ad44.cpp fn_8019af9c.cpp fn_8019b070.cpp fn_8019b570.cpp fn_8019b648.cpp fn_8019b670.cpp fn_8019b6e4.cpp fn_8019b77c.cpp fn_8019b7d4.cpp fn_8019b83c.cpp fn_8019b8a0.cpp fn_8019b91c.cpp fn_8019b950.cpp fn_8019b958.cpp fn_8019b9f0.cpp fn_8019ba54.cpp fn_8019bb04.cpp fn_8019bbc0.cpp fn_8019bbc8.cpp fn_8019bc60.cpp fn_8019bce4.cpp fn_8019bd78.cpp fn_8019be10.cpp fn_8019beb8.cpp fn_8019bf50.cpp fn_8019bff8.cpp
 FallAwayGameReferee.cpp	PS2	0x193250	0x8019c024	0x8019cdcc	1	24	done	1 needs	FallAwayGameReferee.cpp
 Referee.cpp	PS2	0x1950a0	0x8019cdcc	0x8019ef88	1	45	done	1 needs	Referee.cpp
 RingsGameReferee.cpp	PS2	0x197ee0	0x8019ef88	0x801a0618	1	27	done	1 needs	RingsGameReferee.cpp
