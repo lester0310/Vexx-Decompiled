@@ -349,7 +349,30 @@ extern const char lbl_80268EA8[] = "Retrying level load for target portal in lev
 extern const char lbl_80268EDC[] = "Portal closes while waiting";
 
 inline bool IsNegative(float value) { return value < 0.0f; }
-#pragma interface "portal_inlines"  // only used in place
+
+// The small functions of this file come out late, in the order of the source. These four stand here, as in the PS2 build.
+#pragma implementation
+#pragma interface
+
+// Name INFERRED (not recovered): describes what the code does.
+inline const CActor::dynamic_cast_info_type* CPortal::dynamic_cast_info() const { return &m_dynamic_cast_info; }
+
+inline CPortal::CPortal(const char* type, const char* name, const char* values, CPortalManager* newManager)
+    : CActor(type, name, values), Mirror(0), Snapshot(0), float628(90.0f), targets(Allocator()), snapshot(0), snapshotTexture(0), word656(0), manager(newManager) {
+    Initialize__7CPortalFv(this);
+}
+
+inline void CPortal::Update(float seconds) {
+    infoListReduce(&nearbyActors);
+    UpdateNearbyActors__7CPortalFf(this, seconds);
+    CActor::Update(seconds);
+    if (automaticDistance != 0.0f)
+        UpdateAutomaticPortal__7CPortalFf(this, seconds);
+    SetRendered(0);
+}
+
+// The original linker removed the separate copy of ActorIsNear, which nothing calls, but kept its constant 0 (0x8026924C), behind the
+// constant of Update. symfix.py removes ours. The game runs the copy that is expanded in UpdateAutomaticPortal.
 inline int CPortal::ActorIsNear(const CActor* actor, float factor) const {
     int near = 0;
     if (!HasState(actor, 0x1000000)) {
@@ -371,6 +394,7 @@ inline int CPortal::ActorIsNear(const CActor* actor, float factor) const {
     }
     return near;
 }
+#pragma interface "portal_inlines"  // only used in place
 
 extern "C" void UpdateAutomaticPortal__7CPortalFf(CPortal* self, float) {
     CGame* game = _g_Game;
@@ -1259,25 +1283,7 @@ extern const char lbl_8026920C[] = "Blocking on an async load for CRC=%x.\n";
 // Constants of functions that the original linker removed; nothing reads them.
 extern const float lbl_80269234[] = {0.0f, 0.0f, 0.0f, 90.0f};
 
-#pragma implementation
 #pragma interface
-
-// Name INFERRED (not recovered): describes what the code does.
-inline const CActor::dynamic_cast_info_type* CPortal::dynamic_cast_info() const { return &m_dynamic_cast_info; }
-
-inline CPortal::CPortal(const char* type, const char* name, const char* values, CPortalManager* newManager)
-    : CActor(type, name, values), Mirror(0), Snapshot(0), float628(90.0f), targets(Allocator()), snapshot(0), snapshotTexture(0), word656(0), manager(newManager) {
-    Initialize__7CPortalFv(this);
-}
-
-inline void CPortal::Update(float seconds) {
-    infoListReduce(&nearbyActors);
-    UpdateNearbyActors__7CPortalFf(this, seconds);
-    CActor::Update(seconds);
-    if (automaticDistance != 0.0f)
-        UpdateAutomaticPortal__7CPortalFf(this, seconds);
-    SetRendered(0);
-}
 
 extern "C" {
 

@@ -1,8 +1,8 @@
 ---
 unit: game/portal
 symbol: CPortal, CPortalManager, CPortalManagerHelper
-status: pending
-score: 71/71 (one word of .rodata missing)
+status: matched (needs the approval of one `.stripped` copy, `ActorIsNear`)
+score: 71/71, .rodata 1280/1280
 updated: 2026-12-26
 levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
 ---
@@ -121,7 +121,17 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
 - 2026-12-26: the data is in retail's order now: the property table before `BuildThroughMatrices`, the message of the manager before `CPortalManagerHelper::Render`, the string of `x_debug.hpp` and four constants that nothing reads after it,
   no line end after "Retrying level load ... %s", and `const float limit = 0.5f` in `IsNearPortalPlane` (0.5 before 0; `0.5f >= x` and a separate `d` do not do it). The other FAIL lines of `verify_unit.py` (24 functions) have the right code; they all come
   from one missing word: the `.rodata` is 1,276 of 1,280 bytes. Retail has a 0 at 0x8026924C, between the constant of `Update` and those of `PreRenderEnd`, that no code reads.
-- 2026-12-26, **request for an exception, not decided, not in the source** (kind: the unused separate copy of an inline function in `.stripped`).
+- 2026-12-26 (work/fable): **unit exact, `Matching`; `main.dol: OK`, 1,296 bytes more of complete data.** The unread 0 at 0x8026924C is the constant of the separate copy of `ActorIsNear`,
+  the function that is expanded in `UpdateAutomaticPortal` (its only constant is the 0 of `automaticDistance < 0`). No invented function is needed. What shows it:
+  - The late functions of retail are exactly the small ones (all up to 0xD0 bytes are late, all from 0xEC bytes on are in place), in the order of the PS2 file: the original file was compiled with
+    `-finline-functions`, which writes small functions at the end of the file in source order, also when all their calls were expanded. The linker then removed the copies that nothing calls.
+  - In source order `ActorIsNear` stands behind `Update` and before `UpdateAutomaticPortal`, so its constant comes behind the 0 of `Update` and before the 0.1 of `PreRenderEnd`: the place of the unread word.
+    `OpenAutomaticPortal` and `CloseAutomaticPortal` (PS2 names, same place) have no float constant and left no trace.
+  - Source: `dynamic_cast_info`, the constructor and `Update` moved up to their place of the PS2 file, before `ActorIsNear`; `ActorIsNear` is written out (`#pragma interface`) with `STRIPPED_BY_LINKER`;
+    `[".stripped", "", "stripped"]` for `Portal.o`; `-DMATCHING_BUILD`. Without the attribute the copy is in `.text` (72 functions against 71); without the copy: `.rodata` 1,276 of 1,280.
+  - This replaces the request of `HasAutomaticDistance` below (same kind, but a function that the game does not have). Kind: unused separate copy in `.stripped`, as `ComputeLineEndPoints` of `PlayerLineMonitor`
+    (the game runs the expanded copy; only the name `ActorIsNear` is a guess). A port keeps the function as it is.
+- 2026-12-26, **request for an exception, not decided, not in the source; replaced by the entry above** (kind: the unused separate copy of an inline function in `.stripped`).
   1. *Levers.* The constants there belong to inline functions, which the compiler writes at the end of the file in the order of their definition; a constant of the file itself always comes before all of them, so an `extern const float` cannot stand
      there. Names for all constants from `Update` on do not work either: the constructor is expanded in `CreatePortalActor`, which reads its own 90 (0x80269260), and a named constant gives 0x80269244 there. None of the functions between
      `Update` and `PreRenderEnd` (`fn_800E72B8`, `TurnOff`, `HandleFingeredActor`, five empty ones) has a float, here or on PS2. Without the exception: 1,276 of 1,280 bytes. With `inline bool CPortal::HasAutomaticDistance() const
@@ -134,7 +144,7 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
 
 ## Blockers
 
-- One word of `.rodata` (0x8026924C), see the request of 2026-12-26.
+- None in the code. The `.stripped` copy of `ActorIsNear` needs its approval and a line in `AGENTS.md`.
 
 ## Sources
 

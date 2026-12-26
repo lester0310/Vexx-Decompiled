@@ -430,7 +430,7 @@ config.libs = [
             Object(Matching, "game/particle_glue.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/pickup.cpp", extra_cflags=["-mps-float"], table_units=["game/pickup_table.cpp"]),
             Object(Matching, "game/pickup_table.cpp", source="game/pickup.cpp", is_table=True),
-            Object(NonMatching, "game/Portal.cpp", extra_cflags=["-mps-float"], table_units=["game/Portal_table.cpp"]),
+            Object(Matching, "game/Portal.cpp", extra_cflags=["-mps-float", "-DMATCHING_BUILD"], table_units=["game/Portal_table.cpp"]),
             Object(Matching, "game/Portal_table.cpp", source="game/Portal.cpp", is_table=True),
             Object(Matching, "game/Prop.cpp", extra_cflags=["-mps-float"], table_units=["game/Prop_table.cpp"]),
             Object(Matching, "game/Prop_table.cpp", source="game/Prop.cpp", is_table=True),

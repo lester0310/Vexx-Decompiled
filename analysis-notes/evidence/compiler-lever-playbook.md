@@ -2680,3 +2680,12 @@ A store to a `const` member and a load of a constant carry the "unchanging" flag
 These are the `static const` locals `_half` and `_three` of the inline `sqrtf` and `sqrt` of the C library's math.h. GC/1.2.5n writes the static constants of an
 `extern inline` function into each file that includes it, also when nothing calls it. Include `game/sdk_math.hpp` first. Six files use it (`sdk_gx_light`, `sdk_gx_pixel`,
 `sdk_mtx`, `sdk_mtx44`, `sdk_axfx_reverb`, `sdk_thp_dec`).
+
+## An unread constant between the constants of late functions: find the real function first (`Portal`, 2026-12-26)
+
+| Symptom | Lever | Evidence |
+| --- | --- | --- |
+| One unread word between the constants of two late (small) functions, and no function of the PS2 build fits | Look for a helper that is **expanded in place** in a large function and stands between the two in source order. Its separate copy was written late and removed by the linker. Count its constants: they must be the unread words, in order. Put the definitions in source (PS2) order and give that helper the `.stripped` form | `ActorIsNear`: one constant 0, behind `Update`; `Portal` 71/71 and `.rodata` 1280/1280 |
+
+How to see that a file was compiled with `-finline-functions`: sort its functions by size. If all below a size (about 0xD0 to 0xEC bytes) are late and all above are in place, the late ones are not
+`inline` in the original; every small function of the file has a late copy, also those whose calls were all expanded. An invented function is then never needed for an unread constant.

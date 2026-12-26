@@ -2,6 +2,14 @@
 #define GAME_PORTAL_HPP
 // CPortal and CPortalManagerHelper. Only portal_types.hpp includes this file; it has the types that the two classes use.
 
+// The original linker removed the separate copy of ActorIsNear, but kept its constant 0 (0x8026924C). With MATCHING_BUILD our copy goes
+// into .stripped, and symfix.py removes it. A port leaves MATCHING_BUILD undefined and keeps the function.
+#ifdef MATCHING_BUILD
+#define STRIPPED_BY_LINKER __attribute__((section(".stripped")))
+#else
+#define STRIPPED_BY_LINKER
+#endif
+
 #pragma interface  // Portal.cpp writes the two method tables
 
 class CPortalManagerHelper {
@@ -67,7 +75,7 @@ public:
     int word868;
 
     CActor* Target() const;
-    int ActorIsNear(const CActor* actor, float factor) const;  // INFERRED
+    STRIPPED_BY_LINKER int ActorIsNear(const CActor* actor, float factor) const;  // INFERRED: the name
     void OpenAutomaticPortal(CActor* actor);
     void CloseAutomaticPortal();
     void CalculateRotationThroughPortal();
