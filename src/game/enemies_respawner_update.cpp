@@ -1,19 +1,13 @@
 // Vexx (GJXP51) - Attachment; respawner: brings an actor back out of sight of the camera
-// Range: 0x801E4174 - 0x801E4414 (672 bytes, 4 functions)
+// Range: 0x801E41A0 - 0x801E4414 (628 bytes, 3 functions)
 // Built with -mps-float. Owns .rodata 0x8028690C-0x80286910, so the constants must stay literals.
 #include "game/creature_respawner.hpp"
 
 extern "C" {
 extern const void* const __vt__11CAttachment[];  // the method table of CAttachment
-void fn_801E3794(int initialize, unsigned short priority);
 void __ct__6CActorFPCcPCcPCc_800BA2D4(CActor* self, const char* name, const char* className, const char* geometryFileName);
 void GetHotPoint__6CActorCFiR7matrix4(CActor*, int, matrix4&);
 void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
-
-// 0x801E4174 (44 bytes)
-void fn_801E4174() {
-    fn_801E3794(1, 0xFFFF);
-}
 }
 
 // 0x801E41A0 (128 bytes)

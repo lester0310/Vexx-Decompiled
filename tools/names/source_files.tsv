@@ -199,14 +199,14 @@ MiniGameCameraBehavior.cpp	class	0x1037c0	0x801acdbc	0x801ae064	3	18	join	12 eit
 Mummy.cpp	class	0x1050a0	0x801ae064	0x801b0c40	83	83	join	73 either, 6 needs, 4 refuses	fn_801ae064.cpp fn_801ae1b0.cpp fn_801ae2c0.cpp fn_801ae42c.cpp fn_801ae520.cpp fn_801ae710.cpp ...
 Sumo.cpp	PS2	0x107c80	0x801b0c6c	0x801b5d30	179	179	join	160 either, 13 needs, 6 refuses	fn_801b0c6c.cpp fn_801b0d64.cpp fn_801b0edc.cpp fn_801b118c.cpp fn_801b128c.cpp fn_801b13b0.cpp ...
 Yabu.cpp	PS2	0x10c330	0x801b5d88	0x801c11b0	112	365	join	74 either, 23 needs, 15 refuses	fn_801b5d88.cpp fn_801b5fe0.cpp fn_801b60e4.cpp fn_801b6234.cpp fn_801b630c.cpp fn_801b63fc.cpp ...
-BlastBug.cpp	PS2	0x117330	0x801c11b0	0x801c27c8	6	26	join	6 needs	enemies_electricute_update.cpp enemies_electricute_join.cpp enemies_electricute_discharge.cpp enemies_electricute_attack.cpp enemies_electricute_constants.cpp enemies_electricute_modes.cpp
-BoulderDasher.cpp	class	0x118b90	0x801c27c8	0x801c3410	3	43	join	3 needs	enemies_leaper_modes.cpp enemies_leaper_update.cpp enemies_creature_attack_time.cpp
+BlastBug.cpp	PS2	0x117330	0x801c11b0	0x801c27f4	6	27	join	6 needs	enemies_electricute_update.cpp enemies_electricute_join.cpp enemies_electricute_discharge.cpp enemies_electricute_attack.cpp enemies_electricute_constants.cpp enemies_electricute_modes.cpp
+BoulderDasher.cpp	class	0x118b90	0x801c27f4	0x801c3410	1	42	done	1 needs	BoulderDasher.cpp
 Creature.cpp	PS2	0x119820	0x801c3410	0x801cf960	13	253	join	11 needs, 1 refuses, 1 either	enemies_creature_mode_speeds.cpp enemies_creature_mode_times.cpp enemies_creature_update.cpp enemies_creature_mode_choice.cpp enemies_creature_turning.cpp enemies_creature_movement.cpp ...
 CreatureAnimationOverlays.cpp	class	0x125d30	0x801cf960	0x801cfdd4	1	8	split first	1 needs	enemies_projectile_throw.cpp
-Flemblossom2.cpp	class	0x125ed0	0x801cfdd4	0x801d05e8	4	21	join	4 needs	enemies_facing_attack.cpp enemies_straight_projectile.cpp enemies_projectile_step.cpp enemies_facing_modes.cpp
-Flopper.cpp	class	0x126a10	0x801d05e8	0x801d1b88	3	52	join	3 needs	enemies_flying_modes.cpp enemies_jumper_attack.cpp enemies_jumper_modes.cpp
-Flymbee.cpp	PS2	0x127e20	0x801d1b88	0x801d325c	3	40	join	3 needs	enemies_cflymbee_approach.cpp enemies_carrier_flight.cpp enemies_cflymbee_modes.cpp
-GeneralAi.cpp	read	0x1294d0	0x801d325c	0x801d3f34	2	8	join	2 needs	enemies_player_angle.cpp enemies_goobeast_head.cpp
+Flemblossom2.cpp	class	0x125ed0	0x801cfdd4	0x801d0618	4	22	join	4 needs	enemies_facing_attack.cpp enemies_straight_projectile.cpp enemies_projectile_step.cpp enemies_facing_modes.cpp
+Flopper.cpp	class	0x126a10	0x801d0618	0x801d1b88	1	51	done	1 needs	Flopper.cpp
+Flymbee.cpp	PS2	0x127e20	0x801d1b88	0x801d3288	1	41	done	1 needs	Flymbee.cpp
+GeneralAi.cpp	read	0x1294d0	0x801d3288	0x801d3f34	2	7	join	2 needs	enemies_player_angle.cpp enemies_goobeast_head.cpp
 MiniGooBeast.cpp	class	0x129c50	0x801d40bc	0x801d4a14	3	23	join	3 needs	enemies_goobeast_update.cpp enemies_goobeast_create.cpp enemies_minigoobeast.cpp
 HobbleTrod.cpp	PS2	0x12b2c0	0x801d4a14	0x801d59ec	5	19	join	5 needs	enemies_clinger_update.cpp enemies_clinger_modes.cpp enemies_clinger_limits.cpp enemies_clinger_create.cpp enemies_chobbletrod.cpp
 Hulk.cpp	class	0x12c280	0x801d59ec	0x801d603c	1	15	done	1 needs	Hulk.cpp
@@ -219,10 +219,10 @@ ShadowMinion.cpp	class	0x1331d0	0x801dc458	0x801dd5fc	3	55	join	3 needs	enemies_
 Shark.cpp	class	0x1341f0	0x801dd5fc	0x801de720	3	17	join	3 needs	enemies_looker_create.cpp enemies_looker_head.cpp enemies_looker_modes.cpp
 Sliph.cpp	PS2	0x135580	0x801de720	0x801e0944	1	93	done	1 needs	Sliph.cpp
 Snuffle.cpp	class	0x1378b0	0x801e0944	0x801e10d0	1	21	done	1 needs	Snuffle.cpp
-TikTok.cpp	class	0x138100	0x801e10d0	0x801e17c4	3	23	join	3 needs	enemies_ctiktok_update.cpp enemies_ctiktok_contact.cpp enemies_ctiktok_modes.cpp
-Ghost.cpp	class	0x138830	0x801e17c4	0x801e31ec	5	52	join	5 needs	enemies_cghost_reappear.cpp enemies_cghost_fade_away.cpp enemies_lunge_target.cpp enemies_lunger_modes.cpp enemies_cghost_modes.cpp
-YabuGuard.cpp	PS2	0x13a140	0x801e31ec	0x801e4174	3	41	join	3 needs	enemies_flink_update.cpp enemies_cyabuguard_attack.cpp enemies_flink_modes.cpp
-Attachment.cpp	class	0x13cee0	0x801e4174	0x801e4414	1	4	rename	1 needs	enemies_respawner_update.cpp
+TikTok.cpp	class	0x138100	0x801e10d0	0x801e17c4	1	23	done	1 needs	TikTok.cpp
+Ghost.cpp	class	0x138830	0x801e17c4	0x801e3218	5	53	join	5 needs	enemies_cghost_reappear.cpp enemies_cghost_fade_away.cpp enemies_lunge_target.cpp enemies_lunger_modes.cpp enemies_cghost_modes.cpp
+YabuGuard.cpp	PS2	0x13a140	0x801e3218	0x801e41a0	1	41	done	1 needs	YabuGuard.cpp
+Attachment.cpp	class	0x13cee0	0x801e41a0	0x801e4414	1	3	rename	1 needs	enemies_respawner_update.cpp
 PlayerProximityMonitor.cpp	PS2	0x13e7b0	0x801e4414	0x801e6e30	1	73	split first	1 needs	enemies_respawner_tracker_proxy.cpp
 DialogBackground.cpp	class	0x13f380	0x801e6e30	0x801e6e58	1	2	rename	1 needs	dialog_background_slide.cpp
 CountdownDisplay.cpp	class	0x147600	0x801e6e58	0x801e87e0	6	20	join	6 needs	countdown_slide_update.cpp countdown_display_create.cpp countdown_display.cpp countdown_display_end.cpp countdown_display_render.cpp wall_climber_collision.cpp

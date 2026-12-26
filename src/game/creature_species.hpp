@@ -196,14 +196,170 @@ public:
     virtual ~CFlopper();
     virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
     virtual void AdvanceAttackMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Setup();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual int ShouldIgnoreObstacleHandling() const;
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual int SetMode(int mode);
+    virtual void TurnOnCollisionWithPlayer();
+    virtual void TurnOffCollisionWithPlayer(float time);
+    virtual int EnterPatrolOrNextBestMode();
+    virtual void ExitAttackMode();
+    virtual void EnterStunHighMode();
+    virtual void ExitStunHighMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterDive(CActor& actor);
+    static void AdvanceDive(CActor& actor, float time);
+    static void ExitDive(CActor& actor);
+    static void EnterBump(CActor& actor);
+    static void AdvanceBump(CActor& actor, float time);
+    static void ExitBump(CActor& actor);
+    static void EnterLookAround(CActor& actor);
+    static void AdvanceLookAround(CActor& actor, float time);
+    static void ExitLookAround(CActor& actor);
+    static void EnterJump(CActor& actor);
+    static void AdvanceJump(CActor& actor, float time);
+    static void ExitJump(CActor& actor);
+    static void EnterHoldPosition(CActor& actor);
+    static void AdvanceHoldPosition(CActor& actor, float time);
+    static void ExitHoldPosition(CActor& actor);
 
     void EnterDiveMode();
     void AdvanceDiveMode(float time);
     void ExitDiveMode();
     void AdvanceJumpMode(float time);
+    void AdvanceHoldPositionMode(float time);
+    void EnterBumpMode();
+    void AdvanceBumpMode(float time);
+    void ExitBumpMode();
+    void EnterLookAroundMode();
+    void AdvanceLookAroundMode(float time);
+    void ExitLookAroundMode();
+    void EnterJumpMode();
+    void ExitJumpMode();
+    void EnterHoldPositionMode();
+    void ExitHoldPositionMode();
 
     vector3 m_lastVelocity;  // 1400
     vector3 m_velocity;      // 1412
+};
+
+class CFlymbee : public CCreature {
+public:
+    CFlymbee(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CFlymbee();
+    virtual void AdvanceApproachMode(float time);
+    virtual void AdvanceAttackMode(float time);
+    virtual void AdvanceFlankMode(float time);
+    virtual void AdvanceEvadeMode(float time);
+    virtual int ChooseApproachAnimationOverlay();
+    virtual int ChooseFlankAnimationOverlay();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Setup();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual int EnterFlankOrNextBestMode();
+    virtual int EnterApproachOrNextBestMode();
+    virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual int SetMode(int mode);
+    virtual void EnterApproachMode();
+    virtual void ExitApproachMode();
+    virtual void ExitFlankMode();
+    virtual void ExitEvadeMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    int m_charges;         // 1400: one after the other
+    float m_approachTime;  // 1404: negative when it does not count
+    int m_isStopped;       // 1408
+    int m_chargesAgain;    // 1412
+};
+
+// Takes the player to its drop point.
+class CFlink : public CCreature {
+public:
+    CFlink(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CFlink();
+    virtual void DetectAndTargetPlayer();
+    virtual void EnterAttackMode();
+    virtual void AdvanceAttackMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Setup();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual int ChooseApproachAnimationOverlay();
+    virtual int HandleMessage(CActor* from, int message, const void* first, const void* second);
+    virtual int DetectPlayer();
+    virtual float MovingSpeed() const;
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    void ReleasePlayer();
+
+    vector3 m_offset;   // 1400: from the Flink to the player
+    vector3 m_start;    // 1412
+    float m_liftTime;   // 1424: negative when it does not count
+    float m_speed;      // 1428
+};
+
+class CBoulderDasher : public CCreature {
+public:
+    CBoulderDasher(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CBoulderDasher();
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual void AdvanceApproachMode(float time);
+    virtual void EnterAttackMode();
+    virtual void AdvanceAttackMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Setup();
+    virtual void Update(float time);
+    virtual void DetectAndTargetPlayer();
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual int ShouldIgnoreObstacleHandling() const;
+    virtual void HandleBeingHurt();
+    virtual void AdvanceIdleMode(float time);
+    virtual int EnterApproachOrNextBestMode();
+    virtual int EnterAttackOrNextBestMode();
+    virtual void EnterApproachMode();
+    virtual void ExitAttackMode();
+    virtual void EnterStunnedMode();
+    virtual void AdvanceStunnedMode(float time);
+    virtual void EnterRecoverMode();
+    virtual void AdvanceRecoverMode(float time);
+    virtual void ExitRecoverMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterPrepareToJump(CActor& actor);
+    static void AdvancePrepareToJump(CActor& actor, float time);
+    static void ExitPrepareToJump(CActor& actor);
+    static void EnterHitGround(CActor& actor);
+    static void AdvanceHitGround(CActor& actor, float time);
+    static void ExitHitGround(CActor& actor);
+    static void EnterUncurl(CActor& actor);
+    static void AdvanceUncurl(CActor& actor, float time);
+    static void ExitUncurl(CActor& actor);
+
+    void EnterPrepareToJumpMode();
+    void AdvancePrepareToJumpMode(float time);
+    void ExitPrepareToJumpMode();
+    void EnterHitGroundMode();
+    void AdvanceHitGroundMode(float time);
+    void ExitHitGroundMode();
+    void AdvanceUncurlMode(float time);
 };
 
 class CGhost : public CCreature {
@@ -245,6 +401,29 @@ public:
     CTikTok(const char* name, const char* className, const char* geometryFileName);
     virtual ~CTikTok();
     virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int EnterAlertOrNextBestMode();
+    virtual int EnterApproachOrNextBestMode();
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual void HandleBeingHurt();
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual int IgnoresTargetOutsideLeashRange(const CActor& target) const;
+    virtual void ExitAttackMode();
+    virtual void EnterRecoverMode();
+    virtual void ExitRecoverMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterIgnite(CActor& actor);
+    static void AdvanceIgnite(CActor& actor, float time);
+    static void ExitIgnite(CActor& actor);
+
+    void EnterIgniteMode();
+    void AdvanceIgniteMode(float time);
+    void ExitIgniteMode();
 };
 
 class CYabuGuard : public CCreature {
@@ -276,6 +455,16 @@ public:
     virtual void EnterRecoverMode();
     virtual void AdvanceRecoverMode(float time);
     virtual void ExitRecoverMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterSwingAxe(CActor& actor);
+    static void AdvanceSwingAxe(CActor& actor, float time);
+    static void ExitSwingAxe(CActor& actor);
+    static void EnterPullAxe(CActor& actor);
+    static void AdvancePullAxe(CActor& actor, float time);
+    static void ExitPullAxe(CActor& actor);
 
     void EnterSwingAxeMode();
     void AdvanceSwingAxeMode(float time);
@@ -341,6 +530,7 @@ inline float DistanceSquared(const vector3& a, const vector3& b) {
     way.z = z;
     return x * x + y * y + z * z;
 }
+inline float DistanceSquared(const CActor* a, const CActor* b) { return DistanceSquared(PositionOf(a), PositionOf(b)); }
 inline float FlatDistanceSquared(const vector3& a, const vector3& b) {
     float x = a.x - b.x, z = a.z - b.z;
     return x * x + z * z;

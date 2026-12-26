@@ -7038,21 +7038,13 @@ game/enemies_electricute_constants.cpp:
 	.rodata     start:0x80282F40 end:0x80282F50
 
 game/enemies_electricute_modes.cpp:
-	.text       start:0x801C20CC end:0x801C27C8
+	.text       start:0x801C20CC end:0x801C27F4
 	.rodata     start:0x80282F54 end:0x80282F7C
 
-game/enemies_leaper_modes.cpp:
-	.text       start:0x801C27C8 end:0x801C2D94
-	.rodata     start:0x802830AC end:0x802830C4
+game/BoulderDasher.cpp:
+	.text       start:0x801C27F4 end:0x801C3410
+	.rodata     start:0x80282F7C end:0x80283108
 	.bss        start:0x8031EB9C end:0x8031EBA4
-
-game/enemies_leaper_update.cpp:
-	.text       start:0x801C2D94 end:0x801C3378
-	.rodata     start:0x802830EC end:0x802830FC
-
-game/enemies_creature_attack_time.cpp:
-	.text       start:0x801C3378 end:0x801C3410
-	.rodata     start:0x802830FC end:0x80283104
 
 game/enemies_creature_mode_speeds.cpp:
 	.text       start:0x801C3410 end:0x801C356C
@@ -7123,37 +7115,22 @@ game/enemies_projectile_step.cpp:
 	.rodata     start:0x80284608 end:0x80284610
 
 game/enemies_facing_modes.cpp:
-	.text       start:0x801D0268 end:0x801D05E8
-	.rodata     start:0x80284614 end:0x8028462C
+	.text       start:0x801D0268 end:0x801D0618
+	.rodata     start:0x80284614 end:0x80284630
 
-game/enemies_flying_modes.cpp:
-	.text       start:0x801D05E8 end:0x801D11C0
-	.rodata     start:0x802847C8 end:0x80284820
-	.bss        start:0x8031EBB4 end:0x8031EBCC
+game/Flopper.cpp:
+	.text       start:0x801D0618 end:0x801D1B88
+	.rodata     start:0x80284630 end:0x80284884
+	.data       start:0x802A7DC0 end:0x802A7DC4
+	.bss        start:0x8031EBB4 end:0x8031EBD4
 
-game/enemies_jumper_attack.cpp:
-	.text       start:0x801D11C0 end:0x801D1518
-	.rodata     start:0x80284820 end:0x8028482C
-	.bss        start:0x8031EBCC end:0x8031EBD4
-
-game/enemies_jumper_modes.cpp:
-	.text       start:0x801D1518 end:0x801D1B88
-	.rodata     start:0x80284858 end:0x80284884
-
-game/enemies_cflymbee_approach.cpp:
-	.text       start:0x801D1B88 end:0x801D2384
-	.rodata     start:0x80284930 end:0x80284960
-
-game/enemies_carrier_flight.cpp:
-	.text       start:0x801D2384 end:0x801D2A14
-	.rodata     start:0x80284998 end:0x80284A20
-
-game/enemies_cflymbee_modes.cpp:
-	.text       start:0x801D2A14 end:0x801D325C
-	.rodata     start:0x80284A48 end:0x80284A6C
+game/Flymbee.cpp:
+	.text       start:0x801D1B88 end:0x801D3288
+	.rodata     start:0x80284884 end:0x80284A84
+	.bss        start:0x8031EBE4 end:0x8031EBE8
 
 game/enemies_player_angle.cpp:
-	.text       start:0x801D325C end:0x801D34C0
+	.text       start:0x801D3288 end:0x801D34C0
 	.rodata     start:0x80284AF8 end:0x80284B00
 
 game/enemies_goobeast_head.cpp:
@@ -7307,17 +7284,9 @@ game/Snuffle.cpp:
 	.rodata     start:0x802860F8 end:0x802862D4
 	.bss        start:0x8031ECAC end:0x8031ECBC
 
-game/enemies_ctiktok_update.cpp:
-	.text       start:0x801E10D0 end:0x801E11D0
-	.rodata     start:0x80286398 end:0x802863A0
-
-game/enemies_ctiktok_contact.cpp:
-	.text       start:0x801E11D0 end:0x801E1480
-	.rodata     start:0x802863B0 end:0x802863B8
-
-game/enemies_ctiktok_modes.cpp:
-	.text       start:0x801E1480 end:0x801E17C4
-	.rodata     start:0x802863E8 end:0x802863F4
+game/TikTok.cpp:
+	.text       start:0x801E10D0 end:0x801E17C4
+	.rodata     start:0x802862D4 end:0x802863F4
 
 game/enemies_cghost_reappear.cpp:
 	.text       start:0x801E17C4 end:0x801E1B98
@@ -7336,24 +7305,16 @@ game/enemies_lunger_modes.cpp:
 	.rodata     start:0x802865A0 end:0x802865DC
 
 game/enemies_cghost_modes.cpp:
-	.text       start:0x801E25F4 end:0x801E31EC
+	.text       start:0x801E25F4 end:0x801E3218
 	.rodata     start:0x80286604 end:0x80286638
 
-game/enemies_flink_update.cpp:
-	.text       start:0x801E31EC end:0x801E3350
-	.rodata     start:0x80286728 end:0x8028672C
-
-game/enemies_cyabuguard_attack.cpp:
-	.text       start:0x801E3350 end:0x801E3794
-	.rodata     start:0x80286768 end:0x8028678C
+game/YabuGuard.cpp:
+	.text       start:0x801E3218 end:0x801E41A0
+	.rodata     start:0x80286638 end:0x80286804
 	.bss        start:0x8031ECCC end:0x8031ECD4
 
-game/enemies_flink_modes.cpp:
-	.text       start:0x801E3794 end:0x801E4174
-	.rodata     start:0x802867B8 end:0x802867F8
-
 game/enemies_respawner_update.cpp:
-	.text       start:0x801E4174 end:0x801E4414
+	.text       start:0x801E41A0 end:0x801E4414
 	.rodata     start:0x8028690C end:0x80286910
 
 game/enemies_respawner_tracker_proxy.cpp:

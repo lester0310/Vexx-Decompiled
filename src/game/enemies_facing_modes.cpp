@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Flemblossom 2: creation and modes
-// Range: 0x801D0268 - 0x801D05E8 (896 bytes, 11 functions)
-// Built with -mps-float. Owns .rodata 0x80284614-0x8028462C, so the constants must stay literals.
+// Range: 0x801D0268 - 0x801D0618 (944 bytes, 12 functions)
+// Built with -mps-float. Owns .rodata 0x80284614-0x80284630, so the constants must stay literals.
 #include "game/creature_species.hpp"
 
 extern "C" {
@@ -99,3 +99,11 @@ int CFlemblossom2::EnterAttackOrNextBestMode() {
         result = DoAttack();
     return result;
 }
+
+// 0x801D05E8 (48 bytes)
+void CFlemblossom2::EnterDieMode() {
+    m_alsoIgnores |= 8;
+    CCreature::EnterDieMode();
+}
+
+extern "C" const float lbl_8028462C = 0.017453292f;  // the scale of a property: from degrees to radians

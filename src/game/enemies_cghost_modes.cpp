@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - Ghost: damage and modes; creation of the lunging enemies
-// Range: 0x801E25F4 - 0x801E31EC (3064 bytes, 45 functions)
+// Range: 0x801E25F4 - 0x801E3218 (3108 bytes, 46 functions)
 // Built with -mps-float. Owns .rodata 0x80286604-0x80286638, so the constants must stay literals.
 #include "game/enemies_ghost_guard.hpp"
 
@@ -289,5 +289,10 @@ void ExitSwoopAttackMode__8CSnickerFv(Creature*) {
 void EnterAttackMode__8CSnickerFv(Lunger* self) {
     self->StartCountdown(self->range728.Pick());
     self->lunging = 0;
+}
+
+// 0x801E31EC (44 bytes)
+void fn_801E31EC() {
+    fn_801E25F4(1, 0xFFFF);
 }
 }
