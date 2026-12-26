@@ -92,13 +92,6 @@ extern "C" {
 extern void* _g_Game;
 extern GCNMemUnitManagerStub* _gpGCNMemoryUnitManager;
 extern char* m_EmptyData__Q25x_std6string;
-extern const char lbl_80262B8C[];
-extern const char lbl_80262BCC[];
-extern const char lbl_80262C0C[];
-extern const char lbl_80262C4C[];
-extern const char lbl_80262C8C[];
-extern const char lbl_80262CCC[];
-extern const char lbl_80262D10[];
 
 void MEMORY_UNIT_Initialize__FPc(void*);
 void MEMORY_UNIT_EnableScanning__Fv(void);
@@ -618,6 +611,13 @@ void fn_80085678(CMemoryUnitManagerData* self, int arg) {
     MEMORY_UNIT_SetBrowserTitleText__FPc(arg);
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80262B1C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80262B48[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80262B64[] = "Filename not saved in release builds.";
+}
+
 int CMemoryUnitManager_BeginCommand(CMemoryUnitManagerData* self, int cmdId) {
     int ok = 0;
     if (self->cmd.inProgress == 0) {
@@ -626,7 +626,7 @@ int CMemoryUnitManager_BeginCommand(CMemoryUnitManagerData* self, int cmdId) {
         self->cmd.cmdId = cmdId;
         ok = 1;
     } else {
-        LogWarning__5CGameFPCce(_g_Game, lbl_80262B8C, cmdId, self->cmd.cmdId);
+        LogWarning__5CGameFPCce(_g_Game, "Memory Unit Begin Command %d while Command %d is in progress!", cmdId, self->cmd.cmdId);
     }
     return ok;
 }
@@ -645,7 +645,7 @@ int SaveData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPC
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
-        LogWarning__5CGameFPCce(_g_Game, lbl_80262BCC, self->state);
+        LogWarning__5CGameFPCce(_g_Game, "Memory Unit State SAVE called while State %d is in progress!", self->state);
     }
     return 1;
 }
@@ -663,7 +663,7 @@ int DeleteData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_v
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
-        LogWarning__5CGameFPCce(_g_Game, lbl_80262C0C, self->state);
+        LogWarning__5CGameFPCce(_g_Game, "Memory Unit State DELETE called while State %d is in progress!", self->state);
     }
     return 1;
 }
@@ -681,7 +681,7 @@ int LoadData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPC
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
-        LogWarning__5CGameFPCce(_g_Game, lbl_80262C4C, self->state);
+        LogWarning__5CGameFPCce(_g_Game, "Memory Unit State LOAD called while State %d is in progress!", self->state);
     }
     return 1;
 }
@@ -699,7 +699,7 @@ int FormatUnit__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_v
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
-        LogWarning__5CGameFPCce(_g_Game, lbl_80262C8C, self->state);
+        LogWarning__5CGameFPCce(_g_Game, "Memory Unit State FORMAT called while State %d is in progress!", self->state);
     }
     return 1;
 }
@@ -717,7 +717,7 @@ int CheckAvailableSpace__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnit
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
-        LogWarning__5CGameFPCce(_g_Game, lbl_80262CCC, self->state);
+        LogWarning__5CGameFPCce(_g_Game, "Memory Unit State CHECK SPACE called while State %d is in progress!", self->state);
     }
     return 1;
 }
@@ -735,7 +735,7 @@ int fn_80085B8C(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
         x_memset__FPvii(self->workBuf, 0, allocSz);
         DoSelectActive(self, self->req.unitId, self->workBuf, sz);
     } else {
-        LogWarning__5CGameFPCce(_g_Game, lbl_80262D10, self->state);
+        LogWarning__5CGameFPCce(_g_Game, "Memory Unit State CHECK EXIST called while State %d is in progress!", self->state);
     }
     return 1;
 }
@@ -751,7 +751,7 @@ int fn_80085C68(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
             self->req.resultError = 1;
         __ct__18CMemoryUnitManagerFv(self);
     } else {
-        LogWarning__5CGameFPCce(_g_Game, lbl_80262D10, self->state);
+        LogWarning__5CGameFPCce(_g_Game, "Memory Unit State CHECK EXIST called while State %d is in progress!", self->state);
     }
     return 1;
 }
@@ -804,3 +804,7 @@ int fn_80085ED8(CMemoryUnitManagerData* self, const SaveHeader* hdr, const void*
 
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80262D54[] = "Blocking on an async load for CRC=%x.\n";
+}

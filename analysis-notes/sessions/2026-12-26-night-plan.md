@@ -61,7 +61,7 @@ the player has the developers' name and its default value), `SkyBackdrops` (13),
 
 A script (`runs/joins-tools/own.py`) writes the texts, property tables and numbers that a file reads into its source. It compares code and data of a copy with the retail image before it changes a file.
 
-Result so far: 196 of 213 KB of `.rodata` have an owner (166 KB before). Data in the build: 37.9% at the start of the night, 42.8% now. Found on the way: `ResourceNames` (a file without code: all file names that the
+Result so far: 196 of 213 KB of `.rodata` have an owner (166 KB before). Data in the build: 37.9% at the start of the night, 42.3% now. Found on the way: `ResourceNames` (a file without code: all file names that the
 game opens, 57 of them with the names of the PS2 build), `DebugEventCounters` (24 counters with their texts), the letter tables and the CRC table of `x_plus`.
 
 Scripts for this step: `survey.py` (what is free, who reads it), `own.py` (dry run) with `ownw.py` (writes), `gaps.py` (free pieces that no code reads), `trim.py`, `words.py`. Still free and larger: the constants of `Level`

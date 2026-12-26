@@ -91,10 +91,9 @@ extern char* m_EmptyData__Q25x_std6string;
 extern int lbl_802A4B30;
 extern unsigned char lbl_80307920[256];
 extern const TextEntityEntry SymbolEntities__18_unnamed_Text_cpp_[42];
-extern const char lbl_802621E4[];
-extern const char lbl_8026270C[];
-extern const char lbl_8026277C[];
-extern const char m_MemberProperties__17CTextSubstitution[];
+extern const char text_802621E4[] __asm__("lbl_802621E4");
+extern const char text_8026277C[] __asm__("lbl_8026277C");
+extern const CProperty m_MemberProperties__17CTextSubstitution[];
 extern char lbl_80307E0C[];
 
 void LogWarning__5CGameFPCce(void*, const char*, ...);
@@ -117,50 +116,6 @@ int FindProperty__15CTextFileParserFPC9CProperty(void*, const void*);
 const char* Apply__17CTextSubstitutionCFPCc(CTextSubData*, const char*);
 char* x_strcpy__FPcPCc(char*, const char*);
 }
-
-
-extern "C" {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
 
 struct XStringVec {
     void* alloc;
@@ -205,25 +160,13 @@ extern "C" {
 extern const unsigned int npos__Q25x_std6string;
 extern char lbl_80309C00[];
 extern char lbl_80307A20[];
-extern const char lbl_80262148[];
-extern const char lbl_8026214C[];
-extern const char lbl_80262180[];
-extern const char lbl_80262184[];
-extern const char lbl_802621B8[];
-extern const char lbl_80262208[];
-extern const char lbl_80262238[];
-extern const char lbl_802625EC[];
-extern const char lbl_802625F0[];
-extern const char lbl_802625F8[];
-extern const char lbl_80262600[];
-extern const char lbl_8026261C[];
-extern const char lbl_80262674[];
-extern const char lbl_802626A0[];
-extern const char lbl_80262708[];
-extern const char lbl_80262780[];
-extern const char lbl_802627C0[];
-extern const char lbl_8026280C[];
-extern const char lbl_80262834[];
+extern const char emptyText80262148[] __asm__("lbl_80262148");
+extern const char text_8026214C[] __asm__("lbl_8026214C");
+extern const char text_80262184[] __asm__("lbl_80262184");
+extern const char text_802621B8[] __asm__("lbl_802621B8");
+extern const char text_80262208[] __asm__("lbl_80262208");
+extern const char emptyText80262708[] __asm__("lbl_80262708");
+extern const char text_80262780[] __asm__("lbl_80262780");
 
 int x_strncmp__FPCcT0i(const char*, const char*, int);
 void erase__Q25x_std6stringFUiUi(XString*, unsigned int, unsigned int);
@@ -320,40 +263,16 @@ static inline char* GetIndexedString(CIndexedStringGroupStub* sg, unsigned int i
     return (off != 0) ? (sg->buffer + off) : 0;
 }
 
-
 extern "C" {
-
-
-
-
-
-
 
 namespace x_std { class string { public: char* data; string() : data(m_EmptyData__Q25x_std6string) {} string(const string&); unsigned int find_last_of(const char*, unsigned int) const; string& insert(unsigned int,const char*); string& insert(unsigned int,unsigned int,char); string& operator=(const char*); inline ~string(){if(data!=m_EmptyData__Q25x_std6string) Delete__Q25x_std6stringFv(reinterpret_cast<XString*>(this));} }; }
 
 struct CIndexedStringGroupObj : CIndexedStringGroupStub { CIndexedStringGroupObj() { __ct__19CIndexedStringGroupFv(this); } };
 struct CTextGroupObj { short id; short pad02; x_std::string name; CIndexedStringGroupObj strings; unsigned char failed; CTextGroupObj() : failed(0) {} };
 
-
-
-
-static inline bool LoadDefault(CTextGroupData* self) { ParseIndexedValues__13TextKeyValuesFPCcR19CIndexedStringGroupi(self->name.data,&self->strings,1); Compact__12CStringGroupFUi(&self->strings,100,30); int count=self->strings.offsets.ssize(); bool loaded=count!=0; if(loaded) Print__7CDebugIFiPCce(lbl_80309C00,0,lbl_80262184,self->name.data,count); return loaded; }
-
-
-
-
-
-
-
-
-
-
-
-
-
+static inline bool LoadDefault(CTextGroupData* self) { ParseIndexedValues__13TextKeyValuesFPCcR19CIndexedStringGroupi(self->name.data,&self->strings,1); Compact__12CStringGroupFUi(&self->strings,100,30); int count=self->strings.offsets.ssize(); bool loaded=count!=0; if(loaded) Print__7CDebugIFiPCce(lbl_80309C00,0,text_80262184,self->name.data,count); return loaded; }
 
 }
-
 
 extern "C" {
 
@@ -426,7 +345,7 @@ int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(CTextId* self, CTextFilePar
             CTextGroupData* g = Find__11CTextGroupsCFPCc(_g_Game->textMgr, ParserGetValue(parser));
             self->groupId = (g != 0) ? g->id : 0;
             if (self->groupId == 0) {
-                LogWarning__5CGameFPCce(_g_Game, lbl_8026214C, ParserGetValue(parser));
+                LogWarning__5CGameFPCce(_g_Game, text_8026214C, ParserGetValue(parser));
             } else {
                 self->fullId = ((int)g->id << 16) | self->index;
             }
@@ -446,12 +365,17 @@ int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(CTextId* self, CTextFilePar
     return ret;
 }
 
+extern "C" {
+extern const char lbl_80262148[] = "";
+extern const char lbl_8026214C[] = "Widget property - text message file not found: %s";
+}
+
 int LoadLanguageVersion__10CTextGroupFv(CTextGroupData* self) {
     int ret = 0;
     void* locMgr = _g_Game->locMgr;
     if (locMgr != 0) {
         x_std::string path(*reinterpret_cast<const x_std::string*>(&self->name));
-        unsigned int pos = path.find_last_of(lbl_80262180, npos__Q25x_std6string);
+        unsigned int pos = path.find_last_of("\\/", npos__Q25x_std6string);
         if (pos != npos__Q25x_std6string) {
             void* langInfo = Info__9LanguagesFQ29Languages12LanguageType(locMgr);
             ret = 1;
@@ -482,7 +406,7 @@ int Load__10CTextGroupFPCc(CTextGroupData* self, const char* name) {
             if (loaded)
                 ret = 1;
             else
-                LogWarning__5CGameFPCce(_g_Game, lbl_802621B8, self->name.data);
+                LogWarning__5CGameFPCce(_g_Game, text_802621B8, self->name.data);
         }
     }
     self->failed = (unsigned char)(ret ^ 1);
@@ -490,7 +414,7 @@ int Load__10CTextGroupFPCc(CTextGroupData* self, const char* name) {
 }
 
 const char* Text__10CTextGroupCFUs(CTextManagerData* self, int textId) {
-    const char* ret = lbl_80262148;
+    const char* ret = emptyText80262148;
     if (textId != 0) {
         unsigned short idx = (unsigned short)textId;
         short groupId = (short)(textId >> 16);
@@ -502,18 +426,25 @@ const char* Text__10CTextGroupCFUs(CTextManagerData* self, int textId) {
                 ret=GetIndexedString(&g->strings, idx);
             } else {
                 WarnAboutMissingMessage__10CTextGroupCFUs(g, idx);
-                ret=lbl_80262148;
+                ret=emptyText80262148;
             }
         }
     }
     return ret;
 }
 
+extern "C" {
+extern const char lbl_80262184[] = "Loaded messages from text group: %s (%i messages)\n";
+extern const char lbl_802621B8[] = "Unable to read text group messages from %s";
+extern const char lbl_802621E4[] = "Can't find message %i in group '%s'";
+extern const char lbl_80262208[] = "Unable to load text messages index from '%s'";
+}
+
 void AddListedGroups__11CTextGroupsFPCc(CTextManagerData* self, const char* filename) {
     CPlainTextFileParserStub parser;
     __ct__20CPlainTextFileParserFPCc(&parser, DataFileName__5CGameCFPCc(_g_Game, filename));
     if (!ParserIsOpen(parser)) {
-        LogWarning__5CGameFPCce(_g_Game, lbl_80262208, filename);
+        LogWarning__5CGameFPCce(_g_Game, text_80262208, filename);
     } else {
         x_std::string line;
         while (GetNext__20CPlainTextFileParserFPQ25x_std6string(&parser, reinterpret_cast<XString*>(&line)) != 0) {
@@ -526,7 +457,7 @@ void AddListedGroups__11CTextGroupsFPCc(CTextManagerData* self, const char* file
                 g->id = (short)(self->groups.m_end - self->groups.m_begin);
                 fn_8023144C(&self->groups, &tmp);
             }
-            Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_80262238, filename, line.data);
+            Print__7CDebugIFiPCce(lbl_80309C00, 0, "Added text group from %s: %s\n", filename, line.data);
         }
 
     }
@@ -577,7 +508,7 @@ void CTextGroup_Unload(CTextGroupData* self) {
 }
 
 void WarnAboutMissingMessage__10CTextGroupCFUs(CTextGroupData* self, int idx) {
-    LogWarning__5CGameFPCce(_g_Game, lbl_802621E4, idx, self->name.data);
+    LogWarning__5CGameFPCce(_g_Game, text_802621E4, idx, self->name.data);
 }
 
 unsigned short LastNumber__10CTextGroupCFv(CTextGroupData* self) {
@@ -641,6 +572,56 @@ void fn_800831D8(CTextManagerData* self) {
     }
 }
 
+extern "C" {
+extern const TextEntityEntry SymbolEntities__18_unnamed_Text_cpp_[42] = {
+    {"Aacute", 6, 166, 193, 65, 0},
+    {"Agrave", 6, 167, 192, 65, 0},
+    {"Auml", 4, 142, 196, 65, 0},
+    {"Ccedil", 6, 134, 199, 99, 0},
+    {"Eacute", 6, 144, 201, 69, 0},
+    {"Egrave", 6, 169, 200, 69, 0},
+    {"Iacute", 6, 170, 205, 73, 0},
+    {"Igrave", 6, 171, 204, 73, 0},
+    {"Iuml", 4, 172, 207, 73, 0},
+    {"Ntilde", 6, 165, 209, 78, 0},
+    {"Oacute", 6, 157, 211, 79, 0},
+    {"Ograve", 6, 158, 210, 79, 0},
+    {"Ouml", 4, 153, 214, 79, 0},
+    {"Uacute", 6, 155, 218, 85, 0},
+    {"Ucirc", 5, 152, 251, 117, 0},
+    {"Ugrave", 6, 156, 217, 85, 0},
+    {"Uuml", 4, 154, 220, 85, 0},
+    {"aacute", 6, 160, 225, 97, 0},
+    {"acirc", 5, 131, 226, 97, 0},
+    {"agrave", 6, 133, 224, 97, 0},
+    {"auml", 4, 132, 228, 97, 0},
+    {"ccedil", 6, 135, 231, 99, 0},
+    {"eacute", 6, 130, 233, 101, 0},
+    {"ecirc", 5, 136, 234, 101, 0},
+    {"egrave", 6, 138, 232, 101, 0},
+    {"iacute", 6, 161, 237, 105, 0},
+    {"icirc", 5, 140, 238, 105, 0},
+    {"iexcl", 5, 173, 161, 33, 0},
+    {"igrave", 6, 141, 236, 105, 0},
+    {"iquest", 6, 168, 191, 63, 0},
+    {"iuml", 4, 139, 239, 105, 0},
+    {"ntilde", 6, 164, 241, 110, 0},
+    {"oacute", 6, 162, 243, 111, 0},
+    {"ocirc", 5, 147, 244, 111, 0},
+    {"ograve", 6, 149, 242, 111, 0},
+    {"ouml", 4, 148, 246, 111, 0},
+    {"quot", 4, 34, 34, 34, 0},
+    {"szlig", 5, 175, 223, 83, 0},
+    {"uacute", 6, 163, 250, 117, 0},
+    {"ucirc", 5, 151, 251, 117, 0},
+    {"ugrave", 6, 150, 249, 117, 0},
+    {"uuml", 4, 129, 252, 117, 0},
+};
+extern const char lbl_802625A0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802625CC[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_802625E8 = 0.0f;
+}
+
 int ReadKeyValuePairs__13TextKeyValuesFPCcRQ25x_std7stringsRQ25x_std7stringsi(const char* filename, XStringVec* keys, XStringVec* vals, int unescape) {
     CGameTextStub* game = _g_Game;
     int count = 0;
@@ -650,9 +631,9 @@ int ReadKeyValuePairs__13TextKeyValuesFPCcRQ25x_std7stringsRQ25x_std7stringsi(co
     while (!ParserIsEOF(parser)) {
         if (GetNext__20CPlainTextFileParserFv(&parser)) {
             int ok = 0;
-            if (ParserIsKey(&parser, lbl_802625EC)) {
+            if (ParserIsKey(&parser, "Key")) {
                 XString* k = __ct__Q25x_std6stringFPCc(static_cast<XString*>(__nw__FUi(sizeof(XString))), parser.valueBuf);
-                if (GetNext__20CPlainTextFileParserFv(&parser) && ParserIsKey(&parser, lbl_802625F0)) {
+                if (GetNext__20CPlainTextFileParserFv(&parser) && ParserIsKey(&parser, "Value")) {
                     ok = 1;
                     XString* v = __ct__Q25x_std6stringFPCc(static_cast<XString*>(__nw__FUi(sizeof(XString))), parser.valueBuf);
                     push_back__Q25x_std7stringsFPQ25x_std6string(keys, k);
@@ -661,11 +642,11 @@ int ReadKeyValuePairs__13TextKeyValuesFPCcRQ25x_std7stringsRQ25x_std7stringsi(co
                         TranslateEscapeSequences__7CTextIdFRQ25x_std6string(*(vals->m_end - 1));
                     ++count;
                 }
-            } else if (ParserIsKey(&parser, lbl_802625F8)) {
+            } else if (ParserIsKey(&parser, "Comment")) {
                 ok = 1;
             }
             if (!ok)
-                LogWarning__5CGameFPCce(game, lbl_80262600, path);
+                LogWarning__5CGameFPCce(game, "Invalid format in file: %s", path);
         }
     }
     __dt__20CPlainTextFileParserFv(&parser, 2);
@@ -682,11 +663,11 @@ int ParseKeyValuePairs__13TextKeyValuesFPCcRiPQ25x_std7strings(const char* filen
     while (!ParserIsEOF(parser)) {
         if (GetNext__20CPlainTextFileParserFv(&parser)) {
             int ok = 0;
-            if (ParserIsKey(&parser, lbl_802625EC)) {
+            if (ParserIsKey(&parser, "Key")) {
                 int k = x_atoi__FPCc(parser.valueBuf);
                 if (k > maxKey)
                     maxKey = k;
-                if (GetNext__20CPlainTextFileParserFv(&parser) && ParserIsKey(&parser, lbl_802625F0)) {
+                if (GetNext__20CPlainTextFileParserFv(&parser) && ParserIsKey(&parser, "Value")) {
                     if (vals != 0) {
                         XString* v = __ct__Q25x_std6stringFPCc(static_cast<XString*>(__nw__FUi(sizeof(XString))), parser.valueBuf);
                         TranslateEscapeSequences__7CTextIdFRQ25x_std6string(v);
@@ -695,18 +676,18 @@ int ParseKeyValuePairs__13TextKeyValuesFPCcRiPQ25x_std7strings(const char* filen
                     ok = 1;
                     ++count;
                 }
-            } else if (ParserIsKey(&parser, lbl_802625F8)) {
+            } else if (ParserIsKey(&parser, "Comment")) {
                 ok = 1;
             }
             if (!ok)
-                LogWarning__5CGameFPCce(game, lbl_80262600, path);
+                LogWarning__5CGameFPCce(game, "Invalid format in file: %s", path);
         }
     }
     if (count != 0) {
         if (maxKey < count - 1)
-            LogWarning__5CGameFPCce(game, lbl_8026261C, count, path);
+            LogWarning__5CGameFPCce(game, "Key values do not match total number keys (%d) in file: %s. Possible duplicate keys.", count, path);
         if (maxKey > count - 1)
-            LogWarning__5CGameFPCce(game, lbl_80262674, path);
+            LogWarning__5CGameFPCce(game, "Key values are not sequential in file: %s.", path);
     }
     *outMaxKey = maxKey;
     __dt__20CPlainTextFileParserFv(&parser, 2);
@@ -722,15 +703,15 @@ void ParseIndexedValues__13TextKeyValuesFPCcR19CIndexedStringGroupi(const char* 
         GetNext__20CPlainTextFileParserFv(&parser);
         while (!ParserIsEOF(parser)) {
             int ok = 0;
-            if (PARSER_IS_KEY(parser, lbl_802625EC)) {
+            if (PARSER_IS_KEY(parser, "Key")) {
                 int key = x_atoi__FPCc(parser.valueBuf);
                 GetNext__20CPlainTextFileParserFv(&parser);
-                while (PARSER_IS_KEY(parser, lbl_802625F0)) {
+                while (PARSER_IS_KEY(parser, "Value")) {
                     ok = 1;
                     if (key != 0) {
                         if ((unsigned int)key <= sg->offsets.size() &&
                             GetIndexedString(sg, key) != 0) {
-                            LogWarning__5CGameFPCce(game, lbl_802626A0, key, filename);
+                            LogWarning__5CGameFPCce(game, "Duplicate key = %i in file %s", key, filename);
                         } else {
                             Add__19CIndexedStringGroupFPCcUi(sg, parser.valueBuf, key);
                             if (unescape != 0)
@@ -739,30 +720,45 @@ void ParseIndexedValues__13TextKeyValuesFPCcR19CIndexedStringGroupi(const char* 
                     }
                     GetNext__20CPlainTextFileParserFv(&parser);
                 }
-            } else if (PARSER_IS_KEY(parser, lbl_802625F8)) {
+            } else if (PARSER_IS_KEY(parser, "Comment")) {
                 ok = 1;
                 GetNext__20CPlainTextFileParserFv(&parser);
             }
             if (!ok)
-                LogWarning__5CGameFPCce(game, lbl_80262600, path);
+                LogWarning__5CGameFPCce(game, "Invalid format in file: %s", path);
         }
     }
     __dt__20CPlainTextFileParserFv(&parser, 2);
+}
+
+extern "C" {
+extern const char lbl_802626C0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802626EC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80262708[] = "";
+extern const CProperty m_MemberProperties__17CTextSubstitution[] = {
+    {"w_sub", 14, 0, 0},
+    {"w_subm", 15, 4, 0},
+    {"w_suhf", 15, 8, 0},
+    {"w_suhi", 4, 12, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8026277C[] = "0";
+extern const char lbl_80262780[] = "Text message substitution used unrecognized history file '%s'";
 }
 
 const char* Apply__17CTextSubstitutionCFPCc(CTextSubData* self, const char* str) {
     const char* ret = str;
     if (str != 0 && self->type != 0) {
         if (self->type == 1) {
-            ret = lbl_80262708;
+            ret = emptyText80262708;
             CHistVec* hist = Find__10CHistoriesCFPCc(_g_Game->histMgr, self->source.data);
             if (hist == 0) {
-                LogWarning__5CGameFPCce(_g_Game, lbl_80262780, self->source.data);
+                LogWarning__5CGameFPCce(_g_Game, text_80262780, self->source.data);
             } else {
 
                 int idx = self->index;
                 if (!InRangeRef<int>(idx,1,hist->size())) {
-                    LogWarning__5CGameFPCce(_g_Game, lbl_802627C0, idx, self->source.data);
+                    LogWarning__5CGameFPCce(_g_Game, "History Text message substitution  used unrecognized history item %i in %s.", idx, self->source.data);
                 } else {
                     int val = (*hist)[self->index-1].val;
                     if (self->pattern.length() == 0) {
@@ -771,10 +767,10 @@ const char* Apply__17CTextSubstitutionCFPCc(CTextSubData* self, const char* str)
                     } else {
                         const char* hit = x_strstr__FPCcT0(str, self->pattern.data);
                         if (hit == 0) {
-                            LogWarning__5CGameFPCce(_g_Game, lbl_8026280C, self->pattern.data, str);
+                            LogWarning__5CGameFPCce(_g_Game, "Could not find marker '%s' in text '%s'", self->pattern.data, str);
                         } else {
                             char numBuf[24];
-                            int numLen = x_sprintf__FPcPCce(numBuf, lbl_80262834, val);
+                            int numLen = x_sprintf__FPcPCce(numBuf, "%i", val);
                             int prefixLen = hit - str;
                             char* dst = lbl_80307A20;
                             x_memcpy_pointer(dst, str, prefixLen);
@@ -787,7 +783,7 @@ const char* Apply__17CTextSubstitutionCFPCc(CTextSubData* self, const char* str)
                 }
             }
         } else {
-            ret = lbl_80262708;
+            ret = emptyText80262708;
         }
     }
     return ret;
@@ -810,8 +806,8 @@ int ParseProperty__17CTextSubstitutionFR15CTextFileParser(CTextSubData* self, vo
 
 int IsStartedBy__17CTextSubstitutionFRC15CTextFileParser(CTextFileParser* parser) {
     int ret = 0;
-    if (*parser == lbl_8026270C) {
-        if (x_strcmp__FPCcT0(parser->Value(), lbl_8026277C) != 0)
+    if (*parser == "w_sub") {
+        if (x_strcmp__FPCcT0(parser->Value(), text_8026277C) != 0)
             ret = 1;
     }
     return ret;
