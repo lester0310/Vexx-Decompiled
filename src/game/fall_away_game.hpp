@@ -79,7 +79,7 @@ struct ArenaPlatforms {
 class CFallAwayArena {
 public:
     CFallAwayArena(CLevel* level);
-    void fn_8019C594(float time);
+    void Update(float time);
     void ResetPlatforms();
     CActor* GetNearestPlatform(const vector3& position) {
         CActor* nearest = 0;

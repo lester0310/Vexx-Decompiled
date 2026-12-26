@@ -713,6 +713,7 @@ address	name	evidence	confidence	date	note
 0x802AA8E0	__vt__14CMemoryManager	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AA920	__vt__21CMorphResourceManager	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AA960	__vt__Q221CMorphResourceManager17CMorphPAKFileData	INFERRED	high	2026-12-26	the table that the destructor of the file data of the morphs stores; the same place as in the two other managers
+0x802AA988	__vt__40TResourceManager<Q25Morph12CMorphStream>	PS2	high	2026-12-26	the base table of CMorphResourceManager; the constructor and destructor of this manager store it
 0x802AA9E0	__vt__23CTextureResourceManager	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 6 here, 5 there
 0x802AAA20	__vt__Q223CTextureResourceManager19CTexturePAKFileData	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AAA48	__vt__27TResourceManager<8x_bitmap>	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 1 methods of the class; also the PS2 table with the same methods

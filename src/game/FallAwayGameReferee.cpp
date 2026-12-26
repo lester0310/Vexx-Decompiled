@@ -94,7 +94,7 @@ void CFallAwayGameReferee::Update(float time) {
         }
         return;
     }
-    m_platformArena->fn_8019C594(time);
+    m_platformArena->Update(time);
     int count = m_playerCount;
     for (int i = 0; i < count; i++) {
         CPlayerObject* player = m_players[i];
@@ -182,7 +182,7 @@ static inline RefereePointer RefereeOf(const CLevel* level) {
 }
 
 // 0x8019C594 (480 bytes): finds the platform under each player.
-void CFallAwayArena::fn_8019C594(float) {
+void CFallAwayArena::Update(float) {
     CFallAwayGameReferee* referee = RefereeOf(m_level);
     ArenaPlatform* platform = m_platforms.begin();
     ArenaPlatform* end = m_platforms.end();

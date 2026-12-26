@@ -395,3 +395,4 @@
 0x801AA4F8	corrected: the PS2 build spells the class CInitialPositionBackDrop
 0x801AA534	corrected: the PS2 build spells the class CInitialPositionBackDrop
 0x801982B8	corrected: ClearanceForGroundBlast is 0x80183BD8, which this function calls
+0x800ABDE0	corrected: it stands in the table of CMorphResourceManager; the function of the base class is 0x8023BFB0

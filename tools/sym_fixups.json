@@ -2504,6 +2504,14 @@
   [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
+  ],
+  [
+   "__ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v",
+   "__ct__40TResourceManager<Q25Morph12CMorphStream>FR14CMemoryManagerUiPFPCvUiPv_v"
+  ],
+  [
+   "__dt__40TResourceManager_Q25Morph12CMorphStream_Fv",
+   "__dt__40TResourceManager<Q25Morph12CMorphStream>Fv"
   ]
  ],
  "BitArray.o": [
@@ -4836,6 +4844,26 @@
   [
    "__vt__42TResourceManager_Q24Anim15CSkeletonStream_",
    "__vt__42TResourceManager<Q24Anim15CSkeletonStream>"
+  ],
+  [
+   "__ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v",
+   "__ct__40TResourceManager<Q25Morph12CMorphStream>FR14CMemoryManagerUiPFPCvUiPv_v"
+  ],
+  [
+   "__dt__40TResourceManager_Q25Morph12CMorphStream_Fv",
+   "__dt__40TResourceManager<Q25Morph12CMorphStream>Fv"
+  ],
+  [
+   "HandleObjectDeletion__40TResourceManager_Q25Morph12CMorphStream_FUi",
+   "HandleObjectDeletion__40TResourceManager<Q25Morph12CMorphStream>FUi"
+  ],
+  [
+   "LoadAndParsePAKFile__40TResourceManager_Q25Morph12CMorphStream_FPcUiUi",
+   "LoadAndParsePAKFile__40TResourceManager<Q25Morph12CMorphStream>FPcUiUi"
+  ],
+  [
+   "__vt__40TResourceManager_Q25Morph12CMorphStream_",
+   "__vt__40TResourceManager<Q25Morph12CMorphStream>"
   ]
  ],
  "Fonts.o": [
@@ -7208,6 +7236,14 @@
   [
    "__ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRCQ25x_std23allocator_10SortObject_",
    "__ct__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FRCQ25x_std23allocator<10SortObject>"
+  ],
+  [
+   "reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi",
+   "reserve__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUi"
+  ],
+  [
+   "push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRC10SortObject",
+   "push_back__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FRC10SortObject"
   ]
  ],
  "region_inlines.o": [
@@ -7776,6 +7812,10 @@
   [
    "WaitForCompletion__42TResourceManager_Q24Anim15CSkeletonStream_FUi",
    "WaitForCompletion__42TResourceManager<Q24Anim15CSkeletonStream>FUi"
+  ],
+  [
+   "LookUp__40TResourceManager_Q25Morph12CMorphStream_FUi",
+   "LookUp__40TResourceManager<Q25Morph12CMorphStream>FUi"
   ]
  ],
  "fn_80222684.o": [
@@ -8036,6 +8076,10 @@
   [
    "reserve__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__FUi",
    "reserve__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>FUi"
+  ],
+  [
+   "Unload__40TResourceManager_Q25Morph12CMorphStream_FUi",
+   "Unload__40TResourceManager<Q25Morph12CMorphStream>FUi"
   ]
  ],
  "snapshot_effect.o": [
@@ -17402,11 +17446,11 @@
   ],
   [
    "sortReserve",
-   "fn_80243FC8"
+   "reserve__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUi"
   ],
   [
    "sortPushBack",
-   "fn_80244464"
+   "push_back__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FRC10SortObject"
   ],
   [
    "sortClear",
@@ -17579,6 +17623,14 @@
   [
    "__ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRCQ25x_std23allocator_10SortObject_",
    "__ct__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FRCQ25x_std23allocator<10SortObject>"
+  ],
+  [
+   "reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi",
+   "reserve__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUi"
+  ],
+  [
+   "push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRC10SortObject",
+   "push_back__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FRC10SortObject"
   ]
  ],
  "WallClimber.o": [
@@ -18450,6 +18502,14 @@
   [
    "__ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRCQ25x_std23allocator_10SortObject_",
    "__ct__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FRCQ25x_std23allocator<10SortObject>"
+  ],
+  [
+   "reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi",
+   "reserve__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUi"
+  ],
+  [
+   "push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRC10SortObject",
+   "push_back__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FRC10SortObject"
   ]
  ],
  "MeshLoader.o": [
@@ -20561,6 +20621,14 @@
   [
    "__ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRCQ25x_std23allocator_10SortObject_",
    "__ct__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FRCQ25x_std23allocator<10SortObject>"
+  ],
+  [
+   "reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi",
+   "reserve__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUi"
+  ],
+  [
+   "push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRC10SortObject",
+   "push_back__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FRC10SortObject"
   ]
  ],
  "nav_data_traversal.o": [
@@ -33362,8 +33430,8 @@
    "__ct__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFP6CLevel"
   ],
   [
-   "fn_8019C594__Q28MiniGame14CFallAwayArenaf",
-   "fn_8019C594"
+   "Update__Q28MiniGame14CFallAwayArenaf",
+   "Update__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFf"
   ],
   [
    "__Q28MiniGame20CFallAwayGameReferee",
@@ -63102,6 +63170,16 @@
   [
    "New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi",
    "New__44TMemoryBucketPool<23CVexxPoolAllocatorIndex>FUi"
+  ]
+ ],
+ "morph_resource_manager.o": [
+  [
+   "__ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v",
+   "__ct__40TResourceManager<Q25Morph12CMorphStream>FR14CMemoryManagerUiPFPCvUiPv_v"
+  ],
+  [
+   "__dt__40TResourceManager_Q25Morph12CMorphStream_Fv",
+   "__dt__40TResourceManager<Q25Morph12CMorphStream>Fv"
   ]
  ]
 }

@@ -391,7 +391,7 @@ void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_s
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>*, unsigned int);
 extern const char __vt__42TResourceManager_Q24Anim15CSkeletonStream_[];
 extern const char __vt__38TResourceManager_18CGeometryResources_[];
-extern const char lbl_802AA988[];
+extern const char __vt__40TResourceManager_Q25Morph12CMorphStream_[];
 extern const char __vt__27TResourceManager_8x_bitmap_[];
 void x_sincos__FfRfRf(float, float&, float&);
 Quaternion __ml__FRC10quaternionRC10quaternion(const Quaternion&, const Quaternion&);
@@ -621,14 +621,14 @@ void fn_8023B7F0(LinkedList* self, LinkedNode* node);
 void UNREF__FRC14CMemoryManager();
 void fn_8023B878();
 bool GetCallback__40TResourceManager_Q25Morph12CMorphStream_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
-TableParts* fn_8023B950(TableParts* self, void* loader, unsigned int count, void* receive);
-void fn_8023BAE4(TableParts* self, int flags);
+TableParts* __ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive);
+void __dt__40TResourceManager_Q25Morph12CMorphStream_Fv(TableParts* self, int flags);
 void fn_8023BE10(SlotOwner* self, int flags);
 int* fn_8023BEDC(int* self);
 int* fn_8023BEE8(int* self);
 void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
-void fn_8023BFAC();
-int fn_8023BFB0();
+void HandleObjectDeletion__40TResourceManager_Q25Morph12CMorphStream_FUi();
+int LoadAndParsePAKFile__40TResourceManager_Q25Morph12CMorphStream_FPcUiUi();
 void fn_8023BFB8(char** self, int flags);
 void fn_8023C004(char** self, int flags);
 void UNREF__FRCPc();
@@ -1810,8 +1810,8 @@ bool GetCallback__40TResourceManager_Q25Morph12CMorphStream_FUiPPFPv_vPPv(Resour
     return true;
 }
 
-TableParts* fn_8023B950(TableParts* self, void* loader, unsigned int count, void* receive) {
-    self->table = lbl_802AA988;
+TableParts* __ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive) {
+    self->table = __vt__40TResourceManager_Q25Morph12CMorphStream_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
     fn_80228648(&self->entries, count);
     emptyFront(&self->requests);
@@ -1821,8 +1821,8 @@ TableParts* fn_8023B950(TableParts* self, void* loader, unsigned int count, void
     return self;
 }
 
-void fn_8023BAE4(TableParts* self, int flags) {
-    self->table = lbl_802AA988;
+void __dt__40TResourceManager_Q25Morph12CMorphStream_Fv(TableParts* self, int flags) {
+    self->table = __vt__40TResourceManager_Q25Morph12CMorphStream_;
     for (unsigned int i = 0; i < self->entries.size(); ++i) {
         ResourceEntry& entry = self->entries.first[i];
         if (!entry.Is(kResourceFailed)) {
@@ -1878,9 +1878,9 @@ void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(Resource
         callback(data);
 }
 
-void fn_8023BFAC() {}
+void HandleObjectDeletion__40TResourceManager_Q25Morph12CMorphStream_FUi() {}
 
-int fn_8023BFB0() { return 0; }
+int LoadAndParsePAKFile__40TResourceManager_Q25Morph12CMorphStream_FPcUiUi() { return 0; }
 
 void fn_8023BFB8(char** self, int flags) {
     delete[] *self;

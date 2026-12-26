@@ -48,8 +48,8 @@ public:
 extern "C" {
 void* __nw__FUi(unsigned int);
 void* fn_80143708(int, int, const char*, int);
-void fn_8023B950(void*, CMemoryManager*, int, void (*)(const char*, int, int));
-void fn_8023BAE4(void*, int);
+void __ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v(void*, CMemoryManager*, int, void (*)(const char*, int, int));
+void __dt__40TResourceManager_Q25Morph12CMorphStream_Fv(void*, int);
 extern CMemoryManager* gResourceMemoryHeap;
 extern char __vt__Q221CMorphResourceManager17CMorphPAKFileData[];  // virtual table of CMorphPAKFileData
 extern char __vt__12CPAKFileData[];  // and of its base class
@@ -120,19 +120,19 @@ void fn_800ABD10() {
 // Constructor
 CResourceManager* __ct__21CMorphResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory) {
     ManagerWords* self = static_cast<ManagerWords*>(storage);
-    fn_8023B950(self, memory, 1000, AsyncCallback__21CMorphResourceManagerFPCvUiPv);
+    __ct__40TResourceManager_Q25Morph12CMorphStream_FR14CMemoryManagerUiPFPCvUiPv_v(self, memory, 1000, AsyncCallback__21CMorphResourceManagerFPCvUiPv);
     self->table = __vt__21CMorphResourceManager;
     return reinterpret_cast<CResourceManager*>(self);
 }
 
 // Destructor
-void fn_800ABDB0(ManagerWords* self, int flags) {
+void __dt__21CMorphResourceManagerFv(ManagerWords* self, int flags) {
     self->table = __vt__21CMorphResourceManager;
-    fn_8023BAE4(self, flags);
+    __dt__40TResourceManager_Q25Morph12CMorphStream_Fv(self, flags);
 }
 
 // Morphs are not read from PAK files.
-int LoadAndParsePAKFile__40TResourceManagerFPcUiUi(void*, char* path, unsigned int argument, unsigned int hash) {
+int LoadAndParsePAKFile__21CMorphResourceManagerFPcUiUi(void*, char* path, unsigned int argument, unsigned int hash) {
     Unused(path);
     Unused(argument);
     Unused(hash);

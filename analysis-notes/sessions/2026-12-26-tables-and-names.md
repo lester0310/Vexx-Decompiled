@@ -89,4 +89,6 @@ Lessons: compare with `ps2_disasm.py` when a name rests on one call position, an
 The three names that were on the rejected list are applied after a comparison by the coordinating session: 0x8005E854, 0x8014A50C, 0x8014C984. `RoundOver` (0x8019E9F4) is new, with medium confidence: the rule differs from the PS2 build.
 Of the addresses that the coordinating session had ruled out, these stay without a name: 0x8003FD80, 0x800E7FB4, 0x800E7FBC, 0x800FA318, 0x80112290, 0x8016A95C, 0x80177D00, 0x8019EA50, 0x8019EAC8, and the static initializers 0x8009554C, 0x80095578, 0x8015EE54.
 
+Last round of this day: 12 functions and the table 0x802AA988 (the manager of the morph streams). The chain of names that give new names has ended: `loop.py` and `verify_names.py --suggest` have about five open proposals, none of them proven.
+
 Next: the container copies whose callers have no name in the PS2 build, and the tables above.

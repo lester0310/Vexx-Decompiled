@@ -36,7 +36,7 @@ extern const char lbl_8026295C[] = "Filename not saved in release builds.";
 extern const float lbl_80262984 = 0.0f;
 }
 
-int fn_8008422C(void* self, void* parser) {
+int ParseProperty__12CScreenProxyFR15CTextFileParser(void* self, void* parser) {
     int ret=0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser,self,"") != 0) ret=1;
     else if (ParseProperty__6CActorFR15CTextFileParser(self,parser) != 0) ret=1;

@@ -77,7 +77,7 @@ x_std::vector<int>* __ct__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHis
 
 void pop_back__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
-DEFINE_RESOURCE_UNLOAD(fn_80223D20, fn_802219D0, destroyResource52)
+DEFINE_RESOURCE_UNLOAD(Unload__40TResourceManager_Q25Morph12CMorphStream_FUi, fn_802219D0, destroyResource52)
 
 void fn_0x80223F20(x_std::vector<InlineHandle>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 

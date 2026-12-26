@@ -25,7 +25,7 @@ DEFINE_RESOURCE_DATA(LookUp__42TResourceManager_Q24Anim15CSkeletonStream_FUi, Wa
 
 DEFINE_RESOURCE_WAIT(fn_802219D0, lbl_802592AC)
 
-DEFINE_RESOURCE_DATA(fn_80221AD0, fn_802219D0)
+DEFINE_RESOURCE_DATA(LookUp__40TResourceManager_Q25Morph12CMorphStream_FUi, fn_802219D0)
 
 DEFINE_RESOURCE_WAIT(WaitForCompletion__38TResourceManager_18CGeometryResources_FUi, lbl_802592AC)
 

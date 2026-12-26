@@ -97,8 +97,8 @@ void fn_801F6D08();  // makes it
 void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
 void GXSetColorUpdate(unsigned char);
 void x_printf__FPCce(const char*, ...);
-void fn_80243FC8(CSortObjects*, int count);
-void fn_80244464(CSortObjects*, const SortObject&);
+void reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(CSortObjects*, int count);
+void push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRC10SortObject(CSortObjects*, const SortObject&);
 void fn_80244404(CSortObjects*);
 unsigned char GetWorldDepth__14CPortalManagerFv(CPortalManager*);
 void IncrementWorldDepth__14CPortalManagerFv(CPortalManager*);
@@ -142,7 +142,7 @@ int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
     if (GetFrameStore()->m_isColorValid == 1) return 1;
     if (GetWorldDepth__14CPortalManagerFv(manager) || portals->size() == 0) return 1;
     CSortObjects objects = Allocator();
-    fn_80243FC8(&objects, portals->last - portals->first);
+    reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(&objects, portals->last - portals->first);
     int i;
     for (i = 0; i < portals->size(); i++) {
         matrix4 matrix;
@@ -152,7 +152,7 @@ int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
         SortObject object;
         object.m_portal = i;
         object.m_key = static_cast<int>(position.z * 10000.0f + 10000000.0f);
-        fn_80244464(&objects, object);
+        push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRC10SortObject(&objects, object);
     }
     RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(this, objects);
     int numOpen = 0;

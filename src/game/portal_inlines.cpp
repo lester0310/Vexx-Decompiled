@@ -68,21 +68,21 @@ void __dt__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__Fv(Ve
 
 extern "C" {
 // 0x80243FC8 (300 bytes)
-void fn_80243FC8(Vector8* self, unsigned int count) {
+void reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(Vector8* self, unsigned int count) {
     reinterpret_cast<x_std::inline_vector<Item8>*>(self)->reserve(count);
 }
 }
 
 extern "C" {
 // 0x802440F4 (208 bytes)
-void fn_80243FC8(Vector8* self, unsigned int count);
+void reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(Vector8* self, unsigned int count);
 // The vector gets `count` copies of a value.
 void fn_802440F4(Vector8* self, unsigned int count, const Item8& value) {
     self->clearItems();
-    fn_80243FC8(self, count);
+    reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(self, count);
     for (; count != 0; --count) {
         if (!(self->capacity > self->last))
-            fn_80243FC8(self, self->size() + 1);
+            reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(self, self->size() + 1);
         new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Item8(value);
         ++self->last;
     }
@@ -147,10 +147,10 @@ PointerVector* __ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObj
 
 extern "C" {
 // 0x80244464 (120 bytes)
-void fn_80243FC8(Vector8* self, unsigned int count);
-void fn_80244464(Vector8* self, const Item8& value) {
+void reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(Vector8* self, unsigned int count);
+void push_back__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRC10SortObject(Vector8* self, const Item8& value) {
     if (!(self->capacity > self->last))
-        fn_80243FC8(self, self->size() + 1);
+        reserve__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FUi(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Item8(value);
     ++self->last;
 }
