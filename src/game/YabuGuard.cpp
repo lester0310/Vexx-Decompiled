@@ -1,23 +1,102 @@
-// Vexx (GJXP51) - Yabu guard: creation, damage and modes
-// Range: 0x801E3794 - 0x801E4174 (2528 bytes, 36 functions)
-// Built with -mps-float. Owns .rodata 0x802867B8-0x802867F8, so the constants must stay literals.
+// Vexx (GJXP51) - Yabu guard: evades attacks, swings its axe
+// Range: 0x801E3218 - 0x801E41A0 (3976 bytes, 41 functions). The file name is from the PS2 build.
+// Built with -mps-float. Owns .rodata 0x80286638-0x80286804 and .bss 0x8031ECCC-0x8031ECD4, so the constants must stay literals.
 #include "game/creature_species.hpp"
 
-extern "C" {
-extern const CActorModeInfo m_ModeTable__10CYabuGuard[];
-extern const CActorModeInfoList m_ModeHierarchy__10CYabuGuard;
-extern const CProperty MemberProperties__10CYabuGuard[];
-extern const int FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_[2];
-extern const void* const __vt__10CYabuGuard[];  // the method table of CYabuGuard
-extern int lbl_8031ECD8;
-void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
-void __dt__9CCreatureFv(CCreature* self);
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80286638[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80286664[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80286680[] = "Filename not saved in release builds.";
+extern const char lbl_802866A8[] = "";
 
-// 0x801E3794 (40 bytes)
-void fn_801E3794(int initialize, unsigned short priority) {
+extern "C" {
+extern const void* const __vt__10CYabuGuard[];  // the method table of CYabuGuard
+extern const CActorModeInfo m_ModeTable__10CYabuGuard[];
+extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
+extern int lbl_8031ECD8;
+void __dt__9CCreatureFv(CCreature* self);
+}
+
+// At the end of the constants, behind those of the functions
+extern "C" const int FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_[2];
+extern const float lbl_80286800;
+
+extern "C" const CActorModeInfoList m_ModeHierarchy__10CYabuGuard = {m_ModeTable__10CYabuGuard, &m_ModeHierarchy__9CCreature};
+
+extern "C" const CActorModeInfo m_ModeTable__10CYabuGuard[] = {
+    {19, "SwingAxe", CYabuGuard::EnterSwingAxe, CYabuGuard::AdvanceSwingAxe, CYabuGuard::ExitSwingAxe, 0, 0, 0},
+    {20, "PullAxe", CYabuGuard::EnterPullAxe, CYabuGuard::AdvancePullAxe, CYabuGuard::ExitPullAxe, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0},
+};
+
+// 0x801E3218 (312 bytes)
+void CYabuGuard::Update(float time) {
+    if (fn_801CD7E8()) {
+        if (!IsDead(this) && Mode(this) != 5 && Mode(this) != 20 && Mode(this) != 19 && Mode(this) != 8 && Mode(this) != 7) {
+            MoveTowardsTarget(time);
+            TurnTowardsTarget(time);
+            DetectPlayerAttack();
+        }
+        CCreature::Update(time);
+    }
+}
+
+extern "C" const CProperty MemberProperties__10CYabuGuard[] = {
+    {"gxwt", 13, 1400, 0},
+    {"csp", 13, 1408, &lbl_80286800},
+    {0, 0, 0, 0},
+};
+
+static inline int KindBit(int kind) { return 1 << (kind - 1); }
+
+// 0x801E3350 (396 bytes)
+void CYabuGuard::DetectPlayerAttack() {
+    CCreature* player = Player(this);
+    if (Attacker(*player).m_attackKind && Mode(this) != 5 && Mode(this) != 20 && Mode(this) != 7 && Mode(this) != 11) {
+        const float reachSquared = Square(4.0f);
+        int number = Attacker(*player).m_attackNumber;
+        if (number != m_seenAttack && (m_evadedAttacks == 0 || (KindBit(Attacker(*player).m_attackKind) & m_evadedAttacks))
+            && FlatDistanceSquared(m_position, player->m_position) <= reachSquared
+            && Absolute(fn_800D5650(*player)) <= 1.3962634f) {
+            m_seenAttack = number;
+            SetTargets(player);
+            SetMode(0);
+            SetMode(6);
+        }
+    }
+}
+
+// 0x801E34DC (448 bytes)
+int CYabuGuard::TargetIsWithinAttackRange(float factor) const {
+    static float minimumCosine = x_cos__Ff(0.5235988f);
+    vector3 toPlayer = Player(this)->m_position;
+    toPlayer -= Position();
+    vector3 forward = ForwardInWorld();
+    NormalizeFlat(toPlayer);
+    NormalizeFlat(forward);
+    if (Dot(forward, toPlayer) > minimumCosine)
+        return CCreature::TargetIsWithinAttackRange(factor);
+    return 0;
+}
+
+// 0x801E369C (248 bytes)
+void CYabuGuard::EnterEvadeMode() {
+    CCreature* player = Player(this);
+    StartCountdown(m_evadeTime.Pick());
+    m_enemy.fn_801D3518(player);
+    m_turnTarget.fn_801D3518(player);
+    m_moveTarget.fn_801D3518(0);
+    m_increaseScale = 1.0f;
+}
+
+// String of the inline functions that wait for a resource; not used in this build.
+extern const char lbl_8028678C[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_802867B4 = 0.0f;  // of the constructor, whose separate copy the original linker removed
+
+// 0x801E3794 (40 bytes): the compiler made it in the original, for a static variable of a header
+extern "C" void fn_801E3794(int initialize, unsigned short priority) {
     if (priority == 0xFFFF && initialize != 0)
         lbl_8031ECD8 = 0;
-}
 }
 
 // 0x801E37BC (12 bytes)
@@ -30,56 +109,52 @@ const CActorModeInfoList* CYabuGuard::ModeHierarchy() const {
     return &m_ModeHierarchy__10CYabuGuard;
 }
 
-extern "C" {
-// The functions of the modes "SwingAxe" and "PullAxe" in the mode table
-
 // 0x801E37D4 (32 bytes)
-void EnterSwingAxe__10CYabuGuardFR6CActor(CYabuGuard& guard) {
-    guard.EnterSwingAxeMode();
+void CYabuGuard::EnterSwingAxe(CActor& actor) {
+    static_cast<CYabuGuard&>(actor).EnterSwingAxeMode();
 }
 
 // 0x801E37F4 (32 bytes)
-void AdvanceSwingAxe__10CYabuGuardFR6CActorf(CYabuGuard& guard, float time) {
-    guard.AdvanceSwingAxeMode(time);
+void CYabuGuard::AdvanceSwingAxe(CActor& actor, float time) {
+    static_cast<CYabuGuard&>(actor).AdvanceSwingAxeMode(time);
 }
 
 // 0x801E3814 (32 bytes)
-void ExitSwingAxe__10CYabuGuardFR6CActor(CYabuGuard& guard) {
-    guard.ExitSwingAxeMode();
+void CYabuGuard::ExitSwingAxe(CActor& actor) {
+    static_cast<CYabuGuard&>(actor).ExitSwingAxeMode();
 }
 
 // 0x801E3834 (32 bytes)
-void EnterPullAxe__10CYabuGuardFR6CActor(CYabuGuard& guard) {
-    guard.EnterPullAxeMode();
+void CYabuGuard::EnterPullAxe(CActor& actor) {
+    static_cast<CYabuGuard&>(actor).EnterPullAxeMode();
 }
 
 // 0x801E3854 (32 bytes)
-void AdvancePullAxe__10CYabuGuardFR6CActorf(CYabuGuard& guard, float time) {
-    guard.AdvancePullAxeMode(time);
+void CYabuGuard::AdvancePullAxe(CActor& actor, float time) {
+    static_cast<CYabuGuard&>(actor).AdvancePullAxeMode(time);
 }
 
 // 0x801E3874 (32 bytes)
-void ExitPullAxe__10CYabuGuardFR6CActor(CYabuGuard& guard) {
-    guard.ExitPullAxeMode();
+void CYabuGuard::ExitPullAxe(CActor& actor) {
+    static_cast<CYabuGuard&>(actor).ExitPullAxeMode();
 }
 
-// 0x801E3894 (48 bytes)
-void __dt__10CYabuGuardFv(CYabuGuard* self) {
+// 0x801E3894 (48 bytes): the destructor
+extern "C" void __dt__10CYabuGuardFv(CYabuGuard* self) {
     SetMethodTable(self, __vt__10CYabuGuard);
     __dt__9CCreatureFv(self);
 }
 
-// 0x801E38C4 (120 bytes)
-CYabuGuard* Make__10CYabuGuardFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
-    CYabuGuard* guard = static_cast<CYabuGuard*>(operator new(1416));
-    fn_801C3840(guard, name, className, geometryFileName);
-    SetMethodTable(guard, __vt__10CYabuGuard);
-    guard->m_swingElapsed = 0.0f;
-    guard->m_swingTime = 0.0f;
-    guard->m_swingProbability = 0.0f;
-    guard->m_hasFixedNudges = 1;
-    return guard;
+inline CYabuGuard::CYabuGuard(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+    m_swingElapsed = 0.0f;
+    m_swingTime = 0.0f;
+    m_swingProbability = 0.0f;
+    m_hasFixedNudges = 1;
 }
+
+// 0x801E38C4 (120 bytes)
+CActor* CYabuGuard::Make(const char* name, const char* className, const char* geometryFileName) {
+    return new CYabuGuard(name, className, geometryFileName);
 }
 
 // 0x801E393C (52 bytes)
@@ -268,3 +343,11 @@ void CYabuGuard::AdvanceStunnedMode(float) {
     if (ModeTime() > shortest)
         SetMode(6);
 }
+
+// 0x801E4174 (44 bytes)
+extern "C" void fn_801E4174() {
+    fn_801E3794(1, 0xFFFF);
+}
+
+extern "C" const int FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_[2] = {12, 13};
+extern const float lbl_80286800 = 0.01f;  // from percent

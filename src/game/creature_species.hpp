@@ -245,6 +245,29 @@ public:
     CTikTok(const char* name, const char* className, const char* geometryFileName);
     virtual ~CTikTok();
     virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int EnterAlertOrNextBestMode();
+    virtual int EnterApproachOrNextBestMode();
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual void HandleBeingHurt();
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual int IgnoresTargetOutsideLeashRange(const CActor& target) const;
+    virtual void ExitAttackMode();
+    virtual void EnterRecoverMode();
+    virtual void ExitRecoverMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterIgnite(CActor& actor);
+    static void AdvanceIgnite(CActor& actor, float time);
+    static void ExitIgnite(CActor& actor);
+
+    void EnterIgniteMode();
+    void AdvanceIgniteMode(float time);
+    void ExitIgniteMode();
 };
 
 class CYabuGuard : public CCreature {
@@ -276,6 +299,16 @@ public:
     virtual void EnterRecoverMode();
     virtual void AdvanceRecoverMode(float time);
     virtual void ExitRecoverMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterSwingAxe(CActor& actor);
+    static void AdvanceSwingAxe(CActor& actor, float time);
+    static void ExitSwingAxe(CActor& actor);
+    static void EnterPullAxe(CActor& actor);
+    static void AdvancePullAxe(CActor& actor, float time);
+    static void ExitPullAxe(CActor& actor);
 
     void EnterSwingAxeMode();
     void AdvanceSwingAxeMode(float time);

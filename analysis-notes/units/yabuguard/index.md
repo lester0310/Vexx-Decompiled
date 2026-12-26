@@ -1,0 +1,10 @@
+# YabuGuard
+
+- **Source:** `src/game/YabuGuard.cpp`. The file name is from the PS2 build.
+- **Range:** 0x801E3218-0x801E41A0, 41 functions; `.rodata` 0x80286638-0x80286804
+- **Status:** Matching, 41/41
+
+## Attempts
+
+- 2026-12-25: joined from `enemies_flink_update`, `enemies_cyabuguard_attack` and `enemies_flink_modes` on the shared class of `creature_species.hpp`. No exception.
+  - Both borders were wrong by one function. The static initializer `fn_801E31EC` belongs to `Ghost` (now in `enemies_cghost_modes`), and `fn_801E4174` belongs here (it was in `enemies_respawner_update`).
