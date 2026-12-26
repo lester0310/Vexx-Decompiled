@@ -1,0 +1,178 @@
+// Vexx (GJXP51) - CDialogBackground, the box behind the texts, and CWings. The rest of the class is in DialogBackground.cpp
+// INFERRED: the file name, from the class.
+// Range: 0x801E6718 - 0x801E6E30.
+#include "game/creature_helper_types.hpp"
+
+extern "C" {
+void GetHotPoint__6CActorCFiR7matrix4(CActor*, int, matrix4&);
+void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
+extern const void* const lbl_802D01E0[];  // CDialogBackground
+extern const void* const __vt__6CWings[];  // CWings
+extern const CActor::dynamic_cast_info_type lbl_802A7E20;  // CDialogBackground
+extern const char lbl_80287224[];
+extern const char lbl_80274374[];
+
+extern float lbl_80287204, lbl_80287208;
+extern float lbl_8028720C, lbl_80287210;
+extern float lbl_80287214, lbl_80287218, lbl_8028721C, lbl_80287220;
+extern const float lbl_80287238, lbl_8028723C, lbl_80287240, lbl_80287244, lbl_80287248;
+int fn_801555B4(CGame*);
+void VRAM_SetWrapMode__Fii(int, int);
+void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float);
+CScreenSprite* __ct__13CScreenSpriteFi(void*, int kind);
+
+// The constructor. The third name is a texture here.
+CDialogBackground* __ct__17CDialogBackgroundFPCcPCcPCc(CDialogBackground* self, const char* name, const char* className, const char* texture) {
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, 0);
+    SetMethodTable(self, lbl_802D01E0);
+    Assign<CScreenSprite*>(self->m_sprite, 0);
+    float initialX = lbl_80287204;
+    float initialY = lbl_80287208;
+    Assign(self->m_startX, initialX);
+    Assign(self->m_startY, initialY);
+    float endY = lbl_8028720C;
+    Assign(self->m_endX, initialX);
+    Assign(self->m_endY, endY);
+    Assign(self->m_riseTime, lbl_80287210);
+    Assign(self->m_fallTime, lbl_80287214);
+    Assign(self->m_holdTime, lbl_80287218);
+    self->m_blend = self->m_elapsed = lbl_8028721C;
+    self->m_phase = CDialogBackground::kRising;
+    self->m_isRequested = 0;
+    self->SetRenderOrder(114);
+    self->unknown115 = 2;
+    self->AddPublicSetting(kAlwaysUpdates);
+    CScreenSprite* sprite = __ct__13CScreenSpriteFi(operator new(80), 1);
+    delete self->m_sprite;
+    self->m_sprite = sprite;
+    if (texture) {
+        sprite->Load(0, texture);
+        self->m_sprite->SetScale(initialY, lbl_80287220);
+        self->m_sprite->m_alignment = 4;
+        self->m_sprite->m_index = 0;
+        self->m_sprite->SetPosition(self->m_endX, self->m_endY);
+    }
+    return self;
+}
+}
+
+static inline CDialogBackground* AsDialogBackground(CActor* actor) {
+    if (actor) {
+        if (IsKindOf<&lbl_802A7E20>(actor))
+            return static_cast<CDialogBackground*>(actor);
+    }
+    return 0;
+}
+
+// Finds the background of the level, or makes it.
+extern "C" CDialogBackground* DialogBackground__17CDialogBackgroundFR6CLevel(CLevel& level) {
+    CActor* found;
+    const char* name = lbl_80287224;
+    FirstActorByName__10CActorTreeCFPCc(&found, ActorTreeOf(&level), name);
+    CActor* actor = found;
+    if (!actor) {
+        actor = __ct__17CDialogBackgroundFPCcPCcPCc(static_cast<CDialogBackground*>(operator new(664)), name, 0, lbl_80274374);
+        level.SpawnActor(actor, 0);
+    }
+    return AsDialogBackground(actor);
+}
+
+// 0x801E69A0
+void CDialogBackground::fn_801E69A0(float time) {
+    CActor::Update(time);
+    m_elapsed += time;
+    // Idle, rising, holding, then falling. A request can reverse the fall.
+    switch (m_phase) {
+    case kIdle:
+        if (m_isRequested) {
+            m_phase = kRising;
+            m_elapsed = m_blend = lbl_80287238;
+        }
+        break;
+    case kRising:
+        if (m_elapsed >= m_riseTime) {
+            m_phase = kHolding;
+            m_blend = lbl_8028723C;
+            m_elapsed = lbl_80287238;
+        } else {
+            m_blend = m_elapsed / m_riseTime;
+        }
+        break;
+    case kHolding:
+        if (m_isRequested) {
+            m_elapsed = lbl_80287238;
+        } else if (m_elapsed >= m_holdTime) {
+            m_phase = kFalling;
+            m_blend = lbl_8028723C;
+            m_elapsed = lbl_80287238;
+        }
+        break;
+    case kFalling:
+        if (m_isRequested) {
+            m_phase = kRising;
+            m_elapsed = m_blend * m_riseTime;
+        } else if (m_elapsed >= m_fallTime) {
+            m_phase = kIdle;
+            m_elapsed = m_blend = lbl_80287238;
+        } else {
+            m_blend = lbl_8028723C - m_elapsed / m_fallTime;
+        }
+        break;
+    }
+    m_isRequested = 0;
+}
+
+// 0x801E6B1C
+void CDialogBackground::Render() {
+    if (!fn_801555B4(_g_JinxedGame)) {
+        CActor::Render();
+        float x0 = m_startX, x1 = m_endX;
+        float x = x0 + (lbl_80287244 - x_cos__Ff(m_blend * lbl_80287240)) * lbl_80287248 * (x1 - x0);
+        float y0 = m_startY, y1 = m_endY;
+        float y = y0 + (lbl_80287244 - x_cos__Ff(m_blend * lbl_80287240)) * lbl_80287248 * (y1 - y0);
+        m_sprite->SetPosition(x, y);
+        VRAM_SetWrapMode__Fii(0, 0);
+        DrawTexture__13CScreenSpriteFf(m_sprite, lbl_80287244);
+    }
+}
+
+// 0x801E6C38: slot 1 of the method table. A plain function: the file that defines the first virtual function gets the method table.
+extern "C" const CActor::dynamic_cast_info_type* fn_801E6C38() {
+    return &lbl_802A7E20;
+}
+
+void CWings::Render() {
+    CActor* owner = DrivingMachinePart();
+    if (owner) {
+        CMachineConnection* connection = owner->FindMachineConnection(this);
+        if (connection && connection->m_bone >= 0 && connection->m_hotPoint >= 0) {
+            matrix4 place;
+            GetHotPoint__6CActorCFiR7matrix4(owner, connection->m_hotPoint, place);
+            SetObjectToWorld__6CActorFRC7matrix4(this, place);
+        }
+    }
+    CActor::Render();
+}
+
+extern "C" {
+CWings* Make__6CWingsFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
+    CWings* self = static_cast<CWings*>(operator new(616));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, __vt__6CWings);
+    return self;
+}
+
+// 0x801E6D20: the destructor of CDialogBackground
+void fn_801E6D20(CDialogBackground* self, int flags) {
+    SetMethodTable(self, lbl_802D01E0);
+    delete self->m_sprite;
+    __dt__6CActorFv(self, flags);
+}
+
+// 0x801E6D8C: finds the background of the level.
+CDialogBackground* fn_801E6D8C(CLevel& level) {
+    CActor* actor;
+    FirstActorByName__10CActorTreeCFPCc(&actor, ActorTreeOf(&level), lbl_80287224);
+    return AsDialogBackground(actor);
+}
+}

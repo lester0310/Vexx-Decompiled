@@ -1960,8 +1960,29 @@ game/Attachment.cpp:
 	.text       start:0x801E41A0 end:0x801E4414
 	.rodata     start:0x8028690C end:0x80286910
 
-game/enemies_respawner_tracker_proxy.cpp:
-	.text       start:0x801E4414 end:0x801E6E30
+game/creature_respawner_constructor.cpp:
+	.text       start:0x801E4414 end:0x801E4518
+
+game/Generator.cpp:
+	.text       start:0x801E4518 end:0x801E4DC8
+
+game/PlayerLineMonitor.cpp:
+	.text       start:0x801E4DC8 end:0x801E5550
+
+game/PlayerProximityMonitor.cpp:
+	.text       start:0x801E5550 end:0x801E5B20
+
+game/Tracker.cpp:
+	.text       start:0x801E5B20 end:0x801E610C
+
+game/WavingProjectile.cpp:
+	.text       start:0x801E610C end:0x801E65D8
+
+game/WindShip.cpp:
+	.text       start:0x801E65D8 end:0x801E6718
+
+game/DialogBackgroundA.cpp:
+	.text       start:0x801E6718 end:0x801E6E30
 
 game/DialogBackground.cpp:
 	.text       start:0x801E6E30 end:0x801E6E58

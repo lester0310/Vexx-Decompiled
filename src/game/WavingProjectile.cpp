@@ -1,0 +1,113 @@
+// Vexx (GJXP51) - CWavingProjectile: flies in waves to the actor that made it
+// INFERRED: the file name, from the class.
+// Range: 0x801E610C - 0x801E65D8.
+#include "game/creature_helper_types.hpp"
+
+extern "C" {
+extern const void* const lbl_802CFBB0[];  // CWavingProjectile
+extern const CProperty lbl_8028709C[];
+extern const float lbl_802870F0;
+
+extern const float lbl_802870AC, lbl_802870B0, lbl_802870B4, lbl_802870B8;
+extern const float lbl_802870BC, lbl_802870C0, lbl_802870C4;
+float x_ModAngle__Ff(float);
+}
+
+// 0x801E610C
+void CWavingProjectile::fn_801E610C(float time) {
+    CActor* target = m_associates.Get() ? m_associates->m_fingered.Get() : 0;
+    m_angle = x_ModAngle__Ff(m_angle + time * lbl_802870AC);
+    vector3 direction, adjusted;
+
+    // Turns the speed to the target before the wave.
+    if (target) {
+        const vector3& velocity = *CurrentVelocity();
+        float speed = x_sqrt__Ff(dot(velocity, velocity));
+        const vector3& destination = target->m_position;
+        const vector3& position = m_position;
+        vector3& heading = direction;
+        float dx = destination.x - position.x;
+        float dy = destination.y - position.y;
+        float dz = destination.z - position.z;
+        direction.x = dx;
+        direction.y = dy;
+        direction.z = dz;
+        direction.y += lbl_802870B0;
+        float square = dot(heading, heading);
+        int valid = square >= lbl_802870B4;
+        if (valid) {
+            float scale = x_1oversqrt__Ff(square);
+            heading.x *= scale;
+            heading.y *= scale;
+            heading.z *= scale;
+        }
+        if (!m_physics)
+            AddPhysics();
+        float vx = heading.x * speed;
+        float vy = heading.y * speed;
+        float vz = heading.z * speed;
+        adjusted.x = vx;
+        adjusted.y = vy;
+        adjusted.z = vz;
+        m_physics->m_velocity = adjusted;
+    }
+    direction = Velocity(this);
+    direction.y = lbl_802870B8;
+    if (NormalizeWith<lbl_802870BC, lbl_802870C0>(direction)) {
+        vector3 up, side, offset, vertical, lateral;
+        vector3& verticalAxis = up;
+        verticalAxis.x = lbl_802870B8;
+        verticalAxis.y = lbl_802870C4;
+        verticalAxis.z = lbl_802870B8;
+        vector3& forward = direction;
+        float sideX = forward.y * up.z - forward.z * up.y;
+        float sideY = forward.z * up.x - forward.x * up.z;
+        float sideZ = forward.x * up.y - forward.y * up.x;
+        side.x = sideX;
+        side.y = sideY;
+        side.z = sideZ;
+        float sine, cosine;
+        x_sincos__FfRfRf(m_angle, sine, cosine);
+        float height = (cosine + cosine) * time;
+        float width = sine * time;
+        vertical.x = up.x * height;
+        vertical.y = up.y * height;
+        vertical.z = up.z * height;
+        lateral.x = side.x * width;
+        lateral.y = side.y * width;
+        lateral.z = side.z * width;
+        offset.x = vertical.x + lateral.x;
+        offset.y = vertical.y + lateral.y;
+        offset.z = vertical.z + lateral.z;
+        vector3& movement = m_movement;
+        movement.x += offset.x;
+        movement.y += offset.y;
+        movement.z += offset.z;
+    }
+    CActor::Update(time);
+}
+
+extern "C" {
+// 0x801E64CC: the destructor
+void fn_801E64CC(CWavingProjectile* self, int flags) {
+    SetMethodTable(self, lbl_802CFBB0);
+    __dt__6CActorFv(self, flags);
+}
+
+// 0x801E64FC: Make
+CWavingProjectile* Make__8CTrackerFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
+    CWavingProjectile* self = static_cast<CWavingProjectile*>(operator new(624));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802CFBB0);
+    self->fn_801E6560();
+    return self;
+}
+}
+
+// 0x801E6560
+void CWavingProjectile::fn_801E6560() {
+    m_angle = lbl_802870F0;
+}
+
+// 0x801E6570
+int CWavingProjectile::fn_801E6570(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_8028709C); }

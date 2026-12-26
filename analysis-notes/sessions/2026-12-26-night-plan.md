@@ -28,11 +28,20 @@ Written as the night goes on.
 - Joins: VexxTextMessage (25 units), x_std_string (18), Creature (13, on the real `CCreature`).
 - Names: ten more units have the name of their original file.
 - Splits: swoosh unit (4 files), collision unit (3), LevelFragments, and five units of the engine into 14 original files.
+- More splits: GameSettings, HostInfo, TreeFileManager; GC_MaterialManager, GC_ShadowManager; six files of post effects and sounds; eight files around the creatures.
+- 52 functions that were finished, but sat in an unfinished unit, are in the build now (post effects and sounds).
 
 **Not done**
 - PredefinedLinkEvents (308 functions): its four pieces have four forms of the same classes. It belongs to step 5a.
-- Two classes are still in two halves: `DynamicMeshBase` (A, B) and `FreeFollowCameraBehavior` (A, B).
+- Four classes are still in two halves: `DynamicMeshBase` (A, B), `FreeFollowCameraBehavior` (A, B), `Sounds` (`SoundsA`, `sounds_tail`), `DialogBackground` (A and the old file).
+- Splits still open: `x_math` (23 units) and `SampleManager` (26 units, most of them with another compiler).
 
 **For the review of the owner**
 - `Creature`: `DensityOf`, `LeaveStun` and the stand-in `UnreadProperties` behind `MATCHING_BUILD`, approved by the coordinating session. See `units/creature/index.md`.
 - `VexxTextMessage`: `m_width` is set twice in two functions. See `units/vexxtextmessage/index.md`.
+
+**How the borders of the original files were found** (for the rest of the work)
+- Each original file has one block of the strings of `x_debug.hpp` in `.rodata`; the constants of its functions lie behind it (`borders.py`).
+- PS2 addresses run on inside a file and jump between files (`ps2map.py`).
+- A function that calls the static initializer with (1, 65535) is the last one of its file; the initializer stands before the late inline functions.
+- The tools are in `analysis-notes/runs/joins-tools` of the work tree `joins` (not in Git): `dosplit.sh`, `autosplit.py`, `split.py`, `unite.py`, `autopair.py`, `sizes.py`, `undef.py`, `night.sh`, `nland.sh`.
