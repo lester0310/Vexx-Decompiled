@@ -1351,16 +1351,9 @@ game/follow_camera_parameters.cpp:
 	.rodata     start:0x8026D6BC end:0x8026D6F4
 	.bss        start:0x8030A0C4 end:0x8030A114
 
-game/vector_interpolation.cpp:
-	.text       start:0x801171C0 end:0x80117414
-	.rodata     start:0x8026D768 end:0x8026D788
-
-game/player_angle_smoothing.cpp:
-	.text       start:0x80117414 end:0x8011750C
-
-game/interpolation.cpp:
-	.text       start:0x8011750C end:0x801175EC
-	.rodata     start:0x8026D7A4 end:0x8026D7B4
+game/CameraParms.cpp:
+	.text       start:0x801171C0 end:0x801175EC
+	.rodata     start:0x8026D768 end:0x8026D7D0
 
 game/camera_behavior_circle.cpp:
 	.text       start:0x801175EC end:0x8011852C
@@ -5862,60 +5855,16 @@ game/JinxedCamera.cpp:
 game/fn_801acd80.cpp:
 	.text       start:0x801ACD80 end:0x801ACDBC
 
-game/fn_801acdbc.cpp:
-	.text       start:0x801ACDBC end:0x801ACF0C
-
-game/fn_801acf0c.cpp:
-	.text       start:0x801ACF0C end:0x801AD038
-
-game/fn_801ad038.cpp:
-	.text       start:0x801AD038 end:0x801AD12C
-
-game/fn_801ad12c.cpp:
-	.text       start:0x801AD12C end:0x801AD234
-
-game/fn_801ad234.cpp:
-	.text       start:0x801AD234 end:0x801AD570
-	.rodata     start:0x802810BC end:0x802810D8
-
-game/fn_801ad570.cpp:
-	.text       start:0x801AD570 end:0x801AD754
-
-game/fn_801ad754.cpp:
-	.text       start:0x801AD754 end:0x801ADAC0
-
-game/fn_801adac0.cpp:
-	.text       start:0x801ADAC0 end:0x801ADC5C
-
-game/fn_801adc5c.cpp:
-	.text       start:0x801ADC5C end:0x801ADDD8
-
-game/fn_801addd8.cpp:
-	.text       start:0x801ADDD8 end:0x801ADDE4
-
-game/fn_801adde4.cpp:
-	.text       start:0x801ADDE4 end:0x801ADE40
+game/MiniGameCameraBehavior.cpp:
+	.text       start:0x801ACDBC end:0x801ADE40
+	.rodata     start:0x80281028 end:0x80281168
 
 game/fn_801ade40.cpp:
 	.text       start:0x801ADE40 end:0x801ADEB0
 
-game/fn_801adeb0.cpp:
-	.text       start:0x801ADEB0 end:0x801ADF1C
-
-game/fn_801adf1c.cpp:
-	.text       start:0x801ADF1C end:0x801ADF7C
-
-game/fn_801adf7c.cpp:
-	.text       start:0x801ADF7C end:0x801ADFD0
-
-game/fn_801adfd0.cpp:
-	.text       start:0x801ADFD0 end:0x801ADFF4
-
-game/fn_801adff4.cpp:
-	.text       start:0x801ADFF4 end:0x801AE028
-
-game/fn_801ae028.cpp:
-	.text       start:0x801AE028 end:0x801AE064
+game/mini_game_camera_setup.cpp:
+	.text       start:0x801ADEB0 end:0x801AE064
+	.rodata     start:0x80281170 end:0x8028117C
 
 game/fn_801ae064.cpp:
 	.text       start:0x801AE064 end:0x801AE1B0

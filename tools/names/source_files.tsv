@@ -115,7 +115,7 @@ AutoSpin.cpp	class	0x23cc30	0x800ffa00	0x80100604	1	5	rename	1 needs	auto_spin.c
 PathFollower.cpp	class	0x23da00	0x80100604	0x80113518	14	145	join	8 needs, 6 either	behaviour.cpp behaviours.cpp bounce_behaviour.cpp channel_change_behaviour.cpp counters.cpp damage_behaviour.cpp ...
 BlendedCamera.cpp	class	0x252d70	0x80113518	0x80115cac	1	36	rename	1 needs	blended_camera.cpp
 CameraBehavior.cpp	class	0x256f40	0x80115cac	0x80117064	1	29	rename	1 needs	camera_behavior.cpp
-CameraParms.cpp	PS2	0x2581d0	0x801171c0	0x801175ec	3	7	join	3 needs	vector_interpolation.cpp player_angle_smoothing.cpp interpolation.cpp
+CameraParms.cpp	PS2	0x2581d0	0x801171c0	0x801175ec	1	7	done	1 needs	CameraParms.cpp
 CameraCircleBehavior.cpp	class	0x258720	0x801175ec	0x8011852c	1	17	rename	1 needs	camera_behavior_circle.cpp
 CameraPathBehavior.cpp	class	0x25fa60	0x8011852c	0x80118d9c	1	13	rename	1 needs	camera_behavior_path.cpp
 CameraPointAttractBehavior.cpp	class	0x2603d0	0x80118d9c	0x80119140	1	9	rename	1 needs	camera_behavior_point_attract.cpp

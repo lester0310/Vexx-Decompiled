@@ -5,17 +5,7 @@
 #include "game/player.hpp"
 #include "game/camera_math.hpp"
 #include "game/free_follow_camera.hpp"
-
-class CMiniGameCameraBehavior : public CCameraBehavior {
-public:
-    char unknown720[72];
-
-    CMiniGameCameraBehavior(const char* name, const char* className, const char* geometryFileName);
-    static void* operator new(unsigned int size) __asm__("__nw__FUi");
-    void AddActorToKeepInView(CActor* actor);
-    void RemoveActorToKeepInView(CActor* actor);
-    void RemoveAllActorsToKeepInView();
-};
+#include "game/mini_game_camera.hpp"
 
 // The switches of CJinxedGame that the camera reads
 struct CameraSwitches {

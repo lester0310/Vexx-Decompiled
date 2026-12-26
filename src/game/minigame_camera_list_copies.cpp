@@ -5,7 +5,7 @@
 #include "game/engine_runtime_tail_types.hpp"
 
 extern "C" {
-PlaceInfo* fn_80254298(ActorPlaceList* self, ActorLink* actor) {
+PlaceInfo* Add__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_FP6CActor(ActorPlaceList* self, ActorLink* actor) {
     PlaceInfo* info = 0;
     if (actor) {
         Append(self, ActorPlaceList::Item(ActorLink(actor), PlaceInfo()));
@@ -14,7 +14,7 @@ PlaceInfo* fn_80254298(ActorPlaceList* self, ActorLink* actor) {
     return info;
 }
 
-bool fn_8025442C(LinkList* self, const ActorLink* actor) {
+bool Erase__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_FPC6CActor(LinkList* self, const ActorLink* actor) {
     bool found = false;
     for (LinkList::iterator it = self->begin(); !found && it != self->end(); ++it) {
         if ((*it).target == actor) {
@@ -44,9 +44,9 @@ ActorLink* Actor__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToF
 
 float* GetMiniGameInfo(const ActorFloatList::iterator& position) { return &(*position).info; }
 
-void fn_8025462C(LinkList* self) { self->clear(); }
+void clear__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(LinkList* self) { self->clear(); }
 
-void fn_802546E0(LinkList* self, int flags) {
+void __dt__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(LinkList* self, int flags) {
     self->clear();
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -54,7 +54,7 @@ void fn_802546E0(LinkList* self, int flags) {
 
 ListHeader* __ct__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___FRCQ25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__(ListHeader* self) { return self->init(); }
 
-bool fn_802547E0(TargetList* self, const void* actor) {
+bool Has__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_FPC6CActor(TargetList* self, const void* actor) {
     bool found = false;
     if (actor) {
         for (TargetList::iterator it = self->begin(); !found && it != self->end(); ++it)
