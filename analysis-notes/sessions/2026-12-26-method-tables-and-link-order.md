@@ -60,3 +60,10 @@ Changes: `symfix.py` (flag `unit_vtable`, `write_table_unit`), `project.py` (opt
 
 **For other files:** an `Object(..., source="<file>", is_table=True)`, `table_units=[...]` at the file, one range in `splits.txt`, and `"unit_vtable", "<name>.o"` in `sym_fixups.json`. A file with several tables gets one unit for each.
 A file needs its real class first, so that the compiler makes the table without extra copies. That is the work that remains; the link order no longer blocks it.
+
+## All compared tables are switched (2026-12-26)
+
+83 more tables in 40 files have units of their own: 15 of the creature files and 68 of 30 other files. With `TikTok_table` that makes 84. No file has a pair with the flag `vtable` any more.
+A file with one table uses `X_table`, a file with several `X_<Class>_table`, without the C of the class name (`GameEvents_HudLinkEvent_table`).
+Checked for all 84: our object is the one that is linked, and its bytes and the places of its relocations are those of retail. `main.dol` is identical.
+The tables that are left need work on the class first, or an exception for a spare copy that the original linker removed (`Mummy`, `Sumo`, `Yabu`; see `2026-12-26-inline-functions-flag.md`).

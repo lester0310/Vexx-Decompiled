@@ -2111,7 +2111,8 @@
   [
    "_vt.9CPathNode",
    "__vt__9CPathNode",
-   "vtable"
+   "unit_vtable",
+   "PathNode_table.o"
   ]
  ],
  "PerformanceGroups.o": [
@@ -3262,7 +3263,8 @@
   [
    "_vt.10CStateHold",
    "__vt__Q38MiniGame95CTakeAwayUserControlAI<Q28MiniGame22WaitForRespawnBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold",
-   "vtable"
+   "unit_vtable",
+   "minigame_container_copies_table.o"
   ],
   [
    "__builtin_new",
@@ -9850,7 +9852,8 @@
   [
    "_vt.21CCameraVectorBehavior",
    "__vt__21CCameraVectorBehavior",
-   "vtable"
+   "unit_vtable",
+   "CameraVectorBehavior_table.o"
   ],
   [
    "ArrivalNode__C6CActor",
@@ -10805,7 +10808,8 @@
   [
    "_vt.27CCameraPointAttractBehavior",
    "__vt__27CCameraPointAttractBehavior",
-   "vtable"
+   "unit_vtable",
+   "CameraPointAttractBehavior_table.o"
   ],
   [
    "AddLookAtPosition__14CBlendedCameraRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc",
@@ -10836,7 +10840,8 @@
   [
    "_vt.21CCameraCircleBehavior",
    "__vt__21CCameraCircleBehavior",
-   "vtable"
+   "unit_vtable",
+   "CameraCircleBehavior_table.o"
   ],
   [
    "AddPositionToCamera__15CCameraBehaviorRC7vector3Q214CBlendedCamera17ePositionPriorityiPc",
@@ -11387,7 +11392,8 @@
   [
    "_vt.19CCameraPathBehavior",
    "__vt__19CCameraPathBehavior",
-   "vtable"
+   "unit_vtable",
+   "CameraPathBehavior_table.o"
   ],
   [
    "AddLookAtPosition__14CBlendedCameraRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc",
@@ -39457,7 +39463,8 @@
   [
    "_vt.14CCollisionPart",
    "__vt__14CCollisionPart",
-   "vtable"
+   "unit_vtable",
+   "CollisionPart_table.o"
   ]
  ],
  "ActorGrid.o": [
@@ -39926,12 +39933,14 @@
   [
    "_vt.5CMesh",
    "__vt__5CMesh",
-   "vtable"
+   "unit_vtable",
+   "Mesh_Mesh_table.o"
   ],
   [
    "_vt.13CMeshResource",
    "__vt__13CMeshResource",
-   "vtable"
+   "unit_vtable",
+   "Mesh_MeshResource_table.o"
   ],
   [
    "LoadedAnAnimation__5CMeshF41TResourceHandle_Q24Anim15CSkeletonStream_",
@@ -41453,12 +41462,14 @@
   [
    "_vt.Q28MiniGame17CRingsGameReferee",
    "__vt__Q28MiniGame17CRingsGameReferee",
-   "vtable"
+   "unit_vtable",
+   "RingsGameReferee_RingsGameReferee_table.o"
   ],
   [
    "_vt.Q28MiniGame19CSubtractRingPickup",
    "__vt__Q28MiniGame19CSubtractRingPickup",
-   "vtable"
+   "unit_vtable",
+   "RingsGameReferee_SubtractRingPickup_table.o"
   ],
   [
    "__builtin_new",
@@ -42157,22 +42168,26 @@
   [
    "_vt.Q28MiniGame16CMiniGameReferee",
    "__vt__Q28MiniGame16CMiniGameReferee",
-   "vtable"
+   "unit_vtable",
+   "Referee_MiniGameReferee_table.o"
   ],
   [
    "_vt.Q28MiniGame15CStatePlayRound",
    "__vt__Q38MiniGame16CMiniGameReferee15CStatePlayRound",
-   "vtable"
+   "unit_vtable",
+   "Referee_StatePlayRound_table.o"
   ],
   [
    "_vt.Q28MiniGame14CStateEndRound",
    "__vt__Q38MiniGame16CMiniGameReferee14CStateEndRound",
-   "vtable"
+   "unit_vtable",
+   "Referee_StateEndRound_table.o"
   ],
   [
    "_vt.Q28MiniGame13CStateEndGame",
    "__vt__Q38MiniGame16CMiniGameReferee13CStateEndGame",
-   "vtable"
+   "unit_vtable",
+   "Referee_StateEndGame_table.o"
   ],
   [
    "__builtin_new",
@@ -42823,17 +42838,20 @@
   [
    "_vt.Q28MiniGame20CFallAwayGameReferee",
    "__vt__Q28MiniGame20CFallAwayGameReferee",
-   "vtable"
+   "unit_vtable",
+   "FallAwayGameReferee_FallAwayGameReferee_table.o"
   ],
   [
    "_vt.Q28MiniGame17CFallAwayPlatform",
    "__vt__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatform",
-   "vtable"
+   "unit_vtable",
+   "FallAwayGameReferee_FallAwayPlatform_table.o"
   ],
   [
    "_vt.Q28MiniGame18CTriggeredPlatform",
    "lbl_802B5830",
-   "vtable"
+   "unit_vtable",
+   "FallAwayGameReferee_802B5830_table.o"
   ],
   [
    "__builtin_new",
@@ -44522,32 +44540,38 @@
   [
    "_vt.13CStateMachine",
    "__vt__13CStateMachine",
-   "vtable"
+   "unit_vtable",
+   "VexxAI_StateMachine_table.o"
   ],
   [
    "_vt.6CState",
    "__vt__Q213CStateMachine6CState",
-   "vtable"
+   "unit_vtable",
+   "VexxAI_State_table.o"
   ],
   [
    "_vt.11CBaseVexxAI",
    "__vt__11CBaseVexxAI",
-   "vtable"
+   "unit_vtable",
+   "VexxAI_BaseVexxAI_table.o"
   ],
   [
    "_vt.13CVexxCinemaAI",
    "__vt__13CVexxCinemaAI",
-   "vtable"
+   "unit_vtable",
+   "VexxAI_VexxCinemaAI_table.o"
   ],
   [
    "_vt.20CVexxJumpingCinemaAI",
    "lbl_802B4B80",
-   "vtable"
+   "unit_vtable",
+   "VexxAI_802B4B80_table.o"
   ],
   [
    "_vt.17CVexxYabuCinemaAI",
    "lbl_802B4860",
-   "vtable"
+   "unit_vtable",
+   "VexxAI_802B4860_table.o"
   ],
   [
    "__pure_virtual",
@@ -45100,7 +45124,8 @@
   [
    "_vt.14CLetterBoxBars",
    "__vt__14CLetterBoxBars",
-   "vtable"
+   "unit_vtable",
+   "LetterBoxBars_table.o"
   ],
   [
    "__13CScreenSpritei",
@@ -45179,7 +45204,8 @@
   [
    "_vt.4CSun",
    "__vt__4CSun",
-   "vtable"
+   "unit_vtable",
+   "Sun_table.o"
   ],
   [
    "_4CSun.m_memberProperties",
@@ -45663,7 +45689,8 @@
   [
    "_vt.9CPowerBar",
    "__vt__9CPowerBar",
-   "vtable"
+   "unit_vtable",
+   "PowerBar_table.o"
   ],
   [
    "__13CScreenSpritei",
@@ -45762,7 +45789,8 @@
   [
    "_vt.12CScreenSlash",
    "__vt__12CScreenSlash",
-   "vtable"
+   "unit_vtable",
+   "ScreenSlash_table.o"
   ],
   [
    "__builtin_new",
@@ -46193,7 +46221,8 @@
   [
    "_vt.12CAccentLight",
    "__vt__12CAccentLight",
-   "vtable"
+   "unit_vtable",
+   "AccentLight_table.o"
   ],
   [
    "_12CAccentLight.MemberProperties",
@@ -46681,7 +46710,8 @@
   [
    "_vt.12CHealthMeter",
    "__vt__12CHealthMeter",
-   "vtable"
+   "unit_vtable",
+   "HealthMeter_table.o"
   ],
   [
    "AnyTextMessagesPending__11CJinxedGame",
@@ -46768,7 +46798,8 @@
   [
    "_vt.22CAstaniTranslatingText",
    "__vt__22CAstaniTranslatingText",
-   "vtable"
+   "unit_vtable",
+   "AstaniTranslatingText_table.o"
   ],
   [
    "__builtin_new",
@@ -47320,22 +47351,26 @@
   [
    "_vt.17CInventoryCounter",
    "__vt__17CInventoryCounter",
-   "vtable"
+   "unit_vtable",
+   "InventoryCounters_InventoryCounter_table.o"
   ],
   [
    "_vt.13CShardCounter",
    "__vt__13CShardCounter",
-   "vtable"
+   "unit_vtable",
+   "InventoryCounters_ShardCounter_table.o"
   ],
   [
    "_vt.16CFragmentCounter",
    "__vt__16CFragmentCounter",
-   "vtable"
+   "unit_vtable",
+   "InventoryCounters_FragmentCounter_table.o"
   ],
   [
    "_vt.13CHeartCounter",
    "__vt__13CHeartCounter",
-   "vtable"
+   "unit_vtable",
+   "InventoryCounters_HeartCounter_table.o"
   ],
   [
    "__pure_virtual",
@@ -47435,7 +47470,8 @@
   [
    "_vt.12CPlayerProxy",
    "__vt__12CPlayerProxy",
-   "vtable"
+   "unit_vtable",
+   "PlayerProxy_table.o"
   ],
   [
    "__builtin_new",
@@ -47923,12 +47959,14 @@
   [
    "_vt.8CGameHUD",
    "__vt__8CGameHUD",
-   "vtable"
+   "unit_vtable",
+   "GameHUD_GameHUD_table.o"
   ],
   [
    "_vt.9CHudProxy",
    "__vt__9CHudProxy",
-   "vtable"
+   "unit_vtable",
+   "GameHUD_HudProxy_table.o"
   ],
   [
    "__builtin_new",
@@ -48496,27 +48534,32 @@
   [
    "_vt.15CHitByVexxCause",
    "__vt__15CHitByVexxCause",
-   "vtable"
+   "unit_vtable",
+   "GameCauses_HitByVexxCause_table.o"
   ],
   [
    "_vt.19CHitByCreatureCause",
    "__vt__19CHitByCreatureCause",
-   "vtable"
+   "unit_vtable",
+   "GameCauses_HitByCreatureCause_table.o"
   ],
   [
    "_vt.23CVexxCountdownLinkCause",
    "__vt__23CVexxCountdownLinkCause",
-   "vtable"
+   "unit_vtable",
+   "GameCauses_VexxCountdownLinkCause_table.o"
   ],
   [
    "_vt.29CVexxMessageStateChangedCause",
    "__vt__29CVexxMessageStateChangedCause",
-   "vtable"
+   "unit_vtable",
+   "GameCauses_VexxMessageStateChangedCause_table.o"
   ],
   [
    "_vt.19CVexxKilledCreature",
    "__vt__19CVexxKilledCreature",
-   "vtable"
+   "unit_vtable",
+   "GameCauses_VexxKilledCreature_table.o"
   ],
   [
    "_._15CHitByVexxCause",
@@ -48595,7 +48638,8 @@
   [
    "_vt.13CTextIterator",
    "__vt__13CTextIterator",
-   "vtable"
+   "unit_vtable",
+   "TextIterator_table.o"
   ],
   [
    "_13CTextIterator.m_MemberProperties",
@@ -54671,7 +54715,8 @@
   [
    "_vt.Q25Morph17CMorphTargetsBase",
    "__vt__Q25Morph17CMorphTargetsBase",
-   "vtable"
+   "unit_vtable",
+   "Morph_table.o"
   ],
   [
    "exitForm__3Iff",
@@ -55347,87 +55392,104 @@
   [
    "_vt.15CVexxLevelEvent",
    "__vt__15CVexxLevelEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_VexxLevelEvent_table.o"
   ],
   [
    "_vt.17CCommandLinkEvent",
    "__vt__17CCommandLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_CommandLinkEvent_table.o"
   ],
   [
    "_vt.28CLinkEventToCheckSavedHearts",
    "__vt__28CLinkEventToCheckSavedHearts",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_LinkEventToCheckSavedHearts_table.o"
   ],
   [
    "_vt.28CSpawnOnLevelReloadLinkEvent",
    "__vt__28CSpawnOnLevelReloadLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_SpawnOnLevelReloadLinkEvent_table.o"
   ],
   [
    "_vt.23CLinkEventXBOXDashboard",
    "__vt__23CLinkEventXBOXDashboard",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_LinkEventXBOXDashboard_table.o"
   ],
   [
    "_vt.13CHudLinkEvent",
    "__vt__13CHudLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_HudLinkEvent_table.o"
   ],
   [
    "_vt.21CRespawnGameLinkEvent",
    "__vt__21CRespawnGameLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_RespawnGameLinkEvent_table.o"
   ],
   [
    "_vt.22CVexxFeaturesLinkEvent",
    "__vt__22CVexxFeaturesLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_VexxFeaturesLinkEvent_table.o"
   ],
   [
    "_vt.24CVexxConstraintLinkEvent",
    "__vt__24CVexxConstraintLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_VexxConstraintLinkEvent_table.o"
   ],
   [
    "_vt.23CVexxCountdownLinkEvent",
    "__vt__23CVexxCountdownLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_VexxCountdownLinkEvent_table.o"
   ],
   [
    "_vt.19CVexxTimerLinkEvent",
    "__vt__19CVexxTimerLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_VexxTimerLinkEvent_table.o"
   ],
   [
    "_vt.21CSpecialCaseLinkEvent",
    "__vt__21CSpecialCaseLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_SpecialCaseLinkEvent_table.o"
   ],
   [
    "_vt.26CJinxNotificationLinkEvent",
    "__vt__26CJinxNotificationLinkEvent",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_JinxNotificationLinkEvent_table.o"
   ],
   [
    "_vt.33CLinkEventToLockoutJinxAirControl",
    "__vt__33CLinkEventToLockoutJinxAirControl",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_LinkEventToLockoutJinxAirControl_table.o"
   ],
   [
    "_vt.30CLinkEventToDisplayJinxMessage",
    "__vt__30CLinkEventToDisplayJinxMessage",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_LinkEventToDisplayJinxMessage_table.o"
   ],
   [
    "_vt.28CLinkEventToApplyJinxImpulse",
    "__vt__28CLinkEventToApplyJinxImpulse",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_LinkEventToApplyJinxImpulse_table.o"
   ],
   [
    "_vt.33CLinkEventToApplyJinxAttackDamage",
    "__vt__33CLinkEventToApplyJinxAttackDamage",
-   "vtable"
+   "unit_vtable",
+   "GameEvents_LinkEventToApplyJinxAttackDamage_table.o"
   ],
   [
    "HeartHints",
@@ -55712,7 +55774,8 @@
   [
    "_vt.16CCollisionOctree",
    "_vt.16CCollisionOctree",
-   "vtable"
+   "unit_vtable",
+   "CollisionOctree_table.o"
   ],
   [
    "min_i___5x_stdFRCiRCi",
@@ -56017,7 +56080,8 @@
   [
    "_vt.5CEmit",
    "_5CEmit_virtual_table",
-   "vtable"
+   "unit_vtable",
+   "Emit_table.o"
   ],
   [
    "LoadSound__9CParticlePCvi",
@@ -58019,12 +58083,14 @@
   [
    "_vt.19CTextMessageHandler",
    "__vt__19CTextMessageHandler",
-   "vtable"
+   "unit_vtable",
+   "VexxTextMessage_TextMessageHandler_table.o"
   ],
   [
    "_vt.16CVexxTextMessage",
    "__vt__16CVexxTextMessage",
-   "vtable"
+   "unit_vtable",
+   "VexxTextMessage_VexxTextMessage_table.o"
   ],
   [
    "SetActive__6CActori",
@@ -59786,12 +59852,14 @@
   [
    "_vt.15CSimpleCreature",
    "__vt__15CSimpleCreature",
-   "vtable"
+   "unit_vtable",
+   "Creature_SimpleCreature_table.o"
   ],
   [
    "_vt.13CBossCreature",
    "__vt__13CBossCreature",
-   "vtable"
+   "unit_vtable",
+   "Creature_BossCreature_table.o"
   ],
   [
    "_9CCreature.m_ModeTable",
