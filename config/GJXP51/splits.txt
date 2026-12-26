@@ -2229,12 +2229,21 @@ game/MemoryBucket.cpp:
 	.rodata     start:0x802896E0 end:0x80289AF8
 	.bss        start:0x8031F480 end:0x8031F484
 
+game/BlockPool.cpp:
+	.text       start:0x8020860C end:0x80208828
+	.rodata     start:0x80289AF8 end:0x80289B40
+
 game/Blending.cpp:
-	.text       start:0x8020860C end:0x80208A08
+	.text       start:0x80208828 end:0x802088D4
+	.rodata     start:0x80289B40 end:0x80289B94
+
+game/TransformBox.cpp:
+	.text       start:0x802088D4 end:0x80208A08
+	.rodata     start:0x80289B94 end:0x80289C34
 
 game/Backdrop.cpp:
 	.text       start:0x80208A08 end:0x80208C54
-	.rodata     start:0x80289CCC end:0x80289CD4
+	.rodata     start:0x80289C34 end:0x80289CD4
 
 game/HUD.cpp:
 	.text       start:0x80208C54 end:0x80209018

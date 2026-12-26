@@ -90,6 +90,7 @@ both compilers give retail's epilogue, so they do not contradict 1.2.5.
     (`analysis-notes/runs/2026-12-22-huffman-asm-unapproved.cpp`, git-ignored).
 - 2026-12-23: **19/19, promoted.** The owner approved the three Huffman functions as whole `asm` functions ("Approved, but document them to double
   check them later"). The double check is **open**: [`2026-12-23-huffman-asm-review.md`](2026-12-23-huffman-asm-review.md).
+- 2026-12-26: `.sdata2` 0x80321528-0x80321548: the constants 0.5 and 3 of `sqrtf` and `sqrt` in math.h, now from the inline functions in `sdk_math.hpp`. CodeWarrior writes the `static const` locals of an unused inline function into each file that includes it. Data only; `main.dol` OK.
 
 ## Huffman functions
 

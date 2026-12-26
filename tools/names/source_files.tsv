@@ -309,7 +309,9 @@ PS2FogManager.cpp	platform	0x3241a0	0x80204170	0x802046ac	1	10	rename	1 needs	ps
 MorphTargets.cpp	class	0x325880	0x802046ac	0x8020492c	1	2	done	1 needs	MorphTargets.cpp
 PS2StreamingVideoManager.cpp	platform	0x32f300	0x80204df8	0x802059c8	1	21	rename	1 needs	ps2_streaming_video.cpp
 MemoryBucket.cpp	class	0x1c9c40	0x80207978	0x8020860c	1	11	done	1 either	MemoryBucket.cpp
-Blending.cpp	class	0x1cb8d0	0x8020860c	0x80208a08	1	7	done	1 needs	Blending.cpp
+BlockPool (name not known)	none		0x8020860c	0x80208828	1	5	done	1 needs	BlockPool.cpp
+Blending.cpp	class	0x1cb8d0	0x80208828	0x802088d4	1	1	done	1 needs	Blending.cpp
+TransformBox (name not known)	none		0x802088d4	0x80208a08	1	1	done	1 needs	TransformBox.cpp
 Backdrop.cpp	class	0x2066f0	0x80208a08	0x80208c54	1	6	done	1 needs	Backdrop.cpp
 HUD.cpp	class	0x207700	0x80208c54	0x80209018	1	7	done	1 needs	HUD.cpp
 DynamicMeshBase.cpp	class	0x22f330	0x80209018	0x8020c94c	1	47	done	1 needs	DynamicMeshBase.cpp

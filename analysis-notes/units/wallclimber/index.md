@@ -27,3 +27,4 @@ It owns `.rodata` 0x80287528-0x802875B0: the constants of the three parts in add
   `-finline-functions` (see `fn_8018f87c`). They match as normal functions, so no flag was changed.
 
 The source file was `wall_climber.cpp` until 2026-12-26; it is `WallClimber.cpp` now.
+- 2026-12-26: owns `.bss` 0x8031ECF4-0x8031ED00, `CWallClimber::m_YAxis` (name from the PS2 build). Memory type without a constructor, because the hand-written initializer sets it. `main.dol` OK.

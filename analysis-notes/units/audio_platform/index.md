@@ -22,6 +22,7 @@ audio platform layer. ProDG game code.
   - `BuildFileName` has its buffer as a file static: the compiler never defers an `inline` function that has its own static variable.
   - 32767.0 at 0x80272C88 and four floats at 0x80272CB8 are read by nothing: constants of functions that the original linker dropped.
   - Guesses: the `void*` parameter of `fn_801486CC`, and the names of the small inline helpers (`OSRoundUp32B`, `VoiceBytes`, `SelectCopy`, `SystemAllocate`, `OpenForReading`).
+- 2026-12-26: owns `.data` up to 0x802A68D8. Nothing reads the ints 0x802A68CC and 0x802A68D0; their purpose is not known.
 
 ## Blockers
 

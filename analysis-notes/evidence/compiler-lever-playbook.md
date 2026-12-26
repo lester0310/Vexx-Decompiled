@@ -2640,3 +2640,9 @@ Found with `PredefinedLinkEvents` (308 functions) and the small actors. Use it t
 | A file has its own short form of a list, and every field behind it is 4 bytes off | Compare the sizes first (`Portals` has 12 bytes, the real list 16) before you look at the code | `CWaterWarpFullscreenEffectPS2` |
 | A class must write its method table, but `#pragma implementation "x.hpp"` also gives copies of inline helpers that retail does not have | Move the bodies behind the class, after `#pragma interface "x_inlines"` (a name that no file implements); end with `#pragma interface`. In a `.cpp` one such line after the last include is enough | cameras, `PathFollower`, `ScreenSprite`, `CFreeFollowCameraBehavior` |
 | The same, for one class of a big header with many small functions in its body | `#pragma interface "some_name"` before the class, a plain `#pragma interface` right after its opening brace, `#pragma implementation "some_name"` in the `.cpp`: only the table is added | `CCreature`, `CPlayerObject` |
+
+## CodeWarrior: an unread `0.5, 3.0` (doubles), once or twice, at the start of the `.sdata2` of an SDK file (2026-12-26)
+
+These are the `static const` locals `_half` and `_three` of the inline `sqrtf` and `sqrt` of the C library's math.h. GC/1.2.5n writes the static constants of an
+`extern inline` function into each file that includes it, also when nothing calls it. Include `game/sdk_math.hpp` first. Six files use it (`sdk_gx_light`, `sdk_gx_pixel`,
+`sdk_mtx`, `sdk_mtx44`, `sdk_axfx_reverb`, `sdk_thp_dec`).
