@@ -2640,3 +2640,13 @@ Found with `PredefinedLinkEvents` (308 functions) and the small actors. Use it t
 | A file has its own short form of a list, and every field behind it is 4 bytes off | Compare the sizes first (`Portals` has 12 bytes, the real list 16) before you look at the code | `CWaterWarpFullscreenEffectPS2` |
 | A class must write its method table, but `#pragma implementation "x.hpp"` also gives copies of inline helpers that retail does not have | Move the bodies behind the class, after `#pragma interface "x_inlines"` (a name that no file implements); end with `#pragma interface`. In a `.cpp` one such line after the last include is enough | cameras, `PathFollower`, `ScreenSprite`, `CFreeFollowCameraBehavior` |
 | The same, for one class of a big header with many small functions in its body | `#pragma interface "some_name"` before the class, a plain `#pragma interface` right after its opening brace, `#pragma implementation "some_name"` in the `.cpp`: only the table is added | `CCreature`, `CPlayerObject` |
+
+## Two parameters have each other's saved register, and their priorities are equal (2026-12-26)
+
+Evidence: `SpawnParticle` of [ParticleContainer](../units/particlecontainer/index.md), 4 different to 0.
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| `mr r22,r5; mr r23,r6` in retail, `mr r23,r5; mr r22,r6` in ours, nothing else. `-dl`: the priorities (`refs * log2(refs) * 10000 / live length`, as an integer) are equal | Take the address of the parameters that must lose: `const int& f = flags;`, or pass them to an inline function by `const&`. `gen_mem_addressof` moves such a parameter to a **new pseudo with a higher number**, and in a tie the lowest number goes first. Do it for every parameter that must come after the winner (`flags` alone or `vars` alone changes nothing). A parameter that is a reference itself cannot move: `&matrix` is its value | 4 to 0 |
+
+The code does not change: the address is resolved again before `gcse`. It works only for ties; it does not change references or live lengths.

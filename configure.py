@@ -656,7 +656,7 @@ config.libs = [
             Object(Matching, "game/level_inline_functions.cpp", table_units=["game/level_inline_functions_table.cpp"]),
             Object(Matching, "game/level_inline_functions_table.cpp", source="game/level_inline_functions.cpp", is_table=True),
             Object(Matching, "game/LevelFragments.cpp", extra_cflags=["-mps-float"]),
-            Object(NonMatching, "game/ParticleContainer.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/ParticleContainer.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/PreCacheManager.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/Link.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/LinkCause.cpp", extra_cflags=["-mps-float"], table_units=["game/LinkCause_table.cpp"]),
