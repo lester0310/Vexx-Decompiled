@@ -16,7 +16,7 @@ extern "C" {
 struct VectorMemory {
     float x, y, z;
 };
-VectorMemory upVectorMemory __asm__("lbl_8031ECF4");
+VectorMemory upVectorMemory __asm__("m_YAxis__12CWallClimber");
 
 // 0x801E86D4 (268 bytes)
 void sym_CWallClimber_SetCollision(CWallClimber* self, const CCollision& hit) {
@@ -57,7 +57,7 @@ int CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(c
         if (length > 0.0f) {
             side *= -1.0f / length;
         } else {
-            side = normal.Cross(lbl_8031ECF4);
+            side = normal.Cross(m_YAxis__12CWallClimber);
             length = side.Length();
             if (length > 0.0f)
                 side *= -1.0f / length;
@@ -138,9 +138,9 @@ void __sinit_WallClimber_cpp(int isStart, int priority) {
         return;
     if (isStart == 0)
         return;
-    lbl_8031ECF4.x = 0.0f;
-    lbl_8031ECF4.y = 1.0f;
-    lbl_8031ECF4.z = 0.0f;
+    m_YAxis__12CWallClimber.x = 0.0f;
+    m_YAxis__12CWallClimber.y = 1.0f;
+    m_YAxis__12CWallClimber.z = 0.0f;
 }
 
 // 0x801E92F8 (148 bytes)

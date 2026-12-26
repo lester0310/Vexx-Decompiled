@@ -1200,3 +1200,6 @@ address	name	evidence	confidence	date	note
 0x80260C68	DISWATER	PS2	high	2026-12-26	the text _diswater, next to UV and UVA
 0x80260C84	ATL	PS2	high	2026-12-26	the text atl
 0x80260C88	TTF	PS2	high	2026-12-26	the text ttf
+0x80301140	DBStack	INFERRED	high	2026-12-26	Dolphin SDK, debugger interface: the stack of 4096 bytes in front of the rest of the file
+0x8031FE70	DBStackEnd	INFERRED	high	2026-12-26	Dolphin SDK, debugger interface: points 8 bytes before the end of DBStack
+0x8031ECF4	m_YAxis__12CWallClimber	PS2	high	2026-12-26	the only vector of CWallClimber in the PS2 build; here the initializer of WallClimber.cpp sets it to (0, 1, 0)

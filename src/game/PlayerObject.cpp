@@ -4971,7 +4971,7 @@ void CPlayerObject::GetClimbState() {
     unknown2564 = diff.Length();
 }
 extern "C" const float lbl_8027A49C[] = {0.0f, 0.01f, 0.05f};
-extern "C" { extern const vector3 lbl_8031ECF4; }
+extern "C" { extern const vector3 m_YAxis__12CWallClimber; }
 extern "C" int Start__12CWallClimberFRC10CCollision(void*, const void*);
 extern "C" int Move__12CWallClimberFffRC7vector3(void*, float, float, const vector3&);
 static inline int StateOf(const CPlayerObject* player) { return player->m_mode.Get() ? player->m_mode->m_current : 0; }
@@ -5013,8 +5013,8 @@ int CPlayerObject::GrabCliff(CActor* actor, const CCollision& collision, float h
 
     int grabbed = 1;
     float spread = fPLAYER_SHIMMY_INITIAL_HAND_SEPARATION * 0.5f;
-    Move__12CWallClimberFffRC7vector3(m_leftClimber, -spread, 0.0f, lbl_8031ECF4);
-    Move__12CWallClimberFffRC7vector3(m_rightClimber, spread, 0.0f, lbl_8031ECF4);
+    Move__12CWallClimberFffRC7vector3(m_leftClimber, -spread, 0.0f, m_YAxis__12CWallClimber);
+    Move__12CWallClimberFffRC7vector3(m_rightClimber, spread, 0.0f, m_YAxis__12CWallClimber);
 
     m_movingHand = 2;
     OrientPlayerOnCliff();
