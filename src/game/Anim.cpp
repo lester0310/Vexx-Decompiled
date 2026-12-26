@@ -149,10 +149,10 @@ int seekForm__3IffFPCci(IffChunk&, const char*, int);
 int seekChunk__3IffFPCci(IffChunk&, const char*, int);
 void exitChunk__3IffFv(IffChunk&);
 void exitForm__3IffPointer(IffChunk&);
-void readF32_pointer(IffChunk&, float*, int);
-void readS32_pointer(IffChunk&, int*, int);
-void readU8_pointer(IffChunk&, void*, int);
-void readS32__3IffFPii(IffChunk&, void*, int);
+void readF32__3IffFPfi(IffChunk&, float*, int);
+void readS32__3IffFPii(IffChunk&, int*, int);
+void readU8__3IffFPUci(IffChunk&, void*, int);
+void readMisc__3IffFPvi(IffChunk&, void*, int);
 void readU32__3IffFPUii(IffChunk&, unsigned*, int);
 void readS16__3IffFPsi(IffChunk&, short*, int);
 int CPrecisePathFollower__IsEmpty(const MemoryPool*);
@@ -437,12 +437,12 @@ int Load__Q24Anim9CSkeletonFR3Iff(Skeleton* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA60, 0);
     exitChunk__3IffFv(file);
     seekChunk__3IffFPCci(file, lbl_8026AA68, 0);
-    readF32_pointer(file, &version, 1);
+    readF32__3IffFPfi(file, &version, 1);
     exitChunk__3IffFv(file);
     seekChunk__3IffFPCci(file, lbl_8026AA70, 0);
     exitChunk__3IffFv(file);
     seekChunk__3IffFPCci(file, lbl_8026AA78, 0);
-    readS32_pointer(file, &self->count, 1);
+    readS32__3IffFPii(file, &self->count, 1);
     exitChunk__3IffFv(file);
     self->bones = createArray<Bone>(m_MemoryManager__11CMeshLoader, self->count, "C:/Projects/NewTech/Shared/World/Anim.cpp", 1682);
     Bone* bones = (Bone*)m_MemoryManager__11CMeshLoader->resolve(self->bones);
@@ -451,9 +451,9 @@ int Load__Q24Anim9CSkeletonFR3Iff(Skeleton* self, IffChunk& file) {
         Vector3 position;
         Quaternion rotation;
         readU32__3IffFPUii(file, &bones[i].name, 1);
-        readF32_pointer(file, &position.x, 3);
-        readF32_pointer(file, &bones[i].offset.x, 3);
-        readF32_pointer(file, &rotation.x, 4);
+        readF32__3IffFPfi(file, &position.x, 3);
+        readF32__3IffFPfi(file, &bones[i].offset.x, 3);
+        readF32__3IffFPfi(file, &rotation.x, 4);
         bones[i].inverseBind.setRotation(rotation);
         bones[i].inverseBind.translate(position);
         readS16__3IffFPsi(file, &bones[i].parent, 1);
@@ -748,14 +748,14 @@ int LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, 
     seekChunk__3IffFPCci(file, lbl_8026AA60, 0);
     exitChunk__3IffFv(file);
     seekChunk__3IffFPCci(file, lbl_8026AA68, 0);
-    readF32_pointer(file, &version, 1);
+    readF32__3IffFPfi(file, &version, 1);
     exitChunk__3IffFv(file);
     seekChunk__3IffFPCci(file, lbl_8026AA78, 0);
-    readS32_pointer(file, &self->bones, 1);
-    readF32_pointer(file, &self->duration, 1);
-    readS32_pointer(file, &self->frames, 1);
-    readS32_pointer(file, &self->rate, 1);
-    readS32_pointer(file, &format, 1);
+    readS32__3IffFPii(file, &self->bones, 1);
+    readF32__3IffFPfi(file, &self->duration, 1);
+    readS32__3IffFPii(file, &self->frames, 1);
+    readS32__3IffFPii(file, &self->rate, 1);
+    readS32__3IffFPii(file, &format, 1);
     self->format = format;
     exitChunk__3IffFv(file);
     self->tracks = new unsigned char[self->bones];
@@ -785,7 +785,7 @@ int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk
     int size = (bits + 7) >> 3;
     void* buffer = SMEM_StackAlloc__Fi(size);
     seekChunk__3IffFPCci(file, lbl_8026AA9C, 0);
-    readU8_pointer(file, buffer, size);
+    readU8__3IffFPUci(file, buffer, size);
     BitInStream stream;
     __ct__12CBitInStreamFPCUci(&stream, buffer, bits);
     for (int i = 0; i < self->bones; ++i) self->tracks[i] = stream.read3();
@@ -793,13 +793,13 @@ int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk
     SMEM_StackPopToMarker__Fv();
     int count;
     seekChunk__3IffFPCci(file, g_kBlockByteIndex__4Anim, 0);
-    readS32_pointer(file, &count, 1);
+    readS32__3IffFPii(file, &count, 1);
     if ((unsigned)count > 8192) {
         x_printf__FPCce("ERROR:compressedBlockByteIndexSize in CED data for (%s) is out of expected range\n", file.name);
         return 0;
     }
     self->blockOffsets.allocate(count + 4);
-    readS32_pointer(file, self->blockOffsets.get(), count);
+    readS32__3IffFPii(file, self->blockOffsets.get(), count);
     exitChunk__3IffFv(file);
     self->translationIndex.allocate(self->bones);
     short* index = self->translationIndex.get();
@@ -814,7 +814,7 @@ int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk
 // 0x800F7EE4 Anim::CSkeletonStream::LoadUnpackedDOF
 int LoadUnpackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA9C, 0);
-    readU8_pointer(file, self->tracks, self->bones);
+    readU8__3IffFPUci(file, self->tracks, self->bones);
     exitChunk__3IffFv(file);
     self->translationIndex.allocate(self->bones);
     short* index = self->translationIndex.get();
@@ -835,7 +835,7 @@ int LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffCh
     ShortQuaternion* rotations = new ShortQuaternion[self->bones * self->frames + 2];
     ShortQuaternion* rotation = rotations;
     for (int i = 0; i < self->frames; ++i) {
-        readS32__3IffFPii(file, rotation, self->bones * sizeof(ShortQuaternion));
+        readMisc__3IffFPvi(file, rotation, self->bones * sizeof(ShortQuaternion));
         rotation += self->bones;
     }
     fn_801439DC(rotations, self->rotations, alignUp(size), 0);
@@ -846,7 +846,7 @@ int LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffCh
     Vector3* translation = translations;
     for (int i = 0; i < self->bones; ++i) {
         if (self->tracks[i] & 4) {
-            readS32__3IffFPii(file, translation, self->frames * sizeof(Vector3));
+            readMisc__3IffFPvi(file, translation, self->frames * sizeof(Vector3));
             translation += self->frames;
         }
     }
@@ -861,8 +861,8 @@ int LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, If
     seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
     readS16__3IffFPsi(file, &self->blockFrames, 1);
     readS16__3IffFPsi(file, &self->compressed, 1);
-    readF32_pointer(file, &self->rotationScale, 1);
-    readF32_pointer(file, &self->translationScale, 1);
+    readF32__3IffFPfi(file, &self->rotationScale, 1);
+    readF32__3IffFPfi(file, &self->translationScale, 1);
     if (self->rotationScale <= 0.0f) {
         x_printf__FPCce("ERROR:rotation scale for (%s) is not valid\n", file.name);
         return 0;
@@ -871,7 +871,7 @@ int LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, If
         x_printf__FPCce("ERROR:translation scale for (%s) is not valid\n", file.name);
         return 0;
     }
-    readS32_pointer(file, &self->blockSize, 1);
+    readS32__3IffFPii(file, &self->blockSize, 1);
     if (self->blockSize < 0) {
         x_printf__FPCce("ERROR:compressed data size in CED data for (%s) is out of expected range\n", file.name);
         return 0;
@@ -879,7 +879,7 @@ int LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, If
     SMEM_StackPushMarker__Fv();
     self->blocks = fn_80143708(alignUp(self->blockSize), 0, "", 0);
     void* buffer = SMEM_StackAlloc__Fi(alignUp(self->blockSize));
-    readU8_pointer(file, buffer, self->blockSize);
+    readU8__3IffFPUci(file, buffer, self->blockSize);
     fn_801439DC(buffer, self->blocks, alignUp(self->blockSize), 0);
     SMEM_StackPopToMarker__Fv();
     exitChunk__3IffFv(file);

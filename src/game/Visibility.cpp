@@ -44,16 +44,16 @@ extern int Show__13DebugSettings[];  // options object, 10 fields
 int lbl_802A4B3C = 0;
 
 int seekChunk__3IffFPCci(IffStub*, const char*, int);
-void readF32_pointer(IffStub*, float*, int);
+void readF32__3IffFPfi(IffStub*, float*, int);
 void exitChunk__3IffFv(IffStub*);
 int seekForm__3IffFPCci(IffStub*, const char*, int);
 void exitForm__3IffPointer(IffStub*);
 int seekFirstForm__3IffFPCci(IffStub*, const char*, int);
 int seekNextForm__3IffFPCci(IffStub*, const char*, int);
-void readS32_pointer(IffStub*, int*, int);
+void readS32__3IffFPii(IffStub*, int*, int);
 int chunkLength__3IffFv(IffStub*);
 void Init__9CBitArrayFii(CBitArrayStub*, int, int);
-void readU8_pointer(IffStub*, unsigned char*, int);
+void readU8__3IffFPUci(IffStub*, unsigned char*, int);
 void* __nw__FUi(unsigned int);
 CBitArrayStub* __ct__9CBitArrayFi(CBitArrayStub*, int);
 void __dt__9CBitArrayFv(CBitArrayStub*, int);
@@ -70,12 +70,12 @@ int LoadData__11CVisibilityFPCc(CVisibilityData*, const char*);
 void LoadNode__11CVisibilityFP3IffPQ211CVisibility11COctreeNode(
     CVisibilityData* self, IffStub* iff, COctreeNode* node) {
     seekChunk__3IffFPCci(iff, "BBOX", 1);
-    readF32_pointer(iff, &node->bbox[0], 1);
-    readF32_pointer(iff, &node->bbox[1], 1);
-    readF32_pointer(iff, &node->bbox[2], 1);
-    readF32_pointer(iff, &node->bbox[3], 1);
-    readF32_pointer(iff, &node->bbox[4], 1);
-    readF32_pointer(iff, &node->bbox[5], 1);
+    readF32__3IffFPfi(iff, &node->bbox[0], 1);
+    readF32__3IffFPfi(iff, &node->bbox[1], 1);
+    readF32__3IffFPfi(iff, &node->bbox[2], 1);
+    readF32__3IffFPfi(iff, &node->bbox[3], 1);
+    readF32__3IffFPfi(iff, &node->bbox[4], 1);
+    readF32__3IffFPfi(iff, &node->bbox[5], 1);
     exitChunk__3IffFv(iff);
 
     if (seekForm__3IffFPCci(iff, "NODE", 0) != 0) {
@@ -94,12 +94,12 @@ void LoadNode__11CVisibilityFP3IffPQ211CVisibility11COctreeNode(
         }
     } else {
         if (seekChunk__3IffFPCci(iff, "SCNT", 1) != 0) {
-            readS32_pointer(iff, &node->sampleCount, 1);
+            readS32__3IffFPii(iff, &node->sampleCount, 1);
             exitChunk__3IffFv(iff);
         }
         if (seekChunk__3IffFPCci(iff, "BITS", 1) != 0) {
             Init__9CBitArrayFii(&node->bits, 0, chunkLength__3IffFv(iff) * 8);
-            readU8_pointer(iff, node->bits.data, chunkLength__3IffFv(iff));
+            readU8__3IffFPUci(iff, node->bits.data, chunkLength__3IffFv(iff));
             exitChunk__3IffFv(iff);
         }
     }
@@ -150,7 +150,7 @@ int LoadData__11CVisibilityFPCc(CVisibilityData* self, const char* filename) {
     if (ok != 0) {
         seekForm__3IffFPCci(&iff, "PVS0", 1);
         if (seekChunk__3IffFPCci(&iff, "TIME", 0) != 0) {
-            readS32_pointer(&iff, &self->m_time, 1);
+            readS32__3IffFPii(&iff, &self->m_time, 1);
             exitChunk__3IffFv(&iff);
         } else {
             self->m_time = 0;

@@ -86,6 +86,8 @@ coordinating session under the delegated authority, for exactly these four funct
 - 2026-12-24 (second pass): 115 to 116 of 120. `fn_802054EC` (MPEG_Load) is exact: `x_printf` returns `int`, not `void`.
   `fn_801FFBF0` stays at 19 of 496: all 24 combinations of declaration order, test order, assignment order and mask order of `lastForce` and `lastThrough`, 24 chained or copied starts, a struct for both, 11 forms of the
   `ActivateMaterial` block. In retail reload takes the -1 for the stack variable `lastForce` from the register of `lastThrough`, so `lastThrough` is set first and still has the higher priority: it needs one more use.
+- 2026-12-26: `CDynamicMesh` and `CDynamicMeshResource` are real classes on `CDynamicMeshBase` (`dynamic_mesh.hpp`), 18/18, own method tables (0x802D2178, 0x802D2300). The approved assembly did not change.
+  Compiler facts: `Load` returns nothing (8 bytes too long with a value); an inline member of a class without `#pragma interface` is written out, so `ResourceOf` is a free function.
 
 ## Link state and split plan (2026-12-24)
 

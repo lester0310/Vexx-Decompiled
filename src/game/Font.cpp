@@ -106,7 +106,7 @@ public:
     void exitForm() __asm__("exitForm__3IffPointer");
     void exitChunk() __asm__("exitChunk__3IffFv");
     int chunkLength() __asm__("chunkLength__3IffFv");
-    int readMisc(void* to, int size) __asm__("readS32__3IffFPii");
+    int readMisc(void* to, int size) __asm__("readMisc__3IffFPvi");
     int readString(char* to, int count) __asm__("readString__3IffFPci");
 };
 

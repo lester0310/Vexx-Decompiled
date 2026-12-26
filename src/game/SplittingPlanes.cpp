@@ -24,8 +24,8 @@ void __builtin_vec_delete(void*);
 void __builtin_delete(void*);
 int seekChunk__3IffFPCci(void*, const char*, int);
 void exitChunk__3IffFv(void*);
-void readS32_pointer(void*, int*, int);
-void readF32_pointer(void*, float*, int);
+void readS32__3IffFPii(void*, int*, int);
+void readF32__3IffFPfi(void*, float*, int);
 void readString__3IffFPci(void*, char*, int);
 void x_printf__FPCce(const char*, ...);
 void x_memset__FPvii(void*, int, int);
@@ -64,8 +64,8 @@ CSplittingPlanes* CSplittingPlanes::Load(void* iff) {
     result->count = 0;
     result->planes = 0;
     seek(iff, lbl_8026B070);
-    readS32_pointer(iff, &version, 1);
-    readS32_pointer(iff, &count, 1);
+    readS32__3IffFPii(iff, &version, 1);
+    readS32__3IffFPii(iff, &count, 1);
     exitChunk__3IffFv(iff);
     unsigned n = count;
     result->count = n;
@@ -88,14 +88,14 @@ CSplittingPlanes* CSplittingPlanes::Load(void* iff) {
     result->planes = planes;
     for (int i = 0; i < limit; ++i, limit = count) {
         seekPlane(iff);
-        readS32_pointer(iff, &length, 1);
+        readS32__3IffFPii(iff, &length, 1);
         readString__3IffFPci(iff, name, length);
-        readF32_pointer(iff, &x, 1);
-        readF32_pointer(iff, &y, 1);
-        readF32_pointer(iff, &z, 1);
-        readF32_pointer(iff, &distance, 1);
-        readS32_pointer(iff, &front, 1);
-        readS32_pointer(iff, &back, 1);
+        readF32__3IffFPfi(iff, &x, 1);
+        readF32__3IffFPfi(iff, &y, 1);
+        readF32__3IffFPfi(iff, &z, 1);
+        readF32__3IffFPfi(iff, &distance, 1);
+        readS32__3IffFPii(iff, &front, 1);
+        readS32__3IffFPii(iff, &back, 1);
         x_printf__FPCce(lbl_8026B080, name);
         if (!front || !back) x_printf__FPCce(lbl_8026B090, name);
         Plane* plane = &result->planes[i];
@@ -107,13 +107,13 @@ CSplittingPlanes* CSplittingPlanes::Load(void* iff) {
         plane->distance = d;
         allocateSide(plane->front, plane->frontCount, front);
         for (int j = 0; j < front; ++j) {
-            readS32_pointer(iff, &value, 1);
+            readS32__3IffFPii(iff, &value, 1);
             int index = value;
             if (j >= 0 && j < plane->frontCount) plane->front[j] = index;
         }
         allocateSide(plane->back, plane->backCount, back);
         for (int j = 0; j < back; ++j) {
-            readS32_pointer(iff, &value, 1);
+            readS32__3IffFPii(iff, &value, 1);
             int index = value;
             if (j >= 0 && j < plane->backCount) plane->back[j] = index;
         }

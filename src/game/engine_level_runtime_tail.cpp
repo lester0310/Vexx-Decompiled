@@ -147,7 +147,6 @@ IntVector* fn_80255CBC(IntVector* self, unsigned int count, const IntVector::Ite
 
 VectorGroup* fn_80255D04(VectorGroup* self) { return new (reinterpret_cast<InPlace*>(self)) VectorGroup; }
 
-// Name INFERRED (not recovered): describes what the code does.
 void __dt__24CDynamicMeshResourceBaseFv(OwnerPart* self, int flags) {
     self->table = __vt__24CDynamicMeshResourceBase;
     delete self->owned;

@@ -1,33 +1,107 @@
 // Vexx (GJXP51): dynamic meshes, whose vertices follow the bones of a skeleton
 // INFERRED: the file name, from the class.
-// Range: 0x802020CC - 0x80204170. Owns .rodata 0x80288FF0-0x802891E0, so the constants must stay literals.
+// Range: 0x802020CC - 0x80204170. Owns .rodata 0x80288FF0-0x802891E0, so the constants must stay literals, and the two method tables
+// 0x802D2178-0x802D2320, which the compiler makes.
 // A source file of its own in the original: its constants begin with the strings of the shared headers.
-#include "game/enemies_world_combat_tail_types.hpp"
+#include "game/paired_matrix.hpp"
+#include "game/dynamic_mesh.hpp"
 
-// Hardware write-gather pipe at 0xCC008000 (provided by ldscript.ld).
-union PPCWGPipe {
-    unsigned short u16;
-    short s16;
-    float f32;
-    unsigned char u8;
+struct CGame {
+    char unknown0[184];
+    unsigned int renderFlags;  // 184
+    float alpha;               // 188
 };
-extern volatile PPCWGPipe GXWGFifo;
+// One mesh that waits for the sorted pass
+struct DeferredRender {
+    int unknown0;
+    int m_flags;                 // 4
+    int m_chunk;                 // 8
+    int unknown12;
+    int unknown16;
+    short unknown20;
+    int unknown24;
+    float m_time;                // 28
+    const CAnimTimer* m_timer;   // 32
+    float m_alpha;               // 36
+    int unknown40[8];
+    short m_matrix;              // 72
+    signed char m_matrixCount;   // 74
+    signed char m_lightCount;    // 75
+    int unknown76[3];
+};
+// The part of the material manager that this file uses. INFERRED: the names of the fields
+class CMaterialManager {
+public:
+    void SetClientLights(int count, LightSet* lights, int unknown80, int unknown84) {
+        m_client->m_lightCount = count;
+        m_client->unknown76[0] = (int)lights;
+        m_client->unknown76[1] = unknown80;
+        m_client->unknown76[2] = unknown84;
+    }
 
-static inline void GXColor4u8(u8 r, u8 g, u8 b, u8 a) {
-    GXWGFifo.u8 = r;
-    GXWGFifo.u8 = g;
-    GXWGFifo.u8 = b;
-    GXWGFifo.u8 = a;
-}
-static inline void GXTexCoord2f32(float u, float v) {
-    GXWGFifo.f32 = u;
-    GXWGFifo.f32 = v;
+    char unknown0[12524];
+    matrix4* m_matrices;         // 12524
+    char unknown12528[32];
+    DeferredRender* m_client;    // 12560
+    char unknown12564[56];
+    // 12620: the virtual functions
+    virtual ~CMaterialManager();
+    virtual void Load(Iff* iff, int** materials, int* count, const void* names, CMeshResource* resource, int meshType);
+    virtual void Load(Iff* iff, CMaterialList* list, const void* names, CMeshResource* resource, int meshType, CMesh::CTimers* timers);
+};
+class CPS2MaterialManager : public CMaterialManager {
+public:
+    char unknown12624[24];
+    int m_vertexFormat;          // 12648: the kind of mesh that the vertex format is for
+};
+extern "C" {
+extern CGame* _g_Game;
+extern CPS2MaterialManager* _g_pMaterialManager;
+extern int lbl_8030AA38[];
+extern int lbl_802A7F94, lbl_802A7F98;
+int DeferredAllocMatrices__16CMaterialManagerFi(CMaterialManager*, int count);
+void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CMaterialManager*, const void* renderer, int material);
+void DeferredEnd__16CMaterialManagerFv(CMaterialManager*);
+void fn_801FEF00(CMaterialManager*, LightSet* lights, const matrix4* world, int type);
+void fn_801FF7B8(CMaterialManager*, const matrix4* world, matrix4* result);
+void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
+void ignore_arena_count__FRCUi(const unsigned int&);
+void* SMEM_StackAlloc__Fi(int);
+void DCInvalidateRange(void*, unsigned int);
+void DCFlushRange(void*, unsigned int);
+void GXClearVtxDesc();
+void GXSetVtxDesc(int, int);
+void GXSetVtxAttrFmt(int, int, int, int, unsigned char);
+void GXSetArray(int, const void*, unsigned char);
+void fn_8021922C(const void*, unsigned int);  // GXCallDisplayList
+int GXRedirectWriteGatherPipe(void*);
+void GXRestoreWriteGatherPipe();
+void fn_80203208(CDynamicMesh*);
+void fn_80203244(CDynamicMesh*, int out);
+void fn_802034D8(CDynamicMesh*, int out);
+void fn_802038C4(CDynamicMesh*, int out);
+void fn_80204090(CDynamicMesh*, void* vertices);
 }
 
-static inline void GXPosition3f32(float x, float y, float z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
+inline void Zero(vector3& v) { v.x = v.y = v.z = 0.0f; }
+inline bool IsLonger(const vector3& v, float limit) { return v.x * v.x + v.y * v.y + v.z * v.z > limit * limit; }
+// Moves a matrix along its own axes
+inline void Translate(matrix4& m, const vector3& v) {
+    m.M[3][0] += m.M[0][0] * v.x + m.M[1][0] * v.y + m.M[2][0] * v.z;
+    m.M[3][1] += m.M[0][1] * v.x + m.M[1][1] * v.y + m.M[2][1] * v.z;
+    m.M[3][2] += m.M[0][2] * v.x + m.M[1][2] * v.y + m.M[2][2] * v.z;
+    m.M[3][3] += m.M[0][3] * v.x + m.M[1][3] * v.y + m.M[2][3] * v.z;
+}
+inline const CAnimTimer* TimerAt(const CMesh::CTimers& timers, int i) {
+    const CAnimTimer* timer = 0;
+    if (i < timers.Size() && i >= 0)
+        timer = timers.At(i);
+    return timer;
+}
+inline int GetListedMaterial(const CDynamicMeshResource& resource, int i) {
+    if (i < 0)
+        return -1;
+    return EntryAt(resource.Entries(), i).m_material;
 }
 
 // Strings of the inline functions in the shared headers. The code that used them is gone, but retail keeps one copy for each source file.
@@ -37,163 +111,160 @@ extern const char lbl_8028901C[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80289038[] = "Filename not saved in release builds.";
 }
 
-inline CMorphTargets::CMorphTargets() : points(0), setCount(0), sets(0), targets(0) {}
+inline CMorphTargets::CMorphTargets() : m_points(0), m_setCount(0), m_sets(0), m_targets(0) {}
 
 // 0x802020CC (380 bytes)
 CDynamicMeshResource::~CDynamicMeshResource() {
-    delete[] texturePoints;
-    texturePoints = 0;
-    delete[] skin1;
-    skin1 = 0;
-    delete[] skin2;
-    skin2 = 0;
-    delete[] skin3;
-    skin3 = 0;
-    delete[] vertices1;
-    vertices1 = 0;
-    delete[] vertices2;
-    vertices2 = 0;
-    delete[] vertices3;
-    vertices3 = 0;
-    delete[] lists;
-    lists = 0;
-    delete[] chunks;
-    chunks = 0;
-    ReleaseMaterials();
+    delete[] m_texturePoints;
+    m_texturePoints = 0;
+    delete[] m_skin1;
+    m_skin1 = 0;
+    delete[] m_skin2;
+    m_skin2 = 0;
+    delete[] m_skin3;
+    m_skin3 = 0;
+    delete[] m_vertices1;
+    m_vertices1 = 0;
+    delete[] m_vertices2;
+    m_vertices2 = 0;
+    delete[] m_vertices3;
+    m_vertices3 = 0;
+    delete[] m_lists;
+    m_lists = 0;
+    delete[] m_chunks;
+    m_chunks = 0;
+    m_materials.DeleteAllMaterials();
 }
 
-// 0x80202224 (1700 bytes)
-void CDynamicMeshResource::Load(Iff& iff) {
+// 0x80202220 (1700 bytes)
+void CDynamicMeshResource::Load(Iff* iff, int, signed char) {
     float version;
     int target;
-    uint pointCount;
-    uint listSize;
-    u16 count;
-    u16 i;
-    iff.seekChunk("VERS", 0);
-    iff.read(&version, 1);
+    unsigned int pointCount;
+    unsigned int listSize;
+    unsigned short count;
+    unsigned short i;
+    iff->seekChunk("VERS", 0);
+    iff->readF32(&version, 1);
     if (version != 1.3f) {
         ReportSeriousError__5CGameFPCce(_g_Game,
                                         "CDynamicMeshResource::Load - unsupported version (supports %.1f, attempting %.1f)", 1.3f,
                                         version);
         return;
     }
-    iff.seekChunk("DATE", 0);
-    iff.exitChunk();
-    iff.seekChunk("TGET", 0);
-    iff.read(&target, 1);
-    iff.exitChunk();
-    skeleton.Load(iff);
-    if (iff.seekForm("MTRL", 0)) {
-        _g_pMaterialManager->Load(iff, &materials, 0, (CMeshResource*)this, (mesh_type)2, &timers);
-        iff.exitForm();
+    iff->seekChunk("DATE", 0);
+    iff->exitChunk();
+    iff->seekChunk("TGET", 0);
+    iff->readS32(&target, 1);
+    iff->exitChunk();
+    m_skeleton.Load(*iff);
+    if (iff->seekForm("MTRL", 0)) {
+        _g_pMaterialManager->Load(iff, &m_materials, 0, this, 2, &m_timers);
+        iff->exitForm();
     }
-    iff.seekChunk("VRTS", 0);
-    readU32(iff, &pointCount, 1);
-    texturePoints = new TexturePoint[pointCount];
-    readS32(iff, texturePoints, pointCount * sizeof(TexturePoint));
-    iff.exitChunk();
-    DCFlushRange(texturePoints, pointCount * sizeof(TexturePoint));
-    iff.seekChunk("OPS", 0);
-    readU16(iff, &vertexShift, 1);
-    readU16(iff, &vertexCount, 1);
-    readU16(iff, &count1, 1);
-    if (count1) {
-        skin1 = new SkinIndex[count1];
-        readS32(iff, skin1, count1 * sizeof(SkinIndex));
-        readU16(iff, &count, 1);
-        vertices1 = new SkinVertex[count];
-        readS32(iff, vertices1, count * sizeof(SkinVertex));
-        for (i = 0; i < count1; ++i)
-            skin1[i].vertices = (int)&vertices1[skin1[i].vertices];
+    iff->seekChunk("VRTS", 0);
+    iff->readU32(&pointCount, 1);
+    m_texturePoints = new TexturePoint[pointCount];
+    iff->readMisc(m_texturePoints, pointCount * sizeof(TexturePoint));
+    iff->exitChunk();
+    DCFlushRange(m_texturePoints, pointCount * sizeof(TexturePoint));
+    iff->seekChunk("OPS", 0);
+    iff->readU16(&m_vertexShift, 1);
+    iff->readU16(&m_vertexCount, 1);
+    iff->readU16(&m_count1, 1);
+    if (m_count1) {
+        m_skin1 = new SkinIndex[m_count1];
+        iff->readMisc(m_skin1, m_count1 * sizeof(SkinIndex));
+        iff->readU16(&count, 1);
+        m_vertices1 = new SkinVertex[count];
+        iff->readMisc(m_vertices1, count * sizeof(SkinVertex));
+        for (i = 0; i < m_count1; ++i)
+            m_skin1[i].vertices = (int)&m_vertices1[m_skin1[i].vertices];
     }
-    readU16(iff, &count2, 1);
-    if (count2) {
-        skin2 = new SkinIndex2[count2];
-        readS32(iff, skin2, count2 * sizeof(SkinIndex2));
-        readU16(iff, &count, 1);
-        vertices2 = new SkinVertex2[count];
-        readS32(iff, vertices2, count * sizeof(SkinVertex2));
-        for (i = 0; i < count2; ++i)
-            skin2[i].vertices = (int)&vertices2[skin2[i].vertices];
+    iff->readU16(&m_count2, 1);
+    if (m_count2) {
+        m_skin2 = new SkinIndex2[m_count2];
+        iff->readMisc(m_skin2, m_count2 * sizeof(SkinIndex2));
+        iff->readU16(&count, 1);
+        m_vertices2 = new SkinVertex2[count];
+        iff->readMisc(m_vertices2, count * sizeof(SkinVertex2));
+        for (i = 0; i < m_count2; ++i)
+            m_skin2[i].vertices = (int)&m_vertices2[m_skin2[i].vertices];
     }
-    readU16(iff, &count3, 1);
-    if (count3) {
-        skin3 = new SkinIndex3[count3];
-        readS32(iff, skin3, count3 * sizeof(SkinIndex3));
-        readU16(iff, &count, 1);
-        vertices3 = new SkinVertex2[count];
-        readS32(iff, vertices3, count * sizeof(SkinVertex2));
-        for (i = 0; i < count3; ++i)
-            skin3[i].vertices = (int)&vertices3[skin3[i].vertices];
+    iff->readU16(&m_count3, 1);
+    if (m_count3) {
+        m_skin3 = new SkinIndex3[m_count3];
+        iff->readMisc(m_skin3, m_count3 * sizeof(SkinIndex3));
+        iff->readU16(&count, 1);
+        m_vertices3 = new SkinVertex2[count];
+        iff->readMisc(m_vertices3, count * sizeof(SkinVertex2));
+        for (i = 0; i < m_count3; ++i)
+            m_skin3[i].vertices = (int)&m_vertices3[m_skin3[i].vertices];
     }
-    iff.exitChunk();
-    iff.seekChunk("DLST", 0);
-    readU32(iff, &listSize, 1);
-    lists = new char[listSize];
-    readS32(iff, lists, listSize);
-    DCFlushRange(lists, listSize);
-    iff.exitChunk();
-    iff.seekChunk("CNKS", 0);
-    readU16(iff, &chunkCount, 1);
-    chunks = new MeshChunk[chunkCount];
-    readS32(iff, chunks, chunkCount * sizeof(MeshChunk));
-    for (i = 0; i < chunkCount; ++i)
+    iff->exitChunk();
+    iff->seekChunk("DLST", 0);
+    iff->readU32(&listSize, 1);
+    m_lists = new char[listSize];
+    iff->readMisc(m_lists, listSize);
+    DCFlushRange(m_lists, listSize);
+    iff->exitChunk();
+    iff->seekChunk("CNKS", 0);
+    iff->readU16(&m_chunkCount, 1);
+    m_chunks = new MeshChunk[m_chunkCount];
+    iff->readMisc(m_chunks, m_chunkCount * sizeof(MeshChunk));
+    for (i = 0; i < m_chunkCount; ++i)
     {
-        MeshChunk& chunk = chunks[i];
-        chunk.list = (int)&lists[chunk.list];
+        MeshChunk& chunk = m_chunks[i];
+        chunk.list = (int)&m_lists[chunk.list];
     }
-    iff.exitChunk();
-    if (iff.seekForm("MORP", 0)) {
-        morphTargets = new CMorphTargets;
-        morphTargets->Load(iff);
-        iff.exitForm();
+    iff->exitChunk();
+    if (iff->seekForm("MORP", 0)) {
+        m_morphTargets = new CMorphTargets;
+        m_morphTargets->Load(*iff);
+        iff->exitForm();
+    }
+}
+
+// 0x802028C4 (532 bytes)
+CDynamicMesh::CDynamicMesh(CMeshResource* resource_) : CDynamicMeshBase(resource_) {
+    InitBlendStream();
+    int count = m_resource->m_skeleton.m_boneCount;
+    m_matrices = new matrix4[count];
+    for (int i = 0; i < count; ++i)
+        m_matrices[i].Identity();
+    Zero(m_vertexOffset);
+    CDynamicMeshResource* resource = ResourceOf(this);
+    m_clients = (DynamicMeshClient*)new char[resource->m_chunkCount * sizeof(DynamicMeshClient)];
+    if (m_resource->m_morphTargets) {
+        m_morphTable = new Morph::CMorphTable(resource->m_count1 + resource->m_count2 + resource->m_count3);
+        m_morphData = new Anim::CStreamData[2];
+    }
+    lbl_802A7F94 = -1;
+    lbl_802A7F98 = 0;
+}
+
+// 0x80202AD8 (420 bytes): moves the bones. The offset keeps the vertices of a mesh that is far from its origin exact.
+void CDynamicMesh::Update(float time, float* from, float* to) {
+    CDynamicMeshBase::Update(time, from, to);
+    matrix4 identity;
+    identity.Identity();
+    EvaluateSkeleton(m_matrices, identity);
+    m_options &= ~kMoved;
+    vector3 position = m_matrices[0].GetTranslation();
+    if (IsLonger(position, 3.0f)) {
+        m_vertexOffset = m_matrices[0].GetTranslation();
+        vector3 move = -m_vertexOffset;
+        matrix4* bone = m_matrices;
+        int count = m_resource->m_skeleton.m_boneCount;
+        while (count--) {
+            bone->AddTranslate(move);
+            ++bone;
+        }
+        m_options |= kMoved;
     }
 }
 
 extern "C" {
-// 0x802028C4 (532 bytes): CDynamicMesh::CDynamicMesh
-CDynamicMesh* __ct__12CDynamicMeshFP13CMeshResource(CDynamicMesh* self) {
-    __ct__16CDynamicMeshBaseFP13CMeshResource(self);
-    self->methods = __vt__12CDynamicMesh;
-    InitBlendStream__16CDynamicMeshBaseFv(self);
-    int count = self->resource->skeleton.count;
-    self->matrices = new Matrix[count];
-    for (int i = 0; i < count; ++i)
-        self->matrices[i].Identity();
-    self->offset.Zero();
-    CDynamicMeshResource* resource = self->resource;
-    self->clients = (DynamicMeshClient*)new char[resource->chunkCount * sizeof(DynamicMeshClient)];
-    if (self->resource->morphTargets) {
-        self->morphWeights = new MorphWeightList(resource->count1 + resource->count2 + resource->count3);
-        self->morphChannels = new MorphChannel[2];
-    }
-    lbl_802A7F94 = -1;
-    lbl_802A7F98 = 0;
-    return self;
-}
-
-// 0x80202AD8 (420 bytes): moves the bones. The offset keeps the vertices of a mesh that is far from its origin exact.
-void Update__12CDynamicMeshFfPfPf(CDynamicMesh* self) {
-    Update__16CDynamicMeshBaseFf(self);
-    Matrix identity;
-    identity.Identity();
-    EvaluateSkeleton__16CDynamicMeshBaseFP7matrix4RC7matrix4(self, self->matrices, &identity);
-    self->flags &= ~4;
-    vector3 position(self->matrices[0].m[3][0], self->matrices[0].m[3][1], self->matrices[0].m[3][2]);
-    if (position.IsLonger(3.0f)) {
-        self->offset = vector3(self->matrices[0].m[3][0], self->matrices[0].m[3][1], self->matrices[0].m[3][2]);
-        vector3 move = -self->offset;
-        Matrix* bone = self->matrices;
-        int count = self->resource->skeleton.count;
-        while (count--) {
-            bone->Move(move);
-            ++bone;
-        }
-        self->flags |= 4;
-    }
-}
-
 // Constants that no function here reads: they belong to functions that the original linker removed, such as one that printed matrices.
 extern const float lbl_8028911C[] = {0.0f, 1.0f};
 extern const char lbl_80289124[] = "\n\n\n----------\n";
@@ -206,82 +277,85 @@ extern const char lbl_80289168[] = "\n\nA :%f\nB :%f\n";
 extern const float lbl_80289178[] = {0.0f, 1.0f, -3.1415927f, 3.1415927f, -100.0f, 100.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f, 9.0f, 10.0f};
 extern const char lbl_802891B4[] = "Blocking on an async load for CRC=%x.\n";
 
+}
+
 // 0x80202C7C (1420 bytes): Render: hands each chunk to the sorted render pass
-void Render__12CDynamicMeshFPC7matrix4f(CDynamicMesh* self, const Matrix* world, float time) {
-    if (!lbl_8030AA38.unknown24)
+void CDynamicMesh::Render(const matrix4& world, float time) {
+    if (!lbl_8030AA38[6])
         return;
-    CDynamicMeshResource* resource = self->resource;
-    Matrix m = *world * self->matrices[0];
-    if (self->flags & 4) {
-        vector3 move = Rotate(*world, self->offset);
-        m.Move(move);
+    CDynamicMeshResource* resource = ResourceOf(this);
+    matrix4 m = MultiplyAffine(world, m_matrices[0]);
+    if (m_options & kMoved) {
+        vector3 move = world.TransformNoTranslate(m_vertexOffset);
+        m.AddTranslate(move);
     }
-    if (!GetFrustumClipTest__16CDynamicMeshBaseFRC7matrix4P4view(self, &m, 0))
+    if (!GetFrustumClipTest(m, 0))
         return;
-    if (self->morphWeights)
-        EvaluateMorphs__16CDynamicMeshBaseFi(self, 0);
-    int size = (resource->vertexCount * 12 + 62) & ~31;
-    u8* vertices = (u8*)(((int)SMEM_StackAlloc(size) + 31) & ~31);
+    if (m_morphTable)
+        EvaluateMorphs(0);
+    int size = (resource->m_vertexCount * 12 + 62) & ~31;
+    unsigned char* vertices = (unsigned char*)(((int)SMEM_StackAlloc__Fi(size) + 31) & ~31);
     if (!vertices)
         return;
     DCInvalidateRange(vertices, size);
-    fn_80204090(self, vertices);
-    int index = g_Materials->DeferredAllocMatrices(1);
-    Matrix* toView = (Matrix*)&g_Materials->matrices[index];
-    if (!(self->flags & 4)) {
-        fn_801FF7B8(g_Materials, world, toView);
-        fn_801FEF00(g_Materials, &self->lights, world, 2);
+    fn_80204090(this, vertices);
+    int index = DeferredAllocMatrices__16CMaterialManagerFi(_g_pMaterialManager, 1);
+    matrix4* toView = &_g_pMaterialManager->m_matrices[index];
+    if (!(m_options & kMoved)) {
+        fn_801FF7B8(_g_pMaterialManager, &world, toView);
+        fn_801FEF00(_g_pMaterialManager, &m_lights, &world, 2);
     } else {
-        Matrix moved = *world;
-        moved.Translate(self->offset);
-        fn_801FF7B8(g_Materials, &moved, toView);
-        fn_801FEF00(g_Materials, &self->lights, &moved, 2);
+        matrix4 moved = world;
+        Translate(moved, m_vertexOffset);
+        fn_801FF7B8(_g_pMaterialManager, &moved, toView);
+        fn_801FEF00(_g_pMaterialManager, &m_lights, &moved, 2);
     }
-    for (int i = 0; i < resource->chunkCount; ++i) {
-        const MeshChunk& chunk = resource->chunks[i];
+    for (int i = 0; i < resource->m_chunkCount; ++i) {
+        const MeshChunk& chunk = resource->m_chunks[i];
         int flags = 0;
-        if ((g_Game->renderFlags & 0x50000) != 0x50000)
+        if ((_g_Game->renderFlags & 0x50000) != 0x50000)
             flags = 4;
-        int material = GetListedMaterial(resource->materials, chunk.material);
-        const CAnimTimer* timer = self->timers.Get(chunk.material);
-        self->clients[i].type = 2;
-        self->clients[i].resource = resource;
-        self->clients[i].vertices = vertices;
-        if (self->unknown84 >= 0)
-            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(g_Materials, &self->clients[i], self->unknown84);
+        int material = GetListedMaterial(*resource, chunk.material);
+        const CAnimTimer* timer = TimerAt(m_timers, chunk.material);
+        m_clients[i].type = 2;
+        m_clients[i].resource = resource;
+        m_clients[i].vertices = vertices;
+        if (m_forcedMaterial >= 0)
+            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(_g_pMaterialManager, &m_clients[i], m_forcedMaterial);
         else
-            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(g_Materials, &self->clients[i], material);
-        g_Materials->SetClientLights(0, &self->lights, 0, 0);
-        g_Materials->client->unknown28 = time;
-        g_Materials->client->unknown32 = (int)timer;
-        g_Materials->client->flags = flags;
-        g_Materials->client->unknown8 = i;
-        g_Materials->client->unknown12 = 1;
-        g_Materials->client->unknown16 = 0;
-        g_Materials->client->alpha = g_Game->alpha;
-        g_Materials->client->unknown72 = index;
-        g_Materials->client->unknown74 = 1;
-        DeferredEnd__16CMaterialManagerFv(g_Materials);
+            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(_g_pMaterialManager, &m_clients[i], material);
+        _g_pMaterialManager->SetClientLights(0, &m_lights, 0, 0);
+        _g_pMaterialManager->m_client->m_time = time;
+        _g_pMaterialManager->m_client->m_timer = timer;
+        _g_pMaterialManager->m_client->m_flags = flags;
+        _g_pMaterialManager->m_client->m_chunk = i;
+        _g_pMaterialManager->m_client->unknown12 = 1;
+        _g_pMaterialManager->m_client->unknown16 = 0;
+        _g_pMaterialManager->m_client->m_alpha = _g_Game->alpha;
+        _g_pMaterialManager->m_client->m_matrix = index;
+        _g_pMaterialManager->m_client->m_matrixCount = 1;
+        DeferredEnd__16CMaterialManagerFv(_g_pMaterialManager);
     }
 }
 
+extern "C" {
 // A graphics quantization register: the number formats of the paired-single loads and stores
 struct QuantFormat {
-    uint unused0 : 2;
-    uint loadScale : 6;
-    uint unused8 : 5;
-    uint loadType : 3;
-    uint unused16 : 2;
-    uint storeScale : 6;
-    uint unused24 : 5;
-    uint storeType : 3;
+    unsigned int unused0 : 2;
+    unsigned int loadScale : 6;
+    unsigned int unused8 : 5;
+    unsigned int loadType : 3;
+    unsigned int unused16 : 2;
+    unsigned int storeScale : 6;
+    unsigned int unused24 : 5;
+    unsigned int storeType : 3;
 };
 
 // 0x80203208 (60 bytes): sets the number formats of the skinned vertices. Loads are plain floats, stores are s16 (type 7) with
 // `vertexShift` bits of fraction for positions (GQR6) and 14 for normals (GQR7).
 // ASM EXCEPTION (docs/asm-exceptions.md): writes of special registers (918 = GQR6, 919 = GQR7) have no C++ form
 void fn_80203208(CDynamicMesh* self) {
-    uint shift = self->resource->vertexShift;
+    unsigned int shift = ResourceOf(self)->m_vertexShift;
     QuantFormat position;
     position.loadType = 0;
     position.loadScale = 0;
@@ -299,15 +373,15 @@ void fn_80203208(CDynamicMesh* self) {
 // The skinning of the next three functions. Each group of vertices has its own bones. If the group has morph targets, a changed copy of its
 // vertices is made in the work memory first. Then the vertices are transformed and written to `out`, the redirected write-gather pipe.
 // `bc 17,0` is `bdnz` with the prediction bit that retail has.
-// The asm blocks do not tell the compiler that they change memory. Retail shows this: it loads `morphs->sets` once, before the inner loop.
+// The asm blocks do not tell the compiler that they change memory. Retail shows this: it loads `morphs->m_sets` once, before the inner loop.
 
 // Copies the morph targets of one group of vertices and their weights. Returns how many there are.
-static inline int GetMorphTargets(const MorphWeights& morph, int* target, float* weight) {
-    for (int i = 0; i < morph.count; ++i) {
-        target[i] = morph.target[i];
-        weight[i] = morph.weight[i];
+static inline int GetMorphTargets(const Morph::CMorphTable::CEntry& morph, int* target, float* weight) {
+    for (int i = 0; i < morph.m_count; ++i) {
+        target[i] = morph.m_ids[i];
+        weight[i] = morph.m_weights[i];
     }
-    return morph.count;
+    return morph.m_count;
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): paired singles. For each point of the target:
@@ -366,18 +440,18 @@ static inline void AddMorph1(const MorphPoints* target, float weight, SkinIndex*
 
 // 0x80203244 (660 bytes): skins the vertices that have one bone
 void fn_80203244(CDynamicMesh* self, int out) {
-    CDynamicMeshResource* resource = self->resource;
-    CMorphTargets* morphs = (CMorphTargets*)resource->morphTargets;
-    SkinIndex* skin = resource->skin1;
-    SkinIndex* work = (SkinIndex*)s_pSkinFifo__12CDynamicMesh;
+    CDynamicMeshResource* resource = ResourceOf(self);
+    CMorphTargets* morphs = (CMorphTargets*)resource->m_morphTargets;
+    SkinIndex* skin = resource->m_skin1;
+    SkinIndex* work = (SkinIndex*)CDynamicMesh::s_pSkinFifo;
     work->vertices = (int)(work + 1);
     SkinIndex* to = work;
-    for (int i = 0; i < resource->count1; ++skin, ++i) {
+    for (int i = 0; i < resource->m_count1; ++skin, ++i) {
         int target[4];
         float weight[4];
         int count = 0;
-        if (self->morphWeights) {
-            const MorphWeights& morph = self->morphWeights->weights[i];
+        if (self->m_morphTable) {
+            const Morph::CMorphTable::CEntry& morph = self->m_morphTable->m_entries[i];
             count = GetMorphTargets(morph, target, weight);
         }
         const SkinIndex* source;
@@ -386,10 +460,10 @@ void fn_80203244(CDynamicMesh* self, int out) {
         } else {
             work->bone = skin->bone;
             work->count = skin->count;
-            const MorphPoints* points = &morphs->sets[target[0]];
+            const MorphPoints* points = &morphs->m_sets[target[0]];
             StartMorph1(points, weight[0], skin, to);
             for (int j = 1; j < count; ++j) {
-                points = &morphs->sets[target[j]];
+                points = &morphs->m_sets[target[j]];
                 AddMorph1(points, weight[j], to);
             }
             source = work;
@@ -437,7 +511,7 @@ void fn_80203244(CDynamicMesh* self, int out) {
             "psq_st 31,0(%2),1,6\n"
             "bc 17,0,1b"
             :
-            : "b"(source), "b"(self->matrices), "b"(out)
+            : "b"(source), "b"(self->m_matrices), "b"(out)
             : "r14", "r17", "r20", "fr0", "fr1", "fr2", "fr3", "fr4", "fr5", "fr6", "fr7", "fr24", "fr25", "fr26", "fr30", "fr31", "ctr", "cr0");
     }
 }
@@ -500,19 +574,19 @@ static inline void AddMorph2(const MorphPoints* target, float weight, SkinIndex2
 
 // 0x802034D8 (1004 bytes): skins the vertices that have two bones
 void fn_802034D8(CDynamicMesh* self, int out) {
-    CDynamicMeshResource* resource = self->resource;
-    CMorphTargets* morphs = (CMorphTargets*)resource->morphTargets;
-    int first = resource->count1;
-    SkinIndex2* skin = resource->skin2;
-    SkinIndex2* work = (SkinIndex2*)s_pSkinFifo__12CDynamicMesh;
+    CDynamicMeshResource* resource = ResourceOf(self);
+    CMorphTargets* morphs = (CMorphTargets*)resource->m_morphTargets;
+    int first = resource->m_count1;
+    SkinIndex2* skin = resource->m_skin2;
+    SkinIndex2* work = (SkinIndex2*)CDynamicMesh::s_pSkinFifo;
     work->vertices = (int)(work + 1);
     SkinIndex2* to = work;
-    for (int i = 0; i < resource->count2; ++skin, ++i) {
+    for (int i = 0; i < resource->m_count2; ++skin, ++i) {
         int target[4];
         float weight[4];
         int count = 0;
-        if (self->morphWeights) {
-            const MorphWeights& morph = self->morphWeights->weights[first + i];
+        if (self->m_morphTable) {
+            const Morph::CMorphTable::CEntry& morph = self->m_morphTable->m_entries[first + i];
             count = GetMorphTargets(morph, target, weight);
         }
         const SkinIndex2* source;
@@ -523,10 +597,10 @@ void fn_802034D8(CDynamicMesh* self, int out) {
             work->bones[1] = skin->bones[1];
             work->count[0] = skin->count[0];
             work->count[1] = skin->count[1];
-            const MorphPoints* points = &morphs->sets[target[0]];
+            const MorphPoints* points = &morphs->m_sets[target[0]];
             StartMorph2(points, weight[0], skin, to);
             for (int j = 1; j < count; ++j) {
-                points = &morphs->sets[target[j]];
+                points = &morphs->m_sets[target[j]];
                 AddMorph2(points, weight[j], to);
             }
             source = work;
@@ -637,7 +711,7 @@ void fn_802034D8(CDynamicMesh* self, int out) {
             "bc 17,0,3b\n"
             "4:"
             :
-            : "b"(source), "b"(self->matrices), "b"(out)
+            : "b"(source), "b"(self->m_matrices), "b"(out)
             : "r14", "r15", "r17", "r18", "r20", "fr0", "fr1", "fr2", "fr3", "fr4", "fr5", "fr6", "fr7", "fr8", "fr9", "fr10", "fr11", "fr12", "fr13", "fr14", "fr15", "fr16", "fr17", "fr18", "fr19", "fr20", "fr21", "fr22", "fr23", "fr24", "fr25", "fr26", "fr27", "fr28", "fr29", "fr30", "fr31", "ctr", "cr0");
     }
 }
@@ -700,19 +774,19 @@ static inline void AddMorph3(const MorphPoints* target, float weight, SkinIndex3
 
 // 0x802038C4 (1324 bytes): skins the vertices that have three bones
 void fn_802038C4(CDynamicMesh* self, int out) {
-    CDynamicMeshResource* resource = self->resource;
-    CMorphTargets* morphs = (CMorphTargets*)resource->morphTargets;
-    int first = resource->count1 + resource->count2;
-    SkinIndex3* skin = resource->skin3;
-    SkinIndex3* work = (SkinIndex3*)s_pSkinFifo__12CDynamicMesh;
+    CDynamicMeshResource* resource = ResourceOf(self);
+    CMorphTargets* morphs = (CMorphTargets*)resource->m_morphTargets;
+    int first = resource->m_count1 + resource->m_count2;
+    SkinIndex3* skin = resource->m_skin3;
+    SkinIndex3* work = (SkinIndex3*)CDynamicMesh::s_pSkinFifo;
     work->vertices = (int)(work + 1);
     SkinIndex3* to = work;
-    for (int i = 0; i < resource->count3; ++skin, ++i) {
+    for (int i = 0; i < resource->m_count3; ++skin, ++i) {
         int target[4];
         float weight[4];
         int count = 0;
-        if (self->morphWeights) {
-            const MorphWeights& morph = self->morphWeights->weights[first + i];
+        if (self->m_morphTable) {
+            const Morph::CMorphTable::CEntry& morph = self->m_morphTable->m_entries[first + i];
             count = GetMorphTargets(morph, target, weight);
         }
         const SkinIndex3* source;
@@ -725,10 +799,10 @@ void fn_802038C4(CDynamicMesh* self, int out) {
             work->count[0] = skin->count[0];
             work->count[1] = skin->count[1];
             work->count[2] = skin->count[2];
-            const MorphPoints* points = &morphs->sets[target[0]];
+            const MorphPoints* points = &morphs->m_sets[target[0]];
             StartMorph3(points, weight[0], skin, to);
             for (int j = 1; j < count; ++j) {
-                points = &morphs->sets[target[j]];
+                points = &morphs->m_sets[target[j]];
                 AddMorph3(points, weight[j], to);
             }
             source = work;
@@ -921,7 +995,7 @@ void fn_802038C4(CDynamicMesh* self, int out) {
             "bc 17,0,5b\n"
             "6:"
             :
-            : "b"(source), "b"(self->matrices), "b"(out)
+            : "b"(source), "b"(self->m_matrices), "b"(out)
             : "r14", "r15", "r16", "r17", "r18", "r20", "fr0", "fr1", "fr2", "fr3", "fr4", "fr5", "fr6", "fr7", "fr8", "fr9", "fr10", "fr11", "fr12", "fr13", "fr14", "fr15", "fr16", "fr17", "fr18", "fr19", "fr20", "fr21", "fr22", "fr23", "fr24", "fr25", "fr26", "fr27", "fr28", "fr29", "fr30", "fr31", "ctr", "cr0");
     }
 }
@@ -930,38 +1004,34 @@ void fn_802038C4(CDynamicMesh* self, int out) {
 // 0x80203DF0 (176 bytes)
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 CDynamicMeshResource::CDynamicMeshResource()
-    : vertexShift(1), vertexCount(0), count1(0), count2(0), count3(0), chunkCount(0), texturePoints(0), skin1(0), skin2(0),
-      skin3(0), vertices1(0), vertices2(0), vertices3(0), lists(0), chunks(0) {}
+    : m_vertexShift(1), m_vertexCount(0), m_count1(0), m_count2(0), m_count3(0), m_chunkCount(0), m_texturePoints(0), m_skin1(0), m_skin2(0),
+      m_skin3(0), m_vertices1(0), m_vertices2(0), m_vertices3(0), m_lists(0), m_chunks(0) {}
 
-extern "C" {
-// 0x80203EA0 (92 bytes): CDynamicMesh::~CDynamicMesh
+// 0x80203EA0 (92 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-void __dt__12CDynamicMeshFv(CDynamicMesh* self, int flags) {
-    self->methods = __vt__12CDynamicMesh;
-    delete[] (char*)self->clients;
-    self->clients = 0;
-    __dt__16CDynamicMeshBaseFv(self, flags);
+CDynamicMesh::~CDynamicMesh() {
+    delete[] (char*)m_clients;
+    m_clients = 0;
 }
 
 // 0x80203EFC (76 bytes)
-void InstallSkinFifo(uint a, uint b) {
+void CDynamicMesh::InstallSkinFifo(unsigned int a, unsigned int b) {
     ignore_arena_count__FRCUi(a);
     ignore_arena_count__FRCUi(b);
-    s_pSkinFifo__12CDynamicMesh = new char[8192];
+    s_pSkinFifo = new char[8192];
 }
 
 // 0x80203F48 (64 bytes)
-void KillSkinFifo() {
-    delete[] s_pSkinFifo__12CDynamicMesh;
-    s_pSkinFifo__12CDynamicMesh = 0;
-}
+void CDynamicMesh::RemoveSkinFifo() {
+    delete[] s_pSkinFifo;
+    s_pSkinFifo = 0;
 }
 
 // 0x80203F88 (264 bytes)
 void DynamicMeshClient::Render(int chunk) const {
     CDynamicMeshResource* mesh = resource;
-    if (g_Materials->vertexFormat != 2) {
-        g_Materials->vertexFormat = 2;
+    if (_g_pMaterialManager->m_vertexFormat != 2) {
+        _g_pMaterialManager->m_vertexFormat = 2;
         GXClearVtxDesc();
         GXSetVtxDesc(9, 3);
         GXSetVtxDesc(10, 3);
@@ -969,41 +1039,42 @@ void DynamicMeshClient::Render(int chunk) const {
         GXSetVtxAttrFmt(0, 10, 0, 3, 14);
         GXSetVtxAttrFmt(0, 13, 1, 4, 0);
     }
-    GXSetVtxAttrFmt(0, 9, 1, 3, mesh->vertexShift);
-    MeshChunk* c = &mesh->chunks[chunk];
-    const u8* v = vertices;
+    GXSetVtxAttrFmt(0, 9, 1, 3, mesh->m_vertexShift);
+    MeshChunk* c = &mesh->m_chunks[chunk];
+    const unsigned char* v = vertices;
     GXSetArray(10, v, 12);
     GXSetArray(9, v + 6, 12);
-    GXSetArray(13, mesh->texturePoints, 8);
-    GXCallDisplayList((void*)c->list, c->size);
+    GXSetArray(13, mesh->m_texturePoints, 8);
+    fn_8021922C((void*)c->list, c->size);
 }
 
 extern "C" {
 // 0x80204090 (140 bytes)
 void fn_80204090(CDynamicMesh* self, void* vertices) {
     int fifo = GXRedirectWriteGatherPipe(vertices);
-    CDynamicMeshResource* resource = self->resource;
+    CDynamicMeshResource* resource = ResourceOf(self);
     fn_80203208(self);
-    if (resource->count1)
+    if (resource->m_count1)
         fn_80203244(self, fifo);
-    if (resource->count2)
+    if (resource->m_count2)
         fn_802034D8(self, fifo);
-    if (resource->count3)
+    if (resource->m_count3)
         fn_802038C4(self, fifo);
     GXRestoreWriteGatherPipe();
 }
 
+}
+
 // 0x8020411C (12 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-int GetMaterialCount__12CDynamicMeshCFv(CDynamicMesh* self) { return self->resource->chunkCount; }
+int CDynamicMesh::GetMaterialCount() const { return ResourceOf(this)->m_chunkCount; }
 
 // 0x80204128 (20 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-int GetMaterial__12CDynamicMeshCFi(CDynamicMesh* self, int chunk) { return self->resource->chunks[chunk].material; }
+int CDynamicMesh::GetMaterial(int part) const { return ResourceOf(this)->m_chunks[part].material; }
 
 // 0x8020413C (52 bytes)
-int fn_8020413C(CDynamicMesh* self, int chunk) {
-    CDynamicMeshResource* resource = self->resource;
-    return resource->materials.GetMaterial(resource->chunks[chunk].material);
-}
+int CDynamicMesh::fn_800FB8F4(int part) {
+    CDynamicMeshResource* resource = ResourceOf(this);
+    return resource->MaterialOf(resource->m_chunks[part].material);
 }

@@ -1336,14 +1336,6 @@
    "CSystem::Install"
   ],
   [
-   "InstallSkinFifo",
-   "InstallSkinFifo__12CDynamicMeshFUiUi"
-  ],
-  [
-   "KillSkinFifo",
-   "fn_80203F48"
-  ],
-  [
    "__14CPS2FogManager",
    "__ct__14CPS2FogManagerFv"
   ],
@@ -1362,40 +1354,268 @@
  ],
  "DynamicMesh.o": [
   [
-   "DeferredAllocMatrices__16CMaterialManageri",
-   "DeferredAllocMatrices__16CMaterialManagerFi"
+   "ActivateOverrideBone__C16CDynamicMeshBasei",
+   "ActivateOverrideBone__16CDynamicMeshBaseCFi"
   ],
   [
-   "InstallSkinFifo",
+   "DeactivateOverrideBone__C16CDynamicMeshBasei",
+   "DeactivateOverrideBone__16CDynamicMeshBaseCFi"
+  ],
+  [
+   "DeleteAllMaterials__13CMaterialList",
+   "DeleteAllMaterials__13CMaterialListFv"
+  ],
+  [
+   "EvaluateMorphs__16CDynamicMeshBasei",
+   "EvaluateMorphs__16CDynamicMeshBaseFi"
+  ],
+  [
+   "EvaluateSkeleton__16CDynamicMeshBaseP7matrix4RC7matrix4",
+   "EvaluateSkeleton__16CDynamicMeshBaseFP7matrix4RC7matrix4"
+  ],
+  [
+   "ForceMaterial__5CMeshi",
+   "ForceMaterial__5CMeshFi"
+  ],
+  [
+   "GetAbsoluteRootRotate__C16CDynamicMeshBaseR10quaternion",
+   "GetAbsoluteRootRotate__16CDynamicMeshBaseCFR10quaternion"
+  ],
+  [
+   "GetAbsoluteRootTranslate__C16CDynamicMeshBaseR7vector3",
+   "GetAbsoluteRootTranslate__16CDynamicMeshBaseCFR7vector3"
+  ],
+  [
+   "GetAnimLooped__C16CDynamicMeshBase",
+   "GetAnimLooped__16CDynamicMeshBaseCFv"
+  ],
+  [
+   "GetAnimReachedEnd__C16CDynamicMeshBase",
+   "GetAnimReachedEnd__16CDynamicMeshBaseCFv"
+  ],
+  [
+   "GetBindMatrix__C16CDynamicMeshBaseiR7matrix4",
+   "GetBindMatrix__16CDynamicMeshBaseCFiR7matrix4"
+  ],
+  [
+   "GetBoneMatrixAtGivenTime__C16CDynamicMeshBaseR7matrix4ifi",
+   "GetBoneMatrixAtGivenTime__16CDynamicMeshBaseCFR7matrix4ifi"
+  ],
+  [
+   "GetCollisionHotPoint__C16CDynamicMeshBaseiR7matrix4",
+   "GetCollisionHotPoint__16CDynamicMeshBaseCFiR7matrix4"
+  ],
+  [
+   "GetCurrentAnimationDuration__C16CDynamicMeshBase",
+   "GetCurrentAnimationDuration__16CDynamicMeshBaseCFv"
+  ],
+  [
+   "GetCurrentAnimationPlayMode__C16CDynamicMeshBase",
+   "GetCurrentAnimationPlayMode__16CDynamicMeshBaseCFv"
+  ],
+  [
+   "GetCurrentAnimationTime__C16CDynamicMeshBase",
+   "GetCurrentAnimationTime__16CDynamicMeshBaseCFv"
+  ],
+  [
+   "GetCurrentAnimation__C16CDynamicMeshBase",
+   "GetCurrentAnimation__16CDynamicMeshBaseCFv"
+  ],
+  [
+   "GetFrustumClipTest__C16CDynamicMeshBaseRC7matrix4P4view",
+   "GetFrustumClipTest__16CDynamicMeshBaseFRC7matrix4P4view"
+  ],
+  [
+   "GetHotPoint__C16CDynamicMeshBaseiR7matrix4",
+   "GetHotPoint__16CDynamicMeshBaseCFiR7matrix4"
+  ],
+  [
+   "GetLocalMaterialIndexByName__C16CDynamicMeshBasePCc",
+   "GetLocalMaterialIndexByName__16CDynamicMeshBaseCFPCc"
+  ],
+  [
+   "GetMaterialCount__C12CDynamicMesh",
+   "GetMaterialCount__12CDynamicMeshCFv"
+  ],
+  [
+   "GetMaterial__5CMesh",
+   "GetMaterial__5CMeshFv"
+  ],
+  [
+   "GetMaterial__C12CDynamicMeshi",
+   "GetMaterial__12CDynamicMeshCFi"
+  ],
+  [
+   "GetMorphSampleRate__C16CDynamicMeshBasei",
+   "GetMorphSampleRate__16CDynamicMeshBaseCFi"
+  ],
+  [
+   "GetNRenderTargetMaterials__5CMesh",
+   "GetNRenderTargetMaterials__5CMeshFv"
+  ],
+  [
+   "GetRelativeRootTranslate__C16CDynamicMeshBaseR7vector3",
+   "GetRelativeRootTranslate__16CDynamicMeshBaseCFR7vector3"
+  ],
+  [
+   "GetRenderTargetMaterialN__5CMeshi",
+   "GetRenderTargetMaterialN__5CMeshFi"
+  ],
+  [
+   "HasGeometry__C5CMesh",
+   "HasGeometry__5CMeshCFv"
+  ],
+  [
+   "HideSubspaces__5CMeshiPCi",
+   "HideSubspaces__5CMeshFiPCi"
+  ],
+  [
+   "InitBlendStream__16CDynamicMeshBase",
+   "InitBlendStream__16CDynamicMeshBaseFv"
+  ],
+  [
+   "InitializeBoneOverrideTable__C16CDynamicMeshBase",
+   "InitializeBoneOverrideTable__16CDynamicMeshBaseCFv"
+  ],
+  [
+   "InitializeBoneOverride__C16CDynamicMeshBaseiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi",
+   "InitializeBoneOverride__16CDynamicMeshBaseCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi"
+  ],
+  [
+   "InstallSkinFifo__12CDynamicMeshUiUi",
    "InstallSkinFifo__12CDynamicMeshFUiUi"
   ],
   [
-   "KillSkinFifo",
-   "fn_80203F48"
+   "IsOverrideBoneActive__C16CDynamicMeshBasei",
+   "IsOverrideBoneActive__16CDynamicMeshBaseCFi"
   ],
   [
-   "Load__20CDynamicMeshResourceR3Iff",
-   "CDynamicMeshResource::Load"
+   "LoadMorphExpressionStreams__16CDynamicMeshBasePC20CStreamFileNamesList",
+   "LoadMorphExpressionStreams__16CDynamicMeshBaseFPC20CStreamFileNamesList"
+  ],
+  [
+   "LoadMorphStreams__5CMeshPC20CStreamFileNamesList",
+   "LoadMorphStreams__5CMeshFPC20CStreamFileNamesList"
+  ],
+  [
+   "LoadStreams__5CMeshPC20CStreamFileNamesList",
+   "LoadStreams__5CMeshFPC20CStreamFileNamesList"
+  ],
+  [
+   "Load__20CDynamicMeshResourceP3IffiSc",
+   "Load__20CDynamicMeshResourceFP3IffiSc"
+  ],
+  [
+   "Load__Q24Anim9CSkeletonR3Iff",
+   "Load__Q24Anim9CSkeletonFR3Iff"
+  ],
+  [
+   "Load__Q25Morph17CMorphTargetsBaseR3Iff",
+   "Load__Q25Morph17CMorphTargetsBaseFR3Iff"
+  ],
+  [
+   "RemoveSkinFifo__12CDynamicMesh",
+   "RemoveSkinFifo__12CDynamicMeshFv"
+  ],
+  [
+   "Render__12CDynamicMeshRC7matrix4f",
+   "Render__12CDynamicMeshFPC7matrix4f"
   ],
   [
    "Render__C17DynamicMeshClienti",
    "fn_80203F88"
   ],
   [
+   "SetAnimationPairDelta__16CDynamicMeshBasef",
+   "SetAnimationPairDelta__16CDynamicMeshBaseFf"
+  ],
+  [
+   "SetAnimationPair__16CDynamicMeshBaseRC9CAnimDataT1",
+   "SetAnimationPair__16CDynamicMeshBaseFRC9CAnimDataRC9CAnimData"
+  ],
+  [
+   "SetAnimationSpeedScaler__5CMeshf",
+   "SetAnimationSpeedScaler__5CMeshFf"
+  ],
+  [
+   "SetAnimation__16CDynamicMeshBasePCv",
+   "SetAnimation__16CDynamicMeshBaseFRCQ25x_std50vector<9CAnimData,Q25x_std21allocator<9CAnimData>>"
+  ],
+  [
+   "SetAnimation__16CDynamicMeshBaseRC9CAnimData",
+   "SetAnimation__16CDynamicMeshBaseFRC9CAnimData"
+  ],
+  [
+   "SetCurrentAnimationTime__16CDynamicMeshBasef",
+   "SetCurrentAnimationTime__16CDynamicMeshBaseFf"
+  ],
+  [
+   "SetHotPoints__16CDynamicMeshBasePC17CHotPointResourcei",
+   "SetHotPoints__16CDynamicMeshBaseFPC17CHotPointResourcei"
+  ],
+  [
+   "SetMaterialNToRenderTargetAtN__5CMeshii",
+   "SetMaterialNToRenderTargetAtN__5CMeshFii"
+  ],
+  [
+   "SetMaterialVisibility__16CDynamicMeshBaseif",
+   "SetMaterialVisibility__16CDynamicMeshBaseFif"
+  ],
+  [
+   "SetMorphLayerAnimation__16CDynamicMeshBaseRC20CMorphExpressionData",
+   "SetMorphLayerAnimation__16CDynamicMeshBaseFRC20CMorphExpressionData"
+  ],
+  [
+   "ShowSubspaces__5CMeshiPCi",
+   "ShowSubspaces__5CMeshFiPCi"
+  ],
+  [
+   "Update__12CDynamicMeshfPfT2",
+   "Update__12CDynamicMeshFfPfPf"
+  ],
+  [
+   "Update__16CDynamicMeshBasefPfT2",
+   "Update__16CDynamicMeshBaseFf"
+  ],
+  [
+   "_._12CDynamicMesh",
+   "__dt__12CDynamicMeshFv"
+  ],
+  [
    "_._12MorphHandles",
    "__dt__Q25x_std112vector<39TResourceHandle<Q25Morph12CMorphStream>,Q25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>>Fv"
   ],
   [
-   "_._17CMeshResourceBase",
+   "_._13CMeshResource",
    "__dt__13CMeshResourceFv"
+  ],
+  [
+   "_._16CDynamicMeshBase",
+   "__dt__16CDynamicMeshBaseFv"
   ],
   [
    "_._20CDynamicMeshResource",
    "__dt__20CDynamicMeshResourceFv"
   ],
   [
-   "_._9CSkeleton",
+   "_._Q24Anim9CSkeleton",
    "__dt__Q24Anim9CSkeletonFv"
+  ],
+  [
+   "_12CDynamicMesh.s_pSkinFifo",
+   "s_pSkinFifo__12CDynamicMesh"
+  ],
+  [
+   "__12CDynamicMeshP13CMeshResource",
+   "__ct__12CDynamicMeshFP13CMeshResource"
+  ],
+  [
+   "__13CMeshResource",
+   "CMeshResource::__ct"
+  ],
+  [
+   "__16CDynamicMeshBaseP13CMeshResource",
+   "__ct__16CDynamicMeshBaseFP13CMeshResource"
   ],
   [
    "__20CDynamicMeshResource",
@@ -1414,6 +1634,11 @@
    "__ct__Q25x_std112vector<39TResourceHandle<Q25Morph12CMorphStream>,Q25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>>FRCQ25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>"
   ],
   [
+   "_vt.12CDynamicMesh",
+   "__vt__12CDynamicMesh",
+   "own_vtable"
+  ],
+  [
    "_vt.13CMorphTargets",
    "__vt__13CMorphTargets"
   ],
@@ -1423,12 +1648,52 @@
    "own_vtable"
   ],
   [
-   "_vt.20CSkinnedMeshResource",
+   "_vt.24CDynamicMeshResourceBase",
    "__vt__24CDynamicMeshResourceBase"
   ],
   [
-   "sym_CMeshResource___ct",
-   "CMeshResource::__ct"
+   "exitChunk__3Iff",
+   "exitChunk__3IffFv"
+  ],
+  [
+   "exitForm__3Iff",
+   "exitForm__3IffPointer"
+  ],
+  [
+   "fn_800FB8A8__5CMeshiP7vector3",
+   "fn_800FB8A8"
+  ],
+  [
+   "fn_800FB8F4__12CDynamicMeshi",
+   "fn_8020413C"
+  ],
+  [
+   "readF32__3IffPfi",
+   "readF32__3IffFPfi"
+  ],
+  [
+   "readU16__3IffPUsi",
+   "readU16__3IffFPUsi"
+  ],
+  [
+   "readU32__3IffPUii",
+   "readU32__3IffFPUii"
+  ],
+  [
+   "seekChunk__3IffPCci",
+   "seekChunk__3IffFPCci"
+  ],
+  [
+   "seekForm__3IffPCci",
+   "seekForm__3IffFPCci"
+  ],
+  [
+   "readS32__3IffPii",
+   "readS32__3IffFPii"
+  ],
+  [
+   "readMisc__3IffPvi",
+   "readMisc__3IffFPvi"
   ]
  ],
  "ps2_fog_manager.o": [
@@ -2507,7 +2772,7 @@
   ],
   [
    "readMisc__3IffPvi",
-   "readS32__3IffFPii"
+   "readMisc__3IffFPvi"
   ],
   [
    "Clear__7IffNode",
@@ -2555,11 +2820,11 @@
   ],
   [
    "readU8__3IffPUci",
-   "sceSifLoadStartModule"
+   "readU8__3IffFPUci"
   ],
   [
    "readS8__3IffPSci",
-   "readU8_pointer"
+   "readS8__3IffFPSci"
   ],
   [
    "readS16__3IffPsi",
@@ -2571,7 +2836,7 @@
   ],
   [
    "readS32__3IffPii",
-   "readS32_pointer"
+   "readS32__3IffFPii"
   ],
   [
    "readU32__3IffPUii",
@@ -2583,7 +2848,7 @@
   ],
   [
    "readF32__3IffPfi",
-   "readF32_pointer"
+   "readF32__3IffFPfi"
   ],
   [
    "readString__3IffPci",
@@ -3451,10 +3716,6 @@
    "__dt__13CMorphTargetsFv"
   ],
   [
-   "_._17CMorphTargetsBase",
-   "__dt__Q25Morph17CMorphTargetsBaseFv"
-  ],
-  [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
   ],
@@ -3462,6 +3723,22 @@
    "_vt.13CMorphTargets",
    "__vt__13CMorphTargets",
    "own_vtable"
+  ],
+  [
+   "_._Q25Morph17CMorphTargetsBase",
+   "__dt__Q25Morph17CMorphTargetsBaseFv"
+  ],
+  [
+   "readF32__3IffPfi",
+   "readF32__3IffFPfi"
+  ],
+  [
+   "readU16__3IffPUsi",
+   "readU16__3IffFPUsi"
+  ],
+  [
+   "readMisc__3IffPvi",
+   "readMisc__3IffFPvi"
   ]
  ],
  "SplittingPlanes.o": [
@@ -43792,11 +44069,11 @@
   ],
   [
    "readF32__3IffPfi",
-   "readF32_pointer"
+   "readF32__3IffFPfi"
   ],
   [
    "readS32__3IffPii",
-   "readS32_pointer"
+   "readS32__3IffFPii"
   ],
   [
    "readS16__3IffPsi",
@@ -43816,11 +44093,11 @@
   ],
   [
    "readMisc__3IffPvi",
-   "readS32__3IffFPii"
+   "readMisc__3IffFPvi"
   ],
   [
    "readU8__3IffPUci",
-   "readU8_pointer"
+   "readU8__3IffFPUci"
   ],
   [
    "__pure_virtual",
@@ -44696,15 +44973,15 @@
   ],
   [
    "readS32__3IffPii",
-   "readS32_pointer"
+   "readS32__3IffFPii"
   ],
   [
    "readF32__3IffPfi",
-   "readF32_pointer"
+   "readF32__3IffFPfi"
   ],
   [
    "readMisc__3IffPvi",
-   "readS32__3IffFPii"
+   "readMisc__3IffFPvi"
   ],
   [
    "readString__3IffPci",

@@ -322,9 +322,10 @@ inline void Iff::exitChunk() {
     }
 }
 
-inline void Iff::readU8(unsigned char* to, int count) { readMisc(to, count * sizeof(unsigned char)); }
-
+// Name INFERRED (not recovered): describes what the code does.
 inline void Iff::readS8(signed char* to, int count) { readMisc(to, count * sizeof(signed char)); }
+
+inline void Iff::readU8(unsigned char* to, int count) { readMisc(to, count * sizeof(unsigned char)); }
 
 inline void Iff::readS16(short* to, int count) { readMisc(to, count * sizeof(short)); }
 
