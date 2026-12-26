@@ -42,5 +42,5 @@ Measured for the 14 unfinished game functions: size of the stack frame and saved
 - All seven units already use the flag. Without it, five functions get worse, five do not change, and `portal` and `enemies_world_combat_tail` do not compile.
 - In 11 of 14 the frame and the saved registers equal retail. **No missing or fake padding is left there**; what differs is register choice and order.
 - `CLevel::Render`: retail's frame is 880 bytes larger, and everything else is nearly equal. This is not an effect of the flag, because the function saves no float register. It is the known open question of the two `View` objects.
-- `PostRender` and `PostRenderAfterOverlays` (`shimmer_effect_draw`): ours saves 10 float registers and `r15`, retail 9 and `r16`. The frame is 792, retail 760. One float value and one other value too many live across a call:
-  start there, not with the stack.
+- `PostRender` and `PostRenderAfterOverlays` (`shimmer_effect_draw`): ours saves 10 float registers and `r15`, retail 9 and `r16`. The frame is 792, retail 760. One float value and one other value too many live across a call.
+  The cause was known already (the 1.0 that is shared over the branch at the material manager), see `units/shimmer_effect_draw/index.md`.

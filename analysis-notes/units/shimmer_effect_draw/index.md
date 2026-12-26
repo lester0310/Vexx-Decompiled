@@ -3,7 +3,7 @@ unit: game/shimmer_effect_draw
 symbol: fn_801F3208
 status: near-match
 score: 0/2
-updated: 2026-12-24
+updated: 2026-12-25
 levers: [shared-camera-variable]
 ---
 
@@ -57,6 +57,14 @@ Drawing of the shimmer effect, two almost equal functions. Earlier attempts are 
   - Best next idea: (a) for `fn_801F3208`, compare the cse2 path from insn 40 (`high` of `_s_pPostProcessing`) to the else arm between the two functions; the `missing` flag form is the only source difference
     on that way (`r31` = `missing` is the index 0 in the else arm, so the flag form is right in kind). (b) Find the real statement behind piece (2): a value that is set in the `SetWarp(1, ...)` call of the else arm
     and again before the last `fn_800137F8`; and behind piece (1): it may stand at the end of the else arm, not only at the manager test.
+- 2026-12-25: 60 more forms (scratch copies, `tools/search/variants.py`), source unchanged: 84 (`PostRenderAfterOverlays`) and 99 (`PostRender`) remain.
+  - **The dead block needs no `else`.** After `getViewMatrix`, in both arms, these give the same 5 and 29: `if (state == 1 && self->user) x = ...`, `switch (state) { case 1: ... case 2: ... }`, `else if`, and
+    `x = state == 1 ? a : b`. A plain `if (state == 1)`, `IsActive()` and `state == 1 || state == 2` have no effect (84, 99). The PS2 game has `if (state == 1)` with the animation of the warp at exactly this place,
+    so an animation whose values are no longer used, with one more condition, is the most likely original. The second condition is a guess.
+  - The assignment in the argument (`zero = 0.0f` in `SetWarp(1, ...)`) is still needed for 0 of 525. It works even when the last `fn_800137F8` does not read `zero`. No natural source found: `u0`/`v0` or all four shared with the loop arm
+    9 to 16, `half` 5, `amount` 6, `zero` used in the warp matrix 5.
+  - `PostRender` with both pieces: 27 of 530, all from one cause (the `lis` of `_s_pPostProcessing` is loaded again in the else arm, and the registers move). 22 forms of the `missing` test and of `level`: 27 at best, others 29 to 54.
+  - State: `PostRenderAfterOverlays` could match with two inferred values (a kind approved before), but the unit would stay open because of `PostRender`. No request made; not applied.
 
 ## Blockers
 
