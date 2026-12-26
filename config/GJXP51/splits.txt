@@ -2268,6 +2268,12 @@ game/VexxTextMessage_TextMessageHandler_table.cpp:
 game/SkyBackdrops_table.cpp:
 	.data       start:0x802B8008 end:0x802B92C8
 
+game/SkyColorSphere_table.cpp:
+	.data       start:0x802B92C8 end:0x802B95E8
+
+game/StarField_table.cpp:
+	.data       start:0x802B95E8 end:0x802B9908
+
 game/Sun_table.cpp:
 	.data       start:0x802B9908 end:0x802B9C28
 
