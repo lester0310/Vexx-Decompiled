@@ -974,7 +974,7 @@ void Begin__5CGameFP13CGameSettings(char* self, char* config) {
 extern "C" {
 // 0x800414CC (236 bytes): MovePendingLevelsToStandby__5CGameFv
 void fn_80050484(void*);
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 void platform_level_set_rendered(void*, int);
 void MovePendingLevelsToStandby__5CGameFv(RecoveryGameLevels* self) {
     char** it = self->levels()->begin;
@@ -985,7 +985,7 @@ void MovePendingLevelsToStandby__5CGameFv(RecoveryGameLevels* self) {
             it = fn_80222A28(self->levels(), it);
             push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(((RecoveryGamePending*)self)->levels(), &level);
             fn_80050484(level);
-            if ((FollowBehavior__13CJinxedCameraCFv(level) & 2) &&
+            if ((Flags__6CLevelCFv(level) & 2) &&
                 !level[849] && !(((LevelLayout*)level)->flags & 2048)) {
                 platform_level_set_rendered(level, 0);
                 struct Slot { short offset, pad; void (*call)(void*, int); };
@@ -1853,7 +1853,7 @@ int TotalSavedHistoryItems__5CGameFv(char* self) { RecoveredSafePointer* p = &((
 
 extern "C" {
 // 0x80043D54 (260 bytes): TriggerLinks__5CGameFsP6CActorPCv
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 void TriggerLinks__5CGameFsP6CActorPCv(RecoveryGameLevels* self, int event, int arg, void* data, int pending) {
     for (unsigned i = 0; i < (unsigned)self->levels()->size(); ++i) {
         char* level = self->levels()->at(i);
@@ -1863,7 +1863,7 @@ void TriggerLinks__5CGameFsP6CActorPCv(RecoveryGameLevels* self, int event, int 
         RecoveryLevelArray* v = ((RecoveryGamePending*)self)->levels();
         for (char** it = v->begin; it != ((RecoveryGamePending*)self)->levels()->end; ++it) {
             char* level = *it;
-            if (!level[849] && !(FollowBehavior__13CJinxedCameraCFv(level) & 2))
+            if (!level[849] && !(Flags__6CLevelCFv(level) & 2))
                 TriggerLinks__6CLevelFsP6CActorPCv(level, event, arg, data);
         }
     }
@@ -1888,7 +1888,7 @@ void TriggerHistoryLinksInLevels__5CGameFUiiP6CLevel(char* self, void* name, int
         RecoveryLevelArray* pending = ((RecoveryGamePending*)self)->levels();
         for (char** it = pending->begin; it != pending->end; ++it) {
             char* level = *it;
-            if (!level[849] && !(FollowBehavior__13CJinxedCameraCFv(level) & 2))
+            if (!level[849] && !(Flags__6CLevelCFv(level) & 2))
                 TriggerHistoryEvents__6CLevelFPCv(level, &event);
         }
     } else {

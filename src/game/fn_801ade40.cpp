@@ -24,7 +24,7 @@ extern const float lbl_80281168;
 extern float lbl_8028116C;
 void* __ct__15CCameraBehaviorFPCcPCcPCc(void* self);
 void* __ct__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___FRCQ25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__(void* member, void* arg);
-void fn_801ADEB0(void* self);
+void Initialize__23CMiniGameCameraBehaviorFv(void* self);
 
 struct VtableSlot {
     char pad[0x260];
@@ -45,7 +45,7 @@ void* __ct__23CMiniGameCameraBehaviorFPCcPCcPCc(char* self) {
             *(float*)(self + 0x2d4) = lbl_8028116C;
             *(int*)(self + 0x2f4) = zero;
             __ct__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___FRCQ25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__(self + 0x2f8, &alloc);
-            fn_801ADEB0(self);
+            Initialize__23CMiniGameCameraBehaviorFv(self);
         } while (0);
     } while (0);
     (void)pw;

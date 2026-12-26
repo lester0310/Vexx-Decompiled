@@ -1353,7 +1353,7 @@ void Initialize__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) 
 extern const float lbl_8028A6C0 = 0.0f;
 
 // 0x8020F4F4: removes the actors that are followed for a time
-void fn_8020F4F4(CFreeFollowCameraBehavior* self) {
+void RemoveAllActorsToKeepInView__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
     for (FollowMap::iterator it = self->followed.begin(); it != self->followed.end();) {
         int remove = 0;
         if (Actor__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FRCQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator(it)) {

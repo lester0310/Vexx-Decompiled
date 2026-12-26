@@ -66,7 +66,7 @@ static inline void RestartTouches(CPlayerObject* player) {
 
 extern "C" {
 extern const vector3 m_Upward__6CActor; // up
-int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
+int Flags__6CLevelCFv(const CLevel*);
 }
 
 // Whether one actor is stopped by another.
@@ -111,7 +111,7 @@ void CPlayerObject::HandleCollisionToActor(CActor& other, CCollision& collision,
     if (PartOf(this, part).m_isSolid && Collides(&other, this)) {
         slides = true;
     }
-    if (FollowBehavior__13CJinxedCameraCFv(m_level) & 16) {
+    if (Flags__6CLevelCFv(m_level) & 16) {
         static_cast<MiniGame::CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->NotifyOfPlayerCollision(this, &other);
     }
     if (m_touchFrame != m_level->m_frame) {

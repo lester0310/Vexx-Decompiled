@@ -14,7 +14,7 @@ extern "C" {
 extern const float lbl_8026D6B8; // length of one tick
 
 void FloatBlend__FffRffi(float* value, int ticks, float current, float target, float rate);
-void AddFollowAdditionalMovement(CJinxedCamera*, const vector3&);
+void AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(CJinxedCamera*, const vector3&);
 int UserMovingCamera__13CJinxedCameraCFv(CJinxedCamera*);
 void fn_801AC6D0(CJinxedCamera*, float);
 }
@@ -48,14 +48,14 @@ void CPlayerObject::ManageCamera(float elapsed) {
     if (Platform(this) && !HasCategory(Platform(this), 2)) {
         vector3 movement = PositionOf(this);
         movement -= LastPosition(this);
-        AddFollowAdditionalMovement(GetJinxedCamera(), movement);
+        AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(GetJinxedCamera(), movement);
         fn_801AC6D0(GetJinxedCamera(), 0.5f);
     } else if (!IsOnWaterSurface() && (RunningUphill() > 0.1f || RunningDownhill() > 0.1f) && !UserMovingCamera__13CJinxedCameraCFv(GetJinxedCamera())) {
         vector3 movement = PositionOf(this);
         movement -= LastPosition(this);
         movement.x = 0.0f;
         movement.z = 0.0f;
-        AddFollowAdditionalMovement(GetJinxedCamera(), movement);
+        AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(GetJinxedCamera(), movement);
         fn_801AC6D0(GetJinxedCamera(), 0.5f);
     }
 }

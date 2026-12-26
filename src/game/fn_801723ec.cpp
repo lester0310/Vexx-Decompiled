@@ -20,7 +20,7 @@ extern const char lbl_8027A358[]; // ".atr"
 extern const char lbl_8027A360[]; // "$\\data\\levels\\world5\\final\\level3\\pyramid_below\\pyramid_below.atr"
 extern void* _g_JinxedGame;
 
-int FollowBehavior__13CJinxedCameraCFv(void* cam);
+int Flags__6CLevelCFv(void* cam);
 int LivesLeft__13CPlayerObject(void* self);
 void SetLivesLeft__13CPlayerObjecti(void* self, int lives);
 void ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(void* cam, vector3* p, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int arg);
@@ -34,7 +34,7 @@ int x_stricmp__FPCcT0(const char*, const char*);
 void RemoveLevel__5CGameFP6CLevel(void* game, void* level);
 const char* DataFileName__5CGameCFPCc(void* game, const char* path);
 void* FindLevelByFileName__5CGameCFPCc(void* game, const char* name);
-void AddFollowAdditionalMovement(void* cam, const vector3* move);
+void AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(void* cam, const vector3* move);
 
 extern char *m_EmptyData__Q25x_std6string;
 void Delete__Q25x_std6stringFv(void *object);
@@ -78,7 +78,7 @@ void CPlayerObject::DeathAdvance(CActor& actor, float dt) {
     }
 
     CLevel* cam = self->m_level;
-    if ((FollowBehavior__13CJinxedCameraCFv(cam) & 16) == 0) {
+    if ((Flags__6CLevelCFv(cam) & 16) == 0) {
         const float* pZero = &lbl_8027A3AC;
         if (LivesLeft__13CPlayerObject(self) == 1) {
             SetLivesLeft__13CPlayerObjecti(self, LivesLeft__13CPlayerObject(self) - 1);
@@ -176,6 +176,6 @@ void CPlayerObject::DeathAdvance(CActor& actor, float dt) {
         vector3* mp = reinterpret_cast<vector3*>(frame.move);
         mp->y = dt;
         mp->z = lbl_8027A3AC;
-        AddFollowAdditionalMovement(self->GetJinxedCamera(), mp);
+        AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(self->GetJinxedCamera(), mp);
     }
 }

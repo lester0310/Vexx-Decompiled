@@ -781,7 +781,7 @@ void sym_CParticleContainer_EnableParticleSystem(int);
 void sym_CParticleContainer_Render(int, int);
 void sym_CProp_SetRenderPlacement(EnemyIn176_4_0*, Enemy*);
 int Camera__6CLevelCFi(Enemy*, int);
-int FollowBehavior__13CJinxedCameraCFv(Enemy*);
+int Flags__6CLevelCFv(Enemy*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(int, int, Data_lbl_8025A37C*);
 int MicrophoneCount__6CLevelCFv(Enemy*);
 void RemoveActor__6CLevelFP6CActor(Enemy*, Argument1_RemoveChildren__6CLevelFP6CActor_132*);

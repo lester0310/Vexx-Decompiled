@@ -171,6 +171,7 @@ address	name	evidence	confidence	date	note
 0x8027DC98	m_MemberProperties__13CTextIterator	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8027EFD8	ParticleFormulaTable	PS2	medium	2026-12-25	read: property table that only this class reads; 575 texts and functions the same, 6 missing, 589 here, 593 there
 0x80280C94	m_memberProperties__4CSun	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
+0x80280DF0	m_CameraJoystickActions__13CJinxedCamera	PS2	high	2026-12-25	the same four entries with the same functions as in the PS2 build
 0x80281228	MemberProperties__Q26Bosses6CMummy	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80281238	m_ModeHierarchy__Q26Bosses6CMummy	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80281270	m_ModeTable__Q26Bosses6CMummy	PS2	high	2026-12-25	pairing by content: 16 texts and functions the same, 0 missing, 16 here, 16 there

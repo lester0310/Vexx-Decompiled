@@ -51,7 +51,7 @@ struct CListIterator {
 };
 
 extern "C" {
-int FollowBehavior__13CJinxedCameraCFv(CPlayerCamera*);
+int Flags__6CLevelCFv(CPlayerCamera*);
 CListIterator begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(CActorPtrList*, ...);
 CListIterator SetThickness__4CFogPc(CActorPtrList*, ...); // end
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
@@ -201,7 +201,7 @@ static inline void FindAmongActors(CTargetFinder& finder, CActorIterator first, 
 
 // Picks the target to aim at: from the camera list normally, from all creatures in follow mode 16.
 extern "C" void ActivateAutoTargetSystem__13CPlayerObjectFv(CPlayerObject* self) {
-    bool lockedOn = (FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16) != 0;
+    bool lockedOn = (Flags__6CLevelCFv(self->m_level) & 16) != 0;
     if (!lockedOn) {
         CActorPtrList* targets = &self->m_level->m_targets;
         CListIterator first = begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(targets);

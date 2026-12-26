@@ -623,7 +623,7 @@ void __dt__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self, int fl
 void CFreeFollowCameraBehavior__ZeroPreviousMovementsArray(CFreeFollowCameraBehavior*) {}
 
 // 0x802150D4: starts to follow an actor too
-int fn_802150D4(CFreeFollowCameraBehavior* self, CActor* actor, int a, int b, int c) {
+int AddActorToKeepInView__25CFreeFollowCameraBehaviorFP6CActoriii(CFreeFollowCameraBehavior* self, CActor* actor, int a, int b, int c) {
     int added = 0;
     if (!actor->deleted) {
         ActorToFollowInfo* info = fn_80256E10(&self->followed, actor);
@@ -648,7 +648,7 @@ int fn_802150D4(CFreeFollowCameraBehavior* self, CActor* actor, int a, int b, in
 }
 
 // 0x802151DC: stops to follow an actor
-int fn_802151DC(CFreeFollowCameraBehavior* self, CActor* actor) {
+int RemoveActorToKeepInView__25CFreeFollowCameraBehaviorFP6CActor(CFreeFollowCameraBehavior* self, CActor* actor) {
     int removed = 0;
     if (fn_80256E74(&self->followed, actor)) {
         fn_80256E10(&self->followed, actor)->removed = 1;
@@ -662,7 +662,7 @@ int fn_802151DC(CFreeFollowCameraBehavior* self, CActor* actor) {
 extern const float lbl_8028A988[] = {0.0f, 0.1f, 0.1f};
 
 // 0x80215258: -1 selects the default
-void fn_80215258(CFreeFollowCameraBehavior* self, float a, float b) {
+void SetVerticalDifferenceRange__25CFreeFollowCameraBehaviorFff(CFreeFollowCameraBehavior* self, float a, float b) {
     if (a == -1.0f)
         a = lbl_8030A0DC.m_distanceBelow;
     if (b == -1.0f)
@@ -672,13 +672,13 @@ void fn_80215258(CFreeFollowCameraBehavior* self, float a, float b) {
 }
 
 // 0x8021528C
-void fn_8021528C(CFreeFollowCameraBehavior* self, float a, float b) {
+void SetVerticalDifferenceRangeOverride__25CFreeFollowCameraBehaviorFff(CFreeFollowCameraBehavior* self, float a, float b) {
     self->unknown1188 = a;
     self->unknown1192 = b;
 }
 
 // 0x80215298
-void fn_80215298(CFreeFollowCameraBehavior* self, float a) {
+void SetDistanceBelowToBeginVerticalBlendSpeedRampUp__25CFreeFollowCameraBehaviorFf(CFreeFollowCameraBehavior* self, float a) {
     if (a == -1.0f)
         a = lbl_8030A0DC.m_value44;
     self->unknown1196 = a;
@@ -687,7 +687,7 @@ void fn_80215298(CFreeFollowCameraBehavior* self, float a) {
 extern const float lbl_8028A99C = -1.0f;
 
 // 0x802152B8
-void fn_802152B8(CFreeFollowCameraBehavior* self, float a, float b, float c, float d) {
+void SetControlRadii__25CFreeFollowCameraBehaviorFffff(CFreeFollowCameraBehavior* self, float a, float b, float c, float d) {
     if (a == -1.0f)
         a = lbl_8030A0DC.m_radius1;
     if (b == -1.0f)
@@ -739,7 +739,7 @@ extern const float lbl_8028A9B4[] = {0.1f, -1.0f, 0.1f, 0.0f, 0.05f};
 void fn_802153F8(CActor* self, const vector3& position) { SetPosition__6CActorFRC7vector3(self, position); }
 
 // 0x80215418
-void fn_80215418(CFreeFollowCameraBehavior* self) { self->unknown1080 = 0.0f; }
+void FocusActorLanded__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) { self->unknown1080 = 0.0f; }
 
 extern const float lbl_8028A9CC[] = {0.0f, 1.0f, 0.0f};
 

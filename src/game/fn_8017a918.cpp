@@ -11,7 +11,7 @@ struct FlagHelper {
 extern "C" {
 extern const float lbl_8027A65C;
 extern const float lbl_8027A660;
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 void PlayerLanded__13CJinxedCameraFv(void*);
 
@@ -54,7 +54,7 @@ void CPlayerObject::LandFromFallMode() {
     }
 
     CLevel* cam = m_level;
-    if ((FollowBehavior__13CJinxedCameraCFv(cam) & 16) == 0) {
+    if ((Flags__6CLevelCFv(cam) & 16) == 0) {
         float v644 = unknown644;
         double v644_d = v644;
         float v800 = m_parameters.fTimeToProduceHardLanding;
@@ -108,7 +108,7 @@ void CPlayerObject::LandFromFallMode() {
     }
 
     cam = m_level;
-    if ((FollowBehavior__13CJinxedCameraCFv(cam) & 16) == 0) {
+    if ((Flags__6CLevelCFv(cam) & 16) == 0) {
         CActorMode* obj = m_mode.Get();
         int code = obj ? obj->m_current : 0;
         if (code != 92) {

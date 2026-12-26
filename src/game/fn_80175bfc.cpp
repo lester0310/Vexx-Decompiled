@@ -16,7 +16,7 @@ extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature;
 
 char* x_strstr__FPCcT0(const char*, const char*);
 int HistoryItemValue__5CGameFUi(void*, int);
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 void BounceThisAndPlayer__9CCreatureFR6CActor(void*, void*);
 void SetHealthInHistory__13CPlayerObjecti(void*, int);
 }
@@ -181,7 +181,7 @@ void CPlayerObject::HandleDamage(CDamageInfo& info, int arg2) {
         int handled = 0;
         tmp = lbl_8027A4D0;
         fn_800D231C()->m_hitStunLeft = tmp;
-        if ((FollowBehavior__13CJinxedCameraCFv(m_level) & 16) != 0) {
+        if ((Flags__6CLevelCFv(m_level) & 16) != 0) {
             MiniGame::CMiniGameReferee* referee = *(MiniGame::CMiniGameReferee**)(reinterpret_cast<char*>(m_level) + 940);
             referee->NotifyOfPlayerDamage(this, amount, info.type, info.source);
             amount = lbl_8027A4D0;

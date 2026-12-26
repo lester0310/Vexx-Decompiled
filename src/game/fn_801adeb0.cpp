@@ -8,7 +8,7 @@ extern const float lbl_80281170;
 extern const float lbl_80281174;
 void AddPhysics__6CActorFv(void* actor);
 
-void fn_801ADEB0(char* self) {
+void Initialize__23CMiniGameCameraBehaviorFv(char* self) {
     float zero = lbl_80281170;
     float one = lbl_80281174;
     *(int*)(self + 0x2f0) = 1;

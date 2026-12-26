@@ -3,12 +3,12 @@
 #include "game/player.hpp"
 
 extern "C" {
-int FollowBehavior__13CJinxedCameraCFv(void*);
+int Flags__6CLevelCFv(void*);
 
 }
 
 CActor* CPlayerObject::GetMiniGameAI() const {
-    if (FollowBehavior__13CJinxedCameraCFv(m_level) & 0x10) {
+    if (Flags__6CLevelCFv(m_level) & 0x10) {
         return static_cast<CActor*>(m_miniGameAI);
     }
     return 0;

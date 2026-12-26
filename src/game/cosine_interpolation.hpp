@@ -5,6 +5,7 @@
 class CCosineInterpolation {
 public:
     float Update(float dt);
+    int Setup(float from, float to, float duration);
     bool IsOver() const { return m_time >= m_duration; }
     bool EndsAtZero() const { return m_to == 0.0f; }
     void Reset() {
@@ -14,6 +15,7 @@ public:
         m_duration = 0.0f;
         m_time = 0.0f;
     }
+    CCosineInterpolation() { Reset(); }
 
     float m_value;    // 0
     float m_from;     // 4

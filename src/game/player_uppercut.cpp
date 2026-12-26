@@ -13,7 +13,7 @@ extern "C" {
 extern const float lbl_8026D6B8; // length of one tick
 
 void FloatBlend__FffRffi(float* value, int ticks, float current, float target, float rate);
-void AddFollowAdditionalMovement(CJinxedCamera*, const vector3&);
+void AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(CJinxedCamera*, const vector3&);
 int UserMovingCamera__13CJinxedCameraCFv(CJinxedCamera*);
 void fn_801AC6D0(CJinxedCamera*, float);
 extern const float lbl_8027BFD8; // 0.035f
@@ -61,7 +61,7 @@ void CPlayerObject::UpdateCameraTrackingYCoordinate(float desired, float elapsed
         if (GetJinxedCamera()->m_position.y - PositionOf(this).y < limit) {
             float speed = Min(m_horizontalSpeed / CurrentRateOfDeceleration(), lbl_8027BFEC);
             float height = speed * lbl_8027BFF4 * RunningDownhill();
-            AddFollowAdditionalMovement(GetJinxedCamera(), vector3(lbl_8027BFE4, height, lbl_8027BFE4));
+            AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(GetJinxedCamera(), vector3(lbl_8027BFE4, height, lbl_8027BFE4));
         }
     }
 }

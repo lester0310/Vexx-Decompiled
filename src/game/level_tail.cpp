@@ -101,7 +101,7 @@ int Update__13CGeneralClockFf(CGeneralClock*, float);      // CGeneralClock::Upd
 void TriggerClockEvents__6CLevelFPC17CGeneralClockTime(CLevel*, const ClockTime*); // CLevel::TriggerClockEvents
 void RenderProps__16CRenderOptimizerCFR7CCamera(CPropTree*);
 void CMaterialManager_DeferredPreRender(MaterialManager*);
-int FollowBehavior__13CJinxedCameraCFv(const CLevel*);   // CLevel::Flags, the same code
+int Flags__6CLevelCFv(const CLevel*);   // CLevel::Flags, the same code
 void fn_800F3DD0(void*);
 void fn_800F3E14(void*);
 void Render__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);        // CPortalManager::Render
@@ -177,7 +177,8 @@ extern "C" {
 void PrepareForPlayerEntry__6CLevelFi() {}
 
 // CLevel::Flags; retail shares the symbol with a camera getter that has the same code
-int FollowBehavior__13CJinxedCameraCFv(const CLevel* level) { return level->m_properties.m_flags; }
+// Name INFERRED (not recovered): describes what the code does.
+int Flags__6CLevelCFv(const CLevel* level) { return level->m_properties.m_flags; }
 
 void Print__6CLevelCFPCcii() {}
 
@@ -501,7 +502,7 @@ void TurnOffFog__6CLevelFv() {
 void RenderFogPostEffect__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
     if (camera && camera->portalPass)
         return;
-    if (_g_pFogManager && !(FollowBehavior__13CJinxedCameraCFv(level) & 2))
+    if (_g_pFogManager && !(Flags__6CLevelCFv(level) & 2))
         _g_pFogManager->RenderPostEffect();
 }
 
