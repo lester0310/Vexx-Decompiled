@@ -2,8 +2,8 @@
 unit: game/actor_hierarchy_behavior_suite
 symbol: fn_800BA00C
 status: pending
-score: 1/134
-updated: 2026-12-24
+score: 23/25 (Scale and Move need an approval)
+updated: 2026-12-26
 levers: []
 ---
 
@@ -76,3 +76,23 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
 - 2026-12-26 (work/open2): `check.py` 21 of 25, unchanged. `ResolveCollisionFromSpinningObject`, `BounceBack` and `HandleFailedStep` fail in `verify_unit.py` only by references to constants, because the unit owns no `.rodata` range yet; their code is exact.
   `MoveWithoutStepping`: 21 more forms, base 121. `self` with its address taken or by `const&` 144; `space` by `const&` 121; the test in an inline function with two returns, reversed, with a loop that returns at once, with iterators or by `const&` 121 to 122;
   `size() <= 0` 96 and a clamped size 97, but both with 443 or 444 instructions instead of 439, so they are not the original. Not kept. The unit needs the decision on the request of 2026-12-24 first (`Scale`, `Move` and both `MoveWith...` functions).
+
+- 2026-12-26 (work/fable): 21 to 23 of 25. `Scale` 368/368 and `Move` 602/602 are exact with `do { } while (0);` as the first statement (one commit each, **needs approval**: an inferred block that runs once,
+  the kind of `GC_VRAM` and `PlayerObject`). Without it 4 and 6 differ. `MoveWithStepping` 82 and `MoveWithoutStepping` 121 are unchanged in the source.
+  - What the trace is, from the dumps (`-dG`, `-dj`, `-ds`): the retail RTL had a **label without uses** between the parameter copies and the first statement when gcse ran. It is what is left of a **loop that is dead
+    when cse runs**: jump1 copies the test of the loop to its entry, cse folds it to a jump over the loop, and `delete_barrier_successors` stops at the label of the loop (a backward reference), so the dead loop
+    stays until the block search of gcse removes it; the label of the exit stays with 0 uses and starts a block. A dead `if` without a loop leaves nothing (its labels are forward and go with the jumps).
+    Measured (S/M/W/N): `for (int k = 0; k < 0; ++k) { }` 0/0/55/11; `if (0) { for (int k = 0; k < 3; ++k) { self->SetPosition(self->Position()); } }` 0/0/55/11 (a switched-off block with a loop, perhaps debug code);
+    `do { } while (0)` 0/0/82/121 (only loop notes: enough for the scheduler in `Scale` and `Move`). No label is left by: `int d = 0; if (d) f();`, `if (Dbg()) f();`, `while (Dbg()) f();`, `do { } while (Dbg());` with
+    an inline `Dbg` that returns false.
+  - Second kind of trace: a **test whose body only computes a value that nothing reads**. flow deletes the body, the compare and the branch stay through the first scheduler and the allocator (they count as uses
+    and end a block) and jump2 deletes them after reload with the loads that feed them. `CActor** it = space.actors.last; if (it) it = it + 1;` gives `MoveWithoutStepping` 5 (the start is exact: `space` is copied first
+    because the dead load depends on it).
+  - `MoveWithoutStepping`, the 5 left with that form: `lfs f31` (0.01, the argument of `SetLength`) comes before the last two stores of `away`; retail has it last before `bl x_sqrt`. From `-dS -fsched-verbose-6`: load and
+    stores have priority 6 (all must precede the call). In ours the load wins for two reasons: it is "birthing" (`adjust_priority` raises it to 7: its register is set once and lives past the block), and its register
+    weight is 0 (one register born, the `lis` register dies) against +1 of a store. With the variable set more than once (`lastFraction = 0.01f; SetLength(lastFraction)`) the priority stays 6 and the weight still
+    decides. Retail needs weight(load) >= weight(store): the sums die at the stores, or the `lis` register lives on. Forms measured, all 5: a local `tiny`, the constructor with three sums, a free function, the
+    argument by `const&`, `Rescale(away, away.LengthSquared(), 0.01f)`, squares computed before the stores with scalar locals; worse: `away` assigned after its declaration 65, length first 16 to 17, reuse plus squares first 15.
+  - `MoveWithStepping`, with the loop form 55: `info` (pseudo 86) has 7 uses over 760 instructions (priority 184) and gets r14; retail gives it r19, before five others (priorities 219 to 343). It needs 9 to 12 uses,
+    so retail had 2 to 5 more uses of `info` at flow time that left no instructions: dead tests of `info` or of its fields (second kind above). Not searched yet. One more place: the two `li 0` of the response
+    constructor in the loop (ours 870 instructions).
