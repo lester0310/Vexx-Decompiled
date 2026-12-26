@@ -2,8 +2,11 @@
 // INFERRED: the file name, from the class.
 // Range: 0x80144098 - 0x80145330 (4760 bytes, 9 functions)
 
+#pragma implementation "sound_parms.hpp"
 #include "game/audio_driver.hpp"
 
+// Retail has no separate copies of these functions
+#pragma interface "sound_parms_inlines"
 // Copies the parameters word by word from the file data.
 inline SL_Parms::SL_Parms(const char* buffer) {
     const int* word = reinterpret_cast<const int*>(buffer);
@@ -107,6 +110,7 @@ inline SL_ParmsMic::SL_ParmsMic(const char* buffer) {
     word++;
     x_memcpy_pointer(&parms[14], word, 4);
 }
+#pragma interface
 
 // Rejects an object that does not fit in sound memory or that has an unknown type or no data.
 inline void ItemObject::CheckHeader() {

@@ -2166,8 +2166,11 @@ game/ScreenSprite_table.cpp:
 game/AnimLink_table.cpp:
 	.data       start:0x802B1730 end:0x802B1758
 
+game/ItemObject_table.cpp:
+	.data       start:0x802B17B0 end:0x802B1ED0
+
 game/JinxedGame_table.cpp:
-	.data       start:0x802B1EF0 end:0x802B2120
+	.data       start:0x802B1ED0 end:0x802B2120
 
 game/JinxedLevel_table.cpp:
 	.data       start:0x802B2120 end:0x802B21A0

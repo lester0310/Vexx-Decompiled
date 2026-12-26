@@ -3,6 +3,7 @@
 
 #pragma implementation "jinxed_game.hpp"
 #pragma implementation "game_navigation.hpp"
+#pragma implementation "jinxed_game_settings.hpp"
 #pragma interface
 
 #include "game/game_allocator.hpp"
@@ -127,34 +128,10 @@ public:
     float rumbleIntensity;  // 72
     int unknown76, unknown80, unknown84, unknown88, unknown92, unknown96, unknown100, unknown104;
     virtual ~CGameSettings();
+    virtual int Value(int index) const;
     CGameSettings();
 };
-class CJinxedGameSettings : public CGameSettings {
-public:
-    virtual ~CJinxedGameSettings();
-    CJinxedGameSettings() {
-        unknown4 = 25;
-        unknown8 = 20;
-        unknown12 = 8000;
-        unknown16 = 64;
-        unknown20 = 0x10000000;
-        skipLoadingScreen = 0;
-        unknown32 = 60.0f;
-        unknown36 = 45.0f;
-        unknown40 = 55.0f;
-        unknown52 = 13.0f;
-        unknown56 = 15.0f;
-        unknown76 = 0;
-        unknown80 = 0;
-        unknown84 = 0;
-        unknown88 = 1;
-        unknown92 = 2;
-        unknown96 = 0;
-        unknown100 = 4;
-        unknown104 = 3;
-        rumbleIntensity = 1.0f;
-    }
-};
+#include "game/jinxed_game_settings.hpp"
 
 // The classes of the navigation system. The game has its own class for each of them.
 class CTextFileParser;

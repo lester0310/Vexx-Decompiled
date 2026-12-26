@@ -730,7 +730,8 @@ config.libs = [
 
             Object(Matching, "game/audio_spu_memory.cpp"),
             Object(Matching, "game/ItemInstancePairManager.cpp"),
-            Object(Matching, "game/ItemObject.cpp"),
+            Object(Matching, "game/ItemObject.cpp", table_units=["game/ItemObject_table.cpp"]),
+            Object(Matching, "game/ItemObject_table.cpp", source="game/ItemObject.cpp", is_table=True),
             Object(Matching, "game/Layer2.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/audio_platform.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/audio_sample_manager.cpp"),
