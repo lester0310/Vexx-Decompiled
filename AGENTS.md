@@ -166,6 +166,9 @@ apply the same bar here.
   - Exception, by delegated decision on 2026-12-26, **to be reviewed by the project owner**: `Creature` alone puts the unused separate copies of two inline functions (`DensityOf`, `LeaveStun`) in `.stripped`,
     and has one **stand-in** (`UnreadProperties`) that keeps 16 bytes of 0 which nothing refers to. `symfix.py` removes all three (`"stripped"` entry). The game runs the expanded copies. The names, and all of the
     stand-in, are guesses. They sit behind `MATCHING_BUILD`; a port keeps the two functions and drops the stand-in. Evidence: `analysis-notes/units/creature/index.md`. Another unit needs the same evidence and approval.
+  - Exception, by delegated decision on 2026-12-26, **to be reviewed by the project owner**: `PlayerLineMonitor` alone may put the unused separate copy of one inline function (`ComputeLineEndPoints`) in `.stripped`, and
+    `symfix.py` removes it (`"stripped"` entry). Retail keeps its constants 0 and 1 at 0x80286C54, which nothing reads. The game runs the expanded copy, and the name is from the PS2 build. It sits behind `MATCHING_BUILD`, and
+    a port keeps the function. Evidence: `analysis-notes/sessions/2026-12-26-request-spare-copies.md`. Another unit needs the same evidence and approval.
   - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no
     ProDG release we have. `tools/sn_library_cc` builds it from SN's published source, so `GC source code/` must be present.
     Those units use `toolchain_version=library_toolchain` with `cflags_libm` or `cflags_libgcc`, and are C, not C++. Use it only
