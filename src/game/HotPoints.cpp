@@ -37,6 +37,15 @@ static inline void Zero(vector3& v) { v.x = v.y = v.z = 0.0f; }
 
 inline CHotPoint::CHotPoint() { Zero(m_position); }
 
+extern "C" {
+extern const float lbl_8026EFB8 = 0.0f;
+extern const CProperty MemberProperties__9CHotPoint[] = {
+    {"Bone", 1, 8, 0},
+    {"Pos", 18, 12, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80127114 (384 bytes)
 CHotPoint* CHotPoint::CreateByParsing(CTextFileParser& parser) {
     CHotPoint* point = new CHotPoint;

@@ -31,7 +31,6 @@ extern unsigned int lbl_8030B334;  // first free ARAM address
 extern unsigned int lbl_8030B338;  // free ARAM bytes
 extern SPURegion lbl_8030B33C[];
 extern ARQRequest lbl_8030B3AC;
-extern const char lbl_802726CC[];  // ""
 
 unsigned int fn_8014EE7C(void* stack, unsigned int entries);  // ARInit
 unsigned int fn_8014EF38();                                   // ARGetBaseAddress
@@ -79,11 +78,26 @@ void fn_8014358C(const SPULimits* limits) {
     }
 }
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802724A0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802724CC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802724E8[] = "\n";
+extern const char lbl_802724EC[] = "HEAP %d --------------------------------------------------------------------------------\n";
+extern const char lbl_80272548[] = "Total Allocated Memory : %d \n";
+extern const char lbl_80272568[] = "Total Free Memory      : %d \n";
+extern const char lbl_80272588[] = "                       /-----------------------------------\\\n";
+extern const char lbl_802725C8[] = "                       |       Aram Memory Allocations     |\n";
+extern const char lbl_80272608[] = "--------------------------------------------------------------------------------\n";
+extern const char lbl_8027265C[] = "Address    |    USize    |    ASize    |   SeqNum   |   LNum   |   FileName\n";
+extern const char lbl_802726AC[] = "0x%8.8X |   %7d   |   %7d   |";
+}
+
 // 0x80143708 (400 bytes): allocates sound memory in a region, first fit. Returns the aligned address, or 0.
 unsigned int fn_80143708(int size, int region) {
     if (region >= NUM_BLOCKS) region = NUM_BLOCKS - 1;
     SPURegion* owner = &lbl_8030B33C[region];
-    VAGMEM* block = static_cast<VAGMEM*>(fn_801386E4(sizeof(VAGMEM), lbl_802726CC, 0));
+    VAGMEM* block = static_cast<VAGMEM*>(fn_801386E4(sizeof(VAGMEM), "", 0));
     x_memset__FPvii(block, 0, sizeof(VAGMEM));
     unsigned int start;
     if (!owner->first) {
@@ -179,7 +193,7 @@ void fn_80143AA4(void* destination, void* source, unsigned int length) {
 
 // 0x80143B34 (224 bytes): fills ARAM with one byte value
 void* fn_80143B34(void* destination, int value, unsigned int length) {
-    void* buffer = fn_801386E4(length, lbl_802726CC, 0);
+    void* buffer = fn_801386E4(length, "", 0);
     x_memset__FPvii(buffer, value, length);
     WaitForTransfers();
     BeginTransfer();
@@ -201,4 +215,9 @@ void fn_80143C4C(void*) { lbl_802A677C--; }
 
 // 0x80143C60 (20 bytes): end of a transfer from ARAM
 void fn_80143C60(void*) { lbl_802A6780--; }
+}
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802726D0[] = "***>AUXRAM[ %d ] Free(in decimal bytes): %d\n";
 }

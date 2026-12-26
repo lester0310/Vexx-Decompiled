@@ -1,7 +1,6 @@
 // Actor subsystem: retail 0x8008417C..0x800842C8; class name unknown.
 extern "C" {
 extern const void* lbl_802AA0F0[];
-extern const char lbl_80262988[];
 
 void* __nw__FUi(unsigned int);
 void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
@@ -29,9 +28,17 @@ void fn_80084208(void* self) {
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80262914[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80262940[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026295C[] = "Filename not saved in release builds.";
+extern const float lbl_80262984 = 0.0f;
+}
+
 int fn_8008422C(void* self, void* parser) {
     int ret=0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser,self,lbl_80262988) != 0) ret=1;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser,self,"") != 0) ret=1;
     else if (ParseProperty__6CActorFR15CTextFileParser(self,parser) != 0) ret=1;
     return ret;
 }
@@ -42,4 +49,12 @@ void fn_80084294(void* self) {
     *reinterpret_cast<void**>(level + 0x1BC) = self;
 }
 
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const float lbl_8026298C = 0.0f;
+extern const float lbl_80262990 = 0.0f;
+extern const float lbl_80262994 = 0.0f;
+extern const char lbl_80262998[] = "Blocking on an async load for CRC=%x.\n";
 }

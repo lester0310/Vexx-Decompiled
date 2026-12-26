@@ -21,3 +21,11 @@ void* __ct__23CJinxedCameraParametersFv(void* r3) {
     return r3;
 }
 }
+
+extern "C" {
+extern const float lbl_80281014 = 15.0f;
+extern const float lbl_80281018 = 0.05f;
+extern const float lbl_8028101C = 10.0f;
+extern const float lbl_80281020 = 1.0f;
+extern const float lbl_80281024 = 0.0f;
+}

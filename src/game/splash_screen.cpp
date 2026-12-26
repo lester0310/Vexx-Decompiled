@@ -2,11 +2,17 @@
 // Range: 0x8003F964 - 0x8003FAC8 (356 bytes, 1 function)
 extern "C" {
 void* __nw__FUi(unsigned int);
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802591A0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802591CC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802591E8[] = "Filename not saved in release builds.";
+extern const char lbl_80259210[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+}
+
 // 0x8003F964 (356 bytes): ShowSplashScreen__Fv
 extern void* (*_STDIO_Open)(char*, const char*);
 extern void (*_STDIO_Close)(void*);
-extern char lbl_80259268[];
-extern const char lbl_80259294[];
 void Reset__8x_bitmapFv(void*);
 void fn_801346F8(void*, void*);
 void VRAM_Register__FR8x_bitmap(void*);
@@ -40,7 +46,7 @@ inline void drawSplash(void* bitmap, Color& white) {
 // Name INFERRED (not recovered): describes what the code does.
 void ShowSplashScreen__Fv() {
     // Load the front-end splash image and draw it to both buffers.
-    void* file = _STDIO_Open(lbl_80259268, lbl_80259294);
+    void* file = _STDIO_Open("Data\\Textures\\FrontEnd\\SplashScreen.tgax", "rb");
     void* bitmap = __nw__FUi(32);
     Reset__8x_bitmapFv(bitmap);
     if (file) {

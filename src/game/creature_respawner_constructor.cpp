@@ -7,9 +7,11 @@ void __ct__6CActorFv_800BA1C4(CActor*);
 
 // The method tables
 extern const void* const lbl_802CE608[];  // CCreatureRespawner
+}
 
-extern const float lbl_80286938;
-extern const float lbl_8028693C;
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80286910[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 // 0x801E4414: CCreatureRespawner::CCreatureRespawner
@@ -17,8 +19,8 @@ extern "C" CCreatureRespawner* __18CCreatureRespawnerPvf(CCreatureRespawner* sel
     __ct__6CActorFv_800BA1C4(self);
     SetMethodTable(self, lbl_802CE608);
     self->m_subject = subject;
-    if (delay <= lbl_80286938) {
-        self->m_delay = lbl_8028693C;
+    if (delay <= 0.0f) {
+        self->m_delay = 40.0f;
     } else {
         self->m_delay = delay;
     }
@@ -33,4 +35,11 @@ extern "C" void fn_801E44A4(CCreatureRespawner* self, int flags) {
     delete self->m_subject;
     self->m_subject = 0;
     __dt__6CActorFv(self, flags);
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80286940[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8028696C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80286988[] = "Filename not saved in release builds.";
 }

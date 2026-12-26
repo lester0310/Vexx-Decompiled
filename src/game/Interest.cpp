@@ -5,8 +5,6 @@
 
 extern "C" {
 extern const CProperty m_MemberProperties__9CInterest[];
-extern const float lbl_8026C2CC; // 0.0
-extern const float lbl_8026C2D0; // 0.0
 }
 
 class CInterest : public CGameClassAllocator {
@@ -20,10 +18,30 @@ private:
     float m_interest; // 4
 };
 
-CInterest::CInterest() : m_interest(lbl_8026C2CC) {}
+extern "C" {
+extern const char lbl_8026C258[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026C284[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026C2A0 = 0.0f;
+extern const CProperty m_MemberProperties__9CInterest[] = {
+    {"Inte", 13, 4, 0},
+    {0, 0, 0, 0},
+};
+}
+
+CInterest::CInterest() : m_interest(0.0f) {}
 
 int CInterest::ParseProperty(CTextFileParser& parser) { return ReadProperties(this, parser, m_MemberProperties__9CInterest); }
 
-bool CInterest::IsEmpty() const { return m_interest == lbl_8026C2D0; }
+bool CInterest::IsEmpty() const { return m_interest == 0.0f; }
 
 bool CInterest::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__9CInterest) != 0; }
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026C2D4[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026C300[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026C31C = 0.0f;
+extern const char lbl_8026C320[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026C34C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026C368[] = "Filename not saved in release builds.";
+}

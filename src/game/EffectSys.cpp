@@ -272,8 +272,6 @@ static inline void ConstructEffectNodeDirect(EffectNode* mem, const EffectPair& 
  dstEff->unk1C=tempNode.value.second.unk1C; dst->color=tempNode.color;
 }
 extern "C" {
-extern const float lbl_802630A0; // 1.0f
-extern const float lbl_802630A4; // 0.0f
 
 void __dt__8CPartDefFv(CPartDef*, int);
 PartDefIter fn_80233F8C(PartDefTree*);
@@ -391,6 +389,12 @@ int AddEffect__10CEffectSysFRC7CEffect(CEffectSysData* self, const CEffect* effe
     return ret.second;
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80263030[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026305C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80263078[] = "Filename not saved in release builds.";
+}
 
 int AddSimpleEffect__10CEffectSysFRCQ25x_std6stringP8CPartDefP8CEmitDefP7matrix4P7vector3P7vector3P7vector3(
     CEffectSysData* self, const XString* name, CPartDef* partDef, CEmitDef* emitDef,
@@ -403,8 +407,8 @@ int AddSimpleEffect__10CEffectSysFRCQ25x_std6stringP8CPartDefP8CEmitDefP7matrix4
     eff.key = *name;
 
     int hasMat = (mat != 0) ? 1 : 0;
-    float one = lbl_802630A0;
-    float zero = lbl_802630A4;
+    float one = 1.0f;
+    float zero = 0.0f;
 
     matrix4 defMat;
     vector3 defV1; vector3 defV2; vector3 defV3;
@@ -490,3 +494,7 @@ CEffect* FindEffect__10CEffectSysF11CStringHash(CEffectSysData* self, CStringHas
 
 }
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802630A8[] = "Blocking on an async load for CRC=%x.\n";
+}

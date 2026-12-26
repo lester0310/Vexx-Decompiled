@@ -5,14 +5,23 @@
 
 extern "C" {
 extern const CProperty m_MemberProperties__14CActorDrawInfo[]; // a_alp, a_rnf
-extern const float lbl_8026B32C;       // 1.0
-extern const float lbl_8026B334;       // 1.0
 }
 
 CActorDrawInfo::CActorDrawInfo() { Initialize(); }
 
+extern "C" {
+extern const char lbl_8026B2A0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026B2CC[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026B2E8 = 0.0f;
+extern const CProperty m_MemberProperties__14CActorDrawInfo[] = {
+    {"a_alp", 13, 4, 0},
+    {"a_rnf", 4, 8, 0},
+    {0, 0, 0, 0},
+};
+}
+
 void CActorDrawInfo::Initialize() {
-    m_look.m_alpha = lbl_8026B32C;
+    m_look.m_alpha = 1.0f;
     m_look.m_renderFlags = 0;
 }
 
@@ -22,7 +31,12 @@ CActorDrawInfo& CActorDrawInfo::operator=(const CActorDrawInfo& other) {
     return *this;
 }
 
-bool CActorDrawInfo::IsEmpty() const { return m_look.m_alpha == lbl_8026B334 && m_look.m_renderFlags == 0 && !m_materials.Get(); }
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8026B330 = 1.0f;
+}
+
+bool CActorDrawInfo::IsEmpty() const { return m_look.m_alpha == 1.0f && m_look.m_renderFlags == 0 && !m_materials.Get(); }
 
 CActorDrawInfo::~CActorDrawInfo() {}
 

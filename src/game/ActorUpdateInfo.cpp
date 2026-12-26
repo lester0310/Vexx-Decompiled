@@ -4,18 +4,27 @@
 #include "game/actor_parts.hpp"
 
 extern "C" {
-extern const char lbl_8026B85C[];      // "au_a"
 extern const CProperty MemberProperties__16CActorUpdateInfo[]; // au_f, au_a
-extern const float lbl_8026B894;       // 0.0
 }
 
-CActorUpdateInfo::CActorUpdateInfo() : m_flags(0), m_activeRange(lbl_8026B894) {}
+extern "C" {
+extern const char lbl_8026B808[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026B834[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026B850 = 0.0f;
+extern const CProperty MemberProperties__16CActorUpdateInfo[] = {
+    {"au_f", 4, 4, 0},
+    {"au_a", 13, 8, 0},
+    {0, 0, 0, 0},
+};
+}
+
+CActorUpdateInfo::CActorUpdateInfo() : m_flags(0), m_activeRange(0.0f) {}
 
 int CActorUpdateInfo::ParseProperty(CTextFileParser& parser) {
     int found = 0;
     if (parser.GetProperty(this, MemberProperties__16CActorUpdateInfo)) {
         found = 1;
-        parser.IsName(lbl_8026B85C);
+        parser.IsName("au_a");
     }
     return found;
 }

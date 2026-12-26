@@ -150,3 +150,15 @@ void CActorKeySequence::SetSequence(const char* keys) {
     m_sequence = keys;
     m_sequenceKeys = CountWords(keys);
 }
+
+extern "C" {
+extern const char lbl_8026B418[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026B444[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026B460 = 0.0f;
+extern const CProperty m_MemberProperties__17CActorKeySequence[] = {
+    {"a_ksk", 14, 4, 0},
+    {"a_ks", 15, 12, 0},
+    {"a_ksf", 4, 8, 0},
+    {0, 0, 0, 0},
+};
+}

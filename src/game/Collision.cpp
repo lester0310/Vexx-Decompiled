@@ -45,9 +45,6 @@ inline vector3 operator*(const vector3& v, float s) { return vector3(v.x * s, v.
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
 
 extern "C" {
-extern const float lbl_8026DDD0; // 0.0001
-extern const float lbl_8026DDD4; // 1.0
-extern const float lbl_8026DDD8; // 1.0
 float x_1oversqrt__Ff(float);
 }
 
@@ -113,7 +110,7 @@ inline void GetBounced(const CCollision* self, vector3& out) {
 }
 inline void GetSourcePosition(const CCollision* self, vector3& out) {
     const Intersection::CContact& contact = self->m_contact;
-    if (contact.m_fraction <= lbl_8026DDD0)
+    if (contact.m_fraction <= 0.0001f)
         out = self->m_start;
     else
         contact.MovePoint(out, self->m_start, self->m_movement);
@@ -216,6 +213,12 @@ void CCollision::Reset(const Intersection::CContact* contact, const CFace* face)
     m_materialTypes = 0;
 }
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026DDA4[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_8026DDCC = 0.0001f;
+}
+
 vector3 CCollision::SourcePosition() const {
     vector3 position;
     GetSourcePosition(this, position);
@@ -232,12 +235,12 @@ vector3 CCollision::TargetEdge(int edge) const {
 
 vector3 CCollision::LeftOverMovement() const {
     vector3 left = m_movement;
-    left *= lbl_8026DDD4 - m_contact.m_fraction;
+    left *= 1.0f - m_contact.m_fraction;
     return left;
 }
 
 void CCollision::GetLeftOverMovement(vector3& out) const {
-    GetLeftOver(this, out, lbl_8026DDD8);
+    GetLeftOver(this, out, 1.0f);
 }
 
 vector3 CCollision::UnitTangent() const {

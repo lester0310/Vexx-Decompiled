@@ -1,3 +1,9 @@
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80262838[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80262864[] = "OS HALTED in DebugHalt()\n";
+}
+
 // CVisibility: retail 0x80083C48..0x8008417C.
 // INFERRED: the file name, from the class.
 extern "C" void* x_memset__FPvii(void*, int, int);
@@ -34,18 +40,6 @@ struct IffStub {
 };
 
 extern "C" {
-extern const char lbl_80262880[]; // "BBOX"
-extern const char lbl_80262888[]; // "NODE"
-extern const char lbl_80262890[]; // "SCNT"
-extern const char lbl_80262898[]; // "BITS"
-extern const char lbl_802628A0[]; // "PVS0"
-extern const char lbl_802628A8[]; // "TIME"
-extern const char lbl_802628B0[]; // "(%3.2f,%3.2f,%3.2f)"
-extern const char lbl_802628C4[]; // "Camera position is %s"
-extern const char lbl_802628DC[]; // "valid"
-extern const char lbl_802628E4[]; // "invalid"
-extern const char lbl_802628EC[]; // "%i of %i drawn"
-extern const char lbl_802628FC[]; // "location had %i samples"
 extern int lbl_8030A908[];  // options object, 10 fields
 extern int lbl_802A4B3C;
 
@@ -75,7 +69,7 @@ int LoadData__11CVisibilityFPCc(CVisibilityData*, const char*);
 
 void LoadNode__11CVisibilityFP3IffPQ211CVisibility11COctreeNode(
     CVisibilityData* self, IffStub* iff, COctreeNode* node) {
-    seekChunk__3IffFPCci(iff, lbl_80262880, 1);
+    seekChunk__3IffFPCci(iff, "BBOX", 1);
     readF32_pointer(iff, &node->bbox[0], 1);
     readF32_pointer(iff, &node->bbox[1], 1);
     readF32_pointer(iff, &node->bbox[2], 1);
@@ -84,9 +78,9 @@ void LoadNode__11CVisibilityFP3IffPQ211CVisibility11COctreeNode(
     readF32_pointer(iff, &node->bbox[5], 1);
     exitChunk__3IffFv(iff);
 
-    if (seekForm__3IffFPCci(iff, lbl_80262888, 0) != 0) {
+    if (seekForm__3IffFPCci(iff, "NODE", 0) != 0) {
         exitForm__3IffPointer(iff);
-        if (seekFirstForm__3IffFPCci(iff, lbl_80262888, 0) != 0) {
+        if (seekFirstForm__3IffFPCci(iff, "NODE", 0) != 0) {
             int i = 0;
             do {
                 if (i <= 8) { // Retail allows index 8; verify content bounds before use.
@@ -96,14 +90,14 @@ void LoadNode__11CVisibilityFP3IffPQ211CVisibility11COctreeNode(
                 }
                 exitForm__3IffPointer(iff);
                 ++i;
-            } while (seekNextForm__3IffFPCci(iff, lbl_80262888, 0) != 0);
+            } while (seekNextForm__3IffFPCci(iff, "NODE", 0) != 0);
         }
     } else {
-        if (seekChunk__3IffFPCci(iff, lbl_80262890, 1) != 0) {
+        if (seekChunk__3IffFPCci(iff, "SCNT", 1) != 0) {
             readS32_pointer(iff, &node->sampleCount, 1);
             exitChunk__3IffFv(iff);
         }
-        if (seekChunk__3IffFPCci(iff, lbl_80262898, 1) != 0) {
+        if (seekChunk__3IffFPCci(iff, "BITS", 1) != 0) {
             Init__9CBitArrayFii(&node->bits, 0, chunkLength__3IffFv(iff) * 8);
             readU8_pointer(iff, node->bits.data, chunkLength__3IffFv(iff));
             exitChunk__3IffFv(iff);
@@ -154,14 +148,14 @@ int LoadData__11CVisibilityFPCc(CVisibilityData* self, const char* filename) {
     IffStub iff(0);
     int ok = open__3IffFPCci(&iff, filename, 0);
     if (ok != 0) {
-        seekForm__3IffFPCci(&iff, lbl_802628A0, 1);
-        if (seekChunk__3IffFPCci(&iff, lbl_802628A8, 0) != 0) {
+        seekForm__3IffFPCci(&iff, "PVS0", 1);
+        if (seekChunk__3IffFPCci(&iff, "TIME", 0) != 0) {
             readS32_pointer(&iff, &self->m_time, 1);
             exitChunk__3IffFv(&iff);
         } else {
             self->m_time = 0;
         }
-        if (seekForm__3IffFPCci(&iff, lbl_80262888, 0) != 0) {
+        if (seekForm__3IffFPCci(&iff, "NODE", 0) != 0) {
             COctreeNode* root = new COctreeNode;
             self->m_root = root;
             LoadNode__11CVisibilityFP3IffPQ211CVisibility11COctreeNode(self, &iff, root);
@@ -177,10 +171,10 @@ int LoadData__11CVisibilityFPCc(CVisibilityData* self, const char* filename) {
 void CVisibility_DrawPVSStats(CVisibilityData* self) {
     if (lbl_8030A908[8] != 0) {
         int y = 13;
-        fn_8013A210(2, y++, lbl_802628B0, self->m_camX, self->m_camY, self->m_camZ);
-        fn_8013A210(2, y++, lbl_802628C4, self->m_camValid ? lbl_802628DC : lbl_802628E4);
-        fn_8013A210(2, y++, lbl_802628EC, self->m_drawn, self->m_drawn + self->m_culled);
-        fn_8013A210(2, y++, lbl_802628FC, lbl_802A4B3C);
+        fn_8013A210(2, y++, "(%3.2f,%3.2f,%3.2f)", self->m_camX, self->m_camY, self->m_camZ);
+        fn_8013A210(2, y++, "Camera position is %s", self->m_camValid ? "valid" : "invalid");
+        fn_8013A210(2, y++, "%i of %i drawn", self->m_drawn, self->m_drawn + self->m_culled);
+        fn_8013A210(2, y++, "location had %i samples", lbl_802A4B3C);
     }
     self->m_drawn = 0;
     self->m_culled = 0;

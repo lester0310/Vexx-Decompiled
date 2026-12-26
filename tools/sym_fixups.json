@@ -49138,5 +49138,11 @@
  ],
  "cgamecause_createcause.o": [],
  "material_params_8008459c.o": [],
- "crecentvictims_clear.o": []
+ "crecentvictims_clear.o": [],
+ "splash_screen.o": [],
+ "actor_8008417c.o": [],
+ "sphere.o": [],
+ "audio_spu_memory.o": [],
+ "cgameconditional_createlinkconditional.o": [],
+ "JinxedCameraParameters.o": []
 }

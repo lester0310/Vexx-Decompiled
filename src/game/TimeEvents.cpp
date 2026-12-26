@@ -37,7 +37,6 @@ struct CTimeEvents {
 };
 
 extern "C" {
-extern const float lbl_8026B170;
 void __dt__18CPendingLinkEventsFv(void*, int);
 void __dl__19CGameClassAllocatorPv(void*);
 void Update__18CPendingLinkEventsFfR6CLevelP6CActor(void*, void*, EventActor*);
@@ -46,15 +45,23 @@ void Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRec
 void SetTimeLinksListPtr__11CTimeEventsFv(CTimeEvents*);
 void SetCurrentAnimationLinks__11CTimeEventsFUi(CTimeEvents*, int);
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026B0D8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026B104[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026B120[] = "Filename not saved in release builds.";
+extern const char lbl_8026B148[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 CTimeEvents* __ct__11CTimeEventsFP19CAnimationLinksList(CTimeEvents* self, AnimationLinks* list) {
     self->list = list;
     self->animationLinks = 0;
     self->timeLinks = 0;
-    self->previous = lbl_8026B170;
-    self->current = lbl_8026B170;
-    self->duration = lbl_8026B170;
-    self->animationStart = lbl_8026B170;
-    self->animationEnd = lbl_8026B170;
+    self->previous = 0.0f;
+    self->current = 0.0f;
+    self->duration = 0.0f;
+    self->animationStart = 0.0f;
+    self->animationEnd = 0.0f;
     self->lastAnimation = -1;
     self->pending = 0;
     SetTimeLinksListPtr__11CTimeEventsFv(self);

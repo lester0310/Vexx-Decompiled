@@ -205,37 +205,6 @@ struct BlockAlloc {
 };
 
 extern "C" {
-extern const char lbl_80271614[];
-extern const char lbl_80271618[];
-extern const char lbl_80271660[];
-extern const char lbl_802716C0[];
-extern const char lbl_802716E0[];
-extern const char lbl_80271700[];
-extern const char lbl_80271720[];
-extern const char lbl_80271760[];
-extern const char lbl_802717A0[];
-extern const char lbl_80271800[];
-extern const char lbl_80271854[];
-extern const char lbl_80271858[];
-extern const char lbl_8027185C[];
-extern const char lbl_80271860[];
-extern const char lbl_80271868[];
-extern const char lbl_8027186C[];
-extern const char lbl_80271870[];
-extern const char lbl_80271874[];
-extern const char lbl_8027188C[];
-extern const char lbl_802718A0[];
-extern const char lbl_802718B4[];
-extern const char lbl_802718D8[];
-extern const char lbl_802718EC[];
-extern const char lbl_80271900[];
-extern const char lbl_80271944[];
-extern const char lbl_80271988[];
-extern const char lbl_802719CC[];
-extern const char lbl_80271A10[];
-extern const char lbl_80271A38[];
-extern const char lbl_80271A60[];
-extern const char lbl_80271A88[];
 extern const char* x_format(const char*, ...) __asm__("fs__FPCce");
 extern void x_fprintf__FPUiPCce(void*, const char*, ...);
 extern void (*lbl_802A6670)(void (*)(const char*));
@@ -293,6 +262,12 @@ static inline int BlocksInUse(BlockAlloc* allocator) {
     return count;
 }
 
+extern "C" {
+extern const char lbl_802715C8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802715F4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80271610[] = "";
+}
+
 // 0x80136CD0 (2312 bytes): x_DumpHeapInfo__FPCci — x_DumpHeapInfo: print every heap block
 // and the block-allocator statistics. H: high memory, B: break in the address
 // range, F/R: front/rear waste.
@@ -306,67 +281,67 @@ void x_DumpHeapInfo__FPCci(const char*, int) {
         PrinterFile = 0;
     }
     HeapBlock* block = heapHead;
-    PrintLine(file, x_format(lbl_80271614));
-    PrintLine(file, x_format(lbl_80271618));
-    PrintLine(file, x_format(lbl_80271660));
-    PrintLine(file, x_format(lbl_80271614));
-    PrintLine(file, x_format(lbl_802716C0, TotalAllocated()));
-    PrintLine(file, x_format(lbl_802716E0, TotalFree()));
-    PrintLine(file, x_format(lbl_80271700, LargestFree()));
-    PrintLine(file, x_format(lbl_80271614));
-    PrintLine(file, x_format(lbl_80271720));
-    PrintLine(file, x_format(lbl_80271760));
-    PrintLine(file, x_format(lbl_802717A0));
-    PrintLine(file, x_format(lbl_80271800));
-    PrintLine(file, x_format(lbl_802717A0));
+    PrintLine(file, x_format("\n"));
+    PrintLine(file, x_format("H: HighMem B: Break   F: Front waste   R: Rear waste   HI: Heap Index\n"));
+    PrintLine(file, x_format("---------------------------------------------------------------------------------------------\n"));
+    PrintLine(file, x_format("\n"));
+    PrintLine(file, x_format("Total Allocated Memory : %d \n", TotalAllocated()));
+    PrintLine(file, x_format("Total Free Memory      : %d \n", TotalFree()));
+    PrintLine(file, x_format("Largest Free Memory      : %d \n", LargestFree()));
+    PrintLine(file, x_format("\n"));
+    PrintLine(file, x_format("                       /----------------------------------\\\n"));
+    PrintLine(file, x_format("                       |       BLOCKS IN GLOBAL HEAP      |\n"));
+    PrintLine(file, x_format("----------------------------------------------------------------------------------------------\n"));
+    PrintLine(file, x_format("HBFR |  Address   |  BSize  |  USize  |  State   | HI | SeqNum | LNum | FileName\n"));
+    PrintLine(file, x_format("----------------------------------------------------------------------------------------------\n"));
     while (block != 0) {
         if (block->isFree == 0 && block->isHigh == 1) {
-            PrintLine(file, x_format(lbl_80271854));
+            PrintLine(file, x_format("H"));
         } else {
-            PrintLine(file, x_format(lbl_80271858));
+            PrintLine(file, x_format("."));
         }
         if (blockEnd != block->start) {
-            PrintLine(file, x_format(lbl_8027185C));
+            PrintLine(file, x_format("B"));
         } else {
-            PrintLine(file, x_format(lbl_80271858));
+            PrintLine(file, x_format("."));
         }
         if (block->isFree != 0) {
-            PrintLine(file, x_format(lbl_80271860));
+            PrintLine(file, x_format(".. |"));
         } else {
             if (block->start != (unsigned char*)block) {
-                PrintLine(file, x_format(lbl_80271868));
+                PrintLine(file, x_format("F"));
             } else {
-                PrintLine(file, x_format(lbl_80271858));
+                PrintLine(file, x_format("."));
             }
             if (block->start + block->size != (unsigned char*)block + (((block->reqSize + 31) & ~31) + 32)) {
-                PrintLine(file, x_format(lbl_8027186C));
+                PrintLine(file, x_format("R |"));
             } else {
-                PrintLine(file, x_format(lbl_80271870));
+                PrintLine(file, x_format(". |"));
             }
         }
-        PrintLine(file, x_format(lbl_80271874, block->start, block->size, block->reqSize));
+        PrintLine(file, x_format(" 0x%8.8X | %7d | %7d |", block->start, block->size, block->reqSize));
         if (block->isFree == 0) wasted += block->size - block->reqSize;
         blockEnd = block->start + block->size;
         if (block->isFree != 0) {
-            PrintLine(file, x_format(lbl_8027188C, SizeBin(block->size)));
+            PrintLine(file, x_format(" FFFFFFFF | %2d |", SizeBin(block->size)));
         } else {
-            PrintLine(file, x_format(lbl_802718A0, block->isHigh));
+            PrintLine(file, x_format(" AAAAAAAA | %2d |", block->isHigh));
         }
-        PrintLine(file, x_format(lbl_80271614));
+        PrintLine(file, x_format("\n"));
         block = block->nextGlobal;
     }
-    PrintLine(file, x_format(lbl_80271660));
-    PrintLine(file, x_format(lbl_802718B4, wasted));
-    PrintLine(file, x_format(lbl_802718D8, lbl_8030AD50));
-    PrintLine(file, x_format(lbl_802718EC, lbl_8030AD54));
-    PrintLine(file, x_format(lbl_80271900, _TinyBlockOverflows));
-    PrintLine(file, x_format(lbl_80271944, _SmallBlockOverflows));
-    PrintLine(file, x_format(lbl_80271988, _MediumBlockOverflows));
-    PrintLine(file, x_format(lbl_802719CC, _LargeBlockOverflows));
-    PrintLine(file, x_format(lbl_80271A10, BlocksInUse(tinyBlocks)));
-    PrintLine(file, x_format(lbl_80271A38, BlocksInUse(smallBlocks)));
-    PrintLine(file, x_format(lbl_80271A60, BlocksInUse(mediumBlocks)));
-    PrintLine(file, x_format(lbl_80271A88, BlocksInUse(largeBlocks)));
+    PrintLine(file, x_format("---------------------------------------------------------------------------------------------\n"));
+    PrintLine(file, x_format("\nTotal wasted space = %ld bytes\n", wasted));
+    PrintLine(file, x_format("HighMemHead = %lu\n", lbl_8030AD50));
+    PrintLine(file, x_format("LowMemTail  = %lu\n", lbl_8030AD54));
+    PrintLine(file, x_format("Total tiny   block alloc overflows (did not get accelerated) = %ld\n", _TinyBlockOverflows));
+    PrintLine(file, x_format("Total small  block alloc overflows (did not get accelerated) = %ld\n", _SmallBlockOverflows));
+    PrintLine(file, x_format("Total medium block alloc overflows (did not get accelerated) = %ld\n", _MediumBlockOverflows));
+    PrintLine(file, x_format("Total large  block alloc overflows (did not get accelerated) = %ld\n", _LargeBlockOverflows));
+    PrintLine(file, x_format("Current tiny   blocks allocated = %ld\n\n", BlocksInUse(tinyBlocks)));
+    PrintLine(file, x_format("Current small  blocks allocated = %ld\n\n", BlocksInUse(smallBlocks)));
+    PrintLine(file, x_format("Current medium blocks allocated = %ld\n\n", BlocksInUse(mediumBlocks)));
+    PrintLine(file, x_format("Current large  blocks allocated = %ld\n\n", BlocksInUse(largeBlocks)));
     if (file != 0) _STDIO_Close(file);
 }
 extern int lbl_8030AEBC;
@@ -574,8 +549,11 @@ void fn_801378C4(void* blkVoid) {
 extern void* lbl_8030AE00[];
 extern void* lbl_8030AE04[];
 extern const char lbl_80271AC0[];
-extern const char lbl_80271AF0[];
-extern const char lbl_80271B04[];
+
+extern "C" {
+extern const char lbl_80271AB0[] = "HeapDump.txt";
+extern const char lbl_80271AC0[] = "*** Low memory crossing into high memory! ***\n";
+}
 
 // 0x80137BF0 (412 bytes): FindAlignedMemory__FPP11s_mem_blockPPUcii
 void FindAlignedMemory__FPP11s_mem_blockPPUcii(void** outBlock, unsigned char** outPtr, int size, int alignShift) {
@@ -612,7 +590,7 @@ void FindAlignedMemory__FPP11s_mem_blockPPUcii(void** outBlock, unsigned char** 
         x_printf__FPCce(lbl_80271AC0);
     }
     if (checked > 10000) {
-        x_printf__FPCce(lbl_80271AF0, checked);
+        x_printf__FPCce("Searched %d blocks\n", checked);
     }
     if (bestBlock != 0) {
         unsigned int top = (unsigned int)bestPtr + (unsigned int)size;
@@ -754,7 +732,7 @@ static inline void FindHighAlignedMemory(void** outBlock, unsigned char** outPtr
                 lbl_8030AD50 = (unsigned int)bestPtr;
             }
         } else {
-            x_printf__FPCce(lbl_80271B04);
+            x_printf__FPCce("*** High memory crossing into low memory! ***\n");
             bestBlock = 0;
             bestPtr = 0;
         }
@@ -1066,4 +1044,18 @@ extern void (*PTR_x_free_00384f48)(void*);
 void __builtin_delete(void* p) {
     PTR_x_free_00384f48(p);
 }
+}
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80271B34[] = "memfail.txt";
+extern const char lbl_80271B40[] = "memfrag.txt";
+extern const char lbl_80271B4C[] = "w";
+extern const char lbl_80271B50[] = "%10ld = %8ld";
+extern const char lbl_80271B60[] = "       [ %10ld ]\n";
+extern const char lbl_80271B74[] = "\n\nSmall Allocation Count\n----------------------\n\n";
+extern const char lbl_80271BA8[] = "%4ld  : %ld\n";
+extern const char lbl_80271BB8[] = "\n\nDone\n";
+extern const char lbl_80271BC0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80271BEC[] = "OS HALTED in DebugHalt()\n";
 }

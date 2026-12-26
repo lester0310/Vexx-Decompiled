@@ -1,3 +1,9 @@
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802629C0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802629EC[] = "OS HALTED in DebugHalt()\n";
+}
+
 // CStreamingVideoManager, retail text 0x800842C8..0x8008459C.
 // INFERRED: the file name, from the class.
 struct VideoVTableSlot {
@@ -22,7 +28,6 @@ struct CStreamingVideoManagerData {
 
 extern "C" {
 extern void* _g_Game;
-extern const float lbl_80262A08;
 extern VideoVTableSlot __vt__22CStreamingVideoManager[];
 
 void __builtin_delete(void*);
@@ -59,7 +64,7 @@ extern "C" {
 
 CStreamingVideoManagerData* __ct__22CStreamingVideoManagerFv(CStreamingVideoManagerData* self) {
     self->vtable = __vt__22CStreamingVideoManager;
-    self->volume = lbl_80262A08;
+    self->volume = 1.0f;
     self->unk00 = 0;
     self->presentMode = 0;
     self->endCallback = 0;

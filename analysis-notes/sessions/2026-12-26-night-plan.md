@@ -49,3 +49,14 @@ Written as the night goes on.
 
 **A mistake, repaired:** commit bc22829d landed on local `main` although it did not link (a name pair for `SlideOut` was missing). My command line hid the failed build. The next commit repairs it, and the
 landing script now refuses to land when the build fails or `main.dol` differs. Nothing was pushed in between.
+
+### Step 5a: raw offsets
+
+Done, except for the memory managers (`x_memory_heap`, `DefraggingMemoryManager` and its helper file, `x_bitmap`), where bytes are the subject, and `PredefinedLinkEvents`. Only 51 files were left, not 144. Files on real
+classes now: `Performance`, `EmitSimple`, `ScreenSprite`, `HotPoints`, `ActorInstanceValues`, `actor_tree`, `NamedItemSearchTree`, `Languages`, `tree_file`, `TimedDebugMessage`, `CompiledTextPart`, `AnimLink`,
+`Fonts`, `EmitDef`, `Effect`, `SpawnParticle`, `EventCounter`, `FloatingPhysics`, `RenderCounter`, `DebugRenderCounters`, `TextGroups` and some smaller ones. Joined on the way: `PlayerParms` (23 files; every setting of
+the player has the developers' name and its default value), `SkyBackdrops` (13), `ShardPickup` (5), `GameMaterial` (4), `JinxedNavLink` (2). 20 functions got names with `rename.py`.
+
+### Step 5b: texts and numbers
+
+A script (`runs/joins-tools/own.py`) writes the texts, property tables and numbers that a file reads into its source. It compares code and data of a copy with the retail image before it changes a file.

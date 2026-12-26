@@ -5,16 +5,26 @@
 
 extern "C" {
 extern const CProperty m_MemberProperties__12CActorShadow[]; // a_shl, a_shw, a_shh, a_shs
-extern const float lbl_8026B714;       // 0.0
-extern const float lbl_8026B718;       // 0.0
-extern const float lbl_8026B71C;       // 0.0
 }
 
-CActorShadow::CActorShadow() : m_length(lbl_8026B714), m_width(lbl_8026B714), m_height(lbl_8026B714) {
-    m_strength = lbl_8026B714;
+extern "C" {
+extern const char lbl_8026B658[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026B684[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026B6A0 = 0.0f;
+extern const CProperty m_MemberProperties__12CActorShadow[] = {
+    {"a_shl", 13, 4, 0},
+    {"a_shw", 13, 8, 0},
+    {"a_shh", 13, 16, 0},
+    {"a_shs", 13, 12, 0},
+    {0, 0, 0, 0},
+};
 }
 
-bool CActorShadow::IsEmpty() const { return m_length == lbl_8026B718; }
+CActorShadow::CActorShadow() : m_length(0.0f), m_width(0.0f), m_height(0.0f) {
+    m_strength = 0.0f;
+}
+
+bool CActorShadow::IsEmpty() const { return m_length == 0.0f; }
 
 CActorShadow::~CActorShadow() {}
 
@@ -22,7 +32,7 @@ int CActorShadow::ParseProperty(CTextFileParser& parser) {
     int found = 0;
     if (parser.GetProperty(this, m_MemberProperties__12CActorShadow)) {
         found = 1;
-        if (m_width <= lbl_8026B71C)
+        if (m_width <= 0.0f)
             m_width = m_length;
     }
     return found;

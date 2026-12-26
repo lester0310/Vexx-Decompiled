@@ -7,10 +7,8 @@
 
 extern "C" {
 extern const CProperty m_MemberProperties__16CDamageBehaviour[]; // ad_ty, ad_td, ad_ed, ad_ti, ad_rt, ad_dk
-extern const float lbl_8026C1F8;       // 0.0
 extern const float lbl_8026C1FC;       // 0.0
 extern const float lbl_8026C200;       // 0.0
-extern const float lbl_8026C204;       // 0.0
 }
 
 class CTarget;
@@ -62,7 +60,7 @@ public:
     bool DoesDamageTo(const CTarget& target) const;
 
 private:
-    bool IsReady() const { return m_timeLeft <= lbl_8026C204; }
+    bool IsReady() const { return m_timeLeft <= 0.0f; }
 
     int m_targetKinds;       // 4
     int m_damageKind;        // 8
@@ -73,9 +71,26 @@ private:
     float m_timeLeft;        // 28
 };
 
+extern "C" {
+extern const char lbl_8026C0BC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026C0E8[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026C104 = 0.0f;
+extern const char lbl_8026C108[] = "Filename not saved in release builds.";
+extern const CProperty m_MemberProperties__16CDamageBehaviour[] = {
+    {"ad_ty", 4, 4, 0},
+    {"ad_td", 13, 12, 0},
+    {"ad_ed", 13, 16, 0},
+    {"ad_ti", 8, 20, 0},
+    {"ad_rt", 13, 24, 0},
+    {"ad_dk", 4, 8, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8026C1D0[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 CDamageBehaviour::CDamageBehaviour()
-    : m_targetKinds(0), m_touchDamage(lbl_8026C1F8), m_entryDamage(lbl_8026C1F8), m_isPerSecond(0),
-      m_repeatTime(lbl_8026C1F8), m_timeLeft(lbl_8026C1F8) {
+    : m_targetKinds(0), m_touchDamage(0.0f), m_entryDamage(0.0f), m_isPerSecond(0),
+      m_repeatTime(0.0f), m_timeLeft(0.0f) {
     m_damageKind = 0;
 }
 
@@ -111,6 +126,11 @@ void CDamageBehaviour::Apply(CTarget& source, CTarget& target, float dt) {
         target.TakeDamage(damage, 1);
         m_timeLeft = m_repeatTime;
     }
+}
+
+extern "C" {
+extern const float lbl_8026C1FC = 0.0f;
+extern const float lbl_8026C200 = 0.0f;
 }
 
 bool CDamageBehaviour::DoesDamageTo(const CTarget& target) const {

@@ -1,3 +1,25 @@
+extern "C" {
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80262A0C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80262A38[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80262A54[] = "";
+extern const char lbl_80262A58[] = "Filename not saved in release builds.";
+}
+struct CProperty {
+    const char* name;
+    int kind;
+    int offset;
+    const void* extra;
+};
+// No code of the game reads this table: these settings come from another place. The names tell what the vector is: the ambient light.
+extern "C" const CProperty lbl_80262A98[] = {
+    {"l_ar", 13, 24, 0},
+    {"l_ag", 13, 28, 0},
+    {"l_ab", 13, 32, 0},
+    {0, 0, 0, 0},
+};
+extern "C" const char lbl_80262AD8[] = "Blocking on an async load for CRC=%x.\n";
+
 // Retail text 0x8008459C..0x800846D0; class name unknown.
 struct Vec3Stub {
     float x;
@@ -12,7 +34,7 @@ struct MaterialParams8008459C {
     float f0C;      // 0x0C (0.5f)
     float f10;      // 0x10 (1.5f)
     float f14;      // 0x14 (1.0f)
-    Vec3Stub vec18; // 0x18..0x23 (1.0f, 1.0f, 1.0f)
+    Vec3Stub ambient; // 0x18..0x23 (1.0f, 1.0f, 1.0f)
 };
 
 struct ActiveMatStub { char unknown0[0x24]; float x, y, z; };
@@ -38,11 +60,6 @@ struct GlobalParamsStub {
 };
 
 extern "C" {
-extern const float lbl_80262B00; // 1.0f
-extern const float lbl_80262B04; // 1.7f
-extern const float lbl_80262B08; // 0.0f
-extern const float lbl_80262B0C; // 0.5f
-extern const float lbl_80262B10; // 1.5f
 extern MaterialManagerStub* _g_pMaterialManager;
 extern GlobalParamsStub lbl_8030AA38;
 
@@ -50,16 +67,16 @@ void fn_80231544(Vec3Stub*);
 void __builtin_delete(void*);
 
 MaterialParams8008459C* fn_8008459C(MaterialParams8008459C* self) {
-    float one = lbl_80262B00;
-    Vec3Stub* v = &self->vec18;
+    float one = 1.0f;
+    Vec3Stub* v = &self->ambient;
     v->x = one;
     v->y = one;
     v->z = one;
     fn_80231544(v);
-    self->f00 = lbl_80262B04;
-    self->f04 = lbl_80262B08;
-    self->f0C = lbl_80262B0C;
-    self->f10 = lbl_80262B10;
+    self->f00 = 1.7f;
+    self->f04 = 0.0f;
+    self->f0C = 0.5f;
+    self->f10 = 1.5f;
     self->f08 = one;
     self->f14 = one;
     return self;
@@ -73,7 +90,7 @@ void fn_80084628(MaterialParams8008459C* self, int flags) {
 void fn_80084650(MaterialParams8008459C* self, ApplyContextStub* ctx) {
     if (_g_pMaterialManager != 0 && _g_pMaterialManager->active != 0) {
         ActiveMatStub* m = _g_pMaterialManager->active;
-        const Vec3Stub* v = &self->vec18;
+        const Vec3Stub* v = &self->ambient;
         m->x = v->x;
         m->y = v->y;
         m->z = v->z;
@@ -91,3 +108,8 @@ void fn_80084650(MaterialParams8008459C* self, ApplyContextStub* ctx) {
 
 }
 
+// No code of the game reads these
+extern "C" {
+extern const float lbl_80262B14 = 0.0f;
+extern const float lbl_80262B18 = 1.0f;
+}

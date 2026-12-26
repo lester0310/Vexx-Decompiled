@@ -8,13 +8,21 @@ void* Joystick__6CActorFv(CActor*);
 float fn_800863AC(int joystick, int button);
 extern const void* const __vt__9CWindShip[];  // CWindShip
 extern int lbl_8031ECF0;
-extern const float lbl_80287190;
 }
 
 // 0x801E65D8
 extern "C" void fn_801E65D8(int initialize, int priority) {
     if (priority == 65535 && initialize)
         lbl_8031ECF0 = 0;
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802870F4[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80287120[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8028713C[] = "Filename not saved in release builds.";
+extern const float lbl_80287164 = 0.0f;
+extern const char lbl_80287168[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 // The time goes faster while the button is held.
@@ -25,7 +33,7 @@ void CWindShip::Update(float time) {
     if (active) {
         CJoystick* joystick = static_cast<CJoystick*>(Joystick__6CActorFv(this));
         float scale = fn_800863AC(joystick->m_number, 128);
-        time *= scale + scale + lbl_80287190;
+        time *= scale + scale + 1.0f;
     }
     CActor::Update(time);
 }

@@ -29,15 +29,6 @@ public:
 };
 
 extern "C" {
-extern const float lbl_8026DC10;         // 0.0
-extern const float lbl_8026DC14;         // 0.9
-extern const float lbl_8026DC18;         // -1.0
-extern const float lbl_8026DC1C;         // 0.0
-extern const float lbl_8026DC24;         // 1.0
-extern const float lbl_8026DC28;         // -1.0
-extern const float lbl_8026DC2C;         // 0.7
-extern const float lbl_8026DC30;         // 0.0
-extern const float lbl_8026DC34;         // 0.8
 int x_rand2__Fii(int low, int high);
 float FloatCosBlend__Fffff(float from, float to, float time, float duration);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
@@ -216,17 +207,22 @@ CThirdPersonCamera::CThirdPersonCamera(const char* name, const char* className, 
 
 CThirdPersonCamera::~CThirdPersonCamera() {}
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026DBE8[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 void CThirdPersonCamera::Initialize() {
     m_focusActor.Link(0);
-    m_height = lbl_8026DC10;
+    m_height = 0.0f;
     m_portal = 0;
-    SetAll(m_focusPosition, lbl_8026DC10);
+    SetAll(m_focusPosition, 0.0f);
     m_followFlags |= 2;
-    m_settleDuration = lbl_8026DC14;
+    m_settleDuration = 0.9f;
     m_yawActor = 0;
     m_portalState = 0;
-    m_stateTime = lbl_8026DC10;
-    m_settleTime = lbl_8026DC18;
+    m_stateTime = 0.0f;
+    m_settleTime = -1.0f;
 }
 
 void CThirdPersonCamera::SetFocusActor(CActor* actor, int moveNow) {
@@ -240,7 +236,7 @@ void CThirdPersonCamera::SetFocusActor(CActor* actor, int moveNow) {
         SetLookAtPosition(m_focusActor->CameraTrackingPosition());
         m_flags |= 16;
     }
-    m_height = lbl_8026DC1C;
+    m_height = 0.0f;
 }
 
 void CThirdPersonCamera::Setup() { CBlendedCamera::Setup(); }
@@ -268,16 +264,21 @@ void CThirdPersonCamera::ResetFollowCoordinates(int now) {
         m_followFlags |= 1;
 }
 
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8026DC20 = 0.0f;
+}
+
 void CThirdPersonCamera::SetupAdjustingForPortalSettlingState(const CActor& portal) {
     m_flags |= 4;
     m_settleFrom = Position(this);
     m_settleTime = m_settleDuration;
     float side;
     if (x_rand2__Fii(0, 1) == 0)
-        side = lbl_8026DC24;
+        side = 1.0f;
     else
-        side = lbl_8026DC28;
-    vector3 offset(side * lbl_8026DC2C, lbl_8026DC30, lbl_8026DC34);
+        side = -1.0f;
+    vector3 offset(side * 0.7f, 0.0f, 0.8f);
     m_settleTo = portal.UnscaledWorldPosition(offset);
 }
 
@@ -286,4 +287,13 @@ void CThirdPersonCamera::UserTakingControlOfCamera() {
         PutCameraInfluencersOnStandby();
         m_userControl = 1;
     }
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const float lbl_8026DC38 = 0.0f;
+extern const char lbl_8026DC3C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026DC68[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026DC84[] = "Filename not saved in release builds.";
+extern const float lbl_8026DCAC = 0.0f;
 }

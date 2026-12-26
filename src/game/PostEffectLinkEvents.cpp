@@ -592,11 +592,18 @@ int EffectClassName__30CMotionBlurPostEffectLinkEventCFv() {
 }
 
 extern "C" {
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8025C6A8 = 176.0f;
+extern const float lbl_8025C6AC = 0.0f;
+extern const float lbl_8025C6B0 = 255.0f;
+}
+
 // 0x8005AFC8 (88 bytes): __ct__30CMotionBlurPostEffectLinkEventFv
 void* __ct__30CMotionBlurPostEffectLinkEventFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkEventFv(object);
-    float defaultValue1 = lbl_8025C6B4;
+    float defaultValue1 = 1.0f;
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     *reinterpret_cast<unsigned char*>(object + 0x30) = 0;
     *reinterpret_cast<const void**>(object + 0x28) = __vt__30CMotionBlurPostEffectLinkEvent;
@@ -668,7 +675,7 @@ extern "C" {
 void* __ct__34CGaussianFilterPostEffectLinkEventFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkEventFv(object);
-    float defaultValue1 = lbl_8025C6B8;
+    float defaultValue1 = 1.0f;
     *reinterpret_cast<int*>(object + 0x38) = 0x40;
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     *reinterpret_cast<unsigned char*>(object + 0x30) = 0;
@@ -730,7 +737,6 @@ int fn_8005B374() {
 extern "C" {
 // 0x8005B380 (116 bytes): fn_8005B380
 extern const char __vt__29CWaterWarpPostEffectLinkEvent[];
-extern const float lbl_8025C6BC;
 
 void* fn_8005B380(void* memory) {
     char* object = static_cast<char*>(memory);
@@ -739,8 +745,8 @@ void* fn_8005B380(void* memory) {
     object[0x30] = 0;
     *reinterpret_cast<const void**>(object + 0x28) = __vt__29CWaterWarpPostEffectLinkEvent;
     SceneClearFlagBytes(object + 0x34, 0);
-    *reinterpret_cast<float*>(object + 0x38) = lbl_8025C6BC;
-    *reinterpret_cast<float*>(object + 0x3C) = lbl_8025C6BC;
+    *reinterpret_cast<float*>(object + 0x38) = 0.0f;
+    *reinterpret_cast<float*>(object + 0x3C) = 0.0f;
     return memory;
 }
 }
@@ -795,8 +801,6 @@ int fn_8005B564() {
 extern "C" {
 // 0x8005B570 (112 bytes): fn_8005B570
 extern const char __vt__28CSuckHolePostEffectLinkEvent[];
-extern const float lbl_8025C6C0;
-extern const float lbl_8025C6C4;
 
 void* fn_8005B570(void* memory) {
     char* object = static_cast<char*>(memory);
@@ -805,9 +809,9 @@ void* fn_8005B570(void* memory) {
     object[0x30] = 0;
     *reinterpret_cast<const void**>(object + 0x28) = __vt__28CSuckHolePostEffectLinkEvent;
     *reinterpret_cast<int*>(object + 0x3C) = 0;
-    *reinterpret_cast<float*>(object + 0x40) = lbl_8025C6C0;
-    *reinterpret_cast<float*>(object + 0x34) = lbl_8025C6C4;
-    *reinterpret_cast<float*>(object + 0x38) = lbl_8025C6C4;
+    *reinterpret_cast<float*>(object + 0x40) = 0.0f;
+    *reinterpret_cast<float*>(object + 0x34) = 0.5f;
+    *reinterpret_cast<float*>(object + 0x38) = 0.5f;
     return memory;
 }
 }
