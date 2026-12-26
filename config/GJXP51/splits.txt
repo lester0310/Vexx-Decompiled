@@ -1784,62 +1784,10 @@ game/AstaniTranslatingText.cpp:
 	.text       start:0x80159E28 end:0x8015A148
 	.rodata     start:0x80274FD8 end:0x802750BC
 
-game/astani_glyph_texture.cpp:
-	.text       start:0x8015A148 end:0x8015A23C
-
-game/hud_meter_fill.cpp:
-	.text       start:0x8015A23C end:0x8015A394
-
-game/hud_meter_ticks.cpp:
-	.text       start:0x8015A394 end:0x8015A4EC
-
-game/hud_timer_digits.cpp:
-	.text       start:0x8015A4EC end:0x8015A514
-
-game/hud_icon_render.cpp:
-	.text       start:0x8015A514 end:0x8015A520
-
-game/cgamehud_dt.cpp:
-	.text       start:0x8015A520 end:0x8015A5D0
-
-game/cgamehud_initialize.cpp:
-	.text       start:0x8015A5D0 end:0x8015A5D4
-
-game/cgamehud_update.cpp:
-	.text       start:0x8015A5D4 end:0x8015A668
-
-game/fn_8015a668.cpp:
-	.text       start:0x8015A668 end:0x8015A704
-
-game/cgamehud_hideletterboxbars.cpp:
-	.text       start:0x8015A704 end:0x8015A730
-
-game/fn_8015a730.cpp:
-	.text       start:0x8015A730 end:0x8015A7F8
-
-game/fn_8015a7f8.cpp:
-	.text       start:0x8015A7F8 end:0x8015A830
-
-game/fn_8015a830.cpp:
-	.text       start:0x8015A830 end:0x8015A8F0
-
-game/fn_8015a8f0.cpp:
-	.text       start:0x8015A8F0 end:0x8015A9A0
-
-game/fn_8015a9a0.cpp:
-	.text       start:0x8015A9A0 end:0x8015A9F4
-
-game/fn_8015a9f4.cpp:
-	.text       start:0x8015A9F4 end:0x8015AA14
-
-game/fn_8015aa14.cpp:
-	.text       start:0x8015AA14 end:0x8015AA78
-
-game/fn_8015aa78.cpp:
-	.text       start:0x8015AA78 end:0x8015AB44
-
-game/fn_8015ab44.cpp:
-	.text       start:0x8015AB44 end:0x8015AB70
+game/GameHUD.cpp:
+	.text       start:0x8015A148 end:0x8015AB70
+	.rodata     start:0x802750BC end:0x80275180
+	.bss        start:0x8031D064 end:0x8031D06C
 
 game/HealthMeter.cpp:
 	.text       start:0x8015AB70 end:0x8015C578

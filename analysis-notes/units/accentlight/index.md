@@ -10,3 +10,4 @@
   - `#pragma interface` before the class, for the same reason as in `ScreenSlash`. Method table compared by hand: slots 2, 46, 49 and 91.
   - `Update` computes a second place and a red colour that nothing uses. Retail has these instructions: what is left of a debug line.
   - `light_manager.cpp` still has its own older form of the class.
+- 2026-12-25 (later): the constructor is a template now and the `#pragma interface` is gone, as in `GameHUD`. So the build compares the method table with retail. 6/6.

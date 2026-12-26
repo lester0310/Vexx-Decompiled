@@ -170,7 +170,7 @@ MascotSavedGame.cpp	PS2	0x145850	0x80158588	0x801591c4	1	22	rename	1 either	masc
 VexxAllocator.cpp	PS2	0x146870	0x80159658	0x8015971c	1	2	rename	1 either	allocator_factory.cpp
 VexxDeity.cpp	read	0x146fa0	0x80159be0	0x80159e28	1	4	done	1 either	VexxDeity.cpp
 AstaniTranslatingText.cpp	class	0x1472d0	0x80159e28	0x8015a148	1	6	done	1 needs	AstaniTranslatingText.cpp
-GameHUD.cpp	PS2	0x1492e0	0x8015a148	0x8015ab44	18	18	join	17 either, 1 needs	astani_glyph_texture.cpp hud_meter_fill.cpp hud_meter_ticks.cpp hud_timer_digits.cpp hud_icon_render.cpp cgamehud_dt.cpp ...
+GameHUD.cpp	PS2	0x1492e0	0x8015a148	0x8015ab70	1	19	done	1 needs	GameHUD.cpp
 HealthMeter.cpp	PS2	0x149ed0	0x8015ab70	0x8015c578	1	15	done	1 needs	HealthMeter.cpp
 InventoryCounters.cpp	PS2	0x14b900	0x8015c578	0x8015d128	1	20	done	1 needs	InventoryCounters.cpp
 LetterBoxBars.cpp	PS2	0x14c5d0	0x8015d128	0x8015d670	1	9	done	1 needs	LetterBoxBars.cpp
