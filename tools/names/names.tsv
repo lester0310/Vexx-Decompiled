@@ -7002,3 +7002,11 @@ address	name	evidence	confidence	date	note
 0x80052630	SetState__6CLevelFi	INFERRED	medium	2026-12-25	corrects view::SetMatrixLocked; writes m_properties.m_state, and the callers pass a level
 0x800524F0	WasJustLoaded__6CLevelFv	PS2	high	2026-12-25	read next to the PS2 code: the same steps, with ResourcesHaveBeenLoaded as only callee
 0x80052574	ResourcesHaveBeenLoaded__6CLevelCFv	PS2	high	2026-12-25	read next to the PS2 code: the same steps (loader busy, load state 11); only caller is WasJustLoaded
+0x801A46F0	Formula_2__Fv	INFERRED	high	2026-12-25	the text of its table row, "2", in the letter code that gives the PS2 name of all 286 other formulas
+0x801A4808	Formula_0__Fv	INFERRED	high	2026-12-25	the text of its table row, "0", in the letter code that gives the PS2 name of all 286 other formulas
+0x801A5D80	Formula_0o04__Fv	INFERRED	high	2026-12-25	the text of its table row, "0.04", in the letter code that gives the PS2 name of all 286 other formulas
+0x801A6924	Formula_10__Fv	INFERRED	high	2026-12-25	the text of its table row, "10", in the letter code that gives the PS2 name of all 286 other formulas
+0x801A79DC	Formula_1TsinBtT720C__Fv	INFERRED	high	2026-12-25	the text of its table row, "1*sin(t*720)", in the letter code that gives the PS2 name of all 286 other formulas
+0x801A8AB8	Formula_75TsinBtT360CA1__Fv	INFERRED	high	2026-12-25	the text of its table row, "75*sin(t*360)+1", in the letter code that gives the PS2 name of all 286 other formulas
+0x801A8C28	Formula_6__Fv	INFERRED	high	2026-12-25	the text of its table row, "6", in the letter code that gives the PS2 name of all 286 other formulas
+0x801A99A4	Formula_sinBtT720C__Fv	INFERRED	high	2026-12-25	the text of its table row, "sin(t*720)", in the letter code that gives the PS2 name of all 286 other formulas

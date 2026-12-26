@@ -36,7 +36,7 @@ A measurement for the decision about step 6 of the [source file plan](2026-12-25
 
 ## Suggested order
 
-1. Formulas: almost no clash, no classes. The cheapest large step, 292 units become one (or a few, the file name is not known).
+1. Formulas: **done** on the same day, 294 functions in `particle_formula_table.cpp`, written again from the formula texts in the game ([notes](../units/particle_formula_table/index.md)).
 2. `Mummy`, then `Sumo`.
 3. `PlayerObject` in steps, not at once: first shared declarations for the names above (each unit stays exact and can be landed alone), then the 81 units without `player.hpp`, then the join itself with its constants.
 4. `GameEvents`, `Yabu`, `PlayerAttack` and `Actor` need their own classes shared first.
