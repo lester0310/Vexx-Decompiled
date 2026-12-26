@@ -28813,36 +28813,6 @@
    "ENG_WaitForGraphicsSynch__Fv"
   ]
  ],
- "fn_801a51c0.o": [
-  [
-   "Formula_30",
-   "Formula_30__Fv"
-  ]
- ],
- "fn_801a51d8.o": [
-  [
-   "Formula_20TsinBBtT2CT180C",
-   "Formula_20TsinBBtT2CT180C__Fv"
-  ]
- ],
- "fn_801a5b24.o": [
-  [
-   "Formula_tA2",
-   "Formula_tA2__Fv"
-  ]
- ],
- "fn_801aa280.o": [
-  [
-   "Formula_tT10000000000",
-   "Formula_tT10000000000__Fv"
-  ]
- ],
- "fn_801aa3a8.o": [
-  [
-   "Formula_8D10",
-   "Formula_8D10__Fv"
-  ]
- ],
  "cplayerobject_ignitegauntletsexit.o": [
   [
    "IgniteGauntletsExit__13CPlayerObjectR6CActor",
@@ -33959,6 +33929,12 @@
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ]
+ ],
+ "particle_formula_table.o": [
+  [
+   "UpdateEffectiveTime__9CParticle",
+   "UpdateEffectiveTime__9CParticleFv"
   ]
  ]
 }

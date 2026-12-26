@@ -1,6 +1,7 @@
 // CParticleFormulaHandler: evaluates the formulas of the particle definitions (0x8009FFDC - 0x800A12AC).
 // The game normally uses functions that were generated from the formulas, and `Evaluate` handles the text form.
 #include "game/swoosh_particles_types.hpp"
+#include "game/particle_formula.hpp"
 
 int x_strlen(const char* text);
 int x_strcmp(const char* a, const char* b);
@@ -21,14 +22,6 @@ float x_log10(float value);
 float x_log(float value);
 float x_floor(float value);
 float x_ceil(float value);
-
-typedef float (*FormulaFunction)();
-
-struct FormulaTableEntry {
-    const char* formula;
-    FormulaFunction function;
-};
-extern const FormulaTableEntry g_FormulaTable[] __asm__("ParticleFormulaTable");
 
 class CParticleFormulaHandler {
 public:

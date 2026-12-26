@@ -186,3 +186,11 @@
 0x801AC65C	the same name, now with its class and arguments
 0x80050B18	wrong name corrected, see names.tsv
 0x80052630	wrong name corrected, see names.tsv
+0x801A46F0	the joined source uses the name already, see names.tsv
+0x801A4808	the joined source uses the name already, see names.tsv
+0x801A5D80	the joined source uses the name already, see names.tsv
+0x801A6924	the joined source uses the name already, see names.tsv
+0x801A79DC	the joined source uses the name already, see names.tsv
+0x801A8AB8	the joined source uses the name already, see names.tsv
+0x801A8C28	the joined source uses the name already, see names.tsv
+0x801A99A4	the joined source uses the name already, see names.tsv
