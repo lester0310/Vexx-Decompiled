@@ -36,7 +36,7 @@ public:
     virtual void Delete();
     virtual void DePro_UpdateDebugAndProfileInfo();
     virtual int DePro_GetTypeOfParticle();
-    virtual void Virtual64(void* a, int* particles, int* emitters, void* b);
+    virtual void Virtual64(int* simpleParticles, int* particles, int* emitters, int* simpleEmitters);  // counts them
     virtual void Validate();
     void AddVelocity(const vector3& velocity);
     void Place(const vector3& position, const radian3f& angles, float scale);

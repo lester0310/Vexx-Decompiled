@@ -1384,10 +1384,10 @@ inline void CEmit::Delete() {
 inline void CEmit::DePro_UpdateDebugAndProfileInfo() {}
 inline int CEmit::DePro_GetTypeOfParticle() { return 2; }
 
-inline void CEmit::Virtual64(void* a, int* particles, int* emitters, void* b) {
+inline void CEmit::Virtual64(int* simpleParticles, int* particles, int* emitters, int* simpleEmitters) {
     ++*emitters;
     for (CParticle* child = m_pChildren; child; child = child->m_pNextRoot)
-        child->Virtual64(a, particles, emitters, b);
+        child->Virtual64(simpleParticles, particles, emitters, simpleEmitters);
 }
 
 inline void CEmit::Validate() {}

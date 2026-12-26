@@ -94,7 +94,7 @@ inline void CParticle::DePro_UpdateDebugAndProfileInfo() {}
 
 inline int CParticle::DePro_GetTypeOfParticle() { return 1; }
 
-inline void CParticle::Virtual64(void*, int* particles, int*, void*) { ++*particles; }
+inline void CParticle::Virtual64(int*, int* particles, int*, int*) { ++*particles; }
 
 inline void CParticle::Validate() {}
 

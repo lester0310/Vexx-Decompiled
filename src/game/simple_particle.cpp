@@ -2,7 +2,7 @@
 // Address: 0x80249334 - 0x8024ACFC, 4 functions.
 // The constants follow those of emit_simple.cpp in retail, so these are its separate copies of inline functions.
 
-#include "game/emit.hpp"
+#include "game/emit_simple.hpp"
 #include "game/particle_matrix.hpp"
 
 int x_rand2(int, int);
@@ -10,26 +10,6 @@ int x_rand2(int, int);
 // The strings stand in front of another string, away from the constants of this file, so they are linked from the retail data.
 extern "C" const char lbl_8026F958[];  // "PLAY_ONCE animation mode cannot handle negative texture frame rate."
 extern "C" const char lbl_8026F99C[];  // "Particle: PLAY_LIFE & PLAY_TOEND animation modes cannot handle negative texture frame rate"
-
-class CEmitSimple;
-// Six particles.
-struct SimpleParticleChunk {
-    SimpleParticleChunk* m_pNext;
-    int m_Count;
-    CSimpleParticle m_Particles[6];
-};
-extern "C" void KillSimpleParticle(CEmitSimple* emitter, CSimpleParticle* particle, CPartDef* def, SimpleParticleChunk* chunk);
-
-// Draws many particles without an object for each. INFERRED: the member names.
-class CEmitSimple : public CEmit {
-public:
-    int m_Word532;
-    int m_ChunkCount;               // 536
-    SimpleParticleChunk* m_pChunks; // 540
-    float m_LastTime;               // 544
-    float m_Gravity;                // 548
-    float m_Alpha;                  // 552: 0 to 255
-};
 
 // INFERRED: a flag of CSimpleParticle.
 enum { PlaysForwards = 0x20000000 };

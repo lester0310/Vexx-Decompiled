@@ -5,7 +5,24 @@
 // The definition of an emitter and its progress over the points of a shape. Member names are descriptive.
 #include "game/particle_types.hpp"
 
-class CEffect;
+// One particle of an effect. INFERRED: the names of the members, and those of CEffect.
+struct CEffectItem {
+    CPartDef* m_pDef;           // 0
+};
+struct CEffectItemIterator {
+    ListNode<CEffectItem>* position;
+    CEffectItem& operator*() const { return position->value; }
+};
+struct CEffectItemList {
+    int m_Words[3];
+    CEffectItemIterator begin() __asm__("effectItemsBegin");
+};
+class CEffect {
+public:
+    int m_Word0;
+    int m_Count;                // 4
+    CEffectItemList m_Items;    // 8
+};
 
 // The width, the angle, the height or depth and a last number that depends on the shape
 struct CShapeSize : vector3 {
@@ -29,7 +46,8 @@ struct CEmitDef {
     int m_Word28;
     float m_Interval;           // 32
     float m_IntervalRandom;     // 36
-    int m_Words40[2];
+    int m_EmitterCount;         // 40: emitters that use this now
+    int m_Word44;
     float m_Chance;             // 48: above 0, the chance that a particle comes
     int m_Words52[2];
     CEffect* m_pEffect;         // 60
@@ -40,6 +58,9 @@ struct CEmitDef {
     float m_Angle;              // 188
 
     int IsSet(int flag) const __asm__("fn_80234880");
+    void SetFlag(int flag, int on) __asm__("fn_80236174");
+    // The definition of the particles of a simple emitter
+    CPartDef* FirstParticle() const { return (*m_pEffect->m_Items.begin()).m_pDef; }
     unsigned int Count() const { return m_Count; }
     unsigned int Total() const { return m_Total; }
     float Interval() const { return m_Interval; }

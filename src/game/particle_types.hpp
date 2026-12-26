@@ -11,6 +11,7 @@
 class CActor;
 class CCollision;
 class CEmit;
+class CEmitSimple;
 class CLevel;
 class CMicrophone;
 class CSwoosh;
@@ -527,7 +528,8 @@ struct CPartDef {
     radian3f m_RotationRandom;  // 204
     radian3f m_RotationSpeedRandom;     // 216
     float m_MaxRotationSpeed;   // 228: negative without a limit
-    char m_Bytes232[12];
+    int m_DebugCount;           // 232: particles, counted by DePro_UpdateDebugAndProfileInfo
+    char m_Bytes236[8];
     int m_ParticleCount;        // 244
     int m_Word248;
     float m_TimeScaleRandom;    // 252
@@ -567,7 +569,8 @@ struct CPartDef {
     float m_FarScale;           // 424
     float m_MinDistance;        // 428: squared
     float m_MaxDistance;        // 432: squared
-    char m_Bytes436[12];
+    char m_Bytes436[8];
+    void* m_pTexture;           // 444: of CParticleSystem::m_pTextures
     void* m_pGeometry;          // 448
     const char* m_TimeFormula;  // 452
     const char* m_XFormula;     // 456
@@ -601,6 +604,7 @@ struct CPartDef {
     float m_CollisionRadius;    // 624
 
     int IsSet(int flag) const __asm__("fn_802269FC");
+    void ConsiderPossibleOldestParticle(CParticle* particle, float age) __asm__("ConsiderPossibleOldestParticle__8CPartDefFP9CParticlef");
     int HasNoPhysics() const { return !IsSet(0x1000); }
     vector3 Velocity() const { return m_Velocity; }
     vector3 VelocityRandom() const { return m_VelocityRandom; }
@@ -643,6 +647,9 @@ class CParticleSystemMemory {
 public:
     void Delete(CParticle* particle) __asm__("Delete__21CParticleSystemMemoryFP9CParticle");
     void Delete(CEmit* emitter) __asm__("Delete__21CParticleSystemMemoryFP5CEmit");
+    void Delete(CEmitSimple* emitter) __asm__("Delete__21CParticleSystemMemoryFP11CEmitSimple");
+    void* NewBuffer() __asm__("NewBuffer__21CParticleSystemMemoryFi");
+    void DeleteBuffer(void* buffer) __asm__("DeleteBuffer__21CParticleSystemMemoryFPUci");
 };
 
 #include "game/collision_record.hpp"
@@ -723,6 +730,12 @@ public:
     void AttachEntry(int entry, int texture);
 };
 
+// The textures of all particles. INFERRED: the names.
+struct CParticleTextures {
+    int m_Words0[36];
+    void** m_pFirst;            // 144
+    void*& Texture(int index) { return m_pFirst[index]; }
+};
 class CParticleSystem {
 public:
     int m_Word0;
@@ -744,7 +757,7 @@ public:
     float m_MinAlpha;           // 84
     char m_Bytes88[16];
     void* m_pSwooshes;          // 104
-    int m_Word108;
+    CParticleTextures* m_pTextures;     // 108
     CRenderParticleTable* m_pRenderTable;       // 112
     char m_Bytes116[2580];
     CLevel* m_pLevel;           // 2696
@@ -754,7 +767,8 @@ public:
     int m_Rendered;             // 2772
     int m_Word2776;
     int m_RenderedShared;       // 2780
-    char m_Bytes2784[14248];
+    int m_DebugEmitters;        // 2784: counted by DePro_UpdateDebugAndProfileInfo
+    char m_Bytes2788[14244];
     vector3 m_CollisionPoint;   // 17032
     char m_Bytes17044[8];
     float m_Planes[6][4];       // 17052
@@ -765,6 +779,8 @@ public:
     CParticleSystemMemory* m_pMemory;   // 17472
 
     void RemoveListOne(CParticle* particle);
+    int KillForPriority(int priority, int type, int wanted) __asm__("KillForPriority__15CParticleSystemFiii");
+    int CheckPriorityBlockSpawning(int priority, int wanted) __asm__("CheckPriorityBlockSpawning__15CParticleSystemFii");
     // True if the sphere is completely behind one of the planes.
     int IsOutside(vector3 centre, float radius) const {
 #define TEST_PLANE(n)                                                                                                  \
@@ -895,7 +911,7 @@ public:
     virtual void DePro_UpdateDebugAndProfileInfo();
     virtual void Validate();
     virtual int DePro_GetTypeOfParticle();
-    virtual void Virtual64(void*, int* particles, int* emitters, void*);
+    virtual void Virtual64(int* simpleParticles, int* particles, int* emitters, int* simpleEmitters);  // counts them
     virtual void Render();
     virtual void Advance(float time);
     virtual void Remove();

@@ -4298,24 +4298,108 @@
  ],
  "EmitSimple.o": [
   [
-   "safe_remove_particle_references",
-   "CParticle::RemoveParticleReferences"
+   "safe_safe_ptr_actor_dtor",
+   "_._t8safe_ptr1Z6CActor"
   ],
   [
-   "safe_list_effect_item_begin",
+   "_._11CEmitSimple",
+   "__dt__11CEmitSimpleFv"
+  ],
+  [
+   "_vt.11CEmitSimple",
+   "_11CEmitSimple_virtual_table"
+  ],
+  [
+   "effectItemsBegin",
    "begin__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>Fv"
   ],
   [
-   "safe_cemit_simple_render",
+   "_vt.5CEmit",
+   "_5CEmit_virtual_table"
+  ],
+  [
+   "ShapeData__5CEmit",
+   "fn_8008D96C"
+  ],
+  [
+   "_._9CParticle",
+   "__dt__9CParticleFv"
+  ],
+  [
+   "DePro_UpdateDebugAndProfileInfo__11CEmitSimple",
+   "DePro_UpdateDebugAndProfileInfo__11CEmitSimpleFv"
+  ],
+  [
+   "Spawn__11CEmitSimpleRC14CSpawnParticle",
+   "Spawn__11CEmitSimpleFRC14CSpawnParticle"
+  ],
+  [
+   "Spawn__5CEmitRC14CSpawnParticle",
+   "Spawn__5CEmitFRC14CSpawnParticle"
+  ],
+  [
+   "FreeRandom__11CEmitSimplei",
+   "fn_8012B40C"
+  ],
+  [
+   "NewParticle__11CEmitSimplei",
+   "fn_8012B560"
+  ],
+  [
+   "EmitOne__11CEmitSimplefiRC7matrix4",
+   "EmitOne__11CEmitSimpleFfiR7matrix4"
+  ],
+  [
+   "Advance__11CEmitSimplef",
+   "Advance__11CEmitSimpleFf"
+  ],
+  [
+   "Advance__5CEmitf",
+   "Advance__5CEmitFf"
+  ],
+  [
+   "_._15CSimpleParticle",
+   "__dt__15CSimpleParticleFv"
+  ],
+  [
+   "Render__11CEmitSimple",
    "CEmitSimple::Render"
   ],
   [
-   "safe_attach_entry",
+   "Render__9CParticle",
+   "Render__9CParticleFv"
+  ],
+  [
+   "AttachEntry__20CRenderParticleTableii",
    "CRenderParticleTable::AttachEntry"
   ],
   [
-   "safe_safe_ptr_actor_dtor",
-   "_._t8safe_ptr1Z6CActor"
+   "__11CEmitSimple",
+   "__ct__11CEmitSimpleFv"
+  ],
+  [
+   "__5CEmit",
+   "__ct__5CEmitFv"
+  ],
+  [
+   "Delete__11CEmitSimple",
+   "Delete__11CEmitSimpleFv"
+  ],
+  [
+   "RemoveParticleReferences__9CParticle",
+   "CParticle::RemoveParticleReferences"
+  ],
+  [
+   "Virtual64__11CEmitSimplePiN31",
+   "fn_8012BB34"
+  ],
+  [
+   "DeleteChunk__11CEmitSimpleP19SimpleParticleChunk",
+   "Delete__21CParticleSystemMemoryFP15CSimpleParticlei"
+  ],
+  [
+   "RenderSimples__11CEmitSimple",
+   "RenderSimples__11CEmitSimpleFv"
   ]
  ],
  "DefraggingMemoryManager.o": [
@@ -14214,7 +14298,7 @@
    "DePro_GetTypeOfParticle__9CParticleFv"
   ],
   [
-   "Virtual64__9CParticlePvPiT2T1",
+   "Virtual64__9CParticlePiN31",
    "fn_8009DD90"
   ],
   [
@@ -41490,7 +41574,7 @@
    "fn_8008DA74"
   ],
   [
-   "Virtual64__5CEmitPvPiT2T1",
+   "Virtual64__5CEmitPiN31",
    "fn_8008DA7C"
   ],
   [
