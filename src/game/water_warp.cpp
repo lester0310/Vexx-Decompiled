@@ -10,6 +10,9 @@ typedef CameraFilter EffectFilter;
 typedef ScreenBitmap EffectBitmap;
 #include "game/fullscreen_effect_classes.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+int lbl_802A7E38 __attribute__((aligned(8))) = 0;
+
 class CWaterWarpFullscreenEffect : public CPostProcessing::CFullscreenEffect {
 public:
     CWaterWarpFullscreenEffect();

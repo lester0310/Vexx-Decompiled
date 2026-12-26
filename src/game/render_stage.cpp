@@ -3,6 +3,19 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+int lbl_802A7E60 __attribute__((aligned(8))) = 0;  // number of calls of DeferredRender
+int lbl_802A7E64 = 1;  // use the scales of DrawSettings for the ambient light
+float lbl_802A7E68 = 0.0f;
+int lbl_802A7E6C = 0;
+int lbl_802A7E70 = 0;
+int lbl_802A7E74[16] = {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2};
+int lbl_802A7EB4[16] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
+int lbl_802A7EF4[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+int lbl_802A7F14[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+int lbl_802A7F34[10] = {30, 33, 36, 39, 42, 45, 48, 51, 54, 57};  // GX_TEXMTX0 to GX_TEXMTX9
+int lbl_802A7F5C[10] = {64, 67, 70, 73, 76, 79, 82, 85, 88, 91};  // GX_DTTMTX0 to GX_DTTMTX9
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_80288C08[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

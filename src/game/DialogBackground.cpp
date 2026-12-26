@@ -11,7 +11,9 @@ void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
 // itself here, which the original linker removed.
 extern const void* const kTable[] __asm__("_vt.17CDialogBackground");
 extern const void* const kWingsTable[] __asm__("_vt.6CWings");
-extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__17CDialogBackground;  // CDialogBackground
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
+CActor::dynamic_cast_info_type m_dynamic_cast_info__17CDialogBackground __attribute__((aligned(8))) = {&m_dynamic_cast_info__6CActor};
 extern const char lbl_80287224[];
 extern const char DialogBox__13ResourceNames[];
 

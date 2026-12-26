@@ -8,7 +8,9 @@ extern const char lbl_8028AD58[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_8028AD84[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8028ADA0[] = "Filename not saved in release builds.";
 extern const char lbl_8028ADC8[] = "ShimmerEffect";  // s_pClassname points to it
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 extern "C" const char* s_pClassname__14CShimmerEffect;
+const char* s_pClassname__14CShimmerEffect __attribute__((aligned(8))) = lbl_8028ADC8;
 
 struct Game {
     char unknown0[140];

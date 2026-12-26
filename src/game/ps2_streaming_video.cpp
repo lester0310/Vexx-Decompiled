@@ -3,6 +3,23 @@
 // A source file of its own in the original: its constants begin with the strings of the shared headers. The file name is INFERRED.
 #include "game/enemies_world_combat_tail_types.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+// enemies_world_combat_tail_types.hpp says what each of these is
+int lbl_802A7FA0 __attribute__((aligned(8))) = 0;
+int lbl_802A7FA4 = 0;
+int lbl_802A7FA8 = 0;
+int lbl_802A7FAC = 0;
+uint lbl_802A7FB0 = 0;
+char* lbl_802A7FB4 = 0;
+int lbl_802A7FB8 = 0;
+int lbl_802A7FBC = 0;
+int lbl_802A7FC0 = 0;
+int lbl_802A7FC4 = 0;
+int lbl_802A7FC8 = 127;
+int lbl_802A7FCC = 0;
+int lbl_802A7FD0 = 0;
+int lbl_802A7FD4 = 0;
+
 // The layer above the THP player. The texts of the game name it; the names of its two records are INFERRED.
 struct GC_MPEG {
     static THPVideoInfo s_VideoInfo;

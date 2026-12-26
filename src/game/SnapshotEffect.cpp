@@ -9,7 +9,9 @@ extern const char lbl_8028AE30[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8028AE4C[] = "Filename not saved in release builds.";
 extern const char lbl_8028AE74[] = "SnapshotEffect";  // lbl_802A8108 points to it
 extern const char lbl_8028AE84[] = "Blocking on an async load for CRC=%x.\n";
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 extern "C" const char* lbl_802A8108;
+const char* lbl_802A8108 __attribute__((aligned(8))) = lbl_8028AE74;
 
 struct MaterialManager {
     char unknown0[12620];

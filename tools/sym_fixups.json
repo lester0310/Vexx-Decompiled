@@ -1788,7 +1788,8 @@
   [
    "_vt.12CDynamicMesh",
    "__vt__12CDynamicMesh",
-   "own_vtable"
+   "unit_vtable",
+   "DynamicMesh_table.o"
   ],
   [
    "_vt.13CMorphTargets",
@@ -1797,7 +1798,8 @@
   [
    "_vt.20CDynamicMeshResource",
    "__vt__20CDynamicMeshResource",
-   "own_vtable"
+   "unit_vtable",
+   "DynamicMesh_table.o"
   ],
   [
    "_vt.24CDynamicMeshResourceBase",
@@ -1892,7 +1894,8 @@
   [
    "_vt.14CPS2FogManager",
    "__vt__14CPS2FogManager",
-   "own_vtable"
+   "unit_vtable",
+   "ps2_fog_manager_table.o"
   ],
   [
    "unused10__11CFogManager",
@@ -1923,7 +1926,8 @@
   [
    "_vt.16CPS2AlphaManager",
    "__vt__16CPS2AlphaManager",
-   "own_vtable"
+   "unit_vtable",
+   "ps2_alpha_manager_table.o"
   ]
  ],
  "ps2_streaming_video.o": [
@@ -2002,7 +2006,8 @@
   [
    "_vt.25CPS2StreamingVideoManager",
    "__vt__25CPS2StreamingVideoManager",
-   "own_vtable"
+   "unit_vtable",
+   "ps2_streaming_video_table.o"
   ],
   [
    "sym_CStreamingVideoManager_SetPresentMode",
@@ -4275,7 +4280,8 @@
   [
    "_vt.13CMorphTargets",
    "__vt__13CMorphTargets",
-   "own_vtable"
+   "unit_vtable",
+   "MorphTargets_table.o"
   ],
   [
    "_._Q25Morph17CMorphTargetsBase",
@@ -20659,7 +20665,8 @@
   [
    "_vt.16CMascotInventory",
    "__vt__16CMascotInventory",
-   "own_vtable"
+   "unit_vtable",
+   "MascotInventory_table.o"
   ]
  ],
  "shimmer_effect.o": [
@@ -20836,7 +20843,8 @@
   [
    "_vt.28CSuckHoleFullscreenEffectPS2",
    "__vt__28CSuckHoleFullscreenEffectPS2",
-   "own_vtable"
+   "unit_vtable",
+   "suck_hole_effect_table.o"
   ],
   [
    "Clear__25CSuckHoleFullscreenEffect",
@@ -20951,7 +20959,8 @@
   [
    "_vt.29CWaterWarpFullscreenEffectPS2",
    "__vt__29CWaterWarpFullscreenEffectPS2",
-   "own_vtable"
+   "unit_vtable",
+   "water_warp_table.o"
   ]
  ],
  "frame_store.o": [
@@ -21448,12 +21457,14 @@
   [
    "_vt.10CPS2Portal",
    "__vt__10CPS2Portal",
-   "own_vtable"
+   "unit_vtable",
+   "portal_renderer_table.o"
   ],
   [
    "_vt.23CPS2PortalManagerHelper",
    "__vt__23CPS2PortalManagerHelper",
-   "own_vtable"
+   "unit_vtable",
+   "portal_renderer_table.o"
   ],
   [
    "dynamic_cast_info__C7CPortal",
@@ -21760,12 +21771,14 @@
   [
    "_vt.11CStaticMesh",
    "__vt__11CStaticMesh",
-   "own_vtable"
+   "unit_vtable",
+   "static_mesh_resource_table.o"
   ],
   [
    "_vt.19CStaticMeshResource",
    "__vt__19CStaticMeshResource",
-   "own_vtable"
+   "unit_vtable",
+   "static_mesh_resource_table.o"
   ],
   [
    "GetFace__5CMeshiP7vector3",
@@ -22110,12 +22123,14 @@
   [
    "_vt.10CWaterMesh",
    "__vt__10CWaterMesh",
-   "own_vtable"
+   "unit_vtable",
+   "WaterMeshResource_table.o"
   ],
   [
    "_vt.18CWaterMeshResource",
    "__vt__18CWaterMeshResource",
-   "own_vtable"
+   "unit_vtable",
+   "WaterMeshResource_table.o"
   ],
   [
    "GetFace__5CMeshiP7vector3",
@@ -34405,7 +34420,8 @@
   [
    "_vt.10CYabuGuard",
    "__vt__10CYabuGuard",
-   "own_vtable"
+   "unit_vtable",
+   "YabuGuard_table.o"
   ],
   [
    ".stripped",
@@ -53762,7 +53778,8 @@
   [
    "_vt.30CMotionBlurFullscreenEffectPS2",
    "__vt__30CMotionBlurFullscreenEffectPS2",
-   "own_vtable"
+   "unit_vtable",
+   "MotionBlurFullscreenEffectPS2_table.o"
   ]
  ],
  "PrismEdgedBlurFullscreenEffectPS2.o": [
@@ -53841,7 +53858,8 @@
   [
    "_vt.34CPrismEdgedBlurFullscreenEffectPS2",
    "__vt__34CPrismEdgedBlurFullscreenEffectPS2",
-   "own_vtable"
+   "unit_vtable",
+   "PrismEdgedBlurFullscreenEffectPS2_table.o"
   ],
   [
    "lastPosition.141",
@@ -53920,7 +53938,8 @@
   [
    "_vt.30CRadialBlurFullscreenEffectPS2",
    "__vt__30CRadialBlurFullscreenEffectPS2",
-   "own_vtable"
+   "unit_vtable",
+   "RadialBlurFullscreenEffectPS2_table.o"
   ]
  ],
  "GameConditionals.o": [
@@ -55007,12 +55026,14 @@
   [
    "_vt.Q28MiniGame15CFallAwayGameAI",
    "__vt__Q28MiniGame15CFallAwayGameAI",
-   "own_vtable"
+   "unit_vtable",
+   "FallAwayGameAI_table.o"
   ],
   [
    "_vt.Q38MiniGame15CFallAwayGameAI17CStateChaseTarget",
    "__vt__Q38MiniGame15CFallAwayGameAI17CStateChaseTarget",
-   "own_vtable"
+   "unit_vtable",
+   "FallAwayGameAI_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -55103,7 +55124,8 @@
   [
    "_vt.18CSnapshotEffectPS2",
    "__vt__18CSnapshotEffectPS2",
-   "own_vtable"
+   "unit_vtable",
+   "SnapshotEffectPS2_table.o"
   ],
   [
    "fn_801F467C__15CSnapshotEffectPiT1",
@@ -59388,17 +59410,20 @@
   [
    "_vt.Q28MiniGame12CRingsGameAI",
    "__vt__Q28MiniGame12CRingsGameAI",
-   "own_vtable"
+   "unit_vtable",
+   "RingsGameAI_table.o"
   ],
   [
    "_vt.Q38MiniGame12CRingsGameAI12CStateAttack",
    "__vt__Q38MiniGame12CRingsGameAI12CStateAttack",
-   "own_vtable"
+   "unit_vtable",
+   "RingsGameAI_table.o"
   ],
   [
    "_vt.Q38MiniGame12CRingsGameAI13CStateCollect",
    "__vt__Q38MiniGame12CRingsGameAI13CStateCollect",
-   "own_vtable"
+   "unit_vtable",
+   "RingsGameAI_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -59881,12 +59906,14 @@
   [
    "_vt.Q28MiniGame14CMiniGameState",
    "__vt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameState",
-   "own_vtable"
+   "unit_vtable",
+   "JinxedMiniGameAI_table.o"
   ],
   [
    "_vt.Q28MiniGame17CJinxedMiniGameAI",
    "__vt__Q28MiniGame17CJinxedMiniGameAI",
-   "own_vtable"
+   "unit_vtable",
+   "JinxedMiniGameAI_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -68102,7 +68129,8 @@
   [
    "_vt.17CCountdownDisplay",
    "__vt__17CCountdownDisplay",
-   "own_vtable"
+   "unit_vtable",
+   "CountdownDisplay_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -78375,7 +78403,8 @@
   [
    "_vt.9CBackdrop",
    "__vt__9CBackdrop",
-   "own_vtable"
+   "unit_vtable",
+   "Backdrop_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -78810,7 +78839,8 @@
   [
    "_vt.4CHUD",
    "__vt__4CHUD",
-   "own_vtable"
+   "unit_vtable",
+   "HUD_table.o"
   ],
   [
    "begin__11CSpriteList",
@@ -79008,7 +79038,8 @@
   [
    "_vt.14CShadowManager",
    "__vt__14CShadowManager",
-   "own_vtable"
+   "unit_vtable",
+   "ShadowManager_table.o"
   ],
   [
    "ResetShadowRenderTarget__14CShadowManager",
@@ -79299,12 +79330,14 @@
   [
    "_vt.14CWaterMeshBase",
    "__vt__14CWaterMeshBase",
-   "own_vtable"
+   "unit_vtable",
+   "WaterMeshBaseResource_table.o"
   ],
   [
    "_vt.22CWaterMeshBaseResource",
    "__vt__22CWaterMeshBaseResource",
-   "own_vtable"
+   "unit_vtable",
+   "WaterMeshBaseResource_table.o"
   ],
   [
    "down.330",
@@ -79379,7 +79412,8 @@
   [
    "_vt.14CShimmerEffect",
    "__vt__14CShimmerEffect",
-   "own_vtable"
+   "unit_vtable",
+   "ShimmerEffect_table.o"
   ]
  ],
  "SnapshotEffect.o": [
@@ -79474,7 +79508,8 @@
   [
    "_vt.15CSnapshotEffect",
    "__vt__15CSnapshotEffect",
-   "own_vtable"
+   "unit_vtable",
+   "SnapshotEffect_table.o"
   ]
  ],
  "GameSettings.o": [
@@ -79869,22 +79904,26 @@
   [
    "_vt.11CPS2Texture",
    "__vt__11CPS2Texture",
-   "own_vtable"
+   "unit_vtable",
+   "GC_MaterialManager_table.o"
   ],
   [
    "_vt.12CPS2Material",
    "__vt__12CPS2Material",
-   "own_vtable"
+   "unit_vtable",
+   "GC_MaterialManager_table.o"
   ],
   [
    "_vt.15CPS2RenderStage",
    "__vt__15CPS2RenderStage",
-   "own_vtable"
+   "unit_vtable",
+   "GC_MaterialManager_table.o"
   ],
   [
    "_vt.19CPS2MaterialManager",
    "__vt__19CPS2MaterialManager",
-   "own_vtable"
+   "unit_vtable",
+   "GC_MaterialManager_table.o"
   ],
   [
    "resize__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__FUi7matrix4",
@@ -79951,7 +79990,8 @@
   [
    "_vt.17CPS2ShadowManager",
    "__vt__17CPS2ShadowManager",
-   "own_vtable"
+   "unit_vtable",
+   "GC_ShadowManager_table.o"
   ],
   [
    "sym_x_bitmap_SetupBitmap",
@@ -80706,7 +80746,8 @@
   [
    "_vt.10CGenerator",
    "__vt__10CGenerator",
-   "own_vtable"
+   "unit_vtable",
+   "Generator_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -81186,7 +81227,8 @@
   [
    "_vt.18CPlayerLineMonitor",
    "__vt__18CPlayerLineMonitor",
-   "own_vtable"
+   "unit_vtable",
+   "PlayerLineMonitor_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -81667,7 +81709,8 @@
   [
    "_vt.23CPlayerProximityMonitor",
    "__vt__23CPlayerProximityMonitor",
-   "own_vtable"
+   "unit_vtable",
+   "PlayerProximityMonitor_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -82091,7 +82134,8 @@
   [
    "_vt.9CWindShip",
    "__vt__9CWindShip",
-   "own_vtable"
+   "unit_vtable",
+   "WindShip_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -82566,12 +82610,14 @@
   [
    "_vt.17CDialogBackground",
    "__vt__17CDialogBackground",
-   "own_vtable"
+   "unit_vtable",
+   "DialogBackground_table.o"
   ],
   [
    "_vt.6CWings",
    "__vt__6CWings",
-   "own_vtable"
+   "unit_vtable",
+   "DialogBackground_table.o"
   ],
   [
    "dynamic_cast_info__C17CDialogBackground",
@@ -88681,17 +88727,20 @@
   [
    "_vt.10CAutoAdmin",
    "__vt__10CAutoAdmin",
-   "own_vtable"
+   "unit_vtable",
+   "CinemaDarby_table.o"
   ],
   [
    "_vt.12CCinemaDarby",
    "__vt__12CCinemaDarby",
-   "own_vtable"
+   "unit_vtable",
+   "CinemaDarby_table.o"
   ],
   [
    "_vt.13CSynchronized",
    "__vt__13CSynchronized",
-   "own_vtable"
+   "unit_vtable",
+   "CinemaDarby_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -89126,7 +89175,8 @@
   [
    "_vt.8CTracker",
    "__vt__8CTracker",
-   "own_vtable"
+   "unit_vtable",
+   "Tracker_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -89577,12 +89627,14 @@
   [
    "_vt.11CAttachment",
    "__vt__11CAttachment",
-   "own_vtable"
+   "unit_vtable",
+   "Attachment_table.o"
   ],
   [
    "_vt.18CCreatureRespawner",
    "__vt__18CCreatureRespawner",
-   "own_vtable"
+   "unit_vtable",
+   "Attachment_table.o"
   ],
   [
    "dynamic_cast_info__C6CActor",
@@ -89929,7 +89981,8 @@
   [
    "_vt.16CDynamicMeshBase",
    "__vt__16CDynamicMeshBase",
-   "own_vtable"
+   "unit_vtable",
+   "DynamicMeshBase_table.o"
   ],
   [
    "HasGeometry__C5CMesh",

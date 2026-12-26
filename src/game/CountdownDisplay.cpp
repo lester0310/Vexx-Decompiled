@@ -26,6 +26,9 @@ struct CFonts {
     int unknown0;
     CFont** m_fonts;         // 4
 };
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CCountdownList* CCountdownDisplay::m_AllCountdowns __attribute__((aligned(8))) = 0;
+
 class CGame {
 public:
     int ScreenWidth() const;

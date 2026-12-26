@@ -1995,6 +1995,275 @@ game/Whisper.cpp:
 	.data       start:0x802A7E10 end:0x802A7E20
 	.bss        start:0x8031ECC4 end:0x8031ECCC
 
+game/YabuGuard.cpp:
+	.text       start:0x801E3218 end:0x801E41A0
+	.rodata     start:0x80286638 end:0x80286804
+	.bss        start:0x8031ECCC end:0x8031ECDC
+
+game/Attachment.cpp:
+	.text       start:0x801E41A0 end:0x801E4518
+	.rodata     start:0x80286804 end:0x80286940
+
+game/Generator.cpp:
+	.text       start:0x801E4518 end:0x801E4DC8
+	.rodata     start:0x80286940 end:0x80286B48
+
+game/PlayerLineMonitor.cpp:
+	.text       start:0x801E4DC8 end:0x801E5550
+	.rodata     start:0x80286B48 end:0x80286C68
+	.bss        start:0x8031ECE0 end:0x8031ECE8
+
+game/PlayerProximityMonitor.cpp:
+	.text       start:0x801E5550 end:0x801E5B20
+	.rodata     start:0x80286C68 end:0x80286F48
+	.bss        start:0x8031ECE8 end:0x8031ECF0
+
+game/CinemaDarby.cpp:
+	.text       start:0x801E5B20 end:0x801E610C
+	.rodata     start:0x80286F48 end:0x80287028
+
+game/Tracker.cpp:
+	.text       start:0x801E610C end:0x801E65D8
+	.rodata     start:0x8028709C end:0x802870F4
+
+game/WindShip.cpp:
+	.text       start:0x801E65D8 end:0x801E6718
+	.rodata     start:0x802870F4 end:0x80287194
+	.bss        start:0x8031ECF0 end:0x8031ECF4
+
+game/DialogBackground.cpp:
+	.text       start:0x801E6718 end:0x801E6E58
+	.rodata     start:0x80287290 end:0x80287298
+	.data       start:0x802A7E20 end:0x802A7E28
+
+game/CountdownDisplay.cpp:
+	.text       start:0x801E6E58 end:0x801E86D4
+	.rodata     start:0x80287298 end:0x802874B8
+	.data       start:0x802A7E28 end:0x802A7E30
+
+game/WallClimber.cpp:
+	.text       start:0x801E86D4 end:0x801E9718
+	.rodata     start:0x802874B8 end:0x802875B0
+
+game/ClimberProbe.cpp:
+	.text       start:0x801E9718 end:0x801EB928
+	.rodata     start:0x802875B0 end:0x8028768C
+	.bss        start:0x8031ED00 end:0x8031ED08
+
+game/MascotInventory.cpp:
+	.text       start:0x801EB928 end:0x801EB9D8
+
+game/PlayerClimb.cpp:
+	.text       start:0x801EB9D8 end:0x801EF838
+	.rodata     start:0x8028768C end:0x80287928
+	.bss        start:0x8031ED08 end:0x8031ED10
+
+game/FallAwayGameAI.cpp:
+	.text       start:0x801EF838 end:0x801F0538
+	.rodata     start:0x80287928 end:0x80287A04
+	.bss        start:0x8031ED10 end:0x8031ED1C
+
+game/JinxedMiniGameAI.cpp:
+	.text       start:0x801F0538 end:0x801F08D8
+	.rodata     start:0x80287A04 end:0x80287AAC
+	.bss        start:0x8031ED1C end:0x8031ED24
+
+game/RingsGameAI.cpp:
+	.text       start:0x801F08D8 end:0x801F10D4
+	.rodata     start:0x80287AAC end:0x80287B88
+	.bss        start:0x8031ED24 end:0x8031ED34
+
+game/MotionBlurFullscreenEffectPS2.cpp:
+	.text       start:0x801F10D4 end:0x801F1A6C
+	.rodata     start:0x80287B88 end:0x80287C78
+
+game/PrismEdgedBlurFullscreenEffectPS2.cpp:
+	.text       start:0x801F1A6C end:0x801F259C
+	.rodata     start:0x80287C78 end:0x80287D98
+	.data       start:0x802A7E30 end:0x802A7E38
+	.bss        start:0x8031ED34 end:0x8031ED54
+
+game/RadialBlurFullscreenEffectPS2.cpp:
+	.text       start:0x801F259C end:0x801F3208
+	.rodata     start:0x80287D98 end:0x80287EA8
+
+game/shimmer_effect_draw.cpp:
+	.text       start:0x801F3208 end:0x801F4284
+
+game/shimmer_effect.cpp:
+	.text       start:0x801F4284 end:0x801F43CC
+
+game/snapshot_filter_reset.cpp:
+	.text       start:0x801F43CC end:0x801F43F8
+
+game/SnapshotEffectPS2.cpp:
+	.text       start:0x801F43F8 end:0x801F47A8
+	.rodata     start:0x80287FB8 end:0x802880F8
+
+game/suck_hole_effect.cpp:
+	.text       start:0x801F47A8 end:0x801F4860
+
+game/water_warp.cpp:
+	.text       start:0x801F4860 end:0x801F5930
+	.rodata     start:0x802880F8 end:0x802881F0
+	.data       start:0x802A7E38 end:0x802A7E40
+
+game/frame_store.cpp:
+	.text       start:0x801F5930 end:0x801F6E0C
+	.rodata     start:0x802881F0 end:0x80288514
+	.data       start:0x802A7E40 end:0x802A7E48
+
+game/portal_renderer.cpp:
+	.text       start:0x801F6E0C end:0x801F787C
+	.rodata     start:0x80288514 end:0x80288670
+
+game/MeshLoader.cpp:
+	.text       start:0x801F787C end:0x801F7DBC
+	.rodata     start:0x80288670 end:0x8028874C
+	.data       start:0x802A7E48 end:0x802A7E50
+
+game/quad_renderer.cpp:
+	.text       start:0x801F7DBC end:0x801F856C
+	.rodata     start:0x8028874C end:0x80288800
+	.data       start:0x802A7E50 end:0x802A7E60
+	.bss        start:0x8031ED54 end:0x8031ED6C
+
+game/static_mesh_resource.cpp:
+	.text       start:0x801F856C end:0x801FA9A0
+	.rodata     start:0x80288800 end:0x80288A18
+	.bss        start:0x8031ED6C end:0x8031ED70
+
+game/SwooshRender.cpp:
+	.text       start:0x801FA9A0 end:0x801FB080
+	.rodata     start:0x80288A18 end:0x80288AA0
+	.bss        start:0x8031ED70 end:0x8031ED74
+
+game/WaterMeshResource.cpp:
+	.text       start:0x801FB080 end:0x801FC040
+	.rodata     start:0x80288AA0 end:0x80288BA0
+
+game/platform_messages.cpp:
+	.text       start:0x801FC040 end:0x801FC1FC
+	.rodata     start:0x80288BA0 end:0x80288C08
+
+game/render_stage.cpp:
+	.text       start:0x801FC1FC end:0x801FEF00
+	.rodata     start:0x80288C08 end:0x80288CE0
+	.data       start:0x802A7E60 end:0x802A7F88
+
+game/GC_MaterialManager.cpp:
+	.text       start:0x801FEF00 end:0x80200C80
+	.rodata     start:0x80288CE0 end:0x80288E30
+
+game/GC_ShadowManager.cpp:
+	.text       start:0x80200C80 end:0x80201EE8
+	.rodata     start:0x80288E30 end:0x80288F54
+
+game/System.cpp:
+	.text       start:0x80201EE8 end:0x802020CC
+	.rodata     start:0x80288F54 end:0x80288FF0
+
+game/DynamicMesh.cpp:
+	.text       start:0x802020CC end:0x80204170
+	.rodata     start:0x80288FF0 end:0x802891E0
+	.data       start:0x802A7F90 end:0x802A7FA0
+
+game/ps2_fog_manager.cpp:
+	.text       start:0x80204170 end:0x802046AC
+	.rodata     start:0x802891E0 end:0x80289250
+
+game/MorphTargets.cpp:
+	.text       start:0x802046AC end:0x8020492C
+	.rodata     start:0x80289250 end:0x80289300
+
+game/ps2_alpha_manager.cpp:
+	.text       start:0x8020492C end:0x80204DF8
+	.rodata     start:0x80289300 end:0x80289378
+
+game/ps2_streaming_video.cpp:
+	.text       start:0x80204DF8 end:0x802059C8
+	.rodata     start:0x80289378 end:0x80289698
+	.data       start:0x802A7FA0 end:0x802A7FD8
+	.bss        start:0x8031FE0C end:0x8031FE28 align:4 common
+
+game/thp_player.cpp:
+	.text       start:0x802059C8 end:0x80207100
+	.rodata     start:0x80289698 end:0x802896B8
+	.data       start:0x802A7FD8 end:0x802A80F0
+	.bss        start:0x8031ED80 end:0x8031F480
+
+game/thp_draw.cpp:
+	.text       start:0x80207100 end:0x80207978
+	.rodata     start:0x802896B8 end:0x802896E0
+
+game/MemoryBucket.cpp:
+	.text       start:0x80207978 end:0x8020860C
+	.rodata     start:0x802896E0 end:0x80289AF8
+	.bss        start:0x8031F480 end:0x8031F484
+
+game/Blending.cpp:
+	.text       start:0x8020860C end:0x80208A08
+
+game/Backdrop.cpp:
+	.text       start:0x80208A08 end:0x80208C54
+	.rodata     start:0x80289CCC end:0x80289CD4
+
+game/HUD.cpp:
+	.text       start:0x80208C54 end:0x80209018
+	.rodata     start:0x80289CD4 end:0x80289D80
+
+game/DynamicMeshBase.cpp:
+	.text       start:0x80209018 end:0x8020C94C
+	.rodata     start:0x80289D80 end:0x80289F38
+
+game/SimpleAnimations.cpp:
+	.text       start:0x8020C94C end:0x8020D2E4
+	.rodata     start:0x80289F38 end:0x80289FF4
+	.bss        start:0x8031F484 end:0x8031F494
+
+game/StaticMeshBase.cpp:
+	.text       start:0x8020D2E4 end:0x8020D48C
+	.rodata     start:0x80289FF4 end:0x8028A090
+
+game/WaterMeshBaseResource.cpp:
+	.text       start:0x8020D48C end:0x8020EA20
+	.rodata     start:0x8028A090 end:0x8028A578
+	.bss        start:0x8031F494 end:0x8031F4A4
+
+game/InterestManager.cpp:
+	.text       start:0x8020EA20 end:0x8020F0EC
+	.rodata     start:0x8028A578 end:0x8028A638
+
+game/FreeFollowCameraBehavior.cpp:
+	.text       start:0x8020F0EC end:0x80215604
+	.rodata     start:0x8028A638 end:0x8028AA08
+
+game/TerrainAvoidanceCone.cpp:
+	.text       start:0x80215604 end:0x8021657C
+	.rodata     start:0x8028AA08 end:0x8028AAE0
+
+game/SpaceProbe.cpp:
+	.text       start:0x8021657C end:0x80216ABC
+	.rodata     start:0x8028AAE0 end:0x8028AB84
+
+game/ShadowLight.cpp:
+	.text       start:0x80216ABC end:0x80216AD0
+	.rodata     start:0x8028AB84 end:0x8028ABF8
+
+game/ShadowManager.cpp:
+	.text       start:0x80216AD0 end:0x802187F4
+	.rodata     start:0x8028ABF8 end:0x8028AD58
+
+game/ShimmerEffect.cpp:
+	.text       start:0x802187F4 end:0x80218AA0
+	.rodata     start:0x8028AD58 end:0x8028AE04
+	.data       start:0x802A8100 end:0x802A8108
+
+game/SnapshotEffect.cpp:
+	.text       start:0x80218AA0 end:0x80218D2C
+	.rodata     start:0x8028AE04 end:0x8028AEAC
+	.data       start:0x802A8108 end:0x802A8110
+
 game/Game_table.cpp:
 	.data       start:0x802A8190 end:0x802A8340
 
@@ -2511,300 +2780,118 @@ game/Whisper_Whisper_table.cpp:
 game/Whisper_Ghost_table.cpp:
 	.data       start:0x802CD588 end:0x802CDC48
 
-game/YabuGuard.cpp:
-	.text       start:0x801E3218 end:0x801E41A0
-	.rodata     start:0x80286638 end:0x80286804
+game/YabuGuard_table.cpp:
 	.data       start:0x802CDC48 end:0x802CE2F0
-	.bss        start:0x8031ECCC end:0x8031ECDC
 
-game/Attachment.cpp:
-	.text       start:0x801E41A0 end:0x801E4518
-	.rodata     start:0x80286804 end:0x80286940
+game/Attachment_table.cpp:
 	.data       start:0x802CE2F0 end:0x802CE920
 
-game/Generator.cpp:
-	.text       start:0x801E4518 end:0x801E4DC8
-	.rodata     start:0x80286940 end:0x80286B48
+game/Generator_table.cpp:
 	.data       start:0x802CE920 end:0x802CEC38
 
-game/PlayerLineMonitor.cpp:
-	.text       start:0x801E4DC8 end:0x801E5550
-	.rodata     start:0x80286B48 end:0x80286C68
+game/PlayerLineMonitor_table.cpp:
 	.data       start:0x802CEC38 end:0x802CEF50
-	.bss        start:0x8031ECE0 end:0x8031ECE8
 
-game/PlayerProximityMonitor.cpp:
-	.text       start:0x801E5550 end:0x801E5B20
-	.rodata     start:0x80286C68 end:0x80286F48
+game/PlayerProximityMonitor_table.cpp:
 	.data       start:0x802CEF50 end:0x802CF268
-	.bss        start:0x8031ECE8 end:0x8031ECF0
 
-game/CinemaDarby.cpp:
-	.text       start:0x801E5B20 end:0x801E610C
-	.rodata     start:0x80286F48 end:0x80287028
+game/CinemaDarby_table.cpp:
 	.data       start:0x802CF268 end:0x802CFBB0
 
-game/Tracker.cpp:
-	.text       start:0x801E610C end:0x801E65D8
-	.rodata     start:0x8028709C end:0x802870F4
+game/Tracker_table.cpp:
 	.data       start:0x802CFBB0 end:0x802CFEC8
 
-game/WindShip.cpp:
-	.text       start:0x801E65D8 end:0x801E6718
-	.rodata     start:0x802870F4 end:0x80287194
+game/WindShip_table.cpp:
 	.data       start:0x802CFEC8 end:0x802D01E0
-	.bss        start:0x8031ECF0 end:0x8031ECF4
 
-game/DialogBackground.cpp:
-	.text       start:0x801E6718 end:0x801E6E58
-	.rodata     start:0x80287290 end:0x80287298
+game/DialogBackground_table.cpp:
 	.data       start:0x802D01E0 end:0x802D0810
 
-game/CountdownDisplay.cpp:
-	.text       start:0x801E6E58 end:0x801E86D4
-	.rodata     start:0x80287298 end:0x802874B8
+game/CountdownDisplay_table.cpp:
 	.data       start:0x802D0810 end:0x802D0B28
 
-game/WallClimber.cpp:
-	.text       start:0x801E86D4 end:0x801E9718
-	.rodata     start:0x802874B8 end:0x802875B0
-
-game/ClimberProbe.cpp:
-	.text       start:0x801E9718 end:0x801EB928
-	.rodata     start:0x802875B0 end:0x8028768C
-	.bss        start:0x8031ED00 end:0x8031ED08
-
-game/MascotInventory.cpp:
-	.text       start:0x801EB928 end:0x801EB9D8
+game/MascotInventory_table.cpp:
 	.data       start:0x802D0B28 end:0x802D0B50
 
-game/PlayerClimb.cpp:
-	.text       start:0x801EB9D8 end:0x801EF838
-	.rodata     start:0x8028768C end:0x80287928
-	.bss        start:0x8031ED08 end:0x8031ED10
-
-game/FallAwayGameAI.cpp:
-	.text       start:0x801EF838 end:0x801F0538
-	.rodata     start:0x80287928 end:0x80287A04
+game/FallAwayGameAI_table.cpp:
 	.data       start:0x802D0B50 end:0x802D0EC0
-	.bss        start:0x8031ED10 end:0x8031ED1C
 
-game/JinxedMiniGameAI.cpp:
-	.text       start:0x801F0538 end:0x801F08D8
-	.rodata     start:0x80287A04 end:0x80287AAC
+game/JinxedMiniGameAI_table.cpp:
 	.data       start:0x802D0EC0 end:0x802D1230
-	.bss        start:0x8031ED1C end:0x8031ED24
 
-game/RingsGameAI.cpp:
-	.text       start:0x801F08D8 end:0x801F10D4
-	.rodata     start:0x80287AAC end:0x80287B88
+game/RingsGameAI_table.cpp:
 	.data       start:0x802D1230 end:0x802D15E8
-	.bss        start:0x8031ED24 end:0x8031ED34
 
-game/MotionBlurFullscreenEffectPS2.cpp:
-	.text       start:0x801F10D4 end:0x801F1A6C
-	.rodata     start:0x80287B88 end:0x80287C78
+game/MotionBlurFullscreenEffectPS2_table.cpp:
 	.data       start:0x802D15E8 end:0x802D1638
 
-game/PrismEdgedBlurFullscreenEffectPS2.cpp:
-	.text       start:0x801F1A6C end:0x801F259C
-	.rodata     start:0x80287C78 end:0x80287D98
+game/PrismEdgedBlurFullscreenEffectPS2_table.cpp:
 	.data       start:0x802D1638 end:0x802D1688
-	.bss        start:0x8031ED34 end:0x8031ED54
 
-game/RadialBlurFullscreenEffectPS2.cpp:
-	.text       start:0x801F259C end:0x801F3208
-	.rodata     start:0x80287D98 end:0x80287EA8
+game/RadialBlurFullscreenEffectPS2_table.cpp:
 	.data       start:0x802D1688 end:0x802D16D8
 
-game/shimmer_effect_draw.cpp:
-	.text       start:0x801F3208 end:0x801F4284
-
-game/shimmer_effect.cpp:
-	.text       start:0x801F4284 end:0x801F43CC
-
-game/snapshot_filter_reset.cpp:
-	.text       start:0x801F43CC end:0x801F43F8
-
-game/SnapshotEffectPS2.cpp:
-	.text       start:0x801F43F8 end:0x801F47A8
-	.rodata     start:0x80287FB8 end:0x802880F8
+game/SnapshotEffectPS2_table.cpp:
 	.data       start:0x802D1710 end:0x802D1790
 
-game/suck_hole_effect.cpp:
-	.text       start:0x801F47A8 end:0x801F4860
+game/suck_hole_effect_table.cpp:
 	.data       start:0x802D1790 end:0x802D17E0
 
-game/water_warp.cpp:
-	.text       start:0x801F4860 end:0x801F5930
-	.rodata     start:0x802880F8 end:0x802881F0
+game/water_warp_table.cpp:
 	.data       start:0x802D17E0 end:0x802D1830
 
-game/frame_store.cpp:
-	.text       start:0x801F5930 end:0x801F6E0C
-	.rodata     start:0x802881F0 end:0x80288514
-
-game/portal_renderer.cpp:
-	.text       start:0x801F6E0C end:0x801F787C
-	.rodata     start:0x80288514 end:0x80288670
+game/portal_renderer_table.cpp:
 	.data       start:0x802D1830 end:0x802D1BD0
 
-game/MeshLoader.cpp:
-	.text       start:0x801F787C end:0x801F7DBC
-	.rodata     start:0x80288670 end:0x8028874C
-
-game/quad_renderer.cpp:
-	.text       start:0x801F7DBC end:0x801F856C
-	.rodata     start:0x8028874C end:0x80288800
-	.bss        start:0x8031ED54 end:0x8031ED6C
-
-game/static_mesh_resource.cpp:
-	.text       start:0x801F856C end:0x801FA9A0
-	.rodata     start:0x80288800 end:0x80288A18
+game/static_mesh_resource_table.cpp:
 	.data       start:0x802D1BD0 end:0x802D1D80
-	.bss        start:0x8031ED6C end:0x8031ED70
 
-game/SwooshRender.cpp:
-	.text       start:0x801FA9A0 end:0x801FB080
-	.rodata     start:0x80288A18 end:0x80288AA0
-	.bss        start:0x8031ED70 end:0x8031ED74
-
-game/WaterMeshResource.cpp:
-	.text       start:0x801FB080 end:0x801FC040
-	.rodata     start:0x80288AA0 end:0x80288BA0
+game/WaterMeshResource_table.cpp:
 	.data       start:0x802D1D80 end:0x802D1FC0
 
-game/platform_messages.cpp:
-	.text       start:0x801FC040 end:0x801FC1FC
-	.rodata     start:0x80288BA0 end:0x80288C08
-
-game/render_stage.cpp:
-	.text       start:0x801FC1FC end:0x801FEF00
-	.rodata     start:0x80288C08 end:0x80288CE0
-
-game/GC_MaterialManager.cpp:
-	.text       start:0x801FEF00 end:0x80200C80
-	.rodata     start:0x80288CE0 end:0x80288E30
+game/GC_MaterialManager_table.cpp:
 	.data       start:0x802D1FC0 end:0x802D2108
 
-game/GC_ShadowManager.cpp:
-	.text       start:0x80200C80 end:0x80201EE8
-	.rodata     start:0x80288E30 end:0x80288F54
+game/GC_ShadowManager_table.cpp:
 	.data       start:0x802D2108 end:0x802D2178
 
-game/System.cpp:
-	.text       start:0x80201EE8 end:0x802020CC
-	.rodata     start:0x80288F54 end:0x80288FF0
-
-game/DynamicMesh.cpp:
-	.text       start:0x802020CC end:0x80204170
-	.rodata     start:0x80288FF0 end:0x802891E0
+game/DynamicMesh_table.cpp:
 	.data       start:0x802D2178 end:0x802D2320
 
-game/ps2_fog_manager.cpp:
-	.text       start:0x80204170 end:0x802046AC
-	.rodata     start:0x802891E0 end:0x80289250
+game/ps2_fog_manager_table.cpp:
 	.data       start:0x802D2340 end:0x802D23A0
 
-game/MorphTargets.cpp:
-	.text       start:0x802046AC end:0x8020492C
-	.rodata     start:0x80289250 end:0x80289300
+game/MorphTargets_table.cpp:
 	.data       start:0x802D23A0 end:0x802D23C0
 
-game/ps2_alpha_manager.cpp:
-	.text       start:0x8020492C end:0x80204DF8
-	.rodata     start:0x80289300 end:0x80289378
+game/ps2_alpha_manager_table.cpp:
 	.data       start:0x802D23C0 end:0x802D23E0
 
-game/ps2_streaming_video.cpp:
-	.text       start:0x80204DF8 end:0x802059C8
-	.rodata     start:0x80289378 end:0x80289698
+game/ps2_streaming_video_table.cpp:
 	.data       start:0x802D23E0 end:0x802D2448
-	.bss        start:0x8031FE0C end:0x8031FE28 align:4 common
 
-game/thp_player.cpp:
-	.text       start:0x802059C8 end:0x80207100
-	.rodata     start:0x80289698 end:0x802896B8
-	.bss        start:0x8031ED80 end:0x8031F480
-
-game/thp_draw.cpp:
-	.text       start:0x80207100 end:0x80207978
-	.rodata     start:0x802896B8 end:0x802896E0
-
-game/MemoryBucket.cpp:
-	.text       start:0x80207978 end:0x8020860C
-	.rodata     start:0x802896E0 end:0x80289AF8
-	.bss        start:0x8031F480 end:0x8031F484
-
-game/Blending.cpp:
-	.text       start:0x8020860C end:0x80208A08
-
-game/Backdrop.cpp:
-	.text       start:0x80208A08 end:0x80208C54
-	.rodata     start:0x80289CCC end:0x80289CD4
+game/Backdrop_table.cpp:
 	.data       start:0x802D2448 end:0x802D2768
 
-game/HUD.cpp:
-	.text       start:0x80208C54 end:0x80209018
-	.rodata     start:0x80289CD4 end:0x80289D80
+game/HUD_table.cpp:
 	.data       start:0x802D2768 end:0x802D2A80
 
-game/DynamicMeshBase.cpp:
-	.text       start:0x80209018 end:0x8020C94C
-	.rodata     start:0x80289D80 end:0x80289F38
+game/DynamicMeshBase_table.cpp:
 	.data       start:0x802D2A80 end:0x802D2C08
 
-game/SimpleAnimations.cpp:
-	.text       start:0x8020C94C end:0x8020D2E4
-	.rodata     start:0x80289F38 end:0x80289FF4
-	.bss        start:0x8031F484 end:0x8031F494
-
-game/StaticMeshBase.cpp:
-	.text       start:0x8020D2E4 end:0x8020D48C
-	.rodata     start:0x80289FF4 end:0x8028A090
-
-game/WaterMeshBaseResource.cpp:
-	.text       start:0x8020D48C end:0x8020EA20
-	.rodata     start:0x8028A090 end:0x8028A578
+game/WaterMeshBaseResource_table.cpp:
 	.data       start:0x802D2D90 end:0x802D2FD0
-	.bss        start:0x8031F494 end:0x8031F4A4
 
 game/FreeFollowCameraBehavior_table.cpp:
 	.data       start:0x802D2FD0 end:0x802D3318
 
-game/InterestManager.cpp:
-	.text       start:0x8020EA20 end:0x8020F0EC
-	.rodata     start:0x8028A578 end:0x8028A638
-
-game/FreeFollowCameraBehavior.cpp:
-	.text       start:0x8020F0EC end:0x80215604
-	.rodata     start:0x8028A638 end:0x8028AA08
-
-game/TerrainAvoidanceCone.cpp:
-	.text       start:0x80215604 end:0x8021657C
-	.rodata     start:0x8028AA08 end:0x8028AAE0
-
-game/SpaceProbe.cpp:
-	.text       start:0x8021657C end:0x80216ABC
-	.rodata     start:0x8028AAE0 end:0x8028AB84
-
-game/ShadowLight.cpp:
-	.text       start:0x80216ABC end:0x80216AD0
-	.rodata     start:0x8028AB84 end:0x8028ABF8
-
-game/ShadowManager.cpp:
-	.text       start:0x80216AD0 end:0x802187F4
-	.rodata     start:0x8028ABF8 end:0x8028AD58
+game/ShadowManager_table.cpp:
 	.data       start:0x802D3318 end:0x802D3388
 
-game/ShimmerEffect.cpp:
-	.text       start:0x802187F4 end:0x80218AA0
-	.rodata     start:0x8028AD58 end:0x8028AE04
+game/ShimmerEffect_table.cpp:
 	.data       start:0x802D3388 end:0x802D33C0
 
-game/SnapshotEffect.cpp:
-	.text       start:0x80218AA0 end:0x80218D2C
-	.rodata     start:0x8028AE04 end:0x8028AEAC
+game/SnapshotEffect_table.cpp:
 	.data       start:0x802D33C0 end:0x802D3438
 
 game/CollisionTestTask.cpp:

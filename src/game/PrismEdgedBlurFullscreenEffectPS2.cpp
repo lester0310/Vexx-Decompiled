@@ -9,6 +9,10 @@ typedef EffectUser EffectFilter;
 typedef ScreenBitmap EffectBitmap;
 #include "game/fullscreen_effect_classes.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+float lbl_802A7E30 __attribute__((aligned(8))) = 0.95f;  // strength of the edge blur
+int lbl_802A7E34 = 0;            // whether the camera moved
+
 class CPrismEdgedBlurFullscreenEffectPS2 : public CPrismEdgedBlurFullscreenEffect {
 public:
     CPrismEdgedBlurFullscreenEffectPS2();
