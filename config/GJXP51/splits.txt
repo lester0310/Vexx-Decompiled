@@ -1234,11 +1234,9 @@ game/splitting_planes.cpp:
 game/actor_time_events.cpp:
 	.text       start:0x800FD218 end:0x800FD594
 
-game/animation_cache_lookup.cpp:
-	.text       start:0x800FD594 end:0x800FDA48
-
-game/uncompressed_animation_cache.cpp:
-	.text       start:0x800FDA48 end:0x800FDF70
+game/UncompressedAnimation.cpp:
+	.text       start:0x800FD594 end:0x800FDF70
+	.rodata     start:0x8026B174 end:0x8026B1BC
 
 game/CActorAssociates.cpp:
 	.text       start:0x800FDF70 end:0x800FDFD4
@@ -1480,11 +1478,9 @@ game/actor_tree.cpp:
 game/hot_points.cpp:
 	.text       start:0x80127114 end:0x8012757C
 
-game/material_changes.cpp:
-	.text       start:0x8012757C end:0x801275B8
-
-game/material_list.cpp:
-	.text       start:0x801275B8 end:0x80127848
+game/Materials.cpp:
+	.text       start:0x8012757C end:0x80127848
+	.rodata     start:0x8026F080 end:0x8026F108
 
 game/performance.cpp:
 	.text       start:0x80127848 end:0x80129BD0
@@ -1783,17 +1779,9 @@ game/allocator_terminate.cpp:
 game/hud_glyph_render.cpp:
 	.text       start:0x80159BB4 end:0x80159BE0
 
-game/hud_string_draw.cpp:
-	.text       start:0x80159BE0 end:0x80159CFC
-
-game/hud_fade_alpha.cpp:
-	.text       start:0x80159CFC end:0x80159D08
-
-game/hud_screen_bounds.cpp:
-	.text       start:0x80159D08 end:0x80159D60
-
-game/astani_font_metrics.cpp:
-	.text       start:0x80159D60 end:0x80159E28
+game/VexxDeity.cpp:
+	.text       start:0x80159BE0 end:0x80159E28
+	.rodata     start:0x80274F1C end:0x80274FD8
 
 game/astani_decode_char.cpp:
 	.text       start:0x80159E28 end:0x80159F24
@@ -2011,19 +1999,9 @@ game/fn_8015d624.cpp:
 game/fn_8015d644.cpp:
 	.text       start:0x8015D644 end:0x8015D670
 
-game/fn_8015d670.cpp:
-	.text       start:0x8015D670 end:0x8015D888
-	.rodata     start:0x80275648 end:0x80275670
-
-game/fn_8015d888.cpp:
-	.text       start:0x8015D888 end:0x8015DD20
-	.rodata     start:0x80275670 end:0x802756F8
-
-game/fn_8015dd20.cpp:
-	.text       start:0x8015DD20 end:0x8015DDC8
-
-game/fn_8015ddc8.cpp:
-	.text       start:0x8015DDC8 end:0x8015DDF8
+game/LoadingScreen.cpp:
+	.text       start:0x8015D670 end:0x8015DDF8
+	.rodata     start:0x802755D8 end:0x80275720
 
 game/fn_8015ddf8.cpp:
 	.text       start:0x8015DDF8 end:0x8015DFD4
@@ -4864,34 +4842,13 @@ game/fn_801aa670.cpp:
 game/fn_801aa6b4.cpp:
 	.text       start:0x801AA6B4 end:0x801AA6D8
 
-game/cskycolorsphere_setup.cpp:
-	.text       start:0x801AA6D8 end:0x801AA780
-	.rodata     start:0x80280AA8 end:0x80280AAC
+game/SkyColorSphere.cpp:
+	.text       start:0x801AA6D8 end:0x801AAA58
+	.rodata     start:0x80280A38 end:0x80280B50
 
-game/fn_801aa780.cpp:
-	.text       start:0x801AA780 end:0x801AA9A8
-	.rodata     start:0x80280B10 end:0x80280B20
-
-game/fn_801aa9a8.cpp:
-	.text       start:0x801AA9A8 end:0x801AA9F0
-
-game/fn_801aa9f0.cpp:
-	.text       start:0x801AA9F0 end:0x801AAA34
-
-game/fn_801aaa34.cpp:
-	.text       start:0x801AAA34 end:0x801AAA58
-
-game/fn_801aaa58.cpp:
-	.text       start:0x801AAA58 end:0x801AAAA0
-
-game/fn_801aaaa0.cpp:
-	.text       start:0x801AAAA0 end:0x801AAAE4
-
-game/fn_801aaae4.cpp:
-	.text       start:0x801AAAE4 end:0x801AAB2C
-
-game/fn_801aab2c.cpp:
-	.text       start:0x801AAB2C end:0x801AAB50
+game/StarField.cpp:
+	.text       start:0x801AAA58 end:0x801AAB50
+	.rodata     start:0x80280B50 end:0x80280BE8
 
 game/csun_setup.cpp:
 	.text       start:0x801AAB50 end:0x801AAC70

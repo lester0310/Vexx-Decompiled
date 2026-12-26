@@ -103,7 +103,7 @@ Mesh.cpp	read	0x233e30	0x800fade0	0x800fbda0	1	66	done	1 needs	Mesh.cpp
 Morph.cpp	PS2	0x2369b0	0x800fbda0	0x800fcd38	5	15	join	3 either, 2 needs	morph_targets.cpp morph_stream.cpp morph_decode.cpp morph_evaluate.cpp animation_frame_blocks.cpp
 SplittingPlanes.cpp	class	0x238a40	0x800fcd38	0x800fd218	1	4	rename	1 either	splitting_planes.cpp
 TimeEvents.cpp	class	0x2391a0	0x800fd218	0x800fd594	1	8	rename	1 needs	actor_time_events.cpp
-UncompressedAnimation.cpp	class	0x239520	0x800fd594	0x800fdf70	2	11	join	2 either	animation_cache_lookup.cpp uncompressed_animation_cache.cpp
+UncompressedAnimation.cpp	class	0x239520	0x800fd594	0x800fdf70	1	11	done	1 either	UncompressedAnimation.cpp
 ActorChannelConnections.cpp	class	0x23b3a0	0x800fe04c	0x800fe158	1	2	rename	1 either	actor_channel_connections.cpp
 ActorDrawInfo.cpp	class	0x23b580	0x800fe158	0x800fe340	1	8	rename	1 either	actor_draw_info_part.cpp
 ActorHealth.cpp	class	0x23bc80	0x800fe340	0x800fe3f4	1	3	rename	1 either	actor_health.cpp
@@ -136,7 +136,7 @@ Rendering.cpp	class	0x275330	0x80124704	0x80125b3c	1	8	rename	1 needs	debug_line
 Fog.cpp	class	0x275ee0	0x80125b3c	0x8012658c	1	22	rename	1 needs	fog.cpp
 ActorInstanceValues.cpp	class	0x276d50	0x8012658c	0x80126960	1	8	rename	1 needs	actor_instance_values.cpp
 HotPoints.cpp	class	0x297fd0	0x80127114	0x8012757c	1	9	rename	1 needs	hot_points.cpp
-Materials.cpp	read	0x2ba360	0x8012757c	0x80127848	2	6	join	2 needs	material_changes.cpp material_list.cpp
+Materials.cpp	read	0x2ba360	0x8012757c	0x80127848	1	6	done	1 needs	Materials.cpp
 Performance.cpp	PS2	0x2c9250	0x80127848	0x80129bd0	1	21	rename	1 needs	performance.cpp
 AngularPhysics.cpp	class	0x2ccb00	0x80129bd0	0x8012a600	1	7	rename	1 needs	tumbling_physics.cpp
 FloatingPhysics.cpp	class	0x2ce310	0x8012a600	0x8012a6e8	1	3	rename	1 needs	floating_physics.cpp
@@ -168,13 +168,13 @@ JinxedLevel.cpp	PS2	0x144220	0x80156e84	0x801582ec	1	18	rename	1 needs	jinxed_le
 LevelEntryTasks.cpp	class	0x1451a0	0x801582ec	0x80158588	1	7	split first	1 either	level_entry_tasks.cpp
 MascotSavedGame.cpp	PS2	0x145850	0x80158588	0x801591c4	1	22	rename	1 either	mascot_saved_game.cpp
 VexxAllocator.cpp	PS2	0x146870	0x80159658	0x8015971c	1	2	rename	1 either	allocator_factory.cpp
-VexxDeity.cpp	read	0x146fa0	0x80159d08	0x80159e28	2	2	join	2 either	hud_screen_bounds.cpp astani_font_metrics.cpp
+VexxDeity.cpp	read	0x146fa0	0x80159be0	0x80159e28	1	4	done	1 either	VexxDeity.cpp
 AstaniTranslatingText.cpp	class	0x1472d0	0x80159e28	0x8015a148	6	6	join	5 either, 1 refuses	astani_decode_char.cpp astani_text_factory.cpp astani_text_ctor.cpp astani_char_spacing.cpp astani_line_wrap.cpp astani_scroll_offset.cpp
 GameHUD.cpp	PS2	0x1492e0	0x8015a148	0x8015ab44	18	18	join	17 either, 1 needs	astani_glyph_texture.cpp hud_meter_fill.cpp hud_meter_ticks.cpp hud_timer_digits.cpp hud_icon_render.cpp cgamehud_dt.cpp ...
 HealthMeter.cpp	PS2	0x149ed0	0x8015ab70	0x8015c534	13	13	join	8 either, 3 needs, 2 refuses	fn_8015ab70.cpp fn_8015abe8.cpp fn_8015ae28.cpp fn_8015af68.cpp fn_8015b634.cpp fn_8015bc3c.cpp ...
 InventoryCounters.cpp	PS2	0x14b900	0x8015c578	0x8015d0a4	17	17	join	14 either, 2 needs, 1 refuses	fn_8015c578.cpp fn_8015c6a8.cpp fn_8015c890.cpp fn_8015cb8c.cpp fn_8015cd9c.cpp fn_8015cdc4.cpp ...
 LetterBoxBars.cpp	PS2	0x14c5d0	0x8015d128	0x8015d644	8	8	join	7 either, 1 needs	fn_8015d128.cpp fn_8015d264.cpp fn_8015d49c.cpp fn_8015d4c4.cpp fn_8015d4f4.cpp fn_8015d568.cpp ...
-LoadingScreen.cpp	class	0x14cb40	0x8015d670	0x8015ddf8	4	4	join	2 needs, 2 either	fn_8015d670.cpp fn_8015d888.cpp fn_8015dd20.cpp fn_8015ddc8.cpp
+LoadingScreen.cpp	class	0x14cb40	0x8015d670	0x8015ddf8	1	4	done	1 needs	LoadingScreen.cpp
 PowerBar.cpp	PS2	0x14d0d0	0x8015ddf8	0x8015ecd8	6	6	join	3 needs, 2 either, 1 refuses	fn_8015ddf8.cpp fn_8015dfd4.cpp fn_8015e43c.cpp fn_8015e98c.cpp fn_8015ec44.cpp fn_8015ec6c.cpp
 ScreenSlash.cpp	class	0x14d9c0	0x8015ee80	0x8015efa4	6	6	join	6 either	fn_8015ee80.cpp fn_8015eeb8.cpp fn_8015eed8.cpp fn_8015eef8.cpp fn_8015ef18.cpp fn_8015ef48.cpp
 AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	6	6	join	4 either, 1 refuses, 1 needs	fn_8015efa4.cpp fn_8015f0bc.cpp fn_8015f238.cpp fn_8015f254.cpp fn_8015f284.cpp fn_8015f2f0.cpp
@@ -194,8 +194,8 @@ RingsGameReferee.cpp	PS2	0x197ee0	0x8019ef88	0x801a0528	19	19	join	13 either, 6 
 RingPickup.cpp	PS2	0x1973e0	0x801a0528	0x801a0594	2	2	join	2 either	minigame_ring_radius.cpp minigame_ring_active.cpp
 TextIterator.cpp	read	0x19c420	0x801a0998	0x801a0c3c	6	6	join	6 either	text_iterator_step.cpp text_iterator_init.cpp text_iterator_parse.cpp text_iterator_token.cpp text_iterator_setup.cpp text_iterator_ctor.cpp
 formulas (name not known)	none		0x801a330c	0x801aa3c0	1	294	done	1 needs	particle_formula_table.cpp
-SkyColorSphere.cpp	class	0x100620	0x801aa780	0x801aa9a8	1	1	rename	1 needs	fn_801aa780.cpp
-StarField.cpp	class	0x100950	0x801aaaa0	0x801aab2c	2	2	join	2 either	fn_801aaaa0.cpp fn_801aaae4.cpp
+SkyColorSphere.cpp	class	0x100620	0x801aa6d8	0x801aaa58	1	5	done	1 needs	SkyColorSphere.cpp
+StarField.cpp	class	0x100950	0x801aaa58	0x801aab50	1	4	done	1 either	StarField.cpp
 Sun.cpp	class	0x100a10	0x801aac70	0x801ab340	7	7	join	5 either, 2 needs	fn_801aac70.cpp fn_801aaf68.cpp fn_801ab1a0.cpp fn_801ab1e8.cpp fn_801ab22c.cpp fn_801ab274.cpp ...
 JinxedCamera.cpp	PS2	0x101060	0x801ab340	0x801acd80	1	50	done	1 needs	JinxedCamera.cpp
 JinxedCameraParameters.cpp	class	0x103790	0x801acd80	0x801acdbc	1	1	rename	1 either	fn_801acd80.cpp

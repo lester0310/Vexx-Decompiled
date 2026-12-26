@@ -25,7 +25,7 @@ Not decided by this test: `VexxDeity`, `RingPickup`, `StarField`, `RenderOptimiz
 
 ## Joined with it
 
-`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) and `PlainTextFileParser` (two): all exact, no exception.
+`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) `PlainTextFileParser` (two), `StarField` (four), `SkyColorSphere` (five), `VexxDeity` (four), `Materials` (two), `UncompressedAnimation` (two) and `LoadingScreen` (four): all exact, no exception.
 
 The three blur effects, six units with 25 functions: all exact, no exception.
 
@@ -35,3 +35,11 @@ The three blur effects, six units with 25 functions: all exact, no exception.
 "untracked working tree files would be overwritten" and changes nothing. First check that the file on disk equals the committed one
 (`git hash-object` against `git rev-parse main:<path>`), then run the merge once with `git -c core.ignorecase=true merge --ff-only <branch>`.
 18 of the 146 rows with the action `rename` have the same kind of name.
+
+## Rows of the list that the blocks correct
+
+- `RenderOptimizer`: `render_grids` (0x80269AB0) and `render_optimizer` (0x80269BB8) have a block each, so they are two files.
+- `E_SMem`: two blocks without a reader (0x802587C0, 0x80258810) lie before the block of `smem`, so `accum_timer`, `INPUTQ` and `smem` are most likely three files.
+- `RingPickup`: its functions have no block of their own. They lie between functions of `CRingsGameReferee`, and the static initializer `fn_801A05EC` calls `fn_8019FF84` of that
+  class, so the file goes up to 0x801A0618 and has about 25 of our units.
+- A block without a reader is evidence too: it proves that a file stands there (`StarField`, `UncompressedAnimation`).

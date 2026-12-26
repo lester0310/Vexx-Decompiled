@@ -5369,40 +5369,6 @@
    "pop_back__41CInlineList<6CActor,18CActorSiblingLinks>Fv"
   ]
  ],
- "material_list.o": [
-  [
-   "safe_material_list_ctor",
-   "CMaterialList::__ct"
-  ],
-  [
-   "safe_delete_material",
-   "CMaterialManager::DeleteMaterial"
-  ],
-  [
-   "reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi",
-   "reserve__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FUi"
-  ],
-  [
-   "push_back__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ213CMaterialList15CImplementation",
-   "push_back__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>FRCQ213CMaterialList15CImplementation"
-  ],
-  [
-   "__ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_",
-   "__ct__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FRCQ25x_std27allocator<PQ25x_std6string>"
-  ],
-  [
-   "reserve__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FUi",
-   "reserve__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>FUi"
-  ],
-  [
-   "__ct__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ25x_std45allocator_Q213CMaterialList15CImplementation_",
-   "__ct__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>FRCQ25x_std45allocator<Q213CMaterialList15CImplementation>"
-  ],
-  [
-   "__dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv",
-   "__dt__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>Fv"
-  ]
- ],
  "game_language_settings.o": [
   [
    "__static_initialization_and_destruction_0",
@@ -7337,16 +7303,6 @@
   [
    "__dt__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv",
    "__dt__Q213x_std_private225x_tree<11CStringHash,Q25x_std29pair<C11CStringHash,7CEffect>,Q35x_std87map<11CStringHash,7CEffect,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std19allocator<7CEffect>>Fv"
-  ]
- ],
- "cskycolorsphere_setup.o": [
-  [
-   "SetShadowType__5CMeshi",
-   "CMesh::SetShadowType"
-  ],
-  [
-   "Setup__15CSkyColorSphere",
-   "CSkyColorSphere::Setup"
   ]
  ],
  "bosses_cmonsteryabu.o": [
@@ -23458,16 +23414,6 @@
    "front__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator<P13CScreenSprite>>Fv"
   ]
  ],
- "fn_8015dd20.o": [
-  [
-   "pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv",
-   "pop_front__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator<P13CScreenSprite>>Fv"
-  ],
-  [
-   "front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv",
-   "front__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator<P13CScreenSprite>>Fv"
-  ]
- ],
  "player_portal_teleport.o": [
   [
    "reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi",
@@ -37119,6 +37065,64 @@
   [
    "Get__C17CCompiledTextPartR7vector4i",
    "CCompiledTextPart::Get"
+  ]
+ ],
+ "LoadingScreen.o": [
+  [
+   "pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv",
+   "pop_front__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator<P13CScreenSprite>>Fv"
+  ],
+  [
+   "front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv",
+   "front__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator<P13CScreenSprite>>Fv"
+  ],
+  [
+   "empty__CQ25x_stdt4list2ZP13CScreenSpriteZQ25x_std9allocator",
+   "empty__Q25x_std60list<P13CScreenSprite,Q25x_std27allocator>CFv"
+  ]
+ ],
+ "Materials.o": [
+  [
+   "safe_material_list_ctor",
+   "CMaterialList::__ct"
+  ],
+  [
+   "safe_delete_material",
+   "CMaterialManager::DeleteMaterial"
+  ],
+  [
+   "reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi",
+   "reserve__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FUi"
+  ],
+  [
+   "push_back__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ213CMaterialList15CImplementation",
+   "push_back__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>FRCQ213CMaterialList15CImplementation"
+  ],
+  [
+   "__ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_",
+   "__ct__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FRCQ25x_std27allocator<PQ25x_std6string>"
+  ],
+  [
+   "reserve__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FUi",
+   "reserve__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>FUi"
+  ],
+  [
+   "__ct__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ25x_std45allocator_Q213CMaterialList15CImplementation_",
+   "__ct__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>FRCQ25x_std45allocator<Q213CMaterialList15CImplementation>"
+  ],
+  [
+   "__dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv",
+   "__dt__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>Fv"
+  ]
+ ],
+ "SkyColorSphere.o": [
+  [
+   "SetShadowType__5CMeshi",
+   "CMesh::SetShadowType"
+  ],
+  [
+   "Setup__15CSkyColorSphere",
+   "CSkyColorSphere::Setup"
   ]
  ]
 }
