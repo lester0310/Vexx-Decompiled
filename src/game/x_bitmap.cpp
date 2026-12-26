@@ -617,7 +617,7 @@ struct MipLevel {
 
 extern "C" {
 extern void* mip_alloc(int, const char*, int) __asm__("fn_801386E4");
-extern void mip_free(void*) __asm__("__dt__8CPosTypeFv");
+extern void mip_free(void*) __asm__("x_free__FPv");
 extern void fn_8024B818(void*, int, int, int, int, void*, int, int, int);
 extern void mip_resample(void*, const void*, int, int, void*, int, int) __asm__("fn_80133EB8");
 extern int mip_find_color(const void*, const void*, const void*, int) __asm__("fn_80132E74");
@@ -934,17 +934,17 @@ void fn_80133EB8(void* self, const unsigned int* src, int srcW, int srcH, unsign
         }
     }
 }
-extern void __dt__8CPosTypeFv(void*);
+extern void x_free__FPv(void*);
 extern void Reset__8x_bitmapFv(void*);
 
 // 0x80134084 (120 bytes): __dt__8x_bitmapFv
 void __dt__8x_bitmapFv(void* self, int flag) {
     if ((*(unsigned short*)((char*)self + 26) & 1) != 0) {
-        __dt__8CPosTypeFv(*(void**)((char*)self + 4));
+        x_free__FPv(*(void**)((char*)self + 4));
     }
     if ((*(unsigned short*)((char*)self + 26) & 2) != 0
         && *(int*)((char*)self + 12) > 0) {
-        __dt__8CPosTypeFv(*(void**)self);
+        x_free__FPv(*(void**)self);
     }
     Reset__8x_bitmapFv(self);
     if ((flag & 1) != 0) {
@@ -1193,15 +1193,15 @@ void Reset__8x_bitmapFv(void* self) {
 }
 
 // 0x801345E0 (172 bytes): KillBitmap__8x_bitmapFv — x_bitmap::Kill: free owned pixel/clut
-// buffers via __dt__8CPosTypeFv and reset all header fields.
+// buffers via x_free__FPv and reset all header fields.
 void KillBitmap__8x_bitmapFv(void* self) {
     char* s = (char*)self;
     if ((*(unsigned short*)(s + 26) & 1) && *(void**)(s + 4) != 0) {
-        __dt__8CPosTypeFv(*(void**)(s + 4));
+        x_free__FPv(*(void**)(s + 4));
     }
     *(void**)(s + 4) = 0;
     if ((*(unsigned short*)(s + 26) & 2) && *(void**)s != 0) {
-        __dt__8CPosTypeFv(*(void**)s);
+        x_free__FPv(*(void**)s);
     }
     reset_bitmap_header(self);
 }

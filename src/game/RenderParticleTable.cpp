@@ -40,7 +40,7 @@ GeometryIterator fn_80236290(void* self);
 void SetGlobalRenderFlags__5CGameFUi(CGame* self, unsigned int flags);
 void ENG_SetGlobalAlpha__Ff(float alpha);
 void __builtin_delete(void* memory);
-void __dt__8CPosTypeFv(void* memory);
+void x_free__FPv(void* memory);
 void* fn_801386E4(int size, const char* name, int line);
 void x_qsort__FPCviiPFPCvPCv_i(void* items, unsigned int count, int size, int (*compare)(const void*, const void*));
 // Strings of the inline functions in x_debug.hpp.
@@ -342,7 +342,7 @@ void Initialise__20CRenderParticleTableFP15CParticleSystemi(CRenderParticleTable
 // FreeSortArray
 void FreeSortArray__20CRenderParticleTableFv(CRenderParticleTable* self) {
     if (self->sortArray)
-        __dt__8CPosTypeFv(self->sortArray);
+        x_free__FPv(self->sortArray);
     self->sortArray = 0;
     self->sortEnd = 0;
 }

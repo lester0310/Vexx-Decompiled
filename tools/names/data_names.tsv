@@ -419,6 +419,16 @@ address	name	evidence	confidence	date	note
 0x802A6380	AlreadyWarned$9802	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A6384	AlreadyWarned$10216	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A6388	m_dynamic_cast_info__14CBlendedCamera	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
+0x802A638C	fMAX_POSITION_BLEND	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
+0x802A6390	fMIN_POSITION_BLEND	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
+0x802A6394	fMAX_LOOKAT_BLEND	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
+0x802A6398	fMIN_LOOKAT_BLEND	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
+0x802A639C	fPOSITION_BLEND_RAMP_UP_TIME	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
+0x802A63A0	fLOOKAT_BLEND_RAMP_UP_TIME	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
+0x802A63A8	kMAX_BLENDED_CAMERA_POSITIONS	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
+0x802A63AC	fMIN_WAYPOINT_SEPARATION	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
+0x802A63B0	fDISTANCE_ERROR_GAIN	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
+0x802A63B4	fTARGET_SPLINE_LENGTH	PS2	high	2026-12-26	the same values in the same order behind the class record of CBlendedCamera in both builds
 0x802A63C0	m_dynamic_cast_info__15CCameraBehavior	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x802A63D4	fCAMERA_VIRTUAL_COLL_RADIUS	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
 0x802A6438	fCAMERA_INPUT_DRIVEN_SPIN_YAW_DELTA_PER_SECOND	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
@@ -431,11 +441,18 @@ address	name	evidence	confidence	date	note
 0x802A6534	shapeList__8CEmitDef	PS2	high	2026-12-25	pairing by content: 21 texts and functions the same, 0 missing, 21 here, 22 there
 0x802A65E0	TEX_DIR	PS2	high	2026-12-26	the folders and file types of the particle files stand in the same order in both builds
 0x802A65E4	MESH_DIR	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
+0x802A65EC	PARTDEF_DIR	PS2	high	2026-12-26	the same texts in the same order in both builds; the loader uses it as the name says
+0x802A65F0	EMITDEF_DIR	PS2	high	2026-12-26	the same texts in the same order in both builds; the loader uses it as the name says
+0x802A65F4	EFFECT_DIR	PS2	high	2026-12-26	the same texts in the same order in both builds; the loader uses it as the name says
+0x802A65FC	PARTDEF_EXT	PS2	high	2026-12-26	the same texts in the same order in both builds; the loader uses it as the name says
+0x802A6600	EMITDEF_EXT	PS2	high	2026-12-26	the same texts in the same order in both builds; the loader uses it as the name says
+0x802A6604	EFFECT_EXT	PS2	high	2026-12-26	the same texts in the same order in both builds; the loader uses it as the name says
 0x802A6608	m_GlobalList__13CEventCounter	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 100%), value -
 0x802A6610	mipTints	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A6630	s_PosInf64Bits	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
 0x802A6638	s_PosInf32Bits	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
 0x802A663C	SignArray$750	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
+0x802A6694	SysMemPtr	PS2	high	2026-12-26	the same size (128) behind MemoryHandlers in both builds; it holds the blocks that came from the system heap
 0x802A6714	PrinterFile	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x802A6720	s_Safety1	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
 0x802A6724	s_Safety2	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value

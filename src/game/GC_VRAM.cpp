@@ -102,7 +102,7 @@ void GXLoadTexObj(GXTexObj*, int) __asm__("GXLoadTexObj");
 }
 
 void* operator new(unsigned int, const char* file, int line) __asm__("fn_801386E4");
-extern "C" void x_free(void*) __asm__("__dt__8CPosTypeFv");
+extern "C" void x_free(void*) __asm__("x_free__FPv");
 void* x_memset(void*, int, int);
 
 static const int s_TevStages[VRAM_MAX_STAGES] = { 0, 1, 2, 3, 4, 5, 6, 7 };

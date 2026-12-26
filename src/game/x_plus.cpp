@@ -19,7 +19,7 @@ extern "C" {
 extern const unsigned int crc_table[256];
 double fn_80135674(double base, double exponent);  // x_pow
 void* fn_801386E4(int size, const char* file, int line);  // x_malloc
-void x_free(void* memory) __asm__("__dt__8CPosTypeFv");
+void x_free(void* memory) __asm__("x_free__FPv");
 }
 
 #define CRC_STEP crc = crc_table[(crc ^ *data++) & 0xFF] ^ (crc >> 8)

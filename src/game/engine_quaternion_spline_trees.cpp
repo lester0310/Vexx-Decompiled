@@ -5,7 +5,7 @@
 extern "C" {
 void __dt__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv(void*, int);
 void* __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__(void*, void*);
-void __dt__8CPosTypeFv(void*);
+void x_free__FPv(void*);
 }
 struct WordEntry {
     x_std::StringHash key;
@@ -55,7 +55,7 @@ struct SwooshPoint {
     int buffer[22];
     ~SwooshPoint() {
         if (points != buffer)
-            __dt__8CPosTypeFv(points);
+            x_free__FPv(points);
     }
 };
 template <class T> struct ListStep {
@@ -375,7 +375,7 @@ void x_memcpy_pointer(void*, const void*, int);
 void Fatal__FPCce(const char*, ...);
 unsigned int fn_8023DA3C(unsigned int);
 void clear__Q25x_std6stringFv(void*);
-void __dt__8CPosTypeFv(void*);
+void x_free__FPv(void*);
 void UNREF__FRCi(const int&);
 void UNREF__FRCPCc(const char* const&);
 void fn_802330B4(WordTree*, WordTree::node*, WordTree::node*);
@@ -1677,7 +1677,7 @@ int fn_8023B238(BlockList* list, int size, const char* name, int line) {
     }
 }
 
-void fn_8023B2BC(void*, void* block) { __dt__8CPosTypeFv(block); }
+void fn_8023B2BC(void*, void* block) { x_free__FPv(block); }
 
 int fn_8023B2E0() { return 0; }
 
@@ -1713,7 +1713,7 @@ void fn_8023B3CC(BlockPool* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_8023B468(void*, void* block) { __dt__8CPosTypeFv(block); }
+void fn_8023B468(void*, void* block) { x_free__FPv(block); }
 
 int fn_8023B48C() { return 0; }
 

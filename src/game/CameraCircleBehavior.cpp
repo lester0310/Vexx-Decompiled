@@ -231,7 +231,8 @@ float CCameraCircleBehavior::Radius() const {
     return radius;
 }
 
-CActor::dynamic_cast_info_type CCameraCircleBehavior::m_dynamic_cast_info = {&CCameraBehavior::m_dynamic_cast_info};
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CActor::dynamic_cast_info_type CCameraCircleBehavior::m_dynamic_cast_info __attribute__((aligned(8))) = {&CCameraBehavior::m_dynamic_cast_info};
 
 const CActor::dynamic_cast_info_type* CCameraCircleBehavior::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 

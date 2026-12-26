@@ -363,3 +363,4 @@
 0x800B3FA0	the marker _pointer is replaced by the real name
 0x800B4074	the marker _pointer is replaced by the real name
 0x800B4008	corrected: the name was at 0x800B3A78, which is readMisc
+0x8013829C	the earlier name __dt__8CPosTypeFv was wrong: the table MemoryHandlers of the PS2 build has x_free at this place

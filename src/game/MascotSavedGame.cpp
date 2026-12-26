@@ -32,7 +32,7 @@ extern "C" {
 void x_memset__FPvii(void*, int, int);
 int x_sprintf__FPcPCce(char*, const char*, ...);
 void* fn_801386E4(unsigned int size, const char* file, int line);
-void __dt__8CPosTypeFv(void*);
+void x_free__FPv(void*);
 int TotalSavedHistoryItems__5CGameFv(CGame*);                                                // CGame::TotalSavedHistoryItems
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, void* item, int value, int, int, int, CLevel*);  // CGame::SetHistoryItem
 int HistoryItemValue__5CGameFUi(CGame*, void* item);                                    // CGame::HistoryItemValue
@@ -189,9 +189,9 @@ CMascotSavedGame* CMascotSavedGame____ct(CMascotSavedGame* self) {
 // 0x80158CA0 (132 bytes): CMascotSavedGame::~CMascotSavedGame
 void __dt__16CMascotSavedGameFv(CMascotSavedGame* self, int flags) {
     CMascotSavedGame__Initialize(self);
-    __dt__8CPosTypeFv(self->savedGame);
+    x_free__FPv(self->savedGame);
     self->savedGame = 0;
-    __dt__8CPosTypeFv(self->options);
+    x_free__FPv(self->options);
     self->options = 0;
     delete self->loadEvent;
     if (flags & 1) operator delete(self);

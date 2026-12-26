@@ -723,6 +723,7 @@ config.libs = [
             Object(Matching, "game/Effect.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/EmitDef.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/EmitSimple.cpp", extra_cflags=["-mps-float"]),
+            Object(Matching, "game/particle_paths.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/PPStatBuffer.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/SpawnParticle.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/DefraggingMemoryManager.cpp", extra_cflags=["-mps-float"]),

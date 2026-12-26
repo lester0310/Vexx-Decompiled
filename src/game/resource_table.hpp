@@ -164,7 +164,7 @@ extern "C" void __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_
 extern "C" void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(void*, int);
 extern "C" void __dt__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*, int);
 extern "C" void* fn_80138710(unsigned int, const char*, int);
-extern "C" void __dt__8CPosTypeFv(void*);
+extern "C" void x_free__FPv(void*);
 
 // A name with two vectors.
 struct NamedLists {
@@ -184,7 +184,7 @@ struct NamedListsVector : x_std::vector<NamedLists> {
     // Frees a block and clears the pointer to it.
     static inline void releaseStorage(NamedLists* block) {
         if (block)
-            __dt__8CPosTypeFv(block);
+            x_free__FPv(block);
         block = 0;
     }
     void reserve(unsigned int count) {

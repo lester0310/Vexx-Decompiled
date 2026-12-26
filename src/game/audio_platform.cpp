@@ -732,9 +732,9 @@ inline int fn_8014D410(int) {
     int result = 0;
     if (lbl_802A68B8) {
         lbl_802A68B8 = 0;
-        if (lbl_802A68A0) __dt__8CPosTypeFv(lbl_802A68A0);
+        if (lbl_802A68A0) x_free__FPv(lbl_802A68A0);
         lbl_802A68A0 = 0;
-        if (lbl_802A68A4) __dt__8CPosTypeFv(lbl_802A68A4);
+        if (lbl_802A68A4) x_free__FPv(lbl_802A68A4);
         lbl_802A68A4 = 0;
         if (lbl_802A68C8) {
             fn_80150778(&lbl_8030B5C0);
@@ -2039,7 +2039,7 @@ int fn_8014C984(int streams) {
         for (int i = 0; i < _gStreamPool->count; ++i) {
             if (!_gStreamPool->buffers[i].used) GCNFreeSPUMemory__FP6VAGMEM(_gStreamPool->buffers[i].address);
         }
-        __dt__8CPosTypeFv(_gStreamPool);
+        x_free__FPv(_gStreamPool);
         _gStreamPool = 0;
     }
     if (count > 0) {

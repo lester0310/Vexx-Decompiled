@@ -60,7 +60,7 @@ int x_strncmp__FPCcT0i(const char*, const char*, int);
 char* x_strupr__FPc(char*);
 int x_memcmp__FPCvT0i(const void*, const void*, int);
 void* fn_801386E4(unsigned int size, const char* file, int line);  // memory allocation
-void __dt__8CPosTypeFv(void*);                                     // memory release
+void x_free__FPv(void*);                                     // memory release
 void* x_memset__FPvii(void*, int, int);
 void* x_memcpy_pointer(void*, const void*, int);
 int x_printf__FPCce(const char*, ...);

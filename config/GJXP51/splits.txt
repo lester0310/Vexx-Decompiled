@@ -1216,12 +1216,12 @@ game/TurnBehaviour.cpp:
 game/BlendedCamera.cpp:
 	.text       start:0x80113518 end:0x80115CAC
 	.rodata     start:0x8026D268 end:0x8026D3D0
-	.data       start:0x802A6388 end:0x802A638C
+	.data       start:0x802A6388 end:0x802A63C0
 
 game/CameraBehavior.cpp:
 	.text       start:0x80115CAC end:0x80117064
 	.rodata     start:0x8026D3D0 end:0x8026D6BC
-	.data       start:0x802A63C0 end:0x802A63C4
+	.data       start:0x802A63C0 end:0x802A6448
 
 game/follow_camera_parameters.cpp:
 	.text       start:0x80117064 end:0x801171C0
@@ -1382,8 +1382,13 @@ game/EmitSimple.cpp:
 	.text       start:0x8012B0B4 end:0x8012BD28
 	.rodata     start:0x8026F8D0 end:0x8026F958
 
+game/particle_paths.cpp:
+	.rodata     start:0x8026FA78 end:0x8026FB28
+	.data       start:0x802A65E0 end:0x802A6608
+
 game/PPStatBuffer.cpp:
 	.text       start:0x8012BD28 end:0x8012BD70
+	.rodata     start:0x8026FB28 end:0x8026FC10
 
 game/SpawnParticle.cpp:
 	.text       start:0x8012BD70 end:0x8012BDEC
@@ -1452,6 +1457,7 @@ game/x_math.cpp:
 game/x_memory_heap.cpp:
 	.text       start:0x801368EC end:0x8013890C
 	.rodata     start:0x802715C8 end:0x80271C08
+	.data       start:0x802A6664 end:0x802A6718
 	.bss        start:0x8030AD4C end:0x8030AEE0
 
 game/allocator_debug_dispatch.cpp:

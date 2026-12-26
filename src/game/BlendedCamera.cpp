@@ -450,6 +450,22 @@ void CBlendedCamera::UserTakingControlOfCamera() {}
 
 CActor::dynamic_cast_info_type CBlendedCamera::m_dynamic_cast_info = {&CCamera::m_dynamic_cast_info};
 
+// The settings of the blended camera. The code has their values as constants; only the face flags are read.
+extern "C" {
+float fMAX_POSITION_BLEND = 1.0f;
+float fMIN_POSITION_BLEND = 0.01f;
+float fMAX_LOOKAT_BLEND = 0.5f;
+float fMIN_LOOKAT_BLEND = 0.01f;
+float fPOSITION_BLEND_RAMP_UP_TIME = 2.0f;
+float fLOOKAT_BLEND_RAMP_UP_TIME = 2.0f;
+unsigned char lbl_802A63A4 = 0;
+int kMAX_BLENDED_CAMERA_POSITIONS = 64;
+float fMIN_WAYPOINT_SEPARATION = 0.02f;
+float fDISTANCE_ERROR_GAIN = 9.0f;
+float fTARGET_SPLINE_LENGTH = 0.5f;
+int lbl_802A63B8 = 1;
+}
+
 const CActor::dynamic_cast_info_type* CBlendedCamera::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
 void CBlendedCamera::SetCameraPosition(vector3 position) { SetPosition(position); }

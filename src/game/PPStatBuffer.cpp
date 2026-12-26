@@ -20,3 +20,16 @@ void* __ct__13CPPStatBufferFv(StatBuffer* self) {
     return self;
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026FB28[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026FB54[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026FB70[] = "Bad profiling stat saved";
+extern const char lbl_8026FB8C[] = "Asking for wrong profile stat.";
+extern const char lbl_8026FBAC[] = "Timer%d = %2.4f\n";
+extern const char lbl_8026FBC0[] = "Timer%d = %6d\n";
+extern const char lbl_8026FBD0[] = "Attempt to index past particle profile buffers.";
+extern const double lbl_8026FC00 = 0.0625;
+extern const double lbl_8026FC08 = 0.0;  // INFERRED: retail has 8 bytes of 0 here
+}

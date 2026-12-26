@@ -17,7 +17,7 @@ void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_s
 void fn_0x80223F20(x_std::vector<HandleD>*, unsigned int, unsigned int);
 void clear__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*);
 void* fn_80138710(unsigned int, const char*, int);
-void __dt__8CPosTypeFv(void*);
+void x_free__FPv(void*);
 void fn_80227E2C(NamedListsVector*);
 void __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__(NamedLists*, const NamedLists&);
 void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(void*, int);
@@ -84,7 +84,7 @@ void __dt__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std5
 void fn_8022A0DC(NamedListsVector* self, int flags) {
     fn_80227E2C(self);
     if (self->first)
-        __dt__8CPosTypeFv(self->first);
+        x_free__FPv(self->first);
     if (flags & 1)
         __builtin_delete(self);
 }

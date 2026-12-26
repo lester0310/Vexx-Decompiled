@@ -9,7 +9,7 @@ extern void __builtin_vec_delete(void*);
 extern void ignore_arena_count__FRCUi(const unsigned int*);
 extern void x_printf__FPCce(const char*, ...);
 extern void* __nwa_1arg(unsigned int) __asm__("__nwa__FUiPCci");
-extern void __dt__8CPosTypeFv(void*);
+extern void x_free__FPv(void*);
 extern void* fn_801386E4(void*, void*, void*);
 // 0x801347B0 (40 bytes): x_Init — x_MemoryInit, x_InitSTDIO, x_InitTime.
 extern void x_MemoryInit();
@@ -29,7 +29,7 @@ extern int _NumAllocs;
 extern int NumFrees, MinUsefulBlockSize;
 extern int _TinyBlockOverflows, _SmallBlockOverflows, _MediumBlockOverflows, _LargeBlockOverflows;
 extern int init_done __asm__("lbl_8030AEDC");
-extern void* arena_blocks[] __asm__("lbl_802A6694");
+extern void* arena_blocks[] __asm__("SysMemPtr");
 // The Dolphin SDK declares its current heap as volatile (__OSCurrHeap).
 extern volatile int main_heap __asm__("lbl_8031FF80");
 extern int lbl_802A667C, lbl_802A6678, lbl_802A6690;
@@ -608,7 +608,7 @@ extern int _MediumBlockOverflows;
 extern int _LargeBlockOverflows;
 extern int lbl_802A667C;
 extern int lbl_802A6690;
-extern void* lbl_802A6694[];
+extern void* SysMemPtr[];
 extern void* lbl_8031FF80;
 extern void* OSAllocFromHeap(void*, int);
 extern int fn_800AD304();
@@ -667,12 +667,12 @@ retry:
         }
         int alignedGrow = (grow + 31) & ~31;
         int i = 0;
-        while (i <= 31 && lbl_802A6694[i] != 0) {
+        while (i <= 31 && SysMemPtr[i] != 0) {
             i++;
         }
         if (i <= 31) {
             void* mem = OSAllocFromHeap(lbl_8031FF80, alignedGrow);
-            lbl_802A6694[i] = mem;
+            SysMemPtr[i] = mem;
             if (mem != 0) {
                 x_DonateBlock__FPUci((unsigned int)mem, alignedGrow);
                 lbl_802A6690++;
@@ -773,9 +773,9 @@ void* x_fn_hmalloc_top__FiPCci(int size, int alignShift, const char* file, int l
 }
 extern int Free__20CSmallBlockAllocatorPv(void*, void*);
 
-// 0x8013829C (192 bytes): __dt__8CPosTypeFv — x_free: ignore -16 and 0, try
+// 0x8013829C (192 bytes): x_free__FPv — x_free: ignore -16 and 0, try
 // tiny/small/medium/large block allocators, fallback to fn_801378C4(ptr - 32).
-void __dt__8CPosTypeFv(void* ptr) {
+void x_free__FPv(void* ptr) {
     if (ptr == (void*)-16 || ptr == 0) {
         return;
     }
@@ -803,18 +803,17 @@ void* DefaultAllocateFunction__FUi(unsigned int size) {
     return x_fn_hmalloc_tail_ref((void*)size, 5, lbl_80271610, 0);
 }
 
-// 0x8013838C (44 bytes): fn_8013838C — x_fn_hmalloc(arg1, 5, arg2, arg3);
-// retail shuffles b to r5 and c to r6 around the constant 5 in r4.
-void* fn_8013838C(void* a, void* b, void* c) {
-    return x_fn_hmalloc_tail_ref(a, 5, (const char*)b, (int)c);
+// 0x8013838C (44 bytes)
+void* DefaultDebugAllocateFunction__FUiPCci(unsigned int size, const char* file, int line) {
+    return x_fn_hmalloc_tail_ref((void*)size, 5, file, line);
 }
 extern void (*lbl_802A6674)();
-extern void* lbl_802A6694[32];
+extern void* SysMemPtr[32];
 extern void OSFreeToHeap(void*, void*);
 extern int lbl_802A6678;
 
 // 0x801383B8 (144 bytes): x_MemoryKill__Fv — invoke kill callback if set,
-// free up to 32 arenas in lbl_802A6694 via OSFreeToHeap, ignore arena count,
+// free up to 32 arenas in SysMemPtr via OSFreeToHeap, ignore arena count,
 // and clear lbl_802A6678.
 void x_MemoryKill__Fv() {
     if (lbl_802A6674 != 0) {
@@ -824,8 +823,8 @@ void x_MemoryKill__Fv() {
     unsigned int* count = &cnt;
     int i;
     for (i = 0; i < 32; i++) {
-        if (lbl_802A6694[i] != 0) {
-            OSFreeToHeap(lbl_8031FF80, lbl_802A6694[i]);
+        if (SysMemPtr[i] != 0) {
+            OSFreeToHeap(lbl_8031FF80, SysMemPtr[i]);
         }
     }
     cnt = lbl_8030AEDC;
@@ -1078,3 +1077,21 @@ int _SmallBlockOverflows;
 int _MediumBlockOverflows;
 int _LargeBlockOverflows;
 int init_done;
+
+// The functions that allocate and free, and the block allocators
+extern "C" {
+void* (*MemoryHandlers)(unsigned int) = DefaultAllocateFunction__FUi;
+void* (*lbl_802A6668)(unsigned int, const char*, int) = DefaultDebugAllocateFunction__FUiPCci;
+void (*PTR_x_free_00384f48)(void*) = x_free__FPv;
+void (*lbl_802A6670)(void (*)(const char*)) = 0;
+void (*lbl_802A6674)() = 0;
+int lbl_802A6678 = 0;
+int lbl_802A667C = 0;
+void* _gkTinyBlockAllocator = 0;
+void* _gkSmallBlockAllocator = 0;
+void* _gkMediumBlockAllocator = 0;
+void* _gkLargeBlockAllocator = 0;
+int lbl_802A6690 = 0;
+void* SysMemPtr[32] = {0};
+void* PrinterFile = 0;
+}
