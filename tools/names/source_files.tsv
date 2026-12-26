@@ -169,10 +169,10 @@ LevelEntryTasks.cpp	class	0x1451a0	0x801582ec	0x80158588	1	7	split first	1 eithe
 MascotSavedGame.cpp	PS2	0x145850	0x80158588	0x801591c4	1	22	rename	1 either	mascot_saved_game.cpp
 VexxAllocator.cpp	PS2	0x146870	0x80159658	0x8015971c	1	2	rename	1 either	allocator_factory.cpp
 VexxDeity.cpp	read	0x146fa0	0x80159be0	0x80159e28	1	4	done	1 either	VexxDeity.cpp
-AstaniTranslatingText.cpp	class	0x1472d0	0x80159e28	0x8015a148	6	6	join	5 either, 1 refuses	astani_decode_char.cpp astani_text_factory.cpp astani_text_ctor.cpp astani_char_spacing.cpp astani_line_wrap.cpp astani_scroll_offset.cpp
+AstaniTranslatingText.cpp	class	0x1472d0	0x80159e28	0x8015a148	1	6	done	1 needs	AstaniTranslatingText.cpp
 GameHUD.cpp	PS2	0x1492e0	0x8015a148	0x8015ab44	18	18	join	17 either, 1 needs	astani_glyph_texture.cpp hud_meter_fill.cpp hud_meter_ticks.cpp hud_timer_digits.cpp hud_icon_render.cpp cgamehud_dt.cpp ...
 HealthMeter.cpp	PS2	0x149ed0	0x8015ab70	0x8015c578	1	15	done	1 needs	HealthMeter.cpp
-InventoryCounters.cpp	PS2	0x14b900	0x8015c578	0x8015d0a4	17	17	join	14 either, 2 needs, 1 refuses	fn_8015c578.cpp fn_8015c6a8.cpp fn_8015c890.cpp fn_8015cb8c.cpp fn_8015cd9c.cpp fn_8015cdc4.cpp ...
+InventoryCounters.cpp	PS2	0x14b900	0x8015c578	0x8015d128	1	20	done	1 needs	InventoryCounters.cpp
 LetterBoxBars.cpp	PS2	0x14c5d0	0x8015d128	0x8015d670	1	9	done	1 needs	LetterBoxBars.cpp
 LoadingScreen.cpp	class	0x14cb40	0x8015d670	0x8015ddf8	1	4	done	1 needs	LoadingScreen.cpp
 PowerBar.cpp	PS2	0x14d0d0	0x8015ddf8	0x8015ee80	1	10	done	1 needs	PowerBar.cpp
@@ -184,7 +184,7 @@ GameEvents.cpp	PS2	0x14f210	0x8016043c	0x80163dcc	58	58	join	52 either, 4 needs,
 GameMaterial.cpp	PS2	0x153b90	0x80163efc	0x80163fac	1	2	done	1 either	GameMaterial.cpp
 PlayerAttack.cpp	PS2	0x157700	0x80164168	0x80167614	27	27	join	20 either, 7 needs	fn_80164168.cpp fn_8016527c.cpp fn_80165618.cpp fn_80165884.cpp fn_80165fb0.cpp fn_80166104.cpp ...
 PlayerObject.cpp	PS2	0x15f560	0x80167840	0x8019961c	555	568	join	389 either, 129 needs, 36 refuses, 1 other compiler	fn_80167840.cpp fn_80167990.cpp setup_13cplayerobjectfv.cpp player_actor_query.cpp player_target_search.cpp player_vtable_dispatch.cpp ...
-PlayerProxy.cpp	PS2	0x1902b0	0x8019a1c0	0x8019a454	9	9	join	9 either	fn_8019a1c0.cpp fn_8019a2a0.cpp fn_8019a2c8.cpp fn_8019a310.cpp fn_8019a358.cpp fn_8019a388.cpp ...
+PlayerProxy.cpp	PS2	0x1902b0	0x8019a1c0	0x8019a480	1	10	done	1 needs	PlayerProxy.cpp
 RecentVictims.cpp	class	0x190520	0x8019a4dc	0x8019a530	1	1	rename	1 either	fn_8019a4dc.cpp
 JinxedMiniGameAI.cpp	PS2	0x194e10	0x801f0538	0x801f08d8	1	15	done	1 needs	JinxedMiniGameAI.cpp
 VexxAI.cpp	PS2	0x190870	0x8019a564	0x8019c024	1	31	done	1 needs	VexxAI.cpp

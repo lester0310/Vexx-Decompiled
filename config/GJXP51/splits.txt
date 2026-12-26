@@ -1780,23 +1780,9 @@ game/VexxDeity.cpp:
 	.text       start:0x80159BE0 end:0x80159E28
 	.rodata     start:0x80274F1C end:0x80274FD8
 
-game/astani_decode_char.cpp:
-	.text       start:0x80159E28 end:0x80159F24
-
-game/astani_text_factory.cpp:
-	.text       start:0x80159F24 end:0x80159F5C
-
-game/astani_text_ctor.cpp:
-	.text       start:0x80159F5C end:0x8015A008
-
-game/astani_char_spacing.cpp:
-	.text       start:0x8015A008 end:0x8015A068
-
-game/astani_line_wrap.cpp:
-	.text       start:0x8015A068 end:0x8015A0F0
-
-game/astani_scroll_offset.cpp:
-	.text       start:0x8015A0F0 end:0x8015A148
+game/AstaniTranslatingText.cpp:
+	.text       start:0x80159E28 end:0x8015A148
+	.rodata     start:0x80274FD8 end:0x802750BC
 
 game/astani_glyph_texture.cpp:
 	.text       start:0x8015A148 end:0x8015A23C
@@ -1860,68 +1846,10 @@ game/HealthMeter.cpp:
 	.rodata     start:0x80275180 end:0x802753C0
 	.bss        start:0x8031D06C end:0x8031D074
 
-game/fn_8015c578.cpp:
-	.text       start:0x8015C578 end:0x8015C6A8
-	.rodata     start:0x80275430 end:0x80275454
-
-game/fn_8015c6a8.cpp:
-	.text       start:0x8015C6A8 end:0x8015C890
-
-game/fn_8015c890.cpp:
-	.text       start:0x8015C890 end:0x8015CB8C
-	.rodata     start:0x80275460 end:0x80275480
-
-game/fn_8015cb8c.cpp:
-	.text       start:0x8015CB8C end:0x8015CD9C
-	.rodata     start:0x80275484 end:0x802754A0
-
-game/fn_8015cd9c.cpp:
-	.text       start:0x8015CD9C end:0x8015CDC4
-
-game/fn_8015cdc4.cpp:
-	.text       start:0x8015CDC4 end:0x8015CDF4
-
-game/fn_8015cdf4.cpp:
-	.text       start:0x8015CDF4 end:0x8015CE28
-
-game/fn_8015ce28.cpp:
-	.text       start:0x8015CE28 end:0x8015CE34
-
-game/fn_8015ce34.cpp:
-	.text       start:0x8015CE34 end:0x8015CEB4
-
-game/fn_8015ceb4.cpp:
-	.text       start:0x8015CEB4 end:0x8015CEE4
-
-game/fn_8015cee4.cpp:
-	.text       start:0x8015CEE4 end:0x8015CF0C
-
-game/fn_8015cf0c.cpp:
-	.text       start:0x8015CF0C end:0x8015CF2C
-
-game/fn_8015cf2c.cpp:
-	.text       start:0x8015CF2C end:0x8015CFAC
-
-game/fn_8015cfac.cpp:
-	.text       start:0x8015CFAC end:0x8015CFDC
-
-game/fn_8015cfdc.cpp:
-	.text       start:0x8015CFDC end:0x8015D004
-
-game/fn_8015d004.cpp:
-	.text       start:0x8015D004 end:0x8015D024
-
-game/fn_8015d024.cpp:
-	.text       start:0x8015D024 end:0x8015D0A4
-
-game/fn_8015d0a4.cpp:
-	.text       start:0x8015D0A4 end:0x8015D0D4
-
-game/cheartcounter_valuetoshow.cpp:
-	.text       start:0x8015D0D4 end:0x8015D0FC
-
-game/fn_8015d0fc.cpp:
-	.text       start:0x8015D0FC end:0x8015D128
+game/InventoryCounters.cpp:
+	.text       start:0x8015C578 end:0x8015D128
+	.rodata     start:0x802753C0 end:0x802754F8
+	.bss        start:0x8031D074 end:0x8031D07C
 
 game/LetterBoxBars.cpp:
 	.text       start:0x8015D128 end:0x8015D670
@@ -4145,35 +4073,10 @@ game/fn_8019a14c.cpp:
 game/fn_8019a194.cpp:
 	.text       start:0x8019A194 end:0x8019A1C0
 
-game/fn_8019a1c0.cpp:
-	.text       start:0x8019A1C0 end:0x8019A2A0
-
-game/fn_8019a2a0.cpp:
-	.text       start:0x8019A2A0 end:0x8019A2C8
-
-game/fn_8019a2c8.cpp:
-	.text       start:0x8019A2C8 end:0x8019A310
-
-game/fn_8019a310.cpp:
-	.text       start:0x8019A310 end:0x8019A358
-
-game/fn_8019a358.cpp:
-	.text       start:0x8019A358 end:0x8019A388
-
-game/fn_8019a388.cpp:
-	.text       start:0x8019A388 end:0x8019A3F4
-
-game/fn_8019a3f4.cpp:
-	.text       start:0x8019A3F4 end:0x8019A414
-
-game/fn_8019a414.cpp:
-	.text       start:0x8019A414 end:0x8019A434
-
-game/fn_8019a434.cpp:
-	.text       start:0x8019A434 end:0x8019A454
-
-game/fn_8019a454.cpp:
-	.text       start:0x8019A454 end:0x8019A480
+game/PlayerProxy.cpp:
+	.text       start:0x8019A1C0 end:0x8019A480
+	.rodata     start:0x8027D340 end:0x8027D3D8
+	.bss        start:0x8031E740 end:0x8031E748
 
 game/fn_8019a480.cpp:
 	.text       start:0x8019A480 end:0x8019A4DC
