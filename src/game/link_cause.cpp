@@ -124,7 +124,7 @@ inline int CLinkCause::ParseProperty(CTextFileParser& parser) {
 
 extern "C" {
 // 0x80057438 (300 bytes): CreatePredefinedCause__10CLinkCauseFPCc
-CLinkCause* fn_80057438(const char* name) {
+CLinkCause* CreatePredefinedCause__10CLinkCauseFPCc(const char* name) {
     const PredefinedCause* found = 0;
     int low = 0;
     int high = 44;

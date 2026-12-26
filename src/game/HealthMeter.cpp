@@ -199,7 +199,7 @@ void CHealthMeter::Update(float time) {
             m_markerTime = 0.0f;
         }
         float total = 0.0f;
-        if (fn_8015C440(&m_timeLeft, &total)) {
+        if (GetDrowningInfo(m_timeLeft, total)) {
             m_markerPlace = m_timeLeft / total;
             if (m_timeLeft <= 2.0f) m_shake.Set(x_frand__Fff(-0.005f, 0.005f), x_frand__Fff(-0.005f, 0.005f));
         }
@@ -302,7 +302,7 @@ void CHealthMeter::Update(float time) {
         m_trailCount = 0;
         m_markerIsDrawn = 0;
     } else {
-        fn_8015BC3C(time);
+        UpdateBubbles(time);
     }
     m_markerIsActive = markerIsActive;
 }
@@ -360,7 +360,7 @@ void CHealthMeter::Render() {
         if (alpha > 0.0f) {
             char text[16];
             x_sprintf__FPcPCce(text, "%i", lives);
-            fn_8015C108(text, game->m_level, scale, scale, livesX, livesY, alpha);
+            RenderNumber(text, game->m_level, scale, scale, livesX, livesY, alpha);
         }
     } else {
         m_livesAlpha = 0.0f;
@@ -400,7 +400,7 @@ void CHealthMeter::Render() {
 }
 
 // 0x8015BC3C (504 bytes)
-void CHealthMeter::fn_8015BC3C(float time) {
+void CHealthMeter::UpdateBubbles(float time) {
     CTrailItem* item = m_trail;
     CTrailItem* end = m_trail + m_trailCount;
     while (item != end) {
@@ -420,17 +420,17 @@ void CHealthMeter::fn_8015BC3C(float time) {
     int limit = m_timeLeft <= 2.0f ? 15 : 10;
     if (m_markerIsDrawn && m_trailCount < limit) {
         if (m_timeToTrail <= 0.0f || m_timeLeft <= 1.0f)
-            fn_8015BE34();
+            StartNewBubble();
         else
             m_timeToTrail -= time;
     }
 }
 
 // 0x8015BE34 (724 bytes)
-void CHealthMeter::fn_8015BE34() {
+void CHealthMeter::StartNewBubble() {
     float total = 0.0f;
     if (!HasMarker(m_marker)) return;
-    if (!fn_8015C440(&m_timeLeft, &total)) return;
+    if (!GetDrowningInfo(m_timeLeft, total)) return;
 
     CTrailItem& item = m_trail[m_trailCount];
     ++m_trailCount;
@@ -469,7 +469,7 @@ void CHealthMeter::fn_8015BE34() {
 }
 
 // 0x8015C108 (636 bytes): draws the text from right to left, first its shadow
-void CHealthMeter::fn_8015C108(const char* text, const CLevel* level, float scaleX, float scaleY, float x, float y, float alpha) const {
+void CHealthMeter::RenderNumber(const char* text, const CLevel* level, float scaleX, float scaleY, float x, float y, float alpha) const {
     CFont* font = _g_Game->m_text->m_large->m_font;
     int length = x_strlen__FPCc(text);
     const char* end = text + length;
@@ -533,14 +533,14 @@ inline CHealthMeter::~CHealthMeter() {
     delete m_wedge;
 }
 
-inline int CHealthMeter::fn_8015C440(float* left, float* total) const {
+inline int CHealthMeter::GetDrowningInfo(float& left, float& total) const {
     CPlayerObject* player = _g_JinxedGame->Player();
-    *left = player ? player->m_markerTimeLeft : 0.0f;
-    *total = player ? player->m_markerTime : 0.0f;
-    return *left > 0.0f && *total > 0.0f;
+    left = player ? player->m_markerTimeLeft : 0.0f;
+    total = player ? player->m_markerTime : 0.0f;
+    return left > 0.0f && total > 0.0f;
 }
 
-inline void CHealthMeter::fn_8015C4D8() {
+inline void CHealthMeter::Dismiss() {
     m_isShown = 0;
     m_isAlsoShown = 0;
     m_timeToHide = 0.1f;
@@ -554,7 +554,7 @@ inline void CHealthMeter::Show(int isForced) {
     }
 }
 
-inline void CHealthMeter::fn_8015C534() {
+inline void CHealthMeter::LockOn() {
     m_isAlsoShown = 1;
     m_timeToHide = 0.0f;
 }

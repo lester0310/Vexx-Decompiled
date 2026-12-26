@@ -30,19 +30,19 @@ public:
     enum { kWedges = 6, kTrailItems = 15 };
 
     CHealthMeter();
-    virtual ~CHealthMeter();         // 1: fn_8015C3AC
-    virtual void Update(float time); // 2: fn_8015AF68
-    virtual void Render();           // 3: fn_8015B634
+    virtual ~CHealthMeter();         // 1: __dt__12CHealthMeterFv
+    virtual void Update(float time); // 2: Update__12CHealthMeterFf
+    virtual void Render();           // 3: Render__12CHealthMeterFv
 
     void Initialize();
     void LoadTextures();
-    void fn_8015BC3C(float time);    // moves the trail and adds to it
-    void fn_8015BE34();              // adds an item to the trail
-    void fn_8015C108(const char* text, const CLevel* level, float scaleX, float scaleY, float x, float y, float alpha) const;  // draws a number
-    int fn_8015C440(float* left, float* total) const;  // the time of the marker; 0 when it does not run
-    void fn_8015C4D8();              // hides the meter
+    void UpdateBubbles(float time);    // moves the trail and adds to it
+    void StartNewBubble();              // adds an item to the trail
+    void RenderNumber(const char* text, const CLevel* level, float scaleX, float scaleY, float x, float y, float alpha) const;  // draws a number
+    int GetDrowningInfo(float& left, float& total) const;  // the time of the marker; 0 when it does not run
+    void Dismiss();              // hides the meter
     void Show(int isForced);
-    void fn_8015C534();              // shows the meter
+    void LockOn();              // shows the meter
 
     int m_flashStep;          // 80: of the last wedge
     float m_flashTime;        // 84
@@ -57,7 +57,7 @@ public:
     float m_digitWidth;       // 120
     float m_timeToHide;       // 124: the meter is away while it is above 0
     int m_isShown;            // 128: Show
-    int m_isAlsoShown;        // 132: fn_8015C534
+    int m_isAlsoShown;        // 132: LockOn
     float m_markerPlace;      // 136: 0 to 1, the part of the time that is left
     float m_timeLeft;         // 140
     vector2 m_shake;          // 144

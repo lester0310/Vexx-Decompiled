@@ -1068,7 +1068,7 @@ void CDialogBackground::fn_801E69A0(float time) {
 }
 
 // 0x801E6B1C
-void CDialogBackground::fn_801E6B1C() {
+void CDialogBackground::Render() {
     if (!fn_801555B4(_g_JinxedGame)) {
         CActor::Render();
         float x0 = m_startX, x1 = m_endX;

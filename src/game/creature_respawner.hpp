@@ -177,7 +177,7 @@ public:
     virtual ~CDialogBackground();
 
     void fn_801E69A0(float time);  // slot 2, Update
-    void fn_801E6B1C();            // slot 5, Render
+    virtual void Render();         // slot 5
 
     float m_startX;           // 616
     float m_startY;           // 620

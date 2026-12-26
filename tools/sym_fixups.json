@@ -8314,8 +8314,8 @@
    "fn_801E69A0"
   ],
   [
-   "fn_801E6B1C__17CDialogBackground",
-   "fn_801E6B1C"
+   "Render__17CDialogBackground",
+   "Render__17CDialogBackgroundFv"
   ],
   [
    "fn_801E4AC4__10CGeneratorR15CTextFileParser",
@@ -35287,23 +35287,23 @@
   ],
   [
    "Update__12CHealthMeterf",
-   "fn_8015AF68"
+   "Update__12CHealthMeterFf"
   ],
   [
    "Render__12CHealthMeter",
-   "fn_8015B634"
+   "Render__12CHealthMeterFv"
   ],
   [
-   "fn_8015BC3C__12CHealthMeterf",
-   "fn_8015BC3C"
+   "UpdateBubbles__12CHealthMeterf",
+   "UpdateBubbles__12CHealthMeterFf"
   ],
   [
-   "fn_8015BE34__12CHealthMeter",
-   "fn_8015BE34"
+   "StartNewBubble__12CHealthMeter",
+   "StartNewBubble__12CHealthMeterFv"
   ],
   [
-   "fn_8015C108__C12CHealthMeterPCcPC6CLevelfffff",
-   "fn_8015C108"
+   "RenderNumber__C12CHealthMeterPCcPC6CLevelfffff",
+   "RenderNumber__12CHealthMeterCFPCcPC6CLevelfffff"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -35311,23 +35311,23 @@
   ],
   [
    "_._12CHealthMeter",
-   "fn_8015C3AC"
+   "__dt__12CHealthMeterFv"
   ],
   [
-   "fn_8015C440__C12CHealthMeterPfT1",
-   "fn_8015C440"
+   "GetDrowningInfo__C12CHealthMeterRfT1",
+   "GetDrowningInfo__12CHealthMeterCFRfRf"
   ],
   [
-   "fn_8015C4D8__12CHealthMeter",
-   "fn_8015C4D8"
+   "Dismiss__12CHealthMeter",
+   "Dismiss__12CHealthMeterFv"
   ],
   [
    "Show__12CHealthMeteri",
    "Show__12CHealthMeterFi"
   ],
   [
-   "fn_8015C534__12CHealthMeter",
-   "fn_8015C534"
+   "LockOn__12CHealthMeter",
+   "LockOn__12CHealthMeterFv"
   ],
   [
    "_GLOBAL_.I.lbl_80275180",
@@ -35906,7 +35906,7 @@
   ],
   [
    "Render__17CInventoryCounter",
-   "fn_8015CB8C"
+   "Render__17CInventoryCounterFv"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -36999,8 +36999,8 @@
    "__ct__12CHealthMeterFv"
   ],
   [
-   "fn_8015C534__12CHealthMeter",
-   "fn_8015C534"
+   "LockOn__12CHealthMeter",
+   "LockOn__12CHealthMeterFv"
   ],
   [
    "Flags__C6CLevel",
@@ -37047,8 +37047,8 @@
    "Hide__14CLetterBoxBarsFv"
   ],
   [
-   "fn_8015C4D8__12CHealthMeter",
-   "fn_8015C4D8"
+   "Dismiss__12CHealthMeter",
+   "Dismiss__12CHealthMeterFv"
   ],
   [
    "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",

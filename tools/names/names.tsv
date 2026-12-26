@@ -7070,3 +7070,20 @@ address	name	evidence	confidence	date	note
 0x801C0B5C	HandleEndOfSummonAttack__Q26Bosses12CNormalYabu2Fv	PS2	high	2026-12-25	read: the code does what the name says; slot 239 of the method table; the PS2 build has it after HandleSummonDefeat
 0x801C0B60	AllYabuSpawnDead__Q26Bosses12CNormalYabu2CFv	PS2	high	2026-12-25	read: the code does what the name says; slot 236 of the method table
 0x801C0E5C	AdvanceDisappearMode__Q26Bosses12CNormalYabu2Ff	INFERRED	high	2026-12-25	slot 216 of the method table of CNormalYabu2, AdvanceDisappearMode in CBaseNormalYabu
+0x80057438	CreatePredefinedCause__10CLinkCauseFPCc	PS2	high	2026-12-25	looks a name up in the list of predefined causes; the twin of CreatePredefinedEvent and CreatePredefinedConditional
+0x8012DD28	Get__17CCompiledTextPartCFRsi	PS2	high	2026-12-25	96% of the constants; writes a short, next to the variant for int
+0x8012DE34	Get__17CCompiledTextPartCFRSci	PS2	high	2026-12-25	all constants; writes a signed char
+0x8012DF2C	Get__17CCompiledTextPartCFRUsi	PS2	high	2026-12-25	96% of the constants; writes an unsigned short
+0x8012E038	Get__17CCompiledTextPartCFRUci	PS2	high	2026-12-25	all constants; writes an unsigned char
+0x8012E130	Get__17CCompiledTextPartCFRQ25x_std6string	PS2	high	2026-12-25	all callees, 84% of the constants; writes a text
+0x8015AF68	Update__12CHealthMeterFf	PS2	high	2026-12-25	slot 2 of the method table; all callees
+0x8015B634	Render__12CHealthMeterFv	PS2	high	2026-12-25	slot 3 of the method table; all callees
+0x8015BC3C	UpdateBubbles__12CHealthMeterFf	PS2	high	2026-12-25	moves and adds the bubbles of the drowning marker; called by Update
+0x8015BE34	StartNewBubble__12CHealthMeterFv	PS2	high	2026-12-25	all callees; adds one bubble; called by UpdateBubbles
+0x8015C108	RenderNumber__12CHealthMeterCFPCcPC6CLevelfffff	PS2	high	2026-12-25	all callees; draws the number of lives; same arguments
+0x8015C3AC	__dt__12CHealthMeterFv	PS2	high	2026-12-25	slot 1 of the method table; deletes the two pictures
+0x8015C440	GetDrowningInfo__12CHealthMeterCFRfRf	PS2	high	2026-12-25	all callees, 77% of the constants; the time that is left and the whole time
+0x8015C4D8	Dismiss__12CHealthMeterFv	PS2	high	2026-12-25	all callers; hides the meter; stands before Show as in the PS2 build
+0x8015C534	LockOn__12CHealthMeterFv	PS2	high	2026-12-25	stands behind Show as in the PS2 build; keeps the meter on the screen
+0x8015CB8C	Render__17CInventoryCounterFv	PS2	high	2026-12-25	slot 3 of the method table; all callees, 45% of the constants
+0x801E6B1C	Render__17CDialogBackgroundFv	PS2	high	2026-12-25	all 4 callees; draws the background at its place
