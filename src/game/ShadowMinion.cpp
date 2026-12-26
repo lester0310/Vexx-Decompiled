@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Shadow Minion: fights with a weapon that it holds
 // Range: 0x801DC484 - 0x801DD5FC (4472 bytes, 54 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x80285980-0x80285BAC and .bss 0x8031EC94-0x8031EC9C, so the constants must stay literals.
-// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 #include "game/collision_record.hpp"
 

@@ -20,3 +20,4 @@
     `HandleEndOfSummonAttack` (slot 239) follows from its place after `HandleSummonDefeat` in the PS2 build.
   - New levers are in the playbook, in the section on large files.
 - 2026-12-26: not converted to the form of `TikTok`: four more constructors would need it, which left no constants: `CBaseYabu`, `CBaseYabuShadowWraith`, `CYabuShadowWraith2` and `CYabuSmallFireball`. The approval of 2026-12-26 does not cover them.
+- 2026-12-26: `.rodata` starts at 0x80281F50: 0x80281F48 belongs to `Sumo`, and 0x80281F4C is padding.

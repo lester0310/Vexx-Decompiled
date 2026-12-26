@@ -13,6 +13,7 @@
   - The property tables prove the nested classes `CCreatureLeash` and `CTimings`.
   - `m_savedElasticity` was called friction before: the field is 24 of `CBasicPhysics`.
   - 0x801CC9C4 is called through its C name in `IsOutsideLeashRange`: retail does not expand it there, but writes it before that function.
+- 2026-12-26: `-finline-functions` tried, not used: many functions change their group; not looked into further.
 
 ## Request for an exception, 2026-12-26 (kind: separate copies of inline functions that the original linker removed)
 

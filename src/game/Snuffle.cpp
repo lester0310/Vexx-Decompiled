@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Snuffle: blows the player away or sucks the player in
 // Range: 0x801E0944 - 0x801E10D0 (1932 bytes, 21 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x802860F8-0x802862D4 and .bss 0x8031ECAC-0x8031ECBC, so the constants must stay literals.
-// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -94,45 +94,43 @@ void CSnuffle::ApplySuckBlowForce() {
 
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_80286294[] = "Blocking on an async load for CRC=%x.\n";
-// The functions from here on are inline: the compiler writes them out in the order of their definitions.
-
 // 0x801E0D1C (12 bytes)
-inline const CActorModeInfo* CSnuffle::ModeTable() const {
+const CActorModeInfo* CSnuffle::ModeTable() const {
     return m_ModeTable__8CSnuffle;
 }
 
 // 0x801E0D28 (12 bytes)
-inline const CActorModeInfoList* CSnuffle::ModeHierarchy() const {
+const CActorModeInfoList* CSnuffle::ModeHierarchy() const {
     return &m_ModeHierarchy__8CSnuffle;
 }
 
 // 0x801E0D34 (32 bytes)
-inline void CSnuffle::EnterSuck(CActor& actor) {
+void CSnuffle::EnterSuck(CActor& actor) {
     static_cast<CSnuffle&>(actor).EnterSuckMode();
 }
 
 // 0x801E0D54 (32 bytes)
-inline void CSnuffle::AdvanceSuck(CActor& actor, float time) {
+void CSnuffle::AdvanceSuck(CActor& actor, float time) {
     static_cast<CSnuffle&>(actor).AdvanceSuckMode(time);
 }
 
 // 0x801E0D74 (32 bytes)
-inline void CSnuffle::ExitSuck(CActor& actor) {
+void CSnuffle::ExitSuck(CActor& actor) {
     static_cast<CSnuffle&>(actor).ExitSuckMode();
 }
 
 // 0x801E0D94 (32 bytes)
-inline void CSnuffle::EnterBlow(CActor& actor) {
+void CSnuffle::EnterBlow(CActor& actor) {
     static_cast<CSnuffle&>(actor).EnterBlowMode();
 }
 
 // 0x801E0DB4 (32 bytes)
-inline void CSnuffle::AdvanceBlow(CActor& actor, float time) {
+void CSnuffle::AdvanceBlow(CActor& actor, float time) {
     static_cast<CSnuffle&>(actor).AdvanceBlowMode(time);
 }
 
 // 0x801E0DD4 (32 bytes)
-inline void CSnuffle::ExitBlow(CActor& actor) {
+void CSnuffle::ExitBlow(CActor& actor) {
     static_cast<CSnuffle&>(actor).ExitBlowMode();
 }
 
@@ -140,7 +138,7 @@ inline void CSnuffle::ExitBlow(CActor& actor) {
 CSnuffle::~CSnuffle() {}
 
 // The original linker removed the separate copy of the constructor, but kept its constants (0x802862BC). The game runs the copy that is expanded in Make.
-inline STRIPPED_BY_LINKER CSnuffle::CSnuffle(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+STRIPPED_BY_LINKER CSnuffle::CSnuffle(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     m_radius = 0.0f;
     m_nearForce = 0.0f;
     m_farForce = 0.0f;
@@ -151,12 +149,12 @@ inline STRIPPED_BY_LINKER CSnuffle::CSnuffle(const char* name, const char* class
 }
 
 // 0x801E0E24 (128 bytes)
-inline CActor* CSnuffle::Make(const char* name, const char* className, const char* geometryFileName) {
+CActor* CSnuffle::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CSnuffle(name, className, geometryFileName);
 }
 
 // 0x801E0EA4 (104 bytes)
-inline int CSnuffle::ParseProperty(CTextFileParser& parser) {
+int CSnuffle::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__8CSnuffle) != 0)
         parsed = 1;
@@ -166,42 +164,42 @@ inline int CSnuffle::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801E0F0C (92 bytes)
-inline int CSnuffle::BounceAndDamagePlayerOnCollision() const {
+int CSnuffle::BounceAndDamagePlayerOnCollision() const {
     return Mode(this) == 5 || Mode(this) == 20 || Mode(this) == 19;
 }
 
 // 0x801E0F68 (92 bytes)
-inline int CSnuffle::DoAttack() {
+int CSnuffle::DoAttack() {
     int mode = x_rand2__Fii(0, 1) == 0 ? 20 : 19;
     return SetMode(mode);
 }
 
 // 0x801E0FC4 (16 bytes)
-inline void CSnuffle::EnterSuckMode() {
+void CSnuffle::EnterSuckMode() {
     m_activeForce = -m_force;
 }
 
 // 0x801E0FD4 (116 bytes)
-inline void CSnuffle::AdvanceSuckMode(float) {
+void CSnuffle::AdvanceSuckMode(float) {
     ApplySuckBlowForce();
     if (ModeTime() >= m_blowTime)
         SetMode(1);
 }
 
 // 0x801E1048 (4 bytes)
-inline void CSnuffle::ExitSuckMode() {}
+void CSnuffle::ExitSuckMode() {}
 
 // 0x801E104C (12 bytes)
-inline void CSnuffle::EnterBlowMode() {
+void CSnuffle::EnterBlowMode() {
     m_activeForce = m_force;
 }
 
 // 0x801E1058 (116 bytes)
-inline void CSnuffle::AdvanceBlowMode(float) {
+void CSnuffle::AdvanceBlowMode(float) {
     ApplySuckBlowForce();
     if (ModeTime() >= m_blowTime)
         SetMode(1);
 }
 
 // 0x801E10CC (4 bytes)
-inline void CSnuffle::ExitBlowMode() {}
+void CSnuffle::ExitBlowMode() {}

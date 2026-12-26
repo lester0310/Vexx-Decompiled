@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Flemblossom: flowers that shoot. The first throws in an arc, the second straight at the player
 // Range: 0x801CFB68 - 0x801D0618 (2736 bytes, 24 functions). INFERRED: the file name, from the two classes.
 // Built with -mps-float. Owns .rodata 0x802844A0-0x80284630, so the constants must stay literals.
-// The compiler makes the method tables here. The build compares them with retail and links the retail ones (link order).
+// The compiler makes the method tables here. The build compares them with retail and links them from units of their own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -79,8 +79,8 @@ extern "C" const CActorModeInfo m_ModeTable__13CFlemblossom2[] = {
 // 0x801CFDD4 (244 bytes)
 void CFlemblossom2::Update(float time) {
     if (fn_801CD7E8()) {
-        float x = Player(this)->m_position.x;
-        float z = Player(this)->m_position.z;
+        float x = Player(this)->Position().x;
+        float z = Player(this)->Position().z;
         if (Absolute(x_MinAngleDiff__Fff(WorldYawTo(x, z), m_startAngles.y)) < m_maximumAngle) {
             TurnTowardsTarget(time);
             m_canAttackNow = TargetIsWithinAttackRange(1.0f);
@@ -112,25 +112,23 @@ void CFlemblossom2::HandleSpawnedActor(CActor& projectile) {
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_802845E0[] = "Blocking on an async load for CRC=%x.\n";
 
-// The functions from here on are inline: the compiler writes them out in the order of their definitions.
-
 // 0x801D0048 (72 bytes)
-inline CActor* CFlemblossom1::Make(const char* name, const char* className, const char* geometryFileName) {
+CActor* CFlemblossom1::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CFlemblossom1(name, className, geometryFileName);
 }
 
 // 0x801D0090 (12 bytes)
-inline const CActorModeInfo* CFlemblossom1::ModeTable() const {
+const CActorModeInfo* CFlemblossom1::ModeTable() const {
     return m_ModeTable__13CFlemblossom1;
 }
 
 // 0x801D009C (12 bytes)
-inline const CActorModeInfoList* CFlemblossom1::ModeHierarchy() const {
+const CActorModeInfoList* CFlemblossom1::ModeHierarchy() const {
     return &m_ModeHierarchy__13CFlemblossom1;
 }
 
 // 0x801D00A8 (68 bytes)
-inline CFlemblossom1::CFlemblossom1(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+CFlemblossom1::CFlemblossom1(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     m_hasFixedNudges = 1;
 }
 
@@ -138,7 +136,7 @@ inline CFlemblossom1::CFlemblossom1(const char* name, const char* className, con
 CFlemblossom1::~CFlemblossom1() {}
 
 // 0x801D011C (104 bytes)
-inline int CFlemblossom1::ParseProperty(CTextFileParser& parser) {
+int CFlemblossom1::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__13CFlemblossom1) != 0)
         parsed = 1;
@@ -149,13 +147,13 @@ inline int CFlemblossom1::ParseProperty(CTextFileParser& parser) {
 
 // 0x801D0184 (76 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-inline void CFlemblossom1::Update(float time) {
+void CFlemblossom1::Update(float time) {
     if (fn_801CD7E8())
         CCreature::Update(time);
 }
 
 // 0x801D01D0 (152 bytes)
-inline void CFlemblossom1::AdvanceAttackMode(float time) {
+void CFlemblossom1::AdvanceAttackMode(float time) {
     if (HitStunLeft(Player(this)) < 0.0001f)
         CCreature::AdvanceAttackMode(time);
     else
@@ -163,18 +161,18 @@ inline void CFlemblossom1::AdvanceAttackMode(float time) {
 }
 
 // 0x801D0268 (48 bytes)
-inline void CFlemblossom1::EnterDieMode() {
+void CFlemblossom1::EnterDieMode() {
     m_alsoIgnores |= 8;
     CCreature::EnterDieMode();
 }
 
 // 0x801D0298 (12 bytes)
-inline const CActorModeInfo* CFlemblossom2::ModeTable() const {
+const CActorModeInfo* CFlemblossom2::ModeTable() const {
     return m_ModeTable__13CFlemblossom2;
 }
 
 // 0x801D02A4 (12 bytes)
-inline const CActorModeInfoList* CFlemblossom2::ModeHierarchy() const {
+const CActorModeInfoList* CFlemblossom2::ModeHierarchy() const {
     return &m_ModeHierarchy__13CFlemblossom2;
 }
 
@@ -182,25 +180,25 @@ inline const CActorModeInfoList* CFlemblossom2::ModeHierarchy() const {
 CFlemblossom2::~CFlemblossom2() {}
 
 // The original linker removed the separate copy of the constructor, but kept its constant (0x80284610). The game runs the copy that is expanded in Make.
-inline STRIPPED_BY_LINKER CFlemblossom2::CFlemblossom2(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+STRIPPED_BY_LINKER CFlemblossom2::CFlemblossom2(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     m_canAttackNow = 0;
     m_maximumAngle = 0.0f;
     m_hasFixedNudges = 1;
 }
 
 // 0x801D02E0 (120 bytes)
-inline CActor* CFlemblossom2::Make(const char* name, const char* className, const char* geometryFileName) {
+CActor* CFlemblossom2::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CFlemblossom2(name, className, geometryFileName);
 }
 
 // 0x801D0358 (64 bytes)
-inline void CFlemblossom2::Setup() {
+void CFlemblossom2::Setup() {
     CCreature::Setup();
     m_maximumAngle *= 0.5f;
 }
 
 // 0x801D0398 (104 bytes)
-inline int CFlemblossom2::ParseProperty(CTextFileParser& parser) {
+int CFlemblossom2::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__13CFlemblossom2) != 0)
         parsed = 1;
@@ -210,14 +208,14 @@ inline int CFlemblossom2::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801D0400 (136 bytes)
-inline int CFlemblossom2::DoAttack() {
+int CFlemblossom2::DoAttack() {
     if (HitStunLeft(Player(this)) < 0.0001f)
         return SetMode(5);
     return SetMode(1);
 }
 
 // 0x801D0488 (176 bytes)
-inline void CFlemblossom2::AdvanceAttackMode(float time) {
+void CFlemblossom2::AdvanceAttackMode(float time) {
     if (HitStunLeft(Player(this)) > 0.0001f) {
         SetMode(1);
         return;
@@ -229,7 +227,7 @@ inline void CFlemblossom2::AdvanceAttackMode(float time) {
 }
 
 // 0x801D0538 (100 bytes)
-inline int CFlemblossom2::EnterAlertOrNextBestMode() {
+int CFlemblossom2::EnterAlertOrNextBestMode() {
     int result = EnterAttackOrNextBestMode();
     if (!result)
         result = SetMode(1);
@@ -237,7 +235,7 @@ inline int CFlemblossom2::EnterAlertOrNextBestMode() {
 }
 
 // 0x801D059C (76 bytes)
-inline int CFlemblossom2::EnterAttackOrNextBestMode() {
+int CFlemblossom2::EnterAttackOrNextBestMode() {
     int result;
     if (m_canAttackNow == 0)
         result = 0;
@@ -247,7 +245,7 @@ inline int CFlemblossom2::EnterAttackOrNextBestMode() {
 }
 
 // 0x801D05E8 (48 bytes)
-inline void CFlemblossom2::EnterDieMode() {
+void CFlemblossom2::EnterDieMode() {
     m_alsoIgnores |= 8;
     CCreature::EnterDieMode();
 }

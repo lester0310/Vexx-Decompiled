@@ -4,13 +4,13 @@
 // The enemies that are made from CCreature. Class names: the symbols of the PS2 build. Overrides: the retail method table of each class.
 //
 // A comment "PS2: X" gives the PS2 name of a function that still has its address as its name; class, order and code agree.
-// Each class declares its destructor first and no file defines it: the compiler puts the method table into the file that defines the
-// first virtual function, and retail has the tables in another place (step 5b). The classes with an inline destructor are the exception: their files
-// make the table, and the build compares it.
+// Each class declares its destructor first. Where no file defines it, the compiler puts the method table into the file that defines the
+// first virtual function, and retail has the tables in another place (step 5b). Where a file defines the destructor, the compiler makes the table there,
+// and the build compares it.
 #include "game/creature_class.hpp"
 #include "game/recent_player_attacks.hpp"
 
-// For a constructor whose separate copy, which nothing calls, was removed by the original linker. The compiler writes that copy next to the method table, and
+// For a constructor or another function whose separate copy, which nothing calls, was removed by the original linker. The compiler writes that copy next to the method table, and
 // symfix.py removes it. Exception in AGENTS.md, for the creature files. A port leaves MATCHING_BUILD undefined and has ordinary constructors.
 #ifdef MATCHING_BUILD
 #define STRIPPED_BY_LINKER __attribute__((section(".stripped")))
@@ -73,7 +73,7 @@ public:
 class CSnuffle : public CCreature {
 public:
     CSnuffle(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CSnuffle();
+    virtual ~CSnuffle();
 
     virtual void Update(float time);
     virtual int ParseProperty(CTextFileParser& parser);
@@ -282,7 +282,7 @@ public:
 class CFlemblossom1 : public CCreature {
 public:
     CFlemblossom1(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CFlemblossom1();
+    virtual ~CFlemblossom1();
     virtual void HandleSpawnedActor(CActor& projectile);
     virtual int EnterAttackOrNextBestMode();
     virtual const CActorModeInfo* ModeTable() const;
@@ -299,7 +299,7 @@ public:
 class CFlemblossom2 : public CCreature {
 public:
     CFlemblossom2(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CFlemblossom2();
+    virtual ~CFlemblossom2();
     virtual void Update(float time);
     virtual void HandleSpawnedActor(CActor& projectile);
     virtual const CActorModeInfo* ModeTable() const;
@@ -323,7 +323,7 @@ public:
 class CBlastBug : public CCreature {
 public:
     CBlastBug(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CBlastBug();
+    virtual ~CBlastBug();
     virtual void Update(float time);
     virtual void DetectAndTargetPlayer();
     virtual void AdvanceApproachMode(float time);
@@ -362,7 +362,7 @@ public:
 class CFlopper : public CCreature {
 public:
     CFlopper(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CFlopper();
+    virtual ~CFlopper();
     virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
     virtual void AdvanceAttackMode(float time);
     virtual const CActorModeInfo* ModeTable() const;
@@ -616,7 +616,7 @@ public:
 class CTikTok : public CCreature {
 public:
     CTikTok(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CTikTok();
+    virtual ~CTikTok();
     virtual void Update(float time);
     virtual int ParseProperty(CTextFileParser& parser);
     virtual const CActorModeInfo* ModeTable() const;
@@ -761,7 +761,7 @@ public:
 class CBaseShadowWraith : public CCreature {
 public:
     CBaseShadowWraith(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CBaseShadowWraith();
+    virtual ~CBaseShadowWraith();
     virtual void HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response);
     virtual void EnterAttackMode();
     virtual void AdvanceAttackMode(float time);
@@ -788,7 +788,7 @@ public:
 class CShadowWraith : public CBaseShadowWraith {
 public:
     CShadowWraith(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CShadowWraith();
+    virtual ~CShadowWraith();
     virtual void Update(float time);
     virtual void AdvanceApproachMode(float time);
     virtual const CActorModeInfo* ModeTable() const;
@@ -806,7 +806,7 @@ public:
 class CShadowCreep : public CBaseShadowWraith {
 public:
     CShadowCreep(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CShadowCreep();
+    virtual ~CShadowCreep();
     virtual int DoRecover();
     virtual void AdvanceIdleMode(float time);
     virtual int EnterApproachOrNextBestMode();
@@ -932,7 +932,7 @@ public:
 class CShark : public CCreature {
 public:
     CShark(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CShark();
+    virtual ~CShark();
     virtual void EnterRecoverMode();
     virtual void AdvancePatrolMode(float time);
     virtual const CActorModeInfo* ModeTable() const;
@@ -959,7 +959,7 @@ public:
 class CBaseGooBeast : public CCreature {
 public:
     CBaseGooBeast(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CBaseGooBeast();
+    virtual ~CBaseGooBeast();
     virtual const CActorModeInfo* ModeTable() const;
     virtual const CActorModeInfoList* ModeHierarchy() const;
     virtual void Setup();
@@ -978,7 +978,7 @@ public:
 class CGooBeast : public CBaseGooBeast {
 public:
     CGooBeast(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CGooBeast();
+    virtual ~CGooBeast();
     virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
     virtual const CActorModeInfo* ModeTable() const;
     virtual const CActorModeInfoList* ModeHierarchy() const;
@@ -992,7 +992,7 @@ public:
 class CMiniGooBeast : public CBaseGooBeast {
 public:
     CMiniGooBeast(const char* name, const char* className, const char* geometryFileName);
-    virtual inline ~CMiniGooBeast();
+    virtual ~CMiniGooBeast();
     virtual void Update(float time);
     virtual const CActorModeInfo* ModeTable() const;
     virtual const CActorModeInfoList* ModeHierarchy() const;
@@ -1130,6 +1130,10 @@ inline float FlatDistanceSquared(const vector3& a, const vector3& b) {
 }
 inline float FlatDistanceSquared(const CActor* a, const CActor* b) {
     float x = a->m_position.x - b->m_position.x, z = a->m_position.z - b->m_position.z;
+    return x * x + z * z;
+}
+inline float FlatDistanceSquaredToPoint(const CCreature* creature, const vector3& point) {
+    float x = creature->Position().x - point.x, z = creature->Position().z - point.z;
     return x * x + z * z;
 }
 inline float Dot(const vector3& a, const vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }

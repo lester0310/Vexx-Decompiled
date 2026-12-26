@@ -10,3 +10,4 @@
   - `HeadTrackCallBack` is close to the one of `Sliph`, with two angles.
   - `CCreature::PitchTowardsTarget` returns a value; the shared class had `void`.
 - 2026-12-26: the form of `TikTok` (approved by the project owner): the compiler makes the method table, the destructor and the inline functions, and the spare copy of the constructor goes to `.stripped`. All functions, `.text` and `.rodata` exact; the table is compared with retail.
+- 2026-12-26: built with `-finline-functions` (approved by the project owner), without `inline` on the functions of retail. All functions and constants exact.

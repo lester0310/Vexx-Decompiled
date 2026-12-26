@@ -2,7 +2,8 @@
 // Range: 0x801AE064 - 0x801B0C6C (11272 bytes, 84 functions). The original file is Mummy.cpp; its name and the classes are from the PS2 build.
 // Built with -mps-float. Owns .rodata 0x80281198-0x8028164C, .data 0x802A7BB0-0x802A7BD8 and .bss 0x8031EAC4-0x8031EADC.
 //
-// The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
+// The functions are in the order of the classes, as in the PS2 build. -finline-functions puts the large ones first and the small ones behind the initializer.
+// The compiler makes the method tables here. The build compares them with retail and links them from units of their own (link order).
 #include "game/creature_bosses.hpp"
 
 // INFERRED: the names
@@ -23,11 +24,9 @@ extern const char lbl_80281208[] = "";
 
 
 extern "C" {
-extern const void* const __vt__Q26Bosses10CBaseMummy[];  // the method table of CBaseMummy
 extern const CActorModeInfo m_ModeTable__Q26Bosses6CMummy[];
 extern const CActorModeInfo m_ModeTable__Q26Bosses10CMummyBall[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-extern const float lbl_80281648;
 extern const float lbl_802831A4;  // 0.5
 extern const char MummyBallAtr__13ResourceNames[];  // ""
 extern int m_AllCreaturesAreBrainDead__9CCreature;
@@ -39,19 +38,32 @@ void UseGroundInfo__6CActorFi(CActor*, int);
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3* velocity, const vector3& way, float, float, float gravity);  // did it find one?
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
 void __ml__FRC7matrix4RC7matrix4(matrix4*, const matrix4*);  // operator*=
-void __dt__13CBossCreatureFv(CBossCreature* self);       // the destructor of CBossCreature
 }
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EAD8).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
 static StaticObject staticObject;
 
+static const float kRadiansFromDegrees = 0.017453292f;
+
 namespace Bosses {
 
-inline void CBaseMummy::UpdateInArena(float time) {
+// 0x801AFC40 (88 bytes)
+void CBaseMummy::Setup() {
+    CCreature::Setup();
+    unknown1192 = -1.0f;
+    unknown944 = 1;
+    AddPublicSetting(static_cast<PublicSettingType>(32));
+    AddPublicSetting(static_cast<PublicSettingType>(0x80000));
+}
+
+// 0x801AFC98 (236 bytes)
+void CBaseMummy::Update(float time) {
     if (!Player(this)) return;
     if (!m_arena) {
         int count = RegionCountOf(this);
@@ -68,10 +80,32 @@ inline void CBaseMummy::UpdateInArena(float time) {
     CCreature::Update(time);
 }
 
-// INFERRED: the names of the messages
-// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-static const char* PLAYER_ENTERED __attribute__((aligned(8))) = "Entered";
-static const char* PLAYER_EXITED = "Exited";
+// 0x801AFD84 (4 bytes)
+void CBaseMummy::DetectAndTargetPlayer() {}
+
+// 0x801AFD88 (184 bytes)
+void CBaseMummy::HandleHey(CActor& caller, CActor* other, const char* message, float range) {
+    // INFERRED: the names of the messages
+    // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+    static const char* PLAYER_ENTERED __attribute__((aligned(8))) = "Entered";
+    static const char* PLAYER_EXITED = "Exited";
+    if (message) {
+        CActor* player = Player(this);
+        if (other != this && other == player) {
+            if (x_strcmp__FPCcT0(message, PLAYER_ENTERED) == 0)
+                m_playerIsInArena = 1;
+            else if (x_strcmp__FPCcT0(message, PLAYER_EXITED) == 0)
+                m_playerIsInArena = 0;
+        }
+    }
+    CActor::HandleHey(caller, other, message, range);
+}
+
+// 0x801AFE40 (4 bytes)
+void CBaseMummy::EnterModeAfterCollisionWithPlayer(CActor&) {}
+
+// 0x801AFE44 (4 bytes)
+void CBaseMummy::HandleBeingHurt() {}
 
 extern "C" const CProperty MemberProperties__Q26Bosses6CMummy[] = {
     {0, 0, 0, 0},
@@ -87,28 +121,8 @@ extern "C" const CActorModeInfo m_ModeTable__Q26Bosses6CMummy[] = {
     {0, 0, 0, 0, 0, 0, 0, 0},
 };
 
-inline CMummyBall* CMummy::SpawnBall() {
-    return static_cast<CMummyBall*>(SpawnActor("MummyBall", MummyBallAtr__13ResourceNames, 0, 0));
-}
-
-inline void CBaseMummy::SetupBase() {
-    CCreature::Setup();
-    unknown1192 = -1.0f;
-    unknown944 = 1;
-    AddPublicSetting(static_cast<PublicSettingType>(32));
-    AddPublicSetting(static_cast<PublicSettingType>(0x80000));
-}
-
-inline void CBaseMummy::NoticePlayer(CActor* other, const char* message) {
-    if (message) {
-        CActor* player = Player__6CLevelCFi(m_level, 0);
-        if (other != this && other == player) {
-            if (x_strcmp__FPCcT0(message, PLAYER_ENTERED) == 0)
-                m_playerIsInArena = 1;
-            else if (x_strcmp__FPCcT0(message, PLAYER_EXITED) == 0)
-                m_playerIsInArena = 0;
-        }
-    }
+static inline CMummyBall* SpawnBall(CMummy* self) {
+    return static_cast<CMummyBall*>(self->SpawnActor("MummyBall", MummyBallAtr__13ResourceNames, 0, 0));
 }
 
 // 0x801AE064 (332 bytes)
@@ -118,7 +132,7 @@ void CMummy::Update(float time) {
         if (ModeId() != 1) SetMode(1);
         return;
     }
-    UpdateInArena(time);
+    CBaseMummy::Update(time);
 }
 
 // 0x801AE1B0 (272 bytes): only every second hit counts, and only while it is stunned or recovers
@@ -154,8 +168,7 @@ void CMummy::HandleHey(CActor& caller, CActor* other, const char* message, float
         }
     }
     if (!handled) m_ball->HandleHey(caller, other, message, range);
-    NoticePlayer(other, message);
-    CActor::HandleHey(caller, other, message, range);
+    CBaseMummy::HandleHey(caller, other, message, range);
 }
 
 // 0x801AE42C (244 bytes)
@@ -222,291 +235,6 @@ void CMummy::AdvanceSlamAttackJumpMode(float time) {
     }
 }
 
-extern "C" const CActorModeInfoList m_ModeHierarchy__Q26Bosses10CMummyBall = {m_ModeTable__Q26Bosses10CMummyBall, &m_ModeHierarchy__9CCreature};
-
-extern "C" const CActorModeInfo m_ModeTable__Q26Bosses10CMummyBall[] = {
-    {19, "Bounce", CMummyBall::EnterBounce, CMummyBall::AdvanceBounce, CMummyBall::ExitBounce, 0, 0, 0},
-    {20, "LockedOn", CMummyBall::EnterLockedOn, CMummyBall::AdvanceLockedOn, CMummyBall::ExitLockedOn, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0},
-};
-
-// Three values each: with full health, after the first hit, after the second hit
-extern "C" const CProperty MemberProperties__Q26Bosses10CMummyBall[] = {
-    {"is", 13, 1456, 0},
-    {"sah1", 13, 1452, 0},
-    {"sah2", 13, 1448, 0},
-    {"its", 13, 1468, &lbl_80281648},
-    {"tsah1", 13, 1464, &lbl_80281648},
-    {"tsah2", 13, 1460, &lbl_80281648},
-    {"ibat", 13, 1480, 0},
-    {"irat", 13, 1492, 0},
-    {"batfh", 13, 1476, 0},
-    {"ratfh", 13, 1488, 0},
-    {"batsh", 13, 1472, 0},
-    {"ratsh", 13, 1484, 0},
-    {0, 0, 0, 0},
-};
-
-inline CMummyBall::CMummyBall(const char* name, const char* className, const char* geometryFileName)
-    : CBaseMummy(name, className, geometryFileName), m_mummy(0), m_shadow(0), m_ballTime(-1.0f), m_ballElapsed(0.0f), m_rollAngle(0.0f),
-      m_hasHitPlayer(0), m_keepsDirection(0), m_bounces(0), m_movingSpeeds(7.5f), m_turningSpeeds(3.1415927f), m_ballTimes(8.0f),
-      m_ballTimeVariations(2.0f) {}
-
-inline int CMummyBall::HealthLevel() const {
-    int level = static_cast<int>(HealthOf(m_mummy));
-    level -= 1;
-    level %= 3;
-    return level;
-}
-
-// 0x801AE968 (288 bytes)
-CActor* CMummyBall::Make(const char* name, const char* className, const char* geometryFileName) {
-    return new CMummyBall(name, className, geometryFileName);
-}
-
-// 0x801AEA88 (676 bytes)
-void CMummyBall::Update(float time) {
-    if (!Player(this)) return;
-    if (ModeId() == 0) ResetTargets();
-    UpdateInArena(time);
-    if (ModeId() == 19) return;
-    if (m_ballTime > 0.0f) {
-        m_ballElapsed += time;
-        if (m_ballElapsed > m_ballTime) {
-            m_hasHitPlayer = 0;
-            TransformBackIntoMummy();
-        }
-    }
-    if (ModeId() == 0) return;
-    float distance = Motion()->m_wallHeight;
-    float radius = Motion()->m_stepHeight;
-    vector3 direction = m_position;
-    SubtractFlat(direction, m_lastPosition);
-    NormalizeOnly(direction);
-    if (CliffCheckSphereCast(direction, distance, 0.0f, radius, 0.1f)) {
-        const float margin = -1.2f;
-        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(m_arena, m_position) > margin) SetMode(19);
-    }
-}
-
-// INFERRED: the name
-inline void RotateX(matrix4& matrix, float angle) {
-    if (angle != 0.0f) {
-        float sine, cosine;
-        x_sincos__FfRfRf(angle, sine, cosine);
-        matrix4 turn;
-        turn.M[0][1] = turn.M[0][2] = turn.M[0][3] = turn.M[1][0] = turn.M[1][3] = turn.M[2][0] = turn.M[2][3] = turn.M[3][0] = turn.M[3][1] =
-            turn.M[3][2] = 0.0f;
-        turn.M[0][0] = turn.M[3][3] = 1.0f;
-        turn.M[2][1] = -sine;
-        turn.M[1][2] = sine;
-        turn.M[1][1] = cosine;
-        turn.M[2][2] = cosine;
-        __ml__FRC7matrix4RC7matrix4(&matrix, &turn);
-    }
-}
-
-// 0x801AED2C (564 bytes): the ball rolls
-const matrix4& CMummyBall::RenderMatrix(matrix4& matrix) const {
-    if (PauseScreenActive__11CJinxedGameFv(_g_JinxedGame) == 0) {
-        if (ModeId() != 0)
-            m_rollAngle -= Motion() ? Motion()->m_turnSpeeds.x : 0.17453292f;
-        else
-            m_rollAngle = 0.0f;
-        if (m_rollAngle < -6.2831855f) m_rollAngle += 6.2831855f;
-        matrix4 rolled = CCreature::RenderMatrix(matrix);
-        RotateX(rolled, m_rollAngle);
-        matrix = rolled;
-        return matrix;
-    }
-    return CCreature::RenderMatrix(matrix);
-}
-
-// 0x801AEF60 (404 bytes)
-void CMummyBall::TransformBackIntoMummy() {
-    static const char* FADE_IN = "FadeIn";
-    static const char* FADE_OUT = "FadeOut";
-    m_mummy->SetActive(1);
-    m_mummy->SetPosition(m_position);
-    m_mummy->SetMode(20);
-    m_mummy->AddPublicSetting(static_cast<PublicSettingType>(0x200000));
-    ChangeAngles(m_mummy).y = m_rotation.Angles().y;
-    m_mummy->HandleCause(6, m_mummy, FADE_IN);
-    HandleCause(6, this, FADE_OUT);
-    SetMode(0);
-    TurnOffCollisionWithPlayer(0.0f);
-    ResetTargets();
-}
-
-// 0x801AF0F4 (236 bytes)
-void CMummyBall::EnterAttackMode() {
-    if (m_ballTime < 0.0f) {
-        int level = HealthLevel();
-        float variation = m_ballTimeVariations.m_values[level];
-        m_ballTime = m_ballTimes.m_values[level] + x_frand__Fff(-variation, variation);
-        m_rollAngle = 0.0f;
-        TurnOnCollisionWithPlayer();
-    }
-    SetTargets(Player(this));
-}
-
-// 0x801AF1E0 (556 bytes)
-void CMummyBall::AdvanceAttackMode(float) {
-    static float nearSquared = Square(3.0f);
-    if (FlatDistanceSquared(this, Player(this)) < nearSquared) {
-        static float minimumCosine = x_cos__Ff(0.3926991f);
-        vector3 forward = ForwardInWorld();
-        vector3 way = Player(this)->m_position;
-        way -= Position();
-        NormalizeFlat(forward);
-        NormalizeFlat(way);
-        if (Dot(forward, way) > minimumCosine) SetMode(20);
-    }
-}
-
-// 0x801AF40C (496 bytes)
-void CMummyBall::EnterLockedOnMode() {
-    vector3 target;
-    if (!m_keepsDirection) {
-        const vector3& player = Player(this)->Position();
-        vector3 way = Player(this)->m_position;
-        way -= Position();
-        target.Set(way.x * 1.5f + player.x, player.y, way.z * 1.5f + player.z);
-    } else {
-        target = m_position;
-        SubtractFlat(target, m_lastPosition);
-        NormalizeOnly(target);
-        target *= 100.0f;
-        target += Position();
-        m_keepsDirection = 0;
-    }
-    AimAt(this, target);
-}
-
-// 0x801AF5FC (268 bytes): near the edge of the arena it goes on
-void CMummyBall::AdvanceLockedOnMode(float) {
-    if (HasReachedMoveTarget(lbl_802831A4)) {
-        float center = DistanceSquared(PositionOf(this), PositionOf(reinterpret_cast<CActor*>(m_arena)));
-        float edge = SignedDistanceToBoundary__7CRegionCFRC7vector3(m_arena, m_position);
-        if (center / (edge * edge + center) > 0.3f) {
-            m_keepsDirection = 1;
-            SetMode(0);
-            SetMode(20);
-        } else {
-            SetMode(5);
-        }
-    }
-}
-
-// 0x801AF708 (940 bytes): jumps to where the player will be, or back into the arena
-void CMummyBall::EnterBounceMode() {
-    int missesPlayer = 1;
-    vector3 target;
-    if (m_playerIsInArena) {
-        CCreature* player = Player(this);
-        vector3 ahead = Velocity(player);
-        ahead.x *= 0.75f;
-        ahead.y = 0.0f;
-        const float margin = -1.0f;
-        ahead.z *= 0.75f;
-        vector3 place = player->m_position;
-        place.y = m_position.y;
-        place += ahead;
-        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(m_arena, place) < margin) {
-            target = place;
-            missesPlayer = 0;
-        } else if (SignedDistanceToBoundary__7CRegionCFRC7vector3(m_arena, player->m_position) < margin) {
-            missesPlayer = 0;
-            target = player->m_position;
-        }
-    }
-    if (missesPlayer) {
-        target = PositionOf(reinterpret_cast<CActor*>(m_arena));
-        target += Position();
-        target *= 0.5f;
-    }
-    target.y = PositionOf(reinterpret_cast<CActor*>(m_arena)).y;
-    m_shadow->SetActive(1);
-    vector3 shadow = target;
-    shadow.y += 0.75f;
-    m_shadow->SetPosition(shadow);
-    m_turnTarget.Set(target);
-    target -= Position();
-    float gravity = -Gravity(this);
-    gravity = gravity * GravityOf(m_level);
-    vector3 launch;
-    int found = FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(&launch, target, 0.5f, 9.0f, gravity);
-    float upward = launch.y;
-    FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(&launch, target, 1.0f, gravity);
-    if (found) launch.y = upward;
-    SetVelocity(this, launch);
-    const float weight = 2.6f;
-    m_turnTarget.Set(Player(this));
-    m_moveTarget.Set(0);
-    UseGroundInfo__6CActorFi(this, 1);
-    Clear(unknown1168);
-    SetGravityEffect(weight);
-}
-
-// 0x801AFAB4 (356 bytes): after three bounces it rolls again
-void CMummyBall::AdvanceBounceMode(float) {
-    static const char* HIT_GROUND = "hitg";
-    const float delay = 0.4f;
-    if (ModeTime() > delay) {
-        if (!Touched(this)->m_isValid) return;
-        if (Touched(this)->m_actor.Get() == Player(this)) return;
-        HandleCause(6, this, HIT_GROUND);
-        m_bounces++;
-        if (m_hasHitPlayer) {
-            m_bounces = 0;
-            TransformBackIntoMummy();
-        } else if (m_bounces > 2) {
-            m_bounces = 0;
-            SetMode(5);
-        } else {
-            SetMode(0);
-            SetMode(19);
-        }
-    }
-}
-
-// String of the inline functions that wait for a resource; not used in this build.
-extern "C" const char lbl_802815A8[] = "Blocking on an async load for CRC=%x.\n";
-
-// 0x801AFC18 (40 bytes): the compiler made it in the original, for a static variable of a header
-extern "C" void fn_801AFC18(int initialize, int priority) {
-    if (priority != 0xFFFF)
-        return;
-    if (initialize == 0)
-        return;
-    staticObject.m_value = 0;
-}
-
-// 0x801AFC40 (88 bytes)
-void CBaseMummy::Setup() {
-    SetupBase();
-}
-
-// 0x801AFC98 (236 bytes)
-void CBaseMummy::Update(float time) {
-    UpdateInArena(time);
-}
-
-// 0x801AFD84 (4 bytes)
-void CBaseMummy::DetectAndTargetPlayer() {}
-
-// 0x801AFD88 (184 bytes)
-void CBaseMummy::HandleHey(CActor& caller, CActor* other, const char* message, float range) {
-    NoticePlayer(other, message);
-    CActor::HandleHey(caller, other, message, range);
-}
-
-// 0x801AFE40 (4 bytes)
-void CBaseMummy::EnterModeAfterCollisionWithPlayer(CActor&) {}
-
-// 0x801AFE44 (4 bytes)
-void CBaseMummy::HandleBeingHurt() {}
-
 // 0x801AFE48 (32 bytes)
 void CMummy::EnterRollUp(CActor& actor) {
     static_cast<CMummy&>(actor).EnterRollUpMode();
@@ -567,11 +295,8 @@ void CMummy::ExitSlamAttackLand(CActor& actor) {
     static_cast<CMummy&>(actor).ExitSlamAttackLandMode();
 }
 
-// 0x801AFFC8 (48 bytes): the destructor
-extern "C" void __dt__Q26Bosses6CMummyFv(CMummy* self) {
-    SetMethodTable(self, __vt__Q26Bosses10CBaseMummy);
-    __dt__13CBossCreatureFv(self);
-}
+// 0x801AFFC8 (48 bytes)
+CMummy::~CMummy() {}
 
 // 0x801AFFF8 (104 bytes)
 int CMummy::ParseProperty(CTextFileParser& parser) {
@@ -593,12 +318,12 @@ const CActorModeInfoList* CMummy::ModeHierarchy() const {
     return &m_ModeHierarchy__Q26Bosses6CMummy;
 }
 
-inline CMummy::CMummy(const char* name, const char* className, const char* geometryFileName)
+// The original linker removed the separate copy of the constructor, but kept its constants (0x802815D4). The game runs the copy that is expanded in Make.
+STRIPPED_BY_LINKER CMummy::CMummy(const char* name, const char* className, const char* geometryFileName)
     : CBaseMummy(name, className, geometryFileName), m_ball(0), m_stunCountInRow(0), m_timeOverTarget(-1.0f), m_ignoresNextHit(0) {
     m_startsFadeIn = 0;
 }
 
-extern "C" const float lbl_802815D4 = -1.0f;  // of the constructor, whose separate copy the original linker removed
 
 // 0x801B0078 (144 bytes)
 CActor* CMummy::Make(const char* name, const char* className, const char* geometryFileName) {
@@ -607,8 +332,8 @@ CActor* CMummy::Make(const char* name, const char* className, const char* geomet
 
 // 0x801B0108 (200 bytes): makes the ball
 void CMummy::Setup() {
-    SetupBase();
-    m_ball = SpawnBall();
+    CBaseMummy::Setup();
+    m_ball = SpawnBall(this);
     m_ball->m_mummy = this;
     m_ball->SetMode(0);
     m_ball->SetActive(0);
@@ -762,6 +487,44 @@ void CMummy::AdvanceSlamAttackLandMode(float) {
 // 0x801B07BC (4 bytes)
 void CMummy::ExitSlamAttackLandMode() {}
 
+extern "C" const CActorModeInfoList m_ModeHierarchy__Q26Bosses10CMummyBall = {m_ModeTable__Q26Bosses10CMummyBall, &m_ModeHierarchy__9CCreature};
+
+extern "C" const CActorModeInfo m_ModeTable__Q26Bosses10CMummyBall[] = {
+    {19, "Bounce", CMummyBall::EnterBounce, CMummyBall::AdvanceBounce, CMummyBall::ExitBounce, 0, 0, 0},
+    {20, "LockedOn", CMummyBall::EnterLockedOn, CMummyBall::AdvanceLockedOn, CMummyBall::ExitLockedOn, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0},
+};
+
+// Three values each: with full health, after the first hit, after the second hit
+extern "C" const CProperty MemberProperties__Q26Bosses10CMummyBall[] = {
+    {"is", 13, 1456, 0},
+    {"sah1", 13, 1452, 0},
+    {"sah2", 13, 1448, 0},
+    {"its", 13, 1468, &kRadiansFromDegrees},
+    {"tsah1", 13, 1464, &kRadiansFromDegrees},
+    {"tsah2", 13, 1460, &kRadiansFromDegrees},
+    {"ibat", 13, 1480, 0},
+    {"irat", 13, 1492, 0},
+    {"batfh", 13, 1476, 0},
+    {"ratfh", 13, 1488, 0},
+    {"batsh", 13, 1472, 0},
+    {"ratsh", 13, 1484, 0},
+    {0, 0, 0, 0},
+};
+
+// The original linker removed the separate copy of the constructor, but kept its constants (0x80281610). The game runs the copy that is expanded in Make.
+STRIPPED_BY_LINKER CMummyBall::CMummyBall(const char* name, const char* className, const char* geometryFileName)
+    : CBaseMummy(name, className, geometryFileName), m_mummy(0), m_shadow(0), m_ballTime(-1.0f), m_ballElapsed(0.0f), m_rollAngle(0.0f),
+      m_hasHitPlayer(0), m_keepsDirection(0), m_bounces(0), m_movingSpeeds(7.5f), m_turningSpeeds(3.1415927f), m_ballTimes(8.0f),
+      m_ballTimeVariations(2.0f) {}
+
+static inline int HealthLevel(const CMummyBall* self) {
+    int level = static_cast<int>(HealthOf(self->m_mummy));
+    level -= 1;
+    level %= 3;
+    return level;
+}
+
 // 0x801B07C0 (32 bytes)
 void CMummyBall::EnterBounce(CActor& actor) {
     static_cast<CMummyBall&>(actor).EnterBounceMode();
@@ -792,11 +555,8 @@ void CMummyBall::ExitLockedOn(CActor& actor) {
     static_cast<CMummyBall&>(actor).ExitLockedOnMode();
 }
 
-// 0x801B0880 (48 bytes): the destructor
-extern "C" void __dt__Q26Bosses10CMummyBallFv(CMummyBall* self) {
-    SetMethodTable(self, __vt__Q26Bosses10CBaseMummy);
-    __dt__13CBossCreatureFv(self);
-}
+// 0x801B0880 (48 bytes)
+CMummyBall::~CMummyBall() {}
 
 // 0x801B08B0 (104 bytes)
 int CMummyBall::ParseProperty(CTextFileParser& parser) {
@@ -818,8 +578,6 @@ const CActorModeInfoList* CMummyBall::ModeHierarchy() const {
     return &m_ModeHierarchy__Q26Bosses10CMummyBall;
 }
 
-// The constants of the constructor. The original linker removed its separate copy, but not these.
-extern "C" const float lbl_80281610[] = {-1.0f, 0.0f, 7.5f, 3.1415927f, 8.0f, 2.0f};
 
 // 0x801B0930 (144 bytes)
 void CMummyBall::Begin() {
@@ -861,15 +619,233 @@ void CMummyBall::TurnOffCollisionWithPlayer(float) {
 
 // 0x801B0AB8 (104 bytes)
 float CMummyBall::TurningSpeed() const {
-    return m_turningSpeeds.m_values[HealthLevel()];
+    return m_turningSpeeds.m_values[HealthLevel(this)];
 }
 
 // 0x801B0B20 (104 bytes)
 float CMummyBall::MovingSpeed() const {
-    return m_movingSpeeds.m_values[HealthLevel()];
+    return m_movingSpeeds.m_values[HealthLevel(this)];
 }
 
-extern "C" const float lbl_8028163C = 0.0f;  // of a function that the original linker removed
+// The original linker removed the separate copy, but kept its constant (0x8028163C). The game runs the copy that is expanded in EnterAttackMode. The name is
+// from the PS2 build.
+STRIPPED_BY_LINKER float CMummyBall::GetMummyBallAttackTime() const {
+    int level = HealthLevel(this);
+    float variation = m_ballTimeVariations.m_values[level];
+    return m_ballTimes.m_values[level] + x_frand__Fff(-variation, variation);
+}
+
+// 0x801AE968 (288 bytes)
+CActor* CMummyBall::Make(const char* name, const char* className, const char* geometryFileName) {
+    return new CMummyBall(name, className, geometryFileName);
+}
+
+// 0x801AEA88 (676 bytes)
+void CMummyBall::Update(float time) {
+    if (!Player(this)) return;
+    if (ModeId() == 0) ResetTargets();
+    CBaseMummy::Update(time);
+    if (ModeId() == 19) return;
+    if (m_ballTime > 0.0f) {
+        m_ballElapsed += time;
+        if (m_ballElapsed > m_ballTime) {
+            m_hasHitPlayer = 0;
+            TransformBackIntoMummy();
+        }
+    }
+    if (ModeId() == 0) return;
+    float distance = Motion()->m_wallHeight;
+    float radius = Motion()->m_stepHeight;
+    vector3 direction = m_position;
+    SubtractFlat(direction, m_lastPosition);
+    NormalizeOnly(direction);
+    if (CliffCheckSphereCast(direction, distance, 0.0f, radius, 0.1f)) {
+        const float margin = -1.2f;
+        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(m_arena, m_position) > margin) SetMode(19);
+    }
+}
+
+// INFERRED: the name
+inline void RotateX(matrix4& matrix, float angle) {
+    if (angle != 0.0f) {
+        float sine, cosine;
+        x_sincos__FfRfRf(angle, sine, cosine);
+        matrix4 turn;
+        turn.M[0][1] = turn.M[0][2] = turn.M[0][3] = turn.M[1][0] = turn.M[1][3] = turn.M[2][0] = turn.M[2][3] = turn.M[3][0] = turn.M[3][1] =
+            turn.M[3][2] = 0.0f;
+        turn.M[0][0] = turn.M[3][3] = 1.0f;
+        turn.M[2][1] = -sine;
+        turn.M[1][2] = sine;
+        turn.M[1][1] = cosine;
+        turn.M[2][2] = cosine;
+        __ml__FRC7matrix4RC7matrix4(&matrix, &turn);
+    }
+}
+
+// 0x801AED2C (564 bytes): the ball rolls
+const matrix4& CMummyBall::RenderMatrix(matrix4& matrix) const {
+    if (PauseScreenActive__11CJinxedGameFv(_g_JinxedGame) == 0) {
+        if (ModeId() != 0)
+            m_rollAngle -= Motion() ? Motion()->m_turnSpeeds.x : 0.17453292f;
+        else
+            m_rollAngle = 0.0f;
+        if (m_rollAngle < -6.2831855f) m_rollAngle += 6.2831855f;
+        matrix4 rolled = CCreature::RenderMatrix(matrix);
+        RotateX(rolled, m_rollAngle);
+        matrix = rolled;
+        return matrix;
+    }
+    return CCreature::RenderMatrix(matrix);
+}
+
+// 0x801AEF60 (404 bytes)
+void CMummyBall::TransformBackIntoMummy() {
+    static const char* FADE_IN = "FadeIn";
+    static const char* FADE_OUT = "FadeOut";
+    m_mummy->SetActive(1);
+    m_mummy->SetPosition(m_position);
+    m_mummy->SetMode(20);
+    m_mummy->AddPublicSetting(static_cast<PublicSettingType>(0x200000));
+    ChangeAngles(m_mummy).y = m_rotation.Angles().y;
+    m_mummy->HandleCause(6, m_mummy, FADE_IN);
+    HandleCause(6, this, FADE_OUT);
+    SetMode(0);
+    TurnOffCollisionWithPlayer(0.0f);
+    ResetTargets();
+}
+
+// 0x801AF0F4 (236 bytes)
+void CMummyBall::EnterAttackMode() {
+    if (m_ballTime < 0.0f) {
+        m_ballTime = GetMummyBallAttackTime();
+        m_rollAngle = 0.0f;
+        TurnOnCollisionWithPlayer();
+    }
+    SetTargets(Player(this));
+}
+
+// 0x801AF1E0 (556 bytes)
+void CMummyBall::AdvanceAttackMode(float) {
+    static float nearSquared = Square(3.0f);
+    if (FlatDistanceSquared(this, Player(this)) < nearSquared) {
+        static float minimumCosine = x_cos__Ff(0.3926991f);
+        vector3 forward = ForwardInWorld();
+        vector3 way = Player(this)->m_position;
+        way -= Position();
+        NormalizeFlat(forward);
+        NormalizeFlat(way);
+        if (Dot(forward, way) > minimumCosine) SetMode(20);
+    }
+}
+
+// 0x801AF40C (496 bytes)
+void CMummyBall::EnterLockedOnMode() {
+    vector3 target;
+    if (!m_keepsDirection) {
+        const vector3& player = Player(this)->Position();
+        vector3 way = Player(this)->m_position;
+        way -= Position();
+        target.Set(way.x * 1.5f + player.x, player.y, way.z * 1.5f + player.z);
+    } else {
+        target = m_position;
+        SubtractFlat(target, m_lastPosition);
+        NormalizeOnly(target);
+        target *= 100.0f;
+        target += Position();
+        m_keepsDirection = 0;
+    }
+    AimAt(this, target);
+}
+
+// 0x801AF5FC (268 bytes): near the edge of the arena it goes on
+void CMummyBall::AdvanceLockedOnMode(float) {
+    if (HasReachedMoveTarget(lbl_802831A4)) {
+        float center = DistanceSquared(PositionOf(this), PositionOf(reinterpret_cast<CActor*>(m_arena)));
+        float edge = SignedDistanceToBoundary__7CRegionCFRC7vector3(m_arena, m_position);
+        if (center / (edge * edge + center) > 0.3f) {
+            m_keepsDirection = 1;
+            SetMode(0);
+            SetMode(20);
+        } else {
+            SetMode(5);
+        }
+    }
+}
+
+// 0x801AF708 (940 bytes): jumps to where the player will be, or back into the arena
+void CMummyBall::EnterBounceMode() {
+    int missesPlayer = 1;
+    vector3 target;
+    if (m_playerIsInArena) {
+        CCreature* player = Player(this);
+        vector3 ahead = Velocity(player);
+        ahead.x *= 0.75f;
+        ahead.y = 0.0f;
+        const float margin = -1.0f;
+        ahead.z *= 0.75f;
+        vector3 place = player->m_position;
+        place.y = m_position.y;
+        place += ahead;
+        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(m_arena, place) < margin) {
+            target = place;
+            missesPlayer = 0;
+        } else if (SignedDistanceToBoundary__7CRegionCFRC7vector3(m_arena, player->m_position) < margin) {
+            missesPlayer = 0;
+            target = player->m_position;
+        }
+    }
+    if (missesPlayer) {
+        target = PositionOf(reinterpret_cast<CActor*>(m_arena));
+        target += Position();
+        target *= 0.5f;
+    }
+    target.y = PositionOf(reinterpret_cast<CActor*>(m_arena)).y;
+    m_shadow->SetActive(1);
+    vector3 shadow = target;
+    shadow.y += 0.75f;
+    m_shadow->SetPosition(shadow);
+    m_turnTarget.Set(target);
+    target -= Position();
+    float gravity = -Gravity(this);
+    gravity = gravity * GravityOf(m_level);
+    vector3 launch;
+    int found = FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(&launch, target, 0.5f, 9.0f, gravity);
+    float upward = launch.y;
+    FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(&launch, target, 1.0f, gravity);
+    if (found) launch.y = upward;
+    SetVelocity(this, launch);
+    const float weight = 2.6f;
+    m_turnTarget.Set(Player(this));
+    m_moveTarget.Set(0);
+    UseGroundInfo__6CActorFi(this, 1);
+    Clear(unknown1168);
+    SetGravityEffect(weight);
+}
+
+// 0x801AFAB4 (356 bytes): after three bounces it rolls again
+void CMummyBall::AdvanceBounceMode(float) {
+    static const char* HIT_GROUND = "hitg";
+    const float delay = 0.4f;
+    if (ModeTime() > delay) {
+        if (!Touched(this)->m_isValid) return;
+        if (Touched(this)->m_actor.Get() == Player(this)) return;
+        HandleCause(6, this, HIT_GROUND);
+        m_bounces++;
+        if (m_hasHitPlayer) {
+            m_bounces = 0;
+            TransformBackIntoMummy();
+        } else if (m_bounces > 2) {
+            m_bounces = 0;
+            SetMode(5);
+        } else {
+            SetMode(0);
+            SetMode(19);
+        }
+    }
+}
+
+// String of the inline functions that wait for a resource; not used in this build.
+extern "C" const char lbl_802815A8[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x801B0B88 (4 bytes)
 void CMummyBall::ExitAttackMode() {}
@@ -891,11 +867,5 @@ void CMummyBall::AdvanceDieMode(float) {
     End();
 }
 
-extern "C" const float lbl_80281648 = 0.017453292f;  // from degrees to radians
-
 }
 
-// 0x801B0C40 (44 bytes)
-extern "C" void fn_801B0C40() {
-    Bosses::fn_801AFC18(1, 0xFFFF);
-}

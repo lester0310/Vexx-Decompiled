@@ -79,10 +79,12 @@ static inline void SetLookLimits(CLook& look) {
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EC58).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
-static StaticObject staticObject;
+static StaticObject staticObject;  // the compiler makes the two functions of its initializer: 0x801D9D84 and 0x801DA3B8
 
 // 0x801D80F0 (496 bytes)
 CRex::CRex(const char* name, const char* className, const char* geometryFileName) : CBossCreature(name, className, geometryFileName) {
@@ -512,15 +514,6 @@ void CRex::TurnTowardsPos(float x, float z) {
 extern const char lbl_8028566C[] = "Blocking on an async load for CRC=%x.\n";
 extern const float lbl_80285694 = 1.0f;  // of a function that the original linker removed
 
-// 0x801D9D84 (40 bytes): the compiler made it in the original, for a static variable of a header
-extern "C" void fn_801D9D84(int initialize, int priority) {
-    if (priority != 0xFFFF)
-        return;
-    if (initialize == 0)
-        return;
-    staticObject.m_value = 0;
-}
-
 // 0x801D9DAC (72 bytes)
 CActor* CRex::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CRex(name, className, geometryFileName);
@@ -723,9 +716,4 @@ void CRex::AdvanceStunnedMode(float time) {
     CCreature::AdvanceStunnedMode(time);
     if (m_animationHasEnded)
         SetMode(19);
-}
-
-// 0x801DA3B8 (44 bytes)
-extern "C" void fn_801DA3B8() {
-    fn_801D9D84(1, 0xFFFF);
 }

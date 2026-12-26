@@ -26,10 +26,12 @@ extern "C" const CActorModeInfo m_ModeTable__6CKrunk[] = {
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EC28).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
-static StaticObject staticObject;
+static StaticObject staticObject;  // the compiler makes the two functions of its initializer: 0x801D68E8 and 0x801D6DAC
 
 // 0x801D603C (236 bytes)
 void CKrunk::Update(float time) {
@@ -118,15 +120,6 @@ void CKrunk::AdvanceAttackMode(float) {
 
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_80285070[] = "Blocking on an async load for CRC=%x.\n";
-
-// 0x801D68E8 (40 bytes): the compiler made it in the original, for a static variable of a header
-extern "C" void fn_801D68E8(int initialize, int priority) {
-    if (priority != 0xFFFF)
-        return;
-    if (initialize == 0)
-        return;
-    staticObject.m_value = 0;
-}
 
 // 0x801D6910 (12 bytes)
 const CActorModeInfo* CKrunk::ModeTable() const {
@@ -231,9 +224,4 @@ void CKrunk::AdvanceRecoverMode(float) {
         else
             SetMode(3);
     }
-}
-
-// 0x801D6DAC (44 bytes)
-extern "C" void fn_801D6DAC() {
-    fn_801D68E8(1, 0xFFFF);
 }

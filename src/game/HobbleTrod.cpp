@@ -2,7 +2,7 @@
 // Range: 0x801D4A14 - 0x801D59EC (4056 bytes, 19 functions). The file name is from the PS2 build (names of static variables).
 // Built with -mps-float. Owns .rodata 0x80284D28-0x80284E6C, .data 0x802A7DD0-0x802A7DD8 and .bss 0x8031EBE8-0x8031EC14, so the constants must
 // stay literals.
-// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
+// The compiler makes the method table here. The build compares it with retail and links it from a unit of its own (link order).
 #include "game/creature_species.hpp"
 #include "game/collision_record.hpp"
 

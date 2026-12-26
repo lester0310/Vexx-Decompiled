@@ -13,3 +13,4 @@
   - INFERRED from the slots 99 and 115 of the method table: `BounceAndDamagePlayerOnCollision` and `EnterModeAfterCollisionWithPlayer`.
   - The navigation graph still uses plain structs: `nav_types.hpp` does not go together with `actor.hpp` yet.
 - 2026-12-26: the destructor is ordinary C++ and the compiler makes the method table, which is linked from our source (a unit of its own, link order). No exception: retail keeps the constructor. `OwnNode` and `PlayerNode` are functions of the file: as inline methods they leave copies next to the table. All functions, `.text` and `.rodata` exact.
+- 2026-12-26: built with `-finline-functions` (approved by the project owner), without `inline` on the functions of retail. The compiler makes the initializer. All functions and constants exact.

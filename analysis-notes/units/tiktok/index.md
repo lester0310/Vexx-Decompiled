@@ -12,6 +12,7 @@
     the call of `CCreature::EnterApproachOrNextBestMode` was probably meant.
 - 2026-12-26: trial for the method tables of the creatures. The compiler makes the table of `CTikTok` (all 211 slots agree with retail) and 23/23 stay exact, but the file cannot own it: link order. Recipe, results and options:
   [`2026-12-26-method-tables-and-link-order.md`](../../sessions/2026-12-26-method-tables-and-link-order.md). The source was put back.
+- 2026-12-26: built with `-finline-functions` (approved by the project owner), without `inline` on the functions of retail. All functions and constants exact.
 
 ## Request: the spare copy of the constructor goes to `.stripped` (2026-12-26, approved and landed for `TikTok`)
 
@@ -65,7 +66,7 @@ So each form that makes the table and the inline functions writes the copy too, 
 ### Decision (coordinating session, by delegation, for the owner's review)
 
 - `TikTok`: approved in the last form of the table above.
-- The other 14 files: approved by the project owner on 2026-12-26. Done in 11. `Mummy`, `Sumo` and `Yabu` need more than the listed constructors and are unchanged (see their notes).
+- The other 14 files: approved by the project owner on 2026-12-26. Done in 13. `Yabu` needs more than the listed constructors and is unchanged (see its note).
 - Files without a trace: refused. The template form: no new use; the four places are marked INFERRED.
 
 State: **landed on 2026-12-26**, after the row was added to `AGENTS.md` (95be8202); the coordinating session reported the owner's agreement to it. Measured on the merged state: 23/23, `.text` 0x6F4 and `.rodata` 0x120 identical to retail outside relocations, all gates passed, `main.dol` identical. The method table is compared: a deliberately wrong pair stopped the build. Without `MATCHING_BUILD` the file compiles, has no `.stripped` section and has an ordinary constructor.

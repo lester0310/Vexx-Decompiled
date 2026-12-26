@@ -17,9 +17,11 @@ extern int m_AllCreaturesAreBrainDead__9CCreature;
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
 }
 
-// At the end of the constants, behind those of the functions
-extern const int EvadeAnimationOverlays[1];
-extern const int FlankAnimationOverlays[1];
+// The compiler writes these out at the end of the constants.
+namespace {
+const int EvadeAnimationOverlays[1] = {5};
+const int FlankAnimationOverlays[1] = {5};
+}  // namespace
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__8CPodling = {m_ModeTable__8CPodling, &m_ModeHierarchy__9CCreature};
 
@@ -54,10 +56,12 @@ static inline bool HasTarget(const CGeneralAi::CTarget& target) {
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EC30).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
-static StaticObject staticObject;
+static StaticObject staticObject;  // the compiler makes the two functions of its initializer: 0x801D7314 and 0x801D7720
 
 // 0x801D7064 (268 bytes)
 int CPodling::TargetIsWithinAttackRange(float factor) const {
@@ -77,7 +81,7 @@ int CPodling::TargetIsWithinAttackRange(float factor) const {
 // 0x801D7170 (244 bytes)
 void CPodling::AdvanceApproachMode(float time) {
     CActor* prey = m_enemy.Actor();
-    if (!prey || ModeTime() < 2.0f || IgnoreThisTarget(*prey) || FlatDistanceSquared(this, prey) > 1.0f)
+    if (!prey || ModeAge(this) < 2.0f || IgnoreThisTarget(*prey) || FlatDistanceSquaredToPoint(this, prey->m_position) > 1.0f)
         CCreature::AdvanceApproachMode(time);
     else
         EnterEvadeOrNextBestMode();
@@ -97,15 +101,6 @@ int CPodling::EnterRecoverOrNextBestMode() {
 
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_80285270[] = "Blocking on an async load for CRC=%x.\n";
-
-// 0x801D7314 (40 bytes): the compiler made it in the original, for a static variable of a header
-extern "C" void fn_801D7314(int initialize, int priority) {
-    if (priority != 0xFFFF)
-        return;
-    if (initialize == 0)
-        return;
-    staticObject.m_value = 0;
-}
 
 // 0x801D733C (72 bytes)
 CActor* CPodling::Make(const char* name, const char* className, const char* geometryFileName) {
@@ -201,11 +196,3 @@ void CPodling::AdvanceStunRecoverMode(float) {
 
 // 0x801D771C (4 bytes)
 void CPodling::ExitStunRecoverMode() {}
-
-// 0x801D7720 (44 bytes)
-extern "C" void fn_801D7720() {
-    fn_801D7314(1, 0xFFFF);
-}
-
-extern const int EvadeAnimationOverlays[1] = {5};
-extern const int FlankAnimationOverlays[1] = {5};

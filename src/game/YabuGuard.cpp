@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Yabu guard: evades attacks, swings its axe
 // Range: 0x801E3218 - 0x801E41A0 (3976 bytes, 41 functions). The file name is from the PS2 build.
 // Built with -mps-float. Owns .rodata 0x80286638-0x80286804 and .bss 0x8031ECCC-0x8031ECDC, so the constants must stay literals.
-// The compiler makes the method tables here. The build compares them with retail and links the retail ones (link order).
+// The compiler makes the method tables here. The build compares them with retail and links them from units of their own (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
