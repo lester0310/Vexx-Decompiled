@@ -34,3 +34,12 @@ Tested: another section name (`rename:.tables`) and `skip` in `splits.txt` give 
 3. **Compare only:** the classes make their tables and the build checks them against retail, as in the trial, but the linked bytes stay the retail ones. No change of the build; the owned data does not grow.
 
 `own2.py` in `analysis-notes/runs/joins-tools` lists the tables without an owner by file, and which are blocked.
+
+## Decision and next step (same day)
+
+The coordinating session chose way 3 (compare only) and left way 1 to the owner; way 2 is out. Before the template constructor may be used again it asked for evidence, and the evidence is against it: the PS2 build has ordinary constructors, and retail keeps the constants of the
+copies that the linker removed. There is a better form, which leaves nothing by hand, but it needs an approval for each unit: see the request in [`units/tiktok/index.md`](../units/tiktok/index.md).
+
+Creature and boss files with the trace of a removed constructor: `BlastBug`, `Flemblossom`, `Flopper`, `GooBeast`, `HobbleTrod`, `Mummy`, `ShadowCreep`, `ShadowMinion`, `Shark`, `Sliph`, `Snuffle`, `Sumo`, `TikTok`, `Yabu`, `YabuGuard`.
+Without a trace (their constructors may have no constants): `BoulderDasher`, `Flymbee`, `Hulk`, `Krunk`, `Moddax`, `Podling`, `Puggle`, `Rex`, `Whisper`.
+
