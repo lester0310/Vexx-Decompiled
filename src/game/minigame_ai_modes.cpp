@@ -61,9 +61,9 @@ int CChaseState::fn_801F0B44(CRingsGameAI* ai) {
     CActor* chased = game->m_vexx;
     static float reach = Square(0.85f);
     if (FlatDistanceSquared(body, chased) < reach) {
-        int count = game->m_entryCount;
+        int count = game->m_playerCount;
         for (int i = 0; i < count; ++i) {
-            CJinxedMiniGameAI* opponent = game->m_entries[i]->m_opponent;
+            CJinxedMiniGameAI* opponent = OpponentOf(game->m_players[i]);
             bool valid = opponent != 0;
             if (valid) {
                 CActor* chased = game->m_vexx;

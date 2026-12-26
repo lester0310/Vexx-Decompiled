@@ -14,22 +14,9 @@ public:
 
 namespace MiniGame {
 
-class CJinxedMiniGameAI;
-
-// INFERRED: the name
-class CMiniGameEntry : public CActor {
-public:
-    char unknown616[32];
-    CJinxedMiniGameAI* m_opponent;  // 648
-};
-
-class CJinxedMiniGameAI : public CBaseVexxAI {
-public:
-    int fn_801F0538();
-};
-
 class CRingsGameAI : public CJinxedMiniGameAI {
 public:
+    CRingsGameAI();
     void fn_801F0E38();  // slot 99 of the method table
 };
 
@@ -58,6 +45,8 @@ inline float Absolute(float value) {
     if (value < 0.0f) value = -value;
     return value;
 }
+// CPlayerObject: 648 (m_miniGameAI). The shared class of the player can replace this function.
+inline MiniGame::CJinxedMiniGameAI* OpponentOf(const CPlayerObject* player) { return reinterpret_cast<MiniGame::CJinxedMiniGameAI* const*>(player)[162]; }
 // CPlayerObject: 2124. The shared class of the player can replace this function.
 inline int IsIt(const CActor* player) { return reinterpret_cast<const int*>(player)[531]; }
 inline bool IsTarget(const CActor* actor) {

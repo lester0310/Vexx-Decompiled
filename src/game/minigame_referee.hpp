@@ -11,6 +11,10 @@ class CPlayerObject;
 // Method table: 0x802B5510
 class CStateMachine : public CActor {
 public:
+    CStateMachine(unsigned int states);
+    void AddState(unsigned int number, CState* state);
+    void SetState(CState* state);
+
     virtual void Update(float time);                      // 2
     virtual void End();                                   // 55
     virtual ~CStateMachine() = 0;                         // 91
@@ -24,6 +28,9 @@ public:
 
 class CBaseVexxAI : public CStateMachine {
 public:
+    CBaseVexxAI(unsigned int states);
+    virtual ~CBaseVexxAI();
+
     // What it does next, and for how long
     struct CStep {
         CStep(int kind, float seconds) __asm__("fn_802524CC");
@@ -43,7 +50,22 @@ public:
 
 namespace MiniGame {
 
-class CMiniGameEntry;
+// The player that the computer moves in a mini game
+class CJinxedMiniGameAI : public CBaseVexxAI {
+public:
+    CJinxedMiniGameAI(unsigned int states);
+    virtual void Setup();                                 // 49
+    virtual ~CJinxedMiniGameAI();                         // 91
+    virtual int ShouldUpdate() const;                     // 98
+    virtual void Activate() = 0;                          // 99. INFERRED: the name. Called when it gets its player, and at the start
+
+    int fn_801F0538();
+    void fn_801F0798(CActor* attacker);                   // the player was hit
+    void fn_801F07E0(CPlayerObject* victim);              // the player hit another one
+    void fn_801F0828(CActor* other);                      // the player touched something
+
+    char unknown704[40];
+};
 
 // Method table: 0x802B68B8
 class CMiniGameReferee : public CStateMachine {
@@ -72,23 +94,42 @@ public:
     virtual void KnockPlayerBack(CPlayerObject* player, const CActor* source, int option) const;  // 108
     virtual void* SpawnAI() const = 0;                    // 109
 
-    int fn_8019E9F4();                                    // is the game over?
+    int fn_8019E9F4();                                    // is the round over?
+    int fn_8019EA50();                                    // is it over, with two players or fewer?
+    void fn_8019D8D8();                                   // finds m_best and m_worst
+    void RenderTextOverActor(CActor* actor, const char* text);
+    int IsPlayerKnockedBack(CActor* actor) const;
+    int DetermineAttackResult(CPlayerObject* player, CPlayerObject* attacker) const;
+    int AttackModeToAttackStrLevel(const CPlayerObject* player) const;
     void* fn_8019EC60(CPlayerObject* player);             // gives the player an opponent of the computer
-    int fn_8019ECF0(CPlayerObject* player);               // the score
+    int fn_8019ECF0(CActor* player);                      // the score
     void fn_8019ED04(CPlayerObject* player, int points);  // adds to the score
     int IsPlayerStunned(CActor* actor) const;
 
-    char unknown648[16];
-    float unknown664;              // 664: above 0 when the game is over
-    int unknown668[2];
-    int m_entryCount;              // 676
-    int unknown680;
+    float m_knockUpStrong;         // 648: "KnockupStrong"
+    float m_knockUpWeak;           // 652: "KnockupWeak"
+    float m_uppercutKnockAway;     // 656: "UppercutKnockAway"
+    float m_punch3KnockAway;       // 660: "Punch3KnockAway"
+    float m_roundTime;             // 664: the round ends after 30 seconds
+    CActor* m_best;                // 668: the player with the highest score
+    CActor* m_worst;               // 672: the player with the lowest score
+    int m_playerCount;             // 676: in m_players
+    int m_outCount;                // 680: in m_outPlayers
     int m_lastPlayer;              // 684: the number of the last player
     int unknown688;
     int m_scores[4];               // 692
     int m_isPlaying;               // 708
-    int unknown712[19];
-    CMiniGameEntry* m_entries[16]; // 788
+    int m_resetsHistory;           // 712
+    int m_isNextRound;             // 716
+    vector3 m_low;                 // 720: the limits of the level
+    vector3 m_high;                // 732
+    vector3 m_center;              // 744
+    int m_joysticks[4];            // 756
+    float m_outTime[4];            // 772: below 0 for a player who is not out
+    CPlayerObject* m_players[4];   // 788
+    CPlayerObject* m_outPlayers[4];  // 804
+    int unknown820[4];
+    CActor* m_opponents[4];        // 836
     CRegion* m_arena;              // 852
     CActor* m_vexx;                // 856: the player at the controls
     CActor* m_shadow;              // 860: drawn while m_vexx is alive
