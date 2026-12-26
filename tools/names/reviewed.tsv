@@ -410,3 +410,31 @@
 0x802193F0	the sources use this name for this function already
 0x802208B8	the sources use this name for this function already
 0x80220930	the sources use this name for this function already
+0x80044158	wrong name corrected, see names.tsv
+0x80079110	wrong name corrected, see names.tsv
+0x800853CC	wrong name corrected, see names.tsv
+0x80085504	wrong name corrected, see names.tsv
+0x800E7994	wrong name corrected, see names.tsv
+0x800E7A5C	wrong name corrected, see names.tsv
+0x800EEC48	wrong name corrected, see names.tsv
+0x800EECF4	wrong name corrected, see names.tsv
+0x800EED28	wrong name corrected, see names.tsv
+0x800EED48	wrong name corrected, see names.tsv
+0x800F330C	wrong name corrected, see names.tsv
+0x800F3394	wrong name corrected, see names.tsv
+0x801569DC	wrong name corrected, see names.tsv
+0x80156ABC	wrong name corrected, see names.tsv
+0x802213BC	wrong name corrected, see names.tsv
+0x802239A4	wrong name corrected, see names.tsv
+0x8023C87C	wrong name corrected, see names.tsv
+0x8023CC68	wrong name corrected, see names.tsv
+0x80242820	wrong name corrected, see names.tsv
+0x8024342C	wrong name corrected, see names.tsv
+0x8024359C	wrong name corrected, see names.tsv
+0x80244798	wrong name corrected, see names.tsv
+0x802AE630	wrong name corrected, see data_names.tsv
+0x802B21A0	wrong name corrected, see data_names.tsv
+0x80262988	the source defines this object under this name already
+0x80260C68	the source defines this object under this name already
+0x80260C84	the source defines this object under this name already
+0x80260C88	the source defines this object under this name already

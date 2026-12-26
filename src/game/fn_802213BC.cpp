@@ -15,7 +15,7 @@ struct matrix4 {
 };
 
 // 0x802213BC: the last column of both matrices is taken as 0, 0, 0, 1
-extern "C" matrix4 fn_802213BC(const matrix4& a, const matrix4& b) {
+extern "C" matrix4 __ml__FRC7matrix4RC7matrix4(const matrix4& a, const matrix4& b) {
     return matrix4(
         __builtin_ps_madds0(a.ps[4], b.ps[1], __builtin_ps_madds1(a.ps[2], b.ps[0], __builtin_ps_muls0(a.ps[0], b.ps[0]))),
         __builtin_ps_madds0(a.ps[5], b.ps[1], __builtin_ps_madds1(a.ps[3], b.ps[0], __builtin_ps_muls0(a.ps[1], b.ps[0]))),

@@ -18,8 +18,8 @@ extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CC
 extern const CActorModeInfo m_ModeTable__9CGooBeast[];
 extern const CActorModeInfo m_ModeTable__13CMiniGooBeast[];
 extern int m_AllCreaturesAreBrainDead__9CCreature;
-matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
-matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
+matrix4 multiply(const matrix4&, const matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
+matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("__amu__7matrix4FRC7matrix4");
 void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
 void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts the function of the bone. INFERRED
 void SetTrackingId__6CActorFPCv(CActor*, int);

@@ -33,7 +33,7 @@ extern "C" {
 int x_rand2__Fii(int low, int high);
 float FloatCosBlend__Fffff(float from, float to, float time, float duration);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
-extern const CActor::dynamic_cast_info_type lbl_802A6310;  // CPortal
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__7CPortal;  // CPortal
 void RemoveActorToMonitor__7CPortalFP6CActor(CActor* portal, CActor* camera);
 }
 
@@ -143,7 +143,7 @@ void CThirdPersonCamera::ActorCrossedPortal(CActor* actor, CPortal* portal, CAct
         } else {
             m_portal = 0;
             RemoveActorToMonitor__7CPortalFP6CActor(portal, this);
-            CPortal* otherPortal = ActorCast<CPortal, &lbl_802A6310>(other);
+            CPortal* otherPortal = ActorCast<CPortal, &m_dynamic_cast_info__7CPortal>(other);
             if (otherPortal)
                 RemoveActorToMonitor__7CPortalFP6CActor(otherPortal, this);
             FocusActorJustCameBackThroughPortal();

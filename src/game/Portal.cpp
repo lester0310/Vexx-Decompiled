@@ -108,7 +108,7 @@ void MoveActorThroughPortal__7CPortalFP6CActor(CPortal*, CActor*);
 int InterLevelPortal__7CPortalCFv(const CPortal*);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, int cause, CActor*, const int& flags);   // INFERRED: triggers the causes of a kind
 void x_sincos__FfRfRf(float, float&, float&);
-matrix4 fn_802213BC(const matrix4&, const matrix4&);           // the product
+matrix4 __ml__FRC7matrix4RC7matrix4(const matrix4&, const matrix4&);           // the product
 void ReceiveActor__7CPortalFP6CActorRC7CPortal(CPortal*, CActor*, const CPortal&);
 void TriggerCausesDueToActorCrossing__7CPortalFP6CActor(CPortal*, CActor*);
 const CPlane* GetPlaneByName__16CSplittingPlanesCFPCc(void*, const char* name);
@@ -135,7 +135,7 @@ inline float Abs(float value) { return value < 0.0f ? -value : value; }
 inline bool IsWithin(float value, float limit) { return Abs(value) <= limit; }
 inline bool IsNearPortalPlane(float distance) { return Abs(distance) <= 0.5f; }
 
-inline void operator*=(matrix4& matrix, const matrix4& other) { matrix = fn_802213BC(matrix, other); }
+inline void operator*=(matrix4& matrix, const matrix4& other) { matrix = __ml__FRC7matrix4RC7matrix4(matrix, other); }
 inline void RotateY(matrix4& matrix, float angle) {
     if (angle != 0.0f) {
         float sine, cosine;
@@ -147,7 +147,7 @@ inline void RotateY(matrix4& matrix, float angle) {
         rotation.M[2][0] = sine;
         rotation.M[0][2] = -sine;
         rotation.M[2][2] = cosine;
-        matrix = fn_802213BC(rotation, matrix);
+        matrix = __ml__FRC7matrix4RC7matrix4(rotation, matrix);
     }
 }
 // Gauss-Jordan elimination with row pivots, as in fn_8018d5ec.
@@ -684,7 +684,7 @@ inline void SetRotation(matrix4& matrix, const radian3& angles) {
 inline void Rotate(matrix4& matrix, const radian3& angles) {
     matrix4 rotation;
     SetRotation(rotation, angles);
-    matrix = fn_802213BC(rotation, matrix);
+    matrix = __ml__FRC7matrix4RC7matrix4(rotation, matrix);
 }
 inline void RotateX(matrix4& matrix, float angle) {
     if (angle != 0.0f) {
@@ -697,7 +697,7 @@ inline void RotateX(matrix4& matrix, float angle) {
         rotation.M[2][1] = -sine;
         rotation.M[1][2] = sine;
         rotation.M[2][2] = cosine;
-        matrix = fn_802213BC(rotation, matrix);
+        matrix = __ml__FRC7matrix4RC7matrix4(rotation, matrix);
     }
 }
 typedef float ps_pair __attribute__((mode(PS)));
@@ -1394,7 +1394,7 @@ inline int Add__14CPortalManagerFP7CPortal(CPortalManager* self, CPortal* portal
     return 0;
 }
 
-inline int fn_800E7994(CPortalManager* self, CCamera& camera) {
+inline int PreRender__14CPortalManagerFR7CCamera(CPortalManager* self, CCamera& camera) {
     ActorPtr* actor = self->crossActors.begin();
     while (actor != self->crossActors.end()) {
         if (!actor->target) {
@@ -1412,7 +1412,7 @@ inline int fn_800E7994(CPortalManager* self, CCamera& camera) {
     return rendered;
 }
 
-inline void PreRender__14CPortalManagerFR7CCamera(CPortalManager*) {}
+inline void fn_800E7A5C(CPortalManager*) {}
 
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline int PreRenderEnd__14CPortalManagerFR7CCamera(CPortalManager* self, CCamera& camera) {

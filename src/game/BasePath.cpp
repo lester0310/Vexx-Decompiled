@@ -475,7 +475,6 @@ extern const char lbl_802611EC[] = "More than one path has name: %s";
 
 }
 
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CBasePath::Reset() {
     type = 2;
     length = 0.0f;

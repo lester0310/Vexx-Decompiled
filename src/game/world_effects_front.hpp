@@ -1305,7 +1305,7 @@ void x_sincos__FfRfRf(float, float&, float&);
 void ENG_Get2DClipArea(int&, int&, int&, int&);
 void ENG_Set2DClipArea__Fiiii(int, int, int, int);
 void DRAW_2DTriangles__FiPC7vector3PC5colorPC7vector2PC7vector3i(int, void*, void*, void*, int, int);
-WorldMatrix fn_802213BC(const WorldMatrix&, const WorldMatrix&);
+WorldMatrix __ml__FRC7matrix4RC7matrix4(const WorldMatrix&, const WorldMatrix&);
 float x_sqrt__Ff(float);
 extern int lbl_802A7E6C;
 float x_pow__Fff(float, float);
@@ -1505,7 +1505,7 @@ inline void WorldMatrix::SetRotation(const Vector3& angles) {
 inline void WorldMatrix::Rotate(const Vector3& angles) {
     WorldMatrix rotation;
     rotation.SetRotation(angles);
-    *this = fn_802213BC(rotation, *this);
+    *this = __ml__FRC7matrix4RC7matrix4(rotation, *this);
 }
 inline Vector3 WorldMatrix::Transform(const Vector3& p) const {
     return Vector3(m[0][0] * p.x + m[1][0] * p.y + m[2][0] * p.z + m[3][0],

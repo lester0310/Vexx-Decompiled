@@ -1159,7 +1159,8 @@ void CJinxedGame::ResetHistories(int all) {
 }
 
 // 0x801569DC
-void CJinxedGame::slot44(CMemoryUnitData& data) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void CJinxedGame::HandleLoadDataFailed(CMemoryUnitData& data) {
     if (data.file.compare(0, x_strlen(lbl_802A78FC), lbl_802A78FC) && CurrentMode() == 2 && savedGame->checking) {
         SetSaveGamesHeartsCollected__16CMascotSavedGameFii(savedGame, savedGame->checkedSlot, 0);
         CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(savedGame);

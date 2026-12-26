@@ -144,7 +144,7 @@ extern MemoryPool* m_MemoryManager__11CMeshLoader;
 extern AnimResourceManager* _gAnimResourceManager;
 int lbl_802A6340 = 0;
 extern const char g_kSkelId__4Anim[], g_kBonesId__4Anim[], g_kBlockByteIndex__4Anim[];
-extern const char lbl_8026AA58[], lbl_8026AA60[], lbl_8026AA68[], lbl_8026AA70[], lbl_8026AA78[], lbl_8026AA8C[], lbl_8026AA9C[];
+extern const char g_kAnimId__4Anim[], g_kTypeId__4Anim[], g_kVersionId__4Anim[], g_kDateId__4Anim[], g_kHdrId__4Anim[], g_kStreamId__4Anim[], g_kDofId__4Anim[];
 int seekForm__3IffFPCci(IffChunk&, const char*, int);
 int seekChunk__3IffFPCci(IffChunk&, const char*, int);
 void exitChunk__3IffFv(IffChunk&);
@@ -231,8 +231,8 @@ struct BoneTransform {
     float x, y, z, w;
     void set(const Quaternion& q, const Vector3& v) { rotation = q; x = v.x; y = v.y; z = v.z; w = 1.0f; }
 };
-extern "C" Matrix16 fn_802213BC(const Matrix16& a, const Matrix16& b);
-inline Matrix16 operator*(const Matrix16& a, const Matrix16& b) { return fn_802213BC(a, b); }
+extern "C" Matrix16 __ml__FRC7matrix4RC7matrix4(const Matrix16& a, const Matrix16& b);
+inline Matrix16 operator*(const Matrix16& a, const Matrix16& b) { return __ml__FRC7matrix4RC7matrix4(a, b); }
 inline Quaternion operator*(const Quaternion& a, const Quaternion& b) {
     Quaternion product;
     product.w = a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z;
@@ -434,14 +434,14 @@ void GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4(const Skeleton* self, int bone
 int Load__Q24Anim9CSkeletonFR3Iff(Skeleton* self, IffChunk& file) {
     float version;
     seekForm__3IffFPCci(file, g_kSkelId__4Anim, 0);
-    seekChunk__3IffFPCci(file, lbl_8026AA60, 0);
+    seekChunk__3IffFPCci(file, g_kTypeId__4Anim, 0);
     exitChunk__3IffFv(file);
-    seekChunk__3IffFPCci(file, lbl_8026AA68, 0);
+    seekChunk__3IffFPCci(file, g_kVersionId__4Anim, 0);
     readF32__3IffFPfi(file, &version, 1);
     exitChunk__3IffFv(file);
-    seekChunk__3IffFPCci(file, lbl_8026AA70, 0);
+    seekChunk__3IffFPCci(file, g_kDateId__4Anim, 0);
     exitChunk__3IffFv(file);
-    seekChunk__3IffFPCci(file, lbl_8026AA78, 0);
+    seekChunk__3IffFPCci(file, g_kHdrId__4Anim, 0);
     readS32__3IffFPii(file, &self->count, 1);
     exitChunk__3IffFv(file);
     self->bones = createArray<Bone>(m_MemoryManager__11CMeshLoader, self->count, "C:/Projects/NewTech/Shared/World/Anim.cpp", 1682);
@@ -744,13 +744,13 @@ int LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, 
     float version;
     int format;
     ++lbl_802A6340;
-    seekForm__3IffFPCci(file, lbl_8026AA58, 0);
-    seekChunk__3IffFPCci(file, lbl_8026AA60, 0);
+    seekForm__3IffFPCci(file, g_kAnimId__4Anim, 0);
+    seekChunk__3IffFPCci(file, g_kTypeId__4Anim, 0);
     exitChunk__3IffFv(file);
-    seekChunk__3IffFPCci(file, lbl_8026AA68, 0);
+    seekChunk__3IffFPCci(file, g_kVersionId__4Anim, 0);
     readF32__3IffFPfi(file, &version, 1);
     exitChunk__3IffFv(file);
-    seekChunk__3IffFPCci(file, lbl_8026AA78, 0);
+    seekChunk__3IffFPCci(file, g_kHdrId__4Anim, 0);
     readS32__3IffFPii(file, &self->bones, 1);
     readF32__3IffFPfi(file, &self->duration, 1);
     readS32__3IffFPii(file, &self->frames, 1);
@@ -784,7 +784,7 @@ int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk
     int bits = self->bones * 3;
     int size = (bits + 7) >> 3;
     void* buffer = SMEM_StackAlloc__Fi(size);
-    seekChunk__3IffFPCci(file, lbl_8026AA9C, 0);
+    seekChunk__3IffFPCci(file, g_kDofId__4Anim, 0);
     readU8__3IffFPUci(file, buffer, size);
     BitInStream stream;
     __ct__12CBitInStreamFPCUci(&stream, buffer, bits);
@@ -813,7 +813,7 @@ int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk
 
 // 0x800F7EE4 Anim::CSkeletonStream::LoadUnpackedDOF
 int LoadUnpackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
-    seekChunk__3IffFPCci(file, lbl_8026AA9C, 0);
+    seekChunk__3IffFPCci(file, g_kDofId__4Anim, 0);
     readU8__3IffFPUci(file, self->tracks, self->bones);
     exitChunk__3IffFv(file);
     self->translationIndex.allocate(self->bones);
@@ -828,7 +828,7 @@ int LoadUnpackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChu
 
 // 0x800F807C Anim::CSkeletonStream::LoadUncompressed
 int LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
-    seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
+    seekChunk__3IffFPCci(file, g_kStreamId__4Anim, 0);
     int row = self->frames * sizeof(ShortQuaternion);
     int size = self->bones * row;
     self->rotations = GCNAllocateSPUMemory__Fii(alignUp(size), 0, "", 0);
@@ -858,7 +858,7 @@ int LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffCh
 
 // 0x800F8288 Anim::CSkeletonStream::LoadDeltaCompressed
 int LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
-    seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
+    seekChunk__3IffFPCci(file, g_kStreamId__4Anim, 0);
     readS16__3IffFPsi(file, &self->blockFrames, 1);
     readS16__3IffFPsi(file, &self->compressed, 1);
     readF32__3IffFPfi(file, &self->rotationScale, 1);

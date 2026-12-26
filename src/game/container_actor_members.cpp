@@ -34,7 +34,7 @@ void insert__Q25x_std32vector_i_Q25x_std12allocator_i__FUiUiRCi(x_std::vector<in
     self->insert(index, count, value);
 }
 
-void fn_802239A4(x_std::vector<int>* self, unsigned int count, int value) {
+void resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(x_std::vector<int>* self, unsigned int count, int value) {
     unsigned int length = self->size();
     if (count == 0)
         self->erase(0, length);

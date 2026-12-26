@@ -943,7 +943,7 @@ struct CFlashTexture {
 };
 extern "C" { extern CFlashTexture lbl_8031CFD8[3]; }
 extern "C" { extern ActorRef m_pSumo__Q26Bosses6CSumo1; }
-extern "C" matrix4& __ml__FRC7matrix4RC7matrix4(matrix4* self, const matrix4& other);
+extern "C" matrix4& __amu__7matrix4FRC7matrix4(matrix4* self, const matrix4& other);
 extern "C" int PauseScreenActive__11CJinxedGameFv(void*);
 extern "C" void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
 extern "C" void DRAW_SetL2W__FPC7matrix4PC7matrix4(const matrix4*, const matrix4*);
@@ -1004,7 +1004,7 @@ void CPlayerObject::Render() {
                 const float drop = -0.6f;
                 const float angle = -1.5707964f;
                 Translate(world, vector3(side, -(m_height * CActor::GetScale()->y) + drop, 0.0f));
-                __ml__FRC7matrix4RC7matrix4(&world, CTurnZ(angle));
+                __amu__7matrix4FRC7matrix4(&world, CTurnZ(angle));
             } else {
                 vector3 offset(0.0f, -(m_height * CActor::GetScale()->y), 0.0f);
                 Translate(world, offset);
@@ -7704,7 +7704,7 @@ static inline void SetRotationX(matrix4& m, float angle) {
 static inline void RotateX(matrix4& m, float angle) {
     matrix4 rotation;
     SetRotationX(rotation, angle);
-    __ml__FRC7matrix4RC7matrix4(&m, rotation);
+    __amu__7matrix4FRC7matrix4(&m, rotation);
 }
 
 // 0x8017E384 (392 bytes)
@@ -10126,7 +10126,7 @@ const matrix4* CPlayerObject::ClimbingLeftHandBoneCallBack(const matrix4* a, con
         }
     }
 }
-extern "C" matrix4 fn_802213BC(const matrix4&, const matrix4&);
+extern "C" matrix4 __ml__FRC7matrix4RC7matrix4(const matrix4&, const matrix4&);
 static inline void SetRotation(matrix4& m, const radian3& R) {
         float sx, cx;
         float sy, cy;
@@ -10156,11 +10156,11 @@ static inline void SetRotation(matrix4& m, const radian3& R) {
         m.M[0][3] = m.M[1][3] = m.M[2][3] = 0.0f;
         m.M[3][3] = 1.0f;
     }
-static inline void PreTransform(matrix4& m, const matrix4& by) { m = fn_802213BC(by, m); }
+static inline void PreTransform(matrix4& m, const matrix4& by) { m = __ml__FRC7matrix4RC7matrix4(by, m); }
 static inline void Rotate(matrix4& m, const radian3& angles) {
     matrix4 rotation;
     SetRotation(rotation, angles);
-    m = fn_802213BC(rotation, m);
+    m = __ml__FRC7matrix4RC7matrix4(rotation, m);
 }
 
 // 0x801867B0 (2768 bytes)
@@ -10210,7 +10210,7 @@ static inline void RotateY(matrix4& m, float angle) {
     T.M[2][0] = S;
     T.M[0][2] = -S;
     T.M[2][2] = C;
-    m = fn_802213BC(T, m);
+    m = __ml__FRC7matrix4RC7matrix4(T, m);
 }
 
 // 0x80187280 (1440 bytes)

@@ -1,7 +1,7 @@
 #ifndef GAME_GAME_CLASS_HPP
 #define GAME_GAME_CLASS_HPP
 // CGame: the game object that every game built on this engine derives from. Game.cpp writes the class table. The names of the methods are from the
-// PS2 build; slotNN is an unnamed entry of the table. INFERRED: the members, and the parameters of slot44 (from CJinxedGame).
+// PS2 build; slotNN is an unnamed entry of the table. INFERRED: the members, and the parameters of HandleLoadDataFailed (from CJinxedGame).
 #pragma interface "game_class_inlines"
 #include "game/x_vector.hpp"
 
@@ -100,7 +100,7 @@ public:
     virtual void AssignMemoryUnitData(CMemoryUnitData&);
     virtual void HandleSaveDataComplete(CMemoryUnitData&);
     virtual void HandleLoadDataComplete(CMemoryUnitData&);
-    virtual void slot44(CMemoryUnitData&);
+    virtual void HandleLoadDataFailed(CMemoryUnitData&);
     virtual void HandleDeleteDataComplete(CMemoryUnitData&);
     virtual void HandleCheckAvailableSpaceComplete(CMemoryUnitData&);
     virtual void HandleFormatComplete(CMemoryUnitData&);

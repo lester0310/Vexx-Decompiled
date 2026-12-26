@@ -222,10 +222,10 @@ void view::ConvertPoint(system DSTSystem, vector3& Dst,
 }
 
 #ifdef TARGET_GC
-extern "C" void fn_802213BC(matrix4* dest, const matrix4* a, const matrix4* b);  // the product of two matrices
+extern "C" void __ml__FRC7matrix4RC7matrix4(matrix4* dest, const matrix4* a, const matrix4* b);  // the product of two matrices
 extern "C" void x_sincos__FfRfRf(f32, f32&, f32&);
 #else
-static inline void fn_802213BC(matrix4* dest, const matrix4* a, const matrix4* b)
+static inline void __ml__FRC7matrix4RC7matrix4(matrix4* dest, const matrix4* a, const matrix4* b)
 {
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) {
@@ -245,7 +245,7 @@ static inline void ViewMathSinCos(f32 angle, f32& sine, f32& cosine) {
 inline matrix4& matrix4::operator*=(const matrix4& M1)
 {
     matrix4 result;
-    fn_802213BC(&result, this, &M1);
+    __ml__FRC7matrix4RC7matrix4(&result, this, &M1);
     *this = result;
     return *this;
 }
@@ -263,7 +263,7 @@ inline void matrix4::RotateX(radian angle)
     t.M[2][1]=-sine;
     t.M[1][2]=sine;
     t.M[2][2]=cosine;
-    fn_802213BC(&result,&t,this);
+    __ml__FRC7matrix4RC7matrix4(&result,&t,this);
     *this=result;
 }
 inline void matrix4::RotateY(radian angle)
@@ -279,7 +279,7 @@ inline void matrix4::RotateY(radian angle)
     t.M[1][1]=1.0f;
     t.M[0][2]=-sine;
     t.M[2][2]=cosine;
-    fn_802213BC(&result,&t,this);
+    __ml__FRC7matrix4RC7matrix4(&result,&t,this);
     *this=result;
 }
 inline void matrix4::RotateZ(radian angle)
@@ -295,7 +295,7 @@ inline void matrix4::RotateZ(radian angle)
     t.M[1][0]=-sine;
     t.M[0][1]=sine;
     t.M[1][1]=cosine;
-    fn_802213BC(&result,&t,this);
+    __ml__FRC7matrix4RC7matrix4(&result,&t,this);
     *this=result;
 }
 
@@ -355,7 +355,7 @@ void view::SetMatrix(const matrix4& Orient) {
     m_WorldOrient.Identity();
     {
         matrix4 result;
-        fn_802213BC(&result,&Orient,&m_WorldOrient);
+        __ml__FRC7matrix4RC7matrix4(&result,&Orient,&m_WorldOrient);
         m_WorldOrient = result;
     }
     m_WorldPos=ViewSetMatrixTranslation(Orient);

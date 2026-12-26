@@ -642,10 +642,10 @@ void SetLoadedStatus__27TResourceManager_8x_bitmap_FUiUiUi(ResourceTable* self, 
 void HandleObjectDeletion__27TResourceManager_8x_bitmap_FUi();
 void _RegisterPAKResource__27TResourceManager_8x_bitmap_FUiP8x_bitmapP12CPAKFileData(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak);
 int LoadAndParsePAKFile__27TResourceManager_8x_bitmap_FPcUiUi();
-void fn_8023C87C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value);
+void insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiRCUi(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value);
 void resize__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUi(x_std::vector<int>* self, unsigned int count,
         int value);
-void insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiRCUi(x_std::vector<int>* self, unsigned int index, unsigned int count, const int* values);
+void insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiPCUi(x_std::vector<int>* self, unsigned int index, unsigned int count, const int* values);
 void assign__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FPCUiPCUi(x_std::vector<int>* self, const int* first,
         const int* last);
 void clear__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(x_std::vector<float>* self);
@@ -2014,7 +2014,7 @@ void _RegisterPAKResource__27TResourceManager_8x_bitmap_FUiP8x_bitmapP12CPAKFile
 
 int LoadAndParsePAKFile__27TResourceManager_8x_bitmap_FPcUiUi() { return 0; }
 
-void fn_8023C87C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
+void insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiRCUi(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
     self->insert(index, count, value);
 }
 
@@ -2024,12 +2024,12 @@ void resize__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUi(x_std::vector<int
     if (count == 0)
         self->erase(0, length);
     else if (count > length)
-        fn_8023C87C(self, length, count - length, value);
+        insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiRCUi(self, length, count - length, value);
     else if (count < length)
         self->erase(count, length - count);
 }
 
-void insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiRCUi(x_std::vector<int>* self, unsigned int index, unsigned int count, const int* values) {
+void insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiPCUi(x_std::vector<int>* self, unsigned int index, unsigned int count, const int* values) {
     self->insertRange(index, count, values);
 }
 
@@ -2037,7 +2037,7 @@ void assign__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FPCUiPCUi(x_std::vector
         const int* last) {
     self->clear();
     if (last > first)
-        insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiRCUi(self, 0, last - first, first);
+        insert__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUiUiPCUi(self, 0, last - first, first);
 }
 
 void clear__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(x_std::vector<float>* self) { self->clear(); }

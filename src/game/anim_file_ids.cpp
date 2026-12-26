@@ -3,14 +3,14 @@
 // Anim.cpp, which reads them. So they are a file of their own, without code. INFERRED: the file name. The names are from the PS2 build.
 
 extern "C" {
-extern const char lbl_8026AA58[] = "ANIM";  // the form of a stream
-extern const char lbl_8026AA60[] = "TYPE";
-extern const char lbl_8026AA68[] = "VERS";
-extern const char lbl_8026AA70[] = "DATE";
-extern const char lbl_8026AA78[] = "HDR";
+extern const char g_kAnimId__4Anim[] = "ANIM";  // the form of a stream
+extern const char g_kTypeId__4Anim[] = "TYPE";
+extern const char g_kVersionId__4Anim[] = "VERS";
+extern const char g_kDateId__4Anim[] = "DATE";
+extern const char g_kHdrId__4Anim[] = "HDR";
 extern const char g_kSkelId__4Anim[] = "SKEL";  // the form of a skeleton
 extern const char g_kBonesId__4Anim[] = "BONE";
-extern const char lbl_8026AA8C[] = "STRM";
+extern const char g_kStreamId__4Anim[] = "STRM";
 extern const char g_kBlockByteIndex__4Anim[] = "BKBY";
-extern const char lbl_8026AA9C[] = "DOF";
+extern const char g_kDofId__4Anim[] = "DOF";
 }

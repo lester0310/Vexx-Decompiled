@@ -240,16 +240,16 @@ struct matrix4 {
     }
 };
 
-extern "C" void fn_802213BC(matrix4* result, const matrix4* a, const matrix4* b);
+extern "C" void __ml__FRC7matrix4RC7matrix4(matrix4* result, const matrix4* a, const matrix4* b);
 inline matrix4& matrix4::operator*=(const matrix4& other) {
     matrix4 product;
-    fn_802213BC(&product, this, &other);
+    __ml__FRC7matrix4RC7matrix4(&product, this, &other);
     *this = product;
     return *this;
 }
 inline void matrix4::PreMultiply(const matrix4& other) {
     matrix4 product;
-    fn_802213BC(&product, &other, this);
+    __ml__FRC7matrix4RC7matrix4(&product, &other, this);
     *this = product;
 }
 

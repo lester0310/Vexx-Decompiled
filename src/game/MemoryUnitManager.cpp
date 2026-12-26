@@ -133,7 +133,7 @@ int ProcessLoadDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int ProcessFormatState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int ProcessCheckAvailableSpaceState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int ProcessCheckFileExistState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
-void __ct__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
+void HandleStateComplete__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int CMemoryUnitManager_BeginCommand(CMemoryUnitManagerData*, int);
 int UpdateState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int TestLoadedData__18CMemoryUnitManagerFPv(CMemoryUnitManagerData*, const void*);
@@ -353,7 +353,7 @@ int ProcessSaveDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
         }
     }
     if (done == 1) {
-        __ct__18CMemoryUnitManagerFv(self);
+        HandleStateComplete__18CMemoryUnitManagerFv(self);
         _gpGCNMemoryUnitManager->busy = 0;
     }
     return 1;
@@ -393,7 +393,7 @@ int ProcessDeleteDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self)
         }
     }
     if (done == 1)
-        __ct__18CMemoryUnitManagerFv(self);
+        HandleStateComplete__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
@@ -442,7 +442,7 @@ int ProcessLoadDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
         }
     }
     if (done == 1)
-        __ct__18CMemoryUnitManagerFv(self);
+        HandleStateComplete__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
@@ -467,7 +467,7 @@ int ProcessFormatState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
         }
     }
     if (done == 1)
-        __ct__18CMemoryUnitManagerFv(self);
+        HandleStateComplete__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
@@ -527,7 +527,7 @@ int ProcessCheckAvailableSpaceState__18CMemoryUnitManagerFv(CMemoryUnitManagerDa
         }
     }
     if (done == 1)
-        __ct__18CMemoryUnitManagerFv(self);
+        HandleStateComplete__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
@@ -555,11 +555,11 @@ int ProcessCheckFileExistState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* s
         }
     }
     if (done == 1)
-        __ct__18CMemoryUnitManagerFv(self);
+        HandleStateComplete__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
-void __ct__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
+void HandleStateComplete__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     SaveRequest reqCopy;
     void* cbData = self->callbackData;
     MemUnitCallback cb = self->callback;
@@ -582,7 +582,7 @@ void __ct__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
 
 }
 
-CMemoryUnitManagerData* fn_80085504(CMemoryUnitManagerData* self) {
+CMemoryUnitManagerData* __ct__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     new (&self->req) SaveRequest;
     self->cmd.cmdStr.data = m_EmptyData__Q25x_std6string;
     fn_80231700(&self->cmd);
@@ -750,7 +750,7 @@ int EnableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDa
             self->req.resultError = 0;
         else
             self->req.resultError = 1;
-        __ct__18CMemoryUnitManagerFv(self);
+        HandleStateComplete__18CMemoryUnitManagerFv(self);
     } else {
         LogWarning__5CGameFPCce(_g_Game, "Memory Unit State CHECK EXIST called while State %d is in progress!", self->state);
     }
@@ -766,7 +766,7 @@ int DisableSerialCheck__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitD
         self->req.resultError = 0;
     else
         self->req.resultError = 1;
-    __ct__18CMemoryUnitManagerFv(self);
+    HandleStateComplete__18CMemoryUnitManagerFv(self);
     return 1;
 }
 

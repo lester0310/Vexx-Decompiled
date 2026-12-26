@@ -84,7 +84,7 @@ struct matrix4 {
         return true;
     }
 };
-matrix4 Multiply(const matrix4& a, const matrix4& b) __asm__("fn_802213BC");
+matrix4 Multiply(const matrix4& a, const matrix4& b) __asm__("__ml__FRC7matrix4RC7matrix4");
 inline matrix4& matrix4::operator*=(const matrix4& b) {
     *this = Multiply(*this, b);
     return *this;

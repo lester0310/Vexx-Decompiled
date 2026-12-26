@@ -72,9 +72,9 @@ struct CEventMatrix : public matrix4 {
     void RotateZ(float angle);
 };
 
-extern "C" CEventMatrix fn_802213BC(const CEventMatrix&, const CEventMatrix&);  // the product
+extern "C" CEventMatrix __ml__FRC7matrix4RC7matrix4(const CEventMatrix&, const CEventMatrix&);  // the product
 
-inline void CEventMatrix::PreMultiply(const CEventMatrix& other) { *this = fn_802213BC(other, *this); }
+inline void CEventMatrix::PreMultiply(const CEventMatrix& other) { *this = __ml__FRC7matrix4RC7matrix4(other, *this); }
 
 inline void CEventMatrix::SetRotation(const radian3& angles) {
     float sx, cx, sy, cy, sz, cz;
@@ -108,7 +108,7 @@ inline void CEventMatrix::RotateX(float angle) {
         turn.M[2][1] = -s;
         turn.M[1][2] = s;
         turn.M[2][2] = c;
-        *this = fn_802213BC(turn, *this);
+        *this = __ml__FRC7matrix4RC7matrix4(turn, *this);
     }
 }
 
@@ -124,7 +124,7 @@ inline void CEventMatrix::RotateY(float angle) {
         turn.M[2][0] = s;
         turn.M[0][2] = -s;
         turn.M[2][2] = c;
-        *this = fn_802213BC(turn, *this);
+        *this = __ml__FRC7matrix4RC7matrix4(turn, *this);
     }
 }
 
@@ -140,7 +140,7 @@ inline void CEventMatrix::RotateZ(float angle) {
         turn.M[1][0] = -s;
         turn.M[0][1] = s;
         turn.M[1][1] = c;
-        *this = fn_802213BC(turn, *this);
+        *this = __ml__FRC7matrix4RC7matrix4(turn, *this);
     }
 }
 
@@ -205,7 +205,7 @@ union CHistoryNumber {
     } part;
 };
 
-extern "C" const CActor::dynamic_cast_info_type lbl_802A6310;  // of CPortal
+extern "C" const CActor::dynamic_cast_info_type m_dynamic_cast_info__7CPortal;  // of CPortal
 
 // Defines the test whether an actor is of a class, as the original wrote for each class.
 #define DEFINE_TYPE_TEST(Name, wanted) \
@@ -220,7 +220,7 @@ extern "C" const CActor::dynamic_cast_info_type lbl_802A6310;  // of CPortal
 
 DEFINE_TYPE_TEST(IsThirdPersonCamera, CThirdPersonCamera::m_dynamic_cast_info)
 
-DEFINE_TYPE_TEST(IsPortal, lbl_802A6310)
+DEFINE_TYPE_TEST(IsPortal, m_dynamic_cast_info__7CPortal)
 
 DEFINE_TYPE_TEST(IsWidget, CWidget::m_dynamic_cast_info)
 

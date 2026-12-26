@@ -101,7 +101,7 @@ template <> bool x_std::list<CLightning::CBranch, x_std::allocator<CLightning::C
 
 extern "C" {
 // 0x8024342C (260 bytes)
-Items48* fn_8024342C(Items48* self, unsigned int count, const Item48& value) {
+Items48* __ct__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator_Q310CLightning7CBranch11CBranchNode_(Items48* self, unsigned int count, const Item48& value) {
     self->init();
     clear__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__Fv(self);
     reserve__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUi(self, count);
@@ -122,7 +122,7 @@ template <> x_std::vector<CLightning::CBranch::CBranchNode, x_std::allocator<CLi
 
 extern "C" {
 // 0x8024359C (56 bytes)
-ListHeader* __ct__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator_Q310CLightning7CBranch11CBranchNode_(ListHeader* self) { return self->init(); }
+ListHeader* __ct__Q25x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__FRCQ25x_std33allocator_Q210CLightning7CBranch_(ListHeader* self) { return self->init(); }
 }
 
 // 0x802435D4 (16 bytes)

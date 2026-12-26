@@ -5,9 +5,10 @@
 
 extern "C" {
 // 0x80244798 (168 bytes)
-Matrix fn_802213BC(const Matrix* a, const Matrix* b);
-Matrix* __ml__FRC7matrix4RC7matrix4(Matrix* self, const Matrix* other) {
-    *self = fn_802213BC(self, other);
+Matrix __ml__FRC7matrix4RC7matrix4(const Matrix* a, const Matrix* b);
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+Matrix* __amu__7matrix4FRC7matrix4(Matrix* self, const Matrix* other) {
+    *self = __ml__FRC7matrix4RC7matrix4(self, other);
     return self;
 }
 }

@@ -741,7 +741,7 @@ address	name	evidence	confidence	date	note
 0x802ADCE8	__vt__12CScreenFlash	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AE000	__vt__12CScreenShake	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
 0x802AE318	__vt__14CSpringManager	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
-0x802AE630	__vt__17CCommonSelectMenu	PS2	medium	2026-12-25	read: table with methods of its own class; 97 texts and functions the same, 8 missing, 111 here, 111 there
+0x802AE630	__vt__12CTextMessage	PS2	high	2026-12-26	the constructor of CTextMessage stores it; class in text_message.hpp
 0x802AE9B8	__vt__11CVideoActor	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 4 missing, 97 here, 96 there
 0x802AECD0	__vt__11CWaterActor	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
 0x802AEFE8	__vt__7CWidget	PS2	medium	2026-12-25	read: table with methods of its own class; 100 texts and functions the same, 6 missing, 111 here, 110 there
@@ -790,7 +790,7 @@ address	name	evidence	confidence	date	note
 0x802B20E0	__vt__9CGamePath	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802B2100	__vt__13CGamePathNode	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802B2120	__vt__12CJinxedLevel	PS2	medium	2026-12-25	read: table with methods of its own class; 10 texts and functions the same, 1 missing, 14 here, 13 there
-0x802B21A0	__vt__14CGameAllocator	PS2	high	2026-12-25	data survey: method table: 0 of 0 known methods are in the PS2 table, 1 constructors/destructors use both
+0x802B21A0	__vt__18CVexxGameAllocator	PS2	high	2026-12-26	all five slots are methods of CVexxGameAllocator
 0x802B21D8	__vt__10CVexxDeity	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 2 missing, 97 here, 96 there
 0x802B24F0	__vt__22CAstaniTranslatingText	PS2	medium	2026-12-25	read: table with methods of its own class; 100 texts and functions the same, 6 missing, 111 here, 110 there
 0x802B2878	__vt__9CHudProxy	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
@@ -1181,3 +1181,22 @@ address	name	evidence	confidence	date	note
 0x8025D210	MemberProperties__28CSpecialValueLinkConditional	PS2	high	2026-12-26	the property table that ParseProperty of the class reads; the PS2 build has a symbol of this name
 0x8025D2A0	MemberProperties__25CTimeOfDayLinkConditional	PS2	high	2026-12-26	the property table that ParseProperty of the class reads; the PS2 build has a symbol of this name
 0x80275D4C	MemberProperties__31CVexxSpecialCaseLinkConditional	PS2	high	2026-12-26	the property table that ParseProperty of the class reads; the PS2 build has a symbol of this name
+0x802A6300	m_dynamic_cast_info__6CDeity	PS2	high	2026-12-26	the type information of CDeity, by its use
+0x802A6310	m_dynamic_cast_info__7CPortal	PS2	high	2026-12-26	the type information of CPortal, by its use
+0x802A6318	m_dynamic_cast_info__5CProp	PS2	high	2026-12-26	the type information of CProp, by its use
+0x802A6328	m_Messages__12CTextMessage	PS2	high	2026-12-26	the list of all messages: constructor and destructor of CTextMessage use it
+0x8026C99C	MemberProperties__Q214CMoveBehaviour9CMoveInfo	PS2	high	2026-12-26	the property table of the class
+0x8026D184	MemberProperties__Q214CTurnBehaviour9CTurnInfo	PS2	high	2026-12-26	the property table of the class
+0x80262988	MemberProperties__12CScreenProxy	PS2	high	2026-12-26	the empty property table that CScreenProxy::ParseProperty uses
+0x80262D7C	m_buttonLookupTable1__13CInputManager	PS2	high	2026-12-26	stands before m_axisLookupTable1; the table of the buttons
+0x80262E20	m_analogButtonLookupTable1__13CInputManager	PS2	high	2026-12-26	stands behind m_axisLookupTable1; the table of the analog buttons
+0x8026AA58	g_kAnimId__4Anim	PS2	high	2026-12-26	the text ANIM, in the row of the other chunk names
+0x8026AA60	g_kTypeId__4Anim	PS2	high	2026-12-26	the text TYPE
+0x8026AA68	g_kVersionId__4Anim	PS2	high	2026-12-26	the text VERS
+0x8026AA70	g_kDateId__4Anim	PS2	high	2026-12-26	the text DATE
+0x8026AA78	g_kHdrId__4Anim	PS2	high	2026-12-26	the text HDR
+0x8026AA8C	g_kStreamId__4Anim	PS2	high	2026-12-26	the text STRM
+0x8026AA9C	g_kDofId__4Anim	PS2	high	2026-12-26	the text DOF
+0x80260C68	DISWATER	PS2	high	2026-12-26	the text _diswater, next to UV and UVA
+0x80260C84	ATL	PS2	high	2026-12-26	the text atl
+0x80260C88	TTF	PS2	high	2026-12-26	the text ttf

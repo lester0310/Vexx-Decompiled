@@ -33,7 +33,7 @@ int x_rand();
 float x_ModAngle(float);
 void x_sincos(float, float&, float&) __asm__("x_sincos__FfRfRf");
 void x_printf(const char*, ...) __asm__("x_printf__FPCce");
-matrix4 Multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
+matrix4 Multiply(const matrix4&, const matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
 
 inline float Clamp(float low, float value, float high) {
     return value <= low ? low : (value >= high ? high : value);

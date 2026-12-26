@@ -37,7 +37,7 @@ float SignedDistanceToBoundary__7CRegionCFRC7vector3(const CRegion*, const vecto
 void UseGroundInfo__6CActorFi(CActor*, int);
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3* velocity, const vector3& way, float, float, float gravity);  // did it find one?
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
-void __ml__FRC7matrix4RC7matrix4(matrix4*, const matrix4*);  // operator*=
+void __amu__7matrix4FRC7matrix4(matrix4*, const matrix4*);  // operator*=
 }
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EAD8).
@@ -678,7 +678,7 @@ inline void RotateX(matrix4& matrix, float angle) {
         turn.M[1][2] = sine;
         turn.M[1][1] = cosine;
         turn.M[2][2] = cosine;
-        __ml__FRC7matrix4RC7matrix4(&matrix, &turn);
+        __amu__7matrix4FRC7matrix4(&matrix, &turn);
     }
 }
 

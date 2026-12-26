@@ -61,10 +61,10 @@ inline bool InvertSRT(matrix4& m) {
     m.M[3][3] = 1.0f;
     return true;
 }
-extern "C" void fn_802213BC(matrix4* result, const matrix4* a, const matrix4* b);
+extern "C" void __ml__FRC7matrix4RC7matrix4(matrix4* result, const matrix4* a, const matrix4* b);
 inline matrix4& operator*=(matrix4& m, const matrix4& other) {
     matrix4 product;
-    fn_802213BC(&product, &m, &other);
+    __ml__FRC7matrix4RC7matrix4(&product, &m, &other);
     m = product;
     return m;
 }

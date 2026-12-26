@@ -59,7 +59,6 @@ CTextMessage::~CTextMessage() {
 }
 
 // 0x800EECF4
-// Name INFERRED (not recovered): describes what the code does.
 void CTextMessage::HandleTimer() { End(); }
 
 // 0x800EED28

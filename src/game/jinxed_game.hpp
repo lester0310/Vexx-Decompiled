@@ -174,7 +174,7 @@ public:
     virtual void AssignMemoryUnitData(CMemoryUnitData&);
     virtual void HandleSaveDataComplete(CMemoryUnitData&);
     virtual void HandleLoadDataComplete(CMemoryUnitData&);
-    virtual void slot44(CMemoryUnitData&);
+    virtual void HandleLoadDataFailed(CMemoryUnitData&);
     virtual void HandleDeleteDataComplete(CMemoryUnitData&);
     virtual void HandleCheckAvailableSpaceComplete(CMemoryUnitData&);
     virtual void HandleCheckFileExistComplete(CMemoryUnitData&);

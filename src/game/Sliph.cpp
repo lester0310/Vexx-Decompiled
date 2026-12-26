@@ -151,7 +151,7 @@ extern "C" {
 extern const CActorModeInfo m_ModeTable__6CSliph[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 
-matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
+matrix4 multiply(const matrix4&, const matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
 
 void __ct__9CCreatureFPCcPCcPCc(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 int x_strcmp__FPCcT0(const char*, const char*);

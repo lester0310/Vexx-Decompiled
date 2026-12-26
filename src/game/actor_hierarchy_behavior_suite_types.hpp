@@ -177,7 +177,7 @@ struct CSchizoRotation {
     void Set(const radian3& a) { EditAngles() = a; }
 };
 struct matrix4;
-extern "C" matrix4 fn_802213BC(const matrix4&, const matrix4&);  // the product
+extern "C" matrix4 __ml__FRC7matrix4RC7matrix4(const matrix4&, const matrix4&);  // the product
 struct matrix4 {
     float rows[4][4];
     void Identity() {
@@ -220,7 +220,7 @@ struct matrix4 {
     void Rotate(const radian3& angles) {
         matrix4 rotation;
         rotation.SetRotation(angles);
-        *this = fn_802213BC(rotation, *this);
+        *this = __ml__FRC7matrix4RC7matrix4(rotation, *this);
     }
     void SetTranslation(const vector3& v) {
         rows[3][0] = v.x;

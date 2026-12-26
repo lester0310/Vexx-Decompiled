@@ -52,7 +52,7 @@ extern const char lbl_802692D4[] = "";
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 void ENG_SetGlobalAlpha__Ff(float);
 extern Game* _g_Game;
-void __ml__FRC7matrix4RC7matrix4(matrix4*, const matrix4*);
+void __amu__7matrix4FRC7matrix4(matrix4*, const matrix4*);
 int AddProp__16CRenderOptimizerFR5CPropRPCv(CPropTree*, CProp*, int*);
 void RemoveProp__16CRenderOptimizerFR5CPropRPCv(CPropTree*, CProp*, int*);
 }
@@ -133,7 +133,7 @@ int CProp::ParseProperty(CTextFileParser& parser) {
         vector3 radians(rotation.x * 0.017453292f, rotation.y * 0.017453292f, rotation.z * 0.017453292f);
         matrix4 matrix;
         SetEulerRotation(matrix, radians);
-        __ml__FRC7matrix4RC7matrix4(&world, &matrix);
+        __amu__7matrix4FRC7matrix4(&world, &matrix);
     } else if (parser == "Scale") {
         vector3 scale;
         found = 1;

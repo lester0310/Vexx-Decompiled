@@ -710,7 +710,7 @@ static inline void Rotate(const matrix4& m, vector3& v) {
     v.Set(m.M[0][0] * v.x + m.M[1][0] * v.y + m.M[2][0] * v.z, m.M[0][1] * v.x + m.M[1][1] * v.y + m.M[2][1] * v.z,
           m.M[0][2] * v.x + m.M[1][2] * v.y + m.M[2][2] * v.z);
 }
-matrix4 operator*(const matrix4& a, const matrix4& b) __asm__("fn_802213BC");
+matrix4 operator*(const matrix4& a, const matrix4& b) __asm__("__ml__FRC7matrix4RC7matrix4");
 static inline void Turn(matrix4& m, const radian3& angles) {
     matrix4 turn;
     SetAngles(turn, angles);

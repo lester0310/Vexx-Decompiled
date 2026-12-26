@@ -78,8 +78,8 @@ struct BoneAnimations;
 typedef const Matrix4* (*BoneCallback)(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
 
 extern "C" {
-Matrix4 multiply(const Matrix4&, const Matrix4&) __asm__("fn_802213BC");
-Matrix4& multiplyBy(Matrix4*, const Matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
+Matrix4 multiply(const Matrix4&, const Matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
+Matrix4& multiplyBy(Matrix4*, const Matrix4&) __asm__("__amu__7matrix4FRC7matrix4");
 }
 inline Matrix4 operator*(const Matrix4& a, const Matrix4& b) { return multiply(a, b); }
 

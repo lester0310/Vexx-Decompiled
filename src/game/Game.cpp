@@ -472,7 +472,7 @@ void* __ct__11CTextGroupsFv(void*);
 void* platform_fonts_ctor(void*);
 void* __ct__19CIndexedStringGroupFv(void*);
 void* platform_tree_files_ctor(void*);
-void* fn_80085504(void*);
+void* __ct__18CMemoryUnitManagerFv(void*);
 void* __ct__13CSoundManagerFv(void*);
 void* __ct__14CActorTypeListFPCc(void*, int);
 void* platform_actor_values_ctor(void*);
@@ -556,7 +556,7 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     void* files = platform_tree_files_ctor(__nw__FUi(112));
     if (self->files) __dt__16CTreeFileManagerFv(self->files, 3);
     self->files = files;
-    void* memory = fn_80085504(__nw__FUi(300));
+    void* memory = __ct__18CMemoryUnitManagerFv(__nw__FUi(300));
     if (self->memory) __dt__18CMemoryUnitManagerFv(self->memory, 3);
     self->memory = memory;
     void* sound = __ct__13CSoundManagerFv(__nw__FUi(12));
@@ -2084,8 +2084,9 @@ void HandleLoadDataComplete__5CGameFR15CMemoryUnitData() {
 }
 
 extern "C" {
-// 0x80044158 (4 bytes): fn_80044158
-void fn_80044158() {
+// 0x80044158 (4 bytes): HandleLoadDataFailed__5CGameFR15CMemoryUnitData
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+void HandleLoadDataFailed__5CGameFR15CMemoryUnitData() {
 }
 }
 

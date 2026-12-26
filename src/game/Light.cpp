@@ -19,8 +19,8 @@ void UNREF__FRCi(const int&);
 float x_1oversqrt__Ff(float);
 int x_printf__FPCce(const char*, ...);
 void fill_Pb_b___5x_stdFPbPbRCb(bool* first, bool* last, const bool& value);
-void resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(Array<bool>*, unsigned, bool);
-void fn_802239A4(Array<int>*, unsigned, int);
+void resize__Q25x_std32vector_b_Q25x_std12allocator_b__FUib(Array<bool>*, unsigned, bool);
+void resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(Array<int>*, unsigned, int);
 void resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(Array<float>*, unsigned, float);
 }
 // Array in the stack memory of SMEM.
@@ -299,13 +299,13 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const vector3& point, 
         return 0;
     }
     fill_Pb_b___5x_stdFPbPbRCb(field18.first(), field18.last(), false);
-    resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(&field18, count, false);
+    resize__Q25x_std32vector_b_Q25x_std12allocator_b__FUib(&field18, count, false);
     // INFERRED, NOT RECOVERED CODE: nothing reads this counter, and a port can drop it. Retail keeps two traces of a deleted
     // variable: a zero of its own before `count = 0`, and the registers of `weighted` and `sum`. Its name and purpose are guesses.
     int pairs = 0;
     if ((unsigned)nearest.size() > 4) {
         unsigned extra = found - 4;
-        fn_802239A4(&tree, capacity * 4, 0);
+        resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(&tree, capacity * 4, 0);
         resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(&this->weights, capacity, 0.0f);
         this->count = 0;
         for (n = 0; n < nearest.size() - 1; ++n) {

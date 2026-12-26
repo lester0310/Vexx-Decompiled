@@ -406,8 +406,8 @@ void Update__15CLevelFragmentsFv(CLevelFragments*);
 void CParticleContainer_Update(CParticleContainer*);
 void CParticleContainer_Render(CParticleContainer*, int);
 void RumblePlay__13CInputManagerFiiff(int, int, float, float);   // CInputManager::RumblePlay
-void fn_800E7994(CPortalManager*, CCamera*);
 void PreRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
+void fn_800E7A5C(CPortalManager*, CCamera*);
 void PostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void PostPostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void Apply__9CLightingCFR6CLevel(void*, CLevel*);
@@ -1806,11 +1806,11 @@ void Render__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
     level->m_lastRenderCamera = camera;
     if (level->m_loadState == 0 || level->m_loadState == 11) {
         const CFog& fog = level->m_properties.m_fog;
-        fn_800E7994(level->m_portalManager, camera);
+        PreRender__14CPortalManagerFR7CCamera(level->m_portalManager, camera);
         _g_pMaterialManager->level = level;
         Apply__9CLightingCFR6CLevel(level->m_tuning, level);
         Apply__4CFogCFv(&fog);
-        PreRender__14CPortalManagerFR7CCamera(level->m_portalManager, camera);
+        fn_800E7A5C(level->m_portalManager, camera);
         TurnOnFog__6CLevelFv(level);
         CLevel_BeginDeferredRender(level);
         RenderActorsAndProps__6CLevelFP7CCamera(level, camera);

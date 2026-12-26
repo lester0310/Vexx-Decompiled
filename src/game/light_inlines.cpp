@@ -31,7 +31,7 @@ void insert__Q25x_std32vector_b_Q25x_std12allocator_b__FUiUiRCb(PointerVector* s
 
 extern "C" {
 // 0x80242820 (164 bytes)
-void resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(PointerVector* self, unsigned int count, void* value) {
+void resize__Q25x_std32vector_b_Q25x_std12allocator_b__FUib(PointerVector* self, unsigned int count, void* value) {
     unsigned int length = self->size();
     if (count == 0)
         self->clearItems();

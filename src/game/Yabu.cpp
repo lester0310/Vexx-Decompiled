@@ -88,8 +88,8 @@ void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7ma
 void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // stops the function of the bone. INFERRED
 void DeactivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts it. INFERRED
 void fn_802256C0(CActor**);           // the next actor of the level
-matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
-matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
+matrix4 multiply(const matrix4&, const matrix4&) __asm__("__ml__FRC7matrix4RC7matrix4");
+matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("__amu__7matrix4FRC7matrix4");
 }
 
 // x_std::make_pair

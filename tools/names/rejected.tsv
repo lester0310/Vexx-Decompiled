@@ -109,6 +109,7 @@ address	name	date	reason
 0x800DCD4C	destroy_up__Q25x_std64vector<P14CActorTypeInfo,Q25x_std28allocator<P14CActorTypeInfo>>FPP14CActorTypeInfoPP14CActorTypeInfo	2026-12-25	small container function: element type or operation not proved
 0x800E1A70	__sinit_LightningBolt.cpp	2026-12-25	file initialiser: named with the files (step 6)
 0x800E1F44	__ct__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>FRCQ25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>	2026-12-25	small container function: element type or operation not proved
+0x800E7A5C	PreRender__14CPortalManagerFR7CCamera	2026-12-26	an empty function; PreRender is 0x800E7994, which calls PreRender of the helper
 0x800EBC18	allocate_new__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FUi	2026-12-25	small container function: element type or operation not proved
 0x800EBCD4	construct_up__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FPP7CRegionPP7CRegionPCP7CRegion	2026-12-25	small container function: element type or operation not proved
 0x800EBD50	destroy_up__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FPP7CRegionPP7CRegion	2026-12-25	small container function: element type or operation not proved
