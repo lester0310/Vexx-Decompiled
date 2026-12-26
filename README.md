@@ -216,7 +216,7 @@ Game code (`src/game/`) figures, matching the
 Naming phase: 9,654 of 10,715 functions of the whole DOL have a name instead of an address (90.1%).
 
 These cover the game code only. Counting the whole DOL, including the SDK and runtime
-libraries, the report has 712 units, 10,717 functions and 2,440,732 code bytes.
+libraries, the report has 713 units, 10,717 functions and 2,440,732 code bytes.
 <!-- progress:end -->
 
 The matched code is almost complete, so the names are now the figure to watch. The
