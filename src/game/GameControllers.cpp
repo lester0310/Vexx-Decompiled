@@ -3,6 +3,14 @@
 // Range: 0x80044618 - 0x80044A4C. Owns .rodata 0x80259A10-0x80259A5C, so the constants must stay literals.
 #include "game/x_vector.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const float lbl_8025999C = 0.0f;
+extern const char lbl_802599A0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802599CC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802599E8[] = "Filename not saved in release builds.";
+}
+
 // One entry of the joystick table, filled in by the platform code.
 struct JoystickState {
     int connected;                  // 0

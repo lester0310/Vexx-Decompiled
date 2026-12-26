@@ -2,7 +2,10 @@
 // INFERRED: the file name, from the class.
 // Range: 0x8003FAC8 - 0x8004448C (18884 bytes, 126 functions)
 inline void* operator new(unsigned int, void* p) { return p; }
-extern "C" { extern char* m_EmptyData__Q25x_std6string; void Delete__Q25x_std6stringFv(void*); }
+extern "C" {
+extern char* m_EmptyData__Q25x_std6string;
+void Delete__Q25x_std6stringFv(void*);
+}
 namespace x_std {
 struct string {
     char* name;
@@ -43,46 +46,149 @@ struct LevelCreationInfo {
         flags = 0;
     }
 };
-extern "C" { void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(void*, void*); void platform_level_set_dead(void*, int); void SetAllowsOthersToUpdate__6CLevelFi(void*, int); }
-extern "C" { void MakeConnectionDetails__Q220CControllerLinkCause8CDetailsFUi(void*); }
-extern "C" { int x_strcmp__FPCcT0(const char*, const char*); void Update__13CSoundManagerFP5CGameP6CLevel(void*, void*, void*); }
-extern "C" { char** fn_80222A28(void*, char**); void DeleteLevel__5CGameFP6CLevel(void*, void*, int, int, int); }
-extern "C" { void __as__Q25x_std6stringFRCQ25x_std6string(void*, const void*); unsigned int find_last_of__Q25x_std6stringCFPCcUi(void*, const char*, unsigned int); void erase__Q25x_std6stringFUiUi(void*, unsigned int, unsigned int); void x_format__Q25x_std6stringFPCce(void*, const char*, ...); extern const unsigned int npos__Q25x_std6string; extern const char lbl_802596D0[], lbl_802596D4[]; }
+extern "C" {
+void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(void*, void*);
+void platform_level_set_dead(void*, int);
+void SetAllowsOthersToUpdate__6CLevelFi(void*, int);
+}
+extern "C" {
+void MakeConnectionDetails__Q220CControllerLinkCause8CDetailsFUi(void*);
+}
+extern "C" {
+int x_strcmp__FPCcT0(const char*, const char*);
+void Update__13CSoundManagerFP5CGameP6CLevel(void*, void*, void*);
+}
+extern "C" {
+char** fn_80222A28(void*, char**);
+void DeleteLevel__5CGameFP6CLevel(void*, void*, int, int, int);
+}
+extern "C" {
+void __as__Q25x_std6stringFRCQ25x_std6string(void*, const void*);
+unsigned int find_last_of__Q25x_std6stringCFPCcUi(void*, const char*, unsigned int);
+void erase__Q25x_std6stringFUiUi(void*, unsigned int, unsigned int);
+void x_format__Q25x_std6stringFPCce(void*, const char*, ...);
+extern const unsigned int npos__Q25x_std6string;
+extern const char text_802596D0[] __asm__("lbl_802596D0");
+extern const char text_802596D4[] __asm__("lbl_802596D4");
+}
 struct RecoveryNamePair { char* first; char* second; };
 struct RecoveryNameList { void* pad; RecoveryNamePair* begin; RecoveryNamePair* end; };
 struct RecoveryLevelArray { void* spare; char** begin; char** end; int size() const { return end - begin; } char** slot(unsigned i) {return begin+i;} char* at(int i) const { char** p=begin+i; return *p; } };
 struct RecoveryGameLevels { char pad[8]; RecoveryLevelArray active; inline RecoveryLevelArray* levels() { return &active; } };
 struct RecoveryGamePending { char pad[24]; RecoveryLevelArray pending; inline RecoveryLevelArray* levels() { return &pending; } };
-extern "C" { extern char lbl_803038D8[]; int fn_800AD684(void*, int, int, int, int); int fn_800AD688(void*, int); }
-extern "C" { int HistoryItemValue__5CGameFUi(char*, void*); int Set__10CHistoriesFUiiii(void*, void*, int); int Add__10CHistoriesFUii(void*, void*, int); void TriggerHistoryLinksInLevels__5CGameFUiiP6CLevel(char*, void*, int, int); }
-extern "C" { int x_strlen__FPCc(const char*); int compare__Q25x_std6stringCFPCc(void*, const char*); void x_to_lower__Q25x_std6stringFv(void*); extern char lbl_80259668[], lbl_80259344[]; }
-extern "C" { extern char lbl_80259618[]; char* platform_initial_game_filename(void*, void*); int x_printf__FPCce(const char*, ...); }
-extern "C" { extern float lbl_80259B80, lbl_80259704; struct TimeSettings { int field0; float timeScale; int field8; }; extern TimeSettings lbl_8030A8B0; }
-extern "C" { extern char* HISTORY_FILE_NAME_3372; void* __ct__10CHistoriesFPCc(void*, char*); void __dt__10CHistoriesFv(void*, int); }
-extern "C" { void platform_level_standby(void*, int); void TriggerLinks__6CLevelFsP6CActorPCv(void*, int, int, void*); }
-extern "C" { extern char platform_full_name[]; }
-extern "C" { void* platform_navlink_ctor(void*); }
-extern "C" { void* __ct__Q25x_std6stringFPCc(void*, const char*); }
-extern "C" { int NormalizePath__5CGameFRQ25x_std6string(char**); }
+extern "C" {
+extern char lbl_803038D8[];
+int fn_800AD684(void*, int, int, int, int);
+int fn_800AD688(void*, int);
+}
+extern "C" {
+int HistoryItemValue__5CGameFUi(char*, void*);
+int Set__10CHistoriesFUiiii(void*, void*, int);
+int Add__10CHistoriesFUii(void*, void*, int);
+void TriggerHistoryLinksInLevels__5CGameFUiiP6CLevel(char*, void*, int, int);
+}
+extern "C" {
+int x_strlen__FPCc(const char*);
+int compare__Q25x_std6stringCFPCc(void*, const char*);
+void x_to_lower__Q25x_std6stringFv(void*);
+extern const char text_80259668[] __asm__("lbl_80259668");
+extern char  lbl_80259344[];
+}
+extern "C" {
+extern char lbl_80259618[];
+char* platform_initial_game_filename(void*, void*);
+int x_printf__FPCce(const char*, ...);
+}
+extern "C" {
+extern float lbl_80259B80;
+struct TimeSettings { int field0; float timeScale; int field8; };
+extern TimeSettings lbl_8030A8B0;
+}
+extern "C" {
+extern char* HISTORY_FILE_NAME_3372;
+void* __ct__10CHistoriesFPCc(void*, char*);
+void __dt__10CHistoriesFv(void*, int);
+}
+extern "C" {
+void platform_level_standby(void*, int);
+void TriggerLinks__6CLevelFsP6CActorPCv(void*, int, int, void*);
+}
+extern "C" {
+extern char platform_full_name[];
+}
+extern "C" {
+void* platform_navlink_ctor(void*);
+}
+extern "C" {
+void* __ct__Q25x_std6stringFPCc(void*, const char*);
+}
+extern "C" {
+int NormalizePath__5CGameFRQ25x_std6string(char**);
+}
 struct RecoveredSafePointer { void* p; operator bool() const { return p != 0; } };
-extern "C" { void Reset__10CHistoriesFi(void*); int Value__10CHistoriesFUi(void*, void*); int TotalSavedItems__10CHistoriesFv(void*); }
-extern "C" { char* x_data__Q25x_std6stringFv(void*); void x_resize__Q25x_std6stringFUi(void*, unsigned int); }
-extern "C" { void ENG_GetResolution__FRiRi(int&, int&); void fn_800831D8(void*); void LoadAllGroups__11CTextGroupsFv(void*); }
-extern "C" { extern char lbl_80259694[]; }
-extern "C" { void* __ct__6CLevelFPCc(void*, void*); }
-extern "C" { void* __ct__6CDeityFPCcPCc(void*, void*, void*); }
-extern "C" { void* __as__Q25x_std6stringFPCc(void*, const char*); }
-extern "C" { void* __nw__19CGameClassAllocatorUi(unsigned int); }
-extern "C" { void* __nw__FUi(unsigned int); }
-extern "C" { void* __ct__5CPathFv(void*); }
-extern "C" { void* __ct__9CPathNodeFv(void*); }
-extern "C" { void* __ct__8CNavNodeFv(void*); }
-extern "C" { void* __ct__8CNavDataFv(void*); }
-extern "C" { void* __ct__9CMaterialFPCc(void*, void*); }
-extern "C" { void* __nw__17CActorModeDetailsFUi(unsigned int); }
-extern "C" { void* __ct__17CActorModeDetailsFv(void*); }
-extern "C" { void fn_8015971C(); }
-extern "C" { void CreatePredefinedCause__10CLinkCauseFPCc(void*); void CreatePredefinedEvent__10CLinkEventFPCc(void*); void CreatePredefinedConditional__16CLinkConditionalFPCc(void*); void fn_80050268(void*, int); void fn_802222A4(void*); }
+extern "C" {
+void Reset__10CHistoriesFi(void*);
+int Value__10CHistoriesFUi(void*, void*);
+int TotalSavedItems__10CHistoriesFv(void*);
+}
+extern "C" {
+char* x_data__Q25x_std6stringFv(void*);
+void x_resize__Q25x_std6stringFUi(void*, unsigned int);
+}
+extern "C" {
+void ENG_GetResolution__FRiRi(int&, int&);
+void fn_800831D8(void*);
+void LoadAllGroups__11CTextGroupsFv(void*);
+}
+extern "C" {
+extern const char text_80259694[] __asm__("lbl_80259694");
+}
+extern "C" {
+void* __ct__6CLevelFPCc(void*, void*);
+}
+extern "C" {
+void* __ct__6CDeityFPCcPCc(void*, const char*, const char*);
+}
+extern "C" {
+void* __as__Q25x_std6stringFPCc(void*, const char*);
+}
+extern "C" {
+void* __nw__19CGameClassAllocatorUi(unsigned int);
+}
+extern "C" {
+void* __nw__FUi(unsigned int);
+}
+extern "C" {
+void* __ct__5CPathFv(void*);
+}
+extern "C" {
+void* __ct__9CPathNodeFv(void*);
+}
+extern "C" {
+void* __ct__8CNavNodeFv(void*);
+}
+extern "C" {
+void* __ct__8CNavDataFv(void*);
+}
+extern "C" {
+void* __ct__9CMaterialFPCc(void*, void*);
+}
+extern "C" {
+void* __nw__17CActorModeDetailsFUi(unsigned int);
+}
+extern "C" {
+void* __ct__17CActorModeDetailsFv(void*);
+}
+extern "C" {
+void fn_8015971C();
+}
+extern "C" {
+void CreatePredefinedCause__10CLinkCauseFPCc(void*);
+void CreatePredefinedEvent__10CLinkEventFPCc(void*);
+void CreatePredefinedConditional__16CLinkConditionalFPCc(void*);
+void fn_80050268(void*, int);
+void fn_802222A4(void*);
+}
 
 class CGame {
 public:
@@ -1165,9 +1271,7 @@ extern "C" {
 // 0x80041BB0 (548 bytes): DoUpdate__5CGameFv
 long long fn_8013ACB8();
 extern double g_sOneOverTimerTicksPerSecond;
-extern const float lbl_8025965C;
 extern void* g_pStreamingVideoManager;
-extern const char lbl_80259638[];
 extern void (*_STDIO_Synchronize)();
 const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
 void Update__16CMaterialManagerFv(void*);
@@ -1186,7 +1290,7 @@ void DoUpdate__5CGameFv(char* self) {
     long long now = fn_8013ACB8();
     long long elapsed = frame->last ? now - frame->last : 0;
     float seconds = elapsed * g_sOneOverTimerTicksPerSecond;
-    float minimum = lbl_8025965C;
+    float minimum = 0.0f;
     frame->delta = seconds;
     float speed = lbl_8030A8B0.timeScale;
     frame->last = now;
@@ -1207,7 +1311,7 @@ void DoUpdate__5CGameFv(char* self) {
     if (g_pStreamingVideoManager) fn_80084444(g_pStreamingVideoManager);
     if (!((RecoveryGameLevels*)self)->levels()->size() && !IsLevelPushScheduled__5CGameFv(self)) {
         if (PrelistedLevelCount__5CGameCFv((void**)self) <= 0)
-            ReportSeriousError__5CGameFPCce(self, lbl_80259638);
+            ReportSeriousError__5CGameFPCce(self, "Game.txt did not list any levels.");
         else PushLevelSoon__5CGameFPCcii(self, PrelistedLevelName__5CGameCFi((void**)self, 0), 0, 0);
     }
     RecoveryGamePending* pending = (RecoveryGamePending*)self;
@@ -1282,7 +1386,6 @@ void RestartLevel__5CGameFPCc(char* self, const char* name) {
 extern "C" {
 // 0x80042150 (396 bytes): Render__5CGameFv
 extern char* _g_pFogManager;
-extern const float lbl_80259660, lbl_80259664;
 void ENG_FillZBufferArea__Fif(int, float);
 void Render__5CFontFPC6CLeveli(void*, int);
 void Render__5CGameFv(char* self) {
@@ -1308,7 +1411,7 @@ void Render__5CGameFv(char* self) {
         char* material = (char*)_g_pMaterialManager;
         *(char**)self = level;
         ((MaterialLayout*)material)->current = level;
-        if (!first) ENG_FillZBufferArea__Fif(0, lbl_80259660);
+        if (!first) ENG_FillZBufferArea__Fif(0, 1.0f);
         ((GameLayout*)self)->levelTime = ((LevelLayout*)level)->time;
         if (level[845]) {
             Slot* table = (Slot*)((LevelLayout*)level)->vtable;
@@ -1317,7 +1420,7 @@ void Render__5CGameFv(char* self) {
         }
         ++k;
         *(char**)self = 0;
-        ((GameLayout*)self)->levelTime = lbl_80259664;
+        ((GameLayout*)self)->levelTime = 0.0f;
         first = 0;
     }
     char* fog = _g_pFogManager;
@@ -1583,8 +1686,21 @@ void FlushMemory__5CGameFv(void*) {
 }
 
 extern "C" {
+extern "C" {
+extern const char lbl_80259668[] = ".";
+extern const char lbl_8025966C[] = "GetDataFileName(\"%s\") -> \"%s\"\n";
+extern const char lbl_8025968C[] = "Portal";
+extern const char lbl_80259694[] = "Jan 21 2003 16:53:50";
+extern const char lbl_802596AC[] = "Data\\History\\history.txt";
+extern const char lbl_802596C8[] = "!S";
+extern const char lbl_802596CC[] = "!P";
+extern const char lbl_802596D0[] = "\\/";
+extern const char lbl_802596D4[] = "%3i. %s";
+extern const char lbl_802596DC[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 // 0x80043160 (76 bytes): AdjustedUpdateTime__5CGameCFf
-float AdjustedUpdateTime__5CGameCFf(float x) { float upper = lbl_80259B80 * lbl_8030A8B0.timeScale; float lower = lbl_80259704; float result; if (x <= lower) result = lower; else if (x >= upper) result = upper; else result = x; return result; }
+float AdjustedUpdateTime__5CGameCFf(float x) { float upper = lbl_80259B80 * lbl_8030A8B0.timeScale; float lower = 0.0f; float result; if (x <= lower) result = lower; else if (x >= upper) result = upper; else result = x; return result; }
 }
 
 // 0x800431AC (4 bytes): CGame::UpdateFakeJoystickInputs
@@ -1614,7 +1730,7 @@ int ShadowMesh__5CGameCFi() {
 extern "C" {
 // 0x800431C4 (136 bytes): SetDataPath__5CGameFPCc
 inline int recovery_name_length(const char* name) { if (name) return x_strlen__FPCc(name); return 0; }
-void SetDataPath__5CGameFPCc(char* self, const char* name) { if (recovery_name_length(name) <= 259) { void* str = self + 40; __as__Q25x_std6stringFPCc(str, name); if (!compare__Q25x_std6stringCFPCc(str, lbl_80259668)) __as__Q25x_std6stringFPCc(str, lbl_80259344); x_to_lower__Q25x_std6stringFv(str); } }
+void SetDataPath__5CGameFPCc(char* self, const char* name) { if (recovery_name_length(name) <= 259) { void* str = self + 40; __as__Q25x_std6stringFPCc(str, name); if (!compare__Q25x_std6stringCFPCc(str, text_80259668)) __as__Q25x_std6stringFPCc(str, lbl_80259344); x_to_lower__Q25x_std6stringFv(str); } }
 }
 
 extern "C" {
@@ -1714,7 +1830,7 @@ struct ActorFactory {
     void* (*create)(const char*, const char*, const char*);
 };
 extern const ActorFactory lbl_80259884[];
-extern const char lbl_8025968C[];
+extern const char text_8025968C[] __asm__("lbl_8025968C");
 const ActorFactory* FindCreationInfo__13ActorCreationFPCcPCQ213ActorCreation13CCreationInfoi(const char*, const ActorFactory*, int);
 void* __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
 void* CreatePortalActor__14CPortalManagerFPCcPCcPCc(void*, const char*, const char*, const char*);
@@ -1731,7 +1847,7 @@ void* CreateActor__5CGameFP6CLevelPCcPCcPCc(void*, char* level, const char* name
     } else {
         actor = 0;
     }
-    if (!actor && !x_stricmp__FPCcT0(type, lbl_8025968C))
+    if (!actor && !x_stricmp__FPCcT0(type, text_8025968C))
         actor = CreatePortalActor__14CPortalManagerFPCcPCcPCc(((LevelLayout*)level)->actors, name, type, args);
     return actor;
 }
@@ -1763,8 +1879,8 @@ void RemovePathLead__5CGameFRQ25x_std6string(char** str) {
 
 extern "C" {
 // 0x80043848 (12 bytes): Version__5CGameCFv
-char* Version__5CGameCFv() {
-    return lbl_80259694;
+const char* Version__5CGameCFv() {
+    return text_80259694;
 }
 }
 
@@ -2040,7 +2156,7 @@ void UpdateNarrative__5CGameFv(void*) {
 
 extern "C" {
 // 0x800441EC (176 bytes): PrepareLevelSelectionList__5CGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__
-void PrepareLevelSelectionList__5CGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__(void*, RecoveryNameList* list) { unsigned int index=1; for (RecoveryNamePair* it=list->begin; it!=list->end; ++it, ++index) { char** name=&it->second; __as__Q25x_std6stringFRCQ25x_std6string(name,&it->first); unsigned int pos=find_last_of__Q25x_std6stringCFPCcUi(name,lbl_802596D0,npos__Q25x_std6string); if (pos!=npos__Q25x_std6string) erase__Q25x_std6stringFUiUi(name,0,pos+1); x_format__Q25x_std6stringFPCce(name,lbl_802596D4,index,it->second); } }
+void PrepareLevelSelectionList__5CGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__(void*, RecoveryNameList* list) { unsigned int index=1; for (RecoveryNamePair* it=list->begin; it!=list->end; ++it, ++index) { char** name=&it->second; __as__Q25x_std6stringFRCQ25x_std6string(name,&it->first); unsigned int pos=find_last_of__Q25x_std6stringCFPCcUi(name,text_802596D0,npos__Q25x_std6string); if (pos!=npos__Q25x_std6string) erase__Q25x_std6stringFUiUi(name,0,pos+1); x_format__Q25x_std6stringFPCce(name,text_802596D4,index,it->second); } }
 }
 
 extern "C" {
@@ -2076,7 +2192,7 @@ int IsLevelPushScheduled__5CGameFv(char* self) { char* data = ((GameLayout*)self
 
 extern "C" {
 // 0x800442F0 (64 bytes): CreateDeity__5CGameFPCcPCcPCc
-void* CreateDeity__5CGameFPCcPCcPCc(void*, void* a, void* b) {
+void* CreateDeity__5CGameFPCcPCcPCc(void*, const char* a, const char* b) {
     return __ct__6CDeityFPCcPCc(__nw__FUi(736), a, b);
 }
 }
@@ -2109,8 +2225,8 @@ int ParticleSystemMemory__5CGameFv() {
 
 extern "C" {
 // 0x80044414 (116 bytes): MakeDeity__FPCcPCcPCc
-void* MakeDeity__FPCcPCcPCc(void* a, void* b, void* c) {
-    struct Slot { short offset, pad; void* (*call)(void*, void*, void*, void*); };
+void* MakeDeity__FPCcPCcPCc(const char* a, const char* b, const char* c) {
+    struct Slot { short offset, pad; void* (*call)(void*, const char*, const char*, const char*); };
     char* game = _g_Game;
     Slot* table = (Slot*)((GameLayout*)game)->vtable;
     void* result = table[22].call(game + table[22].offset, a, b, c);
@@ -2123,4 +2239,59 @@ extern "C" {
 // 0x80044488 (4 bytes): fn_80044488
 void fn_80044488() {
 }
+}
+
+extern "C" {
+void* MakeAccentLight__6CLightFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* MakeAmbientLight__6CLightFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* MakeDynamicDirectionalLight__6CLightFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* MakeDynamicPointLight__6CLightFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* MakeStaticPointLight__6CLightFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* MakeStaticSun__6CLightFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__10CBoxRegionFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__11CVideoActorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__11CWaterActorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__12CScreenProxyFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__12CSplitRegionFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__13CSphereRegionFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__14CComplexRegionFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__14CSpringManagerFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__15CCylinderRegionFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__19CCameraPathBehaviorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__21CCameraCircleBehaviorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__21CCameraVectorBehaviorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__27CCameraPointAttractBehaviorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__6CActorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__7CPickupFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+void* Make__7CWidgetFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName);
+extern const ActorFactory lbl_80259884[26] = {
+    {"Actor", Make__6CActorFPCcPCcPCc},
+    {"Bouncer", Make__6CActorFPCcPCcPCc},
+    {"BoxRegion", Make__10CBoxRegionFPCcPCcPCc},
+    {"CameraAttractor", Make__27CCameraPointAttractBehaviorFPCcPCcPCc},
+    {"CameraCircle", Make__21CCameraCircleBehaviorFPCcPCcPCc},
+    {"CameraPath", Make__19CCameraPathBehaviorFPCcPCcPCc},
+    {"CameraVector", Make__21CCameraVectorBehaviorFPCcPCcPCc},
+    {"ComplexRegion", Make__14CComplexRegionFPCcPCcPCc},
+    {"CylinderRegion", Make__15CCylinderRegionFPCcPCcPCc},
+    {"Deity", MakeDeity__FPCcPCcPCc},
+    {"Dynamic Light Directional", MakeDynamicDirectionalLight__6CLightFPCcPCcPCc},
+    {"Dynamic Light Point", MakeDynamicPointLight__6CLightFPCcPCcPCc},
+    {"Object", Make__6CActorFPCcPCcPCc},
+    {"Pickup", Make__7CPickupFPCcPCcPCc},
+    {"Platform", Make__6CActorFPCcPCcPCc},
+    {"SphereRegion", Make__13CSphereRegionFPCcPCcPCc},
+    {"SplitRegion", Make__12CSplitRegionFPCcPCcPCc},
+    {"Spring Manager", Make__14CSpringManagerFPCcPCcPCc},
+    {"Static Light Accent", MakeAccentLight__6CLightFPCcPCcPCc},
+    {"Static Light Ambient", MakeAmbientLight__6CLightFPCcPCcPCc},
+    {"Static Light Point", MakeStaticPointLight__6CLightFPCcPCcPCc},
+    {"Static Light Sun", MakeStaticSun__6CLightFPCcPCcPCc},
+    {"Video", Make__11CVideoActorFPCcPCcPCc},
+    {"Water", Make__11CWaterActorFPCcPCcPCc},
+    {"Widget", Make__7CWidgetFPCcPCcPCc},
+    {"Widget: Screen proxy", Make__12CScreenProxyFPCcPCcPCc},
+};
+extern const char lbl_80259954[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80259980[] = "OS HALTED in DebugHalt()\n";
 }

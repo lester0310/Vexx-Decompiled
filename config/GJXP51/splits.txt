@@ -526,7 +526,7 @@ game/splash_screen.cpp:
 
 game/Game.cpp:
 	.text       start:0x8003FAC8 end:0x8004448C
-	.rodata     start:0x80259634 end:0x80259638
+	.rodata     start:0x80259634 end:0x8025999C
 
 game/game_allocator.cpp:
 	.text       start:0x8004448C end:0x80044584
@@ -536,7 +536,7 @@ game/game_controllers_front.cpp:
 
 game/GameControllers.cpp:
 	.text       start:0x80044618 end:0x80044A4C
-	.rodata     start:0x80259A10 end:0x80259A5C
+	.rodata     start:0x8025999C end:0x80259A5C
 
 game/GameSettings.cpp:
 	.text       start:0x80044A4C end:0x80044B68
