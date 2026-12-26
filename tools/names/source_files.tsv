@@ -173,9 +173,9 @@ AstaniTranslatingText.cpp	class	0x1472d0	0x80159e28	0x8015a148	6	6	join	5 either
 GameHUD.cpp	PS2	0x1492e0	0x8015a148	0x8015ab44	18	18	join	17 either, 1 needs	astani_glyph_texture.cpp hud_meter_fill.cpp hud_meter_ticks.cpp hud_timer_digits.cpp hud_icon_render.cpp cgamehud_dt.cpp ...
 HealthMeter.cpp	PS2	0x149ed0	0x8015ab70	0x8015c534	13	13	join	8 either, 3 needs, 2 refuses	fn_8015ab70.cpp fn_8015abe8.cpp fn_8015ae28.cpp fn_8015af68.cpp fn_8015b634.cpp fn_8015bc3c.cpp ...
 InventoryCounters.cpp	PS2	0x14b900	0x8015c578	0x8015d0a4	17	17	join	14 either, 2 needs, 1 refuses	fn_8015c578.cpp fn_8015c6a8.cpp fn_8015c890.cpp fn_8015cb8c.cpp fn_8015cd9c.cpp fn_8015cdc4.cpp ...
-LetterBoxBars.cpp	PS2	0x14c5d0	0x8015d128	0x8015d644	8	8	join	7 either, 1 needs	fn_8015d128.cpp fn_8015d264.cpp fn_8015d49c.cpp fn_8015d4c4.cpp fn_8015d4f4.cpp fn_8015d568.cpp ...
+LetterBoxBars.cpp	PS2	0x14c5d0	0x8015d128	0x8015d670	1	9	done	1 needs	LetterBoxBars.cpp
 LoadingScreen.cpp	class	0x14cb40	0x8015d670	0x8015ddf8	1	4	done	1 needs	LoadingScreen.cpp
-PowerBar.cpp	PS2	0x14d0d0	0x8015ddf8	0x8015ecd8	6	6	join	3 needs, 2 either, 1 refuses	fn_8015ddf8.cpp fn_8015dfd4.cpp fn_8015e43c.cpp fn_8015e98c.cpp fn_8015ec44.cpp fn_8015ec6c.cpp
+PowerBar.cpp	PS2	0x14d0d0	0x8015ddf8	0x8015ee80	1	10	done	1 needs	PowerBar.cpp
 ScreenSlash.cpp	class	0x14d9c0	0x8015ee80	0x8015efa4	6	6	join	6 either	fn_8015ee80.cpp fn_8015eeb8.cpp fn_8015eed8.cpp fn_8015eef8.cpp fn_8015ef18.cpp fn_8015ef48.cpp
 AccentLight.cpp	class	0x14db20	0x8015efa4	0x8015f358	6	6	join	4 either, 1 refuses, 1 needs	fn_8015efa4.cpp fn_8015f0bc.cpp fn_8015f238.cpp fn_8015f254.cpp fn_8015f284.cpp fn_8015f2f0.cpp
 GameCauses.cpp	PS2	0x14df40	0x8015f474	0x8015fbb0	14	14	join	14 either	fn_8015f474.cpp conditionistrue_19chitbycreaturecausecfpc6cactorpc6cactorpcv.cpp fn_8015f858.cpp fn_8015f880.cpp fn_8015f8cc.cpp fn_8015f928.cpp ...
@@ -195,7 +195,7 @@ TextIterator.cpp	read	0x19c420	0x801a0998	0x801a0c3c	6	6	join	6 either	text_iter
 formulas (name not known)	none		0x801a330c	0x801aa3c0	1	294	done	1 needs	particle_formula_table.cpp
 SkyColorSphere.cpp	class	0x100620	0x801aa6d8	0x801aaa58	1	5	done	1 needs	SkyColorSphere.cpp
 StarField.cpp	class	0x100950	0x801aaa58	0x801aab50	1	4	done	1 either	StarField.cpp
-Sun.cpp	class	0x100a10	0x801aac70	0x801ab340	7	7	join	5 either, 2 needs	fn_801aac70.cpp fn_801aaf68.cpp fn_801ab1a0.cpp fn_801ab1e8.cpp fn_801ab22c.cpp fn_801ab274.cpp ...
+Sun.cpp	class	0x100a10	0x801aab50	0x801ab340	1	8	done	1 needs	Sun.cpp
 JinxedCamera.cpp	PS2	0x101060	0x801ab340	0x801acd80	1	50	done	1 needs	JinxedCamera.cpp
 JinxedCameraParameters.cpp	class	0x103790	0x801acd80	0x801acdbc	1	1	rename	1 either	fn_801acd80.cpp
 MiniGameCameraBehavior.cpp	class	0x1037c0	0x801acdbc	0x801ae064	3	18	join	12 either, 5 needs, 1 refuses	MiniGameCameraBehavior.cpp fn_801ade40.cpp mini_game_camera_setup.cpp

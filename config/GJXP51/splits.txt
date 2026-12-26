@@ -1967,70 +1967,19 @@ game/cheartcounter_valuetoshow.cpp:
 game/fn_8015d0fc.cpp:
 	.text       start:0x8015D0FC end:0x8015D128
 
-game/fn_8015d128.cpp:
-	.text       start:0x8015D128 end:0x8015D264
-	.rodata     start:0x80275578 end:0x80275580
-
-game/fn_8015d264.cpp:
-	.text       start:0x8015D264 end:0x8015D49C
-	.rodata     start:0x80275580 end:0x802755A0
-
-game/fn_8015d49c.cpp:
-	.text       start:0x8015D49C end:0x8015D4C4
-
-game/fn_8015d4c4.cpp:
-	.text       start:0x8015D4C4 end:0x8015D4F4
-
-game/fn_8015d4f4.cpp:
-	.text       start:0x8015D4F4 end:0x8015D568
-
-game/fn_8015d568.cpp:
-	.text       start:0x8015D568 end:0x8015D5C4
-
-game/fn_8015d5c4.cpp:
-	.text       start:0x8015D5C4 end:0x8015D624
-
-game/fn_8015d624.cpp:
-	.text       start:0x8015D624 end:0x8015D644
-
-game/fn_8015d644.cpp:
-	.text       start:0x8015D644 end:0x8015D670
+game/LetterBoxBars.cpp:
+	.text       start:0x8015D128 end:0x8015D670
+	.rodata     start:0x802754F8 end:0x802755D8
+	.bss        start:0x8031D07C end:0x8031D084
 
 game/LoadingScreen.cpp:
 	.text       start:0x8015D670 end:0x8015DDF8
 	.rodata     start:0x802755D8 end:0x80275720
 
-game/fn_8015ddf8.cpp:
-	.text       start:0x8015DDF8 end:0x8015DFD4
-
-game/fn_8015dfd4.cpp:
-	.text       start:0x8015DFD4 end:0x8015E43C
-
-game/fn_8015e43c.cpp:
-	.text       start:0x8015E43C end:0x8015E98C
-	.rodata     start:0x802757D0 end:0x80275848
-
-game/fn_8015e98c.cpp:
-	.text       start:0x8015E98C end:0x8015EC44
-	.rodata     start:0x80275848 end:0x80275860
-
-game/fn_8015ec44.cpp:
-	.text       start:0x8015EC44 end:0x8015EC6C
-
-game/fn_8015ec6c.cpp:
-	.text       start:0x8015EC6C end:0x8015ECD8
-
-game/fn_8015ecd8.cpp:
-	.text       start:0x8015ECD8 end:0x8015EDB0
-
-game/fn_8015edb0.cpp:
-	.text       start:0x8015EDB0 end:0x8015EE2C
-
-game/fn_8015ee2c.cpp:
-	.text       start:0x8015EE2C end:0x8015EE54
-
-game/fn_8015ee54.cpp:
-	.text       start:0x8015EE54 end:0x8015EE80
+game/PowerBar.cpp:
+	.text       start:0x8015DDF8 end:0x8015EE80
+	.rodata     start:0x80275720 end:0x802758A8
+	.bss        start:0x8031D084 end:0x8031D08C
 
 game/fn_8015ee80.cpp:
 	.text       start:0x8015EE80 end:0x8015EEB8
@@ -4478,30 +4427,9 @@ game/StarField.cpp:
 	.text       start:0x801AAA58 end:0x801AAB50
 	.rodata     start:0x80280B50 end:0x80280BE8
 
-game/csun_setup.cpp:
-	.text       start:0x801AAB50 end:0x801AAC70
-
-game/fn_801aac70.cpp:
-	.text       start:0x801AAC70 end:0x801AAF68
-	.rodata     start:0x80280D20 end:0x80280D38
-
-game/fn_801aaf68.cpp:
-	.text       start:0x801AAF68 end:0x801AB1A0
-
-game/fn_801ab1a0.cpp:
-	.text       start:0x801AB1A0 end:0x801AB1E8
-
-game/fn_801ab1e8.cpp:
-	.text       start:0x801AB1E8 end:0x801AB22C
-
-game/fn_801ab22c.cpp:
-	.text       start:0x801AB22C end:0x801AB274
-
-game/fn_801ab274.cpp:
-	.text       start:0x801AB274 end:0x801AB2E4
-
-game/fn_801ab2e4.cpp:
-	.text       start:0x801AB2E4 end:0x801AB340
+game/Sun.cpp:
+	.text       start:0x801AAB50 end:0x801AB340
+	.rodata     start:0x80280BE8 end:0x80280D80
 
 game/JinxedCamera.cpp:
 	.text       start:0x801AB340 end:0x801ACD80
