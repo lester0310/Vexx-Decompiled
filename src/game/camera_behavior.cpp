@@ -220,7 +220,6 @@ extern "C" const float lbl_8026D628 = 0.0f;
 extern "C" const float lbl_8026D62C = 0.0f;
 
 CCameraBehavior::CCameraBehavior(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) {
-    m_blend.Reset();
     Initialize();
 }
 

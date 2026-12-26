@@ -69,8 +69,8 @@ extern float x_sin__Ff(float);
 extern float x_cos__Ff(float);
 extern float x_sqrt__Ff(float);
 
-// 0x80124704 (1904 bytes): fn_80124704 — draw a wire sphere as three axis circles.
-void fn_80124704(const float* center, const int* color, float radius, float segments) {
+// 0x80124704 (1904 bytes): RenderSphereWireFrame__9RenderingFRC7vector3f5colorf — draw a wire sphere as three axis circles.
+void RenderSphereWireFrame__9RenderingFRC7vector3f5colorf(const float* center, const int* color, float radius, float segments) {
     float step = 6.2831855f / segments;
     int c = *color;
     LineBuffer lines;

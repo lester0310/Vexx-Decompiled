@@ -10,7 +10,7 @@ extern const float lbl_8027A150; // 4.0f
 extern const float lbl_8027A154; // 1.0f
 
 int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
-void AddFollowAdditionalMovement(void*, const vector3*);
+void AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(void*, const vector3*);
 void fn_801AC6D0(void*, float);
 
 struct Input {
@@ -125,6 +125,6 @@ void CPlayerObject::FlyAdvance(CActor& actor, float time) {
     tmp.z = lbl_8027A14C;
     tmp.x = lbl_8027A14C;
 
-    AddFollowAdditionalMovement(self->GetJinxedCamera(), &tmp);
+    AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(self->GetJinxedCamera(), &tmp);
     fn_801AC6D0(self->GetJinxedCamera(), lbl_8027A154);
 }

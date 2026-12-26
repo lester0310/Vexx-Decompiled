@@ -1088,6 +1088,7 @@ address	name	evidence	confidence	date	note
 0x800501B4	HandleEndOfVideoStream__6CLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (global): 1 of 1 callees, 25% of 4 constants
 0x80050388	SuppressSounds__6CLevelFi	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 50% of 4 constants
 0x80050620	PrepareForPlayerEntry__6CLevelFi	PS2	high	2026-12-25	slot 7 of the method table, the neighbours on both sides are equal; empty
+0x80050624	Flags__6CLevelCFv	INFERRED	medium	2026-12-25	returns the flags of the level (offset 72). The name FollowBehavior__13CJinxedCameraCFv was wrong here: that is 0x801ACA04
 0x8005062C	Print__6CLevelCFPCcii	PS2	high	2026-12-25	slot 13 of the method table (12 on the PS2), the neighbours on both sides are equal; empty
 0x80050780	EnableParticleSystem__6CLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 1 of 1 callers
 0x800507D0	InitializeParticleSystem__6CLevelFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
@@ -3172,6 +3173,7 @@ address	name	evidence	confidence	date	note
 0x80124484	AddListedFonts__6CFontsFPCc	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 7 of 7 callees, 1 of 1 callers
 0x801245C4	__dt__6CFontsFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 3 callees, 2 of 2 callers, 66% of 6 constants
 0x80124654	FindFontId__6CFontsCFPCc	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 60% of 5 constants
+0x80124704	RenderSphereWireFrame__9RenderingFRC7vector3f5colorf	PS2	high	2026-12-25	the camera calls it at the same place in the PS2 build
 0x80124E74	RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 4 callees, 1 of 1 callers, 92% of 26 constants
 0x80125598	RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 5 callees, 1 of 1 callers, 87% of 8 constants
 0x80125990	__dt__Q29Rendering28CBufferedLineSegmentVertexesFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 2 callees
@@ -4477,7 +4479,9 @@ address	name	evidence	confidence	date	note
 0x801AB2E4	ParseProperty__4CSunFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees
 0x801AB340	Setup__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 7 of 9 callees, 8% of 12 constants
 0x801AB47C	CanGoToFirstPerson__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 25% of 8 constants
+0x801AB574	FirstPersonOff__13CJinxedCameraFv	PS2	high	2026-12-25	verify_names: agrees
 0x801AB75C	AdvanceFirstPerson__13CJinxedCameraFf	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 6 of 6 callees, 1 of 1 callers, 42% of 26 constants
+0x801AB980	HandleJoystickCameraControlAxes__13CJinxedCameraFff	PS2	high	2026-12-25	the first two entries of m_CameraJoystickActions name it in both builds
 0x801ABAA0	UpdateMicrophone__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 7 of 7 callees, 1 of 1 callers, 0% of 24 constants
 0x801ABC10	Update__13CJinxedCameraFf	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 14% of 7 constants
 0x801AC0C8	SetMicrophoneActor__13CJinxedCameraFP6CActor	PS2	high	2026-12-25	slot 113 of the method table; all named slots of the camera classes agree with the PS2 tables
@@ -4488,12 +4492,14 @@ address	name	evidence	confidence	date	note
 0x801AC27C	Begin__13CJinxedCameraFv	PS2	high	2026-12-25	slot of the method table: the same slot is Begin in related classes; class from the tables that hold the function; this PS2 function exists
 0x801AC2B8	EndBehaviors__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 0% of 4 constants
 0x801AC348	TurnOn__13CJinxedCameraFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
+0x801AC368	HandleCameraLockInPlace__13CJinxedCameraFff	PS2	high	2026-12-25	the last entry of m_CameraJoystickActions names it in both builds
 0x801AC39C	HandleCameraChaseJustStarted__13CJinxedCameraFff	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 33% of 6 constants
 0x801AC468	FirstPersonOn__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 1 of 1 callers, 40% of 5 constants
 0x801AC4D0	Render__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 28% of 7 constants
 0x801AC580	BounceBack__13CJinxedCameraFR6CActorRC10CCollision	PS2	high	2026-12-25	slot of the method table: the same slot is BounceBack in related classes; class from the tables that hold the function; this PS2 function exists
 0x801AC5A0	SetFollowRadii__13CJinxedCameraFffff	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801AC620	SetFollowLookatYBlendOverride__13CJinxedCameraFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x801AC65C	AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3	PS2	high	2026-12-25	same place and same calls as in the PS2 build
 0x801AC720	DoResetFollowCoordinates__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801AC764	SetFollowVerticalDifferenceRangeOverride__13CJinxedCameraFff	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801AC7C4	SetFollowVerticalDifferenceRange__13CJinxedCameraFff	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -4501,6 +4507,8 @@ address	name	evidence	confidence	date	note
 0x801AC874	AddActorToKeepInView__13CJinxedCameraFP6CActoriii	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 3 constants
 0x801AC90C	RemoveActorToKeepInView__13CJinxedCameraFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801AC96C	RemoveAllActorsToKeepInView__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x801ACA04	FollowBehavior__13CJinxedCameraCFv	PS2	high	2026-12-25	verify_names: agrees with 12 of 13 callers; returns the free follow behavior; the calls of all functions of the class match the PS2 build in order
+0x801ACA28	MiniGameBehavior__13CJinxedCameraCFv	PS2	high	2026-12-25	verify_names: agrees; the calls match the PS2 build in order
 0x801ACA4C	HaltYTravel__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 1 of 1 callers
 0x801ACA94	UserMovingCamera__13CJinxedCameraCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
 0x801ACAF8	SetFocusActor__13CJinxedCameraFP6CActori	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
@@ -4521,6 +4529,10 @@ address	name	evidence	confidence	date	note
 0x801ADDD8	dynamic_cast_info__23CMiniGameCameraBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x801ADDE4	__dt__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	slot 91 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x801ADE40	__ct__23CMiniGameCameraBehaviorFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees, 1 of 1 callers, 33% of 6 constants
+0x801ADEB0	Initialize__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	the constructor calls it last
+0x801ADF1C	AddActorToKeepInView__23CMiniGameCameraBehaviorFP6CActor	PS2	high	2026-12-25	its only caller calls it at the same place in the PS2 build
+0x801ADF7C	RemoveActorToKeepInView__23CMiniGameCameraBehaviorFP6CActor	PS2	high	2026-12-25	its only caller calls it at the same place in the PS2 build
+0x801ADFD0	RemoveAllActorsToKeepInView__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	its only caller calls it at the same place in the PS2 build
 0x801ADFF4	TurnOn__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801AE028	Setup__23CMiniGameCameraBehaviorFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
 0x801AE064	Update__Q26Bosses6CMummyFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 10% of 10 constants
@@ -6347,6 +6359,7 @@ address	name	evidence	confidence	date	note
 0x8020F08C	__dt__16CInterestManagerFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 2 of 2 callers
 0x8020F0EC	__ct__25CFreeFollowCameraBehaviorFPCcPCcPCc	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callees
 0x8020F154	Initialize__25CFreeFollowCameraBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 6 of 6 callees, 1 of 1 callers, 25% of 107 constants
+0x8020F4F4	RemoveAllActorsToKeepInView__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	verify_names: agrees
 0x8020F628	ActorWeight__25CFreeFollowCameraBehaviorFPC6CActor	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers, 44% of 9 constants
 0x8020F748	UpdateActorsToKeepInViewWeights__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 6 of 6 callees, 1 of 1 callers, 100% of 7 constants
 0x8020F860	CalculateActorsToKeepInViewPull__25CFreeFollowCameraBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 7 of 7 callees, 1 of 1 callers, 25% of 27 constants
@@ -6379,9 +6392,16 @@ address	name	evidence	confidence	date	note
 0x802148B0	NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 12 of 13 callees, 1 of 1 callers, 30% of 85 constants
 0x80215058	dynamic_cast_info__25CFreeFollowCameraBehaviorCFv	PS2	high	2026-12-25	slot 1 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x80215064	__dt__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	slot 91 of the method table; all named slots of the camera classes agree with the PS2 tables
+0x802150D4	AddActorToKeepInView__25CFreeFollowCameraBehaviorFP6CActoriii	PS2	high	2026-12-25	its only caller calls it at the same place in the PS2 build
+0x802151DC	RemoveActorToKeepInView__25CFreeFollowCameraBehaviorFP6CActor	PS2	high	2026-12-25	its only caller calls it at the same place in the PS2 build
+0x80215258	SetVerticalDifferenceRange__25CFreeFollowCameraBehaviorFff	PS2	high	2026-12-25	its only caller calls it at the same place in the PS2 build
+0x8021528C	SetVerticalDifferenceRangeOverride__25CFreeFollowCameraBehaviorFff	PS2	high	2026-12-25	its only caller calls it at the same place in the PS2 build
+0x80215298	SetDistanceBelowToBeginVerticalBlendSpeedRampUp__25CFreeFollowCameraBehaviorFf	PS2	high	2026-12-25	its only caller calls it at the same place in the PS2 build
+0x802152B8	SetControlRadii__25CFreeFollowCameraBehaviorFffff	PS2	high	2026-12-25	its only caller calls it at the same place in the PS2 build
 0x80215314	TurnOn__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x80215364	DesiredYCoordinate__25CFreeFollowCameraBehaviorCFff	PS2	high	2026-12-25	slot 103 of the method table; all named slots of the camera classes agree with the PS2 tables
 0x802153A0	Setup__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 50% of 6 constants
+0x80215418	FocusActorLanded__25CFreeFollowCameraBehaviorFv	PS2	high	2026-12-25	PlayerLanded of the camera calls only this in both builds
 0x80215458	SetDesiredYaw__25CFreeFollowCameraBehaviorFfUi	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
 0x80215604	GenerateLocalBasePoints__21CTerrainAvoidanceConeFv	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 40% of 42 constants
 0x80215CB8	BasePointsToWorldCoords__21CTerrainAvoidanceConeFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 3 of 3 callees, 1 of 1 callers, 36% of 58 constants
@@ -6962,7 +6982,6 @@ address	name	evidence	confidence	date	note
 0x80256CD8	push_back__Q25x_std32vector<f,Q25x_std12allocator<f>>FRCf	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
 0x80050B18	SetCamera__6CLevelFP7CCamera	PS2	high	2026-12-25	corrects CLevel::AddMicrophone; read: empties the list of cameras and adds one; verify_names: agrees; same place in the PS2 order (RemoveCamera, SetCamera, MicrophoneCount)
 0x80050BD4	RemoveMicrophone__6CLevelFP11CMicrophone	INFERRED	medium	2026-12-25	finds the microphone in the list of the level and erases it, like RemoveCamera; the PS2 build has no such function
-0x80050624	Flags__6CLevelCFv	INFERRED	medium	2026-12-25	corrects FollowBehavior__13CJinxedCameraCFv; returns m_properties.m_flags, and the callers pass a level
 0x80052630	SetState__6CLevelFi	INFERRED	medium	2026-12-25	corrects view::SetMatrixLocked; writes m_properties.m_state, and the callers pass a level
 0x800524F0	WasJustLoaded__6CLevelFv	PS2	high	2026-12-25	read next to the PS2 code: the same steps, with ResourcesHaveBeenLoaded as only callee
 0x80052574	ResourcesHaveBeenLoaded__6CLevelCFv	PS2	high	2026-12-25	read next to the PS2 code: the same steps (loader busy, load state 11); only caller is WasJustLoaded

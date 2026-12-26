@@ -34,7 +34,7 @@ int x_stricmp__FPCcT0(const char*, const char*);
 void RemoveLevel__5CGameFP6CLevel(void* game, void* level);
 const char* DataFileName__5CGameCFPCc(void* game, const char* path);
 void* FindLevelByFileName__5CGameCFPCc(void* game, const char* name);
-void AddFollowAdditionalMovement(void* cam, const vector3* move);
+void AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(void* cam, const vector3* move);
 
 extern char *m_EmptyData__Q25x_std6string;
 void Delete__Q25x_std6stringFv(void *object);
@@ -176,6 +176,6 @@ void CPlayerObject::DeathAdvance(CActor& actor, float dt) {
         vector3* mp = reinterpret_cast<vector3*>(frame.move);
         mp->y = dt;
         mp->z = lbl_8027A3AC;
-        AddFollowAdditionalMovement(self->GetJinxedCamera(), mp);
+        AddFollowAdditionalMovement__13CJinxedCameraFRC7vector3(self->GetJinxedCamera(), mp);
     }
 }

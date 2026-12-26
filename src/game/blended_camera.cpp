@@ -71,8 +71,6 @@ extern "C" const float lbl_8026D2E8 = 0.0f;
 
 CBlendedCamera::CBlendedCamera(const char* name, const char* className, const char* geometryFileName)
     : CCamera(name, className, geometryFileName), m_positions(CCameraPoints::Allocator()), m_lookAts(CCameraPoints::Allocator()) {
-    m_yawBlend.Reset();
-    m_fovBlend.Reset();
     m_velocity.Set(0.0f, 0.0f, 0.0f);
     Initialize();
 }

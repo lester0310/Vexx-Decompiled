@@ -13,7 +13,7 @@
 ![Compiler](https://img.shields.io/badge/Compiler-SN%20ProDG%203.9.3-8a2be2?style=flat-square)
 ![Language](https://img.shields.io/badge/Language-C%2B%2B98-00599c?style=flat-square&logo=cplusplus&logoColor=white)
 
-![Names](https://img.shields.io/badge/Functions%20with%20a%20name-8432%20%2F%2010715%20(78.7%25)-d29922?style=flat-square)
+![Names](https://img.shields.io/badge/Functions%20with%20a%20name-8450%20%2F%2010715%20(78.9%25)-d29922?style=flat-square)
 ![DOL](https://img.shields.io/badge/main.dol-SHA--1%20OK-2ea44f?style=flat-square)
 ![Host](https://img.shields.io/badge/Host-macOS%20(Apple%20Silicon)-000?style=flat-square&logo=apple&logoColor=white)
 [![License](https://img.shields.io/badge/License-CC0%201.0-lightgrey?style=flat-square)](LICENSE)
@@ -208,15 +208,15 @@ Game code (`src/game/`) figures, matching the
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units configured `Matching` | 2,451 | 2,458 | 99.7% |
+| Units configured `Matching` | 2,402 | 2,409 | 99.7% |
 | Functions | 10,699 | 10,713 | 99.9% |
 | Code bytes (ObjDiff matched) | 2,413,272 | 2,440,332 | 98.9% |
 | `main.dol` SHA-1 | — | — | OK |
 
-Naming phase: 8,432 of 10,715 functions of the whole DOL have a name instead of an address (78.7%).
+Naming phase: 8,450 of 10,715 functions of the whole DOL have a name instead of an address (78.9%).
 
 These cover the game code only. Counting the whole DOL, including the SDK and runtime
-libraries, the report has 2,910 units, 10,717 functions and 2,440,732 code bytes.
+libraries, the report has 2,862 units, 10,717 functions and 2,440,732 code bytes.
 <!-- progress:end -->
 
 The matched code is almost complete, so the names are now the figure to watch. The

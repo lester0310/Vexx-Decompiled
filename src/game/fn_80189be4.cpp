@@ -13,7 +13,7 @@ int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_ty
     const void* target, const void* base);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* sp);
-void fn_801AB574(void* cam);
+void FirstPersonOff__13CJinxedCameraFv(void* cam);
 
 void MonkeyBarIdleExit__13CPlayerObjectFR6CActor(char* self) {
     *(Vec3*)(self + 0x37E0) = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
@@ -49,7 +49,7 @@ void MonkeyBarIdleExit__13CPlayerObjectFR6CActor(char* self) {
             link__t8safe_ptr1Z6CActorP6CActor(sp, target);
             sp = 0;
         }
-        fn_801AB574(__opP6CActor__Ct8safe_ptr1Z6CActor(sp2));
+        FirstPersonOff__13CJinxedCameraFv(__opP6CActor__Ct8safe_ptr1Z6CActor(sp2));
         *(int*)(self + 0xBDC) = 0;
         sp = 0;
     }

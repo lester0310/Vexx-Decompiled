@@ -32,7 +32,7 @@ float x_ModAngle2__Ff(float);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
 void link__t8safe_ptr1Z6CActorP6CActor(ActorRef*, CActor*);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorRef*);
-void fn_801AB574(CActor*);
+void FirstPersonOff__13CJinxedCameraFv(CActor*);
 }
 
 static inline void RotateX(vector3& v, float angle) {
@@ -136,6 +136,6 @@ extern "C" void fn_8018988C(CPlayerObject* self, float elapsed) {
     self->GetBlendedCamera()->m_flags |= 16;
     if (self->m_firstPersonIsOff) {
         self->unknown3036 = 0;
-        fn_801AB574(Camera(self));
+        FirstPersonOff__13CJinxedCameraFv(Camera(self));
     }
 }

@@ -9,7 +9,7 @@ extern const float fPLAYER_MAX_STEP_HEIGHT;
 extern const float lbl_8027CCF8;
 extern const float lbl_8027CCFC;
 
-void fn_801AB574(void *camera);
+void FirstPersonOff__13CJinxedCameraFv(void *camera);
 float x_ModAngle2__Ff(float angle);
 
 }
@@ -21,7 +21,7 @@ void CPlayerObject::FirstPersonExit(CActor& actor) {
 
     self->SetStepping(0, value, value);
     camera = self->GetJinxedCamera();
-    fn_801AB574(camera);
+    FirstPersonOff__13CJinxedCameraFv(camera);
     self->m_yawStep = lbl_8027CCF8;
     self->m_bones[0].m_min.x = x_ModAngle2__Ff(lbl_8027CCFC);
 }
