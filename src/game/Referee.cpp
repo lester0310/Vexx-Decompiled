@@ -1,9 +1,7 @@
 // Vexx (GJXP51) - MiniGame::CMiniGameReferee: the rules that all mini games share
 // Range: 0x8019CDCC - 0x8019EF88 (8636 bytes, 45 functions). The file name is from the PS2 build (names of static variables).
 // Built with -mps-float. Owns .rodata 0x8027D6B8-0x8027D948 and .data 0x802A7B40-0x802A7B68, so the constants must stay literals.
-#include "game/player.hpp"
-#include "game/minigame_referee.hpp"
-#include "game/state.hpp"
+#include "game/take_away_control_ai.hpp"
 
 struct CProperty {
     const char* name;
@@ -132,27 +130,10 @@ public:
     virtual void Exit(CStateMachine* machine);
 };
 
-// The opponents that take over a player. Two empty policy classes say what the player does and what happens after it: they are copies of the
-// template CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy> of the PS2 build, of the one of CFallAwayGameReferee
-// <NoControlWhileFallingBehavior, RestorePlayerControl>, and of a third one that only this version has (INFERRED: WaitForRespawnBehavior).
-// The compiler copies the empty policy as one byte.
-struct Behavior {};
-struct ReleasePolicy {};
-#define TAKE_AWAY_CONTROL(name) \
-    class name : public CJinxedMiniGameAI { \
-    public: \
-        name(CPlayerObject* player, ReleasePolicy policy = ReleasePolicy()) : CJinxedMiniGameAI(1), m_behavior(), m_policy(policy) { m_body = player; } \
-        virtual void Setup(); \
-        virtual ~name(); \
-        virtual int ShouldUpdate() const; \
-        virtual void StartAI(); \
-        Behavior m_behavior;     /* 744 */ \
-        ReleasePolicy m_policy;  /* 745 */ \
-    };
-TAKE_AWAY_CONTROL(CWaitForRespawnAI)
-TAKE_AWAY_CONTROL(CWaitForRoundStartAI)
-TAKE_AWAY_CONTROL(CNoControlWhileFallingAI)
-#undef TAKE_AWAY_CONTROL
+// minigame_container_copies.cpp has the functions and the method tables of these opponents.
+extern template class CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>;
+extern template class CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>;
+extern template class CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>;
 
 static inline CMiniGameReferee* RefereeOf(CLevel* level) { return static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(level)->m_referee); }
 static inline int HasOpponent(const CPlayerObject* player) {

@@ -3,40 +3,14 @@
 #include "game/stl_containers.hpp"
 #include "game/x_list.hpp"
 #include "game/engine_runtime_tail_types.hpp"
-
-// A state of an opponent in a mini game
-class CMiniGameState {
-public:
-    // 0: table of virtual functions
-    virtual ~CMiniGameState();                                                  // 1
-    virtual void Setup(StageActor* actor) = 0;                                  // 2
-    virtual int Update(float time, StageActor* actor) = 0;                      // 3: 0 to stay in this state
-    virtual void Exit(StageActor* actor) = 0;                                   // 4
-    virtual void HandleDamage(StageActor* actor, StageActor* other);            // 5
-    virtual void HandleSuccessfulAttack(StageActor* actor, StageActor* other);  // 6
-    virtual void HandleCollision(StageActor* actor, StageActor* other);         // 7
-};
-
-// CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold: the opponent holds the player.
-// The build compares its method table with the retail one (0x802B6C78).
-class CStateHold : public CMiniGameState {
-public:
-    virtual ~CStateHold();
-    virtual void Setup(StageActor* actor);
-    virtual int Update(float time, StageActor* actor);
-    virtual void Exit(StageActor* actor);
-};
+#include "game/take_away_control_ai.hpp"
 
 extern "C" {
 // The constants stand with the files that first used these copies, so they are read by label.
 extern const float lbl_8027D584, lbl_8027D93C, lbl_8027D940, lbl_80280FD4, lbl_80281010;    // all 0.0f
 extern const float noLevel __asm__("lbl_80280FD4");      // the same 0.0f; with one name the compiler joins two loads that retail keeps apart
 extern const char lbl_8027D734[];       // "MinigameShadowVexx"
-extern char __vt__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_[];
-extern char __vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_[];
-extern char __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold[];
-extern char __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_[];
-extern char __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold[];
+int x_strcmp__FPCcT0(const char*, const char*);
 extern char __vt__13CTextIterator[];
 extern char __vt__24CInitialPositionBackDrop[];
 extern char __vt__15CSkyColorSphere[];
@@ -135,174 +109,170 @@ void __dt__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13
         __builtin_delete(self);
 }
 
-// Name INFERRED (not recovered): describes what the code does.
-void Setup__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
-    Setup__Q28MiniGame17CJinxedMiniGameAIFv(self);
-    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, reinterpret_cast<StateOwner*>(new CStateHold));
+}
+
+// MiniGame::CTakeAwayUserControlAI: the opponents that hold a player. Referee.cpp makes them.
+namespace MiniGame {
+
+static inline CMiniGameReferee* RefereeOf(const CActor* actor) { return static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(actor->m_level)->m_referee); }
+static inline int ModeOf(const CActor* actor) { return actor->m_mode.Get() ? actor->m_mode->m_current : 0; }
+static inline bool IsDead(const CActor* actor) { return actor->m_health.Get() == 0 || actor->m_health->m_health <= lbl_8027D93C; }
+static inline CBasicPhysics* PhysicsOf(CActor* actor) {
+    if (!actor->m_physics)
+        actor->AddPhysics();
+    return actor->m_physics;
 }
 
 // Name INFERRED (not recovered): describes what the code does.
-void __dt__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(TableActor* self, int flags) {
-    self->table = __vt__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_;
-    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
+template <> void CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::Setup() {
+    CJinxedMiniGameAI::Setup();
+    AddState(0, new CStateHold);
 }
 
 // Name INFERRED (not recovered): describes what the code does.
-int ShouldUpdate__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_CFv() { return 1; }
+template <> CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::~CTakeAwayUserControlAI() {}
 
 // Name INFERRED (not recovered): describes what the code does.
-void StartAI__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
-
-void Setup__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
-    Setup__Q28MiniGame17CJinxedMiniGameAIFv(self);
-    StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
-    state->table = __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold;
-    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
-}
-
-void __dt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(TableActor* self, int flags) {
-    self->table = __vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_;
-    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
-}
+template <> int CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::ShouldUpdate() const { return 1; }
 
 // Name INFERRED (not recovered): describes what the code does.
-int ShouldUpdate__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_CFv() { return 1; }
+template <> void CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::StartAI() { SetState(m_states.m_first[0]); }
 
-void StartAI__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
-
-void __dt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFv(StateTable* self, int flags) {
-    self->table = __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold;
-    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
+template <> void CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::Setup() {
+    CJinxedMiniGameAI::Setup();
+    AddState(0, new CStateHold);
 }
 
-void Setup__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine() {}
+template <> CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::~CTakeAwayUserControlAI() {}
 
-int Update__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFfP13CStateMachine(void*, StageActor* actor) {
-    if (actor->level->player->word708) {
-        SetMiniGameAI__13CPlayerObjectFP6CActor(actor->held, 0);
-        actor->V55();
-        actor->held = 0;
+// Name INFERRED (not recovered): describes what the code does.
+template <> int CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::ShouldUpdate() const { return 1; }
+
+template <> void CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::StartAI() { SetState(m_states.m_first[0]); }
+
+template <> CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold::~CStateHold() {}
+
+template <> void CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold::Setup(CStateMachine*) {}
+
+template <> CState* CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold::Update(float, CStateMachine* machine) {
+    if (RefereeOf(machine)->m_isPlaying) {
+        static_cast<CPlayerObject*>(machine->m_body)->SetMiniGameAI(0);
+        machine->End();
+        machine->m_body = 0;
     }
     return 0;
 }
 
-void Exit__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine() {}
-
-}
+template <> void CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold::Exit(CStateMachine*) {}
 
 // Name INFERRED (not recovered): describes what the code does.
-CStateHold::~CStateHold() {}
+template <> CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::CStateHold::~CStateHold() {}
 
 // Name INFERRED (not recovered): describes what the code does.
-void CStateHold::Setup(StageActor* actor) {
-    StageActor* held = actor->held;
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(held, 8192);
-    if (x_strcmp__FPCcT0(lbl_8027D734, held->name) == 0)
-        SetPosition__6CActorFRC7vector3(actor, held->spot->position);
+template <> void CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::CStateHold::Setup(CStateMachine* machine) {
+    CPlayerObject* player = static_cast<CPlayerObject*>(machine->m_body);
+    player->AddPublicSetting(static_cast<CActor::PublicSettingType>(8192));
+    if (x_strcmp__FPCcT0(lbl_8027D734, player->m_name) == 0)
+        machine->SetPosition(player->m_miniGameAI->m_position);
     else
-        SetPosition__6CActorFRC7vector3(actor, held->origin);
-    StageActor* player = actor->level->player;
-    if (player->V99(held))
-        player->V106(held);
-    SetMiniGameAI__13CPlayerObjectFP6CActor(held, actor);
+        machine->SetPosition(player->m_startPosition);
+    CMiniGameReferee* referee = RefereeOf(machine);
+    if (referee->HasActorFallenOutOfArena(player))
+        referee->RespawnPlayer(player);
+    player->SetMiniGameAI(machine);
 }
 
-// Is the held actor gone, or replaced by the player?
-static inline bool IsFinished(StageActor* held, StageActor* player) {
-    if (held->word2124) {
-        if (!held->IsDead() && held == player->actor672) {
-            if (held != player->actor856)
-                held->Associate()->V55();
-            SetHealth__6CActorFfii(held, 1, 1, lbl_8027D93C);
+// Is the player gone, or the one at the controls?
+static inline bool IsFinished(CPlayerObject* player, CMiniGameReferee* referee) {
+    if (player->unknown2124) {
+        if (!IsDead(player) && player == referee->m_worst) {
+            if (player != referee->m_vexx)
+                (player->m_associates.Get() ? player->m_associates->m_fingered.Get() : 0)->End();
+            player->SetHealth(lbl_8027D93C, 1, 1);
         }
         bool done = false;
-        if (GameIsOver__Q28MiniGame16CMiniGameRefereeFv(player))
-            done = held == player->actor856;
+        if (referee->GameIsOver())
+            done = player == referee->m_vexx;
         return done;
     }
-    if (held->ModeId() != 30)
-        held->V76(30);
+    if (ModeOf(player) != 30)
+        player->SetMode(30);
     return false;
 }
 
 // Name INFERRED (not recovered): describes what the code does.
-int CStateHold::Update(float, StageActor* actor) {
-    StageActor* held = actor->held;
-    StageActor* player = actor->level->player;
-    held->GetPhysics()->velocity.x = lbl_8027D93C;
-    held->GetPhysics()->velocity.z = lbl_8027D93C;
-    if (IsFinished(held, player)) {
-        SetMiniGameAI__13CPlayerObjectFP6CActor(actor->held, 0);
-        actor->V55();
-        actor->held = 0;
+template <> CState* CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::CStateHold::Update(float, CStateMachine* machine) {
+    CPlayerObject* player = static_cast<CPlayerObject*>(machine->m_body);
+    CMiniGameReferee* referee = RefereeOf(machine);
+    PhysicsOf(player)->m_velocity.x = lbl_8027D93C;
+    PhysicsOf(player)->m_velocity.z = lbl_8027D93C;
+    if (IsFinished(player, referee)) {
+        static_cast<CPlayerObject*>(machine->m_body)->SetMiniGameAI(0);
+        machine->End();
+        machine->m_body = 0;
     }
     return 0;
 }
 
 // Name INFERRED (not recovered): describes what the code does.
-void CStateHold::Exit(StageActor*) {}
+template <> void CTakeAwayUserControlAI<WaitForRespawnBehavior, DefaultOnReleasePolicy>::CStateHold::Exit(CStateMachine*) {}
+
+template <> void CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::Setup() {
+    CJinxedMiniGameAI::Setup();
+    AddState(0, new CStateHold);
+}
+
+template <> CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::~CTakeAwayUserControlAI() {}
+
+// Name INFERRED (not recovered): describes what the code does.
+template <> int CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::ShouldUpdate() const { return 1; }
+
+template <> void CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::StartAI() { SetState(m_states.m_first[0]); }
+
+template <> CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::CStateHold::~CStateHold() {}
+
+// The old opponent of the player waits in the referee.
+template <> void CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::CStateHold::Setup(CStateMachine* machine) {
+    CPlayerObject* player = static_cast<CPlayerObject*>(machine->m_body);
+    player->AddPublicSetting(static_cast<CActor::PublicSettingType>(8192));
+    bool hasOpponent = player->m_miniGameAI != 0;
+    if (hasOpponent) {
+        CMiniGameReferee* referee = RefereeOf(machine);
+        int number = player->m_playerIndex;
+        referee->m_opponents[number] = player->GetMiniGameAI();
+        player->GetMiniGameAI()->SetActive(0);
+    }
+    player->SetMiniGameAI(machine);
+}
+
+template <> CState* CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::CStateHold::Update(float, CStateMachine* machine) {
+    CPlayerObject* player = static_cast<CPlayerObject*>(machine->m_body);
+    PhysicsOf(player)->m_velocity.x = lbl_8027D940;
+    PhysicsOf(player)->m_velocity.z = lbl_8027D940;
+    if (ModeOf(player) != 30)
+        player->SetMode(30);
+    if (player->unknown2124) {
+        static_cast<CPlayerObject*>(machine->m_body)->SetMiniGameAI(0);
+        machine->End();
+        CPlayerObject* released = static_cast<CPlayerObject*>(machine->m_body);
+        CMiniGameReferee* referee = RefereeOf(machine);
+        int number = released->m_playerIndex;
+        released->RemovePublicSetting(static_cast<CActor::PublicSettingType>(8192));
+        if (referee->m_opponents[number]) {
+            released->SetMiniGameAI(referee->m_opponents[number]);
+            released->GetMiniGameAI()->SetActive(1);
+            referee->m_opponents[number] = 0;
+        }
+        machine->m_body = 0;
+    }
+    return 0;
+}
+
+template <> void CTakeAwayUserControlAI<CFallAwayGameReferee::NoControlWhileFallingBehavior, CFallAwayGameReferee::RestorePlayerControl>::CStateHold::Exit(CStateMachine*) {}
+
+}
 
 extern "C" {
-
-void Setup__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(WaitingActor* self) {
-    Setup__Q28MiniGame17CJinxedMiniGameAIFv(self);
-    StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
-    state->table = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
-    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
-}
-
-void __dt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(TableActor* self, int flags) {
-    self->table = __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_;
-    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
-}
-
-// Name INFERRED (not recovered): describes what the code does.
-int ShouldUpdate__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_CFv() { return 1; }
-
-void StartAI__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
-
-void __dt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFv(StateTable* self, int flags) {
-    self->table = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
-    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
-}
-
-void Setup__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine(void*, StageActor* actor) {
-    StageActor* held = actor->held;
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(held, 8192);
-    bool placed = held->spot != 0;
-    if (placed) {
-        StageActor* player = actor->level->player;
-        int number = held->number;
-        player->replaced[number] = GetMiniGameAI__13CPlayerObjectCFv(held);
-        SetActive__6CActorFi(GetMiniGameAI__13CPlayerObjectCFv(held), 0);
-    }
-    SetMiniGameAI__13CPlayerObjectFP6CActor(held, actor);
-}
-
-int Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFfP13CStateMachine(void*, StageActor* actor) {
-    StageActor* held = actor->held;
-    held->GetPhysics()->velocity.x = lbl_8027D940;
-    held->GetPhysics()->velocity.z = lbl_8027D940;
-    if (held->ModeId() != 30)
-        held->V76(30);
-    if (held->word2124) {
-        SetMiniGameAI__13CPlayerObjectFP6CActor(actor->held, 0);
-        actor->V55();
-        StageActor* released = actor->held;
-        StageActor* player = actor->level->player;
-        int number = released->number;
-        RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(released, 8192);
-        if (player->replaced[number]) {
-            SetMiniGameAI__13CPlayerObjectFP6CActor(released, player->replaced[number]);
-            SetActive__6CActorFi(GetMiniGameAI__13CPlayerObjectCFv(released), 1);
-            player->replaced[number] = 0;
-        }
-        actor->held = 0;
-    }
-    return 0;
-}
-
-void Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine() {}
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 void fill_PP6CActor_P6CActor___5x_stdFPP6CActorPP6CActorRCP6CActor(int* first, int* last, const int& value) { Fill(first, last, value); }

@@ -445,6 +445,7 @@ public:
     int BeginIdleTwitchAnim(float);
     int TestForJoystickDirectionSnap() const;
     CActor* GetMiniGameAI() const;
+    void SetMiniGameAI(CActor* ai);  // sets m_miniGameAI
     int DesiredWalkAnimPair(float, float&) const;
     void AdvanceSwimBob(float);
     int PointIsInFluidRegion(const vector3&) const;

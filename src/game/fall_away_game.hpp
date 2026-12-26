@@ -10,10 +10,10 @@ struct Allocator {
     Allocator() {}
 };
 // An x_std::vector<int>
-struct IntVector {
-    IntVector(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_");
-    IntVector(unsigned int count, const int& value = 0, const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FUiRCiRCQ25x_std12allocator_i_");
-    ~IntVector();
+struct PlatformNumbers {
+    PlatformNumbers(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_");
+    PlatformNumbers(unsigned int count, const int& value = 0, const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FUiRCiRCQ25x_std12allocator_i_");
+    ~PlatformNumbers();
     int* begin() const { return m_first; }
     int* end() const { return m_last; }
     int& operator[](int i) const { return m_first[i]; }
@@ -59,7 +59,7 @@ struct ArenaPlatform {
 
     CFallAwayPlatform* m_platform;
     CPlayerObject* m_player;  // 4: who stands on it
-    IntVector m_neighbors;    // 8: the platforms beside it
+    PlatformNumbers m_neighbors;    // 8: the platforms beside it
 };
 struct ArenaPlatforms {
     ArenaPlatforms(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_");
@@ -106,6 +106,10 @@ public:
 // Method table: 0x802B5E60
 class CFallAwayGameReferee : public CMiniGameReferee {
 public:
+    // For CTakeAwayUserControlAI: a player who falls cannot move, and then gets the old opponent back.
+    struct NoControlWhileFallingBehavior {};
+    struct RestorePlayerControl {};
+
     CFallAwayGameReferee();
     virtual void Update(float time);                     // 2
     virtual int ParseProperty(CTextFileParser& parser);  // 46

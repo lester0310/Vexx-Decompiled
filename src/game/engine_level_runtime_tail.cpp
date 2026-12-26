@@ -4,6 +4,31 @@
 #include "game/x_list.hpp"
 #include "game/engine_runtime_tail_types.hpp"
 
+struct NameString {
+    char* data;
+    ~NameString() {
+        if (data != m_EmptyData__Q25x_std6string)
+            Delete__Q25x_std6stringFv(this);
+    }
+};
+struct NamedGroup {
+    NameString name;
+    char unknown4[12];
+    char members[24];               // 16: list of actors
+    ~NamedGroup() { DestroyActorList(members, 0); }
+};
+class CActor {
+public:
+    char unknown0[608];
+    void* table;                    // 608
+    ~CActor();
+};
+struct NamedGroups : CActor {
+    int word612;
+    NamedGroup groups[1];           // 616
+    ~NamedGroups();
+};
+
 extern "C" {
 extern char __vt__11CAttachment[];
 extern char __vt__10CGenerator[];

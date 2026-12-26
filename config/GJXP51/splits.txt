@@ -2702,6 +2702,9 @@ game/FallAwayGameReferee_FallAwayPlatform_table.cpp:
 game/FallAwayGameReferee_FallAwayGameReferee_table.cpp:
 	.data       start:0x802B5E60 end:0x802B61D8
 
+game/minigame_container_copies_TakeAwayUserControlAI_table.cpp:
+	.data       start:0x802B61D8 end:0x802B6828
+
 game/Referee_StateEndGame_table.cpp:
 	.data       start:0x802B6828 end:0x802B6858
 
@@ -2715,7 +2718,7 @@ game/Referee_MiniGameReferee_table.cpp:
 	.data       start:0x802B68B8 end:0x802B6C30
 
 game/minigame_container_copies_table.cpp:
-	.data       start:0x802B6C78 end:0x802B6CC0
+	.data       start:0x802B6C30 end:0x802B7030
 
 game/RingsGameReferee_SubtractRingPickup_table.cpp:
 	.data       start:0x802B7030 end:0x802B7348

@@ -14,3 +14,4 @@
   - `goto` in `DetermineAttackResult` and three `do { } while (0)` in `Update` are gone too.
   - Property names: KnockupStrong, KnockupWeak, UppercutKnockAway and Punch3KnockAway (648-660).
   - Retail bug, kept: for the third punch, `KnockPlayerBack` scales x twice and z not at all.
+- 2026-12-26: the three stand-in classes of the macro `TAKE_AWAY_CONTROL` are the real template of `take_away_control_ai.hpp` now; 45/45.

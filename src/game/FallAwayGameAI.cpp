@@ -71,8 +71,8 @@ public:
     int FindPath(int& jumps);          // the next platform, or -1
     void ForgetPlatforms();            // INFERRED: the name
 
-    IntVector m_free;         // 744: platforms without a player
-    IntVector m_used;         // 760
+    PlatformNumbers m_free;         // 744: platforms without a player
+    PlatformNumbers m_used;         // 760
     int m_platform;           // 776: the one it goes to, or -1
     int m_previousPlatform;   // 780
 };
