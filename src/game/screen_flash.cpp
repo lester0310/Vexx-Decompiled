@@ -202,7 +202,7 @@ struct WidgetMethods {
 };
 struct MatrixData { float rows[4][4]; };
 extern "C" {
-void fn_800D6450(Widget*, int);
+void SetRenderOrder__6CActorFSc(Widget*, int);
 }
 struct Layer { char field0[172]; WidgetChildren* actors; char fieldB0[256]; float brightness; char field1B4[8]; Widget* root; };
 struct ScreenFlash {
@@ -349,7 +349,7 @@ void Initialize__12CScreenFlashFffffffff(ScreenFlash* self, float red, float gre
         self->phase = 1;
         self->level = 0.0f;
     }
-    fn_800D6450((Widget*)self, 118);
+    SetRenderOrder__6CActorFSc((Widget*)self, 118);
     self->camera = 0;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType((Actor*)self, 0x80000);
 }

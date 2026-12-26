@@ -62,7 +62,7 @@ int CPodling::TargetIsWithinAttackRange(float factor) const {
         if (IsSet(actor) && IsPlayer(actor.operator->()))
             isPlayer = true;
         if (isPlayer) {
-            if (Absolute(fn_800D5650(*m_enemy.Actor())) >= 0.34906584f)
+            if (Absolute(YawTo(*m_enemy.Actor())) >= 0.34906584f)
                 return 0;
         }
     }

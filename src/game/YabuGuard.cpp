@@ -57,7 +57,7 @@ void CYabuGuard::DetectPlayerAttack() {
         int number = Attacker(*player).m_attackNumber;
         if (number != m_seenAttack && (m_evadedAttacks == 0 || (KindBit(Attacker(*player).m_attackKind) & m_evadedAttacks))
             && FlatDistanceSquared(m_position, player->m_position) <= reachSquared
-            && Absolute(fn_800D5650(*player)) <= 1.3962634f) {
+            && Absolute(YawTo(*player)) <= 1.3962634f) {
             m_seenAttack = number;
             SetTargets(player);
             SetMode(0);

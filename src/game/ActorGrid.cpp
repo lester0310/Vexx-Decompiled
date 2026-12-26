@@ -5,7 +5,7 @@ struct Vector3 { float x, y, z; };
 // Centre and radius.
 struct Sphere { float x, y, z, radius; };
 struct GridActor;
-extern "C" int fn_800D2358(const GridActor*, unsigned);
+extern "C" int HasPublicSettings__6CActorCFUi(const GridActor*, unsigned);
 struct ActorTimer { char field0[8]; float remaining; };
 struct Flags {
     unsigned bits;
@@ -49,7 +49,7 @@ struct GridActor {
     int is(unsigned mask) const { return (traits.kinds & mask) != 0; }
     int inState(unsigned mask) const { return state.test(mask); }
     GridActor** updateLink() { return this ? &nextUpdate : 0; }
-    bool isLive() const { return !fn_800D2358(this, 0x4000) && traits.active; }
+    bool isLive() const { return !HasPublicSettings__6CActorCFUi(this, 0x4000) && traits.active; }
     float timeLeft() const {
         return !timer ? (traits.active ? 0.0f : -1.0f) : timer->remaining;
     }

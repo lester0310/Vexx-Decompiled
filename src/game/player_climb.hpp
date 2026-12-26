@@ -105,11 +105,11 @@ extern CDebugI lbl_80309C01;
 void printValueAt(CDebugI&, const char*, float x, float y, ...) __asm__("sym_CDebugI_PrintToScreen_802269B0");
 
 int isPressed(const void* actions, int action) __asm__("JustStarted__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction");
-ModeAnimation* fn_800D00AC(ClimbingPlayer*, PlayerMode mode);
+ModeAnimation* AnyModeAnimationFor__6CActorCFi(ClimbingPlayer*, PlayerMode mode);
 Mesh* Mesh__6CActorCFv(ClimbingPlayer*);
 float GetAnimationDuration__5CMeshCFi(Mesh*, int animation);
-void fn_800D6328(ClimbingPlayer*, int bone);
-void fn_800D62F0(ClimbingPlayer*, int bone);
+void ActivateOverrideBone__6CActorCFi(ClimbingPlayer*, int bone);
+void DeactivateOverrideBone__6CActorCFi(ClimbingPlayer*, int bone);
 void ClimbLeap__13CPlayerObjectF7vector3(ClimbingPlayer*, Vec3);
 void fn_80198F9C(ClimbingPlayer*);
 int AttemptCliffGrab__13CPlayerObjectFv(ClimbingPlayer*);

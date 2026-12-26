@@ -22,8 +22,8 @@ extern const CActorModeInfo m_ModeTable__13CMiniGooBeast[];
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
 matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("fn_80244798");
-void fn_800D62B8(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
-void fn_800D6328(CActor*, int bone);  // starts the function of the bone. INFERRED
+void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
+void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts the function of the bone. INFERRED
 void SetTrackingId__6CActorFPCv(CActor*, int);
 void sym_CJinxedLevel_DecreaseSpawnedGooBeastCount(CLevel*);
 void sym_CJinxedLevel_IncreaseSpawnedGooBeastCount(CLevel*);
@@ -158,7 +158,7 @@ void CMiniGooBeast::Update(float time) {
     if (!fn_801CD7E8())
         return;
     if (Player(this)) {
-        fn_800D6328(this, 9);
+        ActivateOverrideBone__6CActorCFi(this, 9);
         if (m_AllCreaturesAreBrainDead__9CCreature) {
             CActor::Update(time);
         } else {
@@ -227,7 +227,7 @@ void CBaseGooBeast::Setup() {
 void CBaseGooBeast::Update(float time) {
     if (!Player(this))
         return;
-    fn_800D6328(this, 9);
+    ActivateOverrideBone__6CActorCFi(this, 9);
     if (m_AllCreaturesAreBrainDead__9CCreature) {
         CActor::Update(time);
     } else {
@@ -240,7 +240,7 @@ void CBaseGooBeast::Update(float time) {
 // 0x801D437C (96 bytes)
 void CBaseGooBeast::HandleAllResourcesLoaded(CGeometry* geometry) {
     CCreature::HandleAllResourcesLoaded(geometry);
-    fn_800D62B8(this, 9, HeadTrackCallBack, this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 9, HeadTrackCallBack, this, 0);
     DoPatrol();
 }
 
@@ -288,7 +288,7 @@ CActor* CGooBeast::Make(const char* name, const char* className, const char* geo
 void CGooBeast::Update(float time) {
     if (!fn_801CD7E8() || !Player(this))
         return;
-    fn_800D6328(this, 9);
+    ActivateOverrideBone__6CActorCFi(this, 9);
     if (m_AllCreaturesAreBrainDead__9CCreature) {
         CActor::Update(time);
     } else {

@@ -19,8 +19,8 @@ extern const float lbl_802831A4;  // 0.5
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
 matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("fn_80244798");
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
-void fn_800D62B8(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
-void fn_800D6328(CActor*, int bone);  // starts the function of the bone. INFERRED
+void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
+void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts the function of the bone. INFERRED
 void __dt__9CCreatureFv(CCreature* self);
 }
 
@@ -180,7 +180,7 @@ extern "C" void __dt__6CSharkFv(CShark* self) {
 void CShark::Update(float time) {
     if (!Player(this))
         return;
-    fn_800D6328(this, 13);
+    ActivateOverrideBone__6CActorCFi(this, 13);
     PitchTowardsTarget(time);
     MoveTowardsTarget(time);
     TurnTowardsTarget(time);
@@ -200,7 +200,7 @@ int CShark::ParseProperty(CTextFileParser& parser) {
 // 0x801DE4D0 (100 bytes)
 void CShark::HandleAllResourcesLoaded(CGeometry* geometry) {
     CCreature::HandleAllResourcesLoaded(geometry);
-    fn_800D62B8(this, 13, HeadTrackCallBack, this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 13, HeadTrackCallBack, this, 0);
     SetMode(2);
 }
 

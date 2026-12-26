@@ -74,7 +74,7 @@ public:
     void TurnBy(const radian3& angles) { Turn(0, &angles, 0, 0, 0, 0); }
     void UseGroundInfo(int use) __asm__("UseGroundInfo__6CActorFi");
     void AddTumblingPhysics() __asm__("AddTumblingPhysics__6CActorFv");
-    CActorSpecialties& Specialties() __asm__("fn_800D23E8");
+    CActorSpecialties& Specialties() __asm__("AddSpecialtiesIntermediate__6CActorFv");
     vector3 UnscaledLocalPosition(const vector3& point) const __asm__("UnscaledLocalPosition__6CActorCFRC7vector3");
     vector3 UnscaledLocalDirection(const vector3& direction) const __asm__("UnscaledLocalDirection__6CActorCFRC7vector3");
 

@@ -406,12 +406,12 @@ CActor* CRingsGameReferee::fn_8019FE00(CStateMachine* opponent) {
     for (; i < 6; i++) {
         if (best == 0) {
             bestDistance = FlatDistanceSquared(body, m_points[i]);
-            bestAngle = Absolute(body->fn_800D5650(*m_points[i]));
+            bestAngle = Absolute(body->YawTo(*m_points[i]));
             best = m_points[i];
         } else {
             float distance = FlatDistanceSquared(body, m_points[i]);
             if (distance < bestDistance) {
-                float angle = Absolute(body->fn_800D5650(*m_points[i]));
+                float angle = Absolute(body->YawTo(*m_points[i]));
                 if (angle < bestAngle) {
                     best = m_points[i];
                     bestDistance = distance;

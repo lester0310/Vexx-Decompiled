@@ -210,8 +210,8 @@ public:
     void SetScale(float x, float y, float z) __asm__("SetScale__6CActorFfff");
     void SetMovementTowards(const vector3& position) __asm__("SetMovementTowards__6CActorFRC7vector3");
     void TurnTo(const radian3& angles) __asm__("TurnTo__6CActorFRC7radian3");
-    const vector3& VelocityOutOfLine() const __asm__("fn_800D22FC");
-    CActorSpecialties& Specialties() __asm__("fn_800D23E8");
+    const vector3& VelocityOutOfLine() const __asm__("CurrentVelocity__6CActorCFv");
+    CActorSpecialties& Specialties() __asm__("AddSpecialtiesIntermediate__6CActorFv");
     static const vector3 m_ZeroVector __asm__("m_ZeroVector__6CActor");
 
     bool HasJoystick() const { return m_controller && JoystickIsActive(); }

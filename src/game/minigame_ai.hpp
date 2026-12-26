@@ -133,7 +133,7 @@ int fn_8019E9F4(JinxedMinigame*);
 int fn_80198354(AiBody*);
 int fn_801F0538(MinigameAi*);
 int IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor(JinxedMinigame*, AiBody*);
-float fn_800D5650(AiBody*, const AiBody*);
+float YawTo__6CActorCFRC6CActor(AiBody*, const AiBody*);
 void MoveTo__11CBaseVexxAIFRC7vector3(MinigameAi*, const AiVec3*);
 void fn_8019A6A0(MinigameAi*, const AiVec3*);
 AiBody* fn_801A043C(JinxedMinigame*, AiBody*);

@@ -38,5 +38,5 @@ void __dt__10CStarFieldFv(CStarField* self, int mode) {
 }
 
 // 0x801AAB2C (36 bytes)
-void fn_801AAB2C(CStarField* self) { fn_800D6450(self, 1); }
+void fn_801AAB2C(CStarField* self) { SetRenderOrder__6CActorFSc(self, 1); }
 }

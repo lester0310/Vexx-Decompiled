@@ -26,7 +26,7 @@ NM = ROOT / "build/binutils/powerpc-eabi-nm"
 
 # Audited linker aliases; the addresses are checked in Wave 1 evidence.
 ALIASES = {
-    'SetAnimationMultiplier__6CActorfi': 'CActor::SetAnimationMultiplier',
+    'SetAnimationMultiplier__6CActorfi': 'SetAnimationMultiplier__6CActorFfi',
     'SetShadowType__5CMeshi': 'CMesh::SetShadowType',
 
     "_._t8safe_ptr1Z6CActor": "__dt_t8safe_ptr1Z6CActor",

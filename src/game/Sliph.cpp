@@ -158,9 +158,9 @@ void fn_801C3840(CCreature* self, const char* name, const char* className, const
 void __dt__9CCreatureFv(CCreature* self);
 int x_strcmp__FPCcT0(const char*, const char*);
 void BeginDangling__13CPlayerObjectFP6CActori(CActor* player, CActor* from, int);
-void fn_800D62B8(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
-void fn_800D62F0(CActor*, int bone);  // stops the function of the bone. INFERRED
-void fn_800D6328(CActor*, int bone);  // starts it. INFERRED
+void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
+void DeactivateOverrideBone__6CActorCFi(CActor*, int bone);  // stops the function of the bone. INFERRED
+void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts it. INFERRED
 }
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__6CSliph = {m_ModeTable__6CSliph, &m_ModeHierarchy__9CCreature};
@@ -215,16 +215,16 @@ void CSliph::Update(float time) {
     if (!fn_801CD7E8())
         return;
     DetectAndTargetPlayer();
-    fn_800D6328(this, 12);
+    ActivateOverrideBone__6CActorCFi(this, 12);
     if (IS_ATTACKING(this)) {
-        fn_800D6328(this, 5);
+        ActivateOverrideBone__6CActorCFi(this, 5);
         if (ModeTime() > 0.1f && HitStunLeft(Player(this)) < 0.0001f && SquaredDistance(m_headPosition, Player(this)->Position()) < Square(2.0f)) {
             HandleCause(6, this, ATTACH_PLAYER_CAUSE_NAME);
             m_alsoIgnores |= 8;
             SetMode(30);
         }
     } else {
-        fn_800D62F0(this, 5);
+        DeactivateOverrideBone__6CActorCFi(this, 5);
         m_turnTarget.fn_801D3518(Player(this));
         TurnTowardsTarget(time);
     }
@@ -345,7 +345,7 @@ void CSliph::DetectAndTargetPlayer() {
 // 0x801DF65C (384 bytes)
 int CSliph::DoAttack() {
     static float near = Square(7.25f);
-    if (FlatDistanceSquared(this, Player(this)) < near && Absolute(fn_800D5650(*Player(this))) < 0.2617994f) {
+    if (FlatDistanceSquared(this, Player(this)) < near && Absolute(YawTo(*Player(this))) < 0.2617994f) {
         vector3 path = Player(this)->Position();
         path -= m_headPosition;
         CCollision collision;
@@ -615,8 +615,8 @@ void CSliph::HandleAllResourcesLoaded(CGeometry* geometry) {
         info->m_bounds.m_size *= 1.1f;
     RefreshCollisionGeometry();
     SetMode(19);
-    fn_800D62B8(this, 5, HeadTrackCallBack, this, 0);
-    fn_800D62B8(this, 12, HeadTrackCallBack, this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 5, HeadTrackCallBack, this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 12, HeadTrackCallBack, this, 0);
 }
 
 // 0x801DFF20 (184 bytes)

@@ -758,7 +758,7 @@ void CVexxFireBallMode::Update(float time) {
     m_waitTime -= time;
     if (m_aimTime > 0.0f) {
         m_aimTime -= time;
-        if (m_aimTime <= 0.0f || m_player->fn_800D55A0(m_player->m_autoTarget) > 1.0471976f) m_player->m_hasAutoTarget = 0;
+        if (m_aimTime <= 0.0f || m_player->YawTo(m_player->m_autoTarget) > 1.0471976f) m_player->m_hasAutoTarget = 0;
     }
     if (game->VexxPowerLevel() > game->VexxPowerLimit()) game->SetVexxPowerLevel(game->VexxPowerLimit());
     if (game->VexxPowerIsOn()) {
@@ -1024,7 +1024,7 @@ void CVexxFireBallMode::SetPlayer(CPlayerObject* player) {
 
 int CVexxFireBallMode::CFireballTargetSearchPolicy::EvaluateTarget(const CActor* player, const CTargetData& best, const CTargetData& target) {
     CActor* actor = target.m_actor;
-    float angle = player->fn_800D574C(*actor);
+    float angle = player->PitchTo(*actor);
     if (angle < 0.0f) angle = -angle;
     if (angle <= 0.69813168f) {
         CVexxFireBallMode* mode = m_mode;

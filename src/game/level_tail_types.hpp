@@ -142,7 +142,7 @@ struct View {
 struct CActor;
 struct DelayTimer { char unknown0[8]; float remaining; };
 struct Attachment { char unknown0[28]; vector3 motion; };
-extern "C" int fn_800D2358(const CActor*, int kind);
+extern "C" int HasPublicSettings__6CActorCFUi(const CActor*, int kind);
 
 template <class T> inline bool Exists(T* pointer) {
     bool exists = true;

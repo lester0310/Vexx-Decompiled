@@ -224,11 +224,11 @@ void Setup__9CCreatureFv(BaseCreature* self) {
         self->heightTask->Start();
     }
     float none = 0.0f;
-    fn_800D231C(self)->value20 = none;
+    AddHealthInfoIntermediate__6CActorFv(self)->value20 = none;
     if (!(self->kinds & 64))
-        fn_800D6DC0(self, View(self)->drawDistance * 1.2f);
-    fn_800D6C58(self, self->fadeIn * 0.9f);
-    fn_800D6D0C(self, self->fadeOut * 0.9f);
+        SetUpdateDistance__6CActorFf(self, View(self)->drawDistance * 1.2f);
+    SetNormalDrawDistance__6CActorFf(self, self->fadeIn * 0.9f);
+    SetMaxDrawDistance__6CActorFf(self, self->fadeOut * 0.9f);
 }
 
 // 0x801C42D0 (276 bytes)

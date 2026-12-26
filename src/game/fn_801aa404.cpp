@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_800D6450(void* object, int mode);
+void SetRenderOrder__6CActorFSc(void* object, int mode);
 
 void fn_801AA404(void* object) {
-    fn_800D6450(object, 5);
+    SetRenderOrder__6CActorFSc(object, 5);
 }
 }

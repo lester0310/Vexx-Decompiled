@@ -933,7 +933,7 @@ public:
     vector3 YAxisInWorld() const;
     vector3 ZAxisInWorld() const;
     void AddComplexCollisionGeometry();
-    CActor* Child(unsigned int number) const __asm__("fn_800D2A54");
+    CActor* Child(unsigned int number) const __asm__("GetChild__6CActorCFUi");
     void SetObjectToWorld(const matrix4& matrix);
     void SetHideTime(float time);
     void UpdatePath(float time);
@@ -950,8 +950,8 @@ public:
     void SetCarrier(CActor* carrier) __asm__("SetCarrier__6CActorFP6CActor");
     void GetShoved(const vector3& movement, CActor* source, const vector3* normal) __asm__("GetShoved__6CActorFRC7vector3P6CActorPC7vector3");
     void RemoveAllPassengers() __asm__("RemoveAllPassengers__6CActorFv");
-    void RemoveAllRegions() __asm__("fn_800D6524");
-    void SetParent(CActor* parent) __asm__("fn_800D18A0");
+    void RemoveAllRegions() __asm__("RemoveGridPlacements__6CActorFv");
+    void SetParent(CActor* parent) __asm__("SetGeometry__6CActorFP9CGeometry");
     void SetInventory(void* inventory) __asm__("SetInventory__6CActorFP10CInventory");
     void RemoveChannelDriver(const CActor* driver) __asm__("RemoveChannelDriver__6CActorFPC6CActor");
     void ResetModeInfo() __asm__("ResetModeInfo__6CActorFv");
@@ -964,7 +964,7 @@ public:
     void AddPublicSetting(int setting) __asm__("AddPublicSetting__6CActorFQ26CActor17PublicSettingType");
     void CreateModeTableLookup() __asm__("CreateModeTableLookup__6CActorFv");
     const char* GeometryFileName() const __asm__("GeometryFileName__6CActorCFv");
-    int HasState(int state) const __asm__("fn_800D2358");
+    int HasState(int state) const __asm__("HasPublicSettings__6CActorCFUi");
     int IsLive() const { return !HasState(0x4000) && m_isActive; }
     void UseGroundInfo(int use) __asm__("UseGroundInfo__6CActorFi");
     void UseItem8(int use) __asm__("UseStep__6CActorFi");
@@ -976,7 +976,7 @@ public:
     void SetCollides(int collides) __asm__("SetCollides__6CActorFi");
     int Turn(const quaternion* rotation, const vector3* angles, CCollisionSubspace* subspace, int, CCollision* collision, int)
         __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
-    void AddAssociates() __asm__("AddAssociates__6CActor");
+    void AddAssociates() __asm__("AddAssociates__6CActorFv");
     void UpdateChildren(float time) __asm__("UpdateChildren__6CActorFf");
     void UpdateConnections(float time) __asm__("DriveMachineParts__6CActorFf");
     void UpdateRegions(CCollisionSubspace& subspace) __asm__("CheckRegions__6CActorFR18CCollisionSubspace");

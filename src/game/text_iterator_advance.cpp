@@ -46,7 +46,7 @@ extern char __vt__19CTextMessageHandler;
 
 void __ct__6CActorFv_800BA1C4(void* self);
 void SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv(void* self);
-void fn_800D6450(void* self, int value);
+void SetRenderOrder__6CActorFSc(void* self, int value);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* self, int type);
 void* Add__6CFontsFPCc(void* obj, void* arg);
 
@@ -81,7 +81,7 @@ void* fn_801A0C3C(void* self) {
     *(float*)(s + 0x2a8) = f2a8;
 
     SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv(s);
-    fn_800D6450(s, 115);
+    SetRenderOrder__6CActorFSc(s, 115);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(s, 0x80000);
 
     TextIteratorFields* f = (TextIteratorFields*)s;

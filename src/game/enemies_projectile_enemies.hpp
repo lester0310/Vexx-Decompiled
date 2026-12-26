@@ -54,7 +54,7 @@ void AddPhysics__6CActorFv(ActorBase*);
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(Vec3* velocity, const Vec3& way, float, float, float gravity);     // did it find one?
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(Vec3* velocity, const Vec3& way, float time, float gravity);
 void HandleSpawnedActor__6CActorFR6CActor(ActorBase*, ActorBase*);
-float fn_800D56A0(const ActorBase*, float x, float z);
+float WorldYawTo__6CActorCFff(const ActorBase*, float x, float z);
 void AdvanceAttackMode__9CCreatureFf(Creature*, float);
 void fn_801CC948(int, unsigned short);
 void EnterDieMode__9CCreatureFv(Creature*);

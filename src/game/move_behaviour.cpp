@@ -7,7 +7,7 @@
 extern "C" {
 float x_1oversqrt__Ff(float);
 void SetMovementTowards__6CActorFRC7vector3(CActor* self, const vector3& position); // moves without a change of the height
-const vector3& fn_800D22FC(const CActor* self);          // velocity
+const vector3& CurrentVelocity__6CActorCFv(const CActor* self);          // velocity
 }
 
 inline vector3 operator*(const vector3& v, float scale) { return vector3(v.x * scale, v.y * scale, v.z * scale); }
@@ -180,7 +180,7 @@ CMoveBehaviour::CMoveBehaviour(const CMoveInfo& info, CActor* actor, CActor* tar
         m_timeToSpeed = 0.0f;
     } else {
         int hasSpeed = IsSet(m_info.m_speed);
-        float speed = hasSpeed ? m_info.m_speed : fn_800D22FC(m_who.operator->()).Length();
+        float speed = hasSpeed ? m_info.m_speed : CurrentVelocity__6CActorCFv(m_who.operator->()).Length();
         if (speed <= 0.0f)
             speed = 5.0f;
         vector3 direction = Way(m_point, m_who->m_position);

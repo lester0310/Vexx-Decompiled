@@ -21,9 +21,9 @@ extern int lbl_8031EC58;
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
 matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("fn_80244798");
 int x_strcmp__FPCcT0(const char*, const char*);
-void fn_800D62B8(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
-void fn_800D62F0(CActor*, int bone);  // stops the function of the bone. INFERRED
-void fn_800D6328(CActor*, int bone);  // starts it. INFERRED
+void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
+void DeactivateOverrideBone__6CActorCFi(CActor*, int bone);  // stops the function of the bone. INFERRED
+void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts it. INFERRED
 void TurnTowardsPlayer__9CCreatureFf(CCreature*, float);
 void fn_801CF850(CBossCreature*, int);  // the destructor of CBossCreature
 void __dt__9CCreatureFv(CCreature* self);
@@ -145,9 +145,9 @@ void CRex::Update(float time) {
         isNear = true;
     if (!isNear && ((DetailsOf(this) && LooksAround(DetailsOf(this))) || mode == 5)) {
         Update__16CInterestManagerFf(&m_interest, time);
-        fn_800D6328(this, 3);
+        ActivateOverrideBone__6CActorCFi(this, 3);
     } else {
-        fn_800D62F0(this, 3);
+        DeactivateOverrideBone__6CActorCFi(this, 3);
     }
     if (ModeNumber(this) == 19) {
         m_increaseScale = 1.0f;
@@ -617,7 +617,7 @@ int CRex::ParseProperty(CTextFileParser& parser) {
 // 0x801DA064 (72 bytes)
 void CRex::HandleAllResourcesLoaded(CGeometry* geometry) {
     CCreature::HandleAllResourcesLoaded(geometry);
-    fn_800D62B8(this, 3, HeadTrackCallBack, this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 3, HeadTrackCallBack, this, 0);
 }
 
 static inline int PreviousMode(const CActor* actor) { return LacksMode(actor) ? 0 : actor->m_mode->m_previous; }

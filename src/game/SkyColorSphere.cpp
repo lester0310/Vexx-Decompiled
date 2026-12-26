@@ -183,7 +183,7 @@ CSkyColorSphere* fn_801AA9F0(CSkyColorSphere* self, const char* name, const char
 }
 
 // 0x801AAA34 (36 bytes)
-void fn_801AAA34(CSkyColorSphere* self) { fn_800D6450(self, 2); }
+void fn_801AAA34(CSkyColorSphere* self) { SetRenderOrder__6CActorFSc(self, 2); }
 
 // String of the inline functions that wait for a resource, not used in this build
 extern const char lbl_80280B24[] = "Blocking on an async load for CRC=%x.\n";

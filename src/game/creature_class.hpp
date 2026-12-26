@@ -39,7 +39,7 @@ const vector3& YAxis__6CLevelFv();
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     const CLevel*, CCollision&, const CActor*, int kinds, const vector3& start, const vector3& movement, float radius);
 void SetHealth__6CActorFfii(CActor*, int, int, float);
-void fn_800D6D0C(CActor*, float distance);  // sets m_maximumDrawDistance
+void SetMaxDrawDistance__6CActorFf(CActor*, float distance);  // sets m_maximumDrawDistance
 }
 
 // A time or a distance, picked at random around a base value. Negative: no limit. INFERRED: the name.

@@ -6,7 +6,7 @@
 
 extern "C" {
 float x_MinAngleDiff__Fff(float to, float from);
-float fn_800D5678(const CActor* self, const vector3& point); // heading to a point
+float WorldYawTo__6CActorCFRC7vector3(const CActor* self, const vector3& point); // heading to a point
 void SetRotations__6CActorFRC7radian3(CActor* self, const vector3& angles);
 }
 
@@ -153,7 +153,7 @@ CTurnBehaviour::CTurnBehaviour(const CTurnInfo& info, CActor* actor, CActor* tar
     m_startAngles = actor->Angles();
     m_speeds.Clear();
     if (m_info.m_flags & 1)
-        m_speeds.y = x_MinAngleDiff__Fff(fn_800D5678(m_who.operator->(), m_point), m_startAngles.y) / m_info.m_time;
+        m_speeds.y = x_MinAngleDiff__Fff(WorldYawTo__6CActorCFRC7vector3(m_who.operator->(), m_point), m_startAngles.y) / m_info.m_time;
 }
 
 // Property names, type (4 = flags, 13 = float, 14 = name from a list), field offset and unit scale
@@ -224,7 +224,7 @@ void CTurnInfo::Turn(CActor& actor, const CActor* target) const {
     vector3 point = PositionToTurnTowards(actor, target);
     vector3 angles = actor.Angles();
     if (m_flags & 1)
-        angles.y = fn_800D5678(&actor, point);
+        angles.y = WorldYawTo__6CActorCFRC7vector3(&actor, point);
     SetRotations__6CActorFRC7radian3(&actor, angles);
 }
 

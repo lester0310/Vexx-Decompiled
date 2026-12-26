@@ -196,9 +196,9 @@ public:
     vector3 ZAxisInWorld() const;
     const matrix4* Refresh() const;
     void ForceRefresh();
-    void fn_800D2B60(float x, float y, float z);  // SetPosition of three numbers
+    void SetPosition(float x, float y, float z);
     void SetPosition(const vector3& position);
-    vector3 fn_800D2BEC() const;
+    vector3 BasePosition() const;
     void SetRotations(float x, float y, float z);
     void SetRotations(const radian3& angles);
     void SetOrientation(const radian3& angles);  // INFERRED: the name
@@ -207,9 +207,9 @@ public:
     void ResetScale();
     void SetScale(float x, float y, float z);
     void SetScale(const vector3& scale);
-    const vector3* fn_800D22F4() const;
-    const vector3* fn_800D22FC() const;
-    const vector3* fn_800D2394() const;
+    const vector3* GetPosition() const;
+    const vector3* CurrentVelocity() const;
+    const vector3* GetScale() const;
     vector3 ForwardInWorld() const;
     vector3 BackwardInWorld() const;
     vector3 RightwardInWorld() const;
@@ -217,19 +217,19 @@ public:
     vector3 UpwardInWorld() const;
     int IsFacing(const vector3& position) const;
     int IsFacing2D(const vector3& position) const;
-    float fn_800D55A0(const vector3& position) const;
-    float fn_800D55C8(float x, float z) const;
-    float fn_800D5650(const CActor& other) const;
-    float fn_800D5678(const vector3& position) const;
-    float fn_800D56A0(float x, float z) const;
+    float YawTo(const vector3& position) const;
+    float YawTo(float x, float z) const;
+    float YawTo(const CActor& other) const;
+    float WorldYawTo(const vector3& position) const;
+    float WorldYawTo(float x, float z) const;
     float PitchTo(const vector3& position) const;
-    float fn_800D574C(const CActor& other) const;
+    float PitchTo(const CActor& other) const;
     float WorldPitchTo(const vector3& position) const;
 
     // Settings and state
     void SetActive(int isActive);
-    int fn_800D2358(int settings) const;
-    unsigned char fn_800D239C() const;
+    int HasPublicSettings(unsigned int settings) const;
+    unsigned char GetIsActive() const;
     void AddPublicSetting(PublicSettingType setting);
     void RemovePublicSetting(PublicSettingType setting);
     void SetRendered(int isRendered);
@@ -275,8 +275,8 @@ public:
     void RemoveRenderGridPlacement();
     void RemoveUpdateGridPlacement();
     void SetCollisionGridPlacement();
-    void fn_800D6450(int renderOrder);
-    void fn_800D6524();  // removes the actor from every grid
+    void SetRenderOrder(signed char renderOrder);
+    void RemoveGridPlacements();  // removes the actor from every grid
 
     // The functions that Update calls, for the parts that the actor has
     void AddUpdateFunction(int priority, UpdateFunction function);
@@ -302,33 +302,33 @@ public:
     void AddTumblingPhysics();
     void AddDrawInfo();
     void AddHealthInfo();
-    void fn_800D19F8();  // adds m_mode
-    CActorHealth* fn_800D231C();
+    void AddActorMode();
+    CActorHealth* AddHealthInfoIntermediate();
     CActorAssociates* AddAssociatesIntermediate();  // m_associates, added if it is missing
-    CActorSpecialties* fn_800D23E8();
+    CActorSpecialties* AddSpecialtiesIntermediate();
     void SetDefaultHistory(unsigned int item);  // INFERRED: the name
     void SetGravityEffect(float gravity);
     int IsDamagedByKind(int kind) const;
     void SetTrackingId(const void* id);
-    void fn_800D6C58(float distance);  // sets m_normalDrawDistance
+    void SetNormalDrawDistance(float distance);
     void SetMaxDrawDistance(float distance);
     void SetUpdateDistance(float distance);  // INFERRED: the name
     float Alpha() const;
     void SetAlpha(float alpha);
     void SetTimer(float time);
-    void fn_800D41E4();  // sends the event 26 (Hold)
+    void HandleHold();  // sends the event 26 (Hold)
     void HandleRelease();
     void Hold(float time);
     void Release();
     void SetHealth(float health, int isLimited, int isReported);
     int LoadSound(const CSoundInfo& sound, int option);
-    void fn_800D6F80();  // deletes m_sounds
+    void DeleteSounds();
 
     // Geometry and animation
     static CActor* Make(const char* name, const char* className, const char* geometryFileName);
     void UnloadGeometry();
     int ResourcesAreLoaded() const;
-    void fn_800D18A0(CGeometry* geometry);  // sets m_geometry
+    void SetGeometry(CGeometry* geometry);
     void SetActorTypeInfo(const CActorTypeInfo* info);
     const CBounds* Bounds() const;
     void CreateMeshHotPoints();
@@ -342,7 +342,7 @@ public:
     int PlayAnyModeAnimationFrom(int mode);
     int SetAnimation(int animation, float speed, Anim::ePlayMode playMode, CMesh::eBlendType blend, float duration, int first, int second);
     int SetAnimation(const CAnimationVariation& animation, CMesh::eBlendType blend, float duration, int first, int second);
-    const CAnimationVariation* fn_800D00AC(int mode) const;
+    const CAnimationVariation* AnyModeAnimationFor(int mode) const;
     void SetAnimationLinksList(CAnimationLinksList* links);
     void GetHotPoint(int number, matrix4& matrix) const;
     void GetCollisionHotPoint(int number, matrix4& matrix) const;
@@ -382,8 +382,8 @@ public:
     void AttachAdministrativeChild(CActor* child);
     void DetachChild(CActor* child);
     void AddChild(CActor* child);
-    void fn_800D29F4(CActor* child);  // removes a child
-    CActor* fn_800D2A54(unsigned int index);  // a child
+    void RemoveChild(CActor* child);
+    CActor* GetChild(unsigned int index) const;
     void SetCarrier(CActor* carrier);
     void AddPassenger(CActor* passenger);
     void RemovePassenger(CActor* passenger);

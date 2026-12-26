@@ -173,11 +173,11 @@ float fn_801CC9C4(CreatureCore*);
 float PitchingSpeed__9CCreatureCFv(CreatureCore*);
 void SetTargets__10CGeneralAiFRC7vector3(CreatureCore*, const Vec3&);
 int fn_801CF9AC(CreatureCore*, float);
-float fn_800D55A0(const ActorBase*, const Vec3&);
+float YawTo__6CActorCFRC7vector3(const ActorBase*, const Vec3&);
 float PitchTo__6CActorCFRC7vector3(const ActorBase*, const Vec3&);
-float fn_800D5650(const ActorBase*, const ActorBase*);
-float fn_800D574C(const ActorBase*, const ActorBase*);
-Vec3 fn_800D2BEC(const ActorBase*);
+float YawTo__6CActorCFRC6CActor(const ActorBase*, const ActorBase*);
+float PitchTo__6CActorCFRC6CActor(const ActorBase*, const ActorBase*);
+Vec3 BasePosition__6CActorCFv(const ActorBase*);
 int JoystickIsActive__6CActorCFv(const ActorBase*);
 int IsOnWaterSurface__13CPlayerObjectCFv(PlayerActor*);
 int IsFlinching__13CPlayerObjectFv(PlayerActor*);
@@ -410,7 +410,7 @@ inline float TargetDistanceSquared(CreatureCore* self) {
 inline float TargetHeight(CreatureCore* self, const ActorBase* actor, float height) {
     if (!actor)
         return Position__Q210CGeneralAi7CTargetCFv(&self->target1312).y + height;
-    return fn_800D2BEC(actor).y + height;
+    return BasePosition__6CActorCFv(actor).y + height;
 }
 
 extern "C" {
@@ -465,8 +465,8 @@ inline void SlowAlong(Vec3& velocity, const Vec3& normal, float kept) {
     velocity += normal * (speed * kept - speed);
 }
 inline bool IsAbove(const ActorBase* actor, const ActorBase* other) {
-    Vec3 top = fn_800D2BEC(actor);
-    Vec3 otherTop = fn_800D2BEC(other);
+    Vec3 top = BasePosition__6CActorCFv(actor);
+    Vec3 otherTop = BasePosition__6CActorCFv(other);
     return top.y - otherTop.y >= 0.7f;
 }
 inline bool NormalizeFlat(Vec3& v) {

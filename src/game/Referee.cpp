@@ -299,7 +299,7 @@ void CMiniGameReferee::Setup() {
             fn_801936B4(player, ai);
             ai->MoveTo(m_position);
             player->m_oldParts |= 2;
-            player->m_rotation.EditAngles().y += player->fn_800D55A0(m_position);
+            player->m_rotation.EditAngles().y += player->YawTo(m_position);
             number++;
         }
     }
@@ -340,7 +340,7 @@ void CMiniGameReferee::Update(float time) {
     for (int i = 0; i < count; i++) {
         CPlayerObject* player = PlayerOf(m_level, i);
         m_players[m_playerCount++] = player;
-        player->fn_800D231C()->m_hitStunLeft = 0.0f;
+        player->AddHealthInfoIntermediate()->m_hitStunLeft = 0.0f;
         int number = player->m_playerIndex;
         if (!fn_8019E950(player)) {
             m_activePlayers[m_activeCount++] = player;

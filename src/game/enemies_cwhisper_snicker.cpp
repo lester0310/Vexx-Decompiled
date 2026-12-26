@@ -41,7 +41,7 @@ extern "C" {
 extern Game* _g_Game;
 extern int Rendering__13DebugSettings[];  // options object, 19 fields
 extern Counter lbl_8030AB20, lbl_8030AB34;
-int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(CActor* camera, const vector3*);
+int IsFacing2D__6CActorCFRC7vector3(CActor* camera, const vector3*);
 void RenderShadow__6CActorFf(CActor*, float distance);
 void addToCounter(Counter*, int);
 }
@@ -54,7 +54,7 @@ void CBossCreature::fn_801CC6C8() {
         const vector3& position = m_position;
         bool rendered = false;
         CActor* camera = Camera__6CLevelCFi(m_level, 0);
-        if (ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(camera, &position)) {
+        if (IsFacing2D__6CActorCFRC7vector3(camera, &position)) {
             rendered = true;
             float distance = x_sqrt__Ff(DistanceSquared(position, camera->m_position));
             m_privateSettings |= 0x10;

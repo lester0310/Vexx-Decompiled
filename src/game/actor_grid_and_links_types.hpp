@@ -910,30 +910,30 @@ struct Actor : ActorPrefix, SiblingLinks {
     virtual void BuildMatrix(const Matrix* parentMatrix);  // 97
 
     // Defined in other files.
-    void AddHealthInfo() __asm__("AddHealthInfo__6CActor");
-    void AddSpecialties() __asm__("AddSpecialties__6CActor");
-    void AddAssociates() __asm__("AddAssociates__6CActor");
+    void AddHealthInfo() __asm__("AddHealthInfo__6CActorFv");
+    void AddSpecialties() __asm__("AddSpecialties__6CActorFv");
+    void AddAssociates() __asm__("AddAssociates__6CActorFv");
     void AddPhysics() __asm__("AddPhysics__6CActorFv");
     Associates* EditAssociates() __asm__("AddAssociatesIntermediate");
-    Health* EditHealth() __asm__("fn_800D231C");
-    int HasSetting(int mask) const __asm__("fn_800D2358");
-    int IsActive() const __asm__("fn_800D239C");
+    Health* EditHealth() __asm__("AddHealthInfoIntermediate__6CActorFv");
+    int HasSetting(int mask) const __asm__("HasPublicSettings__6CActorCFUi");
+    int IsActive() const __asm__("GetIsActive__6CActorCFv");
     int IsDamagedBy(int kind) const __asm__("IsDamagedByKind__6CActorCFi");
-    void HandleHold() __asm__("fn_800D41E4");
+    void HandleHold() __asm__("HandleHold__6CActorFv");
     void HandleRelease() __asm__("HandleRelease__6CActorFv");
     void SuppressParticles(int suppress) __asm__("SuppressParticles__6CActorFi");
     void SetRenderGridPlacement() __asm__("SetRenderGridPlacement__6CActorFv");
     const Matrix* Refresh() const __asm__("Refresh__6CActorCFv");
     ModeInfo* FindMode(int mode) const __asm__("ModeInfo__6CActorCFi");
     void SetModeDetails(int details) __asm__("SetModeTaskList__6CActorFPCPFR6CActor_i");
-    void DriveChannel(CMachineConnection* connection, float time) __asm__("fn_800D5490");
+    void DriveChannel(CMachineConnection* connection, float time) __asm__("DriveMachinePart__6CActorFR18CMachineConnectionf");
     void GetTransition(int* blend, float* duration, int* first, int* second) const __asm__("GetTransitionDataBasedOnModeChange__6CActorCFRQ25CMesh10eBlendTypeRfRiRi");
     int Turn(const Quaternion* rotation, const vector3* angles, void* subspace, int, void* collision, int*)
         __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
 
     // Defined in this file.
     void AddTimers() __asm__("AddTimers__6CActorFv");
-    void AddMode() __asm__("fn_800D19F8");
+    void AddMode() __asm__("AddActorMode__6CActorFv");
     void Release() __asm__("Release__6CActorFv");
     void Hold(float time) __asm__("Hold__6CActorFf");
     void ResetMachineParts() __asm__("ResetMachineParts__6CActorFv");

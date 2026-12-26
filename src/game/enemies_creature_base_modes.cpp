@@ -204,11 +204,11 @@ void AdvanceStunFarMode__9CCreatureFf(Creature* self, float time) {
 void EnterStunHighMode__9CCreatureFv(Creature* self) {
     CommonStunSetup__9CCreatureFv(self);
     self->savedGravity = Gravity(self);
-    SetGravityEffect__6CActorf(self, 1.0f);
+    SetGravityEffect__6CActorFf(self, 1.0f);
     self->savedFriction = self->physics->friction;
     self->physics->friction = 1.5f;
     self->value1136 = -1.0f;
-    ChangeAngles(self).y += fn_800D5650(self, Player(self));
+    ChangeAngles(self).y += YawTo__6CActorCFRC6CActor(self, Player(self));
 }
 
 // 0x801CBA50 (388 bytes)

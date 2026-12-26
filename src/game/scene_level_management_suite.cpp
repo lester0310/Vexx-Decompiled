@@ -387,7 +387,7 @@ void RemoveActor__10CActorTreeFP6CActor(CActorTree*, CActor*);
 void DetachChild__6CActorFP6CActor(CActor*, CActor*);
 void RemoveLight__13CLightManagerFP6CLight(void*, CActor*);
 int LastJoystickId__6CActorCFv(const CActor*);             // the number of the player's controller
-void fn_800D6F80(CActor*);
+void DeleteSounds__6CActorFv(CActor*);
 void fn_800C00D4(CActor*, float seconds);   // CActor::UpdateDelay
 
 int FindFileName__18CPerformanceGroupsCFPCc(CPerformanceGroups*, const char*);   // CPerformanceGroups::FindFileName
@@ -549,7 +549,7 @@ inline void SendToAll(CLevel* level, int event, const void* sender, const void* 
     for (DeepIterator it(level->m_actors->First()); it.HasMore(); ++it)
         it.actor->HandleEvent(event, sender, data);
 }
-inline bool IsUpdating(const CActor* actor) { return !fn_800D2358(actor, 16384) && actor->active; }
+inline bool IsUpdating(const CActor* actor) { return !HasPublicSettings__6CActorCFUi(actor, 16384) && actor->active; }
 
 inline bool IsFinished(int orphan, const SimpleTask* task) { return orphan || task->done; }
 
@@ -2627,7 +2627,7 @@ void fn_80050484(CLevel* level) {
         CSounds* sounds = actor->sounds;
         if (sounds) {
             fn_80080DC0(sounds);
-            fn_800D6F80(actor);
+            DeleteSounds__6CActorFv(actor);
         }
     }
 }

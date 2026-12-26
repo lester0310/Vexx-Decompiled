@@ -156,8 +156,8 @@ struct Look { LookAngles lowest, highest, current; };
 struct Collision { int words[26]; };
 
 extern "C" {
-void fn_800D62B8(Creature*, int bone, BoneCallback, void*, int);
-void fn_800D6328(Creature*, int bone);
+void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(Creature*, int bone, BoneCallback, void*, int);
+void ActivateOverrideBone__6CActorCFi(Creature*, int bone);
 void HandleAllResourcesLoaded__9CCreatureFP9CGeometry(Creature*, int);
 }
 

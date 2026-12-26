@@ -2304,6 +2304,7 @@ address	name	evidence	confidence	date	note
 0x800CC600	GetModeAnimation__6CActorCFPC14CActorModeInfo	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 66% of 15 constants
 0x800CC758	SetMode__6CActorFii	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 45% of 22 constants
 0x800CCB48	HandleModeChange__6CActorFPCc	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 36% of 19 constants
+0x800CCCBC	ModeName__6CActorCFi	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800CCDC0	SetInventory__6CActorFP10CInventory	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 2 of 2 callers, 25% of 16 constants
 0x800CCEB0	AddCounters__6CActorFi	PS2	high	2026-12-25	matcher (caller), strong; code: 5 of 5 callees, 2 of 2 callers, 33% of 12 constants
 0x800CCF8C	AddToCounter__6CActorFii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 25% of 16 constants
@@ -2317,11 +2318,14 @@ address	name	evidence	confidence	date	note
 0x800CFA18	ResetMachineParts__6CActorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 1 of 1 callers, 25% of 24 constants
 0x800CFB38	DriveMachineParts__6CActorFf	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers, 66% of 18 constants
 0x800CFCE4	SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 40% of 42 constants
+0x800D00AC	AnyModeAnimationFor__6CActorCFi	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D01BC	PlayAnyModeAnimation__6CActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 2 of 2 callers
 0x800D0284	SetPath__6CActorFPC5CPath	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 10 constants
 0x800D0350	SetPathFollower__6CActorFP13CPathFollower	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 1 of 1 callers, 31% of 16 constants
 0x800D0454	SetupPath__6CActorFPC5CPath	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 1 of 1 callers, 17% of 23 constants
 0x800D0570	SetJoystick__6CActorFRC9CJoystick	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 4 callees, 3 of 3 callers, 62% of 16 constants
+0x800D06F8	SetJoysticks__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D0878	SetInUseJoysticks__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D09F8	HandleRootTranslate__6CActorFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 2 of 2 callers, 30% of 13 constants
 0x800D0B50	ActivateRumble__6CActorFff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 2 of 2 callers, 20% of 5 constants
 0x800D0E24	NetRotation__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callers, 25% of 27 constants
@@ -2329,14 +2333,25 @@ address	name	evidence	confidence	date	note
 0x800D12E8	SetMovementTowards__6CActorFRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers, 33% of 18 constants
 0x800D1444	TurnTo__6CActorFRC7radian3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 4 of 4 callers, 29% of 17 constants
 0x800D1634	TurnTo__6CActorFRC10quaternion	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 1 callees, 1 of 1 callers, 42% of 7 constants
+0x800D18A0	SetGeometry__6CActorFP9CGeometry	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D19F8	AddActorMode__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D1C28	HandleForceEvent__6CActorFiP6CActorRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 41% of 31 constants
+0x800D1EE8	SetPublicSettings__6CActorFUi	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D221C	dynamic_cast_info__6CActorCFv	PS2	high	2026-12-25	slot 1 of the method table; returns the type record of the class; the neighbours agree with the PS2 table
+0x800D22F4	GetPosition__6CActorCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours: returns the position
+0x800D22FC	CurrentVelocity__6CActorCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours: returns the velocity of the physics, or zero
+0x800D231C	AddHealthInfoIntermediate__6CActorFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours: adds the health info if there is none and returns it, like AddAssociatesIntermediate
+0x800D2358	HasPublicSettings__6CActorCFUi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours: tests the public settings
 0x800D2370	CameraTrackingPosition__6CActorFv	PS2	high	2026-12-25	slot 92 of the method table; the neighbours agree with the PS2 table
+0x800D2394	GetScale__6CActorCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours: returns the scale
+0x800D239C	GetIsActive__6CActorCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours: returns whether the actor is active
 0x800D23A4	ShouldPlaySound__6CActorCFi	PS2	high	2026-12-25	slot 82 of the method table; the neighbours agree with the PS2 table
+0x800D23E8	AddSpecialtiesIntermediate__6CActorFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours: adds the specialties if there are none and returns them, like AddAssociatesIntermediate
 0x800D2424	JoystickIsActive__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 18 of 18 callers, 100% of 4 constants
 0x800D2454	JoysticksAreActive__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers, 100% of 3 constants
 0x800D247C	InUseJoysticksAreActive__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers, 100% of 3 constants
 0x800D24B4	LastJoystickId__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 4 callers, 66% of 3 constants
+0x800D24CC	SetDefaultHistory__6CActorFUi	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D2518	Make__6CActorFPCcPCcPCc	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x800D25A0	HandleImpendingPortalCrossing__6CActorFP7CPortal	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 1 callers, size 4.0
 0x800D25C0	DrivingMachinePart__6CActorCFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 10 of 10 callers
@@ -2347,12 +2362,19 @@ address	name	evidence	confidence	date	note
 0x800D284C	HandleAnimationsLoaded__6CActorFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x800D2888	HandleAllResourcesLoaded__6CActorFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 2 of 2 callers
 0x800D29A0	AddChild__6CActorFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
+0x800D29F4	RemoveChild__6CActorFP6CActor	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D2A54	GetChild__6CActorCFUi	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D2ACC	Mesh__6CActorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 12 of 15 callers
 0x800D2AE4	Mesh__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers
 0x800D2AFC	Skeleton__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 33% of 3 constants
 0x800D2B40	RootOwner__6CActorCFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
+0x800D2B60	SetPosition__6CActorFfff	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D2BEC	BasePosition__6CActorCFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D2DA4	SetOrientation__6CActorFRC7radian3	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D2F68	SetRotation__6CActorFRC10quaternion	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D2FEC	SetScale__6CActorFfff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 7 of 8 callers, 62% of 8 constants
 0x800D33E4	UpdateActorMode__6CActorFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 20% of 5 constants
+0x800D3630	UpdateTimeEvents__6CActorFR6CActorf	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D3670	HandleChangeInUpdateStatus__6CActorFi	PS2	high	2026-12-25	slot of the method table: the same slot is HandleChangeInUpdateStatus in related classes; class from the tables that hold the function; this PS2 function exists
 0x800D3740	HandleChangeInRenderStatus__6CActorFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D378C	DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 71% of 7 constants
@@ -2366,6 +2388,8 @@ address	name	evidence	confidence	date	note
 0x800D3A68	HandleCrushingOther__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D3C0C	FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 3 of 3 callers, 14% of 7 constants
 0x800D3DC0	ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 3 of 3 callers, 0% of 9 constants
+0x800D3EC8	SendMessageTo__6CActorFP6CActoriPCvPCv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D3EE8	SendMessageFrom__6CActorFP6CActorP6CActoriPCvPCv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D3F30	HandleMessage__6CActorFP6CActoriPCvPCv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callers
 0x800D3F98	SetTimer__6CActorFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 5 of 5 callers, 66% of 3 constants
 0x800D3FE4	HandleTimer__6CActorFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -2379,6 +2403,7 @@ address	name	evidence	confidence	date	note
 0x800D4128	HandleTriggeredLinkEvent__6CActorFUcP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D412C	HandleDeath__6CActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callers, 33% of 3 constants
 0x800D416C	GainHealth__6CActorFfiPC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: 44% of 9 constants
+0x800D41E4	HandleHold__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D4264	CanBePickedUp__6CActorCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D42A8	CanPickUp__6CActorCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers
 0x800D42EC	PickUp__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 4 constants
@@ -2412,6 +2437,7 @@ address	name	evidence	confidence	date	note
 0x800D508C	ChannelDriverCount__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 33% of 3 constants
 0x800D50C4	ChannelDriver__6CActorCFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
 0x800D5184	Summarize__6CActorCFPci	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D518C	IdText__6CActorCFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D5198	ShouldCollideWith__6CActorCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D52C0	HandleSpawnedActor__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callers, 14% of 7 constants
 0x800D533C	HandleBeingSpawned__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -2421,9 +2447,16 @@ address	name	evidence	confidence	date	note
 0x800D5428	HandleBeingRemovedFromLevel__6CActorFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x800D5448	CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D5488	CanCrossNavigationLink__6CActorCFRC8CNavLinki	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D5490	DriveMachinePart__6CActorFR18CMachineConnectionf	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D54B4	IsFacing__6CActorCFRC7vector3	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
-0x800D54F8	ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, other callers, 77% of 9 constants
+0x800D54F8	IsFacing2D__6CActorCFRC7vector3	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D55A0	YawTo__6CActorCFRC7vector3	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D55C8	YawTo__6CActorCFff	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D5650	YawTo__6CActorCFRC6CActor	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D5678	WorldYawTo__6CActorCFRC7vector3	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D56A0	WorldYawTo__6CActorCFff	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D56D0	PitchTo__6CActorCFRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 0% of 4 constants
+0x800D574C	PitchTo__6CActorCFRC6CActor	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D57CC	WorldPitchTo__6CActorCFRC7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 50% of 6 constants
 0x800D5830	SetAnimation__6CActorFRC19CAnimationVariationQ25CMesh10eBlendTypefii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 100% of 3 constants
 0x800D5878	PlayMorph__6CActorFRC20CMorphExpressionData	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 37% of 8 constants
@@ -2437,6 +2470,7 @@ address	name	evidence	confidence	date	note
 0x800D5CF4	DepartureNode__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x800D5D34	RecentArrivalNode__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x800D5D74	RecentDepartureNode__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
+0x800D5ED8	ParticleFollowingRemove__6CActorFP5CEmit	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D5F80	Joystick__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x800D5F8C	Joystick__6CActorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 6 of 6 callers
 0x800D5F98	SetJoystickNumber__6CActorFi	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 3 of 4 callers
@@ -2446,6 +2480,13 @@ address	name	evidence	confidence	date	note
 0x800D6130	ChooseParticleName__6CActorFPCc	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 1 callees
 0x800D6180	AnimationLoopNumber__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x800D61AC	FindFirstCause__6CActorCFsR18CLinkCauseIterator	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 2 of 2 callers, 50% of 4 constants
+0x800D62B8	InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D62F0	DeactivateOverrideBone__6CActorCFi	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D6328	ActivateOverrideBone__6CActorCFi	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D6360	RemoveUpdateGridPlacement__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D6450	SetRenderOrder__6CActorFSc	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D6524	RemoveGridPlacements__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D65AC	SetAnimationMultiplier__6CActorFfi	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D65D8	AnimationMultiplier__6CActorCFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 10 of 10 callers
 0x800D6610	MaterialIndex__6CActorCFPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x800D6668	SetMaterialVisibility__6CActorFif	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 12% of 8 constants
@@ -2455,11 +2496,21 @@ address	name	evidence	confidence	date	note
 0x800D6794	Color__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 5 constants
 0x800D6808	SetColor__6CActorFRC7fcolor3	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D680C	Bounds__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 6 of 6 callers
+0x800D68E0	AddAssociates__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D693C	AddSpecialties__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D6998	AddFloatingPhysics__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D69E8	AddDrawInfo__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D6A44	AddHealthInfo__6CActorFv	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D6A94	Alpha__6CActorCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 14 of 14 callers
 0x800D6AB4	SetAlpha__6CActorFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 6 of 7 callers, 20% of 5 constants
+0x800D6B38	SetGravityEffect__6CActorFf	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
 0x800D6BA4	IsDamagedByKind__6CActorCFi	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800D6C58	SetNormalDrawDistance__6CActorFf	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D6D0C	SetMaxDrawDistance__6CActorFf	PS2	high	2026-12-25	joined Actor.cpp: same place in the order of the PS2 file; the code does what the name says
+0x800D6DC0	SetUpdateDistance__6CActorFf	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours: sets the distance for updates
 0x800D6E6C	GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo	PS2	high	2026-12-25	matcher (table), strong; code: 41% of 12 constants
 0x800D6F20	UpdateDuringPerformance__6CActorFf	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 1 callers, size 4.0
+0x800D6F80	DeleteSounds__6CActorFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours: deletes the sounds
 0x800D7084	ListCollidingActors__10CActorGridCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 78% of 37 constants
 0x800D739C	ListCollidingActors__10CActorGridCFR22CQuickVector<P6CActor>RC7vector3i	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 78% of 23 constants
 0x800D7630	ListUpdatingActors__10CActorGridCFR22CQuickVector<P6CActor>RC7vector3	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 1 callees, 1 of 1 callers, 79% of 34 constants

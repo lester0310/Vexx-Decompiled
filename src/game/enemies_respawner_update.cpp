@@ -46,8 +46,8 @@ void CCreatureRespawner::fn_801E427C(float time) {
             float normalDistance = m_subject->m_normalDrawDistance;
             float maximumDistance = m_subject->m_maximumDrawDistance;
             SpawnActor__6CLevelFP6CActorP6CActor(m_level, m_subject, 0);
-            m_subject->fn_800D6C58(normalDistance);
-            fn_800D6D0C(m_subject, maximumDistance);
+            m_subject->SetNormalDrawDistance(normalDistance);
+            SetMaxDrawDistance__6CActorFf(m_subject, maximumDistance);
             m_subject = 0;
             End();
         }

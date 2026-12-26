@@ -40,9 +40,9 @@ int fn_801EF838(PadOpponent* self, int& jumps) {
             int number = self->freePads[i];
             if (best < 0) {
                 best = number;
-                bestAngle = distance(fn_800D5650(player, board->pads[best].actor));
+                bestAngle = distance(YawTo__6CActorCFRC6CActor(player, board->pads[best].actor));
             } else {
-                float angle = distance(fn_800D5650(player, board->pads[number].actor));
+                float angle = distance(YawTo__6CActorCFRC6CActor(player, board->pads[number].actor));
                 if (angle < bestAngle) {
                     best = number;
                     bestAngle = angle;

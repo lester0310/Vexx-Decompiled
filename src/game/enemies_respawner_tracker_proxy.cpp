@@ -829,7 +829,7 @@ void CWavingProjectile::fn_801E610C(float time) {
 
     // Turns the speed to the target before the wave.
     if (target) {
-        const vector3& velocity = *fn_800D22FC();
+        const vector3& velocity = *CurrentVelocity();
         float speed = x_sqrt__Ff(dot(velocity, velocity));
         const vector3& destination = target->m_position;
         const vector3& position = m_position;
@@ -979,7 +979,7 @@ CDialogBackground* __ct__17CDialogBackgroundFPCcPCcPCc(CDialogBackground* self, 
     self->m_blend = self->m_elapsed = lbl_8028721C;
     self->m_phase = CDialogBackground::kRising;
     self->m_isRequested = 0;
-    self->fn_800D6450(114);
+    self->SetRenderOrder(114);
     self->unknown115 = 2;
     self->AddPublicSetting(kAlwaysUpdates);
     CScreenSprite* sprite = __ct__13CScreenSpriteFi(operator new(80), 1);

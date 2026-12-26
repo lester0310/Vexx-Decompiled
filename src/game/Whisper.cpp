@@ -87,7 +87,7 @@ void CGhost::AdvancePatrolMode(float) {
                 place.y = lowest;
             SetPosition(place);
             m_oldParts |= kRotated;
-            m_rotation.EditAngles().y += fn_800D55A0(player->m_position);
+            m_rotation.EditAngles().y += YawTo(player->m_position);
             HandleCause(6, this, FADEIN_CAUSE_NAME);
         }
     }

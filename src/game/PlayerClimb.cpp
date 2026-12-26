@@ -266,7 +266,7 @@ extern "C" Matrix44* ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCu
 
 // 0x801ED980 (772 bytes)
 void CPlayerClimb::InitializeAClimbAnimationHandPositionsSlotForIK(PlayerMode mode) {
-    ModeAnimation* found = fn_800D00AC(m_player, mode);
+    ModeAnimation* found = AnyModeAnimationFor__6CActorCFi(m_player, mode);
     if (found) {
         int index = found->index;
         int slot = AnimationOfMode(mode);
@@ -335,29 +335,29 @@ Vec3 CPlayerClimb::ClimbGetNextHandDelta(int hand) {
 // 0x801EDF88 (320 bytes)
 void CPlayerClimb::UpdateArmTrackingStatus() {
     if (m_isActive || m_player->tracksArms) {
-        fn_800D6328(m_player, 29);
-        fn_800D6328(m_player, 30);
-        fn_800D6328(m_player, 31);
-        fn_800D6328(m_player, 32);
-        fn_800D6328(m_player, 16);
-        fn_800D6328(m_player, 17);
-        fn_800D6328(m_player, 18);
-        fn_800D6328(m_player, 19);
+        ActivateOverrideBone__6CActorCFi(m_player, 29);
+        ActivateOverrideBone__6CActorCFi(m_player, 30);
+        ActivateOverrideBone__6CActorCFi(m_player, 31);
+        ActivateOverrideBone__6CActorCFi(m_player, 32);
+        ActivateOverrideBone__6CActorCFi(m_player, 16);
+        ActivateOverrideBone__6CActorCFi(m_player, 17);
+        ActivateOverrideBone__6CActorCFi(m_player, 18);
+        ActivateOverrideBone__6CActorCFi(m_player, 19);
         if (m_isActive) {
-            fn_800D6328(m_player, 49);
-            fn_800D6328(m_player, 45);
+            ActivateOverrideBone__6CActorCFi(m_player, 49);
+            ActivateOverrideBone__6CActorCFi(m_player, 45);
         }
     } else {
-        fn_800D62F0(m_player, 29);
-        fn_800D62F0(m_player, 30);
-        fn_800D62F0(m_player, 31);
-        fn_800D62F0(m_player, 32);
-        fn_800D62F0(m_player, 16);
-        fn_800D62F0(m_player, 17);
-        fn_800D62F0(m_player, 18);
-        fn_800D62F0(m_player, 19);
-        fn_800D62F0(m_player, 49);
-        fn_800D62F0(m_player, 45);
+        DeactivateOverrideBone__6CActorCFi(m_player, 29);
+        DeactivateOverrideBone__6CActorCFi(m_player, 30);
+        DeactivateOverrideBone__6CActorCFi(m_player, 31);
+        DeactivateOverrideBone__6CActorCFi(m_player, 32);
+        DeactivateOverrideBone__6CActorCFi(m_player, 16);
+        DeactivateOverrideBone__6CActorCFi(m_player, 17);
+        DeactivateOverrideBone__6CActorCFi(m_player, 18);
+        DeactivateOverrideBone__6CActorCFi(m_player, 19);
+        DeactivateOverrideBone__6CActorCFi(m_player, 49);
+        DeactivateOverrideBone__6CActorCFi(m_player, 45);
     }
 }
 

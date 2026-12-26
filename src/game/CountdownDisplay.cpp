@@ -161,7 +161,7 @@ CCountdownDisplay::CCountdownDisplay(float startTime, const char* name, CActor* 
     CFont* font = _g_Game->m_fonts->m_fonts[1];
     m_digitWidth = Width__5CFontCFPCc(font, "3");
     m_pointWidth = Width__5CFontCFPCc(font, ".");
-    fn_800D6450(112);
+    SetRenderOrder(112);
 }
 
 // In a struct, because GCC would keep a second copy of a plain array.

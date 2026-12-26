@@ -45,7 +45,7 @@ void DetectPlayerAttack__9CCreatureFv(CreatureCore* self) {
             float reachSquared = reach * reach;
             if (attack && number != self->lastAttack && (!self->targetKinds || (KindBit(attack) & self->targetKinds))
                 && flatDistanceSquared(self->position, player->position) <= reachSquared
-                && Absolute(fn_800D5650(self, player)) <= 1.39626336f) {
+                && Absolute(YawTo__6CActorCFRC6CActor(self, player)) <= 1.39626336f) {
                 self->lastAttack = number;
                 if (x_frand__Fff(0.0f, 1.0f) <= self->dodgeChance) {
                     self->V121((int)player);
@@ -69,7 +69,7 @@ int TurnTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
             }
             if (direct)
                 point = !self->hasLookPoint ? Position__Q210CGeneralAi7CTargetCFv(&self->target1368) : self->lookPoint;
-            float angle = fn_800D55A0(self, point);
+            float angle = YawTo__6CActorCFRC7vector3(self, point);
             float turn = ClampAround(angle, 0.0f, self->V125() * self->speed * time);
             EditAngles(self).y += turn * self->turnScale;
         }
@@ -85,7 +85,7 @@ int PitchTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
         Vec3 point = Position__Q210CGeneralAi7CTargetCFv(target);
         if (TargetActor(self->target1368) && IsPlayer(TargetActor(*target))) {
             float above = 0.7f;
-            Vec3 top = fn_800D2BEC(TargetActor(*target));
+            Vec3 top = BasePosition__6CActorCFv(TargetActor(*target));
             point.y = top.y + above;
         }
         float angle = PitchTo__6CActorCFRC7vector3(self, point);

@@ -582,7 +582,7 @@ CPlayerObject::CPlayerObject(const char* name, const char* className, const char
     m_horizontalSpeed = 0.0f;
     m_yawStep = 0.0f;
     m_pitchStep = 0.0f;
-    fn_800D2B60(0.0f, 50.0f, 0.0f);
+    SetPosition(0.0f, 50.0f, 0.0f);
     m_stickX = 0.0f;
     m_stickY = 0.0f;
     m_desiredSpeed = 0.0f;
@@ -991,10 +991,10 @@ void CPlayerObject::Render() {
                 const float side = -0.75f;
                 const float drop = -0.6f;
                 const float angle = -1.5707964f;
-                Translate(world, vector3(side, -(m_height * CActor::fn_800D2394()->y) + drop, 0.0f));
+                Translate(world, vector3(side, -(m_height * CActor::GetScale()->y) + drop, 0.0f));
                 fn_80244798(&world, CTurnZ(angle));
             } else {
-                vector3 offset(0.0f, -(m_height * CActor::fn_800D2394()->y), 0.0f);
+                vector3 offset(0.0f, -(m_height * CActor::GetScale()->y), 0.0f);
                 Translate(world, offset);
             }
             SetObjectToWorld__6CActorFRC7matrix4(this, world);
@@ -1415,7 +1415,7 @@ void CPlayerObject::Update(float time) {
     Divide(m_averageGroundNormal, 5.0f);
 }
 extern "C" int fn_80178218(CPlayerObject* self);
-extern "C" void* fn_800D231C(void*);
+extern "C" void* AddHealthInfoIntermediate__6CActorFv(void*);
 static inline float ApplyClimbClamp(CPlayerObject* p, float current, float k) {
     float fr_a;
     float fr_b;
@@ -1425,7 +1425,7 @@ static inline float ApplyClimbClamp(CPlayerObject* p, float current, float k) {
     p->m_drowningTimer = clamped;
     p->unknown2096 = clamped;
 
-    *reinterpret_cast<float*>(static_cast<char*>(fn_800D231C(p)) + 0x18) =
+    *reinterpret_cast<float*>(static_cast<char*>(AddHealthInfoIntermediate__6CActorFv(p)) + 0x18) =
         0.0f;
     return k;
 }
@@ -5188,7 +5188,7 @@ void CPlayerObject::HandleDamage(CDamageInfo& info, int arg2) {
     if (knock != 0) {
         RemovePublicSetting(static_cast<CActor::PublicSettingType>(8192));
         float zero = 0.0f;
-        fn_800D231C()->m_hitStunLeft = zero;
+        AddHealthInfoIntermediate()->m_hitStunLeft = zero;
         unknown2100 = zero;
     }
 
@@ -5235,7 +5235,7 @@ void CPlayerObject::HandleDamage(CDamageInfo& info, int arg2) {
     } else if (ignore == 0) {
         int handled = 0;
         tmp = 0.0f;
-        fn_800D231C()->m_hitStunLeft = tmp;
+        AddHealthInfoIntermediate()->m_hitStunLeft = tmp;
         if ((Flags__6CLevelCFv(m_level) & 16) != 0) {
             MiniGame::CMiniGameReferee* referee = *(MiniGame::CMiniGameReferee**)(reinterpret_cast<char*>(m_level) + 940);
             referee->NotifyOfPlayerDamage(this, amount, info.m_type, info.m_source);
@@ -6483,7 +6483,7 @@ extern "C" void fn_8017A108(CPlayerObject* self, float limit) {
     PhysicsOf(self)->m_velocity.x = velocity.x;
     PhysicsOf(self)->m_velocity.z = velocity.z;
 }
-extern "C" void fn_800CCCBC(void*, int);
+extern "C" void ModeName__6CActorCFi(void*, int);
 
 // 0x8017A2EC (248 bytes)
 int CPlayerObject::SetMode(int attackId) {
@@ -6517,7 +6517,7 @@ int CPlayerObject::SetMode(int attackId) {
             if (actor != 0) {
                 actorKind = actor->m_current;
             }
-            fn_800CCCBC(this, actorKind);
+            ModeName__6CActorCFi(this, actorKind);
         }
         return 1;
     }
@@ -7591,9 +7591,9 @@ int CPlayerObject::PickUpNearbyCarryableActor() {
             if (actor != this && CanCarryActor(*actor)) {
                 if (chosen == 0) {
                     chosen = actor;
-                    best = fn_800D5650(*chosen);
+                    best = YawTo(*chosen);
                 } else {
-                    float d = fn_800D5650(*actor);
+                    float d = YawTo(*actor);
                     float ad = d < 0.0f ? -d : d;
                     float ab = best < 0.0f ? -best : best;
                     if (ad < ab) {
@@ -8542,7 +8542,6 @@ int CPlayerObject::AttemptToHandleMightyGauntlets() {
 extern "C" void LaunchFireBall__17CVexxFireBallModeFv(void*);
 extern "C" void fn_8017F78C(CPlayerObject* self);
 extern "C" CActor* __cl__Ct8safe_ptr1Z6CActor(const ActorRef*);
-extern "C" float fn_800D5650(CActor*, CActor*);
 static inline void ClawAttack(CPlayerObject* self) {
     int state = VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame) ? 211 : 91;
     self->SetMode(state);
@@ -8609,7 +8608,7 @@ int CPlayerObject::AttemptToHandleActionButtonPress() {
             } else if (HasLivingTarget(this) && IsSet(&m_target)) {
                 static const float rangeSquared = Square(1.75f);
                 if (DistanceSquared(PositionOf(__cl__Ct8safe_ptr1Z6CActor(&m_target)), PositionOf(this)) < rangeSquared) {
-                    float angle = Abs(fn_800D5650(*__cl__Ct8safe_ptr1Z6CActor(&m_target)));
+                    float angle = Abs(YawTo(*__cl__Ct8safe_ptr1Z6CActor(&m_target)));
                     if (angle < 1.3089969f) SetMode(220);
                 }
             }
@@ -9439,7 +9438,7 @@ void CPlayerObject::HandlePortalCrossed(CPortal* portal, CActor* target) {
     RotateY(m_heading, reinterpret_cast<CPortalPart*>(portal)->m_turn);
     RotateY(m_moveDirection, reinterpret_cast<CPortalPart*>(portal)->m_turn);
     RotateY(m_trackingOffset, reinterpret_cast<CPortalPart*>(portal)->m_turn);
-    m_lastPosition = *fn_800D22F4();
+    m_lastPosition = *GetPosition();
     if (IsNull(m_camera)) {
         m_camera.Link(ActorCast<&m_dynamic_cast_info__13CJinxedCamera>(reinterpret_cast<CActor*>(m_level->Camera(0))));
     }
@@ -9471,7 +9470,7 @@ void CPlayerObject::HandlePortalCrossed(CPortal* portal, CActor* target) {
     } else {
         message->Reset();
         for (int i = 0; i < ChildrenOf(message).m_count; i++) {
-            message->fn_800D2A54(i)->End();
+            message->GetChild(i)->End();
         }
     }
     Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(message, lbl_802770E8, color(0), 0, 0, 0, 0, -1.0f, 0, 0);
@@ -9835,7 +9834,7 @@ void CPlayerObject::DiveFromWaterSurface() {
     dst[2] = vz;
 }
 typedef void (*ActionHandler)(CPlayerObject*);
-extern "C" void fn_800D62B8(CPlayerObject*, int action, ActionHandler handler, CPlayerObject* owner, int);
+extern "C" void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CPlayerObject*, int action, ActionHandler handler, CPlayerObject* owner, int);
 static inline void Zero(vector3& v) { v.Set(0.0f, 0.0f, 0.0f); }
 static inline void SetHandPositionSlot(CPlayerClimb* climb, int slot) {
     climb->m_handPositionSlot = slot;
@@ -9850,25 +9849,25 @@ void CPlayerObject::InitializeBoneOverrides() {
     m_hasAutoTarget = 0;
     m_autoTarget = vector3(0.0f, 0.0f, 0.0f);
 
-    fn_800D62B8(this, 4, reinterpret_cast<ActionHandler>(&CPlayerObject::HeadTrackCallBack), this, 0);
-    fn_800D62B8(this, 3, reinterpret_cast<ActionHandler>(&CPlayerObject::HeadTrackCallBack), this, 0);
-    fn_800D62B8(this, 2, reinterpret_cast<ActionHandler>(&CPlayerObject::HeadTrackCallBack), this, 0);
-    fn_800D62B8(this, 9, reinterpret_cast<ActionHandler>(&CPlayerObject::IdentityBoneCallBack), this, 0);
-    fn_800D62B8(this, 10, reinterpret_cast<ActionHandler>(&CPlayerObject::IdentityBoneCallBack), this, 0);
-    fn_800D62B8(this, 29, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLeftHandBoneCallBack), this, 0);
-    fn_800D62B8(this, 30, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLeftHandBoneCallBack), this, 0);
-    fn_800D62B8(this, 31, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLeftHandBoneCallBack), this, 0);
-    fn_800D62B8(this, 32, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLeftHandBoneCallBack), this, 0);
-    fn_800D62B8(this, 16, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingRightHandBoneCallBack), this, 0);
-    fn_800D62B8(this, 17, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingRightHandBoneCallBack), this, 0);
-    fn_800D62B8(this, 18, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingRightHandBoneCallBack), this, 0);
-    fn_800D62B8(this, 19, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingRightHandBoneCallBack), this, 0);
-    fn_800D62B8(this, 49, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLegsBoneCallBack), this, 0);
-    fn_800D62B8(this, 45, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLegsBoneCallBack), this, 0);
-    fn_800D62B8(this, 51, reinterpret_cast<ActionHandler>(&CPlayerObject::FootTrackingBoneCallBack), this, 0);
-    fn_800D62B8(this, 47, reinterpret_cast<ActionHandler>(&CPlayerObject::FootTrackingBoneCallBack), this, 0);
-    fn_800D62B8(this, 0, reinterpret_cast<ActionHandler>(&CPlayerObject::LeaningRootBoneCallBack), this, 0);
-    fn_800D62B8(this, 1, reinterpret_cast<ActionHandler>(&CPlayerObject::LeaningSpineBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 4, reinterpret_cast<ActionHandler>(&CPlayerObject::HeadTrackCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 3, reinterpret_cast<ActionHandler>(&CPlayerObject::HeadTrackCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 2, reinterpret_cast<ActionHandler>(&CPlayerObject::HeadTrackCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 9, reinterpret_cast<ActionHandler>(&CPlayerObject::IdentityBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 10, reinterpret_cast<ActionHandler>(&CPlayerObject::IdentityBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 29, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLeftHandBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 30, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLeftHandBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 31, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLeftHandBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 32, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLeftHandBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 16, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingRightHandBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 17, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingRightHandBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 18, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingRightHandBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 19, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingRightHandBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 49, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLegsBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 45, reinterpret_cast<ActionHandler>(&CPlayerObject::ClimbingLegsBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 51, reinterpret_cast<ActionHandler>(&CPlayerObject::FootTrackingBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 47, reinterpret_cast<ActionHandler>(&CPlayerObject::FootTrackingBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 0, reinterpret_cast<ActionHandler>(&CPlayerObject::LeaningRootBoneCallBack), this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 1, reinterpret_cast<ActionHandler>(&CPlayerObject::LeaningSpineBoneCallBack), this, 0);
 
     for (int i = 0; i < 4; i++) {
         Zero(m_bones[i].m_angles);
@@ -9891,13 +9890,13 @@ void CPlayerObject::InitializeBoneOverrides() {
     Zero(unknown14444);
     unknown14456 = 0.0f;
 }
-extern "C" void fn_800D6328(void* player, int action);
-extern "C" void fn_800D62F0(void* player, int action);
+extern "C" void ActivateOverrideBone__6CActorCFi(void* player, int action);
+extern "C" void DeactivateOverrideBone__6CActorCFi(void* player, int action);
 
 // 0x80184B88 (288 bytes)
 void CPlayerObject::UpdateHeadTracking(float) {
-    fn_800D6328(this, 4);
-    fn_800D6328(this, 3);
+    ActivateOverrideBone__6CActorCFi(this, 4);
+    ActivateOverrideBone__6CActorCFi(this, 3);
 
     int type = 0;
     CActorMode* p144 = m_mode.Get();
@@ -9905,18 +9904,18 @@ void CPlayerObject::UpdateHeadTracking(float) {
         type = p144->m_current;
     }
     if (type == 0x1A) {
-        fn_800D6328(this, 2);
+        ActivateOverrideBone__6CActorCFi(this, 2);
     } else {
-        fn_800D62F0(this, 2);
+        DeactivateOverrideBone__6CActorCFi(this, 2);
     }
 
     if (DetailsOf(this) && HasFlags(DetailsOf(this), 8) && m_interests.m_isActive != 0 && ::HasSetting(this, 0x2000000)) {
-        fn_800D6328(this, 9);
-        fn_800D6328(this, 0xA);
+        ActivateOverrideBone__6CActorCFi(this, 9);
+        ActivateOverrideBone__6CActorCFi(this, 0xA);
         return;
     }
-    fn_800D62F0(this, 9);
-    fn_800D62F0(this, 0xA);
+    DeactivateOverrideBone__6CActorCFi(this, 9);
+    DeactivateOverrideBone__6CActorCFi(this, 0xA);
 }
 extern "C" void fn_802455A8(quaternion*, const matrix4&);
 static inline void BuildMatrix(const quaternion& Q, matrix4& M) {
@@ -10573,7 +10572,7 @@ void CPlayerObject::LedgeShimmyCommonAdvance(vector3& arg) {
         AddPhysics();
     m_physics->m_velocity = *pv;
 }
-extern "C" void fn_800D1EE8(void*, unsigned int);
+extern "C" void SetPublicSettings__6CActorFUi(void*, unsigned int);
 
 // 0x80188774 (156 bytes)
 void CPlayerObject::LedgeShimmyExit(CActor& actor) {
@@ -10581,7 +10580,7 @@ void CPlayerObject::LedgeShimmyExit(CActor& actor) {
 
     object->unknown2664 = 0;
     object->m_movingHand = 2;
-    fn_800D1EE8(object, object->m_settings | 0x1C);
+    SetPublicSettings__6CActorFUi(object, object->m_settings | 0x1C);
 
     CPlayerClimb* gauge = &object->m_climb;
     gauge->m_isClimbing = 0;
@@ -11487,14 +11486,14 @@ static inline const vector3* GetVelocity(const CPlayerObject* self) {
 void CPlayerObject::UpdateLeaning(float) {
     if (unknown14408 != 0) {
         if (unknown14404 != 0) {
-            fn_800D62F0(this, 1);
+            DeactivateOverrideBone__6CActorCFi(this, 1);
         } else {
-            fn_800D6328(this, 1);
+            ActivateOverrideBone__6CActorCFi(this, 1);
         }
-        fn_800D6328(this, 0);
+        ActivateOverrideBone__6CActorCFi(this, 0);
     } else {
-        fn_800D62F0(this, 1);
-        fn_800D62F0(this, 0);
+        DeactivateOverrideBone__6CActorCFi(this, 1);
+        DeactivateOverrideBone__6CActorCFi(this, 0);
     }
 
     const float limit = 20.0f;
@@ -11982,7 +11981,7 @@ extern "C" inline void fn_8019331C(CPlayerObject* self, const char* name, int wa
     bool isJinx = x_strstr__FPCcT0(upper, jinx) != 0;
     if (isJinx) {
         if (self->unknown3248 != 0) {
-            self->fn_800D18A0(self->unknown3248);
+            self->SetGeometry(self->unknown3248);
             self->unknown3248 = 0;
             return;
         }
@@ -13188,7 +13187,7 @@ inline void CPlayerObject::OnFireSetup(CActor& actor) {
     float *result = fn_8022DBB4(&frame_arg0, &frame_arg1);
     float value = *result;
 
-    object->fn_800D231C()->m_hitStunLeft = value;
+    object->AddHealthInfoIntermediate()->m_hitStunLeft = value;
 
     object->m_fireCount = 1;
     reinterpret_cast<int&>(object->m_pole) = 0;
@@ -14176,7 +14175,7 @@ inline int CPlayerObject::ActorProximityAllowsActivation(const CActor& actor) co
     d->y -= base->y;
     d->z -= base->z;
     if (x_sqrt__Ff(d->x * d->x + d->y * d->y + d->z * d->z) < lbl_802A7B10)
-        if (fn_800D5650(actor) < lbl_802A7B14) return 1;
+        if (YawTo(actor) < lbl_802A7B14) return 1;
     return 0;
 }
 
@@ -15018,7 +15017,7 @@ inline void CPlayerObject::LedgeShimmyLeftSetup(CActor& actor) {
     sub->m_handPositionSlot = sub->GetClimbHandPosSlotFromMode(static_cast<eMascotAIMode>(0x2C));
     x_memset__FPvii(self->unknown2472, 0, 0xC);
     unsigned int flags = self->m_settings;
-    fn_800D1EE8(self, flags & ~0x1C);
+    SetPublicSettings__6CActorFUi(self, flags & ~0x1C);
     sub->m_isClimbing = 1;
 }
 
@@ -15030,7 +15029,7 @@ inline void CPlayerObject::LedgeShimmyRightSetup(CActor& actor) {
     sub->m_handPositionSlot = sub->GetClimbHandPosSlotFromMode(static_cast<eMascotAIMode>(0x2D));
     x_memset__FPvii(self->unknown2472, 0, 0xC);
     unsigned int flags = self->m_settings;
-    fn_800D1EE8(self, flags & ~0x1C);
+    SetPublicSettings__6CActorFUi(self, flags & ~0x1C);
     sub->m_isClimbing = 1;
 }
 
@@ -15038,7 +15037,7 @@ inline void CPlayerObject::LedgeShimmyRightSetup(CActor& actor) {
 inline void CPlayerObject::LedgeHangSetup(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     self->unknown14304[0] = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_SHIMMY;
-    fn_800D1EE8(self, self->m_settings & ~0x1CU);
+    SetPublicSettings__6CActorFUi(self, self->m_settings & ~0x1CU);
     self->m_climb.m_isClimbing = 1;
     self->PlayAnyModeAnimationFrom(0x32);
 }
@@ -15047,7 +15046,7 @@ inline void CPlayerObject::LedgeHangSetup(CActor& actor) {
 inline void CPlayerObject::LedgeHangExit(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     self->unknown14304[0] = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
-    fn_800D1EE8(self, self->m_settings | 0x1C);
+    SetPublicSettings__6CActorFUi(self, self->m_settings | 0x1C);
     self->m_climb.m_isClimbing = 0;
     self->m_collision.Get()->m_parts.m_first[2]->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS);
 }
@@ -15279,11 +15278,11 @@ inline void CPlayerObject::SlopeSlideExit(CActor& actor) {
 // 0x801993F8 (100 bytes)
 inline void CPlayerObject::UpdateFootTracking(float) {
     if (unknown14412 != 0) {
-        fn_800D6328(this, 0x33);
-        fn_800D6328(this, 0x2f);
+        ActivateOverrideBone__6CActorCFi(this, 0x33);
+        ActivateOverrideBone__6CActorCFi(this, 0x2f);
     } else {
-        fn_800D62F0(this, 0x33);
-        fn_800D62F0(this, 0x2f);
+        DeactivateOverrideBone__6CActorCFi(this, 0x33);
+        DeactivateOverrideBone__6CActorCFi(this, 0x2f);
     }
 }
 extern "C" const float lbl_8027CFAC;

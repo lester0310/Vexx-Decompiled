@@ -60,7 +60,7 @@ void SetCollides__6CActorFi(CActor*, int);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3*);
 void SetHideTime__6CActorFf(CActor*, float seconds); // hides the actor
 void SetTimer__6CActorFf(CActor*, float seconds); // CActor::SetTimer
-void fn_800D3EC8(CActor*, CActor*, int, void*, void*);
+void SendMessageTo__6CActorFP6CActoriPCvPCv(CActor*, CActor*, int, void*, void*);
 void SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii(CActor*, int, int, int, int, int, float, float);
 
 void* FindByNickName__15CLevelFragmentsFPCc(void* fragments, const char* name); // CLevelFragments::FindByNickName
@@ -707,7 +707,7 @@ extern "C" {
 // 0x8006BCC8 (100 bytes): CLinkEventToIntroduce::Apply
 void Apply__21CLinkEventToIntroduceCFP6CActorP6CActorP6CActor(const CLinkEvent*, CActor*, CActor* source, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D5C0, source->name);
-    fn_800D3EC8(source, target, 2, 0, 0);
+    SendMessageTo__6CActorFP6CActoriPCvPCv(source, target, 2, 0, 0);
 }
 }
 

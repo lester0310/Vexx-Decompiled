@@ -75,7 +75,7 @@ void CFlemblossom2::Update(float time) {
     if (fn_801CD7E8()) {
         float x = Player(this)->m_position.x;
         float z = Player(this)->m_position.z;
-        if (Absolute(x_MinAngleDiff__Fff(fn_800D56A0(x, z), m_startAngles.y)) < m_maximumAngle) {
+        if (Absolute(x_MinAngleDiff__Fff(WorldYawTo(x, z), m_startAngles.y)) < m_maximumAngle) {
             TurnTowardsTarget(time);
             m_canAttackNow = TargetIsWithinAttackRange(1.0f);
         } else {

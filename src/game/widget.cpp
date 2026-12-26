@@ -322,7 +322,7 @@ extern "C" {
 void __dt__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__Fv(void*, int);
 int push_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCP17CTextSubstitution(void*, Substitution* const*);
 void pop_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__Fv(SubstitutionList*);
-void fn_800D6450(Widget*, int);
+void SetRenderOrder__6CActorFSc(Widget*, int);
 void End__6CActorFv(Widget*);
 void ChangeFocus__7CWidgetFP7CWidget(Widget*, Widget*);
 Widget* FindFocusAfter__7CWidgetFP7CWidgeti(Widget*, Widget*, int);
@@ -1349,7 +1349,7 @@ inline int HandleLosingFocus__7CWidgetFv() { return 0; }
 // 0x800F353C CWidget::Setup
 inline void Setup__7CWidgetFv(Widget* self) {
     Setup__6CActorFv((Actor*)self);
-    fn_800D6450(self, 114);
+    SetRenderOrder__6CActorFSc(self, 114);
     self->options |= 0x2000;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType((Actor*)self, 0x80000);
     self->state |= 0x100000;

@@ -272,7 +272,7 @@ CActor* __ct__6CActorFPCcPCcPCc_800BA2D4(CActor*, const char*, const char*, cons
 void __dt__6CActorFv(CActor*, int);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
-void fn_800D6450(CActor*, int);
+void SetRenderOrder__6CActorFSc(CActor*, int);
 void Render__6CActorFv(CActor*);
 void SetGlobalRenderFlags__5CGameFUi(CGame*, unsigned int);
 void Initialize__9CBackdropFv(CActor*);
@@ -297,7 +297,7 @@ void __dt__9CBackdropFv(CActor* self, int flags) {
 
 // 0x80208A94: Initialize
 void Initialize__9CBackdropFv(CActor* self) {
-    fn_800D6450(self, -100);
+    SetRenderOrder__6CActorFSc(self, -100);
     self->renderFlags |= 0x2000;
 }
 }
@@ -429,7 +429,7 @@ CHUD* __ct__4CHUDFPC7CCamera(CHUD* self, CCamera* camera) {
     __ct__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FRCQ25x_std27allocator_P13CScreenSprite_(self->Sprites(), x_std::allocator());
     fn_80208EF4(self);
     self->camera = camera;
-    fn_800D6450(self, 113);
+    SetRenderOrder__6CActorFSc(self, 113);
     return self;
 }
 

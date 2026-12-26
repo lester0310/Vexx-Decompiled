@@ -83,7 +83,7 @@ void CFlopper::AdvanceAttackMode(float) {
                 SetMode(20);
             } else if (squared < close) {
                 static float slow = Square(0.1f);
-                if (Velocity(player).LengthSquared() < slow && Absolute(fn_800D5650(*Player(this))) > 1.0471976f) {
+                if (Velocity(player).LengthSquared() < slow && Absolute(YawTo(*Player(this))) > 1.0471976f) {
                     SetMode(2);
                     m_ignorePlayerTimeLeft = 0.5f;
                     m_enemy.fn_801D3518(Player(this));

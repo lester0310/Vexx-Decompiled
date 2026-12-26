@@ -249,12 +249,12 @@ extern "C" {
 void* __nw__19CGameClassAllocatorUi(unsigned);
 void __dl__19CGameClassAllocatorPv(void*);
 void AddPhysics__6CActorFv(CActor*);
-void AddSpecialties__6CActor(CActor*);
-void AddAssociates__6CActor(CActor*);
+void AddSpecialties__6CActorFv(CActor*);
+void AddAssociates__6CActorFv(CActor*);
 void SetGridPlacements__6CActorFv(CActor*);
 void RefreshWorldSphere__6CActorFv(CActor*);
 const matrix4* Refresh__6CActorCFv(const CActor*);
-int fn_800D2358(const CActor*, unsigned);
+int HasPublicSettings__6CActorCFUi(const CActor*, unsigned);
 extern const vector3 m_ZeroVector__6CActor;
 }
 
@@ -750,7 +750,7 @@ struct CActor : CActorData {
     bool HasCollision() const { return collision != 0; }
     bool IsCollidable() const { return HasFlags(128) && active && HasCollision(); }
     bool IsRendered() const { return HasFlags(64) && active; }
-    bool IsLive() const { return !fn_800D2358(this, 0x4000) && active; }
+    bool IsLive() const { return !HasPublicSettings__6CActorCFUi(this, 0x4000) && active; }
     bool HasTimers() const { return timers != 0; }
     bool HasNoTimers() const { return timers == 0; }
     bool IsHeld() const { return HasTimers() && timers->hold != 0.0f; }
@@ -800,12 +800,12 @@ struct CActor : CActorData {
     }
     vector3& EditVelocity() { return Physics()->velocity; }
     CActorAssociates* Associates() {
-        if (!associates) AddAssociates__6CActor(this);
+        if (!associates) AddAssociates__6CActorFv(this);
         return associates;
     }
     bool HasNoSpecialties() const { return specialties == 0; }
     CActorSpecialties* Specialties() {
-        if (HasNoSpecialties()) AddSpecialties__6CActor(this);
+        if (HasNoSpecialties()) AddSpecialties__6CActorFv(this);
         return specialties;
     }
     CDamageBehaviour* DamageBehaviour() const { 

@@ -1487,7 +1487,7 @@ void SetApexRadius__21CTerrainAvoidanceConeFf(CTerrainAvoidanceCone*, float);   
 int GetAverageBasePoint__21CTerrainAvoidanceConeFR7vector3(CTerrainAvoidanceCone*, vector3&);  // GetAverageBasePoint
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
 vector3 ZAxisInWorld__6CActorCFv(const CActor*);
-const vector3& fn_800D22FC(const CActor*);
+const vector3& CurrentVelocity__6CActorCFv(const CActor*);
 vector3 SourcePosition__10CCollisionCFv(const CCollision*);
 vector3 RotateAboutPosition__15CCameraBehaviorCFRC7vector3RC7vector3RCf(const CActor*, const vector3& position, const vector3& pivot, const float& angle);  // RotateAboutPosition
 float LineValueAtGivenX__Ffffff(float x0, float y0, float x1, float y1, float x);     // LineValueAtGivenX
@@ -1504,7 +1504,7 @@ vector3 GetTAConeApex__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* 
             CCollision collision;
             const CActor* focus;
             vector3 move = ForwardInWorld__6CActorCFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor) *
-                -(focus = GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor, fn_800D22FC(focus).Dot(ZAxisInWorld__6CActorCFv(focus)));
+                -(focus = GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor, CurrentVelocity__6CActorCFv(focus).Dot(ZAxisInWorld__6CActorCFv(focus)));
             if (move.LengthSquared() > 0.001f &&
                 FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
                     self->level, collision, 0, kCollisionAvoidanceTypes, from, move, 0.0f))
@@ -1748,7 +1748,7 @@ extern "C" {
 extern float fMAX_OCCLUSION_TIME_ALLOWED;                          // time that the view may stay blocked
 vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior*);    // NewBruteForceOcclusionResolution
 vector3 CalculateDesiredPositionVectorRelativeToFocusActor__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior*);
-float fn_800D55A0(const CActor*, const vector3& point);
+float YawTo__6CActorCFRC7vector3(const CActor*, const vector3& point);
 void Move__6CActorFR18CCollisionSubspace(CActor*, CCollisionSubspace&);
 
 // 0x802111F4: DoNextPosition
@@ -1797,7 +1797,7 @@ void DoNextPosition__25CFreeFollowCameraBehaviorFf(CFreeFollowCameraBehavior* se
             direction.Normalize();
             float amount = Greater(0.0f, direction.Dot(heading));
             const CActor* focus = GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor;
-            float side = fn_800D55A0(focus, FocusActorPosition__18CThirdPersonCameraCFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self)) + direction) > 0.0f ? -1.0f : 1.0f;
+            float side = YawTo__6CActorCFRC7vector3(focus, FocusActorPosition__18CThirdPersonCameraCFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self)) + direction) > 0.0f ? -1.0f : 1.0f;
             vector3 across = direction.Cross(vector3(0.0f, 1.0f, 0.0f));
             wanted += across * push * amount * side;
         }

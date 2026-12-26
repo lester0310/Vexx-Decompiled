@@ -448,7 +448,7 @@ void CVexxYabuCinemaAI::Update(float time) {
     SetPosition(Position(player));
     CBaseVexxAI::Update(time);
     if (m_timeLimit >= 0.0f && (m_time += time) > m_timeLimit) {
-        Angles(player).y += player->fn_800D55A0(m_lookAt);
+        Angles(player).y += player->YawTo(m_lookAt);
         player->SetPosition(vector3(0.0f, Position(player).y, 0.0f));
         SetMode(0);
         SetMode(1);
@@ -459,7 +459,7 @@ void CVexxYabuCinemaAI::Update(float time) {
         if (m_arrivedTime > 18.5f) {
             fn_801936B4(player, 0);
             player->SetPosition(vector3(0.0f, Position(player).y, 0.0f));
-            Angles(player).y += player->fn_800D55A0(m_lookAt);
+            Angles(player).y += player->YawTo(m_lookAt);
             End();
         }
     } else if (!HasAnySteps(m_steps) && !IsDead(player) && ModeOf(player) != 30) {
@@ -471,7 +471,7 @@ void CVexxYabuCinemaAI::Update(float time) {
                 m_arrivedTime = 0.0f;
                 m_speed = 0.0f;
                 SetFlat(m_direction, m_lookAt, Position(m_body));
-                Angles(player).y += player->fn_800D55A0(m_lookAt);
+                Angles(player).y += player->YawTo(m_lookAt);
                 SetMode(0);
                 SetMode(1);
             } else {

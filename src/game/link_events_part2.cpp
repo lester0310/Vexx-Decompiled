@@ -96,7 +96,7 @@ void GetActors__Q214CTurnBehaviour9CTurnInfoCFRP6CActorRP6CActorP6CActorP6CActor
 void Turn__Q214CTurnBehaviour9CTurnInfoCFR6CActorPC6CActor(const CTurnInfo* turn, CActor* actor, CActor* towards);
 CBehaviour* __ct__14CTurnBehaviourFRCQ214CTurnBehaviour9CTurnInfoP6CActorP6CActor(void* memory, const CTurnInfo* turn, CActor* actor, CActor* towards);
 void AddBehaviour__6CActorFP10CBehaviouri(CActor* actor, CBehaviour* behaviour, int option);
-void fn_800D1EE8(CActor* actor, unsigned int settings);
+void SetPublicSettings__6CActorFUi(CActor* actor, unsigned int settings);
 int MaterialIndex__6CActorCFPCc(CActor* actor, const char* materialName);
 void SetMaterialVisibility__6CActorFif(CActor* actor, int material, float visibility);
 void SetMaterialPlayAndHoldAtFrame__6CActorFii(CActor* actor, int material, int frame);
@@ -1363,7 +1363,7 @@ void CPublicSettingsLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
         settings |= on;
     if (off)
         settings &= ~off;
-    fn_800D1EE8(target, settings);
+    SetPublicSettings__6CActorFUi(target, settings);
 }
 
 extern "C" {

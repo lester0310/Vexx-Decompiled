@@ -62,7 +62,7 @@ void ClearAllInputButtonsCanRespond__16CVexxTextMessageFv(void* self);
 void link__t8safe_ptr1Z6CActorP6CActor(void* ptr, CActor* actor);
 int AssignAndFormatText__16CVexxTextMessageFPCc(void* self, const char* text);
 void* __nwa__FUiPCci(unsigned int size);
-void fn_800D6450(void* self, int val);
+void SetRenderOrder__6CActorFSc(void* self, int val);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* self, int type);
 
 void* __ct__16CVexxTextMessageFPCc5colorP6CActoriiifPC5color(
@@ -129,7 +129,7 @@ void* __ct__16CVexxTextMessageFPCc5colorP6CActoriiifPC5color(
     self->f2AC = 0;
     self->f2DC = 0;
 
-    fn_800D6450(self, 0x73);
+    SetRenderOrder__6CActorFSc(self, 0x73);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
     self->f44 |= 0x2000U;
     return self;

@@ -99,9 +99,9 @@ void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3& velocity, co
 int fn_80198354(const CActor* player);                // is its mode one of 38 to 40?
 void fn_8019BE10(CActor* player, CActor* target);     // the player runs to the actor
 void fn_8019BF50(CActor* player, CActor* target);
-void fn_800D62B8(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
-void fn_800D6328(CActor*, int bone);  // stops the function of the bone. INFERRED
-void fn_800D62F0(CActor*, int bone);  // starts it. INFERRED
+void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
+void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // stops the function of the bone. INFERRED
+void DeactivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts it. INFERRED
 void fn_802256C0(CActor**);           // the next actor of the level
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
 matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("fn_80244798");
@@ -908,15 +908,15 @@ void CMonsterYabu::Setup() {
 // 0x801B8BB4
 void CMonsterYabu::Update(float time) {
     if (m_AllCreaturesAreBrainDead__9CCreature) {
-        fn_800D6328(this, 6);
+        ActivateOverrideBone__6CActorCFi(this, 6);
         if (Mode(this) != 1) SetMode(1);
         CActor::Update(time);
         return;
     }
     if (ModeDetails(this) && KeepsHeadStill(ModeDetails(this)))
-        fn_800D6328(this, 6);
+        ActivateOverrideBone__6CActorCFi(this, 6);
     else
-        fn_800D62F0(this, 6);
+        DeactivateOverrideBone__6CActorCFi(this, 6);
     if (IsDead(Player(this))) {
         if (Mode(this) != 32 && Mode(this) != 8 && Mode(this) != 13) {
             if (Mode(this) == 4 || Mode(this) == 7 || m_animationHasEnded) SetMode(13);
@@ -1613,7 +1613,7 @@ void CNormalYabu2::EnterReappearMode() {
         SetPosition(position);
         m_pillarPoint->SetPosition(position);
     }
-    ChangeAngles(this).y += fn_800D5650(*m_pCitadelRegion());
+    ChangeAngles(this).y += YawTo(*m_pCitadelRegion());
     m_collidesWith |= 2;
     ResetTargets();
     SetRendered(1);
@@ -2453,7 +2453,7 @@ void CNormalYabu1::EnterReappearMode() {
     vector3 position = m_reappearPoint;
     position.y = m_startPosition.y;
     SetPosition(position);
-    ChangeAngles(this).y += fn_800D5650(*m_pCitadelRegion());
+    ChangeAngles(this).y += YawTo(*m_pCitadelRegion());
     m_turnTarget.fn_801D3518(0);
 }
 
@@ -2798,7 +2798,7 @@ int CMonsterYabu::ParseProperty(CTextFileParser& parser) {
 // 0x801BF64C (92 bytes)
 void CMonsterYabu::HandleAllResourcesLoaded(CGeometry* geometry) {
     CCreature::HandleAllResourcesLoaded(geometry);
-    fn_800D62B8(this, 6, HeadTrackCallBack, this, 0);
+    InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 6, HeadTrackCallBack, this, 0);
     m_mouth = FindHotPointIndex__14CActorTypeInfoCFPCc(m_typeInfo, INHALE);
 }
 

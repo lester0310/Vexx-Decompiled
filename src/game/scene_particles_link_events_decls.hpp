@@ -126,7 +126,7 @@ extern const float lbl_802606B0;
 extern char* g_pStreamingVideoManager;
 extern const char lbl_8025C738[];
 extern const char lbl_802A9BD8[];
-void fn_800D3EC8(CActor*, CActor*, int, void*, void*);
+void SendMessageTo__6CActorFP6CActoriPCvPCv(CActor*, CActor*, int, void*, void*);
 void SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii(CActor*, int, int, int, int, int, float, float);
 int x_strnicmp__FPCcT0i(const char*, const char*, int);
 void fn_8006BA98(char*);

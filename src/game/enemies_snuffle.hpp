@@ -305,14 +305,14 @@ void AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(Level*, Task*, int, Actor
 void Begin__6CActorFv(ActorBase*);
 void UseStep__6CActorFi(ActorBase*, int);
 void Render__6CActorFv(ActorBase*);
-Tuning* fn_800D231C(ActorBase*);
+Tuning* AddHealthInfoIntermediate__6CActorFv(ActorBase*);
 int SetMode__6CActorFi(ActorBase*, int);
 void* ModeInfo__6CActorCFi(ActorBase*, int mode);
 int PlayAnyModeAnimationFrom__6CActorFi(ActorBase*, int);
 float AnimationMultiplier__6CActorCFv(const ActorBase*);
-void fn_800D6C58(ActorBase*, float);
-void fn_800D6D0C(ActorBase*, float);
-void fn_800D6DC0(ActorBase*, float);
+void SetNormalDrawDistance__6CActorFf(ActorBase*, float);
+void SetMaxDrawDistance__6CActorFf(ActorBase*, float);
+void SetUpdateDistance__6CActorFf(ActorBase*, float);
 int FindValue__20CActorInstanceValuesCFRC6CActor(void*, ActorBase*);
 int fn_801555B4(JinxedGame*);
 int fn_801983CC(ActorBase*);

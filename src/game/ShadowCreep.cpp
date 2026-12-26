@@ -178,7 +178,7 @@ extern "C" const CProperty MemberProperties__12CShadowCreep[] = {
 
 // 0x801DACB4 (284 bytes)
 int CShadowCreep::DoRecover() {
-    if (Absolute(fn_800D5650(*Player(this))) > 2.0943952f) {
+    if (Absolute(YawTo(*Player(this))) > 2.0943952f) {
         return EnterMode(this, 12);
     } else {
         static float nearest = Square(3.0f);

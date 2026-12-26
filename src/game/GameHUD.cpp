@@ -179,7 +179,7 @@ inline void CGameHUD::DismissCounters(int isNow) {
 }
 
 inline void CHudProxy::Setup() {
-    fn_800D6450(113);
+    SetRenderOrder(113);
     CActor::Setup();
 }
 

@@ -28,7 +28,7 @@ public:
 
 // 0x8015EE80 (56 bytes)
 void CScreenSlash::Setup() {
-    fn_800D6450(113);
+    SetRenderOrder(113);
     CActor::Setup();
 }
 

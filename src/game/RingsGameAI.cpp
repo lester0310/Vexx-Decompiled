@@ -35,10 +35,10 @@ CState* CChaseState::fn_801F08D8(float, CRingsGameAI* ai) {
         if (target && IsTarget(target)) {
             float distance = FlatDistanceSquared(body, target);
             if (Square(3.5f) < distance && distance < Square(5.0f)) {
-                if (Absolute(body->fn_800D5650(*target)) < 0.20943952f) {
+                if (Absolute(body->YawTo(*target)) < 0.20943952f) {
                     CActor* rival = game->m_hole;
                     if (rival) {
-                        float angle = Absolute(body->fn_800D5650(*rival));
+                        float angle = Absolute(body->YawTo(*rival));
                         if (angle > 1.527163f && angle < 1.6144296f) {
                             ai->MoveTo(target->m_position);
                             ai->m_speed = lbl_8027D4E4;

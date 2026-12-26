@@ -67,7 +67,7 @@ extern UpdateState lbl_8030A014;
 void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(void* grid, CActorArray&, const vector3&, int);
 void FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
 void SetGlobalRenderFlags__5CGameFUi(CGame*, int);  // CGame::SetGlobalRenderFlags
-int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(const CActor*, const vector3&);
+int IsFacing2D__6CActorCFRC7vector3(const CActor*, const vector3&);
 void fn_80013D7C(int count, const vector3*, const CVertexColor* colors, const vector2*, const vector3*);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern CGame* _g_Game;
@@ -1045,7 +1045,7 @@ void Render__6CActorFv(CActor* self) {
     if (hasAlpha) game->SetAlpha(oldAlpha);
     if (self->HasShadow() && self->HasSettings(16) && !self->HasFlags(0x10000) && self->HasFlags(0x200000) && Rendering__13DebugSettings.shadows) {
         int drawn = 0;
-        if (distance <= _g_Game->drawing->shadowDistance && ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(camera, self->position)) {
+        if (distance <= _g_Game->drawing->shadowDistance && IsFacing2D__6CActorCFRC7vector3(camera, self->position)) {
             RenderShadow__6CActorFf(self, distance);
             drawn = 1;
         }

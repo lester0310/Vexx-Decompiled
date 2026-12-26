@@ -5070,7 +5070,7 @@
   ],
   [
    "CActor_SetDefaultHistory",
-   "CActor::SetDefaultHistory"
+   "SetDefaultHistory__6CActorFUi"
   ],
   [
    "CGame_PopLevel",
@@ -5110,7 +5110,7 @@
   ],
   [
    "CActor_IdText",
-   "CActor::IdText"
+   "IdText__6CActorCFv"
   ],
   [
    "CParticle_AddVelocity",
@@ -7474,14 +7474,6 @@
    "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
   ],
   [
-   "fn_800D22FC__C6CActor",
-   "fn_800D22FC"
-  ],
-  [
-   "fn_800D6450__6CActori",
-   "fn_800D6450"
-  ],
-  [
    "fn_801E4518__C10CGenerator",
    "fn_801E4518"
   ],
@@ -7548,6 +7540,14 @@
   [
    "fn_801E4AC4__10CGeneratorR15CTextFileParser",
    "fn_801E4AC4"
+  ],
+  [
+   "CurrentVelocity__C6CActor",
+   "CurrentVelocity__6CActorCFv"
+  ],
+  [
+   "SetRenderOrder__6CActorSc",
+   "SetRenderOrder__6CActorFSc"
   ]
  ],
  "fn_801a1028.o": [
@@ -8110,7 +8110,7 @@
   ],
   [
    "setAnimationMultiplier",
-   "CActor::SetAnimationMultiplier"
+   "SetAnimationMultiplier__6CActorFfi"
   ],
   [
    "CreatureAnimationOverlays__22_unnamed_Creature_cpp_",
@@ -8389,7 +8389,7 @@
   ],
   [
    "CActor__SetDefaultHistory",
-   "CActor::SetDefaultHistory"
+   "SetDefaultHistory__6CActorFUi"
   ],
   [
    "CLevelEntryTask__Execute",
@@ -8461,7 +8461,7 @@
   ],
   [
    "CActor__RemoveUpdateGridPlacement",
-   "CActor::RemoveUpdateGridPlacement"
+   "RemoveUpdateGridPlacement__6CActorFv"
   ],
   [
    "_._11CWorldActor",
@@ -10280,7 +10280,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -10734,7 +10734,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -11278,7 +11278,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -11813,7 +11813,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -15323,10 +15323,6 @@
    "CBasePath::GetPoint"
   ],
   [
-   "SetRotation__6CActorFRC10quaternion",
-   "CActor::SetRotation"
-  ],
-  [
    "_vt.13CPathFollower",
    "__vt__13CPathFollower"
   ],
@@ -15527,10 +15523,6 @@
  ],
  "machine_connection.o": [
   [
-   "SetRotation__6CActorFRC10quaternion",
-   "CActor::SetRotation"
-  ],
-  [
    "__builtin_new",
    "__nw__FUi"
   ],
@@ -15608,7 +15600,7 @@
   ],
   [
    "SetAnimationMultiplier__6CActorfi",
-   "CActor::SetAnimationMultiplier"
+   "SetAnimationMultiplier__6CActorFfi"
   ],
   [
    "ChannelValue__19CMachinePartFormulaRC6CActorQ219CMachinePartFormula17OutputChannelType",
@@ -17790,12 +17782,12 @@
    "Update__6CActorFf"
   ],
   [
-   "fn_800D6C58__6CActorf",
-   "fn_800D6C58"
-  ],
-  [
    "fn_801E427C__18CCreatureRespawnerf",
    "fn_801E427C"
+  ],
+  [
+   "SetNormalDrawDistance__6CActorf",
+   "SetNormalDrawDistance__6CActorFf"
   ]
  ],
  "enemies_projectile_throw.o": [
@@ -17867,7 +17859,7 @@
   ],
   [
    "sym_CActor_SetAnimationMultiplier",
-   "CActor::SetAnimationMultiplier"
+   "SetAnimationMultiplier__6CActorFfi"
   ],
   [
    "sym_CGeneralAi_CTarget_operator",
@@ -17883,7 +17875,7 @@
   ],
   [
    "actorIdText",
-   "CActor::IdText"
+   "IdText__6CActorCFv"
   ],
   [
    "sym_CCreature_SetMode",
@@ -18561,7 +18553,7 @@
   ],
   [
    "CActor_IdText",
-   "CActor::IdText"
+   "IdText__6CActorCFv"
   ]
  ],
  "link_events_front.o": [
@@ -18599,7 +18591,7 @@
   ],
   [
    "CActor_IdText",
-   "CActor::IdText"
+   "IdText__6CActorCFv"
   ]
  ],
  "link_event.o": [
@@ -21554,16 +21546,16 @@
    "__nw__FUi"
   ],
   [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
-  ],
-  [
    "fn_801CD7E8__9CCreature",
    "fn_801CD7E8"
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
   ]
  ],
  "third_person_camera.o": [
@@ -22495,7 +22487,7 @@
  "Hulk.o": [
   [
    "sym_CActor_SetAnimationMultiplier",
-   "CActor::SetAnimationMultiplier"
+   "SetAnimationMultiplier__6CActorFfi"
   ],
   [
    "AdvanceApproachMode__5CHulkf",
@@ -22866,16 +22858,16 @@
    "__nw__FUi"
   ],
   [
-   "fn_800D55A0__C6CActorRC7vector3",
-   "fn_800D55A0"
-  ],
-  [
    "fn_801CD7E8__9CCreature",
    "fn_801CD7E8"
   ],
   [
    "_vt.8CSnuffle",
    "__vt__8CSnuffle"
+  ],
+  [
+   "YawTo__C6CActorRC7vector3",
+   "YawTo__6CActorCFRC7vector3"
   ]
  ],
  "TikTok.o": [
@@ -23254,10 +23246,6 @@
    "__nw__FUi"
   ],
   [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
-  ],
-  [
    "fn_801C7760__9CCreature",
    "fn_801C7760"
   ],
@@ -23268,6 +23256,10 @@
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
   ]
  ],
  "BoulderDasher.o": [
@@ -23798,16 +23790,16 @@
    "__nw__FUi"
   ],
   [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
-  ],
-  [
    "fn_801CD7E8__9CCreature",
    "fn_801CD7E8"
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
   ]
  ],
  "Flymbee.o": [
@@ -24238,12 +24230,12 @@
    "__nw__FUi"
   ],
   [
-   "fn_800D56A0__C6CActorff",
-   "fn_800D56A0"
-  ],
-  [
    "fn_801CD7E8__9CCreature",
    "fn_801CD7E8"
+  ],
+  [
+   "WorldYawTo__C6CActorff",
+   "WorldYawTo__6CActorCFff"
   ]
  ],
  "ShadowMinion.o": [
@@ -24998,10 +24990,6 @@
    "__nw__FUi"
   ],
   [
-   "fn_800D55A0__C6CActorRC7vector3",
-   "fn_800D55A0"
-  ],
-  [
    "fn_801CC9C4__C9CCreature",
    "fn_801CC9C4"
   ],
@@ -25012,6 +25000,10 @@
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "YawTo__C6CActorRC7vector3",
+   "YawTo__6CActorCFRC7vector3"
   ]
  ],
  "BlastBug.o": [
@@ -25025,7 +25017,7 @@
   ],
   [
    "sym_CActor_SetAnimationMultiplier",
-   "CActor::SetAnimationMultiplier"
+   "SetAnimationMultiplier__6CActorFfi"
   ],
   [
    "LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_",
@@ -25676,6 +25668,10 @@
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "SetGravityEffect__6CActorf",
+   "SetGravityEffect__6CActorFf"
   ]
  ],
  "Moddax.o": [
@@ -25870,12 +25866,12 @@
    "__nw__FUi"
   ],
   [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
-  ],
-  [
    "fn_801CD7E8__9CCreature",
    "fn_801CD7E8"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
   ]
  ],
  "GooBeast.o": [
@@ -26383,7 +26379,7 @@
   ],
   [
    "sym_CActor_SetAnimationMultiplier",
-   "CActor::SetAnimationMultiplier"
+   "SetAnimationMultiplier__6CActorFfi"
   ],
   [
    "HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_",
@@ -26758,16 +26754,16 @@
    "__nw__FUi"
   ],
   [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
-  ],
-  [
    "fn_801CD7E8__9CCreature",
    "fn_801CD7E8"
   ],
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
   ]
  ],
  "HobbleTrod.o": [
@@ -27910,6 +27906,10 @@
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "SetGravityEffect__6CActorf",
+   "SetGravityEffect__6CActorFf"
   ]
  ],
  "MotionBlurFullscreenEffectPS2.o": [
@@ -29284,7 +29284,7 @@
   ],
   [
    "CActor_IdText",
-   "CActor::IdText"
+   "IdText__6CActorCFv"
   ],
   [
    "CControllerLinkCause_ConditionIsTrue",
@@ -29429,10 +29429,6 @@
   [
    "Player__C6CLeveli",
    "Player__6CLevelCFi"
-  ],
-  [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
   ],
   [
    "_._Q28MiniGame16CMiniGameReferee",
@@ -29760,7 +29756,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -29909,6 +29905,10 @@
   [
    "fn_8019ECF0__Q28MiniGame16CMiniGameRefereeP6CActor",
    "fn_8019ECF0"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
   ]
  ],
  "Referee.o": [
@@ -30133,10 +30133,6 @@
    "JoystickIsActive__6CActorCFv"
   ],
   [
-   "fn_800D231C__6CActor",
-   "fn_800D231C"
-  ],
-  [
    "Update__13CStateMachinef",
    "Update__13CStateMachineFf"
   ],
@@ -30247,10 +30243,6 @@
   [
    "BuildAngles__15CSchizoRotationRC10quaternion",
    "BuildAngles__15CSchizoRotationFRC10quaternion"
-  ],
-  [
-   "fn_800D55A0__C6CActorRC7vector3",
-   "fn_800D55A0"
   ],
   [
    "_._11CCameraView",
@@ -30514,7 +30506,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -30627,6 +30619,14 @@
   [
    "dynamic_cast_info__C6CActor",
    "dynamic_cast_info__6CActorCFv"
+  ],
+  [
+   "AddHealthInfoIntermediate__6CActor",
+   "AddHealthInfoIntermediate__6CActorFv"
+  ],
+  [
+   "YawTo__C6CActorRC7vector3",
+   "YawTo__6CActorCFRC7vector3"
   ]
  ],
  "FallAwayGameReferee.o": [
@@ -31111,7 +31111,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -31280,10 +31280,6 @@
    "MoveTo__11CBaseVexxAIFRC7vector3"
   ],
   [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
-  ],
-  [
    "fn_8019A6A0__11CBaseVexxAIRC7vector3",
    "fn_8019A6A0"
   ],
@@ -31346,6 +31342,10 @@
   [
    "fn_801A0484__Q28MiniGame17CRingsGameRefereeP13CStateMachineP6CActor",
    "fn_801A0484"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
   ]
  ],
  "JinxedMiniGameAI.o": [
@@ -31705,7 +31705,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -31983,10 +31983,6 @@
   [
    "BuildAngles__15CSchizoRotationRC10quaternion",
    "BuildAngles__15CSchizoRotationFRC10quaternion"
-  ],
-  [
-   "fn_800D55A0__C6CActorRC7vector3",
-   "fn_800D55A0"
   ],
   [
    "Update__6CActorf",
@@ -32318,7 +32314,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -32439,6 +32435,10 @@
   [
    "__6CActor",
    "__ct__6CActorFv_800BA1C4"
+  ],
+  [
+   "YawTo__C6CActorRC7vector3",
+   "YawTo__6CActorCFRC7vector3"
   ]
  ],
  "LetterBoxBars.o": [
@@ -32841,7 +32841,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -32973,7 +32973,7 @@
   ],
   [
    "SetRotation__6CActorRC10quaternion",
-   "CActor::SetRotation"
+   "SetRotation__6CActorFRC10quaternion"
   ],
   [
    "SetRotations__6CActorRC7radian3",
@@ -32981,11 +32981,7 @@
   ],
   [
    "SetOrientation__6CActorRC7radian3",
-   "CActor::SetOrientation"
-  ],
-  [
-   "fn_800D6450__6CActori",
-   "fn_800D6450"
+   "SetOrientation__6CActorFRC7radian3"
   ],
   [
    "GetProperty__15CTextFileParserPvPC9CProperty",
@@ -32998,6 +32994,10 @@
   [
    "SetScale__6CActorfff",
    "SetScale__6CActorFfff"
+  ],
+  [
+   "SetRenderOrder__6CActorSc",
+   "SetRenderOrder__6CActorFSc"
   ]
  ],
  "PowerBar.o": [
@@ -33153,10 +33153,6 @@
   [
    "Setup__6CActor",
    "Setup__6CActorFv"
-  ],
-  [
-   "fn_800D6450__6CActori",
-   "fn_800D6450"
   ],
   [
    "_._6CActor",
@@ -33428,7 +33424,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -33537,6 +33533,10 @@
   [
    "__6CActorPCcN21",
    "__ct__6CActorFPCcPCcPCc_800BA2D4"
+  ],
+  [
+   "SetRenderOrder__6CActorSc",
+   "SetRenderOrder__6CActorFSc"
   ]
  ],
  "AccentLight.o": [
@@ -33871,7 +33871,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -34394,7 +34394,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -35073,7 +35073,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -35216,8 +35216,8 @@
    "__ct__6CActorFPCcPCcPCc_800BA2D4"
   ],
   [
-   "fn_800D00AC__C6CActori",
-   "fn_800D00AC"
+   "AnyModeAnimationFor__C6CActori",
+   "AnyModeAnimationFor__6CActorCFi"
   ]
  ],
  "GameHUD.o": [
@@ -35566,7 +35566,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -35681,10 +35681,6 @@
    "dynamic_cast_info__6CActorCFv"
   ],
   [
-   "fn_800D6450__6CActori",
-   "fn_800D6450"
-  ],
-  [
    "_._6CActor",
    "__dt__6CActorFv"
   ],
@@ -35787,6 +35783,10 @@
   [
    "__6CActorPCcN21",
    "__ct__6CActorFPCcPCcPCc_800BA2D4"
+  ],
+  [
+   "SetRenderOrder__6CActorSc",
+   "SetRenderOrder__6CActorFSc"
   ]
  ],
  "GameCauses.o": [
@@ -36241,7 +36241,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -38215,7 +38215,7 @@
   ],
   [
    "SetAnimationMultiplier__6CActorfi",
-   "CActor::SetAnimationMultiplier"
+   "SetAnimationMultiplier__6CActorFfi"
   ],
   [
    "SetCarriedActorPositionRotation__13CPlayerObject",
@@ -39012,34 +39012,6 @@
    "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
   ],
   [
-   "fn_800D18A0__6CActorP9CGeometry",
-   "fn_800D18A0"
-  ],
-  [
-   "fn_800D22F4__C6CActor",
-   "fn_800D22F4"
-  ],
-  [
-   "fn_800D231C__6CActor",
-   "fn_800D231C"
-  ],
-  [
-   "fn_800D2394__C6CActor",
-   "fn_800D2394"
-  ],
-  [
-   "fn_800D2A54__6CActorUi",
-   "fn_800D2A54"
-  ],
-  [
-   "fn_800D2B60__6CActorfff",
-   "fn_800D2B60"
-  ],
-  [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
-  ],
-  [
    "fn_80196814__13CPlayerObjectff",
    "fn_80196814"
   ],
@@ -39102,6 +39074,42 @@
   [
    "__17CVexxFireBallMode",
    "fn_8016673C"
+  ],
+  [
+   "AddFloatingPhysics__6CActor",
+   "AddFloatingPhysics__6CActorFv"
+  ],
+  [
+   "AddHealthInfoIntermediate__6CActor",
+   "AddHealthInfoIntermediate__6CActorFv"
+  ],
+  [
+   "GetChild__C6CActorUi",
+   "GetChild__6CActorCFUi"
+  ],
+  [
+   "GetPosition__C6CActor",
+   "GetPosition__6CActorCFv"
+  ],
+  [
+   "GetScale__C6CActor",
+   "GetScale__6CActorCFv"
+  ],
+  [
+   "SetGeometry__6CActorP9CGeometry",
+   "SetGeometry__6CActorFP9CGeometry"
+  ],
+  [
+   "SetGravityEffect__6CActorf",
+   "SetGravityEffect__6CActorFf"
+  ],
+  [
+   "SetPosition__6CActorfff",
+   "SetPosition__6CActorFfff"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
   ]
  ],
  "PlayerAttack.o": [
@@ -39258,10 +39266,6 @@
    "BuildAngles__15CSchizoRotationFRC10quaternion"
   ],
   [
-   "fn_800D55A0__C6CActorRC7vector3",
-   "fn_800D55A0"
-  ],
-  [
    "SpawnActor__6CLevelP6CActorT1",
    "SpawnActor__6CLevelFP6CActorP6CActor"
   ],
@@ -39382,16 +39386,20 @@
    "RightwardInWorld__6CActorCFv"
   ],
   [
-   "fn_800D574C__C6CActorRC6CActor",
-   "fn_800D574C"
-  ],
-  [
    "ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_",
    "ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@"
   ],
   [
    "ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
    "ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
+  ],
+  [
+   "PitchTo__C6CActorRC6CActor",
+   "PitchTo__6CActorCFRC6CActor"
+  ],
+  [
+   "YawTo__C6CActorRC7vector3",
+   "YawTo__6CActorCFRC7vector3"
   ]
  ],
  "CountdownDisplay.o": [
@@ -39762,7 +39770,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PickUp__6CActorR6CActor",
@@ -39873,10 +39881,6 @@
    "dynamic_cast_info__6CActorCFv"
   ],
   [
-   "fn_800D6450__6CActori",
-   "fn_800D6450"
-  ],
-  [
    "AddPublicSetting__6CActorQ26CActor17PublicSettingType",
    "AddPublicSetting__6CActorFQ26CActor17PublicSettingType"
   ],
@@ -39911,6 +39915,10 @@
   [
    "__6CActor",
    "__ct__6CActorFv_800BA1C4"
+  ],
+  [
+   "SetRenderOrder__6CActorSc",
+   "SetRenderOrder__6CActorFSc"
   ]
  ],
  "PlayerClimb.o": [
@@ -41698,7 +41706,7 @@
   ],
   [
    "SetAnimationMultiplier__6CActorfi",
-   "CActor::SetAnimationMultiplier"
+   "SetAnimationMultiplier__6CActorFfi"
   ],
   [
    "SetPosition__6CActorRC7vector3",
@@ -41829,10 +41837,6 @@
    "__nw__FUi"
   ],
   [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
-  ],
-  [
    "fn_801CC9C4__C9CCreature",
    "fn_801CC9C4"
   ],
@@ -41887,6 +41891,10 @@
   [
    "_Q26Bosses9CBaseYabu.m_pCitadelRegion",
    "m_pCitadelRegion__Q26Bosses9CBaseYabu"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
   ]
  ],
  "Morph.o": [
@@ -43392,22 +43400,6 @@
    "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
   ],
   [
-   "fn_800D231C__6CActor",
-   "fn_800D231C"
-  ],
-  [
-   "fn_800D2358__C6CActori",
-   "fn_800D2358"
-  ],
-  [
-   "fn_800D2394__C6CActor",
-   "fn_800D2394"
-  ],
-  [
-   "fn_800D239C__C6CActor",
-   "fn_800D239C"
-  ],
-  [
    "CameraTrackingPosition__6CActor",
    "CameraTrackingPosition__6CActorFv"
   ],
@@ -43509,7 +43501,7 @@
   ],
   [
    "SetDefaultHistory__6CActorUi",
-   "CActor::SetDefaultHistory"
+   "SetDefaultHistory__6CActorFUi"
   ],
   [
    "SetGridPlacements__6CActor",
@@ -43518,14 +43510,6 @@
   [
    "UnloadGeometry__6CActor",
    "UnloadGeometry__6CActorFv"
-  ],
-  [
-   "fn_800D18A0__6CActorP9CGeometry",
-   "fn_800D18A0"
-  ],
-  [
-   "fn_800D6524__6CActor",
-   "fn_800D6524"
   ],
   [
    "__6CActorPCcN21",
@@ -43580,14 +43564,6 @@
    "SpawnActor__6CLevelFP6CActorP6CActor"
   ],
   [
-   "fn_800D29F4__6CActorP6CActor",
-   "fn_800D29F4"
-  ],
-  [
-   "fn_800D2A54__6CActorUi",
-   "fn_800D2A54"
-  ],
-  [
    "BuildAngles__15CSchizoRotationRC10quaternion",
    "BuildAngles__15CSchizoRotationFRC10quaternion"
   ],
@@ -43605,7 +43581,7 @@
   ],
   [
    "SetOrientation__6CActorRC7radian3",
-   "CActor::SetOrientation"
+   "SetOrientation__6CActorFRC7radian3"
   ],
   [
    "SetPosition__6CActorRC7vector3",
@@ -43613,7 +43589,7 @@
   ],
   [
    "SetRotation__6CActorRC10quaternion",
-   "CActor::SetRotation"
+   "SetRotation__6CActorFRC10quaternion"
   ],
   [
    "SetRotations__6CActorRC7radian3",
@@ -43630,14 +43606,6 @@
   [
    "SetScale__6CActorfff",
    "SetScale__6CActorFfff"
-  ],
-  [
-   "fn_800D2B60__6CActorfff",
-   "fn_800D2B60"
-  ],
-  [
-   "fn_800D2BEC__C6CActor",
-   "fn_800D2BEC"
   ],
   [
    "AddSpherePart__18CCollisionGeometryf",
@@ -43753,7 +43721,7 @@
   ],
   [
    "UpdateTimeEvents__6CActorR6CActorf",
-   "CActor::UpdateTimeEvents"
+   "UpdateTimeEvents__6CActorFR6CActorf"
   ],
   [
    "Update__11CBehavioursf",
@@ -43972,10 +43940,6 @@
    "__ct__7CSoundsFv"
   ],
   [
-   "fn_800D41E4__6CActor",
-   "fn_800D41E4"
-  ],
-  [
    "HasAnyModeFlags__C6CActori",
    "HasAnyModeFlags__6CActorCFi"
   ],
@@ -44022,10 +43986,6 @@
   [
    "SetMode__6CActori",
    "SetMode__6CActorFi"
-  ],
-  [
-   "fn_800D19F8__6CActor",
-   "fn_800D19F8"
   ],
   [
    "addBehaviour",
@@ -44193,7 +44153,7 @@
   ],
   [
    "RemoveUpdateGridPlacement__6CActor",
-   "CActor::RemoveUpdateGridPlacement"
+   "RemoveUpdateGridPlacement__6CActorFv"
   ],
   [
    "SetCollisionGridPlacement__6CActor",
@@ -44224,12 +44184,8 @@
    "Strength__6CActorCFv"
   ],
   [
-   "fn_800D6450__6CActori",
-   "fn_800D6450"
-  ],
-  [
    "SetAnimationMultiplier__6CActorfi",
-   "CActor::SetAnimationMultiplier"
+   "SetAnimationMultiplier__6CActorFfi"
   ],
   [
    "SetAlpha__6CActorf",
@@ -44246,10 +44202,6 @@
   [
    "IsDamagedByKind__C6CActori",
    "IsDamagedByKind__6CActorCFi"
-  ],
-  [
-   "fn_800D6C58__6CActorf",
-   "fn_800D6C58"
   ],
   [
    "_._5Names",
@@ -44269,55 +44221,55 @@
   ],
   [
    "SendMessageTo__6CActorP6CActoriPCvT3",
-   "fn_800D3EC8"
+   "SendMessageTo__6CActorFP6CActoriPCvPCv"
   ],
   [
    "SendMessageFrom__6CActorP6CActoriPCvT3",
-   "fn_800D3EE8"
+   "SendMessageFrom__6CActorFP6CActorP6CActoriPCvPCv"
   ],
   [
    "IsFacing2D__C6CActorRC7vector3",
-   "ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor"
+   "IsFacing2D__6CActorCFRC7vector3"
   ],
   [
    "InitializeBoneOverride__C6CActoriPFPC7matrix4PC7matrix4RC7vector3iPv_vRC7matrix4Pvi",
-   "fn_800D62B8"
+   "InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi"
   ],
   [
    "DeactivateOverrideBone__C6CActori",
-   "fn_800D62F0"
+   "DeactivateOverrideBone__6CActorCFi"
   ],
   [
    "ActivateOverrideBone__C6CActori",
-   "fn_800D6328"
+   "ActivateOverrideBone__6CActorCFi"
   ],
   [
    "SetMaxDrawDistance__6CActorf",
-   "fn_800D6D0C"
+   "SetMaxDrawDistance__6CActorFf"
   ],
   [
    "SetUpdateDistance__6CActorf",
-   "fn_800D6DC0"
+   "SetUpdateDistance__6CActorFf"
   ],
   [
    "ModeName__C6CActori",
-   "fn_800CCCBC"
+   "ModeName__6CActorCFi"
   ],
   [
    "DriveMachinePart__6CActorR18CMachineConnectionf",
-   "fn_800D5490"
+   "DriveMachinePart__6CActorFR18CMachineConnectionf"
   ],
   [
    "SetJoysticks__6CActor",
-   "fn_800D06F8"
+   "SetJoysticks__6CActorFv"
   ],
   [
    "SetInUseJoysticks__6CActor",
-   "fn_800D0878"
+   "SetInUseJoysticks__6CActorFv"
   ],
   [
    "SetPublicSettings__6CActorUi",
-   "fn_800D1EE8"
+   "SetPublicSettings__6CActorFUi"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -44550,7 +44502,7 @@
   ],
   [
    "IdText__C6CActor",
-   "CActor::IdText"
+   "IdText__6CActorCFv"
   ],
   [
    "IsFacing__C6CActorRC7vector3",
@@ -44574,7 +44526,7 @@
   ],
   [
    "ParticleFollowingRemove__6CActorP5CEmit",
-   "CActor::ParticleFollowingRemove"
+   "ParticleFollowingRemove__6CActorFP5CEmit"
   ],
   [
    "PitchTo__C6CActorRC7vector3",
@@ -44933,36 +44885,116 @@
    "__nw__10CActorModeFUi"
   ],
   [
-   "fn_800D00AC__C6CActori",
-   "fn_800D00AC"
+   "AddActorMode__6CActor",
+   "AddActorMode__6CActorFv"
   ],
   [
-   "fn_800D55A0__C6CActorRC7vector3",
-   "fn_800D55A0"
+   "AddAssociates__6CActor",
+   "AddAssociates__6CActorFv"
   ],
   [
-   "fn_800D55C8__C6CActorff",
-   "fn_800D55C8"
+   "AddDrawInfo__6CActor",
+   "AddDrawInfo__6CActorFv"
   ],
   [
-   "fn_800D5650__C6CActorRC6CActor",
-   "fn_800D5650"
+   "AddFloatingPhysics__6CActor",
+   "AddFloatingPhysics__6CActorFv"
   ],
   [
-   "fn_800D5678__C6CActorRC7vector3",
-   "fn_800D5678"
+   "AddHealthInfoIntermediate__6CActor",
+   "AddHealthInfoIntermediate__6CActorFv"
   ],
   [
-   "fn_800D56A0__C6CActorff",
-   "fn_800D56A0"
+   "AddHealthInfo__6CActor",
+   "AddHealthInfo__6CActorFv"
   ],
   [
-   "fn_800D574C__C6CActorRC6CActor",
-   "fn_800D574C"
+   "AddSpecialties__6CActor",
+   "AddSpecialties__6CActorFv"
   ],
   [
-   "fn_800D6F80__6CActor",
-   "fn_800D6F80"
+   "AnyModeAnimationFor__C6CActori",
+   "AnyModeAnimationFor__6CActorCFi"
+  ],
+  [
+   "BasePosition__C6CActor",
+   "BasePosition__6CActorCFv"
+  ],
+  [
+   "DeleteSounds__6CActor",
+   "DeleteSounds__6CActorFv"
+  ],
+  [
+   "GetChild__C6CActorUi",
+   "GetChild__6CActorCFUi"
+  ],
+  [
+   "GetIsActive__C6CActor",
+   "GetIsActive__6CActorCFv"
+  ],
+  [
+   "GetScale__C6CActor",
+   "GetScale__6CActorCFv"
+  ],
+  [
+   "HandleHold__6CActor",
+   "HandleHold__6CActorFv"
+  ],
+  [
+   "HasPublicSettings__C6CActorUi",
+   "HasPublicSettings__6CActorCFUi"
+  ],
+  [
+   "PitchTo__C6CActorRC6CActor",
+   "PitchTo__6CActorCFRC6CActor"
+  ],
+  [
+   "RemoveChild__6CActorP6CActor",
+   "RemoveChild__6CActorFP6CActor"
+  ],
+  [
+   "RemoveGridPlacements__6CActor",
+   "RemoveGridPlacements__6CActorFv"
+  ],
+  [
+   "SetGeometry__6CActorP9CGeometry",
+   "SetGeometry__6CActorFP9CGeometry"
+  ],
+  [
+   "SetGravityEffect__6CActorf",
+   "SetGravityEffect__6CActorFf"
+  ],
+  [
+   "SetNormalDrawDistance__6CActorf",
+   "SetNormalDrawDistance__6CActorFf"
+  ],
+  [
+   "SetPosition__6CActorfff",
+   "SetPosition__6CActorFfff"
+  ],
+  [
+   "SetRenderOrder__6CActorSc",
+   "SetRenderOrder__6CActorFSc"
+  ],
+  [
+   "WorldYawTo__C6CActorRC7vector3",
+   "WorldYawTo__6CActorCFRC7vector3"
+  ],
+  [
+   "WorldYawTo__C6CActorff",
+   "WorldYawTo__6CActorCFff"
+  ],
+  [
+   "YawTo__C6CActorRC6CActor",
+   "YawTo__6CActorCFRC6CActor"
+  ],
+  [
+   "YawTo__C6CActorRC7vector3",
+   "YawTo__6CActorCFRC7vector3"
+  ],
+  [
+   "YawTo__C6CActorff",
+   "YawTo__6CActorCFff"
   ]
  ],
  "ActorCreation.o": [

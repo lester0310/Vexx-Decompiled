@@ -289,7 +289,7 @@ void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(Creature* self, const Vec
     SetTargets__10CGeneralAiFRC7vector3(self, home);
     self->value1308 = 2.5f;
     if (Exists(self->target1368))
-        ChangeAngles(self).y = fn_800D5678(self, Position__Q210CGeneralAi7CTargetCFv(&self->target1368));
+        ChangeAngles(self).y = WorldYawTo__6CActorCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target1368));
 }
 
 // 0x801C9EF0 (772 bytes)

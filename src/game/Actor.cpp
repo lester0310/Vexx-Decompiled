@@ -438,7 +438,7 @@ static inline int CanCollide(const CActor* actor) {
 }
 static inline int IsUpdated(const CActor* actor) {
     int result = 0;
-    if (!actor->fn_800D2358(CActor::kNeverUpdates) && actor->m_isActive) result = 1;
+    if (!actor->HasPublicSettings(CActor::kNeverUpdates) && actor->m_isActive) result = 1;
     return result;
 }
 static inline int IsDead(const CActor* actor) {
@@ -467,7 +467,7 @@ static inline CActorSpecialties* EditSpecialties(CActor* actor) {
     return actor->m_specialties.Get();
 }
 static inline CActorMode* EditMode(CActor* actor) {
-    if (actor->m_mode.IsNull()) actor->fn_800D19F8();
+    if (actor->m_mode.IsNull()) actor->AddActorMode();
     return actor->m_mode.Get();
 }
 static inline CActorChannelConnections* EditConnections(CActor* actor) {
@@ -939,7 +939,7 @@ void CActor::HandleDamage(CDamageInfo& damage, int isReported) {
                     int wasDead = IsDead(this);
                     m_health->m_health = Larger(m_health->m_health - amount, 0.0f);
                     float stunTime = m_health.Get() ? m_health->m_hitStunTime : 0.0f;
-                    fn_800D231C()->m_hitStunLeft = stunTime;
+                    AddHealthInfoIntermediate()->m_hitStunLeft = stunTime;
                     if (isReported) {
                         int hasDied = 0;
                         if (IsDead(this) && !wasDead) hasDied = 1;
@@ -962,7 +962,7 @@ void CActor::Hold(float time) {
         EditTimers(this)->m_hold = time;
         AddHeldPhysics(this);
         if (PlatformIn(this)) EditPlatform(this)->SetPosition(m_position);
-        if (!wasHeld) fn_800D41E4();
+        if (!wasHeld) HandleHold();
     }
 }
 
@@ -1112,7 +1112,7 @@ static inline int IsModeLocked(const CActor* actor) {
 }
 static inline int CallsModeFunctions(const CActor* actor) {
     int result = 0;
-    if (actor->m_mode.IsSet() && actor->m_mode->m_isManaged && actor->fn_800D239C()) result = 1;
+    if (actor->m_mode.IsSet() && actor->m_mode->m_isManaged && actor->GetIsActive()) result = 1;
     return result;
 }
 static inline ModeFunction LeaveFunction(const CActor* actor) { return CurrentModeInfo(actor) ? CurrentModeInfo(actor)->m_leave : 0; }
@@ -1672,7 +1672,7 @@ int CActor::SetAnimation(int animation, float speed, Anim::ePlayMode playMode, C
     return isNew;
 }
 
-const CAnimationVariation* CActor::fn_800D00AC(int mode) const {
+const CAnimationVariation* CActor::AnyModeAnimationFor(int mode) const {
     const CAnimationVariation* result = 0;
     const CActorModeInfo* info = FindModeInfo(this, mode);
     if (info) result = GetModeAnimation(info);
@@ -1791,23 +1791,27 @@ extern "C" inline const matrix4* Refresh__6CActorCFv(const CActor* self) {
     return &self->m_objectToWorld;
 }
 
-extern "C" inline const vector3* fn_800D22F4(const CActor* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline const vector3* GetPosition__6CActorCFv(const CActor* self) {
     return &self->m_position;
 }
 
-extern "C" inline const vector3* fn_800D22FC(const CActor* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline const vector3* CurrentVelocity__6CActorCFv(const CActor* self) {
     const vector3* velocity;
     if (self->m_physics) velocity = &self->m_physics->m_velocity;
     else velocity = &CActor::m_ZeroVector;
     return velocity;
 }
 
-extern "C" inline CActorHealth* fn_800D231C(CActor* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline CActorHealth* AddHealthInfoIntermediate__6CActorFv(CActor* self) {
     if (!self->m_health.Get()) self->AddHealthInfo();
     return self->m_health.Get();
 }
 
-extern "C" inline int fn_800D2358(const CActor* self, int settings) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline int HasPublicSettings__6CActorCFUi(const CActor* self, unsigned int settings) {
     return (self->m_settings & settings) ? 1 : 0;
 }
 
@@ -1815,11 +1819,13 @@ inline vector3 CActor::CameraTrackingPosition() {
     return m_position;
 }
 
-extern "C" inline const vector3* fn_800D2394(const CActor* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline const vector3* GetScale__6CActorCFv(const CActor* self) {
     return &self->m_scale;
 }
 
-extern "C" inline unsigned char fn_800D239C(const CActor* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline unsigned char GetIsActive__6CActorCFv(const CActor* self) {
     return self->m_isActive;
 }
 
@@ -1832,7 +1838,8 @@ extern "C" inline CActorAssociates* AddAssociatesIntermediate(CActor* self) {
     return self->m_associates.Get();
 }
 
-extern "C" inline CActorSpecialties* fn_800D23E8(CActor* self) {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+extern "C" inline CActorSpecialties* AddSpecialtiesIntermediate__6CActorFv(CActor* self) {
     if (!self->m_specialties.Get()) self->AddSpecialties();
     return self->m_specialties.Get();
 }
@@ -1889,7 +1896,7 @@ inline void CActor::LoadGeometry(const char* fileName, int waits) {
     if (!fileName || !*fileName) return;
     UnloadGeometry();
     const char* streamFiles = m_typeInfo ? m_typeInfo->unknown76 : 0;
-    fn_800D18A0(__ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(
+    SetGeometry(__ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(
         CGeometry::operator new(56), this, fileName, streamFiles));
     if (waits)
         while (!ResourcesAreLoaded()) _STDIO_Synchronize();
@@ -1898,7 +1905,7 @@ inline void CActor::LoadGeometry(const char* fileName, int waits) {
 inline void CActor::UnloadGeometry() {
     if (m_geometry) {
         RemoveComplexCollisionGeometry();
-        fn_800D18A0(0);
+        SetGeometry(0);
     }
 }
 
@@ -1918,7 +1925,7 @@ inline void CActor::RemoveComplexCollisionGeometry() {
 }
 
 inline void CActor::HandleMeshLoaded(CGeometry* geometry) {
-    fn_800D18A0(geometry);
+    SetGeometry(geometry);
     if (Mesh()) {
         const CBounds* bounds = Bounds();
         if (bounds) Mesh()->SetBounds(&bounds->m_center);
@@ -1929,14 +1936,14 @@ inline void CActor::HandleMeshLoaded(CGeometry* geometry) {
 }
 
 inline void CActor::HandleAnimationsLoaded(CGeometry* geometry) {
-    fn_800D18A0(geometry);
+    SetGeometry(geometry);
     CreateAnimationTransitions();
     LoadMorphExpressions();
 }
 
 inline void CActor::HandleAllResourcesLoaded(CGeometry* geometry) {
-    fn_800D18A0(geometry);
-    fn_800D6524();
+    SetGeometry(geometry);
+    RemoveGridPlacements();
     RefreshCollisionGeometry();
     RefreshWorldSphere();
     SetGridPlacements();
@@ -1971,7 +1978,7 @@ inline void CActor::AddChild(CActor* child) {
     }
 }
 
-inline void CActor::fn_800D29F4(CActor* child) {
+inline void CActor::RemoveChild(CActor* child) {
     if (m_level) m_level->RemoveActor(child);
     else {
         eraseChild(&m_children, child, 0);
@@ -1979,9 +1986,9 @@ inline void CActor::fn_800D29F4(CActor* child) {
     }
 }
 
-inline CActor* CActor::fn_800D2A54(unsigned int index) {
-    CActorSiblings::iterator it = m_children.begin();
-    while (index && it != m_children.end()) {
+inline CActor* CActor::GetChild(unsigned int index) const {
+    CActorSiblings::iterator it = const_cast<CActorSiblings&>(m_children).begin();
+    while (index && it != const_cast<CActorSiblings&>(m_children).end()) {
         it.m_actor = static_cast<CActorSiblingLinks*>(it.m_actor)->m_next;
         --index;
     }
@@ -2020,7 +2027,7 @@ static inline float clampScale(const float& value, float minimum) {
     return max__H1Zf_5x_stdRCX01T1_RCX01(value, minimum);
 }
 
-inline void CActor::fn_800D2B60(float x, float y, float z) {
+inline void CActor::SetPosition(float x, float y, float z) {
     m_oldParts |= kMoved;
     m_position.Set(x, y, z);
     SetGridPlacements();
@@ -2032,9 +2039,9 @@ inline void CActor::SetPosition(const vector3& position) {
     SetGridPlacements();
 }
 
-inline vector3 CActor::fn_800D2BEC() const {
+inline vector3 CActor::BasePosition() const {
     vector3 result = m_position;
-    result.y += m_height * fn_800D2394()->y;
+    result.y += m_height * GetScale()->y;
     return result;
 }
 
@@ -2179,7 +2186,7 @@ inline void CActor::UpdateHealth(CActor& actor, float time) {
 
 inline void CActor::UpdateActorMode(CActor& actor, float time) {
     int runs = 0;
-    if (actor.m_mode.IsSet() && actor.m_mode->m_isUpdated && actor.fn_800D239C()) runs = 1;
+    if (actor.m_mode.IsSet() && actor.m_mode->m_isUpdated && actor.GetIsActive()) runs = 1;
     if (runs) actor.UpdateMode(time);
 }
 
@@ -2348,7 +2355,7 @@ inline void CActor::End() {
         m_isActive = 0;
         m_hasEnded = 1;
         if (m_level) m_level->EndActor(this);
-        fn_800D6524();
+        RemoveGridPlacements();
     }
 }
 
@@ -2412,7 +2419,7 @@ inline void CActor::GainHealth(float amount, int isLimited, const CCollision*) {
     if (isLimited) health->m_health = smaller(health->m_health, MaximumHealthOf(this));
 }
 
-inline void CActor::fn_800D41E4() { HandleCause(26, 0, 0); }
+inline void CActor::HandleHold() { HandleCause(26, 0, 0); }
 inline void CActor::HandleRelease() { HandleCause(37, 0, 0); }
 
 inline int CActor::CanBePickedUp(const CActor& other) const {
@@ -2473,7 +2480,7 @@ inline void CActor::SetModeUpdated(int isUpdated) {
     CActorMode* mode = m_mode.Get();
     if (!mode) {
         if (isUpdated) return;
-        fn_800D19F8();
+        AddActorMode();
         mode = m_mode.Get();
     }
     mode->m_isUpdated = isUpdated;
@@ -2483,7 +2490,7 @@ inline void CActor::SetModeIsManaged(int isManaged) {
     CActorMode* mode = m_mode.Get();
     if (!mode) {
         if (isManaged) return;
-        fn_800D19F8();
+        AddActorMode();
         mode = m_mode.Get();
     }
     mode->m_isManaged = isManaged;
@@ -2763,7 +2770,7 @@ inline void CActor::CreateMeshHotPoints() {
 
 inline void CActor::HandleEndOfAnimation() { HandleCause(16, 0, 0); }
 inline void CActor::HandleBeingAddedToLevel() {}
-inline void CActor::HandleBeingRemovedFromLevel() { fn_800D6524(); }
+inline void CActor::HandleBeingRemovedFromLevel() { RemoveGridPlacements(); }
 
 inline int CActor::CanFacilitateNavigationLink(const CActor& other, const CNavLink& link, int step) const {
     return other.CanCrossNavigationLink(link, step);
@@ -2779,18 +2786,18 @@ inline int CActor::IsFacing2D(const vector3& position) const {
     return forward.Dot(position - PositionOf(this)) > lbl_80267CA4;
 }
 
-inline float CActor::fn_800D55A0(const vector3& position) const { return fn_800D55C8(position.x, position.z); }
-extern "C" inline float fn_800D55C8(const CActor* self, float x, float z) {
-    float yaw = self->fn_800D56A0(x, z);
+inline float CActor::YawTo(const vector3& position) const { return YawTo(position.x, position.z); }
+extern "C" inline float YawTo__6CActorCFff(const CActor* self, float x, float z) {
+    float yaw = self->WorldYawTo(x, z);
     return x_MinAngleDiff__Fff(yaw, self->m_rotation.Angles().y + OrientationOf(self).y);
 }
-inline float CActor::fn_800D5650(const CActor& other) const { return fn_800D55C8(other.m_position.x, other.m_position.z); }
-inline float CActor::fn_800D5678(const vector3& position) const { return fn_800D56A0(position.x, position.z); }
-inline float CActor::fn_800D56A0(float x, float z) const { return x_atan2__Fff(PositionOf(this).x - x, PositionOf(this).z - z); }
+inline float CActor::YawTo(const CActor& other) const { return YawTo(other.m_position.x, other.m_position.z); }
+inline float CActor::WorldYawTo(const vector3& position) const { return WorldYawTo(position.x, position.z); }
+inline float CActor::WorldYawTo(float x, float z) const { return x_atan2__Fff(PositionOf(this).x - x, PositionOf(this).z - z); }
 inline float CActor::PitchTo(const vector3& position) const {
     return x_MinAngleDiff__Fff(WorldPitchTo(position), m_rotation.Angles().x);
 }
-inline float CActor::fn_800D574C(const CActor& other) const {
+inline float CActor::PitchTo(const CActor& other) const {
     return x_MinAngleDiff__Fff(WorldPitchTo(other.m_position), m_rotation.Angles().x);
 }
 inline float CActor::WorldPitchTo(const vector3& position) const {
@@ -2822,7 +2829,7 @@ inline int CActor::GetMorphIndex(const char* name) const {
 static inline int CurrentModeOf(const CActor* actor) { return actor->m_mode.Get() ? actor->m_mode->m_current : 0; }
 
 inline int CActor::PlayAnyModeAnimationFrom(int mode) {
-    const CAnimationVariation* animation = fn_800D00AC(mode);
+    const CAnimationVariation* animation = AnyModeAnimationFor(mode);
     if (animation) {
         CMesh::eBlendType blend;
         int first, second;
@@ -3008,7 +3015,7 @@ static inline float TimeLeft(const CActor* actor) { return !actor->m_timers.Get(
 void CActor::SetUpdateGridPlacement() {
     if (m_level && (IsUpdated(this) || TimeLeft(this) > 0.0f) && !m_parent) {
         float distance;
-        if (fn_800D2358(0x80000)) distance = 9.999999e+27f;
+        if (HasPublicSettings(0x80000)) distance = 9.999999e+27f;
         else distance = m_updateDistance;
         AddActor__17CActorUpdateGridsFR6CActorfRPCv(m_level->m_updateGrids, this, distance, m_updatePlace);
     } else if (m_updatePlace) {
@@ -3127,7 +3134,7 @@ void CActor::AddTimers() {
     }
 }
 
-void CActor::fn_800D18A0(CGeometry* geometry) {
+void CActor::SetGeometry(CGeometry* geometry) {
     if (m_geometry && m_geometry != geometry) {
         delete m_geometry;
         m_geometry = 0;
@@ -3138,7 +3145,7 @@ void CActor::fn_800D18A0(CGeometry* geometry) {
     }
 }
 
-void CActor::fn_800D19F8() {
+void CActor::AddActorMode() {
     if (!m_mode.Get()) {
         m_mode.Set(new CActorMode);
         AddUpdate(this, -10, UpdateActorMode);
@@ -3273,7 +3280,7 @@ inline void CActor::SetCollisionGridPlacement() {
         RemoveActor__20CActorCollisionGridsFR6CActorRPCv(m_level->m_collisionGrids, this, m_collisionPlace);
 }
 
-inline void CActor::fn_800D6450(int renderOrder) {
+inline void CActor::SetRenderOrder(signed char renderOrder) {
     m_renderOrder = renderOrder;
     SetRenderGridPlacement();
 }
@@ -3285,7 +3292,7 @@ inline void CActor::SetRenderGridPlacement() {
         RemoveActor__17CActorRenderGridsFR6CActorRPCv(m_level->m_renderGrids, this, m_renderPlace);
 }
 
-inline void CActor::fn_800D6524() {
+inline void CActor::RemoveGridPlacements() {
     if (m_collisionPlace)
         RemoveActor__20CActorCollisionGridsFR6CActorRPCv(m_level->m_collisionGrids, this, m_collisionPlace);
     if (m_renderPlace) RemoveActor__17CActorRenderGridsFR6CActorRPCv(m_level->m_renderGrids, this, m_renderPlace);
@@ -3364,7 +3371,7 @@ inline void CActor::AddPhysics() {
 inline void CActor::AddAssociates() {
     if (!m_associates.Get()) m_associates.Set(new CActorAssociates);
 }
-extern "C" inline void AddSpecialties__6CActor(CActor* self) {
+extern "C" inline void AddSpecialties__6CActorFv(CActor* self) {
     if (!self->m_specialties.Get()) self->m_specialties.Set(new CActorSpecialties);
 }
 inline void CActor::AddFloatingPhysics() {
@@ -3422,7 +3429,7 @@ inline void CActor::SetTrackingId(const void* id) {
     }
 }
 
-inline void CActor::fn_800D6C58(float distance) {
+inline void CActor::SetNormalDrawDistance(float distance) {
     m_normalDrawDistance = distance;
     if (m_level && IsRendered(this) && !m_parent && !m_administrativeParent)
         AddActor__17CActorRenderGridsFR6CActorRPCv(m_level->m_renderGrids, this, m_renderPlace);
@@ -3436,6 +3443,7 @@ inline void CActor::SetMaxDrawDistance(float distance) {
     else if (m_renderPlace)
         RemoveActor__17CActorRenderGridsFR6CActorRPCv(m_level->m_renderGrids, this, m_renderPlace);
 }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CActor::SetUpdateDistance(float distance) {
     m_updateDistance = distance;
     SetUpdateGridPlacement();
@@ -3470,7 +3478,8 @@ inline void CActor::SetNeverUpdates(int never) {
     SetUpdateGridPlacement();
 }
 
-inline void CActor::fn_800D6F80() { m_sounds.Set(0); }
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+inline void CActor::DeleteSounds() { m_sounds.Set(0); }
 
 // ---- The static objects. The compiler makes the initializer of the file from them.
 

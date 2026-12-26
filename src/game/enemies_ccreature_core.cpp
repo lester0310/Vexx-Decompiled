@@ -113,8 +113,8 @@ void CCreature_SetOriginatingActorId(Creature*, int);
 ActorBase* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorPtr*);
 Associates* AddAssociatesIntermediate(Creature*);
 void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, ActorBase*);
-void fn_800D6C58(Creature*, float);
-void fn_800D6D0C(Creature*, float);
+void SetNormalDrawDistance__6CActorFf(Creature*, float);
+void SetMaxDrawDistance__6CActorFf(Creature*, float);
 
 void CCreature_CopyStateFrom(Creature* self, const Creature* other) {
     CCreature_SetOriginatingActorId(self, other->actorId);
@@ -122,8 +122,8 @@ void CCreature_CopyStateFrom(Creature* self, const Creature* other) {
     ActorBase* associate = other->associates ? __opP6CActor__Ct8safe_ptr1Z6CActor(&other->associates->actor) : 0;
     link__t8safe_ptr1Z6CActorP6CActor(&AddAssociatesIntermediate(self)->actor, associate);
     self->value1120 = other->value1120;
-    fn_800D6C58(self, other->fadeIn);
-    fn_800D6D0C(self, other->fadeOut);
+    SetNormalDrawDistance__6CActorFf(self, other->fadeIn);
+    SetMaxDrawDistance__6CActorFf(self, other->fadeOut);
     self->settings620 = other->settings620;
     self->value920 = other->value920;
 }
@@ -295,11 +295,11 @@ const float lbl_80284334 = 1.0f;
 const float lbl_80284338 = 0.0f;
 
 void CommonStunSetup__9CCreatureFv(Creature*);
-float fn_800D5650(Creature*, Creature*);
+float YawTo__6CActorCFRC6CActor(Creature*, Creature*);
 
 inline void facePlayer(Creature* self) {
     self->flags50 |= 2;
-    self->rotation.Angles().y += fn_800D5650(self, Player__6CLevelCFi(self->level, 0));
+    self->rotation.Angles().y += YawTo__6CActorCFRC6CActor(self, Player__6CLevelCFi(self->level, 0));
 }
 
 void EnterStunnedMode__9CCreatureFv(Creature* self) {
@@ -339,7 +339,7 @@ void EnterStunFarMode__9CCreatureFv(Creature* self) {
 }
 
 void AddPhysics__6CActorFv(ActorBase*);
-void SetGravityEffect__6CActorf(ActorBase*, float);
+void SetGravityEffect__6CActorFf(ActorBase*, float);
 
 inline Physics* physics(Creature* self) {
     if (!self->physics)
@@ -357,7 +357,7 @@ void ExitStunFarMode__9CCreatureFv(Creature* self) {
 void ExitStunHighMode__9CCreatureFv(Creature* self) {
     resumeChase(self);
     physics(self)->velocity.Zero();
-    SetGravityEffect__6CActorf(self, self->savedGravity);
+    SetGravityEffect__6CActorFf(self, self->savedGravity);
     self->physics->friction = self->savedFriction;
     self->savedGravity = 0.0f;
     self->savedFriction = 0.0f;

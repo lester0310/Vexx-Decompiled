@@ -44,7 +44,7 @@ extern int lbl_80320864; // right
 void Update__6CActorFf(CActor*, float);
 void DetachChild__6CActorFP6CActor(CActor*, CActor*);
 void AddChild__6CActorFP6CActor(CActor*, CActor*);         // CActor::AddChild
-void fn_800D29F4(CActor*, CActor*);         // CActor::RemoveChild
+void RemoveChild__6CActorFP6CActor(CActor*, CActor*);         // CActor::RemoveChild
 int JoystickIsActive__6CActorCFv(CActor*);                   // CActor::JoystickIsActive
 int InUseJoysticksAreActive__6CActorCFv(CActor*);
 void ReleaseJoystick__6CActorFv(CActor*);                  // CActor::ReleaseJoystick
@@ -225,7 +225,7 @@ extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float
                     SetJoystickNeedsRestored__19CTextMessageHandlerFv(self);
                 }
                 DetachChild__6CActorFP6CActor(self, self->m_message);
-                fn_800D29F4(self, self->m_message);
+                RemoveChild__6CActorFP6CActor(self, self->m_message);
                 delete self->m_message;
                 CVexxTextMessage** found = fn_80253518(m_Messages->begin(), m_Messages->end(), self->m_message);
                 if (found != m_Messages->end()) {

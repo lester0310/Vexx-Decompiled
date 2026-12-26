@@ -349,7 +349,7 @@ def run(root, rows, write=False, limit=None, exclude=(), correct=False, reviewed
     direct = {old: name for old, name in mapping.items() if old not in corrected and old not in scoped}
     spellings = scoped_spellings(fixups, {old: name for old, (name, _) in scoped.items()})
     words = {w for text in sources.values() for w in IDENTIFIER.findall(COMMENT.sub(" ", text))}
-    used = sorted(new for new in set(spellings.values()) if new in words)
+    used = sorted({new for old, new in spellings.items() if new != old and new in words})  # the same spelling is no clash
     if used:
         raise NameErrors("the sources already use the spelling " + ", ".join(used))
     uses = object_symbols(root, set(mapping)) if mapping else {}

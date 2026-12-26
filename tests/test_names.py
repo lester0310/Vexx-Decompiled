@@ -106,6 +106,9 @@ class Plan(unittest.TestCase):
             rename.scoped_spellings({"a.o": [["my_CLevel_Add", "CLevel::Add"], ["Add__6CLeveli", "CLevel::Add"]]},
                                     {"CLevel::Add": "Set__6CLevelFi"}),
             {"my_CLevel_Add": "my_CLevel_Set"})
+        # Only the arguments are new, so the short spelling stays: that is no clash with the sources.
+        self.assertEqual(rename.scoped_spellings({"a.o": [["CLevel_Add", "CLevel::Add"]]}, {"CLevel::Add": "Add__6CLevelFi"}),
+                         {"CLevel_Add": "CLevel_Add"})
         table = {"CLevel::Add": ("Set__6CLevelFi", "0x80000030")}
         source = "// 0x80000030 (8 bytes): CLevel::Add\n// CLevel::Add is old\nvoid CLevel::Add(int) {}"
         self.assertEqual(rename.scoped_text(source, table, True)[0], source.replace("CLevel::Add", "Set__6CLevelFi", 1))

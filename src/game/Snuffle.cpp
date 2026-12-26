@@ -70,7 +70,7 @@ void CSnuffle::ApplySuckBlowForce() {
     toPlayer -= Position();
     float distanceSquared = toPlayer.LengthSquared();
     if (m_radius == 0.0f || distanceSquared <= radiusSquared) {
-        if (Absolute(fn_800D55A0(player->m_position)) < m_coneAngle) {
+        if (Absolute(YawTo(player->m_position)) < m_coneAngle) {
             float force = m_nearForce;
             if (m_radius != 0.0f) {
                 float farForce = m_farForce;

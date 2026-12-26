@@ -484,7 +484,7 @@ extern int lbl_8031ED0C, lbl_8031ED14, lbl_8031ED20;
 extern const int __vt__Q38MiniGame15CFallAwayGameAI17CStateChaseTarget[], __vt__Q28MiniGame15CFallAwayGameAI[], __vt__Q28MiniGame17CJinxedMiniGameAI[];
 PadGame* sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(PadOpponent*);
 void MoveTo__11CBaseVexxAIFRC7vector3(PadOpponent*, const Vec3& place);
-float fn_800D5650(const MascotActor*, const MascotActor*);
+float YawTo__6CActorCFRC6CActor(const MascotActor*, const MascotActor*);
 int IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor(void* player, ClimbingPlayer*);
 IntList* createList(IntList*, unsigned count, const int& value, const ListAllocator& allocator) __asm__("fn_80255CBC");
 void destroyList(IntList*, int) __asm__("__dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv");

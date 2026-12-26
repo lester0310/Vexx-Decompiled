@@ -248,7 +248,7 @@ static inline void SetUpdateOrder(CActor* actor, int order) { actor->m_updateOrd
 // 0x801AB274 (112 bytes)
 void CSun::Initialize() {
     SetUpdateOrder(this, 161);
-    fn_800D6450(3);
+    SetRenderOrder(3);
     m_period = 0.0f;
     m_radiusX = 0.0f;
     m_radiusZ = 0.0f;

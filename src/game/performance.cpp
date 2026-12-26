@@ -322,8 +322,8 @@ void* safe_cperformance_create_by_parsing(void* parser) {
     return perf;
 }
 extern void* __rf__17safe_ptrCFv(void*);
-extern int fn_800D2358(void*, int);
-extern int fn_800D239C(void*);
+extern int HasPublicSettings__6CActorCFUi(void*, int);
+extern int GetIsActive__6CActorCFv(void*);
 
 static inline bool is_ptr_nonzero_801280fc(void* p) {
     return p != 0;
@@ -463,13 +463,13 @@ struct PerfActor {
         return anim ? anim->field0 : 0;
     }
     bool IsGrounded() const {
-        return fn_800D2358((void*)this, 0x4000) == 0 && field2E != 0;
+        return HasPublicSettings__6CActorCFUi((void*)this, 0x4000) == 0 && field2E != 0;
     }
     bool AnimFlag1C() const {
-        return HasAnim() && anim->field1C != 0 && fn_800D239C((void*)this) != 0;
+        return HasAnim() && anim->field1C != 0 && GetIsActive__6CActorCFv((void*)this) != 0;
     }
     bool AnimFlag20() const {
-        return HasAnim() && anim->field20 != 0 && fn_800D239C((void*)this) != 0;
+        return HasAnim() && anim->field20 != 0 && GetIsActive__6CActorCFv((void*)this) != 0;
     }
     float PhysicsScale() const {
         return physics ? physics->fieldC : 0.0f;
@@ -555,7 +555,7 @@ extern void SetPosition__6CActorFRC7vector3(void*, void*);
 extern void SetRotations__6CActorFRC7radian3(void*, void*);
 extern void SetModeUpdated__6CActorFi(void*, int);
 extern void SetNeverUpdates__6CActorFi(void*, int);
-extern void SetGravityEffect__6CActorf(void*, float);
+extern void SetGravityEffect__6CActorFf(void*, float);
 
 static inline int perf_flags_bit0(char* p) {
     int set = 1;
@@ -633,7 +633,7 @@ void StartPlaying__12CPerformanceFP6CActor(void* self, void* actor) {
         SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
         if (disablePhysics != 0) {
             UseStep__6CActorFi(__rf__17safe_ptrCFv(sp), 0);
-            SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), 0.0f);
+            SetGravityEffect__6CActorFf(__rf__17safe_ptrCFv(sp), 0.0f);
             *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21C) &= ~2u;
         }
     }
@@ -655,7 +655,7 @@ void RestorePerformerSettings__12CPerformanceFv(void* self) {
             SetModeUpdated__6CActorFi(__rf__17safe_ptrCFv(sp), *(int*)(s + 0x9c));
             SetModeIsManaged__6CActorFi(__rf__17safe_ptrCFv(sp), *(int*)(s + 0xa0));
             SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), *(int*)(s + 0x98) == 0);
-            SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), *(float*)(s + 0xa4));
+            SetGravityEffect__6CActorFf(__rf__17safe_ptrCFv(sp), *(float*)(s + 0xa4));
             *(int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21c) = *(int*)(s + 0xa8);
             Hold__6CActorFf(__rf__17safe_ptrCFv(sp), *(float*)(s + 0xac));
             if (*(int*)(s + 0xb0) != 0) {
@@ -858,7 +858,7 @@ int AdvancePlaying__12CPerformanceFf(void* self, float dt) {
                 SetModeUpdated__6CActorFi(__rf__17safe_ptrCFv(sp), 0);
                 SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
                 UseStep__6CActorFi(__rf__17safe_ptrCFv(sp), 0);
-                SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), 0.0f);
+                SetGravityEffect__6CActorFf(__rf__17safe_ptrCFv(sp), 0.0f);
                 *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21C) &= ~2u;
             }
         } else {
@@ -926,7 +926,7 @@ int AdvancePlaying__12CPerformanceFf(void* self, float dt) {
     return result;
 }
 extern const float* fn_0x8022DBB4(const float*, const float*);
-extern float fn_800D5678(void*, void*);
+extern float WorldYawTo__6CActorCFRC7vector3(void*, void*);
 
 static inline float perf_abs(float v) { return v < 0.0f ? -v : v; }
 
@@ -961,7 +961,7 @@ int MoveToTarget__12CPerformanceFf(void* object, float dt) {
     }
     if (self->moved) SetPosition__6CActorFRC7vector3(&actor, &self->points->position);
     if (self->turned == 0) {
-        float yaw = self->moved ? self->points->rotation.y : fn_800D5678(&actor, &self->points->position);
+        float yaw = self->moved ? self->points->rotation.y : WorldYawTo__6CActorCFRC7vector3(&actor, &self->points->position);
         float diff = x_MinAngleDiff__Fff(yaw, actor.GetAngles().y);
         if (self->moved && perf_abs(diff) <= angleTolerance) {
             self->turned = 1;

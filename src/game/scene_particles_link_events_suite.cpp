@@ -2377,8 +2377,8 @@ int JoystickIsActive__6CActorCFv(const CActor*);                                
 int JoysticksAreActive__6CActorCFv(const CActor*);                                          // listens to any controller
 int InUseJoysticksAreActive__6CActorCFv(const CActor*);                                          // listens to the controllers in use
 int LastJoystickId__6CActorCFv(const CActor*);                                          // the number of its controller, 8 for none
-void fn_800D06F8(CActor*);                                               // listen to any controller
-void fn_800D0878(CActor*);                                               // listen to the controllers in use
+void SetJoysticks__6CActorFv(CActor*);                                               // listen to any controller
+void SetInUseJoysticks__6CActorFv(CActor*);                                               // listen to the controllers in use
 void SetJoystickNumber__6CActorFi(CActor*, int controller);                               // listen to one controller
 void ReleaseJoystick__6CActorFv(CActor*);                                               // listen to none
 void RestoreJoystick__6CActorFv(CActor*);                                               // listen to the one before
@@ -2418,7 +2418,7 @@ void Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor(const CCont
     case 1:
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: use #%i", number);
         if (number < 0)
-            fn_800D06F8(target);
+            SetJoysticks__6CActorFv(target);
         else
             SetJoystickNumber__6CActorFi(target, number);
         break;
@@ -2467,7 +2467,7 @@ void Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor(const CCont
     }
     case 9:
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: use in-use");
-        fn_800D0878(target);
+        SetInUseJoysticks__6CActorFv(target);
         break;
     }
     if (player) {
@@ -2669,9 +2669,9 @@ void Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor(const CFocusLinkEvent* s
             if (controller > 0)
                 SetJoystickNumber__6CActorFi(focus, controller);
             else if (controller == -1)
-                fn_800D06F8(focus);
+                SetJoysticks__6CActorFv(focus);
             else if (controller == -2)
-                fn_800D0878(focus);
+                SetInUseJoysticks__6CActorFv(focus);
         }
         if (multiple && controller)
             SetFocus__6CLevelFiP6CActori(level, controller, focus, 1);
@@ -2744,7 +2744,7 @@ struct CVelocityLinkEvent : CLinkEvent {
     unsigned int options;           // 0x50: 1 turns the actor
 };
 vector3 UnscaledWorldPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
-const vector3& fn_800D22FC(const CActor*);                           // CActor::Velocity
+const vector3& CurrentVelocity__6CActorCFv(const CActor*);                           // CActor::Velocity
 vector3 FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(const vector3& way, float time, float gravity); // the speed for an arc
 
 static inline CActor* Owner(const CActor* actor) {
@@ -2815,7 +2815,7 @@ void Apply__18CVelocityLinkEventCFP6CActorP6CActorP6CActor(const CVelocityLinkEv
             position = UnscaledWorldPosition__6CActorCFRC7vector3(to, self->offset);
         break;
     }
-    float speed = self->speed != 0.0f ? self->speed : self->time == 0.0f ? Length(fn_800D22FC(who)) : 0.0f;
+    float speed = self->speed != 0.0f ? self->speed : self->time == 0.0f ? Length(CurrentVelocity__6CActorCFv(who)) : 0.0f;
     float time = self->speed == 0.0f ? self->time : 0.0f;
     if (speed < 0.001f)
         speed = 0.0f;

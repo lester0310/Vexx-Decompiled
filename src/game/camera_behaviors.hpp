@@ -191,7 +191,7 @@ public:
         return m_rotation.m_angles;
     }
     void GetHotPoint(int number, struct matrix4& matrix) const __asm__("GetHotPoint__6CActorCFiR7matrix4");
-    void SetGravityEffect(float effect) __asm__("SetGravityEffect__6CActorf");
+    void SetGravityEffect(float effect) __asm__("SetGravityEffect__6CActorFf");
     float GravityEffect() const;
     const vector3& Velocity() const;
     quaternion Rotation() const { return m_rotation.Quaternion(); }

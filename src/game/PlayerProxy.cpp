@@ -42,7 +42,7 @@ int CPlayerProxy::PlayAnyModeAnimation() {
     int isPlayed = 0;
     CActor* player = m_level->Player(0);
     if (player != 0) {
-        const CAnimationVariation* animation = player->fn_800D00AC(ModeOf(this));
+        const CAnimationVariation* animation = player->AnyModeAnimationFor(ModeOf(this));
         if (animation != 0) {
             CMesh::eBlendType blend;
             float duration;

@@ -48,7 +48,7 @@ struct ActorState {
 extern "C" {
 extern void* lbl_802A7D14;
 extern const Vec3 m_Forward__6CActor, m_ZeroVector__6CActor;
-Vec3 fn_800D2BEC(const ActorBase*);
+Vec3 BasePosition__6CActorCFv(const ActorBase*);
 int IsFlinching__13CPlayerObjectFv(ActorBase*);
 float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(ActorBase*);
 void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(ActorBase*, const Vec3&, int, float);
@@ -135,8 +135,8 @@ inline bool IsDead(const ActorBase* actor) {
     return dead;
 }
 inline bool IsAbove(const ActorBase* actor, const ActorBase* other) {
-    Vec3 top = fn_800D2BEC(actor);
-    Vec3 otherTop = fn_800D2BEC(other);
+    Vec3 top = BasePosition__6CActorCFv(actor);
+    Vec3 otherTop = BasePosition__6CActorCFv(other);
     return top.y - otherTop.y >= 0.7f;
 }
 inline void SlowAlong(Vec3& velocity, const Vec3& normal, float kept) {

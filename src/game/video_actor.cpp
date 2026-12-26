@@ -229,7 +229,7 @@ struct WidgetMethods {
     virtual void finalize();
 };
 extern "C" {
-void fn_800D6450(Widget*, int);
+void SetRenderOrder__6CActorFSc(Widget*, int);
 void Stop__22CStreamingVideoManagerFv(VideoPlayer*);
 extern const char lbl_802ADCE8[], __vt__17CCommonSelectMenu[];
 }
@@ -271,7 +271,7 @@ int CVideoActor::ParseProperty(Parser* parser) {
             else if (priority <= 126) self->priority = 127;
             LogWarning__5CGameFPCce(_g_Game, "DATA ERROR: actor: '%s'\r\n'%s'\r\n  render order changed from %d to %d\n", self->name, ClassName__6CActorCFv(self), priority, self->priority);
         }
-        fn_800D6450((Widget*)self, (signed char)self->priority);
+        SetRenderOrder__6CActorFSc((Widget*)self, (signed char)self->priority);
     } else if (parser->is("v_mov")) {
         if (self->fileName.length()) {
             char name[512];

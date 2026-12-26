@@ -10,7 +10,7 @@ int TurnTowardsPlayer__9CCreatureFf(CreatureCore* self, float time) {
     ActorBase* player = FindPlayer(self->level, 0);
     if (player) {
         Vec3 point = player->position;
-        float angle = fn_800D55A0(self, point);
+        float angle = YawTo__6CActorCFRC7vector3(self, point);
         float turn = ClampAround(angle, 0.0f, self->V125() * self->speed * time);
         EditAngles(self).y += turn;
     }
@@ -37,12 +37,12 @@ int MoveTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
         if (TargetActor(*target) && IsPlayer(TargetActor(*target))) {
             {
                 float above = 0.7f;
-                Vec3 top = fn_800D2BEC(TargetActor(*target));
+                Vec3 top = BasePosition__6CActorCFv(TargetActor(*target));
                 point.y = top.y + above;
             }
             if (self->height868 != 0.0f && (Mode(self) == 4 || Mode(self) == 7)) {
                 float above = self->height868;
-                Vec3 top = fn_800D2BEC(TargetActor(*target));
+                Vec3 top = BasePosition__6CActorCFv(TargetActor(*target));
                 point.y = top.y + above;
             }
         }
@@ -113,7 +113,7 @@ float fn_801C7760(CreatureCore* self) {
         if (fn_8019837C(player))
             reach *= 0.5f;
         if (!(away > reach * reach)) {
-            if (self->bodyScale > 0.0f || !(angle < 3.14159274f) || !(Absolute(fn_800D574C(self, player)) > angle * 0.5f))
+            if (self->bodyScale > 0.0f || !(angle < 3.14159274f) || !(Absolute(PitchTo__6CActorCFRC6CActor(self, player)) > angle * 0.5f))
                 seen = 1.0f;
         }
     }

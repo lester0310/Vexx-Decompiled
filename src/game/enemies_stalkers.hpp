@@ -57,7 +57,7 @@ void AddCounters__6CActorFi(Creature*, int);
 void RefreshCollisionGeometry__6CActorFv(Creature*);
 int DrivenMachinePartCount__6CActorCFv(Creature*);
 void RemoveDrivenMachinePart__6CActorFP6CActor(Creature*, Creature*);
-void fn_800D62F0(Creature*, int bone);
+void DeactivateOverrideBone__6CActorCFi(Creature*, int bone);
 int EnterAttackOrNextBestMode__9CCreatureFv(Creature*);
 void Begin__9CCreatureFv(Creature*);
 int PitchTowardsTarget__9CCreatureFf(Creature*, float);       // returns a value; the order of the instructions at the call depends on it

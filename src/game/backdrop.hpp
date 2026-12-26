@@ -15,7 +15,7 @@ extern "C" {
 void* __nw__FUi(unsigned int size);
 void __ct__9CBackdropFPCcPCcPCc(CBackdrop* self, const char* name, const char* geometry, const char* parent);
 void __dt__9CBackdropFv(CBackdrop* self, int mode);
-void fn_800D6450(CBackdrop* self, int flags);  // INFERRED: a setting of the actor; the sky uses 2, the stars 1
+void SetRenderOrder__6CActorFSc(CBackdrop* self, int flags);  // INFERRED: a setting of the actor; the sky uses 2, the stars 1
 }
 
 #endif
