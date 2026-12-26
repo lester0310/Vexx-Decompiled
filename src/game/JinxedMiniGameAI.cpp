@@ -2,7 +2,7 @@
 // Range: 0x801F0538 - 0x801F08D8 (928 bytes, 15 functions). The file name is from the PS2 build (names of static variables).
 // Built with -mps-float. Owns .rodata 0x80287A04-0x80287AAC, so the constants must stay literals.
 #include "game/player.hpp"
-#include "game/state_machine.hpp"
+#include "game/minigame_state.hpp"
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build

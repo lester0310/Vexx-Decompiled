@@ -1,54 +1,61 @@
 #ifndef GAME_MINIGAME_REFEREE_HPP
 #define GAME_MINIGAME_REFEREE_HPP
 
-// The state machine, and the referees that keep the rules of the mini games. Class and function names are from the PS2 build. The order of
+// The opponents that move the player, and the referees that keep the rules of the mini games. Class and function names are from the PS2 build. The order of
 // the virtual functions: the method tables of the retail game. INFERRED: the names of the fields, except where a property is named.
-#include "game/actor.hpp"
+#include "game/state_machine.hpp"
 
-class CState;
 class CPlayerObject;
 
-// Method table: 0x802B5510
-class CStateMachine : public CActor {
-public:
-    CStateMachine(unsigned int states);
-    void AddState(unsigned int number, CState* state);
-    void SetState(CState* state);
+// For the functions that change the method table by hand
+inline void SetMethodTable(CActor* actor, const void* table) {
+    *reinterpret_cast<const void**>(reinterpret_cast<char*>(actor) + 608) = table;
+}
 
-    virtual void Update(float time);                      // 2
-    virtual void End();                                   // 55
-    virtual ~CStateMachine() = 0;                         // 91
-    virtual int ShouldUpdate() const;                     // 98
-
-    CActor* m_body;              // 616: the actor that it moves
-    CState* m_state;             // 620
-    char unknown624[4];
-    VectorOf<CState*> m_states;  // 628
-};
-
+// Method table: 0x802B51C0
 class CBaseVexxAI : public CStateMachine {
 public:
+    // CBaseVexxAI::AIPlayerAction: what the player does next, and for how long
+    struct CStep {
+        CStep(int kind, float seconds) __asm__("fn_802524CC");
+
+        int m_kind;              // 0: a button
+        float m_duration;        // 4
+        float m_elapsed;         // 8
+        int m_isDone;            // 12: the button was pressed
+    };
+    // An x_std::vector of them, and an x_std::safe_ptr. The functions are in VexxAI.cpp.
+    struct CSteps : public VectorOf<CStep> {
+        CSteps();
+        ~CSteps();
+    };
+    struct CTarget : public ActorRef {
+        CTarget(CActor* actor);
+        ~CTarget();
+    };
+
     CBaseVexxAI(unsigned int states);
     virtual void Update(float time);                      // 2
     virtual int CanCrossNavigationLink(const CNavLink& link, int option) const;  // 29
     virtual void Begin();                                 // 50
-    virtual ~CBaseVexxAI();
-
-    // What it does next, and for how long
-    struct CStep {
-        CStep(int kind, float seconds) __asm__("fn_802524CC");
-
-        int m_kind;
-        int unknown4[3];
-    };
+    virtual ~CBaseVexxAI() = 0;                           // 91
+#ifdef TARGET_GC
+    void Destroy(int mode);  // the compiled destructor, see VexxAI.cpp
+#endif
 
     void MoveTo(const vector3& point);
-    void fn_8019A6A0(const vector3& point);
+    int fn_8019A6A0(const vector3& point);                // walks to a point, with the navigation data of the level
+    void fn_8019A790(const vector3& point);               // the same, when both ends have a node
 
-    char unknown648[24];
+    vector3 m_direction;       // 648
+    vector3 m_place;           // 660: where it goes when it has no target
     float m_speed;             // 672
-    ActorRef m_target;         // 676
-    VectorOf<CStep> m_steps;   // 688
+    CTarget m_target;          // 676
+    CSteps m_steps;            // 688
+    int unknown704[3];
+    int m_targetNode;          // 716: of the navigation data
+    int m_pathNode;            // 720: the node that m_path leads to
+    int m_path[4];             // 724: the next nodes, or -1
 };
 
 namespace MiniGame {
@@ -70,7 +77,6 @@ public:
     void fn_801F07E0(CPlayerObject* victim);              // the player hit another one
     void fn_801F0828(CActor* other);                      // the player touched something
 
-    char unknown704[40];
 };
 
 // Method table: 0x802B68B8

@@ -55,11 +55,6 @@ inline bool IsTarget(const CActor* actor) {
     return result;
 }
 
-// For the functions that make or delete an object: the method tables are not in the source yet (step 5b).
-inline void SetMethodTable(CActor* actor, const void* table) {
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(actor) + 608) = table;
-}
-
 extern "C" {
 extern const float lbl_8027D4E0;  // 0.0f
 extern const float lbl_8027D4E4;  // 0.95f

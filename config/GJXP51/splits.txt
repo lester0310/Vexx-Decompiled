@@ -4308,101 +4308,10 @@ game/fn_8019a4dc.cpp:
 game/crecentvictims_clear.cpp:
 	.text       start:0x8019A530 end:0x8019A564
 
-game/fn_8019a564.cpp:
-	.text       start:0x8019A564 end:0x8019A6A0
-
-game/fn_8019a6a0.cpp:
-	.text       start:0x8019A6A0 end:0x8019A790
-
-game/fn_8019a790.cpp:
-	.text       start:0x8019A790 end:0x8019AA64
-	.rodata     start:0x8027D4F0 end:0x8027D4F8
-
-game/fn_8019aa64.cpp:
-	.text       start:0x8019AA64 end:0x8019AC68
-
-game/fn_8019ac68.cpp:
-	.text       start:0x8019AC68 end:0x8019AD44
-
-game/fn_8019ad44.cpp:
-	.text       start:0x8019AD44 end:0x8019AF9C
-
-game/fn_8019af9c.cpp:
-	.text       start:0x8019AF9C end:0x8019B070
-
-game/fn_8019b070.cpp:
-	.text       start:0x8019B070 end:0x8019B570
-	.rodata     start:0x8027D538 end:0x8027D550
-	.bss        start:0x8031E758 end:0x8031E760
-
-game/fn_8019b570.cpp:
-	.text       start:0x8019B570 end:0x8019B648
-
-game/fn_8019b648.cpp:
-	.text       start:0x8019B648 end:0x8019B670
-
-game/fn_8019b670.cpp:
-	.text       start:0x8019B670 end:0x8019B6E4
-
-game/fn_8019b6e4.cpp:
-	.text       start:0x8019B6E4 end:0x8019B77C
-
-game/fn_8019b77c.cpp:
-	.text       start:0x8019B77C end:0x8019B7D4
-
-game/fn_8019b7d4.cpp:
-	.text       start:0x8019B7D4 end:0x8019B83C
-
-game/fn_8019b83c.cpp:
-	.text       start:0x8019B83C end:0x8019B8A0
-
-game/fn_8019b8a0.cpp:
-	.text       start:0x8019B8A0 end:0x8019B91C
-
-game/fn_8019b91c.cpp:
-	.text       start:0x8019B91C end:0x8019B950
-
-game/fn_8019b950.cpp:
-	.text       start:0x8019B950 end:0x8019B958
-
-game/fn_8019b958.cpp:
-	.text       start:0x8019B958 end:0x8019B9F0
-
-game/fn_8019b9f0.cpp:
-	.text       start:0x8019B9F0 end:0x8019BA54
-
-game/fn_8019ba54.cpp:
-	.text       start:0x8019BA54 end:0x8019BB04
-
-game/fn_8019bb04.cpp:
-	.text       start:0x8019BB04 end:0x8019BBC0
-
-game/fn_8019bbc0.cpp:
-	.text       start:0x8019BBC0 end:0x8019BBC8
-
-game/fn_8019bbc8.cpp:
-	.text       start:0x8019BBC8 end:0x8019BC60
-
-game/fn_8019bc60.cpp:
-	.text       start:0x8019BC60 end:0x8019BCE4
-
-game/fn_8019bce4.cpp:
-	.text       start:0x8019BCE4 end:0x8019BD78
-
-game/fn_8019bd78.cpp:
-	.text       start:0x8019BD78 end:0x8019BE10
-
-game/fn_8019be10.cpp:
-	.text       start:0x8019BE10 end:0x8019BEB8
-
-game/fn_8019beb8.cpp:
-	.text       start:0x8019BEB8 end:0x8019BF50
-
-game/fn_8019bf50.cpp:
-	.text       start:0x8019BF50 end:0x8019BFF8
-
-game/fn_8019bff8.cpp:
-	.text       start:0x8019BFF8 end:0x8019C024
+game/VexxAI.cpp:
+	.text       start:0x8019A564 end:0x8019C024
+	.rodata     start:0x8027D470 end:0x8027D59C
+	.bss        start:0x8031E748 end:0x8031E768
 
 game/FallAwayGameReferee.cpp:
 	.text       start:0x8019C024 end:0x8019CDCC
