@@ -3,14 +3,10 @@
 
 // The opponents that move the player, and the referees that keep the rules of the mini games. Class and function names are from the PS2 build. The order of
 // the virtual functions: the method tables of the retail game. INFERRED: the names of the fields, except where a property is named.
+#include "game/method_table.hpp"
 #include "game/state_machine.hpp"
 
 class CPlayerObject;
-
-// For the functions that change the method table by hand
-inline void SetMethodTable(CActor* actor, const void* table) {
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(actor) + 608) = table;
-}
 
 // Method table: 0x802B51C0
 class CBaseVexxAI : public CStateMachine {

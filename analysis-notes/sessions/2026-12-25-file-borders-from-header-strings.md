@@ -25,7 +25,7 @@ Not decided by this test: `VexxDeity`, `RingPickup`, `StarField`, `RenderOptimiz
 
 ## Joined with it
 
-`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) `PlainTextFileParser` (two), `StarField` (four), `SkyColorSphere` (five), `VexxDeity` (four), `Materials` (two), `UncompressedAnimation` (two) `LoadingScreen` (four) `PredefinedLinkCauses` (two) `RingsGameReferee` (27) `Referee` (45), `FallAwayGameReferee` (24) `RingsGameAI` (two) `JinxedMiniGameAI` (two) `VexxAI` (31), `Sun` (8), `PowerBar` (10), `LetterBoxBars` (9), `ScreenSlash` (6), `AccentLight` (6), `HealthMeter` (15), `InventoryCounters` (20), `PlayerProxy` (10) `AstaniTranslatingText` (6) `GameHUD` (19), `GameCauses` (17) and `TextIterator` (7): all exact, no exception.
+`GameConditionals` (three units), `GameMaterial` (two), `CollisionPart` (four) `ActorGrid` (two) `Mesh` (three), `FallAwayGameAI` (four), `SnapshotEffectPS2` (two), `CollisionGeometry` (two) `PlainTextFileParser` (two), `StarField` (four), `SkyColorSphere` (five), `VexxDeity` (four), `Materials` (two), `UncompressedAnimation` (two) `LoadingScreen` (four) `PredefinedLinkCauses` (two) `RingsGameReferee` (27) `Referee` (45), `FallAwayGameReferee` (24) `RingsGameAI` (two) `JinxedMiniGameAI` (two) `VexxAI` (31), `Sun` (8), `PowerBar` (10), `LetterBoxBars` (9), `ScreenSlash` (6), `AccentLight` (6), `HealthMeter` (15), `InventoryCounters` (20), `PlayerProxy` (10) `AstaniTranslatingText` (6) `GameHUD` (19), `GameCauses` (17) `TextIterator` (7) and `PlayerAttack` (28): all exact, no exception.
 
 The three blur effects, six units with 25 functions: all exact, no exception.
 

@@ -185,7 +185,7 @@ public:
     static const vector3& YAxis();
     static const vector3& ZAxis();
 
-    void SpawnActor(CActor* actor, CActor* parent);
+    int SpawnActor(CActor* actor, CActor* parent);
     CActor* SpawnActor(const void* trackingId, const char* className, const char* name, const vector3& position, CActor* parent);
     int AddActor(CActor* actor, CActor* parent);
     void RemoveActor(CActor* actor);

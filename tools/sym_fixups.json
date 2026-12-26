@@ -5943,12 +5943,6 @@
    "SetUpdated__6CLevelFi"
   ]
  ],
- "fn_80167510.o": [
-  [
-   "findActor",
-   "find<PP6CActor,P6CActor>__5x_stdFPP6CActorPP6CActorRCP6CActor"
-  ]
- ],
  "scene_particles_link_events_suite.o": [
   [
    "__builtin_new",
@@ -6999,28 +6993,6 @@
   [
    "TestForJoystickDirectionSnap__C13CPlayerObject",
    "TestForJoystickDirectionSnap__13CPlayerObjectCFv"
-  ]
- ],
- "fn_8016527c.o": [
-  [
-   "CActorInstanceValues_SetValue",
-   "CActorInstanceValues::SetValue"
-  ],
-  [
-   "ApplyPlayerAttack__C13CPlayerAttackR6CActorRC7vector3iR13CPlayerObject",
-   "ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject"
-  ],
-  [
-   "BouncePlayerBack__C13CPlayerAttackR13CPlayerObjectRC7vector3",
-   "BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3"
-  ],
-  [
-   "BounceVictimBack__C13CPlayerAttackR6CActorP6CActorRC7vector3",
-   "BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3"
-  ],
-  [
-   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
-   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
   ]
  ],
  "text_group.o": [
@@ -22816,20 +22788,6 @@
    "__dt__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>Fv"
   ]
  ],
- "fn_80167074.o": [
-  [
-   "reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi",
-   "reserve__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FUi"
-  ],
-  [
-   "__ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_std19allocator_P6CActor_",
-   "__ct__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FRCQ25x_std19allocator<P6CActor>"
-  ],
-  [
-   "__ct__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FRCQ25x_std36allocator_23CPlayerAttackDamageInfo_",
-   "__ct__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FRCQ25x_std36allocator<23CPlayerAttackDamageInfo>"
-  ]
- ],
  "resource_pak_release.o": [
   [
    "UnLoadResourcePakFile__27TResourceManager_8x_bitmap_FUi",
@@ -23034,66 +22992,6 @@
    "SetActions__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>FPCQ268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>7CActioni"
   ]
  ],
- "fn_80164168.o": [
-  [
-   "ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
-   "ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
-  ],
-  [
-   "ApplyPlayerAttack__C13CPlayerAttackR6CActorRC7vector3iR13CPlayerObject",
-   "ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject"
-  ],
-  [
-   "ApplyPlayerAttack__C13CPlayerAttackRC7vector3R13CPlayerObjecti",
-   "ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti"
-  ],
-  [
-   "BouncePlayerBack__C13CPlayerAttackR13CPlayerObjectRC7vector3",
-   "BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3"
-  ],
-  [
-   "ClosestPartWhichIntersectsSphere__C6CActorR7vector3RC7vector3fUi",
-   "ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi"
-  ],
-  [
-   "FindClosestBlockingCollisionFromSphere__C6CActorR10CCollisionRC7vector3T2f",
-   "FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f"
-  ],
-  [
-   "FindClosestBlockingCollisionFromSphere__C6CActorR10CCollisionRC7vector3T2fUi",
-   "FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi"
-  ],
-  [
-   "LocalPosition__C6CActorRC7vector3",
-   "LocalPosition__6CActorCFRC7vector3"
-  ],
-  [
-   "WorldPosition__C6CActorRC7vector3",
-   "WorldPosition__6CActorCFRC7vector3"
-  ],
-  [
-   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
-   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
-  ]
- ],
- "fn_80166250.o": [
-  [
-   "ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
-   "ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
-  ],
-  [
-   "ApplyPlayerAttack__C13CPlayerAttackR6CActorRC7vector3iR13CPlayerObject",
-   "ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject"
-  ],
-  [
-   "ClosestPartWhichIntersectsSphere__C6CActorR7vector3RC7vector3fUi",
-   "ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi"
-  ],
-  [
-   "Player__C6CLeveli",
-   "Player__6CLevelCFi"
-  ]
- ],
  "player_swim_idle.o": [
   [
    "ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
@@ -23126,16 +23024,6 @@
    "__dt__Q25x_std32vector<i,Q25x_std12allocator<i>>Fv"
   ]
  ],
- "fn_801670c4.o": [
-  [
-   "__dt__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv",
-   "__dt__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>Fv"
-  ],
-  [
-   "__dt__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv",
-   "__dt__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>Fv"
-  ]
- ],
  "fn_80167840.o": [
   [
    "__dt__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv",
@@ -23148,16 +23036,6 @@
   [
    "__dt__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv",
    "__dt__Q25x_std204vector<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus,Q25x_std98allocator<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus>>Fv"
-  ]
- ],
- "crecentplayerattacks_clear.o": [
-  [
-   "clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv",
-   "clear__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>Fv"
-  ],
-  [
-   "clear__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv",
-   "clear__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>Fv"
   ]
  ],
  "player_actor_query.o": [
@@ -24022,32 +23900,6 @@
   [
    "__18CCollisionGeometry",
    "__ct__18CCollisionGeometryFv"
-  ]
- ],
- "fn_80165884.o": [
-  [
-   "AddPhysics__6CActor",
-   "AddPhysics__6CActorFv"
-  ],
-  [
-   "BounceVictimBack__C13CPlayerAttackR6CActorP6CActorRC7vector3",
-   "BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3"
-  ],
-  [
-   "ForwardInWorld__C6CActor",
-   "ForwardInWorld__6CActorCFv"
-  ],
-  [
-   "IsFacing__C6CActorRC7vector3",
-   "IsFacing__6CActorCFRC7vector3"
-  ],
-  [
-   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
-   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
-  ],
-  [
-   "ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_",
-   "ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@"
   ]
  ],
  "fn_801766c0.o": [
@@ -28256,18 +28108,6 @@
   [
    "FADEOUT_STUNNED_CAUSE_NAME__21_unnamed_Whisper_cpp_",
    "FADEOUT_STUNNED_CAUSE_NAME__21@unnamed@Whisper_cpp@"
-  ]
- ],
- "fn_80165fb0.o": [
-  [
-   "ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_",
-   "ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@"
-  ]
- ],
- "fn_80166f18.o": [
-  [
-   "ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_",
-   "ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@"
   ]
  ],
  "enemies_cghost.o": [
@@ -43744,6 +43584,296 @@
   [
    "__6CActorPCcN21",
    "__ct__6CActorFPCcPCcPCc_800BA2D4"
+  ]
+ ],
+ "PlayerAttack.o": [
+  [
+   "ApplyPlayerAttack__C13CPlayerAttackRC7vector3R13CPlayerObjecti",
+   "ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti"
+  ],
+  [
+   "ApplyPlayerAttack__C13CPlayerAttackR6CActorRC7vector3iR13CPlayerObject",
+   "ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject"
+  ],
+  [
+   "ApplyCreatureAttack__C13CPlayerAttackRC7vector3P6CActorR13CPlayerObject",
+   "ApplyCreatureAttack__13CPlayerAttackCFRC7vector3P6CActorR13CPlayerObject"
+  ],
+  [
+   "BounceVictimBack__C13CPlayerAttackR6CActorP6CActorRC7vector3",
+   "BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3"
+  ],
+  [
+   "BouncePlayerBack__C13CPlayerAttackR13CPlayerObjectRC7vector3",
+   "BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3"
+  ],
+  [
+   "BuildBoundingBox__C20CRecentPlayerAttacksR4CBox",
+   "BuildBoundingBox__20CRecentPlayerAttacksCFRQ212Intersection4CBox"
+  ],
+  [
+   "Update__20CRecentPlayerAttacksfR6CLevel",
+   "Update__20CRecentPlayerAttacksFfR6CLevel"
+  ],
+  [
+   "__17CVexxFireBallMode",
+   "fn_8016673C"
+  ],
+  [
+   "Update__17CVexxFireBallModef",
+   "Update__17CVexxFireBallModeFf"
+  ],
+  [
+   "LaunchFireBall__17CVexxFireBallMode",
+   "LaunchFireBall__17CVexxFireBallModeFv"
+  ],
+  [
+   "__13CPlayerAttack",
+   "__ct__13CPlayerAttackFv"
+  ],
+  [
+   "ParseProperty__13CPlayerAttackR15CTextFileParser",
+   "ParseProperty__13CPlayerAttackFR15CTextFileParser"
+  ],
+  [
+   "__20CRecentPlayerAttacks",
+   "__ct__20CRecentPlayerAttacksFv"
+  ],
+  [
+   "_._20CRecentPlayerAttacks",
+   "__dt__20CRecentPlayerAttacksFv"
+  ],
+  [
+   "HasRecentVictim__C20CRecentPlayerAttacksP6CActor",
+   "HasRecentVictim__20CRecentPlayerAttacksP6CActor"
+  ],
+  [
+   "Add__20CRecentPlayerAttacksP13CPlayerObjectPC13CPlayerAttackiRC7vector3T4",
+   "Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3"
+  ],
+  [
+   "FindAttack__C20CRecentPlayerAttacksR10CCollisionRC6CActorRC7vector3T2",
+   "FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor"
+  ],
+  [
+   "Find__C20CRecentPlayerAttacksi",
+   "Find__20CRecentPlayerAttacksCFi"
+  ],
+  [
+   "FindLastObstacleCheck__C20CRecentPlayerAttacks",
+   "FindLastObstacleCheck__20CRecentPlayerAttacksCFv"
+  ],
+  [
+   "_._17CVexxFireBallMode",
+   "__dt__17CVexxFireBallModeFv"
+  ],
+  [
+   "Activate__17CVexxFireBallModei",
+   "Activate__17CVexxFireBallModeFi"
+  ],
+  [
+   "IsActive__C17CVexxFireBallMode",
+   "IsActive__17CVexxFireBallMode"
+  ],
+  [
+   "SetPlayer__17CVexxFireBallModeP13CPlayerObject",
+   "SetPlayer__17CVexxFireBallModeFP13CPlayerObject"
+  ],
+  [
+   "EvaluateTarget__Q217CVexxFireBallMode27CFireballTargetSearchPolicyPC6CActorRCQ217CVexxFireBallMode11CTargetDataT2",
+   "EvaluateTarget__Q217CVexxFireBallMode27CFireballTargetSearchPolicyFPC6CActorRC11CTargetDataRC11CTargetData"
+  ],
+  [
+   "_13CPlayerAttack.MemberProperties",
+   "MemberProperties__13CPlayerAttack"
+  ],
+  [
+   "findActor",
+   "find<PP6CActor,P6CActor>__5x_stdFPP6CActorPP6CActorRCP6CActor"
+  ],
+  [
+   "ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
+   "ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
+  ],
+  [
+   "__8CVictimsRC9Allocator",
+   "__ct__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FRCQ25x_std19allocator<P6CActor>"
+  ],
+  [
+   "_._8CVictims",
+   "__dt__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>Fv"
+  ],
+  [
+   "clear__8CVictims",
+   "clear__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>Fv"
+  ],
+  [
+   "reserve__8CVictimsUi",
+   "reserve__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FUi"
+  ],
+  [
+   "__12CAttackInfosRC9Allocator",
+   "__ct__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FRCQ25x_std36allocator<23CPlayerAttackDamageInfo>"
+  ],
+  [
+   "_._12CAttackInfos",
+   "__dt__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>Fv"
+  ],
+  [
+   "clear__12CAttackInfos",
+   "clear__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>Fv"
+  ],
+  [
+   "push_back__12CAttackInfosRC23CPlayerAttackDamageInfo",
+   "fn_80250810"
+  ],
+  [
+   "erase__12CAttackInfosP23CPlayerAttackDamageInfo",
+   "fn_80250488"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ],
+  [
+   "GetProperty__15CTextFileParserPvPC9CProperty",
+   "GetProperty__15CTextFileParserFPvPC9CProperty"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "fn_800D55A0__C6CActorRC7vector3",
+   "fn_800D55A0"
+  ],
+  [
+   "SpawnActor__6CLevelP6CActorT1",
+   "SpawnActor__6CLevelFP6CActorP6CActor"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "HandleKnocked__13CPlayerObject",
+   "HandleKnocked__13CPlayerObjectFv"
+  ],
+  [
+   "Player__C6CLeveli",
+   "Player__6CLevelCFi"
+  ],
+  [
+   "AddAssociatesIntermediate__6CActor",
+   "AddAssociatesIntermediate"
+  ],
+  [
+   "VexxPowerLevel__C11CJinxedGame",
+   "VexxPowerLevel__11CJinxedGameCFv"
+  ],
+  [
+   "VexxPowerLimit__C11CJinxedGame",
+   "VexxPowerLimit__11CJinxedGameCFv"
+  ],
+  [
+   "SetVexxPowerLevel__11CJinxedGamei",
+   "SetVexxPowerLevel__11CJinxedGameFi"
+  ],
+  [
+   "WorldPosition__C6CActorRC7vector3",
+   "WorldPosition__6CActorCFRC7vector3"
+  ],
+  [
+   "FindClosestBlockingCollisionFromSphere__C6CActorR10CCollisionRC7vector3T2f",
+   "FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f"
+  ],
+  [
+   "LocalPosition__C6CActorRC7vector3",
+   "LocalPosition__6CActorCFRC7vector3"
+  ],
+  [
+   "Enclose__4CBoxRC7vector3fT1",
+   "Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3"
+  ],
+  [
+   "SetValue__20CActorInstanceValuesUiRC6CLevelUc",
+   "SetValue__20CActorInstanceValuesFUiRC6CLevelUc"
+  ],
+  [
+   "SetValue__20CActorInstanceValuesP6CActorUc",
+   "CActorInstanceValues::SetValue"
+  ],
+  [
+   "Reset__10CCollisionPCQ212Intersection8CContactPCQ210CCollision5CFace",
+   "Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace"
+  ],
+  [
+   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
+   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
+  ],
+  [
+   "NudgeBackMultiplier__C9CCreatureQ213CPlayerAttack16PlayerAttackType",
+   "NudgeBackMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType"
+  ],
+  [
+   "NudgeUpMultiplier__C9CCreatureQ213CPlayerAttack16PlayerAttackType",
+   "NudgeUpMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType"
+  ],
+  [
+   "YAxis__6CLevel",
+   "YAxis__6CLevelFv"
+  ],
+  [
+   "IsFacing__C6CActorRC7vector3",
+   "IsFacing__6CActorCFRC7vector3"
+  ],
+  [
+   "ClosestPartWhichIntersectsSphere__C6CActorR7vector3RC7vector3fUi",
+   "ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi"
+  ],
+  [
+   "SetActors__18CCollisionSubspaceRC6CLeveli",
+   "SetActors__18CCollisionSubspaceFRC6CLeveli"
+  ],
+  [
+   "push_back__8CVictimsRCP6CActor",
+   "push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor"
+  ],
+  [
+   "WorldDirection__C6CActorRC7vector3",
+   "WorldDirection__6CActorCFRC7vector3"
+  ],
+  [
+   "FindClosestBlockingCollisionFromSphere__C6CActorR10CCollisionRC7vector3T2fUi",
+   "FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi"
+  ],
+  [
+   "SetVexxPowerOn__11CJinxedGamei",
+   "SetVexxPowerOn__11CJinxedGameFi"
+  ],
+  [
+   "VexxPowerIsOn__C11CJinxedGame",
+   "VexxPowerIsOn__11CJinxedGameCFv"
+  ],
+  [
+   "SetVelocityOverride__13CPlayerObjectRC7vector3fi",
+   "SetVelocityOverride__13CPlayerObjectFRC7vector3fi"
+  ],
+  [
+   "RightwardInWorld__C6CActor",
+   "RightwardInWorld__6CActorCFv"
+  ],
+  [
+   "fn_800D574C__C6CActorRC6CActor",
+   "fn_800D574C"
+  ],
+  [
+   "ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_",
+   "ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@"
   ]
  ]
 }

@@ -2061,95 +2061,9 @@ game/fn_80164128.cpp:
 game/fn_80164148.cpp:
 	.text       start:0x80164148 end:0x80164168
 
-game/fn_80164168.cpp:
-	.text       start:0x80164168 end:0x8016527C
-	.rodata     start:0x80276F7C end:0x80276F88
-
-game/fn_8016527c.cpp:
-	.text       start:0x8016527C end:0x80165618
-	.rodata     start:0x80276F88 end:0x80276F8C
-
-game/fn_80165618.cpp:
-	.text       start:0x80165618 end:0x80165884
-	.rodata     start:0x80276F8C end:0x80276F94
-
-game/fn_80165884.cpp:
-	.text       start:0x80165884 end:0x80165FB0
-	.rodata     start:0x80276FA8 end:0x80276FB0
-
-game/fn_80165fb0.cpp:
-	.text       start:0x80165FB0 end:0x80166104
-
-game/fn_80166104.cpp:
-	.text       start:0x80166104 end:0x80166250
-
-game/fn_80166250.cpp:
-	.text       start:0x80166250 end:0x8016673C
-
-game/fn_8016673c.cpp:
-	.text       start:0x8016673C end:0x801667E0
-
-game/fn_801667e0.cpp:
-	.text       start:0x801667E0 end:0x80166940
-	.rodata     start:0x80276FE0 end:0x80276FE4
-
-game/fn_80166940.cpp:
-	.text       start:0x80166940 end:0x80166F18
-	.rodata     start:0x80276FF4 end:0x80277028
-
-game/fn_80166f18.cpp:
-	.text       start:0x80166F18 end:0x80166F64
-
-game/fn_80166f64.cpp:
-	.text       start:0x80166F64 end:0x80166FB8
-
-game/fn_80166fb8.cpp:
-	.text       start:0x80166FB8 end:0x80167074
-
-game/fn_80167074.cpp:
-	.text       start:0x80167074 end:0x801670C4
-
-game/fn_801670c4.cpp:
-	.text       start:0x801670C4 end:0x80167118
-
-game/crecentplayerattacks_clear.cpp:
-	.text       start:0x80167118 end:0x8016714C
-
-game/crecentplayerattacks_hasrecentvictim.cpp:
-	.text       start:0x8016714C end:0x801671A0
-
-game/crecentplayerattacks_addrecentvictim.cpp:
-	.text       start:0x801671A0 end:0x801671CC
-
-game/fn_801671cc.cpp:
-	.text       start:0x801671CC end:0x80167288
-
-game/fn_80167288.cpp:
-	.text       start:0x80167288 end:0x80167398
-
-game/fn_80167398.cpp:
-	.text       start:0x80167398 end:0x801673D4
-
-game/fn_801673d4.cpp:
-	.text       start:0x801673D4 end:0x80167440
-
-game/fn_80167440.cpp:
-	.text       start:0x80167440 end:0x80167468
-
-game/fn_80167468.cpp:
-	.text       start:0x80167468 end:0x801674DC
-
-game/cvexxfireballmode_isactive.cpp:
-	.text       start:0x801674DC end:0x80167504
-
-game/fn_80167504.cpp:
-	.text       start:0x80167504 end:0x80167510
-
-game/fn_80167510.cpp:
-	.text       start:0x80167510 end:0x80167614
-
-game/fn_80167614.cpp:
-	.text       start:0x80167614 end:0x80167640
+game/PlayerAttack.cpp:
+	.text       start:0x80164168 end:0x80167640
+	.rodata     start:0x80276DC8 end:0x80277078
 
 game/fn_80167640.cpp:
 	.text       start:0x80167640 end:0x80167840

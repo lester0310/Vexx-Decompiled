@@ -8,35 +8,12 @@
 // developers and the offsets. The other members: the functions named behind them, or what several functions do with them. A member
 // unknownN (N is its byte offset) has no evidence for a name yet, or the earlier versions in the sources did not agree about it.
 #include "game/actor.hpp"
+#include "game/player_attack.hpp"
 
 class CCreature;
 class CWallClimber;
 class CPlayerObject;
 
-// One attack of the player. INFERRED: the member names.
-class CPlayerAttack {
-public:
-    enum PlayerAttackType { kDefaultAttack };
-
-    void ApplyPlayerAttack(const vector3& position, CPlayerObject& player, int index) const;
-    void ApplyPlayerAttack(CActor& actor, const vector3& hit, int part, CPlayerObject& player) const;
-    void ApplyCreatureAttack(const vector3& position, CActor* creature, CPlayerObject& player) const;
-    void BounceVictimBack(CActor& victim, CActor* attacker, const vector3& from) const;
-    void BouncePlayerBack(CPlayerObject& player, const vector3& from) const;
-
-    float m_damage;          // 0
-    float m_radius;          // 4
-    float m_obstacleRadius;  // 8
-    float m_push;            // 12
-    float m_lift;            // 16
-    int m_direction;         // 20
-    int unknown24[2];
-    PlayerAttackType m_type; // 32
-    int unknown36;
-    int m_usesPoint;         // 40
-    vector3 m_point;         // 44
-    float m_time;            // 56
-};
 // What the player does in one mode. INFERRED: the member names, from GetModeData and SetModeData.
 struct PlayerModeDataStruct {
     int m_mode;        // 0
