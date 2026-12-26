@@ -32,7 +32,7 @@ void __dt__13CSphereRegionFv(OwnerActor* self, int flags) {
 
 extern "C" {
 // 0x80244A6C (108 bytes)
-void fn_80244A6C(OwnerActor* self, int flags) {
+void __dt__10CBoxRegionFv(OwnerActor* self, int flags) {
     self->vptr = __vt__7CRegion;
     --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);
@@ -55,7 +55,7 @@ void __dt__15CCylinderRegionFv(OwnerActor* self, int flags) {
 
 extern "C" {
 // 0x80244B44 (108 bytes)
-void fn_80244B44(OwnerActor* self, int flags) {
+void __dt__14CComplexRegionFv(OwnerActor* self, int flags) {
     self->vptr = __vt__7CRegion;
     --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);
@@ -66,7 +66,7 @@ void fn_80244B44(OwnerActor* self, int flags) {
 
 extern "C" {
 // 0x80244BB0 (108 bytes)
-void fn_80244BB0(OwnerActor* self, int flags) {
+void __dt__12CSplitRegionFv(OwnerActor* self, int flags) {
     self->vptr = __vt__7CRegion;
     --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);

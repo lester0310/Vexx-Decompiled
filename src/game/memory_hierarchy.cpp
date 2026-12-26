@@ -65,7 +65,7 @@ int x_printf__FPCce(const char*, ...);
 extern const char text_802664A4[] __asm__("lbl_802664A4");
 extern const char emptyText802664EC[] __asm__("lbl_802664EC");
 extern const char text_802664F0[] __asm__("lbl_802664F0");
-extern char lbl_802AA8E0[];         // virtual table of CMemoryManager
+extern char __vt__14CMemoryManager[];         // virtual table of CMemoryManager
 extern char lbl_802AA758[];         // virtual table of this class
 
 void fn_800AADB0(AgeHeap* self, int index);
@@ -223,7 +223,7 @@ int fn_800AB3CC(CMemoryHierarchy* self) { return self->auxUsed; }
 
 // 0x800AB3D4 (176 bytes): constructor
 CMemoryHierarchy* fn_800AB3D4(CMemoryHierarchy* self, CMemoryManager* main, CMemoryManager* aux, int auxLimit) {
-    self->table = lbl_802AA8E0;
+    self->table = __vt__14CMemoryManager;
     __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(self, x_std::allocator());
     fn_8023B660(self);
     self->table = lbl_802AA758;
@@ -246,7 +246,7 @@ void fn_800AB484(CMemoryHierarchy* self, int flags) {
     for (MemoryBlock* block = self->blocks.head; block; block = block->next)
         fn_800AAF80(self, fn_800ABA4C(self, block));
     delete self->heap;
-    self->table = lbl_802AA8E0;
+    self->table = __vt__14CMemoryManager;
     fn_8023B660(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1)

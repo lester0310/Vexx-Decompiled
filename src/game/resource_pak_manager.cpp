@@ -100,7 +100,7 @@ DEFINE_RESOURCE_UNLOAD(Unload__38TResourceManager_18CGeometryResources_FUi, Wait
 
 void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<HandleB>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-DEFINE_RESOURCE_UNLOAD(Unload__42TResourceManager_Q24Anim15CSkeletonStream_FUi, fn_80221800, __dt__Q24Anim15CSkeletonStreamFv)
+DEFINE_RESOURCE_UNLOAD(Unload__42TResourceManager_Q24Anim15CSkeletonStream_FUi, WaitForCompletion__42TResourceManager_Q24Anim15CSkeletonStream_FUi, __dt__Q24Anim15CSkeletonStreamFv)
 
 void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<HandleC>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 

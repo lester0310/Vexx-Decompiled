@@ -366,7 +366,7 @@ struct WordVector {
 extern "C" {
 void __builtin_delete(void*);
 extern const char lbl_80267218[], lbl_80267238[], lbl_8026644C[];
-extern const char lbl_802AA0F0[], lbl_802AA6B0[], lbl_802AA8E0[], lbl_802AA7B0[], lbl_802AA7F0[], lbl_802AA9C8[];
+extern const char __vt__12CScreenProxy[], __vt__12CPAKFileData[], __vt__14CMemoryManager[], lbl_802AA7B0[], lbl_802AA7F0[], lbl_802AA9C8[];
 extern const float lbl_80262B14, lbl_80262B18, lbl_80267B9C, lbl_80267BA0;
 extern void (*_STDIO_AsyncLoad)(const char*, int, unsigned int, int, int);
 void __dt__6CActorFv(void*, int);
@@ -389,7 +389,7 @@ void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26
 void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<Pair>*, unsigned int, unsigned int);
 void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<Pair>*, unsigned int, unsigned int);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>*, unsigned int);
-extern const char lbl_802AA670[];
+extern const char __vt__42TResourceManager_Q24Anim15CSkeletonStream_[];
 extern const char __vt__38TResourceManager_18CGeometryResources_[];
 extern const char lbl_802AA988[];
 extern const char __vt__27TResourceManager_8x_bitmap_[];
@@ -562,7 +562,7 @@ void push_back__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FRCP7CSw
 bool GetCallback__42TResourceManager_Q24Anim15CSkeletonStream_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
 void fn_802398E4(x_std::vector<ResourceEntry>* self);
 TableParts* fn_80239928(TableParts* self, void* loader, unsigned int count, void* receive);
-void fn_80239ABC(TableParts* self, int flags);
+void __dt__42TResourceManager_Q24Anim15CSkeletonStream_Fv(TableParts* self, int flags);
 bool CPrecisePathFollower__IsEmpty(const x_std::list<int>* self);
 void fn_80239DF8(x_std::list<int>* self);
 void fn_80239E6C(x_std::list<int>* self, const int& value);
@@ -570,8 +570,8 @@ int* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(x_std
 void SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
 void HandleObjectDeletion__42TResourceManager_Q24Anim15CSkeletonStream_FUi();
 void _RegisterPAKResource__42TResourceManager_Q24Anim15CSkeletonStream_FUiPQ24Anim15CSkeletonStreamP12CPAKFileData(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak);
-int fn_8023A0D4();
-void fn_8023A0DC(const void** self, int flags);
+int LoadAndParsePAKFile__42TResourceManager_Q24Anim15CSkeletonStream_FPcUiUi();
+void __dt__12CPAKFileDataFv(const void** self, int flags);
 bool GetCallback__38TResourceManager_18CGeometryResources_FUiPPFPv_vPPv(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
 TableParts* __ct__38TResourceManager_18CGeometryResources_FR14CMemoryManagerUiPFPCvUiPv_v(TableParts* self, void* loader, unsigned int count, void* receive);
 void __dt__38TResourceManager_18CGeometryResources_Fv(TableParts* self, int flags);
@@ -592,12 +592,12 @@ void push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std4
 x_std::list<int>::iterator erase__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator(x_std::list<int>* self, x_std::list<int>::iterator position);
 void fn_8023AFB4(x_std::vector<Pair>* self, int flags);
 void fn_8023B050(x_std::vector<Pair>* self, unsigned int count);
-void fn_8023B17C(BlockList* self, int flags);
-void fn_8023B1D4(BlockList* self, int flags);
-int fn_8023B238(BlockList* list, int size, const char* name, int line);
-void fn_8023B2BC(void*, void* block);
-int fn_8023B2E0();
-int fn_8023B2E8(void*, int size);
+void __dt__14CMemoryManagerFv(BlockList* self, int flags);
+void __dt__15CMainHeapMemMgrFv(BlockList* self, int flags);
+int AllocateMemory__15CMainHeapMemMgrFUiPCci(BlockList* list, int size, const char* name, int line);
+void FreeMemory__15CMainHeapMemMgrFUi(void*, void* block);
+int Defragment__15CMainHeapMemMgrFv();
+int LookUp__15CMainHeapMemMgrCFUi(void*, int size);
 void CMainHeapMemMgr__Report();
 void fn_8023B31C(BlockList* self, int flags);
 void fn_8023B374(void*, void* to, const void* from, int size);
@@ -826,7 +826,7 @@ x_std::vector<int>* __ct__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10
 void fn_80231504(x_std::vector<int>* self) { self->pop_back(); }
 
 void __dt__12CScreenProxyFv(char* self, int flags) {
-    *reinterpret_cast<const char**>(self + 608) = lbl_802AA0F0;
+    *reinterpret_cast<const char**>(self + 608) = __vt__12CScreenProxy;
     __dt__6CActorFv(self, flags);
 }
 
@@ -1427,7 +1427,7 @@ bool GetCallback__42TResourceManager_Q24Anim15CSkeletonStream_FUiPPFPv_vPPv(Reso
 void fn_802398E4(x_std::vector<ResourceEntry>* self) { self->clear(); }
 
 TableParts* fn_80239928(TableParts* self, void* loader, unsigned int count, void* receive) {
-    self->table = lbl_802AA670;
+    self->table = __vt__42TResourceManager_Q24Anim15CSkeletonStream_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
     fn_80228648(&self->entries, count);
     emptyFront(&self->requests);
@@ -1437,8 +1437,8 @@ TableParts* fn_80239928(TableParts* self, void* loader, unsigned int count, void
     return self;
 }
 
-void fn_80239ABC(TableParts* self, int flags) {
-    self->table = lbl_802AA670;
+void __dt__42TResourceManager_Q24Anim15CSkeletonStream_Fv(TableParts* self, int flags) {
+    self->table = __vt__42TResourceManager_Q24Anim15CSkeletonStream_;
     for (unsigned int i = 0; i < self->entries.size(); ++i) {
         ResourceEntry& entry = self->entries.first[i];
         if (!entry.Is(kResourceFailed)) {
@@ -1504,10 +1504,10 @@ void _RegisterPAKResource__42TResourceManager_Q24Anim15CSkeletonStream_FUiPQ24An
     }
 }
 
-int fn_8023A0D4() { return 0; }
+int LoadAndParsePAKFile__42TResourceManager_Q24Anim15CSkeletonStream_FPcUiUi() { return 0; }
 
-void fn_8023A0DC(const void** self, int flags) {
-    self[5] = lbl_802AA6B0;
+void __dt__12CPAKFileDataFv(const void** self, int flags) {
+    self[5] = __vt__12CPAKFileData;
     if (flags & 1)
         __builtin_delete(self);
 }
@@ -1646,16 +1646,16 @@ void fn_8023AFB4(x_std::vector<Pair>* self, int flags) {
 
 void fn_8023B050(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
 
-void fn_8023B17C(BlockList* self, int flags) {
-    self->table = reinterpret_cast<int>(lbl_802AA8E0);
+void __dt__14CMemoryManagerFv(BlockList* self, int flags) {
+    self->table = reinterpret_cast<int>(__vt__14CMemoryManager);
     fn_8023B660(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8023B1D4(BlockList* self, int flags) {
-    self->table = reinterpret_cast<int>(lbl_802AA8E0);
+void __dt__15CMainHeapMemMgrFv(BlockList* self, int flags) {
+    self->table = reinterpret_cast<int>(__vt__14CMemoryManager);
     self->retry = 0;
     self->argument = 0;
     fn_8023B660(self);
@@ -1664,7 +1664,7 @@ void fn_8023B1D4(BlockList* self, int flags) {
         __builtin_delete(self);
 }
 
-int fn_8023B238(BlockList* list, int size, const char* name, int line) {
+int AllocateMemory__15CMainHeapMemMgrFUiPCci(BlockList* list, int size, const char* name, int line) {
     UNREF__FRCi(line);
     UNREF__FRCPCc(name);
     for (;;) {
@@ -1677,16 +1677,16 @@ int fn_8023B238(BlockList* list, int size, const char* name, int line) {
     }
 }
 
-void fn_8023B2BC(void*, void* block) { x_free__FPv(block); }
+void FreeMemory__15CMainHeapMemMgrFUi(void*, void* block) { x_free__FPv(block); }
 
-int fn_8023B2E0() { return 0; }
+int Defragment__15CMainHeapMemMgrFv() { return 0; }
 
-int fn_8023B2E8(void*, int size) { return size; }
+int LookUp__15CMainHeapMemMgrCFUi(void*, int size) { return size; }
 
 void CMainHeapMemMgr__Report() { x_printf__FPCce(lbl_8026644C); }
 
 void fn_8023B31C(BlockList* self, int flags) {
-    self->table = reinterpret_cast<int>(lbl_802AA8E0);
+    self->table = reinterpret_cast<int>(__vt__14CMemoryManager);
     fn_8023B660(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1)
@@ -1701,12 +1701,12 @@ void fn_8023B3CC(BlockPool* self, int flags) {
     self->large.table = reinterpret_cast<int>(lbl_802AA7B0);
     self->table = reinterpret_cast<int>(lbl_802AA7F0);
     BlockList* large = &self->large;
-    large->table = reinterpret_cast<int>(lbl_802AA8E0);
+    large->table = reinterpret_cast<int>(__vt__14CMemoryManager);
     large->retry = 0;
     large->argument = 0;
     fn_8023B660(large);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(large, 2);
-    self->table = reinterpret_cast<int>(lbl_802AA8E0);
+    self->table = reinterpret_cast<int>(__vt__14CMemoryManager);
     fn_8023B660(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1)

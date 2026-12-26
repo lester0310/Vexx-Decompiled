@@ -26,7 +26,7 @@ extern void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(void*, int);
 extern void begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(void*, void*, ...);
 extern void fn_8024ADB8(void*, void*, ...);
 extern void fn_8023B660(void*);
-extern int lbl_802AA8E0[];
+extern int __vt__14CMemoryManager[];
 struct DefragIter;
 extern void ignore_arena_count__FRCUi(const unsigned int*);
 
@@ -164,7 +164,7 @@ void fn_8012CC34(void* self, int flags) {
     *(int*)((char*)self + 56) = 0;
     *(void**)((char*)self + 44) = 0;
     __dt__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv((char*)self + 24, 2);
-    *(void**)((char*)self + 20) = lbl_802AA8E0;
+    *(void**)((char*)self + 20) = __vt__14CMemoryManager;
     fn_8023B660(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1) {
@@ -257,7 +257,7 @@ DefragListIter fn_8012D0B0(DefragManager* self, DefragListIter cur) {
 void* fn_8012D2A4(void* self, int a2, int a3, int a4, int a5) {
     char s1;
     char s2;
-    *(void**)((char*)self + 20) = lbl_802AA8E0;
+    *(void**)((char*)self + 20) = __vt__14CMemoryManager;
     __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(self, &s1);
     fn_8023B660(self);
     *(void**)((char*)self + 20) = lbl_802B1688;

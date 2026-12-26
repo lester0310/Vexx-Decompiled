@@ -239,7 +239,7 @@ struct WidgetMethods {
 extern "C" {
 void SetRenderOrder__6CActorFSc(Widget*, int);
 void Stop__22CStreamingVideoManagerFv(VideoPlayer*);
-extern const char lbl_802ADCE8[], __vt__17CCommonSelectMenu[];
+extern const char __vt__12CScreenFlash[], __vt__17CCommonSelectMenu[];
 }
 struct Parser {
     virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();

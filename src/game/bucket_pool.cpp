@@ -1,5 +1,5 @@
 #include "bucket_pool.hpp"
-extern "C" void *fn_8024F6EC(void *opaque, unsigned int size)
+extern "C" void *New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi(void *opaque, unsigned int size)
 {
     MemoryBucketPool *pool = static_cast<MemoryBucketPool *>(opaque);
 #ifndef TARGET_GC

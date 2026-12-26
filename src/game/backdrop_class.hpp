@@ -5,11 +5,11 @@
 #include "game/backdrop_actor.hpp"
 
 // Keeps the distance to the camera that it has in the level file
-class CInitialPositionBackdrop : public CBackdrop {
+class CInitialPositionBackDrop : public CBackdrop {
 public:
-    CInitialPositionBackdrop(const char* name, const char* className, const char* geometryFileName);
+    CInitialPositionBackDrop(const char* name, const char* className, const char* geometryFileName);
     virtual void Setup();
-    virtual ~CInitialPositionBackdrop();
+    virtual ~CInitialPositionBackDrop();
     virtual void UpdatePosition();
 
     vector3 m_offset;  // 616
@@ -17,7 +17,7 @@ public:
 
 // They differ in the order of drawing: the nearer ones come later.
 #define BACKDROP_CLASS(Class)                                                                  \
-    class Class : public CInitialPositionBackdrop {                                            \
+    class Class : public CInitialPositionBackDrop {                                            \
     public:                                                                                    \
         Class(const char* name, const char* className, const char* geometryFileName);          \
         virtual ~Class();                                                                      \

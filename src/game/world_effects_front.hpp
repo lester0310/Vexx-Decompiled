@@ -1096,7 +1096,7 @@ struct SortObjects {
     SortObject* first;
     SortObject* last;
     SortObject* capacity;
-    SortObjects(const EmptyAllocator& allocator) __asm__("fn_8024443C");
+    SortObjects(const EmptyAllocator& allocator) __asm__("__ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRCQ25x_std23allocator_10SortObject_");
     ~SortObjects();
     unsigned int size() const { return last - first; }
     SortObject& operator[](int i) const { return first[i]; }

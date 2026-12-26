@@ -700,12 +700,21 @@ address	name	evidence	confidence	date	note
 0x802AA000	__vt__27CRadialBlurFullscreenEffect	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 8 here, 8 there
 0x802AA050	__vt__25CSuckHoleFullscreenEffect	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x802AA0A0	__vt__26CWaterWarpFullscreenEffect	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 8 here, 8 there
+0x802AA0F0	__vt__12CScreenProxy	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AA408	__vt__22CStreamingVideoManager	PS2	medium	2026-12-25	read: table with methods of its own class; 5 texts and functions the same, 1 missing, 11 here, 6 there
 0x802AA5E8	__vt__15CParticleSystem	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x802AA608	__vt__25CAnimationResourceManager	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 6 here, 5 there
+0x802AA648	__vt__Q225CAnimationResourceManager21CAnimationPAKFileData	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802AA670	__vt__42TResourceManager<Q24Anim15CSkeletonStream>	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802AA6B0	__vt__12CPAKFileData	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AA6D8	__vt__24CGeometryResourceManager	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 6 here, 5 there
 0x802AA718	__vt__38TResourceManager<18CGeometryResources>	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 2 methods of the class; also the PS2 table with the same methods
+0x802AA8A0	__vt__15CMainHeapMemMgr	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802AA8E0	__vt__14CMemoryManager	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802AA920	__vt__21CMorphResourceManager	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802AA960	__vt__Q221CMorphResourceManager17CMorphPAKFileData	INFERRED	high	2026-12-26	the table that the destructor of the file data of the morphs stores; the same place as in the two other managers
 0x802AA9E0	__vt__23CTextureResourceManager	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 6 here, 5 there
+0x802AAA20	__vt__Q223CTextureResourceManager19CTexturePAKFileData	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AAA48	__vt__27TResourceManager<8x_bitmap>	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802AAA88	__vt__5CFont	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x802AAAA0	__vt__23CCompiledTextFileParser	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
@@ -720,9 +729,13 @@ address	name	evidence	confidence	date	note
 0x802AC650	__vt__20CPortalManagerHelper	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802AC690	__vt__7CPortal	PS2	medium	2026-12-25	read: table with methods of its own class; 92 texts and functions the same, 3 missing, 106 here, 102 there
 0x802AC9F0	__vt__5CProp	PS2	medium	2026-12-25	read: table with methods of its own class; 3 texts and functions the same, 1 missing, 5 here, 5 there
+0x802ACA28	__vt__12CSplitRegion	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802ACD48	__vt__14CComplexRegion	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AD068	__vt__15CCylinderRegion	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 98 here, 97 there
+0x802AD388	__vt__10CBoxRegion	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AD6A8	__vt__13CSphereRegion	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 98 here, 97 there
 0x802AD9C8	__vt__7CRegion	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 4 missing, 98 here, 97 there
+0x802ADCE8	__vt__12CScreenFlash	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802AE000	__vt__12CScreenShake	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
 0x802AE318	__vt__14CSpringManager	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
 0x802AE630	__vt__17CCommonSelectMenu	PS2	medium	2026-12-25	read: table with methods of its own class; 97 texts and functions the same, 8 missing, 111 here, 111 there
@@ -763,6 +776,9 @@ address	name	evidence	confidence	date	note
 0x802B1730	__vt__14CAnimLinkToken	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x802B1758	__vt__17CBoxCollisionPart	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 9 here, 9 there
 0x802B1EF0	__vt__11CJinxedGame	PS2	medium	2026-12-25	read: table with methods of its own class; 39 texts and functions the same, 10 missing, 52 here, 50 there
+0x802B20A0	__vt__12CGameNavData	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802B20E0	__vt__9CGamePath	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802B2100	__vt__13CGamePathNode	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802B2120	__vt__12CJinxedLevel	PS2	medium	2026-12-25	read: table with methods of its own class; 10 texts and functions the same, 1 missing, 14 here, 13 there
 0x802B21A0	__vt__14CGameAllocator	PS2	high	2026-12-25	data survey: method table: 0 of 0 known methods are in the PS2 table, 1 constructors/destructors use both
 0x802B21D8	__vt__10CVexxDeity	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 2 missing, 97 here, 96 there
@@ -811,9 +827,13 @@ address	name	evidence	confidence	date	note
 0x802B51C0	__vt__11CBaseVexxAI	PS2	high	2026-12-26	read: the constructor and the destructor of CBaseVexxAI store it, and it lies directly before the table of CStateMachine
 0x802B54E0	__vt__Q213CStateMachine6CState	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802B5510	__vt__13CStateMachine	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 98 here, 96 there
+0x802B5B48	__vt__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatform	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802B5E60	__vt__Q28MiniGame20CFallAwayGameReferee	PS2	medium	2026-12-25	read: table with methods of its own class; 96 texts and functions the same, 5 missing, 109 here, 114 there
 0x802B61D8	__vt__Q28MiniGame95CTakeAwayUserControlAI<Q28MiniGame22WaitForRespawnBehavior,Q28MiniGame22DefaultOnReleasePolicy>	INFERRED	medium	2026-12-26	a third copy of the template, not in the PS2 build: puts a dead player back at its place and waits until it lives
 0x802B6500	__vt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>	PS2	high	2026-12-26	read: the state has an empty Setup and waits for one flag of the referee, as in the PS2 build; CMiniGameReferee::Setup makes it
+0x802B6828	__vt__Q38MiniGame16CMiniGameReferee13CStateEndGame	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802B6858	__vt__Q38MiniGame16CMiniGameReferee14CStateEndRound	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
+0x802B6888	__vt__Q38MiniGame16CMiniGameReferee15CStatePlayRound	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802B68B8	__vt__Q28MiniGame16CMiniGameReferee	PS2	medium	2026-12-25	read: table with methods of its own class; 97 texts and functions the same, 2 missing, 109 here, 112 there
 0x802B6C30	__vt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold	PS2	high	2026-12-26	read: the state has an empty Setup and waits for one flag of the referee, as in the PS2 build; CMiniGameReferee::Setup makes it; its state
 0x802B6C78	__vt__Q38MiniGame95CTakeAwayUserControlAI<Q28MiniGame22WaitForRespawnBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold	INFERRED	medium	2026-12-26	a third copy of the template, not in the PS2 build: puts a dead player back at its place and waits until it lives; its state
@@ -827,6 +847,7 @@ address	name	evidence	confidence	date	note
 0x802B8008	__vt__13CAsteroidBelt	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802B8328	__vt__14CCentralIsland	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802B8648	__vt__7CClouds	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B8968	__vt__24CInitialPositionBackDrop	PS2	high	2026-12-26	the constructor, the destructor or the owner of this class stores it; its known slots agree with the PS2 table
 0x802B8C88	__vt__7CMeteor	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802B8FA8	__vt__12COuterIsland	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802B92C8	__vt__15CSkyColorSphere	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 98 here, 97 there

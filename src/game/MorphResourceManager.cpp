@@ -51,9 +51,9 @@ void* fn_80143708(int, int, const char*, int);
 void fn_8023B950(void*, CMemoryManager*, int, void (*)(const char*, int, int));
 void fn_8023BAE4(void*, int);
 extern CMemoryManager* gResourceMemoryHeap;
-extern char lbl_802AA960[];  // virtual table of CMorphPAKFileData
-extern char lbl_802AA6B0[];  // and of its base class
-extern char lbl_802AA920[];  // virtual table of CMorphResourceManager
+extern char __vt__Q221CMorphResourceManager17CMorphPAKFileData[];  // virtual table of CMorphPAKFileData
+extern char __vt__12CPAKFileData[];  // and of its base class
+extern char __vt__21CMorphResourceManager[];  // virtual table of CMorphResourceManager
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 CResourceManager *gMorphResourceManager __attribute__((aligned(8))) = 0;  // the only CMorphResourceManager
 void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(CResourceManager*, unsigned int index, void* handle, int bytes);
@@ -74,8 +74,8 @@ struct ManagerWords {
 };
 
 extern "C" {
-void fn_800ABE8C(CMorphPAKFileData* self);
-CResourceManager* fn_800ABD68(void* self, CMemoryManager* memory);
+void FreeMemory__Q221CMorphResourceManager17CMorphPAKFileDataFv(CMorphPAKFileData* self);
+CResourceManager* __ct__21CMorphResourceManagerFR14CMemoryManager(void* self, CMemoryManager* memory);
 
 // AsyncCallback
 void AsyncCallback__21CMorphResourceManagerFPCvUiPv(const char* data, int size, int index) {
@@ -96,18 +96,19 @@ void AsyncCallback__21CMorphResourceManagerFPCvUiPv(const char* data, int size, 
 }
 
 // Destructor of CMorphPAKFileData
-void fn_800ABC78(CMorphPAKFileData* self, int flags) {
-    self->table = lbl_802AA960;
-    fn_800ABE8C(self);
-    self->table = lbl_802AA6B0;
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__Q221CMorphResourceManager17CMorphPAKFileDataFv(CMorphPAKFileData* self, int flags) {
+    self->table = __vt__Q221CMorphResourceManager17CMorphPAKFileData;
+    FreeMemory__Q221CMorphResourceManager17CMorphPAKFileDataFv(self);
+    self->table = __vt__12CPAKFileData;
     if (flags & 1)
         __builtin_delete(self);
 }
 
 // Install
-void fn_800ABCD0() {
+void Install__21CMorphResourceManagerFv() {
     CResourceManager** slot = &gMorphResourceManager;
-    *slot = fn_800ABD68(__nw__FUi(76), gResourceMemoryHeap);
+    *slot = __ct__21CMorphResourceManagerFR14CMemoryManager(__nw__FUi(76), gResourceMemoryHeap);
 }
 
 // Remove
@@ -117,16 +118,16 @@ void fn_800ABD10() {
 }
 
 // Constructor
-CResourceManager* fn_800ABD68(void* storage, CMemoryManager* memory) {
+CResourceManager* __ct__21CMorphResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory) {
     ManagerWords* self = static_cast<ManagerWords*>(storage);
     fn_8023B950(self, memory, 1000, AsyncCallback__21CMorphResourceManagerFPCvUiPv);
-    self->table = lbl_802AA920;
+    self->table = __vt__21CMorphResourceManager;
     return reinterpret_cast<CResourceManager*>(self);
 }
 
 // Destructor
 void fn_800ABDB0(ManagerWords* self, int flags) {
-    self->table = lbl_802AA920;
+    self->table = __vt__21CMorphResourceManager;
     fn_8023BAE4(self, flags);
 }
 
@@ -139,14 +140,16 @@ int LoadAndParsePAKFile__40TResourceManagerFPcUiUi(void*, char* path, unsigned i
 }
 
 // AllocateMemory of CMorphPAKFileData
-int fn_800ABE24(CMorphPAKFileData* self, int size) {
+// Name INFERRED (not recovered): describes what the code does.
+int AllocateMemory__Q221CMorphResourceManager17CMorphPAKFileDataFUi(CMorphPAKFileData* self, int size) {
     if (self->data == 0)
         self->data = static_cast<char*>(fn_80143708((size + 31) & ~31, 0, "", 0));
     return self->data != 0;
 }
 
 // FreeMemory of CMorphPAKFileData
-void fn_800ABE8C(CMorphPAKFileData* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void FreeMemory__Q221CMorphResourceManager17CMorphPAKFileDataFv(CMorphPAKFileData* self) {
     if (self->data) {
         GCNFreeSPUMemory(reinterpret_cast<VAGMEM*>(self->data));
         self->data = 0;

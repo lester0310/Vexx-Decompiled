@@ -69,4 +69,11 @@ Among the lost names are all small templates (`max<i>__5x_stdFRCiRCi`, `find<...
 - For a second look: 0x8005E854 stores the table of `CDamagedLinkCause` and must be its constructor, but the name is in `rejected.tsv` from 2026-12-25.
 - Names of the PS2 build with `@` or `$` (types without a name) are left out.
 
-Next: the method tables without a name (0x802AD388 is `CBoxRegion`, 0x802ACA28 `CSplitRegion`, 0x802ACD48 `CComplexRegion`, by their constructors), and another round of `loop.py`.
+### 21 method tables and 54 functions more
+
+- Tables without a name were identified by the constructor or destructor that stores them (`tabs.py`); then their slots gave the names of the functions (`vt2.py`, which also aligns tables of different length by the slots that are known).
+- The states of `CMiniGameReferee` are `CStatePlayRound`, `CStateEndRound` and `CStateEndGame`; `CInitialPositionBackDrop` is the spelling of the PS2 build. The sources use these names now.
+- Tables that still have no name: 0x802A9F88, 0x802AA758 and 0x802AA7F0 (memory of the resources), 0x802B1688 (a part of `CDefraggingMemoryManager`?), 0x802B17B0-0x802B1EB0 (`SL_...Parms`, seven classes of the audio library: `ParmSize` tells
+  them apart), 0x802B1ED0, 0x802B4860 and 0x802B4B80 (cinema AIs of Vexx), 0x802B5830.
+
+Next: the `SL_...Parms` tables, whose five large tables have 42 slots each, then the container copies whose callers have no name in the PS2 build.

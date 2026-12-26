@@ -74,7 +74,7 @@ extern "C" {
 // Draw one quad, the first with a part of the texture and the second with all of it.
 void RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2(const matrix4& matrix, const x_color& color, const vector2& leftBottom, const vector2& rightBottom,
                  const vector2& rightTop, const vector2& leftTop, const vector2& first, const vector2& last);
-void fn_801F84DC(const matrix4& matrix, const x_color& color, const vector2& leftBottom, const vector2& rightBottom,
+void RenderOneSimple__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2(const matrix4& matrix, const x_color& color, const vector2& leftBottom, const vector2& rightBottom,
                  const vector2& rightTop, const vector2& leftTop);
 
 // Starts one particle.
@@ -417,7 +417,7 @@ void RenderSimpleParticle__FP11CEmitSimpleP15CSimpleParticleP8CPartDef(CEmitSimp
         RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2(matrix, particle->m_Color, leftBottom, rightBottom, rightTop, leftTop, vector2(rect.left, rect.top),
                     vector2(rect.right, rect.bottom));
     } else {
-        fn_801F84DC(matrix, particle->m_Color, leftBottom, rightBottom, rightTop, leftTop);
+        RenderOneSimple__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2(matrix, particle->m_Color, leftBottom, rightBottom, rightTop, leftTop);
     }
 }
 }

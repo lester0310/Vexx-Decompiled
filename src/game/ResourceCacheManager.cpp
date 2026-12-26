@@ -115,8 +115,8 @@ extern ResourceTable* _gAnimResourceManager;
 extern CMemoryManager* gResourceMemoryHeap;
 extern CMemoryManager* lbl_802A629C;  // the memory for textures
 extern CMemoryManager* lbl_802A62A0;
-extern char lbl_802AA8E0[];
-extern char lbl_802AA8A0[];
+extern char __vt__14CMemoryManager[];
+extern char __vt__15CMainHeapMemMgr[];
 extern char lbl_80309C01[];           // the debug output
 }
 void Unused(const CMemoryManager& value) __asm__("UNREF__FRC14CMemoryManager");
@@ -214,7 +214,7 @@ struct CacheMemoryBase {
     int words0[5];
     void* table;  // 20
     CacheMemoryBase() {
-        table = lbl_802AA8E0;
+        table = __vt__14CMemoryManager;
         __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(this, EmptyAllocator());
         fn_8023B660(this);
     }
@@ -223,7 +223,7 @@ struct CacheMemory : CacheMemoryBase {
     void (*release)(const CMemoryManager&, int, unsigned int);  // 24
     int word28;
     CacheMemory(void (*release_)(const CMemoryManager&, int, unsigned int), int word28_ = 0) {
-        table = lbl_802AA8A0;
+        table = __vt__15CMainHeapMemMgr;
         release = release_;
         word28 = word28_;
     }

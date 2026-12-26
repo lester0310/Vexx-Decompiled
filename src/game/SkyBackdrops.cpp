@@ -6,7 +6,7 @@
 // 0x801AA3C0 (68 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 CAsteroidBelt::CAsteroidBelt(const char* name, const char* className, const char* geometryFileName)
-    : CInitialPositionBackdrop(name, className, geometryFileName) {
+    : CInitialPositionBackDrop(name, className, geometryFileName) {
     Initialize();
 }
 
@@ -17,7 +17,7 @@ void CAsteroidBelt::Initialize() { SetRenderOrder(5); }
 // 0x801AA428 (68 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 CCentralIsland::CCentralIsland(const char* name, const char* className, const char* geometryFileName)
-    : CInitialPositionBackdrop(name, className, geometryFileName) {
+    : CInitialPositionBackDrop(name, className, geometryFileName) {
     Initialize();
 }
 
@@ -28,7 +28,7 @@ void CCentralIsland::Initialize() { SetRenderOrder(7); }
 // 0x801AA490 (68 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 CClouds::CClouds(const char* name, const char* className, const char* geometryFileName)
-    : CInitialPositionBackdrop(name, className, geometryFileName) {
+    : CInitialPositionBackDrop(name, className, geometryFileName) {
     Initialize();
 }
 
@@ -37,19 +37,17 @@ CClouds::CClouds(const char* name, const char* className, const char* geometryFi
 void CClouds::Initialize() { SetRenderOrder(9); }
 
 // 0x801AA4F8 (60 bytes)
-// Name INFERRED (not recovered): describes what the code does.
-CInitialPositionBackdrop::CInitialPositionBackdrop(const char* name, const char* className, const char* geometryFileName)
+CInitialPositionBackDrop::CInitialPositionBackDrop(const char* name, const char* className, const char* geometryFileName)
     : CBackdrop(name, className, geometryFileName) {}
 
 // 0x801AA534 (68 bytes)
-// Name INFERRED (not recovered): describes what the code does.
-void CInitialPositionBackdrop::Setup() {
+void CInitialPositionBackDrop::Setup() {
     m_offset = m_position;
     CActor::Setup();
 }
 
 // 0x801AA578 (144 bytes)
-void CInitialPositionBackdrop::UpdatePosition() {
+void CInitialPositionBackDrop::UpdatePosition() {
     vector3 position;
     GetCurrentCameraPosition(position);
     vector3 to = position;
@@ -60,7 +58,7 @@ void CInitialPositionBackdrop::UpdatePosition() {
 // 0x801AA608 (68 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 CMeteor::CMeteor(const char* name, const char* className, const char* geometryFileName)
-    : CInitialPositionBackdrop(name, className, geometryFileName) {
+    : CInitialPositionBackDrop(name, className, geometryFileName) {
     Initialize();
 }
 
@@ -71,7 +69,7 @@ void CMeteor::Initialize() { SetRenderOrder(8); }
 // 0x801AA670 (68 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 COuterIsland::COuterIsland(const char* name, const char* className, const char* geometryFileName)
-    : CInitialPositionBackdrop(name, className, geometryFileName) {
+    : CInitialPositionBackDrop(name, className, geometryFileName) {
     Initialize();
 }
 

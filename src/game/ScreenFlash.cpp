@@ -219,7 +219,7 @@ struct ScreenFlash {
 };
 extern "C" {
 void Initialize__12CScreenFlashFffffffff(ScreenFlash*, float, float, float, float, float, float, float, float);
-extern const char lbl_802ADCE8[], __vt__17CCommonSelectMenu[];
+extern const char __vt__12CScreenFlash[], __vt__17CCommonSelectMenu[];
 const MatrixData* Refresh__6CActorCFv(void*);
 void DRAW_SetMode__FUi(int);
 void DRAW_Rectangle__Ffffff5color5color5color5color(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);
@@ -318,7 +318,7 @@ extern const float lbl_80269C6C[] = {1.0f, 0.2f, 0.075f, 0.0f};
 // 0x800ECDD8 CScreenFlash::CScreenFlash
 ScreenFlash* __ct__12CScreenFlashFffffffffPC7CCamera(ScreenFlash* self, float red, float green, float blue, float strength, float hold, float fadeIn, float fadeOut, float h, const void* camera) {
     __ct__6CActorFv_800BA1C4((Actor*)self);
-    self->methods = lbl_802ADCE8;
+    self->methods = __vt__12CScreenFlash;
     Initialize__12CScreenFlashFffffffff(self, red, green, blue, strength, hold, fadeIn, fadeOut, h);
     self->camera = camera;
     return self;
@@ -326,7 +326,7 @@ ScreenFlash* __ct__12CScreenFlashFffffffffPC7CCamera(ScreenFlash* self, float re
 
 // 0x800ECEA4 __dt__12CScreenFlashFv
 void __dt__12CScreenFlashFv(ScreenFlash* self, int flags) {
-    self->methods = lbl_802ADCE8;
+    self->methods = __vt__12CScreenFlash;
     __dt__6CActorFv((Actor*)self, flags);
 }
 

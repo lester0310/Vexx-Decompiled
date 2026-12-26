@@ -19,9 +19,9 @@ void reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6st
 
 void reserve__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-DEFINE_RESOURCE_WAIT(fn_80221800, lbl_802592AC)
+DEFINE_RESOURCE_WAIT(WaitForCompletion__42TResourceManager_Q24Anim15CSkeletonStream_FUi, lbl_802592AC)
 
-DEFINE_RESOURCE_DATA(LookUp__42TResourceManager_Q24Anim15CSkeletonStream_FUi, fn_80221800)
+DEFINE_RESOURCE_DATA(LookUp__42TResourceManager_Q24Anim15CSkeletonStream_FUi, WaitForCompletion__42TResourceManager_Q24Anim15CSkeletonStream_FUi)
 
 DEFINE_RESOURCE_WAIT(fn_802219D0, lbl_802592AC)
 

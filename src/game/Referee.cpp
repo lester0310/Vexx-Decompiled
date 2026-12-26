@@ -109,24 +109,24 @@ static StaticObject staticObject;
 
 namespace MiniGame {
 
-// The states of the referee. INFERRED: the names. Method tables: 0x802B6888, 0x802B6858 and 0x802B6828
-class CPlayState : public CState {
+// The states of the referee. Class names from the PS2 build. Method tables: 0x802B6888, 0x802B6858 and 0x802B6828
+class CStatePlayRound : public CState {
 public:
-    virtual ~CPlayState();
+    virtual ~CStatePlayRound();
     virtual void Setup(CStateMachine* machine);
     virtual CState* Update(float time, CStateMachine* machine);
     virtual void Exit(CStateMachine* machine);
 };
-class CRoundOverState : public CState {
+class CStateEndRound : public CState {
 public:
-    virtual ~CRoundOverState();
+    virtual ~CStateEndRound();
     virtual void Setup(CStateMachine* machine);
     virtual CState* Update(float time, CStateMachine* machine);
     virtual void Exit(CStateMachine* machine);
 };
-class CLastState : public CState {
+class CStateEndGame : public CState {
 public:
-    virtual ~CLastState();
+    virtual ~CStateEndGame();
     virtual void Setup(CStateMachine* machine);
     virtual CState* Update(float time, CStateMachine* machine);
     virtual void Exit(CStateMachine* machine);
@@ -246,9 +246,9 @@ void CMiniGameReferee::Setup() {
     m_center = m_high + m_low;
     m_center *= 0.5f;
     CActor::Setup();
-    AddState(0, new CPlayState);
-    AddState(1, new CRoundOverState);
-    AddState(2, new CLastState);
+    AddState(0, new CStatePlayRound);
+    AddState(1, new CStateEndRound);
+    AddState(2, new CStateEndGame);
 
     CActor* points[3];
     for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); fn_802256C0(&it)) {
@@ -579,7 +579,7 @@ void CMiniGameReferee::RenderTextOverActor(CActor* actor, const char* text) {
 }
 
 // 0x8019E1FC (256 bytes): counts the rounds.
-CState* CPlayState::Update(float, CStateMachine* machine) {
+CState* CStatePlayRound::Update(float, CStateMachine* machine) {
     if (IsRoundOver(RefereeOf(machine->m_level))) {
         int rounds = History(MinigameHistory__13ResourceNames, 21) + 1;
         SetHistory(MinigameHistory__13ResourceNames, 21, rounds);
@@ -591,7 +591,7 @@ CState* CPlayState::Update(float, CStateMachine* machine) {
 static const char* PLAYER_LOST_CAUSE_NAME = "PlayerLost";
 
 // 0x8019E2FC (704 bytes): writes the result, and stops all players.
-void CRoundOverState::Setup(CStateMachine* machine) {
+void CStateEndRound::Setup(CStateMachine* machine) {
     CMiniGameReferee* referee = static_cast<CMiniGameReferee*>(machine);
     referee->fn_8019D8D8();
     CActor* worst = referee->m_worst;
@@ -630,7 +630,7 @@ void CRoundOverState::Setup(CStateMachine* machine) {
 }
 
 // 0x8019E5BC (340 bytes): after three rounds that Vexx has won, the heart appears.
-CState* CRoundOverState::Update(float, CStateMachine* machine) {
+CState* CStateEndRound::Update(float, CStateMachine* machine) {
     CMiniGameReferee* referee = static_cast<CMiniGameReferee*>(machine);
     CActor* best = referee->m_best;
     if (!referee->m_isNextRound)
@@ -666,7 +666,7 @@ void fn_8019E710(int construct, int priority) {
 }
 
 // 0x8019E738 (48 bytes)
-CLastState::~CLastState() {}
+CStateEndGame::~CStateEndGame() {}
 
 // 0x8019E768 (156 bytes)
 CMiniGameReferee::~CMiniGameReferee() {
@@ -827,14 +827,14 @@ extern const float lbl_8027D944 = 0.0f;
 }
 
 // 0x8019EEE0 - 0x8019EF5C
-CPlayState::~CPlayState() {}
-void CPlayState::Setup(CStateMachine*) {}
-void CPlayState::Exit(CStateMachine*) {}
-CRoundOverState::~CRoundOverState() {}
-void CRoundOverState::Exit(CStateMachine*) {}
-void CLastState::Setup(CStateMachine*) {}
-CState* CLastState::Update(float, CStateMachine*) { return 0; }
-void CLastState::Exit(CStateMachine*) {}
+CStatePlayRound::~CStatePlayRound() {}
+void CStatePlayRound::Setup(CStateMachine*) {}
+void CStatePlayRound::Exit(CStateMachine*) {}
+CStateEndRound::~CStateEndRound() {}
+void CStateEndRound::Exit(CStateMachine*) {}
+void CStateEndGame::Setup(CStateMachine*) {}
+CState* CStateEndGame::Update(float, CStateMachine*) { return 0; }
+void CStateEndGame::Exit(CStateMachine*) {}
 
 }
 

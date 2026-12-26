@@ -392,3 +392,5 @@
 0x80218744	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
 0x80218C70	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
 0x8009DBF8	corrected: the PS2 build has another name, or another spelling, in this slot of the method table
+0x801AA4F8	corrected: the PS2 build spells the class CInitialPositionBackDrop
+0x801AA534	corrected: the PS2 build spells the class CInitialPositionBackDrop

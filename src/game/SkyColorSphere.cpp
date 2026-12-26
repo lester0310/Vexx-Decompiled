@@ -152,7 +152,7 @@ extern const Curve lbl_80280AAC = {{1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.5f, 0.2f, 0.
 
 extern const char __vt__15CSkyColorSphere[];
 CSkyColorSphere* __ct__15CSkyColorSphereFPCcPCcPCc(CSkyColorSphere* self, const char* name, const char* geometry, const char* parent);
-void fn_801AAA34(CSkyColorSphere* self);
+void Initialize__15CSkyColorSphereFv(CSkyColorSphere* self);
 
 // 0x801AA780 (552 bytes): moves the picture of the sky, and blends the night in, with the time of the day.
 void Update__15CSkyColorSphereFf(CSkyColorSphere* self) {
@@ -206,12 +206,12 @@ CSkyColorSphere* Make__15CSkyColorSphereFPCcPCcPCc(const char* name, const char*
 CSkyColorSphere* __ct__15CSkyColorSphereFPCcPCcPCc(CSkyColorSphere* self, const char* name, const char* geometry, const char* parent) {
     __ct__9CBackdropFPCcPCcPCc(self, name, geometry, parent);
     self->m_table = __vt__15CSkyColorSphere;
-    fn_801AAA34(self);
+    Initialize__15CSkyColorSphereFv(self);
     return self;
 }
 
 // 0x801AAA34 (36 bytes)
-void fn_801AAA34(CSkyColorSphere* self) { SetRenderOrder__6CActorFSc(self, 2); }
+void Initialize__15CSkyColorSphereFv(CSkyColorSphere* self) { SetRenderOrder__6CActorFSc(self, 2); }
 
 // String of the inline functions that wait for a resource, not used in this build
 extern const char lbl_80280B24[] = "Blocking on an async load for CRC=%x.\n";

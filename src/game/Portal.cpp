@@ -1503,7 +1503,7 @@ inline int Remove__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper* self, 
 
 inline int fn_800E7FB4(CPortalManagerHelper*) { return 0; }
 inline int fn_800E7FBC(CPortalManagerHelper*) { return 0; }
-inline int fn_800E7FC4(CPortalManagerHelper*) { return 0; }
+inline int PostPostRender__20CPortalManagerHelperFR7CCamera(CPortalManagerHelper*) { return 0; }
 
 inline CPortal* CreatePortalActor__20CPortalManagerHelperFPCcPCcPCc(CPortalManagerHelper* self, const char* type, const char* name, const char* values) {
     return new CPortal(type, name, values, self->manager);

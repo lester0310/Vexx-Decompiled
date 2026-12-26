@@ -27,7 +27,7 @@ void *New__18CVexxGameAllocatorFUi(void *context, unsigned int size);
 void *New__18CVexxGameAllocatorFUiPCci(void *context, unsigned int size, const char *tag, int detail);
 void Delete__18CVexxGameAllocatorFPv(void *context, void *pointer);
 void *__nwa__FUiPCci(unsigned int size, const char *tag, int detail);
-void *fn_8024F6EC(void *pool, unsigned int total_size);
+void *New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi(void *pool, unsigned int total_size);
 void Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv(void *pool, void *allocation);
 }
 #endif

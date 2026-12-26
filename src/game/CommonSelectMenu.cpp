@@ -302,7 +302,7 @@ struct Widget {
 };
 extern "C" {
 void SetTimer__6CActorFf(Actor*, float);
-extern const char lbl_802ADCE8[], __vt__17CCommonSelectMenu[];
+extern const char __vt__12CScreenFlash[], __vt__17CCommonSelectMenu[];
 }
 struct TextMessageList { int allocator; Widget **first, **last, **capacity; };
 extern "C" {

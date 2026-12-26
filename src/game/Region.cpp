@@ -30,7 +30,7 @@ void __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(RegionVe
 void push_back__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCP7CRegion(RegionVector*, CRegion* const&);
 extern void* _g_Game;
 extern RegionStatistics RegionPointTests__18DebugEventCounters;
-extern const char __vt__7CRegion[], __vt__13CSphereRegion[], lbl_802AD388[], __vt__15CCylinderRegion[], lbl_802ACD48[], lbl_802ACA28[];
+extern const char __vt__7CRegion[], __vt__13CSphereRegion[], __vt__10CBoxRegion[], __vt__15CCylinderRegion[], __vt__14CComplexRegion[], __vt__12CSplitRegion[];
 
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_80269390[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -633,12 +633,12 @@ inline CRegion* __ct__13CSphereRegionFPCcPCc(CRegion* self, const char* name, co
 // CBoxRegion::CBoxRegion
 inline CRegion* __ct__10CBoxRegionFPCcPCc(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
-    SetMethodTable(self, lbl_802AD388);
+    SetMethodTable(self, __vt__10CBoxRegion);
     return self;
 }
 
 // CBoxRegion::Setup
-inline void fn_800EB820(CRegion* self) {
+inline void Setup__10CBoxRegionFv(CRegion* self) {
     CRegion_Setup(self);
     self->SetCollision(0.0f, 0);
     float x = ScaleOf(self).x, y = ScaleOf(self).y, z = ScaleOf(self).z;
@@ -650,13 +650,13 @@ inline void fn_800EB820(CRegion* self) {
 // CSplitRegion::CSplitRegion
 inline CRegion* __ct__12CSplitRegionFPCcPCc(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
-    SetMethodTable(self, lbl_802ACA28);
+    SetMethodTable(self, __vt__12CSplitRegion);
     return self;
 }
 
 // CSplitRegion::Setup
-inline void fn_800EB9B4(CRegion* self) {
-    fn_800EB820(self);
+inline void Setup__12CSplitRegionFv(CRegion* self) {
+    Setup__10CBoxRegionFv(self);
 }
 
 // CCylinderRegion::CCylinderRegion
@@ -679,12 +679,12 @@ inline void Setup__15CCylinderRegionFv(CRegion* self) {
 // CComplexRegion::CComplexRegion
 inline CRegion* __ct__14CComplexRegionFPCcPCcPCc(CRegion* self, const char* name, const char* a, const char* b) {
     ConstructRegion(self, name, a, b);
-    SetMethodTable(self, lbl_802ACD48);
+    SetMethodTable(self, __vt__14CComplexRegion);
     return self;
 }
 
 // CComplexRegion::Setup
-inline void fn_800EBCD4(CRegion* self) {
+inline void Setup__14CComplexRegionFv(CRegion* self) {
     CRegion_Setup(self);
     self->SetCollides(0);
 }

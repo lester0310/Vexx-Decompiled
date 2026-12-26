@@ -59,7 +59,7 @@ template <> void x_std::vector<CPortal*, x_std::allocator<CPortal*> >::reserve(u
 
 extern "C" {
 // 0x80243F2C (156 bytes)
-void fn_80243F2C(Vector8* self, int flags) {
+void __dt__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__Fv(Vector8* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -142,7 +142,7 @@ void fn_80244404(Vector8* self) { self->clearItems(); }
 
 extern "C" {
 // 0x8024443C (40 bytes)
-PointerVector* fn_8024443C(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRCQ25x_std23allocator_10SortObject_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {

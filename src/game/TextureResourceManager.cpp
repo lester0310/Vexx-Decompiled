@@ -44,8 +44,8 @@ void __ct__27TResourceManager_8x_bitmap_FR14CMemoryManagerUiPFPCvUiPv_v(void*, C
 void __dt__27TResourceManager_8x_bitmap_Fv(void*, int);
 void RegisterTextureResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* gResourceMemoryHeap;
-extern char lbl_802AAA20[];  // virtual table of CTexturePAKFileData
-extern char lbl_802AA6B0[];  // and of its base class
+extern char __vt__Q223CTextureResourceManager19CTexturePAKFileData[];  // virtual table of CTexturePAKFileData
+extern char __vt__12CPAKFileData[];  // and of its base class
 extern char __vt__23CTextureResourceManager[];  // virtual table of CTextureResourceManager
 CResourceManager* _gTextureResourceManager = 0;
 CMemoryManager* lbl_802A629C = 0;  // the memory for textures
@@ -168,13 +168,13 @@ CPAKFileData* LoadAndParsePAKFile__23CTextureResourceManagerFPcUiUi(CResourceMan
     return pak;
 }
 
-void fn_800AD5FC(CPAKFileData* self);
+void FreeMemory__Q223CTextureResourceManager19CTexturePAKFileDataFv(CPAKFileData* self);
 
 // Destructor of CTexturePAKFileData
-void fn_800AD2AC(CPAKFileData* self, int flags) {
-    reinterpret_cast<PakWords*>(self)->table = lbl_802AAA20;
-    fn_800AD5FC(self);
-    reinterpret_cast<PakWords*>(self)->table = lbl_802AA6B0;
+void __dt__Q223CTextureResourceManager19CTexturePAKFileDataFv(CPAKFileData* self, int flags) {
+    reinterpret_cast<PakWords*>(self)->table = __vt__Q223CTextureResourceManager19CTexturePAKFileData;
+    FreeMemory__Q223CTextureResourceManager19CTexturePAKFileDataFv(self);
+    reinterpret_cast<PakWords*>(self)->table = __vt__12CPAKFileData;
     if (flags & 1)
         __builtin_delete(self);
 }
@@ -236,7 +236,7 @@ int AllocateMemory__Q223CTextureResourceManager19CTexturePAKFileDataFUi(CPAKFile
 }
 
 // FreeMemory of CTexturePAKFileData
-void fn_800AD5FC(CPAKFileData* self) {
+void FreeMemory__Q223CTextureResourceManager19CTexturePAKFileDataFv(CPAKFileData* self) {
     if (self->data) {
         __builtin_vec_delete(self->data);
         self->data = 0;

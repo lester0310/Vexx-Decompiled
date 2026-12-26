@@ -25,7 +25,7 @@ extern void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(void*, int);
 extern void begin__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(void*, void*, ...);
 extern void fn_8024ADB8(void*, void*, ...);
 extern void fn_8023B660(void*);
-extern int lbl_802AA8E0[];
+extern int __vt__14CMemoryManager[];
 
 // 0x8012BDEC (244 bytes): __dt__24CDefraggingMemoryManagerFv — CDefraggingMemoryManager dtor.
 void __dt__24CDefraggingMemoryManagerFv(void* self, int flags) {
@@ -45,7 +45,7 @@ void __dt__24CDefraggingMemoryManagerFv(void* self, int flags) {
     *(int*)((char*)self + 56) = 0;
     *(void**)((char*)self + 44) = 0;
     __dt__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv((char*)self + 24, 2);
-    *(void**)((char*)self + 20) = lbl_802AA8E0;
+    *(void**)((char*)self + 20) = __vt__14CMemoryManager;
     fn_8023B660(self);
     __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1) {
@@ -386,7 +386,7 @@ extern DefragIter fn_8012C6D0_sret(void*, DefragIter, ...) __asm__("MakeBlockFre
 
 // 0x8012C8C4 (252 bytes): __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb
 void* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(DefragManager* self, unsigned int size, void* callback, void* userData, int flag) {
-    self->vtable = lbl_802AA8E0;
+    self->vtable = __vt__14CMemoryManager;
     DefragInitBase(self);
     fn_8023B660(self);
     self->vtable = __vt__24CDefraggingMemoryManager;

@@ -38,7 +38,7 @@ extern char __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundS
 extern char __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_[];
 extern char __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold[];
 extern char __vt__13CTextIterator[];
-extern char lbl_802B8968[];
+extern char __vt__24CInitialPositionBackDrop[];
 extern char __vt__15CSkyColorSphere[];
 
 void push_back__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FRCQ213CPlayerObject18PendingButtonPress(PairVector* self, const PairVector::Item& value) {
@@ -339,36 +339,36 @@ void PushBackMessage(IntVector* self, const IntVector::Item& value) {
 
 // Name INFERRED (not recovered): describes what the code does.
 void __dt__13CAsteroidBeltFv(TableActor* self, int flags) {
-    self->table = lbl_802B8968;
+    self->table = __vt__24CInitialPositionBackDrop;
     __dt__9CBackdropFv(self, flags);
 }
 
 // Name INFERRED (not recovered): describes what the code does.
 void __dt__14CCentralIslandFv(TableActor* self, int flags) {
-    self->table = lbl_802B8968;
+    self->table = __vt__24CInitialPositionBackDrop;
     __dt__9CBackdropFv(self, flags);
 }
 
 // Name INFERRED (not recovered): describes what the code does.
 void __dt__7CCloudsFv(TableActor* self, int flags) {
-    self->table = lbl_802B8968;
+    self->table = __vt__24CInitialPositionBackDrop;
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_80253684(TableActor* self, int flags) {
-    self->table = lbl_802B8968;
+void __dt__24CInitialPositionBackDropFv(TableActor* self, int flags) {
+    self->table = __vt__24CInitialPositionBackDrop;
     __dt__9CBackdropFv(self, flags);
 }
 
 // Name INFERRED (not recovered): describes what the code does.
 void __dt__7CMeteorFv(TableActor* self, int flags) {
-    self->table = lbl_802B8968;
+    self->table = __vt__24CInitialPositionBackDrop;
     __dt__9CBackdropFv(self, flags);
 }
 
 // Name INFERRED (not recovered): describes what the code does.
 void __dt__12COuterIslandFv(TableActor* self, int flags) {
-    self->table = lbl_802B8968;
+    self->table = __vt__24CInitialPositionBackDrop;
     __dt__9CBackdropFv(self, flags);
 }
 

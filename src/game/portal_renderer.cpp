@@ -51,7 +51,7 @@ struct SortObject {
     int m_portal;
 };
 struct CSortObjects {  // an x_std::vector
-    CSortObjects(const Allocator& allocator) __asm__("fn_8024443C");
+    CSortObjects(const Allocator& allocator) __asm__("__ct__Q25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__FRCQ25x_std23allocator_10SortObject_");
     ~CSortObjects();
     unsigned int size() const { return m_last - m_first; }
     SortObject& operator[](int i) const { return m_first[i]; }
@@ -232,6 +232,7 @@ int CPS2PortalManagerHelper::PreRenderEnd(CCamera& camera) {
 int CPS2PortalManagerHelper::Render(CCamera&) { return 0; }
 
 // 0x801F7768
+// Name INFERRED (not recovered): describes what the code does.
 int CPS2PortalManagerHelper::PostPostRender(CCamera& camera) {
     if (GetWorldDepth__14CPortalManagerFv(manager) == 0) {
         if (m_active != 0) {

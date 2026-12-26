@@ -154,7 +154,7 @@ void RenderResetSimpleVars__Fv() {
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
 extern const char lbl_802887D0[] = "Blocking on an async load for CRC=%x.\n";
 
-void fn_801F84DC(int argument0, int argument1, int argument2, int argument3, int argument4, int argument5) {
+void RenderOneSimple__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2(int argument0, int argument1, int argument2, int argument3, int argument4, int argument5) {
     static TexturePoint uvMin(0.0f, 0.0f);
     static TexturePoint uvMax(1.0f, 1.0f);
     RenderOneSimpleUV__FR7matrix4R5colorR7vector2R7vector2R7vector2R7vector2R7vector2R7vector2(*reinterpret_cast<const WorldMatrix*>(argument0), *reinterpret_cast<const unsigned int*>(argument1), *reinterpret_cast<const Vector2*>(argument2),

@@ -13,7 +13,7 @@ extern "C" void *fn_801597B0(unsigned int size)
     unsigned int total = size + allocator_header_size;
     void *block;
     if (total <= 256)
-        block = fn_8024F6EC(lbl_802A79D8, total);
+        block = New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi(lbl_802A79D8, total);
     else
         block = 0;
     // A separate local for the merged result makes combine emit the

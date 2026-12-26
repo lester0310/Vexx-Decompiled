@@ -26,11 +26,11 @@ int SetData__Q24Anim15CSkeletonStreamFPv(CSkeletonStream*, char* data);
 void fn_801439DC(const void* from, char* to, int size, int);
 void* fn_80143708(int, int, const char*, int);
 void fn_80239928(void*, CMemoryManager*, int, void (*)(const char*, int, int));
-void fn_80239ABC(void*, int);
+void __dt__42TResourceManager_Q24Anim15CSkeletonStream_Fv(void*, int);
 void RegisterAnimationResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* gResourceMemoryHeap;
-extern char lbl_802AA648[];         // virtual table of CAnimationPAKFileData
-extern char lbl_802AA6B0[];         // and of its base class
+extern char __vt__Q225CAnimationResourceManager21CAnimationPAKFileData[];         // virtual table of CAnimationPAKFileData
+extern char __vt__12CPAKFileData[];         // and of its base class
 extern char __vt__25CAnimationResourceManager[];         // virtual table of CAnimationResourceManager
 }
 
@@ -134,13 +134,13 @@ CAnimationPAKFileData* LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi(C
     return pak;
 }
 
-void fn_800AA558(CAnimationPAKFileData* self);
+void FreeMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFv(CAnimationPAKFileData* self);
 
 // 0x800AA28C (88 bytes): __dt__Q225CAnimationResourceManager21CAnimationPAKFileDataFv
-void fn_800AA28C(CAnimationPAKFileData* self, int flags) {
-    reinterpret_cast<PakWords*>(self)->table = lbl_802AA648;
-    fn_800AA558(self);
-    reinterpret_cast<PakWords*>(self)->table = lbl_802AA6B0;
+void __dt__Q225CAnimationResourceManager21CAnimationPAKFileDataFv(CAnimationPAKFileData* self, int flags) {
+    reinterpret_cast<PakWords*>(self)->table = __vt__Q225CAnimationResourceManager21CAnimationPAKFileData;
+    FreeMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFv(self);
+    reinterpret_cast<PakWords*>(self)->table = __vt__12CPAKFileData;
     if (flags & 1)
         __builtin_delete(self);
 }
@@ -148,7 +148,7 @@ void fn_800AA28C(CAnimationPAKFileData* self, int flags) {
 CAnimationResourceManager* __ct__25CAnimationResourceManagerFR14CMemoryManager(void* self, CMemoryManager* memory);
 
 // 0x800AA2E4 (76 bytes): Install__25CAnimationResourceManagerFv
-void fn_800AA2E4() {
+void Install__25CAnimationResourceManagerFv() {
     CAnimationResourceManager** slot = &_gAnimResourceManager;
     CAnimationResourceManager* manager = __ct__25CAnimationResourceManagerFR14CMemoryManager(__nw__FUi(80), gResourceMemoryHeap);
     *slot = manager;
@@ -181,7 +181,7 @@ void __dt__25CAnimationResourceManagerFv(AnimationManagerWords* self, int flags)
     self->table = __vt__25CAnimationResourceManager;
     if (self->buffer)
         __builtin_vec_delete(self->buffer);
-    fn_80239ABC(self, flags);
+    __dt__42TResourceManager_Q24Anim15CSkeletonStream_Fv(self, flags);
 }
 
 // 0x800AA434 (188 bytes): load one animation file, through the buffer when it fits
@@ -199,14 +199,14 @@ void fn_800AA434(CAnimationResourceManager* self, int index, const char* path) {
 }
 
 // 0x800AA4F0 (104 bytes): AllocateMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi
-int fn_800AA4F0(CAnimationPAKFileData* self, int size) {
+int AllocateMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFUi(CAnimationPAKFileData* self, int size) {
     if (self->data == 0)
         self->data = static_cast<char*>(fn_80143708((size + 31) & ~31, 0, "", 0));
     return self->data != 0;
 }
 
 // 0x800AA558 (144 bytes): FreeMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFv
-void fn_800AA558(CAnimationPAKFileData* self) {
+void FreeMemory__Q225CAnimationResourceManager21CAnimationPAKFileDataFv(CAnimationPAKFileData* self) {
     if (self->data) {
         GCNFreeSPUMemory(reinterpret_cast<VAGMEM*>(self->data));
         self->data = 0;

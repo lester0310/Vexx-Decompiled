@@ -61,7 +61,7 @@ void Delete__13CMemoryBucketFPv(MemoryBucket *bucket, void *pointer);
 BucketPage *NewChunk__13CMemoryBucketCFv(MemoryBucket *bucket);
 int fn_802083C8(MemoryBucket *bucket);
 void Flush__13CMemoryBucketFv(MemoryBucket *bucket);
-void *fn_8024F6EC(void *pool, unsigned int size);
+void *New__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUi(void *pool, unsigned int size);
 void Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv(void *pool, void *pointer);
 void Flush__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_Fv(MemoryBucketPool *pool);
 }

@@ -1,6 +1,6 @@
 // Actor subsystem: retail 0x8008417C..0x800842C8; class name unknown.
 extern "C" {
-extern const void* lbl_802AA0F0[];
+extern const void* __vt__12CScreenProxy[];
 
 void* __nw__FUi(unsigned int);
 void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
@@ -10,7 +10,7 @@ int ParseProperty__6CActorFR15CTextFileParser(void*, void*);
 void Setup__6CActorFv(void*);
 
 void* __ct__12CScreenProxyFPCcPCcPCc(void*, const char*, const char*, const char*);
-void fn_80084208(void*);
+void Initialize__12CScreenProxyFv(void*);
 
 void* Make__12CScreenProxyFPCcPCcPCc(const char* a, const char* b, const char* c) {
     void* p = __nw__FUi(616);
@@ -19,12 +19,12 @@ void* Make__12CScreenProxyFPCcPCcPCc(const char* a, const char* b, const char* c
 
 void* __ct__12CScreenProxyFPCcPCcPCc(void* self, const char* a, const char* b, const char* c) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *reinterpret_cast<const void**>(static_cast<char*>(self) + 0x260) = lbl_802AA0F0;
-    fn_80084208(self);
+    *reinterpret_cast<const void**>(static_cast<char*>(self) + 0x260) = __vt__12CScreenProxy;
+    Initialize__12CScreenProxyFv(self);
     return self;
 }
 
-void fn_80084208(void* self) {
+void Initialize__12CScreenProxyFv(void* self) {
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 

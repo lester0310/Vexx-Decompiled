@@ -310,6 +310,7 @@ int CFallAwayPlatform::HandleCollisionFromActor(CActor& other, const CCollision&
 }
 
 // 0x8019CBC8 (184 bytes): the platform falls when a player leaves it, and the player gets a point.
+// Name INFERRED (not recovered): describes what the code does.
 void CFallAwayPlatform::HandlePassengerDisembarks(CActor* passenger) {
     CMiniGameReferee* referee = static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee);
     if (referee->fn_8019E9F4()) {
@@ -325,6 +326,7 @@ void CFallAwayPlatform::HandlePassengerDisembarks(CActor* passenger) {
 }
 
 // 0x8019CC80 (60 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void CFallAwayPlatform::HandlePassengerEmbarks(CActor* passenger) {
     if (passenger && passenger == m_guest)
         m_guest = 0;

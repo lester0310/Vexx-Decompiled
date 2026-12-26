@@ -1318,9 +1318,9 @@ void __dt__13CGamePathNodeFv(void* self, int flags) {
 }
 
 extern "C" {
-// 0x8024F1A8 (68 bytes): fn_8024F1A8
+// 0x8024F1A8 (68 bytes): __dt__9CGamePathFv
 void __dt__5CPathFv(void* self, int argument);
-void fn_8024F1A8(void* self, int flags) {
+void __dt__9CGamePathFv(void* self, int flags) {
     __dt__5CPathFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
