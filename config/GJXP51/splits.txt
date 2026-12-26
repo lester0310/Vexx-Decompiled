@@ -1140,17 +1140,13 @@ game/region.cpp:
 	.rodata     start:0x80269390 end:0x80269AB0
 	.bss        start:0x8030A0A0 end:0x8030A0A8
 
-game/render_grids.cpp:
-	.text       start:0x800EBD7C end:0x800EC8A8
+game/RenderOptimizer.cpp:
+	.text       start:0x800EBD7C end:0x800EC998
 	.rodata     start:0x80269AB0 end:0x80269BB8
-
-game/render_optimizer.cpp:
-	.text       start:0x800EC8A8 end:0x800EC998
-	.rodata     start:0x80269BB8 end:0x80269C28
 
 game/screen_flash.cpp:
 	.text       start:0x800EC998 end:0x800ECF78
-	.rodata     start:0x80269C28 end:0x80269C80
+	.rodata     start:0x80269BB8 end:0x80269C80
 
 game/screen_shake.cpp:
 	.text       start:0x800ECF78 end:0x800ED4F4
@@ -2061,95 +2057,12 @@ game/fn_80164128.cpp:
 game/fn_80164148.cpp:
 	.text       start:0x80164148 end:0x80164168
 
-game/fn_80164168.cpp:
-	.text       start:0x80164168 end:0x8016527C
-	.rodata     start:0x80276F7C end:0x80276F88
-
-game/fn_8016527c.cpp:
-	.text       start:0x8016527C end:0x80165618
-	.rodata     start:0x80276F88 end:0x80276F8C
-
-game/fn_80165618.cpp:
-	.text       start:0x80165618 end:0x80165884
-	.rodata     start:0x80276F8C end:0x80276F94
-
-game/fn_80165884.cpp:
-	.text       start:0x80165884 end:0x80165FB0
-	.rodata     start:0x80276FA8 end:0x80276FB0
-
-game/fn_80165fb0.cpp:
-	.text       start:0x80165FB0 end:0x80166104
-
-game/fn_80166104.cpp:
-	.text       start:0x80166104 end:0x80166250
-
-game/fn_80166250.cpp:
-	.text       start:0x80166250 end:0x8016673C
-
-game/fn_8016673c.cpp:
-	.text       start:0x8016673C end:0x801667E0
-
-game/fn_801667e0.cpp:
-	.text       start:0x801667E0 end:0x80166940
-	.rodata     start:0x80276FE0 end:0x80276FE4
-
-game/fn_80166940.cpp:
-	.text       start:0x80166940 end:0x80166F18
-	.rodata     start:0x80276FF4 end:0x80277028
-
-game/fn_80166f18.cpp:
-	.text       start:0x80166F18 end:0x80166F64
-
-game/fn_80166f64.cpp:
-	.text       start:0x80166F64 end:0x80166FB8
-
-game/fn_80166fb8.cpp:
-	.text       start:0x80166FB8 end:0x80167074
-
-game/fn_80167074.cpp:
-	.text       start:0x80167074 end:0x801670C4
-
-game/fn_801670c4.cpp:
-	.text       start:0x801670C4 end:0x80167118
-
-game/crecentplayerattacks_clear.cpp:
-	.text       start:0x80167118 end:0x8016714C
-
-game/crecentplayerattacks_hasrecentvictim.cpp:
-	.text       start:0x8016714C end:0x801671A0
-
-game/crecentplayerattacks_addrecentvictim.cpp:
-	.text       start:0x801671A0 end:0x801671CC
-
-game/fn_801671cc.cpp:
-	.text       start:0x801671CC end:0x80167288
-
-game/fn_80167288.cpp:
-	.text       start:0x80167288 end:0x80167398
-
-game/fn_80167398.cpp:
-	.text       start:0x80167398 end:0x801673D4
-
-game/fn_801673d4.cpp:
-	.text       start:0x801673D4 end:0x80167440
-
-game/fn_80167440.cpp:
-	.text       start:0x80167440 end:0x80167468
-
-game/fn_80167468.cpp:
-	.text       start:0x80167468 end:0x801674DC
-
-game/cvexxfireballmode_isactive.cpp:
-	.text       start:0x801674DC end:0x80167504
-
-game/fn_80167504.cpp:
-	.text       start:0x80167504 end:0x80167510
-
-game/fn_80167510.cpp:
-	.text       start:0x80167510 end:0x80167614
+game/PlayerAttack.cpp:
+	.text       start:0x80164168 end:0x80167640
+	.rodata     start:0x80276DC8 end:0x80277078
 
 game/PlayerObject.cpp:
-	.text       start:0x80167614 end:0x80199674
+	.text       start:0x80167640 end:0x80199674
 	.rodata     start:0x80277078 end:0x8027CC30
 	.data       start:0x802A7A00 end:0x802A7A20
 	.bss        start:0x8031D0D8 end:0x8031E398
@@ -2609,31 +2522,12 @@ game/dialog_background_slide.cpp:
 	.text       start:0x801E6E30 end:0x801E6E58
 	.rodata     start:0x80287290 end:0x80287298
 
-game/countdown_slide_update.cpp:
-	.text       start:0x801E6E58 end:0x801E6F30
-	.rodata     start:0x80287308 end:0x80287310
-
-game/countdown_display_create.cpp:
-	.text       start:0x801E6F30 end:0x801E7350
-	.rodata     start:0x80287310 end:0x80287368
-
-game/countdown_display.cpp:
-	.text       start:0x801E7350 end:0x801E7E7C
-	.rodata     start:0x80287368 end:0x80287428
-
-game/countdown_display_end.cpp:
-	.text       start:0x801E7E7C end:0x801E8140
-	.rodata     start:0x80287428 end:0x8028745C
-
-game/countdown_display_render.cpp:
-	.text       start:0x801E8140 end:0x801E8308
-	.rodata     start:0x802874A8 end:0x802874B4
-
-game/wall_climber_collision.cpp:
-	.text       start:0x801E8308 end:0x801E87E0
+game/CountdownDisplay.cpp:
+	.text       start:0x801E6E58 end:0x801E86D4
+	.rodata     start:0x80287298 end:0x802874B8
 
 game/wall_climber.cpp:
-	.text       start:0x801E87E0 end:0x801E9718
+	.text       start:0x801E86D4 end:0x801E9718
 	.rodata     start:0x80287528 end:0x802875B0
 
 game/enemies_wallclimber.cpp:
@@ -2644,25 +2538,9 @@ game/mascot_inventory.cpp:
 	.text       start:0x801EB928 end:0x801EB9D8
 	.data       start:0x802D0B28 end:0x802D0B50
 
-game/player_climb_drift.cpp:
-	.text       start:0x801EB9D8 end:0x801EC214
-	.rodata     start:0x8028776C end:0x802877C8
-
-game/player_climb_hands.cpp:
-	.text       start:0x801EC214 end:0x801EE1A0
-	.rodata     start:0x802877D0 end:0x80287868
-
-game/player_climb_bar_input.cpp:
-	.text       start:0x801EE1A0 end:0x801EE2D0
-	.rodata     start:0x80287868 end:0x80287870
-
-game/player_climb_update.cpp:
-	.text       start:0x801EE2D0 end:0x801EF414
-	.rodata     start:0x80287870 end:0x802878E4
-
-game/player_climb.cpp:
-	.text       start:0x801EF414 end:0x801EF838
-	.rodata     start:0x8028790C end:0x80287928
+game/PlayerClimb.cpp:
+	.text       start:0x801EB9D8 end:0x801EF838
+	.rodata     start:0x802876FC end:0x80287928
 
 game/FallAwayGameAI.cpp:
 	.text       start:0x801EF838 end:0x801F0538
@@ -2784,29 +2662,9 @@ game/thp_draw.cpp:
 	.text       start:0x80207100 end:0x80207978
 	.rodata     start:0x802896B8 end:0x802896E0
 
-game/bucket_page.cpp:
-	.text       start:0x80207978 end:0x80207A90
-
-game/bucket_destroy.cpp:
-	.text       start:0x80207A90 end:0x80207BE0
-
-game/bucket_core.cpp:
-	.text       start:0x80207BE0 end:0x80207F7C
-
-game/bucket_stats.cpp:
-	.text       start:0x80207F7C end:0x8020838C
-
-game/bucket_create_page.cpp:
-	.text       start:0x8020838C end:0x802083C8
-
-game/bucket_available.cpp:
-	.text       start:0x802083C8 end:0x80208410
-
-game/bucket_report.cpp:
-	.text       start:0x80208410 end:0x8020858C
-
-game/bucket_reset.cpp:
-	.text       start:0x8020858C end:0x8020860C
+game/MemoryBucket.cpp:
+	.text       start:0x80207978 end:0x8020860C
+	.rodata     start:0x802896E0 end:0x80289AF8
 
 game/hud_ui_overlay_suite.cpp:
 	.text       start:0x8020860C end:0x8020C050

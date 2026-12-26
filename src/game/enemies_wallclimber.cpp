@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - The wall climbing creature
 // Range: 0x801E9718 - 0x801EB928 (8720 bytes, 10 functions)
 // Built with -mps-float. Owns .rodata 0x80287620-0x8028768C, so the constants must stay literals.
-#include "game/countdown_display.hpp"
+#include "game/dialog_background_slide.hpp"
 
 extern "C" {
 // 0x801E9718 (620 bytes)

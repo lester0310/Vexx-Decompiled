@@ -9,6 +9,8 @@
 // ParseProperty. "property" gives the name in those tables; the word for it is INFERRED from the letters and from the code that
 // uses the field. A member unknownN (N is its byte offset) has no evidence for a name yet.
 #include "game/actor.hpp"
+#include "game/method_table.hpp"
+#include "game/player_attack.hpp"
 
 class CCreature;
 class CPlayerObject;
@@ -23,10 +25,10 @@ struct CProperty {
 class CTextFileParser {
 public:
     int GetProperty(void* object, const CProperty* properties);
-};
-class CPlayerAttack {
-public:
-    enum PlayerAttackType { kNoAttack };
+#define SLOT(n) virtual void Slot##n();
+    SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10)
+    virtual int IsName(const char* name);  // 11
+#undef SLOT
 };
 
 extern "C" {
@@ -528,10 +530,5 @@ CREATURE_OFFSET(m_turnTarget, 1368);
 #undef CREATURE_OFFSET
 typedef char CTouchedGround_actor_is_at_52[(unsigned int)&reinterpret_cast<CTouchedGround*>(0)->m_actor == 52 ? 1 : -1];
 #endif
-
-// For the functions that make or delete an object: the method tables are not in the source yet (step 5b).
-inline void SetMethodTable(CActor* actor, const void* table) {
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(actor) + 608) = table;
-}
 
 #endif

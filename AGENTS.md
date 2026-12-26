@@ -133,7 +133,7 @@ apply the same bar here.
     left no instructions, but not its purpose. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `snapshot_filter_reset` alone has an **inferred value** (`level` in `fn_801F43CC`) that nothing reads. Retail keeps `self` in a saved register after the only
     call there, a trace of code that left no instructions. What stood there is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
-  - Exception, by delegated decision on 2026-12-24: `countdown_slide_update` alone has an **inferred value** (`part` in the case 0 of `fn_801E6E58`) that nothing reads. The constant 0 comes before 1 in retail, a trace
+  - Exception, by delegated decision on 2026-12-24: `CountdownDisplay` alone (before its join `countdown_slide_update`) has an **inferred value** (`part` in the case 0 of `fn_801E6E58`) that nothing reads. The constant 0 comes before 1 in retail, a trace
     of code that left no instructions. What stood there is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `enemies_creature_contact` alone has an **unused vector** (`unused` in `fn_801C9D88`). Retail reserves 16 bytes of the stack for something that left no
     instructions. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.

@@ -2,7 +2,7 @@
 #define GAME_PLAYER_CLIMB_HPP
 // CPlayerClimb, a member of the player at 3944.
 //
-// INFERRED: the names of the fields and helpers come from what the code does with them.
+// Class and function names are from the PS2 build. INFERRED: the names of the fields and helpers come from what the code does with them.
 #include "game/enemies_mascot.hpp"
 
 // Where the hands are in one step of a climbing animation.
@@ -42,32 +42,59 @@ struct ClimberProbe {
     void SetPosition(Vec3 place) { position = place; }
 };
 
-struct CPlayerClimb {
-    Vec3 shoulders[2];              // 0
-    Vec3 elbows[2];                 // 24
-    Vec3 hands[2];                  // 48
-    int barHand;                    // 72
-    int word76;
-    float elapsed;                  // 80
-    int isActive;                   // 84
-    int word88;
-    ClimbAnimation animations[4];   // 92
-    int animation;                  // 9708
-    ClimbingPlayer* player;         // 9712
-    int word9716;
-    Matrix44 bone;                  // 9720
-    char pad9784[12];
-    unsigned leapDirection;         // 9796
-    float grabDelay;                // 9800
-    ClimberProbe probes[2];         // 9804
-    int word10340, word10344;
-    float barTime;                  // 10348
-    float blockedTime;              // 10352
+class CPlayerClimb {
+public:
+    int ShimmyNotClimbing();
+    Vec3 GetClimbingHandPosition(int hand);
+    int IsClimbingHandStarted(int hand);
+    void LimitArmsForClimbRight(Vec3& move);
+    void LimitArmsForClimbUp(Vec3& move);
+    void InitializeAClimbAnimationHandPositionsSlotForIK(PlayerMode mode);
+    Vec3 ClimbGetNextHandDelta(int hand);
+    void UpdateArmTrackingStatus();
+    void SetClimbingMode();
+    void SetMonkeyBarClimbingMode();
+    int DoClimbingLeap();
+    int CanIGrabAWall();
+    int MoveActiveClimberProbe();
+    void ConstrainArmReach(Vec3& place);
+    void PositionPlayerBetweenClimberProbes();
+    int CheckHandsAreNotTooFarApartReleaseIfTheyAre();
+    void Setup(ClimbingPlayer* player);
+    void Update(float elapsed);
+    void LimitArmMovement(Vec3& move);
+    int GetClimbHandPosSlotFromMode(PlayerMode mode);
+    void InitializeClimbAnimationHandPositionsSlotsForIK();
+    int GetRelativeHandPositionForAnim(Vec3& place, int hand);
+    void SetupClimbers();
+    void MonkeyBarIdleAdvance();
+    void MonkeyBarForwardAdvance();
 
-    ClimberProbe& Probe(int hand) { return probes[hand]; }
+    Vec3 m_shoulders[2];              // 0
+    Vec3 m_elbows[2];                 // 24
+    Vec3 m_hands[2];                  // 48
+    int m_barHand;                    // 72
+    int unknown76;
+    float m_elapsed;                  // 80
+    int m_isActive;                   // 84
+    int unknown88;
+    ClimbAnimation m_animations[4];   // 92
+    int m_animation;                  // 9708
+    ClimbingPlayer* m_player;         // 9712
+    int unknown9716;
+    Matrix44 m_bone;                  // 9720
+    char unknown9784[12];
+    unsigned m_leapDirection;         // 9796
+    float m_grabDelay;                // 9800
+    ClimberProbe m_probes[2];         // 9804
+    int unknown10340, unknown10344;
+    float m_barTime;                  // 10348
+    float m_blockedTime;              // 10352
+
+    ClimberProbe& Probe(int hand) { return m_probes[hand]; }
     Vec3 Middle() const {
-        const Vec3& from = probes[1].found;
-        const Vec3& to = probes[0].found;
+        const Vec3& from = m_probes[1].found;
+        const Vec3& to = m_probes[0].found;
         return from + (to - from) * 0.5f;
     }
 };
@@ -88,20 +115,6 @@ void fn_80198F9C(ClimbingPlayer*);
 int AttemptCliffGrab__13CPlayerObjectFv(ClimbingPlayer*);
 int MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(ClimbingPlayer*, Vec3 place, float distance);
 
-int ShimmyNotClimbing__12CPlayerClimbFv(CPlayerClimb*);
-Vec3 GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb*, int hand);
-int IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb*, int hand);
-void LimitArmsForClimbRight__12CPlayerClimbFR7vector3(CPlayerClimb*, Vec3& move);
-void LimitArmsForClimbUp__12CPlayerClimbFR7vector3(CPlayerClimb*, Vec3& move);
-void InitializeAClimbAnimationHandPositionsSlotForIK__12CPlayerClimbF13eMascotAIMode(CPlayerClimb*, PlayerMode mode);
-void UpdateArmTrackingStatus__12CPlayerClimbFv(CPlayerClimb*);
-void SetMonkeyBarClimbingMode__12CPlayerClimbFv(CPlayerClimb*);
-int DoClimbingLeap__12CPlayerClimbFv(CPlayerClimb*);
-int MoveActiveClimberProbe__12CPlayerClimbFv(CPlayerClimb*);
-void ConstrainArmReach__12CPlayerClimbFR7vector3(CPlayerClimb*, Vec3& place);
-void PositionPlayerBetweenClimberProbes__12CPlayerClimbFv(CPlayerClimb*);
-int GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(CPlayerClimb*, Vec3& place, int hand);
-void sym_CPlayerClimb_SetupClimbers(CPlayerClimb*);
 }
 
 inline unsigned Joystick::Held() const { return lbl_8031FB30[number].buttons; }

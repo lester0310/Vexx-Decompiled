@@ -47,3 +47,5 @@ Three were approved before and moved here with their code: the stand-in block of
 - Two places still use the method table by hand, because the plain call differs: `HandleNudge` (one call for two modes) and `SetupPlayerShadowLightPosition`.
 - `HandleFootSphereCollision` calls `CalculateUnitForwardAlongGround` through a declaration with a result. The method has none; with a result, `Initialize` differs in 2 of 641.
 - Some method names of the source are plain C names or have an incomplete signature. They can go through `names.tsv` like those of `Sumo`.
+- 2026-12-25 (from the join of `PlayerAttack`): 0x80167614 moved to `PlayerAttack.cpp`. It calls `fn_80166F18`, the static initializer of that file, so it is its last function; this file starts at 0x80167640.
+  `player.hpp` takes `CRecentPlayerAttacks` and `CVexxFireBallMode` from `recent_player_attacks.hpp` now. Still 0 differences.

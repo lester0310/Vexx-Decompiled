@@ -1,4 +1,11 @@
 // Screen flash, 0x800EC998 - 0x800ECF78.
+extern "C" {
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80269BB8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80269BE4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80269C00[] = "Filename not saved in release builds.";
+}
+
 struct Matrix4;
 struct AnimationData { int id, first, last; float speed; int mode; float blend; int flags; };
 struct Mesh {

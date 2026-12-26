@@ -85,7 +85,7 @@ particle glue (name not known)	none		0x800e2220	0x800e24d8	1	4	rename	1 needs	pa
 Portal.cpp	class	0x20e9d0	0x800e25e4	0x800e80a4	1	71	rename	1 other compiler	portal.cpp
 Prop.cpp	PS2	0x216b30	0x800e80a4	0x800e8a5c	1	13	rename	1 needs	prop.cpp
 Region.cpp	PS2	0x217710	0x800e8a5c	0x800ebd7c	1	33	split first	1 needs	region.cpp
-RenderOptimizer.cpp	class	0x21a9b0	0x800ebd7c	0x800ec998	2	9	join	2 needs	render_grids.cpp render_optimizer.cpp
+RenderOptimizer.cpp	class	0x21a9b0	0x800ebd7c	0x800ec998	1	9	done	1 needs	RenderOptimizer.cpp
 ScreenFlash.cpp	class	0x21ba10	0x800ec998	0x800ecf78	1	5	rename	1 needs	screen_flash.cpp
 ScreenShake.cpp	class	0x21c0f0	0x800ecf78	0x800ed4f4	1	4	rename	1 needs	screen_shake.cpp
 SpringManager.cpp	class	0x21eb30	0x800ed4f4	0x800ee2f4	1	11	rename	1 needs	spring_manager.cpp
@@ -182,8 +182,8 @@ GameCauses.cpp	PS2	0x14df40	0x8015f474	0x8015fcbc	1	17	done	1 needs	GameCauses.c
 GameConditionals.cpp	read	0x14ec30	0x8015fd14	0x801600e0	1	3	done	1 needs	GameConditionals.cpp
 GameEvents.cpp	PS2	0x14f210	0x8016043c	0x80163dcc	58	58	join	52 either, 4 needs, 2 refuses	fn_8016043c.cpp fn_8016062c.cpp fn_801607fc.cpp apply_30clinkeventtodisplayjinxmessagecfp6cactorp6cactorp6cactor.cpp fn_801609dc.cpp fn_80160b68.cpp ...
 GameMaterial.cpp	PS2	0x153b90	0x80163efc	0x80163fac	1	2	done	1 either	GameMaterial.cpp
-PlayerAttack.cpp	PS2	0x157700	0x80164168	0x80167614	27	27	join	20 either, 7 needs	fn_80164168.cpp fn_8016527c.cpp fn_80165618.cpp fn_80165884.cpp fn_80165fb0.cpp fn_80166104.cpp ...
-PlayerObject.cpp	PS2	0x15f560	0x80167614	0x80199674	1	569	done	1 needs	PlayerObject.cpp
+PlayerAttack.cpp	PS2	0x157700	0x80164168	0x80167640	1	28	done	1 needs	PlayerAttack.cpp
+PlayerObject.cpp	PS2	0x15f560	0x80167640	0x80199674	1	568	done	1 needs	PlayerObject.cpp
 PlayerProxy.cpp	PS2	0x1902b0	0x8019a1c0	0x8019a480	1	10	done	1 needs	PlayerProxy.cpp
 RecentVictims.cpp	class	0x190520	0x8019a4dc	0x8019a530	1	1	rename	1 either	fn_8019a4dc.cpp
 JinxedMiniGameAI.cpp	PS2	0x194e10	0x801f0538	0x801f08d8	1	15	done	1 needs	JinxedMiniGameAI.cpp
@@ -229,11 +229,11 @@ YabuGuard.cpp	PS2	0x13a140	0x801e3218	0x801e41a0	1	41	done	1 needs	YabuGuard.cpp
 Attachment.cpp	class	0x13cee0	0x801e41a0	0x801e4414	1	3	rename	1 needs	enemies_respawner_update.cpp
 PlayerProximityMonitor.cpp	PS2	0x13e7b0	0x801e4414	0x801e6e30	1	73	split first	1 needs	enemies_respawner_tracker_proxy.cpp
 DialogBackground.cpp	class	0x13f380	0x801e6e30	0x801e6e58	1	2	rename	1 needs	dialog_background_slide.cpp
-CountdownDisplay.cpp	class	0x147600	0x801e6e58	0x801e87e0	6	20	join	6 needs	countdown_slide_update.cpp countdown_display_create.cpp countdown_display.cpp countdown_display_end.cpp countdown_display_render.cpp wall_climber_collision.cpp
-WallClimber.cpp	PS2	0x154960	0x801e87e0	0x801e9718	1	10	rename	1 needs	wall_climber.cpp
+CountdownDisplay.cpp	class	0x147600	0x801e6e58	0x801e86d4	1	19	done	1 needs	CountdownDisplay.cpp
+WallClimber.cpp	PS2	0x154960	0x801e86d4	0x801e9718	1	11	rename	1 needs	wall_climber.cpp
 ClimberProbe.cpp	PS2	0x155b00	0x801e9718	0x801eb928	1	10	rename	1 needs	enemies_wallclimber.cpp
 MascotInventory.cpp	class	0x157630	0x801eb928	0x801eb9d8	1	3	rename	1 needs	mascot_inventory.cpp
-PlayerClimb.cpp	PS2	0x15b390	0x801eb9d8	0x801ef838	5	28	join	5 needs	player_climb_drift.cpp player_climb_hands.cpp player_climb_bar_input.cpp player_climb_update.cpp player_climb.cpp
+PlayerClimb.cpp	PS2	0x15b390	0x801eb9d8	0x801ef838	1	28	done	1 needs	PlayerClimb.cpp
 FallAwayGameAI.cpp	PS2	0x191af0	0x801ef838	0x801f0538	1	15	done	1 needs	FallAwayGameAI.cpp
 RingsGameAI.cpp	PS2	0x1977e0	0x801f08d8	0x801f10d4	1	17	done	1 needs	RingsGameAI.cpp
 MotionBlurFullscreenEffectPS2.cpp	platform	0x317380	0x801f10d4	0x801f1a6c	1	9	done	1 needs	MotionBlurFullscreenEffectPS2.cpp
@@ -254,7 +254,7 @@ DynamicMesh.cpp	class	0x31f300	0x802020cc	0x80204170	1	18	rename	1 needs	enemies
 PS2FogManager.cpp	platform	0x3241a0	0x80204170	0x802046ac	1	10	rename	1 needs	ps2_fog_manager.cpp
 MorphTargets.cpp	class	0x325880	0x802046ac	0x8020492c	1	2	rename	1 needs	dynamic_mesh_morph_targets.cpp
 PS2StreamingVideoManager.cpp	platform	0x32f300	0x80204df8	0x802059c8	1	21	rename	1 needs	ps2_streaming_video.cpp
-MemoryBucket.cpp	class	0x1c9c40	0x80207a90	0x8020858c	6	9	join	6 either	bucket_destroy.cpp bucket_core.cpp bucket_stats.cpp bucket_create_page.cpp bucket_available.cpp bucket_report.cpp
+MemoryBucket.cpp	class	0x1c9c40	0x80207978	0x8020860c	1	11	done	1 either	MemoryBucket.cpp
 DynamicMeshBase.cpp	class	0x22f330	0x8020860c	0x8020d7f0	2	83	split first	2 needs	hud_ui_overlay_suite.cpp engine_actors_animations.cpp
 FreeFollowCameraBehavior.cpp	class	0x2595f0	0x8020d7f0	0x80218608	2	110	split first	2 needs	water_mesh_simulation.cpp camera_behavior_follow.cpp
 SnapshotEffect.cpp	class	0x2d1200	0x80218608	0x80218d2c	1	26	split first	1 either	post_processing_effects.cpp

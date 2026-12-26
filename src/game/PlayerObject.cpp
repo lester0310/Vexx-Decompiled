@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - CPlayerObject: Vexx himself, with all his modes, moves, climbing, swimming, carrying and fighting
-// Range: 0x80167614 - 0x80199674 (204896 bytes, 559 functions with the static initializer). The original file is PlayerObject.cpp; its name and the class are from the PS2 build.
+// Range: 0x80167640 - 0x80199674 (204852 bytes, 558 functions with the static initializer). The original file is PlayerObject.cpp; its name and the class are from the PS2 build.
 // Built with -mps-float. Owns .rodata 0x80277078-0x8027CC30, .data 0x802A7A00-0x802A7A20 and .bss 0x8031D0D8-0x8031E39C.
 //
 // Order: the large functions with their constants, the static initializer (0x8018F87C), then the small functions, which are inline in the class.
@@ -582,12 +582,7 @@ extern const CPlayerActions::CAction s_actions[]  = {
     {0x20, 0, 4, 0, 4, 0, 0, {0, 0, 0, 0, 0}, 0, 6},
     {0x80, 0, 4, 0, 4, 0, 0, {0, 0, 0, 0, 0}, 0, 5},
 };
-extern "C" void fn_80166F18(int, int);
 
-// 0x80167614 (44 bytes)
-extern "C" void fn_80167614() {
-    fn_80166F18(1, 0xFFFF);
-}
 
 // 0x80167640 (512 bytes)
 CPlayerObject::CPlayerObject(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) {

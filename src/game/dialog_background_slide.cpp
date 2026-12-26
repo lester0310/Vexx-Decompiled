@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Dialog background: slides in
 // Range: 0x801E6E30 - 0x801E6E58 (40 bytes, 2 functions)
 // Built with -mps-float. Owns .rodata 0x80287290-0x80287298, so the constants must stay literals.
-#include "game/countdown_display.hpp"
+#include "game/dialog_background_slide.hpp"
 
 extern "C" {
 // 0x801E6E30 (24 bytes)
