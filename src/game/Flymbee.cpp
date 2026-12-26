@@ -275,7 +275,8 @@ CActor* CFlymbee::Make(const char* name, const char* className, const char* geom
 }
 
 // 0x801D2AB8 (8 bytes)
-extern "C" int fn_801D2AB8() {
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" int MovesTowardsTargetDuringAttack__8CFlymbeeCFv() {
     return 0;
 }
 

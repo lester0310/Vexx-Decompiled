@@ -896,7 +896,7 @@ void CPlayerObject::InitializePoleActorList() {
     }
 }
 extern "C" const char lbl_80279EC0[] = "JINX_MODEL.ATF";
-  // of fn_8019331C, at the end of the file
+  // of LoadGeometry__13CPlayerObjectFPCci, at the end of the file
 static inline CWallClimber* NewClimber(CLevel* level) {
     return new CWallClimber(level, lbl_802A7A84, x_cos__Ff(lbl_802A7AC8 * 0.017453292f), 7, x_cos__Ff(lbl_802A7ACC * 0.017453292f), 1, x_cos__Ff(lbl_802A7AD0 * 0.017453292f), 4,
                             x_cos__Ff(lbl_802A7AD4 * 0.017453292f));
@@ -11914,7 +11914,8 @@ PlayerModeDataStruct lbl_8031D470[194] = {
 #pragma interface
 
 // 0x80193190 (12 bytes)
-extern "C" inline const CActor::dynamic_cast_info_type* fn_80193190() {
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" inline const CActor::dynamic_cast_info_type* dynamic_cast_info__13CPlayerObjectCFv() {
     return &CPlayerObject::m_dynamic_cast_info;
 }
 
@@ -11971,7 +11972,8 @@ extern "C" const char lbl_80279EC0[];
 
 // 0x8019331C (212 bytes)
   // "JINX_MODEL.ATF"
-extern "C" inline void fn_8019331C(CPlayerObject* self, const char* name, int waits) {
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" inline void LoadGeometry__13CPlayerObjectFPCci(CPlayerObject* self, const char* name, int waits) {
     const char* jinx = lbl_80279EC0;
     char upper[128];
     x_strncpy__FPcPCcUi(upper, name, 127);

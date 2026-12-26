@@ -138,7 +138,7 @@ void __dt__Q213CStateMachine6CStateFv(Argument0_fn_801F0870*, int);
 void __ct__11CBaseVexxAIFUi(Enemy*, int);
 void fn_801F0634(int, int);
 void __dt__Q28MiniGame17CJinxedMiniGameAIFv(Enemy*, int);
-void fn_801F068C(int);
+void Setup__Q28MiniGame17CJinxedMiniGameAIFv(int);
 int __ct__Q28MiniGame17CJinxedMiniGameAIFUi(Enemy*, int);
 void __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(Argument0_fn_801F0870*, int);
 void fn_801F0E10(int, int);

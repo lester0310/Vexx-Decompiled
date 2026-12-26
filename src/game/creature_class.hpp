@@ -218,7 +218,7 @@ public:
     CCreature(const char* name, const char* className, const char* geometryFileName);
 
     // Overrides of CActor
-    virtual const dynamic_cast_info_type* dynamic_cast_info() const;                       // 1: fn_801CC970
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;                       // 1: dynamic_cast_info__9CCreatureCFv
     virtual void Update(float time);                                                 // 2
     virtual void UpdateMode(float time);                                             // 3
     virtual void HandleRootTranslate(const vector3& translation);                    // 4

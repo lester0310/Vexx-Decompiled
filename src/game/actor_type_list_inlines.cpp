@@ -60,7 +60,8 @@ struct TextActor {
     String text660;
     char list664[4];
 };
-void fn_802421E0(TextActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__6CDeityFv(TextActor* self, int flags) {
     self->table = __vt__6CDeity;
     __dt__4CFogFv(self->list664, 2);
     self->text660.~String();

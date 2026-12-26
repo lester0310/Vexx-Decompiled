@@ -98,7 +98,7 @@ void CFallAwayGameReferee::Update(float time) {
     int count = m_playerCount;
     for (int i = 0; i < count; i++) {
         CPlayerObject* player = m_players[i];
-        if (!isOver && !IsDead(player) && fn_8019E950(player)) {
+        if (!isOver && !IsDead(player) && HasActorFallenOutOfArena(player)) {
             int number = player->m_playerIndex;
             if (m_timeOut[number] < 0.0f) {
                 m_timeOut[number] = 0.0f;
@@ -267,7 +267,7 @@ void CFallAwayGameReferee::Begin() {
 }
 
 // 0x8019C9F8 (36 bytes): has the actor fallen?
-int CFallAwayGameReferee::fn_8019E950(CActor* actor) { return actor->m_position.y < m_height - 2.0f; }
+int CFallAwayGameReferee::HasActorFallenOutOfArena(CActor* actor) const { return actor->m_position.y < m_height - 2.0f; }
 
 // 0x8019CA1C (40 bytes)
 void* CFallAwayGameReferee::SpawnAI() const { return __ct__Q28MiniGame15CFallAwayGameAIFv(operator new(784)); }

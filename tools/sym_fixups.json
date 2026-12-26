@@ -2978,7 +2978,7 @@
   ],
   [
    "_._11NamedGroups",
-   "fn_80255730"
+   "__dt__10CGeneratorFv"
   ],
   [
    "PrintNothing",
@@ -3491,7 +3491,7 @@
   ],
   [
    "_._18CCollisionTestTask",
-   "fn_80256EDC"
+   "__dt__18CCollisionTestTaskFv"
   ],
   [
    "__11CSimpleTaskPCv",
@@ -8665,7 +8665,7 @@
  "CameraVectorBehavior.o": [
   [
    "End__15CCameraBehavior",
-   "fn_80117044"
+   "End__15CCameraBehaviorFv"
   ],
   [
    "__21CCameraVectorBehaviorPCcN21",
@@ -9620,7 +9620,7 @@
   ],
   [
    "End__15CCameraBehavior",
-   "fn_80117044"
+   "End__15CCameraBehaviorFv"
   ],
   [
    "__27CCameraPointAttractBehaviorPCcN21",
@@ -9651,7 +9651,7 @@
   ],
   [
    "End__15CCameraBehavior",
-   "fn_80117044"
+   "End__15CCameraBehaviorFv"
   ],
   [
    "__21CCameraCircleBehaviorPCcN21",
@@ -10202,7 +10202,7 @@
   ],
   [
    "End__15CCameraBehavior",
-   "fn_80117044"
+   "End__15CCameraBehaviorFv"
   ],
   [
    "__19CCameraPathBehaviorPCcN21",
@@ -12729,7 +12729,7 @@
   ],
   [
    "Set__7CEffecti",
-   "fn_8007BB98"
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
   ],
   [
    "PreRender__7CEffect",
@@ -13314,7 +13314,7 @@
   ],
   [
    "End__15CCameraBehavior",
-   "fn_80117044"
+   "End__15CCameraBehaviorFv"
   ],
   [
    "AddPositionToCamera__15CCameraBehaviorRC7vector3Q214CBlendedCamera17ePositionPriorityiPc",
@@ -16626,7 +16626,7 @@
   ],
   [
    "Set__Q215CPostProcessing7CEffectQ315CPostProcessing7CEffect11EffectState",
-   "fn_8007BB98"
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
   ],
   [
    "Simulation__26CWaterWarpFullscreenEffect",
@@ -16721,6 +16721,10 @@
   [
    "sym_CMeshResource___ct",
    "CMeshResource::__ct"
+  ],
+  [
+   "Render__19CStaticMeshResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__",
+   "Render__19CStaticMeshResourceFPC7matrix4fPCQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>"
   ]
  ],
  "SwooshRender.o": [
@@ -19809,7 +19813,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "ThirdPersonCamera.o": [
@@ -20875,7 +20879,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Krunk.o": [
@@ -21045,7 +21049,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Snuffle.o": [
@@ -21171,7 +21175,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "TikTok.o": [
@@ -21329,7 +21333,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "YabuGuard.o": [
@@ -21875,7 +21879,7 @@
   ],
   [
    "HandleBeingRemovedFromLevel__9CCreature",
-   "fn_801CD968"
+   "HandleBeingRemovedFromLevel__9CCreatureFv"
   ],
   [
    "HandleBeingSpawned__6CActorR6CActor",
@@ -22312,7 +22316,7 @@
   ],
   [
    "dynamic_cast_info__C9CCreature",
-   "fn_801CC970"
+   "dynamic_cast_info__9CCreatureCFv"
   ],
   [
    "fn_801C7760__9CCreature",
@@ -22594,7 +22598,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Flopper.o": [
@@ -22900,7 +22904,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Flymbee.o": [
@@ -23202,7 +23206,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Flemblossom.o": [
@@ -23666,7 +23670,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Shark.o": [
@@ -23812,7 +23816,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "particle_formula_table.o": [
@@ -24156,7 +24160,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "BlastBug.o": [
@@ -24382,7 +24386,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ],
   [
    "_._16CSimpleAnimation",
@@ -24852,7 +24856,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Moddax.o": [
@@ -24926,7 +24930,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Podling.o": [
@@ -25076,7 +25080,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "GooBeast.o": [
@@ -25262,7 +25266,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "GeneralAi.o": [
@@ -25304,7 +25308,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Rex.o": [
@@ -25602,7 +25606,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "ShadowCreep.o": [
@@ -26016,7 +26020,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ],
   [
    "fn_801C9B84__C9CCreature",
@@ -26206,7 +26210,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Puggle.o": [
@@ -26340,7 +26344,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "Sumo.o": [
@@ -27202,7 +27206,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "MotionBlurFullscreenEffectPS2.o": [
@@ -27311,7 +27315,7 @@
   ],
   [
    "Set__Q215CPostProcessing7CEffectQ315CPostProcessing7CEffect11EffectState",
-   "fn_8007BB98"
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
   ],
   [
    "_._31CPrismEdgedBlurFullscreenEffect",
@@ -27398,7 +27402,7 @@
   ],
   [
    "Set__Q215CPostProcessing7CEffectQ315CPostProcessing7CEffect11EffectState",
-   "fn_8007BB98"
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
   ],
   [
    "_._27CRadialBlurFullscreenEffect",
@@ -27739,20 +27743,20 @@
    "Update__5CMeshFfPfPf"
   ],
   [
-   "fn_800FB8A0__5CMesh",
-   "fn_800FB8A0"
+   "HasGeometry__C5CMesh",
+   "HasGeometry__5CMeshCFv"
   ],
   [
    "fn_800FB8A8__5CMeshiP7vector3",
    "fn_800FB8A8"
   ],
   [
-   "fn_800FB8E4__5CMesh",
-   "fn_800FB8E4"
+   "GetMaterialCount__C5CMesh",
+   "GetMaterialCount__5CMeshCFv"
   ],
   [
-   "fn_800FB8EC__5CMeshi",
-   "fn_800FB8EC"
+   "GetMaterial__C5CMeshi",
+   "GetMaterial__5CMeshCFi"
   ],
   [
    "fn_800FB8F4__5CMeshi",
@@ -28520,7 +28524,7 @@
   ],
   [
    "Set__Q215CPostProcessing7CEffectQ315CPostProcessing7CEffect11EffectState",
-   "fn_8007BB98"
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
   ],
   [
    "SetupToUseMaterial__18CSnapshotEffectPS2",
@@ -29430,8 +29434,8 @@
    "ParseProperty__Q28MiniGame17CRingsGameRefereeFR15CTextFileParser"
   ],
   [
-   "fn_8019E950__Q28MiniGame17CRingsGameRefereeP6CActor",
-   "fn_801A0114"
+   "HasActorFallenOutOfArena__CQ28MiniGame17CRingsGameRefereeP6CActor",
+   "HasActorFallenOutOfArena__Q28MiniGame17CRingsGameRefereeCFP6CActor"
   ],
   [
    "NotifyOfPlayerCollision__Q28MiniGame17CRingsGameRefereeP13CPlayerObjectP6CActor",
@@ -29985,11 +29989,11 @@
   ],
   [
    "HandleBeingRemovedFromLevel__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E86C"
+   "HandleBeingRemovedFromLevel__Q28MiniGame16CMiniGameRefereeFv"
   ],
   [
    "End__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E930"
+   "End__Q28MiniGame16CMiniGameRefereeFv"
   ],
   [
    "fn_8019EAC8__Q28MiniGame16CMiniGameRefereeP13CPlayerObject",
@@ -30070,8 +30074,8 @@
    "ParseProperty__Q28MiniGame16CMiniGameRefereeFR15CTextFileParser"
   ],
   [
-   "fn_8019E950__Q28MiniGame16CMiniGameRefereeP6CActor",
-   "fn_8019E950"
+   "HasActorFallenOutOfArena__CQ28MiniGame16CMiniGameRefereeP6CActor",
+   "HasActorFallenOutOfArena__Q28MiniGame16CMiniGameRefereeCFP6CActor"
   ],
   [
    "HandleHey__Q28MiniGame16CMiniGameRefereeR6CActorP6CActorPCcf",
@@ -30351,11 +30355,11 @@
   ],
   [
    "HandleBeingRemovedFromLevel__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E86C"
+   "HandleBeingRemovedFromLevel__Q28MiniGame16CMiniGameRefereeFv"
   ],
   [
    "End__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E930"
+   "End__Q28MiniGame16CMiniGameRefereeFv"
   ],
   [
    "__pure_virtual",
@@ -30800,8 +30804,8 @@
    "Begin__Q28MiniGame20CFallAwayGameRefereeFv"
   ],
   [
-   "fn_8019E950__Q28MiniGame20CFallAwayGameRefereeP6CActor",
-   "fn_8019C9F8"
+   "HasActorFallenOutOfArena__CQ28MiniGame20CFallAwayGameRefereeP6CActor",
+   "HasActorFallenOutOfArena__Q28MiniGame20CFallAwayGameRefereeCFP6CActor"
   ],
   [
    "SpawnAI__CQ28MiniGame20CFallAwayGameReferee",
@@ -31388,11 +31392,11 @@
   ],
   [
    "HandleBeingRemovedFromLevel__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E86C"
+   "HandleBeingRemovedFromLevel__Q28MiniGame16CMiniGameRefereeFv"
   ],
   [
    "End__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E930"
+   "End__Q28MiniGame16CMiniGameRefereeFv"
   ]
  ],
  "RingsGameAI.o": [
@@ -31778,7 +31782,7 @@
   ],
   [
    "Setup__Q28MiniGame17CJinxedMiniGameAI",
-   "fn_801F068C"
+   "Setup__Q28MiniGame17CJinxedMiniGameAIFv"
   ],
   [
    "Setup__Q38MiniGame12CRingsGameAI12CStateAttackP13CStateMachine",
@@ -32307,7 +32311,7 @@
   ],
   [
    "Setup__Q28MiniGame17CJinxedMiniGameAI",
-   "fn_801F068C"
+   "Setup__Q28MiniGame17CJinxedMiniGameAIFv"
   ],
   [
    "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
@@ -32431,7 +32435,7 @@
   ],
   [
    "Update__13CVexxCinemaAIf",
-   "fn_8019AA64"
+   "Update__13CVexxCinemaAIFf"
   ],
   [
    "__13CVexxCinemaAI",
@@ -32630,7 +32634,7 @@
   ],
   [
    "Destroy__13CVexxCinemaAIi",
-   "fn_8019BBC8"
+   "__dt__13CVexxCinemaAIFv"
   ],
   [
    "Destroy__20CVexxJumpingCinemaAIi",
@@ -32642,7 +32646,7 @@
   ],
   [
    "_._13CVexxCinemaAI",
-   "fn_8019BBC8"
+   "__dt__13CVexxCinemaAIFv"
   ],
   [
    "_._20CVexxJumpingCinemaAI",
@@ -35227,7 +35231,7 @@
   ],
   [
    "dynamic_cast_info__C7CWidget",
-   "fn_800F3160"
+   "dynamic_cast_info__7CWidgetCFv"
   ]
  ],
  "InventoryCounters.o": [
@@ -35253,7 +35257,7 @@
   ],
   [
    "_._17CInventoryCounter",
-   "fn_8015CDC4"
+   "__dt__17CInventoryCounterFv"
   ],
   [
    "fn_8015CDF4__17CInventoryCounteri",
@@ -35269,15 +35273,15 @@
   ],
   [
    "_._13CShardCounter",
-   "fn_8015CEB4"
+   "__dt__13CShardCounterFv"
   ],
   [
    "ValueToShow__13CShardCounter",
-   "fn_8015CEE4"
+   "ValueToShow__13CShardCounterCFv"
   ],
   [
    "Render__13CShardCounter",
-   "fn_8015CF0C"
+   "Render__13CShardCounterFv"
   ],
   [
    "__16CFragmentCounter",
@@ -35285,15 +35289,15 @@
   ],
   [
    "_._16CFragmentCounter",
-   "fn_8015CFAC"
+   "__dt__16CFragmentCounterFv"
   ],
   [
    "ValueToShow__16CFragmentCounter",
-   "fn_8015CFDC"
+   "ValueToShow__16CFragmentCounterCFv"
   ],
   [
    "Render__16CFragmentCounter",
-   "fn_8015D004"
+   "Render__16CFragmentCounterFv"
   ],
   [
    "__13CHeartCounter",
@@ -35301,7 +35305,7 @@
   ],
   [
    "_._13CHeartCounter",
-   "fn_8015D0A4"
+   "__dt__13CHeartCounterFv"
   ],
   [
    "_GLOBAL_.I.lbl_802753C0",
@@ -35860,7 +35864,7 @@
   ],
   [
    "dynamic_cast_info__C8CGameHUD",
-   "fn_8015A514"
+   "dynamic_cast_info__8CGameHUDCFv"
   ],
   [
    "_._8CGameHUD",
@@ -36473,11 +36477,11 @@
   ],
   [
    "ParseProperty__19CVexxKilledCreatureR15CTextFileParser",
-   "fn_8015FBB0"
+   "ParseProperty__19CVexxKilledCreatureFR15CTextFileParser"
   ],
   [
    "ConditionIsTrue__C19CVexxKilledCreaturePC6CActorT1PCv",
-   "fn_8015FBD0"
+   "ConditionIsTrue__19CVexxKilledCreatureCFPC6CActorPC6CActorPCv"
   ],
   [
    "_GLOBAL_.I.lbl_80275AF0",
@@ -36527,7 +36531,7 @@
   ],
   [
    "_._19CVexxKilledCreature",
-   "fn_8024FCE8"
+   "__dt__19CVexxKilledCreatureFv"
   ],
   [
    "__10CLinkCause",
@@ -36594,7 +36598,7 @@
   ],
   [
    "_._13CTextIterator",
-   "fn_80253268"
+   "__dt__13CTextIteratorFv"
   ],
   [
    "__builtin_new",
@@ -40036,7 +40040,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ]
  ],
  "CountdownDisplay.o": [
@@ -40446,7 +40450,7 @@
   ],
   [
    "Setup__17CCountdownDisplay",
-   "fn_801E80F0"
+   "Setup__17CCountdownDisplayFv"
   ],
   [
    "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
@@ -42543,7 +42547,7 @@
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ],
   [
    "fn_801C9C04__C9CCreatureRC7vector3iiPC10CCollisionP7vector3",
@@ -46959,15 +46963,15 @@
   ],
   [
    "Update__15CSimpleCreaturef",
-   "fn_801CC49C"
+   "Update__15CSimpleCreatureFf"
   ],
   [
    "ParseProperty__15CSimpleCreatureR15CTextFileParser",
-   "fn_801CC5B0"
+   "ParseProperty__15CSimpleCreatureFR15CTextFileParser"
   ],
   [
    "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "Render__13CBossCreatureFv"
   ],
   [
    "HasReachedMoveTarget__C9CCreaturef",
@@ -46979,7 +46983,7 @@
   ],
   [
    "dynamic_cast_info__C9CCreature",
-   "fn_801CC970"
+   "dynamic_cast_info__9CCreatureCFv"
   ],
   [
    "Make__15CSimpleCreaturePCcN21",
@@ -47251,7 +47255,7 @@
   ],
   [
    "HandleBeingRemovedFromLevel__9CCreature",
-   "fn_801CD968"
+   "HandleBeingRemovedFromLevel__9CCreatureFv"
   ],
   [
    "DoInfrequentUpdate__9CCreature",
@@ -47639,11 +47643,11 @@
   ],
   [
    "ModeTable__C15CSimpleCreature",
-   "fn_801CF788"
+   "ModeTable__15CSimpleCreatureCFv"
   ],
   [
    "ModeHierarchy__C15CSimpleCreature",
-   "fn_801CF794"
+   "ModeHierarchy__15CSimpleCreatureCFv"
   ],
   [
    "__15CSimpleCreaturePCcN21",
@@ -49954,7 +49958,7 @@
   ],
   [
    "IsReady__6Effect",
-   "fn_8007BB98"
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
   ],
   [
    "UNREF__FRCQ25x_std84vector_",
@@ -50021,7 +50025,7 @@
   ],
   [
    "IsReady__6Effect",
-   "fn_8007BB98"
+   "Set__Q215CPostProcessing7CEffectFQ315CPostProcessing7CEffect11EffectState"
   ],
   [
    "Snap__15CSnapshotEffect",
@@ -51159,7 +51163,7 @@
   ],
   [
    "_._10CGenerator",
-   "fn_80255730"
+   "__dt__10CGeneratorFv"
   ],
   [
    "__builtin_new",
@@ -52523,7 +52527,7 @@
   ],
   [
    "_._9CWindShip",
-   "fn_80255828"
+   "__dt__9CWindShipFv"
   ],
   [
    "_GLOBAL_.I.lbl_802870F4",
@@ -52995,7 +52999,7 @@
   ],
   [
    "_._6CWings",
-   "fn_80255858"
+   "__dt__6CWingsFv"
   ],
   [
    "__13CScreenSpritei",
@@ -57962,7 +57966,7 @@
   ],
   [
    "_._11CAttachment",
-   "fn_80255430"
+   "__dt__11CAttachmentFv"
   ],
   [
    "_._18CCreatureRespawner",
@@ -58342,20 +58346,20 @@
    "own_vtable"
   ],
   [
-   "fn_800FB8A0__5CMesh",
-   "fn_800FB8A0"
+   "HasGeometry__C5CMesh",
+   "HasGeometry__5CMeshCFv"
   ],
   [
    "fn_800FB8A8__5CMeshiP7vector3",
    "fn_800FB8A8"
   ],
   [
-   "fn_800FB8E4__5CMesh",
-   "fn_800FB8E4"
+   "GetMaterialCount__C5CMesh",
+   "GetMaterialCount__5CMeshCFv"
   ],
   [
-   "fn_800FB8EC__5CMeshi",
-   "fn_800FB8EC"
+   "GetMaterial__C5CMeshi",
+   "GetMaterial__5CMeshCFi"
   ],
   [
    "fn_800FB8F4__5CMeshi",

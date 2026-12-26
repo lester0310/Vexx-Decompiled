@@ -231,7 +231,7 @@ public:
     int MoveActiveHandClimbing(const vector3& move);
     CPlayerObject(const char* name, const char* className, const char* geometryFileName);
 
-    virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // 1: fn_80193190
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // 1: dynamic_cast_info__13CPlayerObjectCFv
     virtual void Update(float);  // 2
     virtual void HandleRootTranslate(const vector3&);  // 4
     virtual void Render();  // 5

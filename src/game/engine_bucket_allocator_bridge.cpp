@@ -83,7 +83,8 @@ void __dt__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_Fv(BucketPool* self, in
         __builtin_delete(self);
 }
 
-void fn_8024FA30(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__10CVexxDeityFv(char* self, int flags) {
     *reinterpret_cast<char**>(self + 608) = __vt__6CDeity;
     __dt__4CFogFv(self + 664, 2);
     textAt(self, 660).Free();
@@ -142,7 +143,8 @@ void __dt__29CVexxMessageStateChangedCauseFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FCE8(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__19CVexxKilledCreatureFv(char* self, int flags) {
     __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -291,7 +293,8 @@ void __dt__15CVexxLevelEventFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_802503BC(char* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__13CGameMaterialFv(char* self, int flags) {
     __dt__9CMaterialFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

@@ -127,6 +127,7 @@ extern "C" const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
 CActor::dynamic_cast_info_type CGameHUD::m_dynamic_cast_info __attribute__((aligned(8))) = {&m_dynamic_cast_info__6CActor};
 
 // 0x8015A514 - 0x8015AB44: small functions. Retail has them behind the static initializer, as inline functions.
+// Name INFERRED (not recovered): describes what the code does.
 inline const CActor::dynamic_cast_info_type* CGameHUD::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
 inline CGameHUD::~CGameHUD() {

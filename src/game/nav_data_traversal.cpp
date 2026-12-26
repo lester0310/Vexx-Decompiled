@@ -62,7 +62,8 @@ void __dt__16CSimpleLinkCauseFv(NamedObject* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-int fn_8022B100() { return 1; }
+// Name INFERRED (not recovered): describes what the code does.
+int ConditionIsTrue__16CSimpleLinkCauseCFPC6CActorPC6CActorPCv() { return 1; }
 
 Pair* erase__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__FP16CRechargingCause(x_std::vector<Pair>* self, Pair* position) { return self->erase(position); }
 

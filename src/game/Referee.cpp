@@ -349,7 +349,7 @@ void CMiniGameReferee::Update(float time) {
         m_players[m_playerCount++] = player;
         player->AddHealthInfoIntermediate()->m_hitStunLeft = 0.0f;
         int number = player->m_playerIndex;
-        if (!fn_8019E950(player)) {
+        if (!HasActorFallenOutOfArena(player)) {
             m_activePlayers[m_activeCount++] = player;
             m_outTime[number] = -1.0f;
         } else if (fn_8019EA50()) {
@@ -553,7 +553,7 @@ void CMiniGameReferee::KnockPlayerBack(CPlayerObject* player, const CActor* sour
 // 0x8019DFF0 (524 bytes)
 void CMiniGameReferee::RenderTextOverActor(CActor* actor, const char* text) {
     CCamera* camera = m_level->m_renderCamera;
-    if (fn_8019E950(actor)) return;
+    if (HasActorFallenOutOfArena(actor)) return;
     if (text == 0 || *text == 0) return;
     if (camera == 0) return;
     CFont* font = _g_Game->m_text->m_large->m_font;
@@ -688,6 +688,7 @@ int CMiniGameReferee::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x8019E86C (196 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void CMiniGameReferee::HandleBeingRemovedFromLevel() {
     for (int i = 0; i < m_lastPlayer + 1; i++) {
         CPlayerObject* player = PlayerOf(m_level, i);
@@ -705,7 +706,7 @@ void CMiniGameReferee::HandleBeingRemovedFromLevel() {
 void CMiniGameReferee::End() { CStateMachine::End(); }
 
 // 0x8019E950 (36 bytes): is the actor below the level?
-int CMiniGameReferee::fn_8019E950(CActor* actor) { return actor->m_position.y < m_low.y - 2.0f; }
+int CMiniGameReferee::HasActorFallenOutOfArena(CActor* actor) const { return actor->m_position.y < m_low.y - 2.0f; }
 
 // 0x8019E974 (128 bytes)
 void CMiniGameReferee::HandleHey(CActor& caller, CActor* other, const char* message, float range) {

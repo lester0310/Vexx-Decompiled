@@ -344,7 +344,7 @@ int CFallAwayGameAI::ShouldUpdate() const {
         CFallAwayGameReferee* game = RefereeOf(this);
         should = 0;
         if (game->fn_8019E9F4() == 0)
-            should = RefereeOf(this)->fn_8019E950(m_body) == 0;
+            should = RefereeOf(this)->HasActorFallenOutOfArena(m_body) == 0;
     }
     return should;
 }

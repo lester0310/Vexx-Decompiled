@@ -16,7 +16,7 @@ public:
     static dynamic_cast_info_type m_dynamic_cast_info;
 
     CGameHUD(const CCamera* camera);
-    virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // 1: fn_8015A514
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // 1: dynamic_cast_info__8CGameHUDCFv
     virtual void Update(float time);                                  // 2
     virtual ~CGameHUD();                                              // 91
 

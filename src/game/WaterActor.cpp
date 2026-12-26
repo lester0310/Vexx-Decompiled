@@ -7,10 +7,10 @@ class CWaterMesh : public CMesh {
 public:
     virtual void Slot48();
     virtual void SetProperties(const CActor* actor, int columns, int rows);  // 49
-    virtual void fn_8020E6BC(int material);                                  // 50
+    virtual void SetMaterial(int material);                                  // 50
     virtual void Slot51();
     virtual void Slot52();
-    virtual void fn_8020E788(const vector3& point, float strength);          // 53: starts a wave
+    virtual void PerturbSurface(const vector3& point, float strength);          // 53: starts a wave
 };
 struct CProperty { const char* name; int type; int offset; const float* scale; };
 class CTextFileParser {
@@ -29,7 +29,7 @@ public:
     CWaterActor(const char* name, const char* className, const char* geometryFileName);
     static CActor* Make(const char* name, const char* className, const char* geometryFileName);
 
-    virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // fn_800EF664
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // dynamic_cast_info__11CWaterActorCFv
     virtual void Setup();
     virtual int HandleCollisionFromActor(CActor& other, const CCollision& collision);
     virtual int ParseProperty(CTextFileParser& parser);
@@ -72,7 +72,7 @@ void CWaterActor::Setup() {
             if (m_scale.z > m_scale.x) ((CWaterMesh*)water)->SetProperties(this, (int)(m_tesselation * m_scale.x / m_scale.z + 0.5f), m_tesselation);
             else ((CWaterMesh*)water)->SetProperties(this, m_tesselation, (int)(m_tesselation * m_scale.z / m_scale.x + 0.5f));
             m_originalMesh = Mesh();
-            ((CWaterMesh*)water)->fn_8020E6BC(m_originalMesh->fn_800FB8EC(0));
+            ((CWaterMesh*)water)->SetMaterial(m_originalMesh->GetMaterial(0));
             m_geometry->ReplaceMesh(water);
         }
         SetCollides(0);
@@ -111,14 +111,15 @@ int CWaterActor::HandleCollisionFromActor(CActor&, const CCollision& collision) 
         const float* matrix = WorldToObjectOf(this).M[0];
         const vector3* from = &collision.m_contact.m_touchPoint;
         transform(matrix, from, &point, 1);
-        ((CWaterMesh*)mesh)->fn_8020E788(point, m_perturbation);
+        ((CWaterMesh*)mesh)->PerturbSurface(point, m_perturbation);
     }
     return 0;
 }
 
 // CWaterActor::dynamic_cast_info__6CActorCFv, slot 1 of the method table. It stays a plain function: the compiler puts the method table into the
 // unit that defines the first virtual function, and retail has the table in another place.
-extern "C" const CActor::dynamic_cast_info_type* fn_800EF664() { return &lbl_802A6330; }
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" const CActor::dynamic_cast_info_type* dynamic_cast_info__11CWaterActorCFv() { return &lbl_802A6330; }
 
 CActor* CWaterActor::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CWaterActor(name, className, geometryFileName);

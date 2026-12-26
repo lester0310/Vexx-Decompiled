@@ -734,6 +734,7 @@ address	name	evidence	confidence	date	note
 0x802D1FC0	__vt__19CPS2MaterialManager	PS2	medium	2026-12-25	read: table with methods of its own class; 14 texts and functions the same, 4 missing, 19 here, 19 there
 0x802D2068	__vt__12CPS2Material	PS2	medium	2026-12-25	read: table with methods of its own class; 5 texts and functions the same, 1 missing, 6 here, 6 there
 0x802D20E0	__vt__11CPS2Texture	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
+0x802D2178	__vt__12CDynamicMesh	PS2	high	2026-12-26	the constructor of CDynamicMesh stores it
 0x802D2300	__vt__20CDynamicMeshResource	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802D2320	__vt__24CDynamicMeshResourceBase	PS2	high	2026-12-25	data survey: method table: 0 of 0 known methods are in the PS2 table, 1 constructors/destructors use both
 0x802D23A0	__vt__13CMorphTargets	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there

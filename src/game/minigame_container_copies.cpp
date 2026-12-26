@@ -135,7 +135,7 @@ void __dt__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13
 
 // Name INFERRED (not recovered): describes what the code does.
 void Setup__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
-    fn_801F068C(self);
+    Setup__Q28MiniGame17CJinxedMiniGameAIFv(self);
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, reinterpret_cast<StateOwner*>(new CStateHold));
 }
 
@@ -152,7 +152,7 @@ int ShouldUpdate__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespaw
 void StartAI__Q28MiniGame95CTakeAwayUserControlAI_Q28MiniGame22WaitForRespawnBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
 
 void Setup__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
-    fn_801F068C(self);
+    Setup__Q28MiniGame17CJinxedMiniGameAIFv(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
     state->table = __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold;
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
@@ -243,7 +243,7 @@ void CStateHold::Exit(StageActor*) {}
 extern "C" {
 
 void Setup__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(WaitingActor* self) {
-    fn_801F068C(self);
+    Setup__Q28MiniGame17CJinxedMiniGameAIFv(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
     state->table = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
@@ -304,7 +304,8 @@ void Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameRefere
 
 void fn_80253248(int* first, int* last, const int& value) { Fill(first, last, value); }
 
-void fn_80253268(RouteActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__13CTextIteratorFv(RouteActor* self, int flags) {
     self->table = __vt__13CTextIterator;
     __dt__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(self->route, 2);
     __dt__6CActorFv(self, flags);
@@ -336,17 +337,20 @@ void PushBackMessage(IntVector* self, const IntVector::Item& value) {
     self->append(value);
 }
 
-void fn_802535F4(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__13CAsteroidBeltFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_80253624(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__14CCentralIslandFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_80253654(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__7CCloudsFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
@@ -356,17 +360,20 @@ void fn_80253684(TableActor* self, int flags) {
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_802536B4(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__7CMeteorFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_802536E4(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__12COuterIslandFv(TableActor* self, int flags) {
     self->table = lbl_802B8968;
     __dt__9CBackdropFv(self, flags);
 }
 
-void fn_80253714(TableActor* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__15CSkyColorSphereFv(TableActor* self, int flags) {
     self->table = __vt__15CSkyColorSphere;
     __dt__9CBackdropFv(self, flags);
 }

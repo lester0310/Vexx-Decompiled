@@ -189,7 +189,7 @@ void CRingsGameReferee::Update(float time) {
     for (int i = 0; i < count; i++) {
         CPlayerObject* player = static_cast<CPlayerObject*>(m_level->Player(i));
         int number = player->m_playerIndex;
-        if (!isOver && fn_8019E950(player) && !IsDead(player)) {
+        if (!isOver && HasActorFallenOutOfArena(player) && !IsDead(player)) {
             if (m_timeOut[number] < 0.0f) {
                 CBaseVexxAI* opponent = static_cast<CBaseVexxAI*>(static_cast<CStateMachine*>(player->m_miniGameAI));
                 int hasOpponent = opponent ? 1 : 0;
@@ -244,7 +244,7 @@ void CRingsGameReferee::Update(float time) {
 void CRingsGameReferee::CheckOutOfBoundRings() {
     for (CActorTree::CIterator it(m_level->m_actors); it.IsValid(); fn_802256C0(&it)) {
         CActor* actor = *it;
-        if (IsRing(actor) && !actor->m_hasEnded && fn_8019E950(actor)) {
+        if (IsRing(actor) && !actor->m_hasEnded && HasActorFallenOutOfArena(actor)) {
             --m_ringCount;
             actor->HandleCause(6, actor, RING_EXPLODE_CAUSE_NAME);
         }
@@ -365,7 +365,7 @@ void CRingsGameReferee::CalculateRingsClosestToPlayers() {
         float best = range * range;
         for (CActorTree::CIterator it(player->m_level->m_actors); it.HasActor(); fn_802256C0(&it)) {
             CActor* ring = *it;
-            if (IsOfKind(ring, CActor::kCanBePickedUp) && !ring->m_hasEnded && Position(ring).y < 3.0f && !fn_8019E950(ring)
+            if (IsOfKind(ring, CActor::kCanBePickedUp) && !ring->m_hasEnded && Position(ring).y < 3.0f && !HasActorFallenOutOfArena(ring)
                 && ring != m_wraithHeart) {
                 float distance = DistanceSquared(Position(player), Position(ring));
                 if (distance < best) {
@@ -462,7 +462,7 @@ int CRingsGameReferee::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801A0114 (156 bytes): has a ring or a player left the arena?
-int CRingsGameReferee::fn_8019E950(CActor* actor) {
+int CRingsGameReferee::HasActorFallenOutOfArena(CActor* actor) const {
     const vector3& position = actor->m_position;
     if (position.y > -1.0f) {
         if (!IsRing(actor))

@@ -37,7 +37,7 @@ static inline void GXPosition3f32(float x, float y, float z) {
 }
 
 extern "C" // 0x8020492C (1228 bytes): draws the sorted triangles. Those with the same matrix and material go into one batch.
-void fn_8020492C(CPS2AlphaManager* self, const Matrix* world) {
+void SystemDraw__16CPS2AlphaManagerFRC7matrix4(CPS2AlphaManager* self, const Matrix* world) {
     if (!self->count)
         return;
     GXSetZMode(1, 3, 0);

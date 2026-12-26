@@ -2372,6 +2372,7 @@ extern "C" const CProperty lbl_802841D8 = {0, 0, 0, 0};
 int CSimpleCreature::ParseProperty(CTextFileParser& parser) { return parser.GetProperty(this, &lbl_802841D8) || ParseCreatureProperty(this, parser); }
 
 // 0x801CC6C8: draws the shadow too when the camera can see this boss.
+// Name INFERRED (not recovered): describes what the code does.
 void CBossCreature::Render() {
     RemovePublicSetting(static_cast<PublicSettingType>(0x200000));
     CCreature::Render();
@@ -2431,6 +2432,7 @@ static struct CStartsAtZero {
 // The rest are inline functions. The compiler writes them behind the others, in this order.
 #pragma implementation
 #pragma interface
+// Name INFERRED (not recovered): describes what the code does.
 inline const CActor::dynamic_cast_info_type* CCreature::dynamic_cast_info() const { return &m_dynamic_cast_info__9CCreature; }
 inline CActor* CSimpleCreature::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CSimpleCreature(name, className, geometryFileName);
@@ -2568,6 +2570,7 @@ inline int CCreature::PlayAnyModeAnimation() {
     return handled;
 }
 inline int CCreature::BounceAndDamagePlayerOnCollision() const { return ModeId() == 5; }
+// Name INFERRED (not recovered): describes what the code does.
 inline void CCreature::HandleBeingRemovedFromLevel() {
     CActor::HandleBeingRemovedFromLevel();
     fn_802551F8(&ChasersOf(m_level), this);

@@ -270,7 +270,7 @@ void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(
     }
 }
 
-void fn_801F9740(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3) {
+void Load__19CStaticMeshResourceFP3IffiSc(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3) {
     x_printf__FPCce("Attempting CStaticMeshResource::load\n");
     if (iff) {
         char message[1024];
@@ -426,7 +426,7 @@ void fn_801F9FFC(StaticMeshResource* self, MeshNode* node, const WorldMatrix& wo
     }
 }
 
-void fn_801FA1DC(StaticMeshResource* self, const WorldMatrix& world, const AnimTimers* timers, float alpha) {
+void Render__19CStaticMeshResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(StaticMeshResource* self, const WorldMatrix& world, const AnimTimers* timers, float alpha) {
     self->matrix = DeferredAllocMatrices__16CMaterialManagerFi(MATERIALS, 2);
     WorldMatrix* matrices = &MATERIALS->matrices[self->matrix];
     matrices[0] = world;
@@ -555,12 +555,12 @@ void fn_801FA71C(StaticMeshResource* self, MeshNode* node) {
     }
 }
 
-int fn_801FA774(StaticMesh* self, int index) {
+int GetMaterial__11CStaticMeshCFi(StaticMesh* self, int index) {
     StaticMeshResource* resource = self->resource;
     return index < 0 ? -1 : resource->materials.At(index).id;
 }
 
-int fn_801FA79C(Argument0_fn_801FA79C* argument0) {
+int GetMaterialCount__11CStaticMeshCFv(Argument0_fn_801FA79C* argument0) {
     return reinterpret_cast<Argument0_fn_801FA79C_92*>(argument0->field92)->field16.DoArgument0_fn_801FA79C_92In160();
 }
 
@@ -584,7 +584,7 @@ void fn_801FA84C(void* argument0) {
 void fn_801FA850() {
 }
 
-void fn_801FA854(StaticMesh* self, int argument1, float argument2) {
+void Render__11CStaticMeshFPC7matrix4f(StaticMesh* self, int argument1, float argument2) {
     if (self->resource && reinterpret_cast<RenderFlags*>(&lbl_8030AA38)->isMeshEnabled) {
         fn_801FEF00(reinterpret_cast<Enemy*>(_g_pMaterialManager), reinterpret_cast<Local8_fn_80200B18*>(self->field96), argument1, self->resource->field196);
         if (self->resource) {

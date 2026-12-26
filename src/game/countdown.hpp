@@ -23,7 +23,7 @@ public:
     CCountdownDisplay(float startTime, const char* name, CActor* owner, float rate, const char* fileName, const CSoundInfo* sound);
     virtual void Update(float time);  // 2
     virtual void Render();            // 5
-    virtual void Setup();             // 49: fn_801E80F0
+    virtual void Setup();             // 49: Setup__17CCountdownDisplayFv
     virtual ~CCountdownDisplay();     // 91
 
     void fn_801E7E7C(float time);     // sets the time

@@ -117,6 +117,7 @@ void StartRender__15CPostProcessingFv(CPostProcessing* self) {
 }
 
 // 0x8007BB98
+// Name INFERRED (not recovered): describes what the code does.
 void CEffect::Set(int state_) { state = state_; }
 
 extern "C" {

@@ -579,7 +579,8 @@ inline void CLightning::KillSwoosh(CBranch& branch) {
 
 extern "C" {
 // 0x800E1F44 (120 bytes). Ends the swooshes when the argument is 0.
-inline void fn_800E1F44(CLightning* self, int active) {
+// Name INFERRED (not recovered): describes what the code does.
+inline void HandleChangeInUpdateStatus__10CLightningFi(CLightning* self, int active) {
     if (!active)
         x_std::for_each(self->branches.begin(), self->branches.end(), CLightning::KillSwoosh);
     HandleChangeInUpdateStatus__6CActorFi(self, active);
