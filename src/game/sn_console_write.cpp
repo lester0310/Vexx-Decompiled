@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern int lbl_8031FE40; // 1 until the serial console is ready
+int lbl_8031FE40 = 1; // 1 until the serial console is ready
 
 int InitializeUART(...);                    // InitializeUART
 int WriteUARTN(const char* pText, int length); // WriteUARTN

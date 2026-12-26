@@ -11,6 +11,7 @@ Sections:
 
 game/sn_console_write.cpp:
 	.text       start:0x800032A0 end:0x80003374
+	.sdata      start:0x8031FE40 end:0x8031FE48
 
 game/sn_debugger_stub.cpp:
 	.text       start:0x80003380 end:0x80004830
@@ -107,9 +108,13 @@ game/snapshot_effect.cpp:
 	.rodata     start:0x80258CA8 end:0x80258D64
 	.bss        start:0x802E7B90 end:0x802E7E8C
 
+game/x_std.cpp:
+	.rodata     start:0x80258D64 end:0x80258D98
+	.data       start:0x8029CB58 end:0x8029CB60
+
 game/x_std_string.cpp:
 	.text       start:0x80014AC8 end:0x80016A84
-	.rodata     start:0x80258D64 end:0x80258DE0
+	.rodata     start:0x80258D98 end:0x80258DE0
 	.data       start:0x8029CB68 end:0x8029CB78
 	.bss        start:0x802E7E8C end:0x802E7E90
 
@@ -1422,6 +1427,7 @@ game/EmitSimple.cpp:
 game/particle_paths.cpp:
 	.rodata     start:0x8026FA78 end:0x8026FB28
 	.data       start:0x802A65E0 end:0x802A6608
+	.bss        start:0x8030AC28 end:0x8030AC2C
 
 game/PPStatBuffer.cpp:
 	.text       start:0x8012BD28 end:0x8012BD70

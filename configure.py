@@ -366,6 +366,7 @@ config.libs = [
             Object(Matching, "game/GC_Draw.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/engine_states.cpp"),
             Object(Matching, "game/snapshot_effect.cpp"),
+            Object(Matching, "game/x_std.cpp"),
             Object(Matching, "game/x_std_string.cpp"),
             Object(Matching, "game/x_strings.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_ax.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
