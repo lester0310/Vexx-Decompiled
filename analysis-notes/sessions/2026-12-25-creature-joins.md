@@ -12,6 +12,9 @@ Method: [`2026-12-25-join-trial-sliph.md`](2026-12-25-join-trial-sliph.md). The 
 | `BoulderDasher.cpp` | 3 | 42 |
 | `Flopper.cpp` | 3 | 51 |
 | `Flymbee.cpp` | 3 | 41 |
+| `Flemblossom.cpp` | 5 | 24 |
+| `ShadowMinion.cpp` | 3 | 54 |
+| `Shark.cpp` | 3 | 17 |
 
 All functions exact, no exception. Each file owns its whole range of constants, without a gap.
 

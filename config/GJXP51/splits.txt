@@ -7099,24 +7099,11 @@ game/enemies_ccreature_core.cpp:
 	.rodata     start:0x802842FC end:0x802843A8
 
 game/enemies_projectile_throw.cpp:
-	.text       start:0x801CF960 end:0x801CFDD4
-	.rodata     start:0x8028454C end:0x80284578
+	.text       start:0x801CF960 end:0x801CFB68
 
-game/enemies_facing_attack.cpp:
-	.text       start:0x801CFDD4 end:0x801CFEC8
-	.rodata     start:0x802845A0 end:0x802845A8
-
-game/enemies_straight_projectile.cpp:
-	.text       start:0x801CFEC8 end:0x801D0048
-	.rodata     start:0x802845D0 end:0x802845E0
-
-game/enemies_projectile_step.cpp:
-	.text       start:0x801D0048 end:0x801D0268
-	.rodata     start:0x80284608 end:0x80284610
-
-game/enemies_facing_modes.cpp:
-	.text       start:0x801D0268 end:0x801D0618
-	.rodata     start:0x80284614 end:0x80284630
+game/Flemblossom.cpp:
+	.text       start:0x801CFB68 end:0x801D0618
+	.rodata     start:0x802844A0 end:0x80284630
 
 game/Flopper.cpp:
 	.text       start:0x801D0618 end:0x801D1B88
@@ -7245,33 +7232,17 @@ game/enemies_rex_waiting.cpp:
 	.rodata     start:0x80285944 end:0x80285954
 
 game/enemies_rex_hidden.cpp:
-	.text       start:0x801DBC28 end:0x801DC458
+	.text       start:0x801DBC28 end:0x801DC484
 	.rodata     start:0x8028595C end:0x80285980
 
-game/enemies_minion_update.cpp:
-	.text       start:0x801DC458 end:0x801DC5F0
-	.rodata     start:0x80285AF4 end:0x80285B00
-
-game/enemies_minion_attack.cpp:
-	.text       start:0x801DC5F0 end:0x801DCC10
-	.rodata     start:0x80285B40 end:0x80285B58
+game/ShadowMinion.cpp:
+	.text       start:0x801DC484 end:0x801DD5FC
+	.rodata     start:0x80285980 end:0x80285BAC
 	.bss        start:0x8031EC94 end:0x8031EC9C
 
-game/enemies_minion_modes.cpp:
-	.text       start:0x801DCC10 end:0x801DD5FC
-	.rodata     start:0x80285B84 end:0x80285BAC
-
-game/enemies_looker_create.cpp:
-	.text       start:0x801DD5FC end:0x801DD6F4
-	.rodata     start:0x80285C48 end:0x80285C60
-
-game/enemies_looker_head.cpp:
-	.text       start:0x801DD6F4 end:0x801DE38C
-	.rodata     start:0x80285C70 end:0x80285CA4
-
-game/enemies_looker_modes.cpp:
-	.text       start:0x801DE38C end:0x801DE720
-	.rodata     start:0x80285CE4 end:0x80285CF8
+game/Shark.cpp:
+	.text       start:0x801DD5FC end:0x801DE720
+	.rodata     start:0x80285BAC end:0x80285CF8
 
 game/Sliph.cpp:
 	.text       start:0x801DE720 end:0x801E0944
