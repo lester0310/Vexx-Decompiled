@@ -101,50 +101,50 @@ static inline TexelVec operator/(const TexelVec& a, float s) {
 
 extern "C" {
 // The variables of this file; the compiler places them in this order
-extern int lbl_8030AC2C;
-extern int lbl_8030AC30;
-extern int lbl_8030AC34;
-extern int lbl_8030AC38;
-extern int lbl_8030AC3C;
-extern int lbl_8030AC40;
-extern int lbl_8030AC44;
-extern int lbl_8030AC48;
-extern int lbl_8030AC4C;
-extern int lbl_8030AC50;
-extern int lbl_8030AC54;
-extern int lbl_8030AC58;
-extern int lbl_8030AC5C;
-extern int lbl_8030AC60;
-extern unsigned int lbl_8030AC64;
-extern unsigned int lbl_8030AC68;
-extern unsigned int lbl_8030AC6C;
-extern unsigned int lbl_8030AC70;
-extern unsigned int lbl_8030AC74;
-extern unsigned int lbl_8030AC78;
-extern unsigned int lbl_8030AC7C;
-extern unsigned int lbl_8030AC80;
-extern int lbl_8030AC84;
-extern int lbl_8030AC88;
-extern int lbl_8030AC8C;
-extern int lbl_8030AC90;
-extern int lbl_8030AC94;
-extern int lbl_8030AC98;
-extern int lbl_8030AC9C;
-extern int lbl_8030ACA0;
-extern void (*lbl_8030ACA4)();
-extern void (*lbl_8030ACA8)();
-extern void (*lbl_8030ACAC)();
-extern void (*lbl_8030ACB0)();
+extern int CR_X;
+extern int CR_Y;
+extern int CR_T;
+extern int CR_Data;
+extern int CR_C;
+extern int CW_T;
+extern int CW_Data;
+extern int CW_C;
+extern int IR_T;
+extern int IR_Data;
+extern int IR_I;
+extern int IW_T;
+extern int IW_Data;
+extern int IW_I;
+extern unsigned int CR2CW_RSrcMask;
+extern unsigned int CR2CW_GSrcMask;
+extern unsigned int CR2CW_BSrcMask;
+extern unsigned int CR2CW_ASrcMask;
+extern unsigned int CR2CW_RDstMask;
+extern unsigned int CR2CW_GDstMask;
+extern unsigned int CR2CW_BDstMask;
+extern unsigned int CR2CW_ADstMask;
+extern int CR2CW_RSrcShift;
+extern int CR2CW_GSrcShift;
+extern int CR2CW_BSrcShift;
+extern int CR2CW_ASrcShift;
+extern int CR2CW_RDstShift;
+extern int CR2CW_GDstShift;
+extern int CR2CW_BDstShift;
+extern int CR2CW_ADstShift;
+extern void (*CR)();
+extern void (*CW)();
+extern void (*IR)();
+extern void (*IW)();
 
 // 0x80131610 (968 bytes): fn_80131610
 void fn_80131610() {
     // S3TC colour block (8 bytes): two RGB565 end points, then 2-bit indices.
     unsigned int stride = 0;
-    if (lbl_8030AC30 != 0) {
-        stride = (lbl_8030AC34 - lbl_8030AC2C) / lbl_8030AC30;
+    if (CR_Y != 0) {
+        stride = (CR_T - CR_X) / CR_Y;
     }
-    int offset = (lbl_8030AC30 / 4) * (stride >> 2) * 8 + (lbl_8030AC2C / 4) * 8;
-    const unsigned short* block = (const unsigned short*)(lbl_8030AC38 + offset);
+    int offset = (CR_Y / 4) * (stride >> 2) * 8 + (CR_X / 4) * 8;
+    const unsigned short* block = (const unsigned short*)(CR_Data + offset);
     TexelVec q[4];
     int hasTransparent = 0;
     unsigned short c0 = block[0], c1 = block[1];
@@ -164,12 +164,12 @@ void fn_80131610() {
     }
     block += 2;
     const unsigned char* rows = (const unsigned char*)block;
-    int k = (rows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 2)) & 3;
-    lbl_8030AC3C = (((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
+    int k = (rows[CR_Y & 3] >> ((CR_X & 3) * 2)) & 3;
+    CR_C = (((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
                     (unsigned short)(int)q[k].z) &
                    ~0x100;
     if (!hasTransparent || k != 3) {
-        lbl_8030AC3C |= 0xff000000;
+        CR_C |= 0xff000000;
     }
 }
 
@@ -177,12 +177,12 @@ void fn_80131610() {
 void fn_801319D8() {
     // S3TC block with explicit 4-bit alpha (16 bytes): alpha rows, then colour.
     unsigned int stride = 0;
-    if (lbl_8030AC30 != 0) {
-        stride = (lbl_8030AC34 - lbl_8030AC2C) / lbl_8030AC30;
+    if (CR_Y != 0) {
+        stride = (CR_T - CR_X) / CR_Y;
     }
-    int offset = (lbl_8030AC30 / 4) * (stride >> 2) * 16 + (lbl_8030AC2C / 4) * 16;
+    int offset = (CR_Y / 4) * (stride >> 2) * 16 + (CR_X / 4) * 16;
     int colorOffset = offset + 8;
-    int base = lbl_8030AC38;
+    int base = CR_Data;
     const unsigned short* alphaRows = (const unsigned short*)(base + offset);
     const unsigned short* block = (const unsigned short*)(base + colorOffset);
     TexelVec q[4];
@@ -197,11 +197,11 @@ void fn_801319D8() {
     q[3] = (q[0] + q[1] * 2.0f) / 3.0f;
     block += 2;
     const unsigned char* rows = (const unsigned char*)block;
-    unsigned int k = (rows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 2)) & 3;
-    lbl_8030AC3C = ((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
+    unsigned int k = (rows[CR_Y & 3] >> ((CR_X & 3) * 2)) & 3;
+    CR_C = ((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
                    (unsigned short)(int)q[k].z;
-    unsigned int alpha = alphaRows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 4);
-    lbl_8030AC3C |= alpha << 28;
+    unsigned int alpha = alphaRows[CR_Y & 3] >> ((CR_X & 3) * 4);
+    CR_C |= alpha << 28;
 }
 
 // 0x80131D00 (1412 bytes): fn_80131D00
@@ -209,12 +209,12 @@ void fn_80131D00() {
     // S3TC block with interpolated 8-bit alpha (16 bytes): two end points and
     // sixteen 3-bit codes, then the colour block.
     unsigned int stride = 0;
-    if (lbl_8030AC30 != 0) {
-        stride = (lbl_8030AC34 - lbl_8030AC2C) / lbl_8030AC30;
+    if (CR_Y != 0) {
+        stride = (CR_T - CR_X) / CR_Y;
     }
-    int offset = (lbl_8030AC30 / 4) * (stride >> 2) * 16 + (lbl_8030AC2C / 4) * 16;
+    int offset = (CR_Y / 4) * (stride >> 2) * 16 + (CR_X / 4) * 16;
     int colorOffset = offset + 8;
-    int base = lbl_8030AC38;
+    int base = CR_Data;
     const unsigned short* alphaBlock = (const unsigned short*)(base + offset);
     const unsigned short* block = (const unsigned short*)(base + colorOffset);
     TexelVec q[4];
@@ -248,9 +248,9 @@ void fn_80131D00() {
     block += 2;
     alphaBlock++;
     const unsigned char* rows = (const unsigned char*)block;
-    unsigned int k = (rows[lbl_8030AC30 & 3] >> ((lbl_8030AC2C & 3) * 2)) & 3;
-    unsigned int bit = ((lbl_8030AC30 & 3) * 4 + (lbl_8030AC2C & 3)) * 3;
-    lbl_8030AC3C = ((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
+    unsigned int k = (rows[CR_Y & 3] >> ((CR_X & 3) * 2)) & 3;
+    unsigned int bit = ((CR_Y & 3) * 4 + (CR_X & 3)) * 3;
+    CR_C = ((unsigned short)(int)q[k].x << 16) | ((unsigned short)(int)q[k].y << 8) |
                    (unsigned short)(int)q[k].z;
     // The 3-bit code can cross a halfword, so read 32 bits around it.
     if (bit <= 15) {
@@ -261,7 +261,7 @@ void fn_80131D00() {
     }
     k >>= bit;
     k &= 7;
-    lbl_8030AC3C |= a[k] << 24;
+    CR_C |= a[k] << 24;
 }
 }
 
@@ -299,10 +299,10 @@ static inline char* GetMipPixels(const PixelBitmap* bitmap, int mip) {
 extern const char lbl_80270F88[] = "";
 
 extern "C" {
-extern PixelFormatInfo lbl_8030ACB4;
-extern PixelFormatInfo lbl_8030ACE8;
-extern char* lbl_8030AD1C;
-extern char* lbl_8030AD20;
+extern PixelFormatInfo SrcFormat;
+extern PixelFormatInfo DstFormat;
+extern char* SrcBitmap;
+extern char* DstBitmap;
 extern void fn_80134234();
 extern void fn_80134254();
 extern void fn_80134278();
@@ -319,116 +319,116 @@ extern void fn_801344C0();
 extern void fn_801344DC();
 extern void fn_801344F8();
 extern void fn_80134518();
-// Second name for lbl_8030AC38: the order of the address loads depends on the
+// Second name for CR_Data: the order of the address loads depends on the
 // symbol, and this one gives retail's order.
-extern int texel_base __asm__("lbl_8030AC38");
+extern int texel_base __asm__("CR_Data");
 
 // 0x80132284 (1660 bytes): fn_80132284 — select the source and destination
 // bitmaps and the pixel access functions for a conversion.
 void fn_80132284(PixelBitmap* dst, PixelBitmap* src, int dstPalette, int srcPalette, int mip) {
-    *(int*)&lbl_8030ACA4 = *(int*)&lbl_8030ACA8 = *(int*)&lbl_8030ACAC = *(int*)&lbl_8030ACB0 = 0;
-    texel_base = lbl_8030AC44 = lbl_8030AC50 = lbl_8030AC5C = 0;
-    lbl_8030AC34 = lbl_8030AC40 = lbl_8030AC4C = lbl_8030AC58 = 0;
-    *(int*)&lbl_8030AD1C = 0;
+    *(int*)&CR = *(int*)&CW = *(int*)&IR = *(int*)&IW = 0;
+    texel_base = CW_Data = IR_Data = IW_Data = 0;
+    CR_T = CW_T = IR_T = IW_T = 0;
+    *(int*)&SrcBitmap = 0;
 
-    *(PixelBitmap**)&lbl_8030AD20 = dst;
+    *(PixelBitmap**)&DstBitmap = dst;
     PixelFormatInfo dstFormat = s_Format__8x_bitmap[dst->format];
-    lbl_8030ACE8 = dstFormat;
+    DstFormat = dstFormat;
     if (dstFormat.hasClut) {
-        lbl_8030AC44 = (int)(dst->clut + (dst->clutSize * s_Format__8x_bitmap[dst->format].entryBits * dstPalette) / 8);
+        CW_Data = (int)(dst->clut + (dst->clutSize * s_Format__8x_bitmap[dst->format].entryBits * dstPalette) / 8);
     } else {
         char* pixels = GetMipPixels(dst, mip);
-        lbl_8030AC44 = (int)pixels;
+        CW_Data = (int)pixels;
     }
     if (dstFormat.hasClut) {
         char* pixels = GetMipPixels(dst, mip);
-        lbl_8030AC5C = (int)pixels;
+        IW_Data = (int)pixels;
     } else {
         char* pixels = GetMipPixels(dst, mip);
-        lbl_8030AC5C = (int)pixels;
+        IW_Data = (int)pixels;
     }
     if (dstFormat.entryBits == 16) {
-        lbl_8030ACA8 = fn_8013436C;
+        CW = fn_8013436C;
     } else if (dstFormat.entryBits == 24) {
-        lbl_8030ACA8 = fn_801343B4;
+        CW = fn_801343B4;
     } else if (dstFormat.entryBits == 32) {
-        lbl_8030ACA8 = fn_80134390;
+        CW = fn_80134390;
     }
     if (dstFormat.indexBits == 4) {
-        lbl_8030ACB0 = fn_80134518;
+        IW = fn_80134518;
     } else if (dstFormat.indexBits == 8) {
-        lbl_8030ACB0 = fn_801344F8;
+        IW = fn_801344F8;
     }
-    lbl_8030AC74 = dstFormat.mask[0];
-    lbl_8030AC78 = dstFormat.mask[1];
-    lbl_8030AC7C = dstFormat.mask[2];
-    lbl_8030AC80 = dstFormat.mask[3];
-    lbl_8030AC94 = dstFormat.shift[0];
-    lbl_8030AC98 = dstFormat.shift[1];
-    lbl_8030AC9C = dstFormat.shift[2];
-    lbl_8030ACA0 = dstFormat.shift[3];
+    CR2CW_RDstMask = dstFormat.mask[0];
+    CR2CW_GDstMask = dstFormat.mask[1];
+    CR2CW_BDstMask = dstFormat.mask[2];
+    CR2CW_ADstMask = dstFormat.mask[3];
+    CR2CW_RDstShift = dstFormat.shift[0];
+    CR2CW_GDstShift = dstFormat.shift[1];
+    CR2CW_BDstShift = dstFormat.shift[2];
+    CR2CW_ADstShift = dstFormat.shift[3];
 
-    *(PixelBitmap**)&lbl_8030AD1C = src;
+    *(PixelBitmap**)&SrcBitmap = src;
     PixelFormatInfo srcFormat = s_Format__8x_bitmap[src->format];
-    lbl_8030ACB4 = srcFormat;
+    SrcFormat = srcFormat;
     if (srcFormat.hasClut) {
-        lbl_8030AC38 = (int)(src->clut + (src->clutSize * s_Format__8x_bitmap[src->format].entryBits * srcPalette) / 8);
+        CR_Data = (int)(src->clut + (src->clutSize * s_Format__8x_bitmap[src->format].entryBits * srcPalette) / 8);
     } else {
         char* pixels = GetMipPixels(src, mip);
-        lbl_8030AC38 = (int)pixels;
+        CR_Data = (int)pixels;
     }
     if (srcFormat.hasClut) {
         char* pixels = GetMipPixels(src, mip);
-        lbl_8030AC50 = (int)pixels;
+        IR_Data = (int)pixels;
     } else {
-        lbl_8030AC50 = 0;
+        IR_Data = 0;
     }
     if (srcFormat.entryBits == 8) {
-        lbl_8030ACA4 = fn_80134234;
+        CR = fn_80134234;
     } else if (srcFormat.entryBits == 16) {
-        lbl_8030ACA4 = fn_80134254;
+        CR = fn_80134254;
     } else if (srcFormat.entryBits == 24) {
-        lbl_8030ACA4 = fn_8013429C;
+        CR = fn_8013429C;
     } else if (srcFormat.entryBits == 32) {
-        lbl_8030ACA4 = fn_80134278;
+        CR = fn_80134278;
     }
     if (srcFormat.indexBits == 4) {
-        lbl_8030ACAC = fn_80134448;
+        IR = fn_80134448;
     } else if (srcFormat.indexBits == 8) {
-        lbl_8030ACAC = fn_80134420;
+        IR = fn_80134420;
     } else if (srcFormat.indexBits == 16) {
-        lbl_8030ACAC = fn_801344A4;
+        IR = fn_801344A4;
     } else if (srcFormat.indexBits == 24) {
-        lbl_8030ACAC = fn_801344C0;
+        IR = fn_801344C0;
     } else if (srcFormat.indexBits == 32) {
-        lbl_8030ACAC = fn_801344DC;
+        IR = fn_801344DC;
     }
     if (srcFormat.id == 46) {
-        lbl_8030ACAC = fn_801344DC;
-        lbl_8030ACA4 = fn_801342E0;
+        IR = fn_801344DC;
+        CR = fn_801342E0;
     } else if (srcFormat.id == 47) {
-        lbl_8030ACAC = fn_801344DC;
-        lbl_8030ACA4 = fn_8013433C;
+        IR = fn_801344DC;
+        CR = fn_8013433C;
     }
     // Formats 48 to 52 are S3TC: no alpha or 1-bit, 4-bit alpha, 8-bit alpha.
     if (srcFormat.id == 48) {
-        lbl_8030ACAC = fn_801344DC;
-        lbl_8030ACA4 = fn_80131610;
+        IR = fn_801344DC;
+        CR = fn_80131610;
     } else if (srcFormat.id == 49 || srcFormat.id == 50) {
-        lbl_8030ACAC = fn_801344DC;
-        lbl_8030ACA4 = fn_801319D8;
+        IR = fn_801344DC;
+        CR = fn_801319D8;
     } else if (srcFormat.id == 51 || srcFormat.id == 52) {
-        lbl_8030ACAC = fn_801344DC;
-        lbl_8030ACA4 = fn_80131D00;
+        IR = fn_801344DC;
+        CR = fn_80131D00;
     }
-    lbl_8030AC64 = srcFormat.mask[0];
-    lbl_8030AC68 = srcFormat.mask[1];
-    lbl_8030AC6C = srcFormat.mask[2];
-    lbl_8030AC70 = srcFormat.mask[3];
-    lbl_8030AC84 = srcFormat.shift[0];
-    lbl_8030AC88 = srcFormat.shift[1];
-    lbl_8030AC8C = srcFormat.shift[2];
-    lbl_8030AC90 = srcFormat.shift[3];
+    CR2CW_RSrcMask = srcFormat.mask[0];
+    CR2CW_GSrcMask = srcFormat.mask[1];
+    CR2CW_BSrcMask = srcFormat.mask[2];
+    CR2CW_ASrcMask = srcFormat.mask[3];
+    CR2CW_RSrcShift = srcFormat.shift[0];
+    CR2CW_GSrcShift = srcFormat.shift[1];
+    CR2CW_BSrcShift = srcFormat.shift[2];
+    CR2CW_ASrcShift = srcFormat.shift[3];
 }
 
 struct x_color_ret {
@@ -440,7 +440,7 @@ struct x_color_ret {
 
 // 0x80132900 (472 bytes): fn_80132900 — read CLUT color at index.
 x_color_ret fn_80132900(int index) {
-    if ((*(unsigned short*)(lbl_8030AD1C + 0x1A) & 4) != 0) {
+    if ((*(unsigned short*)(SrcBitmap + 0x1A) & 4) != 0) {
         int low = index & 31;
         if (low >= 8 && low <= 15) {
             index += 8;
@@ -448,15 +448,15 @@ x_color_ret fn_80132900(int index) {
             index -= 8;
         }
     }
-    lbl_8030AC34 = index;
-    lbl_8030ACA4();
+    CR_T = index;
+    CR();
     x_color_ret c;
     (void)&c;  // Keep the channel stores based on the stack color.
-    c.r = (unsigned char)((lbl_8030AC84 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC64) << -lbl_8030AC84) : (((unsigned int)lbl_8030AC3C & lbl_8030AC64) >> lbl_8030AC84));
-    c.g = (unsigned char)((lbl_8030AC88 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC68) << -lbl_8030AC88) : (((unsigned int)lbl_8030AC3C & lbl_8030AC68) >> lbl_8030AC88));
-    c.b = (unsigned char)((lbl_8030AC8C < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) << -lbl_8030AC8C) : (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) >> lbl_8030AC8C));
-    c.a = (unsigned char)((lbl_8030AC90 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC70) << -lbl_8030AC90) : (((unsigned int)lbl_8030AC3C & lbl_8030AC70) >> lbl_8030AC90));
-    if (lbl_8030AC70 == 0) {
+    c.r = (unsigned char)((CR2CW_RSrcShift < 0) ? (((unsigned int)CR_C & CR2CW_RSrcMask) << -CR2CW_RSrcShift) : (((unsigned int)CR_C & CR2CW_RSrcMask) >> CR2CW_RSrcShift));
+    c.g = (unsigned char)((CR2CW_GSrcShift < 0) ? (((unsigned int)CR_C & CR2CW_GSrcMask) << -CR2CW_GSrcShift) : (((unsigned int)CR_C & CR2CW_GSrcMask) >> CR2CW_GSrcShift));
+    c.b = (unsigned char)((CR2CW_BSrcShift < 0) ? (((unsigned int)CR_C & CR2CW_BSrcMask) << -CR2CW_BSrcShift) : (((unsigned int)CR_C & CR2CW_BSrcMask) >> CR2CW_BSrcShift));
+    c.a = (unsigned char)((CR2CW_ASrcShift < 0) ? (((unsigned int)CR_C & CR2CW_ASrcMask) << -CR2CW_ASrcShift) : (((unsigned int)CR_C & CR2CW_ASrcMask) >> CR2CW_ASrcShift));
+    if (CR2CW_ASrcMask == 0) {
         c.a = 0xFF;
     }
     return c;
@@ -464,10 +464,10 @@ x_color_ret fn_80132900(int index) {
 
 // 0x80132AD8 (500 bytes): fn_80132AD8 — read pixel color at (x, y, mip).
 x_color_ret fn_80132AD8(int x, int y, int mip) {
-    lbl_8030AC2C = x;
-    lbl_8030AC30 = y;
-    char* bmp = lbl_8030AD1C;
-    int* dst = &lbl_8030AC4C;
+    CR_X = x;
+    CR_Y = y;
+    char* bmp = SrcBitmap;
+    int* dst = &IR_T;
     int stride;
     if (*(unsigned char*)(bmp + 0x1F) != 0) {
         stride = *(short*)(*(char**)(bmp + 4) + mip * 8 + 4);
@@ -475,15 +475,15 @@ x_color_ret fn_80132AD8(int x, int y, int mip) {
         stride = *(short*)(bmp + 0x14);
     }
     *dst = x + y * stride;
-    lbl_8030ACAC();
-    lbl_8030ACA4();
+    IR();
+    CR();
     x_color_ret c;
     (void)&c;  // Keep the channel stores based on the stack color.
-    c.r = (unsigned char)((lbl_8030AC84 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC64) << -lbl_8030AC84) : (((unsigned int)lbl_8030AC3C & lbl_8030AC64) >> lbl_8030AC84));
-    c.g = (unsigned char)((lbl_8030AC88 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC68) << -lbl_8030AC88) : (((unsigned int)lbl_8030AC3C & lbl_8030AC68) >> lbl_8030AC88));
-    c.b = (unsigned char)((lbl_8030AC8C < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) << -lbl_8030AC8C) : (((unsigned int)lbl_8030AC3C & lbl_8030AC6C) >> lbl_8030AC8C));
-    c.a = (unsigned char)((lbl_8030AC90 < 0) ? (((unsigned int)lbl_8030AC3C & lbl_8030AC70) << -lbl_8030AC90) : (((unsigned int)lbl_8030AC3C & lbl_8030AC70) >> lbl_8030AC90));
-    if (lbl_8030AC70 == 0) {
+    c.r = (unsigned char)((CR2CW_RSrcShift < 0) ? (((unsigned int)CR_C & CR2CW_RSrcMask) << -CR2CW_RSrcShift) : (((unsigned int)CR_C & CR2CW_RSrcMask) >> CR2CW_RSrcShift));
+    c.g = (unsigned char)((CR2CW_GSrcShift < 0) ? (((unsigned int)CR_C & CR2CW_GSrcMask) << -CR2CW_GSrcShift) : (((unsigned int)CR_C & CR2CW_GSrcMask) >> CR2CW_GSrcShift));
+    c.b = (unsigned char)((CR2CW_BSrcShift < 0) ? (((unsigned int)CR_C & CR2CW_BSrcMask) << -CR2CW_BSrcShift) : (((unsigned int)CR_C & CR2CW_BSrcMask) >> CR2CW_BSrcShift));
+    c.a = (unsigned char)((CR2CW_ASrcShift < 0) ? (((unsigned int)CR_C & CR2CW_ASrcMask) << -CR2CW_ASrcShift) : (((unsigned int)CR_C & CR2CW_ASrcMask) >> CR2CW_ASrcShift));
+    if (CR2CW_ASrcMask == 0) {
         c.a = 0xFF;
     }
     return c;
@@ -497,21 +497,21 @@ static inline int bitmap_stride(char* bmp, int mip) {
 }
 
 // 0x80132CCC (424 bytes): fn_80132CCC — pack RGBA color into target pixel
-// format using global shift/mask tables and invoke pixel-writer lbl_8030ACA8.
+// format using global shift/mask tables and invoke pixel-writer CW.
 void fn_80132CCC(int x, int y, const unsigned int* col, int mip) {
     unsigned int c = *col;
     unsigned int r = (c >> 24) & 0xff;
     unsigned int g = (c >> 16) & 0xff;
     unsigned int b = (c >> 8) & 0xff;
     unsigned int a = (unsigned char)c;
-    r = (lbl_8030AC94 < 0 ? (r >> -lbl_8030AC94) : (r << lbl_8030AC94)) & lbl_8030AC74;
-    g = (lbl_8030AC98 < 0 ? (g >> -lbl_8030AC98) : (g << lbl_8030AC98)) & lbl_8030AC78;
-    b = (lbl_8030AC9C < 0 ? (b >> -lbl_8030AC9C) : (b << lbl_8030AC9C)) & lbl_8030AC7C;
-    a = (lbl_8030ACA0 < 0 ? (a >> -lbl_8030ACA0) : (a << lbl_8030ACA0)) & lbl_8030AC80;
-    unsigned int unused = ~(lbl_8030AC74 | lbl_8030AC78 | lbl_8030AC7C | lbl_8030AC80);
-    lbl_8030AC40 = x + y * bitmap_stride(lbl_8030AD20, mip);
-    lbl_8030AC48 = (int)(r | g | b | a | unused);
-    lbl_8030ACA8();
+    r = (CR2CW_RDstShift < 0 ? (r >> -CR2CW_RDstShift) : (r << CR2CW_RDstShift)) & CR2CW_RDstMask;
+    g = (CR2CW_GDstShift < 0 ? (g >> -CR2CW_GDstShift) : (g << CR2CW_GDstShift)) & CR2CW_GDstMask;
+    b = (CR2CW_BDstShift < 0 ? (b >> -CR2CW_BDstShift) : (b << CR2CW_BDstShift)) & CR2CW_BDstMask;
+    a = (CR2CW_ADstShift < 0 ? (a >> -CR2CW_ADstShift) : (a << CR2CW_ADstShift)) & CR2CW_ADstMask;
+    unsigned int unused = ~(CR2CW_RDstMask | CR2CW_GDstMask | CR2CW_BDstMask | CR2CW_ADstMask);
+    CW_T = x + y * bitmap_stride(DstBitmap, mip);
+    CW_C = (int)(r | g | b | a | unused);
+    CW();
 }
 
 struct ClutColor {
@@ -712,17 +712,17 @@ static inline int FindColor(const MipColor& color, const void* palette, const vo
 }
 
 static inline void PutColorIndex(int x, int y, int index, int mip) {
-    int* texel = &lbl_8030AC58;
-    PixelBitmap* bitmap = (PixelBitmap*)lbl_8030AD20;
+    int* texel = &IW_T;
+    PixelBitmap* bitmap = (PixelBitmap*)DstBitmap;
     int stride;
     if (bitmap->hasMipTable) {
         stride = ((MipLevel*)bitmap->pixels)[mip].width;
     } else {
         stride = bitmap->physWidth;
     }
-    lbl_8030AC60 = index;
+    IW_I = index;
     *texel = x + y * stride;
-    lbl_8030ACB0();
+    IW();
 }
 
 extern "C" {
@@ -1015,143 +1015,143 @@ void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(
 
 // 0x80134234 (32 bytes): fn_80134234
 void fn_80134234() {
-    unsigned int base = lbl_8030AC38;
-    lbl_8030AC3C = *(unsigned char*)(base + lbl_8030AC34);
+    unsigned int base = CR_Data;
+    CR_C = *(unsigned char*)(base + CR_T);
 }
 
 // 0x80134254 (36 bytes): fn_80134254
 void fn_80134254() {
-    unsigned int base = lbl_8030AC38;
-    lbl_8030AC3C = *(unsigned short*)(base + lbl_8030AC34 * 2);
+    unsigned int base = CR_Data;
+    CR_C = *(unsigned short*)(base + CR_T * 2);
 }
 
 // 0x80134278 (36 bytes): fn_80134278
 void fn_80134278() {
-    unsigned int base = lbl_8030AC38;
-    lbl_8030AC3C = *(int*)(base + lbl_8030AC34 * 4);
+    unsigned int base = CR_Data;
+    CR_C = *(int*)(base + CR_T * 4);
 }
 
 // 0x8013429C (68 bytes): fn_8013429C — pack the three bytes at
-// lbl_8030AC38 + 3 * lbl_8030AC34 into the word lbl_8030AC3C (big-endian byte
-// order: b0 << 16 | b1 << 8 | b2). lbl_8030AC34/38/3C are declared int in the
+// CR_Data + 3 * CR_T into the word CR_C (big-endian byte
+// order: b0 << 16 | b1 << 8 | b2). CR_T/38/3C are declared int in the
 // fn_80134234 block above. The offset-plus-base address form makes ProDG emit
 // retail's add r10,r9,r8 (off+base) and the lbzx/lbz pair.
 void fn_8013429C() {
-    unsigned int idx = (unsigned int)lbl_8030AC34;
+    unsigned int idx = (unsigned int)CR_T;
     unsigned int off = idx * 3u;
-    unsigned char* base = (unsigned char*)lbl_8030AC38;
+    unsigned char* base = (unsigned char*)CR_Data;
     unsigned char* p = (unsigned char*)((int)off + (int)base);
-    lbl_8030AC3C = (int)(((unsigned int)p[0] << 16)
+    CR_C = (int)(((unsigned int)p[0] << 16)
         | ((unsigned int)p[1] << 8)
         | (unsigned int)p[2]);
 }
 
 // 0x801342E0 (92 bytes): fn_801342E0
 void fn_801342E0() {
-    int state = lbl_8030AC34;
+    int state = CR_T;
     int v;
     if ((state & 1) != 0) {
-        unsigned int base = lbl_8030AC38;
+        unsigned int base = CR_Data;
         v = *(unsigned char*)(base + (state >> 1)) & 0x0F;
     } else {
-        unsigned int base = lbl_8030AC38;
+        unsigned int base = CR_Data;
         v = *(unsigned char*)(base + (state >> 1)) >> 4;
     }
     v <<= 4;
-    lbl_8030AC3C = (v << 16) | (v << 8) | v;
+    CR_C = (v << 16) | (v << 8) | v;
 }
 
-// 0x8013433C (48 bytes): fn_8013433C — read byte b at [lbl_8030AC38 +
-// lbl_8030AC34], store (b<<16)|(b<<8)|b to lbl_8030AC3C (byte-replicate).
-// lbl_8030AC34/38/3C are declared int in the fn_80134234 block above.
+// 0x8013433C (48 bytes): fn_8013433C — read byte b at [CR_Data +
+// CR_T], store (b<<16)|(b<<8)|b to CR_C (byte-replicate).
+// CR_T/38/3C are declared int in the fn_80134234 block above.
 void fn_8013433C() {
-    unsigned int base = lbl_8030AC38;
-    unsigned char b = *(unsigned char*)(base + lbl_8030AC34);
-    lbl_8030AC3C = (b << 16) | (b << 8) | b;
+    unsigned int base = CR_Data;
+    unsigned char b = *(unsigned char*)(base + CR_T);
+    CR_C = (b << 16) | (b << 8) | b;
 }
 
-// 0x8013436C (36 bytes): fn_8013436C — array[lbl_8030AC40] = the low half of lbl_8030AC48
+// 0x8013436C (36 bytes): fn_8013436C — array[CW_T] = the low half of CW_C
 // (halfword store at base+index*2; retail add r9,r9,r9; sthx).
 void fn_8013436C() {
-    unsigned int base = lbl_8030AC44;
-    *(unsigned short*)(base + lbl_8030AC40 * 2) = (unsigned short)lbl_8030AC48;
+    unsigned int base = CW_Data;
+    *(unsigned short*)(base + CW_T * 2) = (unsigned short)CW_C;
 }
 
-// 0x80134390 (36 bytes): fn_80134390 — array[lbl_8030AC40] = lbl_8030AC48
+// 0x80134390 (36 bytes): fn_80134390 — array[CW_T] = CW_C
 // (word store at base+index*4; retail slwi r9,r9,2; stwx).
 void fn_80134390() {
-    unsigned int base = lbl_8030AC44;
-    *(int*)(base + lbl_8030AC40 * 4) = lbl_8030AC48;
+    unsigned int base = CW_Data;
+    *(int*)(base + CW_T * 4) = CW_C;
 }
 
 // 0x801343B4 (108 bytes): fn_801343B4
 void fn_801343B4() {
-    ((unsigned char*)(3u * lbl_8030AC40 + lbl_8030AC44))[0] = (lbl_8030AC48 & 0xFF0000) >> 16;
-    ((unsigned char*)(3u * lbl_8030AC40 + lbl_8030AC44))[1] = (lbl_8030AC48 & 0xFF00) >> 8;
-    ((unsigned char*)(3u * lbl_8030AC40 + lbl_8030AC44))[2] = *(unsigned char*)((char*)&lbl_8030AC48 + 3);
+    ((unsigned char*)(3u * CW_T + CW_Data))[0] = (CW_C & 0xFF0000) >> 16;
+    ((unsigned char*)(3u * CW_T + CW_Data))[1] = (CW_C & 0xFF00) >> 8;
+    ((unsigned char*)(3u * CW_T + CW_Data))[2] = *(unsigned char*)((char*)&CW_C + 3);
 }
 
-// 0x80134420 (40 bytes): fn_80134420 — read byte b at [lbl_8030AC50 +
-// lbl_8030AC4C], store to lbl_8030AC54 then lbl_8030AC34. Referencing AC54
+// 0x80134420 (40 bytes): fn_80134420 — read byte b at [IR_Data +
+// IR_T], store to IR_I then CR_T. Referencing AC54
 // first makes GCC materialize AC54->r7 / AC34->r11 (retail's assignment); the
-// store scheduler then emits retail's AC34-first order. lbl_8030AC34/4C/54
+// store scheduler then emits retail's AC34-first order. CR_T/4C/54
 // are declared int in the fn_80134234 block.
 void fn_80134420() {
-    unsigned int base = lbl_8030AC50;
-    unsigned char b = *(unsigned char*)(base + lbl_8030AC4C);
-    lbl_8030AC54 = b;
-    lbl_8030AC34 = b;
+    unsigned int base = IR_Data;
+    unsigned char b = *(unsigned char*)(base + IR_T);
+    IR_I = b;
+    CR_T = b;
 }
 
 // 0x80134448 (92 bytes): fn_80134448
 void fn_80134448() {
-    int state = lbl_8030AC4C;
-    int* out = &lbl_8030AC54;
+    int state = IR_T;
+    int* out = &IR_I;
     int v;
     if ((state & 1) != 0) {
-        unsigned int base = lbl_8030AC50;
+        unsigned int base = IR_Data;
         v = *(unsigned char*)(base + (state >> 1)) & 0x0F;
     } else {
-        unsigned int base = lbl_8030AC50;
+        unsigned int base = IR_Data;
         v = *(unsigned char*)(base + (state >> 1)) >> 4;
     }
     *out = v;
-    lbl_8030AC34 = lbl_8030AC54;
+    CR_T = IR_I;
 }
 
 // 0x801344A4 (28 bytes): fn_801344A4
 void fn_801344A4() {
-    lbl_8030AC54 = lbl_8030AC4C;
-    lbl_8030AC34 = lbl_8030AC4C;
+    IR_I = IR_T;
+    CR_T = IR_T;
 }
 
 // 0x801344C0 (28 bytes): fn_801344C0
 void fn_801344C0() {
-    lbl_8030AC54 = lbl_8030AC4C;
-    lbl_8030AC34 = lbl_8030AC4C;
+    IR_I = IR_T;
+    CR_T = IR_T;
 }
 
 // 0x801344DC (28 bytes): fn_801344DC
 void fn_801344DC() {
-    lbl_8030AC54 = lbl_8030AC4C;
-    lbl_8030AC34 = lbl_8030AC4C;
+    IR_I = IR_T;
+    CR_T = IR_T;
 }
 
 // 0x801344F8 (32 bytes): fn_801344F8
 void fn_801344F8() {
-    const char* base = (const char*)(unsigned int)lbl_8030AC5C;
-    *(unsigned char*)(base + lbl_8030AC58) = (unsigned char)lbl_8030AC60;
+    const char* base = (const char*)(unsigned int)IW_Data;
+    *(unsigned char*)(base + IW_T) = (unsigned char)IW_I;
 }
 
 // 0x80134518 (96 bytes): fn_80134518
 void fn_80134518() {
-    int state = lbl_8030AC58;
+    int state = IW_T;
     if ((state & 1) != 0) {
-        unsigned char* p = (unsigned char*)lbl_8030AC5C + (state >> 1);
-        *p = (unsigned char)((*p & 0xF0) | ((unsigned char)lbl_8030AC60 & 0x0F));
+        unsigned char* p = (unsigned char*)IW_Data + (state >> 1);
+        *p = (unsigned char)((*p & 0xF0) | ((unsigned char)IW_I & 0x0F));
     } else {
-        unsigned char* p = (unsigned char*)lbl_8030AC5C + (state >> 1);
-        *p = (unsigned char)((*p & 0x0F) | (((unsigned char)lbl_8030AC60 & 0x0F) << 4));
+        unsigned char* p = (unsigned char*)IW_Data + (state >> 1);
+        *p = (unsigned char)((*p & 0x0F) | (((unsigned char)IW_I & 0x0F) << 4));
     }
 }
 
@@ -1249,42 +1249,42 @@ int fn_801346F8(void* self, void* file) {
 
 // The variables of this file
 extern "C" {
-int lbl_8030AC2C;
-int lbl_8030AC30;
-int lbl_8030AC34;
-int lbl_8030AC38;
-int lbl_8030AC3C;
-int lbl_8030AC40;
-int lbl_8030AC44;
-int lbl_8030AC48;
-int lbl_8030AC4C;
-int lbl_8030AC50;
-int lbl_8030AC54;
-int lbl_8030AC58;
-int lbl_8030AC5C;
-int lbl_8030AC60;
-unsigned int lbl_8030AC64;
-unsigned int lbl_8030AC68;
-unsigned int lbl_8030AC6C;
-unsigned int lbl_8030AC70;
-unsigned int lbl_8030AC74;
-unsigned int lbl_8030AC78;
-unsigned int lbl_8030AC7C;
-unsigned int lbl_8030AC80;
-int lbl_8030AC84;
-int lbl_8030AC88;
-int lbl_8030AC8C;
-int lbl_8030AC90;
-int lbl_8030AC94;
-int lbl_8030AC98;
-int lbl_8030AC9C;
-int lbl_8030ACA0;
-void (*lbl_8030ACA4)();
-void (*lbl_8030ACA8)();
-void (*lbl_8030ACAC)();
-void (*lbl_8030ACB0)();
-PixelFormatInfo lbl_8030ACB4;
-PixelFormatInfo lbl_8030ACE8;
-char* lbl_8030AD1C;
-char* lbl_8030AD20;
+int CR_X;
+int CR_Y;
+int CR_T;
+int CR_Data;
+int CR_C;
+int CW_T;
+int CW_Data;
+int CW_C;
+int IR_T;
+int IR_Data;
+int IR_I;
+int IW_T;
+int IW_Data;
+int IW_I;
+unsigned int CR2CW_RSrcMask;
+unsigned int CR2CW_GSrcMask;
+unsigned int CR2CW_BSrcMask;
+unsigned int CR2CW_ASrcMask;
+unsigned int CR2CW_RDstMask;
+unsigned int CR2CW_GDstMask;
+unsigned int CR2CW_BDstMask;
+unsigned int CR2CW_ADstMask;
+int CR2CW_RSrcShift;
+int CR2CW_GSrcShift;
+int CR2CW_BSrcShift;
+int CR2CW_ASrcShift;
+int CR2CW_RDstShift;
+int CR2CW_GDstShift;
+int CR2CW_BDstShift;
+int CR2CW_ADstShift;
+void (*CR)();
+void (*CW)();
+void (*IR)();
+void (*IW)();
+PixelFormatInfo SrcFormat;
+PixelFormatInfo DstFormat;
+char* SrcBitmap;
+char* DstBitmap;
 }

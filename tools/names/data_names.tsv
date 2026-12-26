@@ -1001,6 +1001,49 @@ address	name	evidence	confidence	date	note
 0x8030A938	Performance__13DebugSettings	PS2	high	2026-12-26	the debug settings stand in the same order in both builds, with the same sizes
 0x8030A96C	SubsystemControl__13DebugSettings	PS2	high	2026-12-25	pairing by code: read by 6 named functions of both builds (overlap 86%), value -
 0x8030AC28	g_CalculatingAutoBounds	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8030AC2C	CR_X	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC30	CR_Y	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC34	CR_T	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC38	CR_Data	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC3C	CR_C	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC40	CW_T	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC44	CW_Data	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC48	CW_C	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC4C	IR_T	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC50	IR_Data	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC54	IR_I	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC58	IW_T	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC5C	IW_Data	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC60	IW_I	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC64	CR2CW_RSrcMask	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC68	CR2CW_GSrcMask	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC6C	CR2CW_BSrcMask	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC70	CR2CW_ASrcMask	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC74	CR2CW_RDstMask	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC78	CR2CW_GDstMask	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC7C	CR2CW_BDstMask	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC80	CR2CW_ADstMask	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC84	CR2CW_RSrcShift	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC88	CR2CW_GSrcShift	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC8C	CR2CW_BSrcShift	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC90	CR2CW_ASrcShift	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC94	CR2CW_RDstShift	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC98	CR2CW_GDstShift	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AC9C	CR2CW_BDstShift	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030ACA0	CR2CW_ADstShift	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030ACA4	CR	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030ACA8	CW	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030ACAC	IR	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030ACB0	IW	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030ACB4	SrcFormat	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030ACE8	DstFormat	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AD1C	SrcBitmap	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AD20	DstBitmap	PS2	high	2026-12-26	all 38 variables of x_bitmap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AD28	s_PosInf64	PS2	high	2026-12-26	same order and size in both builds, between DstBitmap and the heap; it holds infinity
+0x8030AD30	s_PosInf32	PS2	high	2026-12-26	same order and size in both builds, between DstBitmap and the heap; it holds infinity
+0x8030AD50	HighMemHead	PS2	high	2026-12-26	the game prints it as "HighMemHead"; the variables of x_memory_heap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AD58	FreeHead	PS2	high	2026-12-26	the variables of x_memory_heap stand in the same order with the same sizes in both builds, and the code uses them as the names say
+0x8030AE00	FreeTail	PS2	high	2026-12-26	the variables of x_memory_heap stand in the same order with the same sizes in both builds, and the code uses them as the names say
 0x8030AEA8	HeapHead	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x8030AEB0	HeapTail	PS2	high	2026-12-26	the heap variables stand in the same order in both builds, same sizes
 0x8030AEB8	HeapBudget	PS2	high	2026-12-26	the heap variables stand in the same order in both builds, same sizes

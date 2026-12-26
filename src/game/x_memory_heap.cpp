@@ -17,10 +17,10 @@ extern void x_MemoryKill__Fv();
 // The variables of this file; the compiler places them in this order.
 // Free-list heads and end markers: [0] = next, [1] = previous.
 extern void* global_head __asm__("_GlobalHead");
-extern int high_mem_head __asm__("lbl_8030AD50");
+extern int high_mem_head __asm__("HighMemHead");
 extern int low_mem_tail __asm__("lbl_8030AD54");
-extern void* bucket_heads[21][2] __asm__("lbl_8030AD58");
-extern void* bucket_tails[21][2] __asm__("lbl_8030AE00");
+extern void* bucket_heads[21][2] __asm__("FreeHead");
+extern void* bucket_tails[21][2] __asm__("FreeTail");
 extern void* active_head[2] __asm__("HeapHead");
 extern void* active_tail[2] __asm__("HeapTail");
 extern int arena_free __asm__("HeapBudget");
@@ -83,11 +83,11 @@ void x_MemoryInit() {
 extern int MinUsefulBlockSize;
 extern void* _GlobalHead;
 extern void* fn_801385F0(void*);
-extern void* lbl_8030AD58[];
+extern void* FreeHead[];
 
 // 0x80136A80 (332 bytes): x_DonateBlock__FPUci — x_AddArena: align arena [base, base+sz)
 // to 32B, insert into sorted _GlobalHead list, coalesce via fn_801385F0, and
-// insert into size-bucket free list lbl_8030AD58.
+// insert into size-bucket free list FreeHead.
 void x_DonateBlock__FPUci(unsigned int base, int size) {
     unsigned int end = (base + size) & ~31u;
     unsigned int aligned = (base + 31u) & ~31u;
@@ -139,7 +139,7 @@ void x_DonateBlock__FPUci(unsigned int base, int size) {
         bucket++;
         bsz >>= 1;
     }
-    void** slot = (void**)((char*)lbl_8030AD58 + (bucket << 3));
+    void** slot = (void**)((char*)FreeHead + (bucket << 3));
     *(void**)(blk + 4) = slot;
     *(void**)blk = *slot;
     *slot = blk;
@@ -213,7 +213,7 @@ extern void (*lbl_802A6670)(void (*)(const char*));
 extern void* PrinterFile;
 extern void PrintDumpInfo__FPCc(const char*);
 extern HeapBlock* heapHead __asm__("_GlobalHead");
-extern unsigned int lbl_8030AD50, lbl_8030AD54;
+extern unsigned int HighMemHead, lbl_8030AD54;
 extern BlockAlloc* tinyBlocks __asm__("_gkTinyBlockAllocator");
 extern BlockAlloc* smallBlocks __asm__("_gkSmallBlockAllocator");
 extern BlockAlloc* mediumBlocks __asm__("_gkMediumBlockAllocator");
@@ -334,7 +334,7 @@ void x_DumpHeapInfo__FPCci(const char*, int) {
     }
     PrintLine(file, x_format("---------------------------------------------------------------------------------------------\n"));
     PrintLine(file, x_format("\nTotal wasted space = %ld bytes\n", wasted));
-    PrintLine(file, x_format("HighMemHead = %lu\n", lbl_8030AD50));
+    PrintLine(file, x_format("HighMemHead = %lu\n", HighMemHead));
     PrintLine(file, x_format("LowMemTail  = %lu\n", lbl_8030AD54));
     PrintLine(file, x_format("Total tiny   block alloc overflows (did not get accelerated) = %ld\n", _TinyBlockOverflows));
     PrintLine(file, x_format("Total small  block alloc overflows (did not get accelerated) = %ld\n", _SmallBlockOverflows));
@@ -407,7 +407,7 @@ struct s_mem_bin {
     s_mem_block_hdr* nextFree;
     s_mem_block_hdr* prevFree;
 };
-extern s_mem_bin s_mem_bins[] __asm__("lbl_8030AD58");
+extern s_mem_bin s_mem_bins[] __asm__("FreeHead");
 extern s_mem_bin s_mem_active __asm__("HeapHead");
 extern s_mem_block_hdr* s_mem_global_head __asm__("_GlobalHead");
 
@@ -462,7 +462,7 @@ s_mem_block_hdr* AllocateBlock__FP11s_mem_blockPUciPCci(s_mem_block_hdr* block, 
     return alloc;
 }
 extern unsigned int lbl_8030AEDC;
-extern unsigned int lbl_8030AD50;
+extern unsigned int HighMemHead;
 extern unsigned int lbl_8030AD54;
 extern int NumFrees;
 
@@ -471,11 +471,11 @@ void fn_801378C4(void* blkVoid) {
     s_mem_block_hdr* blk = (s_mem_block_hdr*)blkVoid;
     unsigned int cnt1 = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&cnt1);
-    if (blk->isHigh == 1 && (unsigned int)blk->start <= lbl_8030AD50 && (unsigned int)(blk->start + blk->size) >= lbl_8030AD50) {
-        lbl_8030AD50 = 0;
+    if (blk->isHigh == 1 && (unsigned int)blk->start <= HighMemHead && (unsigned int)(blk->start + blk->size) >= HighMemHead) {
+        HighMemHead = 0;
         s_mem_block_hdr* walk = blk->nextGlobal;
-        while (walk != 0 && lbl_8030AD50 == 0) {
-            if (walk->isFree == 0 && walk->isHigh == 1) lbl_8030AD50 = (unsigned int)walk->start;
+        while (walk != 0 && HighMemHead == 0) {
+            if (walk->isFree == 0 && walk->isHigh == 1) HighMemHead = (unsigned int)walk->start;
             walk = walk->nextGlobal;
         }
     }
@@ -540,14 +540,14 @@ void fn_801378C4(void* blkVoid) {
     while ((sz2 >>= 1) > 0 && b < 20) {
         b++;
     }
-    cur->prevFree = (s_mem_block_hdr*)(lbl_8030AD58 + b * 2);
-    cur->nextFree = *(s_mem_block_hdr**)(lbl_8030AD58 + b * 2);
-    *(s_mem_block_hdr**)(lbl_8030AD58 + b * 2) = cur;
+    cur->prevFree = (s_mem_block_hdr*)(FreeHead + b * 2);
+    cur->nextFree = *(s_mem_block_hdr**)(FreeHead + b * 2);
+    *(s_mem_block_hdr**)(FreeHead + b * 2) = cur;
     cur->nextFree->prevFree = cur;
     unsigned int cnt2 = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&cnt2);
 }
-extern void* lbl_8030AE00[];
+extern void* FreeTail[];
 extern const char lbl_80271AC0[];
 
 extern "C" {
@@ -569,8 +569,8 @@ void FindAlignedMemory__FPP11s_mem_blockPPUcii(void** outBlock, unsigned char** 
     unsigned char* bestPtr = 0;
     int checked = 0;
     for (; i <= 20; i++) {
-        void* node = lbl_8030AD58[i * 2];
-        while (node != &lbl_8030AE00[i * 2]) {
+        void* node = FreeHead[i * 2];
+        while (node != &FreeTail[i * 2]) {
             int bsize = *(int*)((char*)node + 0x14);
             if (bsize - 32 >= size) {
                 unsigned char* aligned = (unsigned char*)node + 32;
@@ -586,7 +586,7 @@ void FindAlignedMemory__FPP11s_mem_blockPPUcii(void** outBlock, unsigned char** 
             checked++;
         }
     }
-    if (lbl_8030AD50 != 0 && (unsigned int)bestPtr >= lbl_8030AD50) {
+    if (HighMemHead != 0 && (unsigned int)bestPtr >= HighMemHead) {
         x_printf__FPCce(lbl_80271AC0);
     }
     if (checked > 10000) {
@@ -711,7 +711,7 @@ static inline void FindHighAlignedMemory(void** outBlock, unsigned char** outPtr
     unsigned char* bestPtr = 0;
     for (int i = 20; i > 0; i--) {
         void* node = bucket_tails[i][1];
-        while (node != &lbl_8030AD58[i * 2]) {
+        while (node != &FreeHead[i * 2]) {
             int bsize = *(int*)((char*)node + 0x14);
             if (bsize - 32 >= alignedSize) {
                 unsigned char* addr = (unsigned char*)node + bsize - alignedSize;
@@ -727,9 +727,9 @@ static inline void FindHighAlignedMemory(void** outBlock, unsigned char** outPtr
         }
     }
     if (bestBlock != 0) {
-        if ((unsigned int)bestPtr > lbl_8030AD54 || (unsigned int)bestPtr > lbl_8030AD50) {
-            if (lbl_8030AD50 == 0 || (unsigned int)bestPtr < lbl_8030AD50) {
-                lbl_8030AD50 = (unsigned int)bestPtr;
+        if ((unsigned int)bestPtr > lbl_8030AD54 || (unsigned int)bestPtr > HighMemHead) {
+            if (HighMemHead == 0 || (unsigned int)bestPtr < HighMemHead) {
+                HighMemHead = (unsigned int)bestPtr;
             }
         } else {
             x_printf__FPCce("*** High memory crossing into low memory! ***\n");

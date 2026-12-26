@@ -50,3 +50,13 @@ three of the first names were wrong or unproven and were corrected before landin
   and `fName` stands at file scope before them (as a static of `BuildFileName` it came last).
 - Guesses, marked INFERRED in the sources: the size of `s_ReadProxyBuffer` (0x10044; its last 4 bytes may be another variable) and the 32 bytes behind each of the two stream buffers.
 - 48 bytes at 0x8031B760 stay unowned: no code refers to them.
+
+## Fourth round: 27 units with small variables
+
+- 21 SDK units and `x_strings` own their `.sbss`; `text_console`, `E_SMem`, `audio_spu_memory`, `x_bitmap`, `x_math` and `x_memory_heap` own their `.bss`.
+- **ProDG places `.bss` variables in the order of their first declaration**, not of their definition. An `extern` line counts. If a file declares a variable earlier than its neighbour, put the
+  `extern` lines into the order of the addresses.
+- A CodeWarrior `.sbss` section starts at a multiple of 8. If retail's first known variable does not, one more variable stands before it (`sdk_dsp_task`, 0x80320370).
+- Holes between the variables of a file are variables that nothing reads. They are defined as `int`, marked INFERRED (`sdk_dvd`, `sdk_os`, `sdk_arq`, `sdk_dsp_task`).
+- Two "variables" were parts of others: 0x8030AC4A and 0x8030AC63 are the low half and the low byte of `CW_C` and `IW_I`; 0x8030AE04 is `FreeTail[0][1]`.
+- 43 names from the PS2 order (all of `x_bitmap`, `s_PosInf64`, `s_PosInf32`, `HighMemHead`, `FreeHead`, `FreeTail`). The game itself prints `HighMemHead`.

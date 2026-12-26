@@ -83,14 +83,14 @@ float x_fmod__Fff(float x, float y) {
     }
     return r;
 }
-extern double lbl_8030AD28;
-extern float lbl_8030AD30;
+extern double s_PosInf64;
+extern float s_PosInf32;
 
 // 0x801349E8 (360 bytes): x_log__Ff
 float x_log__Ff(float x) {
     float fe = 0.0f;
     if (x <= fe) {
-        return -lbl_8030AD30;
+        return -s_PosInf32;
     }
     int e;
     if (x != fe) {
@@ -167,7 +167,7 @@ float x_ldexp__Ffi(float x, int exp) {
     }
     e += exp;
     if (e > 255) {
-        return lbl_8030AD30;
+        return s_PosInf32;
     }
     p[0] &= 0x807F;
     if (e <= 0) {
@@ -303,8 +303,8 @@ float x_pow__Fff(float x, float y) {
     W = Wb + u;
     Wb = PowReduce(W);
     w = (Wa + Wb) * 16.0f;
-    if (w > 2048.0f) return lbl_8030AD30;
-    if (w < -2.4e+03f) return -lbl_8030AD30;
+    if (w > 2048.0f) return s_PosInf32;
+    if (w < -2.4e+03f) return -s_PosInf32;
     e = (int)w;
     Wb = W - Wb;
     if (Wb > 0.0f) {
@@ -329,7 +329,7 @@ extern double fn_80136470(double, int*);
 // 0x80135428 (284 bytes): fn_80135428 — double-precision natural logarithm.
 double fn_80135428(double x) {
     if (x <= 0.0) {
-        return lbl_8030AD28;
+        return s_PosInf64;
     }
     int n;
     double m = fn_80136470(x, &n);
@@ -382,7 +382,7 @@ double fn_80135674(double x, double y) {
     }
     if (x == 0.0) {
         if (y < 0.0) {
-            return lbl_8030AD28;
+            return s_PosInf64;
         }
         return 0.0;
     }
@@ -400,7 +400,7 @@ double fn_80135674(double x, double y) {
         if (diff > -2.710505e-20 && diff < 2.710505e-20 && (iy & 1)) {
             goto neg_pow;
         }
-        return lbl_8030AD28;
+        return s_PosInf64;
     neg_pow:
         return -fn_80135544(fn_80135428(-x) * y);
     }
@@ -494,7 +494,7 @@ double fn_801358E8(double x, int exp) {
                     unsigned int sign = bits->sign;
                     x = 1.7976931348623157e+308;
                     bits->sign = sign;
-                    return lbl_8030AD28;
+                    return s_PosInf64;
                 }
                 if ((unsigned int)e <= (unsigned int)-54) {
                     unsigned int sign = bits->sign;
@@ -792,8 +792,8 @@ void fn_8013624C(int a1, int a2) {
         if (a1 != 0) {
             double d = s_PosInf64Bits;
             float f = s_PosInf32Bits;
-            lbl_8030AD28 = d;
-            lbl_8030AD30 = f;
+            s_PosInf64 = d;
+            s_PosInf32 = f;
         }
     }
 }
@@ -1024,6 +1024,6 @@ void fn_801368C0() {
 }
 
 extern "C" {
-double lbl_8030AD28;
-float lbl_8030AD30;
+double s_PosInf64;
+float s_PosInf32;
 }
