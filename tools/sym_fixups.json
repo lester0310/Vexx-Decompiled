@@ -1581,6 +1581,14 @@
   [
    "unused2__22CStreamingVideoManageri",
    "SetPlaybackMode__22CStreamingVideoManagerFQ222CStreamingVideoManager13PlaybackModes"
+  ],
+  [
+   "_7GC_MPEG.s_VideoInfo",
+   "lbl_8031FE0C"
+  ],
+  [
+   "_7GC_MPEG.s_AudioInfo",
+   "lbl_8031FE18"
   ]
  ],
  "thp_player.o": [
@@ -2429,7 +2437,7 @@
   ],
   [
    "s_view",
-   "lbl_80309C20"
+   "m_view__5CFont"
   ],
   [
    "_GLOBAL_.I.lbl_80266E00",
@@ -2450,6 +2458,22 @@
    "_GLOBAL_.D.lbl_80266CA0",
    "fn_800B2C00",
    "dtor"
+  ],
+  [
+   "_5CFont.m_stringBuffer",
+   "m_stringBuffer__5CFont"
+  ],
+  [
+   "_5CFont.m_entryList",
+   "m_entryList__5CFont"
+  ],
+  [
+   "_5CFont.m_stringBufferOffset",
+   "m_stringBufferOffset__5CFont"
+  ],
+  [
+   "_5CFont.m_entryListOffset",
+   "m_entryListOffset__5CFont"
   ]
  ],
  "Iff.o": [
@@ -5545,6 +5569,46 @@
   [
    "CInputManager_HandleDeviceConnection",
    "CInputManager::HandleDeviceConnection"
+  ],
+  [
+   "_13CInputManager.m_joystick",
+   "m_joystick__13CInputManager"
+  ],
+  [
+   "_13CInputManager.m_numberOfJoysticks",
+   "m_numberOfJoysticks__13CInputManager"
+  ],
+  [
+   "_13CInputManager.m_pUpdateCallback",
+   "m_pUpdateCallback__13CInputManager"
+  ],
+  [
+   "_13CInputManager.m_JoystickEmulatedByKeyboardButtonsDown",
+   "m_JoystickEmulatedByKeyboardButtonsDown__13CInputManager"
+  ],
+  [
+   "_13CInputManager.m_JoystickEmulatedByKeyboardButtonsUp",
+   "m_JoystickEmulatedByKeyboardButtonsUp__13CInputManager"
+  ],
+  [
+   "_13CInputManager.m_JoystickEmulatedByKeyboardButtonsJustDown",
+   "m_JoystickEmulatedByKeyboardButtonsJustDown__13CInputManager"
+  ],
+  [
+   "_13CInputManager.m_JoystickEmulatedByKeyboardButtonsJustUp",
+   "m_JoystickEmulatedByKeyboardButtonsJustUp__13CInputManager"
+  ],
+  [
+   "_13CInputManager.m_pKybdHandler",
+   "m_pKybdHandler__13CInputManager"
+  ],
+  [
+   "_13CInputManager.m_pDeviceConnectionCallback",
+   "m_pDeviceConnectionCallback__13CInputManager"
+  ],
+  [
+   "_13CInputManager.m_unread",
+   "lbl_8031FDD0"
   ]
  ],
  "EffectSys.o": [
@@ -7780,6 +7844,14 @@
   [
    "HeartString_2425",
    "HeartString$2425"
+  ],
+  [
+   "_11CJinxedGame.m_ShadowMaterials",
+   "m_ShadowMaterials__11CJinxedGame"
+  ],
+  [
+   "_11CJinxedGame.m_ShadowMeshes",
+   "m_ShadowMeshes__11CJinxedGame"
   ]
  ],
  "ItemInstancePairManager.o": [
@@ -15363,6 +15435,14 @@
   [
    "Evaluate__23CParticleFormulaHandlerPCcPi",
    "Evaluate__23CParticleFormulaHandlerFPCcPi"
+  ],
+  [
+   "_23CParticleFormulaHandler._m_pParticle",
+   "_m_pParticle__23CParticleFormulaHandler"
+  ],
+  [
+   "_23CParticleFormulaHandler._ActualTime",
+   "_ActualTime__23CParticleFormulaHandler"
   ]
  ],
  "ActorTypeInfo.o": [
@@ -47015,11 +47095,7 @@
   ],
   [
    "_19CTextMessageHandler.m_MaximumTextHeight",
-   "lbl_8032084C"
-  ],
-  [
-   "_19CTextMessageHandler.m_AstaniFontId",
-   "lbl_80320850"
+   "m_MaximumTextHeight__19CTextMessageHandler"
   ],
   [
    "_19CTextMessageHandler.m_EnglishFontId",
@@ -47546,6 +47622,30 @@
   [
    "SlideIn__17CDialogBackground",
    "SlideIn__17CDialogBackgroundFv"
+  ],
+  [
+   "_19CTextMessageHandler.m_AstaranFontId",
+   "m_AstaranFontId__19CTextMessageHandler"
+  ],
+  [
+   "_19CTextMessageHandler.m_ClipTop",
+   "m_ClipTop__19CTextMessageHandler"
+  ],
+  [
+   "_19CTextMessageHandler.m_ClipLeft",
+   "m_ClipLeft__19CTextMessageHandler"
+  ],
+  [
+   "_19CTextMessageHandler.m_ClipBottom",
+   "m_ClipBottom__19CTextMessageHandler"
+  ],
+  [
+   "_19CTextMessageHandler.m_ClipRight",
+   "m_ClipRight__19CTextMessageHandler"
+  ],
+  [
+   "_19CTextMessageHandler.m_ButtonSprites",
+   "lbl_8031FDE0"
   ]
  ],
  "x_std_string.o": [

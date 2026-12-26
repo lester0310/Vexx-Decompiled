@@ -40,6 +40,29 @@ struct InputDevice {
 typedef void (*InputUpdateCallback)(void);
 typedef void (*InputDeviceConnCallback)(int, int);
 
+struct CInputManager {
+    static InputDevice m_joystick[8];
+    static int m_numberOfJoysticks;
+    static InputUpdateCallback m_pUpdateCallback;
+    static int m_JoystickEmulatedByKeyboardButtonsDown;
+    static int m_JoystickEmulatedByKeyboardButtonsUp;
+    static int m_JoystickEmulatedByKeyboardButtonsJustDown;
+    static int m_JoystickEmulatedByKeyboardButtonsJustUp;
+    static void* m_pKybdHandler;
+    static InputDeviceConnCallback m_pDeviceConnectionCallback;
+    static int m_unread[4];  // INFERRED: nothing reads these 16 bytes; retail leaves room for them here
+};
+InputDevice CInputManager::m_joystick[8];
+int CInputManager::m_numberOfJoysticks;
+InputUpdateCallback CInputManager::m_pUpdateCallback;
+int CInputManager::m_JoystickEmulatedByKeyboardButtonsDown;
+int CInputManager::m_JoystickEmulatedByKeyboardButtonsUp;
+int CInputManager::m_JoystickEmulatedByKeyboardButtonsJustDown;
+int CInputManager::m_JoystickEmulatedByKeyboardButtonsJustUp;
+void* CInputManager::m_pKybdHandler;
+InputDeviceConnCallback CInputManager::m_pDeviceConnectionCallback;
+int CInputManager::m_unread[4];
+
 extern "C" {
 extern const ButtonMapEntry lbl_80262D7C[];
 extern const StickMapEntry m_axisLookupTable1__13CInputManager[];
@@ -49,15 +72,6 @@ extern const float lbl_80262FC8;  // -0.6f
 extern const float lbl_80263018;  // 0.0f
 extern const double lbl_80263020; // 4503601774854144.0 (0x4330000080000000)
 
-extern InputDevice lbl_8031FB30[8];
-extern int m_numberOfJoysticks__13CInputManager;
-extern InputUpdateCallback m_pUpdateCallback__13CInputManager;
-extern int lbl_80320800;
-extern int lbl_80320804;
-extern int lbl_80320808;
-extern int lbl_8032080C;
-extern int lbl_80320810;
-extern InputDeviceConnCallback lbl_80320814;
 
 int INPUT_GetNextEvent__FR11input_event(input_event&);
 void* x_memset__FPvii(void*, int, int);
@@ -81,10 +95,10 @@ void CInputManager_ProcessInputEvents(void) {
             if (((signed char*)&ev)[7] == 0) {
                 short devIdx = ((short*)&ev)[0];
                 if ((unsigned short)devIdx <= 7) {
-                    InputDevice* dev = &lbl_8031FB30[devIdx];
+                    InputDevice* dev = &CInputManager::m_joystick[devIdx];
                     if (((short*)&ev)[1] == 384) {
                         x_memset__FPvii(dev, 0, sizeof(InputDevice));
-                        m_numberOfJoysticks__13CInputManager++;
+                        CInputManager::m_numberOfJoysticks++;
                         dev->connected = 1;
                         dev->buttonMap = lbl_80262D7C;
                         dev->stickMap = m_axisLookupTable1__13CInputManager;
@@ -95,7 +109,7 @@ void CInputManager_ProcessInputEvents(void) {
                     } else if (((short*)&ev)[1] == 383) {
                         x_memset__FPvii(dev, 0, sizeof(InputDevice));
                         dev->connected = 0;
-                        m_numberOfJoysticks__13CInputManager--;
+                        CInputManager::m_numberOfJoysticks--;
                         CInputManager_HandleDeviceConnection(devIdx, 0);
                     }
                 }
@@ -109,7 +123,7 @@ void Update__13CInputManagerFv(void) {
     float negThresh = lbl_80262FC8;
     float posThresh = lbl_80262FC4;
     for (int i = 0; i < 8; ++i) {
-        InputDevice* dev = &lbl_8031FB30[i];
+        InputDevice* dev = &CInputManager::m_joystick[i];
         if (dev->connected != 0) {
             const ButtonMapEntry* btnMap = dev->buttonMap;
             const StickMapEntry* stkMap = dev->stickMap;
@@ -166,8 +180,8 @@ void Update__13CInputManagerFv(void) {
         }
     }
     INPUT_ClearDebounce__Fv();
-    if (m_pUpdateCallback__13CInputManager != 0)
-        m_pUpdateCallback__13CInputManager();
+    if (CInputManager::m_pUpdateCallback != 0)
+        CInputManager::m_pUpdateCallback();
 }
 
 void fn_800862C4(void) {
@@ -179,35 +193,35 @@ void fn_800862E4(void) {
 }
 
 void CInputManager_Reset(void) {
-    x_memset__FPvii(lbl_8031FB30, 0, sizeof(lbl_8031FB30));
-    m_numberOfJoysticks__13CInputManager = 0;
-    lbl_80320800 = 0;
-    lbl_80320804 = 0;
-    lbl_80320808 = 0;
-    lbl_8032080C = 0;
-    lbl_80320810 = 0;
+    x_memset__FPvii(CInputManager::m_joystick, 0, sizeof(CInputManager::m_joystick));
+    CInputManager::m_numberOfJoysticks = 0;
+    CInputManager::m_JoystickEmulatedByKeyboardButtonsDown = 0;
+    CInputManager::m_JoystickEmulatedByKeyboardButtonsUp = 0;
+    CInputManager::m_JoystickEmulatedByKeyboardButtonsJustDown = 0;
+    CInputManager::m_JoystickEmulatedByKeyboardButtonsJustUp = 0;
+    CInputManager::m_pKybdHandler = 0;
     SetUpdateCallback__13CInputManagerFPFv_v(0);
     fn_800865CC(0);
 }
 
 void CInputManager_HandleDeviceConnection(int deviceId, int connected) {
-    if (lbl_80320814 != 0)
-        lbl_80320814(deviceId, connected);
+    if (CInputManager::m_pDeviceConnectionCallback != 0)
+        CInputManager::m_pDeviceConnectionCallback(deviceId, connected);
 }
 
 float fn_800863AC(int devIdx, unsigned int mask) {
     float val = lbl_80263018;
-    if (lbl_8031FB30[devIdx].connected != 0) {
-        const AnalogMapEntry* map = lbl_8031FB30[devIdx].analogMap;
+    if (CInputManager::m_joystick[devIdx].connected != 0) {
+        const AnalogMapEntry* map = CInputManager::m_joystick[devIdx].analogMap;
         int found = 0;
         for (int i = 0; i < 8 && !found; ++i) {
             if (map[i].mask == mask) {
                 found = 1;
-                val = lbl_8031FB30[devIdx].triggers[map[i].triggerIdx];
+                val = CInputManager::m_joystick[devIdx].triggers[map[i].triggerIdx];
             }
         }
         if (!found) {
-            int pressed = (lbl_8031FB30[devIdx].buttonsDown & mask) != 0;
+            int pressed = (CInputManager::m_joystick[devIdx].buttonsDown & mask) != 0;
             val = (float)pressed;
         }
     }
@@ -218,7 +232,7 @@ void fn_8008646C(int devIdx, int motor, float intensity, float duration) {
     if ((unsigned int)devIdx <= 3 && (unsigned int)motor <= 1) {
         // Retail checks >= 0.0f || <= 1.0f verbatim.
         if (intensity >= 0.0f || intensity <= 1.0f) {
-            short devNum = lbl_8031FB30[devIdx].deviceNum;
+            short devNum = CInputManager::m_joystick[devIdx].deviceNum;
             if (intensity >= INPUT_GetRumbleIntensity__Fi(devNum))
                 INPUT_RumblePlay__Fiff(devNum, intensity, duration);
         }
@@ -227,25 +241,25 @@ void fn_8008646C(int devIdx, int motor, float intensity, float duration) {
 
 void fn_80086518(int devIdx) {
     if ((unsigned int)devIdx <= 3)
-        INPUT_RumbleStop__Fi(lbl_8031FB30[devIdx].deviceNum);
+        INPUT_RumbleStop__Fi(CInputManager::m_joystick[devIdx].deviceNum);
 }
 
 void fn_80086554(int devIdx) {
     if ((unsigned int)devIdx <= 3)
-        INPUT_RumblePause__Fi(lbl_8031FB30[devIdx].deviceNum);
+        INPUT_RumblePause__Fi(CInputManager::m_joystick[devIdx].deviceNum);
 }
 
 void fn_80086590(int devIdx) {
     if ((unsigned int)devIdx <= 3)
-        INPUT_RumbleResume__Fi(lbl_8031FB30[devIdx].deviceNum);
+        INPUT_RumbleResume__Fi(CInputManager::m_joystick[devIdx].deviceNum);
 }
 
 void fn_800865CC(InputDeviceConnCallback cb) {
-    lbl_80320814 = cb;
+    CInputManager::m_pDeviceConnectionCallback = cb;
 }
 
 void SetUpdateCallback__13CInputManagerFPFv_v(InputUpdateCallback cb) {
-    m_pUpdateCallback__13CInputManager = cb;
+    CInputManager::m_pUpdateCallback = cb;
 }
 
 }

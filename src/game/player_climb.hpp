@@ -100,7 +100,7 @@ public:
 };
 
 extern "C" {
-extern const JoystickState lbl_8031FB30[];
+extern const JoystickState m_joystick__13CInputManager[];
 extern CDebugI lbl_80309C01;
 void printValueAt(CDebugI&, const char*, float x, float y, ...) __asm__("sym_CDebugI_PrintToScreen_802269B0");
 
@@ -117,7 +117,7 @@ int MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(ClimbingPlayer
 
 }
 
-inline unsigned Joystick::Held() const { return lbl_8031FB30[number].buttons; }
+inline unsigned Joystick::Held() const { return m_joystick__13CInputManager[number].buttons; }
 inline int AnimationOfMode(PlayerMode mode) {
     switch (mode) {
         case kClimbUp: return 0;

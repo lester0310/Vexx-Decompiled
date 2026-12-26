@@ -35,7 +35,7 @@ struct CGame {
 };
 
 extern "C" {
-extern JoystickState lbl_8031FB30[];
+extern JoystickState m_joystick__13CInputManager[];
 extern CGame* _g_Game;
 int Flags__6CLevelCFv(CCamera*);
 void fn_80086518(int number);       // KillRumble
@@ -79,11 +79,11 @@ void fn_80044618(CGameControllers* self, float elapsed) {
     self->connected = 0;
     self->idleTime += elapsed;
     for (int i = 0; i < CPs2Joystick::kCount; i++) {
-        if (lbl_8031FB30[i].connected) {
+        if (m_joystick__13CInputManager[i].connected) {
             CPs2Joystick joystick;
             self->connected |= CPs2Joystick::Mask(i);
             joystick.Select(i);
-            if (lbl_8031FB30[i].held) {
+            if (m_joystick__13CInputManager[i].held) {
                 if (self->IsUsed(i))
                     usedInput = 1;
                 else
@@ -170,21 +170,21 @@ extern "C" {
 // CGameControllers::PauseAllRumbles
 void PauseAllRumbles__16CGameControllersFv(CGameControllers*) {
     for (int i = 0; i < CPs2Joystick::kCount; i++)
-        if (lbl_8031FB30[i].connected)
+        if (m_joystick__13CInputManager[i].connected)
             fn_80086554(i);
 }
 
 // CGameControllers::ResumeAllRumbles
 void ResumeAllRumbles__16CGameControllersFv(CGameControllers*) {
     for (int i = 0; i < CPs2Joystick::kCount; i++)
-        if (lbl_8031FB30[i].connected)
+        if (m_joystick__13CInputManager[i].connected)
             fn_80086590(i);
 }
 
 // CGameControllers::KillAllRumbles
 void KillAllRumbles__16CGameControllersFv(CGameControllers*) {
     for (int i = 0; i < CPs2Joystick::kCount; i++)
-        if (lbl_8031FB30[i].connected)
+        if (m_joystick__13CInputManager[i].connected)
             fn_80086518(i);
 }
 

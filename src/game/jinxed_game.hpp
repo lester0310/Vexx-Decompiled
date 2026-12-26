@@ -207,6 +207,8 @@ public:
 };
 #endif
 
+class CGeometry;
+
 class CJinxedGame : public CGame {
 public:
     float unknown264, unknown268;
@@ -240,6 +242,9 @@ public:
     CHistory* HeartHistory() const;
     CLevelEntryTasks* SetLevelEntryTasks();
     int SetSaveGamesHeartsChecked();
+
+    static int m_ShadowMaterials[2];
+    static CGeometry* m_ShadowMeshes[2];
 };
 
 extern CJinxedGame* _g_JinxedGame;

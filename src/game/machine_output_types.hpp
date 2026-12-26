@@ -148,9 +148,9 @@ struct CJoystickState {
     float m_axes[4]; // 8: x and y of the left and of the right stick, from -1 to 1
     int words24[15];
 };
-extern "C" CJoystickState lbl_8031FB30[];
+extern "C" CJoystickState m_joystick__13CInputManager[];
 struct CJoystick {
-    float Axis(int number) const { return lbl_8031FB30[m_number].m_axes[number]; }
+    float Axis(int number) const { return m_joystick__13CInputManager[m_number].m_axes[number]; }
 
     int word0;
     int m_number; // 4

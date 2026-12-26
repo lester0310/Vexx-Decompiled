@@ -3,6 +3,14 @@
 // A source file of its own in the original: its constants begin with the strings of the shared headers. The file name is INFERRED.
 #include "game/enemies_world_combat_tail_types.hpp"
 
+// The layer above the THP player. The texts of the game name it; the names of its two records are INFERRED.
+struct GC_MPEG {
+    static THPVideoInfo s_VideoInfo;
+    static THPAudioInfo s_AudioInfo;
+};
+THPVideoInfo GC_MPEG::s_VideoInfo;
+THPAudioInfo GC_MPEG::s_AudioInfo;
+
 // Strings of the inline functions in the shared headers. The code that used them is gone, but retail keeps one copy for each source file.
 extern "C" {
 extern const char lbl_80289378[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -236,8 +244,8 @@ int MPEG_Load(const char* name) {
                 x_printf("GC_MPEG::Load('%s'): File not found\n", name);
                 return 0;
             }
-            THPPlayerGetVideoInfo(&lbl_8031FE0C);
-            THPPlayerGetAudioInfo(&lbl_8031FE18);
+            THPPlayerGetVideoInfo(&GC_MPEG::s_VideoInfo);
+            THPPlayerGetAudioInfo(&GC_MPEG::s_AudioInfo);
             lbl_802A7FB0 = THPPlayerMemorySize();
             lbl_802A7FB4 = new char[lbl_802A7FB0];
             if (!lbl_802A7FB4) {
@@ -285,7 +293,7 @@ int MPEG_Frame() {
         if (lbl_802A7FD0 != 0)
             lbl_802A7FB8 = THPPlayerDraw(mode, lbl_802A7FA8, lbl_802A7FAC, lbl_802A7FD0, lbl_802A7FD4);
         else
-            lbl_802A7FB8 = THPPlayerDraw(mode, lbl_802A7FA8, lbl_802A7FAC, lbl_8031FE0C.width, lbl_8031FE0C.height);
+            lbl_802A7FB8 = THPPlayerDraw(mode, lbl_802A7FA8, lbl_802A7FAC, GC_MPEG::s_VideoInfo.width, GC_MPEG::s_VideoInfo.height);
         if (lbl_802A7FCC == 1) {
             MPEG_SetVolume(lbl_802A7FC8);
             lbl_802A7FCC = 0;
@@ -344,8 +352,8 @@ extern "C" void fn_80205900(int track) { lbl_802A7FC4 = track; }
 // Name INFERRED (not recovered): describes what the code does.
 void MPEG_GetSize(int* width, int* height) {
     if (lbl_802A7FA0 == 1) {
-        *width = lbl_8031FE0C.width;
-        *height = lbl_8031FE0C.height;
+        *width = GC_MPEG::s_VideoInfo.width;
+        *height = GC_MPEG::s_VideoInfo.height;
         return;
     }
     *width = 0;

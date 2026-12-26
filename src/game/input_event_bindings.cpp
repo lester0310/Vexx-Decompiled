@@ -73,15 +73,15 @@ struct PadState {
     int pressed;                    // 32
     int words36[12];
 };
-extern PadState lbl_8031FB30[];
+extern PadState m_joystick__13CInputManager[];
 struct PadSelector {
     int word0;
     int index;
     void Select(int pad) { index = pad; }
-    int Held() const { return lbl_8031FB30[index].held; }
-    int Pressed() const { return lbl_8031FB30[index].pressed; }
-    int Modifiers() const { return lbl_8031FB30[index].modifiers; }
-    float Axis(int axis) const { return lbl_8031FB30[index].axes[axis]; }
+    int Held() const { return m_joystick__13CInputManager[index].held; }
+    int Pressed() const { return m_joystick__13CInputManager[index].pressed; }
+    int Modifiers() const { return m_joystick__13CInputManager[index].modifiers; }
+    float Axis(int axis) const { return m_joystick__13CInputManager[index].axes[axis]; }
     float Pressure(int button) const { return fn_800863AC(index, button); }
 };
 struct InputMap {

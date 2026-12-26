@@ -291,6 +291,11 @@ public:
     float Width(const char* text) const;
     void GetSize(const char* text, float& width, float& height) const;
     float Width(const char* text, int length) const;
+
+    static x_std::string* m_stringBuffer;  // text of all entries
+    static CEntryVector* m_entryList;  // entries
+    static int m_stringBufferOffset;  // length of the text
+    static int m_entryListOffset;  // number of entries
 };
 
 #pragma implementation
@@ -307,21 +312,21 @@ extern CFogManager* _g_pFogManager;
 extern CMaterialManager* _g_pMaterialManager;
 extern CGame* _g_Game;
 extern char lbl_80309C01[];           // object for debug messages
-extern x_std::string* m_stringBuffer__5CFont;   // text of all entries
-extern CEntryVector* lbl_80320824;    // entries
-extern int lbl_80320828;              // length of the text
-extern int lbl_8032082C;              // number of entries
 }
 
+x_std::string* CFont::m_stringBuffer;
+CEntryVector* CFont::m_entryList;
+int CFont::m_stringBufferOffset;
+int CFont::m_entryListOffset;
 static view s_view;
 
 void CFont::Install() {
-    m_stringBuffer__5CFont = new x_std::string;
-    m_stringBuffer__5CFont->reserve(2048);
-    lbl_80320828 = 0;
-    lbl_80320824 = new CEntryVector;
-    lbl_80320824->resize(192);
-    lbl_8032082C = 0;
+    m_stringBuffer = new x_std::string;
+    m_stringBuffer->reserve(2048);
+    m_stringBufferOffset = 0;
+    m_entryList = new CEntryVector;
+    m_entryList->resize(192);
+    m_entryListOffset = 0;
     int width, height;
     ENG_GetResolution__FRiRi(width, height);
     s_view.SetZLimits(0.5f, 10000.0f);
@@ -329,26 +334,26 @@ void CFont::Install() {
 }
 
 inline void CFont::Remove() {
-    delete m_stringBuffer__5CFont;
-    m_stringBuffer__5CFont = 0;
-    lbl_80320828 = 0;
-    delete lbl_80320824;
-    lbl_80320824 = 0;
-    lbl_8032082C = 0;
+    delete m_stringBuffer;
+    m_stringBuffer = 0;
+    m_stringBufferOffset = 0;
+    delete m_entryList;
+    m_entryList = 0;
+    m_entryListOffset = 0;
 }
 
 void CFont::Render(const CLevel* level, int clear) {
     int width, height;
     ENG_GetResolution__FRiRi(width, height);
     int material = -1;
-    if (lbl_8032082C > 0) {
+    if (m_entryListOffset > 0) {
         if (_g_pFogManager)
             _g_pFogManager->Disable();
         s_view.Apply();
         DRAW_SetMode__FUi(0x05353333);
-        for (int i = 0; i < lbl_8032082C; i++) {
-            const CEntry& entry = (*lbl_80320824)[i];
-            const CEntry& next = (*lbl_80320824)[i + 1];
+        for (int i = 0; i < m_entryListOffset; i++) {
+            const CEntry& entry = (*m_entryList)[i];
+            const CEntry& next = (*m_entryList)[i + 1];
             if (entry.font && entry.level == level) {
                 if (entry.font->material != material) {
                     material = entry.font->material;
@@ -362,9 +367,9 @@ void CFont::Render(const CLevel* level, int clear) {
         s_view.Apply();
     }
     if (clear) {
-        *m_stringBuffer__5CFont = "";
-        lbl_80320828 = 0;
-        lbl_8032082C = 0;
+        *m_stringBuffer = "";
+        m_stringBufferOffset = 0;
+        m_entryListOffset = 0;
     }
 }
 
@@ -401,13 +406,13 @@ inline void CFont::Destroy() {
 
 void CFont::BufferPrint(const CFont* font, const char* text, const CPrintParameters& parameters) {
     if (font && text && *text && parameters.length > 0) {
-        if (lbl_8032082C + 1 >= lbl_80320824->size())
-            lbl_80320824->resize(lbl_80320824->size() + 192);
-        CEntry& entry = (*lbl_80320824)[lbl_8032082C];
+        if (m_entryListOffset + 1 >= m_entryList->size())
+            m_entryList->resize(m_entryList->size() + 192);
+        CEntry& entry = (*m_entryList)[m_entryListOffset];
         entry.font = font;
         entry.x = parameters.x;
         entry.y = parameters.y;
-        entry.start = lbl_80320828;
+        entry.start = m_stringBufferOffset;
         entry.upper = parameters.upper;
         entry.scaleX = parameters.scaleX;
         entry.scaleY = parameters.scaleY;
@@ -423,10 +428,10 @@ void CFont::BufferPrint(const CFont* font, const char* text, const CPrintParamet
             entry.x += left;
             entry.y += top;
         }
-        lbl_8032082C++;
-        m_stringBuffer__5CFont->append(text, parameters.length);
-        lbl_80320828 += parameters.length;
-        (*lbl_80320824)[lbl_8032082C].start = lbl_80320828;
+        m_entryListOffset++;
+        m_stringBuffer->append(text, parameters.length);
+        m_stringBufferOffset += parameters.length;
+        (*m_entryList)[m_entryListOffset].start = m_stringBufferOffset;
     }
 }
 
@@ -450,7 +455,7 @@ void CFont::ActualPrint(const CEntry& entry, int length) const {
     float start = entry.x;
     float x = start;
     float y = entry.y;
-    const char* text = m_stringBuffer__5CFont->data + entry.start;
+    const char* text = m_stringBuffer->data + entry.start;
     color upper = entry.upper;
     color lower = entry.lower;
     if (entry.level) {

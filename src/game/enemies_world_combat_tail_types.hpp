@@ -845,8 +845,6 @@ extern short lbl_8031EF60[2][320];          // sound buffers
 extern int lbl_8031F460;                    // the sound buffer in use
 extern short* lbl_8031F464;
 extern short* lbl_8031F468;
-extern THPVideoInfo lbl_8031FE0C;
-extern THPAudioInfo lbl_8031FE18;
 extern u16 lbl_802A7FD8[128];               // volume curve
 extern int lbl_802A7FA0;                    // the player is initialized
 extern int lbl_802A7FA4;                    // a movie is loaded

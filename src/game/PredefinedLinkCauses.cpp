@@ -302,41 +302,41 @@ int ParseProperty__26CControllerButtonLinkCauseFR15CTextFileParser(CControllerBu
 
 extern "C" {
 // 0x8005C0FC (332 bytes): ConditionIsTrue__26CControllerButtonLinkCauseCFRC9CJoystick
-extern PadState lbl_8031FB30[];
+extern PadState m_joystick__13CInputManager[];
 
 int ConditionIsTrue__26CControllerButtonLinkCauseCFRC9CJoystick(const CControllerButtonLinkCause* self, const ControllerRef* controller) {
     int index = controller->index;
     int result = 0;
-    bool ready = HasAll(lbl_8031FB30[index].buttons.held, self->heldButtons) && HasAll(lbl_8031FB30[index].buttons.up, self->upButtons);
+    bool ready = HasAll(m_joystick__13CInputManager[index].buttons.held, self->heldButtons) && HasAll(m_joystick__13CInputManager[index].buttons.up, self->upButtons);
     if (ready) {
         if (self->anyButtons == 0) {
             switch (self->action) {
             case 0:
-                result = HasAny(lbl_8031FB30[index].buttons.pressed, self->buttons);
+                result = HasAny(m_joystick__13CInputManager[index].buttons.pressed, self->buttons);
                 break;
             case 1:
-                result = HasAny(lbl_8031FB30[index].buttons.released, self->buttons);
+                result = HasAny(m_joystick__13CInputManager[index].buttons.released, self->buttons);
                 break;
             case 2:
-                result = HasAny(lbl_8031FB30[index].buttons.held, self->buttons);
+                result = HasAny(m_joystick__13CInputManager[index].buttons.held, self->buttons);
                 break;
             case 3:
-                result = HasAny(lbl_8031FB30[index].buttons.up, self->buttons);
+                result = HasAny(m_joystick__13CInputManager[index].buttons.up, self->buttons);
                 break;
             }
         } else {
             switch (self->action) {
             case 0:
-                result = HasAny(lbl_8031FB30[index].buttons.pressed, self->anyButtons);
+                result = HasAny(m_joystick__13CInputManager[index].buttons.pressed, self->anyButtons);
                 break;
             case 1:
-                result = HasAny(lbl_8031FB30[index].buttons.released, self->anyButtons);
+                result = HasAny(m_joystick__13CInputManager[index].buttons.released, self->anyButtons);
                 break;
             case 2:
-                result = HasAny(lbl_8031FB30[index].buttons.held, self->anyButtons);
+                result = HasAny(m_joystick__13CInputManager[index].buttons.held, self->anyButtons);
                 break;
             case 3:
-                result = HasAny(lbl_8031FB30[index].buttons.up, self->anyButtons);
+                result = HasAny(m_joystick__13CInputManager[index].buttons.up, self->anyButtons);
                 break;
             }
         }

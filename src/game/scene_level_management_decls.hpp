@@ -760,7 +760,7 @@ extern Data_YAxis YAxis;
 extern Data_ZAxis ZAxis;
 extern Data_lbl_8025A37C m_MemberProperties__6CLevel;
 extern Data_lbl_802A8378 __vt__13CGameSettings;
-extern Data_lbl_8031FB30 lbl_8031FB30;
+extern Data_lbl_8031FB30 m_joystick__13CInputManager;
 extern Data__g_Game* _g_Game;
 extern Data__g_GameAllocator* _g_GameAllocator;
 extern Data__g_pFogManager* _g_pFogManager;

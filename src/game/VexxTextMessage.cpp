@@ -93,16 +93,11 @@ void DrawButton(CScreenSprite* sprite, HotPoint hotPoint, float x, float y, int 
     __asm__("fn_8012F884");
 
 extern "C" {
-extern CPads lbl_8031FB30;
+extern CPads m_joystick__13CInputManager;
 extern CGame* _g_Game;
 extern CGame* _g_JinxedGame;
 int lbl_802A7B90 = 0;                // 1 when the pictures of the buttons are loaded
-extern CScreenSprite* lbl_8031FDE0[];   // the pictures of the buttons
 extern const char* ButtonGraphics__13ResourceNames[];
-extern int lbl_80320858;                // the box on the screen: top
-extern int lbl_8032085C;                // left
-extern int lbl_80320860;                // bottom
-extern int lbl_80320864;                // right
 extern const char AstaranFont__13ResourceNames[];       // the name of the Astani font
 extern const char DefaultFont__13ResourceNames[];       // the name of the English font
 
@@ -120,8 +115,8 @@ float x_cos(float angle);
 
 static inline bool HasControl(CActor* actor) { return actor->m_joystick != 0 && actor->JoystickIsActive(); }
 static inline bool CanReleaseControl(CActor* actor) { return actor->m_joystick != 0 && actor->InUseJoysticksAreActive(); }
-static inline bool Held(CActor* actor, int button) { return (lbl_8031FB30.m_pads[actor->m_joystick->m_joystick.m_number].m_held & button) != 0; }
-static inline bool Pressed(CActor* actor, int button) { return (lbl_8031FB30.m_pads[actor->m_joystick->m_joystick.m_number].m_pressed & button) != 0; }
+static inline bool Held(CActor* actor, int button) { return (m_joystick__13CInputManager.m_pads[actor->m_joystick->m_joystick.m_number].m_held & button) != 0; }
+static inline bool Pressed(CActor* actor, int button) { return (m_joystick__13CInputManager.m_pads[actor->m_joystick->m_joystick.m_number].m_pressed & button) != 0; }
 static inline bool IsTimed(const CVexxTextMessage* message) { return message->m_needsButton == 0 || message->m_duration > 0.0f; }
 static inline bool Exists(const safe_ptr<CActor>& actor) {
     bool exists = true;
@@ -145,6 +140,17 @@ struct CDeepIterator {
     CActor* operator->() const { return m_actor; }
     void operator++() __asm__("__pp__Q210CActorTree18CConstDeepIteratorFv");
 };
+
+Messages* CTextMessageHandler::m_Messages;
+float CTextMessageHandler::m_MaximumTextWidth;
+float CTextMessageHandler::m_MaximumTextHeight;
+int CTextMessageHandler::m_AstaranFontId;
+int CTextMessageHandler::m_EnglishFontId;
+int CTextMessageHandler::m_ClipTop;
+int CTextMessageHandler::m_ClipLeft;
+int CTextMessageHandler::m_ClipBottom;
+int CTextMessageHandler::m_ClipRight;
+CScreenSprite* CTextMessageHandler::m_ButtonSprites[11];
 
 // 0x801A0C3C (312 bytes)
 CTextMessageHandler::CTextMessageHandler() {
@@ -170,7 +176,7 @@ CTextMessageHandler::CTextMessageHandler() {
     CFonts* fonts = _g_Game->m_fonts;
     m_MaximumTextWidth = m_width;
     m_MaximumTextHeight = m_height;
-    m_AstaniFontId = fonts->Add(AstaranFont__13ResourceNames);
+    m_AstaranFontId = fonts->Add(AstaranFont__13ResourceNames);
     m_EnglishFontId = _g_Game->m_fonts->Add(DefaultFont__13ResourceNames);
 }
 
@@ -215,7 +221,7 @@ void CTextMessageHandler::Reset() {
     CFonts* fonts = _g_Game->m_fonts;
     m_MaximumTextWidth = m_width;
     m_MaximumTextHeight = m_height;
-    m_AstaniFontId = fonts->Add(AstaranFont__13ResourceNames);
+    m_AstaranFontId = fonts->Add(AstaranFont__13ResourceNames);
     m_EnglishFontId = _g_Game->m_fonts->Add(DefaultFont__13ResourceNames);
 }
 
@@ -223,12 +229,12 @@ void CTextMessageHandler::Reset() {
 void CTextMessageHandler::LoadButtons() {
     if (lbl_802A7B90 != 0) return;
     for (int i = 0; i < 11; i++) {
-        lbl_8031FDE0[i] = new CScreenSprite(1);
-        lbl_8031FDE0[i]->m_alignment = 4;
-        lbl_8031FDE0[i]->Load(0, ButtonGraphics__13ResourceNames[i]);
-        lbl_8031FDE0[i]->m_isInCamera = 0;
-        lbl_8031FDE0[i]->m_isInCamera = 1;
-        lbl_8031FDE0[i]->m_index = 0;
+        CTextMessageHandler::m_ButtonSprites[i] = new CScreenSprite(1);
+        CTextMessageHandler::m_ButtonSprites[i]->m_alignment = 4;
+        CTextMessageHandler::m_ButtonSprites[i]->Load(0, ButtonGraphics__13ResourceNames[i]);
+        CTextMessageHandler::m_ButtonSprites[i]->m_isInCamera = 0;
+        CTextMessageHandler::m_ButtonSprites[i]->m_isInCamera = 1;
+        CTextMessageHandler::m_ButtonSprites[i]->m_index = 0;
     }
     lbl_802A7B90 = 1;
 }
@@ -375,14 +381,14 @@ void CTextMessageHandler::Update(float elapsed) {
         SetPosition(x, y);
         float bottom = y + m_height - 1.0f;
         float right = x + m_width - 1.0f;
-        lbl_80320858 = (int)y;
-        lbl_80320860 = (int)bottom;
-        lbl_8032085C = (int)x;
-        lbl_80320864 = (int)right;
-        if (lbl_80320860 < 0) lbl_80320860 = 0;
-        if (lbl_80320864 < 0) lbl_80320864 = 0;
-        if (lbl_80320858 > _g_JinxedGame->ScreenHeight() - 1) lbl_80320858 = _g_JinxedGame->ScreenHeight() - 1;
-        if (lbl_8032085C > _g_JinxedGame->ScreenWidth() - 1) lbl_8032085C = _g_JinxedGame->ScreenWidth() - 1;
+        CTextMessageHandler::m_ClipTop = (int)y;
+        CTextMessageHandler::m_ClipBottom = (int)bottom;
+        CTextMessageHandler::m_ClipLeft = (int)x;
+        CTextMessageHandler::m_ClipRight = (int)right;
+        if (CTextMessageHandler::m_ClipBottom < 0) CTextMessageHandler::m_ClipBottom = 0;
+        if (CTextMessageHandler::m_ClipRight < 0) CTextMessageHandler::m_ClipRight = 0;
+        if (CTextMessageHandler::m_ClipTop > _g_JinxedGame->ScreenHeight() - 1) CTextMessageHandler::m_ClipTop = _g_JinxedGame->ScreenHeight() - 1;
+        if (CTextMessageHandler::m_ClipLeft > _g_JinxedGame->ScreenWidth() - 1) CTextMessageHandler::m_ClipLeft = _g_JinxedGame->ScreenWidth() - 1;
     }
 }
 
@@ -527,10 +533,10 @@ static inline bool IsIcon(char c) { return (c & ~0xF) == -16; }
 
 // 0x801A20C0 (1636 bytes)
 void CVexxTextMessage::Render() {
-    int left = lbl_8032085C;
-    int top = lbl_80320858;
-    int right = lbl_80320864;
-    int bottom = lbl_80320860;
+    int left = CTextMessageHandler::m_ClipLeft;
+    int top = CTextMessageHandler::m_ClipTop;
+    int right = CTextMessageHandler::m_ClipRight;
+    int bottom = CTextMessageHandler::m_ClipBottom;
     float originX = m_x;
     float originY = m_y;
     int screenWidth, screenHeight;
@@ -558,12 +564,12 @@ void CVexxTextMessage::Render() {
                 if (y < originY - m_lineHeight) {
                     visible = 0;
                 } else if (m_charTimes[i] + 0.2f > m_clock) {
-                    font = CTextMessageHandler::m_AstaniFontId;
+                    font = CTextMessageHandler::m_AstaranFontId;
                     original = 0;
                 } else if (m_charTimes[i] + 0.2f + 0.4f > m_clock) {
                     float t = m_clock - m_charTimes[i] - 0.2f;
                     if (t < 0.2f) {
-                        font = CTextMessageHandler::m_AstaniFontId;
+                        font = CTextMessageHandler::m_AstaranFontId;
                         scale = (0.2f - t) * 3.75f;
                     } else {
                         scale = (t - 0.2f) * 3.75f;
@@ -584,7 +590,7 @@ void CVexxTextMessage::Render() {
                 if (IsIcon(c)) {
                     int icon = c + 15;
                     if (icon <= 11) {
-                        CScreenSprite* sprite = lbl_8031FDE0[icon];
+                        CScreenSprite* sprite = CTextMessageHandler::m_ButtonSprites[icon];
                         view v;
                         v = ENG_GetActiveView__Fv();
                         if (left || top || right || bottom) {
@@ -620,7 +626,7 @@ void CVexxTextMessage::Render() {
 
     if (m_waiting || (m_shown == m_length && !IsTimed(this) && !m_isMenu)) {
         if ((int)(m_promptScroll * 2.0f) & 1) {
-            CScreenSprite* sprite = lbl_8031FDE0[2];
+            CScreenSprite* sprite = CTextMessageHandler::m_ButtonSprites[2];
             float x = (originX + 360.0f) / _g_JinxedGame->ScreenWidth();
             float y = (originY + 36.0f) / _g_JinxedGame->ScreenHeight();
             DRAW_SetMode__FUi(0x05553333);
@@ -749,7 +755,7 @@ inline CTextMessageHandler::~CTextMessageHandler() { DeleteMessages(); }
 inline void CTextMessageHandler::DeleteButtons() {
     if (lbl_802A7B90 != 0) {
         for (int i = 0; i < 11; i++) {
-            delete lbl_8031FDE0[i];
+            delete CTextMessageHandler::m_ButtonSprites[i];
         }
         lbl_802A7B90 = 0;
     }

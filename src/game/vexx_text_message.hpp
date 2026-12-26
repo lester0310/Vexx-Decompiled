@@ -62,6 +62,8 @@ public:
     int m_choice;             // 768
 };
 
+class CScreenSprite;
+
 class CTextMessageHandler : public CActor {
 public:
     CTextMessageHandler();
@@ -101,9 +103,14 @@ public:
 
     static Messages* m_Messages;        // wait to be shown
     static float m_MaximumTextWidth;
-    static float m_MaximumTextHeight;   // INFERRED
-    static int m_AstaniFontId;          // INFERRED
+    static float m_MaximumTextHeight;
+    static int m_AstaranFontId;
     static int m_EnglishFontId;
+    static int m_ClipTop;               // the box on the screen
+    static int m_ClipLeft;
+    static int m_ClipBottom;
+    static int m_ClipRight;
+    static CScreenSprite* m_ButtonSprites[11];  // INFERRED name: the pictures of the buttons
 };
 
 #endif

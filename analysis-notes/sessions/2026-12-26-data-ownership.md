@@ -60,3 +60,14 @@ three of the first names were wrong or unproven and were corrected before landin
 - Holes between the variables of a file are variables that nothing reads. They are defined as `int`, marked INFERRED (`sdk_dvd`, `sdk_os`, `sdk_arq`, `sdk_dsp_task`).
 - Two "variables" were parts of others: 0x8030AC4A and 0x8030AC63 are the low half and the low byte of `CW_C` and `IW_I`; 0x8030AE04 is `FreeTail[0][1]`.
 - 43 names from the PS2 order (all of `x_bitmap`, `s_PosInf64`, `s_PosInf32`, `HighMemHead`, `FreeHead`, `FreeTail`). The game itself prints `HighMemHead`.
+
+## Fifth round: static class members (common symbols)
+
+- A static class member without an initial value is a **common** symbol. The linker puts common symbols of up to 8 bytes behind all of `.sbss` (0x803207F8-0x80320868) and larger ones behind
+  all of `.bss` (0x8031FB30-0x8031FE28), file by file, and inside a file **in the order in which the code first uses them**. That order proved the owners and gives a check for new names.
+- They need the word `common` at the end of their line in `splits.txt`. All of them must have owners: one unowned variable in such a stretch would come before all the common ones.
+- `CInputManager`, `CParticleFormulaHandler`, `CFont`, `CJinxedGame`, `CTextMessageHandler` and `GC_MPEG` (the game's texts name that class) now have these members in the source.
+  `errno` is a common symbol because the C library is C: `crt_errno.c`.
+- The report does not count common variables, so `complete_data` does not change (944 bytes).
+- INFERRED: `m_unread` of `CInputManager` (16 bytes that nothing reads), `m_ButtonSprites`, and the names of the two records of `GC_MPEG`.
+- 17 variable names from the PS2 build, and `CInputManager::Install` and `Remove`.

@@ -1185,7 +1185,7 @@ void RemoveEmptyLevels__5CGameFv(RecoveryGameLevels* self) {
 extern "C" {
 // 0x800417F8 (952 bytes): Update__5CGameFf
 extern int lbl_8030A9B4;
-extern char lbl_8031FB30[], lbl_803038D8[];
+extern char m_joystick__13CInputManager[], lbl_803038D8[];
 char* Player__6CLevelCFi(char*, int);
 int JoystickIsActive__6CActorCFv(void*);
 int* Joystick__6CActorFv(void*);
@@ -1209,7 +1209,7 @@ inline int playerActive(char* player) {
 inline int inputPressed(int* input) {
     struct Device { char pad[32]; int flags; char rest[48]; };
     int pressed = 1;
-    Device* devices = (Device*)lbl_8031FB30;
+    Device* devices = (Device*)m_joystick__13CInputManager;
     int* flags = &devices->flags;
     if (!(flags[input[1]*21] & 8)) pressed = 0;
     return pressed;

@@ -349,11 +349,11 @@ void Update__6CActorFf(void*, float);
 const Joystick& Joystick__6CActorFv(void*);
 void UpdateInput__7CWidgetFf9CJoystick(Widget*, float, Joystick);
 Widget* FindFocusBefore__7CWidgetFP7CWidgeti(Widget*, Widget*, int);
-extern JoystickState lbl_8031FB30[];
+extern JoystickState m_joystick__13CInputManager[];
 }
-inline unsigned Joystick::held() const { return lbl_8031FB30[index].held; }
-inline unsigned Joystick::pressed() const { return lbl_8031FB30[index].pressed; }
-inline unsigned Joystick::released() const { return lbl_8031FB30[index].released; }
+inline unsigned Joystick::held() const { return m_joystick__13CInputManager[index].held; }
+inline unsigned Joystick::pressed() const { return m_joystick__13CInputManager[index].pressed; }
+inline unsigned Joystick::released() const { return m_joystick__13CInputManager[index].released; }
 static inline float larger(float a, float b) { return b >= a ? b : a; }
 struct ActorPart { char field0[608];
     ActorPart() { __ct__6CActorFv_800BA1C4((Actor*)this); }

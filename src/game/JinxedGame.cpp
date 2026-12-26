@@ -48,6 +48,9 @@ struct CLevelCreationInfo {
 
 enum LevelFlag { LEVEL_WORLD = 1, LEVEL_FREE_CAMERA = 16 };
 #include "game/level.hpp"
+
+int CJinxedGame::m_ShadowMaterials[2];
+CGeometry* CJinxedGame::m_ShadowMeshes[2];
 class CJinxedLevel : public CLevel {
 public:
     char unknown864[76];
@@ -393,8 +396,6 @@ GeometryEntry lbl_8031CFD8[3];
 double lbl_8031CFF0;
 double lbl_8031CFF8;
 int lbl_8031D000;
-extern int m_ShadowMaterials__11CJinxedGame[2];
-extern CGeometry* m_ShadowMeshes__11CJinxedGame[2];
 
 extern const CreationInfo lbl_802734BC[71];
 extern const int lbl_802736F4[10];
@@ -499,8 +500,8 @@ CJinxedGame::CJinxedGame() : CGame("Jinxed") {
     SetGlobalRenderFlags__5CGameFUi(this, 0x3030000);
     topmostLevel = -1;
     worldActor = new CWorldActor;
-    for (int i = 1; i >= 0; --i) m_ShadowMaterials__11CJinxedGame[i] = -1;
-    fn_8024EF04(m_ShadowMeshes__11CJinxedGame, m_ShadowMeshes__11CJinxedGame + 2, 0);
+    for (int i = 1; i >= 0; --i) CJinxedGame::m_ShadowMaterials[i] = -1;
+    fn_8024EF04(CJinxedGame::m_ShadowMeshes, CJinxedGame::m_ShadowMeshes + 2, 0);
     if (_g_pMaterialManager && _g_pMaterialManager->settings) _g_pMaterialManager->settings->unknown1060 = 75.0f;
     fn_800A470C(&particleMemory, fn_800A4668(0, 800, 0, 0), 1.0f);
 }
@@ -509,12 +510,12 @@ CJinxedGame::CJinxedGame() : CGame("Jinxed") {
 CJinxedGame::~CJinxedGame() {
     fn_801A2C04();
     for (int i = 0; i < 2; ++i) {
-        CMaterialManager__DeleteMaterial(_g_pMaterialManager, m_ShadowMaterials__11CJinxedGame[i]);
-        m_ShadowMaterials__11CJinxedGame[i] = -1;
+        CMaterialManager__DeleteMaterial(_g_pMaterialManager, CJinxedGame::m_ShadowMaterials[i]);
+        CJinxedGame::m_ShadowMaterials[i] = -1;
     }
     for (int i = 0; i < 2; ++i) {
-        CGeometry* mesh = m_ShadowMeshes__11CJinxedGame[i];
-        m_ShadowMeshes__11CJinxedGame[i] = 0;
+        CGeometry* mesh = CJinxedGame::m_ShadowMeshes[i];
+        CJinxedGame::m_ShadowMeshes[i] = 0;
         delete mesh;
     }
     if (lbl_802A78E0) {
@@ -574,11 +575,11 @@ void Begin__11CJinxedGameFP13CGameSettings(CJinxedGame* self, CGameSettings* set
     for (int i = 0; i < 2; ++i) {
         const char* name = m_ShadowBitmapFileNames__11CJinxedGame[i];
         if (name)
-            m_ShadowMaterials__11CJinxedGame[i] = LoadImageFile__16CMaterialManagerFPCcPiPi(_g_pMaterialManager, DataFileName__5CGameCFPCc(_g_Game, name), 0, 0);
+            CJinxedGame::m_ShadowMaterials[i] = LoadImageFile__16CMaterialManagerFPCcPiPi(_g_pMaterialManager, DataFileName__5CGameCFPCc(_g_Game, name), 0, 0);
         else
-            m_ShadowMaterials__11CJinxedGame[i] = -1;
+            CJinxedGame::m_ShadowMaterials[i] = -1;
     }
-    for (int i = 0; i < 2; ++i) m_ShadowMeshes__11CJinxedGame[i] = MakeGeometry(m_ShadowMeshFileNames__11CJinxedGame[i]);
+    for (int i = 0; i < 2; ++i) CJinxedGame::m_ShadowMeshes[i] = MakeGeometry(m_ShadowMeshFileNames__11CJinxedGame[i]);
     for (int i = 0; i < 3; ++i) {
         lbl_8031CFC0[i].geometry = MakeGeometry(lbl_802A79B8[i]);
         lbl_8031CFC0[i].LoadId();
@@ -1179,12 +1180,12 @@ void SetSaveGamesHeartsChecked__11CJinxedGameFv(CJinxedGame*) {
 // 0x80156B54: CJinxedGame::ShadowMaterial
 int ShadowMaterial__11CJinxedGameCFi(CJinxedGame*, unsigned int shape) {
     int material = -1;
-    if (shape <= 1) material = m_ShadowMaterials__11CJinxedGame[shape];
+    if (shape <= 1) material = CJinxedGame::m_ShadowMaterials[shape];
     return material;
 }
 
 // 0x80156B74: CJinxedGame::ShadowMesh
-CGeometry* ShadowMesh__11CJinxedGameCFi(CJinxedGame*, int shape) { return m_ShadowMeshes__11CJinxedGame[shape]; }
+CGeometry* ShadowMesh__11CJinxedGameCFi(CJinxedGame*, int shape) { return CJinxedGame::m_ShadowMeshes[shape]; }
 
 // 0x80156B88
 void CJinxedGame__InitializeLoadingScreen(CJinxedGame* self) {

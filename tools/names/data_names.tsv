@@ -953,6 +953,7 @@ address	name	evidence	confidence	date	note
 0x80309614	m_CrossShapes__7CSwoosh	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x80309794	m_SwipeShapes__7CSwoosh	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
 0x803097F4	gResourceMemoryHeap	PS2	high	2026-12-25	pairing by code: read by 8 named functions of both builds (overlap 100%), value -
+0x80309C20	m_view__5CFont	PS2	high	2026-12-26	the only view among the static members of CFont in both builds
 0x80309DD8	str$428	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x80309E5C	NoMotion$12675	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x80309F88	m_XAxis__6CActor	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
@@ -1102,10 +1103,26 @@ address	name	evidence	confidence	date	note
 0x8031EC8C	HIDE_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
 0x8031EC90	REAPPEAR_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x8031F480	print_function	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8031FB30	m_joystick__13CInputManager	PS2	high	2026-12-26	the same size (672); Reset clears it first in both builds
 0x8031FFEC	_impure_ptr	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 50%), value -
 0x803207F8	m_numberOfJoysticks__13CInputManager	PS2	high	2026-12-25	data survey: read by 2 of the 2 known functions that read this address (overlap 1.00); size equal
 0x803207FC	m_pUpdateCallback__13CInputManager	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x80320800	m_JoystickEmulatedByKeyboardButtonsDown__13CInputManager	PS2	high	2026-12-26	CInputManager::Reset sets the same variables to 0 in the same order in both builds
+0x80320804	m_JoystickEmulatedByKeyboardButtonsUp__13CInputManager	PS2	high	2026-12-26	CInputManager::Reset sets the same variables to 0 in the same order in both builds
+0x80320808	m_JoystickEmulatedByKeyboardButtonsJustDown__13CInputManager	PS2	high	2026-12-26	CInputManager::Reset sets the same variables to 0 in the same order in both builds
+0x8032080C	m_JoystickEmulatedByKeyboardButtonsJustUp__13CInputManager	PS2	high	2026-12-26	CInputManager::Reset sets the same variables to 0 in the same order in both builds
+0x80320810	m_pKybdHandler__13CInputManager	PS2	high	2026-12-26	CInputManager::Reset sets the same variables to 0 in the same order in both builds
+0x80320814	m_pDeviceConnectionCallback__13CInputManager	PS2	high	2026-12-26	HandleDeviceConnection calls it with the device and its state
 0x80320820	m_stringBuffer__5CFont	PS2	high	2026-12-25	pairing by code: read by 5 named functions of both builds (overlap 100%), value -
+0x80320824	m_entryList__5CFont	PS2	high	2026-12-26	one of the static members of CFont that the PS2 build names; the code uses it as the name says
+0x80320828	m_stringBufferOffset__5CFont	PS2	high	2026-12-26	one of the static members of CFont that the PS2 build names; the code uses it as the name says
+0x8032082C	m_entryListOffset__5CFont	PS2	high	2026-12-26	one of the static members of CFont that the PS2 build names; the code uses it as the name says
 0x80320834	m_ShadowMaterials__11CJinxedGame	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 3 named functions of both builds (overlap 75%), value -
 0x8032083C	m_ShadowMeshes__11CJinxedGame	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value -
+0x8032084C	m_MaximumTextHeight__19CTextMessageHandler	PS2	high	2026-12-26	one of the nine static members of CTextMessageHandler in both builds; the code uses it as the name says
+0x80320850	m_AstaranFontId__19CTextMessageHandler	PS2	high	2026-12-26	one of the nine static members of CTextMessageHandler in both builds; the code uses it as the name says
 0x80320854	m_EnglishFontId__19CTextMessageHandler	PS2	high	2026-12-25	data survey: read by 2 of the 2 known functions that read this address (overlap 1.00); size equal
+0x80320858	m_ClipTop__19CTextMessageHandler	PS2	high	2026-12-26	one of the nine static members of CTextMessageHandler in both builds; the code uses it as the name says
+0x8032085C	m_ClipLeft__19CTextMessageHandler	PS2	high	2026-12-26	one of the nine static members of CTextMessageHandler in both builds; the code uses it as the name says
+0x80320860	m_ClipBottom__19CTextMessageHandler	PS2	high	2026-12-26	one of the nine static members of CTextMessageHandler in both builds; the code uses it as the name says
+0x80320864	m_ClipRight__19CTextMessageHandler	PS2	high	2026-12-26	one of the nine static members of CTextMessageHandler in both builds; the code uses it as the name says

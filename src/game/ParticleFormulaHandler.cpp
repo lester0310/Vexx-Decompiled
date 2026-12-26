@@ -36,9 +36,11 @@ public:
     static FormulaFunction GetFunctionAddress(const char* formula);
     static float Evaluate(const char* formula, int* error);
 
-    static CParticle* _m_pParticle __asm__("_m_pParticle__23CParticleFormulaHandler");
-    static float _ActualTime __asm__("_ActualTime__23CParticleFormulaHandler");
+    static CParticle* _m_pParticle;
+    static float _ActualTime;
 };
+CParticle* CParticleFormulaHandler::_m_pParticle;
+float CParticleFormulaHandler::_ActualTime;
 
 int _tablesSetup = 0;
 // One character stands for each operator and function: '~' is a negation, '#' is "!=", '{' is "<=" and '}' is ">=".

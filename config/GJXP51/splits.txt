@@ -791,6 +791,8 @@ game/MemoryUnitManager.cpp:
 game/InputManager.cpp:
 	.text       start:0x80085F78 end:0x800865E4
 	.rodata     start:0x80263020 end:0x80263030
+	.bss        start:0x8031FB30 end:0x8031FDE0 align:4 common
+	.sbss       start:0x803207F8 end:0x80320818 align:4 common
 
 game/EffectSys.cpp:
 	.text       start:0x800865E4 end:0x800870E8
@@ -822,6 +824,7 @@ game/ParticleFormulaHandler.cpp:
 	.rodata     start:0x802654B0 end:0x80265680
 	.data       start:0x802A6268 end:0x802A626C
 	.bss        start:0x80308264 end:0x80309374
+	.sbss       start:0x80320818 end:0x80320820 align:4 common
 
 game/ParticleSystem.cpp:
 	.text       start:0x800A12AC end:0x800A35FC
@@ -910,6 +913,10 @@ game/Font.cpp:
 	.text       start:0x800B17F8 end:0x800B2C2C
 	.rodata     start:0x80266CA0 end:0x80266F58
 	.bss        start:0x80309C20 end:0x80309DD8
+	.sbss       start:0x80320820 end:0x80320830 align:4 common
+
+game/crt_errno.c:
+	.sbss       start:0x80320830 end:0x80320834 align:4 common
 
 game/GeneralClock.cpp:
 	.text       start:0x800B2C2C end:0x800B3150
@@ -1568,6 +1575,7 @@ game/JinxedGame.cpp:
 	.rodata     start:0x80272D78 end:0x80273748
 	.data       start:0x802A78D8 end:0x802A7910
 	.bss        start:0x8031CFA0 end:0x8031D008
+	.sbss       start:0x80320834 end:0x80320844 align:4 common
 
 game/JinxedLevel.cpp:
 	.text       start:0x80156E84 end:0x801582EC
@@ -1793,6 +1801,8 @@ game/VexxTextMessage.cpp:
 	.text       start:0x801A0C3C end:0x801A330C
 	.rodata     start:0x8027DDC8 end:0x8027DFA0
 	.data       start:0x802A7B90 end:0x802A7B94
+	.bss        start:0x8031FDE0 end:0x8031FE0C align:4 common
+	.sbss       start:0x80320844 end:0x80320868 align:4 common
 
 game/particle_formula_table.cpp:
 	.text       start:0x801A330C end:0x801AA3C0
@@ -2168,6 +2178,7 @@ game/ps2_streaming_video.cpp:
 	.text       start:0x80204DF8 end:0x802059C8
 	.rodata     start:0x80289378 end:0x80289698
 	.data       start:0x802D23E0 end:0x802D2448
+	.bss        start:0x8031FE0C end:0x8031FE28 align:4 common
 
 game/thp_player.cpp:
 	.text       start:0x802059C8 end:0x80207100

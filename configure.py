@@ -683,6 +683,7 @@ config.libs = [
             Object(Matching, "game/sdk_axfx.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/sdk_mix.cpp", toolchain_version=sdk_toolchain, cflags=cflags_sdk),
             Object(Matching, "game/crt_malloc.cpp"),
+            Object(Matching, "game/crt_errno.c"),
             Object(Matching, "game/libm_powf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
             Object(Matching, "game/libm_sqrtf.c", toolchain_version=library_toolchain, cflags=cflags_libm),
             Object(Matching, "game/crt_exception.c"),
