@@ -126,9 +126,11 @@ extern "C" Matrix44* ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCu
     Vec3 place = local.Translation();
     if (bone == upperArm) {
         if (self->IsClimbingHandStarted(hand)) {
-            int offset = hand * sizeof(Vec3);  // computed before the call; no form with m_hands[hand] is exact (see the unit note)
+            // INFERRED: nothing reads this reference. Retail computes the place of the hand before the call, a trace of code that left no instructions.
+            // A port can drop it.
+            const Vec3& before = self->m_hands[hand];
             Vec3 hold = self->GetClimbingHandPosition(hand);
-            *(Vec3*)((char*)self->m_hands + offset) = hold;
+            self->m_hands[hand] = hold;
             if (self->m_player->ModeId() != kClimbIdle) {
                 self->GetRelativeHandPositionForAnim(hold, hand);
                 Vec3 held = self->m_player->ToLocal() * self->m_hands[hand];

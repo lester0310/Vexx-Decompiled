@@ -17,3 +17,4 @@
   waits for the project owner.
   Other places that the rule found (12 in 9 files, all in matching units): `actor_tree` 125, `aux_defragging_memory_manager` 177, `collision_octree` 111 and 133, `defragging_memory_manager` 154,
   `enemies_creature_movement` 27 and 78, `enemies_creature_turning` 66, `fn_80161c30` 24, `platform_gc_dvd_subsystem_suite` 224 and 394.
+- 2026-12-25 (later): the project owner confirmed the exception. `const Vec3& before = self->m_hands[hand];` replaces the byte view; `ClimbingArmIKResolve` is exact (1499/1499), and the row is in `AGENTS.md`.

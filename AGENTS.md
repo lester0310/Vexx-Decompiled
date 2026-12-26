@@ -135,6 +135,8 @@ apply the same bar here.
     call there, a trace of code that left no instructions. What stood there is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `CountdownDisplay` alone (before its join `countdown_slide_update`) has an **inferred value** (`part` in the case 0 of `fn_801E6E58`) that nothing reads. The constant 0 comes before 1 in retail, a trace
     of code that left no instructions. What stood there is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
+  - Exception, by delegated decision on 2026-12-25, confirmed by the project owner: `PlayerClimb` alone has an **inferred reference** (`before` in `ClimbingArmIKResolve`) that nothing reads. Retail computes the place of
+    the hand before a call, a trace of code that left no instructions. What stood there is a guess, and a port can drop it. Another function needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `enemies_creature_contact` alone has an **unused vector** (`unused` in `fn_801C9D88`). Retail reserves 16 bytes of the stack for something that left no
     instructions. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `fn_80187A78` of `PlayerObject` alone has an **unused collision record** (`unusedCollision`; the unit was `player_respawn_point`). Retail reserves 104 bytes of the stack there for
