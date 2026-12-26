@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - WaterWarpFullscreenEffect
 // Range: 0x8007DE70 - 0x8007E83C.
+#pragma implementation "water_warp_effect.hpp"
 #include "game/post_effect_and_sound_types.hpp"
 
 extern "C" {

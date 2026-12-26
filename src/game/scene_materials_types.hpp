@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - types that ambient_volume_manager.cpp and material.cpp share
-// The class names CMaterial, CMaterials and CAmbientVolumeManager are from the game. CLightManager and the names of most members are INFERRED.
+// The class names CMaterial, CMaterials and CAmbientVolumeManager are from the game. The names of most members are INFERRED.
 #ifndef GAME_SCENE_MATERIALS_TYPES_HPP
 #define GAME_SCENE_MATERIALS_TYPES_HPP
 
@@ -94,44 +94,8 @@ struct CVolumeNode {
     ~CVolumeNode();
 };
 
-class CLightManager;
-typedef int (*IndexFunction)(CLightManager* self, int* data, int x, int y, int z);
-
-class CLightManager {
-public:
-    int isEnabled;
-    float unknown4;
-    vector3 ambient;                        // 8
-    vector3 direction;                      // 20
-    int lightCount;                         // 32
-    vector3 scale;                          // 36
-    int id;                                 // 48
-    int* volume;                            // 52
-    vector3 lower;                          // 56
-    vector3 upper;                          // 68
-    float cellX, cellY, cellZ;              // 80
-    int width;                              // 92
-    int height;                             // 96
-    int depth;                              // 100
-    unsigned long long updateTime;          // 104
-    vector4 lowerColor;                     // 112
-    vector4 upperColor;                     // 128
-    vector3 position;                       // 144
-    int unknown156;
-    CVolumeNode* root;                      // 160
-    IndexFunction index;                    // 164
-    // 168: table of virtual functions
-
-    CLightManager();
-    virtual ~CLightManager();                        // 1
-    virtual void SetPosition();                      // 2
-    virtual void SetLights();                        // 3
-    virtual void SetMeshType();                      // 4
-    virtual void Update();                           // 5
-    virtual int GetLights();                         // 6
-    virtual void Reset();                            // 7
-    void DefaultVolume(int id);
-};
+#include "game/ambient_volume_manager.hpp"
+#pragma interface
 
 class CActor;
 class CDamageInfo {
@@ -186,27 +150,8 @@ public:
     int IsEmpty() const { return !isSet; }
 };
 
-class CMaterial : public CGameClassAllocator {
-public:
-    x_std::string name;                     // 4: the base takes the first word
-    int types;                              // 8
-    int flags;                              // 12
-    float friction;                         // 16
-    float glow;                             // 20
-    uint damagees;                          // 24: the types of actors that it hurts
-    float damage;                           // 28: for each second; less than 0 heals
-    int damageKind;                         // 32
-    CBounceBehaviour* bounce;               // 36
-    int specular;                           // 40
-    // 44: table of virtual functions
-
-    CMaterial(const char* name);
-    virtual ~CMaterial();                            // 1
-    virtual void Apply(CActor& self, CActor& other); // 2
-    virtual void Apply2(const CActor& self, CActor& other);  // 3
-    virtual int ParseProperty(CTextFileParser& parser);      // 4
-    static CMaterial* CreateByParsing(CTextFileParser& parser);
-};
+#include "game/material.hpp"
+#pragma interface
 
 class CGame {
 public:

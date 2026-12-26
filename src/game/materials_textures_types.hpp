@@ -268,62 +268,8 @@ enum mesh_type { mesh_type0 };
 enum MaterialFromBitmapType { MaterialFromBitmapType0 };
 struct vector4;
 
-class CBaseTexture : public CGameClassAllocator {
-public:
-    x_std::string name;                     // 4
-    CAnimTimer* timer;                      // 8
-    int bitmapCount : 10;                   // 12
-    uint format : 3;
-    uint unowned : 1;                       // the bitmap belongs to somebody else
-    int references : 18;
-    BitmapHandles handles;                  // 16
-    x_bitmap* bitmaps;                      // 32
-    CMeshResource* meshResource;            // 36
-    // 40: table of virtual functions
-
-    CBaseTexture(CMeshResource* resource = 0);
-    CBaseTexture(x_bitmap* bitmap);
-    virtual ~CBaseTexture();                                                // 1
-    virtual int Load(const char* path, int mode);                           // 2
-    virtual void Activate(int stage, float time, const CAnimTimer*, int);   // 3
-
-    int Load(const char** paths, int count);
-    x_bitmap* Bitmap(int index);
-    int GetFrameInfo(float time, const CAnimTimer*, int& blend, int& next, float& fraction) const;
-    void CreateTimer(float rate, int flags);
-    static void LoadedCallback(void* data);
-
-    // The bitmap, after it is registered in video memory. Keep this as one function: split into helpers, the compiler tests the pointer again.
-    x_bitmap* ReadyBitmap(int index) {
-        x_bitmap* bitmap = 0;
-        if (index >= 0 && index < bitmapCount) {
-            if (bitmaps)
-                bitmap = &bitmaps[index];
-            else
-                bitmap = handles[index].Get();
-        }
-        if (bitmap && bitmap->textureId == -1 && !lbl_802A4AD4)
-            VRAM_Register__FR8x_bitmap(bitmap);
-        return bitmap;
-    }
-    bool IsLoaded() const {
-        if (bitmaps)
-            return true;
-        for (int i = 0; i < bitmapCount; ++i) {
-            if (i >= handles.size())
-                return false;
-            if (handles[i].IsLoaded() != 1)
-                return false;
-        }
-        return true;
-    }
-    void AddReference() { ++references; }
-};
-class CRenderTargetTexture : public CBaseTexture {
-public:
-    CRenderTargetTexture();
-    virtual ~CRenderTargetTexture();
-};
+#include "game/base_texture.hpp"
+#pragma interface
 // What LoadedCallback needs to know.
 struct BitmapRequest {
     CBaseTexture* texture;
@@ -412,79 +358,8 @@ public:
 };
 
 extern "C" CBaseTextureStage* fn_8022F07C(CBaseTextureStage* first, CBaseTextureStage* last, CBaseTextureStage* to);   // x_std::copy
-class CBaseRenderStage : public CGameClassAllocator {
-public:
-    short shader;                           // 2
-    short casterShader;                     // 4
-    short shadowedShader;                   // 6
-    short stageCount;                       // 8
-    CBaseTextureStage* stages;              // 12
-    // 16: table of virtual functions
-
-    CBaseRenderStage();
-    virtual ~CBaseRenderStage();                                            // 1
-    virtual bool operator==(const CBaseRenderStage& other) const;           // 2
-    virtual void Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type);  // 3
-    virtual void unused4() = 0;                                             // 4
-
-    int GetTextureIndex(int i) const {
-        if (i >= 0 && i < stageCount && stages)
-            return stages[i].texture;
-        return -1;
-    }
-    CBaseTextureStage* TextureStage(int i) const { if (i >= 0 && i < stageCount && stages) return &stages[i]; return 0; }
-    inline void SetTextureIndex(int i, int texture);
-    void SetStageCount(int count) {
-        if (count > stageCount) {
-            CBaseTextureStage* larger = new CBaseTextureStage[count];
-            if (stages)
-                fn_8022F07C(stages, stages + stageCount, larger);
-            delete[] stages;
-            stages = larger;
-        }
-        stageCount = count;
-    }
-};
-
-class CBaseMaterial : public CGameClassAllocator {
-public:
-    int sortKey;                            // 4
-    int killTime;                           // 8: -1 while the material is used
-    short id;                               // 12
-    short references;                       // 14
-    short type;                             // 16
-    short blendMode;                        // 18
-    uint flags;                             // 20
-    float alpha;                            // 24
-    int stageCount;                         // 28
-    CBaseRenderStage* stages[4];            // 32
-    CBaseMaterial* nextOpaque;              // 48
-    CDeferredClient* opaqueClients;         // 52
-    CBaseMaterial* nextTransparent;         // 56
-    CDeferredClient* transparentClients;    // 60
-    // 64: table of virtual functions
-
-    CBaseMaterial(int id);
-    virtual ~CBaseMaterial();                                               // 1
-    virtual void Activate(int stage, float time, const CAnimTimer*) = 0;    // 2
-    virtual void ComputeSortKey();                                          // 3
-    virtual void Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type);  // 4
-    virtual bool operator==(const CBaseMaterial& other) const;              // 5
-    virtual CBaseRenderStage* CreateRenderStage() = 0;                      // 6
-
-    void Initialize();
-    void SetDefault();
-    void AddReference() {
-        killTime = -1;
-        ++references;
-    }
-    void SetTextureIndex(int stage, int i, int texture);
-    CBaseRenderStage* Stage(int i) const {
-        return i < stageCount ? stages[i] : 0;
-    }
-    bool HasBlendMode(int mode) const { return blendMode == mode; }
-    bool HasFlag(uint mask) const { return (flags & mask) != 0; }
-};
+#include "game/base_material.hpp"
+#pragma interface
 
 class CBaseShader : public CGameClassAllocator {
 public:
@@ -600,112 +475,8 @@ struct MaterialManagerBase {
     int unknown0, unknown4, unknown8, unknown12;
     MaterialManagerBase() : unknown0(0), unknown4(0), unknown8(0), unknown12(0) {}
 };
-class CMaterialManager : public MaterialManagerBase {
-public:
-    CBaseTexture* textures[1280];           // 16
-    CBaseMaterial* materials[1824];         // 5136
-    CShaders shaders;                       // 12432
-    CShaders shadowedShaders;               // 12448
-    CShaders casterShaders;                 // 12464
-    int textureCount;                       // 12480
-    int materialCount;                      // 12484
-    int firstKilled;                        // 12488
-    int activeStageCount;                   // 12492
-    int defaultMaterial;                    // 12496
-    int defaultTexture;                     // 12500
-    float unknown12504;
-    CBaseMaterial* opaqueMaterials;         // 12508
-    CBaseMaterial* transparentMaterials;    // 12512
-    int minimumOrder;                       // 12516
-    CMatrices matrices;                     // 12520
-    int matrixCount;                        // 12536
-    CDeferredClients clients;               // 12540
-    int clientCount;                        // 12556
-    CDeferredClient* client;                // 12560
-    int clientMaterial;                     // 12564
-    int unknown12568[2];
-    uint64 staticDistortion;                // 12576
-    int unknown12584;                       // four shaders or materials, -1: none
-    int unknown12588;
-    int unknown12592;
-    int unknown12596;
-    int unknown12600;
-    int unknown12604;
-    RenderSettings settings;                // 12608
-    // 12620: table of virtual functions
-
-    CMaterialManager();
-    virtual ~CMaterialManager();                                            // 1
-    virtual void Load(Iff& iff, int** materials, int* count, const x_std::strings* names, CMeshResource*, mesh_type);   // 2
-    virtual void Load(Iff& iff, CMaterialList* list, const x_std::strings* names, CMeshResource*, mesh_type, CAnimTimers* timers);  // 3
-    virtual int NewMaterialFromBitmap(x_bitmap* bitmap, x_bitmap* second, MaterialFromBitmapType type) = 0;  // 4
-    virtual int LoadShader(uint64 id, mesh_type);                           // 5
-    virtual int LoadCasterShader(uint64 id, mesh_type);                     // 6
-    virtual int LoadShadowedShader(uint64 id, mesh_type);                   // 7
-    virtual void OverrideShaderOnSkybox(int);                               // 8
-    virtual void PreActivate();                                             // 9
-    virtual void ActivateMaterial(int material, int stage, float time, const CAnimTimer*);  // 10
-    virtual void UpdateMaterial(int material, int stage, float time, const CAnimTimer*);    // 11
-    virtual void PostActivate();                                            // 12
-    virtual void DeferredRender(int opaque, int transparent);               // 13
-    virtual int Light(const matrix4* world, mesh_type type, vector4* positions, vector4* colors);  // 14
-    virtual int AllocRenderTargetTexture();                                 // 15
-    virtual void HandleEndOfFrame();                                        // 16
-    virtual int CreateNewMaterial() = 0;                                    // 17
-    virtual CBaseTexture* CreateNewTexture(CMeshResource*);                 // 18
-    virtual uint64 GetStaticDistortionWaterSUID();                          // 19
-
-    void FinishInitialization();
-    void SetupDefaultMaterial();
-    void Update();
-    void FlushMaterialsMarkedAsKilled(int age);
-    int LoadImageFile(const char* path, int* width, int* height);
-    int LoadImageFile(const char* path, int blendMode, int* width, int* height);
-    void DeferredPreRender();
-    void DeferredBegin(const CDeferredRenderBase* renderer, int material);
-    int DeferredAllocMatrices(int count);
-    void DeferredEnd();
-    x_bitmap* GetTextureFromMaterial(int material, int stage, int i) const;
-    CBaseTexture* GetBaseTextureFromMaterial(int material, int stage, int i) const;
-    CBaseTextureStage* GetBaseTextureStageFromMaterial(int material, int stage, int i) const;
-    CBaseRenderStage* GetBaseRenderStageFromMaterial(int material, int stage) const;
-    int LoadTexture(const char* path, CMeshResource* resource, int mode);
-    int FindTextureSlot(const char* path);
-    int FindTextureSlot();
-    void ActivateTexture(int texture, int stage, float time, const CAnimTimer*, int);
-    void DeleteMaterial(int material);
-    void DeleteTexture(int texture);
-    void ReferenceTexture(int texture);
-    void DeleteShader(int shader);
-    void DeleteShadowedShader(int shader);
-    void DeleteCasterShader(int shader);
-    int AllTexturesLoaded(CMaterialList* list);
-
-    void KillMaterial(int material) {
-        delete materials[material];
-        materials[material] = 0;
-        while (materialCount > 0 && !materials[materialCount - 1])
-            --materialCount;
-    }
-    void KillTexture(int texture) {
-        delete textures[texture];
-        textures[texture] = 0;
-        while (textureCount > 0 && !textures[textureCount - 1])
-            --textureCount;
-    }
-    static void KillShader(int shader, CShaders& list) {
-        if (list[shader]) {
-            if (--list[shader]->references <= 0) {
-                if (list[shader]) {
-                    delete list[shader];
-                    list[shader] = 0;
-                }
-                while (!list.empty() && !list.back())
-                    list.pop_back();
-            }
-        }
-    }
-};
+#include "game/material_manager.hpp"
+#pragma interface
 
 inline void CBaseRenderStage::SetTextureIndex(int i, int texture) {
     if (!stages) {

@@ -16,6 +16,7 @@ levers: [real-property-table]
 ## Attempts
 
 - 2026-12-23: exact after the property table `lbl_80260E70` was defined in the file, so that it owns its `.rodata`. `verify_unit.py --all` → 12/12 OK, `asmcheck.py` 0, DOL SHA-1 OK.
+- 2026-12-26: The compiler writes the method table of CNavLink; the table unit owns the bytes and symfix compares them with retail. `verify_unit.py --all`: 12 of 12 functions exact.
 
 ## Blockers
 

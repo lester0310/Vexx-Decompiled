@@ -16,6 +16,7 @@ levers: [deferred-inline-constant-order, real-property-table]
 ## Attempts
 
 - 2026-12-23: the constants were in another order until the small functions became deferred inlines (`#pragma implementation` and `#pragma interface`). `verify_unit.py --all` → 11/11 OK, `asmcheck.py` 0, DOL SHA-1 OK.
+- 2026-12-26: The compiler writes the method table of CNavNode; the table unit owns the bytes and symfix compares them with retail. `verify_unit.py --all`: 11 of 11 functions exact.
 
 ## Blockers
 

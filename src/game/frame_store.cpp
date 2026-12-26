@@ -3,6 +3,9 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+Data_lbl_802A7E40* lbl_802A7E40 __attribute__((aligned(8))) = 0;  // the frame store that all effects share
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_802881F0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

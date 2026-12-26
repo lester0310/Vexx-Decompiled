@@ -3,34 +3,8 @@
 // Range: 0x80044A4C - 0x80044B68.
 #include "game/settings_and_files_types.hpp"
 
-#pragma interface
-
-struct FloatRange {
-    float low, high;
-    FloatRange() {}
-    FloatRange(const float& newLow, const float& newHigh) : low(newLow), high(newHigh) {}
-};
-
-// Settings of the game with their first values. Only the types are known.
-class CGameSettings {
-public:
-    float unknown0;
-    int unknown4;
-    int unknown8;
-    int unknown12;
-    unsigned char unknown16;
-    int unknown20, unknown24, unknown28;
-    float unknown32, unknown36, unknown40;
-    FloatRange unknown44, unknown52;
-    unsigned char unknown60;
-    float unknown64, unknown68, unknown72;
-    int values[8];                  // 76
-    CGameSettings();
-    virtual ~CGameSettings();       // 108: table of virtual functions
-private:
-    void ResetFirstPart();
-};
-
+#pragma implementation "game_settings.hpp"
+#include "game/game_settings.hpp"
 extern "C" {
 // Strings of the inline functions in the shared headers. The code that used them is gone, but retail keeps one copy for each source file.
 extern const char lbl_80259A5C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -38,6 +12,7 @@ extern const char lbl_80259A88[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80259AA4[] = "Filename not saved in release builds.";
 }
 
+#pragma interface "game_settings_inlines"
 // INFERRED: the name and the split. Retail loads these constants late, as in an inline function.
 inline void CGameSettings::ResetFirstPart() {
     unknown0 = 1.0f;
@@ -57,6 +32,8 @@ inline void CGameSettings::ResetFirstPart() {
     unknown52.high = 25.0f;
 }
 
+#pragma interface
+
 CGameSettings::CGameSettings() {
     ResetFirstPart();
     unknown60 = 0;
@@ -74,4 +51,5 @@ extern const float lbl_80259B10[] = {1.0f, 15.0f, 25.0f, 20.0f, 25.0f, 1.0f};
 
 CGameSettings::~CGameSettings() {}
 
-extern "C" int fn_80044B58(const CGameSettings* self, int index) { return self->values[index]; }
+// 0x80044B58. INFERRED: the name; it is still fn_80044B58 in symbols.txt
+int CGameSettings::Value(int index) const { return values[index]; }

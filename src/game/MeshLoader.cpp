@@ -3,6 +3,9 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CacheManager* m_MemoryManager__11CMeshLoader __attribute__((aligned(8))) = 0;
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_80288670[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

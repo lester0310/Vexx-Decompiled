@@ -19,16 +19,22 @@ public:
     unsigned char formula;                      // 15
 
     CLinkCause();
-    void SetType(int value) { type = value; }
+    void SetType(int value);
     virtual ~CLinkCause();
     virtual int ParseProperty(CTextFileParser& parser);
-    virtual int ConditionIsTrue(const CActor* first, const CActor* second, const void* data) const;
+    virtual int ConditionIsTrue(const CActor* first, const CActor* second, const void* data) const = 0;
     virtual int ConditionIsTrue(const CParticle* particle, const void* data) const;
     int IsTriggeredOnThisHost() const;  // IsTriggeredOnThisHost__10CLinkCauseCFv
     int ModeMatches(const CActor& actor) const;  // ModeMatches__10CLinkCauseCFRC6CActor
     int ModeLength() const;
     int IsForActor(const CActor* actor) const;
-    bool Recharges() const { return rechargeTime != 0.0f; }
+    bool Recharges() const;
 };
+
+// Retail has no separate copy of these functions
+#pragma interface "link_cause_inlines"
+inline void CLinkCause::SetType(int value) { type = value; }
+inline bool CLinkCause::Recharges() const { return rechargeTime != 0.0f; }
+#pragma interface
 
 #endif

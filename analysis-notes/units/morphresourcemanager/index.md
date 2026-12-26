@@ -15,3 +15,4 @@ Compiled with `-mps-float`.
 - 2026-12-24: 9/9 from nothing. A constructor with an `__asm__` label stops the compiler; the two member constructors call plain functions instead.
 
 The source file was `morph_resource_manager.cpp` until 2026-12-26; it is `MorphResourceManager.cpp` now.
+- 2026-12-26: The compiler writes the method tables of CMorphResourceManager, CMorph and their bases; the table unit owns the bytes and symfix compares them with retail. lbl_802AA9C8 is the table of CMorph. `verify_unit.py --all`: 9 of 9 functions exact.

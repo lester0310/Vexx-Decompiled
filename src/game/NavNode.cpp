@@ -2,6 +2,7 @@
 // INFERRED: the file name, from the class.
 // Address: 0x80076C80 - 0x8007709C, 11 functions.
 
+#pragma implementation "nav_node.hpp"
 #include "game/materials_paths_types.hpp"
 #include "game/nav_types.hpp"
 

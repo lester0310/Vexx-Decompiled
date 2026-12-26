@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - geometry_resource_manager
 // Range: 0x800AA664 - 0x800AADB0. CGeometryResourceManager.
+#pragma implementation "geometry_resource_manager.hpp"
 #include "game/swoosh_tail_types.hpp"
 
 // No code of the game reads these
@@ -44,8 +45,21 @@ struct ArgsNode {
     ArgsNode* previous;
     CArgsLink args;                 // 8
 };
+struct ArgsAllocator {
+    ArgsAllocator() {}
+};
 struct ArgsList {
     int words[5];
+    ArgsList(const ArgsAllocator& allocator = ArgsAllocator()) __asm__("__ct__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ25x_std49allocator_Q224CGeometryResourceManager9CArgsLink_");
+    ~ArgsList();
+    void clear() __asm__("clear__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv");
+};
+// INFERRED: the purpose. The PS2 build calls the items CMemoryKeyLink; nothing adds one here.
+struct KeyList {
+    int words[5];
+    KeyList(const ArgsAllocator& allocator = ArgsAllocator()) __asm__("__ct__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__FRCQ25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink_");
+    ~KeyList();
+    void clear() __asm__("clear__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv");
 };
 struct ArgsIterator {
     ArgsNode* node;
@@ -56,23 +70,16 @@ struct ArgsIndex {
     ArgsIndex(unsigned int value_) : value(value_) {}
 };
 
+#include "game/geometry_resource_manager.hpp"
+template class TResourceManager<CMeshResource>;  // for its class table
+
 extern "C" {
-void* __nw__FUi(unsigned int);
 char* DataFileName__5CGameCFPCc(Game*, const char*);
 ResourceEntry* GetResourceEntry__38TResourceManagerCFUi(const CGeometryResourceManager*, unsigned int index);
 void* LoadResource__11CMeshLoaderFP3IffiScPUi(Iff*, int, signed char, int*);
 CMeshResource* __ct__18CGeometryResourcesFv(void*);
 void SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(CMesh*, void (*)(unsigned int, void*, int), unsigned int, void*, int);
-void __ct__38TResourceManager_18CGeometryResources_FR14CMemoryManagerUiPFPCvUiPv_v(CGeometryResourceManager*, CMemoryManager*, int, void (*)(const char*, int, unsigned int));
-void __dt__38TResourceManager_18CGeometryResources_Fv(CGeometryResourceManager*, int);
 HandleB ReserveResource__38TResourceManager_18CGeometryResources_FPCc(CGeometryResourceManager*, const char*);
-void SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(CGeometryResourceManager*, unsigned int index, void* handle, int bytes);
-void __ct__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ25x_std49allocator_Q224CGeometryResourceManager9CArgsLink_(ArgsList*, const char&);
-void clear__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(ArgsList*);
-void __dt__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(ArgsList*, int);
-void __ct__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__FRCQ25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink_(ArgsList*, const char&);
-void clear__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv(ArgsList*);
-void __dt__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv(ArgsList*, int);
 void Preload__38TResourceManager_18CGeometryResources_FUiPCcb(CGeometryResourceManager*, unsigned int index, const char* path, int async);
 ArgsIterator begin__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(ArgsList*);
 ArgsIterator end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(ArgsList*);
@@ -85,15 +92,7 @@ extern CMemoryManager* gResourceMemoryHeap;
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 CGeometryResourceManager *gGeometryResourceManager __attribute__((aligned(8))) = 0;
 extern CMemoryManager* m_MemoryManager__11CMeshLoader;
-extern char __vt__24CGeometryResourceManager[];         // virtual table of CGeometryResourceManager
 }
-
-class CGeometryResourceManager : public CResourceManager {
-public:
-    ArgsList arguments;             // 76
-    ArgsList pending;               // 96
-    static void AsyncCallback(const char* data, int size, unsigned int index);
-};
 
 extern "C" {
 int _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(CGeometryResourceManager* self, unsigned int index, CArgsLink& args);
@@ -104,8 +103,8 @@ void fn_800AA970(unsigned int index, void* handle, int bytes);
 }
 
 // 0x800AA664 (604 bytes): AsyncCallback__24CGeometryResourceManagerFPCvUiPv
-void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigned int index) {
-    CMemoryManager* memory = gGeometryResourceManager->memory;
+void CGeometryResourceManager::AsyncCallback(const void* data, unsigned int size, void* index) {
+    CMemoryManager* memory = gGeometryResourceManager->m_memory;
     memory->BeginCount();
     void* handle = memory->Allocate(sizeof(CMeshResource));
     void* storage = memory->LookUp(handle);
@@ -114,12 +113,12 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
     if (size)
         open__3IffFPCcPCv(&iff, "NewGeometry", data);
     else
-        open__3IffFPCci(&iff, data, 1);
+        open__3IffFPCci(&iff, static_cast<const char*>(data), 1);
     if (seekForm__3IffFPCci(&iff, "FILE", 0)) {
         if (seekForm__3IffFPCci(&iff, "MESH", 0)) {
             CArgsLink args;
             __ct__Q224CGeometryResourceManager9CArgsLinkFv(&args);
-            _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(gGeometryResourceManager, index, args);
+            _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(gGeometryResourceManager, reinterpret_cast<unsigned int>(index), args);
             resource->mesh = LoadMesh__24CGeometryResourceManagerFP3IffiSc(&iff, args.argument, args.flag);
             exitForm__3IffPointer(&iff);
         }
@@ -137,65 +136,42 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
     close__3IffFv(&iff);
     int bytes = memory->EndCount();
     if (resource->mesh == 0)
-        SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(gGeometryResourceManager, index, handle, bytes);
+        gGeometryResourceManager->SetLoadedStatus(reinterpret_cast<unsigned int>(index), reinterpret_cast<unsigned int>(handle), bytes);
     else
-        SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(resource->mesh, fn_800AA970, index, handle, bytes);
+        SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(resource->mesh, fn_800AA970, reinterpret_cast<unsigned int>(index), handle, bytes);
 }
 
-struct GeometryManagerWords {
-    int words[18];
-    void* table;                    // 72
-    ArgsList arguments;             // 76
-    ArgsList pending;               // 96
-};
-
-extern "C" {
-CGeometryResourceManager* __ct__24CGeometryResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory);
-
-// 0x800AA8C0 (88 bytes): Install__24CGeometryResourceManagerFv
-void Install__24CGeometryResourceManagerFv() {
-    CGeometryResourceManager** slot = &gGeometryResourceManager;
-    CGeometryResourceManager* manager = __ct__24CGeometryResourceManagerFR14CMemoryManager(__nw__FUi(116), gResourceMemoryHeap);
-    CMemoryManager* memory = manager->memory;
-    *slot = manager;
-    m_MemoryManager__11CMeshLoader = memory;
-    manager->release = RegisterGeometryResource__21CResourceCacheManagerFUi;
+// 0x800AA8C0 (88 bytes)
+void CGeometryResourceManager::Install() {
+    gGeometryResourceManager = new CGeometryResourceManager(*gResourceMemoryHeap);
+    m_MemoryManager__11CMeshLoader = gGeometryResourceManager->m_memory;
+    gGeometryResourceManager->m_release = RegisterGeometryResource__21CResourceCacheManagerFUi;
 }
 
-// 0x800AA918 (88 bytes): Remove__24CGeometryResourceManagerFv
-void fn_800AA918() {
+// 0x800AA918 (88 bytes)
+void CGeometryResourceManager::Remove() {
     delete gGeometryResourceManager;
     gGeometryResourceManager = 0;
 }
 
+extern "C" {
 // 0x800AA970 (60 bytes): the mesh of an entry is ready
 void fn_800AA970(unsigned int index, void* handle, int bytes) {
-    SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(gGeometryResourceManager, index, handle, bytes);
+    gGeometryResourceManager->SetLoadedStatus(index, reinterpret_cast<unsigned int>(handle), bytes);
 }
 
-// 0x800AA9AC (120 bytes): __ct__24CGeometryResourceManagerFR14CMemoryManager
-CGeometryResourceManager* __ct__24CGeometryResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory) {
-    GeometryManagerWords* self = static_cast<GeometryManagerWords*>(storage);
-    __ct__38TResourceManager_18CGeometryResources_FR14CMemoryManagerUiPFPCvUiPv_v(reinterpret_cast<CGeometryResourceManager*>(self), memory, 1000,
-                CGeometryResourceManager::AsyncCallback);
-    char allocator1;
-    char allocator2;
-    self->table = __vt__24CGeometryResourceManager;
-    __ct__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ25x_std49allocator_Q224CGeometryResourceManager9CArgsLink_(&self->arguments, allocator1);
-    __ct__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__FRCQ25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink_(&self->pending, allocator2);
-    clear__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->arguments);
-    clear__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv(&self->pending);
-    return reinterpret_cast<CGeometryResourceManager*>(self);
 }
 
-// 0x800AAA24 (92 bytes): __dt__24CGeometryResourceManagerFv
-void __dt__24CGeometryResourceManagerFv(GeometryManagerWords* self, int flags) {
-    self->table = __vt__24CGeometryResourceManager;
-    __dt__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv(&self->pending, 2);
-    __dt__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->arguments, 2);
-    __dt__38TResourceManager_18CGeometryResources_Fv(reinterpret_cast<CGeometryResourceManager*>(self), flags);
+// 0x800AA9AC (120 bytes)
+CGeometryResourceManager::CGeometryResourceManager(CMemoryManager& memory) : TResourceManager<CMeshResource>(memory, 1000, AsyncCallback) {
+    m_arguments.clear();
+    m_memoryKeys.clear();
 }
 
+// 0x800AAA24 (92 bytes)
+CGeometryResourceManager::~CGeometryResourceManager() {}
+
+extern "C" {
 void _PreserveArgs__24CGeometryResourceManagerFUiiSc(CGeometryResourceManager* self, unsigned int index, int argument, signed char flag);
 
 // 0x800AAA80 (292 bytes): LoadResources__24CGeometryResourceManagerFPCciScb
@@ -205,8 +181,8 @@ HandleB LoadResources__24CGeometryResourceManagerFPCciScb(CGeometryResourceManag
     if (GetResourceEntry__38TResourceManagerCFUi(self, index)->Is(kResourceNone)) {
         _PreserveArgs__24CGeometryResourceManagerFUiiSc(self, index, argument, flag);
         if (argument) {
-            self->entries[index].state = kResourceUnloaded;
-            CGeometryResourceManager::AsyncCallback(DataFileName__5CGameCFPCc(_g_Game, name), 0, index);
+            self->m_entries[index].state = kResourceUnloaded;
+            CGeometryResourceManager::AsyncCallback(DataFileName__5CGameCFPCc(_g_Game, name), 0, reinterpret_cast<void*>(index));
         } else {
             Preload__38TResourceManager_18CGeometryResources_FUiPCcb(self, index, DataFileName__5CGameCFPCc(_g_Game, name), async);
         }
@@ -216,21 +192,21 @@ HandleB LoadResources__24CGeometryResourceManagerFPCciScb(CGeometryResourceManag
 
 // 0x800AABA4 (184 bytes): _PreserveArgs__24CGeometryResourceManagerFUiiSc
 void _PreserveArgs__24CGeometryResourceManagerFUiiSc(CGeometryResourceManager* self, unsigned int index, int argument, signed char flag) {
-    ArgsIterator found = find_if_Q35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator_10SearchArgs___5x_stdFQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iteratorQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator10SearchArgs(begin__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->arguments), end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->arguments), index);
-    if (found == end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->arguments)) {
+    ArgsIterator found = find_if_Q35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator_10SearchArgs___5x_stdFQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iteratorQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator10SearchArgs(begin__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->m_arguments), end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->m_arguments), index);
+    if (found == end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->m_arguments)) {
         CArgsLink args;
         __ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc(&args, index, argument, flag);
-        push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink(&self->arguments, args);
+        push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink(&self->m_arguments, args);
     }
 }
 
 // 0x800AAC5C (216 bytes): _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink
 int _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(CGeometryResourceManager* self, unsigned int index, CArgsLink& args) {
-    ArgsIterator found = find_if_Q35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator_10SearchArgs___5x_stdFQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iteratorQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator10SearchArgs(begin__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->arguments), end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->arguments), index);
-    if (found == end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->arguments))
+    ArgsIterator found = find_if_Q35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator_10SearchArgs___5x_stdFQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iteratorQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator10SearchArgs(begin__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->m_arguments), end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->m_arguments), index);
+    if (found == end__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->m_arguments))
         return 0;
     args = found.node->args;
-    erase__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator(&self->arguments, found);
+    erase__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator(&self->m_arguments, found);
     return 1;
 }
 
@@ -253,7 +229,7 @@ CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFv(CArgsLink* self) {
 CMesh* LoadMesh__24CGeometryResourceManagerFP3IffiSc(Iff* iff, int argument, signed char flag) {
     int bytes = 0;
     void* handle = LoadResource__11CMeshLoaderFP3IffiScPUi(iff, argument, flag, &bytes);
-    return static_cast<CMesh*>(gGeometryResourceManager->memory->LookUp(handle));
+    return static_cast<CMesh*>(gGeometryResourceManager->m_memory->LookUp(handle));
 }
 }
 

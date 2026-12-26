@@ -1,5 +1,6 @@
 // CParticleSystem: spawns, sorts, culls and draws the particles of a level (0x800A12AC - 0x800A35FC).
 // INFERRED: the file name, from the class.
+#pragma implementation "particle_system.hpp"
 #include "game/swoosh_particles_types.hpp"
 
 // The inline functions belong to this file: normal globals in .text after the others, not linkonce copies.

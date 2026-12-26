@@ -812,7 +812,7 @@ void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager*, int
 void fn_801F9B74(const void* mesh);
 void fn_801FB750(const void* mesh);
 extern uint lbl_80288E08;                 // the number of the position matrix: the first of kPositionMatrices
-extern uint lbl_802A7F58;                       // the number of the texture matrix of the shadow
+extern int lbl_802A7F34[10];                    // GX_TEXMTX0 to GX_TEXMTX9; the last is for the shadow
 void fn_80201000(CPS2ShadowManager*, const Matrix* world);
 void fn_802013F8(CPS2ShadowManager*);
 }

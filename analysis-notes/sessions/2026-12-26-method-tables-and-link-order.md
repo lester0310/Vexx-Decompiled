@@ -115,5 +115,13 @@ Many files were on real classes already, but `#pragma interface` kept the compil
 Left, with the reason: the constants of `CLevel` (0x80259DFC, 0x8025A408), `CActor` (0x80267734) and shimmer (0x80287EA8) belong to files with open functions; no proven owner for 0x80289AF8, 0x80259020, 0x80258FE4, 0x8026AAA0,
 `.bss` 0x80301140 (4,096 bytes that nothing reads by name) and 0x80309374; 0x8026D6F4 and the `.sdata2` of `sdk_mtx` were tried and put back; 0x8031F4A4 (1,372) and 0x8031ECF4 not tried again.
 
-Still to do. The file writes its table by hand (`__vt__...` stored in a constructor): `Game`. Missing methods in the class: `CAnimLinkToken` (`Init`, `AddLink`).
-Extra copies: `ItemObject`, `PostProcessing`, `Material`, `NavLink`, `DynamicMesh`.
+## The engine classes (same day, in parallel)
+
+`CGame`, `CGameSettings`, `CHistory`, `CLevel`, `CJinxedGame` and its settings, paths and navigation, materials and textures, the effects on the picture, particles, resource managers, memory managers and the seven `SL_*Parms`: 6,856 bytes, no exception.
+
+- 13 files own the small variables at 0x802A7E20-0x802A8110. **A file that owns early data cannot own late data** (dtk: "Cyclic dependency"), and no file before it in the link order can either. So 37 files have their tables in `X_table.cpp` units now.
+- A table symbol may cover two tables (`__vt__5CGame`, `lbl_802AA7F0`): check its size against the number of slots.
+- Asm labels on methods that the same file defines break the assembler; use pairs in `sym_fixups.json`.
+- `aligned(8)` pads `.data` to a multiple of 8, so the range in `splits.txt` must end there too.
+
+Left: 0x802A80F0 (16 bytes, `FreeFollowCameraBehavior`), `lbl_802A8110` (0x80, nothing names it), `lbl_802A8340` (0x38, an abstract table of an unknown class). Most bodies of `CGame` and `CLevel` are still `extern "C"` functions.

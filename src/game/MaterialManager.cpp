@@ -1,6 +1,9 @@
 // Vexx (GJXP51) - textures, render stages, materials and their manager
 // INFERRED: the file name, from the class.
 // Range: 0x800711DC - 0x800756FC
+#pragma implementation "material_manager.hpp"
+#pragma implementation "base_material.hpp"
+#pragma implementation "base_texture.hpp"
 #include "game/materials_textures_types.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CNavLink: a connection between two navigation nodes
 // INFERRED: the file name, from the class.
 // Address: 0x800769AC - 0x80076C80, 12 functions.
+#pragma implementation "nav_link.hpp"
 #include "game/materials_paths_types.hpp"
 #include "game/nav_types.hpp"
 
@@ -32,11 +33,11 @@ CNavLink* CNavLink::CreateByParsing(CTextFileParser& parser) {
     return link;
 }
 
-int CNavLink::IsTwoWay() { return 0; }
-int CNavLink::IsNavigable() { return 1; }
-int CNavLink::IsObstructedType() { return 0; }
-int CNavLink::IsNegotiated() { return 0; }
-int CNavLink::LastType() { return 0; }
+int CNavLink::IsTwoWay() const { return 0; }
+int CNavLink::IsNavigable() const { return 1; }
+int CNavLink::IsObstructedType() const { return 0; }
+int CNavLink::IsNegotiated() const { return 0; }
+int CNavLink::LastType() const { return 0; }
 
 CNavLink::CNavLink() { Initialize(); }
 

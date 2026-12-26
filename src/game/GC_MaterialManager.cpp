@@ -387,7 +387,7 @@ void RenderDeferredMaterial__19CPS2MaterialManagerFiii(CPS2MaterialManager* self
                 if (self->shadowed && shadows && *mesh != 2 &&
                     (lastWorld != world || (previousShadowed != lastShadowed && lastShadowed))) {
                     fn_80201000(shadows, world);
-                    GXLoadTexMtxImm(shadows->worldToTexture, lbl_802A7F58, 0);
+                    GXLoadTexMtxImm(shadows->worldToTexture, lbl_802A7F34[9], 0);
                 }
                 if (lastWorld != world) {
                     Mtx34 inverse;

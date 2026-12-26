@@ -2,6 +2,7 @@
 // Range: 0x80163ED4 - 0x80164050 (380 bytes, 5 functions). The file name is from the PS2 build.
 // Owns .rodata 0x80276BB0-0x80276C80, so the constants must stay literals.
 
+#pragma implementation "game_material.hpp"
 #include "game/game_material.hpp"
 
 extern "C" {
@@ -56,7 +57,7 @@ inline int CGameMaterial::ParseProperty(CTextFileParser& parser) {
 
 // 0x80163FAC (120 bytes)
 // The player makes a noise on this material.
-inline void CGameMaterial::Apply2(const CActor& self, CActor& other) {
+inline void CGameMaterial::Apply2(const CActor& self, CActor& other) const {
     if (m_noise != 0.0f) {
         if (self.IsType(8)) static_cast<CPlayerObject&>(const_cast<CActor&>(self)).AddNoise(m_noise);
     }

@@ -3,6 +3,11 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+int lbl_802A7E50 __attribute__((aligned(8))) = 0;
+int g_ParticleRenderHelper = 1;
+float lbl_802A7E58 = 1.3f;  // no code of the game reads it
+
 // INFERRED: the name
 struct TexturePoint {
     TexturePoint(float x_, float y_) : x(x_), y(y_) {}

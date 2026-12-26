@@ -3,6 +3,24 @@
 // A source file of its own in the original: its constants begin at a multiple of 8, after padding. The file name is INFERRED.
 #include "game/enemies_world_combat_tail_types.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+// Volume curve
+u16 lbl_802A7FD8[128] __attribute__((aligned(8))) = {
+    0, 2, 8, 18, 32, 50, 73, 99, 130, 164, 203, 245, 292, 343, 398, 457,
+    520, 587, 658, 733, 812, 895, 983, 1074, 1170, 1269, 1373, 1481, 1592, 1708, 1828, 1952,
+    2080, 2212, 2348, 2488, 2632, 2781, 2933, 3090, 3250, 3415, 3583, 3756, 3933, 4114, 4298, 4487,
+    4680, 4877, 5079, 5284, 5493, 5706, 5924, 6145, 6371, 6600, 6834, 7072, 7313, 7559, 7809, 8063,
+    8321, 8583, 8849, 9119, 9394, 9672, 9954, 10241, 10531, 10826, 11125, 11427, 11734, 12045, 12360, 12679,
+    13002, 13329, 13660, 13995, 14335, 14678, 15025, 15377, 15732, 16092, 16456, 16823, 17195, 17571, 17951, 18335,
+    18723, 19115, 19511, 19911, 20316, 20724, 21136, 21553, 21974, 22398, 22827, 23260, 23696, 24137, 24582, 25031,
+    25484, 25941, 26402, 26868, 27337, 27810, 28288, 28769, 29255, 29744, 30238, 30736, 31238, 31744, 32254, 32768,
+};
+int lbl_802A80D8 = 0;          // THPPlayer is initialized
+AIDCallback lbl_802A80DC = 0;  // the sound callback before
+int lbl_802A80E0 = 0;          // sound system
+int lbl_802A80E4 = 0;          // file
+char lbl_802A80E8[4] = "mmc";  // no code of the game reads it
+
 THPPlayer lbl_8031ED80;                                      // g_Player
 u8 lbl_8031EF20[64] __attribute__((aligned(32)));            // the last bytes that were read
 short lbl_8031EF60[2][320] __attribute__((aligned(32)));     // sound buffers

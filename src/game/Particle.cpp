@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CParticle: one particle, and the base class of the emitters
 // Address: 0x800955A4 - 0x8009FFDC
 
+#pragma implementation "particle.hpp"
 #include "game/emit.hpp"
 
 // The inline functions belong to this file: normal globals in .text after the others, not linkonce copies.

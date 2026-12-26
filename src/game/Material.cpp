@@ -2,6 +2,7 @@
 // INFERRED: the file name, from the class.
 // Range: 0x80070C98 - 0x800711DC. Owns .rodata 0x8026094C - 0x80260A90.
 
+#pragma implementation "material.hpp"
 #include "game/scene_materials_types.hpp"
 
 extern "C" {
@@ -85,10 +86,10 @@ int CMaterial::ParseProperty(CTextFileParser& parser) {
     return found;
 }
 
-void CMaterial::Apply(CActor&, CActor&) {}
+void CMaterial::Apply1(const CActor&, CActor&) const {}
 
 // 0x80071038 (224 bytes)
-void CMaterial::Apply2(const CActor&, CActor& other) {
+void CMaterial::Apply2(const CActor&, CActor& other) const {
     if (other.IsType(damagees)) {
         float amount = damage * _g_Game->frameTime;
         if (amount > 0.0f && other.CanBeDamaged()) {

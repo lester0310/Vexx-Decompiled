@@ -59,6 +59,12 @@ extern CGame* _g_Game;
 extern CPS2MaterialManager* _g_pMaterialManager;
 extern int lbl_8030AA38[];
 extern int lbl_802A7F94, lbl_802A7F98;
+}
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+char* CDynamicMesh::s_pSkinFifo __attribute__((aligned(8))) = 0;
+int lbl_802A7F94 = -1;
+int lbl_802A7F98 = 0;
+extern "C" {
 int DeferredAllocMatrices__16CMaterialManagerFi(CMaterialManager*, int count);
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CMaterialManager*, const void* renderer, int material);
 void DeferredEnd__16CMaterialManagerFv(CMaterialManager*);

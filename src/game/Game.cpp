@@ -1,4 +1,5 @@
 // Vexx (GJXP51) - QuagMain and the CGame main loop
+#pragma implementation "game_class.hpp"
 // INFERRED: the file name, from the class.
 // Range: 0x8003FAC8 - 0x8004448C (18884 bytes, 126 functions)
 inline void* operator new(unsigned int, void* p) { return p; }
@@ -191,23 +192,7 @@ void fn_80050268(void*, int);
 void clear__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(void*);
 }
 
-class CGame {
-public:
-    x_std::string MakeDataFileName(const char*) const;
-    void MoveLevelToStandby(void*);
-    void InitializeFileSystem();
-    void UpdateFakeJoystickInputs();
-    void* PushLevel(void*, int, int);
-    void PopLevel();
-    int ScreenWidth();
-    int ScreenHeight();
-    void ResetHistories();
-    bool HasPendingLevels();
-    void InitializeLoadingScreen();
-    void UpdateLoadingScreen();
-    void RenderLoadingScreen();
-    void SetLanguage(int);
-};
+#include "game/game_class.hpp"
 
 class CActor {
 public:
@@ -1948,7 +1933,7 @@ char* _g_GameAllocator = 0;
 }
 
 // 0x80043B5C (60 bytes): CGame::ResetHistories
-void CGame::ResetHistories() { RecoveredSafePointer p = ((GameLayout*)this)->histories; if (p) Reset__10CHistoriesFi(p.p); }
+void CGame::ResetHistories(int) { RecoveredSafePointer p = ((GameLayout*)this)->histories; if (p) Reset__10CHistoriesFi(p.p); }
 
 extern "C" {
 // 0x80043B98 (4 bytes): OnHistoryChanged__5CGameFv

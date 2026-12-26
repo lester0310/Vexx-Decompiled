@@ -17,6 +17,7 @@ ItemObject. ProDG game code.
 
 - 2026-12-22: Split from `audio_driver_spu_hal_suite` along the PS2 class names.
 - 9/9, promoted. Real classes from the PS2 names are in `src/game/audio_driver.hpp`, shared by the six audio units. The parameter blocks are read word by word with inline constructors (`DigitalParms` and the classes derived from it).
+- 2026-12-26: The compiler writes the method tables of the seven SL_*Parms classes; the table unit owns the bytes and symfix compares them with retail. The setters take unsigned int and unsigned short, as the retail names say. `verify_unit.py --all`: 9 of 9 functions exact.
 
 ## Blockers
 

@@ -22,6 +22,7 @@ levers: [mps-float, split, real copy assignment, stl-style reverse loop, float l
   - one-pass `do { } while (false)` in `fn_800417F8` -> a `0.0f` literal instead of an extern constant.
   - shared `zero` in `fn_8003FE5C` -> `resetResource(self, 0)`, the same free-and-replace every member uses.
 - 2026-12-26: the file owns more of its data: .rodata 0x802592A4-0x8025999C (was 0x80259634-0x8025999C); .bss 0x803038D8-0x803039FC. `verify_unit.py` -> 126/126 functions, `main.dol` identical.
+- 2026-12-26: The compiler writes the method table of CGame; the table unit owns the bytes and symfix compares them with retail. Most bodies are still extern "C" functions. __vt__5CGame covered two tables: the second (lbl_802A8340, 0x38, pure virtuals) has no known class. `verify_unit.py --all`: 126 of 126 functions exact.
 
 ## Quirks kept
 
