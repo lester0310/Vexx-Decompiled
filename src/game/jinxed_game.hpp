@@ -1,10 +1,10 @@
 #ifndef GAME_JINXED_GAME_HPP
 #define GAME_JINXED_GAME_HPP
 
-// The virtual tables are linked from the retail data section, not emitted by the units that include this file.
-#pragma interface
+// JinxedGame.cpp writes the table of CJinxedGame.
+#pragma interface "jinxed_game_inlines"
 
-// CGame, CJinxedGame and their history tables, as seen by the CJinxedGame, CJinxedLevel and CMascotSavedGame units.
+// CJinxedGame and its history tables, as seen by the CJinxedGame, CJinxedLevel and CMascotSavedGame units.
 // Virtual function names come from the PS2 build where one was found; slotNN is an unnamed entry of the virtual table.
 
 #include "game/x_vector.hpp"
@@ -52,102 +52,8 @@ public:
 };
 #endif
 
-struct GameMode { int mode; };
-
-class CActorTypeList;
-class CLevelEntryTasks;
-class CGameSettings;
-class CMascotSavedGame;
-class CWorldActor;
-class CControllers;
-class CTreeFileManager;
-class CSoundManager;
-
-class CGame {
-public:
-    CLevel* currentLevel;
-    int unknown4;
-    x_std::vector<CLevel*> activeLevels;   // 8
-    x_std::vector<CLevel*> standbyLevels;  // 24
-    char unknown40[104];
-    unsigned int frame;  // 144
-    char unknown148[4];
-    GameMode* mode;  // 152
-    class CGameSettings* settings;  // 156
-    void* actorValues;  // 160
-    char unknown164[12];
-    CHistories* histories;  // 176
-    char unknown180[16];
-    class CTextGroups* textGroups;  // 196
-    CTreeFileManager* treeFiles;  // 200
-    void* unknown204;
-    CSoundManager* sounds;  // 208
-    CControllers* controllers;  // 212
-    int unknown216;
-    CActorTypeList* actorTypes;  // 220
-    unsigned char showsLoadingScreen;  // 224
-    char unknown225[35];
-    CGame(const char* name);
-    // 260: virtual table
-    virtual ~CGame();
-    virtual void Begin(void* settings);
-    virtual void Update(float dt);
-    virtual void Render();
-    virtual const char* Name() const;
-    virtual const char* Version();
-    virtual void slot07();
-    virtual float DefaultSoundUpdateDistance() const;
-    virtual void InitializeLoadingScreen();
-    virtual void UpdateLoadingScreen();
-    virtual void RenderLoadingScreen();
-    virtual void slot12();
-    virtual void InitializeFileSystem();
-    virtual void* ShadowMaterial(int) const;
-    virtual void* ShadowMesh(int) const;
-    virtual const char* StartupLevelFileName() const;
-    virtual void slot17();
-    virtual int slot18();
-    virtual bool ShouldActorUpdate(CLevel*, CActor*);
-    virtual CLevel* CreateLevel(const char*);
-    virtual CActor* CreateActor(CLevel*, const char*, const char*, const char*);
-    virtual void* CreateDeity(const char*, const char*, const char*);
-    virtual CLinkCause* CreateLinkCause(const char*);
-    virtual CLinkEvent* CreateLinkEvent(const char*);
-    virtual CLinkConditional* CreateLinkConditional(const char*);
-    virtual void slot26();
-    virtual void* CreateMaterial(const char*);
-    virtual void slot28();
-    virtual void slot29();
-    virtual void* slot30();
-    virtual void* CreatePathNode() const;
-    virtual void* CreateNavigationNode() const;
-    virtual void* CreateNavigationLink() const;
-    virtual void* CreateNavigationData() const;
-    virtual void HandleNewLevel();
-    virtual void HandleChangeInConnectedControllers(unsigned int, unsigned int);
-    virtual void slot37();
-    virtual void slot38();
-    virtual const char* ReplacementFont(const char*, char*) const;
-    virtual void ResetHistories();
-    virtual void AssignMemoryUnitData(CMemoryUnitData&);
-    virtual void HandleSaveDataComplete(CMemoryUnitData&);
-    virtual void HandleLoadDataComplete(CMemoryUnitData&);
-    virtual void slot44();
-    virtual void HandleDeleteDataComplete(CMemoryUnitData&);
-    virtual void slot46();
-    virtual void slot47();
-    virtual void slot48();
-    virtual void slot49();
-    virtual void slot50();
-    virtual void slot51();
-    virtual int slot52();
-
-    bool HistoriesExist() const {
-        bool exist = true;
-        if (!histories) exist = false;
-        return exist;
-    }
-};
+#include "game/game_class.hpp"
+#pragma interface "jinxed_game_inlines"
 
 // Owns one object and deletes it.
 template <class T> class x_ptr {
@@ -209,6 +115,7 @@ public:
 
 class CGeometry;
 
+#pragma interface
 class CJinxedGame : public CGame {
 public:
     float unknown264, unknown268;
@@ -233,6 +140,46 @@ public:
 
     CJinxedGame();
     virtual ~CJinxedGame();
+    virtual void Begin(CGameSettings*);
+    virtual void Update(float);
+    virtual const char* Name() const;
+    virtual const char* Version() const;  // in jinxed_world_actor.cpp
+    virtual int DefaultSoundUpdateDistance() const;
+    virtual void InitializeLoadingScreen();
+    virtual void UpdateLoadingScreen();
+    virtual void RenderLoadingScreen();
+    virtual void DestroyLoadingScreen();
+    virtual void InitializeFileSystem();
+    virtual int ShadowMaterial(int) const;
+    virtual CGeometry* ShadowMesh(int) const;
+    virtual const char* StartupLevelFileName() const;
+    virtual void PrepareLevelSelectionList(PrelistedLevels&);
+    virtual const char* LevelDebugDisplayName(const char*) const;
+    virtual CLevel* CreateLevel(const char*);
+    virtual CActor* CreateActor(CLevel*, const char*, const char*, const char*);
+    virtual void* CreateDeity(const char*, const char*, const char*);
+    virtual CLinkCause* CreateLinkCause(const char*);
+    virtual CLinkEvent* CreateLinkEvent(const char*);
+    virtual CLinkConditional* CreateLinkConditional(const char*);
+    virtual void GetLightingParameters(CLightingParameters&) const;
+    virtual void* CreateMaterial(const char*);
+    virtual void* CreatePath() const;
+    virtual void* CreatePathNode() const;
+    virtual void* CreateNavigationNode() const;
+    virtual void* CreateNavigationLink() const;
+    virtual void* CreateNavigationData() const;
+    virtual void HandleChangeInConnectedControllers(unsigned int, unsigned int);
+    virtual const char* ReplacementFont(const char*, char*) const;
+    virtual void ResetHistories(int);
+    virtual void AssignMemoryUnitData(CMemoryUnitData&);
+    virtual void HandleSaveDataComplete(CMemoryUnitData&);
+    virtual void HandleLoadDataComplete(CMemoryUnitData&);
+    virtual void slot44(CMemoryUnitData&);
+    virtual void HandleDeleteDataComplete(CMemoryUnitData&);
+    virtual void HandleCheckAvailableSpaceComplete(CMemoryUnitData&);
+    virtual void HandleCheckFileExistComplete(CMemoryUnitData&);
+    virtual void OnHistoryChanged();
+    virtual CParticleSystemMemory* slot52();
 
     static int HeartsInWorld(int world);  // the worlds and hearts count from 1
     static int AbsoluteHeartNumber(int world, int heart);

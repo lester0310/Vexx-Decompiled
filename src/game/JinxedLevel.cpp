@@ -337,7 +337,7 @@ void CJinxedLevel::EnableParticleSystem() {
     }
     x_printf__FPCce("Particle limits: %i particles, %i swoosh points\n", properties.m_particleLimit, properties.m_swooshLimit);
     EnableParticleSystem__6CLevelFv(this);
-    SetMemory__15CParticleSystemFP21CParticleSystemMemory(m_particles->unknown4, _g_JinxedGame->slot52());
+    SetMemory__15CParticleSystemFP21CParticleSystemMemory(m_particles->unknown4, reinterpret_cast<int>(_g_JinxedGame->slot52()));
 }
 
 // 0x8015705C

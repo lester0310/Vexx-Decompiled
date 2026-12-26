@@ -1,7 +1,8 @@
 // Vexx (GJXP51) - CJinxedGame: the game object of Vexx, with its actor types, histories and loading screen
 // Range: 0x8015402C - 0x80156E84 (11864 bytes, 77 functions)
 
-// The virtual tables are linked from the retail data section, not emitted here.
+#pragma implementation "jinxed_game.hpp"
+#pragma implementation "game_navigation.hpp"
 #pragma interface
 
 #include "game/game_allocator.hpp"
@@ -156,16 +157,13 @@ public:
 };
 
 // The classes of the navigation system. The game has its own class for each of them.
-class CPath : public CGameClassAllocator { public: int unknown0[16]; virtual ~CPath(); CPath(); };
-class CJinxedPathNode : public CPath { public: virtual ~CJinxedPathNode(); CJinxedPathNode() {} };
-class CPathNode : public CGameClassAllocator { public: int unknown0[41]; virtual ~CPathNode(); CPathNode(); };
-class CJinxedPathNodeLink : public CPathNode { public: virtual ~CJinxedPathNodeLink(); CJinxedPathNodeLink() {} };
+class CTextFileParser;
+class CPath : public CGameClassAllocator { public: int unknown0[16]; virtual ~CPath(); virtual int ParseProperty(CTextFileParser&); CPath(); };
+class CPathNode : public CGameClassAllocator { public: int unknown0[41]; virtual ~CPathNode(); virtual int ParseProperty(CTextFileParser&); CPathNode(); };
 class CNavNode : public CGameClassAllocator { public: int unknown0[26]; virtual ~CNavNode(); CNavNode(); };
-class CJinxedNavNode : public CNavNode { public: virtual ~CJinxedNavNode(); CJinxedNavNode() {} };
 class CNavLink : public CGameClassAllocator { public: int unknown0[7]; virtual ~CNavLink(); CNavLink(); };
-class CJinxedNavLink : public CNavLink { public: virtual ~CJinxedNavLink(); CJinxedNavLink() {} };
-class CNavData { public: int unknown0[22]; virtual ~CNavData(); CNavData(); };
-class CJinxedNavData : public CNavData { public: virtual ~CJinxedNavData(); CJinxedNavData() {} };
+class CNavData { public: int unknown0[22]; virtual ~CNavData(); virtual void Setup(CLevel*); virtual void Update(float, CLevel*); CNavData(); };
+#include "game/game_navigation.hpp"
 class CJinxedMaterial : public CGameClassAllocator { public: int unknown0[12]; CJinxedMaterial(const char*); };
 
 class CControllers {
@@ -527,51 +525,56 @@ CJinxedGame::~CJinxedGame() {
 
 extern "C" {
 
+}
+
 // 0x80154338: CJinxedGame::InitializeFileSystem
-void InitializeFileSystem__11CJinxedGameFv(CJinxedGame* self) {
+void CJinxedGame::InitializeFileSystem() {
     char name[128];
-    CGame__InitializeFileSystem(self);
+    CGame__InitializeFileSystem(this);
     int number = 0;
     do {
         x_sprintf__FPcPCce(name, lbl_802A78D8, number);
-        if (!_STDIO_FileExists(DataFileName__5CGameCFPCc(self, name))) break;
-        MountTree__16CTreeFileManagerFPCcbUi(self->treeFiles, DataFileName__5CGameCFPCc(self, name), 0, 0, 0);
+        if (!_STDIO_FileExists(DataFileName__5CGameCFPCc(this, name))) break;
+        MountTree__16CTreeFileManagerFPCcbUi(treeFiles, DataFileName__5CGameCFPCc(this, name), 0, 0, 0);
         ++number;
     } while (number < 100);
     number = 0;
     do {
         x_sprintf__FPcPCce(name, "patch%d.tre", number);
-        if (!_STDIO_FileExists(DataFileName__5CGameCFPCc(self, name))) break;
-        MountTree__16CTreeFileManagerFPCcbUi(self->treeFiles, DataFileName__5CGameCFPCc(self, name), 0, 0, 0);
+        if (!_STDIO_FileExists(DataFileName__5CGameCFPCc(this, name))) break;
+        MountTree__16CTreeFileManagerFPCcbUi(treeFiles, DataFileName__5CGameCFPCc(this, name), 0, 0, 0);
         ++number;
     } while (number < 100);
 }
 
+extern "C" {
 // Block names of the object files, read by another unit.
 extern const char lbl_80272E70[] = "ATTR";
 extern const char lbl_80272E78[] = "OPEN";
 
+}
+
 // 0x80154448: CJinxedGame::Begin
-void Begin__11CJinxedGameFP13CGameSettings(CJinxedGame* self, CGameSettings* settings) {
-    delete settings;
-    settings = 0;
-    Begin__5CGameFP13CGameSettings(self, new CJinxedGameSettings);
-    self->savedGame = new CMascotSavedGame;
-    self->optionsHistory = 0;
-    self->frontEndHistory = 0;
-    self->unknown436 = 0;
-    self->gameHistory = 0;
-    self->cheatHistory = 0;
-    self->inventoryHistory = 0;
-    self->heartHistory = 0;
-    self->playTime = 0.0f;
-    self->optionsHistory = OptionsHistory__11CJinxedGameCFv(self);
-    self->frontEndHistory = FrontEndHistory__11CJinxedGameCFv(self);
-    self->optionsHistory->Item(6).Set(_g_Game->unknown216);
-    if (self->frontEndHistory) self->frontEndHistory->Item(6).Set(1);
-    self->frontEndHistory->Item(9).Set(0);
-    fn_8024EF24(self->unknown400, self->unknown400 + 9, 0);
-    SetRumbleIntensity__16CGameControllersFf(_g_Game->controllers, self->settings->rumbleIntensity);
+void CJinxedGame::Begin(CGameSettings* unused) {
+    delete unused;
+    unused = 0;
+    Begin__5CGameFP13CGameSettings(this, new CJinxedGameSettings);
+    savedGame = new CMascotSavedGame;
+    optionsHistory = 0;
+    frontEndHistory = 0;
+    unknown436 = 0;
+    gameHistory = 0;
+    cheatHistory = 0;
+    inventoryHistory = 0;
+    heartHistory = 0;
+    playTime = 0.0f;
+    optionsHistory = OptionsHistory__11CJinxedGameCFv(this);
+    frontEndHistory = FrontEndHistory__11CJinxedGameCFv(this);
+    optionsHistory->Item(6).Set(_g_Game->unknown216);
+    if (frontEndHistory) frontEndHistory->Item(6).Set(1);
+    frontEndHistory->Item(9).Set(0);
+    fn_8024EF24(unknown400, unknown400 + 9, 0);
+    SetRumbleIntensity__16CGameControllersFf(_g_Game->controllers, settings->rumbleIntensity);
     for (int i = 0; i < 2; ++i) {
         const char* name = m_ShadowBitmapFileNames__11CJinxedGame[i];
         if (name)
@@ -586,31 +589,32 @@ void Begin__11CJinxedGameFP13CGameSettings(CJinxedGame* self, CGameSettings* set
         lbl_8031CFD8[i].geometry = MakeGeometry(lbl_802A79C4[i]);
         lbl_8031CFD8[i].LoadId();
     }
-    fn_80085678(self->unknown204, "Vexx");
-    GameHistory__11CJinxedGameCFv(self);
-    CheatHistory__11CJinxedGameCFv(self);
-    InventoryHistory__11CJinxedGameCFv(self);
-    HeartHistory__11CJinxedGameCFv(self);
-    OptionsHistory__11CJinxedGameCFv(self);
-    FrontEndHistory__11CJinxedGameCFv(self);
+    fn_80085678(unknown204, "Vexx");
+    GameHistory__11CJinxedGameCFv(this);
+    CheatHistory__11CJinxedGameCFv(this);
+    InventoryHistory__11CJinxedGameCFv(this);
+    HeartHistory__11CJinxedGameCFv(this);
+    OptionsHistory__11CJinxedGameCFv(this);
+    FrontEndHistory__11CJinxedGameCFv(this);
     fn_801A0F64();
     unsigned char speakers = OSGetSoundMode();
     switch (speakers) {
     case 0:
         AAA_SetSpeakerConfiguration(0, 0);
-        self->optionsHistory->Item(15).Set(speakers);
+        optionsHistory->Item(15).Set(speakers);
         break;
     case 1:
         AAA_SetSpeakerConfiguration(1, 0);
-        self->optionsHistory->Item(15).Set(speakers);
+        optionsHistory->Item(15).Set(speakers);
         break;
     default:
         AAA_SetSpeakerConfiguration(1, 0);
-        self->optionsHistory->Item(15).Set(1);
+        optionsHistory->Item(15).Set(1);
         break;
     }
 }
 
+extern "C" {
 extern const char lbl_80272EA4[] = "Could not find actor type '%s', so created default actor";
 extern const char lbl_80272EE0[] = "Could not find history: %s";
 const char* SAVE_GAME_NAME_STRING = "game";     // the name of a saved game file
@@ -674,8 +678,10 @@ int AnyTextMessagesPending__11CJinxedGameFv(CJinxedGame* self) {
     return reading;
 }
 
+}
+
 // 0x80154C78: CJinxedGame::AssignMemoryUnitData
-void CJinxedGame__AssignMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
+void CJinxedGame::AssignMemoryUnitData(CMemoryUnitData& data) {
     data.title = "Vexx";
     data.titleLength = data.title.length();
     unsigned int position = data.file.find("new", 0);
@@ -691,48 +697,51 @@ void CJinxedGame__AssignMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data)
         } else {
             data.slot = g_LastSavedGameIndex;
         }
-        FillSavedGameBuffer__16CMascotSavedGameFv(self->savedGame);
-        data.buffer = CMascotSavedGame__SavedGameBuffer(self->savedGame);
+        FillSavedGameBuffer__16CMascotSavedGameFv(savedGame);
+        data.buffer = CMascotSavedGame__SavedGameBuffer(savedGame);
         if (data.operation == 1) {
-            int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
-            SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, g_LastSavedGameIndex, hearts);
+            int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(savedGame);
+            SetSaveGamesHeartsCollected__16CMascotSavedGameFii(savedGame, g_LastSavedGameIndex, hearts);
         }
         if (CurrentMode() == 4 || CurrentMode() == 3) {
             char text[32];
             data.title += "Save";
             int slot = data.slot;
-            x_sprintf__FPcPCce(text, "%d Hearts:%d", slot + 1, CMascotSavedGame__GetSaveGamesHeartsCollected(self->savedGame, slot));
+            x_sprintf__FPcPCce(text, "%d Hearts:%d", slot + 1, CMascotSavedGame__GetSaveGamesHeartsCollected(savedGame, slot));
             data.title += text;
         }
     } else if (data.file.compare("options") == 0) {
         data.type = 1;
         data.slot = 0;
-        if (data.operation == 1) FillOptionsSaveBuffer__16CMascotSavedGameFv(self->savedGame);
+        if (data.operation == 1) FillOptionsSaveBuffer__16CMascotSavedGameFv(savedGame);
         if (CurrentMode() == 4)
             data.title += "Options";
         else if (CurrentMode() == 3)
             data.title = "Options";
-        data.buffer = CMascotSavedGame__OptionsSaveBuffer(self->savedGame);
+        data.buffer = CMascotSavedGame__OptionsSaveBuffer(savedGame);
     }
 }
 
+extern "C" {
 const char* HeartString_2425 = "Hearts:";  // comes before the number of hearts in a file title
 
+}
+
 // 0x80154EFC: CJinxedGame::HandleLoadDataComplete
-void HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
+void CJinxedGame::HandleLoadDataComplete(CMemoryUnitData& data) {
     if (data.file.compare(0, x_strlen(SAVE_GAME_NAME_STRING), SAVE_GAME_NAME_STRING) == 0) {
-        ProcessSavedGameBuffer__16CMascotSavedGameFv(self->savedGame);
+        ProcessSavedGameBuffer__16CMascotSavedGameFv(savedGame);
         SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, MemoryUnitHistory__13ResourceNames, 10), g_LastSavedGameIndex, 0, 0, 1, 0);
-        int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
-        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, g_LastSavedGameIndex, hearts);
+        int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(savedGame);
+        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(savedGame, g_LastSavedGameIndex, hearts);
     } else {
-        ProcessOptionsSaveBuffer__16CMascotSavedGameFv(self->savedGame);
+        ProcessOptionsSaveBuffer__16CMascotSavedGameFv(savedGame);
         unsigned char speakers = OSGetSoundMode();
         if (speakers == 0) {
-            self->optionsHistory->Item(15).Set(speakers);
+            optionsHistory->Item(15).Set(speakers);
             AAA_SetSpeakerConfiguration(0, 0);
         } else {
-            CHistoryValue& item = self->optionsHistory->Item(15);
+            CHistoryValue& item = optionsHistory->Item(15);
             switch (item.value) {
             case 0:
                 item.Set(1);
@@ -754,11 +763,11 @@ void HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self,
             }
         }
     }
-    _g_Game->slot50();
+    _g_Game->OnHistoryChanged();
 }
 
 // 0x8015509C: takes over the directory of the memory card
-void HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
+void CJinxedGame::HandleCheckAvailableSpaceComplete(CMemoryUnitData& data) {
     if (data.file.compare(0, x_strlen(SAVE_GAME_NAME_STRING), SAVE_GAME_NAME_STRING) == 0) {
         if (data.hasFiles > 0) {
             for (int i = 0; i < data.fileCount; ++i) {
@@ -766,15 +775,15 @@ void HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData(CJinxed
                 if (data.files[i].exists) exists = 1;
                 SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, MemoryUnitHistory__13ResourceNames, i + 2), exists, 0, 0, 1, 0);
                 if (!exists) {
-                    SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, -1);
+                    SetSaveGamesHeartsCollected__16CMascotSavedGameFii(savedGame, i, -1);
                 } else if (CurrentMode() != 2) {
                     x_std::string name(data.files[i].name);
                     unsigned int position = name.rfind(HeartString_2425, npos__Q25x_std6string);
                     if (position != npos__Q25x_std6string) {
                         int hearts = x_atoi__FPCc(name.substr(position + x_strlen(HeartString_2425), npos__Q25x_std6string).data);
-                        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, hearts);
+                        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(savedGame, i, hearts);
                     } else {
-                        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, -1);
+                        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(savedGame, i, -1);
                     }
                 }
             }
@@ -786,23 +795,23 @@ void HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData(CJinxed
 }
 
 // 0x8015530C: CJinxedGame::UpdateLoadingScreen
-void CJinxedGame__UpdateLoadingScreen(CJinxedGame* self) {
-    if (self->showsLoadingScreen) {
+void CJinxedGame::UpdateLoadingScreen() {
+    if (showsLoadingScreen) {
         lbl_8031CFF0 += x_GetTime__Fv() - lbl_8031CFF8;
         lbl_8031CFF8 = x_GetTime__Fv();
         if (lbl_8031CFF0 > 0.05f) {
             ++lbl_8031D000;
             lbl_8031CFF0 = 0.0;
-            if (!_g_Game->settings->skipLoadingScreen) self->RenderLoadingScreen();
+            if (!_g_Game->settings->skipLoadingScreen) RenderLoadingScreen();
         }
-        CGame__UpdateLoadingScreen(self);
+        CGame__UpdateLoadingScreen(this);
     }
 }
 
 // 0x801553D0: CJinxedGame::HandleChangeInConnectedControllers
-void HandleChangeInConnectedControllers__11CJinxedGameFUiUi(CJinxedGame* self, unsigned int before, unsigned int now) {
-    if (self->frontEndHistory) {
-        switch (self->frontEndHistory->Item(6).value) {
+void CJinxedGame::HandleChangeInConnectedControllers(unsigned int before, unsigned int now) {
+    if (frontEndHistory) {
+        switch (frontEndHistory->Item(6).value) {
         case 0:
         case 1:
         case 2: break;
@@ -816,15 +825,15 @@ void HandleChangeInConnectedControllers__11CJinxedGameFUiUi(CJinxedGame* self, u
                     else
                         Print__7CDebugIFiPCce(&lbl_80309C00, 0, "added %d\n", i + 1);
                     if (_g_Game->controllers->WasConnected(i) && !connected) {
-                        self->frontEndHistory->Item(7).Set(1);
-                        SetHistoryItem__5CGameFUiiiiiP6CLevel(self, self->frontEndHistory->ItemId(15), i, 0, 0, 1, 0);
+                        frontEndHistory->Item(7).Set(1);
+                        SetHistoryItem__5CGameFUiiiiiP6CLevel(this, frontEndHistory->ItemId(15), i, 0, 0, 1, 0);
                         CLevelCreationInfo info;
                         info.file = ControllerLevelName__13ResourceNames;
                         info.dead = 1;
                         info.allowOthers = 0;
                         info.showLoading = 0;
                         info.rendered = 1;
-                        PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(self, info);
+                        PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(this, info);
                         handled = 1;
                     }
                 }
@@ -832,17 +841,20 @@ void HandleChangeInConnectedControllers__11CJinxedGameFUiUi(CJinxedGame* self, u
         }
         }
     }
-    HandleChangeInConnectedControllers__5CGameFUiUi(self, before, now);
+    HandleChangeInConnectedControllers__5CGameFUiUi(this, before, now);
 }
 
+extern "C" {
 // 0x801555B4: whether the pause screen is open
 int PauseScreenActive__11CJinxedGameFv(CJinxedGame* self) {
     if (FrontEndHistory(self)) return FrontEndHistory(_g_JinxedGame)->Item(6).value == 3;
     return 0;
 }
 
+}
+
 // 0x801556A0: CJinxedGame::ReplacementFont
-const char* ReplacementFont__11CJinxedGameCFPCcPc(CJinxedGame*, const char* name) {
+const char* CJinxedGame::ReplacementFont(const char* name, char*) const {
     int length = x_strlen(name);
     static const char* proportional = "Proportional.fnt";
     static const int proportionalLength = x_strlen(proportional);
@@ -860,6 +872,7 @@ const char* ReplacementFont__11CJinxedGameCFPCcPc(CJinxedGame*, const char* name
     return name;
 }
 
+extern "C" {
 // A message of an inline function, not used in this build.
 extern const char lbl_80272F9C[] = "Blocking on an async load for CRC=%x.\n";
 
@@ -951,9 +964,12 @@ void fn_80155D18(int initialize, int priority) {
     }
 }
 
-// 0x80155E54: CJinxedGame::StartupLevelFileName
-const char* StartupLevelFileName__11CJinxedGameCFv() { return StartupLevelName__13ResourceNames; }
+}
 
+// 0x80155E54: CJinxedGame::StartupLevelFileName
+const char* CJinxedGame::StartupLevelFileName() const { return StartupLevelName__13ResourceNames; }
+
+extern "C" {
 // 0x80155E60
 void MakeGame() {
     _g_GameAllocator = MakeGameAllocator();
@@ -961,28 +977,31 @@ void MakeGame() {
     _g_JinxedGame = new CJinxedGame;
 }
 
-// 0x80155EA8: CJinxedGame::Name
-const char* Name__11CJinxedGameCFv() { return "Jinxed"; }
-
-// 0x80155EB4
-int DefaultSoundUpdateDistance__11CJinxedGameCFv() { return 20; }
-
-// 0x80155EBC: CJinxedGame::Update
-void Update__11CJinxedGameFf(CJinxedGame* self, float dt) {
-    DoAnyControllerInputSubstitutions__11CJinxedGameFv();
-    ExecutePreUpdateTasks__11CJinxedGameFv(self);
-    CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(self);
-    Update__5CGameFf(self, dt);
-    CLevel* top = TopmostLevel__5CGameCFUiii(self, 1, 0, 0);
-    int id = -1;
-    if (top) id = top->m_id;
-    if (id != self->topmostLevel) {
-        self->topmostLevel = id;
-        fn_8015580C(self);
-    }
-    fn_80155F54(self);
 }
 
+// 0x80155EA8: CJinxedGame::Name
+const char* CJinxedGame::Name() const { return "Jinxed"; }
+
+// 0x80155EB4
+int CJinxedGame::DefaultSoundUpdateDistance() const { return 20; }
+
+// 0x80155EBC: CJinxedGame::Update
+void CJinxedGame::Update(float dt) {
+    DoAnyControllerInputSubstitutions__11CJinxedGameFv();
+    ExecutePreUpdateTasks__11CJinxedGameFv(this);
+    CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(this);
+    Update__5CGameFf(this, dt);
+    CLevel* top = TopmostLevel__5CGameCFUiii(this, 1, 0, 0);
+    int id = -1;
+    if (top) id = top->m_id;
+    if (id != topmostLevel) {
+        topmostLevel = id;
+        fn_8015580C(this);
+    }
+    fn_80155F54(this);
+}
+
+extern "C" {
 // 0x80155F54
 void fn_80155F54(CJinxedGame*) {}
 
@@ -992,71 +1011,78 @@ void DoAnyControllerInputSubstitutions__11CJinxedGameFv() {
     }
 }
 
+}
+
 // 0x80155F68
-void GetLightingParameters__11CJinxedGameCFR19CLightingParameters(CJinxedGame*, int* values) {
+void CJinxedGame::GetLightingParameters(CLightingParameters& parameters) const {
+    int* values = reinterpret_cast<int*>(&parameters);
     values[0] = 1;
     values[1] = 1;
     values[2] = 1;
 }
 
 // 0x80155F7C: CJinxedGame::CreateLevel
-CLevel* CreateLevel__11CJinxedGameFPCc(CJinxedGame*, const char* name) { return new CJinxedLevel(name); }
+CLevel* CJinxedGame::CreateLevel(const char* name) { return new CJinxedLevel(name); }
 
 // 0x80155FB4: CJinxedGame::CreateActor
-CActor* CreateActor__11CJinxedGameFP6CLevelPCcPCcPCc(CJinxedGame* self, CLevel* level, const char* name, const char* type, const char* values) {
+CActor* CJinxedGame::CreateActor(CLevel* level, const char* name, const char* type, const char* values) {
     CActor* actor;
     const CreationInfo* info = FindCreationInfo__13ActorCreationFPCcPCQ213ActorCreation13CCreationInfoi(type, lbl_802734BC, 71);
     if (!info)
-        actor = CreateActor__5CGameFP6CLevelPCcPCcPCc(self, level, name, type, values);
+        actor = CreateActor__5CGameFP6CLevelPCcPCcPCc(this, level, name, type, values);
     else if (!info->create)
         actor = new CActor(name, type, values);
     else
         actor = info->create(name, type, values);
     if (!actor) {
-        if (type && *type) LogWarning__5CGameFPCce(self, lbl_80272EA4, type);
+        if (type && *type) LogWarning__5CGameFPCce(this, lbl_80272EA4, type);
         actor = new CActor(name, type, values);
     }
     return actor;
 }
 
 // 0x801560AC
-CLinkCause* CJinxedGame__CreateLinkCause(CJinxedGame* self, const char* name) {
-    CLinkCause* cause = CreateLinkCause__5CGameFPCc(self, name);
+CLinkCause* CJinxedGame::CreateLinkCause(const char* name) {
+    CLinkCause* cause = CreateLinkCause__5CGameFPCc(this, name);
     if (!cause) cause = CreateCause__10CGameCausePCc(name);
     return cause;
 }
 
 // 0x801560E8
-CLinkEvent* CJinxedGame__CreateLinkEvent(CJinxedGame* self, const char* name) {
-    CLinkEvent* event = CreateLinkEvent__5CGameFPCc(self, name);
+CLinkEvent* CJinxedGame::CreateLinkEvent(const char* name) {
+    CLinkEvent* event = CreateLinkEvent__5CGameFPCc(this, name);
     if (!event) event = CreateLinkEvent__10CGameEventPCc(name);
     return event;
 }
 
 // 0x80156124
-CLinkConditional* CJinxedGame__CreateLinkConditional(CJinxedGame* self, const char* name) {
-    CLinkConditional* conditional = CreateLinkConditional__5CGameFPCc(self, name);
+CLinkConditional* CJinxedGame::CreateLinkConditional(const char* name) {
+    CLinkConditional* conditional = CreateLinkConditional__5CGameFPCc(this, name);
     if (!conditional) conditional = CreateLinkConditional__16CGameConditionalPCc(name);
     return conditional;
 }
 
 // 0x80156160: CJinxedGame::CreateMaterial
-void* CreateMaterial__11CJinxedGameFPCc(CJinxedGame*, const char* name) { return new CJinxedMaterial(name); }
+void* CJinxedGame::CreateMaterial(const char* name) { return new CJinxedMaterial(name); }
 
+extern "C" {
 // 0x80156198: CJinxedGame::Player
 CActor* Player__11CJinxedGameCFv(CJinxedGame* self) { return FirstPlayer(self); }
 
-// 0x80156228
-void* CreatePath__11CJinxedGameCFv() { return new CJinxedPathNode; }
-// 0x8015626C
-void* CreatePathNode__11CJinxedGameCFv() { return new CJinxedPathNodeLink; }
-// 0x801562B0: CJinxedGame::CreateNavigationNode
-void* CreateNavigationNode__11CJinxedGameCFv() { return new CJinxedNavNode; }
-// 0x801562F4: CJinxedGame::CreateNavigationLink
-void* CreateNavigationLink__11CJinxedGameCFv() { return new CJinxedNavLink; }
-// 0x80156338: CJinxedGame::CreateNavigationData
-void* CreateNavigationData__11CJinxedGameCFv() { return new CJinxedNavData; }
+}
 
+// 0x80156228
+void* CJinxedGame::CreatePath() const { return new CGamePath; }
+// 0x8015626C
+void* CJinxedGame::CreatePathNode() const { return new CGamePathNode; }
+// 0x801562B0: CJinxedGame::CreateNavigationNode
+void* CJinxedGame::CreateNavigationNode() const { return new CGameNavNode; }
+// 0x801562F4: CJinxedGame::CreateNavigationLink
+void* CJinxedGame::CreateNavigationLink() const { return new CGameNavLink; }
+// 0x80156338: CJinxedGame::CreateNavigationData
+void* CJinxedGame::CreateNavigationData() const { return new CGameNavData; }
+
+extern "C" {
 // 0x8015637C: CJinxedGame::GameHistory
 CHistory* GameHistory__11CJinxedGameCFv(CJinxedGame* self) { return GameHistory(self); }
 
@@ -1142,95 +1168,104 @@ int CJinxedGame__HeartWasPickedUp(CJinxedGame* self, int world, int heart) {
     return picked;
 }
 
+}
+
 // 0x80156978
-void OnHistoryChanged__11CJinxedGameFv() {}
+void CJinxedGame::OnHistoryChanged() {}
 
 // 0x8015697C
-void CJinxedGame__ResetHistories(CJinxedGame* self, int all) {
-    CActorInstanceValues__ResetValues(self->actorValues);
-    if (self->levelEntryTasks.Exists()) Clear__16CLevelEntryTasksFv(self->levelEntryTasks);
-    CGame__ResetHistories(self, all);
+void CJinxedGame::ResetHistories(int all) {
+    CActorInstanceValues__ResetValues(actorValues);
+    if (levelEntryTasks.Exists()) Clear__16CLevelEntryTasksFv(levelEntryTasks);
+    CGame__ResetHistories(this, all);
 }
 
 // 0x801569DC
-void HandleDeleteDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
-    if (data.file.compare(0, x_strlen(lbl_802A78FC), lbl_802A78FC) && CurrentMode() == 2 && self->savedGame->checking) {
-        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, self->savedGame->checkedSlot, 0);
-        CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(self->savedGame);
+void CJinxedGame::slot44(CMemoryUnitData& data) {
+    if (data.file.compare(0, x_strlen(lbl_802A78FC), lbl_802A78FC) && CurrentMode() == 2 && savedGame->checking) {
+        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(savedGame, savedGame->checkedSlot, 0);
+        CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(savedGame);
     }
 }
 
 // 0x80156A6C: CJinxedGame::HandleSaveDataComplete
-void HandleSaveDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
-    int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
-    if (data.type == 0) SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, data.slot, hearts);
+void CJinxedGame::HandleSaveDataComplete(CMemoryUnitData& data) {
+    int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(savedGame);
+    if (data.type == 0) SetSaveGamesHeartsCollected__16CMascotSavedGameFii(savedGame, data.slot, hearts);
 }
 
 // 0x80156ABC
-void CJinxedGame__HandleDeleteDataComplete(CJinxedGame* self, CMemoryUnitData& data) { SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, data.slot, -1); }
+void CJinxedGame::HandleDeleteDataComplete(CMemoryUnitData& data) { SetSaveGamesHeartsCollected__16CMascotSavedGameFii(savedGame, data.slot, -1); }
 
 // 0x80156AE8
-void HandleCheckFileExistComplete__11CJinxedGameFR15CMemoryUnitData() {}
+void CJinxedGame::HandleCheckFileExistComplete(CMemoryUnitData&) {}
 
+extern "C" {
 // 0x80156AEC: CJinxedGame::SetSaveGamesHeartsChecked
 void SetSaveGamesHeartsChecked__11CJinxedGameFv(CJinxedGame*) {
     SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, MemoryUnitHistory__13ResourceNames, 19), 1, 0, 0, 1, 0);
 }
 
+}
+
 // 0x80156B54: CJinxedGame::ShadowMaterial
-int ShadowMaterial__11CJinxedGameCFi(CJinxedGame*, unsigned int shape) {
+int CJinxedGame::ShadowMaterial(int shape) const {
     int material = -1;
-    if (shape <= 1) material = CJinxedGame::m_ShadowMaterials[shape];
+    if (static_cast<unsigned int>(shape) <= 1) material = CJinxedGame::m_ShadowMaterials[shape];
     return material;
 }
 
 // 0x80156B74: CJinxedGame::ShadowMesh
-CGeometry* ShadowMesh__11CJinxedGameCFi(CJinxedGame*, int shape) { return CJinxedGame::m_ShadowMeshes[shape]; }
+CGeometry* CJinxedGame::ShadowMesh(int shape) const { return CJinxedGame::m_ShadowMeshes[shape]; }
 
 // 0x80156B88
-void CJinxedGame__InitializeLoadingScreen(CJinxedGame* self) {
-    if (!self->showsLoadingScreen) {
+void CJinxedGame::InitializeLoadingScreen() {
+    if (!showsLoadingScreen) {
         lbl_8031D000 = 0;
         if (!lbl_802A78E0) lbl_802A78E0 = new CLoadingScreen;
-        self->showsLoadingScreen = 1;
+        showsLoadingScreen = 1;
         lbl_8031CFF0 = 1.0;
-        CGame__InitializeLoadingScreen(self);
+        CGame__InitializeLoadingScreen(this);
     }
 }
 
 // 0x80156C04
-void CJinxedGame__RenderLoadingScreen(CJinxedGame* self) {
-    if (self->showsLoadingScreen) {
-        self->currentLevel = TopLevel(self->activeLevels);
+void CJinxedGame::RenderLoadingScreen() {
+    if (showsLoadingScreen) {
+        currentLevel = TopLevel(activeLevels);
         lbl_802A78E0->slot5();
-        self->currentLevel = 0;
-        CGame__RenderLoadingScreen(self);
+        currentLevel = 0;
+        CGame__RenderLoadingScreen(this);
     }
 }
 
 // 0x80156C88
-void DestroyLoadingScreen__11CJinxedGameFv(CJinxedGame* self) {
-    if (self->showsLoadingScreen) {
-        self->showsLoadingScreen = 0;
-        DestroyLoadingScreen__5CGameFv(self);
+void CJinxedGame::DestroyLoadingScreen() {
+    if (showsLoadingScreen) {
+        showsLoadingScreen = 0;
+        DestroyLoadingScreen__5CGameFv(this);
     }
 }
 
 // 0x80156CC0
-int LevelDebugDisplayName__11CJinxedGameCFPCc(CJinxedGame*, int value) { return value; }
+const char* CJinxedGame::LevelDebugDisplayName(const char* name) const { return name; }
 
 // 0x80156CC8
-void PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__() {}
+void CJinxedGame::PrepareLevelSelectionList(PrelistedLevels&) {}
 
+extern "C" {
 // 0x80156CCC: CJinxedGame::SetLevelEntryTasks
 CLevelEntryTasks* SetLevelEntryTasks__11CJinxedGameFv(CJinxedGame* self) {
     if (!self->levelEntryTasks) self->levelEntryTasks = new CLevelEntryTasks;
     return self->levelEntryTasks;
 }
 
-// 0x80156D2C: CJinxedGame::CreateDeity
-void* CreateDeity__11CJinxedGameFPCcPCcPCc(CJinxedGame*, const char* name, const char* type) { return new CVexxDeity(name, type); }
+}
 
+// 0x80156D2C: CJinxedGame::CreateDeity
+void* CJinxedGame::CreateDeity(const char* name, const char* type, const char*) { return new CVexxDeity(name, type); }
+
+extern "C" {
 // 0x80156D6C
 int CJinxedGame__HeartsInWorld(int world) { return lbl_802736F4[world]; }
 
@@ -1248,9 +1283,12 @@ void ExecutePreUpdateTasks__11CJinxedGameFv(CJinxedGame* self) {
     }
 }
 
-// 0x80156E24
-CParticleSystemMemory* fn_80156E24(CJinxedGame* self) { return &self->particleMemory; }
+}
 
+// 0x80156E24
+CParticleSystemMemory* CJinxedGame::slot52() { return &particleMemory; }
+
+extern "C" {
 // 0x80156E2C
 void fn_80156E2C() { fn_80155D18(1, 65535); }
 // 0x80156E58
