@@ -62,11 +62,17 @@ namespace Intersection
         vector3 m_Max; // 0x0C - 0x18 (12 bytes)
     };
 
-    class CSphereToSegmentContact
+    // The contact of a moving sphere and a segment
+    struct CSphereToSegmentContact : CContact
     {
-    public:
-        CSphereToSegmentContact();
+        float m_position;   // 28, along the segment: 0 at its start, 1 at its end
+        int m_mayTouchEnds; // 32
+
+        CSphereToSegmentContact() {}
     };
+
+    bool MovingSphereCollidesWithLine(CSphereToSegmentContact& contact, const vector3& start, const vector3& movement, float radius, const vector3& a, const vector3& b);
+    bool MovingSphereCollidesWithPoint(CContact& contact, const vector3& start, const vector3& movement, float radius, const vector3& point);
 } // namespace Intersection
 
 /**

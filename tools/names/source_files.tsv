@@ -125,7 +125,7 @@ ThirdPersonCamera.cpp	class	0x2615e0	0x80119140	0x8011a498	1	22	rename	1 needs	t
 CameraVectorBehavior.cpp	class	0x262810	0x8011a498	0x8011a958	1	10	rename	1 needs	camera_behavior_vector.cpp
 Collision.cpp	class		0x8011a958	0x8011b3a8	1	12	rename	1 needs	collision.cpp
 CollisionGeometry.cpp	class	0x263a20	0x8011b3a8	0x8011d718	1	18	done	1 needs	CollisionGeometry.cpp
-CollisionOctree.cpp	PS2	0x266ee0	0x8011d718	0x80121d98	13	20	join	9 either, 3 needs, 1 refuses	collision_octree_records.cpp collision_octree_might_touch.cpp collision_octree_leaf.cpp collision_octree_touches_ray.cpp collision_octree_load_faces.cpp collision_octree_load_face_lists.cpp ...
+CollisionOctree.cpp	PS2	0x266ee0	0x8011d718	0x8012223c	1	34	done	1 needs	CollisionOctree.cpp
 CollisionPart.cpp	class	0x26c780	0x8012223c	0x80122848	1	9	done	1 either	CollisionPart.cpp
 CollisionSubspace.cpp	class	0x26cd80	0x80122848	0x801229dc	1	2	rename	1 needs	collision_subspace.cpp
 CylinderCollisionPart.cpp	class	0x26cda0	0x801229dc	0x80122b8c	1	8	rename	1 either	cylinder_collision_part.cpp

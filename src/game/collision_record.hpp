@@ -15,6 +15,7 @@ struct CContact {
     vector3 m_touchPoint;           // 4
     vector3 m_normal;               // 16
 
+    float Fraction() const { return m_fraction; }
     void Reset() __asm__("Reset__Q212Intersection8CContactFv");
     void MovePoint(vector3& out, const vector3& start, const vector3& movement) const __asm__("GetSourcePosition__10CCollisionCFR7vector3");
     void Reverse();

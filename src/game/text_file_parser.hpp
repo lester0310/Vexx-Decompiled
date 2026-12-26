@@ -34,6 +34,7 @@ public:
     void CutAt(unsigned int length) { RemoveLast(reinterpret_cast<const int*>(data)[-2] - length); }
     void ToLower() __asm__("x_to_lower__Q25x_std6stringFv");
     void Resize(unsigned int length) __asm__("x_resize__Q25x_std6stringFUi");
+    void Reserve(unsigned int length) __asm__("reserve__Q25x_std6stringFUi");
     char* Data() __asm__("x_data__Q25x_std6stringFv");
     void Delete() __asm__("Delete__Q25x_std6stringFv");
 };
