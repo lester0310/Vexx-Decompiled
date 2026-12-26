@@ -102,3 +102,19 @@ CActor* CTracker::Make(const char* name, const char* className, const char* geom
 void CTracker::Initialize() { m_angle = lbl_802870F0; }
 
 int CTracker::ParseProperty(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_8028709C); }
+
+// The constants of this file
+extern "C" {
+extern const CProperty lbl_8028709C[] = {
+    {0, 0, 0, 0},
+};
+extern const float lbl_802870AC = 12.566371f;
+extern const float lbl_802870B0 = 0.3f;
+extern const float lbl_802870B4 = 1e-25f;
+extern const float lbl_802870B8 = 0.0f;
+extern const float lbl_802870BC = 1e-07f;
+extern const float lbl_802870C0 = 1000000.0f;
+extern const float lbl_802870C4 = 1.0f;
+extern const char lbl_802870C8[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_802870F0 = 0.0f;
+}

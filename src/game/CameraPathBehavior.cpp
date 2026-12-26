@@ -2,9 +2,23 @@
 // INFERRED: the file name, from the class.
 // Range: 0x8011852C - 0x80118D9C (2160 bytes, 13 functions). Built with -mps-float.
 //
-// Owns .rodata 0x8026DA1C-0x8026DA48, so the constants of those functions must stay literals.
+// Owns .rodata 0x8026D9F0-0x8026DAF0, so the constants of those functions must stay literals.
 #include "game/camera_math.hpp"
 #include "game/path_followers.hpp"
+// A property that a level file can set: its name, the kind of value, and where it is in the object
+struct CProperty {
+    const char* m_name;
+    int m_kind;
+    int m_offset;
+    const float* m_scale;
+};
+extern "C" {
+extern const char lbl_8026D9F0[] = "Behavior";
+extern const CProperty MemberProperties__19CCameraPathBehavior[] = {
+    {lbl_8026D9F0, 14, 720, 0},
+    {0, 0, 0, 0},
+};
+}
 
 struct FollowSpeed {
     int word0;
@@ -14,7 +28,6 @@ struct FollowSpeed {
 };
 
 extern "C" {
-extern const char MemberProperties__19CCameraPathBehavior[];        // properties
 extern FollowSpeed lbl_8030A0DC;
 extern char lbl_80309C0C[];              // CDebugI
 void PrintToScreen(void* debug, const char* format, float x, float y, ...) __asm__("fn_print_to_screen");

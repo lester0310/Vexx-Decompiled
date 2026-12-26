@@ -1130,3 +1130,33 @@ void fn_80147D2C() { fn_801473B8(1, 0xFFFF); }
 
 // 0x80147D58 (44 bytes): global destructors
 void fn_80147D58() { fn_801473B8(0, 0xFFFF); }
+
+// The constants of this file. The types of those that nothing reads are INFERRED.
+extern "C" {
+extern const float lbl_802727D4 = 0.0f;
+extern const float lbl_802727D8 = 0.0f;
+extern const float lbl_802727DC = 0.0f;
+extern const float lbl_802727E0 = 0.0f;
+extern const float lbl_802727E4 = 0.0f;
+extern const float lbl_802727E8 = 0.0f;
+extern const float lbl_802727EC = 1.0f;
+extern const float lbl_802727F0 = 0.0f;
+extern const char lbl_802727F4[] = "";
+extern const char lbl_802727F8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80272824[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80272840[] = "cdrom0:";
+extern const float lbl_80272848 = 1.0f;
+extern const float lbl_8027284C = 0.33f;
+extern const float lbl_80272850 = 0.0f;
+extern const float lbl_80272854 = 1.0f;
+extern const float lbl_80272858 = 0.016666f;
+extern const float lbl_8027285C = -1.0f;
+extern const float lbl_80272860 = -0.5f;
+extern const float lbl_80272864 = 0.0f;
+extern const char lbl_80272868[] = "Exclusive Load Object %d\n";
+extern const char lbl_80272884[] = ".MDF";
+extern const char lbl_8027288C[] = ".DSP";
+extern const float lbl_80272894 = 0.0f;
+extern const float lbl_80272898 = 0.5f;
+extern const float lbl_8027289C = 0.0f;
+}

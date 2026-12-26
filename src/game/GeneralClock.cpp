@@ -2,6 +2,18 @@
 // INFERRED: the file name, from the class.
 // Method names and argument types are from the PS2 release; field names are guesses.
 
+// The constants of this file. The types of those that nothing reads are INFERRED.
+extern "C" {
+extern const float lbl_80266F68 = 0.0f;
+extern const float lbl_80266F6C = 0.0f;
+extern const float lbl_80266F70 = 0.0f;
+extern const float lbl_80266F74 = 1.0f;
+extern const char lbl_80266F78[] = "";
+extern const char lbl_80266F7C[] = "";
+extern const char lbl_80266F80[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266FAC[] = "OS HALTED in DebugHalt()\n";
+}
+
 extern "C" const int& max_i___5x_stdFRCiRCi(const int& a, const int& b);  // the larger one
 
 class CGeneralClock {

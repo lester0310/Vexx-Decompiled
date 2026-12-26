@@ -2,14 +2,27 @@
 // INFERRED: the file name, from the class.
 // Range: 0x801175EC - 0x8011852C (3904 bytes, 17 functions). Built with -mps-float.
 //
-// Owns .rodata 0x8026D910-0x8026D950, so the constants of those functions must stay literals. The other constants are external: the
-// property table and a string that no function here reads come in between.
+// Owns .rodata 0x8026D7D0-0x8026D9F0. Its constants must stay literals: the compiler writes them in the order of the functions.
 #include "game/camera_math.hpp"
+// A property that a level file can set: its name, the kind of value, and where it is in the object
+struct CProperty {
+    const char* m_name;
+    int m_kind;
+    int m_offset;
+    const float* m_scale;
+};
+// Texts of the shared headers. No code of the game reads these.
+extern "C" {
+extern const char lbl_8026D7D0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026D7FC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026D818[] = "Filename not saved in release builds.";
+extern const float lbl_8026D840 = 0.0f;
+}
+extern "C" {
+extern const CProperty MemberProperties__21CCameraCircleBehavior[];        // properties
+}
 
 extern "C" {
-extern const char MemberProperties__21CCameraCircleBehavior[];        // properties
-extern const float lbl_8026D844;         // 0.0
-extern const float lbl_8026D848;         // 0.0
 float x_ModAngle__Ff(float);
 float x_ModAngle2__Ff(float);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
@@ -28,10 +41,10 @@ inline float Max(float a, float b) { return a >= b ? a : b; }
 // The same as SetLength, in the form that this file has
 inline vector3& SetLengthOf(vector3& v, float length) {
     float scale = v.Length();
-    if (scale > lbl_8026D844)
+    if (scale > 0.0f)
         scale = length / scale;
     else
-        scale = lbl_8026D844;
+        scale = 0.0f;
     return v *= scale;
 }
 
@@ -99,7 +112,7 @@ void CCameraCircleBehavior::CalculateCurrentlyDesiredPosition() {
 
 vector3 CCameraCircleBehavior::PositionBasedOnYaw(float yaw) const {
     yaw = x_ModAngle__Ff(yaw);
-    vector3 position(lbl_8026D848, lbl_8026D848, -Radius());
+    vector3 position(0.0f, 0.0f, -Radius());
     float sine, cosine;
     x_sincos__FfRfRf(yaw, sine, cosine);
     RotateY(position, sine, cosine);
@@ -112,6 +125,22 @@ vector3 CCameraCircleBehavior::PositionBasedOnYaw(float yaw) const {
             position.y = camera->LookAtPosition().y + m_playerVerticalDifference;
     }
     return position;
+}
+
+extern "C" {
+extern const char lbl_8026D84C[] = "PlayerVerticalDifference";
+extern const char lbl_8026D868[] = "CameraYLocked";
+extern const char lbl_8026D878[] = "MaxYawDifference";
+extern const char lbl_8026D88C[] = "AdditionalRadius";
+extern const char lbl_8026D8A0[] = "MinimumRadius";
+extern const CProperty MemberProperties__21CCameraCircleBehavior[] = {
+    {lbl_8026D84C, 13, 724, 0},
+    {lbl_8026D868, 8, 720, 0},
+    {lbl_8026D878, 13, 728, 0},
+    {lbl_8026D88C, 13, 732, 0},
+    {lbl_8026D8A0, 13, 736, 0},
+    {0, 0, 0, 0},
+};
 }
 
 float CCameraCircleBehavior::MinYawOffset() const {
@@ -292,5 +321,4 @@ extern const char lbl_8026D97C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_8026D9A8[] = "OS HALTED in DebugHalt()\n";
 extern const float lbl_8026D9C4 = 0.0f;
 extern const char lbl_8026D9C8[] = "Filename not saved in release builds.";
-extern const char lbl_8026D9F0[] = "Behavior";
 }

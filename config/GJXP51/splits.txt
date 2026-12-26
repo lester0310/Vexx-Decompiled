@@ -935,7 +935,7 @@ game/crt_errno.c:
 
 game/GeneralClock.cpp:
 	.text       start:0x800B2C2C end:0x800B3150
-	.rodata     start:0x80266FC8 end:0x80266FF8
+	.rodata     start:0x80266F68 end:0x80266FF8
 
 game/Iff.cpp:
 	.text       start:0x800B3150 end:0x800B4184
@@ -1122,6 +1122,7 @@ game/Morph.cpp:
 
 game/SplittingPlanes.cpp:
 	.text       start:0x800FCD38 end:0x800FD218
+	.rodata     start:0x8026B070 end:0x8026B0D8
 
 game/TimeEvents.cpp:
 	.text       start:0x800FD218 end:0x800FD594
@@ -1249,12 +1250,12 @@ game/CameraParms.cpp:
 
 game/CameraCircleBehavior.cpp:
 	.text       start:0x801175EC end:0x8011852C
-	.rodata     start:0x8026D910 end:0x8026D9FC
+	.rodata     start:0x8026D7D0 end:0x8026D9F0
 	.data       start:0x802A6448 end:0x802A644C
 
 game/CameraPathBehavior.cpp:
 	.text       start:0x8011852C end:0x80118D9C
-	.rodata     start:0x8026DA1C end:0x8026DAF0
+	.rodata     start:0x8026D9F0 end:0x8026DAF0
 	.data       start:0x802A6450 end:0x802A6458
 
 game/CameraPointAttractBehavior.cpp:
@@ -1528,6 +1529,7 @@ game/ItemObject.cpp:
 
 game/Layer2.cpp:
 	.text       start:0x80145330 end:0x80147D84
+	.rodata     start:0x802727D4 end:0x802728A0
 	.data       start:0x802A6788 end:0x802A68A0
 	.bss        start:0x8030B3CC end:0x8030B3DC
 
@@ -2026,6 +2028,7 @@ game/CinemaDarby.cpp:
 
 game/Tracker.cpp:
 	.text       start:0x801E610C end:0x801E65D8
+	.rodata     start:0x8028709C end:0x802870F4
 	.data       start:0x802CFBB0 end:0x802CFEC8
 
 game/WindShip.cpp:

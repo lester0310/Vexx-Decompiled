@@ -156,3 +156,12 @@ void __dt__16CSplittingPlanesFv(CSplittingPlanes* self, int flags) {
     if (flags & 1) __builtin_delete(self);
 }
 }
+
+// The constants of this file
+extern "C" {
+extern const char lbl_8026B070[] = "INFO";
+extern const char lbl_8026B078[] = "PLAN";
+extern const char lbl_8026B080[] = "PLANE: '%s'\n";
+extern const char lbl_8026B090[] = "PLANE: WARNING! Actor has broken splitting planes, recompile it\n";
+extern const float lbl_8026B0D4 = 0.0f;
+}
