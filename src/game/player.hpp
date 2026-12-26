@@ -80,7 +80,7 @@ struct CAnyAllocator {
 // An x_std::vector of PendingButtonPress
 class CPendingButtonPresses {
 public:
-    CPendingButtonPresses(const CAnyAllocator& allocator = CAnyAllocator()) __asm__("Initialize__10CGeneratorFv");
+    CPendingButtonPresses(const CAnyAllocator& allocator = CAnyAllocator()) __asm__("__ct__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FRCQ25x_std48allocator_Q213CPlayerObject18PendingButtonPress_");
     ~CPendingButtonPresses() __asm__("_._Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__");
     int words[4];
 };

@@ -364,7 +364,7 @@ CActor* Make__12CShardPickupFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__15CSkyColorSphereFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__10CStarFieldFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__4CSunFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E5B70(const char*, const char*, const char*);
+CActor* Make__13CSynchronizedFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CTextIteratorFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__8CTrackerFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__12CAccentLightFPCcPCcPCc(const char*, const char*, const char*);
@@ -1321,7 +1321,7 @@ CActor* Make__12CShardPickupFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__15CSkyColorSphereFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__10CStarFieldFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__4CSunFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E5B70(const char*, const char*, const char*);
+CActor* Make__13CSynchronizedFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CTextIteratorFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__8CTrackerFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__12CAccentLightFPCcPCcPCc(const char*, const char*, const char*);
@@ -1393,7 +1393,7 @@ extern const CreationInfo lbl_802734BC[] = {
     {"SkyColorSphere", Make__15CSkyColorSphereFPCcPCcPCc},
     {"StarField", Make__10CStarFieldFPCcPCcPCc},
     {"Sun", Make__4CSunFPCcPCcPCc},
-    {"Synchronized", fn_801E5B70},
+    {"Synchronized", Make__13CSynchronizedFPCcPCcPCc},
     {"Text Iterator", Make__13CTextIteratorFPCcPCcPCc},
     {"Tracker", Make__8CTrackerFPCcPCcPCc},
     {"Vexx Camera Accent Light", Make__12CAccentLightFPCcPCcPCc},

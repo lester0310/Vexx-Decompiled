@@ -7,9 +7,11 @@
 extern "C" {
 void GetHotPoint__6CActorCFiR7matrix4(CActor*, int, matrix4&);
 void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
-extern const void* const lbl_802D01E0[];  // CDialogBackground
-extern const void* const __vt__6CWings[];  // CWings
-extern const CActor::dynamic_cast_info_type lbl_802A7E20;  // CDialogBackground
+// The method tables that the compiler makes in this file. The makers have the constructors written out: a constructor in the class leaves a copy of
+// itself here, which the original linker removed.
+extern const void* const kTable[] __asm__("_vt.17CDialogBackground");
+extern const void* const kWingsTable[] __asm__("_vt.6CWings");
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__17CDialogBackground;  // CDialogBackground
 extern const char lbl_80287224[];
 extern const char DialogBox__13ResourceNames[];
 
@@ -20,13 +22,14 @@ extern const float lbl_80287238, lbl_8028723C, lbl_80287240, lbl_80287244, lbl_8
 int fn_801555B4(CGame*);
 void VRAM_SetWrapMode__Fii(int, int);
 void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float);
-CScreenSprite* __ct__13CScreenSpriteFi(void*, int kind);
+}
 
-// The constructor. The third name is a texture here.
+extern "C" {
+// The constructor, written out: as a real one it stores the method table later than retail (81 of 105). The third name is a texture here.
 CDialogBackground* __ct__17CDialogBackgroundFPCcPCcPCc(CDialogBackground* self, const char* name, const char* className, const char* texture) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, 0);
-    SetMethodTable(self, lbl_802D01E0);
-    Assign<CScreenSprite*>(self->m_sprite, 0);
+    SetMethodTable(self, kTable);
+    Assign<CScreenSprite*>(reinterpret_cast<CScreenSprite*&>(self->m_sprite), 0);
     float initialX = lbl_80287204;
     float initialY = lbl_80287208;
     Assign(self->m_startX, initialX);
@@ -43,9 +46,8 @@ CDialogBackground* __ct__17CDialogBackgroundFPCcPCcPCc(CDialogBackground* self, 
     self->SetRenderOrder(114);
     self->unknown115 = 2;
     self->AddPublicSetting(kAlwaysUpdates);
-    CScreenSprite* sprite = __ct__13CScreenSpriteFi(operator new(80), 1);
-    delete self->m_sprite;
-    self->m_sprite = sprite;
+    CScreenSprite* sprite = new CScreenSprite(1);
+    self->m_sprite.Set(sprite);
     if (texture) {
         sprite->Load(0, texture);
         self->m_sprite->SetScale(initialY, lbl_80287220);
@@ -59,27 +61,27 @@ CDialogBackground* __ct__17CDialogBackgroundFPCcPCcPCc(CDialogBackground* self, 
 
 static inline CDialogBackground* AsDialogBackground(CActor* actor) {
     if (actor) {
-        if (IsKindOf<&lbl_802A7E20>(actor))
+        if (IsKindOf<&m_dynamic_cast_info__17CDialogBackground>(actor))
             return static_cast<CDialogBackground*>(actor);
     }
     return 0;
 }
 
 // Finds the background of the level, or makes it.
-extern "C" CDialogBackground* DialogBackground__17CDialogBackgroundFR6CLevel(CLevel& level) {
+CDialogBackground* CDialogBackground::DialogBackground(CLevel& level) {
     CActor* found;
     const char* name = lbl_80287224;
     FirstActorByName__10CActorTreeCFPCc(&found, ActorTreeOf(&level), name);
     CActor* actor = found;
     if (!actor) {
-        actor = __ct__17CDialogBackgroundFPCcPCcPCc(static_cast<CDialogBackground*>(operator new(664)), name, 0, DialogBox__13ResourceNames);
+        actor = __ct__17CDialogBackgroundFPCcPCcPCc(static_cast<CDialogBackground*>(operator new(sizeof(CDialogBackground))), name, 0,
+                                                    DialogBox__13ResourceNames);
         level.SpawnActor(actor, 0);
     }
     return AsDialogBackground(actor);
 }
 
-// 0x801E69A0
-void CDialogBackground::fn_801E69A0(float time) {
+void CDialogBackground::Update(float time) {
     CActor::Update(time);
     m_elapsed += time;
     // Idle, rising, holding, then falling. A request can reverse the fall.
@@ -133,14 +135,12 @@ void CDialogBackground::Render() {
         float y = y0 + (lbl_80287244 - x_cos__Ff(m_blend * lbl_80287240)) * lbl_80287248 * (y1 - y0);
         m_sprite->SetPosition(x, y);
         VRAM_SetWrapMode__Fii(0, 0);
-        DrawTexture__13CScreenSpriteFf(m_sprite, lbl_80287244);
+        DrawTexture__13CScreenSpriteFf(m_sprite.Get(), lbl_80287244);
     }
 }
 
-// 0x801E6C38: slot 1 of the method table. A plain function: the file that defines the first virtual function gets the method table.
-extern "C" const CActor::dynamic_cast_info_type* fn_801E6C38() {
-    return &lbl_802A7E20;
-}
+// Name INFERRED (not recovered): describes what the code does.
+const CActor::dynamic_cast_info_type* CDialogBackground::dynamic_cast_info() const { return &m_dynamic_cast_info__17CDialogBackground; }
 
 void CWings::Render() {
     CActor* owner = DrivingMachinePart();
@@ -155,27 +155,20 @@ void CWings::Render() {
     CActor::Render();
 }
 
-extern "C" {
-CWings* Make__6CWingsFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
-    CWings* self = static_cast<CWings*>(operator new(616));
+CActor* CWings::Make(const char* name, const char* className, const char* geometryFileName) {
+    CWings* self = static_cast<CWings*>(operator new(sizeof(CWings)));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
-    SetMethodTable(self, __vt__6CWings);
+    SetMethodTable(self, kWingsTable);
     return self;
 }
 
-// 0x801E6D20: the destructor of CDialogBackground
-void fn_801E6D20(CDialogBackground* self, int flags) {
-    SetMethodTable(self, lbl_802D01E0);
-    delete self->m_sprite;
-    __dt__6CActorFv(self, flags);
-}
+CDialogBackground::~CDialogBackground() {}
 
-// 0x801E6D8C: finds the background of the level.
-CDialogBackground* fn_801E6D8C(CLevel& level) {
+// Finds the background of the level.
+CDialogBackground* CDialogBackground::ExistingDialogBackground(CLevel& level) {
     CActor* actor;
     FirstActorByName__10CActorTreeCFPCc(&actor, ActorTreeOf(&level), lbl_80287224);
     return AsDialogBackground(actor);
-}
 }
 
 // 0x801E6E30

@@ -1831,19 +1831,20 @@ game/YabuGuard.cpp:
 	.bss        start:0x8031ECCC end:0x8031ECD4
 
 game/Attachment.cpp:
-	.text       start:0x801E41A0 end:0x801E4414
-	.rodata     start:0x8028689C end:0x80286910
-
-game/creature_respawner_constructor.cpp:
-	.text       start:0x801E4414 end:0x801E4518
-	.rodata     start:0x80286910 end:0x802869B0
+	.text       start:0x801E41A0 end:0x801E4518
+	.rodata     start:0x8028689C end:0x80286940
+	.data       start:0x802CE2F0 end:0x802CE920
 
 game/Generator.cpp:
 	.text       start:0x801E4518 end:0x801E4DC8
-	.rodata     start:0x802869B0 end:0x80286BB8
+	.rodata     start:0x80286940 end:0x80286B48
+	.data       start:0x802CE920 end:0x802CEC38
 
 game/PlayerLineMonitor.cpp:
 	.text       start:0x801E4DC8 end:0x801E5550
+	.rodata     start:0x80286B48 end:0x80286C4C
+	.data       start:0x802CEC38 end:0x802CEF50
+	.bss        start:0x8031ECE0 end:0x8031ECE8
 
 game/PlayerProximityMonitor.cpp:
 	.text       start:0x801E5550 end:0x801E5B20
@@ -1851,20 +1852,25 @@ game/PlayerProximityMonitor.cpp:
 	.data       start:0x802CEF50 end:0x802CF268
 	.bss        start:0x8031ECE8 end:0x8031ECF0
 
-game/Tracker.cpp:
+game/CinemaDarby.cpp:
 	.text       start:0x801E5B20 end:0x801E610C
 	.rodata     start:0x80286F48 end:0x80287028
+	.data       start:0x802CF268 end:0x802CFBB0
 
-game/WavingProjectile.cpp:
+game/Tracker.cpp:
 	.text       start:0x801E610C end:0x801E65D8
+	.data       start:0x802CFBB0 end:0x802CFEC8
 
 game/WindShip.cpp:
 	.text       start:0x801E65D8 end:0x801E6718
 	.rodata     start:0x802870F4 end:0x80287194
+	.data       start:0x802CFEC8 end:0x802D01E0
+	.bss        start:0x8031ECF0 end:0x8031ECF4
 
 game/DialogBackground.cpp:
 	.text       start:0x801E6718 end:0x801E6E58
 	.rodata     start:0x80287290 end:0x80287298
+	.data       start:0x802D01E0 end:0x802D0810
 
 game/CountdownDisplay.cpp:
 	.text       start:0x801E6E58 end:0x801E86D4

@@ -3,16 +3,25 @@
 // Range: 0x801E4518 - 0x801E4DC8.
 #include "game/creature_helper_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80286940[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8028696C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80286988[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 void WorldPosition__6CActorCFRC7vector3(vector3* result, const CActor*, const vector3& position);
 void Reduce__19CActorList_6CActor_Fv(void*);
 unsigned int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*);
 void fn_801CF8A4(CCreature*, CGenerator*);
-int fn_802557C0(void* list, CCreature*);
-void fn_80255644(void* list, CCreature*);
+int fn_802557C0(void* list, CActor*);
+void fn_80255644(void* list, CActor*);
 void fn_80255538(void* list, CActor*);
 extern const char* m_EmptyData__Q25x_std6string;
-extern const void* const __vt__10CGenerator[];  // CGenerator
+// The method table that the compiler makes in this file. The maker has the constructor written out: a constructor in the class leaves a copy of
+// itself here, which the original linker removed.
+extern const void* const kTable[] __asm__("_vt.10CGenerator");
 
 extern const CProperty m_MemberProperties__10CGenerator[];
 extern float value_80286B2C __asm__("lbl_80286B2C");
@@ -50,7 +59,7 @@ extern const float lbl_80286ACC = 0.0f;
 }
 
 // 0x801E4518
-vector3 CGenerator::fn_801E4518() const {
+vector3 CGenerator::RelativeSpawnPoint() const {
     vector3 place;
     place.x = RandomPlace(m_range.x, m_scale.x);
     place.y = RandomPlace(m_range.y, m_scale.y);
@@ -129,7 +138,7 @@ int CGenerator::Generate() {
         if (!ok)
             goto done;
         result = 1;
-        vector3 place = fn_801E4518();
+        vector3 place = RelativeSpawnPoint();
         vector3 direction = UnscaledWorldDirection(place);
         CActor* spawned = SpawnActor(emptyText802869B0, set->m_className, 0, &direction);
         if (spawned != 0) {
@@ -158,7 +167,7 @@ extern const char lbl_80286AFC[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 // 0x801E4A8C
-void CGenerator::fn_801E4A8C() {
+void CGenerator::Initialize() {
     float zero = 0.0f;
     vector3& range = m_range;
     m_time = zero;
@@ -173,7 +182,7 @@ void CGenerator::fn_801E4A8C() {
 }
 
 // 0x801E4AC4
-int CGenerator::fn_801E4AC4(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, m_MemberProperties__10CGenerator); }
+int CGenerator::ParseProperty(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, m_MemberProperties__10CGenerator); }
 
 // 0x801E4B2C: the constructor of CGenerator::CSpawnedSet
 extern "C" CGenerator::CSpawnedSet* __ct__Q210CGenerator11CSpawnedSetFv(CGenerator::CSpawnedSet* self) {
@@ -225,33 +234,25 @@ void CGenerator::StartCountdown(int hasGenerated) {
     m_timeLeft = maxFloat(m_timeLeft, shortest);
 }
 
-// 0x801E4CEC: Make
-extern "C" CGenerator* Make__10CGeneratorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
+CActor* CGenerator::Make(const char* name, const char* className, const char* geometryFileName) {
     CGenerator* generator = static_cast<CGenerator*>(operator new(696));
     __ct__6CActorFPCcPCcPCc_800BA2D4(generator, name, className, geometryFileName);
-    SetMethodTable(generator, __vt__10CGenerator);
+    SetMethodTable(generator, kTable);
     CGenerator::CSpawnedSet* set = &generator->m_set;
     int n = 0;
     do {
         __ct__Q210CGenerator11CSpawnedSetFv(set);
         set++;
     } while (n-- != 0);
-    generator->fn_801E4A8C();
+    generator->Initialize();
     return generator;
 }
 
 // 0x801E4D70
-void CGenerator::fn_801E4D70(CCreature* from, CCreature* to) {
+void CGenerator::ReplaceRecords(CActor* from, CActor* to) {
     void* actors = m_set.m_actors;
     if (fn_802557C0(actors, from) != 0) {
         fn_80255644(actors, from);
         fn_80255538(actors, to);
     }
-}
-
-// Strings of the inline functions in x_debug.hpp, not used in this build
-extern "C" {
-extern const char lbl_80286B48[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
-extern const char lbl_80286B74[] = "OS HALTED in DebugHalt()\n";
-extern const char lbl_80286B90[] = "Filename not saved in release builds.";
 }

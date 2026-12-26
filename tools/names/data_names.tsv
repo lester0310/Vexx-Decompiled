@@ -706,7 +706,6 @@ address	name	evidence	confidence	date	note
 0x802CE920	__vt__10CGenerator	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 2 missing, 97 here, 96 there
 0x802CEC38	__vt__18CPlayerLineMonitor	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
 0x802CEF50	__vt__23CPlayerProximityMonitor	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
-0x802CF580	__vt__8CTracker	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 2 missing, 97 here, 96 there
 0x802CFEC8	__vt__9CWindShip	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
 0x802D04F8	__vt__6CWings	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
 0x802D0810	__vt__17CCountdownDisplay	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 97 here, 96 there
@@ -905,3 +904,10 @@ address	name	evidence	confidence	date	note
 0x80260644	m_MemberProperties__28CFollowingParticlesLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
 0x802C1AE0	__vt__13CBossCreature	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802C2188	__vt__15CSimpleCreature	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802CF898	__vt__13CSynchronized	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802CF580	__vt__12CCinemaDarby	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802CF268	__vt__10CAutoAdmin	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802CFBB0	__vt__8CTracker	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802D01E0	__vt__17CDialogBackground	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802CE608	__vt__18CCreatureRespawner	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802A7E20	m_dynamic_cast_info__17CDialogBackground	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it

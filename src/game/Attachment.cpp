@@ -1,8 +1,7 @@
 // Vexx (GJXP51) - Attachment; respawner: brings an actor back out of sight of the camera
 // INFERRED: the file name, from the class.
-// Range: 0x801E41A0 - 0x801E4414 (628 bytes, 3 functions)
-// Built with -mps-float. Owns .rodata 0x8028690C-0x80286910, so the constants must stay literals.
-#include "game/creature_respawner.hpp"
+// Range: 0x801E41A0 - 0x801E4518. Built with -mps-float.
+#include "game/creature_helper_types.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
@@ -12,8 +11,9 @@ extern const char lbl_802868E4[] = "Filename not saved in release builds.";
 }
 
 extern "C" {
-extern const void* const __vt__11CAttachment[];  // the method table of CAttachment
-void __ct__6CActorFPCcPCcPCc_800BA2D4(CActor* self, const char* name, const char* className, const char* geometryFileName);
+// The method table that the compiler makes in this file. The maker has the constructor written out: a constructor in the class leaves a copy of
+// itself here, which the original linker removed.
+extern const void* const kTable[] __asm__("_vt.11CAttachment");
 void GetHotPoint__6CActorCFiR7matrix4(CActor*, int, matrix4&);
 void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
 }
@@ -32,16 +32,15 @@ void CAttachment::Render() {
     CActor::Render();
 }
 
-// 0x801E4220 (92 bytes): Make
-extern "C" CAttachment* Make__11CAttachmentFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
-    CAttachment* attachment = static_cast<CAttachment*>(operator new(616));
-    __ct__6CActorFPCcPCcPCc_800BA2D4(attachment, name, className, geometryFileName);
-    SetMethodTable(attachment, __vt__11CAttachment);
-    return attachment;
+CActor* CAttachment::Make(const char* name, const char* className, const char* geometryFileName) {
+    CAttachment* self = static_cast<CAttachment*>(operator new(sizeof(CAttachment)));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, kTable);
+    return self;
 }
 
 // 0x801E427C (408 bytes)
-void CCreatureRespawner::fn_801E427C(float time) {
+void CCreatureRespawner::Update(float time) {
     CActor::Update(time);
     CViewingActor* camera = static_cast<CViewingActor*>(Camera__6CLevelCFi(m_level, 0));
     if (!m_subject) {
@@ -60,4 +59,23 @@ void CCreatureRespawner::fn_801E427C(float time) {
             End();
         }
     }
+}
+
+extern "C" {
+extern const char lbl_80286910[] = "Blocking on an async load for CRC=%x.\n";
+}
+
+CCreatureRespawner::CCreatureRespawner(CActor* subject, float delay) : m_subject(subject) {
+    if (delay <= 0.0f) {
+        m_delay = 40.0f;
+    } else {
+        m_delay = delay;
+    }
+    AddPublicSetting(kAlwaysUpdates);
+    SetPosition(PositionOf(subject));
+}
+
+CCreatureRespawner::~CCreatureRespawner() {
+    delete m_subject;
+    m_subject = 0;
 }

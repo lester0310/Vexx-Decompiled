@@ -37,6 +37,10 @@ ASSEMBLY = re.compile(r'^(?:__asm__|asm)\([ \t]*\n(?:[^\n]*\n){0,2}?[ \t]*"\.glo
 ADDRESS = re.compile(r"0x8[0-9A-Fa-f]{7}")
 
 
+# A destructor with its body in the class
+IN_CLASS_DESTRUCTOR = re.compile(r"^ +virtual ~(?P<name>\w+)\(\) \{", re.M)
+
+
 def comment(row):
     """The text for an INFERRED row, from its note."""
     note = row["note"]
@@ -78,6 +82,8 @@ def definitions(texts):
             if above and not m["before"].strip():  # the return type has a line of its own
                 start -= len(above[1]) + 1
             found.setdefault("::".join(name.split("::")[-2:]), []).append((path, start, count))
+        for m in IN_CLASS_DESTRUCTOR.finditer(text):
+            found.setdefault("%s::~%s" % (m["name"], m["name"]), []).append((path, m.start(), 0))
         for m in ASSEMBLY.finditer(text):
             found.setdefault(m["name"], []).append((path, m.start(), None))
     return found

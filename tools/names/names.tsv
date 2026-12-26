@@ -6110,9 +6110,6 @@ address	name	evidence	confidence	date	note
 0x801E5A74	HandleTriggeredLinkEvent__23CPlayerProximityMonitorFUcP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801E5A84	Strength__23CPlayerProximityMonitorCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801E5A8C	ParseProperty__23CPlayerProximityMonitorFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
-0x801E5D54	__dt__8CTrackerFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
-0x801E5E14	ParseProperty__8CTrackerFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
-0x801E5E7C	Update__8CTrackerFf	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
 0x801E5F74	__dt__10CAutoAdminFv	INFERRED	medium	2026-12-25	destructor of the actor type "AutoAdmin" (its constructor stands next to that text in the type table); the class is not in the PS2 build and its name is ours; corrects CPlayerProxy
 0x801E64FC	Make__8CTrackerFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Tracker", place 1)
 0x801E6600	Update__9CWindShipFf	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 4 of 4 callees, 75% of 4 constants
@@ -7392,3 +7389,40 @@ address	name	evidence	confidence	date	note
 0x801CF7DC	__dt__15CSimpleCreatureFv	INFERRED	high	2026-12-26	stores the same method table and calls the destructor of CCreature
 0x801299E4	StreamOffset__12CPerformanceCFv	INFERRED	medium	2026-12-26	inline function in the source, exact; reads the place in the stream of the performance. The old name was of CPortal, which has nothing here
 0x80249184	AbortsWith__12CPerformanceCFv	INFERRED	medium	2026-12-26	only the functions of CPerformance call it; reads what the performance does when it is aborted
+0x801E5B20	__dt__13CSynchronizedFv	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5B70	Make__13CSynchronizedFPCcPCcPCc	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5BDC	Initialize__13CSynchronizedFv	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5BE8	SetMode__13CSynchronizedFii	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5C08	ParseProperty__13CSynchronizedFR15CTextFileParser	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5C70	Update__13CSynchronizedFf	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5D54	__dt__12CCinemaDarbyFv	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5D84	Make__12CCinemaDarbyFPCcPCcPCc	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5DE8	Initialize__12CCinemaDarbyFv	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5DF4	SetMode__12CCinemaDarbyFii	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5E14	ParseProperty__12CCinemaDarbyFR15CTextFileParser	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5E7C	Update__12CCinemaDarbyFf	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5F44	HandlePlayedSound__12CCinemaDarbyFRC10CSoundInfoiii	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E5FA4	Make__10CAutoAdminFPCcPCcPCc	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E6008	Initialize__10CAutoAdminFv	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E600C	ParseProperty__10CAutoAdminFR15CTextFileParser	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E6074	HandlePlayedSound__10CAutoAdminFRC10CSoundInfoiii	STRING	high	2026-12-26	the table of actor types names the class ("Synchronized", "CinemaDarby", "AutoAdmin"); method from the slot of its method table or its place in the maker
+0x801E610C	Update__8CTrackerFf	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E64CC	__dt__8CTrackerFv	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E6560	Initialize__8CTrackerFv	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E6570	ParseProperty__8CTrackerFR15CTextFileParser	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E5294	__ct__18CPlayerLineMonitorFPCcPCcPCc	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E52D8	Init__18CPlayerLineMonitorFv	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E69A0	Update__17CDialogBackgroundFf	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E6D20	__dt__17CDialogBackgroundFv	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E6D8C	ExistingDialogBackground__17CDialogBackgroundFR6CLevel	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E6E30	SlideIn__17CDialogBackgroundFv	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E4518	RelativeSpawnPoint__10CGeneratorCFv	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E4A8C	Initialize__10CGeneratorFv	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E4AC4	ParseProperty__10CGeneratorFR15CTextFileParser	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E4D70	ReplaceRecords__10CGeneratorFP6CActorP6CActor	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E4414	__ct__18CCreatureRespawnerFP6CActorf	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E44A4	__dt__18CCreatureRespawnerFv	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E427C	Update__18CCreatureRespawnerFf	PS2	high	2026-12-26	method of the class in the source: slot of its method table, or the same place and calls as in the PS2 build
+0x801E521C	__dt__18CPlayerLineMonitorFv	INFERRED	high	2026-12-26	slot 91 of the method table of the class
+0x801E6C38	dynamic_cast_info__17CDialogBackgroundCFv	INFERRED	high	2026-12-26	slot 1 of the method table of the class
+0x802518C8	__ct__Q25x_std104vector<Q213CPlayerObject18PendingButtonPress,Q25x_std48allocator<Q213CPlayerObject18PendingButtonPress>>FRCQ25x_std48allocator<Q213CPlayerObject18PendingButtonPress>	PS2	high	2026-12-26	the constructor of the player calls it for the list of button presses; it only clears the vector

@@ -1,6 +1,6 @@
 #ifndef GAME_CREATURE_HELPER_TYPES_HPP
 #define GAME_CREATURE_HELPER_TYPES_HPP
-// Declarations that creature_respawner_constructor.cpp, Generator.cpp, PlayerLineMonitor.cpp, PlayerProximityMonitor.cpp, Tracker.cpp, WavingProjectile.cpp, WindShip.cpp, DialogBackgroundA.cpp share.
+// Declarations that Generator.cpp, PlayerLineMonitor.cpp, PlayerProximityMonitor.cpp, CinemaDarby.cpp, Tracker.cpp, WindShip.cpp, DialogBackgroundA.cpp share.
 // Vexx (GJXP51) - Actors around the creatures: respawner, generator, monitors of the player, tracker, wind ship, dialog background
 // Range: 0x801E4414 - 0x801E6E30 (73 functions)
 #include "game/creature_respawner.hpp"
@@ -53,6 +53,34 @@ static inline float dot(const vector3& a, const vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
+static inline int NormalizeRescaled(vector3& v) {
+    // Retry at a larger scale when the original vector is too short.
+    float square = dot(v, v);
+    if (square >= 1e-07f) {
+        square = x_1oversqrt__Ff(square);
+        v.x *= square;
+        v.y *= square;
+        v.z *= square;
+        return 1;
+    } else {
+        float sx = v.x * 1000000.0f;
+        float sy = v.y * 1000000.0f;
+        float sz = v.z * 1000000.0f;
+        square = sx * sx + sy * sy + sz * sz;
+        if (square >= 1e-07f) {
+            square = x_1oversqrt__Ff(square);
+            float rx = sx * square;
+            float ry = sy * square;
+            float rz = sz * square;
+            v.x = rx;
+            v.y = ry;
+            v.z = rz;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 template <const float& threshold, const float& scale>
 static inline int NormalizeWith(vector3& v) {
     // Retry at a larger scale when the original vector is too short.
@@ -82,9 +110,5 @@ static inline int NormalizeWith(vector3& v) {
     return 0;
 }
 
-extern "C" {
-CPlayerLineMonitor* fn_801E5294(CPlayerLineMonitor*, const char* name, const char* className, const char* geometryFileName);
-
-}
 
 #endif

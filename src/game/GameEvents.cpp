@@ -1119,7 +1119,7 @@ void CRespawnGameLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
                 respawned->SetPosition(creature->m_startPosition);
                 respawned->SetRotations(StartAngles(creature));
                 CGenerator* generator = fn_801CF880(creature);
-                if (generator) generator->fn_801E4D70(creature, respawned);
+                if (generator) generator->ReplaceRecords(creature, respawned);
             } else if (isAtStart) {
                 actor->SetPosition(creature->m_startPosition);
             } else {

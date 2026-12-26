@@ -9396,7 +9396,7 @@ struct CCinemaAI {
     float m_duration;
 };
 extern "C" void fn_800E6308(CPortal*, CActor*, float);
-extern "C" CActor* fn_801E6D8C(CLevel*);
+extern "C" CActor* ExistingDialogBackground__17CDialogBackgroundFR6CLevel(CLevel*);
 extern "C" void RemoveActor__6CLevelFP6CActor(CLevel*, CActor*);
 extern "C" CActor* get__17safe_ptrCFv(const ActorRef*);
 extern "C" CMicrophone* Microphone__6CLevelCFi(const CLevel*, int);
@@ -9441,7 +9441,7 @@ void CPlayerObject::HandlePortalCrossed(CPortal* portal, CActor* target) {
         m_camera.Link(ActorCast<&m_dynamic_cast_info__13CJinxedCamera>(reinterpret_cast<CActor*>(m_level->Camera(0))));
     }
     fn_800E6308(portal, m_camera.Get(), 0.5f);
-    CActor* owner = fn_801E6D8C(portalLevel);
+    CActor* owner = ExistingDialogBackground__17CDialogBackgroundFR6CLevel(portalLevel);
     if (owner) {
         owner->End();
     }

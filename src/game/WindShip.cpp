@@ -6,14 +6,6 @@
 extern "C" {
 void* Joystick__6CActorFv(CActor*);
 float fn_800863AC(int joystick, int button);
-extern const void* const __vt__9CWindShip[];  // CWindShip
-extern int lbl_8031ECF0;
-}
-
-// 0x801E65D8
-extern "C" void fn_801E65D8(int initialize, int priority) {
-    if (priority == 65535 && initialize)
-        lbl_8031ECF0 = 0;
 }
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -25,8 +17,28 @@ extern const float lbl_80287164 = 0.0f;
 extern const char lbl_80287168[] = "Blocking on an async load for CRC=%x.\n";
 }
 
+extern "C" const void* const kTable[] __asm__("_vt.9CWindShip");  // the method table that the compiler makes in this file
+
+// Nothing reads it. INFERRED: the name and the type
+static struct CSmallOwner {
+    CSmallOwner() : m_object(0) {}
+
+    void* m_object;
+} s_owner;
+
+// The pragmas make this file the home of the inline functions of the class.
+#pragma implementation
+#pragma interface
+
+class CWindShip : public CActor {
+public:
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    virtual void Update(float time);
+    virtual ~CWindShip();  // the compiler made it, in another file
+};
+
 // The time goes faster while the button is held.
-void CWindShip::Update(float time) {
+inline void CWindShip::Update(float time) {
     int active = 0;
     if (m_joystick && JoystickIsActive())
         active = 1;
@@ -38,16 +50,10 @@ void CWindShip::Update(float time) {
     CActor::Update(time);
 }
 
-extern "C" {
-CWindShip* Make__9CWindShipFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
-    CWindShip* self = static_cast<CWindShip*>(operator new(616));
+// The constructor is written out: in the class it would leave a copy of itself here, which the original linker removed.
+inline CActor* CWindShip::Make(const char* name, const char* className, const char* geometryFileName) {
+    CWindShip* self = static_cast<CWindShip*>(operator new(sizeof(CWindShip)));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
-    SetMethodTable(self, __vt__9CWindShip);
+    SetMethodTable(self, kTable);
     return self;
-}
-
-// 0x801E66EC
-void fn_801E66EC() {
-    fn_801E65D8(1, 65535);
-}
 }

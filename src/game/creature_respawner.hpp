@@ -16,10 +16,9 @@ struct __attribute__((aligned(8))) CEmptyOwner {
 // Brings a creature back when the camera does not see its place any more.
 class CCreatureRespawner : public CActor {
 public:
-    CCreatureRespawner(void* subject, float delay);  // a CActor; the type here is the one that the symbol table is paired with
+    CCreatureRespawner(CActor* subject, float delay);
     virtual ~CCreatureRespawner();
-
-    void fn_801E427C(float time);  // slot 2, PS2: Update
+    virtual void Update(float time);
 
     CActor* m_subject;  // 616
     float m_delay;      // 620
@@ -39,18 +38,17 @@ public:
         int m_madeCount;          // 36
     };
 
-    CGenerator(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CGenerator();
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
     virtual void Update(float time);
     virtual void Setup();
-
-    int fn_801E4AC4(CTextFileParser& parser);  // slot 46, ParseProperty
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual ~CGenerator();  // the compiler made it; it is in another file
     int Generate();
     void StartCountdown(int hasGenerated);
-    vector3 fn_801E4518() const;        // a random place in the box
-    int fn_801E461C(void* view) const;  // is the box in the view?
-    void fn_801E4A8C();                 // INFERRED: Init
-    void fn_801E4D70(CCreature* from, CCreature* to);  // the second one takes the place of the first in the set
+    vector3 RelativeSpawnPoint() const;  // a random place in the box
+    int fn_801E461C(void* view) const;   // is the box in the view?
+    void Initialize();
+    void ReplaceRecords(CActor* from, CActor* to);  // the second one takes the place of the first in the set
 
     CSpawnedSet m_set;              // 616
     float m_time;                   // 656: property "g_T"
@@ -62,81 +60,66 @@ public:
     int m_flags;                    // 688: property "g_F"; 1 only out of the view, 2 only in the view
 };
 
-// Tells a listener how far the player is along a line. INFERRED: the names of the fields
-class CPlayerLineMonitor : public CActor {
+// Waits while a sound of another actor plays. The PS2 build does not have this class.
+class CSynchronized : public CActor {
 public:
-    CPlayerLineMonitor(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CPlayerLineMonitor();
-    virtual void Update(float time);
-    virtual void HandleTriggeredLinkEvent(unsigned char event, CActor* other);
-    virtual void TurnOn();
-    virtual void TurnOff();
-
-    void ComputeScale();
-    void fn_801E52D8();  // INFERRED: Init
-
-    CActor* m_listener;  // 616
-    float m_fraction;    // 620: 0 at the start, 1 at the end
-    vector3 m_start;     // 624
-    vector3 m_end;       // 636
-};
-
-// Waits while a sound of another actor plays (table lbl_802CF898). INFERRED: the name; the PS2 build has no name for it.
-class CSoundFollower : public CActor {
-public:
-    CSoundFollower(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CSoundFollower();
-
-    void fn_801E5C70(float time);              // slot 2, Update
-    int fn_801E5C08(CTextFileParser& parser);  // slot 46, ParseProperty
-    void fn_801E5BDC();                        // INFERRED: Init
-
-    ActorRef m_source;  // 616
-    int m_isPlaying;    // 628
-};
-
-// Waits while its own sound plays.
-class CTracker : public CActor {
-public:
-    CTracker(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CTracker();
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CSynchronized();
     virtual void Update(float time);
     virtual int ParseProperty(CTextFileParser& parser);
+    virtual int SetMode(int id, int option);
+    void Initialize();  // INFERRED: the name
 
+    static const CProperty m_MemberProperties[];
+
+    CLinkedRef m_source;  // 616
+    int m_isPlaying;      // 628
+};
+
+// Waits while its own sound plays. The PS2 build does not have this class.
+class CCinemaDarby : public CActor {
+public:
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CCinemaDarby();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual int SetMode(int id, int option);
+    virtual void HandlePlayedSound(const CSoundInfo& sound, int kind, int count, int isEnabled);
     void Initialize();
-    void fn_801E5F44(const CSoundInfo& sound, int kind, int count, int isEnabled);  // slot 83, HandlePlayedSound
+
+    static const CProperty m_MemberProperties[];
 
     int m_isPlaying;  // 616
 };
 
-class CPlayerProxy : public CActor {
+class CAutoAdmin : public CActor {
 public:
-    CPlayerProxy(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CPlayerProxy();
-
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CAutoAdmin();
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void HandlePlayedSound(const CSoundInfo& sound, int kind, int count, int isEnabled);
     void Initialize();
-    int fn_801E600C(CTextFileParser& parser);                                       // slot 46, ParseProperty
-    void fn_801E6074(const CSoundInfo& sound, int kind, int count, int isEnabled);  // slot 83, HandlePlayedSound
+
+    static const CProperty m_MemberProperties[];
 };
 
-// Flies in waves to the actor that made it (table lbl_802CFBB0). INFERRED: the name; the PS2 build has no name for it.
-class CWavingProjectile : public CActor {
+// Flies in waves to the actor that made it.
+class CTracker : public CActor {
 public:
-    CWavingProjectile(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CWavingProjectile();
-
-    void fn_801E610C(float time);              // slot 2, Update
-    int fn_801E6570(CTextFileParser& parser);  // slot 46, ParseProperty
-    void fn_801E6560();                        // INFERRED: Init
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CTracker();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    void Initialize();
 
     float m_angle;  // 616: of the wave
 };
 
-class CWindShip : public CActor {
+class CWings : public CActor {
 public:
-    CWindShip(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CWindShip();
-    virtual void Update(float time);
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    virtual void Render();
+    virtual ~CWings();  // the compiler made it; it is in another file
 };
 
 // The picture behind the text of a dialog. It moves in and out.
@@ -146,11 +129,14 @@ public:
 
     CDialogBackground(const char* name, const char* className, const char* geometryFileName);
     virtual ~CDialogBackground();
+    virtual const dynamic_cast_info_type* dynamic_cast_info() const;
+    virtual void Update(float time);
+    static CDialogBackground* DialogBackground(CLevel& level);          // finds it, or makes it
+    static CDialogBackground* ExistingDialogBackground(CLevel& level);  // or 0
 
     void SlideIn();
     void SlideOut();
-    void fn_801E69A0(float time);  // slot 2, Update
-    virtual void Render();         // slot 5
+    virtual void Render();
 
     float m_startX;           // 616
     float m_startY;           // 620
@@ -162,20 +148,15 @@ public:
     float m_elapsed;          // 644
     int m_phase;              // 648
     float m_blend;            // 652
-    CScreenSprite* m_sprite;  // 656
+    OwnedPtr<CScreenSprite> m_sprite;  // 656
     int m_isRequested;        // 660
-};
-
-class CWings : public CActor {
-public:
-    virtual ~CWings();
-    virtual void Render();
 };
 
 class CAttachment : public CActor {
 public:
-    virtual ~CAttachment();
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
     virtual void Render();
+    virtual ~CAttachment();  // the compiler made it; it is in another file
 };
 
 // The part of a camera that knows what it sees. INFERRED: the names.

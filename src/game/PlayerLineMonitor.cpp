@@ -1,32 +1,74 @@
 // Vexx (GJXP51) - CPlayerLineMonitor: tells a listener how far the player is along a line
 // INFERRED: the file name, from the class.
-// Range: 0x801E4DC8 - 0x801E5550.
+// Range: 0x801E4DC8 - 0x801E5550. The class has its functions in the order of retail.
 #include "game/creature_helper_types.hpp"
 
 extern "C" {
 void CDebugI_PrintToScreen_802269B0(CDebugI*, const char*, float, float, ...);
-extern const void* const __vt__18CPlayerLineMonitor[];  // CPlayerLineMonitor
-extern const char lbl_80286BE0[];
-extern const char lbl_80286BB8[];
 extern CDebugI lbl_80309C0C;
-extern int lbl_8031ECE0;
-extern const float lbl_80286BC8;
-extern const float lbl_80286BCC;
-extern const float lbl_80286BD0;
-extern const float lbl_80286BD4;
-extern const float lbl_80286BD8;
-extern const float lbl_80286BDC;
-extern const float lbl_80286C4C;
-extern const float lbl_80286C50;
-extern float lbl_80286C5C;
-extern float lbl_80286C60;
-extern const float lbl_80286C64;
+
+// The numbers of the late functions. Two more stand between them (0x80286C54), a trace of something that is not known, so the file cannot own them.
+extern const float lbl_80286C4C;  // 0
+extern const float lbl_80286C50;  // 1
+extern float lbl_80286C5C;        // 0
+extern float lbl_80286C60;        // 1
+extern const float lbl_80286C64;  // 0
 }
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80286B48[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80286B74[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80286B90[] = "Filename not saved in release builds.";
+}
+
+// Nothing reads it. INFERRED: the name and the type
+static CEmptyOwner s_owner;
+
+// The pragmas make this file the home of the inline functions of the class.
+#pragma implementation
+#pragma interface
+
+class CPlayerLineMonitor : public CActor {
+public:
+    // Name INFERRED (not recovered): describes what the code does.
+    virtual ~CPlayerLineMonitor() {}
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName) {
+        return new CPlayerLineMonitor(name, className, geometryFileName);
+    }
+    CPlayerLineMonitor(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) {
+        Init();
+    }
+    // INFERRED: the name
+    void Init() {
+        m_listener = 0;
+        m_fraction = lbl_80286C4C;
+        vector3& start = m_start;
+        vector3& end = m_end;
+        start.z = lbl_80286C4C;
+        start.y = lbl_80286C4C;
+        start.x = lbl_80286C4C;
+        end.x = lbl_80286C4C;
+        end.y = lbl_80286C4C;
+        end.z = lbl_80286C50;
+        SetCollides(0);
+    }
+    virtual void TurnOn();
+    virtual void TurnOff();
+    virtual void HandleTriggeredLinkEvent(unsigned char event, CActor* other);
+    virtual void Update(float time);
+    void ComputeScale();
+
+    CActor* m_listener;  // 616
+    float m_fraction;    // 620: 0 at the start, 1 at the end
+    vector3 m_start;     // 624
+    vector3 m_end;       // 636
+};
 
 // Projects the player onto the line and stops at both ends.
 void CPlayerLineMonitor::ComputeScale() {
     CActor* player = Player__11CJinxedGameCFv(_g_JinxedGame);
-    m_fraction = lbl_80286BC8;
+    m_fraction = 0.0f;
     const vector3& position = player->m_position;
 
     vector3 a = position;
@@ -36,9 +78,9 @@ void CPlayerLineMonitor::ComputeScale() {
     vector3 axis = m_end;
     axis -= m_start;
     float projection = dot(axis, a);
-    if (projection < lbl_80286BC8) {
-        m_fraction = lbl_80286BC8;
-        CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, lbl_80286BB8, lbl_80286BCC, lbl_80286BD0, m_fraction);
+    if (projection < 0.0f) {
+        m_fraction = 0.0f;
+        CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
         return;
     } else {
         float nx = -axis.x;
@@ -51,66 +93,24 @@ void CPlayerLineMonitor::ComputeScale() {
         axis.y = ny;
         axis.z = nz;
         projection = nx * bx + ny * by + nz * bz;
-        if (projection < lbl_80286BC8) {
-            m_fraction = lbl_80286BD4;
-            CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, lbl_80286BB8, lbl_80286BCC, lbl_80286BD0, m_fraction);
+        if (projection < 0.0f) {
+            m_fraction = 1.0f;
+            CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
             return;
         } else {
             float distance = x_sqrt__Ff(dot(a, a));
-            NormalizeWith<lbl_80286BD8, lbl_80286BDC>(a);
+            NormalizeRescaled(a);
             axis = m_end;
             axis -= m_start;
             float length = x_sqrt__Ff(dot(axis, axis));
-            NormalizeWith<lbl_80286BD8, lbl_80286BDC>(axis);
+            NormalizeRescaled(axis);
             m_fraction = dot(a, axis) * distance / length;
         }
     }
-    CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, lbl_80286BB8, lbl_80286BCC, lbl_80286BD0, m_fraction);
+    CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, "Scale: %7.3f", 10.0f, 150.0f, m_fraction);
 }
 
-extern "C" {
-// 0x801E51F4
-void fn_801E51F4(int initialize, int priority) {
-    if (priority == 65535 && initialize)
-        lbl_8031ECE0 = 0;
-}
-
-// 0x801E521C: the destructor of CPlayerLineMonitor
-void fn_801E521C(CPlayerLineMonitor* self, int flags) {
-    SetMethodTable(self, __vt__18CPlayerLineMonitor);
-    __dt__6CActorFv(self, flags);
-}
-
-// 0x801E524C: Make
-CPlayerLineMonitor* Make__18CPlayerLineMonitorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
-    return fn_801E5294(static_cast<CPlayerLineMonitor*>(operator new(648)), name, className, geometryFileName);
-}
-
-// 0x801E5294: the constructor
-CPlayerLineMonitor* fn_801E5294(CPlayerLineMonitor* self, const char* name, const char* className, const char* geometryFileName) {
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
-    SetMethodTable(self, __vt__18CPlayerLineMonitor);
-    self->fn_801E52D8();
-    return self;
-}
-}
-
-// 0x801E52D8
-void CPlayerLineMonitor::fn_801E52D8() {
-    m_listener = 0;
-    m_fraction = lbl_80286C4C;
-    vector3& start = m_start;
-    vector3& end = m_end;
-    start.z = lbl_80286C4C;
-    start.y = lbl_80286C4C;
-    start.x = lbl_80286C4C;
-    end.x = lbl_80286C4C;
-    end.y = lbl_80286C4C;
-    end.z = lbl_80286C50;
-    SetCollides(0);
-}
-
-void CPlayerLineMonitor::TurnOn() {
+inline void CPlayerLineMonitor::TurnOn() {
     vector3& position = m_position;
     m_start = position;
     vector3 direction;
@@ -127,19 +127,18 @@ void CPlayerLineMonitor::TurnOn() {
     AddPublicSetting(kAlwaysUpdates);
 }
 
-void CPlayerLineMonitor::TurnOff() {
+inline void CPlayerLineMonitor::TurnOff() {
     m_listener = 0;
     m_fraction = lbl_80286C64;
     CActor::TurnOff();
     RemovePublicSetting(kAlwaysUpdates);
 }
 
-void CPlayerLineMonitor::HandleTriggeredLinkEvent(unsigned char event, CActor* other) {
-    if (event == 79)
-        m_listener = other;
+inline void CPlayerLineMonitor::HandleTriggeredLinkEvent(unsigned char event, CActor* other) {
+    if (event == 79) m_listener = other;
 }
 
-void CPlayerLineMonitor::Update(float) {
+inline void CPlayerLineMonitor::Update(float) {
     if (m_isOn) {
         ComputeScale();
         CActor* listener = m_listener;
@@ -147,11 +146,12 @@ void CPlayerLineMonitor::Update(float) {
             listener->HandleMessage(this, 1, &m_fraction, 0);
         } else {
             vector3 position = m_position;
-            Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80286BE0, position.x, position.y, position.z);
+            Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Player Line Monitor at %3.2f,%3.2f,%3.2f has no attached object!\n", position.x, position.y,
+                                  position.z);
         }
     }
 }
 
-extern "C" void fn_801E5524() {
-    fn_801E51F4(1, 65535);
+extern "C" {
+extern const char lbl_80286C24[] = "Blocking on an async load for CRC=%x.\n";
 }

@@ -277,8 +277,8 @@ Attachment.cpp	class	0x13cee0	0x801e41a0	0x801e4414	1	3	done	1 needs	Attachment.
 Generator.cpp	class	0x13d5b0	0x801e4518	0x801e4dc8	1	11	done	1 needs	Generator.cpp
 PlayerLineMonitor.cpp	class	0x13e280	0x801e4dc8	0x801e5550	1	11	done	1 needs	PlayerLineMonitor.cpp
 PlayerProximityMonitor.cpp	class	0x13e7b0	0x801e5550	0x801e5b20	1	13	done	1 needs	PlayerProximityMonitor.cpp
-Tracker.cpp	class	0x13ed70	0x801e5b20	0x801e610c	1	18	done	1 needs	Tracker.cpp
-WavingProjectile.cpp	class		0x801e610c	0x801e65d8	1	5	done	1 needs	WavingProjectile.cpp
+CinemaDarby.cpp	class		0x801e5b20	0x801e610c	1	18	done	1 needs	CinemaDarby.cpp
+Tracker.cpp	class	0x13ed70	0x801e610c	0x801e65d8	1	5	done	1 needs	Tracker.cpp
 WindShip.cpp	class	0x13f230	0x801e65d8	0x801e6718	1	4	done	1 needs	WindShip.cpp
 DialogBackground.cpp	class	0x13f3c0	0x801e6718	0x801e6e58	1	11	done	1 needs	DialogBackground.cpp
 CountdownDisplay.cpp	class	0x147600	0x801e6e58	0x801e86d4	1	19	done	1 needs	CountdownDisplay.cpp
