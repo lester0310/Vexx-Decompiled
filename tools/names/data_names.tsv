@@ -911,3 +911,33 @@ address	name	evidence	confidence	date	note
 0x802D01E0	__vt__17CDialogBackground	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
 0x802CE608	__vt__18CCreatureRespawner	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
 0x802A7E20	m_dynamic_cast_info__17CDialogBackground	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802D23C0	__vt__16CPS2AlphaManager	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802D2340	__vt__14CPS2FogManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802D23E0	__vt__25CPS2StreamingVideoManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802A9DC0	__vt__12CBaseTexture	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802A9D98	__vt__20CRenderTargetTexture	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802A84A0	__vt__16CLinkConditional	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802AF8E0	__vt__Q214CTurnBehaviour9CTurnInfo	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802AC650	__vt__20CPortalManagerHelper	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802AAAA0	__vt__23CCompiledTextFileParser	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B4EA0	__vt__13CVexxCinemaAI	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B2EA8	__vt__12CHealthMeter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B3010	__vt__17CInventoryCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B2FB0	__vt__13CShardCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B2F50	__vt__16CFragmentCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B2EF0	__vt__13CHeartCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B2B90	__vt__8CGameHUD	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B3A48	__vt__19CVexxKilledCreature	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802BE838	__vt__Q36Bosses12CNormalYabu118CYabuSmallFireball	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802C2830	__vt__9CCreature	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802D2A80	__vt__16CDynamicMeshBase	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802D20A8	__vt__15CPS2RenderStage	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802D2108	__vt__17CPS2ShadowManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B8008	__vt__13CAsteroidBelt	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B8328	__vt__14CCentralIsland	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B8648	__vt__7CClouds	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B8C88	__vt__7CMeteor	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B8FA8	__vt__12COuterIsland	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B3E90	__vt__13CGameMaterial	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B3F08	__vt__12CShardPickup	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802AC338	__vt__7CPickup	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build

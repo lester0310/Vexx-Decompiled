@@ -1357,7 +1357,7 @@
   ],
   [
    "_vt.16CPS2AlphaManager",
-   "lbl_802D23C0"
+   "__vt__16CPS2AlphaManager"
   ]
  ],
  "DynamicMesh.o": [
@@ -1474,7 +1474,7 @@
   ],
   [
    "_vt.14CPS2FogManager",
-   "lbl_802D2340",
+   "__vt__14CPS2FogManager",
    "own_vtable"
   ],
   [
@@ -1571,7 +1571,7 @@
   ],
   [
    "_vt.25CPS2StreamingVideoManager",
-   "lbl_802D23E0",
+   "__vt__25CPS2StreamingVideoManager",
    "own_vtable"
   ],
   [
@@ -11396,11 +11396,11 @@
   ],
   [
    "_vt.12CBaseTexture",
-   "lbl_802A9DC0"
+   "__vt__12CBaseTexture"
   ],
   [
    "_vt.20CRenderTargetTexture",
-   "lbl_802A9D98"
+   "__vt__20CRenderTargetTexture"
   ],
   [
    "_vt.16CBaseRenderStage",
@@ -12131,7 +12131,7 @@
   ],
   [
    "_vt.16CLinkConditional",
-   "lbl_802A84A0"
+   "__vt__16CLinkConditional"
   ],
   [
    "pop_back__Q25x_stdt6vector2ZP16CLinkConditionalZQ25x_stdt9allocator1ZP16CLinkConditional",
@@ -13720,7 +13720,7 @@
   ],
   [
    "_vt.9CTurnInfo",
-   "lbl_802AF8E0"
+   "__vt__Q214CTurnBehaviour9CTurnInfo"
   ],
   [
    "Player__C6CLeveli",
@@ -15920,7 +15920,7 @@
   ],
   [
    "_vt.20CPortalManagerHelper",
-   "lbl_802AC650"
+   "__vt__20CPortalManagerHelper"
   ],
   [
    "__6CActorPCcN21",
@@ -28337,7 +28337,7 @@
   ],
   [
    "_vt.23CCompiledTextFileParser",
-   "lbl_802AAAA0"
+   "__vt__23CCompiledTextFileParser"
   ],
   [
    "Get__C17CCompiledTextPartR7vector4i",
@@ -30539,98 +30539,8 @@
  ],
  "JinxedMiniGameAI.o": [
   [
-   "fn_801F0538__Q28MiniGame17CJinxedMiniGameAI",
-   "fn_801F0538"
-  ],
-  [
-   "_._Q28MiniGame17CJinxedMiniGameAI",
-   "__dt__Q28MiniGame17CJinxedMiniGameAIFv"
-  ],
-  [
-   "Setup__Q28MiniGame17CJinxedMiniGameAI",
-   "fn_801F068C"
-  ],
-  [
-   "GetMiniGameRef__CQ28MiniGame17CJinxedMiniGameAI",
-   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
-  ],
-  [
-   "__Q28MiniGame17CJinxedMiniGameAIUi",
-   "__ct__Q28MiniGame17CJinxedMiniGameAIFUi"
-  ],
-  [
-   "ShouldUpdate__CQ28MiniGame17CJinxedMiniGameAI",
-   "fn_801F070C"
-  ],
-  [
-   "fn_801F0798__Q28MiniGame17CJinxedMiniGameAIP6CActor",
-   "fn_801F0798"
-  ],
-  [
-   "fn_801F07E0__Q28MiniGame17CJinxedMiniGameAIP13CPlayerObject",
-   "fn_801F07E0"
-  ],
-  [
-   "fn_801F0828__Q28MiniGame17CJinxedMiniGameAIP6CActor",
-   "fn_801F0828"
-  ],
-  [
-   "_._Q28MiniGame14CMiniGameState",
-   "__dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv"
-  ],
-  [
-   "HandleDamage__Q28MiniGame14CMiniGameStatePQ28MiniGame17CJinxedMiniGameAIP6CActor",
-   "HandleDamage__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP6CActor"
-  ],
-  [
-   "HandleSuccessfulAttack__Q28MiniGame14CMiniGameStatePQ28MiniGame17CJinxedMiniGameAIP13CPlayerObject",
-   "HandleSuccessfulAttack__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP13CPlayerObject"
-  ],
-  [
-   "HandleCollision__Q28MiniGame14CMiniGameStatePQ28MiniGame17CJinxedMiniGameAIP6CActor",
-   "HandleCollision__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP6CActor"
-  ],
-  [
-   "_vt.Q28MiniGame17CJinxedMiniGameAI",
-   "__vt__Q28MiniGame17CJinxedMiniGameAI",
-   "vtable"
-  ],
-  [
-   "_vt.Q28MiniGame14CMiniGameState",
-   "__vt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameState",
-   "vtable"
-  ],
-  [
-   "_._6CState",
-   "__dt__Q213CStateMachine6CStateFv"
-  ],
-  [
-   "__pure_virtual",
-   "fn_80153F40"
-  ],
-  [
-   "IsPlayerStunned__CQ28MiniGame16CMiniGameRefereeP6CActor",
-   "IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor"
-  ],
-  [
-   "_._11CBaseVexxAI",
-   "__dt__11CBaseVexxAIFv"
-  ],
-  [
-   "Setup__6CActor",
-   "Setup__6CActorFv"
-  ],
-  [
    "AddPublicSetting__6CActorQ26CActor17PublicSettingType",
    "AddPublicSetting__6CActorFQ26CActor17PublicSettingType"
-  ],
-  [
-   "__11CBaseVexxAIUi",
-   "__ct__11CBaseVexxAIFUi"
-  ],
-  [
-   "fn_8019E9F4__Q28MiniGame16CMiniGameReferee",
-   "fn_8019E9F4"
   ],
   [
    "ArrivalNode__C6CActor",
@@ -30701,6 +30611,10 @@
    "GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo"
   ],
   [
+   "GetMiniGameRef__CQ28MiniGame17CJinxedMiniGameAI",
+   "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ],
+  [
    "HandleAllResourcesLoaded__6CActorP9CGeometry",
    "HandleAllResourcesLoaded__6CActorFP9CGeometry"
   ],
@@ -30757,12 +30671,20 @@
    "HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse"
   ],
   [
+   "HandleCollision__Q28MiniGame14CMiniGameStatePQ28MiniGame17CJinxedMiniGameAIP6CActor",
+   "HandleCollision__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP6CActor"
+  ],
+  [
    "HandleCrushingOther__6CActorR6CActor",
    "HandleCrushingOther__6CActorFR6CActor"
   ],
   [
    "HandleDamage__6CActorR11CDamageInfoi",
    "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "HandleDamage__Q28MiniGame14CMiniGameStatePQ28MiniGame17CJinxedMiniGameAIP6CActor",
+   "HandleDamage__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP6CActor"
   ],
   [
    "HandleDeath__6CActor",
@@ -30861,6 +30783,10 @@
    "HandleSpawnedParticle__6CActorFR9CParticlePCc"
   ],
   [
+   "HandleSuccessfulAttack__Q28MiniGame14CMiniGameStatePQ28MiniGame17CJinxedMiniGameAIP13CPlayerObject",
+   "HandleSuccessfulAttack__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP13CPlayerObject"
+  ],
+  [
    "HandleTimerN__6CActori",
    "HandleTimerN__6CActorFi"
   ],
@@ -30871,6 +30797,10 @@
   [
    "HandleTriggeredLinkEvent__6CActorUcP6CActor",
    "HandleTriggeredLinkEvent__6CActorFUcP6CActor"
+  ],
+  [
+   "IsPlayerStunned__CQ28MiniGame16CMiniGameRefereeP6CActor",
+   "IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor"
   ],
   [
    "LoadGeometry__6CActorPCci",
@@ -30969,6 +30899,14 @@
    "SetupPath__6CActorFPC5CPath"
   ],
   [
+   "Setup__6CActor",
+   "Setup__6CActorFv"
+  ],
+  [
+   "Setup__Q28MiniGame17CJinxedMiniGameAI",
+   "fn_801F068C"
+  ],
+  [
    "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
    "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
   ],
@@ -30979,6 +30917,10 @@
   [
    "ShouldPlaySound__C6CActori",
    "ShouldPlaySound__6CActorCFi"
+  ],
+  [
+   "ShouldUpdate__CQ28MiniGame17CJinxedMiniGameAI",
+   "fn_801F070C"
   ],
   [
    "Strength__C6CActor",
@@ -31005,12 +30947,70 @@
    "UpdateMode__6CActorFf"
   ],
   [
+   "Update__11CBaseVexxAIf",
+   "Update__11CBaseVexxAIFf"
+  ],
+  [
+   "_._11CBaseVexxAI",
+   "__dt__11CBaseVexxAIFv"
+  ],
+  [
+   "_._6CState",
+   "__dt__Q213CStateMachine6CStateFv"
+  ],
+  [
+   "_._Q28MiniGame14CMiniGameState",
+   "__dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv"
+  ],
+  [
+   "_._Q28MiniGame17CJinxedMiniGameAI",
+   "__dt__Q28MiniGame17CJinxedMiniGameAIFv"
+  ],
+  [
+   "__11CBaseVexxAIUi",
+   "__ct__11CBaseVexxAIFUi"
+  ],
+  [
+   "__Q28MiniGame17CJinxedMiniGameAIUi",
+   "__ct__Q28MiniGame17CJinxedMiniGameAIFUi"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
+  ],
+  [
+   "_vt.Q28MiniGame14CMiniGameState",
+   "__vt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameState",
+   "own_vtable"
+  ],
+  [
+   "_vt.Q28MiniGame17CJinxedMiniGameAI",
+   "__vt__Q28MiniGame17CJinxedMiniGameAI",
+   "own_vtable"
+  ],
+  [
    "dynamic_cast_info__C6CActor",
    "dynamic_cast_info__6CActorCFv"
   ],
   [
-   "Update__11CBaseVexxAIf",
-   "Update__11CBaseVexxAIFf"
+   "fn_8019E9F4__Q28MiniGame16CMiniGameReferee",
+   "fn_8019E9F4"
+  ],
+  [
+   "fn_801F0538__Q28MiniGame17CJinxedMiniGameAI",
+   "fn_801F0538"
+  ],
+  [
+   "fn_801F0798__Q28MiniGame17CJinxedMiniGameAIP6CActor",
+   "fn_801F0798"
+  ],
+  [
+   "fn_801F07E0__Q28MiniGame17CJinxedMiniGameAIP13CPlayerObject",
+   "fn_801F07E0"
+  ],
+  [
+   "fn_801F0828__Q28MiniGame17CJinxedMiniGameAIP6CActor",
+   "fn_801F0828"
   ]
  ],
  "VexxAI.o": [
@@ -31140,7 +31140,7 @@
   ],
   [
    "_vt.13CVexxCinemaAI",
-   "lbl_802B4EA0",
+   "__vt__13CVexxCinemaAI",
    "vtable"
   ],
   [
@@ -33272,7 +33272,7 @@
   ],
   [
    "_vt.12CHealthMeter",
-   "lbl_802B2EA8",
+   "__vt__12CHealthMeter",
    "vtable"
   ],
   [
@@ -33907,22 +33907,22 @@
   ],
   [
    "_vt.17CInventoryCounter",
-   "lbl_802B3010",
+   "__vt__17CInventoryCounter",
    "vtable"
   ],
   [
    "_vt.13CShardCounter",
-   "lbl_802B2FB0",
+   "__vt__13CShardCounter",
    "vtable"
   ],
   [
    "_vt.16CFragmentCounter",
-   "lbl_802B2F50",
+   "__vt__16CFragmentCounter",
    "vtable"
   ],
   [
    "_vt.13CHeartCounter",
-   "lbl_802B2EF0",
+   "__vt__13CHeartCounter",
    "vtable"
   ],
   [
@@ -34510,7 +34510,7 @@
   ],
   [
    "_vt.8CGameHUD",
-   "lbl_802B2B90",
+   "__vt__8CGameHUD",
    "vtable"
   ],
   [
@@ -35099,7 +35099,7 @@
   ],
   [
    "_vt.19CVexxKilledCreature",
-   "lbl_802B3A48",
+   "__vt__19CVexxKilledCreature",
    "vtable"
   ],
   [
@@ -41100,7 +41100,7 @@
   ],
   [
    "_vt.Q36Bosses12CNormalYabu118CYabuSmallFireball",
-   "lbl_802BE838"
+   "__vt__Q36Bosses12CNormalYabu118CYabuSmallFireball"
   ],
   [
    "_vt.Q36Bosses12CNormalYabu216CYabuBigFireball",
@@ -46684,7 +46684,7 @@
   ],
   [
    "_vt.9CCreature",
-   "lbl_802C2830"
+   "__vt__9CCreature"
   ],
   [
    "End__6CActor",
@@ -47464,7 +47464,7 @@
   ],
   [
    "_vt.16CDynamicMeshBase",
-   "lbl_802D2A80"
+   "__vt__16CDynamicMeshBase"
   ],
   [
    "SetAnimation__5CMeshRC16AnimationRequest",
@@ -48312,7 +48312,7 @@
   ],
   [
    "_vt.15CPS2RenderStage",
-   "lbl_802D20A8"
+   "__vt__15CPS2RenderStage"
   ],
   [
    "_vt.19CPS2MaterialManager",
@@ -48378,7 +48378,7 @@
   ],
   [
    "_vt.17CPS2ShadowManager",
-   "lbl_802D2108",
+   "__vt__17CPS2ShadowManager",
    "own_vtable"
   ],
   [
@@ -51132,7 +51132,7 @@
   ],
   [
    "_vt.13CAsteroidBelt",
-   "lbl_802B8008"
+   "__vt__13CAsteroidBelt"
   ],
   [
    "Initialize__13CAsteroidBelt",
@@ -51148,7 +51148,7 @@
   ],
   [
    "_vt.14CCentralIsland",
-   "lbl_802B8328"
+   "__vt__14CCentralIsland"
   ],
   [
    "Initialize__14CCentralIsland",
@@ -51160,7 +51160,7 @@
   ],
   [
    "_vt.7CClouds",
-   "lbl_802B8648"
+   "__vt__7CClouds"
   ],
   [
    "Initialize__7CClouds",
@@ -51196,7 +51196,7 @@
   ],
   [
    "_vt.7CMeteor",
-   "lbl_802B8C88"
+   "__vt__7CMeteor"
   ],
   [
    "Initialize__7CMeteor",
@@ -51208,7 +51208,7 @@
   ],
   [
    "_vt.12COuterIsland",
-   "lbl_802B8FA8"
+   "__vt__12COuterIsland"
   ],
   [
    "Initialize__12COuterIsland",
@@ -51230,7 +51230,7 @@
   ],
   [
    "_vt.13CGameMaterial",
-   "lbl_802B3E90"
+   "__vt__13CGameMaterial"
   ],
   [
    "__13CGameMaterialPCc",
@@ -51295,7 +51295,7 @@
   ],
   [
    "_vt.12CShardPickup",
-   "lbl_802B3F08"
+   "__vt__12CShardPickup"
   ],
   [
    "_._12CShardPickup",
@@ -51303,7 +51303,7 @@
   ],
   [
    "_vt.7CPickup",
-   "lbl_802AC338"
+   "__vt__7CPickup"
   ],
   [
    "_._6CActor",
@@ -51345,7 +51345,7 @@
   ],
   [
    "_vt.7CPickup",
-   "lbl_802AC338"
+   "__vt__7CPickup"
   ],
   [
    "Initialize__7CPickup",

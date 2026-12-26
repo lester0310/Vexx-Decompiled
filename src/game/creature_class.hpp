@@ -4,7 +4,7 @@
 // CCreature: every enemy and every boss. It adds modes with a purpose (idle, patrol, approach, attack, stunned, ...), targets and
 // the reactions to the player to CActor.
 //
-// Evidence. Names, parameters and order of the virtual functions: slots 98 to 211 of the retail method table (lbl_802C2830) with the
+// Evidence. Names, parameters and order of the virtual functions: slots 98 to 211 of the retail method table (__vt__9CCreature) with the
 // symbols of the PS2 build. Offsets: the constructor (__ct__9CCreatureFPCcPCcPCc, fn_801C35DC), the destructor and the property tables of
 // ParseProperty. "property" gives the name in those tables; the word for it is INFERRED from the letters and from the code that
 // uses the field. A member unknownN (N is its byte offset) has no evidence for a name yet.
@@ -12,7 +12,7 @@
 #include "game/method_table.hpp"
 #include "game/player_attack.hpp"
 #include "game/property_parser.hpp"
-// The method table (lbl_802C2830) is linked from the retail data section.
+// The method table (__vt__9CCreature) is linked from the retail data section.
 #pragma interface
 
 class CCreature;

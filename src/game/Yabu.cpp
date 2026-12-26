@@ -59,7 +59,7 @@ extern const void* const __vt__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith
 extern const void* const __vt__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith[];
 extern const void* const __vt__Q26Bosses15CBaseNormalYabu[];
 extern const void* const __vt__Q36Bosses12CNormalYabu118CYabuShadowWraith2[];
-extern const void* const lbl_802BE838[];  // the method table of CYabuSmallFireball
+extern const void* const __vt__Q36Bosses12CNormalYabu118CYabuSmallFireball[];  // the method table of CYabuSmallFireball
 extern const void* const __vt__Q26Bosses12CNormalYabu1[];
 extern const void* const __vt__Q26Bosses12CMonsterYabu[];
 extern const void* const __vt__Q36Bosses12CNormalYabu216CYabuBigFireball[];
@@ -2260,7 +2260,7 @@ void CNormalYabu1::CYabuShadowWraith2::AdvanceAttackMode(float time) {
 
 // 0x801BE3AC (48 bytes)
 extern "C" void __dt__Q36Bosses12CNormalYabu118CYabuSmallFireballFv(CNormalYabu1::CYabuSmallFireball* self, int flags) {
-    SetMethodTable(self, lbl_802BE838);
+    SetMethodTable(self, __vt__Q36Bosses12CNormalYabu118CYabuSmallFireball);
     __dt__6CActorFv(self, flags);
 }
 

@@ -29,7 +29,7 @@ struct MaterialManager {
 struct view;
 
 extern "C" {
-extern void* lbl_802D2A80[];
+extern void* __vt__16CDynamicMeshBase[];
 extern ResourceTable* gMorphResourceManager;
 extern MaterialManager* _g_pMaterialManager;
 extern int (*_STDIO_FileExists)(const char*);
@@ -65,7 +65,7 @@ CDynamicMeshBase::CDynamicMeshBase(MeshResource* resource_) : CMesh(resource_), 
 extern "C" {
 // 0x802091D4: destructor
 void __dt__16CDynamicMeshBaseFv(CDynamicMeshBase* self, int flags) {
-    *reinterpret_cast<void***>(&self->unknown40[48]) = lbl_802D2A80;
+    *reinterpret_cast<void***>(&self->unknown40[48]) = __vt__16CDynamicMeshBase;
     delete[] self->poses[0];
     self->poses[1] = 0;
     self->poses[0] = 0;

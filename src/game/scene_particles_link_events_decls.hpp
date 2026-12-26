@@ -282,7 +282,7 @@ extern const char lbl_8025D754[];
 extern const char lbl_8025D760[];
 extern const char lbl_8025D770[];
 extern const char __vt__10CLinkCause[];
-extern const char lbl_802A84A0[];
+extern const char __vt__16CLinkConditional[];
 extern const char __vt__10CLinkEvent[];
 extern const char __vt__30CMotionBlurPostEffectLinkEvent[];
 extern const char __vt__18CTestPathLinkCause[];

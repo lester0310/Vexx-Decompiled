@@ -904,7 +904,7 @@ void UNREF__FRCUi(const void*);
 void __builtin_delete(void* memory);
 void __dt__6CActorFv(void* self, int flags);
 extern void* __vt__7CRegion[];
-extern void* lbl_802AC338[];
+extern void* __vt__7CPickup[];
 struct ObjectCount { int value; };
 extern ObjectCount m_TotalCount__7CRegion;  // number of live objects. INFERRED
 void __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(void* vector, int flags);

@@ -196,7 +196,7 @@ ConnectionIterator fn_802438DC(ConnectionIterator first, ConnectionIterator last
 extern "C" {
 // 0x8024397C (48 bytes)
 void fn_8024397C(CActor* self, int flags) {
-    self->vptr = lbl_802AC338;
+    self->vptr = __vt__7CPickup;
     __dt__6CActorFv(self, flags);
 }
 }

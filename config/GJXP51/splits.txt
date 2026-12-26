@@ -1903,6 +1903,7 @@ game/FallAwayGameAI.cpp:
 game/JinxedMiniGameAI.cpp:
 	.text       start:0x801F0538 end:0x801F08D8
 	.rodata     start:0x80287A04 end:0x80287AAC
+	.data       start:0x802D0EC0 end:0x802D1230
 
 game/RingsGameAI.cpp:
 	.text       start:0x801F08D8 end:0x801F10D4
