@@ -4,7 +4,7 @@
 #include "game/minigame_decls.hpp"
 
 extern "C" {
-extern const char lbl_802D1710[];  // the method table of CSnapshotEffectPS2
+extern const char __vt__18CSnapshotEffectPS2[];  // the method table of CSnapshotEffectPS2
 SnapshotEffect* __ct__18CSnapshotEffectPS2FP8x_bitmap(SnapshotEffect* self, ScreenBitmap* bitmap);
 void __ct__15CSnapshotEffectFP8x_bitmap(SnapshotEffect* self, ScreenBitmap* bitmap);
 void __dt__15CSnapshotEffectFv(SnapshotEffect* self, int mode);
@@ -63,13 +63,13 @@ extern const char lbl_80288030[] = "Blocking on an async load for CRC=%x.\n";
 // 0x801F4698 (60 bytes)
 SnapshotEffect* __ct__18CSnapshotEffectPS2FP8x_bitmap(SnapshotEffect* self, ScreenBitmap* bitmap) {
     __ct__15CSnapshotEffectFP8x_bitmap(self, bitmap);
-    self->table = lbl_802D1710;
+    self->table = __vt__18CSnapshotEffectPS2;
     return self;
 }
 
 // 0x801F46D4 (48 bytes)
 void __dt__18CSnapshotEffectPS2Fv(SnapshotEffect* self, int mode) {
-    self->table = lbl_802D1710;
+    self->table = __vt__18CSnapshotEffectPS2;
     __dt__15CSnapshotEffectFv(self, mode);
 }
 

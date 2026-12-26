@@ -89,12 +89,12 @@ struct CGameTextStub;
 extern CGameTextStub* _g_Game;
 extern char* m_EmptyData__Q25x_std6string;
 int lbl_802A4B30 = 0;
-extern unsigned char lbl_80307920[256];
+extern unsigned char NormalCharacters[256];
 extern const TextEntityEntry SymbolEntities__18_unnamed_Text_cpp_[42];
 extern const char text_802621E4[] __asm__("lbl_802621E4");
 extern const char text_8026277C[] __asm__("lbl_8026277C");
 extern const CProperty m_MemberProperties__17CTextSubstitution[];
-extern char lbl_80307E0C[];
+extern char StaticBuffer_512[];
 
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void fn_802314BC(unsigned char*, unsigned char*, const unsigned char*);
@@ -159,7 +159,7 @@ extern "C" {
 
 extern const unsigned int npos__Q25x_std6string;
 extern char lbl_80309C00[];
-extern char lbl_80307A20[];
+extern char StaticBuffer_398[];
 extern const char emptyText80262148[] __asm__("lbl_80262148");
 extern const char text_8026214C[] __asm__("lbl_8026214C");
 extern const char text_80262184[] __asm__("lbl_80262184");
@@ -491,14 +491,14 @@ int fn_80082E80(int ch) {
     if (lbl_802A4B30 == 0) {
         lbl_802A4B30 = 1;
         unsigned char space = 32;
-        fn_802314BC(lbl_80307920, lbl_80307920 + 255, &space);
+        fn_802314BC(NormalCharacters, NormalCharacters + 255, &space);
         for (int i = 32; i < 127; ++i)
-            lbl_80307920[i] = (unsigned char)i;
+            NormalCharacters[i] = (unsigned char)i;
         const TextEntityEntry* entity = SymbolEntities__18_unnamed_Text_cpp_;
         for (int i = 0; i < 42; ++i, ++entity)
-            lbl_80307920[entity->ch] = entity->mapped;
+            NormalCharacters[entity->ch] = entity->mapped;
     }
-    return (signed char)lbl_80307920[(unsigned char)ch];
+    return (signed char)NormalCharacters[(unsigned char)ch];
 }
 
 void CTextGroup_Unload(CTextGroupData* self) {
@@ -762,8 +762,8 @@ const char* Apply__17CTextSubstitutionCFPCc(CTextSubData* self, const char* str)
                 } else {
                     int val = (*hist)[self->index-1].val;
                     if (self->pattern.length() == 0) {
-                        x_sprintf__FPcPCce(lbl_80307A20, str, val);
-                        ret = lbl_80307A20;
+                        x_sprintf__FPcPCce(StaticBuffer_398, str, val);
+                        ret = StaticBuffer_398;
                     } else {
                         const char* hit = x_strstr__FPCcT0(str, self->pattern.data);
                         if (hit == 0) {
@@ -772,12 +772,12 @@ const char* Apply__17CTextSubstitutionCFPCc(CTextSubData* self, const char* str)
                             char numBuf[24];
                             int numLen = x_sprintf__FPcPCce(numBuf, "%i", val);
                             int prefixLen = hit - str;
-                            char* dst = lbl_80307A20;
+                            char* dst = StaticBuffer_398;
                             x_memcpy_pointer(dst, str, prefixLen);
                             dst += prefixLen;
                             x_memcpy_pointer(dst, numBuf, numLen);
                             x_strcpy__FPcPCc(dst + numLen, hit + self->pattern.length());
-                            ret = lbl_80307A20;
+                            ret = StaticBuffer_398;
                         }
                     }
                 }
@@ -824,15 +824,15 @@ const char* Apply__17CTextSubstitutionFRCQ25x_std70vector_P17CTextSubstitution_Q
             if (*subs->m_begin != 0)
                 ret = Apply__17CTextSubstitutionCFPCc(*subs->m_begin, str);
         } else {
-            x_strcpy__FPcPCc(lbl_80307E0C, str);
+            x_strcpy__FPcPCc(StaticBuffer_512, str);
             for (CTextSubData** it = subs->m_begin; it != subs->m_end; ++it) {
                 if (*it != 0) {
-                    const char* res = Apply__17CTextSubstitutionCFPCc(*it, lbl_80307E0C);
-                    if (res != lbl_80307E0C)
-                        x_strcpy__FPcPCc(lbl_80307E0C, res);
+                    const char* res = Apply__17CTextSubstitutionCFPCc(*it, StaticBuffer_512);
+                    if (res != StaticBuffer_512)
+                        x_strcpy__FPcPCc(StaticBuffer_512, res);
                 }
             }
-            ret = lbl_80307E0C;
+            ret = StaticBuffer_512;
         }
     }
     return ret;

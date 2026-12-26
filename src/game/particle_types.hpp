@@ -699,8 +699,8 @@ extern CStatCounter g_AdvancedPriority4 __asm__("ParticlePriority4__18DebugEvent
 extern int g_SwooshesDisabled __asm__("g_CalculatingAutoBounds");
 extern CParticle* g_pLastBounced __asm__("lbl_80308254");
 inline float NoBounceTime() { return -1.0f; }
-extern int g_IsFirstCollision __asm__("lbl_80308258");
-extern int g_BounceCount __asm__("lbl_8030825C");
+extern int g_IsFirstCollision __asm__("g_bFirstCollision");
+extern int g_BounceCount __asm__("g_nPreviousBounces");
 extern float g_BounceTime __asm__("g_fTimeSinceStartOfThisVector");
 
 #include "game/level.hpp"

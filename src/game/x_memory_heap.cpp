@@ -24,7 +24,7 @@ extern void* arena_blocks[] __asm__("lbl_802A6694");
 // The Dolphin SDK declares its current heap as volatile (__OSCurrHeap).
 extern volatile int main_heap __asm__("lbl_8031FF80");
 extern int arena_free __asm__("HeapBudget");
-extern int init_done __asm__("NDonations");
+extern int init_done __asm__("lbl_8030AEDC");
 extern int HeapAmount, NumFrees, MinUsefulBlockSize;
 extern int high_mem_head __asm__("lbl_8030AD50");
 extern int low_mem_tail __asm__("lbl_8030AD54");
@@ -460,7 +460,7 @@ s_mem_block_hdr* AllocateBlock__FP11s_mem_blockPUciPCci(s_mem_block_hdr* block, 
     HeapAmount += alloc->size;
     return alloc;
 }
-extern unsigned int NDonations;
+extern unsigned int lbl_8030AEDC;
 extern unsigned int lbl_8030AD50;
 extern unsigned int lbl_8030AD54;
 extern int NumFrees;
@@ -468,7 +468,7 @@ extern int NumFrees;
 // 0x801378C4 (812 bytes): fn_801378C4 — free and coalesce s_mem_block.
 void fn_801378C4(void* blkVoid) {
     s_mem_block_hdr* blk = (s_mem_block_hdr*)blkVoid;
-    unsigned int cnt1 = NDonations;
+    unsigned int cnt1 = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&cnt1);
     if (blk->isHigh == 1 && (unsigned int)blk->start <= lbl_8030AD50 && (unsigned int)(blk->start + blk->size) >= lbl_8030AD50) {
         lbl_8030AD50 = 0;
@@ -543,7 +543,7 @@ void fn_801378C4(void* blkVoid) {
     cur->nextFree = *(s_mem_block_hdr**)(lbl_8030AD58 + b * 2);
     *(s_mem_block_hdr**)(lbl_8030AD58 + b * 2) = cur;
     cur->nextFree->prevFree = cur;
-    unsigned int cnt2 = NDonations;
+    unsigned int cnt2 = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&cnt2);
 }
 extern void* lbl_8030AE00[];
@@ -620,13 +620,13 @@ retry:
         return (void*)-16;
     }
     {
-        unsigned int cnt = NDonations;
+        unsigned int cnt = lbl_8030AEDC;
         ignore_arena_count__FRCUi(&cnt);
     }
     if (_gkTinyBlockAllocator != 0 && (unsigned int)size <= *(unsigned int*)((char*)_gkTinyBlockAllocator + 8)) {
         void* p = Allocate__20CSmallBlockAllocatorUi(_gkTinyBlockAllocator, (unsigned int)size);
         if (p != 0) {
-            unsigned int cnt = NDonations;
+            unsigned int cnt = lbl_8030AEDC;
             ignore_arena_count__FRCUi(&cnt);
             return p;
         }
@@ -634,7 +634,7 @@ retry:
     } else if (_gkSmallBlockAllocator != 0 && (unsigned int)size <= *(unsigned int*)((char*)_gkSmallBlockAllocator + 8)) {
         void* p = Allocate__20CSmallBlockAllocatorUi(_gkSmallBlockAllocator, (unsigned int)size);
         if (p != 0) {
-            unsigned int cnt = NDonations;
+            unsigned int cnt = lbl_8030AEDC;
             ignore_arena_count__FRCUi(&cnt);
             return p;
         }
@@ -642,7 +642,7 @@ retry:
     } else if (_gkMediumBlockAllocator != 0 && (unsigned int)size <= *(unsigned int*)((char*)_gkMediumBlockAllocator + 8)) {
         void* p = Allocate__20CSmallBlockAllocatorUi(_gkMediumBlockAllocator, (unsigned int)size);
         if (p != 0) {
-            unsigned int cnt = NDonations;
+            unsigned int cnt = lbl_8030AEDC;
             ignore_arena_count__FRCUi(&cnt);
             return p;
         }
@@ -650,7 +650,7 @@ retry:
     } else if (_gkLargeBlockAllocator != 0 && (unsigned int)size <= *(unsigned int*)((char*)_gkLargeBlockAllocator + 8)) {
         void* p = Allocate__20CSmallBlockAllocatorUi(_gkLargeBlockAllocator, (unsigned int)size);
         if (p != 0) {
-            unsigned int cnt = NDonations;
+            unsigned int cnt = lbl_8030AEDC;
             ignore_arena_count__FRCUi(&cnt);
             return p;
         }
@@ -682,19 +682,19 @@ retry:
     }
     if (blk == 0) {
         if (fn_800AD304() != 0) {
-            unsigned int cnt = NDonations;
+            unsigned int cnt = lbl_8030AEDC;
             ignore_arena_count__FRCUi(&cnt);
             goto retry;
         }
         {
-            unsigned int cnt = NDonations;
+            unsigned int cnt = lbl_8030AEDC;
             ignore_arena_count__FRCUi(&cnt);
         }
         goto ret_null;
     }
     blk = AllocateBlock__FP11s_mem_blockPUciPCci((s_mem_block_hdr*)blk, ptr, size, file, line);
     {
-        unsigned int cnt = NDonations;
+        unsigned int cnt = lbl_8030AEDC;
         ignore_arena_count__FRCUi(&cnt);
     }
     if (blk != 0) {
@@ -744,7 +744,7 @@ static inline void FindHighAlignedMemory(void** outBlock, unsigned char** outPtr
 // 0x801380B8 (484 bytes): x_fn_hmalloc_top__FiPCci — high-memory aligned allocator.
 void* x_fn_hmalloc_top__FiPCci(int size, int alignShift, const char* file, int line) {
     if (size == 0) return (void*)-16;
-    unsigned int countBefore = NDonations;
+    unsigned int countBefore = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&countBefore);
     s_mem_block_hdr* block;
     unsigned char* ptr;
@@ -755,18 +755,18 @@ void* x_fn_hmalloc_top__FiPCci(int size, int alignShift, const char* file, int l
         // Retail keeps its two stack slots and reloads the block because of it.
         while (block == 0) {
             if (fn_800AD304() != 0) {
-                unsigned int count = NDonations;
+                unsigned int count = lbl_8030AEDC;
                 ignore_arena_count__FRCUi(&count);
                 continue;
             }
-            unsigned int count = NDonations;
+            unsigned int count = lbl_8030AEDC;
             ignore_arena_count__FRCUi(&count);
             return 0;
         }
     }
     block = AllocateBlock__FP11s_mem_blockPUciPCci(block, ptr, size, file, line);
     block->isHigh = 1;
-    unsigned int countAfter = NDonations;
+    unsigned int countAfter = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&countAfter);
     if (!block) return 0;
     return block + 1;
@@ -828,7 +828,7 @@ void x_MemoryKill__Fv() {
             OSFreeToHeap(lbl_8031FF80, lbl_802A6694[i]);
         }
     }
-    cnt = NDonations;
+    cnt = lbl_8030AEDC;
     ignore_arena_count__FRCUi(count);
     lbl_802A6678 = 0;
 }

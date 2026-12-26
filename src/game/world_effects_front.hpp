@@ -437,11 +437,11 @@ struct SceneActor : Argument0_fn_801F7768_140Base {
     inline const ViewCopy& View();
 };
 extern "C" {
-extern Data_lbl_802D1710 lbl_802D1710;
+extern Data_lbl_802D1710 __vt__18CSnapshotEffectPS2;
 extern Data_lbl_802D1790 __vt__28CSuckHoleFullscreenEffectPS2;
 extern Data_lbl_802D17E0 __vt__29CWaterWarpFullscreenEffectPS2;
 extern Data_lbl_802D1830 __vt__10CPS2Portal;
-extern Data_lbl_802D1B90 lbl_802D1B90;
+extern Data_lbl_802D1B90 __vt__23CPS2PortalManagerHelper;
 extern Data_lbl_802D1BD0 __vt__11CStaticMesh;
 extern Data_lbl_802D1D58 __vt__19CStaticMeshResource;
 extern Data_lbl_802D1D80 __vt__10CWaterMesh;

@@ -69,7 +69,7 @@ extern const char FrontEndHistory__13ResourceNames[];
 extern CGame* _g_Game;
 extern const void* lbl_802A6300;           // of CDeity
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-const void* lbl_802A79E8 __attribute__((aligned(8))) = &lbl_802A6300;  // the type information: the base class
+const void* m_dynamic_cast_info__10CVexxDeity __attribute__((aligned(8))) = &lbl_802A6300;  // the type information: the base class
 extern const char __vt__10CVexxDeity[];
 
 int x_stricmp__FPCcT0(const char*, const char*);
@@ -99,7 +99,7 @@ void fn_80159BE0(void* self, int cause, void* sender, const char* text) {
 }
 
 // 0x80159CFC (12 bytes)
-void* fn_80159CFC() { return &lbl_802A79E8; }
+void* fn_80159CFC() { return &m_dynamic_cast_info__10CVexxDeity; }
 
 // 0x80159D08 (88 bytes)
 CVexxDeity* __ct__10CVexxDeityFPCcPCc(CVexxDeity* self) {

@@ -112,12 +112,12 @@ int __ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel(Argument0_fn_801F7
     argument0->field56 = 0;
     argument0->field96 = 0;
     argument0->field136 = 0;
-    argument0->field16 = reinterpret_cast<int>(&lbl_802D1B90);
+    argument0->field16 = reinterpret_cast<int>(&__vt__23CPS2PortalManagerHelper);
     return reinterpret_cast<int>(argument0);
 }
 
 void __dt__23CPS2PortalManagerHelperFv(Argument0_fn_801F76AC* argument0, int argument1) {
-    argument0->field16 = reinterpret_cast<int>(&lbl_802D1B90);
+    argument0->field16 = reinterpret_cast<int>(&__vt__23CPS2PortalManagerHelper);
     __dt__20CPortalManagerHelperFv(argument0, 0);
     if ((argument1 & 1) != 0) {
         sym_dl__19CGameClassAllocatorPv(argument0);
