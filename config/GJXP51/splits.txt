@@ -1322,56 +1322,9 @@ game/x_qsort.cpp:
 game/x_memcpy.cpp:
 	.text       start:0x80138D84 end:0x80138EE4
 
-game/x_sscanf.cpp:
-	.text       start:0x80138EE4 end:0x801397F4
-	.rodata     start:0x80271C08 end:0x80271C40
-
-game/x_random.cpp:
-	.text       start:0x801397F4 end:0x8013987C
-
-game/x_frand.cpp:
-	.text       start:0x8013987C end:0x801398F0
-	.rodata     start:0x80271C40 end:0x80271C50
-
-game/x_string.cpp:
-	.text       start:0x801398F0 end:0x8013995C
-
-game/x_strncpy.cpp:
-	.text       start:0x8013995C end:0x801399C8
-
-game/x_strcat.cpp:
-	.text       start:0x801399C8 end:0x80139A04
-
-game/x_strcompare.cpp:
-	.text       start:0x80139A04 end:0x80139AA4
-
-game/x_strnicmp.cpp:
-	.text       start:0x80139AA4 end:0x80139B34
-
-game/x_stricmp.cpp:
-	.text       start:0x80139B34 end:0x80139B78
-
-game/x_strstr.cpp:
-	.text       start:0x80139B78 end:0x80139BEC
-
-game/x_character.cpp:
-	.text       start:0x80139BEC end:0x80139C84
-
-game/x_strupr.cpp:
-	.text       start:0x80139C84 end:0x80139CBC
-
-game/x_memcpy_pointer.cpp:
-	.text       start:0x80139CBC end:0x80139CDC
-
-game/x_memory.cpp:
-	.text       start:0x80139CDC end:0x80139DE8
-
-game/x_case.cpp:
-	.text       start:0x80139DE8 end:0x80139E08
-
-game/x_number.cpp:
-	.text       start:0x80139E08 end:0x80139F10
-	.rodata     start:0x80271C50 end:0x80271C58
+game/x_plus.cpp:
+	.text       start:0x80138EE4 end:0x80139F10
+	.rodata     start:0x80271C08 end:0x80271C58
 
 game/small_block_init.cpp:
 	.text       start:0x80139F10 end:0x80139F78

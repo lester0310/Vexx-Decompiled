@@ -29,12 +29,13 @@ Written as the night goes on.
 - Names: ten more units have the name of their original file.
 - Splits: swoosh unit (4 files), collision unit (3), LevelFragments, and five units of the engine into 14 original files.
 - More splits: GameSettings, HostInfo, TreeFileManager; GC_MaterialManager, GC_ShadowManager; six files of post effects and sounds; eight files around the creatures.
+- `x_math` was several files: `x_math` itself is whole, and 16 small units are `x_plus` now.
 - 52 functions that were finished, but sat in an unfinished unit, are in the build now (post effects and sounds).
 
 **Not done**
 - PredefinedLinkEvents (308 functions): its four pieces have four forms of the same classes. It belongs to step 5a.
 - Three classes are still in two halves: `DynamicMeshBase` (A, B), `FreeFollowCameraBehavior` (A, B), `Sounds` (`SoundsA`, `sounds_tail`). Their halves have different forms of the class, so they join in step 5a.
-- Splits still open: `x_math` (23 units) and `SampleManager` (26 units, most of them with another compiler).
+- Joins still open: `x_memory` (4 units, not clear if they are one file), `x_bitmap` with `x_init`. Split still open: `SampleManager` (26 units, most of them with another compiler).
 
 **For the review of the owner**
 - `Creature`: `DensityOf`, `LeaveStun` and the stand-in `UnreadProperties` behind `MATCHING_BUILD`, approved by the coordinating session. See `units/creature/index.md`.
