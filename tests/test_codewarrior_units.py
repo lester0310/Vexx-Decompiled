@@ -99,7 +99,8 @@ class CodeWarriorPooledData(unittest.TestCase):
     def test_only_alignment_padding_may_be_missing(self):
         self.assertEqual(verify_unit.padded_data(8, b"ab" + bytes(6), 2, b"ab"), b"ab" + bytes(6))
         self.assertIsNone(verify_unit.padded_data(8, b"abc" + bytes(5), 2, b"ab"))
-        self.assertIsNone(verify_unit.padded_data(16, b"ab" + bytes(14), 2, b"ab"))
+        # Files start at multiples of up to 32, and the range of a file may include the gap behind it
+        self.assertIsNone(verify_unit.padded_data(40, b"ab" + bytes(38), 2, b"ab"))
         self.assertIsNone(verify_unit.padded_data(2, b"ab", 4, b"abcd"))
         self.assertEqual(verify_unit.padded_data(0x58, b"", 0x54, b""), b"")
 
