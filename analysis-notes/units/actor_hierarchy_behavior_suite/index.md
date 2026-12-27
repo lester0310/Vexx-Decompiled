@@ -2,7 +2,7 @@
 unit: game/actor_hierarchy_behavior_suite
 symbol: fn_800BA00C
 status: pending
-score: 23/25 (Scale and Move need an approval)
+score: 23/25
 updated: 2026-12-26
 levers: []
 ---
@@ -77,7 +77,7 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
   `MoveWithoutStepping`: 21 more forms, base 121. `self` with its address taken or by `const&` 144; `space` by `const&` 121; the test in an inline function with two returns, reversed, with a loop that returns at once, with iterators or by `const&` 121 to 122;
   `size() <= 0` 96 and a clamped size 97, but both with 443 or 444 instructions instead of 439, so they are not the original. Not kept. The unit needs the decision on the request of 2026-12-24 first (`Scale`, `Move` and both `MoveWith...` functions).
 
-- 2026-12-26 (work/fable): 21 to 23 of 25. `Scale` 368/368 and `Move` 602/602 are exact with `do { } while (0);` as the first statement (one commit each, **needs approval**: an inferred block that runs once,
+- 2026-12-26 (work/fable): 21 to 23 of 25. `Scale` 368/368 and `Move` 602/602 are exact with `do { } while (0);` as the first statement (one commit each, approved: an inferred block that runs once,
   the kind of `GC_VRAM` and `PlayerObject`). Without it 4 and 6 differ. `MoveWithStepping` 82 and `MoveWithoutStepping` 121 are unchanged in the source.
   - What the trace is, from the dumps (`-dG`, `-dj`, `-ds`): the retail RTL had a **label without uses** between the parameter copies and the first statement when gcse ran. It is what is left of a **loop that is dead
     when cse runs**: jump1 copies the test of the loop to its entry, cse folds it to a jump over the loop, and `delete_barrier_successors` stops at the label of the loop (a backward reference), so the dead loop
@@ -101,3 +101,4 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
     instructions later than ours, `lfs f0,16(r19)` one later, and the two `li 0` of the response constructor (retail has one `li r0,0` for both stores). Which fields the lost tests read is a guess, so nothing
     of this is in the source. One more place: the two `li 0` of the response
     constructor in the loop (ours 870 instructions).
+- 2026-12-26: the project owner approved the exceptions of `Scale` and `Move` (recorded in `AGENTS.md`). Rebuilt and measured again by the coordinating session: same results with and without.

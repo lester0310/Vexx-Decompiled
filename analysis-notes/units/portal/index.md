@@ -1,7 +1,7 @@
 ---
 unit: game/portal
 symbol: CPortal, CPortalManager, CPortalManagerHelper
-status: matched (needs the approval of one `.stripped` copy, `ActorIsNear`)
+status: matched
 score: 71/71, .rodata 1280/1280
 updated: 2026-12-26
 levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
@@ -145,10 +145,11 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
   3. *Effect.* The function would say whether the portal opens by distance. Nothing calls it and it does not run. A port can keep or drop it.
   To apply: `STRIPPED_BY_LINKER` as in `PlayerLineMonitor.cpp`, the declaration in `portal.hpp`, the definition after `CPortal::Update`, `[".stripped", "", "stripped"]` for `Portal.o` in `tools/sym_fixups.json`, and `Matching` with
   `-DMATCHING_BUILD` in `configure.py`.
+- 2026-12-26: the project owner approved the exception: the `.stripped` copy of `ActorIsNear` (recorded in `AGENTS.md`). Rebuilt and measured again by the coordinating session: same results with and without.
 
 ## Blockers
 
-- None in the code. The `.stripped` copy of `ActorIsNear` needs its approval and a line in `AGENTS.md`.
+- None in the code. The `.stripped` copy of `ActorIsNear` is approved (`AGENTS.md`).
 
 ## Sources
 

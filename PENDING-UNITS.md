@@ -11,6 +11,5 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [x] Portal | 100.0% | 71/71 fn | 22.7 KB | ready to promote
-- [ ] actor_hierarchy_behavior_suite | 99.3% | 21/25 fn | 33.9 KB | next: `Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace` 99.0% (2.4 KB)
-- [ ] shimmer_effect_draw | 97.0% | 0/2 fn | 4.1 KB | next: `PostRenderAfterOverlays__17CShimmerEffectPS2Fv` 97.5% (2.1 KB)
+- [ ] actor_hierarchy_behavior_suite | 99.5% | 23/25 fn | 33.9 KB | next: `MoveWithStepping__6CActorFR18CCollisionSubspace` 97.9% (3.4 KB)
+- [ ] shimmer_effect_draw | 98.8% | 1/2 fn | 4.1 KB | next: `PostRender__17CShimmerEffectPS2Fv` 97.6% (2.1 KB)

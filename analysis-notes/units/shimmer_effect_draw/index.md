@@ -86,6 +86,7 @@ Drawing of the shimmer effect, two almost equal functions. Earlier attempts are 
   - Request for approval (`PostRenderAfterOverlays`, commit `9c4437aa`): kind "inferred value that nothing reads" (`Light`, `PlayerObject` case 85, `snapshot_filter_reset`, `CountdownDisplay`, `PlayerClimb`, `Level`,
     `actor_collision_response`). Without it 84 of 525. The function draws the heat shimmer after the overlays: it copies the frame, sets two warp layers and draws the particles through an indirect texture. Both values are guesses,
     change nothing at run time, and a port can drop them. Decision: with the coordinator.
+- 2026-12-26: the project owner approved the exception of `PostRenderAfterOverlays`, to be reviewed again later (recorded in `AGENTS.md`). Rebuilt and measured again by the coordinating session: same results with and without.
 
 ## Blockers
 
