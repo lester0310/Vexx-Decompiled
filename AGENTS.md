@@ -164,19 +164,20 @@ apply the same bar here.
   - Exception, by decision of the project owner on 2026-12-26: `Portal` alone puts the unused separate copy of one inline function (`ActorIsNear`) in `.stripped`, and `symfix.py` removes it (`"stripped"` entry). Retail keeps its
     constant 0 at 0x8026924C, which nothing reads. The game runs the expanded copy; only the name is a guess. It sits behind `MATCHING_BUILD`, and a port keeps the function. Evidence: `analysis-notes/units/portal/index.md`.
     Another unit needs the same evidence and approval.
-  - Exception, by decision of the project owner on 2026-12-26: `Scale` and `Move` of `actor_hierarchy_behavior_suite` alone keep one **inferred loop that never runs** each (`for (float wait = 0.0f; wait != 0.0f; wait = 0.0f) { }`
+  - Exception, by decision of the project owner on 2026-12-26: `Scale` and `Move` of `Actor` alone (before its join `actor_hierarchy_behavior_suite`) keep one **inferred loop that never runs** each (`for (float wait = 0.0f; wait != 0.0f; wait = 0.0f) { }`
     as the first statement; it replaced a block that runs once). Without it 4 of 368 and 6 of 602 instructions differ, and the 0.0 is not the first constant of the two functions, as it is in retail. Behind `Move` stand **three
     constants that nothing reads** (`lbl_802677AC`). What the loops were, and which removed function used the constants, are guesses; a port can drop all of it.
     Evidence: `analysis-notes/units/actor_hierarchy_behavior_suite/index.md`. Another function needs the same evidence and the project owner's approval.
-  - Exception, by decision of the project owner on 2026-12-26: `MoveWithoutStepping` of `actor_hierarchy_behavior_suite` alone has two **inferred values** (`first` and `nudge`) that nothing reads. Without them 121 of 439 instructions
-    differ. The names and the tests are guesses, and a port can drop both. Evidence: `analysis-notes/units/actor_hierarchy_behavior_suite/index.md`. Another function needs the same evidence and the project owner's approval.
+  - Exception, by decision of the project owner on 2026-12-26: `MoveWithoutStepping` and `MoveWithStepping` of `Actor` alone have two **inferred values** each that nothing reads (`first` and `nudge`; `stepper`, and `stride` in
+    `StrideOf`). Without them 121 of 439 and 69 of 869 instructions differ. The names and the tests are guesses, and a port can drop all four.
+    Evidence: `analysis-notes/units/actor/index.md` and `analysis-notes/units/actor_hierarchy_behavior_suite/index.md`. Another function needs the same evidence and the project owner's approval.
   - Exception, by decision of the project owner on 2026-12-26, **to be reviewed again later**: `PostRenderAfterOverlays` of `shimmer_effect_draw` alone has two **inferred values** (`speed`, chosen by the state, and `zero`) that nothing
     reads. Without them 84 of 525 instructions differ. The names, values and places are guesses, and a port can drop both. Evidence: `analysis-notes/units/shimmer_effect_draw/index.md`. Another function needs the same evidence and approval.
   - Exception, by decision on 2026-12-25: `PreCacheManager` alone has an **inferred sum** (`memoryUsed[type] += MemoryNow();`, where `MemoryNow` returns 0) in `fn_80054B40`, `fn_80054BF4` and `fn_80054CA8`. The game prints
     "Memory Used in PreCache", but nothing adds to it. The name and the expression are guesses, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-25: `game_controllers_front` alone has an **unused array** (`unused[32]` in `fn_800445E0`). Retail reserves 32 bytes of the stack there and does nothing else (24 bytes give 2 different).
     The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
-  - Exception, by decision on 2026-12-25: `actor_collision_response` alone has an **inferred value** (`isTurned = turned;` in `CActor::Update`) that nothing reads. Retail shows that a statement stood there and left no
+  - Exception, by decision on 2026-12-25: `Actor` alone (before its join `actor_collision_response`) has an **inferred value** (`isTurned = turned;` in `CActor::Update`) that nothing reads. Retail shows that a statement stood there and left no
     instructions. The value is the real result of `Turn`, but that it was kept is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-23: `Particle` alone puts the unused separate copies of two inline functions (`RenderParticle`, `DiffersFromOne`) in `.stripped`, and
     `symfix.py` removes them (`"stripped"` entry). The original linker removed such copies but kept their constants. The game runs the expanded copies. Both names, and what the

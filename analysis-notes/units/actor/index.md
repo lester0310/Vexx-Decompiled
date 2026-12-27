@@ -38,7 +38,7 @@
     All other functions of the file stay as they were. This replaces the older explanation (more instructions in the loop).
   - The stepper (`info`) needed two more uses for r19. **One** test of its height in the loop is enough, because a use in a loop counts twice; the two dead tests of the older test form are not needed. The same test gives the order of
     `lfs f31` and `lfs f0,16(r19)`: without it the second scheduler sees two users of the height and one of the 0.0.
-- 2026-12-26, **request for an exception, not decided and not in the source** (`MoveWithStepping`, two inferred values that nothing reads):
+- 2026-12-26, **request for an exception, approved by the project owner on the same day** (`MoveWithStepping`, two inferred values that nothing reads):
   `CGroundStepper* stepper = DirectStepper(*this); if (stepper) stepper = 0;` as the first statement, and in `StrideOf` `float stride = stepper.m_height; if (stride == 0.0f) stride = usual;` before the real test.
   1. Levers, instructions different (of 869): none 69, start only 41, `StrideOf` only 29, both **0**.
      Start (with the value in `StrideOf`): test of the stepper, of `m_level`, of `m_settings`, `for (int k = 0; k < 0; ++k) { }` or `if (0) { loop }` 0; a pointer of `space` 2; the mesh 10; `do { } while (0)`, a `float` loop, the motion or the specialties 29.
@@ -48,3 +48,5 @@
   3. The function moves an actor that can climb steps: up, ahead, down. The two values change nothing. That something stood there is shown; what it was is a guess. A port can drop both.
   - Checked with the exact form built as `Matching` (then undone): `main.dol` OK, 10,709 functions, `complete_data` 735,612.
   - `verify_unit.py game/Actor --all` still reports `MoveWithoutStepping` 437/439 then: the retail object that dtk makes has `lis r19,0x8026` at 0x800C40C8 without a relocation. The linked game is the same.
+- 2026-12-26 (coordinating session): with the approved values `MoveWithStepping` is 869/869 and `Actor.cpp` is `Matching`: 370/370, `main.dol` OK, 10,709 functions, 1,184 more bytes of data. dtk missed two `lis r19` relocations to 0x80267790
+  (0x800C40C8, 0x800C4280); they are in `config.yml` like those of `Level.cpp`, and `verify_unit.py` passes for all functions.
