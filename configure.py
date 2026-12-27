@@ -348,7 +348,6 @@ config.libs = [
             Object(Matching, "game/x_time.cpp"),
             Object(Matching, "game/x_std_strings.cpp"),
             Object(Matching, "game/audio_api.cpp"),
-            Object(Matching, "game/x_qsort.cpp"),
             Object(Matching, "game/x_plus.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/container_vector_copies.cpp"),
             Object(Matching, "game/sn_startup.cpp"),
@@ -761,7 +760,6 @@ config.libs = [
             Object(Matching, "game/allocator_callback_release.cpp"),
             Object(Matching, "game/string_allocate.cpp"),
             Object(Matching, "game/string_release.cpp"),
-            Object(Matching, "game/x_memcpy.cpp"),
 
             Object(Matching, "game/audio_spu_memory.cpp"),
             Object(Matching, "game/ItemInstancePairManager.cpp"),

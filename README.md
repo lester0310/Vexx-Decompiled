@@ -48,7 +48,8 @@ is built from this source:
   repository on purpose, and the build takes them from your own copy of the game.
 - **Names:** every function has a name instead of an address. Where a PlayStation 2 build of the game
   proves the original name, that name is used. The others have a descriptive name of our own, clearly marked as such.
-- **Source files:** nearly all of the original source files are one file here again, under their own names where these are known.
+- **Source files:** all 330 original source files that we know of are one file here again, under their own names where these are known.
+  The place of three functions (`x_qsort`, its helper and `x_memcpy`, now in `x_plus.cpp`) is inferred.
 
 What remains is to make the source better to read: real classes with named fields, better names where ours are guesses, and
 fewer of the [places that exist only for the match](#using-the-code-in-a-port). After that comes the goal of the project: source that
@@ -231,7 +232,7 @@ Figures of the source in `src/game/`, matching the
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units configured `Matching` | 833 | 833 | 100.0% |
+| Units configured `Matching` | 831 | 831 | 100.0% |
 | Functions | 10,716 | 10,716 | 100.0% |
 | Code bytes (ObjDiff matched) | 2,440,728 | 2,440,728 | 100.0% |
 | Data bytes in the source (whole DOL) | 739,456 | 739,456 | 100.0% |

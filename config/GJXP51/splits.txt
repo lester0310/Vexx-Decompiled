@@ -1513,17 +1513,11 @@ game/x_memory_heap.cpp:
 	.data       start:0x802A6650 end:0x802A6718
 	.bss        start:0x8030AD48 end:0x8030AEE0
 
-game/x_qsort.cpp:
-	.text       start:0x80138964 end:0x80138D84
-	.bss        start:0x8030AEE0 end:0x8030AEF0
-
-game/x_memcpy.cpp:
-	.text       start:0x80138D84 end:0x80138EE4
-
 game/x_plus.cpp:
-	.text       start:0x80138EE4 end:0x80139F10
+	.text       start:0x80138964 end:0x80139F10
 	.rodata     start:0x80271BC0 end:0x802722A0
 	.data       start:0x802A6718 end:0x802A671C
+	.bss        start:0x8030AEE0 end:0x8030AEF0
 
 game/small_block.cpp:
 	.text       start:0x80139F10 end:0x8013A098

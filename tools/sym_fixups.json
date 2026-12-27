@@ -101548,7 +101548,6 @@
    "StarField_table.o"
   ]
  ],
- "x_qsort.o": [],
  "small_block.o": [],
  "x_init.o": [],
  "game_main_loop.o": [

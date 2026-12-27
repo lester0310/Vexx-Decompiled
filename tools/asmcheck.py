@@ -30,9 +30,7 @@ CW_ASM = re.compile(r"\b(?:asm|__asm__|__asm)\b")
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
 # Units that are known to be whole-function asm bodies
-ASM_BODIED = {
-    "src/game/x_memcpy.cpp",
-}
+ASM_BODIED = set()
 
 # Hand-written assembly in the original, approved per function: unit -> {function symbol: asm
 # instructions in the compiled function}. Evidence and rules: docs/asm-exceptions.md.
