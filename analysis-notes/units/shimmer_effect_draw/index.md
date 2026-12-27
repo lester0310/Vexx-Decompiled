@@ -68,7 +68,25 @@ Drawing of the shimmer effect, two almost equal functions. Earlier attempts are 
 - 2026-12-26 (work/open2): about 90 more forms, source unchanged: 84 (`PostRenderAfterOverlays`) and 99 (`PostRender`) remain. The levers of `ParticleContainer` and `Portal` (a parameter or an address by `const&`):
   `SetWarp` with every group of its four floats by `const float&`: x and w 81 and 98, all others 84 to 117 and 110 to 133; not kept, because it changes the other three warp calls too and is no exact form. `quotient` by reference 84 to 110.
   The address taken of `target`, `scaleX`/`scaleY`, `u0`-`v1`, `x0`-`y1`, `lastCamera` no effect; of `self` 100, of the iterator 102; the manager test in an inline function with `T* const&` 84 (before) and 86 (after); 60 combinations of these 84 at best.
+- 2026-12-26 (Fable): `PostRender` 99 to 82 with ordinary C++, then `PostRenderAfterOverlays` **exact (525/525)** with two inferred values; `PostRender` 3 of 530 with the same values (not in the source). Unit 1 of 2, not promoted.
+  - **The camera test inside the level test** (commit `2befe6ae`, ordinary C++): `if (level && (camera || !cameras.empty())) { if (Camera(level, 0)) missing = 0; if (!missing && count) {...} }`. Retail jumps from the level test
+    and the list test straight to the end. With the flat form the label of `if (!missing ...)` has 3 uses, which ends the block chain of cse2 (`cse_end_of_basic_block` follows a jump only to a label with one use), so the `lis` of
+    `_s_pPostProcessing` from the start is not used again in the else arm. Alone: R 99 to 82.
+  - **Piece 1** (inferred, both arms, after `getViewMatrix`): `float speed; if (self->state == 1) speed = 1.0f; else speed = 2.0f;`. A test whose arms only set a value that nothing reads stays a block boundary until jump2 (after both
+    scheduling passes and the allocation) and leaves no instruction. Retail's order needs that boundary there. The PS2 game has `if (state == 1) {...}` (the warp animation) at this place.
+  - **Piece 2** (inferred): `float zero;`, `zero = 0.0f;` before the second `SetWarp` of the else arm and again before the last `DRAW_ClearScreen`. It gives retail's `fmr f13,f31` and two `stfsx f13`. Without a second
+    assignment there is no copy (5 different); a read of `zero` at the end gives 67 to 75.
+  - Measured: base A=84 R=99. Pieces 1+2: A=0, R=27. Pieces + nested test: A=0, R=3. Nested test alone: A=84, R=82.
+  - **The 3 left in `PostRender`**: retail has `fmr f11,f31; stfsx f11` twice, we have `f13`. With `zero = 0.0f; do { } while (0);` the copy is born early and gets `f11` (so the cause is the place of the copy in sched1: before or next to
+    the store of 0.5 in `f13`), but the barrier also holds in sched2 and 10 to 17 differ. Forms measured with the pieces and the nested test: place of piece 1 in the else arm (6 places) 3; a loop that never runs for piece 1, 3 to 16;
+    dead tests of `self->state` 24 to 87, of `width`/`matrix` 5 to 47, of pointers 3, of floats 33 to 72, of members of the post-processing object 71 to 72; `zero = 0.0f` as a statement in three places 3; two variables 3;
+    `one = 1.0f` 4 and 7; `float zero = 0.0f` at the top 21; `zero` passed to `Begin` 5; a local inline `SetWarp` with written parameters 5 or 72 to 80; dead `zero = 0.002f; zero = 0.4f;` before the camera split 25 to 46;
+    `missing` as the warp index 3 (5 without `zero`); `register float zero __asm__("fr11")` and `("43")` 3 (the pin has no effect on the copy; `"f11"` does not compile).
+  - Not disproved: in retail the `lis` of the constants 0.002 and 0.4 are not in the block of the else arm at sched1 (two instructions less in the integer unit puts the copy one place earlier in `PostRender` only).
+  - Request for approval (`PostRenderAfterOverlays`, commit `9c4437aa`): kind "inferred value that nothing reads" (`Light`, `PlayerObject` case 85, `snapshot_filter_reset`, `CountdownDisplay`, `PlayerClimb`, `Level`,
+    `actor_collision_response`). Without it 84 of 525. The function draws the heat shimmer after the overlays: it copies the frame, sets two warp layers and draws the particles through an indirect texture. Both values are guesses,
+    change nothing at run time, and a port can drop them. Decision: with the coordinator.
 
 ## Blockers
 
-- Which code of the original ends the block chain at `if (_g_pMaterialManager)`, and which later use keeps the zero in its own register. Perhaps one cause: a flag or debug value that left no instructions.
+- `PostRender`: only the register of the zero copy (`f11` in retail, `f13` here), 3 instructions. See the bullet of 2026-12-26.

@@ -2689,3 +2689,14 @@ These are the `static const` locals `_half` and `_three` of the inline `sqrtf` a
 
 How to see that a file was compiled with `-finline-functions`: sort its functions by size. If all below a size (about 0xD0 to 0xEC bytes) are late and all above are in place, the late ones are not
 `inline` in the original; every small function of the file has a late copy, also those whose calls were all expanded. An invented function is then never needed for an unread constant.
+
+## Traces of code that left no instructions: three kinds and what each does (2026-12-26)
+
+| Symptom | Lever | Evidence |
+| --- | --- | --- |
+| Loads at the start of a function are in another order, or a `lis` is computed twice where retail keeps one register; a label seems to end the block chain of cse | A loop that never runs (`for (int k = 0; k < 0; ++k) { }`) or `do { } while (0);` at that place: its loop notes end the chain of cse1 and are a barrier for both scheduling passes | `Scale`, `Move` of `actor_hierarchy_behavior_suite` (exact with `do { } while (0);` as first statement) |
+| The order inside one block is right only if the block is split at a place where retail has no jump | A test whose arms only set a value that nothing reads (`if (a == 1) v = 1.0f; else v = 2.0f;`). flow deletes the sets, but the jump stays until jump2, after sched1, the allocation and sched2 | `PostRenderAfterOverlays` of `shimmer_effect_draw` (84 to 0 with piece 2) |
+| A constant that is stored several times is copied to a second register (`fmr f13,f31`) | A variable that is set to the constant twice (once before the stores, once later, unread): `zero = 0.0f;` | same function |
+| A `lis` from the start of the function is not used again after an `if (flag)` | Count the uses of the label: cse follows a jump only to a label with **one** use. Nest the tests so that the other jumps go elsewhere (`if (a && b) { if (c) missing = 0; if (!missing) {...} }`) | `PostRender` 99 to 82 |
+
+All but the last row are inferred code: each needs an approval (see `AGENTS.md`).
