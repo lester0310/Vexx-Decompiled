@@ -141,6 +141,8 @@ def main():
     ]
     for _, _, unit, text in rows:
         lines.append(f"- [{marks.get(unit, ' ')}] {text}")
+    if not rows:
+        lines.append("**None: all units match.** A unit appears here when a change breaks it.")
     OUT.write_text("\n".join(lines) + "\n")
     print(f"{OUT.name}: {len(rows)} pending units")
 

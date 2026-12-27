@@ -1,6 +1,12 @@
 # Compiler-lever playbook — GCC 2.95.3 / ProDG 3.9.3 (GJXP51)
 
-**Read this first when a Phase 2 unit is within a few instructions and you do
+**Status:** the game this was made for matches completely (2026-12-26). The levers come from functions that match now, and each entry names where it was measured.
+
+**From another project?** The levers are for GCC 2.95.3 as SN Systems shipped it in ProDG 3.9.3 for the GameCube. A close GCC 2.95 for PowerPC should
+behave alike, but we did not test one. CodeWarrior needs other levers. Names such as `fn_80196f8c` and `tools/verify_unit.py` belong to this repository; the
+symptoms and source forms do not depend on them. Many entries use the older name of a unit or function; `tools/names/names.tsv` has the new one by address.
+
+**Read this first when a unit is within a few instructions and you do
 not know which source lever to pull.** It maps recurring *symptoms* to
 *verified* source-level mechanisms, and links the full evidence note for each.
 It is a living document: when you match a unit with a new mechanism, add a row

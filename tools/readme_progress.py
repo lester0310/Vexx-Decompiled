@@ -61,7 +61,7 @@ def render_block(stats):
     ]
     lines = [
         START_MARKER,
-        "Game code (`src/game/`) figures, matching the",
+        "Figures of the source in `src/game/`, matching the",
         "[progress dashboard](analysis-notes/decomp_progress_dashboard.html), from",
         "`build/GJXP51/report.json` ({}):".format(s["report_date"]),
         "",
@@ -73,17 +73,22 @@ def render_block(stats):
     lines.append("| `main.dol` SHA-1 | — | — | {} |".format("OK" if s["dol_ok"] else "**FAIL**"))
     lines += [
         "",
-        "Naming phase: {:,} of {:,} functions of the whole DOL have a name instead of an address ({:.1f}%).".format(
+        "Names: {:,} of {:,} functions have a name instead of an address ({:.1f}%).".format(
             s["fn_named"], s["fn_nameable"], pct(s["fn_named"], s["fn_nameable"])),
         "",
         "The data total leaves out {:,} bytes of finished content that stays in your own copy of the game on purpose:".format(s["data_kept_out"]),
         "fonts, and the sound program and tables of Nintendo's libraries.",
         "",
-        "The units, functions and code bytes cover the game code only. Counting the whole DOL, including the SDK and runtime",
-        "libraries, the report has {:,} units, {:,} functions and {:,} code bytes.".format(
-            s["dol_units"], s["dol_functions"], s["dol_code"]),
-        END_MARKER,
     ]
+    if s["fn_total"] == s["dol_functions"]:
+        lines += ["The functions and code bytes are those of the whole `main.dol`, including the SDK, the C runtime and the start-up code."]
+    else:
+        lines += [
+            "The units, functions and code bytes cover the game code only. Counting the whole DOL, including the SDK and runtime",
+            "libraries, the report has {:,} units, {:,} functions and {:,} code bytes.".format(
+                s["dol_units"], s["dol_functions"], s["dol_code"]),
+        ]
+    lines.append(END_MARKER)
     return "\n".join(lines)
 
 

@@ -11,3 +11,4 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
+**None: all units match.** A unit appears here when a change breaks it.

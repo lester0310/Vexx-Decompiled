@@ -6,7 +6,7 @@
 
 *A matching decompilation of **Vexx** for the Nintendo GameCube*
 
-![Status](https://img.shields.io/badge/Status-WIP-orange?style=flat-square)
+![Status](https://img.shields.io/badge/Status-All%20code%20matches-2ea44f?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-GameCube-6a5acd?style=flat-square)
 ![Region](https://img.shields.io/badge/Region-GJXP51%20%2F%20EU-2f80ed?style=flat-square)
 ![CPU](https://img.shields.io/badge/CPU-PowerPC%20Gekko-555?style=flat-square)
@@ -18,7 +18,7 @@
 ![Host](https://img.shields.io/badge/Host-macOS%20(Apple%20Silicon)-000?style=flat-square&logo=apple&logoColor=white)
 [![License](https://img.shields.io/badge/License-CC0%201.0-lightgrey?style=flat-square)](LICENSE)
 
-### **[REQUIREMENTS](#requirements) | [BUILDING](#building-and-verifying) | [LAYOUT](#project-layout) | [CONTRIBUTING](#contributing) | [PORTS](#using-the-code-in-a-port) | [PROGRESS](#progress)**
+### **[REQUIREMENTS](#requirements) | [BUILDING](#building-and-verifying) | [LAYOUT](#project-layout) | [CONTRIBUTING](#contributing) | [OTHER PROJECTS](#for-other-gamecube-decompilation-projects) | [PORTS](#using-the-code-in-a-port) | [PROGRESS](#progress)**
 
 <a href="#progress"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/progress/phase-dark.svg">
@@ -38,22 +38,21 @@ GCC 2.95-based), produces **byte-for-byte the same** `main.dol` as the retail re
 
 ### Current state
 
-The game is almost completely decompiled:
+**All of the game's code is decompiled.** Every function of the program compiles to exactly the retail code, and `main.dol`
+is built from this source:
 
-- **Code:** all but a few functions of the game compile to exactly the retail code. The last open ones are in
-  [`PENDING-UNITS.md`](PENDING-UNITS.md).
+- **Code:** all functions match, from the game itself to the Nintendo SDK, the C runtime and the start-up code. A few of them contain
+  assembly where the original did ([list and evidence](docs/asm-exceptions.md)).
+- **Data:** all of the planned data inside the program (text, numbers, tables and class method tables) comes from the source. Fonts,
+  and the sound program and tables of Nintendo's libraries, are finished content rather than code. They stay out of this
+  repository on purpose, and the build takes them from your own copy of the game.
 - **Names:** nearly every function has a name instead of an address. Where a PlayStation 2 build of the game
   proves the original name, that name is used. The others have a descriptive name of our own, clearly marked as such.
-- **Data:** nearly all of the data inside the program (text, numbers, tables and class method tables) comes from the
-  source. Fonts, and the sound program and tables of Nintendo's libraries, are finished content rather than code. They stay
-  out of this repository on purpose.
-- **Source files:** the pieces that the code was first split into are joined again into the files of the original game.
+- **Source files:** nearly all of the original source files are one file here again, under their own names.
 
-The work that remains is the last open functions, real classes with named fields, and better names where ours are guesses.
-After that comes the goal of the project: source that developers can use for ports.
-
-The built `main.dol` is identical to retail. The few parts that are not finished are still linked from the original code
-that the build takes from your own copy of the game.
+What remains is to make the source better to read: real classes with named fields, better names where ours are guesses, and
+fewer of the [places that exist only for the match](#using-the-code-in-a-port). After that comes the goal of the project: source that
+developers can use for ports.
 
 This makes the game's engine something you can read, study and document, instead of a
 wall of PowerPC instructions. Every function is checked against the retail binary with a
@@ -137,7 +136,7 @@ A *unit* is a source path under `src/` without `.cpp`, for example `game/Portal`
 
 | Path | What it holds |
 |---|---|
-| `src/game/` | Recovered game source, one `.cpp` per unit |
+| `src/game/` | Recovered game source, one file per unit (`.cpp`, and `.c` for the C libraries) |
 | `config/GJXP51/` | `splits.txt`, `symbols.txt`, `build.sha1` and the dtk config |
 | `configure.py` | Build configuration and the promotion set (`Object(Matching, ...)`) |
 | `build/GJXP51/obj/` | Retail target objects, split from your DOL |
@@ -148,7 +147,7 @@ A *unit* is a source path under `src/` without `.cpp`, for example `game/Portal`
 | `tools/diff/`, `tools/search/` | Diff/dump tools, shape prober and near-match kit |
 | `analysis-notes/` | Progress dashboard, naming plan, per-unit history and the compiler lever playbook |
 | `docs/` | Matching guide, SN GCC guide, approved assembly, permuter guide, reference projects |
-| `PENDING-UNITS.md` | The last unfinished units, nearest match first |
+| `PENDING-UNITS.md` | Units that do not match. The list is empty; it shows at once when a change breaks one |
 | `tests/` | Tool tests: `python3 -m unittest discover -s tests` |
 
 ## Contributing
@@ -175,12 +174,16 @@ that are still called by their address, for example `fn_801AE710`.
 The PlayStation 2 build is not part of this repository. The
 [naming plan](analysis-notes/sessions/2026-12-25-naming-phase.md) explains the method and what comes next.
 
-### The last open functions
+### Better source
 
-The functions that still differ from retail are the hardest ones: most differ only in register
-or stack details. If you know GCC 2.95, start with [`PENDING-UNITS.md`](PENDING-UNITS.md), the
-[matching guide](docs/matching-method.md) and the
-[compiler lever playbook](analysis-notes/evidence/compiler-lever-playbook.md).
+All functions match, so a change here must keep the match. These help most:
+
+- **Guesses that exist only for the match.** Some functions match only with a value that nothing reads, or a loop that never runs.
+  [`AGENTS.md`](AGENTS.md) lists each one. If you find ordinary C++ that gives the same bytes, it replaces the guess.
+- **Classes and fields.** Fields such as `unknown0`, and types that a file still declares for itself.
+
+If you know GCC 2.95, the [matching guide](docs/matching-method.md) and the
+[compiler lever playbook](analysis-notes/evidence/compiler-lever-playbook.md) explain how the compiler was persuaded.
 
 ### Before you send a change
 
@@ -190,6 +193,17 @@ or stack details. If you know GCC 2.95, start with [`PENDING-UNITS.md`](PENDING-
   a match. The rule stops shortcuts. Assembly that the original game had is correct source, and the
   approved cases are listed in [`AGENTS.md`](AGENTS.md) and [`docs/asm-exceptions.md`](docs/asm-exceptions.md).
 - **No original material:** no game data, and no code copied from leaked or unlicensed sources.
+
+## For other GameCube decompilation projects
+
+The [**compiler lever playbook**](analysis-notes/evidence/compiler-lever-playbook.md) may be the most useful file here outside of Vexx. It
+lists what we learned about the compiler of this game, GCC 2.95.3 from SN Systems' ProDG 3.9.3, as an index of symptoms: *what the difference
+looks like* → *why the compiler does it* → *which change in the source fixes it*. It has more than 200 entries on register allocation,
+instruction order, stack size, constants, inline functions and method tables, each with the function where it was measured.
+
+It is for games built with ProDG or a close GCC 2.95. For games built with CodeWarrior, only the general method applies:
+the [matching guide](docs/matching-method.md) has the order in which to look at a function that will not match. If the playbook helps you, or you
+find a mistake in it, please open an issue.
 
 ## Using the code in a port
 
@@ -211,25 +225,24 @@ The source is written to match the GameCube game, so a port has to look out for 
 </picture>
 
 <!-- progress:start (generated by tools/generate_dashboard.py; edits here are overwritten) -->
-Game code (`src/game/`) figures, matching the
+Figures of the source in `src/game/`, matching the
 [progress dashboard](analysis-notes/decomp_progress_dashboard.html), from
 `build/GJXP51/report.json` (2026-12-27):
 
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
-| Units configured `Matching` | 831 | 831 | 100.0% |
-| Functions | 10,713 | 10,713 | 100.0% |
-| Code bytes (ObjDiff matched) | 2,440,332 | 2,440,332 | 100.0% |
-| Data bytes in the source (whole DOL) | 738,880 | 739,456 | 99.9% |
+| Units configured `Matching` | 833 | 833 | 100.0% |
+| Functions | 10,716 | 10,716 | 100.0% |
+| Code bytes (ObjDiff matched) | 2,440,728 | 2,440,728 | 100.0% |
+| Data bytes in the source (whole DOL) | 739,456 | 739,456 | 100.0% |
 | `main.dol` SHA-1 | — | — | OK |
 
-Naming phase: 10,671 of 10,715 functions of the whole DOL have a name instead of an address (99.6%).
+Names: 10,671 of 10,715 functions have a name instead of an address (99.6%).
 
 The data total leaves out 88,468 bytes of finished content that stays in your own copy of the game on purpose:
 fonts, and the sound program and tables of Nintendo's libraries.
 
-The units, functions and code bytes cover the game code only. Counting the whole DOL, including the SDK and runtime
-libraries, the report has 839 units, 10,717 functions and 2,440,732 code bytes.
+The functions and code bytes are those of the whole `main.dol`, including the SDK, the C runtime and the start-up code.
 <!-- progress:end -->
 
 The [progress dashboard](analysis-notes/decomp_progress_dashboard.html) has more detail and a history that you

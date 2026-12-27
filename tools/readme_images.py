@@ -20,6 +20,11 @@ def percent(part, whole):
     return 100.0 * part / whole if whole else 0.0
 
 
+def whole_percent(value):
+    """No decimals, but 99.9 is shown as 99, never as 100."""
+    return "{:.0f}%".format(value if value >= 100 else min(value, 99))
+
+
 def text(x, y, value, size, color, weight=400, anchor="start"):
     return '<text x="{:.1f}" y="{:.1f}" font-size="{}" font-weight="{}" fill="{}" text-anchor="{}">{}</text>'.format(
         x, y, size, weight, color, anchor, escape(str(value)))
@@ -76,7 +81,7 @@ def phase_picture(naming, data, files, steps, kinds, colors, date, c):
         x, y = 28 + (i % 2) * 432, 376 + (i // 2) * 38
         value = percent(area["named"], area["total"])
         out += [text(x, y, area["title"], 13, c["text"]), text(x + 368, y, "{:,} / {:,}".format(area["named"], area["total"]), 12, c["muted"], 400, "end"),
-                text(x + 412, y + 7, "{:.0f}%".format(value), 14, c["text"], 700, "end"),
+                text(x + 412, y + 7, whole_percent(value), 14, c["text"], 700, "end"),
                 bar(x, y + 7, 368, 8, [(value, colors[area["number"]])], c, "a{}".format(i))]
     y = 376 + ((len(naming["areas"]) + 1) // 2) * 38 + 12
     out += [rect(28, y - 10, WIDTH - 56, 1, c["border"]), text(28, y + 20, "Data inside the program", 15, c["text"], 700),
@@ -87,7 +92,7 @@ def phase_picture(naming, data, files, steps, kinds, colors, date, c):
         row, value = y + 20 + i * 30, percent(kind["done"], kind["total"])
         out += [text(230, row, kind["title"], 13, c["text"]),
                 text(WIDTH - 76, row, "{:,} / {:,} KB".format(round(kind["done"] / 1000), round(kind["total"] / 1000)), 12, c["muted"], 400, "end"),
-                text(WIDTH - 28, row + 7, "{:.0f}%".format(value), 14, c["text"], 700, "end"),
+                text(WIDTH - 28, row + 7, whole_percent(value), 14, c["text"], 700, "end"),
                 bar(230, row + 7, WIDTH - 76 - 230, 8, [(value, DATA_COLORS[kind["key"]])], c, "d{}".format(i))]
     y += 124
     value = percent(files["whole"], files["total"])

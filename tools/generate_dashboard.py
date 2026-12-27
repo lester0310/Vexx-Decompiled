@@ -167,6 +167,11 @@ def floor_percent(value):
     return "{:.2f}%".format(value if value >= 100 else min(value, 99.99))
 
 
+def whole_percent(value):
+    """No decimals, but 99.9 is shown as 99, never as 100."""
+    return "{:.0f}%".format(value if value >= 100 else min(value, 99))
+
+
 def build_open(units, statuses):
     """Functions that the report does not call exact, and units with exact code that are not linked."""
     functions, unlinked = [], []
@@ -460,7 +465,7 @@ def naming_areas(naming):
         color = SPAN_COLORS[area["number"] - 1] if area["number"] else COLOR_UNKNOWN
         rows.append('<li><span class="area-name">{title}</span><span class="area-count">{named:,} / {total:,}</span>'
                     '<div class="bar" style="--span-color:{color}"><span style="width:{pct:.2f}%"></span></div>'
-                    '<b class="area-pct">{pct:.0f}%</b></li>'.format(
+                    '<b class="area-pct">{shown}</b></li>'.format(shown=whole_percent(pct),
                         title=esc(area["title"]), named=area["named"], total=area["total"], color=color, pct=pct))
     return '<ul class="naming-areas">' + "".join(rows) + "</ul>"
 
@@ -468,18 +473,18 @@ def naming_areas(naming):
 def data_overview(data):
     """Data inside main.dol that the source defines."""
     rows = "".join('<li><span class="area-name">{title} <small>{about}</small></span><span class="area-count">{done:,} / {total:,} KB</span>'
-                   '<div class="bar" style="--span-color:{color}"><span style="width:{pct:.2f}%"></span></div><b class="area-pct">{pct:.0f}%</b></li>'.format(
+                   '<div class="bar" style="--span-color:{color}"><span style="width:{pct:.2f}%"></span></div><b class="area-pct">{shown}</b></li>'.format(shown=whole_percent(percent(k["done"], k["total"])),
                        title=esc(k["title"]), about=esc(k["about"]), done=round(k["done"] / 1000), total=round(k["total"] / 1000),
                        color=DATA_COLORS[k["key"]], pct=percent(k["done"], k["total"])) for k in data["kinds"])
     kept = "; ".join("{} ({:,} bytes)".format(what, size) for _, size, what in data_progress.KEPT_OUT)
     return ('<div class="naming-data"><h3>Data inside the program</h3>'
             '<p class="data-figure"><strong>{pct:.1f}%</strong> <span><b>{done:,}</b> of {total:,} KB of data are defined in the source. '
-            'The build takes the rest from the owner’s copy of the game.</span></p>'
+            '{rest}</span></p>'
             '<ul class="naming-areas data-kinds">{rows}</ul>'
             '<p class="naming-also"><b>Not in this total:</b> {kept_kb:,} KB of finished content that stays in the owner’s copy on purpose: {kept}. '
             'Levels, sounds and other files of the disc are not counted either.</p></div>').format(
                 pct=percent(data["done"], data["total"]), done=round(data["done"] / 1000), total=round(data["total"] / 1000),
-                rows=rows, kept_kb=round(data["kept_out"] / 1000), kept=esc(kept))
+                rest="" if data["done"] == data["total"] else "The build takes the rest from the owner’s copy of the game.", rows=rows, kept_kb=round(data["kept_out"] / 1000), kept=esc(kept))
 
 
 def files_overview(files, units, most_units):
@@ -568,6 +573,12 @@ def build_banners(dol_ok, stale):
 
 
 def open_section(functions, unlinked):
+    if not functions and not unlinked:
+        return ('<section id="pending"><div class="section-heading"><h2>Open functions</h2><span class="eyebrow">None</span></div>'
+                '<div class="panel"><p class="section-copy"><b>Every function matches.</b> The whole program compiles to the retail instructions, and all units are linked '
+                'from this source. A function appears here again only when a change breaks it.</p>'
+                '<p class="section-copy">Some functions contain assembly, as the original did (<a href="../docs/asm-exceptions.md">list and evidence</a>). Others match only with a small guess '
+                'that a port can drop (<a href="../AGENTS.md">list in the project rules</a>). Ordinary C++ in place of such a guess is welcome.</p></div></section>')
     waiting = [f for f in functions if not f["linked"]]
     linked = [f for f in functions if f["linked"]]
     rows = []
@@ -591,7 +602,7 @@ def open_section(functions, unlinked):
     cards = [("Open functions", str(len(waiting)), "Not yet exact in pure C++98"),
              ("Units they are in", str(len({f["unit"] for f in waiting})), "Each keeps the retail code in the image until it is exact"),
              ("Open code", "{:,} B".format(sum(f["size"] for f in waiting)), "Size of the open functions, exact instructions included")]
-    return ('<section id="pending"><div class="section-heading"><h2>Open functions</h2><span class="eyebrow">Matching is paused for the naming phase</span></div>'
+    return ('<section id="pending"><div class="section-heading"><h2>Open functions</h2><span class="eyebrow">Not exact yet</span></div>'
             '<p class="section-copy">The last functions whose C++ does not compile to exactly the retail instructions. Most differ in register choice or '
             'instruction order only. Similarity ranks them; it is not proof of a match.</p><div class="cards">{cards}</div>'
             '<div class="panel" style="margin-top:1rem"><div class="table-wrap"><table class="open-table"><thead><tr><th>Function</th><th>Unit</th>'
@@ -604,7 +615,7 @@ def evidence_links():
     groups = [
         ("Naming phase", [("sessions/2026-12-25-naming-phase.md", "Naming plan and results"), ("../tools/names/names.tsv", "Every new name with its evidence"),
                           ("sessions/2026-12-17-ps2-name-matcher.md", "How PS2 names are matched, and how accurate it is")]),
-        ("Matching", [("sessions/open-functions.md", "Open functions"), ("units/", "Notes for each unit"),
+        ("Matching", [("units/", "Notes for each unit"),
                       ("evidence/compiler-lever-playbook.md", "Compiler lever playbook"), ("../docs/matching-method.md", "Matching method")]),
         ("Exceptions to the rules", [("../AGENTS.md", "Project rules and approved exceptions"), ("../docs/asm-exceptions.md", "Functions with approved assembly"),
                                      ("sessions/2026-12-24-exception-review.md", "Review of the exceptions")]),
@@ -724,8 +735,8 @@ TEMPLATE = """<!doctype html>
 <section id="evidence"><div class="section-heading"><h2>Evidence and verification</h2><span class="eyebrow">Phases, checks and notes</span></div>
 <div class="phase-roadmap" aria-label="Project phases">
 <article class="phase-card done"><div class="phase-step"><span class="phase-index">Phase 1</span><span class="phase-state">Established</span></div><h3>Foundation &amp; coverage</h3><p>Target build, split map, and retail fallback are in place for GJXP51.</p></article>
-<article class="phase-card done"><div class="phase-step"><span class="phase-index">Phase 2</span><span class="phase-state">Nearly complete</span></div><h3>Recover source code</h3><p>@@FN_MATCHED@@ of @@FN_TOTAL@@ game functions are C++98 that compiles to the retail instructions.</p></article>
-<article class="phase-card current" aria-current="step"><div class="phase-step"><span class="phase-index">Phase 3</span><span class="phase-state">Current phase</span></div><h3>Names, classes and data</h3><p>Recover the original names from the PS2 build, build real classes, and bring the data into the source. The image stays equal to retail.</p></article>
+<article class="phase-card done"><div class="phase-step"><span class="phase-index">Phase 2</span><span class="phase-state">@@PHASE2_STATE@@</span></div><h3>Recover source code</h3><p>@@FN_MATCHED@@ of @@FN_TOTAL@@ functions compile to the retail instructions.</p></article>
+<article class="phase-card current" aria-current="step"><div class="phase-step"><span class="phase-index">Phase 3</span><span class="phase-state">Current phase</span></div><h3>Names and classes</h3><p>Recover the original names from the PS2 build and build real classes with named fields. The data is in the source. The image stays equal to retail.</p></article>
 <article class="phase-card"><div class="phase-step"><span class="phase-index">Phase 4</span><span class="phase-state">End goal</span></div><h3>Ready for ports</h3><p>Readable source that developers can build for other platforms.</p></article>
 </div>
 <h3>What every change must pass</h3><ul class="gates"><li><b>Exact functions:</b> each function of a linked unit has the retail instructions, checked with relocations.</li><li><b>Exact image:</b> the linked main.dol has the retail SHA-1.</li><li><b>Clean source:</b> no assembly, register pins or tricks outside the approved exceptions.</li><li><b>Honest names:</b> a name that was not recovered is marked INFERRED.</li></ul>
@@ -832,14 +843,14 @@ def main():
         names_pct = percent(area["named"], area["total"])
         span_rows.append('<article class="span-card" style="--span-color:{}">'
                          '<div class="span-heading"><span class="span-tag">AREA {:02d}</span>'
-                         '<span class="span-score">{:.0f}% <small>named</small></span></div>'
+                         '<span class="span-score">{} <small>named</small></span></div>'
                          '<h3>{}</h3><code>0x{:08X} – 0x{:08X}</code>'
                          '<div class="bar"><span style="width:{:.2f}%"></span></div>'
                          '<div class="span-metrics"><div><span>Functions with a name</span><strong>{:,} / {:,}</strong></div>'
                          '<div><span>Code matched</span><strong>{} ({:,} / {:,} B)</strong></div>'
                          '<div><span>Complete units</span><strong>{:,} / {:,}</strong></div>'
                          '<div><span>Complete-unit code</span><strong>{:,} B</strong></div></div></article>'.format(
-                             SPAN_COLORS[span["number"] - 1], span["number"], names_pct, esc(span["title"]), span["start"], span["end"],
+                             SPAN_COLORS[span["number"] - 1], span["number"], whole_percent(names_pct), esc(span["title"]), span["start"], span["end"],
                              names_pct, area["named"], area["total"], floor_percent(span["percent"]), span["matched_bytes"], span["reported_bytes"],
                              span["complete_units"], span["units"], span["complete_bytes"]))
     completed_units = sum(1 for unit in units
@@ -936,6 +947,7 @@ def main():
                .replace("@@MAP_SCRIPT@@", MAP_SCRIPT)
                .replace("@@SPAN_ROWS@@", "\n".join(span_rows))
                .replace("@@MAIN_SCRIPT@@", MAIN_SCRIPT)
+               .replace("@@PHASE2_STATE@@", "Complete" if functions_matched == functions_total else "Nearly complete")
                .replace("@@PENDING_SECTION@@", open_section(*build_open(units, statuses)))
                .replace("@@EVIDENCE_LINKS@@", evidence_links()))
     OUTPUT.write_text(content, encoding="utf-8")

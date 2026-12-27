@@ -1,5 +1,8 @@
 # Analysis notes: where evidence goes
 
+**State (2026-12-26):** all units match. Unit notes, session notes and the blocked registry describe how that was reached, so many of them speak of open
+functions, older unit names or older counts. Read them as history. The current figures are in the [progress dashboard](decomp_progress_dashboard.html).
+
 One rule: **every fact has one home, and every agent writes to the same place.**
 Do not create a new top-level note for a unit or a session when one of the
 homes below already fits.

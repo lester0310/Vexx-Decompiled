@@ -1,5 +1,8 @@
 # Naming phase: plan
 
+**State on 2026-12-26:** steps 1 to 4 and 5b (data) are done: 10,671 of 10,715 functions have a name, and all planned data is in the source. Step 6 (source files) is almost done: 327 of 330 original files are one file
+again. Open: step 5a (real classes and fields) and step 7 (better names for functions, and names for data: 2,162 of 14,827 objects have one).
+
 Status: **approved by the project owner on 2026-12-24**, including renames in batches under the rules below. This lifts the rule "do not rename symbols in bulk" of `AGENTS.md`
 for this plan only; the first commit of the naming phase changes that sentence. Starts after the Fable run on the last open functions has ended and its work is in `main`.
 

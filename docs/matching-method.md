@@ -168,16 +168,15 @@ writers.
 
 ## 6. Working on a unit
 
-The workflow for a function or unit that does not match yet. The naming of functions is described in the
-[README](../README.md#contributing).
+All units match since 2026-12-26, so this is the workflow for a change to a unit: a real class, a better form, or ordinary C++ in place of an
+exception. The naming of functions is described in the [README](../README.md#contributing).
 
-1. **Pick a unit** from [`PENDING-UNITS.md`](../PENDING-UNITS.md)
-   (`grep -m1 -n '^- \[ \]' PENDING-UNITS.md`) and read its history in
-   `analysis-notes/units/<unit>/index.md`.
+1. **Pick a unit** and read its history in `analysis-notes/units/<unit>/index.md`. The exceptions that are worth another try are in
+   [`AGENTS.md`](../AGENTS.md). [`PENDING-UNITS.md`](../PENDING-UNITS.md) lists a unit only when a change has broken it.
 2. **Write pure C++98** in `src/game/<unit>.cpp`. No inline asm, no register pins
    (`register ... asm("rN")`), no empty asm constraints, and no changes to the build flags
    (`-O2 -G0 -lang=c++`) to force a match.
-3. **Pass all four gates** before promoting the unit to `Object(Matching, ...)` in `configure.py`:
+3. **Pass all four gates.** The unit must stay `Object(Matching, ...)` in `configure.py`:
 
    | Gate | Command | Must show |
    |---|---|---|
@@ -189,7 +188,7 @@ The workflow for a function or unit that does not match yet. The naming of funct
 4. **Record what you learned**: a dated bullet with the measured score under `## Attempts`
    in the unit's `index.md`, and any reusable trick in the
    [compiler lever playbook](../analysis-notes/evidence/compiler-lever-playbook.md).
-5. **Commit a verified promotion immediately**, with the gate results in the message.
+5. **Commit a verified change immediately**, with the gate results in the message.
 
 ### Commands for one unit
 

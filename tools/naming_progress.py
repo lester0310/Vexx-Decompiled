@@ -23,7 +23,7 @@ STEPS = [
     ("1–2", "Rename tool and known names", "done"),
     ("3–4", "Names from the PS2 build, by area", "done"),
     ("5a", "Classes and fields", "current"),
-    ("5b", "Data values", "current"),
+    ("5b", "Data values", "done"),
     ("6", "Source files", "current"),
     ("7", "Descriptive names for the rest", "current"),
 ]

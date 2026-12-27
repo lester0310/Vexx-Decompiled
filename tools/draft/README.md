@@ -1,5 +1,7 @@
 # Draft translator
 
+**Not needed for Vexx any more:** all functions match since 2026-12-26. Kept for reference.
+
 Writes C++98 drafts for the open functions of a unit, compiles them with the unit's own command, and keeps the ones whose
 instructions equal the retail object. It changes no source file unless you pass `--write`.
 

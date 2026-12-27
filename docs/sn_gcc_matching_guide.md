@@ -1,4 +1,4 @@
-> **Project policy:** This historical research guide includes inline assembly and register-pinning examples. Do not use those examples in new or edited game source; Phase 2 candidates must follow the pure C++ rule. 
+> **Project policy:** This historical research guide includes inline assembly and register-pinning examples. Do not use those examples in new or edited game source, which must follow the pure C++ rule. The game matches completely without them (2026-12-26). 
 
 # SN Systems ProDG GCC 2.95.3 Matching Guide for Vexx (GameCube)
 
@@ -10,7 +10,7 @@
 ## 0. When stuck: use the verified lever playbook
 
 This guide is historical and includes asm/register-pin techniques that are
-**not allowed in Phase 2 source**. For current, pure-C++ levers, start with
+**not allowed in game source**. For current, pure-C++ levers, start with
 [`analysis-notes/evidence/compiler-lever-playbook.md`](../analysis-notes/evidence/compiler-lever-playbook.md).
 It indexes the recurring GCC 2.95.3 symptom classes against verified source
 mechanisms and links the dated evidence notes (notably

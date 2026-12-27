@@ -32,6 +32,11 @@ Hand-written text after the block.
 
 
 class ReadmeProgressTests(unittest.TestCase):
+    def test_finished_figures_name_the_whole_program(self):
+        out = update_readme(SAMPLE, dict(STATS, fn_matched=10715, fn_total=10715, dol_functions=10715))
+        self.assertIn("| Functions | 10,715 | 10,715 | 100.0% |", out)
+        self.assertIn("are those of the whole `main.dol`", out)
+
     def test_unfinished_is_never_100_percent(self):
         out = update_readme(SAMPLE, dict(STATS, fn_matched=9999, fn_total=10000))
         self.assertIn("| Functions | 9,999 | 10,000 | 99.9% |", out)
@@ -44,7 +49,7 @@ class ReadmeProgressTests(unittest.TestCase):
         self.assertIn("leaves out 88 bytes", out)
         self.assertIn("`build/GJXP51/report.json` (2026-12-22):", out)
         self.assertIn("badge/Functions%20with%20a%20name-2608%20%2F%2010715%20(24.3%25)-d29922", out)
-        self.assertIn("2,608 of 10,715 functions of the whole DOL have a name", out)
+        self.assertIn("2,608 of 10,715 functions have a name", out)
         self.assertNotIn("stale table", out)
         self.assertIn("![Status](https://img.shields.io/badge/Status-WIP-orange?style=flat-square)", out)
         self.assertTrue(out.endswith("Hand-written text after the block.\n"))

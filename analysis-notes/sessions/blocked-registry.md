@@ -1,5 +1,7 @@
 # Functionally complete, toolchain-blocked units
 
+**Closed on 2026-12-26: no unit is blocked, all units match.** The text below is the history.
+
 
 ## player_interact_switch resolved on 2026-12-21
 

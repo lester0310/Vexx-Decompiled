@@ -2,14 +2,19 @@
 
 ## What this project is
 
-Phase 2 decompilation of Vexx (GJXP51 / EU): recover functions as pure
-ISO C++98 source and promote a unit to `Object(Matching, ...)` only after
-relocation-aware byte verification.
+A matching decompilation of Vexx (GJXP51 / EU) as pure ISO C++98 source.
+
+**State (2026-12-26): matching is complete.** All 10,716 functions of `main.dol` and all planned data (739,456 bytes) come from our source, every unit is
+`Object(Matching, ...)`, and the image is identical to retail. Current figures: the progress block of `README.md`. Not in the source, by decision: 88,468
+bytes of fonts and Nintendo sound tables (`KEPT_OUT` in `tools/data_progress.py`).
+
+**What the work is now:** readable source for ports: real classes and fields, better names, and ordinary C++ in place of the exceptions below. Every change must
+keep all units matching. A unit may go back to `NonMatching` only on a work branch, never on `main`.
 
 ## Layout and paths
 
 A *unit* is the path under `src/` without its extension, e.g. `game/fn_801ae710`. Sources are `.cpp`; only the SN library
-units (`libm_*`, `libgcc_*`) are `.c`.
+units (`libm_*`, `libgcc_*`) and some of the C runtime (`crt_*`) are `.c`.
 
 | What | Path |
 |---|---|
@@ -20,7 +25,7 @@ units (`libm_*`, `libgcc_*`) are `.c`.
 | Retail disassembly | `build/GJXP51/asm/` |
 | Promotion set (`Object(Matching, ...)`) | `configure.py` |
 | Splits / symbols | `config/GJXP51/splits.txt`, `config/GJXP51/symbols.txt` |
-| Work queue | `PENDING-UNITS.md` (regenerate: `python3 tools/gen_pending_units.py`) |
+| Units that do not match (none now) | `PENDING-UNITS.md` (regenerate: `python3 tools/gen_pending_units.py`) |
 | PowerPC binutils | `build/binutils/powerpc-eabi-*` |
 | ProDG toolchain (game, runtime) | `build/compilers/ProDG/3.9.3/` |
 | CodeWarrior toolchain (Dolphin SDK units only) | `build/compilers/GC/1.2.5n/` |
@@ -259,6 +264,8 @@ An agent that works for another agent sends all three parts with its request, an
 request, the test results and the decision in the unit's `index.md`.
 
 ## Stuck on a near-match? Read these first
+
+For a change that breaks a match, or a try to remove an exception.
 
 1. **[`analysis-notes/evidence/compiler-lever-playbook.md`](analysis-notes/evidence/compiler-lever-playbook.md)**
    — symptom → verified source-lever index (diamond collapse, prologue `mr`
