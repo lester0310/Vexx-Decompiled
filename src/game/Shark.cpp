@@ -207,7 +207,7 @@ void CShark::HandleCollisionWithPlayer(CActor& player, const CCollision& collisi
 // 0x801DE580 (40 bytes)
 void CShark::TurnOnCollisionWithPlayer() {
     m_collidesWith |= 8;
-    m_alsoIgnores &= ~8;
+    m_ignores &= ~8;
     unknown928 = 0.0f;
 }
 
@@ -215,7 +215,7 @@ void CShark::TurnOnCollisionWithPlayer() {
 void CShark::TurnOffCollisionWithPlayer(float time) {
     unknown928 = time;
     m_collidesWith &= ~8;
-    m_alsoIgnores |= 8;
+    m_ignores |= 8;
 }
 
 // 0x801DE5C8 (200 bytes)

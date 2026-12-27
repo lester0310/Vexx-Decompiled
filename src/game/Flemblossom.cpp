@@ -162,7 +162,7 @@ void CFlemblossom1::AdvanceAttackMode(float time) {
 
 // 0x801D0268 (48 bytes)
 void CFlemblossom1::EnterDieMode() {
-    m_alsoIgnores |= 8;
+    m_ignores |= 8;
     CCreature::EnterDieMode();
 }
 
@@ -246,6 +246,6 @@ int CFlemblossom2::EnterAttackOrNextBestMode() {
 
 // 0x801D05E8 (48 bytes)
 void CFlemblossom2::EnterDieMode() {
-    m_alsoIgnores |= 8;
+    m_ignores |= 8;
     CCreature::EnterDieMode();
 }

@@ -319,12 +319,12 @@ int CFlopper::SetMode(int mode) {
 
 // 0x801D17F4 (16 bytes)
 void CFlopper::TurnOnCollisionWithPlayer() {
-    m_alsoIgnores &= ~8;
+    m_ignores &= ~8;
 }
 
 // 0x801D1804 (16 bytes)
 void CFlopper::TurnOffCollisionWithPlayer(float) {
-    m_alsoIgnores |= 8;
+    m_ignores |= 8;
 }
 
 // 0x801D1814 (56 bytes)
@@ -362,7 +362,7 @@ void CFlopper::ExitBumpMode() {
 // 0x801D1948 (64 bytes)
 void CFlopper::EnterLookAroundMode() {
     m_collidesWith |= 8;
-    m_ignores &= ~8;
+    m_onlyTouches &= ~8;
     AddPublicSetting(static_cast<PublicSettingType>(512));
 }
 
@@ -375,7 +375,7 @@ void CFlopper::AdvanceLookAroundMode(float) {
 // 0x801D19D0 (64 bytes)
 void CFlopper::ExitLookAroundMode() {
     m_collidesWith &= ~8;
-    m_ignores |= 8;
+    m_onlyTouches |= 8;
     RemovePublicSetting(static_cast<PublicSettingType>(512));
 }
 
@@ -402,8 +402,8 @@ void CFlopper::ExitHoldPositionMode() {}
 // 0x801D1A9C (92 bytes)
 void CFlopper::EnterStunHighMode() {
     CCreature::EnterStunHighMode();
-    m_alsoIgnores &= ~8;
-    m_ignores |= 8;
+    m_ignores &= ~8;
+    m_onlyTouches |= 8;
     m_kinds |= 1;
     SetRendered(1);
 }
@@ -412,6 +412,6 @@ void CFlopper::EnterStunHighMode() {
 void CFlopper::ExitStunHighMode() {
     CCreature::ExitStunHighMode();
     TurnOffCollisionWithPlayer(0.0f);
-    m_ignores &= ~8;
+    m_onlyTouches &= ~8;
     SetRendered(0);
 }

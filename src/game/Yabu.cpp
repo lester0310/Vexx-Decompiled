@@ -1036,7 +1036,7 @@ void CBaseNormalYabu::EnterDisappearMode() {
 void CBaseNormalYabu::AdvanceDisappearMode(float time) {
     if (m_animationHasEnded) {
         SetRendered(0);
-        m_alsoIgnores |= 0x28;
+        m_ignores |= 0x28;
         if (!m_isLowered) {
             m_isLowered = 1;
             vector3 position = Position();
@@ -1056,7 +1056,7 @@ void CBaseNormalYabu::AdvanceDisappearMode(float time) {
 // 0x801BDCCC (76 bytes)
 void CBaseNormalYabu::ExitDisappearMode() {
     SetRendered(1);
-    m_alsoIgnores &= ~0x28;
+    m_ignores &= ~0x28;
     m_hiddenTime = -1.0f;
 }
 
@@ -2763,7 +2763,7 @@ void CNormalYabu2::CYabuBigFireball::Setup() {
     unknown1192 = -1.0f;
     m_player = Player(this);
     m_goal = Player(this)->Position();
-    m_alsoIgnores |= 0x140;
+    m_ignores |= 0x140;
     AddPublicSetting((PublicSettingType)0x80000);
 }
 
@@ -2893,19 +2893,19 @@ void CNormalYabu2::CYabuBigFireball::HandleAttackFromPlayer(CPlayerObject& playe
             m_goal = Position();
             m_goal += away;
             m_isHitAway = 1;
-            m_alsoIgnores |= 8;
+            m_ignores |= 8;
         }
     } else {
-        m_alsoIgnores &= ~256;
+        m_ignores &= ~256;
         m_goal = PositionOf(goal);
         m_isHitBack = 1;
         m_goal.y += 0.5f;
-        m_alsoIgnores |= 8;
+        m_ignores |= 8;
         if (yabu->m_pillars.IsEmpty() && HealthOf(yabu) == 1.0f) {
             m_goal.y += 2.0f;
             m_yabu->HandleCause(6, m_yabu.Get(), YABU_KILLED);
             static_cast<CCreature*>(m_yabu.operator->())->SetMode(30);
-            m_alsoIgnores &= ~64;
+            m_ignores &= ~64;
             m_collidesWith |= 64;
         }
     }

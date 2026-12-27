@@ -20,7 +20,7 @@ CPickup::CPickup(const char* name, const char* className, const char* geometryFi
 // Name INFERRED (not recovered): describes what the code does.
 void CPickup::Initialize() {
     m_kinds |= kCanBePickedUp;
-    m_ignores = kCanPickUp;
+    m_onlyTouches = kCanPickUp;
 }
 
 // The class has no properties of its own.

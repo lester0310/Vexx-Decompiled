@@ -389,7 +389,7 @@ inline bool CollidesWith(const CActor* actor, const CActor* other) {
 }
 inline bool Ignores(const CActor* actor, int kinds) {
     bool ignores = true;
-    if (!(kinds & (actor->m_ignores | actor->m_alsoIgnores))) ignores = false;
+    if (!(kinds & (actor->m_onlyTouches | actor->m_ignores))) ignores = false;
     return ignores;
 }
 inline bool HasShape(const CActor* actor) {
@@ -2753,13 +2753,13 @@ inline void CCreature::HandleBeingHurt() {
 }
 inline void CCreature::TurnOnCollisionWithPlayer() {
     m_collidesWith |= 8;
-    m_ignores &= ~8;
+    m_onlyTouches &= ~8;
     unknown928 = 0.0f;
 }
 inline void CCreature::TurnOffCollisionWithPlayer(float time) {
     unknown928 = time;
     m_collidesWith &= ~8;
-    m_ignores |= 8;
+    m_onlyTouches |= 8;
 }
 
 // 0x801CE608: does it survive this attack? A creature that can be stunned by it flies away first.

@@ -227,7 +227,7 @@ void CSliph::Update(float time) {
         ActivateOverrideBone__6CActorCFi(this, 5);
         if (ModeTime() > 0.1f && HitStunLeft(Player(this)) < 0.0001f && SquaredDistance(m_headPosition, Player(this)->Position()) < Square(2.0f)) {
             HandleCause(6, this, ATTACH_PLAYER_CAUSE_NAME);
-            m_alsoIgnores |= 8;
+            m_ignores |= 8;
             SetMode(30);
         }
     } else {
@@ -254,7 +254,7 @@ void CSliph::HandleHey(CActor& caller, CActor* other, const char* message, float
             BeginDangling__13CPlayerObjectFP6CActori(player, this, 0);
         } else if (!x_strcmp__FPCcT0(message, THROW_PLAYER)) {
             player->HandleMessage(player, 9, 0, 0);
-            m_alsoIgnores &= ~8;
+            m_ignores &= ~8;
             ChangeAngles(player).x = 0.0f;
             ChangeAngles(player).z = 0.0f;
             ChangeAngles(player).y = m_rotation.Angles().y;
@@ -653,13 +653,13 @@ void CSliph::EnterAttackMode() {
     CCreature::EnterAttackMode();
     enemy->Set(Player(this));
     m_attackPoint = Player(this)->m_position;
-    m_ignores |= 0x20;
+    m_onlyTouches |= 0x20;
 }
 
 // 0x801E01B4 (144 bytes)
 void CSliph::EnterHideMode() {
     SetRendered(0);
-    m_alsoIgnores |= 8;
+    m_ignores |= 8;
     ResetTargets();
     m_hidden.Start();
 }
@@ -676,7 +676,7 @@ void CSliph::AdvanceHideMode(float time) {
 // 0x801E0304 (128 bytes)
 void CSliph::ExitHideMode() {
     m_hidden.Start();
-    m_alsoIgnores &= ~8;
+    m_ignores &= ~8;
 }
 
 // 0x801E0384 (4 bytes)

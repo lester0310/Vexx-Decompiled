@@ -2138,7 +2138,7 @@ inline void CActor::SetCollision(float radius, int isSphere) {
     m_collision->Clear();
     if (isSphere) m_collision->AddSpherePart(radius);
     m_collision->m_radius = radius;
-    if ((m_collidesWith | m_ignores) && !CollidesAlready(this)) SetCollides(1);
+    if ((m_collidesWith | m_onlyTouches) && !CollidesAlready(this)) SetCollides(1);
     RefreshWorldSphere();
 }
 

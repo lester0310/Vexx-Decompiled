@@ -79,9 +79,9 @@ void CBoulderDasher::EnterAttackMode() {
     vector3 velocity;
     FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(&velocity, way, 0.5f, Motion()->m_jumpHeight, gravity);
     SetVelocity(this, velocity);
-    m_alsoIgnores |= 0x20;
+    m_ignores |= 0x20;
     m_collidesWith &= ~8;
-    m_ignores |= 8;
+    m_onlyTouches |= 8;
 }
 
 // 0x801C2B20 (232 bytes)
@@ -270,8 +270,8 @@ void CBoulderDasher::AdvanceHitGroundMode(float) {
 
 // 0x801C31FC (40 bytes)
 void CBoulderDasher::ExitHitGroundMode() {
-    m_alsoIgnores &= ~0x20;
-    m_ignores &= ~8;
+    m_ignores &= ~0x20;
+    m_onlyTouches &= ~8;
     m_collidesWith |= 8;
 }
 

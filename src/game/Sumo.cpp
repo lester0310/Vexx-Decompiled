@@ -312,7 +312,7 @@ void CSumo::HandleHey(CActor& caller, CActor* other, const char* message, float 
                 m_turnTarget.Set(player);
                 SetGravityEffect(1.0f);
                 SetMode(13);
-                m_alsoIgnores &= ~8;
+                m_ignores &= ~8;
             }
         } else if (other == this) {
             if (x_strcmp__FPCcT0(message, ENTERED) == 0) {
@@ -698,7 +698,7 @@ void CSumo::CommonKnockoutSetup() {
     m_nudgeScale = 0.0f;
     m_nudgeScaleRate = 0.0f;
     m_knockouts++;
-    m_alsoIgnores |= 8;
+    m_ignores |= 8;
     Player(this)->RemovePublicSetting(static_cast<PublicSettingType>(0x2000));
 }
 
@@ -1041,7 +1041,7 @@ void CSumo1::HandleHey(CActor& caller, CActor* other, const char* message, float
             HandleCause(6, this, RESTORE_USER_CONTROL);
         } else if (m_isFighting && x_strcmp__FPCcT0(message, SUMO_SCORED) == 0) {
             HandleCause(6, this, REMOVE_USER_CONTROL);
-            m_alsoIgnores |= 8;
+            m_ignores |= 8;
             if (!m_roundIsLost && !IsKnockoutMode(ModeId())) {
                 if (m_interface.IsSet()) m_interface->HandleCause(6, m_interface(), PLAYER_KNOCKOUTS[m_roundsWon]);
                 if (!IsDead(player)) {
@@ -1276,7 +1276,7 @@ void CSumo1::CommonKnockoutSetup() {
     m_nudgeScale = 0.0f;
     m_nudgeScaleRate = 0.0f;
     m_knockouts++;
-    m_alsoIgnores |= 8;
+    m_ignores |= 8;
     Player(this)->RemovePublicSetting(static_cast<PublicSettingType>(0x2000));
 }
 

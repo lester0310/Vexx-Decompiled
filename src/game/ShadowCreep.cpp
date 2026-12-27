@@ -109,7 +109,7 @@ void CBaseShadowWraith::EnterAttackMode() {
     SetSolid(this, 0);
     UseGroundInfo__6CActorFi(this, 1);
     m_collidesWith &= ~0x103;
-    m_ignores |= 0x103;
+    m_onlyTouches |= 0x103;
     ResetTargets();
     m_prey = 0;
 }
@@ -354,7 +354,7 @@ void CBaseShadowWraith::ExitAttackMode() {
     velocity.x = velocity.y = velocity.z = 0.0f;
     m_collidesWithPlayer = 1;
     UseGroundInfo__6CActorFi(this, 0);
-    m_ignores &= ~0x103;
+    m_onlyTouches &= ~0x103;
     m_collidesWith |= 0x103;
 }
 

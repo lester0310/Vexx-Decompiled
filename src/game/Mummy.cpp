@@ -338,7 +338,7 @@ void CMummy::Setup() {
     m_ball->SetMode(0);
     m_ball->SetActive(0);
     m_collidesWithPlayer = 0;
-    m_alsoIgnores |= 0x60;
+    m_ignores |= 0x60;
     ResetTargets();
 }
 
@@ -586,7 +586,7 @@ void CMummyBall::Begin() {
     m_collidesWithPlayer = 0;
     m_shadow = m_associates.Get() ? m_associates->m_fingered.Get() : 0;
     m_shadow->SetActive(0);
-    m_alsoIgnores |= 0x60;
+    m_ignores |= 0x60;
 }
 
 // 0x801B09C0 (48 bytes): nothing hurts the ball
@@ -609,12 +609,12 @@ void CMummyBall::HandleCollisionWithPlayer(CActor& player, const CCollision&) {
 
 // 0x801B0A98 (16 bytes)
 void CMummyBall::TurnOnCollisionWithPlayer() {
-    m_alsoIgnores &= ~8;
+    m_ignores &= ~8;
 }
 
 // 0x801B0AA8 (16 bytes)
 void CMummyBall::TurnOffCollisionWithPlayer(float) {
-    m_alsoIgnores |= 8;
+    m_ignores |= 8;
 }
 
 // 0x801B0AB8 (104 bytes)

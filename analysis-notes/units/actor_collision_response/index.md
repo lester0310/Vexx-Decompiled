@@ -84,6 +84,11 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
 - 2026-12-25: promoted. `.rodata` is 0x80267598-0x80267734 (412 bytes). Only 0.5 and 1e30 of `Update` were in the wrong order. Retail has 0.5 (half the angle of the rotor) before 1e30 (the mass test in the passenger loop), so the source
   now names `const float half = 0.5f;` before the loop, and the axis constructor of `quaternion` takes half the angle. The code does not change. `verify_unit.py` 40/40, `main.dol` identical.
 - 2026-12-26: the file owns more of its data: .bss 0x80309DE4-0x80309E20. `verify_unit.py` -> 40/40 functions, `main.dol` identical.
+- 2026-12-26 (join of `Actor.cpp`, step 1): on the shared classes of `CActor` (`actor.hpp`, `actor_components.hpp`), still 40/40. The functions are methods of `CActor`. The private header went from the whole class to
+  the parts that other files own. Small functions that the three pieces of `Actor.cpp` share are in `actor_accessors.hpp`, the math in `actor_movement_math.hpp`.
+  - Private accessors of the old classes can be free inline functions that take the actor; the code stays the same if their nesting stays the same. `actor.m_geometry ? MeshIn(*actor.m_geometry) : 0` and the direct
+    `actor.m_geometry->m_mesh` give a different order of `cmpwi` and `li r0,0`.
+  - Corrected: the names of the two tips of a platform were swapped (the tip around x uses the offset 228, the one around z the offset 172 with a minus); `IsMoving`, `Leave` and `Stop` of a path follower are `ResetSoon`, `Start` and `SetResetSoon`.
 
 ## Blockers
 

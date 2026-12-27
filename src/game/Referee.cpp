@@ -271,7 +271,7 @@ void CMiniGameReferee::Setup() {
         if (!HasOpponent(player))
             m_vexx = player;
         else
-            player->m_ignores |= 8;
+            player->m_onlyTouches |= 8;
         m_players[i] = player;
         m_activePlayers[i] = player;
         player->m_playerIndex = i;

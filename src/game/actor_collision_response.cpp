@@ -85,8 +85,8 @@ void CActor::Initialize() {
     ResetScale();
     m_kinds = 0;
     m_collidesWith = 0;
+    m_onlyTouches = 0;
     m_ignores = 0;
-    m_alsoIgnores = 0;
     unknown56 = 0;
     unknown60 = 0;
     m_settings = 0xFEA2845F;
@@ -154,7 +154,7 @@ void CActor::AddComplexCollisionGeometry() {
     if (m_geometry && ResourcesOf(*m_geometry)->m_collision) {
         const CCollisionPart::CPartInfo* proxy = m_typeInfo ? CollisionPartMeshProxyInfo__14CActorTypeInfoCFv(m_typeInfo) : 0;
         int isNeeded = 0;
-        if ((m_kinds || (m_collidesWith | m_ignores)) && (!m_collision.Get() || m_collision->m_parts.Count() == 0 || proxy))
+        if ((m_kinds || (m_collidesWith | m_onlyTouches)) && (!m_collision.Get() || m_collision->m_parts.Count() == 0 || proxy))
             isNeeded = 1;
         if (isNeeded) {
             if (!m_collision.Get())

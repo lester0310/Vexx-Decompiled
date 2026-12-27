@@ -83,8 +83,8 @@ static inline int IsSolid(const CActor& actor) {
     return HasPublic(actor, CActor::kCollides) && actor.m_isActive && actor.m_collision.IsSet();
 }
 static inline int CollidesWith(CActor& actor, CActor& other) {
-    return IsSolid(actor) && IsSolid(other) && IsKind(other, actor.m_collidesWith) && !IsKind(actor, other.m_ignores | other.m_alsoIgnores) &&
-           !IsKind(other, actor.m_ignores | actor.m_alsoIgnores) && (!HasPrivate(actor, 2) || actor.ShouldCollideWith(other)) &&
+    return IsSolid(actor) && IsSolid(other) && IsKind(other, actor.m_collidesWith) && !IsKind(actor, other.m_onlyTouches | other.m_ignores) &&
+           !IsKind(other, actor.m_onlyTouches | actor.m_ignores) && (!HasPrivate(actor, 2) || actor.ShouldCollideWith(other)) &&
            (!HasPrivate(other, 2) || other.ShouldCollideWith(actor));
 }
 // More than five times as heavy as the other

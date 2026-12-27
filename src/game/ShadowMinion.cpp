@@ -380,14 +380,14 @@ inline void CShadowMinion::ExitThrowMode() {}
 inline void CShadowMinion::EnableWeaponPlayerCollision() {
     int count = DrivenMachinePartCount();
     for (int i = 0; i < count; i++)
-        DrivenMachinePart(i)->m_alsoIgnores &= ~8;
+        DrivenMachinePart(i)->m_ignores &= ~8;
 }
 
 // 0x801DD3D8 (96 bytes)
 inline void CShadowMinion::DisableWeaponPlayerCollision() {
     int count = DrivenMachinePartCount();
     for (int i = 0; i < count; i++)
-        DrivenMachinePart(i)->m_alsoIgnores |= 8;
+        DrivenMachinePart(i)->m_ignores |= 8;
 }
 
 // 0x801DD438 (68 bytes)

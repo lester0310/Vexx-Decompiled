@@ -180,7 +180,7 @@ int CActor::HandleFailedStep(int tries, const CCollision& collision, vector3& mo
 static inline void CollectActors(const CActor& actor, CCollisionSubspace& space, float reach) {
     space.m_bounds.Set(PositionOf(actor), reach);
     const CLevel& level = *actor.m_level;
-    int mask = actor.m_collidesWith | actor.m_ignores;
+    int mask = actor.m_collidesWith | actor.m_onlyTouches;
     if (actor.m_settings & 32) mask |= 128;
     space.SetActors(level, mask);
 }
@@ -445,7 +445,7 @@ int CActor::Move(const vector3& move, CCollision& collision, CCollisionResponse&
         CBox box;
         Enclose__Q212Intersection4CBoxFRC6sphereRC7vector3(&box, m_position, step);
         const CLevel* level = m_level;
-        int mask = m_collidesWith | m_ignores;
+        int mask = m_collidesWith | m_onlyTouches;
         if (m_settings & 32) mask |= 128;
         ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, nearby, box, mask);
     }
@@ -614,7 +614,7 @@ int CActor::Turn(const quaternion* target, const radian3* angles, CCollisionSubs
                 if (!space) {
                     CBox box(&m_position.x);
                     const CLevel* level = m_level;
-                    int mask = m_collidesWith | m_ignores;
+                    int mask = m_collidesWith | m_onlyTouches;
                     if (m_settings & 32) mask |= 128;
                     ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, *actors, box, mask);
                 } else actors = &ActorsOf(*space);
@@ -1235,10 +1235,10 @@ int CActor::ParseProperty(CTextFileParser& file) {
         m_collidesWith = value;
     } else if (file.Get("Touches", &value)) {
         handled = 1;
-        m_ignores = value;
+        m_onlyTouches = value;
     } else if (file.Get("Ignores", &value)) {
         handled = 1;
-        m_alsoIgnores = value;
+        m_ignores = value;
     } else if (file.Get("Counters", &value)) {
         handled = 1;
         AddCounters(value);

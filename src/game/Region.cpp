@@ -178,7 +178,7 @@ inline void CRegion::Setup() {
     SetCollides(0);
     m_kinds = 128;
     m_collidesWith = 0;
-    m_ignores = 0;
+    m_onlyTouches = 0;
     SetCollides(0);
     if (m_appliesTo == 0) m_appliesTo = 1;
 }

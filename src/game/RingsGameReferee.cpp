@@ -266,7 +266,7 @@ void CRingsGameReferee::SpawnRing(CActor* from) {
         place.Set(0.0f, 0.0f, 0.0f);
         place.y = from->m_position.y + 0.25f;
         CActor* ring = from->SpawnActor(RING_PICKUP_ACTOR_NAME, m_pickup.m_text, &place, 0);
-        ring->m_alsoIgnores |= 8;
+        ring->m_ignores |= 8;
         x_sincos__FfRfRf(x_frand__Fff(0.0f, 6.2831855f), sine, cosine);
         float speed = x_frand__Fff(m_ringSpeed, m_ringSpeed + m_ringSpeedRange);
         thrown.x = sine * speed;
@@ -550,7 +550,7 @@ CSubtractRingPickup::~CSubtractRingPickup() {}
 void CSubtractRingPickup::HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response) {
     CActor::HandleCollisionToActor(other, collision, response);
     if (other.HasKind(2))
-        m_alsoIgnores &= ~8;
+        m_ignores &= ~8;
 }
 
 }

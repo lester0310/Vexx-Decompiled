@@ -153,7 +153,6 @@ int __ml__17safe_ptrCFv(Argument0___ml__17safe_ptrCFv* argument0) {
 extern "C" {
 // 0x802471E0 (52 bytes): __dt__20CPrecisePathFollowerFv
 extern void* __vt__13CPathFollower[];
-// Name INFERRED (not recovered): describes what the code does.
 void __dt__20CPrecisePathFollowerFv(Object52* self, int flags) {
     self->table = __vt__13CPathFollower;
     if (flags & 1)

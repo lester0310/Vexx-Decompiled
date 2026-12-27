@@ -151,6 +151,7 @@ public:
 
 // Only used in place here: the name keeps the compiler from writing a separate copy. The separate copy of the game is at 0x802471E0.
 #pragma interface "path_followers_helpers"
+// Name INFERRED (not recovered): describes what the code does.
 inline CPrecisePathFollower::~CPrecisePathFollower() {}
 #pragma interface
 

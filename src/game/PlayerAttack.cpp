@@ -191,9 +191,9 @@ static inline float HealthOf(const CActor* actor) { return actor->m_health.Get()
 static inline bool CanCollide(CActor* a, CActor* b) {
     bool result = false;
     if (IsSolid(a) && IsSolid(b)) {
-        if (!HasKind(b, a->m_alsoIgnores) &&
-            HasKind(b, a->m_collidesWith | a->m_ignores) &&
-            !HasKind(a, b->m_alsoIgnores) &&
+        if (!HasKind(b, a->m_ignores) &&
+            HasKind(b, a->m_collidesWith | a->m_onlyTouches) &&
+            !HasKind(a, b->m_ignores) &&
             (!IsFiltered(a) || a->ShouldCollideWith(*b)) &&
             (!IsFiltered(b) || b->ShouldCollideWith(*a)))
             result = true;

@@ -3608,7 +3608,7 @@ void CPlayerObject::PoleClimbSetup(CActor& actor) {
 void CPlayerObject::PoleClimbOnAdvance(CActor& actor, float time) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     CActor* p = self->m_pole;
-    if (((p->m_collidesWith | p->m_ignores) & 0x400) == 0) {
+    if (((p->m_collidesWith | p->m_onlyTouches) & 0x400) == 0) {
         vector3* last = (vector3*)(reinterpret_cast<char*>(self) + 0x3880);
         vector3* pp = &p->m_position;
         float px = pp->x;
@@ -5409,7 +5409,7 @@ static inline void RestartTouches(CPlayerObject* player) {
 static inline bool Collides(CActor* actor, CActor* other) {
     bool result = false;
     if (CanCollide(actor) && CanCollide(other) && HasCategory(other, actor->m_collidesWith) &&
-        !HasCategory(actor, other->m_ignores | other->m_alsoIgnores) && !HasCategory(other, actor->m_ignores | actor->m_alsoIgnores) &&
+        !HasCategory(actor, other->m_onlyTouches | other->m_ignores) && !HasCategory(other, actor->m_onlyTouches | actor->m_ignores) &&
         (!IsFiltered(actor) || actor->ShouldCollideWith(*other)) && (!IsFiltered(other) || other->ShouldCollideWith(*actor))) {
         result = true;
     }
@@ -7275,7 +7275,7 @@ int CPlayerObject::FeelAboutForWallGrabSuitability(const CCollision& collision) 
     }
     return 1;
 }
-static inline bool HasIgnoreMask(const CActor* actor, unsigned int m) { return (m & (actor->m_ignores | actor->m_alsoIgnores)) != 0; }
+static inline bool HasIgnoreMask(const CActor* actor, unsigned int m) { return (m & (actor->m_onlyTouches | actor->m_ignores)) != 0; }
 static inline bool CanInteract(CActor* self, CActor* other) {
     return IsCollidable(other)
         && IsCollidable(self)
@@ -7344,7 +7344,7 @@ static inline bool FindWall(const CPlayerObject* self, CCollision& collision, ve
     }
     return found;
 }
-static inline bool IsIgnoredBy(const CActor* actor, const CActor* other) { return HasCategory(actor, other->m_ignores | other->m_alsoIgnores); }
+static inline bool IsIgnoredBy(const CActor* actor, const CActor* other) { return HasCategory(actor, other->m_onlyTouches | other->m_ignores); }
 static inline bool CanCollide(const CActor* a, const CActor* b) {
     return IsCollidable(a) && IsCollidable(b) && CollidesWith(b, a) && !IsIgnoredBy(a, b) && !IsIgnoredBy(b, a) &&
            (!HasPrivateSetting(a, 2) || a->ShouldCollideWith(*b)) && (!HasPrivateSetting(b, 2) || b->ShouldCollideWith(*a));
@@ -9565,7 +9565,7 @@ int CPlayerObject::GetRandomIdleTwitchAnimMode() {
 }
 static inline float BottomOffset() { return Abs(vPLAYER_COLL_SPHERE_FEET_POS.y) + fPLAYER_COLL_SPHERE_FEET_RADIUS; }
 static inline bool MayTouch(const CActor* a, const CActor* b) {
-    return IsCollidable(a) && IsCollidable(b) && (HasCategory(a, b->m_ignores) || HasCategory(b, a->m_ignores)) && !HasCategory(a, b->m_alsoIgnores) && !HasCategory(b, a->m_alsoIgnores);
+    return IsCollidable(a) && IsCollidable(b) && (HasCategory(a, b->m_onlyTouches) || HasCategory(b, a->m_onlyTouches)) && !HasCategory(a, b->m_ignores) && !HasCategory(b, a->m_ignores);
 }
 
 // 0x80183BD8 (516 bytes)

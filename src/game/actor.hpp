@@ -616,9 +616,9 @@ public:
     int m_animationLoops;                // 528: AnimationLoopNumber
     OwnedPtr<CActorChannelConnections> m_connections;  // 532
     OwnedPtr<CTimeEvents> m_timeEvents;  // 536
-    unsigned int m_collidesWith;         // 540: the kinds of other actors
-    unsigned int m_ignores;              // 544
-    unsigned int m_alsoIgnores;          // 548
+    unsigned int m_collidesWith;         // 540: the kinds of other actors; property "Collides"
+    unsigned int m_onlyTouches;          // 544: property "Touches"; gets events from these kinds, but is not stopped
+    unsigned int m_ignores;              // 548: property "Ignores"
     CActorJoystickInfo* m_joystick;      // 552
     const void* m_collisionPlace;        // 556: SetCollisionGridPlacement
     const void* m_renderPlace;           // 560: SetRenderGridPlacement

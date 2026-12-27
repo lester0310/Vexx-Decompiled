@@ -296,15 +296,15 @@ void CGhost::DetectAndTargetPlayer() {}
 
 // 0x801E29B8 (28 bytes)
 void CGhost::TurnOnCollisionWithPlayer() {
-    m_alsoIgnores &= ~8;
-    m_ignores |= 10;
+    m_ignores &= ~8;
+    m_onlyTouches |= 10;
 }
 
 // 0x801E29D4 (32 bytes)
 void CGhost::TurnOffCollisionWithPlayer(float) {
-    m_ignores &= ~8;
-    m_ignores &= ~2;
-    m_alsoIgnores |= 8;
+    m_onlyTouches &= ~8;
+    m_onlyTouches &= ~2;
+    m_ignores |= 8;
 }
 
 // 0x801E29F4 (68 bytes)
@@ -317,7 +317,7 @@ void CGhost::AdvanceAlertMode(float) {
     const float visible = 0.15f;
     m_turnTarget.Set(Player(this));
     m_moveTarget.Set(0);
-    if (Alpha() > visible && (m_alsoIgnores & 8))
+    if (Alpha() > visible && (m_ignores & 8))
         TurnOnCollisionWithPlayer();
     if (m_animationHasEnded)
         DoAttack();

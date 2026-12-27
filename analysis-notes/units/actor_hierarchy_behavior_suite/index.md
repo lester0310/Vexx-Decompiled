@@ -125,3 +125,9 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
     4. `li r27,0` seven instructions later than ours (`again = 0` before the loop).
     A pointer test at the start (the form of `MoveWithoutStepping`) in place of the loop: 18.
 - 2026-12-26: the project owner approved the two values of `MoveWithoutStepping`, the loops of `Scale` and `Move` and the three unread constants (`AGENTS.md`). 24/25.
+- 2026-12-26 (join of `Actor.cpp`, step 1): on the shared classes of `CActor`, the same result as before: 24 of 25 exact, `MoveWithStepping` 3484 of 3476 bytes. `_parts.hpp` is gone, `_types.hpp` went from 999 to 219 lines.
+  - `CPrecisePathFollower` has two bases, `CPathFollower` and `CGameClassAllocator`: the copy in `ParseProperty` copies the empty base at 56 as one byte. The unused member at 56 is gone. Its destructor is inline (`ParseProperty` expands it; the separate copy is at 0x802471E0).
+  - `CGroundInfo` has the base `CGameClassAllocator` (`UseGroundInfo` calls its `operator new`).
+  - `CCollisionResponse` needs a constructor of its own without arguments. With the default argument `tries = 4`, the 4 gets a register of its own and the stores of `Move`, `Turn` and `Scale` change order.
+  - The first statement of `MoveWithoutStepping` must read the member of `space` directly. Through the accessor, 143 of 439 agree.
+  - `CActor` 544 and 548 were called `m_ignores` and `m_alsoIgnores`. `ParseProperty` gives them the properties "Touches" and "Ignores", so they are `m_onlyTouches` and `m_ignores` now, in all files.
