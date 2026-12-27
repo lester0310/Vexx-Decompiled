@@ -32,6 +32,10 @@ Hand-written text after the block.
 
 
 class ReadmeProgressTests(unittest.TestCase):
+    def test_unfinished_is_never_100_percent(self):
+        out = update_readme(SAMPLE, dict(STATS, fn_matched=9999, fn_total=10000))
+        self.assertIn("| Functions | 9,999 | 10,000 | 99.9% |", out)
+
     def test_rewrites_badges_and_block_only(self):
         out = update_readme(SAMPLE, STATS)
         self.assertIn("badge/main.dol-SHA--1%20OK-2ea44f", out)

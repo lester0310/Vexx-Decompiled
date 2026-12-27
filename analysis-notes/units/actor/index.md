@@ -1,10 +1,9 @@
 # Actor
 
 - **Source:** `src/game/Actor.cpp`, the original file name from the PS2 build. Classes in `src/game/actor.hpp` and `src/game/actor_components.hpp`.
-- **Range:** 0x800CAB80-0x800D6FF0, 305 functions; `.rodata` 0x80267A70-0x80267C6C, `.bss` 0x80309F78-0x8030A048. The constants from 0x80267C6C to 0x80267CC8 are in `actor_constants.cpp` (data only)
-- **Status:** Matching, 305/305, without an exception
-- **The rest of the original file:** `actor_collision_response` (0x800BA1C4) and `actor_hierarchy_behavior_suite` (0x800C2300) come before it. The second has four unfinished functions (`MoveWithStepping`, `MoveWithoutStepping`, `Move`,
-  `Scale`), so both stay units of their own until those match
+- **Range:** 0x800BA1C4-0x800D6FF0, 370 functions, with its `.rodata`, `.data` and `.bss`. The constants from 0x80267C6C to 0x80267CC8 are in `actor_constants.cpp` (data only)
+- **Status:** Matching, 370/370, with the exceptions of `AGENTS.md` for `Update`, `Scale`, `Move`, `MoveWithoutStepping` and `MoveWithStepping`
+- **Joined last:** `actor_collision_response` (0x800BA1C4) and `actor_hierarchy_behavior_suite` (0x800C23E4), on 2026-12-26
 - **Older notes:** the folders of the old units, such as [`actor_grid_and_links`](../actor_grid_and_links/index.md)
 
 ## Attempts

@@ -25,7 +25,9 @@ GREEN, AMBER, RED = "2ea44f", "d29922", "cf222e"
 
 
 def pct(part, whole):
-    return 100.0 * part / whole if whole else 0.0
+    """Percent; an unfinished figure is never rounded up to 100.0."""
+    value = 100.0 * part / whole if whole else 0.0
+    return min(value, 99.9) if part < whole else value
 
 
 def shield(text):
