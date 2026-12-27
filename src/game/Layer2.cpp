@@ -1170,3 +1170,6 @@ extern const float lbl_80272894 = 0.0f;
 extern const float lbl_80272898 = 0.5f;
 extern const float lbl_8027289C = 0.0f;
 }
+
+// INFERRED: nothing reads it; retail leaves room for it here
+int lbl_8030B3E4[7];

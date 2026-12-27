@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - C runtime: the kinds of the characters (newlib's ctype_.c)
-// Owns .rodata 0x80258EE0-0x80258FE4. The file name is INFERRED from newlib.
+// Owns .rodata 0x80258EE0-0x80259008. The file name is INFERRED from newlib.
 #define _U 1     // capital letter
 #define _L 2     // small letter
 #define _N 4     // digit
@@ -29,3 +29,9 @@ const char _ctype_[1 + 256] = {
     _L, _L, _L, _L, _L, _L, _L, _L,
     _L, _L, _L, _P, _P, _P, _P, _C,
 };
+
+// INFERRED: nothing reads these. They stand between this file and libgcc; the two numbers (2 to the power of -32 and 31) fit conversions of libgcc that the original
+// linker removed.
+const int lbl_80258FE8[4] __attribute__((aligned(8))) = {0, 0, 0, 0};
+const double lbl_80258FF8 = 2.3283064365386962890625e-10;
+const double lbl_80259000 = 2147483648.0;

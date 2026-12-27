@@ -3,6 +3,9 @@
 // Range: 0x80044D24 - 0x80045EFC.
 #include "game/settings_and_files_types.hpp"
 
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_802A4A28[2] __attribute__((aligned(8))) = {0, 0};
+
 #pragma interface
 CTreeFileManager* s_Instance;      // the only manager
 
@@ -358,3 +361,6 @@ unsigned int CLookAheadBuffer::CopyImpression(unsigned int from, unsigned int co
 extern "C" {
 extern const char lbl_80259C34[] = "Big File! Bytes: %d    Read Calls: %d    Big Files: %d   Buffer Loads: %d\n";
 }
+
+// INFERRED: nothing reads it; retail leaves room for it here
+int lbl_80303A00;

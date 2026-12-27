@@ -62,3 +62,6 @@ eh_context* eh_context_static(void) {
     }
     return &eh;
 }
+
+// INFERRED: nothing reads it; retail leaves room for it here
+int lbl_803206D8[2] SMALL_BSS;

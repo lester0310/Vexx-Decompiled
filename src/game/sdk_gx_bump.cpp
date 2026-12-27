@@ -3,6 +3,7 @@
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
 #include "game/platform_gx_types.hpp"
+#include "game/sdk_leftover_data.hpp"
 
 extern "C" {
 
@@ -200,3 +201,8 @@ void __GXFlushTextureState() {
     gx->bpSent = 0;
 }
 }
+
+// INFERRED: nothing reads these. The original linker removed the functions that used them, but not the data.
+SDK_CONSTANT float lbl_80320964 = 0.0009765625f;
+SDK_CONSTANT float lbl_80320968 = 0.0f;
+SDK_CONSTANT double lbl_80320970 = 4503599627370496.0;             // the bias of an unsigned integer

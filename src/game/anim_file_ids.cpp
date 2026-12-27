@@ -14,3 +14,7 @@ extern const char g_kStreamId__4Anim[] = "STRM";
 extern const char g_kBlockByteIndex__4Anim[] = "BKBY";
 extern const char g_kDofId__4Anim[] = "DOF";
 }
+
+// INFERRED: nothing reads these. The original linker removed the functions that used them, but not the data.
+extern const float lbl_8026AAA0 = 2.0f;
+extern const int lbl_8026AAA4 = 3;

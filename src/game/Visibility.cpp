@@ -4,6 +4,9 @@ extern const char lbl_80262838[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80262864[] = "OS HALTED in DebugHalt()\n";
 }
 
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_802A4B38 __attribute__((aligned(8))) = 0;
+
 // CVisibility: retail 0x80083C48..0x8008417C.
 // INFERRED: the file name, from the class.
 extern "C" void* x_memset__FPvii(void*, int, int);

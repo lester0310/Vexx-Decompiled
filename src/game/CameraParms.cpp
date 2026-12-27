@@ -5,6 +5,10 @@
 #include "game/actor_motion_math.hpp"
 #include "game/cosine_interpolation.hpp"
 
+// INFERRED: nothing reads these. They are the constants of the parameters of the follow camera once more (follow_camera_parameters.cpp), perhaps of a separate copy
+// of their constructor that the original linker removed.
+extern const float lbl_8026D6F4[11] = {3.2f, 4.0f, 6.0f, 0.5f, 0.003f, 0.0f, 2.0f, 0.05f, -2.0f, -3.0f, 0.8f};
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_8026D720[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

@@ -4,6 +4,7 @@
 
 #include "game/platform_gx_types.hpp"
 #include "game/sdk_math.hpp"
+#include "game/sdk_leftover_data.hpp"
 
 extern "C" {
 u32 lbl_802A1E38[8] = {0, 1, 2, 3, 4, 4, 4, 5}; // pixel format numbers of the chip
@@ -215,3 +216,13 @@ void GXSetFieldMode(u8 fields, u8 halfAspect) {
     __GXFlushTextureState();
 }
 }
+
+// INFERRED: nothing reads these. The original linker removed the functions that used them, but not the data.
+SDK_CONSTANT double lbl_803209C8 = 0.0;
+SDK_CONSTANT float lbl_803209D0 = 1.0f;
+SDK_CONSTANT double lbl_803209D8 = 3.0;
+SDK_CONSTANT float lbl_803209E0 = 256.0f;
+SDK_CONSTANT double lbl_803209E8 = 4503599627370496.0;             // the bias of an unsigned integer
+SDK_CONSTANT float lbl_803209F0 = 0.0f;
+SDK_CONSTANT float lbl_803209F4 = 1.0f;
+SDK_CONSTANT float lbl_803209F8 = 0.5f;  // GXSetViewportJitter in sdk_gx_transform reads this one

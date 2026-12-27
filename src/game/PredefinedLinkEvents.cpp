@@ -4,6 +4,9 @@
 #pragma implementation "predefined_link_events.hpp"
 #include "game/predefined_link_events_parts.hpp"
 
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_802A4AB8[2] __attribute__((aligned(8))) = {0x00FFFFFF, 0};
+
 extern "C" {
 // Strings of the shared headers
 extern const char lbl_8025D470[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

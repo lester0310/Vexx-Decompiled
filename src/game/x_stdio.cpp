@@ -356,3 +356,6 @@ inline void x_SetPrintHandlers(PrintFunc print, PrintAtFunc printAt) {
     if (!printAt)
         _STDIO_PrintAt = DUMMY_PrintAt;
 }
+
+// INFERRED: nothing reads it; retail leaves room for it here
+int lbl_8030B31C[5];

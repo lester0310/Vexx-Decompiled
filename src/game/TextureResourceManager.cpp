@@ -29,6 +29,9 @@ struct x_bitmap {
 enum { kInPak = 256 };       // x_bitmap::flags: the pixels belong to a PAK file
 
 #include "game/texture_resource_manager.hpp"
+
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_802A6290[2] __attribute__((aligned(8))) = {0, 0};
 template class TResourceManager<x_bitmap>;  // for its class table
 
 extern "C" {

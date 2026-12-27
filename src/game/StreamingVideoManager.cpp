@@ -3,6 +3,9 @@
 #pragma implementation "streaming_video_manager.hpp"
 #include "game/streaming_video_manager.hpp"
 
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_802A4B40[2] __attribute__((aligned(8))) = {0, 0};
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_802629C0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

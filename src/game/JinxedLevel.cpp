@@ -189,7 +189,12 @@ void Initialize__12CJinxedLevelFv(CJinxedLevel*);
 void Reset__12CJinxedLevelFv(CJinxedLevel*);
 extern MaterialManager* _g_pMaterialManager;
 extern int Time__13DebugSettings;  // the time of day chosen in the options
-int lbl_8031D00C;
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word.
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;  // 0x8031D008
 
 extern const ModeParticleLimits lbl_802739B0[5];
 extern const char AdministratorAtr__13ResourceNames[];  // "$\\Data\\Actors\\Devices\\AutoSpawnAdministrator\\AutoSpawnAdministrator.atr"
@@ -467,7 +472,7 @@ extern "C" {
 
 // The static initializers of this unit.
 void __sinit_JinxedLevel_cpp(int initialize, int priority) {
-    if (priority == 65535 && initialize) lbl_8031D00C = 0;
+    if (priority == 65535 && initialize) staticObject.m_value = 0;
 }
 }
 

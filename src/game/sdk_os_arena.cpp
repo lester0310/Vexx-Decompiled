@@ -18,3 +18,9 @@ void OSSetArenaHi(void* address) { __OSArenaHi = address; }
 // Name from the official library, identified by use; not in the PS2 symbols.
 void OSSetArenaLo(void* address) { __OSArenaLo = address; }
 }
+
+// INFERRED: nothing reads them; retail leaves room for them here
+int lbl_80320510;
+int lbl_80320514;
+int lbl_80320518;
+int lbl_8032051C;

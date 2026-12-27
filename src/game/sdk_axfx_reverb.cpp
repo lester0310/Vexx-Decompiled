@@ -4,6 +4,14 @@
 
 #include "game/platform_dolphin_sdk_types.hpp"
 #include "game/sdk_math.hpp"
+#include "game/sdk_leftover_data.hpp"
+
+// INFERRED: nothing reads these. Retail has the 0.5 and 3.0 of sqrtf and sqrt (sdk_math.hpp) twice here, the second time perhaps of a file whose functions the original
+// linker removed.
+SDK_CONSTANT double lbl_80321438 = 0.5;
+SDK_CONSTANT double lbl_80321440 = 3.0;
+SDK_CONSTANT double lbl_80321448 = 0.5;
+SDK_CONSTANT double lbl_80321450 = 3.0;
 
 struct DelayLine {
     s32 inPoint;                        // 0

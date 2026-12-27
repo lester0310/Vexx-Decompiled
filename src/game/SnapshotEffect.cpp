@@ -113,3 +113,6 @@ void CSnapshotEffect::Snap() {
 // 0x80218D24, 0x80218D28
 void CSnapshotEffect::Begin() {}
 void CSnapshotEffect::Unknown13() {}
+
+// INFERRED: nothing reads it, and its purpose is unknown.
+int lbl_802A8110[32] __attribute__((aligned(8))) = {10000};

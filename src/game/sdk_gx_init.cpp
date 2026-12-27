@@ -398,3 +398,6 @@ volatile u16* __cpReg;
 volatile u16* __peReg;
 volatile u16* __memReg;
 }
+
+// INFERRED: nothing reads it; retail leaves room for it here
+int lbl_803029B0[4];

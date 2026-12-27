@@ -289,11 +289,11 @@ struct GameConfigLayout {
     char tail[76];
     void* vtable;
 };
-char* _g_Game = 0;
+int g_isQuitting __attribute__((aligned(8))) = 0;  // ends the main loop. INFERRED: the name, and that it belongs to this file (0x802A4A10)
+char* _g_Game __attribute__((aligned(8))) = 0;
 extern void* _g_pMaterialManager;
 extern char* lbl_802A629C;
 extern char* lbl_802A62A0;
-extern int lbl_802A4A10;
 void __ct__4viewFv(void*);
 void SetZLimits__4viewff(void*, float, float);
 void SetViewport__4viewiiii(void*, int, int, int, int);
@@ -369,7 +369,7 @@ int QuagMain__FiPPc(int, char**) {
     x_GetHeapLimits__FPPvPPv(&first, &second);
     fn_800AD6B8(&lbl_803038D8, x_GetFirstFreeBlock__FPPvPiPi, x_GetNextFreeBlock__FPvPPvPiPi);
     fn_800AD6B4(&lbl_803038D8, 1, 0);
-    while (!lbl_802A4A10) {
+    while (!g_isQuitting) {
         Update__13CInputManagerFv();
         Update__7CSystemFv();
         DoUpdate__5CGameFv(_g_Game);

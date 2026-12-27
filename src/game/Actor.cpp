@@ -5804,3 +5804,6 @@ const float s_constants[] = {
     0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 9.999999e27f, 0.0f, 1.0f, 0.01f,
     0.01f, 0.01f, 0.0f, -1.0f, 1e30f, 0.0f, 1e30f,
 };
+
+// INFERRED: nothing reads it; retail leaves room for it here
+int lbl_8030A048[3];
