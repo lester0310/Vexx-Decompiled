@@ -29,7 +29,9 @@ public:
     OwnedPtr() : m_object(0) {}
     ~OwnedPtr() { delete m_object; }
     int IsSet() const { return m_object ? 1 : 0; }
-    int IsNull() const { return m_object == 0; }
+    bool IsNull() const { return m_object == 0; }
+    // The negation of IsNull as its own function: the compiler keeps two more instructions for it until the loop pass.
+    bool IsValid() const { return !IsNull(); }
     T* Get() const { return m_object; }
     T* operator->() const { return m_object; }
     T& operator*() const { return *m_object; }

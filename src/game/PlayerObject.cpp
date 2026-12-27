@@ -5606,7 +5606,7 @@ void CPlayerObject::HandleJoystickMovementAxes(float, float) {
     dir->z = sc_c * oldZ - sc_s * oldX;
 }
 static inline int CurrentModeOf(const CActor* actor) { return actor->m_mode.IsNull() ? 0 : actor->m_mode->m_current; }
-static inline float TimeOfMode(const CActor* actor) { return actor->m_mode.IsNull() ? 0.0f : actor->m_mode->m_time; }
+static inline float TimeOfMode(const CActor* actor) { return !actor->m_mode.IsNull() ? actor->m_mode->m_time : 0.0f; }
 extern "C" int CanGroundBlast__13CPlayerObjectCFv(CPlayerObject* self);
 static inline bool CanDo(const CPlayerObject* self, int action) {
     bool result = true;
