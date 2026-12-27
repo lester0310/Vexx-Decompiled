@@ -9,6 +9,8 @@ levers: [shared-camera-variable]
 
 # shimmer_effect_draw
 
+Joined into [ShimmerEffectPS2](../shimmereffectps2/index.md) on 2026-12-26; new attempts go there.
+
 ## Summary
 
 Drawing of the shimmer effect, two almost equal functions. Earlier attempts are in [enemies_minigame_ai_camera](../enemies_minigame_ai_camera/index.md).

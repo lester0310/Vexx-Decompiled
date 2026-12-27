@@ -1,7 +1,54 @@
-// Vexx (GJXP51) - Shimmer effect: drawing
-// Range: 0x801F3208 - 0x801F4284 (4220 bytes, 2 functions)
-// Built with -mps-float.
-#include "game/shimmer_effect_class.hpp"
+// Vexx (GJXP51) - CShimmerEffectPS2: the heat haze of the console. The particles move the picture through an indirect texture.
+// Range: 0x801F3208 - 0x801F43F8 (4592 bytes, 6 functions). The file name is from the PS2 build; the GameCube file may have had another ending.
+// Built with -mps-float. Owns .rodata 0x80287EA8-0x80287FB8, so the constants must stay literals.
+#include "game/minigame_decls.hpp"
+typedef ScreenCamera EffectCamera;
+typedef CameraVector EffectCameras;
+typedef EffectUser EffectFilter;
+typedef ScreenBitmap EffectBitmap;
+#include "game/fullscreen_effect_classes.hpp"
+
+class CShimmerEffect : public CPostProcessing::CEffect {
+public:
+    CShimmerEffect(ScreenLevel* level, EffectBitmap* bitmap);
+    virtual ~CShimmerEffect();
+    virtual void PreRender();                    // 2
+    virtual void PostRender() = 0;               // 3
+    virtual void PostRenderAfterOverlays() = 0;  // 4
+    static CShimmerEffect* Alloc(ScreenLevel* level, EffectBitmap* bitmap);
+
+    // Name INFERRED (not recovered): the level that the effect belongs to, or the one that is drawn now.
+    ScreenLevel* Onto() {
+        if (m_level)
+            return m_level;
+        return screenEffects->level;
+    }
+
+    int m_ownsBitmap;            // 36
+    EffectBitmap* m_bitmap;      // 40
+    ScreenLevel* m_level;        // 44
+    int unknown48;
+    ParticleLayer* m_particles;  // 52
+};
+class CShimmerEffectPS2 : public CShimmerEffect {
+public:
+    CShimmerEffectPS2(ScreenLevel* level, EffectBitmap* bitmap);
+    virtual ~CShimmerEffectPS2();
+    virtual void PreRender();
+    virtual void PostRender();
+    virtual void PostRenderAfterOverlays();
+};
+
+extern "C" {
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80287EA8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80287ED4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80287EF0[] = "Filename not saved in release builds.";
+
+// The texts of the constructor and the destructor. They stand here because both were probably inline functions of the class.
+extern const char lbl_80287F18[] = "Post: Shimmer created\n";
+extern const char lbl_80287F30[] = "Post: Shimmer destroyed\n";
+}
 
 // 0x801F3208 (2120 bytes)
 void CShimmerEffectPS2::PostRender() {
@@ -218,4 +265,32 @@ void CShimmerEffectPS2::PostRenderAfterOverlays() {
         GXSetNumIndStages(0);
     }
     GXSetBlendMode(1, 4, 5, 0);
+}
+
+// String of the inline functions that wait for a resource, not used in this build
+extern const char lbl_80287F8C[] = "Blocking on an async load for CRC=%x.\n";
+
+// 0x801F4284 (64 bytes)
+CShimmerEffect* CShimmerEffect::Alloc(ScreenLevel* level, EffectBitmap* bitmap) { return new CShimmerEffectPS2(level, bitmap); }
+
+// 0x801F42C4 (128 bytes)
+CShimmerEffectPS2::CShimmerEffectPS2(ScreenLevel* level, EffectBitmap* bitmap) : CShimmerEffect(level, bitmap) {
+    x_printf__FPCce(lbl_80287F18);
+    FrameStore_AddUser__FPv(ScreenCopies::Get());
+    FrameStore_AddAuxUser__FPv(ScreenCopies::Get());
+}
+
+// 0x801F4344 (136 bytes)
+CShimmerEffectPS2::~CShimmerEffectPS2() {
+    FrameStore_Release__FPv(ScreenCopies::Get());
+    FrameStore_ReleaseAux__FPv(ScreenCopies::Get());
+    x_printf__FPCce(lbl_80287F30);
+}
+
+// 0x801F43CC (44 bytes)
+void CShimmerEffectPS2::PreRender() {
+    CShimmerEffect::PreRender();
+    // INFERRED: nothing reads this. Retail keeps the object after the call, so something here used it and was compiled away.
+    // The two drawing functions make the same choice (Onto).
+    ScreenLevel* level = m_level ? m_level : screenEffects->level;
 }

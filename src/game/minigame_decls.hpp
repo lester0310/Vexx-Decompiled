@@ -158,11 +158,4 @@ void Snap__18CSnapshotEffectPS2Fv(SnapshotEffect* self);
 }
 
 
-
-extern "C" {
-// The messages come before the constants of the drawing functions in the original file, but these units come after them. So no unit owns them here.
-extern const char lbl_80287F18[];       // "Post: Shimmer created\n"
-extern const char lbl_80287F30[];       // "Post: Shimmer destroyed\n"
-}
-
 #endif

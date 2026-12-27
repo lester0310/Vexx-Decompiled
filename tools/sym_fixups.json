@@ -25921,22 +25921,10 @@
    "MascotInventory_table.o"
   ]
  ],
- "shimmer_effect.o": [
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
+ "ShimmerEffectPS2.o": [
   [
    "Alloc__14CShimmerEffectP11ScreenLevelP12ScreenBitmap",
    "Alloc__14CShimmerEffectFP6CLevelP8x_bitmap"
-  ],
-  [
-   "__14CShimmerEffectP11ScreenLevelP12ScreenBitmap",
-   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
-  ],
-  [
-   "__17CShimmerEffectPS2P11ScreenLevelP12ScreenBitmap",
-   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
   ],
   [
    "PostRenderAfterOverlays__17CShimmerEffectPS2",
@@ -25945,6 +25933,10 @@
   [
    "PostRender__17CShimmerEffectPS2",
    "PostRender__17CShimmerEffectPS2Fv"
+  ],
+  [
+   "PreRender__14CShimmerEffect",
+   "PreRender__14CShimmerEffectFv"
   ],
   [
    "PreRender__17CShimmerEffectPS2",
@@ -25963,20 +25955,30 @@
    "__dt__17CShimmerEffectPS2Fv"
   ],
   [
+   "_._4view",
+   "__dt__4viewFv"
+  ],
+  [
+   "__14CShimmerEffectP11ScreenLevelP12ScreenBitmap",
+   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
+  ],
+  [
+   "__17CShimmerEffectPS2P11ScreenLevelP12ScreenBitmap",
+   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
    "_vt.17CShimmerEffectPS2",
    "__vt__17CShimmerEffectPS2",
    "unit_vtable",
-   "shimmer_effect_table.o"
-  ]
- ],
- "shimmer_effect_draw.o": [
-  [
-   "PostRenderAfterOverlays__17CShimmerEffectPS2",
-   "PostRenderAfterOverlays__17CShimmerEffectPS2Fv"
-  ],
-  [
-   "PostRender__17CShimmerEffectPS2",
-   "PostRender__17CShimmerEffectPS2Fv"
+   "ShimmerEffectPS2_table.o"
   ],
   [
    "sym_CMaterialManager_DeferredPreRender",
@@ -25989,14 +25991,6 @@
   [
    "sym_CParticleSystem_Render",
    "CParticleSystem::Render"
-  ],
-  [
-   "_._4view",
-   "__dt__4viewFv"
-  ],
-  [
-   "__4view",
-   "__ct__4viewFv"
   ]
  ],
  "game_controllers_front.o": [
@@ -101024,16 +101018,6 @@
   [
    "pop_back__Q25x_std56vector_P10CTextGroup_Q25x_std24allocator_P10CTextGroup__Fv",
    "pop_back__Q25x_std56vector<P10CTextGroup,Q25x_std24allocator<P10CTextGroup>>Fv"
-  ]
- ],
- "snapshot_filter_reset.o": [
-  [
-   "PreRender__14CShimmerEffect",
-   "PreRender__14CShimmerEffectFv"
-  ],
-  [
-   "PreRender__17CShimmerEffectPS2",
-   "PreRender__17CShimmerEffectPS2Fv"
   ]
  ],
  "StarField.o": [
