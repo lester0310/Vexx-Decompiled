@@ -110,6 +110,9 @@ void PostRender__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
 void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
     if (!self->IsActive())
         return;
+    // INFERRED: a variable that nothing reads, set here and at the end. Retail copies the zero of the last two warp values into a register of its
+    // own (fmr f13,f31), a trace of a variable that was set to zero twice. The name and the places are guesses; a port can drop it.
+    float zero;
     ScreenBitmap* target = getRenderTarget();
     ScreenCamera* camera = screenEffects->camera;
     ScreenLevel* level = currentLevel(self);
@@ -150,6 +153,13 @@ void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
                         renderDeferred(_g_pMaterialManager);
                     Matrix4 matrix;
                     getViewMatrix(camera, matrix);
+                    // INFERRED: a value that nothing reads. Retail shows that a choice by the state stood here and left no instructions (the PS2 game
+                    // moves the warp here when the state is 1). The name and the values are guesses; a port can drop it.
+                    float speed;
+                    if (self->state == 1)
+                        speed = 1.0f;
+                    else
+                        speed = 2.0f;
                     screenEffects->SetWarpCount(2);
                     screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
                     screenEffects->SetWarp(1, u1 - u0, v1 - v0, u0, v0);
@@ -166,8 +176,15 @@ void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
                 renderDeferred(_g_pMaterialManager);
             Matrix4 matrix;
             getViewMatrix(camera, matrix);
+            // INFERRED: as in the loop above.
+            float speed;
+            if (self->state == 1)
+                speed = 1.0f;
+            else
+                speed = 2.0f;
             screenEffects->SetWarpCount(2);
             screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
+            zero = 0.0f;
             screenEffects->SetWarp(1, 1.0f, 1.0f, 0.0f, 0.0f);
             renderParticles(self->particles, matrix, 2);
             screenEffects->warps = 0;
@@ -196,6 +213,7 @@ void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
             { 0.0f, amount * half, 0.0f },
         };
         GXSetIndTexMtx(1, warp, 1);
+        zero = 0.0f;
         DRAW_ClearScreen__Fiiiffiiiiii(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
         GXSetTevDirect(0);
         GXSetNumIndStages(0);
