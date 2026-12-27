@@ -25927,15 +25927,15 @@
    "__nw__FUi"
   ],
   [
-   "Alloc__14CShimmerEffectP6CLevelP12ScreenBitmap",
+   "Alloc__14CShimmerEffectP11ScreenLevelP12ScreenBitmap",
    "Alloc__14CShimmerEffectFP6CLevelP8x_bitmap"
   ],
   [
-   "__14CShimmerEffectP6CLevelP12ScreenBitmap",
+   "__14CShimmerEffectP11ScreenLevelP12ScreenBitmap",
    "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
   ],
   [
-   "__17CShimmerEffectPS2P6CLevelP12ScreenBitmap",
+   "__17CShimmerEffectPS2P11ScreenLevelP12ScreenBitmap",
    "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
   ],
   [
@@ -25970,6 +25970,14 @@
   ]
  ],
  "shimmer_effect_draw.o": [
+  [
+   "PostRenderAfterOverlays__17CShimmerEffectPS2",
+   "PostRenderAfterOverlays__17CShimmerEffectPS2Fv"
+  ],
+  [
+   "PostRender__17CShimmerEffectPS2",
+   "PostRender__17CShimmerEffectPS2Fv"
+  ],
   [
    "sym_CMaterialManager_DeferredPreRender",
    "CMaterialManager::DeferredPreRender"
@@ -101018,7 +101026,16 @@
    "pop_back__Q25x_std56vector<P10CTextGroup,Q25x_std24allocator<P10CTextGroup>>Fv"
   ]
  ],
- "snapshot_filter_reset.o": [],
+ "snapshot_filter_reset.o": [
+  [
+   "PreRender__14CShimmerEffect",
+   "PreRender__14CShimmerEffectFv"
+  ],
+  [
+   "PreRender__17CShimmerEffectPS2",
+   "PreRender__17CShimmerEffectPS2Fv"
+  ]
+ ],
  "StarField.o": [
   [
    "ArrivalNode__C6CActor",

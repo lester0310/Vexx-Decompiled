@@ -1,14 +1,12 @@
-// Vexx (GJXP51) - Snapshot effect: first function
+// Vexx (GJXP51) - CShimmerEffectPS2::PreRender
 // Range: 0x801F43CC - 0x801F43F8 (44 bytes, 1 function)
 // Built with -mps-float.
-#include "game/minigame_decls.hpp"
+#include "game/shimmer_effect_class.hpp"
 
-extern "C" {
 // 0x801F43CC (44 bytes)
-void PreRender__17CShimmerEffectPS2Fv(SnapshotEffect* self) {
-    PreRender__14CShimmerEffectFv(self);
-    // INFERRED: nothing reads this. Retail keeps self after the call, so something here used it and was compiled away. Snap__18CSnapshotEffectPS2Fv makes the
-    // same choice (Onto).
-    ScreenLevel* level = self->level ? self->level : screenEffects->level;
-}
+void CShimmerEffectPS2::PreRender() {
+    CShimmerEffect::PreRender();
+    // INFERRED: nothing reads this. Retail keeps the object after the call, so something here used it and was compiled away.
+    // The two drawing functions make the same choice (Onto).
+    ScreenLevel* level = m_level ? m_level : screenEffects->level;
 }
