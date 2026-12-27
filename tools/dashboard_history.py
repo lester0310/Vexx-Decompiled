@@ -3,6 +3,9 @@
 Every run of generate_dashboard.py adds one snapshot, so the tab grows by itself.
 """
 
+from data_progress import KEPT_OUT
+
+KEPT_OUT_BYTES = sum(size for _, size, _ in KEPT_OUT)
 
 # Original files that are one source file here: (time in UTC, files, all). New snapshots store the figure themselves;
 # these rows are for the older ones and come from the versions of tools/names/source_files.tsv in git.
@@ -31,6 +34,14 @@ def files_at(entry):
     return next(([done, total] for start, done, total in reversed(FILES_BEFORE) if start <= time), None)
 
 
+def data_at(entry):
+    """[bytes from the source, all] of a snapshot. Until 2026-12-27 the total held the content that stays out on purpose; take it off there too."""
+    if not entry.get("data") or "data_kept_out" in entry:
+        return entry.get("data")
+    done, total = entry["data"]
+    return [done, total - KEPT_OUT_BYTES]
+
+
 def compact(history):
     """Small rows for the page: time, units, code bytes, functions, named functions, data, original files, areas.
 
@@ -50,7 +61,7 @@ def compact(history):
                      "b": [entry["matched_bytes"], entry["total_bytes"]],
                      "f": [entry.get("functions_matched"), entry.get("functions_total")],
                      "n": [entry["functions_named"], entry["functions_nameable"]] if entry.get("functions_nameable") else None,
-                     "d": entry.get("data"),
+                     "d": data_at(entry),
                      "o": files_at(entry),
                      "s": spans})
     rows.sort(key=lambda row: row["t"])

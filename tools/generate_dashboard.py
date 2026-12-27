@@ -474,9 +474,10 @@ def data_overview(data):
     kept = "; ".join("{} ({:,} bytes)".format(what, size) for _, size, what in data_progress.KEPT_OUT)
     return ('<div class="naming-data"><h3>Data inside the program</h3>'
             '<p class="data-figure"><strong>{pct:.1f}%</strong> <span><b>{done:,}</b> of {total:,} KB of data are defined in the source. '
-            'The build takes the rest from the owner’s copy of the game. Levels, sounds and other files of the disc are not counted.</span></p>'
+            'The build takes the rest from the owner’s copy of the game.</span></p>'
             '<ul class="naming-areas data-kinds">{rows}</ul>'
-            '<p class="naming-also">About {kept_kb:,} KB of the rest stay out of the source on purpose: {kept}.</p></div>').format(
+            '<p class="naming-also"><b>Not in this total:</b> {kept_kb:,} KB of finished content that stays in the owner’s copy on purpose: {kept}. '
+            'Levels, sounds and other files of the disc are not counted either.</p></div>').format(
                 pct=percent(data["done"], data["total"]), done=round(data["done"] / 1000), total=round(data["total"] / 1000),
                 rows=rows, kept_kb=round(data["kept_out"] / 1000), kept=esc(kept))
 
@@ -883,6 +884,7 @@ def main():
         "functions_nameable": naming["total"],
         "names": naming["counts"],
         "data": [data["done"], data["total"]],
+        "data_kept_out": data["kept_out"],  # not in the total above
         "files": [files["whole"], files["total"]],
         "dol": dol_text.split(" at generation time")[0],
         "spans": {str(span["number"]): [span["matched_bytes"], span["reported_bytes"]] for span in spans},
@@ -951,6 +953,7 @@ def main():
         "fn_matched": functions_matched, "fn_total": functions_total,
         "code_matched": game_matched, "code_total": game_total,
         "fn_named": naming["named"], "fn_nameable": naming["total"],
+        "data_done": data["done"], "data_total": data["total"], "data_kept_out": data["kept_out"],
         "dol_ok": dol_ok, "report_date": timestamp(REPORT).split(" ")[0],
         "dol_units": integer(totals, "total_units"),
         "dol_functions": integer(totals, "total_functions"),

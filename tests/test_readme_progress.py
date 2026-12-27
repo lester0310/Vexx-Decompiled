@@ -11,6 +11,7 @@ STATS = {
     "fn_matched": 3700, "fn_total": 10260,
     "code_matched": 600000, "code_total": 2366308,
     "fn_named": 2608, "fn_nameable": 10715,
+    "data_done": 700, "data_total": 1000, "data_kept_out": 88,
     "dol_ok": True, "report_date": "2026-12-22",
     "dol_units": 2115, "dol_functions": 10715, "dol_code": 2440192,
 }
@@ -35,6 +36,8 @@ class ReadmeProgressTests(unittest.TestCase):
         out = update_readme(SAMPLE, STATS)
         self.assertIn("badge/main.dol-SHA--1%20OK-2ea44f", out)
         self.assertIn("| Units configured `Matching` | 1,870 | 1,957 | 95.6% |", out)
+        self.assertIn("| Data bytes in the source (whole DOL) | 700 | 1,000 | 70.0% |", out)
+        self.assertIn("leaves out 88 bytes", out)
         self.assertIn("`build/GJXP51/report.json` (2026-12-22):", out)
         self.assertIn("badge/Functions%20with%20a%20name-2608%20%2F%2010715%20(24.3%25)-d29922", out)
         self.assertIn("2,608 of 10,715 functions of the whole DOL have a name", out)

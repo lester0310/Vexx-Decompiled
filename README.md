@@ -26,10 +26,10 @@
 </picture></a>
 
 > [!NOTE]
-> This repository contains **no game code, data or assets**. To build it you need your own,
-> legally obtained copy of **Vexx** for the Nintendo GameCube, European release (`GJXP51`).
-> The build extracts what it needs from that copy on your machine; nothing from the retail
-> disc is redistributed here.
+> This repository contains **no files from the game disc**: no levels, models, sound or fonts,
+> only source code, tools and notes. To build it you need your own, legally obtained copy of
+> **Vexx** for the Nintendo GameCube, European release (`GJXP51`). The build extracts what it needs
+> from that copy on your machine.
 
 **Vexx Decompiled** is a matching decompilation of **Vexx** (Acclaim Studios Austin, 2003) for the
 Nintendo GameCube. The goal is to rewrite the game's machine code as clean, readable
@@ -38,15 +38,22 @@ GCC 2.95-based), produces **byte-for-byte the same** `main.dol` as the retail re
 
 ### Current state
 
-Matching is almost finished: nearly every function of the game compiles to exactly the retail
-code. The main work now is **giving functions their real names**. Where a PlayStation 2 build
-of the game proves the original name, that name is used. Classes with their fields, the
-data inside the program and the source files come next. The functions that are still without
-a name after that will get a descriptive one of our own, clearly marked as such.
+The game is almost completely decompiled:
 
-The built `main.dol` is identical to retail. The few units that are not finished
-(listed in [`PENDING-UNITS.md`](PENDING-UNITS.md)) are still linked from the original code that
-the build takes from your own copy of the game.
+- **Code:** all but a few functions of the game compile to exactly the retail code. The last open ones are in
+  [`PENDING-UNITS.md`](PENDING-UNITS.md).
+- **Names:** nearly every function has a name instead of an address. Where a PlayStation 2 build of the game
+  proves the original name, that name is used. The others have a descriptive name of our own, clearly marked as such.
+- **Data:** nearly all of the data inside the program (text, numbers, tables and class method tables) comes from the
+  source. Fonts, and the sound program and tables of Nintendo's libraries, are finished content rather than code. They stay
+  out of this repository on purpose.
+- **Source files:** the pieces that the code was first split into are joined again into the files of the original game.
+
+The work that remains is the last open functions, real classes with named fields, and better names where ours are guesses.
+After that comes the goal of the project: source that developers can use for ports.
+
+The built `main.dol` is identical to retail. The few parts that are not finished are still linked from the original code
+that the build takes from your own copy of the game.
 
 This makes the game's engine something you can read, study and document, instead of a
 wall of PowerPC instructions. Every function is checked against the retail binary with a
@@ -137,7 +144,7 @@ A *unit* is a source path under `src/` without `.cpp`, for example `game/Portal`
 | `build/GJXP51/src/` | Objects compiled from this repo's source |
 | `build/GJXP51/asm/` | Retail disassembly |
 | `tools/` | Build chain and gates (`verify_unit.py`, `asmcheck.py`, `generate_dashboard.py`, `gen_pending_units.py`, `wibo`) |
-| `tools/names/` | Function names with their evidence (`names.tsv`), and the tools that check and apply them |
+| `tools/names/` | Names of functions (`names.tsv`) and data (`data_names.tsv`) with their evidence, and the tools that check and apply them |
 | `tools/diff/`, `tools/search/` | Diff/dump tools, shape prober and near-match kit |
 | `analysis-notes/` | Progress dashboard, naming plan, per-unit history and the compiler lever playbook |
 | `docs/` | Matching guide, SN GCC guide, approved assembly, permuter guide, reference projects |
@@ -148,20 +155,22 @@ A *unit* is a source path under `src/` without `.cpp`, for example `game/Portal`
 
 Read [`AGENTS.md`](AGENTS.md) first: it has the rules, the paths and the full workflow.
 
-### Naming functions
+### Better names
 
-This is where help is most useful. A function without a name is called by its address, for
-example `fn_801AE710`.
+Nearly every function has a name, but many of them are our own. Help is most useful with those, and with the last functions
+that are still called by their address, for example `fn_801AE710`.
 
-1. **Pick a function** and read what it does in `src/game/`. List some with
-   `grep -m20 '^fn_801A' config/GJXP51/symbols.txt`.
+1. **Pick a function** and read what it does in `src/game/`. Our own names have the comment
+   `// Name INFERRED (not recovered): ...`. List the functions without a name with
+   `grep '^fn_' config/GJXP51/symbols.txt`.
 2. **Find evidence for a name.** A name from the original game always comes before one of ours.
    A guess is welcome when it describes what the code does.
-3. **Add a row** to [`tools/names/names.tsv`](tools/names/names.tsv) that says what supports the
+3. **Add a row** to [`tools/names/names.tsv`](tools/names/names.tsv), or change the one that is there, and say what supports the
    name: `PS2` (the PlayStation 2 build has it and the code agrees), `STRING` (a text in the game
    names it) or `INFERRED` (our own description).
 4. **Apply it with the tool**, never by hand: `python3 tools/names/rename.py` shows the changes, and
-   `--write` makes them. It also marks inferred names in the source.
+   `--write` makes them. It also marks inferred names in the source. To replace a name, add its address with the
+   reason to [`tools/names/reviewed.tsv`](tools/names/reviewed.tsv) and use `--correct`.
 
 The PlayStation 2 build is not part of this repository. The
 [naming plan](analysis-notes/sessions/2026-12-25-naming-phase.md) explains the method and what comes next.
@@ -211,22 +220,25 @@ Game code (`src/game/`) figures, matching the
 | Units configured `Matching` | 829 | 831 | 99.8% |
 | Functions | 10,707 | 10,713 | 99.9% |
 | Code bytes (ObjDiff matched) | 2,429,992 | 2,440,332 | 99.6% |
+| Data bytes in the source (whole DOL) | 734,428 | 739,460 | 99.3% |
 | `main.dol` SHA-1 | — | — | OK |
 
 Naming phase: 10,671 of 10,715 functions of the whole DOL have a name instead of an address (99.6%).
 
-These cover the game code only. Counting the whole DOL, including the SDK and runtime
+The data total leaves out 88,468 bytes of finished content that stays in your own copy of the game on purpose:
+fonts, and the sound program and tables of Nintendo's libraries.
+
+The units, functions and code bytes cover the game code only. Counting the whole DOL, including the SDK and runtime
 libraries, the report has 904 units, 10,717 functions and 2,440,732 code bytes.
 <!-- progress:end -->
 
-The matched code is almost complete, so the names are now the figure to watch. The
-[progress dashboard](analysis-notes/decomp_progress_dashboard.html) has more detail and a history that you
+The [progress dashboard](analysis-notes/decomp_progress_dashboard.html) has more detail and a history that you
 can play back. Download the repository and open the file in a browser.
 
 ## License
 
 Released under [CC0 1.0](LICENSE). This repository contains only decompiled source code
-and tooling written for this project; no proprietary game discs, code or assets are
+and tooling written for this project; no files from the game disc are
 included. *Vexx* is a trademark of its respective owner; this project is not affiliated
 with or endorsed by it.
 

@@ -55,6 +55,7 @@ def render_block(stats):
         ("Units configured `Matching`", s["units_matched"], s["units_total"]),
         ("Functions", s["fn_matched"], s["fn_total"]),
         ("Code bytes (ObjDiff matched)", s["code_matched"], s["code_total"]),
+        ("Data bytes in the source (whole DOL)", s["data_done"], s["data_total"]),
     ]
     lines = [
         START_MARKER,
@@ -73,7 +74,10 @@ def render_block(stats):
         "Naming phase: {:,} of {:,} functions of the whole DOL have a name instead of an address ({:.1f}%).".format(
             s["fn_named"], s["fn_nameable"], pct(s["fn_named"], s["fn_nameable"])),
         "",
-        "These cover the game code only. Counting the whole DOL, including the SDK and runtime",
+        "The data total leaves out {:,} bytes of finished content that stays in your own copy of the game on purpose:".format(s["data_kept_out"]),
+        "fonts, and the sound program and tables of Nintendo's libraries.",
+        "",
+        "The units, functions and code bytes cover the game code only. Counting the whole DOL, including the SDK and runtime",
         "libraries, the report has {:,} units, {:,} functions and {:,} code bytes.".format(
             s["dol_units"], s["dol_functions"], s["dol_code"]),
         END_MARKER,
