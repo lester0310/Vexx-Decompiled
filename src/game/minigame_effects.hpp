@@ -206,11 +206,6 @@ struct ParticleLayer {
     char unknown0[32];
     int count;                      // 32
 };
-struct ShimmerEffect : ScreenEffect {
-    ScreenLevel* level;             // 44
-    int unknown48;
-    ParticleLayer* particles;       // 52
-};
 
 struct SnapshotEffect;
 
@@ -247,7 +242,6 @@ void GXSetTevOrder(int, int, int, int);
 void GXSetNumTevStages(int);
 void GXSetBlendMode(int, int, int, int);
 void GXSetZMode(int, int, int);
-void PreRender__14CShimmerEffectFv(SnapshotEffect*);
 int Camera__6CLevelCFi(const ScreenLevel*, int);
 void beginRender(ScreenLevel*, ScreenCamera*) __asm__("BeginRender__6CLevelFP7CCamera");
 void endRender(ScreenLevel*, ScreenCamera*) __asm__("EndRender__6CLevelFP7CCamera");
@@ -282,11 +276,6 @@ inline void updateFog() {
         _g_pFogManager->Update();
 }
 
-inline ScreenLevel* currentLevel(ShimmerEffect* effect) {
-    if (effect->level)
-        return effect->level;
-    return screenEffects->level;
-}
 inline float scaled(float value, float scale) {
     return value * scale;
 }

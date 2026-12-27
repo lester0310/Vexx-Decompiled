@@ -25921,22 +25921,10 @@
    "MascotInventory_table.o"
   ]
  ],
- "shimmer_effect.o": [
+ "ShimmerEffectPS2.o": [
   [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
-   "Alloc__14CShimmerEffectP6CLevelP12ScreenBitmap",
+   "Alloc__14CShimmerEffectP11ScreenLevelP12ScreenBitmap",
    "Alloc__14CShimmerEffectFP6CLevelP8x_bitmap"
-  ],
-  [
-   "__14CShimmerEffectP6CLevelP12ScreenBitmap",
-   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
-  ],
-  [
-   "__17CShimmerEffectPS2P6CLevelP12ScreenBitmap",
-   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
   ],
   [
    "PostRenderAfterOverlays__17CShimmerEffectPS2",
@@ -25945,6 +25933,10 @@
   [
    "PostRender__17CShimmerEffectPS2",
    "PostRender__17CShimmerEffectPS2Fv"
+  ],
+  [
+   "PreRender__14CShimmerEffect",
+   "PreRender__14CShimmerEffectFv"
   ],
   [
    "PreRender__17CShimmerEffectPS2",
@@ -25963,13 +25955,31 @@
    "__dt__17CShimmerEffectPS2Fv"
   ],
   [
+   "_._4view",
+   "__dt__4viewFv"
+  ],
+  [
+   "__14CShimmerEffectP11ScreenLevelP12ScreenBitmap",
+   "__ct__14CShimmerEffectFP6CLevelP8x_bitmap"
+  ],
+  [
+   "__17CShimmerEffectPS2P11ScreenLevelP12ScreenBitmap",
+   "__ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap"
+  ],
+  [
+   "__4view",
+   "__ct__4viewFv"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
    "_vt.17CShimmerEffectPS2",
    "__vt__17CShimmerEffectPS2",
    "unit_vtable",
-   "shimmer_effect_table.o"
-  ]
- ],
- "shimmer_effect_draw.o": [
+   "ShimmerEffectPS2_table.o"
+  ],
   [
    "sym_CMaterialManager_DeferredPreRender",
    "CMaterialManager::DeferredPreRender"
@@ -25981,14 +25991,6 @@
   [
    "sym_CParticleSystem_Render",
    "CParticleSystem::Render"
-  ],
-  [
-   "_._4view",
-   "__dt__4viewFv"
-  ],
-  [
-   "__4view",
-   "__ct__4viewFv"
   ]
  ],
  "game_controllers_front.o": [
@@ -101018,7 +101020,6 @@
    "pop_back__Q25x_std56vector<P10CTextGroup,Q25x_std24allocator<P10CTextGroup>>Fv"
   ]
  ],
- "snapshot_filter_reset.o": [],
  "StarField.o": [
   [
    "ArrivalNode__C6CActor",

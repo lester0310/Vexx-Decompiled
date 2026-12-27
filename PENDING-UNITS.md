@@ -11,4 +11,3 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [ ] shimmer_effect_draw | 98.8% | 1/2 fn | 4.1 KB | next: `PostRender__17CShimmerEffectPS2Fv` 97.6% (2.1 KB)

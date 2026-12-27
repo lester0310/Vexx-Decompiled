@@ -129,8 +129,6 @@ extern Data_lbl_802D16D8 __vt__17CShimmerEffectPS2;
 extern Data_ssing__15CPostProcessing* _s_pPostProcessing__15CPostProcessing;
 extern ScreenCopies* s_pFrameStore;
 extern int lbl_8031ED30;
-float sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*, int, int);
-int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*, int, int);
 int ENG_GetRenderTarget__Fv(...);
 void AddState__13CStateMachineFUiPQ213CStateMachine6CState(int, int, Result___nw__FUi*);
 void SetState__13CStateMachineFPQ213CStateMachine6CState(Enemy*, int);
@@ -148,7 +146,6 @@ float FrameStore_ReleaseAux__FPv(ScreenCopies*);
 void FrameStore_Create__Fv();
 void FrameStore_AddUser__FPv(ScreenCopies*);
 void FrameStore_AddAuxUser__FPv(ScreenCopies*);
-void __dt__14CShimmerEffectFv(Argument0_fn_801F4344*, int);
 void x_printf__FPCce(const char*, ...);
 int ShouldUpdate__Q28MiniGame17CJinxedMiniGameAICFv(MinigameAi* self);
 int Update__Q38MiniGame12CRingsGameAI13CStateCollectFfP13CStateMachine(AiChaseMode* self, MinigameAi* ai);
@@ -156,19 +153,9 @@ int CheckForAttackingNearbyPlayer__Q38MiniGame12CRingsGameAI13CStateCollectFPQ28
 int Update__Q38MiniGame12CRingsGameAI12CStateAttackFfP13CStateMachine(AiChaseMode* self, MinigameAi* ai);
 void UpdateRingTarget__Q38MiniGame12CRingsGameAI13CStateCollectFPQ28MiniGame17CJinxedMiniGameAI(AiChaseMode* self, MinigameAi* ai);
 void Setup__Q38MiniGame12CRingsGameAI12CStateAttackFP13CStateMachine(AiChaseMode* self, MinigameAi* ai);
-void PostRender__17CShimmerEffectPS2Fv(ShimmerEffect* self);
-void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self);
-void PreRender__17CShimmerEffectPS2Fv(SnapshotEffect* self);
 void SetupToUseMaterial__18CSnapshotEffectPS2Fv();
 void Snap__18CSnapshotEffectPS2Fv(SnapshotEffect* self);
 }
 
-
-
-extern "C" {
-// The messages come before the constants of the drawing functions in the original file, but these units come after them. So no unit owns them here.
-extern const char lbl_80287F18[];       // "Post: Shimmer created\n"
-extern const char lbl_80287F30[];       // "Post: Shimmer destroyed\n"
-}
 
 #endif

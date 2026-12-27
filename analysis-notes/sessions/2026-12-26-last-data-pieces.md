@@ -1,6 +1,6 @@
 # The last pieces of data that belonged to no file (2026-12-26)
 
-Asked for by the project owner. Before: 61 small pieces, the texts of the runtime library, the memory next to the video player, and a block of unknown purpose. After: 738,608 of 739,456 bytes are in the source (99.9%), by the count that
+Asked for by the project owner. Before: 61 small pieces, the texts of the runtime library, the memory next to the video player, and a block of unknown purpose. After, with `ShimmerEffectPS2` of the other session: 738,880 of 739,456 bytes are in the source (99.9%), by the count that
 leaves out the fonts and Nintendo's sound tables. `main.dol` is identical.
 
 ## What the pieces are
@@ -28,3 +28,5 @@ leaves out the fonts and Nintendo's sound tables. `main.dol` is identical.
 | 0x80256F40 | 448 | the lists of constructors and destructors; the linker makes them |
 | 0x8028B1A0 | 64 | "Waiting for SN Debugger..." and the empty list that `exit` reads. They stand in front of all other data, next to the start code of SN, which stays original |
 | 0x80257100 | 8 | zeros at the start of `.rodata` |
+| 0x8028B4D8, 0x8029B4E0 | 8 + 32 | in front of and inside the debug font (padding, and probably its two colours); they stay out with it |
+| 0x8029CC50 | 16 | padding in front of Nintendo's sound tables |

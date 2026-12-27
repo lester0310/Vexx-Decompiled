@@ -2116,14 +2116,9 @@ game/RadialBlurFullscreenEffectPS2.cpp:
 	.text       start:0x801F259C end:0x801F3208
 	.rodata     start:0x80287D98 end:0x80287EA8
 
-game/shimmer_effect_draw.cpp:
-	.text       start:0x801F3208 end:0x801F4284
-
-game/shimmer_effect.cpp:
-	.text       start:0x801F4284 end:0x801F43CC
-
-game/snapshot_filter_reset.cpp:
-	.text       start:0x801F43CC end:0x801F43F8
+game/ShimmerEffectPS2.cpp:
+	.text       start:0x801F3208 end:0x801F43F8
+	.rodata     start:0x80287EA8 end:0x80287FB8
 
 game/SnapshotEffectPS2.cpp:
 	.text       start:0x801F43F8 end:0x801F47A8
@@ -2976,7 +2971,7 @@ game/PrismEdgedBlurFullscreenEffectPS2_table.cpp:
 game/RadialBlurFullscreenEffectPS2_table.cpp:
 	.data       start:0x802D1688 end:0x802D16D8
 
-game/shimmer_effect_table.cpp:
+game/ShimmerEffectPS2_table.cpp:
 	.data       start:0x802D16D8 end:0x802D1710
 
 game/SnapshotEffectPS2_table.cpp:
