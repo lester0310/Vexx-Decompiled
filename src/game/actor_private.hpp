@@ -560,6 +560,10 @@ static inline void UseTry(CCollisionResponse& response) {
 }
 static inline float StrideOf(const CGroundStepper& stepper) {
     const float usual = 0.5f;
+    // INFERRED: a value that nothing reads. The registers of retail show one more test of the height here that left no instructions. The name and
+    // the statement are guesses; a port can drop it.
+    float stride = stepper.m_height;
+    if (stride == 0.0f) stride = usual;
     if (stepper.m_height == 0.0f) return usual;
     return stepper.m_height;
 }

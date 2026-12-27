@@ -1434,6 +1434,10 @@ static inline void CollectActors(const CActor& actor, CCollisionSubspace& space,
 }
 
 void CActor::MoveWithStepping(CCollisionSubspace& space) {
+    // INFERRED: a value that nothing reads. Retail copies the parameters and takes two addresses before the first test: a trace of a test that
+    // left no instructions, as in MoveWithoutStepping. What was tested, and why, is a guess; a port can drop it.
+    CGroundStepper* stepper = DirectStepper(*this);
+    if (stepper) stepper = 0;
     const CGroundStepper* info = ActiveStepper(*this);
     if (!info) {
         MoveWithoutStepping(space);
