@@ -366,7 +366,8 @@ public:
 #include "game/collision_record.hpp"
 class CCollisionResponse {
 public:
-    CCollisionResponse(int tries = 4) : m_isBlocked(1), m_flags(0), m_mode(tries), m_hasVelocity(0) {}
+    CCollisionResponse() : m_isBlocked(1), m_flags(0), m_mode(4), m_hasVelocity(0) {}
+    CCollisionResponse(int tries) : m_isBlocked(1), m_flags(0), m_mode(tries), m_hasVelocity(0) {}
 
     int m_isBlocked;     // 0
     int m_flags;         // 4
@@ -567,15 +568,13 @@ public:
 };
 
 // What an actor stands on: the best ground of the collisions that Consider got
-class CGroundInfo {
+class CGroundInfo : public CGameClassAllocator {
 public:
     CGroundInfo();
     ~CGroundInfo();
-    static void operator delete(void* object) __asm__("__dl__19CGameClassAllocatorPv");
     void Consider(const CCollision& collision);
     vector3 TouchPoint() const { return m_touchPoint; }
 
-    int unknown0;
     int m_isActive;         // 4
     float m_lowestNormal;   // 8: steeper ground does not count
     int m_kinds;            // 12: of actors that count as ground

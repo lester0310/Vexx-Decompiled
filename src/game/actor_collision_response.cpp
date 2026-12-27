@@ -514,7 +514,7 @@ void CActor::Setup() {
             }
         }
         SetGridPlacements();
-        if (CheckedShadow(*this) && CheckedShadow(*this)->m_size > 0.0f)
+        if (CheckedShadow(*this) && CheckedShadow(*this)->m_length > 0.0f)
             m_privateSettings |= 16;
         if (CheckedPlatform(*this) && Tips(*CheckedPlatform(*this)))
             game->LogWarning("Tipping is not supported in actor '%s'", m_name.c_str());

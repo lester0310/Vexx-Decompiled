@@ -60,8 +60,6 @@ public:
 #pragma interface
 class CPathFollower {
 public:
-    // From the memory of the game, but its destructor gives it back with the ordinary delete.
-    static void* operator new(unsigned int size) __asm__("__nw__19CGameClassAllocatorUi");
     CPathFollower();
     virtual ~CPathFollower();                                                  // 1
     virtual void DoActions(int actions, int node);                             // 2
@@ -120,7 +118,7 @@ public:
 };
 
 // Moves the actor to the exact position of the path, or lets it slide along the path
-class CPrecisePathFollower : public CPathFollower {
+class CPrecisePathFollower : public CPathFollower, public CGameClassAllocator {
 public:
     CPrecisePathFollower();
     virtual ~CPrecisePathFollower();
@@ -135,10 +133,10 @@ public:
 
     void SetDefaults();
     int IsEmpty() const;
+    static bool IsProperty(const CTextFileParser& parser);
     void AdvanceMovementAlongSlidingPath(CActor& actor, float dt, const vector3* offset);
     void AdvanceMovementAlongLiteralPath(CActor& actor, float dt, const vector3* offset);
 
-    int m_word56;
     int m_resetSoon;          // 60
     int m_useCenter;        // 64: the closest node is the one next to the center of the actor
     int m_isHeightFree;     // 68
@@ -150,6 +148,11 @@ public:
     float m_push;           // 92
     int m_doesWarpBack;     // 96
 };
+
+// Only used in place here: the name keeps the compiler from writing a separate copy. The separate copy of the game is at 0x802471E0.
+#pragma interface "path_followers_helpers"
+inline CPrecisePathFollower::~CPrecisePathFollower() {}
+#pragma interface
 
 // Small functions that are only used in place: the name keeps the compiler from writing separate copies.
 #pragma interface "path_followers_inlines"

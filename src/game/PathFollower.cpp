@@ -671,7 +671,7 @@ void CPrecisePathFollower::SetTime(float time) {
 
 int CPrecisePathFollower::IsEmpty() const { return m_isSliding == 0; }
 
-extern "C" int IsProperty__20CPrecisePathFollowerFRC15CTextFileParser(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__20CPrecisePathFollower) != 0; }
+bool CPrecisePathFollower::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__20CPrecisePathFollower) != 0; }
 
 int CPrecisePathFollower::ParseProperty(CTextFileParser& parser) {
     int found = 0;

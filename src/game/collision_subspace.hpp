@@ -6,6 +6,47 @@
 class CActor;
 class CLevel;
 
+// The part of CQuickVector<CActor*> that the movement uses. INFERRED: the function names.
+struct CActorArray {
+    CActor** first;
+    CActor** last;
+    void clear() { last = first; }
+    CActor** begin() const { return first; }
+    CActor** end() const { return last; }
+    void push_back(CActor* const& actor) {
+        *last = actor;
+        ++last;
+    }
+    // Returns how many were removed. The last actor takes the free place.
+    int remove(CActor* const& actor) {
+        int count = 0;
+        for (CActor** it = first; it != last;) {
+            if (*it == actor) {
+                ++count;
+                *it = last[-1];
+                --last;
+            } else ++it;
+        }
+        return count;
+    }
+    bool empty() const { return last <= first; }
+};
+// Room for a fixed number of actors that somebody else owns.
+struct CActorBuffer : CActorArray {
+    CActor** limit;
+    CActorBuffer() {}
+    void Attach(CActor** items, int count) {
+        first = items;
+        last = first;
+        limit = first + count;
+    }
+    CActorBuffer(CActor** items, int count) {
+        first = items;
+        last = first;
+        limit = first + count;
+    }
+};
+
 class CCollisionSubspace {
 public:
     struct CBox {
@@ -21,16 +62,9 @@ public:
         vector3 m_low, m_high;
     };
     // An array with room for a fixed number of actors
-    struct CActors {
-        CActors() {
-            m_first = m_items;
-            m_last = m_first;
-            m_end = m_first + 1000;
-        }
+    struct CActors : CActorBuffer {
+        CActors() : CActorBuffer(m_items, 1000) {}
 
-        CActor** m_first;
-        CActor** m_last;
-        CActor** m_end;
         CActor* m_items[1000];
     };
 

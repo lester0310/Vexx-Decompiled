@@ -53,7 +53,8 @@ static inline vector3& EditMovement(CActor& actor) { return actor.m_movement; }
 static inline float InfiniteMass() { return 1e30f; }
 static inline int HasFiniteMass(const CBasicPhysics& physics) { return physics.m_mass > 0.0f && physics.m_mass < InfiniteMass(); }
 static inline int HasMass(const CActor& actor) { return actor.m_physics && HasFiniteMass(*actor.m_physics); }
-static inline float Mass(const CActor& actor) { return actor.m_physics ? actor.m_physics->m_mass : 0.0f; }
+static inline float MassIn(const CBasicPhysics& physics) { return physics.m_mass; }
+static inline float Mass(const CActor& actor) { return actor.m_physics ? MassIn(*actor.m_physics) : 0.0f; }
 static inline float Friction(const CActor& actor) { return actor.m_physics ? actor.m_physics->m_friction : 0.0f; }
 static inline float Elasticity(const CActor& actor) { return actor.m_physics ? actor.m_physics->m_elasticity : 0.0f; }
 static inline float Weight(const CActor& actor) {

@@ -289,7 +289,7 @@ public:
     int Scale(const vector3& scale, int flags, CCollision* result);
     void GetShoved(const vector3& movement, CActor* source, const vector3* normal);
     void CheckRegions(CCollisionSubspace& subspace);
-    void CheckForSpecialRegionConsiderations(const vector3& start, CActor* const* first, CActor* const* last);
+    void CheckForSpecialRegionConsiderations(const vector3& start, const CActor* const* first, const CActor* const* last);
     static float Nudge(CActor& actor, CActor& other, const CCollision& collision, int flag);
     // What a collision with a spinning object did. INFERRED: the names.
     struct SpinResult {
