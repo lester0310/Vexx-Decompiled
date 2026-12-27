@@ -1,7 +1,7 @@
 # Naming phase: plan
 
 **State on 2026-12-26:** steps 1 to 4, 5b, 6 and 7 are done. All 10,715 functions have a name (2,020 of them are ours), and all planned data is in the source. 329 of 330 original files are one file again.
-The last one, `x_memory.cpp`, stays in three pieces: `x_qsort` and `x_memcpy` stand between it and `x_plus`, have no constants, and the PS2 build does not show the border either. 16 files have our own name, because the original name is not known.
+The last one, `x_memory.cpp`, stays in three pieces: `x_qsort` and `x_memcpy` stand between it and `x_plus`, have no constants, and the PS2 build does not show the border either. 15 files have our own name, because the original name is not known.
 Open: step 5a (real classes and fields), and names for the data (2,162 of 14,827 objects have one).
 
 The last 44 functions: 11 names are proven by the PS2 build (`StopRecording`, `PreRender` of `CPortal`, `PatformRestartStreamPlay` and others), 33 are ours. Nine of these are unreachable instructions in SN's debugger stub.
