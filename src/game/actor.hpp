@@ -586,7 +586,7 @@ public:
     vector3 m_lastVelocity;              // 208
     vector3 unknown220;
     radian3 m_orientation;               // 232: turned after the rotation
-    CSchizoRotation m_rotation;          // 244: property "QRot"
+    mutable CSchizoRotation m_rotation;  // 244: property "QRot"
     CBasicPhysics* m_physics;            // 276: AddPhysics
     OwnedPtr<CFloatingPhysics> m_floatingPhysics;  // 280: AddFloatingPhysics
     vector3 m_movement;                  // 284: for the next update

@@ -77,6 +77,7 @@ struct matrix4 {
 // A rotation, kept as angles or as a quaternion
 class CSchizoRotation {
 public:
+    CSchizoRotation() : m_isQuaternion(0) { m_angles.Set(0.0f, 0.0f, 0.0f); }
     static radian3 BuildAngles(const quaternion& rotation);
 
     radian3 Angles() const {

@@ -79,6 +79,7 @@ struct VectorOf {
     int Size() const { return m_last - m_first; }
     unsigned int Count() const { return m_last - m_first; }
     int HasItems() const { return m_last > m_first; }
+    bool IsEmpty() const { return m_last <= m_first; }
     T* First() const { return m_first; }
     T* Last() const { return m_last; }
     const T& At(unsigned int i) const { return m_first[i]; }
@@ -117,6 +118,7 @@ public:
     CCollisionGeometry();
     ~CCollisionGeometry();
     void Clear();
+    CCollisionPart* AddPart(CCollisionPart* part);
     void AddSpherePart(float radius);
     void AddSphereParts(int count, float radius);
     void RemovePart(int index);
@@ -281,7 +283,8 @@ public:
     CBounds m_bounds;            // 188: Bounds returns it
     char unknown212[12];
     float m_radius;              // 224: of a prop, before its scale
-    char unknown228[20];
+    const char* unknown228;      // an x_std::string
+    char unknown232[16];
     CLinks* m_links;             // 248: used when the actor has no link of its own for a cause
     const CActorModeInfo* m_modeTable;  // 252: ModeTable returns it
 };
@@ -505,6 +508,7 @@ public:
 class CActorJoystickInfo {
 public:
     CActorJoystickInfo();
+    ~CActorJoystickInfo();
     void SetNumber(int number) __asm__("SetJoystick__18CActorJoystickInfoFQ212CPs2Joystick6Number");  // INFERRED: the names of the three functions
     void SetMultiple() __asm__("UseAll__18CActorJoystickInfoFv");
     void SetInUse() __asm__("UseAllInUse__18CActorJoystickInfoFv");
@@ -784,6 +788,9 @@ struct CActorSiblings {
     };
     iterator begin() { return iterator(m_first, this); }
     iterator end() { return iterator(0, this); }
+
+    CActorSiblings() : m_first(0), m_last(0), m_count(0) {}
+    void clear(bool deletes) __asm__("clear__41CInlineList_6CActor_18CActorSiblingLinks_Fb");
 
     CActor* m_first;
     CActor* m_last;
