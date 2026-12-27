@@ -9,9 +9,16 @@ Sections:
 	.sbss       type:bss align:4
 	.sdata2     type:rodata align:32
 
+game/crt_constructor_lists.c:
+	.ctorsdtors start:0x80256F40 end:0x80257100
+
 game/sn_console_write.cpp:
 	.text       start:0x800032A0 end:0x80003374
 	.sdata      start:0x8031FE40 end:0x8031FE48
+
+game/sn_startup.cpp:
+	.init       start:0x80003100 end:0x800032A0
+	.data       start:0x8028B1A0 end:0x8028B1E0
 
 game/sn_debugger_stub.cpp:
 	.text       start:0x80003380 end:0x80004830
@@ -23,7 +30,7 @@ game/sn_heap_grow.cpp:
 
 game/sn_runtime_helpers.cpp:
 	.text       start:0x800048A0 end:0x80004904
-	.rodata     start:0x80257108 end:0x80257110
+	.rodata     start:0x80257100 end:0x80257110
 
 game/sn_va_arg.cpp:
 	.text       start:0x80004904 end:0x800049F8
@@ -31,12 +38,13 @@ game/sn_va_arg.cpp:
 game/GC_Engine.cpp:
 	.text       start:0x800049F8 end:0x800063A8
 	.rodata     start:0x80257110 end:0x80257F00
-	.data       start:0x8028B3E0 end:0x8028B4D8
+	.data       start:0x8028B3E0 end:0x8028B4E0
 	.bss        start:0x802D5BB8 end:0x802D60D0
 
 game/GC_Font.cpp:
 	.text       start:0x800063A8 end:0x80006DD4
 	.rodata     start:0x80257F00 end:0x80257FD8
+	.data       start:0x8029B4E0 end:0x8029B500
 	.bss        start:0x802D60D0 end:0x802D6168
 
 game/GC_Input.cpp:
@@ -154,7 +162,7 @@ game/sdk_ax_studio.cpp:
 
 game/sdk_ax_voice.cpp:
 	.text       start:0x800191A8 end:0x8001A218
-	.data       start:0x8029CB78 end:0x8029CC50
+	.data       start:0x8029CB78 end:0x8029CC60
 	.bss        start:0x802EFB00 end:0x80300F00
 	.sbss       start:0x80320338 end:0x80320348
 	.sdata2     start:0x80320880 end:0x80320888
@@ -3262,4 +3270,4 @@ game/yabu_actor_list_copies.cpp:
 	.text       start:0x80254848 end:0x80254F64
 
 game/engine_level_runtime_tail.cpp:
-	.text       start:0x80254F64 end:0x80256F3C
+	.text       start:0x80254F64 end:0x80256F40

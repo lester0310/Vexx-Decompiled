@@ -80,8 +80,11 @@ struct font_glyph {
 extern "C" {
 extern const BitmapFormatInfo s_FormatInfo[] __asm__("s_Format__8x_bitmap");
 extern u8 s_FontPixels[] __asm__("lbl_8028B4E0");
-extern u8 s_FontClut[] __asm__("lbl_8029B4E0");
+extern u16 s_FontClut[16] __asm__("lbl_8029B4E0");
 extern u32 s_FontData[] __asm__("lbl_8029B500");
+
+// 0x8029B4E0: the two colours of the font, transparent and white. The hardware wants a multiple of 32 bytes.
+u16 s_FontClut[16] __attribute__((aligned(32))) = {0x0000, 0xFFFF};
 
 void SetupBitmap(x_bitmap*, s32 format, s32 width, s32 height, s32 physicalWidth, s32 physicalHeight, xbool dataOwned,
                  s32 dataSize, u8* pPixel, xbool clutOwned, s32 clutSize, u8* pClut, s32 nColors, s32 nMips)
@@ -183,7 +186,7 @@ extern "C" {
 xbool FONT_InitModule__Fv(void)
 {
     SetupStaticBitmap(s_Bitmap, x_bitmap::FMT_FONT, FONT_BITMAP_SIZE, FONT_BITMAP_SIZE, FONT_BITMAP_SIZE, FONT_BITMAP_SIZE,
-                      0, s_FontPixels, s_FontClut, FONT_BITMAP_COLORS);
+                      0, s_FontPixels, (u8*)s_FontClut, FONT_BITMAP_COLORS);
     s_Bitmap.m_Flags |= x_bitmap::FLAG_40;
     VRAM_Register(&s_Bitmap);
 

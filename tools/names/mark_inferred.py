@@ -36,7 +36,7 @@ HEAD = re.compile(
     r"[ ]*\((?P<params>[^;{}]*?)\)[ \t\n]*(?:const\b[ \t\n]*)?(?::[^;{}]*)?\{", re.M)
 
 ASSEMBLY = re.compile(r'^(?:__asm__|asm)\([ \t]*\n(?:[^\n]*\n){0,2}?[ \t]*"\.globl (?P<name>\w+)', re.M)
-NO_SOURCE = {"0x80003200", "0x8000326C"}  # start code in .init: no unit has a source for it
+NO_SOURCE = set()  # functions that no unit has a source for: none any more
 # A line that is only the call of a macro, such as DESTRUCTOR(CVexxYabuCinemaAI) or DEFINE_RESOURCE_READ(name, mode)
 MACRO = re.compile(r"^(?P<macro>[A-Z][A-Z0-9_]+)\((?P<args>[^;{}()\n]*)\)$", re.M)
 ADDRESS = re.compile(r"0x8[0-9A-Fa-f]{7}")

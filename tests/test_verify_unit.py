@@ -4,6 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import verify_unit  # noqa: E402
 from verify_unit import compare_function, parse_section_pointers, resolve_pointers, same_data, split_addend  # noqa: E402
 
 
@@ -140,6 +141,20 @@ class CrossSectionPointerTests(unittest.TestCase):
     def test_other_section_or_unknown_symbol_fails(self):
         self.assertFalse(self.same(('lbl_name', 0), ('.bss', 8), {'.rodata', '.bss'}))
         self.assertFalse(self.same(('lbl_name', 0), ('other', 8), {'.rodata'}))
+
+
+class PaddingTests(unittest.TestCase):
+    def test_zeros_up_to_the_next_alignment(self):
+        self.assertEqual(verify_unit.padded_data(32, b"\1" + bytes(31), 1, b"\1"), b"\1" + bytes(31))
+
+    def test_more_than_padding_is_missing(self):
+        self.assertIsNone(verify_unit.padded_data(33, b"\1" + bytes(32), 1, b"\1"))
+        self.assertIsNone(verify_unit.padded_data(8, b"\1" + bytes(6) + b"\1", 1, b"\1"))
+
+    def test_address_inside_the_function(self):
+        self.assertTrue(verify_unit.same_instruction("__start+0xf0", ".init+0xf0", {"__start": 0}, 0, 0, 0x100))
+        self.assertFalse(verify_unit.same_instruction("__start+0xf0", ".init+0xf4", {"__start": 0}, 0, 0, 0x100))
+        self.assertFalse(verify_unit.same_instruction("other+0x4", ".init+0x4", {"__start": 0}, 0, 0, 0x100))
 
 
 if __name__ == '__main__':

@@ -21,12 +21,17 @@ leaves out the fonts and Nintendo's sound tables. `main.dol` is identical.
 - CodeWarrior writes its own copy of a constant whose value it knows. A constant that a file reads by its address must be defined in another file (`lbl_803209F8`), or behind its use (`sdk_mtx`).
 - `analysis-notes/runs/joins-tools/pieces/shift.py` (git-ignored) shows where a data section begins to shift against retail.
 
-## Left
+## The last 576 bytes and the start-up code (later the same day)
 
-| Address | Bytes | Why |
+The project owner asked for the rest: **739,456 of 739,456 bytes** are in the source now, and the three functions of `.init` too (10,716 of 10,716 functions of the DOL). `main.dol` is identical.
+
+| Address | Bytes | Where it is now |
 |---|---|---|
-| 0x80256F40 | 448 | the lists of constructors and destructors; the linker makes them |
-| 0x8028B1A0 | 64 | "Waiting for SN Debugger..." and the empty list that `exit` reads. They stand in front of all other data, next to the start code of SN, which stays original |
-| 0x80257100 | 8 | zeros at the start of `.rodata` |
-| 0x8028B4D8, 0x8029B4E0 | 8 + 32 | in front of and inside the debug font (padding, and probably its two colours); they stay out with it |
-| 0x8029CC50 | 16 | padding in front of Nintendo's sound tables |
+| 0x80256F40 | 448 | `crt_constructor_lists.c`: the lists of 85 static initializers and 18 clean-up functions. The linker made them; they are written out, because our linker script drops the `.ctors` of the objects. `__DTOR_LIST__` starts at 0x802570A0, 4 bytes before the address in `crt_destructor_list.c` |
+| 0x8028B1A0 | 64 | `sn_startup.cpp`, with `__start` (assembly, `docs/asm-exceptions.md`): the text for the debugger, three addresses that nothing reads, and the empty list of `exit` |
+| 0x80257100 | 8 | `sn_runtime_helpers.cpp`, INFERRED as a constant 0.0 that nothing reads |
+| 0x8029B4E0 | 32 | `GC_Font.cpp`: the two colours of the debug font. The picture and the table of letters stay out |
+| 0x8028B4D8, 0x8029CC50 | 8 + 16 | padding, in the range of the file before it. The kept-out data behind it needs `align:32` in `symbols.txt` |
+
+- `_stack_addr` and `_e_bss` are linker symbols; dtk did not see them in `__start`, so their relocations are in `config.yml`.
+- `verify_unit.py` accepts zeros at the end of a data section up to 32 bytes (the padding that a range may include), and reads `.init`. All 567 files with code pass.

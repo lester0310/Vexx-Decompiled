@@ -162,6 +162,12 @@ ASM_EXCEPTIONS = {
         "__div2u": 1,
         "__mod2u": 1,
     },
+    # SN start-up code, one hand-written assembly file, approved on 2026-12-26
+    "src/game/sn_startup.cpp": {
+        "__start": 64,
+        "InitArgumentsFromBI2": 27,
+        "__init_hardware": 8,
+    },
     "src/game/sn_debugger_stub.cpp": {
         "snFileserver": 63,
         "cmdFS_ACK": 21,

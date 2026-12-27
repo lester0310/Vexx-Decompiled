@@ -203,6 +203,24 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 | `__div2u` | `__div2u` | 1 | the same |
 | `__mod2u` | `__mod2u` | 1 | the same |
 
+## SN Systems start-up code
+
+`src/game/sn_startup.cpp` (0x80003100 - 0x800032A0, section `.init`) is the first code that runs. The project owner approved its three
+functions on 2026-12-26. They are assembly in full, at file scope, like the other SN library code above.
+
+| Function | Asm instructions | Evidence in the retail code |
+|---|---:|---|
+| `__start` | 64 | sets `r1`, `r2` and `r13` with `lis`/`ori`, writes `msr`, `srr0` and `srr1`, ends in a jump to `exit`; no compiler prologue |
+| `InitArgumentsFromBI2` | 27 | returns two values, in `r3` and `r4`; called only by `__start`; two addresses built with `lis`/`addi` for one load or store |
+| `__init_hardware` | 8 | writes `msr`; keeps the return address in `r31` without saving that register |
+
+- **What it does:** sets the stack and the small data bases, turns on floating point and the caches, connects to SN's debugger if there is one, starts the
+  operating system and calls `main`.
+- **Not a guess:** the instructions are those of the game. The file name and the purpose of three addresses in its data are INFERRED.
+- **Levers:** none was measured. No C++ statement sets the stack pointer or `r13`. Only `InitArgumentsFromBI2` could be written in C++ in part, but not with two results.
+- **Bug of the original:** both `memset` calls in `__start` have their arguments one register too far, with a size of 0, so they clear nothing.
+- **Port:** leave the file out. The C runtime of the platform starts the program.
+
 ## Evidence
 
 ### Square roots (`x_sqrt__Ff`, `x_asin__Ff`, `x_1oversqrt__Ff`)

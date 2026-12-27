@@ -103,10 +103,19 @@ def read_section(obj, section):
         return out.read_bytes()
 
 
+CODE = ".text"  # the section with the code; the start-up unit has its code in .init
+
+
+def code_section(obj):
+    r = subprocess.run([str(OBJDUMP), "-h", str(obj)], capture_output=True, text=True)
+    names = {line.split()[1] for line in r.stdout.splitlines() if re.match(r"\s*\d+\s+\.", line)}
+    return ".init" if ".init" in names and ".text" not in names else ".text"
+
+
 def read_relocs(obj):
-    # Only .text: offsets in other sections (.ctors, .data) would be mistaken
+    # Only the code: offsets in other sections (.ctors, .data) would be mistaken
     # for relocations on the instruction at the same offset.
-    r = subprocess.run([str(OBJDUMP), "-r", "-j", ".text", str(obj)],
+    r = subprocess.run([str(OBJDUMP), "-r", "-j", CODE, str(obj)],
                        capture_output=True, text=True)
     relocs = {}
     for line in r.stdout.splitlines():
@@ -154,7 +163,7 @@ def branch_target(word, off):
 
 
 def local_target(name):
-    m = re.match(r"^\.text(?:\+0x([0-9a-fA-F]+))?$", name)
+    m = re.match(r"^\.(?:text|init)(?:\+0x([0-9a-fA-F]+))?$", name)
     return int(m.group(1), 16) if (m and m.group(1)) else (0 if m else None)
 
 
@@ -264,9 +273,9 @@ def parse_data_symbols(listing):
 
 
 def padded_data(target_size, target_data, candidate_size, candidate_data):
-    """Pad the candidate to the split size, or None if more than alignment is missing."""
+    """Pad the candidate to the split size, or None if more than zeros up to the next alignment (at most 32) is missing."""
     missing = target_size - candidate_size
-    if not 0 <= missing < 8 or any(target_data[len(candidate_data):]):
+    if not 0 <= missing < 32 or any(target_data[len(candidate_data):]):
         return None
     return candidate_data + bytes(len(target_data) - len(candidate_data))
 
@@ -329,6 +338,12 @@ def same_place(target_name, candidate_name, places):
     addresses = get_global_symbols()
     return (tname != cname and tname in addresses and cname in addresses
             and addresses[tname] + tadd == addresses[cname] + cadd)
+
+
+def same_instruction(target_name, candidate_name, tsym_off, toff, coff, size):
+    """An address inside this function: retail names it from the function, our object from the section."""
+    there, here = branch_destination(target_name, tsym_off), local_target(candidate_name)
+    return there is not None and here is not None and toff <= there < toff + size and there - toff == here - coff
 
 
 def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
@@ -396,7 +411,8 @@ def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
                     same_ref = symbol_matches(tr[1], cr[1]) or (
                         tr[0] in ('R_PPC_ADDR16_HA', 'R_PPC_ADDR16_LO')
                         and owned_rodata_matches(tr[1], cr[1], owned_rodata or {})) or (
-                        same_place(tr[1], cr[1], data_places))
+                        same_place(tr[1], cr[1], data_places)) or (
+                        same_instruction(tr[1], cr[1], tsym_off, toff, coff, size))
                     if tr[0] != cr[0] or (to2 - to) != (co2 - co) or not same_ref:
                         ok = False
                         break
@@ -424,9 +440,10 @@ def compare_function(tb, cb, trel, crel, toff, coff, size, csym_off=None,
 
 
 def verify(target, compiled, all_symbols=False, symbol=None):
-    global ALLOW_SECTION_SYMBOLS
-    tb = read_section(target, ".text")
-    cb = read_section(compiled, ".text")
+    global ALLOW_SECTION_SYMBOLS, CODE
+    CODE = code_section(target)
+    tb = read_section(target, CODE)
+    cb = read_section(compiled, CODE)
     if ALLOW_SECTION_SYMBOLS:
         for sec in (".rodata", ".sdata2", ".data", ".sdata"):
             try:
@@ -443,6 +460,8 @@ def verify(target, compiled, all_symbols=False, symbol=None):
     tsym_off = {n: v for v, n in text_symbols(target)}
     tsyms = text_symbols(target)
     csyms = text_symbols(compiled)
+    gaps = {v for v, n in tsyms if n.startswith("gap_")}  # padding that dtk names; not a function
+    tsyms = [(v, n) for v, n in tsyms if v not in gaps]
     if symbol:
         tsyms = [(v, n) for v, n in tsyms if n == symbol]
         csyms = [(v, n) for v, n in csyms if n == symbol]
@@ -460,6 +479,8 @@ def verify(target, compiled, all_symbols=False, symbol=None):
         cnext = min([v for v, n in text_symbols(compiled) if v > cv] or [len(cb)])
         tsize = tnext - tv
         csize = cnext - cv
+        if tnext in gaps and cnext == len(cb) and csize > tsize and not any(cb[cv + tsize:]) and not any(tb[tnext:]):
+            csize = tsize  # both sides end in zeros up to the next section
         if tsize != csize:
             results.append(("FAIL", "%s size %d/%d" % (tn, csize, tsize)))
             all_ok = False

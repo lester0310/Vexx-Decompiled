@@ -8,6 +8,7 @@
 
 extern "C" {
 
+extern const double lbl_80257100 = 0.0; // INFERRED: nothing reads it, and that it is a number is a guess (8 bytes of 0)
 extern const double lbl_80257108 = 2147483648.0; // 2^31
 
 }
