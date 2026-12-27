@@ -218,8 +218,8 @@ Game code (`src/game/`) figures, matching the
 | Measure | Matched | Total | % |
 |---|---:|---:|---:|
 | Units configured `Matching` | 829 | 831 | 99.8% |
-| Functions | 10,707 | 10,713 | 99.9% |
-| Code bytes (ObjDiff matched) | 2,429,992 | 2,440,332 | 99.6% |
+| Functions | 10,708 | 10,713 | 100.0% |
+| Code bytes (ObjDiff matched) | 2,431,748 | 2,440,332 | 99.6% |
 | Data bytes in the source (whole DOL) | 734,428 | 739,460 | 99.3% |
 | `main.dol` SHA-1 | — | — | OK |
 
@@ -229,7 +229,7 @@ The data total leaves out 88,468 bytes of finished content that stays in your ow
 fonts, and the sound program and tables of Nintendo's libraries.
 
 The units, functions and code bytes cover the game code only. Counting the whole DOL, including the SDK and runtime
-libraries, the report has 904 units, 10,717 functions and 2,440,732 code bytes.
+libraries, the report has 903 units, 10,717 functions and 2,440,732 code bytes.
 <!-- progress:end -->
 
 The [progress dashboard](analysis-notes/decomp_progress_dashboard.html) has more detail and a history that you
