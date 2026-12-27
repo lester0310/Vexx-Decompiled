@@ -87,6 +87,13 @@ Drawing of the shimmer effect, two almost equal functions. Earlier attempts are 
     `actor_collision_response`). Without it 84 of 525. The function draws the heat shimmer after the overlays: it copies the frame, sets two warp layers and draws the particles through an indirect texture. Both values are guesses,
     change nothing at run time, and a port can drop them. Decision: with the coordinator.
 - 2026-12-26: the project owner approved the exception of `PostRenderAfterOverlays`, to be reviewed again later (recorded in `AGENTS.md`). Rebuilt and measured again by the coordinating session: same results with and without.
+- 2026-12-26 (Fable, second run): `PostRender` still 3 of 530 with the two values (82 in the source). Nothing new in the source.
+  - The first scheduling pass has the whole else arm in one block, from the call in `getViewMatrix` to the test of `_g_pMaterialManager`; the test of `speed` is not a block boundary there (it is gone before), although the function needs it (without it 66).
+    The copy `zero` is issued in cycle 11, after the store of 0.4; retail needs it one or two cycles earlier (then it overlaps 0.5 in `f13` and 0.4 in `f12` and gets `f11`). It waits for nine other instructions of the integer units and has the lowest priority (12).
+  - The copy depends on the call before it (a register that crosses no call must not be moved over one), so `adjust_priority` runs for it. It would get the highest priority if `zero` were set once and live at the end of the block; but the block contains the call of the particles, and a value that lives over it needs a saved register.
+  - Measured (R): the constants 0.002 and 0.4 in variables before the test of `speed` 3; changed by the test (`if (state == 1) { small = 0.0f; part = 0.0f; }`) 11 (only registers `r25`/`r29` change); the same before the camera split 3; tests of `camera` or `level` at four places of the else arm 3
+    (they are folded), of `self->state` 24 to 87; a test that reads `zero` after the second warp 71 to 72.
+  - `.rodata` 0x80287EA8 (272 bytes) is not only this unit's: it starts with the `x_debug.hpp` strings and "Post: Shimmer created/destroyed" of the original file, then floats, then "Blocking on an async load for CRC=%x.". Not owned.
 
 ## Blockers
 
