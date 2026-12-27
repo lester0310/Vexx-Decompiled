@@ -331,6 +331,8 @@ public:
 class CActorHealth : public CGameClassAllocator {
 public:
     CActorHealth();
+    int ParseProperty(CTextFileParser& parser);
+    static bool IsProperty(const CTextFileParser& parser);
 
     float m_health;         // 4
     float m_maximumHealth;  // 8
@@ -340,9 +342,9 @@ public:
     float m_hitStunLeft;    // 24
 };
 
-class CMaterial {
+class CMaterial : public CGameClassAllocator {
 public:
-    char unknown0[12];
+    char unknown4[8];
     int m_flags;                  // 12
     float m_friction;             // 16: negative when the actor decides
     int unknown20;
@@ -350,6 +352,11 @@ public:
     float m_damage;               // 28
     int unknown32;
     CBounceBehaviour* m_bouncer;  // 36
+    int unknown40;
+    // 44: table of virtual functions
+    virtual ~CMaterial();                                          // 1
+    virtual void Apply1(const CActor& self, CActor& other) const;  // 2
+    virtual void Apply2(const CActor& self, CActor& other) const;  // 3
 };
 #include "game/collision_record.hpp"
 class CCollisionResponse {
@@ -372,6 +379,9 @@ public:
 
     CActorTimers();
     ~CActorTimers() {}
+    int IsEmpty() const;
+    int ParseProperty(CTextFileParser& parser);
+    static bool IsProperty(const CTextFileParser& parser);
 
     float m_hold;             // 4
     float m_hide;             // 8
@@ -392,16 +402,25 @@ class CActorDrawInfo : public CGameClassAllocator {
 public:
     CActorDrawInfo();
     ~CActorDrawInfo();
+    CActorDrawInfo& operator=(const CActorDrawInfo& other);
+    int IsEmpty() const;
+    int ParseProperty(CTextFileParser& parser);
+    static bool IsProperty(const CTextFileParser& parser);
 
     float m_alpha;             // 4
     int m_renderFlags;         // 8
-    void* m_materialChanges;   // 12
+    struct CMaterialChanges* m_materialChanges;  // 12
 };
 
 class CBasicPhysics : public CGameClassAllocator {
 public:
     CBasicPhysics();
     void SetMass(float mass);
+    void CorrectSpeed();
+    float BounceBack(const CBasicPhysics* other, const vector3& normal, float friction, float elasticity);
+    float Nudge(CBasicPhysics& other, const vector3& normal, float friction, float elasticity);
+    int ParseProperty(CTextFileParser& parser);
+    static bool IsProperty(const CTextFileParser& parser);
     void AddForce(const vector3& force) { m_force += force; }
 
     float m_mass;          // 4
@@ -444,7 +463,9 @@ public:
 class CTumblingPhysics {
 public:
     CTumblingPhysics();
-    float unknown0[4];
+
+    vector3 m_axis;
+    float m_rate;  // 12: around the axis
 };
 
 class CSoundInfo;
@@ -531,29 +552,38 @@ public:
 class CPathFollower;  // path_followers.hpp
 class CBounceBehaviour {
 public:
-    char unknown0[112];
+    CBounceBehaviour();
+    int Bounce(CActor& actor, CActor& target, const CCollision& collision) const;
+    int Bounce(CActor& actor, CActor& target, const CCollision& collision);
+    int ParseProperty(CTextFileParser& parser);
+    static bool IsProperty(const CTextFileParser& parser);
+
+    char unknown0[96];
+    int m_targetKinds;    // 96
+    int m_state;          // 100
+    float m_stateTime;    // 104
+    float m_repeatTime;   // 108
     float m_timeLeft;     // 112
 };
-class CDamageBehaviour {
+class CDamageBehaviour : public CGameClassAllocator {
 public:
-    char unknown0[28];
+    CDamageBehaviour();
+    ~CDamageBehaviour();
+    int ParseProperty(CTextFileParser& parser);
+    static bool IsProperty(const CTextFileParser& parser);
+    void ApplyEntryDamage(CActor& source, CActor& target);
+    void Apply(CActor& source, CActor& target, float time);
+    int DoesDamageTo(const CActor& target) const;
+
+    int m_targetKinds;    // 4
+    int m_damageKind;     // 8
+    float m_touchDamage;  // 12
+    float m_entryDamage;  // 16
+    int m_isPerSecond;    // 20
+    float m_repeatTime;   // 24
     float m_timeLeft;     // 28
 };
-class CPlatformBehaviour {
-public:
-    void HandlePassengerEmbarks(CActor& platform, CActor* passenger);
-    void HandlePassengerDisembarks(CActor& platform, CActor* passenger);
-    int SagWasReached() const;
-    int HasReturned() const;
-    void Update(CActor& platform, float time);
-    void SetPosition(const vector3& position) { m_position = position; }
-
-    int m_isHeld;        // 0: at the start
-    int unknown4;
-    vector3 m_start;     // 8
-    char unknown20[44];
-    vector3 m_position;  // 64
-};
+#include "game/platform_behaviour_class.hpp"
 class CCounters : public CGameClassAllocator {
 public:
     struct CCounter {
@@ -612,6 +642,11 @@ class CActorSpecialties : public CGameClassAllocator {
 public:
     CActorSpecialties();
     ~CActorSpecialties();
+    int Reduce();
+    void AddSpinPeriods();
+    void AddBounce(const CBounceBehaviour& bounce);
+    void AddDamage(const CDamageBehaviour& damage);
+    void AddPlatform(const CPlatformBehaviour& platform);
     CGroundStepper* Stepper() const { return m_stepper; }
     CPathFollower* PathFollower() const { return m_pathFollower; }
     CBounceBehaviour* Bouncer() const { return m_bouncer; }
@@ -627,17 +662,17 @@ public:
     int m_defaultHistory[2];          // 24: CHistoryItem
     OwnedPtr<CTumblingPhysics> m_tumblingPhysics;  // 32
     CPathFollower* m_pathFollower;    // 36
-    void* m_shadow;                   // 40: CActorShadow
+    class CActorShadow* m_shadow;     // 40
     CBounceBehaviour* m_bouncer;      // 44
     CDamageBehaviour* m_damager;      // 48
-    void* m_keySequence;              // 52: CActorKeySequence
+    class CActorKeySequence* m_keySequence;  // 52
     const void* m_path;               // 56
     int m_pathId;                     // 60
     void* m_inventory;                // 64
     CCounters* m_counters;            // 68
     CPlatformBehaviour* m_platform;   // 72
-    void* m_autoSpin;                 // 76: CAutoSpin
-    void* m_interest;                 // 80: CInterest
+    class CAutoSpin* m_autoSpin;      // 76
+    class CInterest* m_interest;      // 80
     const void* m_trackingId;         // 84: SetTrackingId
 };
 

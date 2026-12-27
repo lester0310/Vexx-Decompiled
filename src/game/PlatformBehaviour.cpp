@@ -244,7 +244,7 @@ inline CPlatformBehaviour::CTipInfo::CTipInfo() {
 }
 
 CPlatformBehaviour::CPlatformBehaviour() {
-    m_word0 = 0;
+    m_isHeld = 0;
     m_embarks = kEmbarkNone;
     m_disembarks = kLeaveNone;
     m_embarkTimerFlags = 0;
@@ -254,9 +254,9 @@ CPlatformBehaviour::CPlatformBehaviour() {
     m_disembarkDelay = 0.0f;
     m_embarkTimer = 0.0f;
     m_disembarkTimer = 0.0f;
-    m_vector8.SetAll(0.0f);
-    m_vector20.Clear();
-    m_vector64.SetAll(0.0f);
+    m_start.SetAll(0.0f);
+    m_startAngles.Clear();
+    m_position.SetAll(0.0f);
 }
 
 // Property names, type (8 = on or off, 13 = float, 14 = name from a list), field offset and unit scale
