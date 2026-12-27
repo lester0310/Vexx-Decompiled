@@ -1575,7 +1575,7 @@ game/audio_platform.cpp:
 	.data       start:0x802A68A0 end:0x802A68D8
 	.bss        start:0x8030B400 end:0x8031B780
 
-game/audio_sample_manager.cpp:
+game/SampleManager.cpp:
 	.text       start:0x8014E178 end:0x8014E46C
 	.rodata     start:0x80272CE0 end:0x80272D78
 

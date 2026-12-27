@@ -13,7 +13,7 @@
 ![Compiler](https://img.shields.io/badge/Compiler-SN%20ProDG%203.9.3-8a2be2?style=flat-square)
 ![Language](https://img.shields.io/badge/Language-C%2B%2B98-00599c?style=flat-square&logo=cplusplus&logoColor=white)
 
-![Names](https://img.shields.io/badge/Functions%20with%20a%20name-10671%20%2F%2010715%20(99.6%25)-d29922?style=flat-square)
+![Names](https://img.shields.io/badge/Functions%20with%20a%20name-10715%20%2F%2010715%20(100.0%25)-d29922?style=flat-square)
 ![DOL](https://img.shields.io/badge/main.dol-SHA--1%20OK-2ea44f?style=flat-square)
 ![Host](https://img.shields.io/badge/Host-macOS%20(Apple%20Silicon)-000?style=flat-square&logo=apple&logoColor=white)
 [![License](https://img.shields.io/badge/License-CC0%201.0-lightgrey?style=flat-square)](LICENSE)
@@ -22,7 +22,7 @@
 
 <a href="#progress"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/progress/phase-dark.svg">
-  <img src="docs/images/progress/phase-light.svg" alt="Current phase: how many functions have their real name, by area of the game, and how much of the data is in the source" width="100%">
+  <img src="docs/images/progress/phase-light.svg" alt="The finished work: code, data, function names and source files, then the current phase with the names by area of the game" width="100%">
 </picture></a>
 
 > [!NOTE]
@@ -46,9 +46,9 @@ is built from this source:
 - **Data:** all of the planned data inside the program (text, numbers, tables and class method tables) comes from the source. Fonts,
   and the sound program and tables of Nintendo's libraries, are finished content rather than code. They stay out of this
   repository on purpose, and the build takes them from your own copy of the game.
-- **Names:** nearly every function has a name instead of an address. Where a PlayStation 2 build of the game
+- **Names:** every function has a name instead of an address. Where a PlayStation 2 build of the game
   proves the original name, that name is used. The others have a descriptive name of our own, clearly marked as such.
-- **Source files:** nearly all of the original source files are one file here again, under their own names.
+- **Source files:** nearly all of the original source files are one file here again, under their own names where these are known.
 
 What remains is to make the source better to read: real classes with named fields, better names where ours are guesses, and
 fewer of the [places that exist only for the match](#using-the-code-in-a-port). After that comes the goal of the project: source that
@@ -156,12 +156,12 @@ Read [`AGENTS.md`](AGENTS.md) first: it has the rules, the paths and the full wo
 
 ### Better names
 
-Nearly every function has a name, but many of them are our own. Help is most useful with those, and with the last functions
-that are still called by their address, for example `fn_801AE710`.
+Every function has a name, but about 2,000 of them are our own. Help is most useful with those, and with the data: most data
+objects are still called by their address, for example `lbl_802677AC`.
 
 1. **Pick a function** and read what it does in `src/game/`. Our own names have the comment
-   `// Name INFERRED (not recovered): ...`. List the functions without a name with
-   `grep '^fn_' config/GJXP51/symbols.txt`.
+   `// Name INFERRED (not recovered): ...`. List the data without a name with
+   `grep '^lbl_' config/GJXP51/symbols.txt`.
 2. **Find evidence for a name.** A name from the original game always comes before one of ours.
    A guess is welcome when it describes what the code does.
 3. **Add a row** to [`tools/names/names.tsv`](tools/names/names.tsv), or change the one that is there, and say what supports the
@@ -237,7 +237,7 @@ Figures of the source in `src/game/`, matching the
 | Data bytes in the source (whole DOL) | 739,456 | 739,456 | 100.0% |
 | `main.dol` SHA-1 | — | — | OK |
 
-Names: 10,671 of 10,715 functions have a name instead of an address (99.6%).
+Names: 10,715 of 10,715 functions have a name instead of an address (100.0%).
 
 The data total leaves out 88,468 bytes of finished content that stays in your own copy of the game on purpose:
 fonts, and the sound program and tables of Nintendo's libraries.

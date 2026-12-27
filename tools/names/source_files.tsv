@@ -16,7 +16,7 @@ view.cpp	class	0x332d10	0x8000e384	0x80011a48	1	32	done	1 needs	view.cpp
 GC_Draw.cpp	PS2	0x337900	0x80011a48	0x80013d28	1	8	done	1 needs	GC_Draw.cpp
 ShimmerEffectPS2.cpp	platform	0x31a4e0	0x801f3208	0x801f43f8	1	6	done	2 needs, 1 either	ShimmerEffectPS2.cpp
 snapshot effect (name not known)	none	0x31ad10	0x800144d8	0x80014ac8	1	15	rename	?	snapshot_effect.cpp
-SampleManager.cpp	class	0x36ab60	0x8014e178	0x8014e46c	1	6	rename	1 either	audio_sample_manager.cpp
+SampleManager.cpp	class	0x36ab60	0x8014e178	0x8014e46c	1	6	done	1 either	SampleManager.cpp
 Game.cpp	class	0x277bb0	0x8003fac8	0x8004448c	1	126	done	?	Game.cpp
 actor_8008417c (name not known)	none		0x8008417c	0x800842c8	1	5	rename	?	actor_8008417c.cpp
 pickup (name not known)	none		0x800e24d8	0x800e25e4	1	4	rename	?	pickup.cpp

@@ -444,7 +444,8 @@ def naming_bar(naming):
                        for key, _, color in kinds)
     legend = "".join('<span><i class="dot" style="background:{}"></i><b>{:,}</b> {}</span>'.format(color, counts[key], esc(label))
                      for key, label, color in kinds)
-    legend += '<span><i class="dot dot-empty"></i><b>{:,}</b> Still an address (fn_…)</span>'.format(total - naming["named"])
+    if naming["named"] < total:
+        legend += '<span><i class="dot dot-empty"></i><b>{:,}</b> Still an address (fn_…)</span>'.format(total - naming["named"])
     label = ", ".join("{} {}".format(counts[key], text) for key, text, _ in kinds)
     return ('<div class="status-track naming-track" role="img" aria-label="{}">{}</div><div class="status-legend">{}</div>'
             .format(esc(label), segments, legend))

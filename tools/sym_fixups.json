@@ -11521,7 +11521,7 @@
    "erase__Q25x_std66vector<16ItemInstancePair,Q25x_std29allocator<16ItemInstancePair>>FP16ItemInstancePair"
   ]
  ],
- "audio_sample_manager.o": [
+ "SampleManager.o": [
   [
    "FindSampleIndex__13SampleManageri",
    "FindSampleIndex__13SampleManagerFi"

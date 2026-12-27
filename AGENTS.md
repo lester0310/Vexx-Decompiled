@@ -54,10 +54,10 @@ Full rules: [`analysis-notes/README.md`](analysis-notes/README.md).
   playbook and blocked registry now) or create a dated top-level note per run.
 - **Reading:** before a unit, read `units/<unit>/index.md`, then
   `grep -ril <symbol> analysis-notes/`. Read matching lines, not whole legacy files.
-- **Real names:** many `fn_XXXXXXXX` functions have a suggested PS2 name
+- **Real names:** every function has a name since 2026-12-26; those with the evidence `INFERRED` may still get a better one. Many have a suggested PS2 name
   (class, method and argument types). Generate the list once with
   `python3 tools/names/match_ps2_gc_functions.py --output analysis-notes/runs/ps2-gc-function-matches.tsv`,
-  then `grep -i <fn_name> analysis-notes/runs/ps2-gc-function-matches.tsv`.
+  then `grep -i <address> analysis-notes/runs/ps2-gc-function-matches.tsv`.
   The `confidence` column is high (94–100% correct on held-out names),
   medium (85–95%) or low (about 65%). All are suggestions, not facts: confirm
   against the code before relying on them (`python3 tools/names/verify_names.py <address> <name>`).

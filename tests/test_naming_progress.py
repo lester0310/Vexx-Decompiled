@@ -46,7 +46,7 @@ class NamingProgressTests(unittest.TestCase):
 
     def test_original_files(self):
         text = "file\taction\nA.cpp\tdone\nB.cpp\trename\nC.cpp\tjoin\nD.cpp\tsplit first\n"
-        self.assertEqual(measure_files(text), {"total": 4, "whole": 2, "joined": 1, "rename": 1, "join": 1, "split": 1})
+        self.assertEqual(measure_files(text), {"total": 4, "whole": 2, "joined": 1, "rename": 1, "join": 1, "split": 1, "border": 0})
 
 
 if __name__ == "__main__":

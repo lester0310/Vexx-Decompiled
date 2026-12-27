@@ -1,4 +1,5 @@
 // Vexx (GJXP51) - SampleManager: the samples in sound memory and their users
+// INFERRED: the file name, from the class.
 // Range: 0x8014E178 - 0x8014E46C (756 bytes, 6 functions)
 
 #include "game/audio_driver.hpp"

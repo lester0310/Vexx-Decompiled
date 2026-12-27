@@ -25,3 +25,5 @@ SampleManager. ProDG game code.
 ## Sources
 
 - [older library compiler](../../sessions/2026-12-22-older-library-compiler.md)
+
+The source file was `audio_sample_manager.cpp` until 2026-12-26; it is `SampleManager.cpp` now.

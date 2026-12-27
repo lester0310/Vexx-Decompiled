@@ -462,7 +462,6 @@ CPS2RenderStage::~CPS2RenderStage() {}
 
 // 0x80200450 (4 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-// Name INFERRED (not recovered): describes what the code does.
 void CPS2RenderStage::DoNothing() {}
 
 // 0x80200454 (76 bytes)
