@@ -25,6 +25,7 @@ Joined from [shimmer_effect_draw](../shimmer_effect_draw/index.md) (all earlier 
     and it depends on where the first scheduler puts the copy. With `zero = 0.0f;` before `getViewMatrix` the copy goes to `f11`; at the three places after that call it stays in `f13`.
   - The same text at the same places gives `f13` in `PostRenderAfterOverlays`, as in retail. So both functions now have the same form. Before, `zero` stood directly before the last `SetWarp` of the else arm there; both places are exact.
   - The last argument that is zero in `DRAW_ClearScreen` can be `zero` itself, so the second assignment has a reader now. Exact in both functions with `zero` or with `0.0f`.
+- 2026-12-26: the project owner approved the exception of `PostRender` (`AGENTS.md`), to be reviewed again later. Rebuilt by the coordinating session: 6/6, 82 different without the values.
 
 ## Request: three unread assignments in `PostRender` (open)
 

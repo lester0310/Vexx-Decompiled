@@ -137,7 +137,7 @@ apply the same bar here.
     needs the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `fn_80180660` of `PlayerObject` alone has an **inferred value** (`phase` in case 85; the unit was `player_claw_slash`) that nothing reads. Retail shows a second read of the animation there that
     left no instructions, but not its purpose. The comment in the source explains it, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
-  - Exception, by delegated decision on 2026-12-24: `snapshot_filter_reset` alone has an **inferred value** (`level` in `fn_801F43CC`) that nothing reads. Retail keeps `self` in a saved register after the only
+  - Exception, by delegated decision on 2026-12-24: `ShimmerEffectPS2` alone (before its join `snapshot_filter_reset`) has an **inferred value** (`level` in `fn_801F43CC`) that nothing reads. Retail keeps `self` in a saved register after the only
     call there, a trace of code that left no instructions. What stood there is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `CountdownDisplay` alone (before its join `countdown_slide_update`) has an **inferred value** (`part` in the case 0 of `fn_801E6E58`) that nothing reads. The constant 0 comes before 1 in retail, a trace
     of code that left no instructions. What stood there is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
@@ -171,8 +171,9 @@ apply the same bar here.
   - Exception, by decision of the project owner on 2026-12-26: `MoveWithoutStepping` and `MoveWithStepping` of `Actor` alone have two **inferred values** each that nothing reads (`first` and `nudge`; `stepper`, and `stride` in
     `StrideOf`). Without them 121 of 439 and 69 of 869 instructions differ. The names and the tests are guesses, and a port can drop all four.
     Evidence: `analysis-notes/units/actor/index.md` and `analysis-notes/units/actor_hierarchy_behavior_suite/index.md`. Another function needs the same evidence and the project owner's approval.
-  - Exception, by decision of the project owner on 2026-12-26, **to be reviewed again later**: `PostRenderAfterOverlays` of `shimmer_effect_draw` alone has two **inferred values** (`speed`, chosen by the state, and `zero`) that nothing
-    reads. Without them 84 of 525 instructions differ. The names, values and places are guesses, and a port can drop both. Evidence: `analysis-notes/units/shimmer_effect_draw/index.md`. Another function needs the same evidence and approval.
+  - Exception, by decision of the project owner on 2026-12-26, **to be reviewed again later**: `PostRender` and `PostRenderAfterOverlays` of `ShimmerEffectPS2` alone (before its join `shimmer_effect_draw`) have the same **inferred values** that
+    nothing reads: `speed`, chosen by the state in both arms, and `zero = 0.0f` in the else arm. Without them 82 of 530 and 84 of 525 instructions differ. The names, values and places are guesses, and a port can drop them.
+    Evidence: `analysis-notes/units/shimmereffectps2/index.md`. Another function needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-25: `PreCacheManager` alone has an **inferred sum** (`memoryUsed[type] += MemoryNow();`, where `MemoryNow` returns 0) in `fn_80054B40`, `fn_80054BF4` and `fn_80054CA8`. The game prints
     "Memory Used in PreCache", but nothing adds to it. The name and the expression are guesses, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-25: `game_controllers_front` alone has an **unused array** (`unused[32]` in `fn_800445E0`). Retail reserves 32 bytes of the stack there and does nothing else (24 bytes give 2 different).
