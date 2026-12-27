@@ -17,7 +17,7 @@ public:
     virtual void PostRenderAfterOverlays() = 0;  // 4
     static CShimmerEffect* Alloc(ScreenLevel* level, EffectBitmap* bitmap);
 
-    // Name INFERRED (not recovered): the level that the effect belongs to, or the one that is drawn now.
+    // The level that the effect belongs to, or the one that is drawn now. The name is ours.
     ScreenLevel* Onto() {
         if (m_level)
             return m_level;
@@ -54,6 +54,9 @@ extern const char lbl_80287F30[] = "Post: Shimmer destroyed\n";
 void CShimmerEffectPS2::PostRender() {
     if (!IsActive())
         return;
+    // INFERRED: that this variable gets its value in the else arm too, where nothing reads it. Retail copies a zero into a register of its own
+    // there. The same text gives f11 here and f13 in PostRenderAfterOverlays, as in retail. The name is a guess; a port can drop that assignment.
+    float zero;
     ScreenBitmap* target = getRenderTarget();
     ScreenCamera* camera = screenEffects->camera;
     ScreenLevel* level = Onto();
@@ -98,6 +101,13 @@ void CShimmerEffectPS2::PostRender() {
                             renderDeferred(_g_pMaterialManager);
                         Matrix4 matrix;
                         getViewMatrix(camera, matrix);
+                        // INFERRED: a value that nothing reads. Retail shows that a choice by the state stood here and left no instructions (the PS2 game
+                        // moves the warp here when the state is 1). The name and the values are guesses; a port can drop it.
+                        float speed;
+                        if (m_state == 1)
+                            speed = 1.0f;
+                        else
+                            speed = 2.0f;
                         screenEffects->SetWarpCount(2);
                         screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
                         screenEffects->SetWarp(1, u1 - u0, v1 - v0, u0, v0);
@@ -113,7 +123,14 @@ void CShimmerEffectPS2::PostRender() {
                 if (_g_pMaterialManager)
                     renderDeferred(_g_pMaterialManager);
                 Matrix4 matrix;
+                zero = 0.0f;
                 getViewMatrix(camera, matrix);
+                // INFERRED: as in the loop above.
+                float speed;
+                if (m_state == 1)
+                    speed = 1.0f;
+                else
+                    speed = 2.0f;
                 screenEffects->SetWarpCount(2);
                 screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
                 screenEffects->SetWarp(1, 1.0f, 1.0f, 0.0f, 0.0f);
@@ -144,7 +161,8 @@ void CShimmerEffectPS2::PostRender() {
                 { 0.0f, amount * half, 0.0f },
             };
             GXSetIndTexMtx(1, warp, 1);
-            DRAW_ClearScreen__Fiiiffiiiiii(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
+            zero = 0.0f;
+            DRAW_ClearScreen__Fiiiffiiiiii(1, 1, 0, 1.0f, zero, 0, 0, 0, 0, 0, 1);
             GXSetTevDirect(0);
             GXSetNumIndStages(0);
         }
@@ -156,8 +174,7 @@ void CShimmerEffectPS2::PostRender() {
 void CShimmerEffectPS2::PostRenderAfterOverlays() {
     if (!IsActive())
         return;
-    // INFERRED: a variable that nothing reads, set here and at the end. Retail copies the zero of the last two warp values into a register of its
-    // own (fmr f13,f31), a trace of a variable that was set to zero twice. The name and the places are guesses; a port can drop it.
+    // INFERRED: as in PostRender.
     float zero;
     ScreenBitmap* target = getRenderTarget();
     ScreenCamera* camera = screenEffects->camera;
@@ -199,8 +216,7 @@ void CShimmerEffectPS2::PostRenderAfterOverlays() {
                         renderDeferred(_g_pMaterialManager);
                     Matrix4 matrix;
                     getViewMatrix(camera, matrix);
-                    // INFERRED: a value that nothing reads. Retail shows that a choice by the state stood here and left no instructions (the PS2 game
-                    // moves the warp here when the state is 1). The name and the values are guesses; a port can drop it.
+                    // INFERRED: as in PostRender.
                     float speed;
                     if (m_state == 1)
                         speed = 1.0f;
@@ -221,6 +237,7 @@ void CShimmerEffectPS2::PostRenderAfterOverlays() {
             if (_g_pMaterialManager)
                 renderDeferred(_g_pMaterialManager);
             Matrix4 matrix;
+            zero = 0.0f;
             getViewMatrix(camera, matrix);
             // INFERRED: as in the loop above.
             float speed;
@@ -230,7 +247,6 @@ void CShimmerEffectPS2::PostRenderAfterOverlays() {
                 speed = 2.0f;
             screenEffects->SetWarpCount(2);
             screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
-            zero = 0.0f;
             screenEffects->SetWarp(1, 1.0f, 1.0f, 0.0f, 0.0f);
             renderParticles(m_particles, matrix, 2);
             screenEffects->warps = 0;
@@ -260,7 +276,7 @@ void CShimmerEffectPS2::PostRenderAfterOverlays() {
         };
         GXSetIndTexMtx(1, warp, 1);
         zero = 0.0f;
-        DRAW_ClearScreen__Fiiiffiiiiii(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
+        DRAW_ClearScreen__Fiiiffiiiiii(1, 1, 0, 1.0f, zero, 0, 0, 0, 0, 0, 1);
         GXSetTevDirect(0);
         GXSetNumIndStages(0);
     }

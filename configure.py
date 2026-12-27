@@ -1054,7 +1054,7 @@ config.libs = [
         Object(Matching, "game/PrismEdgedBlurFullscreenEffectPS2_table.cpp", source="game/PrismEdgedBlurFullscreenEffectPS2.cpp", is_table=True),
         Object(Matching, "game/RadialBlurFullscreenEffectPS2.cpp", extra_cflags=["-mps-float"], table_units=["game/RadialBlurFullscreenEffectPS2_table.cpp"]),
         Object(Matching, "game/RadialBlurFullscreenEffectPS2_table.cpp", source="game/RadialBlurFullscreenEffectPS2.cpp", is_table=True),
-        Object(NonMatching, "game/ShimmerEffectPS2.cpp", extra_cflags=["-mps-float"], table_units=["game/ShimmerEffectPS2_table.cpp"]),
+        Object(Matching, "game/ShimmerEffectPS2.cpp", extra_cflags=["-mps-float"], table_units=["game/ShimmerEffectPS2_table.cpp"]),
         Object(Matching, "game/ShimmerEffectPS2_table.cpp", source="game/ShimmerEffectPS2.cpp", is_table=True),
         Object(Matching, "game/SnapshotEffectPS2.cpp", extra_cflags=["-mps-float"], table_units=["game/SnapshotEffectPS2_table.cpp"]),
         Object(Matching, "game/SnapshotEffectPS2_table.cpp", source="game/SnapshotEffectPS2.cpp", is_table=True),
