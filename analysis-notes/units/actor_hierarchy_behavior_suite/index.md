@@ -131,3 +131,4 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
   - `CCollisionResponse` needs a constructor of its own without arguments. With the default argument `tries = 4`, the 4 gets a register of its own and the stores of `Move`, `Turn` and `Scale` change order.
   - The first statement of `MoveWithoutStepping` must read the member of `space` directly. Through the accessor, 143 of 439 agree.
   - `CActor` 544 and 548 were called `m_ignores` and `m_alsoIgnores`. `ParseProperty` gives them the properties "Touches" and "Ignores", so they are `m_onlyTouches` and `m_ignores` now, in all files.
+- 2026-12-26: joined into `Actor.cpp`. New notes are in `analysis-notes/units/actor/index.md`, also the exact form of `MoveWithStepping` and its request.

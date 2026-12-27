@@ -108,3 +108,4 @@ None. Older text:
 ## Sources
 
 - `analysis-notes/sessions/2026-12-24-agent-guide.md` (method)
+- 2026-12-26: joined into `Actor.cpp`. New notes are in `analysis-notes/units/actor/index.md`.

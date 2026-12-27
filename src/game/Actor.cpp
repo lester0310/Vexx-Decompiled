@@ -1495,9 +1495,10 @@ void CActor::MoveWithStepping(CCollisionSubspace& space) {
         raised += up;
         MoveTo(*this, raised);
     } else Clear(up);
-    int again = 0;
+    int again;
     int tries = 0;
     do {
+        again = 0;
         if (walks) {
             vector3 ahead = move;
             float length = x_std::max(StrideOf(*info), distance);

@@ -32,3 +32,19 @@
   - `actor_constants.cpp` stays apart. At the end of `Actor.cpp` its constants come before the three `0.0` of `UpdateHealth`, `UpdateBouncer` and `UpdateDamager` (0x80267C60-0x80267C68), which the compiler writes last. With labels for these three
     the order is right, but `UpdateBouncer` and `UpdateDamager` swap f12 and f13 (18 forms tried, best 12 lines of difference).
   - The row of this file in `tools/names/source_files.tsv` had no start address and one column too many; corrected.
+- 2026-12-26 (join, step 3, `MoveWithStepping`): the source went from 82 to 69 of 869 with ordinary C++. An **exact form (869/869) is known, but it needs two statements that do nothing**; not in the source, see the request below.
+  - `again = 0;` is the first statement **inside** the loop: retail's jump back at 0x800C3E20 goes to the `li r27,0` at 0x800C37D8. The older notes called this "seven instructions later than ours".
+  - `CCollisionResponse()` assigns its members in its body, in the order of the class (1, 0, 4, 0). With initializers the 0 of the response in the loop gets a register of its own. 24 orders of assignment measured: this one 2, the next best 6 (with the test form of that time), initializers 11.
+    All other functions of the file stay as they were. This replaces the older explanation (more instructions in the loop).
+  - The stepper (`info`) needed two more uses for r19. **One** test of its height in the loop is enough, because a use in a loop counts twice; the two dead tests of the older test form are not needed. The same test gives the order of
+    `lfs f31` and `lfs f0,16(r19)`: without it the second scheduler sees two users of the height and one of the 0.0.
+- 2026-12-26, **request for an exception, not decided and not in the source** (`MoveWithStepping`, two inferred values that nothing reads):
+  `CGroundStepper* stepper = DirectStepper(*this); if (stepper) stepper = 0;` as the first statement, and in `StrideOf` `float stride = stepper.m_height; if (stride == 0.0f) stride = usual;` before the real test.
+  1. Levers, instructions different (of 869): none 69, start only 41, `StrideOf` only 29, both **0**.
+     Start (with the value in `StrideOf`): test of the stepper, of `m_level`, of `m_settings`, `for (int k = 0; k < 0; ++k) { }` or `if (0) { loop }` 0; a pointer of `space` 2; the mesh 10; `do { } while (0)`, a `float` loop, the motion or the specialties 29.
+     Start, ordinary forms: 16 of `DirectStepper` and the condition (29 to 83) and 13 of `ActiveStepper`, among them the four early returns that the PS2 code shows (29 to 98; early returns alone 74 to 108 before).
+     `StrideOf`, ordinary forms (with the start): about 40 (ternary, one or two returns, named values, `Has...` helpers, nested calls, 0.0 in a variable): 41 or more. `if (h != 0.0f) h = 0.0f;` in place of the value also gives 0.
+  2. Earlier approvals of the same kind: `first` and `nudge` in `MoveWithoutStepping`, the loops of `Scale` and `Move` (all in this file, 2026-12-26). Alike: retail shows a trace, not the statement. Unlike: none known.
+  3. The function moves an actor that can climb steps: up, ahead, down. The two values change nothing. That something stood there is shown; what it was is a guess. A port can drop both.
+  - Checked with the exact form built as `Matching` (then undone): `main.dol` OK, 10,709 functions, `complete_data` 735,612.
+  - `verify_unit.py game/Actor --all` still reports `MoveWithoutStepping` 437/439 then: the retail object that dtk makes has `lis r19,0x8026` at 0x800C40C8 without a relocation. The linked game is the same.

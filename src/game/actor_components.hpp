@@ -366,7 +366,12 @@ public:
 #include "game/collision_record.hpp"
 class CCollisionResponse {
 public:
-    CCollisionResponse() : m_isBlocked(1), m_flags(0), m_mode(4), m_hasVelocity(0) {}
+    CCollisionResponse() {
+        m_isBlocked = 1;
+        m_flags = 0;
+        m_mode = 4;
+        m_hasVelocity = 0;
+    }
     CCollisionResponse(int tries) : m_isBlocked(1), m_flags(0), m_mode(tries), m_hasVelocity(0) {}
 
     int m_isBlocked;     // 0
