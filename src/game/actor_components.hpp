@@ -33,6 +33,7 @@ public:
     T* Get() const { return m_object; }
     T* operator->() const { return m_object; }
     T& operator*() const { return *m_object; }
+    operator T*() const { return m_object; }
     void Set(T* object) {
         delete m_object;
         m_object = object;
@@ -376,6 +377,15 @@ public:
     Timers m_timers;          // 16
 };
 
+class CActorUpdateInfo : public CGameClassAllocator {
+public:
+    CActorUpdateInfo();
+    int ParseProperty(CTextFileParser& parser);
+
+    int m_flags;          // 4
+    float m_activeRange;  // 8
+};
+
 class CActorDrawInfo : public CGameClassAllocator {
 public:
     CActorDrawInfo();
@@ -415,11 +425,19 @@ public:
     float m_depth;      // 20
     float m_density;    // 24: property "Density"
 };
-class CAngularPhysics {
+class CAngularPhysics : public CGameClassAllocator {
 public:
-    char unknown0[64];
+    CAngularPhysics();
+    void Update(const radian3& angles, float time);
+    int IsEmpty() const;
+    int ParseProperty(CTextFileParser& parser);
+    static bool IsProperty(const CTextFileParser& parser);
+
+    vector3 m_inertia;   // 4: 0 for an axis that does not turn
+    char unknown16[48];
     vector3 m_velocity;  // 64
     vector3 m_force;     // 76
+    char unknown88[36];
 };
 class CTumblingPhysics {
 public:

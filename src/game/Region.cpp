@@ -70,9 +70,9 @@ inline void CRegion::SetStrength(float strength) { m_strength = strength; }
 // CRegion::End
 // Name INFERRED (not recovered): describes what the code does.
 inline void CRegion::End() {
-    if (m_mergedInto) LogWarning__5CGameFPCce(_g_Game, "Cannot remove merged region '%s'", m_name);
+    if (m_mergedInto) LogWarning__5CGameFPCce(_g_Game, "Cannot remove merged region '%s'", m_name.c_str());
     else if (!m_negative.empty() || !m_positive.empty())
-        LogWarning__5CGameFPCce(_g_Game, "Cannot remove region '%s' with positive/negative merged regions", m_name);
+        LogWarning__5CGameFPCce(_g_Game, "Cannot remove region '%s' with positive/negative merged regions", m_name.c_str());
     else CActor::End();
 }
 

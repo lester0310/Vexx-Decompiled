@@ -58,7 +58,7 @@ int CVideoActor::ParseProperty(CTextFileParser& parser) {
         if (order < -128 || order > 126) {
             if (order < -128) m_order = -128;
             else if (order <= 126) m_order = 127;
-            _g_Game->LogWarning("DATA ERROR: actor: '%s'\r\n'%s'\r\n  render order changed from %d to %d\n", m_name, ClassName(), order, m_order);
+            _g_Game->LogWarning("DATA ERROR: actor: '%s'\r\n'%s'\r\n  render order changed from %d to %d\n", m_name.c_str(), ClassName(), order, m_order);
         }
         SetRenderOrder(m_order);
     } else if (parser == "v_mov") {

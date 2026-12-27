@@ -936,7 +936,7 @@ void CPortal::Render(CCamera& camera) {
             normal.y = plane->y;
             normal.z = plane->z;
         } else {
-            x_printf__FPCce("PORTAL: Unable to find plane '%s'\n", m_name);
+            x_printf__FPCce("PORTAL: Unable to find plane '%s'\n", m_name.c_str());
         }
         int winding = ENG_GetBackfaceWinding__Fv();
         if (winding == 1)

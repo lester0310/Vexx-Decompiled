@@ -482,7 +482,7 @@ void CFreeFollowCameraBehavior::ActorsToKeepInViewDebugInfo() {
         ActorToFollowInfo* info = CActorsToFollow::Info(it);
         const CActor* actor = CActorsToFollow::Actor(it);
         if (actor)
-            x_sprintf__FPcPCce(text, "%s wt:%6.3f %s", actor->m_name, info->m_weight, info->m_isAttenuated ? "" : "NA");
+            x_sprintf__FPcPCce(text, "%s wt:%6.3f %s", actor->m_name.c_str(), info->m_weight, info->m_isAttenuated ? "" : "NA");
         else
             x_sprintf__FPcPCce(text, "NULL wt:%6.3f %s", info->m_weight, info->m_isAttenuated ? "" : "NA");
     }

@@ -13,6 +13,7 @@
 // (tools/names/pair_methods.py writes the pairs). An __asm__ name does not work here: the assembler stops without a message
 // when a method with such a name is defined.
 #include "game/actor_components.hpp"
+#include "game/owned_string.hpp"
 
 class CAnimationLinksList;
 class CBehaviour;
@@ -43,6 +44,9 @@ struct CActorSiblingLinks : CActorLinkPair {};
 
 // The head of the list of the ActorRefs to an actor
 struct ActorRefTarget {
+    ActorRefTarget() : m_firstRef(this), m_lastRef(this) {}
+    ~ActorRefTarget();
+
     void* m_firstRef;
     void* m_lastRef;
 };
@@ -61,6 +65,23 @@ public:
     struct UpdateEntry {
         int m_priority;
         UpdateFunction m_function;
+    };
+    // An x_std::vector and an x_std::list. The library has their functions. INFERRED: the names.
+    struct UpdateFunctions : VectorOf<UpdateEntry> {
+        struct Allocator {
+            Allocator() {}
+        };
+        UpdateFunctions(const Allocator& allocator = Allocator());
+        ~UpdateFunctions();
+    };
+    struct FollowingParticles {
+        struct Allocator {
+            Allocator() {}
+        };
+        FollowingParticles(const Allocator& allocator = Allocator());
+        ~FollowingParticles();
+
+        int m_words[5];
     };
     struct dynamic_cast_info_type {
         const dynamic_cast_info_type* m_parent;
@@ -525,14 +546,14 @@ public:
     unsigned char m_particlesAreSuppressed;  // 113: SuppressParticles
     unsigned char m_rotationIsRelative;  // 114: property "RelRot"
     unsigned char unknown115;
-    const char* m_name;                  // 116: property "Name"; an x_std::string
-    const char* m_className;             // 120: ClassName; an x_std::string
+    OwnedString m_name;                  // 116: property "Name"
+    OwnedString m_className;             // 120: ClassName
     CActor* m_parent;                    // 124
     CActor* m_administrativeParent;      // 128: AttachAdministrativeChild
     CActorSiblings m_children;           // 132
     CGeometry* m_geometry;               // 144
     vector3 m_scale;                     // 148: property "Scale"
-    const char* m_geometryFileName;      // 160: GeometryFileName; an x_std::string
+    OwnedString m_geometryFileName;      // 160: GeometryFileName
     OwnedPtr<CCollisionGeometry> m_collision;  // 164
     vector3 m_startPosition;             // 168
     radian3 m_startAngles;               // 180
@@ -546,8 +567,8 @@ public:
     OwnedPtr<CFloatingPhysics> m_floatingPhysics;  // 280: AddFloatingPhysics
     vector3 m_movement;                  // 284: for the next update
     vector3 m_shove;                     // 296: ClearShove
-    ActorRef m_shovedBy;                 // 308
-    CAngularPhysics* m_angularPhysics;   // 320
+    CLinkedRef m_shovedBy;               // 308
+    OwnedPtr<CAngularPhysics> m_angularPhysics;    // 320
     OwnedPtr<CActorMode> m_mode;         // 324
     // The alignment gives the class its size of 616 bytes (Make): 4 bytes after the method table are never used.
     mutable matrix4 m_objectToWorld __attribute__((aligned(8)));  // 328: SetObjectToWorld
@@ -560,8 +581,8 @@ public:
     CPendingLinkEvents* m_pendingLinkEvents;        // 476
     CRechargingLinkCauses* m_rechargingLinkCauses;  // 480
     OwnedPtr<CActorDrawInfo> m_drawInfo; // 484: AddDrawInfo
-    int m_updateInfo[3];                 // 488: CActorUpdateInfo
-    CActorMotion* m_motion;              // 500
+    CActorUpdateInfo m_updateInfo;       // 488
+    OwnedPtr<CActorMotion> m_motion;     // 500
     OwnedPtr<CSounds> m_sounds;          // 504: LoadSound
     const CActorTypeInfo* m_typeInfo;    // 508: SetActorTypeInfo
     OwnedPtr<CActorHealth> m_health;     // 512: AddHealthInfo
@@ -579,8 +600,8 @@ public:
     const void* m_renderPlace;           // 560: SetRenderGridPlacement
     const void* m_updatePlace;           // 564: SetUpdateGridPlacement
     int unknown568;
-    VectorOf<UpdateEntry> m_updateFunctions;  // 572: AddUpdateFunction
-    int m_followingParticles[5];         // 588: a list; AddFollowingParticle
+    UpdateFunctions m_updateFunctions;   // 572: AddUpdateFunction
+    FollowingParticles m_followingParticles;  // 588: AddFollowingParticle
     // 608: table of virtual functions
 };
 

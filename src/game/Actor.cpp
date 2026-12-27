@@ -3163,7 +3163,7 @@ void CActor::SetActorTypeInfo(const CActorTypeInfo* info) {
     if (m_typeInfo != info) {
         if (m_typeInfo) {
             if (HasPrivateFlag(0x10000)) {
-                StringOf(m_className) = StringOf(m_typeInfo->m_className);
+                m_className = reinterpret_cast<const OwnedString&>(m_typeInfo->m_className);
                 m_privateSettings &= ~0x10000;
             }
             m_typeInfo->RemoveReference();
@@ -3172,15 +3172,15 @@ void CActor::SetActorTypeInfo(const CActorTypeInfo* info) {
         if (info) {
             m_typeInfo = info;
             info->AddReference();
-            if (x_stricmp__FPCcT0(StringOf(m_className).c_str(), info->m_className) == 0) {
+            if (x_stricmp__FPCcT0(m_className.c_str(), info->m_className) == 0) {
                 m_privateSettings |= 0x10000;
-                StringOf(m_className).clear();
-                StringOf(m_className).reserve(0);
+                m_className.clear();
+                m_className.reserve(0);
             }
-            if (x_stricmp__FPCcT0(StringOf(m_geometryFileName).c_str(), info->m_geometryName) == 0) {
+            if (x_stricmp__FPCcT0(m_geometryFileName.c_str(), info->m_geometryName) == 0) {
                 m_privateSettings |= 0x20000;
-                StringOf(m_geometryFileName).clear();
-                StringOf(m_geometryFileName).reserve(0);
+                m_geometryFileName.clear();
+                m_geometryFileName.reserve(0);
             }
         }
     }

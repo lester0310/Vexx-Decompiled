@@ -511,7 +511,7 @@ inline void CLinkEventToCallFunction::Apply(CActor*, CActor*, CActor* target) co
 inline void CLinkEventToDestroy::Apply(CActor*, CActor*, CActor* target) const {
     _g_Game->NarrateLink(target, "Remove");
     if (HasAny(target->m_kinds, 0x4000))
-        _g_Game->LogWarning("You must not remove a portal from a level: %s", target->m_name);
+        _g_Game->LogWarning("You must not remove a portal from a level: %s", target->m_name.c_str());
     else
         target->End();
 }
@@ -526,7 +526,7 @@ inline void CLinkEventToDestroy::Apply(CParticle* particle) const {
 }
 
 inline void CLinkEventToIntroduce::Apply(CActor*, CActor* source, CActor* target) const {
-    _g_Game->NarrateLink(target, "Introduce from %s", source->m_name);
+    _g_Game->NarrateLink(target, "Introduce from %s", source->m_name.c_str());
     source->SendMessageTo(target, 2, 0, 0);
 }
 
@@ -1199,16 +1199,16 @@ void CLinkEventToChangeMode::Apply(CActor*, CActor*, CActor* target) const {
             if (mode && *mode) {
                 if (!target->SetMode(mode) && NumberOfTimesToGiveWarning_2675 > 0) {
                     NumberOfTimesToGiveWarning_2675--;
-                    _g_Game->LogWarning("Could not set the child's mode to '%s' (for actor '%s').", mode, target->m_name);
+                    _g_Game->LogWarning("Could not set the child's mode to '%s' (for actor '%s').", mode, target->m_name.c_str());
                 }
             } else if (NumberOfTimesToGiveWarning_2681 > 0) {
                 NumberOfTimesToGiveWarning_2681--;
                 _g_Game->LogWarning("Could not find a valid parent or child mode to change to (for actor '%s').",
-                                        target->m_name);
+                                        target->m_name.c_str());
             }
         } else if (NumberOfTimesToGiveWarning_2687 > 0) {
             NumberOfTimesToGiveWarning_2687--;
-            _g_Game->LogWarning("This child does NOT appear to have a parent (for actor '%s').", target->m_name);
+            _g_Game->LogWarning("This child does NOT appear to have a parent (for actor '%s').", target->m_name.c_str());
         }
     }
 }
@@ -1511,7 +1511,7 @@ inline CLinkEventToMerge::CLinkEventToMerge() {
 
 inline void CLinkEventToMerge::Apply(CActor*, CActor* source, CActor* target) const {
     if (source && target && CanMerge(source)) {
-        _g_Game->NarrateLink(target, "Region merge into: %s", source->m_name);
+        _g_Game->NarrateLink(target, "Region merge into: %s", source->m_name.c_str());
         static_cast<CRegion*>(source)->Merge(target, m_type == 0);
     }
 }
@@ -1534,7 +1534,7 @@ inline CLinkEventToConnectChannels::CLinkEventToConnectChannels() {}
 
 inline void CLinkEventToConnectChannels::Apply(CActor*, CActor* source, CActor* target) const {
     if (source && target) {
-        _g_Game->NarrateLink(target, "Channel connect from %s", source->m_name);
+        _g_Game->NarrateLink(target, "Channel connect from %s", source->m_name.c_str());
         CMachineConnection::ConnectMachineParts(*source, *target, -1, -1, CMachineConnection::kChannels, m_formula);
     }
 }
@@ -1590,7 +1590,7 @@ void CLinkEventToAttach::Apply(CActor*, CActor* source, CActor* target) const {
                 target = oldSource;
                 targetPoint = oldPoint;
             }
-            _g_Game->NarrateLink(target, "Attach %s to %s", target->m_name, source->m_name);
+            _g_Game->NarrateLink(target, "Attach %s to %s", target->m_name.c_str(), source->m_name.c_str());
             int sourceIndex = -1;
             int targetIndex = -1;
             if (*targetPoint && target->m_typeInfo) {
@@ -4796,7 +4796,7 @@ void CLinkEventLightningStrike::Apply(CActor*, CActor* source, CActor* target) c
                 }
             }
         } else {
-            _g_Game->NarrateLink(target, "Lightning from %s to %s", source->m_name, target->m_name);
+            _g_Game->NarrateLink(target, "Lightning from %s to %s", source->m_name.c_str(), target->m_name.c_str());
             int fromHotPoint = -1;
             int toHotPoint = -1;
             if (!m_sourceHotPoint.empty() && source->m_typeInfo)
@@ -4971,7 +4971,7 @@ void CLinkEventMorphExpression::Apply(CActor*, CActor*, CActor* target) const {
     if (target) {
         if (m_isPrepared) {
             if (!target->PlayMorph(m_morph))
-                _g_Game->LogWarning("Attempted to change morph expression on Actor: '%s' to Mode: '%s' (index '%d'), but it failed.", target->m_name, m_name.c_str(), m_morph.m_morph);
+                _g_Game->LogWarning("Attempted to change morph expression on Actor: '%s' to Mode: '%s' (index '%d'), but it failed.", target->m_name.c_str(), m_name.c_str(), m_morph.m_morph);
         } else {
             int index = target->GetMorphIndex(m_name.c_str());
             if (index != -1) {
@@ -4981,10 +4981,10 @@ void CLinkEventMorphExpression::Apply(CActor*, CActor*, CActor* target) const {
                     sampleRate = target->Mesh()->GetMorphSampleRate(index);
                     if (sampleRate <= 0) {
                         sampleRate = 30;
-                        _g_Game->LogWarning("Attempted to change morph expression on an Actor with an invalid sample rate: '%s' to Mode: '%s'; SampleRate: %d.", target->m_name, m_name.c_str(), sampleRate);
+                        _g_Game->LogWarning("Attempted to change morph expression on an Actor with an invalid sample rate: '%s' to Mode: '%s'; SampleRate: %d.", target->m_name.c_str(), m_name.c_str(), sampleRate);
                     }
                 } else {
-                    _g_Game->LogWarning("Attempted to change morph expression on an Actor without a mesh: '%s' to Mode: '%s'.", target->m_name, m_name.c_str());
+                    _g_Game->LogWarning("Attempted to change morph expression on an Actor without a mesh: '%s' to Mode: '%s'.", target->m_name.c_str(), m_name.c_str());
                 }
                 float seconds = 1.0f / sampleRate;
                 m_morph.m_times[0] *= seconds;
@@ -4992,9 +4992,9 @@ void CLinkEventMorphExpression::Apply(CActor*, CActor*, CActor* target) const {
                 m_morph.m_times[2] *= seconds;
                 m_isPrepared = 1;
                 if (!target->PlayMorph(m_morph))
-                    _g_Game->LogWarning("Attempted to change morph expression on Actor: '%s' to Mode: '%s', but it failed.", target->m_name, m_name.c_str());
+                    _g_Game->LogWarning("Attempted to change morph expression on Actor: '%s' to Mode: '%s', but it failed.", target->m_name.c_str(), m_name.c_str());
             } else {
-                _g_Game->LogWarning("Attempted to find morph expression on Actor: '%s' for Mode: '%s', but it failed.", target->m_name, m_name.c_str());
+                _g_Game->LogWarning("Attempted to find morph expression on Actor: '%s' for Mode: '%s', but it failed.", target->m_name.c_str(), m_name.c_str());
             }
         }
     } else {

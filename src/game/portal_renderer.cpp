@@ -169,7 +169,7 @@ int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
                 x_printf__FPCce("Active portals are:\n");
                 for (int j = objects.size(); j > 0; j--) {
                     CPortal* other = (*portals)[objects[j - 1].m_portal];
-                    if (WillRender__7CPortalFv(other)) x_printf__FPCce(" '%s'\n", other->m_name);
+                    if (WillRender__7CPortalFv(other)) x_printf__FPCce(" '%s'\n", other->m_name.c_str());
                 }
                 x_printf__FPCce("**************************\n");
             }
