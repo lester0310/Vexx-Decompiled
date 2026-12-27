@@ -11,6 +11,16 @@
   ]
  ],
  "actor_collision_response.o": [
+  ["_Q25x_std6string.m_EmptyData", "m_EmptyData__Q25x_std6string"],
+  ["_._10CLinkedRef", "_._t8safe_ptr1Z6CActor"],
+  ["_._14ActorRefTarget", "__dt__22safe_ptr_base<6CActor>Fv"],
+  ["_._21CRechargingLinkCauses", "__dt__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>Fv"],
+  ["_._Q212CActorTimers6Timers", "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"],
+  ["_._Q26CActor15UpdateFunctions", "__dt__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>Fv"],
+  ["_._Q26CActor18FollowingParticles", "__dt__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"],
+  ["__Q26CActor15UpdateFunctionsRCQ36CActor15UpdateFunctions9Allocator", "__ct__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FRCQ25x_std41allocator<Q26CActor19CUpdateFunctionInfo>"],
+  ["__Q26CActor18FollowingParticlesRCQ36CActor18FollowingParticles9Allocator", "__ct__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>FRCQ25x_std43allocator<Q26CActor21CParticleOwnedByActor>"],
+  ["Nudge__6CActorR6CActorT1RC10CCollisioni", "Nudge__6CActorFR6CActorRC10CCollisioni"],
   [
    "Update__6CActorf",
    "Update__6CActorFf"
@@ -46,10 +56,6 @@
   [
    "SetHideTime__6CActorf",
    "SetHideTime__6CActorFf"
-  ],
-  [
-   "UpdatePath__6CActorf",
-   "MoveAlongPath__6CActorFf"
   ],
   [
    "Begin__6CActor",
@@ -116,10 +122,6 @@
    "AddComplexCollisionGeometry__6CActorFv"
   ],
   [
-   "_._13SafePtrTarget",
-   "__dt__22safe_ptr_base<6CActor>Fv"
-  ],
-  [
    "_._6CLinks",
    "__dt__6CLinksFv"
   ],
@@ -130,10 +132,6 @@
   [
    "_._7CSounds",
    "__dt__7CSoundsFv"
-  ],
-  [
-   "_._11TimerVector",
-   "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"
   ],
   [
    "_._17CActorSpecialties",
@@ -156,24 +154,12 @@
    "__dt__18CPendingLinkEventsFv"
   ],
   [
-   "_._17CPendingObject480",
-   "__dt__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>Fv"
-  ],
-  [
    "_._18CActorJoystickInfo",
    "__dt__18CActorJoystickInfoFv"
   ],
   [
    "_._18CCollisionGeometry",
    "__dt__18CCollisionGeometryFv"
-  ],
-  [
-   "_._15UpdateFunctions",
-   "__dt__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>Fv"
-  ],
-  [
-   "_._14OwnedParticles",
-   "__dt__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
   ],
   [
    "_._6CActor",
@@ -186,14 +172,6 @@
   [
    "__6CActorPCcN21",
    "__ct__6CActorFPCcPCcPCc_800BA2D4"
-  ],
-  [
-   "__15UpdateFunctionsRCQ215UpdateFunctions9Allocator",
-   "__ct__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>FRCQ25x_std41allocator<Q26CActor19CUpdateFunctionInfo>"
-  ],
-  [
-   "__14OwnedParticlesRCQ214OwnedParticles9Allocator",
-   "__ct__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>FRCQ25x_std43allocator<Q26CActor21CParticleOwnedByActor>"
   ],
   [
    "__16CActorUpdateInfo",
@@ -242,6 +220,374 @@
   [
    "min_f___5x_stdFRCfRCf",
    "min<f>__5x_stdFRCfRCf"
+  ],
+  [
+   "AddAssociates__6CActor",
+   "AddAssociates__6CActorFv"
+  ],
+  [
+   "AddPart__18CCollisionGeometryP14CCollisionPart",
+   "AddPart__18CCollisionGeometryFP14CCollisionPart"
+  ],
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "AddPublicSetting__6CActorQ26CActor17PublicSettingType",
+   "AddPublicSetting__6CActorFQ26CActor17PublicSettingType"
+  ],
+  [
+   "AddTimers__6CActor",
+   "AddTimers__6CActorFv"
+  ],
+  [
+   "AddUpdateFunction__6CActoriPFR6CActorf_v",
+   "AddUpdateFunction__6CActorFiPFR6CActorf_v"
+  ],
+  [
+   "ApplyPlatformSag__6CActorR6CActorf",
+   "ApplyPlatformSag__6CActorFR6CActorf"
+  ],
+  [
+   "ApplyTo__7CRegionR6CActorfR7vector3f",
+   "ApplyTo__7CRegionFR6CActorfR7vector3f"
+  ],
+  [
+   "Apply__16CDamageBehaviourR6CActorT1f",
+   "Apply__16CDamageBehaviourFR6CActorR6CActorf"
+  ],
+  [
+   "BounceBack__13CBasicPhysicsPC13CBasicPhysicsRC7vector3ff",
+   "BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff"
+  ],
+  [
+   "Bounce__16CBounceBehaviourR6CActorT1RC10CCollision",
+   "Bounce__16CBounceBehaviourFR6CActorR6CActorRC10CCollision"
+  ],
+  [
+   "Bounce__C16CBounceBehaviourR6CActorT1RC10CCollision",
+   "Bounce__16CBounceBehaviourCFR6CActorR6CActorRC10CCollision"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CheckRegions__6CActorR18CCollisionSubspace",
+   "CheckRegions__6CActorFR18CCollisionSubspace"
+  ],
+  [
+   "Consider__11CGroundInfoRC10CCollision",
+   "Consider__11CGroundInfoFRC10CCollision"
+  ],
+  [
+   "CorrectSpeed__13CBasicPhysics",
+   "CorrectSpeed__13CBasicPhysicsFv"
+  ],
+  [
+   "CreateModeTableLookup__6CActor",
+   "CreateModeTableLookup__6CActorFv"
+  ],
+  [
+   "Delete__Q25x_std6string",
+   "Delete__Q25x_std6stringFv"
+  ],
+  [
+   "DoesDamageTo__C16CDamageBehaviourRC6CActor",
+   "DoesDamageTo__16CDamageBehaviourCFRC6CActor"
+  ],
+  [
+   "DriveMachineParts__6CActorf",
+   "DriveMachineParts__6CActorFf"
+  ],
+  [
+   "FindFirstCause__C6CActorsR18CLinkCauseIterator",
+   "FindFirstCause__6CActorCFsR18CLinkCauseIterator"
+  ],
+  [
+   "ForceRefresh__6CActor",
+   "ForceRefresh__6CActorFv"
+  ],
+  [
+   "GeometryFileName__C6CActor",
+   "GeometryFileName__6CActorCFv"
+  ],
+  [
+   "GetChild__C6CActorUi",
+   "GetChild__6CActorCFUi"
+  ],
+  [
+   "GetShoved__6CActorRC7vector3P6CActorPC7vector3",
+   "GetShoved__6CActorFRC7vector3P6CActorPC7vector3"
+  ],
+  [
+   "GroundInfoIsActive__C6CActor",
+   "GroundInfoIsActive__6CActorCFv"
+  ],
+  [
+   "HasPublicSettings__C6CActorUi",
+   "HasPublicSettings__6CActorCFUi"
+  ],
+  [
+   "Hold__6CActorf",
+   "Hold__6CActorFf"
+  ],
+  [
+   "InUseJoysticksAreActive__C6CActor",
+   "InUseJoysticksAreActive__6CActorCFv"
+  ],
+  [
+   "IsEmpty__C14CActorDrawInfo",
+   "IsEmpty__14CActorDrawInfoCFv"
+  ],
+  [
+   "IsEmpty__C15CAngularPhysics",
+   "IsEmpty__15CAngularPhysicsCFv"
+  ],
+  [
+   "JoystickIsActive__C6CActor",
+   "JoystickIsActive__6CActorCFv"
+  ],
+  [
+   "JoysticksAreActive__C6CActor",
+   "JoysticksAreActive__6CActorCFv"
+  ],
+  [
+   "LogWarning__5CGamePCce",
+   "LogWarning__5CGameFPCce"
+  ],
+  [
+   "MoveAlongPath__6CActorf",
+   "MoveAlongPath__6CActorFf"
+  ],
+  [
+   "MoveWithStepping__6CActorR18CCollisionSubspace",
+   "MoveWithStepping__6CActorFR18CCollisionSubspace"
+  ],
+  [
+   "MoveWithoutStepping__6CActorR18CCollisionSubspace",
+   "MoveWithoutStepping__6CActorFR18CCollisionSubspace"
+  ],
+  [
+   "Nudge__13CBasicPhysicsR13CBasicPhysicsRC7vector3ff",
+   "Nudge__13CBasicPhysicsFR13CBasicPhysicsRC7vector3ff"
+  ],
+  [
+   "PathWithId__C6CPathsi",
+   "PathWithId__6CPathsCFi"
+  ],
+  [
+   "Reduce__17CActorSpecialties",
+   "Reduce__17CActorSpecialtiesFv"
+  ],
+  [
+   "RefreshCollisionGeometry__6CActor",
+   "RefreshCollisionGeometry__6CActorFv"
+  ],
+  [
+   "RefreshWorldSphere__6CActor",
+   "RefreshWorldSphere__6CActorFv"
+  ],
+  [
+   "Refresh__C6CActor",
+   "Refresh__6CActorCFv"
+  ],
+  [
+   "Release__6CActor",
+   "Release__6CActorFv"
+  ],
+  [
+   "RemoveAllPassengers__6CActor",
+   "RemoveAllPassengers__6CActorFv"
+  ],
+  [
+   "RemoveChannelDriver__6CActorPC6CActor",
+   "RemoveChannelDriver__6CActorFPC6CActor"
+  ],
+  [
+   "RemoveGridPlacements__6CActor",
+   "RemoveGridPlacements__6CActorFv"
+  ],
+  [
+   "RemovePassenger__6CActorP6CActor",
+   "RemovePassenger__6CActorFP6CActor"
+  ],
+  [
+   "ResetModeInfo__6CActor",
+   "ResetModeInfo__6CActorFv"
+  ],
+  [
+   "ResetScale__6CActor",
+   "ResetScale__6CActorFv"
+  ],
+  [
+   "ResolveCollisionFromSpinningObject__6CActorR6CActorT1RC7vector3T3i",
+   "ResolveCollisionFromSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i"
+  ],
+  [
+   "ResolveCollisionToSpinningObject__6CActorR6CActorT1RC7vector3T3i",
+   "ResolveCollisionToSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i"
+  ],
+  [
+   "SetActorTypeInfo__6CActorPC14CActorTypeInfo",
+   "SetActorTypeInfo__6CActorFPC14CActorTypeInfo"
+  ],
+  [
+   "SetCarrier__6CActorP6CActor",
+   "SetCarrier__6CActorFP6CActor"
+  ],
+  [
+   "SetCollides__6CActori",
+   "SetCollides__6CActorFi"
+  ],
+  [
+   "SetCollision__6CActorfi",
+   "SetCollision__6CActorFfi"
+  ],
+  [
+   "SetGeometry__6CActorP9CGeometry",
+   "SetGeometry__6CActorFP9CGeometry"
+  ],
+  [
+   "SetGridPlacements__6CActor",
+   "SetGridPlacements__6CActorFv"
+  ],
+  [
+   "SetInventory__6CActorP10CInventory",
+   "SetInventory__6CActorFP10CInventory"
+  ],
+  [
+   "SetMass__13CBasicPhysicsf",
+   "SetMass__13CBasicPhysicsFf"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ],
+  [
+   "SetRenderGridPlacement__6CActor",
+   "SetRenderGridPlacement__6CActorFv"
+  ],
+  [
+   "SetUpdateGridPlacement__6CActor",
+   "SetUpdateGridPlacement__6CActorFv"
+  ],
+  [
+   "SuppressParticles__6CActori",
+   "SuppressParticles__6CActorFi"
+  ],
+  [
+   "Turn__6CActorPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi",
+   "Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi"
+  ],
+  [
+   "UpdateBasicPhysics__6CActorR6CActorf",
+   "UpdateBasicPhysics__6CActorFR6CActorf"
+  ],
+  [
+   "UpdateBouncer__6CActorR6CActorf",
+   "UpdateBouncer__6CActorFR6CActorf"
+  ],
+  [
+   "UpdateChildren__6CActorf",
+   "UpdateChildren__6CActorFf"
+  ],
+  [
+   "UpdateDamager__6CActorR6CActorf",
+   "UpdateDamager__6CActorFR6CActorf"
+  ],
+  [
+   "UpdateGeometry__6CActorR6CActorf",
+   "UpdateGeometry__6CActorFR6CActorf"
+  ],
+  [
+   "UpdateHealth__6CActorR6CActorf",
+   "UpdateHealth__6CActorFR6CActorf"
+  ],
+  [
+   "UpdateHeldPhysics__6CActorR6CActorf",
+   "UpdateHeldPhysics__6CActorFR6CActorf"
+  ],
+  [
+   "UpdateHideTime__6CActorf",
+   "UpdateHideTime__6CActorFf"
+  ],
+  [
+   "UpdateJoystick__6CActorR6CActorf",
+   "UpdateJoystick__6CActorFR6CActorf"
+  ],
+  [
+   "UpdateMode__6CActorf",
+   "UpdateMode__6CActorFf"
+  ],
+  [
+   "UpdatePlatformBehaviour__6CActorR6CActorf",
+   "UpdatePlatformBehaviour__6CActorFR6CActorf"
+  ],
+  [
+   "UpdateTimers__6CActorR6CActorf",
+   "UpdateTimers__6CActorFR6CActorf"
+  ],
+  [
+   "Update__15CAngularPhysicsRC7radian3f",
+   "Update__15CAngularPhysicsFRC7radian3f"
+  ],
+  [
+   "Update__18CPendingLinkEventsfR6CLevelP6CActor",
+   "Update__18CPendingLinkEventsFfR6CLevelP6CActor"
+  ],
+  [
+   "Update__21CRechargingLinkCausesf",
+   "Update__21CRechargingLinkCausesFf"
+  ],
+  [
+   "Update__7CSoundsPC11CMicrophoneP6CActor",
+   "Update__7CSoundsFPC11CMicrophoneP6CActor"
+  ],
+  [
+   "Update__9CAutoSpinR6CActorfRC7vector3",
+   "Update__9CAutoSpinFR6CActorfRC7vector3"
+  ],
+  [
+   "UseGroundInfo__6CActori",
+   "UseGroundInfo__6CActorFi"
+  ],
+  [
+   "UseStep__6CActori",
+   "UseStep__6CActorFi"
+  ],
+  [
+   "_6CActor.m_TotalCount",
+   "m_TotalCount__6CActor"
+  ],
+  [
+   "_6CActor.m_XAxis",
+   "m_XAxis__6CActor"
+  ],
+  [
+   "_6CActor.m_YAxis",
+   "m_YAxis__6CActor"
+  ],
+  [
+   "_6CActor.m_ZAxis",
+   "m_ZAxis__6CActor"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ],
+  [
+   "__Q25x_std6stringRCQ25x_std6string",
+   "__ct__Q25x_std6stringFRCQ25x_std6string"
+  ],
+  [
+   "__as__Q25x_std6stringRCQ25x_std6string",
+   "__as__Q25x_std6stringFRCQ25x_std6string"
+  ],
+  [
+   "__dl__10CActorModePv",
+   "__dl__10CActorModeFPv"
   ]
  ],
  "engine_audio_render_context_suite.o": [

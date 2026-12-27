@@ -6,7 +6,7 @@
 // spellings apart, and several spellings of the same function were used.
 
 // Settings and state
-static inline int HasSetting(const CActor& actor, int setting) { return (actor.m_settings & setting) ? 1 : 0; }
+static inline int HasPublic(const CActor& actor, int setting) { return (actor.m_settings & setting) ? 1 : 0; }
 static inline int HasPrivate(const CActor& actor, int setting) { return (actor.m_privateSettings & setting) ? 1 : 0; }
 static inline int IsKind(const CActor& actor, int kind) { return (actor.m_kinds & kind) ? 1 : 0; }
 static inline int IsHeld(const CActor& actor) { return actor.m_timers.IsSet() && actor.m_timers->m_hold != 0.0f; }
@@ -79,7 +79,7 @@ static inline int IsMovable(const CActor& actor) { return !IsHeld(actor) && !IsI
 
 // Collision
 static inline int IsSolid(const CActor& actor) {
-    return HasSetting(actor, CActor::kCollides) && actor.m_isActive && actor.m_collision.IsSet();
+    return HasPublic(actor, CActor::kCollides) && actor.m_isActive && actor.m_collision.IsSet();
 }
 static inline int CollidesWith(CActor& actor, CActor& other) {
     return IsSolid(actor) && IsSolid(other) && IsKind(other, actor.m_collidesWith) && !IsKind(actor, other.m_ignores | other.m_alsoIgnores) &&
@@ -90,7 +90,7 @@ static inline int CollidesWith(CActor& actor, CActor& other) {
 static inline int Dominates(const CActor& actor, const CActor& other) {
     int result;
     if (HasMass(actor))
-        result = HasMass(other) && HasSetting(actor, 512) && Mass(actor) >= Mass(other) * 5.0f;
+        result = HasMass(other) && HasPublic(actor, 512) && Mass(actor) >= Mass(other) * 5.0f;
     else
         result = HasMass(other);
     return result;
@@ -110,7 +110,8 @@ static inline CActorAssociates& EditAssociates(CActor& actor) {
 }
 
 // Animation
-static inline CMesh* MeshOf(const CActor& actor) { return actor.m_geometry ? actor.m_geometry->m_mesh : 0; }
+static inline CMesh* MeshIn(const CGeometry& geometry) { return geometry.m_mesh; }
+static inline CMesh* MeshOf(const CActor& actor) { return actor.m_geometry ? MeshIn(*actor.m_geometry) : 0; }
 static inline CModeProperties* CheckedModeDetails(const CActor& actor) { return actor.m_mode.IsNull() ? 0 : static_cast<CModeProperties*>(actor.m_mode->m_details); }
 static inline int HasModeFlag(const CModeProperties* details, int flag) { return (details->m_flags & flag) ? 1 : 0; }
 static inline int ModeHasFlag(const CActor& actor, int flag) { return CheckedModeDetails(actor) && HasModeFlag(CheckedModeDetails(actor), flag); }
@@ -125,7 +126,7 @@ PART(CPlatformBehaviour, CheckedPlatform, m_platform)
 PART(CBounceBehaviour, CheckedBouncer, m_bouncer)
 PART(CDamageBehaviour, CheckedDamager, m_damager)
 PART(vector3, CheckedSpinPeriods, m_spinPeriods)
-PART(CTumblingPhysics, CheckedTumblingPhysics, m_tumblingPhysics.Get())
+PART(CTumblingPhysics, CheckedTumblingPhysics, m_tumblingPhysics)
 PART(CActorShadow, CheckedShadow, m_shadow)
 PART(CGroundInfo, CheckedGroundInfo, m_groundInfo)
 #undef PART

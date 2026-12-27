@@ -4,6 +4,7 @@
 // The math types in the interface of CActor. The type names are from the PS2 build (vector3, radian3, quaternion, matrix4).
 
 extern "C" float x_sqrt__Ff(float);
+extern "C" void x_sincos__FfRfRf(float angle, float& s, float& c);
 
 struct vector3 {
     float x, y, z;
@@ -65,6 +66,15 @@ struct quaternion {
     quaternion() {}
     quaternion(float newX, float newY, float newZ, float newW) : x(newX), y(newY), z(newZ), w(newW) {}
     quaternion(const radian3& angles) : x(0.0f), y(0.0f), z(0.0f), w(1.0f) { SetAngles(angles); }
+    // A turn around an axis, given by half its angle
+    quaternion(const vector3& axis, float halfAngle) {
+        float sine, cosine;
+        x_sincos__FfRfRf(halfAngle, sine, cosine);
+        w = cosine;
+        x = axis.x * sine;
+        y = axis.y * sine;
+        z = axis.z * sine;
+    }
     void SetAngles(const radian3& angles) __asm__("__ct__10quaternionFRC7radian3");  // the constructor of the PS2 build
 };
 

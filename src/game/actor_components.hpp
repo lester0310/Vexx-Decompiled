@@ -702,7 +702,7 @@ public:
     CBehaviours* m_behaviours;        // 16
     int unknown20;
     int m_defaultHistory[2];          // 24: CHistoryItem
-    OwnedPtr<CTumblingPhysics> m_tumblingPhysics;  // 32
+    CTumblingPhysics* m_tumblingPhysics;  // 32
     CPathFollower* m_pathFollower;    // 36
     class CActorShadow* m_shadow;     // 40
     CBounceBehaviour* m_bouncer;      // 44

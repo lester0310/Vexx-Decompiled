@@ -3361,12 +3361,16 @@ inline const CBounds* CActor::Bounds() const {
     return result;
 }
 
+static inline void Replace(CTumblingPhysics*& place, CTumblingPhysics* part) {
+    delete place;
+    place = part;
+}
 inline void CActor::AddTumblingPhysics() {
     int isMissing = m_specialties.IsNull();
-    CTumblingPhysics* tumbling = isMissing ? 0 : m_specialties->m_tumblingPhysics.Get();
+    CTumblingPhysics* tumbling = isMissing ? 0 : m_specialties->m_tumblingPhysics;
     if (!tumbling) {
         if (m_specialties.IsNull()) AddSpecialties();
-        m_specialties->m_tumblingPhysics.Set(new CTumblingPhysics);
+        Replace(m_specialties->m_tumblingPhysics, new CTumblingPhysics);
     }
 }
 
