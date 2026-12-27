@@ -124,4 +124,4 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
     3. `lfs f31` (0.0) before `lfs f0,16(r19)` in `Stride()`: `0.0f == stride`, `!(stride != 0.0f)` and a local for the 0 give no change.
     4. `li r27,0` seven instructions later than ours (`again = 0` before the loop).
     A pointer test at the start (the form of `MoveWithoutStepping`) in place of the loop: 18.
-
+- 2026-12-26: the project owner approved the two values of `MoveWithoutStepping`, the loops of `Scale` and `Move` and the three unread constants (`AGENTS.md`). 24/25.

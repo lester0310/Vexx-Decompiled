@@ -164,9 +164,12 @@ apply the same bar here.
   - Exception, by decision of the project owner on 2026-12-26: `Portal` alone puts the unused separate copy of one inline function (`ActorIsNear`) in `.stripped`, and `symfix.py` removes it (`"stripped"` entry). Retail keeps its
     constant 0 at 0x8026924C, which nothing reads. The game runs the expanded copy; only the name is a guess. It sits behind `MATCHING_BUILD`, and a port keeps the function. Evidence: `analysis-notes/units/portal/index.md`.
     Another unit needs the same evidence and approval.
-  - Exception, by decision of the project owner on 2026-12-26: `Scale` and `Move` of `actor_hierarchy_behavior_suite` alone keep one **inferred block that runs once** each (`do { } while (0);` as the first statement). Without it
-    4 of 368 and 6 of 602 instructions differ. What stood there is a guess, and a port can drop both. `lint_fakes.py` still reports them. Evidence: `analysis-notes/units/actor_hierarchy_behavior_suite/index.md`.
-    Another function needs the same evidence and the project owner's approval.
+  - Exception, by decision of the project owner on 2026-12-26: `Scale` and `Move` of `actor_hierarchy_behavior_suite` alone keep one **inferred loop that never runs** each (`for (float wait = 0.0f; wait != 0.0f; wait = 0.0f) { }`
+    as the first statement; it replaced a block that runs once). Without it 4 of 368 and 6 of 602 instructions differ, and the 0.0 is not the first constant of the two functions, as it is in retail. Behind `Move` stand **three
+    constants that nothing reads** (`lbl_802677AC`). What the loops were, and which removed function used the constants, are guesses; a port can drop all of it.
+    Evidence: `analysis-notes/units/actor_hierarchy_behavior_suite/index.md`. Another function needs the same evidence and the project owner's approval.
+  - Exception, by decision of the project owner on 2026-12-26: `MoveWithoutStepping` of `actor_hierarchy_behavior_suite` alone has two **inferred values** (`first` and `nudge`) that nothing reads. Without them 121 of 439 instructions
+    differ. The names and the tests are guesses, and a port can drop both. Evidence: `analysis-notes/units/actor_hierarchy_behavior_suite/index.md`. Another function needs the same evidence and the project owner's approval.
   - Exception, by decision of the project owner on 2026-12-26, **to be reviewed again later**: `PostRenderAfterOverlays` of `shimmer_effect_draw` alone has two **inferred values** (`speed`, chosen by the state, and `zero`) that nothing
     reads. Without them 84 of 525 instructions differ. The names, values and places are guesses, and a port can drop both. Evidence: `analysis-notes/units/shimmer_effect_draw/index.md`. Another function needs the same evidence and approval.
   - Exception, by decision on 2026-12-25: `PreCacheManager` alone has an **inferred sum** (`memoryUsed[type] += MemoryNow();`, where `MemoryNow` returns 0) in `fn_80054B40`, `fn_80054BF4` and `fn_80054CA8`. The game prints
