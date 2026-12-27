@@ -355,6 +355,10 @@ static inline void Bounce(vector3& move, const vector3& normal, float elasticity
 }
 
 void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspace& space) {
+    // INFERRED: a value that nothing reads. Retail copies `space` before `self` and takes the addresses of the movement and the place before the
+    // first test: a trace of a test of something in `space` whose result left no instructions. What was tested, and why, is a guess; a port can drop it.
+    CActor** first = space.actors.first;
+    if (first) first = 0;
     if (space.Actors().empty()) CollectActors(self, space, self->radius + self->Delta().Length() + 0.2f);
     CCollisionResponse response;
     vector3 move = self->delta;
@@ -398,6 +402,10 @@ void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollision
             response.UseMove();
             if (collision.m_contact.m_fraction <= 0.001f && lastFraction <= 0.001f) {
                 const vector3& normal = collision.m_contact.m_normal;
+                // INFERRED: a value that nothing reads. Retail loads the 0.01 in a block before the sum, a trace of a test at this place that left no
+                // instructions (the PS2 build calls CContact::Normal() here). The name and the test are guesses; a port can drop it.
+                float nudge = 0.01f;
+                if (hits) nudge = 0.0f;
                 vector3 away = lastNormal + normal;
                 if (away.SetLength(0.01f)) move += away;
             }
@@ -422,9 +430,8 @@ void Move__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspace& space
 // 0x800C4654 (2408 bytes)
 int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(
     CActor* self, const vector3& move, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* space) {
-    // INFERRED: a block that runs once and does nothing, as in Scale. Retail loads the counter only after all parameters are copied.
-    // What stood there is a guess; a port can drop it.
-    do { } while (0);
+    // INFERRED: a loop that never runs, as in Scale. What stood there is a guess; a port can drop it.
+    for (float wait = 0.0f; wait != 0.0f; wait = 0.0f) { }
     int hit = 0;
     if (RecursionCount_9430 > 5) {
         response.active = 0;
@@ -535,6 +542,11 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
     --RecursionCount_9430;
     return !hit;
 }
+
+// INFERRED: three constants that nothing reads (0x802677AC), between the constants of CActor::Move and of CActor::GetShoved. They are the
+// constants of GetShoved once more, in the same order: the trace of a function that stood here, used the same three numbers and whose
+// code the original linker removed. Which function it was is not known (the PS2 build has CContact::Fraction() at this place); a port can drop them.
+extern const float lbl_802677AC[3] = { 0.0f, 1e30f, 0.01f };
 
 // CActor::Move(const vector3&, CCollisionSubspace*, int)
 static inline int MoveSimply(CActor* self, const vector3& move, CCollisionSubspace* space, int flags) {
@@ -753,9 +765,11 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
 }
 
 int Scale__6CActorFRC7vector3iP10CCollision(CActor* self, const vector3& scale, int flags, CCollision* result) {
-    // INFERRED: a block that runs once and does nothing. Retail loads the counter only after all parameters are copied, a trace of code
-    // that left no instructions (the PS2 build has the first-time setup of the counter here). What stood there is a guess; a port can drop it.
-    do { } while (0);
+    // INFERRED: a loop that never runs. Retail shows two traces of code that left no instructions here: it loads the counter only after all
+    // parameters are copied, and the constant 0.0 comes first among the constants of this function (0x802677E0), before the 0.01 that
+    // the code reads first. A loop on a float that starts at 0 gives both (the PS2 build has the first-time setup of the counter here).
+    // What stood there is a guess; a port can drop it.
+    for (float wait = 0.0f; wait != 0.0f; wait = 0.0f) { }
     static int _RecursionCount = 0;
     if (_RecursionCount > 5) return 1;
     if (!self->IsCollidable()) {

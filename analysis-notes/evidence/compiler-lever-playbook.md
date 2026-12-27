@@ -2700,3 +2700,17 @@ How to see that a file was compiled with `-finline-functions`: sort its function
 | A `lis` from the start of the function is not used again after an `if (flag)` | Count the uses of the label: cse follows a jump only to a label with **one** use. Nest the tests so that the other jumps go elsewhere (`if (a && b) { if (c) missing = 0; if (!missing) {...} }`) | `PostRender` 99 to 82 |
 
 All but the last row are inferred code: each needs an approval (see `AGENTS.md`).
+
+## A constant's `lis` outside the block, and the order of a function's constants (2026-12-26)
+
+| Symptom | Lever | Evidence |
+| --- | --- | --- |
+| A float load (`lfs fN,K(r9)`) comes later than ours, last before a call, behind stores of the same priority | In retail its `lis` was not in the block at the first scheduling pass: the load then gets no raised priority and loses the tie. The constant went into a variable first and a test changed the variable: `float v = 0.01f; if (c) v = 0.0f;` and then the literal again. Needs an approval | `MoveWithoutStepping` 5 to 0 |
+| The code is exact but two constants of a function are in the other order in `.rodata` | A constant takes its place when the source first makes it, also in code that leaves no instructions. Find the lost statement that made it; a dead loop on a float (`for (float t = 0.0f; t != 0.0f; t = 0.0f) { }`) puts 0.0 first | `Scale`, `Move` of `actor_hierarchy_behavior_suite` |
+| Three or four unread constants between the constants of two functions, equal to those of the function after them | A named array at that place (`extern const float lbl_X[3] = {...};`); named data keeps its place between the constants of ordinary functions | `lbl_802677AC` |
+| A dead test of `x.Member()` has no effect, of `x.member` it has | The accessor makes a copy that cse removes with the test; read the member directly | `space.actors.first` 0, `space.Actors().begin()` 116 |
+
+Reading the scheduler (haifa, first pass): `adjust_priority` runs only when an instruction becomes ready through another one. An instruction that is ready at the start of the block keeps its priority. An instruction that sets or uses a register which crosses no call
+depends on the call before it. The weight counts +1 for every `SET` (a store too) and -1 for every register that dies. The loop pass (`move_movables`) moves a constant when `threshold * savings * lifetime >= instructions of the loop`; the threshold starts at 1 + the number of free registers and loses 3 for every move.
+PS2 names of the unnamed (`DEFAULT`) functions: read the symbol table of the ELF itself; they are the separate copies of inline functions, and where the PS2 code calls one, its compiler did not expand it.
+
