@@ -45,4 +45,4 @@ A measurement for the decision about step 6 of the [source file plan](2026-12-25
 3. `PlayerObject`: **done** on the same day, 569 functions in `PlayerObject.cpp`, in steps: shared declarations first, then the units without `player.hpp`, then the join with its constants ([notes](../units/playerobject/index.md)).
 4. `Yabu`: **done** on the same day, 365 functions in `Yabu.cpp`, written again on the shared creature classes ([notes](../units/yabu/index.md)).
 5. `GameEvents`: **done** on the same day, 61 functions in `GameEvents.cpp`, written again on shared classes ([notes](../units/gameevents/index.md)).
-6. `Actor`: joined from 0x800CAB80 to 0x800D6FF0 on 2026-12-26 (`Actor.cpp`, 38 units). The two units before that wait for the four movement functions.
+6. `Actor`: joined from 0x800CAB80 to 0x800D6FF0 on 2026-12-26 (`Actor.cpp`, 38 units). The two units before that wait for the four movement functions. The same day they were joined too: 370 functions, `NonMatching` until `MoveWithStepping` is exact (`units/actor/index.md`).

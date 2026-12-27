@@ -978,21 +978,11 @@ game/Trajectory.cpp:
 	.text       start:0x800BA00C end:0x800BA1C4
 	.rodata     start:0x80267524 end:0x80267598
 
-game/actor_collision_response.cpp:
-	.text       start:0x800BA1C4 end:0x800C23E4
-	.rodata     start:0x80267598 end:0x80267734
-	.data       start:0x802A62D0 end:0x802A62E4
-	.bss        start:0x80309DE4 end:0x80309E20
-
-game/actor_hierarchy_behavior_suite.cpp:
-	.text       start:0x800C23E4 end:0x800CAB80
-	.rodata     start:0x80267734 end:0x80267A70
-	.data       start:0x802A62E4 end:0x802A62F0
-
 game/Actor.cpp:
-	.text       start:0x800CAB80 end:0x800D6FF0
-	.rodata     start:0x80267A70 end:0x80267C6C
-	.bss        start:0x80309F78 end:0x8030A048
+	.text       start:0x800BA1C4 end:0x800D6FF0
+	.rodata     start:0x80267598 end:0x80267C6C
+	.data       start:0x802A62D0 end:0x802A62F0
+	.bss        start:0x80309DE4 end:0x8030A048
 
 game/actor_constants.cpp:
 	.rodata     start:0x80267C6C end:0x80267CD0
