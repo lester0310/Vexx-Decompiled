@@ -187,8 +187,8 @@ or stack details. If you know GCC 2.95, start with [`PENDING-UNITS.md`](PENDING-
 - **The game must stay identical:** `ninja && shasum -a 1 -c config/GJXP51/build.sha1` shows `OK`.
 - **The tests pass:** `python3 -m unittest discover -s tests`.
 - **Game source is C++98:** no inline assembly, no register pins, and no changed build flags to force
-  a match. The approved exceptions are listed in [`AGENTS.md`](AGENTS.md) and
-  [`docs/asm-exceptions.md`](docs/asm-exceptions.md).
+  a match. The rule stops shortcuts. Assembly that the original game had is correct source, and the
+  approved cases are listed in [`AGENTS.md`](AGENTS.md) and [`docs/asm-exceptions.md`](docs/asm-exceptions.md).
 - **No original material:** no game data, and no code copied from leaked or unlicensed sources.
 
 ## Using the code in a port

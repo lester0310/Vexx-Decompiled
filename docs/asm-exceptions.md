@@ -25,7 +25,10 @@ any other function, still fails the gate.
 
 Everything else in these functions is C++. The square roots live in two inline
 helpers, `PairedSqrtEstimate` and `PairedInvSqrt`. The four skinning functions were approved on 2026-12-24 by the coordinating
-session, under the authority that the project owner delegated to it (`AGENTS.md`).
+session, under the authority that the project owner delegated to it (`AGENTS.md`). The project owner confirmed them as final on 2026-12-26.
+
+**Why there is a rule at all:** early in the project, agents used assembly as a shortcut to a match. The rule stops that. Assembly that the
+original had, shown by evidence and listed here, is the correct source, and such a function counts as fully matched.
 
 ## Dolphin SDK functions
 
@@ -252,7 +255,7 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
   The arithmetic of the vertex loop comes out as the same operations in the same order, but in `f0`-`f13`, never in `f24`-`f31`. `__builtin_psq_l` and
   `__builtin_psq_lu` always address `0(rX)` with an `addi` before it, where retail has `psq_l f1,8(r14),1,0` and `psq_lu f24,8(r20),0,6`. Without
   asm the frame is 80 bytes and saves no float register; retail has 176 bytes and saves `f24`-`f31` and `r14`-`r31`. The other two functions
-  were not measured with built-ins. A form that nobody tried could still be closer.
+  were not measured with built-ins. A form that nobody tried could still be closer. The project owner knows this and closed the question on 2026-12-26.
 - The original was C++ with GCC asm blocks, not whole assembly functions. The blocks use the same registers in all
   three functions, and the code around them has a compiled prologue and compiled register choices. With three blocks in each function
   (first morph target, further morph targets, the vertices) and C++ for the rest, all three match exactly.

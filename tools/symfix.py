@@ -35,6 +35,10 @@ It holds stand-ins for functions that the original linker removed as unused but 
 constants it kept. No other section name is accepted, and the build stops if the
 section is missing or the rest of the object still uses something in it.
 
+In every object of the table, a conditional branch with a prediction hint (the lowest bit of BO, as in an asm block's
+`bc 17,0`) gets its real distance in the instruction. The SN assembler leaves it to the linker, but the hint reads as + or -
+by the direction of the jump, so ObjDiff read it the wrong way round. The relocation stays and the linked game is the same.
+
 usage: tools/symfix.py <object.o>
 """
 
@@ -338,6 +342,42 @@ def strip_section(obj: Path, section: str):
     subprocess.run(args + [str(obj)], check=True)
 
 
+def hinted_distance(word: int, place: int, target: int):
+    """The branch with its distance filled in, or None when it is not a relative conditional branch with a hint."""
+    if word >> 26 != 16 or word & 2 or not word >> 21 & 1:
+        return None
+    distance = target - place
+    if distance & 3 or not -0x8000 <= distance < 0x8000:
+        raise ValueError("a conditional branch at 0x%x cannot reach 0x%x" % (place, target))
+    return word & 0xFFFF0003 | distance & 0xFFFC
+
+
+def place_hinted_branches(obj: Path) -> int:
+    """Fill in the distance of hinted branches inside a section. The relocations stay; returns how many changed."""
+    elf = bytearray(obj.read_bytes())
+    shoff, = struct.unpack_from(">I", elf, 0x20)
+    shnum, = struct.unpack_from(">H", elf, 0x30)
+    headers = [struct.unpack_from(">10I", elf, shoff + 40 * i) for i in range(shnum)]
+    count = 0
+    for h in (h for h in headers if h[1] == 4):  # SHT_RELA: the linker takes the target from the addend, not from the instruction
+        code, symtab = headers[h[7]], headers[h[6]]
+        for at in range(h[4], h[4] + h[5], 12):
+            place, info, addend = struct.unpack_from(">IIi", elf, at)
+            if info & 0xFF != 11:  # R_PPC_REL14
+                continue
+            _, value, _, _, _, section = struct.unpack_from(">IIIBBH", elf, symtab[4] + 16 * (info >> 8))
+            if section != h[7]:
+                continue
+            word, = struct.unpack_from(">I", elf, code[4] + place)
+            placed = hinted_distance(word, place, value + addend)
+            if placed is not None and placed != word:
+                struct.pack_into(">I", elf, code[4] + place, placed)
+                count += 1
+    if count:
+        obj.write_bytes(elf)
+    return count
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
@@ -391,6 +431,13 @@ def main() -> int:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
                 obj.unlink()  # ninja must not take the unchecked object as built
                 status = 1
+    if status == 0:
+        try:
+            place_hinted_branches(obj)
+        except ValueError as error:
+            sys.stderr.write("symfix: %s: %s\n" % (obj, error))
+            obj.unlink()  # ninja must not take the unchecked object as built
+            status = 1
     if status:
         for unit in units:
             unit.unlink(missing_ok=True)

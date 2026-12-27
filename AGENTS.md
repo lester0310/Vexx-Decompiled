@@ -80,6 +80,8 @@ apply the same bar here.
   (`register ... asm("rN")`), no empty asm constraints.**
   - No unit has a pin or an empty constraint any more. The nine units that kept theirs by decision on 2026-12-18 were rewritten in pure
     C++ on 2026-12-22, so `LEGACY_PIN_EXCEPTIONS` in `tools/lint_fakes.py` is empty. Any pin is a violation.
+  - **Why this rule exists** (the project owner, 2026-12-26): early in the project, agents used assembly as a shortcut to a match. The rule stops that. It does not say that
+    assembly is wrong: where the evidence shows that the original had assembly, an approved block with its entry is the correct source, and the function counts as fully matched.
   - Approved assembly exceptions, by decision on 2026-12-21: functions that were hand-written
     assembly in the original are listed, with evidence, in
     [`docs/asm-exceptions.md`](docs/asm-exceptions.md). Read it before you add asm anywhere:
@@ -149,9 +151,10 @@ apply the same bar here.
     something that left no instructions. The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by delegated decision on 2026-12-24: `Creature` alone (before its join `enemies_creature_update`) has an **unused array** (`unused[96]` in `fn_801C4A18`). Retail reserves 96 bytes of the stack there for something
     that left no instructions (92 to 96 bytes give an exact match, 100 do not). The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
-  - Exception, by delegated decision on 2026-12-24: four vertex skinning functions of `enemies_world_combat_tail` contain **assembly**: `fn_80203208` (2 of 15 instructions), `fn_80203244` (70 of 165),
-    `fn_802034D8` (130 of 251) and `fn_802038C4` (205 of 331). `fn_80203208` writes graphics quantization registers, which has no C++ form or built-in. The others use paired singles on the same fixed registers (`r14`-`r20`, `f0`-`f31`) in all three. The compiler can emit
-    paired singles through `__builtin_ps_*` and `__builtin_psq_*`, but three measured forms gave other registers, addressing and order. The rest of each function is C++.
+  - Exception, by delegated decision on 2026-12-24, **confirmed by the project owner on 2026-12-26 as final**: four vertex skinning functions of `DynamicMesh` (formerly `enemies_world_combat_tail`) contain **assembly**:
+    `SetSkinningFormats` (2 of 15 instructions), `SkinOneBone` (70 of 165), `SkinTwoBones` (130 of 251) and `SkinThreeBones` (205 of 331). `SetSkinningFormats` writes graphics quantization registers, which has no C++ form or built-in.
+    The others use paired singles on the same fixed registers (`r14`-`r20`, `f0`-`f31`) in all three. Built-ins (`__builtin_ps_*`, `__builtin_psq_*`) were measured in `SkinOneBone` only, and gave other registers, addressing and order. The rest of
+    each function is C++. The functions count as matched; no further search for a form without assembly is planned.
     A port must replace all four with C++ loops; the comments give the formulas. Evidence: `docs/asm-exceptions.md`. Another function needs the same evidence and approval.
   - Exception, by delegated decision on 2026-12-24: `fn_800F5454` of `skeleton` (the matrices of all bones) contains **assembly**: one inline matrix product of 50 paired-single instructions, used three times (150 of 1749).
     Built-ins leave 367 instructions different. It writes GQR7, which has no built-in. Nothing in it is a guess, and a port replaces it with a C++ loop. Evidence: `docs/asm-exceptions.md`. Another function needs the same evidence and approval.
