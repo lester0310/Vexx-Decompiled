@@ -8,6 +8,9 @@
 #include "game/free_follow_camera.hpp"
 #include "game/mini_game_camera.hpp"
 
+// INFERRED: nothing reads them. Retail has them here, perhaps of a source file that is otherwise gone.
+static float lbl_802A7B98[3] __attribute__((aligned(8))) = {2.0f, 2.0f, 0.15f};
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_80280D80[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -323,7 +326,12 @@ void* __ct__9BlockPoolFii(BlockPool* self, int size, int count); // constructor
 void __dt__9BlockPoolFv(BlockPool* self, int flags);           // destructor
 void* Allocate__9BlockPoolFv(BlockPool* self);                     // a new block
 void Free__9BlockPoolFPv(BlockPool* self, void* block);         // gives a block back
-int lbl_8031E784;
+// An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word.
+struct StaticObject {
+    int unknown0;
+    int m_value;
+};
+static StaticObject staticObject;  // 0x8031E780
 LineSegments lbl_8031E788;
 BlockPool s_CameraPool;
 
@@ -331,7 +339,7 @@ BlockPool s_CameraPool;
 void __sinit_JinxedCamera_cpp(int isStart, unsigned int priority) {
     if (priority == 0xFFFF) {
         if (isStart) {
-            lbl_8031E784 = 0;
+            staticObject.m_value = 0;
             __ct__Q29Rendering28CBufferedLineSegmentVertexesFv(&lbl_8031E788);
             __ct__9BlockPoolFii(&s_CameraPool, sizeof(CJinxedCamera), 3);
         } else {

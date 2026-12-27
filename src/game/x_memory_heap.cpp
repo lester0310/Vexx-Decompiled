@@ -1,6 +1,12 @@
 // Vexx (GJXP51) - x_memory_heap
 // Range: 0x801368EC - 0x80138964, 32 functions.
 
+// INFERRED: nothing reads it; retail leaves room for it here
+static int lbl_8030AD48;
+
+// INFERRED: nothing reads them. Retail has them here, perhaps of a source file that is otherwise gone.
+static int lbl_802A6650[5] __attribute__((aligned(8))) = {0, 0, -1, -1, -1};
+
 extern "C" {
 extern void* __nw__FUi(unsigned int);
 extern void __builtin_delete(void*);

@@ -2,6 +2,9 @@
 // Range: 0x800358A0 - 0x80037494
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
+// INFERRED: nothing reads it. It belongs to a source file before this one, whose functions the original linker removed.
+int lbl_8031FFA0[2] = {0, 0};
+
 typedef long s32;
 typedef unsigned long u32;
 

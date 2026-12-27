@@ -111,9 +111,11 @@ static inline float Square(float v) { return v * v; }
 // else in the game uses it.
 struct CEmptyOwner {
     CEmptyOwner() : m_object(0) {}
+
+    int unknown0;  // INFERRED: nothing reads it
     void* m_object;
 };
-CEmptyOwner lbl_8031E39C;
+static CEmptyOwner staticObject;  // 0x8031E398
 
 // The names with a prefix are from the PS2 build.
 vector2 fPLAYER_INTEREST_FOV(90.0f, 100.0f);

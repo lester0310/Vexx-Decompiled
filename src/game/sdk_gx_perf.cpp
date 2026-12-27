@@ -412,3 +412,6 @@ void GXReadGPMetric(u32* value0, u32* value1) {
 // Name from the official library, identified by use; not in the PS2 symbols.
 void GXClearGPMetric() { __cpReg[2] = 4; }
 }
+
+// INFERRED: nothing reads these. The original linker removed the functions that used them, but not the data.
+float lbl_802A1FA0[4] = {0.0f, 1.0f, 0.5f, 3.0f};

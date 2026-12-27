@@ -4,6 +4,9 @@
 
 #include "game/platform_card_types.hpp"
 
+// INFERRED: nothing reads it. It belongs to a source file before this one, whose functions the original linker removed.
+int lbl_8031FE58[2] = {4, 0};
+
 extern "C" {
 u16 __CARDVendorID = 0xFFFF; // vendor of the cards the game accepts
 u32 SectorSizeTable[8] = {0x2000, 0x4000, 0x8000, 0x10000, 0x20000, 0x40000, 0, 0}; // sector sizes

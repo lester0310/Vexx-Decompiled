@@ -3,6 +3,7 @@
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
 #include "game/sdk_math.hpp"
+#include "game/sdk_leftover_data.hpp"
 
 extern "C" {
 float tanf(float); // tanf
@@ -232,3 +233,12 @@ void C_MTXLightPerspective(float matrix[3][4], float fieldOfView, float aspect, 
     matrix[2][3] = lbl_80320A34;
 }
 }
+
+// The constants that several functions of the file read
+SDK_CONSTANT float lbl_80320A30 = 1.0f;
+SDK_CONSTANT float lbl_80320A34 = 0.0f;
+SDK_CONSTANT float lbl_80320A38 = 2.0f;   // INFERRED: nothing reads this one and the next
+SDK_CONSTANT float lbl_80320A3C = -2.0f;
+SDK_CONSTANT float lbl_80320A40 = -1.0f;
+SDK_CONSTANT float lbl_80320A44 = 0.5f;
+SDK_CONSTANT float lbl_80320A48 = 0.017453292f;  // pi / 180

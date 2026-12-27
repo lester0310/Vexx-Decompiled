@@ -131,3 +131,7 @@ DspTask* DSPAssertTask(DspTask* task) {
     return 0;
 }
 }
+
+// INFERRED: nothing reads them; retail leaves room for them here
+int lbl_80320368;
+int lbl_8032036C;

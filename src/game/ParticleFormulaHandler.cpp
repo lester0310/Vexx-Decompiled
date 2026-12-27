@@ -534,3 +534,6 @@ void add_value(float value) {
 
 // String of the inline functions that wait for a resource.
 extern const char lbl_80265658[] = "Blocking on an async load for CRC=%x.\n";
+
+// INFERRED: nothing reads it; retail leaves room for it here
+int lbl_80309374[24];

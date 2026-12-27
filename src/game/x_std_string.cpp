@@ -3,6 +3,9 @@
 #include "game/x_std_string.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_8029CB60[2] __attribute__((aligned(8))) = {0, 0};
+
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_80258D98[] = "../x_files/x_debug.hpp";
 extern const char lbl_80258DB0[] = "OS HALTED in DebugHalt()\n";

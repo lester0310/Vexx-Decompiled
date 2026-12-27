@@ -2435,3 +2435,6 @@ int PlatformGetStreamPosition__FP13AudioInstancePv(AudioInstance* instance, Stre
 // Constants of a function that the original linker dropped as unused: a volume in decibels, as in InstanceVolume__FP13AudioInstance.
 extern const float lbl_80272CB8[4] = { 0.00001f, 1.0f, 20.0f, 10.0f };
 }
+
+// INFERRED: nothing reads it; retail leaves room for it here
+int lbl_8031B760[8];

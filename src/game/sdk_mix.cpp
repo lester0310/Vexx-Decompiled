@@ -4,6 +4,9 @@
 
 #include "game/platform_dolphin_sdk_types.hpp"
 
+// INFERRED: nothing reads it; retail leaves room for it here
+int lbl_8031B780[4];
+
 struct Voice {
     u8 unknown0[24];
     u32 index;                          // 24

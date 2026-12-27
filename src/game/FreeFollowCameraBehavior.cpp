@@ -1500,3 +1500,6 @@ void _GLOBAL__I_FreeFollowCameraBehavior_cpp() { __sinit_FreeFollowCameraBehavio
 
 // 0x802155D8
 void _GLOBAL__D_FreeFollowCameraBehavior_cpp() { __sinit_FreeFollowCameraBehavior_cpp(0, 65535); }
+
+// INFERRED: nothing reads it; retail leaves room for it here
+char lbl_8031F4D8[1320];

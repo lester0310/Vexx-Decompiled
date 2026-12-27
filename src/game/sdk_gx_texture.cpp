@@ -3,6 +3,7 @@
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
 #include "game/platform_gx_types.hpp"
+#include "game/sdk_leftover_data.hpp"
 
 extern "C" {
 u8 GXTexMode0Ids[8] = {0x80, 0x81, 0x82, 0x83, 0xA0, 0xA1, 0xA2, 0xA3};
@@ -489,3 +490,11 @@ void __GXSetTmemConfig(int layout) {
     }
 }
 }
+
+// INFERRED: nothing reads these. The original linker removed the functions that used them, but not the data.
+SDK_CONSTANT float lbl_80320950 = 0.0625f;
+SDK_CONSTANT float lbl_80320954 = 0.03125f;
+SDK_CONSTANT double lbl_80320958 = 4503601774854144.0;             // the bias of a signed integer
+
+// INFERRED: nothing reads this. The original linker removed the functions that used it, but not the data.
+u8 lbl_8031FF70[8] = {0, 2, 4, 0, 1, 3, 5, 0};

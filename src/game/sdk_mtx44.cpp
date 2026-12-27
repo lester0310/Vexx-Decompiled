@@ -3,6 +3,7 @@
 // Built with CodeWarrior GC/1.2.5n. Written from the retail disassembly.
 
 #include "game/sdk_math.hpp"
+#include "game/sdk_leftover_data.hpp"
 
 extern "C" {
 // 0x8003016C: orthographic projection
@@ -30,3 +31,19 @@ void C_MTXOrtho(float matrix[4][4], float top, float bottom, float left, float r
     matrix[3][3] = 1.0f;
 }
 }
+
+// INFERRED: nothing reads these. The original linker removed the functions that used them, but not the data.
+SDK_CONSTANT float lbl_80320A80 = 0.5f;
+SDK_CONSTANT float lbl_80320A84 = 0.017453292f;
+SDK_CONSTANT double lbl_80320A88 = 0.5;
+SDK_CONSTANT double lbl_80320A90 = 3.0;
+SDK_CONSTANT double lbl_80320A98 = 0.5;
+SDK_CONSTANT double lbl_80320AA0 = 3.0;
+SDK_CONSTANT double lbl_80320AA8 = 0.0;
+SDK_CONSTANT double lbl_80320AB0 = 0.5;
+SDK_CONSTANT double lbl_80320AB8 = 3.0;
+SDK_CONSTANT float lbl_80320AC0 = 1.0f;
+SDK_CONSTANT float lbl_80320AC4 = 0.5f;
+SDK_CONSTANT float lbl_80320AC8 = 3.0f;
+SDK_CONSTANT float lbl_80320ACC = 2.0f;
+SDK_CONSTANT unsigned int lbl_80320AD0[2] = {0x2ABE003D, 0x003D003D};  // meaning unknown

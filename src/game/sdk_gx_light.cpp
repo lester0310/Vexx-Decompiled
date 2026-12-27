@@ -4,6 +4,7 @@
 
 #include "game/platform_gx_types.hpp"
 #include "game/sdk_math.hpp"
+#include "game/sdk_leftover_data.hpp"
 
 struct GxLight {
     u32 reserved[3];                    // 0
@@ -360,3 +361,8 @@ void GXSetChanCtrl(int channel, u8 enable, int ambient, int material, u32 lights
         SEND_TRANSFORM_REGISTER(0x1011, value);
 }
 }
+
+// INFERRED: nothing reads these. The original linker removed the functions that used them, but not the data.
+SDK_CONSTANT double lbl_80320910 = 0.5;
+SDK_CONSTANT double lbl_80320918 = 3.0;
+SDK_CONSTANT float lbl_80320920 = 1048576.0f;

@@ -5,6 +5,9 @@
 #include "game/creature_species.hpp"
 #include "game/CDamageInfo.hpp"
 
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_802A7CF8[2] __attribute__((aligned(8))) = {0, 0};
+
 // The first strings of the file: of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
 extern const char lbl_80283108[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

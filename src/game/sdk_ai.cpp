@@ -307,3 +307,9 @@ void __AI_SRC_INIT() {
         ;
 }
 }
+
+// INFERRED: nothing reads them; retail leaves room for them here
+int lbl_80320660;
+int lbl_80320664;
+int lbl_80320668;
+int lbl_8032066C;

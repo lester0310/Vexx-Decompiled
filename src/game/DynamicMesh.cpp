@@ -7,6 +7,9 @@
 #include "game/paired_matrix.hpp"
 #include "game/dynamic_mesh.hpp"
 
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_802A7F88[2] __attribute__((aligned(8))) = {0, 0};
+
 struct CGame {
     char unknown0[184];
     unsigned int renderFlags;  // 184

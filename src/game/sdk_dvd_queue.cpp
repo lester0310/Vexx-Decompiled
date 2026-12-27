@@ -129,8 +129,12 @@ const char* CommandNames[] = {
     "INQUIRY",
     "BS_CHANGE_DISK",
 };
-char lbl_802A0F04[] = "==== DVD Waiting Queue Status ====\n";
-char lbl_802A0F28[] = "< Queue #%d > ";
-char lbl_802A0F38[] = "0x%08x: Command: %s ";
-char lbl_802A0F50[] = "Disk offset: %d, Length: %d, Addr: 0x%08x\n";
+char lbl_802A0F04[36] = "==== DVD Waiting Queue Status ====\n";
+char lbl_802A0F28[15] = "< Queue #%d > ";
+char lbl_802A0F38[21] = "0x%08x: Command: %s ";
+char lbl_802A0F50[43] = "Disk offset: %d, Length: %d, Addr: 0x%08x\n";
 }
+
+// INFERRED: nothing reads these. The original linker removed the functions that used them, but not the data.
+char lbl_8031FEB4[8] = "None\n";
+char lbl_8031FEBC[4] = "\n";

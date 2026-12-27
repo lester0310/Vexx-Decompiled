@@ -26,6 +26,9 @@ struct VAGMEM;
 void GCNFreeSPUMemory(VAGMEM*);
 
 #include "game/animation_resource_manager.hpp"
+
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_802A6270[2] __attribute__((aligned(8))) = {2, 0};
 template class TResourceManager<CSkeletonStream>;  // for its class table
 
 extern "C" {

@@ -7,6 +7,9 @@
 #include "game/iff.hpp"
 #include "game/text_file_parser.hpp"
 
+// INFERRED: nothing reads it. Retail has it here, perhaps of a source file that is otherwise gone.
+static int lbl_802A6470[2] __attribute__((aligned(8))) = {0, 0};
+
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_8026DEC8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
