@@ -206,6 +206,9 @@ public:
 
     CActor();
     CActor(const char* name, const char* className, const char* geometryFileName);
+    void Initialize();
+    void ReduceMemory();  // INFERRED: the name
+    void SetupUpdateFunctions();
 
     // Place, rotation and scale
     vector3 WorldPosition(const vector3& position) const;
@@ -215,6 +218,9 @@ public:
     vector3 UnscaledLocalDirection(const vector3& direction) const;
     vector3 WorldDirection(const vector3& direction) const;
     vector3 LocalPosition(const vector3& position) const;
+    vector3 LocalDirection(const vector3& direction) const;
+    void GetWorldPosition(vector3& position) const;
+    void SetObjectToWorld(const matrix4& matrix);
     vector3 UnscaledLocalPosition(const vector3& position) const;
     vector3 XAxisInWorld() const;
     vector3 YAxisInWorld() const;
@@ -278,6 +284,20 @@ public:
     int Move(const vector3& movement, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* subspace);
     int Move(const vector3& movement, CCollisionSubspace* subspace, int flags);
     void Move(CCollisionSubspace& subspace);
+    void MoveWithStepping(CCollisionSubspace& subspace);
+    void MoveWithoutStepping(CCollisionSubspace& subspace);
+    int Scale(const vector3& scale, int flags, CCollision* result);
+    void GetShoved(const vector3& movement, CActor* source, const vector3* normal);
+    void CheckRegions(CCollisionSubspace& subspace);
+    void CheckForSpecialRegionConsiderations(const vector3& start, CActor* const* first, CActor* const* last);
+    static float Nudge(CActor& actor, CActor& other, const CCollision& collision, int flag);
+    // What a collision with a spinning object did. INFERRED: the names.
+    struct SpinResult {
+        int unknown0, unknown4;
+        int m_isImmovable;  // 8: the actor that hit
+    };
+    static SpinResult ResolveCollisionToSpinningObject(CActor& actor, CActor& other, const vector3& position, const vector3& normal, int flag);
+    static SpinResult ResolveCollisionFromSpinningObject(CActor& actor, CActor& other, const vector3& position, const vector3& normal, int flag);
     void ClearShove();
     void SetCollision(float radius, int isSphere);
     void SetCollides(int collides);
@@ -307,6 +327,8 @@ public:
 
     // The functions that Update calls, for the parts that the actor has
     void AddUpdateFunction(int priority, UpdateFunction function);
+    static void UpdateBasicPhysics(CActor& actor, float time);
+    static void ApplyPlatformSag(CActor& actor, float time);
     static void UpdateHealth(CActor& actor, float time);
     static void UpdateActorMode(CActor& actor, float time);
     static void UpdateBehaviours(CActor& actor, float time);
@@ -343,9 +365,11 @@ public:
     void RenderShadow(float distance);
     float Alpha() const;
     void RenderChildren();
+    void UpdateChildren(float time);
     void SetAlpha(float alpha);
     void SetTimer(float time);
     void SetHideTime(float time);
+    void UpdateHideTime(float time);
     void HandleHold();  // sends the event 26 (Hold)
     void HandleRelease();
     void Hold(float time);

@@ -7713,7 +7713,7 @@ void CPlayerObject::SetCarriedActorPositionRotation() {
     vector3 scale = m_carried->m_scale;
     GetHotPoint__6CActorCFiR7matrix4(this, m_carryPoint, matrix);
     RotateX(matrix, 0.7853982f);
-    Scale(matrix, scale);
+    ::Scale(matrix, scale);
     SetObjectToWorld__6CActorFRC7matrix4(m_carried, matrix);
 }
 
@@ -9665,7 +9665,7 @@ int CPlayerObject::PointIsWithinSameFluidRegionAsPlayer(const vector3& arg) cons
     int found = 0;
     CActorAssociates* associates = m_associates.Get();
     CActorList* regions = 0;
-    if (associates != 0) regions = reinterpret_cast<CActorList*>(associates->m_regions);
+    if (associates != 0) regions = reinterpret_cast<CActorList*>(&associates->m_regions);
     if (regions != 0) {
         CActorIterator it = safe_begin(regions);
         while (!found) {
@@ -11610,7 +11610,7 @@ const matrix4& CPlayerObject::RenderMatrix(matrix4& out) const {
     if (unknown3484 > 0.0f) {
         float wave = (x_cos__Ff(unknown3484 / m_parameters.m_landing.unknown816[1] * 6.2831855f) + 1.0f) * 0.5f;
         float height = wave * (1.0f - m_parameters.m_landing.unknown816[0]) + m_parameters.m_landing.unknown816[0];
-        Scale(out, vector3(1.0f, height, 1.0f));
+        ::Scale(out, vector3(1.0f, height, 1.0f));
     } else if (CurrentMode(this) == 64 || CurrentMode(this) == 63) {
         Translate(out, vector3(0.0f, Bob(m_swimBobAngle), 0.0f));
     }

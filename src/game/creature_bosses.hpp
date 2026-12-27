@@ -84,7 +84,7 @@ int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z
 CActor* Region__6CActorCFi(const CActor*, int number);
 }
 inline int RegionCountOf(const CActor* actor) {
-    return actor->m_associates.Get() ? size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(actor->m_associates->m_regions) : 0;
+    return actor->m_associates.Get() ? size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(&actor->m_associates->m_regions) : 0;
 }
 // The next two take an int in retail. INFERRED: that they are functions, and the names
 inline void SetTouchesPlayer(CCreature* creature, int touches) { creature->m_collidesWithPlayer = touches; }

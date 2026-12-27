@@ -139,7 +139,6 @@ void RemoveActor__20CActorCollisionGridsFR6CActorRPCv(void*, CActor*, const void
 RegionIterator beginRegions(const void*, ...);
 RegionIterator endRegions(const void*, ...);
 CActor* regionActor(const RegionIterator&);
-void clear__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(int* list);
 ParticleIterator beginParticles(void*, ...);
 ParticleIterator endParticles(void*, ...);
 ParticleIterator eraseParticle(void*, const ParticleIterator&, ...);
@@ -1886,7 +1885,7 @@ inline CActor* CActor::Make(const char* name, const char* className, const char*
 inline void CActor::HandlePortalCrossed(CPortal*, CActor*) {
     int hasAssociates = m_associates.IsSet();
     if (hasAssociates)
-        clear__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(m_associates->m_regions);
+        m_associates->m_regions.clear();
 }
 
 inline void CActor::HandleImpendingPortalCrossing(CPortal*) {
@@ -2885,7 +2884,7 @@ inline void CActor::GetTransitionDataBasedOnModeChange(CMesh::eBlendType& blend,
 
 inline CActor* CActor::Region(int index) const {
     CActor* result = 0;
-    const void* regions = m_associates.Get() ? m_associates->m_regions : 0;
+    const void* regions = m_associates.Get() ? &m_associates->m_regions : 0;
     if (regions) {
         for (RegionIterator it = beginRegions(regions); !result && it != endRegions(regions); ++it) {
             CActor* region = regionActor(it);

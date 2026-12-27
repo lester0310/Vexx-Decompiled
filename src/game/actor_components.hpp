@@ -55,6 +55,8 @@ class ActorRef {
 public:
     CActor* Link(CActor* actor) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
     CActor* operator->() const __asm__("__rf__17safe_ptrCFv");
+    int IsSet() const { return m_target ? 1 : 0; }
+    bool IsNull() const { return m_target == 0; }
     CActor& operator*() const __asm__("__ml__17safe_ptrCFv");
     CActor* Get() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
     CActor* operator()() const __asm__("__cl__Ct8safe_ptr1Z6CActor");
@@ -478,6 +480,9 @@ public:
     CTimeEvents(CAnimationLinksList* links);
     ~CTimeEvents();
 
+    // Runs the links of the times between two times of an animation
+    void UpdateAnimationEvents(CActor& actor, int animation, float from, float to) __asm__("sym_UpdateAnimationEvents");
+
     char unknown4[16];
     int m_mode;                 // 20: 2 while the links of an animation time run
     float m_previousTime;       // 24
@@ -512,6 +517,36 @@ public:
     int m_frame;                 // 12
 };
 
+// x_std::list<safe_ptr<CActor> >. The library has its functions. INFERRED: the name.
+class ActorRefList {
+public:
+    struct Node {
+        Node* m_next;
+        Node* m_previous;
+        ActorRef m_actor;  // 8
+    };
+    struct iterator {
+        ActorRef& operator*() const { return m_node->m_actor; }
+        iterator& operator++() {
+            m_node = m_node->m_next;
+            return *this;
+        }
+        bool operator!=(const iterator& other) const { return m_node != other.m_node; }
+
+        Node* m_node;
+    };
+    int size() const __asm__("size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    void clear() __asm__("clear__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    // The variable arguments are only for the calling convention of the retail code.
+    iterator begin(...) __asm__("begin__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    iterator end(...) __asm__("SetThickness__4CFogPc");  // the linker merged both
+    iterator begin(...) const __asm__("begin__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+    iterator end(...) const __asm__("end__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor");
+
+private:
+    int m_words[5];
+};
+
 class CActorAssociates : public CGameClassAllocator {
 public:
     CActorAssociates();
@@ -519,12 +554,12 @@ public:
     CActor* FirstPassenger() const { return m_firstPassenger; }
 
     ActorRef m_carrier;        // 4
-    ActorRef unknown16;
+    ActorRef m_lastCarrier;    // 16: HandleCarrierChange was called for it
     CActor* m_nextPassenger;   // 28: of the same carrier
     CActor* m_firstPassenger;  // 32
     ActorRef m_fingered;       // 36: HandleFingeredActor
     ActorRef m_spawned;        // 48: HandleSpawnedActor
-    int m_regions[5];          // 60: a list of ActorRef
+    ActorRefList m_regions;    // 60
 };
 
 // What an actor stands on: the best ground of the collisions that Consider got
@@ -647,7 +682,10 @@ public:
     void AddBounce(const CBounceBehaviour& bounce);
     void AddDamage(const CDamageBehaviour& damage);
     void AddPlatform(const CPlatformBehaviour& platform);
+    vector3* SpinPeriods() const { return m_spinPeriods; }
     CGroundStepper* Stepper() const { return m_stepper; }
+    CGroundInfo* GroundInfo() const { return m_groundInfo; }
+    class CAutoSpin* AutoSpin() const { return m_autoSpin; }
     CPathFollower* PathFollower() const { return m_pathFollower; }
     CBounceBehaviour* Bouncer() const { return m_bouncer; }
     CDamageBehaviour* Damager() const { return m_damager; }
