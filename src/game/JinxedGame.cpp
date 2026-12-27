@@ -380,7 +380,7 @@ int CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(CJinxedGame*);
 void HandleChangeInTopMostGameLevel__11CJinxedGameFv(CJinxedGame*);
 void ResetAllGameLevelsExceptHub__11CJinxedGameFv(void);
 void __sinit_JinxedGame_cpp(int, int);
-void fn_80155F54(CJinxedGame*);
+void PostUpdate__11CJinxedGameFv(CJinxedGame*);
 void DoAnyControllerInputSubstitutions__11CJinxedGameFv();
 void ExecutePreUpdateTasks__11CJinxedGameFv(CJinxedGame*);
 CHistory* GameHistory__11CJinxedGameCFv(CJinxedGame*);
@@ -976,12 +976,13 @@ void CJinxedGame::Update(float dt) {
         topmostLevel = id;
         HandleChangeInTopMostGameLevel__11CJinxedGameFv(this);
     }
-    fn_80155F54(this);
+    PostUpdate__11CJinxedGameFv(this);
 }
 
 extern "C" {
 // 0x80155F54
-void fn_80155F54(CJinxedGame*) {}
+// Name INFERRED (not recovered): describes what the code does.
+void PostUpdate__11CJinxedGameFv(CJinxedGame*) {}
 
 // 0x80155F58
 void DoAnyControllerInputSubstitutions__11CJinxedGameFv() {

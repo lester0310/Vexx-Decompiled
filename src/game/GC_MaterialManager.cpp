@@ -461,7 +461,9 @@ CPS2Texture::~CPS2Texture() {}
 CPS2RenderStage::~CPS2RenderStage() {}
 
 // 0x80200450 (4 bytes)
-void CPS2RenderStage::unused4() {}
+// Name INFERRED (not recovered): describes what the code does.
+// Name INFERRED (not recovered): describes what the code does.
+void CPS2RenderStage::DoNothing() {}
 
 // 0x80200454 (76 bytes)
 CBaseRenderStage* CPS2Material::CreateRenderStage() {

@@ -622,7 +622,7 @@ inline int CPerformanceStream::ReadFlags() {
 }
 
 // 0x80129A40 (4 bytes): a method that does nothing. Nothing calls it.
-extern "C" inline void fn_80129A40() {}
+extern "C" inline void StopRecording__12CPerformanceFv() {}
 
 // 0x80129A44 (124 bytes)
 // Finds the actor that has the name of the performance.

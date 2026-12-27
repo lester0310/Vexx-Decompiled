@@ -123,9 +123,9 @@ void FreeReverbMemory__FPv(void*);
 void VoiceDropCallback__FPv(HardwareVoice*);
 void AudioFrameCallback__Fv();
 unsigned int PlatformStreamAllocateMemory__FiPv(int, int);
-void fn_8014E0F0(AudioInstance*);
+void PatformRestartStreamPlay__FP13AudioInstance(AudioInstance*);
 int ModulatedInstanceVolume__FP13AudioInstance(AudioInstance*);  // the first auxiliary channel
-void fn_8014E174(AudioInstance*);
+void PlatformRewindStream__FP13AudioInstance(AudioInstance*);
 
 int WriteStreamBuffer__FPv(void*);
 int PlatformPlaySound__FP13AudioInstancei(AudioInstance*, int);
@@ -1337,7 +1337,7 @@ inline int PlatformIsThereHWRoom__FP13AudioInstance(AudioInstance* instance) {
 inline int PlatformProcessMessageQueue__Fv() { return 0; }
 
 // 0x8014D7AC
-inline int fn_8014D7AC(ItemObject*, const void*, int) { return 1; }
+inline int PlatformGetSoundMemHeader__FP10ItemObjectPvi(ItemObject*, const void*, int) { return 1; }
 
 // 0x8014D7B4
 inline void PlatformData0ToSoundMem__FPvP10ItemObjectP16AAAIOP_ReadReplyUi(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short) {}
@@ -1435,7 +1435,7 @@ int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance* instance) {
         AudioTime elapsed = AudioDriver::m_FrameTime - stream->time;
         if (elapsed > 6.0f) {
             SetToFrameTime(&stream->time);
-            fn_8014E0F0(instance);
+            PatformRestartStreamPlay__FP13AudioInstance(instance);
             return 1;
         }
     }
@@ -1473,7 +1473,7 @@ void PlatformEndStream__FP13AudioInstance(AudioInstance* instance) {
             PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(instance, next);
         } else {
             StreamInterface* own = instance->stream;
-            fn_8014E174(own->instance);
+            PlatformRewindStream__FP13AudioInstance(own->instance);
             own->readPosition = 0;
         }
         RequestStreamData(next);
@@ -1711,7 +1711,7 @@ void PlatformReleaseSoundMemory__FP10ItemObject(ItemObject* object) {
 }
 
 // 0x8014BAC0: PlatformGetSoundMemHeader: moves the data of a sample to sound memory
-int PlatformGetSoundMemHeader__FP10ItemObjectPvi(ItemObject* object) {
+int PlatformPostLoadOperation(ItemObject* object) {
     int result = 0;
     ItemHeader* info = object->Info();
     if (info->type == ITEM_SAMPLE) {
@@ -2289,7 +2289,7 @@ inline void PlatformSetMSS__F13SPEAKERCONFIG(int configuration) {
 }
 
 // 0x8014E0F0
-inline void fn_8014E0F0(AudioInstance*) {}
+inline void PatformRestartStreamPlay__FP13AudioInstance(AudioInstance*) {}
 
 // 0x8014E0F4: the volume of an instance that has one of the volume controllers
 // Name INFERRED (not recovered): describes what the code does.
@@ -2311,7 +2311,8 @@ inline int ModulatedInstanceVolume__FP13AudioInstance(AudioInstance* instance) {
 }
 
 // 0x8014E174
-inline void fn_8014E174(AudioInstance*) {}
+// Name INFERRED (not recovered): describes what the code does.
+inline void PlatformRewindStream__FP13AudioInstance(AudioInstance*) {}
 
 // Constant of a function that the original linker dropped as unused.
 extern const float lbl_80272C88 = 32767.0f;

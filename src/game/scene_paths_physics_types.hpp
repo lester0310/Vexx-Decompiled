@@ -479,7 +479,7 @@ void pop_back__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPer
 void __dt__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(Items<Performance*>*, int);
 void Clear__17CPerformanceGroupFv(PerformanceGroup*);
 void StopPlaying__12CPerformanceFv(Performance*);
-void fn_80129A40(Performance*);
+void StopRecording__12CPerformanceFv(Performance*);
 void StartPlaying__12CPerformanceFR6CLevel(Performance*, void*);
 int Update__12CPerformanceFf(Performance*, float);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);

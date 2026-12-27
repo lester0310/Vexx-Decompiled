@@ -70,9 +70,9 @@ void Add__22CActorList_9CCreature_FP9CCreature(LinkList* self, ActorLink* actor)
         self->push_back(ActorLink(actor));
 }
 
-void fn_802553F0(int* first, int* last, const int& value) { Fill(first, last, value); }
+void fill_Pi_Q28CNavData21_enum_577Creature_cpp___5x_stdFPiPiRCQ28CNavData21_enum_577Creature_cpp(int* first, int* last, const int& value) { Fill(first, last, value); }
 
-void fn_80255410(int* first, int* last, const int& value) { Fill(first, last, value); }
+void fill_Pi_Q28CNavData16_enum_570Rex_cpp___5x_stdFPiPiRCQ28CNavData16_enum_570Rex_cpp(int* first, int* last, const int& value) { Fill(first, last, value); }
 
 // Name INFERRED (not recovered): describes what the code does.
 void __dt__11CAttachmentFv(TableActor* self, int flags) {
@@ -172,7 +172,7 @@ IntVector* __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FUiRCiRCQ25x_std12all
     return self;
 }
 
-VectorGroup* fn_80255D04(VectorGroup* self) { return new (reinterpret_cast<InPlace*>(self)) VectorGroup; }
+VectorGroup* __ct__Q219CStaticMeshResource9GeomGroupFv(VectorGroup* self) { return new (reinterpret_cast<InPlace*>(self)) VectorGroup; }
 
 void __dt__24CDynamicMeshResourceBaseFv(OwnerPart* self, int flags) {
     self->table = __vt__24CDynamicMeshResourceBase;

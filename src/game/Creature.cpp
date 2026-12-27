@@ -131,7 +131,7 @@ extern int m_bPlayerIsInvincible__13CPlayerObject;
 
 int PauseScreenActive__11CJinxedGameFv(CGame* game);
 void fill_Pf_f___5x_stdFPfPfRCf(float* first, float* last, const float& value);  // x_std::fill
-void fn_802553F0(int* first, int* last, const int& value);        // x_std::fill
+void fill_Pi_Q28CNavData21_enum_577Creature_cpp___5x_stdFPiPiRCQ28CNavData21_enum_577Creature_cpp(int* first, int* last, const int& value);        // x_std::fill
 void Erase__22CActorList_9CCreature_FPC9CCreature(ActorList*, CCreature*);                         // takes the creature out of the list
 void Add__22CActorList_9CCreature_FP9CCreature(ActorList*, CCreature*);                         // puts it in
 int PointIsInFluid__6CLevelCFRC7vector3(CLevel*, const vector3*);
@@ -656,7 +656,7 @@ void CCreature::Initialize() {
     m_touchDamage = 0.0f;
     m_touchInterval = 0.0f;
     m_reincarnationsLeft = 0;
-    fn_802553F0(m_path, m_path + 4, -1);
+    fill_Pi_Q28CNavData21_enum_577Creature_cpp___5x_stdFPiPiRCQ28CNavData21_enum_577Creature_cpp(m_path, m_path + 4, -1);
 }
 
 // 0x801C3840

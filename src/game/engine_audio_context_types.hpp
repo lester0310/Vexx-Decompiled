@@ -356,7 +356,7 @@ void __ct__7CCloudsFPCcPCcPCc(void*, int, int, int);
 void __ct__7CMeteorFPCcPCcPCc(void*, int, int, int);
 void __ct__12COuterIslandFPCcPCcPCc(void*, int, int, int);
 void __ct__9CBackdropFPCcPCcPCc(void*, int, int, int);
-void fn_80248C64();
+void Name__34CNamedTypedItemSearchTree_6CActor_FPvPCv();
 void insert__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__FUiUiRC11DiskRequest(x_std::vector<Item8>*, unsigned int index, unsigned int count, const Item8& value);
 void sym_dt__Q220CNamedItemSearchTree5CNodeFv(Argument0___dt__Q220CNamedItemSearchTree5CNodeFv*, int);
 }

@@ -100,13 +100,14 @@ void RenderSwooshStrip__FPv(RibbonBatch* self) {
 // Name INFERRED (not recovered): describes what the code does.
 void RenderSwooshEntry__FPv(RibbonBatch* self) {
     if (s_pCurrentSwoosh != self->source) {
-        fn_801FB040();
+        OnSwooshChange__Fv();
     }
     RenderSwooshIfReady__FPv(self);
     s_pCurrentSwoosh = self->source;
 }
 
-void fn_801FB040() {
+// Name INFERRED (not recovered): describes what the code does.
+void OnSwooshChange__Fv() {
 }
 
 // Name INFERRED (not recovered): describes what the code does.

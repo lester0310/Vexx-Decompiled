@@ -53,7 +53,7 @@ public:
     virtual void ShowSubspaces(int count, const int* subspaces);             // 9
     virtual void HideSubspaces(int count, const int* subspaces);             // 10
     void Initialize();
-    void fn_801FA850();  // empty
+    void Destroy();  // empty
 
     char m_lights[4];                 // 96
 };

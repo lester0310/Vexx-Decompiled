@@ -47,7 +47,7 @@ void FillPathfindList__8CNavDataFPii(CNavData*, int* path, int count);
 void AddGoalNode__8CNavDataFi(CNavData*, int goal);
 void ClearPathfindData__8CNavDataFv(CNavData*);
 int GetClosest2DNode__8CNavDataCFRC7vector3(CNavData*, const vector3&);
-void fillWords(int* begin, int* end, const int& value) __asm__("fn_80255410");
+void fillWords(int* begin, int* end, const int& value) __asm__("fill_Pi_Q28CNavData16_enum_570Rex_cpp___5x_stdFPiPiRCQ28CNavData16_enum_570Rex_cpp");
 void Initialize__16CInterestManagerFP6CActori7vector2i(CRex::Interest*, CActor*, int, InterestRange, int);
 void Update__16CInterestManagerFf(CRex::Interest*, float);
 void __ct__16CInterestManagerFv(CRex::Interest*);

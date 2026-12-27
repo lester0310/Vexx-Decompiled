@@ -30,7 +30,7 @@ struct AudioTimeMemory {
 };
 AudioTimeMemory frameTimeMemory __asm__("_m_FrameTime__11AudioDriver");
 int atexit(void (*)());        // atexit
-void fn_80147814();
+void __tcf_0_Layer2_cpp();
 void __sinit_Layer2_cpp(int, int);
 }
 
@@ -301,7 +301,7 @@ int AudioDriver::LoadAudioObject(unsigned int id, AudioInstance** result, AudioI
     if (!init_948) {
         reinterpret_cast<ItemInstancePair*>(_NewItem)->Set(AUDIO_FAILED, 0, 0);
         init_948 = 1;
-        atexit(fn_80147814);
+        atexit(__tcf_0_Layer2_cpp);
     }
     const char* table = cache;
     *result = 0;
@@ -445,7 +445,7 @@ int AudioDriver::DiskInterface() {
                     if (object->LoadData(reply.data, reply.size)) {
                         object->state = ITEM_LOADED;
                         if (object->header.type != ITEM_INVALID) {
-                            PlatformGetSoundMemHeader__FP10ItemObjectPvi(object);
+                            PlatformPostLoadOperation(object);
                             if (instance) instance->PostLoadOperations(false);
                         }
                     }
@@ -468,7 +468,7 @@ int AudioDriver::DiskInterface() {
                     }
                     break;
                 case ITEM_READ_5:
-                    if (fn_8014D7AC(object, reply.data, reply.size)) {
+                    if (PlatformGetSoundMemHeader__FP10ItemObjectPvi(object, reply.data, reply.size)) {
                         object->state = ITEM_READ_6;
                         reply.size = 0;
                     }
@@ -1023,7 +1023,7 @@ int AudioDriver::GIL_PreInsert() {
 void AudioDriver::RemoveInstanceFromGlobalList(void* instance) { ClearGlobalListEntry(this, static_cast<AudioInstance*>(instance)); }
 
 // 0x80147814 (4 bytes): destructor of _NewItem in LoadAudioObject
-void fn_80147814() {}
+void __tcf_0_Layer2_cpp() {}
 
 // 0x80147818 (96 bytes)
 void AudioDriver::AddInstanceToChannelQueue(AudioInstance* instance, int channel) {

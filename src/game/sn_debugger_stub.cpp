@@ -313,7 +313,8 @@ asm(
     "    b snFileserverNotAvailable\n"
 );
 
-extern "C" void fn_80003588() {}
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void PCinit_unreachedReturn() {}
 
 // 0x8000358C: host call 1
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -323,7 +324,8 @@ asm(
     "    b snFileserverNotAvailable\n"
 );
 
-extern "C" void fn_80003590() {}
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void PCcreat_unreachedReturn() {}
 
 // 0x80003594: host call 2
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -333,7 +335,8 @@ asm(
     "    b snFileserverNotAvailable\n"
 );
 
-extern "C" void fn_80003598() {}
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void PCopen_unreachedReturn() {}
 
 // 0x8000359C: host call 3
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -343,7 +346,8 @@ asm(
     "    b snFileserverNotAvailable\n"
 );
 
-extern "C" void fn_800035A0() {}
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void PCclose_unreachedReturn() {}
 
 // 0x800035A4: host call 4
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -353,7 +357,8 @@ asm(
     "    b snFileserverNotAvailable\n"
 );
 
-extern "C" void fn_800035A8() {}
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void PCread_unreachedReturn() {}
 
 // 0x800035AC: host call 5
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -363,7 +368,8 @@ asm(
     "    b snFileserverNotAvailable\n"
 );
 
-extern "C" void fn_800035B0() {}
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void PCwrite_unreachedReturn() {}
 
 // 0x800035B4: host call 6
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -373,7 +379,8 @@ asm(
     "    b snFileserverNotAvailable\n"
 );
 
-extern "C" void fn_800035B8() {}
+// Name INFERRED (not recovered): describes what the code does.
+extern "C" void PClseek_unreachedReturn() {}
 
 // 0x800035C0: copy r5 bytes from r4 to r3, by words when all three are aligned
 // Name INFERRED (not recovered): describes what the code does.
@@ -911,9 +918,10 @@ asm(
 );
 
 // 0x80003C3C: jump to the error exit
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003C3C\n"
-    "fn_80003C3C:\n"
+    ".globl cmdModuleList_unreachedError\n"
+    "cmdModuleList_unreachedError:\n"
     "    b SNCommsError\n"
 );
 
@@ -1006,9 +1014,10 @@ asm(
 );
 
 // 0x80003D6C: return from a command with 0
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003D6C\n"
-    "fn_80003D6C:\n"
+    ".globl cmdThreadList_unreachedReturn\n"
+    "cmdThreadList_unreachedReturn:\n"
     "    li r4, 0x0\n"
     "    mtlr r30\n"
     "    li r3, 0x0\n"

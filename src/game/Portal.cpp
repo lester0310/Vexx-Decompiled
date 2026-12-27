@@ -595,7 +595,7 @@ extern "C" void PrePreRender__7CPortalFR7CCameraUc(CPortal* self, CActor* camera
     }
 }
 
-extern "C" void fn_800E35E8(CPortal* self, CActor* camera, unsigned char pass) {
+extern "C" void PreRender__7CPortalFR7CCameraUc(CPortal* self, CActor* camera, unsigned char pass) {
     const vector3& scale = self->m_scale;
     if (scale.x < 0.1f || scale.y < 0.1f || scale.z < 0.1f)
         return;
@@ -1433,7 +1433,8 @@ inline int PreRender__14CPortalManagerFR7CCamera(CPortalManager* self, CCamera& 
     return rendered;
 }
 
-inline void fn_800E7A5C(CPortalManager*) {}
+// Name INFERRED (not recovered): describes what the code does.
+inline void PostPreRender__14CPortalManagerFR7CCamera(CPortalManager*) {}
 
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline int PreRenderEnd__14CPortalManagerFR7CCamera(CPortalManager* self, CCamera& camera) {

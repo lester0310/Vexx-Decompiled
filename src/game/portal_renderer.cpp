@@ -106,7 +106,7 @@ void DecrementWorldDepth__14CPortalManagerFv(CPortalManager*);
 void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager*);
 void RadixSort__20CPortalManagerHelperFRQ25x_std54vector_10SortObject_Q25x_std23allocator_10SortObject__(CPortalManagerHelper*, CSortObjects&);  // sorts them
 void PrePreRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
-void fn_800E35E8(CPortal*, CCamera&, unsigned char pass);
+void PreRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
 int ShouldRenderFrom__7CPortalCFRC7CCamera(const CPortal*, const CCamera&);
 void PreRenderEnd__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
 void PostRender__7CPortalFR7CCameraUc(CPortal*, CCamera&, unsigned char pass);
@@ -177,7 +177,7 @@ int CPS2PortalManagerHelper::PreRender(CCamera& camera) {
             if (ShouldRenderFrom__7CPortalCFRC7CCamera(portal, camera) == 1) {
                 if (!IsSnapshot__7CPortalCFv(portal)) {
                     PrePreRender__7CPortalFR7CCameraUc(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
-                    fn_800E35E8(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
+                    PreRender__7CPortalFR7CCameraUc(portal, camera, GetWorldDepth__14CPortalManagerFv(manager));
                 }
                 portal->Render(camera, GetWorldDepth__14CPortalManagerFv(manager));
                 if (!IsSnapshot__7CPortalCFv(portal)) {

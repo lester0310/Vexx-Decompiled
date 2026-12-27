@@ -159,7 +159,8 @@ void __dt__31CVexxSpecialCaseLinkConditionalFv(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8024FD70(x_std::list<ActorLink>* self) {
+// Name INFERRED (not recovered): describes what the code does.
+void Reduce__22CActorList_9CCreature_Fv(x_std::list<ActorLink>* self) {
     for (x_std::list<ActorLink>::iterator it = self->begin(); it != self->end();) {
         if ((*it).target == 0)
             it = self->erase(it);

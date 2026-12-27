@@ -489,8 +489,10 @@ def data_overview(data):
 
 def files_overview(files, units, most_units):
     """The original source files that are one source file here again (step 6)."""
-    kinds = [("joined", "One file with its own name", COLOR_MATCHING), ("rename", "One file, still to rename", COLOR_HIGH),
-             ("join", "In pieces, still to join", COLOR_MID), ("split", "Mixed with other files, still to split", COLOR_LOW)]
+    kinds = [("joined", "One file with its own name", COLOR_MATCHING), ("rename", "One file with our name: the original name is not known, or only from the PS2 version", COLOR_HIGH),
+             ("join", "In pieces, still to join", COLOR_MID), ("split", "Mixed with other files, still to split", COLOR_LOW),
+             ("border", "In pieces: nothing shows where the original file ended", COLOR_MID)]
+    kinds = [kind for kind in kinds if files[kind[0]]]
     segments = "".join('<span style="background:{};width:{:.3f}%"></span>'.format(color, percent(files[key], files["total"]))
                        for key, _, color in kinds)
     legend = "".join('<span><i class="dot" style="background:{}"></i><b>{:,}</b> {}</span>'.format(color, files[key], esc(label))
@@ -510,12 +512,12 @@ def naming_overview(naming, history, data, files):
             '<h2>From matching code to readable source</h2></div>'
             '<div class="naming-trend"><span class="card-label">Trend</span>{trend}</div></div>'
             '<div class="naming-figure"><strong>{pct:.1f}%</strong><p><b>{named:,}</b> of {total:,} functions have a name. '
-            '<b>{left:,}</b> are still called by their address.</p></div>{bar}{steps}'
+            '{left}</p></div>{bar}{steps}'
             '<h3>Names by area of the game</h3>{areas}{data}{files}'
             '<p class="naming-also"><b>Names still to come:</b> {on:,} of {ot:,} data objects have a name.</p>'
             '</div>').format(
         trend=sparkline(values, color=COLOR_MATCHING), pct=percent(naming["named"], naming["total"]),
-        named=naming["named"], total=naming["total"], left=naming["total"] - naming["named"], bar=naming_bar(naming),
+        named=naming["named"], total=naming["total"], left="<b>{:,}</b> are still called by their address.".format(naming["total"] - naming["named"]) if naming["named"] < naming["total"] else "None is called by its address any more.", bar=naming_bar(naming),
         steps=naming_steps(), areas=naming_areas(naming), data=data_overview(data),
         files=files_overview(files, naming["files_total"], max(e.get("total_units", 0) for e in history)), on=naming["objects_named"], ot=naming["objects_total"])
 
@@ -959,7 +961,7 @@ def main():
                            encoding="utf-8")
     print("Generated {} ({} reported game units)".format(OUTPUT, len(units)))
     sections, rects = map_layout(spans, unit_data)
-    write_images(naming, data, files, STEPS, NAMING_KINDS, [COLOR_UNKNOWN] + SPAN_COLORS, sections, rects, generated.split(" ")[0])
+    write_images((functions_matched, functions_total), naming, data, files, STEPS, NAMING_KINDS, [COLOR_UNKNOWN] + SPAN_COLORS, sections, rects, generated.split(" ")[0])
     readme_stats = {
         "units_matched": completed_units, "units_total": len(units),
         "fn_matched": functions_matched, "fn_total": functions_total,

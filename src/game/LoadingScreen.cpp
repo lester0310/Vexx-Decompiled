@@ -50,8 +50,8 @@ float Width__5CFontCFPCc(CFont*, const char*); // Width
 void PrintString__5CFontCFRC4viewffPCcffiiiiP5colorP5color(CFont*, const CCameraView&, const char*, float x, float y, float scaleX, float scaleY, int, int, int, int,
                  const color&, const color&); // PrintString
 void Render__5CFontFPC6CLeveli(const CLevel*, int);         // CFont::Render
-void fn_800AD6B4(CRenderer*, int, int);
-void fn_800AD6B0(CRenderer*, int, int, int, int, int);
+void Update__14CMemoryMonitorFii(CRenderer*, int, int);
+void Render__14CMemoryMonitorFiiiii(CRenderer*, int, int, int, int, int);
 }
 
 extern "C" {
@@ -148,8 +148,8 @@ void CLoadingScreen::Render() {
     PrintString__5CFontCFRC4viewffPCcffiiiiP5colorP5color(font, m_view, text, (width - textWidth * scale) * 0.5f, height * 0.75f, scale, scale, 0, 0, 0, 0,
                 color(255, 255, 0, 255), color(255, 0, 0, 255));
     CHUD::Render();
-    fn_800AD6B4(&lbl_803038D8, 1, 0);
-    fn_800AD6B0(&lbl_803038D8, 1, 99999, 99999, 99999, 99999);
+    Update__14CMemoryMonitorFii(&lbl_803038D8, 1, 0);
+    Render__14CMemoryMonitorFiiiii(&lbl_803038D8, 1, 99999, 99999, 99999, 99999);
     if (_g_Game->m_platform->m_isRendering == 0) {
         Render__5CFontFPC6CLeveli(0, 1);
         ENG_EndRenderMode__Fv();

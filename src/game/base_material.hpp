@@ -17,7 +17,7 @@ public:
     virtual ~CBaseRenderStage();                                            // 1
     virtual bool operator==(const CBaseRenderStage& other) const;           // 2
     virtual void Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type);  // 3
-    virtual void unused4() = 0;                                             // 4
+    virtual void DoNothing() = 0;                                             // 4
 
     int GetTextureIndex(int i) const;
     CBaseTextureStage* TextureStage(int i) const;

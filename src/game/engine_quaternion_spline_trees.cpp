@@ -590,8 +590,8 @@ x_std::list<int>::iterator end__Q25x_std104list_Q224CGeometryResourceManager9CAr
 ListStep<int> find_if_Q35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator_10SearchArgs___5x_stdFQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iteratorQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator10SearchArgs(ListStep<int> first, ListStep<int> last, IntValue value);
 void push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink(x_std::list<ResourceRequest>* self, const ResourceRequest& value);
 x_std::list<int>::iterator erase__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FQ35x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__8iterator(x_std::list<int>* self, x_std::list<int>::iterator position);
-void fn_8023AFB4(x_std::vector<Pair>* self, int flags);
-void fn_8023B050(x_std::vector<Pair>* self, unsigned int count);
+void __dt__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv(x_std::vector<Pair>* self, int flags);
+void reserve__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FUi(x_std::vector<Pair>* self, unsigned int count);
 void __dt__14CMemoryManagerFv(BlockList* self, int flags);
 void __dt__15CMainHeapMemMgrFv(BlockList* self, int flags);
 int AllocateMemory__15CMainHeapMemMgrFUiPCci(BlockList* list, int size, const char* name, int line);
@@ -612,9 +612,9 @@ void TryAllocate__25CMainHeapAuxMemoryManagerFUiPCci(ResourceLoader* self);
 void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(x_std::list<int>* self, int flags);
 ListHeader* __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(ListHeader* self);
 void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(x_std::list<int>* self);
-x_std::vector<int>* fn_8023B6F4(x_std::vector<int>* self);
-void fn_8023B71C(x_std::vector<Pair>* self);
-void fn_8023B72C(x_std::vector<Pair>* self, const Pair& value);
+x_std::vector<int>* __ct__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRCQ25x_std19allocator_7AgePair_(x_std::vector<int>* self);
+void pop_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv(x_std::vector<Pair>* self);
+void push_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRC7AgePair(x_std::vector<Pair>* self, const Pair& value);
 LinkedList* __ct__15MemoryBlockListFv(LinkedList* self);
 void push_front__15MemoryBlockListFP11MemoryBlock(LinkedList* self, LinkedNode* node);
 void erase__15MemoryBlockListFP11MemoryBlock(LinkedList* self, LinkedNode* node);
@@ -1659,13 +1659,15 @@ x_std::list<int>::iterator erase__Q25x_std104list_Q224CGeometryResourceManager9C
     return self->eraseLink(position.position);
 }
 
-void fn_8023AFB4(x_std::vector<Pair>* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv(x_std::vector<Pair>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8023B050(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
+// Name INFERRED (not recovered): describes what the code does.
+void reserve__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FUi(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
 
 void __dt__14CMemoryManagerFv(BlockList* self, int flags) {
     self->table = reinterpret_cast<int>(__vt__14CMemoryManager);
@@ -1780,13 +1782,16 @@ void x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(x
         self->pop_back();
 }
 
-x_std::vector<int>* fn_8023B6F4(x_std::vector<int>* self) { return self->init(); }
+// Name INFERRED (not recovered): describes what the code does.
+x_std::vector<int>* __ct__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRCQ25x_std19allocator_7AgePair_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_8023B71C(x_std::vector<Pair>* self) { self->pop_back(); }
+// Name INFERRED (not recovered): describes what the code does.
+void pop_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv(x_std::vector<Pair>* self) { self->pop_back(); }
 
-void fn_8023B72C(x_std::vector<Pair>* self, const Pair& value) {
+// Name INFERRED (not recovered): describes what the code does.
+void push_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRC7AgePair(x_std::vector<Pair>* self, const Pair& value) {
     if (self->capacity <= self->last)
-        fn_8023B050(self, self->size() + 1);
+        reserve__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FUi(self, self->size() + 1);
     self->append(value);
 }
 

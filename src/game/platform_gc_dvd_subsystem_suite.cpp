@@ -16,7 +16,7 @@ typedef unsigned int uintptr_t;
 
 extern "C" {
 void  GC_CheckForReset(void);
-void  fn_80220E60(const s32 &);
+void  CheckDVDResult__FRCi(const s32 &);
 s32   DVDGetDriveStatus(void);
 void  DVDInit(void) __asm__("DVDInit");
 xbool DVDClose(DVDFileInfo *pFileInfo);
@@ -99,7 +99,7 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
 {
     if (((uintptr_t)pDest & 0x1F) == 0 && (fileOffset & 0x03) == 0 && (bytesToRead & 0x1F) == 0)
     {
-        fn_80220E60(DVDReadAsyncPrio(pFileInfo, pDest, bytesToRead, fileOffset, 0, 2));
+        CheckDVDResult__FRCi(DVDReadAsyncPrio(pFileInfo, pDest, bytesToRead, fileOffset, 0, 2));
         WaitForDrive();
         return;
     }
@@ -107,7 +107,7 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
     if (bytesToRead <= 0x10000)
     {
         u32 pad = (fileOffset & 0x03) + 0x1F;
-        fn_80220E60(DVDReadAsyncPrio(pFileInfo, (void *)((uintptr_t)(s_ReadProxyBuffer + 0x1F) & ~0x1F), (bytesToRead + pad) & ~0x1F, fileOffset & ~0x03, 0, 2));
+        CheckDVDResult__FRCi(DVDReadAsyncPrio(pFileInfo, (void *)((uintptr_t)(s_ReadProxyBuffer + 0x1F) & ~0x1F), (bytesToRead + pad) & ~0x1F, fileOffset & ~0x03, 0, 2));
         WaitForDrive();
         x_memcpy_pointer(pDest, (void *)(((uintptr_t)(s_ReadProxyBuffer + 0x1F) & ~0x1F) | (fileOffset & 0x03)), bytesToRead);
         return;
@@ -127,7 +127,7 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
         u32 chunk = n + ((n + lead + 0x1F) & 0x1F);
         if (chunk > remaining)
             chunk = remaining;
-        fn_80220E60(DVDReadAsyncPrio(pFileInfo, bounce, (chunk + lead + 0x1F) & ~0x1F, readOffset, 0, 2));
+        CheckDVDResult__FRCi(DVDReadAsyncPrio(pFileInfo, bounce, (chunk + lead + 0x1F) & ~0x1F, readOffset, 0, 2));
         WaitForDrive();
         x_memcpy_pointer(dst, (void *)(((uintptr_t)(s_ReadProxyBuffer + 0x1F) & ~0x1F) | lead), chunk);
         remaining -= chunk;
@@ -293,7 +293,7 @@ s32 InitAsyncLoad(CAsyncRequest *pReq)
     readLength &= ~0x1F;
 
     s32 readRes = DVDReadAsyncPrio(&s_AsyncFileInfo, (void *)alignedAddress, readLength, readOffset, GCDVD_AsyncCallback, 2);
-    fn_80220E60(readRes);
+    CheckDVDResult__FRCi(readRes);
     return 1;
 }
 

@@ -354,6 +354,14 @@
   [
    "reserve__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUi",
    "reserve__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FUi"
+  ],
+  [
+   "fill_PPQ215CollisionOctree5CFace_PQ215CollisionOctree5CFace___5x_stdFPPQ215CollisionOctree5CFacePPQ215CollisionOctree5CFaceRCPQ215CollisionOctree5CFace",
+   "fill<PPQ215CollisionOctree5CFace,PQ215CollisionOctree5CFace>__5x_stdFPPQ215CollisionOctree5CFacePPQ215CollisionOctree5CFaceRCPQ215CollisionOctree5CFace"
+  ],
+  [
+   "Name__34CNamedTypedItemSearchTree_6CActor_FPvPCv",
+   "Name__34CNamedTypedItemSearchTree<6CActor>FPvPCv"
   ]
  ],
  "engine_audio_containers_suite.o": [
@@ -4233,6 +4241,14 @@
   [
    "clear__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv",
    "clear__Q25x_std92vector<Q214CRecentVictims11CVictimInfo,Q25x_std42allocator<Q214CRecentVictims11CVictimInfo>>Fv"
+  ],
+  [
+   "for_each_PPQ213CStateMachine6CState_Q220_unnamed_VexxAI_cpp_8CDeleter___5x_stdFPPQ213CStateMachine6CStatePPQ213CStateMachine6CStateQ220_unnamed_VexxAI_cpp_8CDeleter",
+   "for_each<PPQ213CStateMachine6CState,Q220@unnamed@VexxAI_cpp@8CDeleter>__5x_stdFPPQ213CStateMachine6CStatePPQ213CStateMachine6CStateQ220@unnamed@VexxAI_cpp@8CDeleter"
+  ],
+  [
+   "fill_Pi_Q28CNavData19_enum_570VexxAI_cpp___5x_stdFPiPiRCQ28CNavData19_enum_570VexxAI_cpp",
+   "fill<Pi,Q28CNavData19@enum$570VexxAI_cpp>__5x_stdFPiPiRCQ28CNavData19@enum$570VexxAI_cpp"
   ]
  ],
  "minigame_camera_list_copies.o": [
@@ -4559,6 +4575,14 @@
   [
    "fill_Pc_i___5x_stdFPcPcRCi",
    "fill<Pc,i>__5x_stdFPcPcRCi"
+  ],
+  [
+   "fill_Pi_Q28CNavData21_enum_577Creature_cpp___5x_stdFPiPiRCQ28CNavData21_enum_577Creature_cpp",
+   "fill<Pi,Q28CNavData21@enum$577Creature_cpp>__5x_stdFPiPiRCQ28CNavData21@enum$577Creature_cpp"
+  ],
+  [
+   "fill_Pi_Q28CNavData16_enum_570Rex_cpp___5x_stdFPiPiRCQ28CNavData16_enum_570Rex_cpp",
+   "fill<Pi,Q28CNavData16@enum$570Rex_cpp>__5x_stdFPiPiRCQ28CNavData16@enum$570Rex_cpp"
   ]
  ],
  "allocator_flush.o": [
@@ -6069,6 +6093,26 @@
   [
    "reserve__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FUi",
    "reserve__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FUi"
+  ],
+  [
+   "__dt__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv",
+   "__dt__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>Fv"
+  ],
+  [
+   "reserve__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FUi",
+   "reserve__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>FUi"
+  ],
+  [
+   "__ct__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRCQ25x_std19allocator_7AgePair_",
+   "__ct__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>FRCQ25x_std19allocator<7AgePair>"
+  ],
+  [
+   "pop_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv",
+   "pop_back__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>Fv"
+  ],
+  [
+   "push_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRC7AgePair",
+   "push_back__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>FRC7AgePair"
   ]
  ],
  "Fonts.o": [
@@ -9681,6 +9725,10 @@
   [
    "copy_backward_PCQ29CPowerBar5CGain_PQ29CPowerBar5CGain___5x_stdFPCQ29CPowerBar5CGainPCQ29CPowerBar5CGainPQ29CPowerBar5CGain",
    "copy_backward<PCQ29CPowerBar5CGain,PQ29CPowerBar5CGain>__5x_stdFPCQ29CPowerBar5CGainPCQ29CPowerBar5CGainPQ29CPowerBar5CGain"
+  ],
+  [
+   "Reduce__22CActorList_9CCreature_Fv",
+   "Reduce__22CActorList<9CCreature>Fv"
   ]
  ],
  "input_event_bindings.o": [
@@ -12403,6 +12451,10 @@
   [
    "init_948",
    "init$948"
+  ],
+  [
+   "PlatformPostLoadOperation",
+   "PlatformPostLoadOperation__FP10ItemObject"
   ]
  ],
  "audio_platform.o": [
@@ -12501,6 +12553,10 @@
   [
    "size__Ct9AudioList1ZP13AudioInstance",
    "size__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>CFv"
+  ],
+  [
+   "PlatformPostLoadOperation",
+   "PlatformPostLoadOperation__FP10ItemObject"
   ]
  ],
  "Collision.o": [
@@ -16893,6 +16949,26 @@
   [
    "x_clear__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "x_clear__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
+  ],
+  [
+   "__dt__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv",
+   "__dt__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>Fv"
+  ],
+  [
+   "reserve__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FUi",
+   "reserve__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>FUi"
+  ],
+  [
+   "__ct__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRCQ25x_std19allocator_7AgePair_",
+   "__ct__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>FRCQ25x_std19allocator<7AgePair>"
+  ],
+  [
+   "pop_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv",
+   "pop_back__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>Fv"
+  ],
+  [
+   "push_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRC7AgePair",
+   "push_back__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>FRC7AgePair"
   ]
  ],
  "AnimationResourceManager.o": [
@@ -26967,8 +27043,8 @@
    "RenderDeferredBucket__FPv"
   ],
   [
-   "fn_801FA850__11CStaticMesh",
-   "fn_801FA850"
+   "Destroy__11CStaticMesh",
+   "Destroy__11CStaticMeshFv"
   ],
   [
    "RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__",
@@ -54304,6 +54380,10 @@
   [
    "CUTSCENE_STARTED_1188",
    "CUTSCENE_STARTED$1188"
+  ],
+  [
+   "fill_Pi_Q28CNavData16_enum_570Rex_cpp___5x_stdFPiPiRCQ28CNavData16_enum_570Rex_cpp",
+   "fill<Pi,Q28CNavData16@enum$570Rex_cpp>__5x_stdFPiPiRCQ28CNavData16@enum$570Rex_cpp"
   ]
  ],
  "ShadowCreep.o": [
@@ -67206,6 +67286,14 @@
   [
    "__dt__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv",
    "__dt__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>Fv"
+  ],
+  [
+   "for_each_PPQ213CStateMachine6CState_Q220_unnamed_VexxAI_cpp_8CDeleter___5x_stdFPPQ213CStateMachine6CStatePPQ213CStateMachine6CStateQ220_unnamed_VexxAI_cpp_8CDeleter",
+   "for_each<PPQ213CStateMachine6CState,Q220@unnamed@VexxAI_cpp@8CDeleter>__5x_stdFPPQ213CStateMachine6CStatePPQ213CStateMachine6CStateQ220@unnamed@VexxAI_cpp@8CDeleter"
+  ],
+  [
+   "fill_Pi_Q28CNavData19_enum_570VexxAI_cpp___5x_stdFPiPiRCQ28CNavData19_enum_570VexxAI_cpp",
+   "fill<Pi,Q28CNavData19@enum$570VexxAI_cpp>__5x_stdFPiPiRCQ28CNavData19@enum$570VexxAI_cpp"
   ]
  ],
  "LetterBoxBars.o": [
@@ -73861,8 +73949,8 @@
    "HandleMightyGauntletsButtonPress__13CPlayerObjectFff"
   ],
   [
-   "fn_801979BC__13CPlayerObjectff",
-   "fn_801979BC"
+   "HandleSwingAgainButtonPress__13CPlayerObjectff",
+   "HandleSwingAgainButtonPress__13CPlayerObjectFff"
   ],
   [
    "push_back__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FRCQ213CPlayerObject18PendingButtonPress",
@@ -79405,6 +79493,10 @@
   [
    "min_f___5x_stdFRCfRCf",
    "min<f>__5x_stdFRCfRCf"
+  ],
+  [
+   "Reduce__22CActorList_9CCreature_Fv",
+   "Reduce__22CActorList<9CCreature>Fv"
   ]
  ],
  "CollisionOctree.o": [
@@ -79576,7 +79668,7 @@
   ],
   [
    "fill__H1ZPQ215CollisionOctree5CFace_5x_stdPX01T1RCX01_v",
-   "fn_802477C8"
+   "fill<PPQ215CollisionOctree5CFace,PQ215CollisionOctree5CFace>__5x_stdFPPQ215CollisionOctree5CFacePPQ215CollisionOctree5CFaceRCPQ215CollisionOctree5CFace"
   ],
   [
    "min__H1Zi_5x_stdRCX01T1_RCX01",
@@ -79679,6 +79771,10 @@
   [
    "DeleteChildren__37COneWayOctree_20CCollisionOctreeNode_Fv",
    "DeleteChildren__37COneWayOctree<20CCollisionOctreeNode>Fv"
+  ],
+  [
+   "fill_PPQ215CollisionOctree5CFace_PQ215CollisionOctree5CFace___5x_stdFPPQ215CollisionOctree5CFacePPQ215CollisionOctree5CFaceRCPQ215CollisionOctree5CFace",
+   "fill<PPQ215CollisionOctree5CFace,PQ215CollisionOctree5CFace>__5x_stdFPPQ215CollisionOctree5CFacePPQ215CollisionOctree5CFaceRCPQ215CollisionOctree5CFace"
   ]
  ],
  "cgameevent_createlinkevent.o": [
@@ -85162,6 +85258,10 @@
   [
    "min_f___5x_stdFRCfRCf",
    "min<f>__5x_stdFRCfRCf"
+  ],
+  [
+   "fill_Pi_Q28CNavData21_enum_577Creature_cpp___5x_stdFPiPiRCQ28CNavData21_enum_577Creature_cpp",
+   "fill<Pi,Q28CNavData21@enum$577Creature_cpp>__5x_stdFPiPiRCQ28CNavData21@enum$577Creature_cpp"
   ]
  ],
  "CreatureAnimationOverlays.o": [
@@ -87815,8 +87915,8 @@
    "resize__Q25x_std46vector<7matrix4,Q25x_std19allocator<7matrix4>>FUi7matrix4"
   ],
   [
-   "unused4__15CPS2RenderStage",
-   "fn_80200450"
+   "DoNothing__15CPS2RenderStage",
+   "DoNothing__15CPS2RenderStageFv"
   ]
  ],
  "GC_ShadowManager.o": [

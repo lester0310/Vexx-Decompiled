@@ -577,7 +577,7 @@ extern "C" const CActorModeInfo m_ModeTable__13CPlayerObject[] = {
 extern const CPlayerActions::CAction s_actions[]  = {
     {0x1000, 0, 4, 0, 4, &CPlayerObject::HandleJumpButtonPress, &CPlayerObject::HandleJumpButtonHold, {0, 0, 0, 0, 0}, 0, 0},
     {0x2000, 0, 4, 0, 4, &CPlayerObject::HandleActionButtonPress, 0, {0, 0, 0, 0, 0}, 0, 1},
-    {0x80, 0, 4, 0x80, 4, &CPlayerObject::fn_801979BC, 0, {0, 0, 0, 0, 0}, 0, 11},
+    {0x80, 0, 4, 0x80, 4, &CPlayerObject::HandleSwingAgainButtonPress, 0, {0, 0, 0, 0, 0}, 0, 11},
     {0x20, 0, 4, 0, 4, &CPlayerObject::HandleCrouchButtonPress, 0, {0, 0, 0, 0, 0}, 0, 7},
     {0x80, 0, 4, 0, 4, &CPlayerObject::HandleMightyGauntletsButtonPress, 0, {0, 0, 0, 0, 0}, 0, 7},
     {0x0, 0, 4, 0, 0, 0, 0, {0, 0, 0, 0, 0}, &CPlayerObject::m_stickX, 0},
@@ -14396,7 +14396,8 @@ extern "C" const float lbl_8027CEDC;
 
 // 0x801979BC (64 bytes)
   // 0
-inline void CPlayerObject::fn_801979BC(float, float) {
+// Name INFERRED (not recovered): describes what the code does.
+inline void CPlayerObject::HandleSwingAgainButtonPress(float, float) {
     PendingButtonPress press;
     press.m_action = 11;
     press.m_age = lbl_8027CEDC;

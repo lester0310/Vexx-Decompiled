@@ -40,11 +40,11 @@ struct AgeHeap;
 extern "C" {
 void __builtin_delete(void*);
 void* x_fn_malloc_top__FiPCci(unsigned int size, const char* file, int line);
-void fn_8023B72C(AgeHeap* self, const AgePair& value);
-void fn_8023B71C(AgeHeap* self);
-void* fn_8023B6F4(AgeHeap* self, const x_std::allocator& alloc);
-void fn_8023B050(AgeHeap* self, unsigned int count);
-void fn_8023AFB4(AgeHeap* self, int flags);
+void push_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRC7AgePair(AgeHeap* self, const AgePair& value);
+void pop_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv(AgeHeap* self);
+void* __ct__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRCQ25x_std19allocator_7AgePair_(AgeHeap* self, const x_std::allocator& alloc);
+void reserve__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FUi(AgeHeap* self, unsigned int count);
+void __dt__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv(AgeHeap* self, int flags);
 void push_front__15MemoryBlockListFP11MemoryBlock(MemoryBlockList* self, MemoryBlock* block);
 void erase__15MemoryBlockListFP11MemoryBlock(MemoryBlockList* self, MemoryBlock* block);
 void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void* self, const x_std::allocator& alloc);
@@ -70,14 +70,14 @@ struct AgeHeap {
     AgePair& operator[](unsigned int index) { return first[index]; }
     AgePair& back() { return first[size() - 1]; }
     AgeHeap(unsigned int count) {
-        fn_8023B6F4(this, x_std::allocator());
-        fn_8023B050(this, count);
+        __ct__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRCQ25x_std19allocator_7AgePair_(this, x_std::allocator());
+        reserve__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FUi(this, count);
     }
-    ~AgeHeap() { fn_8023AFB4(this, 2); }
+    ~AgeHeap() { __dt__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv(this, 2); }
     void remove(int index) {
         at(index) = back();
         at(index).block->heapIndex = index;
-        fn_8023B71C(this);
+        pop_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__Fv(this);
         AgeHeap_MoveDown__FPvi(this, index);
     }
 };
@@ -128,7 +128,7 @@ void AgeHeap_MoveDown__FPvi(AgeHeap* self, int index) {
 // Name INFERRED (not recovered): describes what the code does.
 void AgeHeap_Add__FPvPCv(AgeHeap* self, const AgePair& value) {
     unsigned int index = self->size();
-    fn_8023B72C(self, value);
+    push_back__Q25x_std46vector_7AgePair_Q25x_std19allocator_7AgePair__FRC7AgePair(self, value);
     while (index != 0 && (*self)[index / 2].age > value.age) {
         unsigned int parent = index / 2;
         (*self)[index] = (*self)[parent];

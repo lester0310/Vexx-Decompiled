@@ -17,7 +17,7 @@ public:
 class CPS2RenderStage : public CBaseRenderStage {
 public:
     virtual ~CPS2RenderStage();                                                              // 1
-    virtual void unused4();                                                                  // 4
+    virtual void DoNothing();                                                                  // 4
     virtual void Activate(float time, const CAnimTimer* timer, int blendMode, float alpha);  // 5
 
     int distortion;  // 20

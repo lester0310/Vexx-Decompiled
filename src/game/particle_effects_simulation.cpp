@@ -27,7 +27,8 @@ typedef x_std::list<ReadRequest> RequestList;
 
 extern "C" {
 // Result check of the disc reads, empty in this build
-void fn_80220E60(const int&) {}
+// Name INFERRED (not recovered): describes what the code does.
+void CheckDVDResult__FRCi(const int&) {}
 
 void push_back__Q25x_std100list_Q25x_std26owner_ptr_13CBufferedFile__Q25x_std47allocator_Q25x_std26owner_ptr_13CBufferedFile___FRCQ25x_std26owner_ptr_13CBufferedFile_(FileList* self, const OwnedFile& value) { self->push_back(value); }
 

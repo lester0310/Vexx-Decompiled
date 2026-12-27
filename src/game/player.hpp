@@ -465,7 +465,7 @@ public:
     void HandleJumpButtonPress(float, float);
     void HandleJumpButtonHold(float, float);
     void HandleActionButtonPress(float, float);
-    void fn_801979BC(float, float);
+    void HandleSwingAgainButtonPress(float, float);
     void HandleCrouchButtonPress(float, float);
     void HandleMightyGauntletsButtonPress(float, float);
     void FirstPersonOff();

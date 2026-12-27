@@ -206,8 +206,12 @@ void __dt__14CMemoryMonitorFv(void* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_800AD6B0() {}
-void fn_800AD6B4() {}
-void fn_800AD6B8() {}
-void fn_800AD6BC() {}
+// Name INFERRED (not recovered): describes what the code does.
+void Render__14CMemoryMonitorFiiiii() {}
+// Name INFERRED (not recovered): describes what the code does.
+void Update__14CMemoryMonitorFii() {}
+// Name INFERRED (not recovered): describes what the code does.
+void SetFreeBlockFunctions__14CMemoryMonitorFPFPPvPiPi_vPFPvPPvPiPi_v() {}
+// Name INFERRED (not recovered): describes what the code does.
+void BeforeLevelPush__14CMemoryMonitorFi() {}
 }

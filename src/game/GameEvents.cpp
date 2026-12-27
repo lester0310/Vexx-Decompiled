@@ -143,7 +143,7 @@ CNamedActor FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char* f
 void __pp__Q210CActorTree18CConstDeepIteratorFv(void* iterator);
 const char* Text__10CTextGroupCFUs(const CTextGroups*, unsigned int id);
 CTextMessageHandler* get__17safe_ptrCFv(const ActorRef*);
-void fn_8024FD70(ActorList*);  // removes the actors that do not exist any more
+void Reduce__22CActorList_9CCreature_Fv(ActorList*);  // removes the actors that do not exist any more
 int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const ActorList*);
 }
 // The library has these two under other names.
@@ -491,7 +491,7 @@ void CSpecialCaseLinkEvent::Apply(CActor*, CActor* source, CActor* target) const
     case 12: {
         int slot = static_cast<int>(m_values[0]);
         ActorList* targets = &static_cast<CJinxedLevel*>(level)->m_targets;
-        fn_8024FD70(targets);
+        Reduce__22CActorList_9CCreature_Fv(targets);
         int count = size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(targets);
         bool isValid = InRange(slot, 1, 10);
         if (!isValid) {

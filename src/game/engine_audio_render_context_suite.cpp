@@ -233,25 +233,27 @@ Item4* erase__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisi
 }
 
 extern "C" {
-// 0x80247728 (4 bytes): fn_80247728
-void fn_80247728() {
+// 0x80247728 (4 bytes): __ct__Q220CCollisionFileFormat11CFaceFormatFv
+// Name INFERRED (not recovered): describes what the code does.
+void __ct__Q220CCollisionFileFormat11CFaceFormatFv() {
 }
 }
 
 extern "C" {
-// 0x8024772C (40 bytes): fn_8024772C
+// 0x8024772C (40 bytes): HeaderSize__Q220CCollisionFileFormat17COctreeNodeFormatFv
 struct LocalRecord { int words[8]; };
-void fn_80247754(LocalRecord* record);
-int fn_8024772C() {
+void __ct__Q220CCollisionFileFormat17COctreeNodeFormatFv(LocalRecord* record);
+// Name INFERRED (not recovered): describes what the code does.
+int HeaderSize__Q220CCollisionFileFormat17COctreeNodeFormatFv() {
     LocalRecord record;
-    fn_80247754(&record);
+    __ct__Q220CCollisionFileFormat17COctreeNodeFormatFv(&record);
     return 4;
 }
 }
 
 extern "C" {
-// 0x80247754 (4 bytes): fn_80247754
-void fn_80247754(LocalRecord* record) {
+// 0x80247754 (4 bytes): __ct__Q220CCollisionFileFormat17COctreeNodeFormatFv
+void __ct__Q220CCollisionFileFormat17COctreeNodeFormatFv(LocalRecord* record) {
 }
 }
 
@@ -266,8 +268,9 @@ void push_back__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FR
 }
 
 extern "C" {
-// 0x802477C8 (32 bytes): fn_802477C8
-void fn_802477C8(int* first, int* last, const int& value) {
+// 0x802477C8 (32 bytes): fill_PPQ215CollisionOctree5CFace_PQ215CollisionOctree5CFace___5x_stdFPPQ215CollisionOctree5CFacePPQ215CollisionOctree5CFaceRCPQ215CollisionOctree5CFace
+// Name from the official library, identified by use; not in the PS2 symbols.
+void fill_PPQ215CollisionOctree5CFace_PQ215CollisionOctree5CFace___5x_stdFPPQ215CollisionOctree5CFacePPQ215CollisionOctree5CFaceRCPQ215CollisionOctree5CFace(int* first, int* last, const int& value) {
     for (; first != last; ++first)
         *first = value;
 }
@@ -664,7 +667,7 @@ ActorChainIterator erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlin
 extern "C" {
 // 0x80248B94 (68 bytes): __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc
 int __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc(Argument0_fn_80248B94* argument0, int argument1) {
-    __ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv(argument0, reinterpret_cast<int>(fn_80248C64), &argument0->field12);
+    __ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv(argument0, reinterpret_cast<int>(Name__34CNamedTypedItemSearchTree_6CActor_FPvPCv), &argument0->field12);
     argument0->field12 = argument1;
     return reinterpret_cast<int>(argument0);
 }
@@ -702,8 +705,8 @@ ChainedActor* pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv(ActorChain
 }
 
 extern "C" {
-// 0x80248C64 (40 bytes): fn_80248C64
-void fn_80248C64(void* argument, void (*const* function)(void*)) { (*function)(argument); }
+// 0x80248C64 (40 bytes): Name__34CNamedTypedItemSearchTree_6CActor_FPvPCv
+void Name__34CNamedTypedItemSearchTree_6CActor_FPvPCv(void* argument, void (*const* function)(void*)) { (*function)(argument); }
 }
 
 extern "C" {

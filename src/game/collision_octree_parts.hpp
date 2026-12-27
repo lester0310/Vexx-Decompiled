@@ -31,7 +31,7 @@ struct CCollisionFileFormat {
         u8 m_low[3][2];     // 4: the lower 16 bits of the vertex indexes
         u8 m_high[3];       // 10
 
-        void Clear() __asm__("fn_80247728");   // INFERRED name: an empty function
+        void Clear() __asm__("__ct__Q220CCollisionFileFormat11CFaceFormatFv");   // the constructor, which is empty
         CFaceFormat() { Clear(); }
         static int PackedSize() {
             CFaceFormat format;
@@ -45,7 +45,7 @@ struct CCollisionFileFormat {
     struct CHeader {
         u8 m_data[32];
 
-        CHeader() __asm__("fn_80247754");      // an empty function
+        CHeader() __asm__("__ct__Q220CCollisionFileFormat17COctreeNodeFormatFv");      // an empty function
     };
     // A node: 32 bits of header, then the indexes of its children, or its faces when it has no children
     struct COctreeNodeFormat {
@@ -56,7 +56,7 @@ struct CCollisionFileFormat {
             CHeader header;
             return 4;
         }
-        static int ChildrenOffset() __asm__("fn_8024772C");  // the separate copy of HeaderSize
+        static int ChildrenOffset() __asm__("HeaderSize__Q220CCollisionFileFormat17COctreeNodeFormatFv");  // the separate copy of HeaderSize
 
         u32 Header() const { return Read32(m_header); }
         int NChildren() const { return Header() >> 28; }

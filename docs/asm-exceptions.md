@@ -171,9 +171,9 @@ without a prologue.
 | `cmdSendMem` | 52 | returns through `r30`, reads `r31` unset |
 | `cmdSendStatus` | 16 | returns through `r30`, reads `r31` unset |
 | `cmdModuleList` | 41 | returns through `r30`, reads `r31` unset |
-| `fn_80003C3C` | 1 | a lone jump into another function |
+| `cmdModuleList_unreachedError` | 1 | a lone jump into another function |
 | `cmdThreadList` | 75 | returns through `r30`, reads `r31` unset |
-| `fn_80003D6C` | 4 | returns through `r30` |
+| `cmdThreadList_unreachedReturn` | 4 | returns through `r30` |
 | `cmdGo` | 52 | loads every register, `rfi` |
 | `lbl_80003E4C` | 13 | the command table: 13 addresses between the functions |
 | `SNRestoreSpecialRegs` | 17 | `mtspr`, `mtsrr0`, `mtsrr1` |

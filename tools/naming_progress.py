@@ -24,8 +24,8 @@ STEPS = [
     ("3–4", "Names from the PS2 build, by area", "done"),
     ("5a", "Classes and fields", "current"),
     ("5b", "Data values", "done"),
-    ("6", "Source files", "current"),
-    ("7", "Descriptive names for the rest", "current"),
+    ("6", "Source files", "done"),
+    ("7", "Descriptive names for the rest", "done"),
 ]
 
 
@@ -88,11 +88,13 @@ def measure(symbols, names, spans, sources=()):
 
 
 def measure_files(text):
-    """The original source files, from source_files.tsv. "whole": one source file here, "joined": with its own name too."""
+    """The original source files, from source_files.tsv. "whole": one source file here, "joined": with its own name too,
+    "rename": with our name, "border": in pieces, and nothing shows where the original file began or ended."""
     actions = [row["action"] for row in csv.DictReader(text.splitlines(), delimiter="\t")]
     joined, rename = actions.count("done"), actions.count("rename")
     return {"total": len(actions), "whole": joined + rename, "joined": joined, "rename": rename,
-            "join": actions.count("join"), "split": actions.count("split first")}
+            "join": actions.count("join"), "split": actions.count("split first"),
+            "border": actions.count("border unknown")}
 
 
 def read_files():

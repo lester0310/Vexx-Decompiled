@@ -417,7 +417,7 @@ void CParticleContainer_Update(CParticleContainer*);
 void CParticleContainer_Render(CParticleContainer*, int);
 void RumblePlay__13CInputManagerFiiff(int, int, float, float);   // CInputManager::RumblePlay
 void PreRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
-void fn_800E7A5C(CPortalManager*, CCamera*);
+void PostPreRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void PostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void PostPostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
 void Apply__9CLightingCFR6CLevel(void*, CLevel*);
@@ -2086,7 +2086,7 @@ void Render__6CLevelFP7CCamera(CLevel* level, CCamera* camera) {
         _g_pMaterialManager->level = level;
         Apply__9CLightingCFR6CLevel(level->m_tuning, level);
         Apply__4CFogCFv(&fog);
-        fn_800E7A5C(level->m_portalManager, camera);
+        PostPreRender__14CPortalManagerFR7CCamera(level->m_portalManager, camera);
         TurnOnFog__6CLevelFv(level);
         CLevel_BeginDeferredRender(level);
         RenderActorsAndProps__6CLevelFP7CCamera(level, camera);

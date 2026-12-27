@@ -42,7 +42,7 @@ void RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7m
 void DeleteNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(CStaticMeshResource*, MeshNode*);
 void AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeiiPCi(void*, MeshNode*, int, int, const int*);
 void SetOctTreeDeferred__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeSc(CStaticMeshResource*, MeshNode*, int);
-void fn_801FA71C(CStaticMeshResource*, MeshNode*);
+void DestroyNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(CStaticMeshResource*, MeshNode*);
 }
 
 inline void LoadSubset(Iff* iff, MeshSubset* subset) {
@@ -75,7 +75,7 @@ void __dt__Q219CStaticMeshResource11OctTreeNodeFv(MeshNode* self, int flags) {
 
 void CStaticMeshResource::Destroy() {
     CStaticMeshResource* self = this;
-    fn_801FA71C(self, self->root);
+    DestroyNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(self, self->root);
     if (self->lods) delete[] self->lods;
     DeleteNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(self, self->root);
     self->matrix = -1;
@@ -586,10 +586,11 @@ void SetOctTreeDeferred__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTree
     }
 }
 
-void fn_801FA71C(CStaticMeshResource* self, MeshNode* node) {
+// Name INFERRED (not recovered): describes what the code does.
+void DestroyNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(CStaticMeshResource* self, MeshNode* node) {
     if (node) {
         for (int i = 0; i < 8; i++) {
-            if (node->children[i]) fn_801FA71C(self, node->children[i]);
+            if (node->children[i]) DestroyNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode(self, node->children[i]);
         }
     }
 }
@@ -608,13 +609,14 @@ CStaticMesh::CStaticMesh(CMeshResource* resource) : CStaticMeshBase(resource) { 
 
 // 0x801FA7FC
 CStaticMesh::~CStaticMesh() {
-    fn_801FA850();
+    Destroy();
     Initialize();
 }
 
 // 0x801FA84C, 0x801FA850
 void CStaticMesh::Initialize() {}
-void CStaticMesh::fn_801FA850() {}
+// Name INFERRED (not recovered): describes what the code does.
+void CStaticMesh::Destroy() {}
 
 // 0x801FA854
 void CStaticMesh::Render(const matrix4& matrix, float alpha) {

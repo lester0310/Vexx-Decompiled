@@ -25,6 +25,11 @@ def whole_percent(value):
     return "{:.0f}%".format(value if value >= 100 else min(value, 99))
 
 
+def exact_percent(value):
+    """One decimal, but 99.99 is shown as 99.9, and a finished value as 100%."""
+    return "100%" if value >= 100 else "{:.1f}%".format(min(value, 99.9))
+
+
 def text(x, y, value, size, color, weight=400, anchor="start"):
     return '<text x="{:.1f}" y="{:.1f}" font-size="{}" font-weight="{}" fill="{}" text-anchor="{}">{}</text>'.format(
         x, y, size, weight, color, anchor, escape(str(value)))
@@ -50,20 +55,37 @@ def bar(x, y, w, h, parts, c, key):
     return out + "</g>"
 
 
-def phase_picture(naming, data, files, steps, kinds, colors, date, c):
-    """The "Current phase" panel of the overview."""
+def summary(code, naming, data, files, date, c):
+    """The finished work at the top of the first picture: code, data, names and source files."""
+    done = code[0] == code[1] and data["done"] == data["total"]
+    out = [text(28, 48, "The whole game comes from this source" if done else "Progress of the decompilation", 22, c["text"], 650),
+           text(WIDTH - 28, 47, "Updated " + date, 12, c["muted"], 400, "end")]
+    tiles = [("Code matches retail", code[0], code[1], "functions"), ("Planned data", round(data["done"] / 1000), round(data["total"] / 1000), "KB"),
+             ("Functions with a name", naming["named"], naming["total"], "functions"), ("Original files whole", files["whole"], files["total"], "files")]
+    width = (WIDTH - 56 - 36) / 4
+    for i, (title, part, whole, unit) in enumerate(tiles):
+        x, value = 28 + i * (width + 12), percent(part, whole)
+        out += [rect(x, 66, width, 112, c["soft"], 10), text(x + 14, 90, title, 13, c["text"], 600), text(x + 14, 130, exact_percent(value), 34, c["text"], 750),
+                text(x + 14, 150, "{:,} of {:,} {}".format(part, whole, unit), 12, c["muted"]), bar(x + 14, 160, width - 28, 6, [(value, "#43856f")], c, "s{}".format(i))]
+    return out
+
+
+def phase_picture(code, naming, data, files, steps, kinds, colors, date, c):
+    """The finished work, then the "Current phase" panel of the overview."""
     total, named = naming["total"], naming["named"]
     pct = percent(named, total)
-    out = [rect(28, 24, 122, 24, c["soft"], 12), text(89, 40.5, "CURRENT PHASE", 11, c["accent"], 700, "middle"),
-           text(WIDTH - 28, 41, "Updated " + date, 12, c["muted"], 400, "end"),
+    top = 186
+    out = summary(code, naming, data, files, date, c) + ['<g transform="translate(0 {})">'.format(top)]
+    out += [rect(28, 24, 122, 24, c["soft"], 12), text(89, 40.5, "CURRENT PHASE", 11, c["accent"], 700, "middle"),
            text(28, 80, "From matching code to readable source", 22, c["text"], 650),
-           text(28, 146, "{:.1f}%".format(pct), 58, c["text"], 750),
+           text(28, 146, exact_percent(pct), 58, c["text"], 750),
            text(222, 122, "{:,} of {:,} functions have a name.".format(named, total), 16, c["text"], 600),
-           text(222, 145, "{:,} are still called by their address.".format(total - named), 15, c["muted"])]
+           text(222, 145, "{:,} are still called by their address.".format(total - named) if named < total else "None is called by its address any more.", 15, c["muted"])]
     shown = [(naming["counts"][key], label, color) for key, label, color in kinds if naming["counts"][key]]
     out.append(bar(28, 166, WIDTH - 56, 18, [(percent(n, total), color) for n, _, color in shown], c, "all"))
-    column = (WIDTH - 56) / (len(shown) + 1)
-    for i, (n, label, color) in enumerate(shown + [(total - named, "Still an address (fn_…)", c["bar"])]):
+    left = [(total - named, "Still an address (fn_…)", c["bar"])] if named < total else []
+    column = (WIDTH - 56) / len(shown + left)
+    for i, (n, label, color) in enumerate(shown + left):
         x = 28 + i * column
         out += ['<circle cx="{:.1f}" cy="207" r="4.5" fill="{}" stroke="{}"/>'.format(x + 5, color, c["muted"] if i == len(shown) else color),
                 text(x + 16, 211.5, "{:,}".format(n), 13, c["text"], 700), text(x + 16, 228, label, 12, c["muted"])]
@@ -85,7 +107,7 @@ def phase_picture(naming, data, files, steps, kinds, colors, date, c):
                 bar(x, y + 7, 368, 8, [(value, colors[area["number"]])], c, "a{}".format(i))]
     y = 376 + ((len(naming["areas"]) + 1) // 2) * 38 + 12
     out += [rect(28, y - 10, WIDTH - 56, 1, c["border"]), text(28, y + 20, "Data inside the program", 15, c["text"], 700),
-            text(28, y + 58, "{:.1f}%".format(percent(data["done"], data["total"])), 30, c["text"], 750),
+            text(28, y + 58, exact_percent(percent(data["done"], data["total"])), 30, c["text"], 750),
             text(28, y + 78, "{:,} of {:,} KB are defined".format(round(data["done"] / 1000), round(data["total"] / 1000)), 12, c["muted"]),
             text(28, y + 94, "in the source", 12, c["muted"])]
     for i, kind in enumerate(data["kinds"]):
@@ -97,12 +119,12 @@ def phase_picture(naming, data, files, steps, kinds, colors, date, c):
     y += 124
     value = percent(files["whole"], files["total"])
     out += [rect(28, y - 10, WIDTH - 56, 1, c["border"]), text(28, y + 20, "Original source files", 15, c["text"], 700),
-            text(28, y + 58, "{:.1f}%".format(value), 30, c["text"], 750),
+            text(28, y + 58, exact_percent(value), 30, c["text"], 750),
             text(230, y + 34, "{:,} of {:,} original files are one source file here again".format(files["whole"], files["total"]), 13, c["text"]),
             bar(230, y + 46, WIDTH - 28 - 230, 8, [(value, "#43856f")], c, "f"),
             text(230, y + 74, "The small pieces of the matching phase are joined into them.", 12, c["muted"])]
-    height = y + 92
-    return picture(height, "{:.1f}% of the functions have a name: {:,} of {:,}".format(pct, named, total), out, c)
+    height = y + 92 + top
+    return picture(height, "{:,} of {:,} functions match retail, and {:,} of {:,} have a name".format(code[0], code[1], named, total), out + ["</g>"], c)
 
 
 def wrap(value, limit):
@@ -140,8 +162,8 @@ def map_picture(sections, rects, naming, c):
     return picture(top + side + 44, "Progress map of the game code, by area", out, c)
 
 
-def write_images(naming, data, files, steps, kinds, colors, sections, rects, date, folder=FOLDER):
+def write_images(code, naming, data, files, steps, kinds, colors, sections, rects, date, folder=FOLDER):
     folder.mkdir(parents=True, exist_ok=True)
     for theme, c in THEMES.items():
-        (folder / "phase-{}.svg".format(theme)).write_text(phase_picture(naming, data, files, steps, kinds, colors, date, c), encoding="utf-8")
+        (folder / "phase-{}.svg".format(theme)).write_text(phase_picture(code, naming, data, files, steps, kinds, colors, date, c), encoding="utf-8")
         (folder / "map-{}.svg".format(theme)).write_text(map_picture(sections, rects, naming, c), encoding="utf-8")

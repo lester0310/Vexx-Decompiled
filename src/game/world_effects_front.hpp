@@ -464,7 +464,7 @@ int FrameStore_Construct__FPv(Result___nw__FUi*);
 void FrameStore_Create__Fv();
 void FrameStore_AddUser__FPv(Argument0_fn_801F6D4C*);
 
-void fn_801FB040();
+void OnSwooshChange__Fv();
 int __ct__10CWaterMeshFv(void*);
 void BuildLights__19CPS2MaterialManagerFPvPC7matrix4i(Enemy*, Local8_fn_80200B18*, int, int);
 int __ct__12CDynamicMeshFP13CMeshResource(void*, Argument0_fn_801F7B18*);
@@ -1293,7 +1293,7 @@ int WillRender__7CPortalFv(SceneActor*);
 int IsSnapshot__7CPortalCFv(SceneActor*);
 int ShouldRenderFrom__7CPortalCFRC7CCamera(SceneActor*, SceneActor*);
 void PrePreRender__7CPortalFR7CCameraUc(SceneActor*, SceneActor*, int);
-void fn_800E35E8(SceneActor*, SceneActor*, int);
+void PreRender__7CPortalFR7CCameraUc(SceneActor*, SceneActor*, int);
 void PostRender__7CPortalFR7CCameraUc(SceneActor*, SceneActor*, int);
 void GXSetNumTevStages(unsigned char);
 void GXLoadTexObj(const void*, int);
@@ -1309,7 +1309,7 @@ WorldMatrix __ml__FRC7matrix4RC7matrix4(const WorldMatrix&, const WorldMatrix&);
 float x_sqrt__Ff(float);
 extern int lbl_802A7E6C;
 float x_pow__Fff(float, float);
-void fn_80255D04(SubsetTriangle*);
+void __ct__Q219CStaticMeshResource9GeomGroupFv(SubsetTriangle*);
 void readS16__3IffFPsi(struct Iff*, short*, int);
 void readS8__3IffFPSci(struct Iff*, char*, int);
 void VRAM_ActivateTextureOnly__FP8x_bitmapi(void*, int);
@@ -1419,7 +1419,7 @@ inline MeshBucket::~MeshBucket() {
     InitializeBucket__FPv(this);
 }
 
-inline SubsetTriangle::SubsetTriangle() { fn_80255D04(this); }
+inline SubsetTriangle::SubsetTriangle() { __ct__Q219CStaticMeshResource9GeomGroupFv(this); }
 inline MeshSubset::MeshSubset() { InitializeSubset__FPv(this); }
 inline MeshBucket::MeshBucket() { InitializeBucket__FPv(this); }
 inline MeshSubset::~MeshSubset() {

@@ -986,8 +986,9 @@ void x_GetHeapLimits__FPPvPPv(void** out1, void** out2) {
     *out2 = (char*)cur + cur->size;
 }
 
-// 0x801387C0 (8 bytes): fn_801387C0 — li r3, 0: returns null/zero
-void* fn_801387C0(void) {
+// 0x801387C0 (8 bytes): x_GetHeapState__Fv — li r3, 0: returns null/zero
+// Name INFERRED (not recovered): describes what the code does.
+void* x_GetHeapState__Fv(void) {
     return 0;
 }
 

@@ -46,11 +46,11 @@ void ClearPathfindData__8CNavDataFv(CNavData*);
 void AddGoalNode__8CNavDataFi(CNavData*, int);
 int DoAStarPathfind__8CNavDataFiP6CActor(CNavData*, int, CActor*);
 void FillPathfindList__8CNavDataFPii(CNavData*, int*, int);
-void fn_802526CC(int* first, int* last, const int& value);  // x_std::fill
+void fill_Pi_Q28CNavData19_enum_570VexxAI_cpp___5x_stdFPiPiRCQ28CNavData19_enum_570VexxAI_cpp(int* first, int* last, const int& value);  // x_std::fill
 
 // The functions of the vectors and of safe_ptr
 void* __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_(CStateList*, unsigned int count, CState* const& value, const Allocator&);
-DeleteState fn_802525E8(CState** first, CState** last, const DeleteState&);  // x_std::for_each
+DeleteState for_each_PPQ213CStateMachine6CState_Q220_unnamed_VexxAI_cpp_8CDeleter___5x_stdFPPQ213CStateMachine6CStatePPQ213CStateMachine6CStateQ220_unnamed_VexxAI_cpp_8CDeleter(CState** first, CState** last, const DeleteState&);  // x_std::for_each
 void __dt__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__Fv(CStateList*, int flags);
 void* __ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_(CBaseVexxAI::CSteps*, const Allocator&);
 void push_back__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ211CBaseVexxAI14AIPlayerAction(CBaseVexxAI::CSteps*, const CBaseVexxAI::CStep&);           // push_back
@@ -60,7 +60,7 @@ void* __ct__17safe_ptr_6CActor_FP6CActor(CBaseVexxAI::CTarget*, CActor*);
 // For the destructors that are written out
 extern const char __vt__11CBaseVexxAI[];
 extern const char __vt__13CStateMachine[];
-DeleteState ForEachState(CState** first, CState** last, DeleteState action) __asm__("fn_802525E8");
+DeleteState ForEachState(CState** first, CState** last, DeleteState action) __asm__("for_each_PPQ213CStateMachine6CState_Q220_unnamed_VexxAI_cpp_8CDeleter___5x_stdFPPQ213CStateMachine6CStatePPQ213CStateMachine6CStateQ220_unnamed_VexxAI_cpp_8CDeleter");
 void DestroySteps(CBaseVexxAI::CSteps*, int mode) __asm__("__dt__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__Fv");
 void DestroyTarget(CBaseVexxAI::CTarget*, int mode) __asm__("_._t8safe_ptr1Z6CActor");
 void DestroyActor(CActor*, int mode) __asm__("__dt__6CActorFv");
@@ -76,7 +76,7 @@ public:
 };
 
 inline CStateList::CStateList(unsigned int count) { __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_(this, count, 0, Allocator()); }
-static inline void DeleteAll(CState** first, CState** last, const DeleteState& action) { fn_802525E8(first, last, action); }
+static inline void DeleteAll(CState** first, CState** last, const DeleteState& action) { for_each_PPQ213CStateMachine6CState_Q220_unnamed_VexxAI_cpp_8CDeleter___5x_stdFPPQ213CStateMachine6CStatePPQ213CStateMachine6CStateQ220_unnamed_VexxAI_cpp_8CDeleter(first, last, action); }
 inline CStateList::~CStateList() {
     DeleteAll(m_first, m_last, DeleteState());
     __dt__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__Fv(this, 2);
@@ -228,7 +228,7 @@ inline void CBaseVexxAI::Begin() {
     CNavData* nav = NavDataOf(this);
     if (nav) {
         m_targetNode = GetClosestNode__8CNavDataCFRC7vector3(nav, m_body->m_position);
-        fn_802526CC(m_path, m_path + 4, -1);
+        fill_Pi_Q28CNavData19_enum_570VexxAI_cpp___5x_stdFPiPiRCQ28CNavData19_enum_570VexxAI_cpp(m_path, m_path + 4, -1);
     }
 }
 

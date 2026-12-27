@@ -75,7 +75,7 @@ IntVector* __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_
 
 x_std::vector<int>* __ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_(IntVector* self) { return self->init(); }
 
-DeleteObject fn_802525E8(DeletableObject** first, DeletableObject** last, DeleteObject action) {
+DeleteObject for_each_PPQ213CStateMachine6CState_Q220_unnamed_VexxAI_cpp_8CDeleter___5x_stdFPPQ213CStateMachine6CStatePPQ213CStateMachine6CStateQ220_unnamed_VexxAI_cpp_8CDeleter(DeletableObject** first, DeletableObject** last, DeleteObject action) {
     for (; first != last; ++first)
         action(*first);
     return action;
@@ -88,7 +88,7 @@ void __dt__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_
         __builtin_delete(self);
 }
 
-void fn_802526CC(int* first, int* last, const int& value) { Fill(first, last, value); }
+void fill_Pi_Q28CNavData19_enum_570VexxAI_cpp___5x_stdFPiPiRCQ28CNavData19_enum_570VexxAI_cpp(int* first, int* last, const int& value) { Fill(first, last, value); }
 
 void erase__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FUiUi(NumberListVector* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 

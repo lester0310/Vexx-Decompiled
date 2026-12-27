@@ -3717,7 +3717,6 @@ address	name	evidence	confidence	date	note
 0x8014A6A0	PlatformGetStreamHeader__FP13AudioInstancePvi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 38% of 71 constants
 0x8014B1B0	PlatformPauseSound__FP13AudioInstance	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 41% of 17 constants
 0x8014B2F4	PlatformResumeSound__FP13AudioInstance	PS2	high	2026-12-26	stands at the place of this call in ResumePlayback__13AudioInstanceFv; the code does what the name says
-0x8014BAC0	PlatformGetSoundMemHeader__FP10ItemObjectPvi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 7 callees, 1 of 1 callers, 22% of 31 constants
 0x8014BDCC	PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 3 callees, 1 of 1 callers, 66% of 27 constants
 0x8014C6D0	PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 5 callees, 1 of 1 callers, 37% of 16 constants
 0x8014C984	PlatformStreamReserve__Fi	PS2	high	2026-12-26	frees the pool of stream buffers and makes one for twice the argument, as in the PS2 build
@@ -9315,3 +9314,48 @@ address	name	evidence	confidence	date	note
 0x80250748	find<PCP6CActor,PC6CActor>__5x_stdFPCP6CActorPCP6CActorRCPC6CActor	PS2	high	2026-12-26	CRecentPlayerAttacks::HasRecentVictim calls exactly this in the PS2 build
 0x80252178	clear__Q25x_std92vector<Q214CRecentVictims11CVictimInfo,Q25x_std42allocator<Q214CRecentVictims11CVictimInfo>>Fv	PS2	high	2026-12-26	the named callers are the same functions in both builds, and the code does this operation
 0x80255DF0	fill<Pc,i>__5x_stdFPcPcRCi	INFERRED	medium	2026-12-26	library function; fills characters with an int; the PS2 build has only the form with a char
+0x80003588	PCinit_unreachedReturn	INFERRED	medium	2026-12-26	our name: the return behind the jump of PCinit; nothing reaches it
+0x80003590	PCcreat_unreachedReturn	INFERRED	medium	2026-12-26	our name: the return behind the jump of PCcreat; nothing reaches it
+0x80003598	PCopen_unreachedReturn	INFERRED	medium	2026-12-26	our name: the return behind the jump of PCopen; nothing reaches it
+0x800035A0	PCclose_unreachedReturn	INFERRED	medium	2026-12-26	our name: the return behind the jump of PCclose; nothing reaches it
+0x800035A8	PCread_unreachedReturn	INFERRED	medium	2026-12-26	our name: the return behind the jump of PCread; nothing reaches it
+0x800035B0	PCwrite_unreachedReturn	INFERRED	medium	2026-12-26	our name: the return behind the jump of PCwrite; nothing reaches it
+0x800035B8	PClseek_unreachedReturn	INFERRED	medium	2026-12-26	our name: the return behind the jump of PClseek; nothing reaches it
+0x80003C3C	cmdModuleList_unreachedError	INFERRED	medium	2026-12-26	our name: a jump to the error exit behind cmdModuleList; nothing reaches it
+0x80003D6C	cmdThreadList_unreachedReturn	INFERRED	medium	2026-12-26	our name: a second return of 0 behind cmdThreadList; nothing reaches it
+0x800AD6B0	Render__14CMemoryMonitorFiiiii	INFERRED	low	2026-12-26	class and method names are ours; empty; QuagMain and the loading screen call it on the global CMemoryMonitor after the drawing
+0x800AD6B4	Update__14CMemoryMonitorFii	INFERRED	low	2026-12-26	class and method names are ours; empty; QuagMain and the loading screen call it on the global CMemoryMonitor once for each frame
+0x800AD6B8	SetFreeBlockFunctions__14CMemoryMonitorFPFPPvPiPi_vPFPvPPvPiPi_v	INFERRED	medium	2026-12-26	class and method names are ours; empty; gets the two functions that list the free blocks of the heap
+0x800AD6BC	BeforeLevelPush__14CMemoryMonitorFi	INFERRED	low	2026-12-26	class and method names are ours; empty; CGame::Update calls it before it pushes a level
+0x800E35E8	PreRender__7CPortalFR7CCameraUc	PS2	high	2026-12-26	read: same tests, same matrix, and the call of the virtual PreProcess as in the PS2 build; called by the manager helper in both
+0x800E7A5C	PostPreRender__14CPortalManagerFR7CCamera	INFERRED	low	2026-12-26	our name; empty; between PreRender and PreRenderEnd in the file, CLevel::Render calls it after the fog
+0x80129A40	StopRecording__12CPerformanceFv	PS2	high	2026-12-26	stands at the place of this call after StopPlaying in the loop of Stop__17CPerformanceGroupFv; empty in both builds
+0x801387C0	x_GetHeapState__Fv	INFERRED	low	2026-12-26	our name; returns 0; its result goes to the memory monitor before a level is pushed
+0x80147814	__tcf_0_Layer2_cpp	INFERRED	high	2026-12-26	the compiler makes this function for atexit: it destroys the static object of LoadAudioObject; empty, because the destructor is
+0x8014BAC0	PlatformPostLoadOperation__FP10ItemObject	PS2	high	2026-12-26	correction: DiskInterface calls it with the object alone after LoadData, before PostLoadOperations, as in the PS2 build
+0x8014D7AC	PlatformGetSoundMemHeader__FP10ItemObjectPvi	PS2	high	2026-12-26	stands at the place of this call in DiskInterface (state 5, then state 6), same arguments; does nothing on the GameCube
+0x8014E0F0	PatformRestartStreamPlay__FP13AudioInstance	PS2	high	2026-12-26	stands at the place of this call in PlatformPumpStreamingSound, after the 6 seconds and the new frame time; the spelling is original
+0x8014E174	PlatformRewindStream__FP13AudioInstance	INFERRED	medium	2026-12-26	our name; empty; PlatformEndStream calls it when a stream follows itself, before it sets the read position to 0
+0x80155F54	PostUpdate__11CJinxedGameFv	INFERRED	medium	2026-12-26	our name; empty; the last call of CJinxedGame::Update, not in the PS2 build
+0x801979BC	HandleSwingAgainButtonPress__13CPlayerObjectFff	INFERRED	medium	2026-12-26	our name in the form of the other handlers; queues action 11, which AttemptToHandleButtonPress gives to AttemptToHandleSwingAgain
+0x801FA71C	DestroyNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNode	INFERRED	medium	2026-12-26	our name; Destroy calls it with the root; visits all nodes, and nothing is left to do for them
+0x801FA850	Destroy__11CStaticMeshFv	INFERRED	medium	2026-12-26	our name; empty; the destructor calls it before Initialize
+0x801FB040	OnSwooshChange__Fv	INFERRED	low	2026-12-26	our name; empty; RenderSwooshEntry calls it when the swoosh differs from the last one
+0x80200450	DoNothing__15CPS2RenderStageFv	INFERRED	low	2026-12-26	our name; an empty virtual method between Load and Activate, not in the PS2 build
+0x80220E60	CheckDVDResult__FRCi	INFERRED	medium	2026-12-26	our name; empty; gets the result of every DVDReadAsyncPrio
+0x8023AFB4	__dt__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>Fv	INFERRED	medium	2026-12-26	container function of the age heap in CMemoryHierarchy; the type of the elements has our name
+0x8023B050	reserve__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>FUi	INFERRED	medium	2026-12-26	container function of the age heap in CMemoryHierarchy; the type of the elements has our name
+0x8023B6F4	__ct__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>FRCQ25x_std19allocator<7AgePair>	INFERRED	medium	2026-12-26	container function of the age heap in CMemoryHierarchy; the type of the elements has our name
+0x8023B71C	pop_back__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>Fv	INFERRED	medium	2026-12-26	container function of the age heap in CMemoryHierarchy; the type of the elements has our name
+0x8023B72C	push_back__Q25x_std46vector<7AgePair,Q25x_std19allocator<7AgePair>>FRC7AgePair	INFERRED	medium	2026-12-26	container function of the age heap in CMemoryHierarchy; the type of the elements has our name
+0x80247728	__ct__Q220CCollisionFileFormat11CFaceFormatFv	INFERRED	medium	2026-12-26	the class is from the PS2 build; empty; called where LoadFaces and PackedSize make a CFaceFormat
+0x8024772C	HeaderSize__Q220CCollisionFileFormat17COctreeNodeFormatFv	INFERRED	medium	2026-12-26	the class is from the PS2 build, the method name is ours; returns 4, the size of the header of a node
+0x80247754	__ct__Q220CCollisionFileFormat17COctreeNodeFormatFv	PS2	medium	2026-12-26	the PS2 build has this constructor; the object has the 32 bytes of a COctreeNodeFormat, made in LoadOctreeNodes
+0x802477C8	fill<PPQ215CollisionOctree5CFace,PQ215CollisionOctree5CFace>__5x_stdFPPQ215CollisionOctree5CFacePPQ215CollisionOctree5CFaceRCPQ215CollisionOctree5CFace	INFERRED	medium	2026-12-26	library function; LoadFaces clears its array of face pointers with it
+0x80248C64	Name__34CNamedTypedItemSearchTree<6CActor>FPvPCv	PS2	high	2026-12-26	the constructor of this class gives it to CNamedItemSearchTree, whose first argument has this type; calls the stored function for the name
+0x8024FD70	Reduce__22CActorList<9CCreature>Fv	INFERRED	medium	2026-12-26	the class is from the PS2 build, the method as in CActorList<6CActor>; the list is the one that creatures add themselves to
+0x802525E8	for_each<PPQ213CStateMachine6CState,Q220@unnamed@VexxAI_cpp@8CDeleter>__5x_stdFPPQ213CStateMachine6CStatePPQ213CStateMachine6CStateQ220@unnamed@VexxAI_cpp@8CDeleter	PS2	high	2026-12-26	container function: the destructor of CStateMachine deletes its states with it in both builds
+0x802526CC	fill<Pi,Q28CNavData19@enum$570VexxAI_cpp>__5x_stdFPiPiRCQ28CNavData19@enum$570VexxAI_cpp	PS2	high	2026-12-26	container function: Begin__11CBaseVexxAIFv fills its path with -1; the name in the PS2 build has the source file in it
+0x802553F0	fill<Pi,Q28CNavData21@enum$577Creature_cpp>__5x_stdFPiPiRCQ28CNavData21@enum$577Creature_cpp	PS2	high	2026-12-26	container function: Initialize__9CCreatureFv fills its path with -1; the name in the PS2 build has the source file in it
+0x80255410	fill<Pi,Q28CNavData16@enum$570Rex_cpp>__5x_stdFPiPiRCQ28CNavData16@enum$570Rex_cpp	PS2	high	2026-12-26	container function: CRex fills its paths with -1; the name in the PS2 build has the source file in it
+0x80255D04	__ct__Q219CStaticMeshResource9GeomGroupFv	PS2	high	2026-12-26	LoadNode__19CStaticMeshResource makes its array of GeomGroup (156 bytes each) with it, as in the PS2 build
